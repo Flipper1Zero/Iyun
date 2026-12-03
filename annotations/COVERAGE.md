@@ -11,3 +11,9 @@ Every daf of the Babylonian Talmud (37 tractates, 5,349 dapim) has a draft of wo
 All of these are machine-assisted drafts. No person has checked them yet, and a draft stays a draft until a named reviewer signs it off with `npm run annotations:signoff`. Expect wrong role labels and loose explanations, especially in long back-and-forth passages.
 
 To see current counts, run `npm run annotations:worklist -- --all=1`. To check hashes, range validity and word coverage, run `npm run verify:annotations`.
+
+## Quality review progress
+
+The December 3, 2026 spot check sampled 100 distinct daf and read two passages on each. It found role-boundary and explanation errors despite a clean structural validation. A follow-up pass corrected specific errors on 12 daf: Berakhot 2a–2b, Bava Kamma 52a, Bava Metzia 12b and 39a, Chagigah 23a, Chullin 36b and 66b, Kiddushin 54b, Moed Katan 26b, Niddah 73a, and Sanhedrin 41b. Berakhot 2a–2b also received a full-range pass; the other corrections were targeted.
+
+These records remain drafts, and none of this work is an editorial sign-off. Continue the sequential full-range pass at Berakhot 3a. Hash and coverage validation cannot establish that argument roles or explanations are correct.

@@ -3,7 +3,7 @@
   "tractate": "Berakhot",
   "dapim": {
     "2b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ca22290c",
@@ -189,10 +189,10 @@
           "en": "The poor person’s time is therefore later."
         },
         {
-          "cat": "statement",
+          "cat": "attack",
           "start": "g349",
           "end": "g360",
-          "en": "The master cited Rabbi Yehuda’s objection: priests immerse while it is still day."
+          "en": "Rabbi Yehuda objects that priests immerse while it is still day, before Rabbi Meir’s proposed Shema time."
         },
         {
           "cat": "question",
@@ -28889,58 +28889,70 @@
       ]
     },
     "2a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "c0f897f3",
       "ranges": [
         {
-          "cat": "statement",
           "start": "m0",
-          "end": "m15",
-          "en": "Opening position: the Shema may be read from the time priests enter to eat Terumah until the first watch, per R. Eliezer."
+          "end": "m3",
+          "cat": "question",
+          "en": "Asks when the evening Shema may be recited; the opening word appears in the chapter heading."
         },
         {
-          "cat": "statement",
+          "start": "m4",
+          "end": "m15",
+          "cat": "answer",
+          "en": "Rabbi Eliezer sets its time from when priests enter to eat terumah until the end of the first watch."
+        },
+        {
           "start": "m16",
           "end": "m19",
-          "en": "The Sages' rival position: the deadline is midnight."
+          "cat": "statement",
+          "en": "The Sages set midnight as the deadline."
         },
         {
-          "cat": "statement",
           "start": "m20",
           "end": "m26",
-          "en": "Rabban Gamaliel's position: the deadline is the rise of dawn."
-        },
-        {
           "cat": "statement",
+          "en": "Rabban Gamliel allows recitation until dawn."
+        },
+        {
           "start": "m27",
-          "end": "m34",
-          "en": "Anecdote: Gamaliel's sons come home late from a feast and report they missed the reading."
+          "end": "m37",
+          "cat": "statement",
+          "en": "His sons return from a feast and say they have not recited the Shema."
         },
         {
+          "start": "m38",
+          "end": "m47",
           "cat": "answer",
-          "start": "m35",
-          "end": "m58",
-          "en": "Gamaliel rules they must still read before dawn, and generalizes this to every case the Sages call midnight."
+          "en": "He tells them to recite it if dawn has not yet arrived."
         },
         {
-          "cat": "proof",
-          "start": "m59",
+          "start": "m48",
+          "end": "m63",
+          "cat": "statement",
+          "en": "A midnight deadline set by the Sages still permits fulfillment until dawn."
+        },
+        {
+          "start": "m64",
           "end": "m80",
-          "en": "Gamaliel supports his ruling with offerings whose burning or eating must finish by dawn."
+          "cat": "statement",
+          "en": "The burning of sacrificial portions and eating of one-day offerings also remain possible until dawn."
         },
         {
-          "cat": "question",
           "start": "m81",
-          "end": "m85",
-          "en": "If the law runs to dawn, why would the Sages say midnight at all?"
+          "end": "m86",
+          "cat": "question",
+          "en": "Asks why the Sages stated midnight as the deadline."
         },
         {
-          "cat": "answer",
-          "start": "m86",
+          "start": "m87",
           "end": "m91",
-          "en": "Midnight is set so that a person stays far from transgression."
+          "cat": "answer",
+          "en": "The earlier deadline keeps people away from transgression."
         },
         {
           "cat": "question",
@@ -28949,16 +28961,22 @@
           "en": "Asks where the Tanna's teaching stands, and why the evening Shema is taught before the morning one."
         },
         {
-          "cat": "proof",
           "start": "g14",
-          "end": "g23",
-          "en": "The Tanna's source is the verse about lying down and rising up."
+          "end": "g16",
+          "cat": "answer",
+          "en": "The tanna follows the order of the verse about reciting the Shema."
         },
         {
-          "cat": "answer",
-          "start": "g24",
+          "start": "g17",
+          "end": "g22",
+          "cat": "proof",
+          "en": "The verse lists lying down before rising up."
+        },
+        {
+          "start": "g23",
           "end": "g34",
-          "en": "So the Mishnah's time marker for the bedtime Shema is when priests enter to eat Terumah."
+          "cat": "answer",
+          "en": "He therefore opens with the time for the evening Shema, when priests enter to eat terumah."
         },
         {
           "cat": "answer",
@@ -29003,16 +29021,10 @@
           "en": "It is an incidental teaching: priests eat Terumah from the time the stars appear."
         },
         {
-          "cat": "question",
           "start": "g120",
-          "end": "g122",
-          "en": "Does this not teach something else, namely that a sin-offering does not block the meal?"
-        },
-        {
-          "cat": "answer",
-          "start": "g123",
           "end": "g125",
-          "en": "Yes, the atonement of the sin-offering does not block eating Terumah."
+          "cat": "answer",
+          "en": "The wording also teaches that an atonement offering does not delay a priest’s return to eating terumah."
         },
         {
           "cat": "proof",

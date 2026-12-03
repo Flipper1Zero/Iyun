@@ -23039,7 +23039,7 @@
       ]
     },
     "73a": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "c08e32ad",
@@ -23051,40 +23051,28 @@
           "en": "Cites Leviticus 15:25 as the scriptural source for zava rules on bleeding near menstruation."
         },
         {
-          "cat": "statement",
           "start": "g3",
-          "end": "g18",
-          "en": "The baraita teaches that a zava is one who bleeds close to her menstrual days, not during them."
-        },
-        {
-          "cat": "question",
-          "start": "g19",
-          "end": "g20",
-          "en": "Asks from where bleeding one day separated from menstruation is also included."
-        },
-        {
-          "cat": "proof",
-          "start": "g21",
-          "end": "g23",
-          "en": "Brings the same verse, Leviticus 15:25, to support including bleeding beyond the menstrual time."
-        },
-        {
+          "end": "g9",
           "cat": "statement",
-          "start": "g24",
-          "end": "g30",
-          "en": "Restates that the verse yields only one day of separation, so further days need another derivation."
+          "en": "The verse addresses ziva bleeding close to the time of menstruation."
         },
         {
+          "start": "g10",
+          "end": "g19",
           "cat": "question",
-          "start": "g31",
-          "end": "g32",
-          "en": "Asks from where bleeding after more than one day of separation is derived."
+          "en": "Asks where the rule includes bleeding one day removed from menstruation."
         },
         {
-          "cat": "question",
-          "start": "g33",
+          "start": "g20",
+          "end": "g26",
+          "cat": "proof",
+          "en": "Cites the verse’s phrase “or if she has a discharge” to include that day."
+        },
+        {
+          "start": "g27",
           "end": "g44",
-          "en": "Asks from where separations of two through ten days are included as zava cases."
+          "cat": "question",
+          "en": "Asks whether the rule also covers bleeding two through ten days after menstruation."
         },
         {
           "cat": "proof",
@@ -23102,7 +23090,7 @@
           "cat": "proof",
           "start": "g65",
           "end": "g68",
-          "en": "Cites the verse not in her menstrual time to limit the zava period to eleven days."
+          "en": "Cites “not in her menstrual time” to include bleeding on the eleventh day after menstruation."
         },
         {
           "cat": "attack",
@@ -23123,16 +23111,28 @@
           "en": "Explains that the eleventh day is fit for the seven clean days, while the twelfth day is not."
         },
         {
-          "cat": "question",
           "start": "g103",
           "end": "g110",
-          "en": "Asks from where bleeding on two days, or on only one day, makes her impure."
+          "cat": "question",
+          "en": "Asks where the verse includes two consecutive days of bleeding."
         },
         {
-          "cat": "proof",
           "start": "g111",
+          "end": "g112",
+          "cat": "proof",
+          "en": "The plural “days” includes two days."
+        },
+        {
+          "start": "g113",
+          "end": "g115",
+          "cat": "question",
+          "en": "Asks where the verse includes one day of bleeding."
+        },
+        {
+          "start": "g116",
           "end": "g119",
-          "en": "Cites the plural days and all the days of impurity verses to support the two-day and one-day rules."
+          "cat": "proof",
+          "en": "The phrase “all the days” includes even one day."
         },
         {
           "cat": "statement",
@@ -23165,34 +23165,46 @@
           "en": "Cites Leviticus 15:26 about the bed she lies on being impure like her menstrual bed."
         },
         {
-          "cat": "question",
           "start": "g181",
-          "end": "g189",
-          "en": "Asks how the three-day, two-day and one-day rules apply to transmitting impurity to items."
-        },
-        {
-          "cat": "proof",
-          "start": "g190",
-          "end": "g196",
-          "en": "Brings the verses on the plural days and all the days of discharge to include shorter bleeding."
-        },
-        {
+          "end": "g188",
           "cat": "question",
-          "start": "g197",
-          "end": "g199",
-          "en": "Asks from where a zava counts one clean day for each single day of bleeding."
+          "en": "Asks where the bed-and-seat impurity rule includes two days of bleeding."
         },
         {
+          "start": "g189",
+          "end": "g190",
           "cat": "proof",
-          "start": "g200",
-          "end": "g202",
-          "en": "Cites the verse her days shall be for her to show she counts one clean day."
+          "en": "The plural “days” includes two days."
         },
         {
-          "cat": "attack",
-          "start": "g203",
+          "start": "g191",
+          "end": "g193",
+          "cat": "question",
+          "en": "Asks whether that rule also includes one day of bleeding."
+        },
+        {
+          "start": "g194",
+          "end": "g196",
+          "cat": "proof",
+          "en": "The phrase “all the days” includes one day."
+        },
+        {
+          "start": "g197",
+          "end": "g200",
+          "cat": "question",
+          "en": "Asks where the one-clean-day count for one day of bleeding comes from."
+        },
+        {
+          "start": "g201",
+          "end": "g203",
+          "cat": "proof",
+          "en": "The verse says that the counted day shall be for her."
+        },
+        {
+          "start": "g204",
           "end": "g227",
-          "en": "Argues by a fortiori that she should count seven clean days after two days, as a zav does."
+          "cat": "attack",
+          "en": "A fortiori reasoning challenges whether two bleeding days should instead require seven clean days."
         },
         {
           "cat": "defense",
