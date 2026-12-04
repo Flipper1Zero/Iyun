@@ -16,6 +16,6 @@ To see current counts, run `npm run annotations:worklist -- --all=1`. To check h
 
 The December 3, 2026 spot check sampled 100 distinct daf and read two passages on each. It found role-boundary and explanation errors despite a clean structural validation. A follow-up pass corrected specific errors on 14 daf: Berakhot 2a–2b, 3a, and 5b; Bava Kamma 52a; Bava Metzia 12b and 39a; Chagigah 23a; Chullin 36b and 66b; Kiddushin 54b; Moed Katan 26b; Niddah 73a; and Sanhedrin 41b. Berakhot 2a–5b received a range-by-range screen of labels and Hebrew excerpts; the other corrections were targeted.
 
-The next range-by-range screen reached Berakhot 11b and corrected 7a, 7b, 8a, 9b, 10a, and 11a. A separate word-by-word check of the Hebrew ranges and licensed English reached Berakhot 22b. It corrected the opening counterreading on 2b, three roles on 3b, the new-topic boundary on 4a, and further role, boundary, and explanation errors on 5a–22b. Continue the word-by-word check at Berakhot 23a.
+The next range-by-range screen reached Berakhot 11b and corrected 7a, 7b, 8a, 9b, 10a, and 11a. A separate word-by-word check of the Hebrew ranges and licensed English reached Berakhot 24b. It corrected the opening counterreading on 2b, three roles on 3b, the new-topic boundary on 4a, and further role, boundary, and explanation errors on 5a–24b. Continue the word-by-word check at Berakhot 25a.
 
 These records remain drafts, and none of this work is an editorial sign-off. Hash and coverage validation cannot establish that argument roles or explanations are correct.
