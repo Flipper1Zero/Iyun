@@ -1279,7 +1279,7 @@
       ]
     },
     "5a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "491e7749",
@@ -1497,8 +1497,14 @@
         {
           "cat": "question",
           "start": "g474",
-          "end": "g487",
+          "end": "g478",
           "en": "Does this apply even when the sufferer does not accept it willingly?"
+        },
+        {
+          "cat": "proof",
+          "start": "g479",
+          "end": "g487",
+          "en": "Isaiah compares the sufferer's acceptance to offering a guilt offering."
         },
         {
           "cat": "answer",
@@ -1659,7 +1665,7 @@
       ]
     },
     "5b": {
-      "version": 2,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "622b7168",
@@ -1875,7 +1881,7 @@
           "en": "Four hundred jars of Rav Huna’s wine sour, and the sages visit him."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g330",
           "end": "g334",
           "en": "They urge him to examine his conduct."
@@ -1893,10 +1899,10 @@
           "en": "They answer by asking whether God acts unjustly."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g349",
           "end": "g357",
-          "en": "Rav Huna asks them to state what they have heard against him."
+          "en": "Rav Huna asks anyone with a complaint to say what they heard."
         },
         {
           "cat": "attack",
@@ -2027,7 +2033,7 @@
       ]
     },
     "6a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "0f6bc813",
@@ -2273,8 +2279,14 @@
           "en": "Does God take pride in Israel’s praise?"
         },
         {
-          "cat": "proof",
+          "cat": "answer",
           "start": "g437",
+          "end": "g437",
+          "en": "Yes, God praises Israel."
+        },
+        {
+          "cat": "proof",
+          "start": "g438",
           "end": "g449",
           "en": "Verses in Deuteronomy speak of Israel and God declaring one another special."
         },
@@ -2721,7 +2733,7 @@
       ]
     },
     "7a": {
-      "version": 2,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ee21b4f9",
@@ -2801,20 +2813,32 @@
         {
           "cat": "answer",
           "start": "g156",
-          "end": "g157",
+          "end": "g156",
           "en": "The answer is yes."
         },
         {
           "cat": "proof",
-          "start": "g158",
+          "start": "g157",
           "end": "g164",
-          "en": "The verse says that God expresses indignation every day."
+          "en": "A teaching cites the verse that says God expresses indignation every day."
         },
         {
           "cat": "question",
           "start": "g165",
+          "end": "g166",
+          "en": "How long does that anger last?"
+        },
+        {
+          "cat": "answer",
+          "start": "g167",
+          "end": "g167",
+          "en": "A moment."
+        },
+        {
+          "cat": "question",
+          "start": "g168",
           "end": "g169",
-          "en": "How long does that anger last, and what is a moment?"
+          "en": "How long is a moment?"
         },
         {
           "cat": "answer",
@@ -2873,8 +2897,20 @@
         {
           "cat": "question",
           "start": "g294",
+          "end": "g295",
+          "en": "How long does God’s anger last?"
+        },
+        {
+          "cat": "answer",
+          "start": "g296",
+          "end": "g296",
+          "en": "A moment."
+        },
+        {
+          "cat": "question",
+          "start": "g297",
           "end": "g298",
-          "en": "How long is the moment of God’s anger?"
+          "en": "How long is a moment?"
         },
         {
           "cat": "answer",
@@ -3143,7 +3179,7 @@
       ]
     },
     "7b": {
-      "version": 2,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "17e1bdfe",
@@ -3485,7 +3521,7 @@
           "en": "Rav Naḥman says he is unable to come."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g703",
           "end": "g707",
           "en": "R. Yitzḥak suggests gathering ten people to pray with him."
@@ -3497,7 +3533,7 @@
           "en": "Rav Naḥman says that is burdensome."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g713",
           "end": "g723",
           "en": "R. Yitzḥak then suggests asking the prayer leader to notify him when the congregation prays."
@@ -3517,7 +3553,7 @@
       ]
     },
     "8a": {
-      "version": 2,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "f03fdc27",
@@ -3649,7 +3685,7 @@
           "en": "He means entering a distance equal to two doorways before prayer."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g259",
           "end": "g269",
           "en": "The discussion quotes the verse about the godly praying at a “time of finding.”"
@@ -3769,10 +3805,10 @@
           "en": "Rava asks Rafram bar Pappa to share Rav Ḥisda’s teachings about synagogues."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g459",
           "end": "g476",
-          "en": "Rav Ḥisda cites the psalm saying God loves the gates of Zion more than Jacob’s dwellings."
+          "en": "Rav Ḥisda asks what the psalm means when it says God loves Zion’s gates more than Jacob’s dwellings."
         },
         {
           "cat": "answer",
@@ -3897,7 +3933,7 @@
       ]
     },
     "8b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "d49677a6",
@@ -3993,10 +4029,10 @@
           "en": "Rava also warns against sitting on an Aramean woman’s bed or walking behind a synagogue while people pray."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g146",
           "end": "g150",
-          "en": "The discussion asks what the warning about the bed means."
+          "en": "The warning against sitting on an Aramean woman's bed is repeated for explanation."
         },
         {
           "cat": "answer",
