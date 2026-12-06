@@ -168,6 +168,18 @@
     } catch (e) {
       /* most tractates have no annotated daf yet */
     }
+    // ai checks that still apply (optional), so the reader can tell "ai checked" apart from "a person reviewed it"
+    window.IYUN_AI_CHECK = {};
+    try {
+      var checks = await json('annotations/review-state.json');
+      var mine = checks[window.IYUN_TRACTATE] || {};
+      (window.IYUN_DAFS || []).forEach(function (daf) {
+        if (mine[daf.dafEn] && window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[daf.id] === 'draft')
+          window.IYUN_AI_CHECK[daf.id] = mine[daf.dafEn];
+      });
+    } catch (e) {
+      /* no checks recorded */
+    }
     fillPicker(names, window.IYUN_TRACTATE);
     // the save for offline control in the control center (offline-packs.js)
     var packSlot = document.getElementById('packSlot');

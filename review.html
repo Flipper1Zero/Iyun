@@ -115,11 +115,51 @@
         </p>
       </section>
 
+      <section aria-labelledby="queue-h">
+        <h2 id="queue-h">Review queue</h2>
+        <p class="small">
+          Dapim waiting for a person, most important first (Berakhot, then Shabbat 2a to 20b).
+          Nothing here counts as reviewed until a named person signs it off. An AI check only tells
+          you where to look, it never approves a daf.
+        </p>
+        <ol id="queueList" class="review-queue"></ol>
+        <button class="btn" id="queueMore" type="button" hidden>Show more</button>
+      </section>
+
+      <section id="dafReview" aria-labelledby="dr-h" hidden>
+        <h2 id="dr-h">Review <span id="drName"></span></h2>
+        <p id="drStatus" class="small" role="status"></p>
+        <p class="small">
+          <a id="drOpen" href="gemara.html">Open this daf in the reader</a>. The Hebrew below is the
+          original text, and the draft never changes it. For each range say whether the role, the
+          boundaries and the explanation are right.
+        </p>
+        <div id="drRanges" class="dr-ranges"></div>
+        <div class="review-form">
+          <label>Your name <input id="drName2" minlength="2" autocomplete="name" /></label>
+          <label class="check"
+            ><input id="drConfirm" type="checkbox" /> I checked every range, role and explanation on
+            this daf against the Hebrew.</label
+          >
+          <div class="dr-actions">
+            <button class="btn" id="drSignoff" type="button" disabled>
+              Download sign-off file
+            </button>
+            <button class="btn" id="drIssues" type="button" disabled>
+              Download problem report
+            </button>
+          </div>
+          <p class="small" id="drMsg" role="status"></p>
+        </div>
+      </section>
+
       <section aria-labelledby="list-h">
         <h2 id="list-h">Tractates</h2>
         <div class="review-legend small">
-          <span class="chip reviewed">reviewed</span><span class="chip draft">draft</span
-          ><span class="chip missing">not yet drafted</span>
+          <span class="chip reviewed">reviewed by a person</span
+          ><span class="chip aichecked">AI-checked, waiting on a person</span
+          ><span class="chip aiflagged">AI flagged problems</span
+          ><span class="chip draft">draft</span><span class="chip missing">not yet drafted</span>
         </div>
         <div id="tractates" class="review-list"></div>
         <div id="dafList" class="review-dapim" hidden></div>

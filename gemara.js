@@ -778,7 +778,14 @@
     if (countText) meta.appendChild(el('span', 'xl-count', countText));
     if (credit) meta.appendChild(el('span', 'xl-source', credit));
     if (window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[D.id] === 'draft') {
-      meta.appendChild(el('span', 'xl-source', 'Draft markup · awaiting review'));
+      var aiNote = window.IYUN_AI_CHECK && window.IYUN_AI_CHECK[D.id];
+      meta.appendChild(
+        el(
+          'span',
+          'xl-source',
+          aiNote ? 'Draft markup · AI-checked, awaiting a person' : 'Draft markup · awaiting review'
+        )
+      );
     }
     (categories || []).forEach(function (cat) {
       var badge = el('span', 'xl-category', cat.label);
@@ -1105,9 +1112,15 @@
   function updateAnnotationHint(status) {
     var hint = $('annotationHint');
     if (!hint) return;
+    var ai = window.IYUN_AI_CHECK && window.IYUN_AI_CHECK[D.id];
     hint.textContent =
       status === 'draft'
-        ? 'Shakla v’Tarya: complete draft for this daf; labels await editorial review.'
+        ? ai
+          ? 'Shakla v’Tarya: draft for this daf. ' +
+            ai.actor +
+            (ai.verdict === 'agrees' ? ' checked it and agreed' : ' checked it and flagged problems') +
+            ', but no person has reviewed it yet.'
+          : 'Shakla v’Tarya: complete draft for this daf; labels await editorial review.'
         : status === 'reviewed'
           ? 'Shakla v’Tarya: reviewed preset for this daf.'
           : 'Shakla v’Tarya: no preset for this daf yet. Manual marking is available.';

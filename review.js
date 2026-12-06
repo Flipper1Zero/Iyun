@@ -1,63 +1,116 @@
-// Review progress for the Shakla v'Tarya drafts. Reads annotations/index.json, which
-// scripts/build-annotation-index.mjs generates, and shows a bar per tractate with its dapim.
+// Review progress for the Shakla v'Tarya drafts + the review queue + checking one daf.
+// Reads annotations/index.json (scripts/build-annotation-index.mjs makes it) and shows a bar per tractate with its dapim.
+// States: reviewed = a named person signed it off, a = AI checked and agrees (still needs a person),
+// i = AI flagged problems, d = plain draft, m = not drafted. Nothing on this page marks a daf reviewed, it only
+// downloads files that the maintainers apply with scripts, same as before.
 (function () {
   'use strict';
   var $ = function (id) {
     return document.getElementById(id);
   };
-  // Draws a stacked bar of reviewed (r), draft (d) and not yet drafted (m) counts.
-  // Decorative bars are hidden from assistive tech, because the text next to them gives the numbers.
-  function bar(r, d, m, decor) {
-    // The `|| 1` keeps an empty tractate from dividing by zero.
-    var t = r + d + m || 1;
+  var CAT_LABEL = {
+    statement: 'Statement',
+    proof: 'Proof',
+    attack: 'Attack',
+    defense: 'Defense',
+    question: 'Question',
+    answer: 'Answer',
+  };
+  var STATE_LABEL = {
+    r: 'reviewed by a person',
+    a: 'AI-checked, waiting on a person',
+    i: 'AI flagged problems',
+    d: 'draft: needs review',
+    m: 'not yet drafted',
+  };
+  var index = null,
+    state = {}; // state = the AI checks that still apply, from annotations/review-state.json
+
+  // Draws a stacked bar. Decorative bars are hidden from assistive tech, because the text next to them gives the numbers.
+  function bar(parts, decor) {
+    var total =
+      parts.reduce(function (n, p) {
+        return n + p[1];
+      }, 0) || 1; // the || 1 keeps an empty tractate from dividing by zero
     var b = document.createElement('div');
     b.className = 'review-bar';
     if (decor) b.setAttribute('aria-hidden', 'true');
     else b.setAttribute('role', 'img');
-    [
-      ['r', r],
-      ['d', d],
-      ['m', m],
-    ].forEach(function (part) {
+    parts.forEach(function (part) {
       var i = document.createElement('i');
       i.className = part[0];
-      i.style.width = (part[1] / t) * 100 + '%';
+      i.style.width = (part[1] / total) * 100 + '%';
       b.append(i);
     });
     return b;
+  }
+  // draft in the index counts the ai checked ones too so take them back out for the bar
+  function partsOf(o) {
+    return [
+      ['r', o.reviewed],
+      ['a', o.aiChecked || 0],
+      ['i', o.aiFlagged || 0],
+      ['d', o.draft - (o.aiChecked || 0) - (o.aiFlagged || 0)],
+      ['m', o.missing],
+    ];
   }
   // Shares under 1% get one decimal place, so a small but non-zero share does not show as 0%.
   function pct(n, t) {
     return t ? ((n / t) * 100).toFixed(n / t < 0.01 && n ? 1 : 0) + '%' : '0%';
   }
-  fetch('annotations/index.json')
-    .then(function (r) {
+  function fetchJson(url) {
+    return fetch(url).then(function (r) {
       if (!r.ok) throw Error(r.status);
       return r.json();
-    })
-    .then(function (idx) {
-      showOverall(idx.total);
-      showTractates(idx.tractates);
+    });
+  }
+  Promise.all([
+    fetchJson('annotations/index.json'),
+    fetchJson('annotations/review-state.json').catch(function () {
+      return {};
+    }),
+  ])
+    .then(function (res) {
+      index = res[0];
+      state = res[1] || {};
+      showOverall(index.total);
+      showQueue();
+      showTractates(index.tractates);
+      openFromUrl();
     })
     .catch(function () {
       $('overallText').textContent =
         'Progress is not available right now (annotations/index.json could not be loaded).';
     });
+
   function showOverall(total) {
     var all = total.reviewed + total.draft + total.missing;
     var ob = $('overallBar');
-    ob.replaceChildren(...bar(total.reviewed, total.draft, total.missing).children);
+    ob.replaceChildren(...bar(partsOf(total)).children);
     ob.setAttribute(
       'aria-label',
-      'Reviewed ' + total.reviewed + ', draft ' + total.draft + ', not yet drafted ' + total.missing
+      'Reviewed by a person ' +
+        total.reviewed +
+        ', AI-checked ' +
+        (total.aiChecked || 0) +
+        ', AI flagged ' +
+        (total.aiFlagged || 0) +
+        ', other drafts ' +
+        (total.draft - (total.aiChecked || 0) - (total.aiFlagged || 0)) +
+        ', not yet drafted ' +
+        total.missing
     );
     $('overallText').textContent =
       total.reviewed +
-      ' reviewed (' +
+      ' reviewed by a person (' +
       pct(total.reviewed, all) +
       '), ' +
+      (total.aiChecked || 0) +
+      ' AI-checked and waiting on a person, ' +
+      (total.aiFlagged || 0) +
+      ' where the AI flagged problems, ' +
       total.draft +
-      ' machine-assisted drafts awaiting review (' +
+      ' machine-assisted drafts in all awaiting review (' +
       pct(total.draft, all) +
       '), ' +
       total.missing +
@@ -65,6 +118,36 @@
       all +
       ' dapim in the Bavli.';
   }
+
+  // The queue: the first queueSize entries, then a button for the rest.
+  var shown = 0;
+  function showQueue() {
+    var q = index.queue || [],
+      step = index.queueSize || 50;
+    function more() {
+      var list = $('queueList');
+      q.slice(shown, shown + step).forEach(function (e) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = 'review.html?tractate=' + encodeURIComponent(e[0]) + '&daf=' + e[1] + '#dr-h';
+        a.textContent = e[0] + ' ' + e[1];
+        var c = document.createElement('span');
+        c.className = 'chip ' + (e[2] === 'a' ? 'aichecked' : e[2] === 'i' ? 'aiflagged' : 'draft');
+        c.textContent = STATE_LABEL[e[2]];
+        li.append(a, c);
+        list.append(li);
+      });
+      shown = Math.min(q.length, shown + step);
+      $('queueMore').hidden = shown >= q.length;
+    }
+    if (!q.length) {
+      $('queueList').textContent = 'Nothing in the queue.';
+      return;
+    }
+    $('queueMore').addEventListener('click', more);
+    more();
+  }
+
   function showTractates(tractates) {
     var list = $('tractates');
     tractates.forEach(function (t) {
@@ -76,8 +159,15 @@
       var small = document.createElement('span');
       small.className = 'small';
       small.textContent =
-        t.reviewed + ' reviewed · ' + t.draft + ' draft · ' + t.missing + ' not drafted';
-      b.append(s, bar(t.reviewed, t.draft, t.missing, true), small);
+        t.reviewed +
+        ' reviewed · ' +
+        (t.aiChecked || 0) +
+        ' AI-checked · ' +
+        t.draft +
+        ' draft · ' +
+        t.missing +
+        ' not drafted';
+      b.append(s, bar(partsOf(t), true), small);
       b.onclick = function () {
         list.querySelectorAll('button').forEach(function (x) {
           x.setAttribute('aria-expanded', 'false');
@@ -107,12 +197,267 @@
     var parts = entry.split(':'),
       a = document.createElement('a');
     a.className = parts[1];
-    a.href = 'gemara.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + parts[0];
+    a.href = 'review.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + parts[0] + '#dr-h';
     a.textContent = parts[0];
-    a.title =
-      parts[1] === 'r' ? 'reviewed' : parts[1] === 'd' ? 'draft: needs review' : 'not yet drafted';
+    a.title = STATE_LABEL[parts[1]] || '';
     return a;
   }
+
+  // ---- checking one daf ----
+  var cur = null; // { tractate, daf, record, words:[{key,word}], ranges: [...], marks: [] }
+
+  function openFromUrl() {
+    var p = new URLSearchParams(location.search),
+      tractate = p.get('tractate'),
+      daf = p.get('daf');
+    if (tractate && /^\d+[ab]$/.test(daf || '')) openDaf(tractate, daf);
+  }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () {
+        reject(Error('Could not load ' + src));
+      };
+      document.body.appendChild(s);
+    });
+  }
+  // The daf's Hebrew straight from the library files (never changed here), words split the same way
+  // scripts/annotation-worklist.mjs does so the keys match the ones in the annotation.
+  function wordsOf(daf) {
+    var keys = window.IYUN_ANNOTATION.tokenKeys(daf),
+      strip = /[֑-ׇ]/g;
+    var mishnah = (daf.mishnah || '').trim().split(/\s+/).filter(Boolean);
+    var first = (daf.perekFirstWord || '').replace(strip, '');
+    if (first && mishnah.length && mishnah[0].replace(strip, '').replace(/[.?,:]/g, '') === first)
+      mishnah = mishnah.slice(1);
+    var words = mishnah.concat((daf.gemara || '').trim().split(/\s+/).filter(Boolean));
+    return keys.map(function (key, i) {
+      return { key: key, word: words[i] || '' };
+    });
+  }
+  function openDaf(tractate, dafName) {
+    var t = index.tractates.filter(function (x) {
+      return x.name === tractate;
+    })[0];
+    $('dafReview').hidden = false;
+    $('drName').textContent = tractate + ' ' + dafName;
+    $('drStatus').textContent = 'Loading…';
+    $('drRanges').replaceChildren();
+    if (!t) {
+      $('drStatus').textContent = 'Unknown tractate.';
+      return;
+    }
+    $('drOpen').href = 'gemara.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + dafName;
+    var textLoad =
+      tractate === 'Berakhot'
+        ? loadScript('daf-data.js').then(function () {
+            return window.IYUN_DAFS;
+          })
+        : fetchJson('texts/daf/' + t.slug + '.json').then(function (j) {
+            return j.dapim;
+          });
+    Promise.all([
+      loadScript('annotation-data.js'),
+      textLoad,
+      fetchJson('annotations/' + t.slug + '.json'),
+    ])
+      .then(function (res) {
+        var daf = res[1].filter(function (d) {
+          return d.dafEn === dafName;
+        })[0];
+        var record = res[2].dapim && res[2].dapim[dafName];
+        if (!daf || !record) throw Error('No draft for this daf.');
+        // a draft for other Hebrew than what the library has now can't be checked, same rule as the reader
+        var check = window.IYUN_ANNOTATION.validate(daf, record);
+        if (check.errors.length)
+          throw Error('The draft does not match the Hebrew: ' + check.errors[0]);
+        cur = {
+          tractate: tractate,
+          daf: dafName,
+          record: record,
+          words: wordsOf(daf),
+          marks: record.ranges.map(function () {
+            return { ok: null, problem: 'role', note: '' };
+          }),
+        };
+        renderDafReview();
+      })
+      .catch(function (e) {
+        cur = null;
+        $('drStatus').textContent = 'Could not open this daf: ' + e.message;
+      });
+  }
+  function renderDafReview() {
+    var rec = cur.record,
+      ai = state[cur.tractate] && state[cur.tractate][cur.daf];
+    var s = $('drStatus');
+    if (rec.status === 'reviewed')
+      s.textContent =
+        'Reviewed by ' +
+        rec.reviewer +
+        ' on ' +
+        rec.reviewedAt +
+        '. Anyone can reopen it if a mistake turns up (npm run annotations:revoke).';
+    else if (ai)
+      s.textContent =
+        'Draft. ' +
+        ai.actor +
+        ' checked it on ' +
+        String(ai.at).slice(0, 10) +
+        (ai.verdict === 'agrees' ? ' and agreed' : ' and flagged problems') +
+        '. That is an AI check, it is still waiting on a person.';
+    else s.textContent = 'Draft, nobody has checked it yet.';
+    var box = $('drRanges');
+    box.replaceChildren();
+    var flags = {};
+    ((ai && ai.issues) || []).forEach(function (is) {
+      (flags[is.range] = flags[is.range] || []).push(is);
+    });
+    rec.ranges.forEach(function (range, n) {
+      var div = document.createElement('div');
+      div.className = 'dr-range';
+      var a = cur.words.findIndex(function (w) {
+          return w.key === range.start;
+        }),
+        z = cur.words.findIndex(function (w) {
+          return w.key === range.end;
+        });
+      var he = document.createElement('div');
+      he.className = 'dr-he';
+      he.lang = 'he';
+      he.dir = 'rtl';
+      he.textContent = cur.words
+        .slice(a, z + 1)
+        .filter(function (w) {
+          return (range.exclude || []).indexOf(w.key) < 0;
+        })
+        .map(function (w) {
+          return w.word;
+        })
+        .join(' ');
+      var meta = document.createElement('div');
+      meta.className = 'dr-meta';
+      var role = document.createElement('strong');
+      role.textContent = n + 1 + '. ' + (CAT_LABEL[range.cat] || range.cat);
+      var en = document.createElement('span');
+      en.textContent = range.en || '(no explanation)';
+      meta.append(role, en);
+      div.append(he, meta);
+      (flags[n] || []).forEach(function (is) {
+        var f = document.createElement('div');
+        f.className = 'dr-flag';
+        f.textContent =
+          'AI flagged the ' +
+          is.problem +
+          (is.proposedCat ? ' (suggests ' + is.proposedCat + ')' : '') +
+          (is.note ? ': ' + is.note : '') +
+          (is.proposedEn ? ' Suggested explanation: ' + is.proposedEn : '');
+        div.append(f);
+      });
+      if (rec.status !== 'reviewed') div.append(checkRow(n, div));
+      box.append(div);
+    });
+    updateButtons();
+  }
+  function checkRow(n, div) {
+    var row = document.createElement('div');
+    row.className = 'dr-check';
+    function radio(label, value) {
+      var l = document.createElement('label');
+      var r = document.createElement('input');
+      r.type = 'radio';
+      r.name = 'dr' + n;
+      r.value = value;
+      r.addEventListener('change', function () {
+        cur.marks[n].ok = value === 'ok';
+        div.className = 'dr-range ' + (value === 'ok' ? 'ok' : 'problem');
+        sel.hidden = note.hidden = value === 'ok';
+        updateButtons();
+      });
+      l.append(r, ' ' + label);
+      return l;
+    }
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'What is wrong with range ' + (n + 1));
+    [
+      ['role', 'the role'],
+      ['boundary', 'where it starts or ends'],
+      ['explanation', 'the explanation'],
+    ].forEach(function (o) {
+      var op = document.createElement('option');
+      op.value = o[0];
+      op.textContent = o[1];
+      sel.append(op);
+    });
+    sel.hidden = true;
+    sel.addEventListener('change', function () {
+      cur.marks[n].problem = sel.value;
+    });
+    var note = document.createElement('input');
+    note.type = 'text';
+    note.placeholder = 'What should it be?';
+    note.setAttribute('aria-label', 'Note for range ' + (n + 1));
+    note.hidden = true;
+    note.addEventListener('input', function () {
+      cur.marks[n].note = note.value;
+    });
+    row.append(radio('Correct', 'ok'), radio('Problem', 'bad'), sel, note);
+    return row;
+  }
+  // The sign-off needs every range marked correct + a name + the confirm box. The problem report needs at least one problem.
+  function updateButtons() {
+    if (!cur) return;
+    var done = cur.record.status !== 'reviewed';
+    var all = cur.marks.every(function (m) {
+        return m.ok === true;
+      }),
+      anyBad = cur.marks.some(function (m) {
+        return m.ok === false;
+      }),
+      named = $('drName2').value.trim().length >= 2;
+    $('drSignoff').disabled = !(done && all && named && $('drConfirm').checked);
+    $('drIssues').disabled = !(done && anyBad && named);
+  }
+  $('drName2').addEventListener('input', updateButtons);
+  $('drConfirm').addEventListener('change', updateButtons);
+  $('drSignoff').addEventListener('click', function () {
+    var so = {
+      tractate: cur.tractate,
+      daf: cur.daf,
+      reviewer: $('drName2').value.trim(),
+      reviewedAt: new Date().toISOString().slice(0, 10),
+    };
+    var filename = 'signoff-' + so.tractate.replace(/\s+/g, '_') + '-' + so.daf + '.json';
+    downloadJson(filename, so);
+    $('drMsg').textContent =
+      'Downloaded ' +
+      filename +
+      '. Send it to the maintainers, they apply it with npm run annotations:signoff. The daf stays a draft until they do.';
+  });
+  $('drIssues').addEventListener('click', function () {
+    var issues = [];
+    cur.marks.forEach(function (m, n) {
+      if (m.ok === false) issues.push({ range: n, problem: m.problem, note: m.note || '' });
+    });
+    var report = {
+      kind: 'human-issues',
+      tractate: cur.tractate,
+      daf: cur.daf,
+      actor: $('drName2').value.trim(),
+      verdict: 'issues',
+      issues: issues,
+      note: '',
+    };
+    var filename = 'issues-' + cur.tractate.replace(/\s+/g, '_') + '-' + cur.daf + '.json';
+    downloadJson(filename, report);
+    $('drMsg').textContent =
+      'Downloaded ' +
+      filename +
+      '. Send it to the maintainers, they record it with npm run annotations:record.';
+  });
+
   $('signoff').addEventListener('submit', function (e) {
     e.preventDefault();
     var so = {
