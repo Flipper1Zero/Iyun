@@ -103,7 +103,7 @@
   // A catalog entry that groups several books or volumes: show them as links to each one.
   function showCollection(info) {
     $('bookTitle').textContent = displayName;
-    $('reference').textContent = displayName;
+    setReference(displayName);
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
     intro.textContent = 'Choose a volume or commentary:';
@@ -126,8 +126,13 @@
     $('sourceInfo').textContent = 'This catalog entry is a collection of books.';
   }
 
+  // the reference shows under the header and in the pill at the top, like the daf name in the daf reader
+  function setReference(text) {
+    $('reference').textContent = text;
+    if ($('topRefName')) $('topRefName').textContent = text;
+  }
   async function loadSection() {
-    $('reference').textContent = displayName + ' ' + section;
+    setReference(displayName + ' ' + section);
     $('bookTitle').textContent = displayName + ' ' + section;
     $('bookText').textContent = 'Loading text…';
     try {
@@ -316,7 +321,20 @@
   // under 1150px the control center floats over the text, so it starts closed there
   // (reader sees the text + the + Sheet button first)
   if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
-  $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
+  function syncSettingsButton() {
+    $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
+  }
+  $('settingsToggle').onclick = () => {
+    $('controls').hidden = !$('controls').hidden;
+    syncSettingsButton();
+  };
+  syncSettingsButton();
+  // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
+  $('topRef').onclick = () => {
+    if (getComputedStyle($('sectionsToggle')).display !== 'none') $('sectionsToggle').click();
+    else ($('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a'))?.focus();
+  };
+  $('findTop').onclick = () => $('findToggle').click();
   $('notes').oninput = () => write(key('notes'), $('notes').value);
 
   // Bookmarks are one list for all books, keyed by section reference.

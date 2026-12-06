@@ -174,6 +174,8 @@
     }
   }
   window.IYUN_NAV = { href, detail, perekGroupsFromDapim };
+  // progress.js loads before this file on pages that show progress
+  const progress = window.IYUN_PROGRESS;
   const toggle = document.getElementById('readerMenuToggle');
   if (!toggle) return;
   let category = 'Tanach',
@@ -237,6 +239,14 @@
       });
       body.append(sub);
     }
+    const last = category === 'Talmud' && progress ? progress.last() : null;
+    if (last) {
+      const resume = document.createElement('a');
+      resume.className = 'reader-library-resume';
+      resume.href = progress.href(last.title, last.daf);
+      resume.textContent = 'Continue learning: ' + last.title + ' ' + last.daf;
+      body.append(resume);
+    }
     const wrap = document.createElement('div');
     wrap.className = 'reader-library-groups';
     (catalog[category] || []).forEach((group) => {
@@ -248,6 +258,8 @@
       group.books.forEach((book) => {
         const b = document.createElement('button');
         b.textContent = book;
+        const bar = category === 'Talmud' && progress ? progress.miniBar(progress.titleFor(book)) : null;
+        if (bar) b.append(bar);
         b.onclick = () => showBook(book, group.group);
         col.append(b);
       });
@@ -303,12 +315,18 @@
         block.append(h);
         const grid = document.createElement('div');
         grid.className = 'reader-library-grid';
+        const tractate =
+          category === 'Talmud' && !result.directory && progress ? progress.titleFor(book) : null;
         part.refs.forEach((ref) => {
           const a = document.createElement('a');
           a.textContent = ref;
           a.href = result.directory
             ? href(ref, category, null, group)
             : href(book, category, ref, group);
+          if (tractate && progress.isLearned(tractate, ref)) {
+            a.classList.add('learned');
+            a.setAttribute('aria-label', ref + ', learned');
+          }
           grid.append(a);
         });
         block.append(grid);

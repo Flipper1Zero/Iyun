@@ -1,0 +1,61 @@
+// writes texts/packs.json, the list of files offline-packs.js saves for each tractate (w/ sizes so the page can show the download size first)
+// run after build:dapim: node scripts/build-pack-list.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const size = (rel) => fs.statSync(path.join(root, rel)).size;
+const entry = (rel) => ({ url: rel, bytes: size(rel) });
+
+// the scripts + styles gemara.html links, plus the ones daf-loader.js loads itself + the fonts the reader uses
+// if gemara.html gains a file its picked up here w/o a change
+export function readerFiles(rootDir = root) {
+  const html = fs.readFileSync(path.join(rootDir, 'gemara.html'), 'utf8');
+  const linked = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g)].map((m) => m[1]);
+  const loader = fs.readFileSync(path.join(rootDir, 'daf-loader.js'), 'utf8');
+  const loaded = [...loader.matchAll(/load\('([\w./-]+\.js)'\)/g)].map((m) => m[1]);
+  const fonts = fs
+    .readdirSync(path.join(rootDir, 'fonts'))
+    .filter((f) => /^(frank-ruhl-libre|noto-rashi-hebrew|open-sans)-.*\.woff2$/.test(f))
+    .map((f) => 'fonts/' + f);
+  return [...new Set(['gemara.html', 'texts/names.json', ...linked, ...loaded, ...fonts])];
+}
+
+export function buildPackList(rootDir = root) {
+  const names = JSON.parse(fs.readFileSync(path.join(rootDir, 'texts', 'names.json'), 'utf8'));
+  const tractates = {};
+  // berakhots hebrew comes w/ the reader (daf-data.js) so its pack only adds the english
+  const berakhot = names.books && names.books.Berakhot;
+  tractates.Berakhot = { files: berakhot ? [entry('texts/b/' + berakhot + '.json')] : [] };
+  for (const [title, file] of Object.entries(names.dafs || {}))
+    tractates[title] = { files: [entry('texts/daf/' + file + '.json')], annotations: 'annotations/' + file + '.json' };
+  tractates.Berakhot.annotations = 'annotations/berakhot.json';
+  for (const t of Object.values(tractates)) t.bytes = t.files.reduce((n, f) => n + f.bytes, 0);
+  const shared = readerFiles(rootDir).filter((f) => fs.existsSync(path.join(rootDir, f))).map(entry);
+  return {
+    version: 1,
+    shared,
+    sharedBytes: shared.reduce((n, f) => n + f.bytes, 0),
+    tractates,
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const list = buildPackList();
+  fs.writeFileSync(path.join(root, 'texts', 'packs.json'), JSON.stringify(list));
+  const sizes = Object.values(list.tractates).map((t) => t.bytes);
+  console.log(
+    'pack list:',
+    sizes.length,
+    'tractates, from',
+    (Math.min(...sizes) / 1e6).toFixed(1),
+    'to',
+    (Math.max(...sizes) / 1e6).toFixed(1),
+    'MB, plus',
+    (list.sharedBytes / 1e6).toFixed(1),
+    'MB of reader files in',
+    list.shared.length,
+    'files'
+  );
+}

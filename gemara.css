@@ -1632,12 +1632,54 @@ body.control-hidden .control {
   max-height: 56vh;
   overflow-y: auto;
 }
-.search-results:empty::after {
-  content: 'Type Hebrew to search the whole tractate.';
-  display: block;
-  padding: 18px;
+/* the list scrolls so it takes focus too, then the keyboard can scroll it */
+.search-results:focus-visible {
+  outline: 2px solid #0669bd;
+  outline-offset: -2px;
+}
+.search-scope {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.search-scope button {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
   color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.search-scope button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.search-scope button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.search-keys {
+  margin-inline-start: auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.sr-more {
+  text-align: center;
+  font-weight: 600;
+  color: var(--accent);
   font-size: 13px;
+}
+@media (max-width: 600px) {
+  .search-keys {
+    display: none;
+  }
 }
 .sr-item {
   display: block;
@@ -1649,8 +1691,12 @@ body.control-hidden .control {
   padding: 11px 14px;
   cursor: pointer;
 }
-.sr-item:hover {
+.sr-item:hover,
+.sr-item.active {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.sr-item.active {
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 .sr-head {
   display: flex;
@@ -1888,6 +1934,143 @@ body.reading-mode .pk-opener {
   background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
+/* learning progress: the learned button, progress block + amud checklist */
+.learned-btn[aria-pressed='true'],
+#qsLearned.active {
+  color: #1f8a4c;
+}
+.learned-btn[aria-pressed='true'] svg circle {
+  fill: color-mix(in srgb, #1f8a4c 14%, transparent);
+}
+.progress-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #1f8a4c;
+  border-radius: inherit;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.learned-toggle {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.learned-toggle[aria-pressed='true'] {
+  color: #1f8a4c;
+  border-color: #1f8a4c;
+}
+.amud-checklist summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 0;
+}
+.amud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.amud-cell {
+  appearance: none;
+  min-height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.amud-cell[aria-pressed='true'] {
+  background: color-mix(in srgb, #1f8a4c 16%, transparent);
+  border-color: color-mix(in srgb, #1f8a4c 55%, transparent);
+  color: var(--ink);
+}
+.amud-cell.current {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.amud-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.progress-notice {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  top: 62px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 420px);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--chrome-edge);
+  box-shadow: 0 6px 22px var(--shadow);
+  font-size: 13px;
+}
+
+/* offline pack control in the control center */
+.pack-status {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.pack-bar {
+  height: 6px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.pack-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.15s;
+}
+.pack-button {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pack-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pack-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* "Marking: Proof" pill, shows while a category chip is armed */
 .marking-pill {
   position: fixed;
@@ -1972,5 +2155,12 @@ body.is-marking .col-main .w {
   }
   html:has(body.is-marking) {
     scroll-padding-top: 122px;
+  }
+}
+/* phone: every amud in the checklist + the offline button are full size tap targets */
+@media (max-width: 700px) {
+  .amud-cell,
+  .pack-button {
+    min-height: 44px;
   }
 }

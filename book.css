@@ -44,24 +44,31 @@ textarea {
 button {
   cursor: pointer;
 }
-/* Top bar and nav */
+/* top bar: same as the daf reader (logo menu, a pill for the current section, centered wordmark, round icon buttons on the right) */
+:root {
+  --top-h: 50px;
+}
 .topbar {
-  height: 57px;
+  height: var(--top-h);
   position: sticky;
   top: 0;
   z-index: 20;
   background: var(--panel);
+  color: var(--ink);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  gap: 15px;
+  padding: 0 16px;
+  gap: 16px;
 }
-.home-logo {
+.logo {
+  display: inline-flex;
   color: var(--ink);
-  text-decoration: none;
-  font-size: 25px;
-  transform: rotate(90deg);
+}
+.logo-mark {
+  width: 28px;
+  height: 24px;
+  display: block;
 }
 .wordmark {
   position: absolute;
@@ -70,32 +77,76 @@ button {
   color: var(--ink);
   font-family: 'Frank Ruhl Libre', serif;
   font-weight: 700;
-  letter-spacing: 0.23em;
+  letter-spacing: 0.08em;
   text-decoration: none;
-  font-size: 20px;
+  font-size: 22px;
 }
-.topbar nav {
+.top-daf {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  max-width: 30vw;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.top-daf-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-daf:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.top-daf-caret {
+  font-size: 10px;
+}
+.top-right {
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-left: auto;
+  gap: 14px;
 }
-.topbar nav a {
-  color: var(--muted);
-  font-size: 12px;
-  text-decoration: none;
-}
-.topbar nav a:hover {
-  color: var(--accent);
-}
-.topbar nav button {
+.top-ico {
+  appearance: none;
   border: 0;
   background: none;
-  font-size: 20px;
+  padding: 4px;
   color: var(--muted);
+  display: inline-flex;
 }
-.topbar nav button.on {
+.top-ico:hover,
+.top-ico.on {
   color: var(--accent);
+}
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1;
+}
+.icon-btn:hover,
+.icon-btn[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.topbar button:focus-visible,
+.topbar a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 /* Page layout: sections sidebar, reading area, controls */
 .book-shell {
@@ -103,7 +154,7 @@ button {
   grid-template-columns: 190px minmax(0, 1fr) 260px;
   max-width: 1700px;
   margin: auto;
-  min-height: calc(100vh - 57px);
+  min-height: calc(100vh - var(--top-h));
   padding-bottom: 120px;
 }
 .sections,
@@ -111,9 +162,9 @@ button {
   background: var(--panel);
   padding: 22px 15px;
   overflow: auto;
-  max-height: calc(100vh - 57px);
+  max-height: calc(100vh - var(--top-h));
   position: sticky;
-  top: 57px;
+  top: var(--top-h);
   border-right: 1px solid var(--line);
 }
 .controls {
@@ -250,8 +301,12 @@ button {
   padding: 9px;
 }
 .controls h3 {
-  font-size: 14px;
-  margin-top: 26px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 26px 0 6px;
 }
 .controls p {
   font-size: 11px;
@@ -298,7 +353,7 @@ button {
   position: fixed;
   z-index: 30;
   right: 0;
-  top: 57px;
+  top: var(--top-h);
   bottom: 0;
   width: 320px;
   max-width: 90vw;
@@ -384,7 +439,7 @@ button {
   .controls {
     position: fixed;
     right: 0;
-    top: 57px;
+    top: var(--top-h);
     bottom: 0;
     z-index: 24;
     width: 270px;
@@ -414,8 +469,22 @@ button {
   .book-text {
     font-size: 28px;
   }
-  .topbar nav a {
-    display: none;
+  .topbar {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .top-right {
+    gap: 0;
+  }
+  .top-ico {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .top-daf {
+    max-width: 28vw;
+    padding: 4px 8px;
   }
   .translation-strip {
     width: calc(100% - 35px);
@@ -425,12 +494,8 @@ button {
     bottom: 12px;
   }
   .wordmark {
-    font-size: 16px;
+    font-size: 18px;
   }
-}
-.home-logo {
-  transform: none;
-  font-size: 19px;
 }
 
 /* Reader tools, find bar, commentary panel and the sections drawer used on phones */
@@ -513,7 +578,7 @@ button {
   position: fixed;
   z-index: 28;
   right: 0;
-  top: 57px;
+  top: var(--top-h);
   bottom: 0;
   width: min(380px, 92vw);
   background: var(--panel);
@@ -609,7 +674,7 @@ button {
     display: block;
     position: fixed;
     left: 0;
-    top: 57px;
+    top: var(--top-h);
     bottom: 0;
     width: 230px;
     z-index: 26;
@@ -620,7 +685,7 @@ button {
     min-height: 44px;
   }
   .comment-panel {
-    top: 57px;
+    top: var(--top-h);
   }
 }
 .wordmark {

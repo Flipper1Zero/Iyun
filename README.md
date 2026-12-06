@@ -40,7 +40,7 @@ To try accounts, press Sign up, then sign in again from a second browser profile
 
 If you open the pages with no backend at all (from `file://` or any static host), `cloud.js` checks `/api/status` once per browser session. When there is no server, the sign-in buttons are hidden, and the group panels explain that they need one.
 
-Other scripts you may want from `package.json`: `npm run build:texts`, `build:dapim` and `build:calendar` run single build steps. `npm run meta` rewrites the shared page `<head>`. `npm run dev:worker` runs the Cloudflare Worker locally with wrangler.
+Other scripts you may want from `package.json`: `npm run build:texts`, `build:dapim`, `build:search`, `build:packs` and `build:calendar` run single build steps. `build:search` writes the word index in `texts/search/` that the search across every tractate reads, and `build:packs` writes `texts/packs.json`, the list of files each tractate needs offline. Both run after `build:dapim`. `npm run meta` rewrites the shared page `<head>`. `npm run dev:worker` runs the Cloudflare Worker locally with wrangler.
 
 ## Tests
 
@@ -52,6 +52,9 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:api` tests accounts, public sheets, reports and moderation, groups, presence, live events, and account deletion. It runs against the Node server by default. To aim it at a Worker, pass `-- --base=http://localhost:8787 --admin-key=KEY`.
 - `npm run test:a11y` runs axe-core on the main pages. Serious or critical issues fail the run.
 - `npm run smoke` drives a real browser through the reader, daf, notes, sheets, chavruta, offline mode, and a mobile size. It needs Playwright and Chromium. Screenshots go to `.smoke/`.
+- `npm run test:progress` checks the learned list for each tractate: marking an amud by hand and after a few minutes of reading, the checklist, the resume card, and how two devices merge their progress through the Node server.
+- `npm run test:search` checks the search index and both searches (the reader's and the home page's) driven only from the keyboard, with axe on the open results.
+- `npm run test:packs` saves a tractate for offline use, then reads it with the network off through the real service worker.
 
 Builds should be repeatable. The menu-name lookups live in `scripts/name-resolution.json`, and the calendar lives in `scripts/calendar-snapshot.json`. That way CI does not depend on Sefaria's live API. The API rate-limits CI runners, and once it quietly dropped hundreds of titles. A failed lookup now stops the build. To refresh the data, run `node scripts/build-texts.mjs --refresh-names` and `npm run build:calendar`. Then copy the new `texts/calendar.json` over the snapshot.
 

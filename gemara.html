@@ -113,6 +113,27 @@
             <line x1="21" y1="21" x2="16.5" y2="16.5" />
           </svg>
         </button>
+        <button
+          class="top-ico learned-btn"
+          id="learnedBtn"
+          type="button"
+          aria-pressed="false"
+          title="Mark this amud as learned"
+          aria-label="Learned"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12.5l2.7 2.7L16 9.8" />
+          </svg>
+        </button>
         <button class="top-ico" id="bookmarkBtn" title="Bookmark this daf" aria-label="Bookmark">
           <svg
             viewBox="0 0 24 24"
@@ -206,11 +227,20 @@
             type="search"
             id="searchInput"
             placeholder="Search Berakhot: Gemara, Rashi, Tosafot…"
+            aria-label="Search the text"
             autocomplete="off"
           />
           <button class="search-close" id="searchClose" aria-label="Close">Esc</button>
         </div>
-        <div class="search-results" id="searchResults"></div>
+        <div class="search-scope" role="group" aria-label="Search in">
+          <button type="button" id="scopeHere" aria-pressed="true">This tractate</button
+          ><button type="button" id="scopeAll" aria-pressed="false">All tractates</button>
+          <span class="search-keys" aria-hidden="true">↑ ↓ to choose · Enter to open</span>
+        </div>
+        <div class="search-results" id="searchResults" tabindex="0" role="region" aria-label="Search results">
+          <div class="sr-count" id="searchStatus" role="status"></div>
+          <div class="sr-list" id="searchList"></div>
+        </div>
       </div>
     </div>
 
@@ -323,6 +353,42 @@
             Download this daf’s markup draft
           </button>
         </section>
+        <section class="ctl-block" id="progressBlock">
+          <h2 class="ctl-title">Progress</h2>
+          <div class="progress-line">
+            <div
+              class="progress-bar"
+              id="progressBar"
+              role="progressbar"
+              aria-label="Amudim learned in this tractate"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span></span>
+            </div>
+            <span class="progress-text" id="progressText"></span>
+          </div>
+          <button class="nav-btn learned-toggle" id="learnedToggle" type="button" aria-pressed="false">
+            Mark as learned
+          </button>
+          <label class="row switch-row"
+            ><span>Mark an amud learned after a few minutes of reading</span
+            ><input type="checkbox" id="autoLearn" checked
+          /></label>
+          <details class="amud-checklist">
+            <summary>Amud checklist</summary>
+            <div class="amud-grid" id="amudChecklist" role="group" aria-label="Amud checklist"></div>
+          </details>
+          <p class="hint">
+            Tap an amud in the checklist to mark it by hand. Your place and progress stay on this
+            device, and sync to your account when you are signed in.
+          </p>
+        </section>
+        <section class="ctl-block" id="offlineBlock">
+          <h2 class="ctl-title">Offline</h2>
+          <div id="packSlot"></div>
+        </section>
         <section class="ctl-block">
           <h2 class="ctl-title">Commentaries</h2>
           <label class="row switch-row"
@@ -375,7 +441,7 @@
           <p>
             <strong>Shortcuts:</strong> <kbd>←</kbd>/<kbd>→</kbd> step translation ·
             <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> jump to daf
-            · <kbd>b</kbd> bookmark
+            · <kbd>b</kbd> bookmark · <kbd>l</kbd> mark the amud learned
           </p>
         </section>
       </aside>
@@ -469,7 +535,7 @@
       <div class="qs-group qs-more">
         <span>More</span>
         <div>
-          <button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
+          <button id="qsLearned" aria-pressed="false">Learned</button><button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
           ><button id="qsControl">Controls</button>
         </div>
       </div>
@@ -498,11 +564,14 @@
     <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
     <script src="i18n.js"></script>
+    <script src="progress.js"></script>
     <script src="reader-library.js"></script>
     <script src="cloud.js"></script>
     <script src="daf-jump.js"></script>
     <script src="en-typography.js"></script>
     <script src="sheet-draft.js"></script>
+    <script src="search-list.js"></script>
+    <script src="offline-packs.js"></script>
     <script src="daf-loader.js"></script>
     <script src="pwa.js"></script>
     <script>

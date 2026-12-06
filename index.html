@@ -100,6 +100,7 @@
           <p class="hero-note">
             A free, open-source Torah study site. Texts from Sefaria and other open sources.
           </p>
+          <div class="resume-slot" id="resumeSlot"></div>
           <div class="hero-apps" id="heroApps"></div>
           <a href="#discover" class="hero-down" aria-label="Explore">⌄</a>
         </div>
@@ -281,11 +282,13 @@
           <input
             id="searchInput"
             type="search"
-            placeholder="Search books, pages, and Berakhot…"
+            placeholder="Search books, or Hebrew text across the Talmud…"
             data-i18n-ph="home.search"
+            aria-label="Search books and the Talmud"
             autocomplete="off"
           /><button id="searchClose" aria-label="Close search">×</button>
         </div>
+        <p id="searchHint" class="site-search-hint" role="status"></p>
         <div id="searchResults" class="site-search-results"></div>
       </div>
     </div>
@@ -327,8 +330,11 @@
     <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
     <script src="i18n.js"></script>
+    <script src="progress.js"></script>
     <script src="reader-library.js"></script>
     <script src="cloud.js"></script>
+    <script src="search-list.js"></script>
+    <script src="offline-packs.js"></script>
     <script src="site.js"></script>
     <script src="pwa.js"></script>
   </body>

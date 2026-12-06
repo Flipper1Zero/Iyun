@@ -318,3 +318,42 @@
   display: grid;
   place-items: center;
 }
+/* learning progress in the book browser */
+.reader-library-resume {
+  display: block;
+  max-width: 320px;
+  margin: 0 auto 20px;
+  padding: 9px 14px;
+  border: 1px solid #8c9bf366;
+  border-radius: 8px;
+  background: #ffffff12;
+  color: #eef2ff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+}
+.reader-library-resume:hover {
+  background: #ffffff26;
+}
+.reader-library .progress-mini {
+  display: block;
+  width: 70%;
+  height: 4px;
+  margin: 4px auto 2px;
+  border-radius: 999px;
+  background: #ffffff26;
+  overflow: hidden;
+}
+.reader-library .progress-mini > span {
+  display: block;
+  height: 100%;
+  background: #6fe0a0;
+}
+.reader-library-grid a.learned {
+  border-color: #6fe0a0aa;
+  background: #6fe0a026;
+}
+.reader-library-grid a.learned::after {
+  content: ' ✓';
+  color: #6fe0a0;
+}

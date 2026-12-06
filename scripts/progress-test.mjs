@@ -1,0 +1,260 @@
+// tests learning progress: progress.js on its own, then the reader, home page + library in a browser, and last 2 devices syncing through the node server
+// run: node scripts/progress-test.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const P = require(path.join(root, 'progress.js'));
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
+}
+
+// a small localStorage so the store can be tested w/o a browser
+function memoryStorage() {
+  const map = new Map();
+  return {
+    get length() {
+      return map.size;
+    },
+    key: (i) => [...map.keys()][i] ?? null,
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    removeItem: (k) => map.delete(k),
+  };
+}
+
+console.log('progress.js on its own');
+{
+  let clock = 1000;
+  const storage = memoryStorage(),
+    store = P.makeStore(storage, () => clock);
+  ok('slugs ignore case and spelling of Brachot', P.slugFor('Brachot') === 'berakhot' && P.slugFor('Bava Kamma') === 'bava-kamma');
+  store.setTotal('Shabbat', 314);
+  store.setLearned('Shabbat', '2a', true);
+  clock = 2000;
+  store.setLearned('Shabbat', '2b', true);
+  ok('marked amudim are saved in localStorage', JSON.parse(storage.getItem('iyun.progress.shabbat')).learned['2b'] === 2000);
+  ok('the summary counts learned amudim against the total', JSON.stringify(store.summary('Shabbat')) === JSON.stringify({ learned: 2, total: 314, percent: 1 }));
+  clock = 3000;
+  store.toggle('Shabbat', '2a');
+  ok('toggling a learned amud clears it', !store.isLearned('Shabbat', '2a') && store.get('Shabbat').cleared['2a'] === 3000);
+  ok('bad amud names are ignored', store.setLearned('Shabbat', 'xyz', true).learned.xyz === undefined);
+  store.setLast('Shabbat', '10a');
+  ok('the resume spot is saved', store.last().title === 'Shabbat' && store.last().daf === '10a');
+  ok('a bad resume spot is ignored', (store.setLast('Shabbat', 'nope'), store.last().daf === '10a'));
+  storage.setItem('iyun.progress.eruvin', '{not json');
+  ok('a broken stored value reads as no progress', store.summary('Eruvin').learned === 0);
+  ok('tractates() lists only saved records', store.tractates().map((r) => r.title).join() === 'Shabbat');
+
+  const phone = { title: 'Shabbat', total: 314, learned: { '2a': 10, '3a': 10 }, cleared: {} },
+    laptop = { title: 'Shabbat', total: 0, learned: { '4a': 20 }, cleared: { '3a': 30 } };
+  const merged = P.mergeRecords(phone, laptop);
+  ok('merging keeps marks from both copies', merged.learned['2a'] === 10 && merged.learned['4a'] === 20);
+  ok('a newer clear wins over an older mark', !merged.learned['3a'] && merged.cleared['3a'] === 30);
+  ok('a newer mark wins over an older clear', P.mergeRecords(laptop, { learned: { '3a': 40 } }).learned['3a'] === 40);
+  ok('merging keeps the larger total', merged.total === 314);
+  ok('merging is the same either way round', JSON.stringify(P.mergeRecords(laptop, phone).learned) === JSON.stringify(merged.learned));
+  ok('the newer resume spot wins', P.mergeStateValue('iyun.progress.last', { title: 'Shabbat', daf: '9a', at: 5 }, { title: 'Shabbat', daf: '2a', at: 4 }).daf === '9a');
+  ok('other keys are replaced, not merged', P.mergeStateValue('iyun.daf.bm', ['2a'], ['3a'])[0] === '3a');
+  ok('a clean first save is kept as sent', JSON.stringify(P.mergeStateValue('iyun.progress.shabbat', null, phone)) === JSON.stringify(phone));
+  const messy = P.mergeStateValue('iyun.progress.shabbat', null, { title: 'S'.repeat(300), total: 1e9, learned: { '2a': 9e15, '2b': 'x', zz: 1 }, extra: [1, 2] }, 1000);
+  ok('a first save drops extra fields and bad amudim', messy.extra === undefined && Object.keys(messy.learned).join() === '2a', JSON.stringify(messy).slice(0, 120));
+  ok('a first save cuts a long title and a huge total', messy.title.length === 80 && messy.total === 1000);
+  ok('a time far ahead of the clock is pulled back', messy.learned['2a'] === 1000 + 5 * 60 * 1000, messy.learned['2a']);
+  ok('a broken resume spot is not saved', P.mergeStateValue('iyun.progress.last', null, { title: 'Shabbat', daf: '<b>' }) === null);
+  ok('a resume spot from the future does not win forever', P.mergeStateValue('iyun.progress.last', { title: 'A', daf: '2a', at: 9e15 }, { title: 'B', daf: '3a', at: 2000 }, 1000).title === 'A' &&
+    P.mergeStateValue('iyun.progress.last', { title: 'A', daf: '2a', at: 9e15 }, { title: 'B', daf: '3a', at: 400000 }, 1000).title === 'B');
+  ok('learnedList is in reading order', P.learnedList({ learned: { '10a': 1, '2b': 1, '2a': 1 } }).join() === '2a,2b,10a');
+}
+
+// the browser part needs the built library + playwright, like the smoke test
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+if (!fs.existsSync(path.join(root, 'texts', 'names.json'))) {
+  console.error('texts/ is missing. Run: npm run build:texts && npm run build:dapim');
+  process.exit(1);
+}
+const PORT = 8240 + Math.floor(Math.random() * 50),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'progress-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const browser = await chromium.launch();
+const errors = [];
+async function newPage(opts = {}) {
+  const context = await browser.newContext({ viewport: { width: 1300, height: 900 }, serviceWorkers: 'block', ...opts });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  return { context, page };
+}
+const stored = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), key);
+
+try {
+  console.log('Reader');
+  {
+    const { context, page } = await newPage();
+    await page.clock.install();
+    await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
+    await page.waitForFunction(() => window.IYUN_READER && document.getElementById('amudChecklist').children.length > 0);
+    const last = await stored(page, 'iyun.progress.last');
+    ok('opening a daf saves the resume spot', last?.title === 'Shabbat' && last?.daf === '10a', JSON.stringify(last));
+    ok('the reader saves how many amudim the tractate has', (await stored(page, 'iyun.progress.shabbat'))?.total > 300);
+
+    // idle: page is open but nobody touches it so nothing gets marked
+    await page.clock.runFor(5 * 60 * 1000);
+    ok('an idle reader does not mark the amud', !(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10a']);
+
+    // reading: scroll now + then, the way a reader does
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.wheel(0, 40);
+      await page.clock.runFor(30 * 1000);
+    }
+    ok('active reading time marks the amud as learned', !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10a']);
+    ok('the learned button shows it', (await page.getAttribute('#learnedBtn', 'aria-pressed')) === 'true');
+    ok('a notice says it was marked', /marked as learned/.test(await page.textContent('.progress-notice')));
+
+    await page.click('#learnedBtn');
+    ok('the learned button clears it again', (await page.getAttribute('#learnedBtn', 'aria-pressed')) === 'false');
+    ok('a cleared amud is not marked again right away', (await page.clock.runFor(60 * 1000), !(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10a']));
+
+    await page.keyboard.press('l');
+    ok('the l key marks the amud by hand', !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10a']);
+
+    await page.evaluate(() => document.querySelector('.amud-checklist').setAttribute('open', ''));
+    await page.evaluate(() => {
+      if (document.body.classList.contains('control-hidden')) document.getElementById('controlToggle').click();
+    });
+    await page.click('#amudChecklist .amud-cell[data-amud="2a"]');
+    ok('the checklist marks another amud by hand', !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['2a']);
+    ok('the checklist cell is pressed', (await page.getAttribute('#amudChecklist [data-amud="2a"]', 'aria-pressed')) === 'true');
+    ok('the progress bar counts both', (await page.textContent('#progressText')).startsWith('2 of '));
+
+    await page.click('#controlToggle').catch(() => {});
+    await page.uncheck('#autoLearn', { force: true });
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press(']');
+    for (let i = 0; i < 8; i++) {
+      await page.mouse.wheel(0, 40);
+      await page.clock.runFor(30 * 1000);
+    }
+    ok('with automatic marking off, reading time marks nothing', !(await stored(page, 'iyun.progress.shabbat'))?.learned?.['10b']);
+    ok('moving on updates the resume spot', (await stored(page, 'iyun.progress.last'))?.daf === '10b');
+
+    console.log('Home page and library');
+    await page.goto(BASE + '/index.html');
+    const card = page.locator('#resumeSlot .resume-card');
+    ok('the home page offers to continue', (await card.textContent()).includes('Shabbat 10b'));
+    ok('the continue link opens the right daf', (await card.getAttribute('href')) === 'gemara.html?tractate=Shabbat&daf=10b');
+    await page.click('#menuToggle');
+    await page.evaluate(() => [...document.querySelectorAll('#libraryTabs button')].find((b) => b.textContent.includes('Talmud')).click());
+    await page.waitForSelector('.book-button .progress-mini');
+    const bars = await page.$$eval('.book-button', (bs) => bs.filter((b) => b.querySelector('.progress-mini')).map((b) => b.firstChild.textContent.trim()));
+    ok('the Talmud grid shows a bar on Shabbat only', bars.join() === 'Shabbat', bars.join());
+    ok('the Talmud tab has a continue link', (await page.textContent('#libraryBody .resume-row')).includes('Shabbat 10b'));
+    await page.evaluate(() => [...document.querySelectorAll('.book-button')].find((b) => b.textContent.startsWith('Shabbat')).click());
+    await page.waitForSelector('#detailProgress');
+    ok('the tractate page counts what is learned', (await page.textContent('.detail-progress-text')).startsWith('2 of '));
+    ok('learned amudim are marked in the grid', (await page.$$eval('.detail-grid a.learned', (as) => as.map((a) => a.textContent))).join() === '2a,10a');
+    await page.click('.detail-checklist');
+    await page.click('.detail-grid button:text-is("3a")');
+    ok('checklist mode marks an amud from the library', !!(await stored(page, 'iyun.progress.shabbat'))?.learned?.['3a']);
+    ok('the count updates right away', (await page.textContent('.detail-progress-text')).startsWith('3 of '));
+    await context.close();
+  }
+
+  console.log('Sync between two devices');
+  {
+    const account = { name: 'Progress Tester', email: 'progress@example.com', password: 'correct horse battery' };
+    // device one signs up + marks 2a
+    const one = await newPage();
+    await one.page.goto(BASE + '/index.html');
+    await one.page.evaluate(async (a) => {
+      await window.IYUN_CLOUD.ready;
+      window.IYUN_PROGRESS.setLearned('Berakhot', '2a', true);
+      await window.IYUN_CLOUD.signUp(a.name, a.email, a.password);
+    }, account);
+    // device two marked 5b before it ever signed in, signing in has to keep 5b + bring down 2a
+    const two = await newPage();
+    await two.page.goto(BASE + '/index.html');
+    await two.page.evaluate(async (a) => {
+      await window.IYUN_CLOUD.ready;
+      window.IYUN_PROGRESS.setLearned('Berakhot', '5b', true);
+      await window.IYUN_CLOUD.signIn(a.email, a.password);
+    }, account);
+    const onTwo = await stored(two.page, 'iyun.progress.berakhot');
+    ok('signing in keeps progress made before sign-in', !!onTwo?.learned?.['5b'], JSON.stringify(onTwo));
+    ok('signing in brings down progress from the other device', !!onTwo?.learned?.['2a'], JSON.stringify(onTwo));
+    // device one comes back later + gets 5b
+    await one.page.reload();
+    await one.page.evaluate(() => window.IYUN_CLOUD.ready);
+    const onOne = await stored(one.page, 'iyun.progress.berakhot');
+    ok('the other device gets it on its next visit', !!onOne?.learned?.['5b'] && !!onOne?.learned?.['2a'], JSON.stringify(onOne));
+    // while device one stays open device two marks 7a, device one picks it up on the regular sync (page isnt reloaded for it)
+    await one.page.evaluate(() => (window.stillHere = true));
+    await two.page.evaluate(() => window.IYUN_PROGRESS.setLearned('Berakhot', '7a', true));
+    await two.page.reload();
+    await two.page.evaluate(() => window.IYUN_CLOUD.ready);
+    await one.page
+      .waitForFunction(() => !!JSON.parse(localStorage.getItem('iyun.progress.berakhot') || '{}').learned?.['7a'], null, { timeout: 25000 })
+      .catch(() => {});
+    ok('an open page picks up the other device on the regular sync', !!(await stored(one.page, 'iyun.progress.berakhot'))?.learned?.['7a']);
+    ok('that sync does not reload the page', await one.page.evaluate(() => window.stillHere === true));
+    // a mark made while an upload is still on its way must not get lost when the answer comes back
+    // the PUT for 8a is held for a moment and 8b gets marked in that gap
+    let release;
+    const held = new Promise((r) => (release = r));
+    await one.page.route('**/api/state', async (route) => {
+      if (route.request().method() === 'PUT' && route.request().postData().includes('"8a"') && !route.request().postData().includes('"8b"')) await held;
+      await route.continue();
+    });
+    await one.page.evaluate(() => {
+      window.IYUN_PROGRESS.setLearned('Berakhot', '8a', true);
+      window.pendingSync = window.IYUN_CLOUD.sync();
+    });
+    await one.page.waitForTimeout(300);
+    await one.page.evaluate(() => window.IYUN_PROGRESS.setLearned('Berakhot', '8b', true));
+    release();
+    await one.page.evaluate(() => window.pendingSync);
+    const afterReply = await stored(one.page, 'iyun.progress.berakhot');
+    ok('a mark made during an upload is still there after the reply', !!afterReply?.learned?.['8a'] && !!afterReply?.learned?.['8b'], JSON.stringify(afterReply?.learned));
+    await one.page.evaluate(() => window.IYUN_CLOUD.sync());
+    const onServer = await one.page.evaluate(async () => (await window.IYUN_CLOUD.request('state')).items.find((x) => x.key === 'iyun.progress.berakhot')?.value);
+    ok('and it reaches the server on the next sync', !!onServer?.learned?.['8b'], JSON.stringify(onServer?.learned));
+    await one.page.unroute('**/api/state');
+    await one.context.close();
+    await two.context.close();
+  }
+  ok('no script errors on any page', errors.length === 0, errors.join(' | '));
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log(failed ? `\n${failed} of ${total} checks failed` : `\nAll ${total} checks passed`);
+process.exit(failed ? 1 : 0);

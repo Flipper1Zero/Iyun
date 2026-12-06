@@ -2,6 +2,7 @@
 // Data lives in D1, live events go through a Durable Object (Hub), and /api/* is the API.
 // Every other path is served from the R2 bucket bound as SITE.
 // Keep the API behaviour in step with server.js.
+import progress from '../progress.js';
 const enc = new TextEncoder();
 // Small helpers: JSON responses, hex and base64url encoding, hashing and random tokens.
 const json = (status, data, headers = {}) =>
@@ -186,6 +187,33 @@ const roomUsers = async (env, rid) =>
   ).results.map((x) => x.user_id);
 
 // Handles /api/* requests. Each route is matched by path and method, in the order below.
+// saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read
+// otherwise the merge runs again on the newer copy (node server doesnt need this, it reads + writes in one sync step)
+async function saveMerged(env, userId, key, incoming) {
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const row = await env.DB.prepare('SELECT value,updated_at FROM user_state WHERE user_id=? AND key=?')
+      .bind(userId, key)
+      .first();
+    const merged = progress.mergeStateValue(key, row ? JSON.parse(row.value) : null, incoming),
+      value = JSON.stringify(merged);
+    if (value === undefined || value.length > 150000) return { status: 400, error: 'State item is too large.' };
+    // always move updated_at forward so 2 saves in the same ms still tell apart
+    const now = row ? Math.max(Date.now(), row.updated_at + 1) : Date.now();
+    const result = row
+      ? await env.DB.prepare('UPDATE user_state SET value=?,updated_at=? WHERE user_id=? AND key=? AND updated_at=?')
+          .bind(value, now, userId, key, row.updated_at)
+          .run()
+      : await env.DB.prepare(
+          'INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,key) DO NOTHING'
+        )
+          .bind(userId, key, value, now)
+          .run();
+    if (result.meta && result.meta.changes === 1) return { value: merged, updatedAt: now };
+    await new Promise((r) => setTimeout(r, 5 + Math.random() * Math.min(100, 15 * (attempt + 1))));
+  }
+  return { status: 503, error: 'Too many saves at once. Please try again.' };
+}
+
 async function api(req, env) {
   const url = new URL(req.url),
     p = url.pathname,
@@ -418,7 +446,15 @@ async function api(req, env) {
     // Only keys in the iyun. namespace, and no control characters.
     if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
       return fail(400, 'Invalid state key.');
-    const value = JSON.stringify(d.value);
+    if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
+    // progress gets merged w/ the saved copy (see progress.js), everything else is replaced
+    if (key.startsWith('iyun.progress.')) {
+      const saved = await saveMerged(env, u.id, key, d.value);
+      if (saved.error) return fail(saved.status, saved.error);
+      return json(200, { ok: true, updatedAt: saved.updatedAt, value: saved.value });
+    }
+    const merged = d.value,
+      value = JSON.stringify(merged);
     if (value === undefined || value.length > 150000) return fail(400, 'State item is too large.');
     const now = Date.now();
     await env.DB.prepare(
@@ -426,7 +462,7 @@ async function api(req, env) {
     )
       .bind(u.id, key, value, now)
       .run();
-    return json(200, { ok: true, updatedAt: now });
+    return json(200, { ok: true, updatedAt: now, value: merged });
   }
   // Groups the signed-in user belongs to, with their role and member count.
   if (p === '/api/rooms' && m === 'GET') {

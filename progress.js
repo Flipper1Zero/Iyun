@@ -1,0 +1,262 @@
+// learning progress: where the reader stopped, + which amudim of each tractate are learned
+// lives in localStorage under iyun.progress.*, one key per tractate, so cloud.js syncs it
+// the servers require this file too so both merge progress the same way
+(function (root) {
+  'use strict';
+  var PREFIX = 'iyun.progress.';
+  var LAST_KEY = PREFIX + 'last';
+
+  // "Bava Kamma" -> "bava-kamma", brachot + berakhot are the same tractate
+  function slugFor(title) {
+    var t = String(title || '').trim();
+    if (/^(brachot|berachot)$/i.test(t)) t = 'Berakhot';
+    return t
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+  function keyFor(title) {
+    return PREFIX + slugFor(title);
+  }
+  function emptyRecord(title) {
+    return { title: title || '', total: 0, learned: {}, cleared: {} };
+  }
+  function isObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+  // times more than this far ahead of the clock get pulled back, so a device w/ a wrong clock cant make its marks win every merge from then on
+  var SKEW_MS = 5 * 60 * 1000,
+    TITLE_MAX = 80;
+  function cleanTime(at, now) {
+    at = Number(at);
+    if (!Number.isFinite(at) || at <= 0) return 0;
+    return now ? Math.min(at, now + SKEW_MS) : at;
+  }
+  function cleanTitle(t) {
+    return typeof t === 'string' ? t.slice(0, TITLE_MAX) : '';
+  }
+  // puts a stored value into the shape the rest of this file expects + drops anything else
+  // so a hand edited or half written value cant break the page or grow the saved copy
+  function cleanRecord(v, title, now) {
+    var r = emptyRecord(cleanTitle(title));
+    if (!isObject(v)) return r;
+    if (cleanTitle(v.title)) r.title = cleanTitle(v.title);
+    if (Number.isFinite(v.total) && v.total > 0) r.total = Math.min(Math.floor(v.total), 1000);
+    ['learned', 'cleared'].forEach(function (side) {
+      if (!isObject(v[side])) return;
+      Object.keys(v[side]).forEach(function (amud) {
+        var at = cleanTime(v[side][amud], now);
+        if (/^\d{1,3}[ab]$/.test(amud) && at) r[side][amud] = at;
+      });
+    });
+    return r;
+  }
+  function cleanLast(v, now) {
+    if (!isObject(v) || !/^\d{1,3}[ab]$/.test(v.daf) || !cleanTitle(v.title)) return null;
+    return { title: cleanTitle(v.title), daf: v.daf, at: cleanTime(v.at, now) };
+  }
+
+  // joins 2 copies of one tractates record, for every amud the newest action wins (marking it learned OR clearing it)
+  // thats why clearing gets saved w/ a time too instead of just deleting the mark, servers use the same rule when 2 devices save at once
+  function mergeRecords(a, b, now) {
+    var x = cleanRecord(a, '', now),
+      y = cleanRecord(b, '', now),
+      out = emptyRecord(y.title || x.title);
+    out.total = Math.max(x.total, y.total);
+    var seen = {};
+    [x, y].forEach(function (r) {
+      Object.keys(r.learned)
+        .concat(Object.keys(r.cleared))
+        .forEach(function (amud) {
+          seen[amud] = true;
+        });
+    });
+    Object.keys(seen)
+      .sort(function (p, q) {
+        return amudOrder(p) - amudOrder(q);
+      })
+      .forEach(function (amud) {
+        var on = Math.max(x.learned[amud] || 0, y.learned[amud] || 0),
+          off = Math.max(x.cleared[amud] || 0, y.cleared[amud] || 0);
+        if (on > off) out.learned[amud] = on;
+        else out.cleared[amud] = off;
+      });
+    return out;
+  }
+  // the resume spot is simpler: newer one wins
+  function mergeLast(a, b, now) {
+    a = cleanLast(a, now);
+    b = cleanLast(b, now);
+    if (!a) return b;
+    if (!b) return a;
+    return b.at >= a.at ? b : a;
+  }
+
+  // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
+  // progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
+  function mergeStateValue(key, saved, incoming, now) {
+    now = now || Date.now();
+    if (key === LAST_KEY) return mergeLast(saved, incoming, now);
+    if (key.indexOf(PREFIX) === 0) {
+      if (saved === undefined || saved === null) return cleanRecord(incoming, '', now);
+      return mergeRecords(saved, incoming, now);
+    }
+    return incoming;
+  }
+
+  // amudim in reading order: 2a, 2b, 3a etc
+  function amudOrder(amud) {
+    var m = /^(\d+)([ab])$/.exec(amud || '');
+    return m ? Number(m[1]) * 2 + (m[2] === 'b' ? 1 : 0) : 0;
+  }
+  function learnedList(record) {
+    return Object.keys(cleanRecord(record).learned).sort(function (p, q) {
+      return amudOrder(p) - amudOrder(q);
+    });
+  }
+  function summaryOf(record) {
+    var r = cleanRecord(record),
+      learned = Object.keys(r.learned).length,
+      total = Math.max(r.total, learned);
+    return { learned: learned, total: total, percent: total ? Math.round((learned / total) * 100) : 0 };
+  }
+
+  // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global)
+  function makeStore(storage, now) {
+    now = now || Date.now;
+    function read(key) {
+      try {
+        return JSON.parse(storage.getItem(key));
+      } catch (e) {
+        return null;
+      }
+    }
+    function write(key, value) {
+      try {
+        storage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // full or private storage: progress just isnt saved on this device
+      }
+    }
+    function changed(title) {
+      if (typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function')
+        root.dispatchEvent(new root.CustomEvent('iyun:progress', { detail: { title: title } }));
+    }
+    var store = {
+      get: function (title) {
+        return cleanRecord(read(keyFor(title)), title);
+      },
+      isLearned: function (title, amud) {
+        return !!store.get(title).learned[amud];
+      },
+      // marks or clears one amud, `how` is 'hand' or 'auto' and only matters for the last spot
+      setLearned: function (title, amud, on) {
+        if (!/^\d{1,3}[ab]$/.test(amud)) return store.get(title);
+        var r = store.get(title),
+          at = now();
+        delete r.learned[amud];
+        delete r.cleared[amud];
+        if (on) r.learned[amud] = at;
+        else r.cleared[amud] = at;
+        write(keyFor(title), r);
+        changed(title);
+        return r;
+      },
+      toggle: function (title, amud) {
+        return store.setLearned(title, amud, !store.isLearned(title, amud));
+      },
+      // the reader knows how many amudim a tractate has, so it saves the count for the progress bars
+      setTotal: function (title, total) {
+        var r = store.get(title);
+        if (!total || r.total === total) return r;
+        r.total = total;
+        write(keyFor(title), r);
+        return r;
+      },
+      summary: function (title) {
+        return summaryOf(store.get(title));
+      },
+      last: function () {
+        var v = read(LAST_KEY);
+        return isObject(v) && v.title && /^\d{1,3}[ab]$/.test(v.daf) ? v : null;
+      },
+      setLast: function (title, daf) {
+        if (!title || !/^\d{1,3}[ab]$/.test(daf)) return;
+        var prev = store.last();
+        if (prev && prev.title === title && prev.daf === daf) return;
+        write(LAST_KEY, { title: title, daf: daf, at: now() });
+      },
+      // every tractate this device has any progress for, newest first
+      tractates: function () {
+        var out = [];
+        for (var i = 0; i < storage.length; i++) {
+          var k = storage.key(i);
+          if (!k || k.indexOf(PREFIX) !== 0 || k === LAST_KEY) continue;
+          var r = cleanRecord(read(k));
+          if (r.title) out.push(r);
+        }
+        return out;
+      },
+    };
+    return store;
+  }
+
+  var api = {
+    PREFIX: PREFIX,
+    LAST_KEY: LAST_KEY,
+    slugFor: slugFor,
+    keyFor: keyFor,
+    cleanRecord: cleanRecord,
+    mergeRecords: mergeRecords,
+    mergeLast: mergeLast,
+    mergeStateValue: mergeStateValue,
+    amudOrder: amudOrder,
+    learnedList: learnedList,
+    summaryOf: summaryOf,
+    makeStore: makeStore,
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else {
+    var store;
+    try {
+      store = makeStore(root.localStorage);
+    } catch (e) {
+      store = makeStore({ length: 0, key: function () {}, getItem: function () {}, setItem: function () {} });
+    }
+    Object.keys(store).forEach(function (k) {
+      api[k] = store[k];
+    });
+    // link to the daf reader for a tractate + amud
+    api.href = function (title, daf) {
+      return (
+        'gemara.html?tractate=' + encodeURIComponent(title) + (daf ? '&daf=' + encodeURIComponent(daf) : '')
+      );
+    };
+    // library menus use catalog names like "Hullin" or "Brachot" but the reader saves progress under the librarys own title ("Chullin", "Berakhot")
+    // so look that up when the names are loaded
+    api.titleFor = function (name) {
+      var names = root.IYUN_LIB && root.IYUN_LIB.names && root.IYUN_LIB.names.names,
+        hit = names && names[name];
+      return (hit && !hit.missing && hit.title) || name;
+    };
+    // thin progress bar for the library grids, or null when nothings learned yet
+    api.miniBar = function (title) {
+      var sum = api.summary(title);
+      if (!sum.learned) return null;
+      var wrap = root.document.createElement('span');
+      wrap.className = 'progress-mini';
+      wrap.setAttribute('role', 'progressbar');
+      wrap.setAttribute('aria-label', title + ' progress');
+      wrap.setAttribute('aria-valuemin', '0');
+      wrap.setAttribute('aria-valuemax', '100');
+      wrap.setAttribute('aria-valuenow', String(sum.percent));
+      wrap.setAttribute('aria-valuetext', sum.learned + ' of ' + sum.total + ' amudim learned');
+      wrap.title = sum.learned + ' of ' + sum.total + ' amudim learned';
+      var fill = root.document.createElement('span');
+      fill.style.width = Math.max(sum.percent, 2) + '%';
+      wrap.appendChild(fill);
+      return wrap;
+    };
+    root.IYUN_PROGRESS = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

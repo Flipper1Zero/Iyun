@@ -1,0 +1,151 @@
+// builds the index for searching every tractate at once (daf-search.js) into texts/search/
+// reads berakhot from daf-data.js + the rest from texts/daf/ so run it after build:dapim
+// run: node scripts/build-search-index.mjs
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const S = createRequire(import.meta.url)(path.join(root, 'daf-search.js'));
+const out = path.join(root, 'texts', 'search');
+const CHUNK_SIZE = 8;
+// pairs of neighbouring words only get listed when both words are this common, rare words already narrow a search well + listing every pair would make the index several times bigger
+const PAIR_MIN = 1000;
+const PAIR_BUCKETS = 512;
+
+// each tractate in the order the bavli prints them, berakhot first
+export function loadTractates(rootDir = root) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'daf-data.js'), 'utf8'), sandbox);
+  const list = [{ title: 'Berakhot', he: 'ברכות', dapim: sandbox.window.IYUN_DAFS }];
+  const namesFile = path.join(rootDir, 'texts', 'names.json');
+  if (!fs.existsSync(namesFile)) return list;
+  const names = JSON.parse(fs.readFileSync(namesFile, 'utf8'));
+  for (const [title, file] of Object.entries(names.dafs || {})) {
+    const doc = JSON.parse(fs.readFileSync(path.join(rootDir, 'texts', 'daf', file + '.json'), 'utf8'));
+    list.push({ title, he: doc.heName || '', dapim: doc.dapim });
+  }
+  return list;
+}
+
+// text of one amud for each source: gemara w/ its mishnah, then all of rashi, then all of tosafot
+function sourcesOf(daf) {
+  const comments = (list) => (list || []).map((c) => c.dh + ' ' + c.text).join(' ');
+  return [
+    S.normalize((daf.mishnah || '') + ' ' + (daf.gemara || '')),
+    S.normalize(comments(daf.rashi)),
+    S.normalize(comments(daf.tosafot)),
+  ];
+}
+
+export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_BUCKETS } = {}) {
+  const manifest = { version: 2, chunkSize: CHUNK_SIZE, pairMin, pairBuckets, tractates: [], shards: [] };
+  const words = new Map(); // word -> Set of postings
+  const chunks = [];
+  const texts = []; // [posting, text] for the pair pass
+  let place = 0;
+  for (const t of tractates) {
+    manifest.tractates.push({ title: t.title, he: t.he, start: place, amudim: t.dapim.map((d) => d.dafEn) });
+    for (const daf of t.dapim) {
+      const sources = sourcesOf(daf);
+      const chunk = Math.floor(place / CHUNK_SIZE);
+      chunks[chunk] ||= [[], [], []];
+      sources.forEach((text, source) => {
+        chunks[chunk][source][place % CHUNK_SIZE] = text;
+        const posting = place * 4 + source;
+        if (text) texts.push([posting, text]);
+        for (const word of text ? text.split(' ') : []) {
+          for (const form of S.variants(word)) {
+            if (form.length < 2) continue;
+            if (!words.has(form)) words.set(form, new Set());
+            words.get(form).add(posting);
+          }
+        }
+      });
+      place++;
+    }
+  }
+  const shards = new Map();
+  for (const [word, set] of words) {
+    const key = S.shardKey(word);
+    if (!shards.has(key)) shards.set(key, {});
+    shards.get(key)[word] = S.encodePostings([...set].sort((a, b) => a - b));
+  }
+  // left word of a pair can carry front letters like the first word of a search, right word is listed as written
+  // postings come in order b/c texts are in order
+  const common = (w) => words.has(w) && words.get(w).size >= pairMin;
+  const pairs = new Map();
+  for (const [posting, text] of texts) {
+    const list = text.split(' ');
+    for (let i = 0; i + 1 < list.length; i++) {
+      if (!common(list[i + 1])) continue;
+      for (const left of S.variants(list[i])) {
+        if (!common(left)) continue;
+        const key = left + ' ' + list[i + 1];
+        let p = pairs.get(key);
+        if (!p) pairs.set(key, (p = []));
+        if (p[p.length - 1] !== posting) p.push(posting);
+      }
+    }
+  }
+  const pairFiles = Array.from({ length: pairBuckets }, () => ({}));
+  for (const [key, list] of pairs) pairFiles[S.pairBucket(key, pairBuckets)][key] = S.encodePostings(list);
+  manifest.shards = [...shards.keys()].sort();
+  manifest.amudim = place;
+  manifest.words = words.size;
+  manifest.pairs = pairs.size;
+  return { manifest, shards, chunks, pairFiles };
+}
+
+// everything but the manifest goes in a folder named after a hash of its contents + the manifest names that folder
+// a deploy then never mixes an old manifest w/ new files b/c the old folder stays where it was until its cleaned up
+export function writeIndex(index, dir = out) {
+  const files = [];
+  for (const [key, shard] of index.shards) files.push(['w/' + key + '.json', JSON.stringify(shard)]);
+  index.pairFiles.forEach((bucket, n) => files.push(['p/' + n + '.json', JSON.stringify(bucket)]));
+  index.chunks.forEach((chunk, n) =>
+    chunk.forEach((texts, source) => files.push(['t/' + source + '/' + n + '.json', JSON.stringify(texts)]))
+  );
+  const hash = crypto.createHash('sha256');
+  for (const [rel, text] of files) hash.update(rel + '\n' + text + '\n');
+  const folder = hash.digest('hex').slice(0, 12);
+  const manifest = { ...index.manifest, dir: folder + '/' };
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const sub of ['w', 'p', 't/0', 't/1', 't/2']) fs.mkdirSync(path.join(dir, folder, sub), { recursive: true });
+  let bytes = 0;
+  for (const [rel, text] of files) {
+    bytes += text.length;
+    fs.writeFileSync(path.join(dir, folder, rel), text);
+  }
+  const top = JSON.stringify(manifest);
+  fs.writeFileSync(path.join(dir, 'manifest.json'), top);
+  index.manifest.dir = manifest.dir;
+  return bytes + top.length;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const started = Date.now();
+  const index = buildIndex(loadTractates());
+  const bytes = writeIndex(index);
+  console.log(
+    'search index:',
+    index.manifest.tractates.length,
+    'tractates,',
+    index.manifest.amudim,
+    'amudim,',
+    index.manifest.words,
+    'words,',
+    index.manifest.pairs,
+    'word pairs,',
+    index.manifest.shards.length,
+    'word files,',
+    index.chunks.length,
+    'text files,',
+    (bytes / 1e6).toFixed(1),
+    'MB in',
+    ((Date.now() - started) / 1000).toFixed(1) + 's'
+  );
+}

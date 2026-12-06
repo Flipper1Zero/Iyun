@@ -34,6 +34,7 @@
       activeCat: null,
       barOpen: true,
       xi: 0,
+      searchScope: 'here', // 'here' = open tractate, 'all' = every tractate
     },
     readStored(LS_PREF)
   );
@@ -1120,6 +1121,8 @@
     // has to go back to the top there too or it opens halfway down
     var page = document.scrollingElement || document.documentElement;
     if (isReadingMode() || page.scrollTop) window.scrollTo(0, 0);
+    // reading-progress.js listens for this to save the resume spot + time the amud
+    window.dispatchEvent(new CustomEvent('iyun:daf', { detail: { id: D.id, daf: D.dafEn } }));
   }
 
   function applyPrefs() {
@@ -1475,32 +1478,87 @@
     bmList: $('bmList'),
     notes: $('notes'),
   };
-  function esc(s) {
-    return (s || '').replace(/[&<>]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
-    });
-  }
   function normHeb(s) {
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
-  // Search runs over the whole tractate, not just this daf.
+  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used)
+  // results are a listbox that works w/ arrows + enter (search-list.js)
+  var searchList = $('searchList'),
+    searchStatus = $('searchStatus'),
+    scopeAll = prefs.searchScope === 'all',
+    searchRun = 0, // bumped on every search so a slow answer for an old query gets ignored
+    allResult = null;
+  var listbox =
+    window.IYUN_SEARCH_LIST && sEl.input && searchList
+      ? window.IYUN_SEARCH_LIST.attach(sEl.input, searchList, { label: 'Search results' })
+      : null;
   function openSearch() {
     if (!sEl.overlay) return;
     sEl.overlay.hidden = false;
+    updateScope();
     sEl.input.focus();
     sEl.input.select();
+    if (!sEl.input.value.trim()) showSearchHint();
   }
   function closeSearch() {
     if (!sEl.overlay || sEl.overlay.hidden) return;
     sEl.overlay.hidden = true;
     if ($('searchBtn')) $('searchBtn').focus(); // otherwise focus falls back to the top of the page
   }
+  function showSearchHint() {
+    searchList.innerHTML = '';
+    searchStatus.textContent = scopeAll
+      ? 'Type Hebrew to search every tractate. Whole words match, with or without letters like ו or ב in front.'
+      : 'Type Hebrew to search the whole tractate.';
+    if (listbox) listbox.reset();
+  }
+  var herePlaceholder = null;
+  function updateScope() {
+    var here = $('scopeHere'),
+      all = $('scopeAll');
+    // daf-loader.js names the tractate in the placeholder, so keep that for "this tractate"
+    if (herePlaceholder === null) herePlaceholder = sEl.input.placeholder;
+    sEl.input.placeholder = scopeAll ? 'Search every tractate: Gemara, Rashi, Tosafot…' : herePlaceholder;
+    if (here) here.setAttribute('aria-pressed', scopeAll ? 'false' : 'true');
+    if (all) all.setAttribute('aria-pressed', scopeAll ? 'true' : 'false');
+  }
+  function setScope(toAll) {
+    scopeAll = toAll;
+    prefs.searchScope = toAll ? 'all' : 'here';
+    savePrefs();
+    updateScope();
+    runSearch();
+    sEl.input.focus();
+  }
+  // daf-search.js only loads once someone searches every tractate
+  var dafSearchLoading = null;
+  function loadDafSearch() {
+    if (window.IYUN_DAF_SEARCH) return Promise.resolve(window.IYUN_DAF_SEARCH);
+    if (!dafSearchLoading)
+      dafSearchLoading = new Promise(function (resolve, reject) {
+        var tag = document.createElement('script');
+        tag.src = 'daf-search.js';
+        tag.onload = function () {
+          resolve(window.IYUN_DAF_SEARCH);
+        };
+        tag.onerror = function () {
+          dafSearchLoading = null;
+          reject(new Error('Could not load the search index.'));
+        };
+        document.head.appendChild(tag);
+      });
+    return dafSearchLoading;
+  }
   var searchTimer;
   function runSearch() {
-    var q = normHeb(sEl.input.value.trim());
-    sEl.results.innerHTML = '';
-    if (q.length < 2) return;
+    var raw = sEl.input.value.trim(),
+      run = ++searchRun;
+    if (allResult) allResult.cancel(); // stop the old searchs file loop right away
+    allResult = null;
+    if (normHeb(raw).length < 2) return showSearchHint();
+    if (scopeAll) return runSearchAll(raw, run);
+    var q = normHeb(raw);
     var hits = [],
       MAX = 80;
     for (var i = 0; i < DAFS.length && hits.length < MAX; i++) {
@@ -1521,46 +1579,130 @@
     renderResults(hits, q);
   }
   function renderResults(hits, q) {
-    if (!hits.length) {
-      sEl.results.innerHTML = '<div class="sr-count">No matches.</div>';
-      return;
-    }
+    searchList.innerHTML = '';
+    searchStatus.textContent = hits.length
+      ? hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
+      : 'No matches.';
     var frag = document.createDocumentFragment();
-    frag.appendChild(
-      el(
-        'div',
-        'sr-count',
-        hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
-      )
-    );
     hits.forEach(function (h) {
-      var btn = el('button', 'sr-item');
-      var head = el('div', 'sr-head');
-      head.appendChild(el('span', 'sr-daf', dafLabel(h.id)));
-      head.appendChild(el('span', 'sr-src', h.src));
-      btn.appendChild(head);
       var s = Math.max(0, h.idx - 28),
         e = Math.min(h.norm.length, h.idx + q.length + 34);
-      var snip = el('div', 'sr-snip');
-      snip.innerHTML =
-        (s > 0 ? '…' : '') +
-        esc(h.norm.slice(s, h.idx)) +
-        '<mark>' +
-        esc(h.norm.slice(h.idx, h.idx + q.length)) +
-        '</mark>' +
-        esc(h.norm.slice(h.idx + q.length, e)) +
-        (e < h.norm.length ? '…' : '');
-      btn.appendChild(snip);
-      btn.addEventListener('click', function () {
+      var item = resultItem(dafLabel(h.id), h.src, {
+        before: (s > 0 ? '…' : '') + h.norm.slice(s, h.idx),
+        match: h.norm.slice(h.idx, h.idx + q.length),
+        after: h.norm.slice(h.idx + q.length, e) + (e < h.norm.length ? '…' : ''),
+      });
+      item.addEventListener('click', function () {
         closeSearch();
         loadDaf(h.dafIdx);
         setTimeout(function () {
           applySearchHits(q);
         }, 60);
       });
-      frag.appendChild(btn);
+      frag.appendChild(item);
     });
-    sEl.results.appendChild(frag);
+    searchList.appendChild(frag);
+    if (listbox) listbox.reset();
+  }
+  // one hit in the list, text goes in w/ textContent so nothing in the data can turn into markup
+  function resultItem(label, source, snip) {
+    var item = el('div', 'sr-item');
+    item.setAttribute('role', 'option');
+    var head = el('div', 'sr-head');
+    head.appendChild(el('span', 'sr-daf', label));
+    head.appendChild(el('span', 'sr-src', source));
+    item.appendChild(head);
+    var text = el('div', 'sr-snip');
+    text.lang = 'he';
+    text.appendChild(document.createTextNode(snip.before));
+    text.appendChild(el('mark', null, snip.match));
+    text.appendChild(document.createTextNode(snip.after));
+    item.appendChild(text);
+    return item;
+  }
+  function runSearchAll(raw, run) {
+    searchList.innerHTML = '';
+    searchStatus.textContent = 'Searching every tractate…';
+    loadDafSearch()
+      .then(function (S) {
+        return S.search(raw);
+      })
+      .then(function (result) {
+        if (run !== searchRun) return;
+        allResult = result;
+        return showMoreAll(raw, run, true);
+      })
+      .catch(function () {
+        if (run !== searchRun) return;
+        searchStatus.textContent =
+          'The search index for all tractates is not available. Searching this tractate works without it.';
+      });
+  }
+  // each step checks at most ALL_BUDGET places, so a phrase w/ few hits stops + asks before it reads much more of the index
+  var ALL_PAGE = 30,
+    ALL_BUDGET = 600;
+  function countText(result, shown) {
+    var text = shown
+      ? shown + (result.done ? '' : '+') + ' match' + (shown > 1 ? 'es' : '') + ' across the Talmud'
+      : result.done
+        ? 'No matches in any tractate.'
+        : 'No matches yet';
+    if (!result.done) text += '. Searched ' + result.scanned + ' of ' + result.candidates + ' places.';
+    return text;
+  }
+  function showMoreAll(raw, run, first) {
+    var result = allResult;
+    return result
+      .more(ALL_PAGE, {
+        budget: ALL_BUDGET,
+        onProgress: function (scanned, total) {
+          if (run === searchRun) searchStatus.textContent = 'Searching… ' + scanned + ' of ' + total + ' places';
+        },
+      })
+      .then(function (hits) {
+        if (run !== searchRun) return;
+        var oldMore = searchList.querySelector('.sr-more');
+        if (oldMore) oldMore.remove();
+        hits.forEach(function (h) {
+          var item = resultItem(h.tractate + ' ' + h.daf, h.source, h.snippet);
+          item.addEventListener('click', function () {
+            openAllHit(h, raw);
+          });
+          searchList.appendChild(item);
+        });
+        var shown = searchList.querySelectorAll('.sr-item').length;
+        searchStatus.textContent = countText(result, shown);
+        if (!result.done) {
+          // a full page = probably more hits, a short one = the budget ran out first
+          var more = el('div', 'sr-item sr-more', hits.length >= ALL_PAGE ? 'Show more results' : 'Keep searching');
+          more.setAttribute('role', 'option');
+          more.addEventListener('click', function () {
+            more.textContent = 'Loading…';
+            showMoreAll(raw, run, false);
+          });
+          searchList.appendChild(more);
+        }
+        if (listbox) {
+          if (first) listbox.reset();
+          else listbox.refresh();
+        }
+      });
+  }
+  // a hit in the open tractate loads in place, anything else opens that tractate at the daf
+  function openAllHit(h, raw) {
+    if (h.tractate === currentTractate()) {
+      for (var i = 0; i < DAFS.length; i++) {
+        if (DAFS[i].dafEn === h.daf) {
+          closeSearch();
+          loadDaf(i);
+          setTimeout(function () {
+            applySearchHits(normHeb(raw));
+          }, 60);
+          return;
+        }
+      }
+    }
+    window.location.href = window.IYUN_DAF_SEARCH.href(h, raw);
   }
   function clearSearchHits() {
     Array.prototype.forEach.call(document.querySelectorAll('.search-hit'), function (w) {
@@ -1662,6 +1804,14 @@
     if (sEl.notes) sEl.notes.value = notesMap[D.id] || '';
   }
 
+  if ($('scopeHere'))
+    $('scopeHere').addEventListener('click', function () {
+      setScope(false);
+    });
+  if ($('scopeAll'))
+    $('scopeAll').addEventListener('click', function () {
+      setScope(true);
+    });
   if (sEl.btn) sEl.btn.addEventListener('click', openSearch);
   if (sEl.close) sEl.close.addEventListener('click', closeSearch);
   if (sEl.overlay)
@@ -1738,11 +1888,26 @@
   renderCats();
   renderBookmarks();
   loadDaf(curIdx);
-  var requestedSearch = new URLSearchParams(window.location.search).get('search');
+  var params = new URLSearchParams(window.location.search),
+    requestedSearch = params.get('search'),
+    requestedFind = params.get('find');
   if (requestedSearch) {
+    if (params.get('scope') === 'all') scopeAll = true;
+    else if (params.get('scope') === 'here') scopeAll = false;
     openSearch();
     sEl.input.value = requestedSearch;
     runSearch();
+  } else if (requestedFind) {
+    // link from a search result: open the daf w/ the phrase already highlighted
+    // page gets drawn again once the fonts load so the highlight goes on again after that
+    var applyFind = function () {
+      applySearchHits(normHeb(requestedFind));
+    };
+    setTimeout(applyFind, 120);
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(function () {
+        setTimeout(applyFind, 60);
+      });
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
