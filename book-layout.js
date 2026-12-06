@@ -58,14 +58,24 @@
     return 'prose';
   }
   // Which printed style a book follows (artscroll-ish for chumash, vilna for halakhah etc), the
-  // format above only decides rows + commentary so this is just for how it looks
+  // format above only decides rows + commentary so this is just for how it looks.
+  // Checked against the real data: only base texts get a family, commentaries on them (Rishonim on Mishnah,
+  // Acharonim on Tanakh, Targum..) have rows that are comments not verses/mishnayot so they stay plain
   function familyOf(rec) {
-    var c = (rec.categories || [])[0] || '';
+    var cats = rec.categories || [],
+      c = cats[0] || '';
+    if (
+      cats.some(function (x) {
+        return /Commentary|^(Rishonim|Acharonim) on|^Targum$/.test(x);
+      })
+    )
+      return 'plain';
     if (c === 'Tanakh') return 'tanakh';
-    if (c === 'Mishnah' || c === 'Tosefta') return 'mishnah';
-    if (c === 'Talmud') return 'yerushalmi';
+    if (c === 'Mishnah') return /^Seder /.test(cats[1] || '') ? 'mishnah' : 'plain';
+    if (c === 'Tosefta') return 'tosefta';
+    if (c === 'Talmud') return 'plain'; // yerushalmi rows are paragraphs of a halakhah, not halachot
     if (/^Halak/i.test(c)) return 'halakhah';
-    if (/^Midrash|^Kabbalah/i.test(c)) return 'midrash';
+    if (/^Midrash/i.test(c)) return 'midrash';
     if (/^Liturgy/i.test(c)) return 'liturgy';
     if (/^Responsa/i.test(c)) return 'responsa';
     return 'thought'; // chasidut, musar, jewish thought and anything else
@@ -176,7 +186,11 @@
       'span',
       'bk-title-he',
       he
-        ? he + (numeric ? ' פרק ' + heNum(Number(B.section)) : ' ' + B.section)
+        ? he +
+            (numeric
+              ? (document.body.dataset.family === 'responsa' ? ' סימן ' : ' פרק ') +
+                heNum(Number(B.section))
+              : ' ' + B.section)
         : B.displayName + ' ' + B.section
     );
     top.lang = 'he';
@@ -229,14 +243,32 @@
     }
   }
 
-  // Rema glosses start w/ הגה, in print they are set smaller + apart from the mechaber so tag them
+  // Shulchan Arukh has the Rema's glosses inline in the same seif after the Mechaber, each marked by
+  // the word הגה (checked on all 4 helkim: about 97% of those are right after a ":" or "."). Print sets them
+  // in smaller type starting on a new line, so that's what this does. Where a seif has 2+ glosses the data doesn't say where the
+  // Mechaber picks back up so there only the label + the new line are styled, the run itself stays normal
   function markRema(rows) {
-    if (document.body.dataset.family !== 'halakhah') return;
+    var cats = (B.rec && B.rec.categories) || [];
+    if (document.body.dataset.family !== 'halakhah' || cats.join('/') !== 'Halakhah/Shulchan Arukh')
+      return;
     rows.forEach(function (r) {
-      var he = r.querySelector('.bk-he'),
-        n = he && he.querySelector('.verse-num'),
-        t = he ? he.textContent.slice(n ? n.textContent.length : 0) : '';
-      if (/^\s*הגה/.test(t)) r.classList.add('rema');
+      var words = [].slice.call(r.querySelectorAll('.bk-he .word')),
+        marks = [];
+      words.forEach(function (w, i) {
+        var bare = w.textContent.replace(/[^א-ת]/g, '');
+        if (bare !== 'הגה') return;
+        var prev = i ? words[i - 1].textContent.trim() : '';
+        if (!i || /[:.]$/.test(prev)) marks.push(i);
+      });
+      marks.forEach(function (i) {
+        words[i].classList.add('rema-label');
+      });
+      if (marks.length === 1) {
+        r.classList.add('rema');
+        words.slice(marks[0]).forEach(function (w) {
+          w.classList.add('rema-gloss');
+        });
+      }
     });
   }
 
