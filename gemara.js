@@ -370,6 +370,8 @@
     renderMargins();
     var n = (D.translations || []).length;
     if (n) highlightSegment(((prefs.xi % n) + n) % n, false);
+    // a redraw (fonts loading, resize) wipes the search marks, so put them back w/o scrolling again
+    if (hitQuery) applySearchHits(hitQuery, true);
   }
   function renderMargins() {
     R.colEin.innerHTML = '';
@@ -1704,14 +1706,17 @@
     }
     window.location.href = window.IYUN_DAF_SEARCH.href(h, raw);
   }
+  var hitQuery = ''; // the phrase thats currently marked on the page
   function clearSearchHits() {
+    hitQuery = '';
     Array.prototype.forEach.call(document.querySelectorAll('.search-hit'), function (w) {
       w.classList.remove('search-hit');
     });
   }
-  function applySearchHits(q) {
+  function applySearchHits(q, keepScroll) {
     clearSearchHits();
     if (!q) return;
+    hitQuery = q;
     var qw = q.split(/\s+/).filter(function (x) {
       return x.length >= 2;
     });
@@ -1731,7 +1736,7 @@
         }
       });
     });
-    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   function isBookmarked() {

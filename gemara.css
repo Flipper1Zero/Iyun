@@ -2132,6 +2132,10 @@ body.is-marking .col-main .w {
 :root[data-theme='sepia'] .mb-cat {
   color: color-mix(in srgb, var(--c) 45%, #000);
 }
+/* the default blue focus ring is only 2.7:1 on sepia, so use a darker one there */
+:root[data-theme='sepia'] :focus-visible {
+  outline-color: #1d62b0;
+}
 :root[data-theme='night'] .topbar .reader-account,
 :root[data-theme='night'] .topbar .reader-divider {
   color: var(--accent);
