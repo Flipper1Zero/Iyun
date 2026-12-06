@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   shots = path.join(root, '.smoke');
 fs.mkdirSync(shots, { recursive: true });
-// playwright is a dev dependency but it may not be installed yet, so this fails w/ install instructions instead of a stack trace
+// playwright isnt in package.json (CI installs it on its own) so if its missing this fails w/ install instructions instead of a stack trace
 let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
