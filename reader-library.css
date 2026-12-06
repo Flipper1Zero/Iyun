@@ -237,8 +237,7 @@
   pointer-events: auto;
   text-decoration: none;
 }
-.topbar #bookmarkBtn,
-.topbar #shareDaf,
+/* bookmark + share were hidden for no real reason (they work), only the gear stays out since phone has its own close/open */
 .topbar #controlToggle {
   display: none;
 }
@@ -356,4 +355,10 @@
 .reader-library-grid a.learned::after {
   content: ' ✓';
   color: #6fe0a0;
+}
+/* no room for share next to the wordmark on a phone (search icon ran into it) */
+@media (max-width: 600px) {
+  .topbar #shareDaf {
+    display: none;
+  }
 }
