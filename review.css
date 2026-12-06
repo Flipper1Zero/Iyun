@@ -139,3 +139,111 @@
   color: var(--pg-ink);
   font: inherit;
 }
+
+/* AI checked states, kept apart from reviewed on purpose (only a person makes something reviewed) */
+.review-bar .a {
+  background: #5aa9e6;
+}
+.review-bar .i {
+  background: #e8794a;
+}
+.chip.aichecked {
+  background: #5aa9e633;
+  color: #bfe0ff;
+}
+.chip.aiflagged {
+  background: #e8794a33;
+  color: #ffc9b3;
+}
+.review-dapim a.a {
+  background: #5aa9e633;
+  color: #bfe0ff;
+}
+.review-dapim a.i {
+  background: #e8794a33;
+  color: #ffc9b3;
+}
+.review-queue {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 24px;
+}
+.review-queue li {
+  padding: 4px 0;
+}
+.review-queue a {
+  margin-inline-end: 8px;
+}
+/* One daf under review */
+.dr-ranges {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.dr-range {
+  padding: 10px 12px;
+  border: 1px solid var(--pg-line);
+  border-radius: 10px;
+  background: var(--pg-card);
+}
+.dr-range.problem {
+  border-color: #e8794a;
+}
+.dr-range.ok {
+  border-color: #4ec27a;
+}
+.dr-he {
+  font:
+    22px/1.8 'Frank Ruhl Libre',
+    serif;
+  direction: rtl;
+  text-align: right;
+}
+.dr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.dr-flag {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #e8794a22;
+  font-size: 14px;
+}
+.dr-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.dr-check input[type='text'] {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--pg-line);
+  background: #050a31;
+  color: var(--pg-ink);
+  font: inherit;
+}
+.dr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dr-pair {
+  display: inline-block;
+  white-space: nowrap;
+}
+.review-dapim a.rv {
+  margin-inline-start: -2px;
+  padding: 2px 5px;
+  font-size: 12px;
+  color: var(--pg-muted);
+}

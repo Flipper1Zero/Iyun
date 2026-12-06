@@ -19,7 +19,9 @@ let dafCount = 0,
   words = 0;
 for (const filename of fs
   .readdirSync(path.join(root, 'annotations'))
-  .filter((name) => name.endsWith('.json') && name !== 'index.json')) {
+  .filter(
+    (name) => name.endsWith('.json') && name !== 'index.json' && !name.startsWith('review-')
+  )) {
   const doc = JSON.parse(fs.readFileSync(path.join(root, 'annotations', filename)));
   if (doc.schema !== 1 || !doc.dapim) {
     issues.push(filename + ': invalid document');

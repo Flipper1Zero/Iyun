@@ -38,6 +38,7 @@ const pages = [
   '/gemara.html?tractate=Shabbat&daf=10a',
   '/about.html',
   '/review.html',
+  '/review.html?tractate=Berakhot&daf=2a',
   '/privacy.html',
   '/terms.html',
   '/notes.html',

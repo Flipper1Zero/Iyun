@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { annDir, appendEvent } from './review-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const signoffFile = process.argv[2];
 if (!signoffFile) throw Error('Pass a sign-off JSON file.');
@@ -30,7 +31,7 @@ if (signoff.tractate === 'Berakhot') {
   if (!slug) throw Error('Unknown tractate: ' + signoff.tractate);
   dapim = JSON.parse(fs.readFileSync(path.join(root, 'texts/daf', slug + '.json'), 'utf8')).dapim;
 }
-const annotationFile = path.join(root, 'annotations', slug + '.json'),
+const annotationFile = path.join(annDir, slug + '.json'),
   data = JSON.parse(fs.readFileSync(annotationFile, 'utf8')),
   record = data.dapim[signoff.daf];
 if (!record) throw Error('No annotation for ' + signoff.tractate + ' ' + signoff.daf);
@@ -47,4 +48,13 @@ const check = api.IYUN_ANNOTATION.validate(text, record);
 if (check.errors.length) throw Error('Cannot sign off: ' + check.errors.join('; '));
 fs.writeFileSync(annotationFile + '.tmp', JSON.stringify(data, null, 2) + '\n');
 fs.renameSync(annotationFile + '.tmp', annotationFile);
+appendEvent({
+  kind: 'human-signoff',
+  tractate: signoff.tractate,
+  daf: signoff.daf,
+  actor: reviewer,
+  at: date,
+  annotationVersion: record.version,
+  textHash: record.textHash,
+});
 console.log('Signed off', signoff.tractate, signoff.daf, 'by', reviewer, date);
