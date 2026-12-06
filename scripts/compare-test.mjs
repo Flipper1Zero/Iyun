@@ -1,0 +1,243 @@
+// tests the compare page (two readers side by side): both panes load in embed mode, each moves on its own,
+// the picker, swap, the layout on a phone, the entry buttons, + that only our own reader addresses can be framed
+// run: node scripts/compare-test.mjs   (needs the built library + playwright, like the smoke test)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+if (!fs.existsSync(path.join(root, 'texts/names.json'))) {
+  console.error('The library is missing. Run: npm run build');
+  process.exit(1);
+}
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
+}
+const PORT = 8400 + Math.floor(Math.random() * 50),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'compare-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const browser = await chromium.launch();
+const A = 'book.html?name=Genesis&category=Tanakh';
+const B = 'gemara.html?tractate=Berakhot&daf=2a';
+const enc = encodeURIComponent;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function open(url, viewport = { width: 1300, height: 800 }) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(BASE + url);
+  return { page, ctx, errors };
+}
+// the frame for #frameA / #frameB, found through the element
+async function pane(page, id) {
+  const handle = await page.$('#' + id);
+  return handle.contentFrame();
+}
+try {
+  console.log('Two panes');
+  {
+    const { page, ctx, errors } = await open('/compare.html?a=' + enc(A) + '&b=' + enc(B));
+    const fa = await pane(page, 'frameA'),
+      fb = await pane(page, 'frameB');
+    await fa.waitForSelector('.bk-row', { timeout: 20000 });
+    await fb.waitForSelector('#colMain .w', { timeout: 20000 });
+    ok(
+      'the left pane shows the first text',
+      /Genesis/.test(
+        await fa.evaluate(() => document.title + document.body.innerText.slice(0, 400))
+      )
+    );
+    ok('the right pane shows the daf', (await fb.$$('#colMain .w')).length > 20);
+    ok(
+      'both panes know they are framed',
+      (await fa.evaluate(() => document.documentElement.classList.contains('is-embed'))) &&
+        (await fb.evaluate(() => document.documentElement.classList.contains('is-embed')))
+    );
+    ok(
+      'the footer is hidden inside a pane',
+      (await fa.evaluate(
+        () => getComputedStyle(document.querySelector('.site-footer')).display
+      )) === 'none'
+    );
+    ok(
+      'the top bar (book picker + prev/next) stays',
+      await fa.evaluate(() => document.querySelector('.topbar').getBoundingClientRect().height > 0)
+    );
+    ok(
+      'the pick box is hidden once the second text is set',
+      await page.$eval('#pick', (e) => e.hidden)
+    );
+    // independent navigation: next in the left pane doesnt move the right one
+    const before = await pane(page, 'frameB').then((f) => f.url());
+    await fa.click('#next');
+    await fa.waitForFunction(() => /ref=2/.test(location.search), null, { timeout: 15000 });
+    await wait(900);
+    ok('the left pane moved on its own', /ref=2/.test(fa.url()), fa.url());
+    ok('the right pane stayed put', (await pane(page, 'frameB')).url() === before);
+    ok(
+      'the page address follows the panes',
+      /ref%3D2|ref=2/.test(decodeURIComponent(new URL(page.url()).searchParams.get('a') || '')) ||
+        /ref/.test(page.url()),
+      page.url()
+    );
+    ok(
+      'the left pane is still in embed mode after moving',
+      await fa.evaluate(() => document.documentElement.classList.contains('is-embed'))
+    );
+    // swap
+    const leftNow = decodeURIComponent(new URL(page.url()).searchParams.get('a'));
+    await page.click('#swap');
+    await wait(1500);
+    const afterSwap = new URL(page.url()).searchParams;
+    ok('swap puts the daf on the left', /^gemara\.html/.test(afterSwap.get('a') || ''), page.url());
+    ok(
+      'swap puts the first text on the right',
+      afterSwap.get('b') === leftNow,
+      afterSwap.get('b') + ' vs ' + leftNow
+    );
+    ok('no script errors on the compare page', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('Picker');
+  {
+    const { page, ctx } = await open('/compare.html?a=' + enc(A));
+    await page.waitForSelector('#titleList option', { state: 'attached', timeout: 15000 });
+    ok('only the left pane is open at first', await page.$eval('#frameB', (f) => f.hidden));
+    await page.fill('#pickTitle', 'Not a real book');
+    await page.click('#pick button');
+    ok(
+      'an unknown title is refused',
+      /not in the library/.test(await page.textContent('#pickMsg'))
+    );
+    await page.fill('#pickTitle', 'Rashi on Genesis');
+    await page.click('#pick button');
+    const fb = await pane(page, 'frameB');
+    await fb.waitForSelector('.bk-row', { timeout: 20000 });
+    ok(
+      'a picked book opens on the right',
+      /Rashi on Genesis/.test(await fb.title()) ||
+        /Rashi/.test(await fb.evaluate(() => document.getElementById('bookTitle').textContent))
+    );
+    ok(
+      'a Bavli tractate opens as a daf',
+      await (async () => {
+        await page.evaluate(() => {
+          document.getElementById('frameB').hidden = true;
+          document.getElementById('pick').hidden = false;
+        });
+        await page.fill('#pickTitle', 'Shabbat');
+        await page.click('#pick button');
+        const f2 = await pane(page, 'frameB');
+        await f2.waitForSelector('#colMain .w', { timeout: 25000 });
+        return /gemara\.html/.test(f2.url());
+      })()
+    );
+    await ctx.close();
+  }
+
+  console.log('Safety');
+  {
+    const { page, ctx } = await open(
+      '/compare.html?a=' + enc('https://example.com/') + '&b=' + enc('//evil.test/x')
+    );
+    await wait(800);
+    const src = await page.$eval('#frameA', (f) => f.getAttribute('src') || '');
+    ok('an outside address is never put in a frame', /^book\.html\?/.test(src), src);
+    ok('a second outside address is dropped', await page.$eval('#frameB', (f) => f.hidden));
+    await ctx.close();
+    const t = await open('/compare.html?a=' + enc('gemara.html?x=1#"><script>'));
+    await wait(500);
+    ok(
+      'an address with a fragment or markup is refused',
+      (await t.page.$eval('#frameA', (f) => f.getAttribute('src') || '')).startsWith('book.html')
+    );
+    await t.ctx.close();
+  }
+
+  console.log('Phone');
+  {
+    const { page, ctx } = await open('/compare.html?a=' + enc(A) + '&b=' + enc(B), {
+      width: 390,
+      height: 844,
+    });
+    await wait(1200);
+    const cols = await page.$eval(
+      '#panes',
+      (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length
+    );
+    ok('the panes stack on a phone', cols === 1, String(cols));
+    ok(
+      'nothing scrolls sideways on a phone',
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth
+      )
+    );
+    await ctx.close();
+  }
+
+  console.log('Entry buttons');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=2');
+    ok(
+      'a normal page is not in embed mode',
+      !(await page.evaluate(() => document.documentElement.classList.contains('is-embed')))
+    );
+    await page.waitForSelector('.bk-row');
+    await page.click('#compareBtn');
+    await page.waitForURL(/compare\.html/);
+    const a = new URL(page.url()).searchParams.get('a');
+    ok(
+      'the book page opens compare with itself on the left',
+      /^book\.html\?.*ref=2/.test(a || ''),
+      a
+    );
+    await ctx.close();
+    const d = await open('/gemara.html?tractate=Shabbat&daf=3b');
+    await d.page.waitForSelector('#colMain .w', { timeout: 20000 });
+    await d.page.click('#compareBtn');
+    await d.page.waitForURL(/compare\.html/);
+    const da = new URL(d.page.url()).searchParams.get('a');
+    ok(
+      'the daf page opens compare with the daf on the left',
+      /^gemara\.html\?.*Shabbat.*daf=3b/.test(da || ''),
+      da
+    );
+    await d.ctx.close();
+  }
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log(failed ? `\n${failed} of ${total} checks failed` : `\nAll ${total} checks passed`);
+process.exit(failed ? 1 : 0);

@@ -78,6 +78,8 @@ jobs:
         run: npm run test:packs
       - name: Print layouts per kind of text (rema, responsa, tosefta)
         run: npm run test:layout
+      - name: Compare page (two texts side by side)
+        run: npm run test:compare
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots

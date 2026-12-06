@@ -506,7 +506,9 @@ button {
   gap: 8px;
   margin: 0 0 14px;
 }
-.reader-tools button {
+.reader-tools button,
+.reader-tools .tool-link {
+  text-decoration: none;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
@@ -515,7 +517,8 @@ button {
   font-size: 13px;
   line-height: 1.3;
 }
-.reader-tools button:hover {
+.reader-tools button:hover,
+.reader-tools .tool-link:hover {
   border-color: var(--accent);
   color: var(--accent);
 }

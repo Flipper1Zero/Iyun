@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Compare texts · Iyun</title>
+    <!--meta:start-->
+    <meta
+      name="description"
+      content="Read two texts side by side, each with its own place in the text. Free and open-source."
+    />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#050a31" />
+    <link rel="canonical" href="https://orbitdodge.com/compare.html" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Iyun" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iyun · Torah study" />
+    <meta property="og:title" content="Compare texts · Iyun" />
+    <meta
+      property="og:description"
+      content="Read two texts side by side, each with its own place in the text. Free and open-source."
+    />
+    <meta property="og:url" content="https://orbitdodge.com/compare.html" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Torah study: an open book under a star on a night sky" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compare texts · Iyun" />
+    <meta
+      name="twitter:description"
+      content="Read two texts side by side, each with its own place in the text. Free and open-source."
+    />
+    <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Torah study: an open book under a star on a night sky"
+    />
+    <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="compare.css" />
+  </head>
+  <body class="compare-page">
+    <a class="skip-link" href="#panes">Skip to the texts</a>
+    <header class="compare-bar">
+      <a class="compare-home" href="index.html">Iyun</a>
+      <h1>Compare texts</h1>
+      <div class="compare-actions" role="toolbar" aria-label="Compare options">
+        <button type="button" id="swap">Swap sides</button>
+        <button type="button" id="layout" aria-pressed="false">Stack top and bottom</button>
+        <a id="closeCompare" href="gemara.html">Back to one text</a>
+      </div>
+    </header>
+    <main id="panes" class="compare-panes">
+      <section class="compare-pane" id="paneA" aria-label="Left text">
+        <iframe id="frameA" title="First text" hidden></iframe>
+      </section>
+      <section class="compare-pane" id="paneB" aria-label="Right text">
+        <form class="compare-pick" id="pick">
+          <label for="pickTitle">Open a second text</label>
+          <input
+            id="pickTitle"
+            list="titleList"
+            autocomplete="off"
+            placeholder="e.g. Rashi on Genesis"
+          />
+          <datalist id="titleList"></datalist>
+          <button class="btn" type="submit">Open</button>
+          <p class="small" id="pickMsg" role="status"></p>
+        </form>
+        <iframe id="frameB" title="Second text" hidden></iframe>
+      </section>
+    </main>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
+    <script src="library.js"></script>
+    <script src="pwa.js"></script>
+    <script src="compare.js"></script>
+  </body>
+</html>
