@@ -57,6 +57,19 @@
     if (/^Halak/i.test(c)) return 'code';
     return 'prose';
   }
+  // Which printed style a book follows (artscroll-ish for chumash, vilna for halakhah etc), the
+  // format above only decides rows + commentary so this is just for how it looks
+  function familyOf(rec) {
+    var c = (rec.categories || [])[0] || '';
+    if (c === 'Tanakh') return 'tanakh';
+    if (c === 'Mishnah' || c === 'Tosefta') return 'mishnah';
+    if (c === 'Talmud') return 'yerushalmi';
+    if (/^Halak/i.test(c)) return 'halakhah';
+    if (/^Midrash|^Kabbalah/i.test(c)) return 'midrash';
+    if (/^Liturgy/i.test(c)) return 'liturgy';
+    if (/^Responsa/i.test(c)) return 'responsa';
+    return 'thought'; // chasidut, musar, jewish thought and anything else
+  }
   // Commentators in the order they are printed under Tanakh. Anything else ranks last.
   var PRIORITY = ['Rashi', 'Bartenura', 'Ramban', 'Ibn Ezra', 'Sforno', 'Radak', 'Metzudat David'];
   // "Rashi on Genesis" becomes "Rashi".
@@ -145,8 +158,10 @@
     var fmt = formatOf(rec),
       myGen = ++gen;
     document.body.dataset.format = fmt;
+    document.body.dataset.family = familyOf(rec);
     renderHeading(rec);
     var rows = buildRows(verses, fmt);
+    markRema(rows);
     markActiveRow();
     addCommentaries(rows, fmt, myGen);
   }
@@ -212,6 +227,17 @@
         myGen
       );
     }
+  }
+
+  // Rema glosses start w/ הגה, in print they are set smaller + apart from the mechaber so tag them
+  function markRema(rows) {
+    if (document.body.dataset.family !== 'halakhah') return;
+    rows.forEach(function (r) {
+      var he = r.querySelector('.bk-he'),
+        n = he && he.querySelector('.verse-num'),
+        t = he ? he.textContent.slice(n ? n.textContent.length : 0) : '';
+      if (/^\s*הגה/.test(t)) r.classList.add('rema');
+    });
   }
 
   // Highlights the row for the line that book.js has selected.
