@@ -100,15 +100,18 @@
     $('appsList').appendChild(button);
   });
 
-  function closeDrawer() {
+  function closeDrawer(returnFocus) {
+    var wasOpen = !drawer.hidden;
     drawer.hidden = true;
     shade.hidden = true;
     $('appsToggle').setAttribute('aria-expanded', 'false');
+    if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
   // Runs cleanup hooks that tools attach to their elements, releases the
   // audio file URL, and resets punctuation mode so the reader stops
   // treating taps as marks.
-  function closeTool() {
+  function closeTool(returnFocus) {
+    var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
       if (item._cleanup) item._cleanup();
     });
@@ -123,6 +126,7 @@
     panel.hidden = true;
     currentTool = null;
     window.IYUN_PUNCTUATE_CHAR = undefined;
+    if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
   $('appsToggle').addEventListener('click', function () {
     if (!drawer.hidden) {
@@ -134,13 +138,17 @@
     drawer.hidden = false;
     $('appsToggle').setAttribute('aria-expanded', 'true');
   });
-  $('appsClose').addEventListener('click', closeDrawer);
-  $('toolClose').addEventListener('click', closeTool);
+  $('appsClose').addEventListener('click', function () {
+    closeDrawer(true);
+  });
+  $('toolClose').addEventListener('click', function () {
+    closeTool(true);
+  });
   shade.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
-      closeDrawer();
-      closeTool();
+      closeDrawer(true);
+      closeTool(true);
     }
   });
   // Opens one tool in the panel. Every tool gets the same phrase buttons first.
@@ -152,6 +160,7 @@
     })[0];
     $('toolTitle').textContent = app[1];
     panel.hidden = false;
+    $('toolClose').focus(); // move focus into the panel so keyboard users arent left behind it
     content.replaceChildren();
     var nav = row();
     button(nav, '‹ Next phrase', function () {

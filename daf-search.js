@@ -1,0 +1,344 @@
+// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/
+// only the parts a search needs get fetched, the first time someone searches
+// in node it exports the same helpers for the build + the tests
+(function (root) {
+  'use strict';
+  var PREFIX_LETTERS = 'ושהבכלמד';
+  var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
+
+  // drops vowels, cantillation, quote marks + punctuation so only hebrew letters + single spaces are left
+  // index and search both go through this so they always agree
+  function normalize(text) {
+    return String(text || '')
+      .replace(/[\u0591-\u05C7]/g, function (c) {
+        return c === '\u05BE' ? ' ' : ''; // the maqaf joins words so it counts as a space
+      })
+      .replace(/[^\u05D0-\u05EA\s]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function wordsOf(text) {
+    var n = normalize(text);
+    return n ? n.split(' ') : [];
+  }
+  // the forms a word is listed under: itself, and w/ up to 2 attached front letters taken off (as long as 2+ letters are left)
+  function variants(word) {
+    var out = [word];
+    for (var i = 0; i < 2 && word.length - i > 2 && PREFIX_LETTERS.indexOf(word[i]) >= 0; i++)
+      out.push(word.slice(i + 1));
+    return out;
+  }
+  // words are grouped into files by their first 2 letters, file name uses each letters place in the alphabet so urls stay plain ascii
+  function shardKey(word) {
+    var key = '';
+    for (var i = 0; i < 2 && i < word.length; i++) {
+      var n = word.charCodeAt(i) - 0x05d0;
+      key += (n < 10 ? '0' : '') + n;
+    }
+    return key;
+  }
+  // a posting is one number: the amuds place in the whole bavli x 4, plus the source (0 gemara, 1 rashi, 2 tosafot)
+  // lists are sorted + saved as the gaps between numbers (keeps the files small)
+  function encodePostings(sorted) {
+    var out = [],
+      prev = 0;
+    sorted.forEach(function (n) {
+      out.push(n - prev);
+      prev = n;
+    });
+    return out;
+  }
+  function decodePostings(gaps) {
+    var out = [],
+      n = 0;
+    (gaps || []).forEach(function (g) {
+      n += g;
+      out.push(n);
+    });
+    return out;
+  }
+  function intersect(a, b) {
+    var out = [],
+      i = 0,
+      j = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) {
+        out.push(a[i]);
+        i++;
+        j++;
+      } else if (a[i] < b[j]) i++;
+      else j++;
+    }
+    return out;
+  }
+  // query words worth looking up, 1 letter words are left out b/c they match almost everything (the exact phrase check still includes them)
+  function queryWords(q) {
+    var seen = {};
+    return wordsOf(q).filter(function (w) {
+      if (w.length < 2 || seen[w]) return false;
+      seen[w] = true;
+      return true;
+    });
+  }
+  // up to `around` letters on each side of the match, cut at word edges
+  function snippet(text, at, length, around) {
+    around = around || 40;
+    var s = Math.max(0, at - around),
+      e = Math.min(text.length, at + length + around);
+    if (s > 0) s = text.indexOf(' ', s) + 1 || s;
+    if (e < text.length) e = text.lastIndexOf(' ', e) > at + length ? text.lastIndexOf(' ', e) : e;
+    return {
+      before: (s > 0 ? '… ' : '') + text.slice(s, at),
+      match: text.slice(at, at + length),
+      after: text.slice(at + length, e) + (e < text.length ? ' …' : ''),
+    };
+  }
+
+  // which pair file a word pair lives in (simple FNV-1a hash so the build + the page agree)
+  function pairBucket(key, buckets) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h % buckets;
+  }
+  // where the phrase starts in the text, or -1
+  // phrase has to end at the end of a word, and can only start inside a word when whats before it is one of the front letters the index takes off
+  // same rule the index uses so every match is also an index candidate
+  function findPhrase(text, phrase) {
+    var at = text.indexOf(phrase);
+    while (at >= 0) {
+      var end = at + phrase.length;
+      if (end === text.length || text[end] === ' ') {
+        var start = text.lastIndexOf(' ', at - 1) + 1;
+        if (start === at) return at;
+        var word = text.slice(start, text.indexOf(' ', start) < 0 ? text.length : text.indexOf(' ', start));
+        if (variants(word).indexOf(word.slice(at - start)) > 0) return at;
+      }
+      at = text.indexOf(phrase, at + 1);
+    }
+    return -1;
+  }
+
+  var shared = {
+    SOURCES: SOURCES,
+    normalize: normalize,
+    wordsOf: wordsOf,
+    variants: variants,
+    shardKey: shardKey,
+    encodePostings: encodePostings,
+    decodePostings: decodePostings,
+    intersect: intersect,
+    queryWords: queryWords,
+    snippet: snippet,
+    pairBucket: pairBucket,
+    findPhrase: findPhrase,
+  };
+  // the search itself, `base` is where the index lives and `fetchJson` can be swapped in tests
+  function createSearch(base, fetchJson) {
+    base = base || 'texts/search/';
+    fetchJson =
+      fetchJson ||
+      function (url) {
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('missing ' + url);
+          return r.json();
+        });
+      };
+    var files = {},
+      texts = {},
+      textOrder = [],
+      TEXT_KEEP = 300,
+      manifestPromise = null;
+    function load(name) {
+      if (!files[name])
+        files[name] = fetchJson(base + name).catch(function (e) {
+          delete files[name];
+          throw e;
+        });
+      return files[name];
+    }
+    // text files are many + only read once per search so only the last few hundred stay in memory
+    function loadText(name) {
+      if (!texts[name]) {
+        texts[name] = fetchJson(base + name).catch(function (e) {
+          delete texts[name];
+          throw e;
+        });
+        textOrder.push(name);
+        if (textOrder.length > TEXT_KEEP) delete texts[textOrder.shift()];
+      }
+      return texts[name];
+    }
+    // the manifest names the folder the rest of this builds files are in, so an old manifest + new files can never get mixed
+    function manifest() {
+      if (!manifestPromise)
+        manifestPromise = fetchJson(base + 'manifest.json').then(
+          function (m) {
+            m.dir = m.dir || '';
+            return m;
+          },
+          function (e) {
+            manifestPromise = null;
+            throw e;
+          }
+        );
+      return manifestPromise;
+    }
+    // every posting for a word, under any of the forms it was listed under
+    function postingsFor(word, m) {
+      var key = shardKey(word);
+      if (m.shards.indexOf(key) < 0) return Promise.resolve([]);
+      return load(m.dir + 'w/' + key + '.json').then(function (shard) {
+        return decodePostings(shard[word]);
+      });
+    }
+    // places where 2 words stand next to each other
+    // build only lists pairs of common words (both in at least m.pairMin places) b/c rare words already narrow a search
+    function postingsForPair(left, right, m) {
+      var key = left + ' ' + right;
+      return load(m.dir + 'p/' + pairBucket(key, m.pairBuckets) + '.json').then(function (bucket) {
+        return decodePostings(bucket[key]);
+      });
+    }
+    // which tractate + amud a place number belongs to
+    function locate(m, place) {
+      var lo = 0,
+        hi = m.tractates.length - 1;
+      while (lo < hi) {
+        var mid = (lo + hi + 1) >> 1;
+        if (m.tractates[mid].start <= place) lo = mid;
+        else hi = mid - 1;
+      }
+      var t = m.tractates[lo];
+      return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start] };
+    }
+    // finds the places that have every query word + every pair of neighbouring common words
+    // resolves w/ a result whose more() checks the exact phrase against the text
+    function search(q) {
+      var phrase = normalize(q),
+        all = wordsOf(q),
+        words = queryWords(q);
+      if (!words.length) return Promise.resolve(emptyResult());
+      return manifest().then(function (m) {
+        return Promise.all(
+          words.map(function (w) {
+            return postingsFor(w, m);
+          })
+        ).then(function (lists) {
+          var count = {};
+          words.forEach(function (w, i) {
+            count[w] = lists[i].length;
+          });
+          var pairs = [];
+          if (m.pairMin)
+            for (var i = 0; i + 1 < all.length; i++) {
+              var a = all[i],
+                b = all[i + 1];
+              if (count[a] >= m.pairMin && count[b] >= m.pairMin) pairs.push(postingsForPair(a, b, m));
+            }
+          return Promise.all(pairs).then(function (pairLists) {
+            var every = lists.concat(pairLists).sort(function (x, y) {
+              return x.length - y.length;
+            });
+            return resultFor(m, phrase, every.reduce(intersect));
+          });
+        });
+      });
+    }
+    function emptyResult() {
+      return {
+        candidates: 0,
+        scanned: 0,
+        done: true,
+        cancel: function () {},
+        more: function () {
+          return Promise.resolve([]);
+        },
+      };
+    }
+    function fileOf(m, posting) {
+      return m.dir + 't/' + (posting & 3) + '/' + Math.floor((posting >> 2) / m.chunkSize) + '.json';
+    }
+    // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel()
+    // opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
+    function resultFor(m, phrase, places) {
+      var next = 0,
+        cancelled = false,
+        AHEAD = 8;
+      var result = {
+        candidates: places.length,
+        scanned: 0,
+        done: !places.length,
+        cancel: function () {
+          cancelled = true;
+        },
+        more: function (n, opts) {
+          opts = opts || {};
+          var budget = opts.budget || Infinity,
+            checked = 0,
+            hits = [];
+          function step() {
+            if (cancelled || hits.length >= n || next >= places.length || checked >= budget) {
+              result.done = next >= places.length;
+              result.scanned = next;
+              return Promise.resolve(hits);
+            }
+            var wanted = {};
+            for (var k = next; k < places.length && Object.keys(wanted).length < AHEAD; k++)
+              wanted[fileOf(m, places[k])] = true;
+            Object.keys(wanted).forEach(loadText);
+            var posting = places[next++],
+              place = posting >> 2,
+              source = posting & 3;
+            checked++;
+            return loadText(fileOf(m, posting)).then(function (chunk) {
+              if (cancelled) return step();
+              var text = chunk[place % m.chunkSize] || '',
+                at = findPhrase(text, phrase);
+              if (at >= 0) {
+                var where = locate(m, place);
+                hits.push({
+                  tractate: where.tractate,
+                  he: where.he,
+                  daf: where.daf,
+                  source: SOURCES[source],
+                  snippet: snippet(text, at, phrase.length),
+                });
+              }
+              if (opts.onProgress && checked % 20 === 0) opts.onProgress(next, places.length);
+              return step();
+            });
+          }
+          return step();
+        },
+      };
+      return result;
+    }
+    return { search: search, manifest: manifest, locate: locate };
+  }
+  shared.createSearch = createSearch;
+  if (typeof module === 'object' && module.exports) {
+    module.exports = shared;
+    return;
+  }
+  var instance = null;
+  // one shared instance per page, made the first time something searches
+  shared.search = function (q) {
+    if (!instance) instance = createSearch();
+    return instance.search(q);
+  };
+  // link to the daf, w/ the phrase to highlight once it opens
+  shared.href = function (hit, q) {
+    return (
+      'gemara.html?tractate=' +
+      encodeURIComponent(hit.tractate) +
+      '&daf=' +
+      encodeURIComponent(hit.daf) +
+      '&find=' +
+      encodeURIComponent(q)
+    );
+  };
+  root.IYUN_DAF_SEARCH = shared;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -9,6 +9,7 @@ const http = require('node:http'),
   crypto = require('node:crypto');
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
+const { mergeStateValue } = require('./progress.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
@@ -499,14 +500,18 @@ async function saveState(req, res, u) {
   // Only keys in our own namespace, and no control characters.
   if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
     return error(res, 400, 'Invalid state key.');
-  const value = JSON.stringify(d.value);
+  if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
+  // progress gets merged w/ the saved copy (see progress.js), everything else is replaced
+  const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
+    merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
+    value = JSON.stringify(merged);
   if (value === undefined || value.length > 150000)
     return error(res, 400, 'State item is too large.');
   const now = Date.now();
   db.prepare(
     'INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at'
   ).run(u.id, key, value, now);
-  return send(res, 200, { ok: true, updatedAt: now });
+  return send(res, 200, { ok: true, updatedAt: now, value: merged });
 }
 
 async function createRoom(req, res, u) {

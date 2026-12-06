@@ -16,6 +16,7 @@
     complex = false,
     segments = [],
     active = 0,
+    picked = false, // true once the reader picks a line, so + Sheet never adds line 1 by default
     words = [],
     tool = '',
     armed = '',
@@ -102,7 +103,7 @@
   // A catalog entry that groups several books or volumes: show them as links to each one.
   function showCollection(info) {
     $('bookTitle').textContent = displayName;
-    $('reference').textContent = displayName;
+    setReference(displayName);
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
     intro.textContent = 'Choose a volume or commentary:';
@@ -125,8 +126,13 @@
     $('sourceInfo').textContent = 'This catalog entry is a collection of books.';
   }
 
+  // the reference shows under the header and in the pill at the top, like the daf name in the daf reader
+  function setReference(text) {
+    $('reference').textContent = text;
+    if ($('topRefName')) $('topRefName').textContent = text;
+  }
   async function loadSection() {
-    $('reference').textContent = displayName + ' ' + section;
+    setReference(displayName + ' ' + section);
     $('bookTitle').textContent = displayName + ' ' + section;
     $('bookText').textContent = 'Loading text…';
     try {
@@ -138,6 +144,7 @@
       segments = he.map((h, i) => ({ he: h, en: openEnglish ? en[i] || '' : '' }));
       if (!segments.length) segments = en.map((x) => ({ he: '', en: x }));
       active = 0;
+      picked = false;
       render();
       renderPhrase();
       $('sourceInfo').textContent = sourceSummary();
@@ -251,6 +258,7 @@
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));
+    picked = true;
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
@@ -308,7 +316,25 @@
   document.body.dataset.theme = $('theme').value;
   $('settingsToggle').onclick = () => {
     $('controls').hidden = !$('controls').hidden;
+    $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
+  // under 1150px the control center floats over the text, so it starts closed there
+  // (reader sees the text + the + Sheet button first)
+  if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
+  function syncSettingsButton() {
+    $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
+  }
+  $('settingsToggle').onclick = () => {
+    $('controls').hidden = !$('controls').hidden;
+    syncSettingsButton();
+  };
+  syncSettingsButton();
+  // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
+  $('topRef').onclick = () => {
+    if (getComputedStyle($('sectionsToggle')).display !== 'none') $('sectionsToggle').click();
+    else ($('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a'))?.focus();
+  };
+  $('findTop').onclick = () => $('findToggle').click();
   $('notes').oninput = () => write(key('notes'), $('notes').value);
 
   // Bookmarks are one list for all books, keyed by section reference.
@@ -720,6 +746,9 @@
     },
     get active() {
       return active;
+    },
+    get picked() {
+      return picked;
     },
     get displayName() {
       return displayName;

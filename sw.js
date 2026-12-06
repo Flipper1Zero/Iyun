@@ -1,12 +1,19 @@
 /* Service worker. Makes the site installable and readable offline.
    The shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background.
    Texts are cached as you open them, up to a limit, so books you have read still open offline.
+   A tractate saved with offline-packs.js lives in its own cache and is never trimmed.
    /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
    Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v7';
+var VERSION = 'v9';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
-  TEXT_LIMIT = 60;
+  TEXT_LIMIT = 60,
+  // word lists of the search index for all tractates, own cache so a few searches dont push the books you read out of the text cache
+  SEARCH = 'search-' + VERSION,
+  SEARCH_LIMIT = 300,
+  // tractates saved for offline (offline-packs.js), no version in the name + no limit
+  // so a download survives site updates and only goes when the reader removes it
+  PACKS = 'iyun-packs';
 var PRECACHE = [
   './',
   'index.html',
@@ -35,6 +42,9 @@ var PRECACHE = [
   'i18n.js',
   'cloud.js',
   'site.js',
+  'daf-jump.js',
+  'en-typography.js',
+  'sheet-draft.js',
   'pwa.js',
   'review.js',
   'book.js',
@@ -44,6 +54,11 @@ var PRECACHE = [
   'gemara.js',
   'daf-loader.js',
   'study-tools.js',
+  'progress.js',
+  'reading-progress.js',
+  'search-list.js',
+  'daf-search.js',
+  'offline-packs.js',
   'fonts/fonts.css',
   'fonts/open-sans-latin-400-normal.woff2',
   'fonts/open-sans-latin-600-normal.woff2',
@@ -83,7 +98,7 @@ self.addEventListener('activate', function (e) {
         return Promise.all(
           keys
             .filter(function (k) {
-              return k !== SHELL && k !== TEXTS;
+              return k !== SHELL && k !== TEXTS && k !== SEARCH && k !== PACKS;
             })
             .map(function (k) {
               return caches.delete(k);
@@ -95,17 +110,65 @@ self.addEventListener('activate', function (e) {
       })
   );
 });
-// Drop the oldest entries until the cache is back under TEXT_LIMIT.
-function trimOldest(cache) {
+// drop the oldest entries until the cache is back under `limit`
+function trimOldest(cache, limit) {
   return cache.keys().then(function (keys) {
-    if (keys.length <= TEXT_LIMIT) return;
+    if (keys.length <= limit) return;
     return cache.delete(keys[0]).then(function () {
-      return trimOldest(cache);
+      return trimOldest(cache, limit);
     });
   });
 }
+// trimming reads every key in the cache so after a burst of writes it runs once, a bit later
+var trimTimers = {};
+function trimSoon(cacheName, limit) {
+  clearTimeout(trimTimers[cacheName]);
+  trimTimers[cacheName] = setTimeout(function () {
+    caches.open(cacheName).then(function (cache) {
+      return trimOldest(cache, limit);
+    });
+  }, 5000);
+}
+// search word lists sit in a folder named after their contents so a cached copy never goes stale
+function cacheFirst(req, cacheName, limit) {
+  return caches.open(cacheName).then(function (cache) {
+    return cache.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.ok) {
+          cache.put(req, res.clone());
+          trimSoon(cacheName, limit);
+        }
+        return res;
+      });
+    });
+  });
+}
+// the copy saved in an offline pack, if theres one
+function fromPack(req) {
+  return caches.open(PACKS).then(function (cache) {
+    return cache.match(req, { ignoreSearch: true });
+  });
+}
+function networkFirst(req, cacheName) {
+  return fetch(req)
+    .then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(cacheName).then(function (c) {
+          c.put(req, copy);
+        });
+      }
+      return res;
+    })
+    .catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || Response.error();
+      });
+    });
+}
 // Answer from the cache right away if we have it, and refresh the copy from the network in the background.
-// With no cached copy the network answer is used. `limit` only says whether to trim the cache afterwards.
+// no cached copy = use the network answer, `limit` is how many entries the cache may keep (0 = no limit)
 function staleWhileRevalidate(req, cacheName, limit) {
   return caches.open(cacheName).then(function (cache) {
     return cache.match(req).then(function (hit) {
@@ -113,13 +176,14 @@ function staleWhileRevalidate(req, cacheName, limit) {
         .then(function (res) {
           if (res && res.ok) {
             cache.put(req, res.clone()).then(function () {
-              if (limit) return trimOldest(cache);
+              if (limit) trimSoon(cacheName, limit);
             });
           }
           return res;
         })
         .catch(function () {
-          return hit;
+          // offline w/ nothing cached: a saved pack may still have it
+          return hit || fromPack(req);
         });
       return hit || net;
     });
@@ -157,18 +221,33 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
+  // offline-packs.js fetches w/ this flag + stores the answer itself so its not saved twice
+  if (url.searchParams.has('offline-pack')) return;
+  if (url.pathname.indexOf('/texts/search/') === 0) {
+    // a search can read hundreds of text files once each, they go straight to the network so they dont crowd the cache or wait on it
+    if (/\/t\/\d\//.test(url.pathname)) return;
+    if (url.pathname === '/texts/search/manifest.json') e.respondWith(networkFirst(req, SEARCH));
+    else e.respondWith(cacheFirst(req, SEARCH, SEARCH_LIMIT));
+    return;
+  }
   // Only book and daf texts are capped. The small index files belong with the shell so they are never evicted.
+  // a book or daf text in a saved pack gets read from the pack (also saves downloading a big tractate again)
+  // the small index files still come from the network first so they stay current
   if (url.pathname.indexOf('/texts/') === 0) {
+    var bigText = url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0;
     e.respondWith(
-      staleWhileRevalidate(
-        req,
-        url.pathname === '/texts/names.json' || url.pathname === '/texts/calendar.json'
-          ? SHELL
-          : TEXTS,
-        url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0
-          ? TEXT_LIMIT
-          : 0
-      )
+      (bigText ? fromPack(req) : Promise.resolve(null)).then(function (saved) {
+        return (
+          saved ||
+          staleWhileRevalidate(
+            req,
+            url.pathname === '/texts/names.json' || url.pathname === '/texts/calendar.json'
+              ? SHELL
+              : TEXTS,
+            bigText ? TEXT_LIMIT : 0
+          )
+        );
+      })
     );
     return;
   }

@@ -406,29 +406,25 @@
   });
   // Sheet draft: the Sheet button appends the selected line to a list in localStorage.
   // notes.html reads that list and publishes it as a sheet.
-  var DRAFT_KEY = 'iyun.sheet.draft';
-  function readDraft() {
-    try {
-      return JSON.parse(localStorage.getItem(DRAFT_KEY)) || [];
-    } catch (e) {
-      return [];
-    }
-  }
   if ($('sheetBtn'))
     $('sheetBtn').addEventListener('click', function () {
-      var s = B.segments[B.active];
+      var s = B.picked ? B.segments[B.active] : null;
       if (!s || (!s.he && !s.en)) {
         toast('Select a line first.');
         return;
       }
-      var draft = readDraft(),
-        rec = B.rec || {},
+      var rec = B.rec || {},
         lic = [];
       if (rec.heV) lic.push('Hebrew: ' + lib.licenseText(rec.heV));
       if (rec.enV && s.en) lic.push('English: ' + lib.licenseText(rec.enV));
       var u = new URL(verseUrl());
       var rel = 'book.html' + u.search;
-      draft.push({
+      var sheet = window.IYUN_SHEET_DRAFT;
+      if (!sheet) {
+        toast('Sheet draft is not available on this page.');
+        return;
+      }
+      var result = sheet.addPassage({
         type: 'passage',
         ref: citeLabel(),
         he: s.he || '',
@@ -436,12 +432,12 @@
         url: rel,
         license: lic.join('. '),
       });
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-        toast('Added to your sheet draft (' + draft.length + '). Open Notes to publish.');
-      } catch (e) {
-        toast('Could not save the draft (storage is full or blocked).');
-      }
+      if (result.ok)
+        toast('Added to your sheet draft (' + result.count + '). Open Notes to publish.');
+      else if (result.error === 'duplicate') toast('That line is already in your sheet draft.');
+      else if (result.error === 'full')
+        toast('The sheet draft is full. Open Notes to publish or clear it.');
+      else toast('Could not save the draft (storage is full or blocked).');
     });
 
   // Live chip cycles off, follow, lead. It needs a signed-in account and a group picked on the Chavruta page.

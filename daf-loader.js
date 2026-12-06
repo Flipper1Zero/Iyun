@@ -138,7 +138,11 @@
             ' Shakla v’Tarya coverage is shown per daf; you can mark any daf.'
         );
       } catch (e) {
-        fail('This tractate could not be loaded: ' + e.message);
+        fail(
+          navigator.onLine === false
+            ? 'This tractate could not be loaded because you are offline and it is not saved on this device. When you are back online, open it and use Save for offline in the Control Center.'
+            : 'This tractate could not be loaded: ' + e.message
+        );
         return;
       }
     }
@@ -165,7 +169,11 @@
       /* most tractates have no annotated daf yet */
     }
     fillPicker(names, window.IYUN_TRACTATE);
+    // the save for offline control in the control center (offline-packs.js)
+    var packSlot = document.getElementById('packSlot');
+    if (packSlot && window.IYUN_PACKS) packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
     await load('gemara.js');
+    await load('reading-progress.js');
     await load('study-tools.js');
   }
   main().catch(function (e) {

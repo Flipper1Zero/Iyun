@@ -28,15 +28,19 @@
       navMode: 'phrases',
       rashiFont: true,
       dafView: 'daf',
+      readingMode: null, // 'on', 'off', or null to pick by screen width
       controlHidden: true,
       mode: 'single',
       activeCat: null,
       barOpen: true,
       xi: 0,
+      searchScope: 'here', // 'here' = open tractate, 'all' = every tractate
     },
     readStored(LS_PREF)
   );
   prefs.activeCat = null; // a saved marking color shouldn't be active on reload
+  // on a phone the panel covers the whole page, so never bring it back open on load
+  if (window.innerWidth <= 900) prefs.controlHidden = true;
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
@@ -86,6 +90,13 @@
   function savePrefs() {
     writeStored(LS_PREF, prefs);
   }
+  // reading mode = gemara at a readable size w/ rashi + tosafot under it, instead of shrinking the whole folio to fit
+  // on by default on narrow screens
+  function isReadingMode() {
+    if (prefs.readingMode === 'on') return true;
+    if (prefs.readingMode === 'off') return false;
+    return window.innerWidth <= 900; // phones + tablets
+  }
   function saveMarks() {
     writeStored(LS_MARK, allMarks);
   }
@@ -121,6 +132,11 @@
     railPrev: $('railPrev'),
     railNext: $('railNext'),
     railDaf: $('railDaf'),
+    mobilePrev: $('mobilePrev'),
+    mobileNext: $('mobileNext'),
+    mobileAmudLabel: $('mobileAmudLabel'),
+    dafJump: $('dafJump'),
+    dafJumpGo: $('dafJumpGo'),
     dafPicker: $('dafPicker'),
     navPrev: $('navPrev'),
     navNext: $('navNext'),
@@ -340,7 +356,8 @@
   function renderDaf() {
     layoutColumns();
     renderMain(); // the Gemara column sets the height
-    var maxH = R.colMain.offsetHeight; // Rashi and Tosafot must stop here
+    // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
+    var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
       tOver = [];
     var rNodes = buildWordNodes(D.rashi, 'rashi');
@@ -353,29 +370,53 @@
     renderMargins();
     var n = (D.translations || []).length;
     if (n) highlightSegment(((prefs.xi % n) + n) % n, false);
+    // a redraw (fonts loading, resize) wipes the search marks, so put them back w/o scrolling again
+    if (hitQuery) applySearchHits(hitQuery, true);
   }
   function renderMargins() {
     R.colEin.innerHTML = '';
     (D.einMishpat || []).forEach(function (e) {
       var d = el('div', 'item');
       d.appendChild(el('span', 'ot', e.ot));
-      d.appendChild(document.createTextNode(e.text));
+      if (e.url && /^(book|gemara)\.html\?/.test(e.url)) {
+        var a = el('a', null, e.text);
+        a.href = e.url;
+        d.appendChild(a);
+      } else d.appendChild(document.createTextNode(e.text));
       R.colEin.appendChild(d);
     });
     R.colMasoret.innerHTML = '';
     (D.masoret || []).forEach(function (m) {
-      R.colMasoret.appendChild(el('div', 'mitem', m));
+      var row = el('div', 'mitem');
+      if (m && typeof m === 'object' && m.url && /^(book|gemara)\.html\?/.test(m.url)) {
+        var link = el('a', null, m.text || '');
+        link.href = m.url;
+        row.appendChild(link);
+      } else row.textContent = typeof m === 'string' ? m : m && m.text ? m.text : '';
+      R.colMasoret.appendChild(row);
     });
   }
 
+  // no tractate has ein mishpat or masoret data yet, so the switch stays hidden until a daf in the open tractate has some
+  // (the drawing code stays for then)
+  var marginsAvailable = DAFS.some(function (d) {
+    return (d.einMishpat && d.einMishpat.length) || (d.masoret && d.masoret.length);
+  });
+  if ($('showMarginsRow')) $('showMarginsRow').hidden = !marginsAvailable;
+
   // Rashi sits on the inner side, Tosafot on the outer side.
+  // in reading mode the columns are stacked so DOM order is gemara, rashi, tosafot
+  // matches the screen (and what a screen reader or Tab goes through)
   function layoutColumns() {
-    [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret].forEach(function (n) {
+    var order = isReadingMode()
+      ? [R.colMain, R.colRashi, R.colTosafot, R.colEin, R.colMasoret]
+      : [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret];
+    order.forEach(function (n) {
       R.grid.appendChild(n);
     });
     R.colRashi.style.display = prefs.showRashi ? '' : 'none';
     R.colTosafot.style.display = prefs.showTosafot ? '' : 'none';
-    document.body.classList.toggle('show-margins', prefs.showMargins);
+    document.body.classList.toggle('show-margins', prefs.showMargins && marginsAvailable);
   }
 
   var readingCats = [];
@@ -405,21 +446,53 @@
   function renderCats() {
     R.mbCats.innerHTML = '';
     PAL.categories.forEach(function (cat) {
-      var b = el('span', 'mb-cat');
+      var b = el('button', 'mb-cat');
+      b.type = 'button';
       b.dataset.cat = cat.id;
       b.style.setProperty('--c', cat.color);
       b.classList.toggle('is-current', readingCats.indexOf(cat.id) >= 0);
+      b.setAttribute('aria-pressed', prefs.activeCat === cat.id ? 'true' : 'false');
       if (readingCats.indexOf(cat.id) >= 0) b.setAttribute('aria-current', 'true');
+      b.title = 'Mark words as ' + cat.label;
       b.appendChild(el('span', 'chip'));
       b.appendChild(document.createTextNode(cat.label));
+      b.addEventListener('click', function () {
+        // tapping the chip thats already armed turns marking off
+        setActiveCat(prefs.activeCat === cat.id ? null : cat.id);
+      });
       R.mbCats.appendChild(b);
     });
+    updateMarkingPill();
     R.mbName.textContent =
       PAL.name +
       (window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[D.id] === 'draft'
         ? ' · Draft'
         : '');
   }
+  function setActiveCat(id) {
+    prefs.activeCat = id || null;
+    savePrefs();
+    renderCats();
+  }
+  // while a chip is armed word taps mark words instead of showing the translation (easy to miss)
+  // so a pill near the top says whats being marked + has a stop button
+  function updateMarkingPill() {
+    var pill = $('markingPill'),
+      cat = prefs.activeCat && catById(prefs.activeCat);
+    document.body.classList.toggle('is-marking', !!cat);
+    if (!pill) return;
+    pill.hidden = !cat;
+    if (!cat) return;
+    $('markingName').textContent = cat.label;
+    $('markingChip').style.background = cat.color;
+  }
+  if ($('markingStop'))
+    $('markingStop').addEventListener('click', function () {
+      setActiveCat(null);
+    });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && prefs.activeCat) setActiveCat(null);
+  });
   function applyMode() {
     document.body.classList.remove('mode-all', 'mode-single', 'mode-multiple');
     document.body.classList.add('mode-' + prefs.mode);
@@ -612,6 +685,8 @@
   });
   function dafHasTranslation() {
     if (D.translations && D.translations.length) return true;
+    // draft ranges carry their own english so the strip still has something to show
+    if (DEFMARKS[D.id] && DEFMARKS[D.id].ranges && DEFMARKS[D.id].ranges.length) return true;
     var has = function (c) {
       return c.en;
     };
@@ -642,7 +717,7 @@
         });
     });
   }
-  function renderStrip(label, he, en, countText, noTransMsg, categories, credit) {
+  function renderStrip(label, he, en, countText, noTransMsg, categories, credit, kind) {
     R.xlText.innerHTML = '';
     R.xlation.classList.remove('xlation-expanded');
     R.xlExpand.hidden = !(en && en.length > 550);
@@ -661,10 +736,24 @@
       meta.appendChild(badge);
     });
     R.xlText.appendChild(meta);
-    if (he) R.xlText.appendChild(el('div', 'xl-he', he));
+    if (he) {
+      var hebrewLine = el('div', 'xl-he', he);
+      hebrewLine.lang = 'he'; // so a screen reader doesnt read it in an english voice
+      R.xlText.appendChild(hebrewLine);
+    }
     if (en || noTransMsg) {
       var english = el('div', 'xl-en' + (noTransMsg ? ' xl-note' : ''));
-      english.textContent = noTransMsg || en;
+      if (noTransMsg) english.textContent = noTransMsg;
+      else if (window.IYUN_EN_TYPO) {
+        var parts = window.IYUN_EN_TYPO.splitEnDisplay(en, { kind: kind });
+        if (parts.literal) {
+          var lit = el('span', 'xl-literal', parts.literal);
+          english.appendChild(lit);
+          english.appendChild(document.createTextNode(' '));
+          var plain = el('span', 'xl-plain', parts.rest);
+          english.appendChild(plain);
+        } else english.textContent = en;
+      } else english.textContent = en;
       R.xlText.appendChild(english);
     }
     R.xlText.scrollTop = 0;
@@ -881,7 +970,8 @@
       ci + 1 + ' / ' + list.length,
       c.en ? null : 'No open translation for this comment yet.',
       [],
-      prefs.translationLang === 'en' ? c.enCredit : null
+      prefs.translationLang === 'en' ? c.enCredit : null,
+      'commentary'
     );
     if (prefs.barOpen) R.xlation.style.display = '';
     if (first && scroll !== false) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -922,6 +1012,8 @@
     var segment = translationIndexAt(index);
     if (segment >= 0) prefs.xi = segment;
     focusedWord = key;
+    // renderXlation reads this one, so w/o it next/prev never moves on dapim that only have ranges
+    activeRangeId = ri;
     savePrefs();
     renderXlation(true);
   }
@@ -947,13 +1039,15 @@
 
   function updateNav() {
     if (R.railDaf) R.railDaf.textContent = D.dafEn;
+    if (R.mobileAmudLabel) R.mobileAmudLabel.textContent = D.dafEn;
+    if ($('topDafName')) $('topDafName').textContent = currentTractate();
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;
-    [R.railPrev, R.navPrev].forEach(function (b) {
+    [R.railPrev, R.navPrev, R.mobilePrev].forEach(function (b) {
       if (b) b.disabled = first;
     });
-    [R.railNext, R.navNext].forEach(function (b) {
+    [R.railNext, R.navNext, R.mobileNext].forEach(function (b) {
       if (b) b.disabled = last;
     });
   }
@@ -979,6 +1073,17 @@
     if (Object.keys(hebrewCueByKey).length)
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
+  }
+  // keeps the address bar on the amud were showing (reload + back used to land on the old one)
+  function syncUrl() {
+    if (!window.history || !history.replaceState) return;
+    var now = window.IYUN_DAF_NOW(),
+      u = new URL(window.location.href);
+    if (u.searchParams.get('tractate') === now.name && u.searchParams.get('daf') === now.daf)
+      return;
+    u.searchParams.set('tractate', now.name);
+    u.searchParams.set('daf', now.daf);
+    history.replaceState(null, '', u);
   }
   function loadDaf(idx) {
     focusedWord = null;
@@ -1007,19 +1112,25 @@
     }
     toggleBar(prefs.barOpen);
     updateNav();
+    syncUrl();
+    placeAmudBar();
     clearSearchHits();
     loadNotes();
     updateBookmarkBtn();
     R.reader = R.reader || document.querySelector('.reader');
     if (R.reader) R.reader.scrollTop = 0;
+    // on a phone (and in reading mode) the whole window scrolls, not .reader, so a new amud
+    // has to go back to the top there too or it opens halfway down
+    var page = document.scrollingElement || document.documentElement;
+    if (isReadingMode() || page.scrollTop) window.scrollTo(0, 0);
+    // reading-progress.js listens for this to save the resume spot + time the amud
+    window.dispatchEvent(new CustomEvent('iyun:daf', { detail: { id: D.id, daf: D.dafEn } }));
   }
 
   function applyPrefs() {
     document.documentElement.setAttribute('data-theme', prefs.theme);
     document.body.classList.toggle('control-hidden', prefs.controlHidden);
-    R.colMain.style.fontSize = prefs.mainSize + 'px';
-    R.colRashi.style.fontSize = prefs.commSize + 'px';
-    R.colTosafot.style.fontSize = prefs.commSize + 'px';
+    applyTextSizes();
     R.nikud.checked = prefs.nikud;
     R.showRashi.checked = prefs.showRashi;
     R.showTosafot.checked = prefs.showTosafot;
@@ -1032,14 +1143,37 @@
     document.body.classList.toggle('full-daf-view', prefs.dafView === 'full');
     R.xlText.style.setProperty('--translation-size', prefs.translationSize + 'px');
   }
+  // the folio is scaled down to fit, so its sizes are printed page sizes
+  // reading mode isnt scaled, thats why it uses a bit less + never goes under 18px/16px
+  function applyTextSizes() {
+    var reading = isReadingMode();
+    document.body.classList.toggle('reading-mode', reading);
+    var readBtn = $('readModeBtn');
+    if (readBtn) readBtn.setAttribute('aria-pressed', reading ? 'true' : 'false');
+    var main = reading ? Math.max(18, prefs.mainSize - 2) : prefs.mainSize;
+    var comm = reading ? Math.max(16, prefs.commSize - 3) : prefs.commSize;
+    R.colMain.style.fontSize = main + 'px';
+    R.colRashi.style.fontSize = comm + 'px';
+    R.colTosafot.style.fontSize = comm + 'px';
+  }
+  function setReadingMode(on) {
+    prefs.readingMode = on ? 'on' : 'off';
+    savePrefs();
+    applyTextSizes();
+    updateDafScale();
+    updateQuickSettings();
+    renderDaf();
+    placeAmudBar();
+  }
 
   // Small settings panel, same as the bottom tray on the public reader.
   var quick = $('quickSettings'),
     quickToggle = $('quickToggle');
   function updateQuickSettings() {
     [
-      ['qsDafView', prefs.dafView === 'daf'],
-      ['qsFullView', prefs.dafView === 'full'],
+      ['qsDafView', !isReadingMode() && prefs.dafView === 'daf'],
+      ['qsFullView', !isReadingMode() && prefs.dafView === 'full'],
+      ['qsReading', isReadingMode()],
       ['qsEnglish', prefs.translationLang === 'en'],
       ['qsHebrew', prefs.translationLang === 'he'],
       ['qsWords', prefs.navMode === 'words'],
@@ -1049,6 +1183,7 @@
       ['qsVowels', prefs.nikud],
     ].forEach(function (item) {
       $(item[0]).classList.toggle('active', item[1]);
+      $(item[0]).setAttribute('aria-pressed', item[1] ? 'true' : 'false'); // so screen readers get the state too
     });
   }
   quickToggle.addEventListener('click', function () {
@@ -1076,12 +1211,22 @@
   ].forEach(function (item) {
     $(item[0]).addEventListener('click', function () {
       prefs.dafView = item[1];
+      prefs.readingMode = 'off';
       savePrefs();
       applyPrefs();
+      updateDafScale();
       updateQuickSettings();
       renderDaf();
+      placeAmudBar();
     });
   });
+  $('qsReading').addEventListener('click', function () {
+    setReadingMode(true);
+  });
+  if ($('readModeBtn'))
+    $('readModeBtn').addEventListener('click', function () {
+      setReadingMode(!isReadingMode());
+    });
   [
     ['qsTextSmaller', -1],
     ['qsTextLarger', 1],
@@ -1169,6 +1314,92 @@
     R.railNext.addEventListener('click', function () {
       loadDaf(curIdx + 1);
     });
+  if (R.mobilePrev)
+    R.mobilePrev.addEventListener('click', function () {
+      loadDaf(curIdx - 1);
+    });
+  if (R.mobileNext)
+    R.mobileNext.addEventListener('click', function () {
+      loadDaf(curIdx + 1);
+    });
+  function currentTractate() {
+    return window.IYUN_TRACTATE || 'Berakhot';
+  }
+  function tractateNamesForJump() {
+    var names = ['Berakhot'],
+      picker = $('tractatePicker');
+    if (picker)
+      Array.prototype.forEach.call(picker.options, function (o) {
+        if (names.indexOf(o.value) < 0) names.push(o.value);
+      });
+    return names;
+  }
+  // errors only go in the line under the box (its aria-live), not in a browser bubble too
+  function jumpMessage(text) {
+    var msg = $('dafJumpMsg');
+    if (msg) msg.textContent = text || '';
+    if (text) R.dafJump.setAttribute('aria-invalid', 'true');
+    else R.dafJump.removeAttribute('aria-invalid');
+  }
+  // a daf in the open tractate loads in place, any other tractate is a new page load
+  // b/c DAFS only holds the tractate thats open (why "Berakhot 2a" used to open Shabbat 2a)
+  function runDafJump() {
+    if (!R.dafJump || !window.IYUN_DAF_JUMP) return;
+    var parsed = window.IYUN_DAF_JUMP.parseDafJump(R.dafJump.value, {
+      tractates: tractateNamesForJump(),
+      current: currentTractate(),
+    });
+    if (!parsed) return jumpMessage('Try a cite like Shabbat 10a, Berakhot 2b or שבת י.');
+    if (parsed.error) return jumpMessage(parsed.error);
+    jumpMessage('');
+    if (parsed.tractate !== currentTractate()) {
+      if (window.innerWidth <= 900) {
+        prefs.controlHidden = true; // so the new page doesnt open under the panel on a phone
+        savePrefs();
+      }
+      window.location.href =
+        'gemara.html?tractate=' +
+        encodeURIComponent(parsed.tractate) +
+        '&daf=' +
+        encodeURIComponent(parsed.daf);
+      return;
+    }
+    for (var i = 0; i < DAFS.length; i++) {
+      if (DAFS[i].dafEn === parsed.daf) {
+        if (i !== curIdx) loadDaf(i);
+        R.dafJump.blur();
+        // phone: the control center covers the page so close it to show the daf
+        if (window.innerWidth <= 900 && !prefs.controlHidden) R.controlToggle.click();
+        return;
+      }
+    }
+    jumpMessage(parsed.tractate + ' ' + parsed.daf + ' is missing from this edition.');
+  }
+  // opens the control center if its closed, then puts the cursor in the jump box
+  function openDafJump() {
+    if (!R.dafJump) return;
+    if (prefs.controlHidden) R.controlToggle.click();
+    R.dafJump.focus();
+    R.dafJump.select();
+  }
+  if ($('jumpBtn'))
+    $('jumpBtn').addEventListener('click', function () {
+      // phone: the gear is hidden so the same button closes the panel again
+      if (window.innerWidth <= 900 && !prefs.controlHidden) R.controlToggle.click();
+      else openDafJump();
+    });
+  if (R.dafJump)
+    R.dafJump.addEventListener('input', function () {
+      jumpMessage('');
+    });
+  if (R.dafJumpGo) R.dafJumpGo.addEventListener('click', runDafJump);
+  if (R.dafJump)
+    R.dafJump.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runDafJump();
+      }
+    });
   R.showRashi.addEventListener('change', function () {
     prefs.showRashi = R.showRashi.checked;
     savePrefs();
@@ -1193,7 +1424,7 @@
   });
   R.mainSize.addEventListener('input', function () {
     prefs.mainSize = +R.mainSize.value;
-    R.colMain.style.fontSize = prefs.mainSize + 'px';
+    applyTextSizes();
     savePrefs();
   });
   R.mainSize.addEventListener('change', function () {
@@ -1201,7 +1432,7 @@
   });
   R.commSize.addEventListener('input', function () {
     prefs.commSize = +R.commSize.value;
-    R.colRashi.style.fontSize = R.colTosafot.style.fontSize = prefs.commSize + 'px';
+    applyTextSizes();
     savePrefs();
   });
   R.commSize.addEventListener('change', function () {
@@ -1223,6 +1454,14 @@
   $('qsControl').addEventListener('click', function () {
     R.controlToggle.click();
   });
+  // phone only, the panel is full screen so it needs its own way out
+  function closeControls() {
+    if (!prefs.controlHidden) R.controlToggle.click();
+    var back = $('jumpBtn');
+    if (back && back.offsetParent) back.focus();
+    else quickToggle.focus();
+  }
+  if ($('controlClose')) $('controlClose').addEventListener('click', closeControls);
   $('qsBookmark').addEventListener('click', function () {
     $('bookmarkBtn').click();
   });
@@ -1241,30 +1480,87 @@
     bmList: $('bmList'),
     notes: $('notes'),
   };
-  function esc(s) {
-    return (s || '').replace(/[&<>]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
-    });
-  }
   function normHeb(s) {
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
-  // Search runs over the whole tractate, not just this daf.
+  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used)
+  // results are a listbox that works w/ arrows + enter (search-list.js)
+  var searchList = $('searchList'),
+    searchStatus = $('searchStatus'),
+    scopeAll = prefs.searchScope === 'all',
+    searchRun = 0, // bumped on every search so a slow answer for an old query gets ignored
+    allResult = null;
+  var listbox =
+    window.IYUN_SEARCH_LIST && sEl.input && searchList
+      ? window.IYUN_SEARCH_LIST.attach(sEl.input, searchList, { label: 'Search results' })
+      : null;
   function openSearch() {
     if (!sEl.overlay) return;
     sEl.overlay.hidden = false;
+    updateScope();
     sEl.input.focus();
     sEl.input.select();
+    if (!sEl.input.value.trim()) showSearchHint();
   }
   function closeSearch() {
-    if (sEl.overlay) sEl.overlay.hidden = true;
+    if (!sEl.overlay || sEl.overlay.hidden) return;
+    sEl.overlay.hidden = true;
+    if ($('searchBtn')) $('searchBtn').focus(); // otherwise focus falls back to the top of the page
+  }
+  function showSearchHint() {
+    searchList.innerHTML = '';
+    searchStatus.textContent = scopeAll
+      ? 'Type Hebrew to search every tractate. Whole words match, with or without letters like ו or ב in front.'
+      : 'Type Hebrew to search the whole tractate.';
+    if (listbox) listbox.reset();
+  }
+  var herePlaceholder = null;
+  function updateScope() {
+    var here = $('scopeHere'),
+      all = $('scopeAll');
+    // daf-loader.js names the tractate in the placeholder, so keep that for "this tractate"
+    if (herePlaceholder === null) herePlaceholder = sEl.input.placeholder;
+    sEl.input.placeholder = scopeAll ? 'Search every tractate: Gemara, Rashi, Tosafot…' : herePlaceholder;
+    if (here) here.setAttribute('aria-pressed', scopeAll ? 'false' : 'true');
+    if (all) all.setAttribute('aria-pressed', scopeAll ? 'true' : 'false');
+  }
+  function setScope(toAll) {
+    scopeAll = toAll;
+    prefs.searchScope = toAll ? 'all' : 'here';
+    savePrefs();
+    updateScope();
+    runSearch();
+    sEl.input.focus();
+  }
+  // daf-search.js only loads once someone searches every tractate
+  var dafSearchLoading = null;
+  function loadDafSearch() {
+    if (window.IYUN_DAF_SEARCH) return Promise.resolve(window.IYUN_DAF_SEARCH);
+    if (!dafSearchLoading)
+      dafSearchLoading = new Promise(function (resolve, reject) {
+        var tag = document.createElement('script');
+        tag.src = 'daf-search.js';
+        tag.onload = function () {
+          resolve(window.IYUN_DAF_SEARCH);
+        };
+        tag.onerror = function () {
+          dafSearchLoading = null;
+          reject(new Error('Could not load the search index.'));
+        };
+        document.head.appendChild(tag);
+      });
+    return dafSearchLoading;
   }
   var searchTimer;
   function runSearch() {
-    var q = normHeb(sEl.input.value.trim());
-    sEl.results.innerHTML = '';
-    if (q.length < 2) return;
+    var raw = sEl.input.value.trim(),
+      run = ++searchRun;
+    if (allResult) allResult.cancel(); // stop the old searchs file loop right away
+    allResult = null;
+    if (normHeb(raw).length < 2) return showSearchHint();
+    if (scopeAll) return runSearchAll(raw, run);
+    var q = normHeb(raw);
     var hits = [],
       MAX = 80;
     for (var i = 0; i < DAFS.length && hits.length < MAX; i++) {
@@ -1285,55 +1581,142 @@
     renderResults(hits, q);
   }
   function renderResults(hits, q) {
-    if (!hits.length) {
-      sEl.results.innerHTML = '<div class="sr-count">No matches.</div>';
-      return;
-    }
+    searchList.innerHTML = '';
+    searchStatus.textContent = hits.length
+      ? hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
+      : 'No matches.';
     var frag = document.createDocumentFragment();
-    frag.appendChild(
-      el(
-        'div',
-        'sr-count',
-        hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
-      )
-    );
     hits.forEach(function (h) {
-      var btn = el('button', 'sr-item');
-      var head = el('div', 'sr-head');
-      head.appendChild(el('span', 'sr-daf', dafLabel(h.id)));
-      head.appendChild(el('span', 'sr-src', h.src));
-      btn.appendChild(head);
       var s = Math.max(0, h.idx - 28),
         e = Math.min(h.norm.length, h.idx + q.length + 34);
-      var snip = el('div', 'sr-snip');
-      snip.innerHTML =
-        (s > 0 ? '…' : '') +
-        esc(h.norm.slice(s, h.idx)) +
-        '<mark>' +
-        esc(h.norm.slice(h.idx, h.idx + q.length)) +
-        '</mark>' +
-        esc(h.norm.slice(h.idx + q.length, e)) +
-        (e < h.norm.length ? '…' : '');
-      btn.appendChild(snip);
-      btn.addEventListener('click', function () {
+      var item = resultItem(dafLabel(h.id), h.src, {
+        before: (s > 0 ? '…' : '') + h.norm.slice(s, h.idx),
+        match: h.norm.slice(h.idx, h.idx + q.length),
+        after: h.norm.slice(h.idx + q.length, e) + (e < h.norm.length ? '…' : ''),
+      });
+      item.addEventListener('click', function () {
         closeSearch();
         loadDaf(h.dafIdx);
         setTimeout(function () {
           applySearchHits(q);
         }, 60);
       });
-      frag.appendChild(btn);
+      frag.appendChild(item);
     });
-    sEl.results.appendChild(frag);
+    searchList.appendChild(frag);
+    if (listbox) listbox.reset();
   }
+  // one hit in the list, text goes in w/ textContent so nothing in the data can turn into markup
+  function resultItem(label, source, snip) {
+    var item = el('div', 'sr-item');
+    item.setAttribute('role', 'option');
+    var head = el('div', 'sr-head');
+    head.appendChild(el('span', 'sr-daf', label));
+    head.appendChild(el('span', 'sr-src', source));
+    item.appendChild(head);
+    var text = el('div', 'sr-snip');
+    text.lang = 'he';
+    text.appendChild(document.createTextNode(snip.before));
+    text.appendChild(el('mark', null, snip.match));
+    text.appendChild(document.createTextNode(snip.after));
+    item.appendChild(text);
+    return item;
+  }
+  function runSearchAll(raw, run) {
+    searchList.innerHTML = '';
+    searchStatus.textContent = 'Searching every tractate…';
+    loadDafSearch()
+      .then(function (S) {
+        return S.search(raw);
+      })
+      .then(function (result) {
+        if (run !== searchRun) return;
+        allResult = result;
+        return showMoreAll(raw, run, true);
+      })
+      .catch(function () {
+        if (run !== searchRun) return;
+        searchStatus.textContent =
+          'The search index for all tractates is not available. Searching this tractate works without it.';
+      });
+  }
+  // each step checks at most ALL_BUDGET places, so a phrase w/ few hits stops + asks before it reads much more of the index
+  var ALL_PAGE = 30,
+    ALL_BUDGET = 600;
+  function countText(result, shown) {
+    var text = shown
+      ? shown + (result.done ? '' : '+') + ' match' + (shown > 1 ? 'es' : '') + ' across the Talmud'
+      : result.done
+        ? 'No matches in any tractate.'
+        : 'No matches yet';
+    if (!result.done) text += '. Searched ' + result.scanned + ' of ' + result.candidates + ' places.';
+    return text;
+  }
+  function showMoreAll(raw, run, first) {
+    var result = allResult;
+    return result
+      .more(ALL_PAGE, {
+        budget: ALL_BUDGET,
+        onProgress: function (scanned, total) {
+          if (run === searchRun) searchStatus.textContent = 'Searching… ' + scanned + ' of ' + total + ' places';
+        },
+      })
+      .then(function (hits) {
+        if (run !== searchRun) return;
+        var oldMore = searchList.querySelector('.sr-more');
+        if (oldMore) oldMore.remove();
+        hits.forEach(function (h) {
+          var item = resultItem(h.tractate + ' ' + h.daf, h.source, h.snippet);
+          item.addEventListener('click', function () {
+            openAllHit(h, raw);
+          });
+          searchList.appendChild(item);
+        });
+        var shown = searchList.querySelectorAll('.sr-item').length;
+        searchStatus.textContent = countText(result, shown);
+        if (!result.done) {
+          // a full page = probably more hits, a short one = the budget ran out first
+          var more = el('div', 'sr-item sr-more', hits.length >= ALL_PAGE ? 'Show more results' : 'Keep searching');
+          more.setAttribute('role', 'option');
+          more.addEventListener('click', function () {
+            more.textContent = 'Loading…';
+            showMoreAll(raw, run, false);
+          });
+          searchList.appendChild(more);
+        }
+        if (listbox) {
+          if (first) listbox.reset();
+          else listbox.refresh();
+        }
+      });
+  }
+  // a hit in the open tractate loads in place, anything else opens that tractate at the daf
+  function openAllHit(h, raw) {
+    if (h.tractate === currentTractate()) {
+      for (var i = 0; i < DAFS.length; i++) {
+        if (DAFS[i].dafEn === h.daf) {
+          closeSearch();
+          loadDaf(i);
+          setTimeout(function () {
+            applySearchHits(normHeb(raw));
+          }, 60);
+          return;
+        }
+      }
+    }
+    window.location.href = window.IYUN_DAF_SEARCH.href(h, raw);
+  }
+  var hitQuery = ''; // the phrase thats currently marked on the page
   function clearSearchHits() {
+    hitQuery = '';
     Array.prototype.forEach.call(document.querySelectorAll('.search-hit'), function (w) {
       w.classList.remove('search-hit');
     });
   }
-  function applySearchHits(q) {
+  function applySearchHits(q, keepScroll) {
     clearSearchHits();
     if (!q) return;
+    hitQuery = q;
     var qw = q.split(/\s+/).filter(function (x) {
       return x.length >= 2;
     });
@@ -1353,7 +1736,7 @@
         }
       });
     });
-    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   function isBookmarked() {
@@ -1426,6 +1809,14 @@
     if (sEl.notes) sEl.notes.value = notesMap[D.id] || '';
   }
 
+  if ($('scopeHere'))
+    $('scopeHere').addEventListener('click', function () {
+      setScope(false);
+    });
+  if ($('scopeAll'))
+    $('scopeAll').addEventListener('click', function () {
+      setScope(true);
+    });
   if (sEl.btn) sEl.btn.addEventListener('click', openSearch);
   if (sEl.close) sEl.close.addEventListener('click', closeSearch);
   if (sEl.overlay)
@@ -1455,7 +1846,26 @@
       if (e.key === 'Escape') closeSearch();
       return;
     }
+    if (e.key === 'Escape') {
+      // phone: the full screen panel sits on top of everything so it goes first
+      if (window.innerWidth <= 900 && !prefs.controlHidden) {
+        closeControls();
+        return;
+      }
+      if (!quick.hidden) {
+        quickToggle.click();
+        quickToggle.focus();
+        return;
+      }
+    }
     if (typing) return;
+    if (e.key === 'j' || e.key === 'J') {
+      if (R.dafJump) {
+        e.preventDefault();
+        openDafJump();
+      }
+      return;
+    }
     if (e.key === '/') {
       e.preventDefault();
       openSearch();
@@ -1472,7 +1882,9 @@
       : document.querySelector('.reader').clientWidth;
     document.documentElement.style.setProperty(
       '--daf-scale',
-      Math.min(1, Math.max(0.2, Math.min(window.innerWidth * 0.882, readerWidth - 32) / 1080))
+      isReadingMode()
+        ? 1
+        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * 0.882, readerWidth - 32) / 1080))
     );
   }
   applyPrefs();
@@ -1481,11 +1893,26 @@
   renderCats();
   renderBookmarks();
   loadDaf(curIdx);
-  var requestedSearch = new URLSearchParams(window.location.search).get('search');
+  var params = new URLSearchParams(window.location.search),
+    requestedSearch = params.get('search'),
+    requestedFind = params.get('find');
   if (requestedSearch) {
+    if (params.get('scope') === 'all') scopeAll = true;
+    else if (params.get('scope') === 'here') scopeAll = false;
     openSearch();
     sEl.input.value = requestedSearch;
     runSearch();
+  } else if (requestedFind) {
+    // link from a search result: open the daf w/ the phrase already highlighted
+    // page gets drawn again once the fonts load so the highlight goes on again after that
+    var applyFind = function () {
+      applySearchHits(normHeb(requestedFind));
+    };
+    setTimeout(applyFind, 120);
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(function () {
+        setTimeout(applyFind, 60);
+      });
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
@@ -1531,7 +1958,288 @@
     },
   };
   window.addEventListener('resize', function () {
+    applyTextSizes();
     updateDafScale();
+    updateQuickSettings();
     renderDaf();
+  });
+
+  // phone: the amud buttons float just above whatever bottom bar is showing
+  // the strip grows + shrinks w/ each phrase so this watches its real size instead of a fixed offset
+  function placeAmudBar() {
+    var bar = $('mobileAmud');
+    if (!bar || getComputedStyle(bar).display === 'none') return;
+    var top = window.innerHeight;
+    [R.xlation, R.markbar].forEach(function (n) {
+      if (!n || n.style.display === 'none' || getComputedStyle(n).visibility === 'hidden') return;
+      var r = n.getBoundingClientRect();
+      if (r.height) top = Math.min(top, r.top);
+    });
+    document.documentElement.style.setProperty(
+      '--amud-bar-bottom',
+      Math.max(8, Math.round(window.innerHeight - top + 8)) + 'px'
+    );
+  }
+  if (window.ResizeObserver) {
+    var barWatch = new ResizeObserver(placeAmudBar);
+    barWatch.observe(R.xlation);
+    barWatch.observe(R.markbar);
+  }
+  window.addEventListener('resize', placeAmudBar);
+  placeAmudBar();
+
+  // swipe left or right to change the amud
+  // a 2nd finger = pinch zoom, so tracking stops right away and that can never flip the page
+  // slow drags (ppl reading or scrolling) dont count either
+  (function () {
+    var SWIPE_MIN = 72,
+      SWIPE_MAX_MS = 600;
+    var startX = 0,
+      startY = 0,
+      startT = 0,
+      tracking = false;
+    var readerEl = document.querySelector('.reader');
+    if (!readerEl) return;
+    function stop() {
+      tracking = false;
+    }
+    readerEl.addEventListener(
+      'touchstart',
+      function (e) {
+        if (e.touches.length !== 1) return stop();
+        var t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        startT = Date.now();
+        tracking = true;
+      },
+      { passive: true }
+    );
+    readerEl.addEventListener(
+      'touchmove',
+      function (e) {
+        if (e.touches.length > 1) stop();
+      },
+      { passive: true }
+    );
+    readerEl.addEventListener('touchcancel', stop, { passive: true });
+    readerEl.addEventListener(
+      'touchend',
+      function (e) {
+        if (!tracking || !e.changedTouches.length) return;
+        tracking = false;
+        // another finger is still down, so this was part of a pinch
+        if (e.touches && e.touches.length) return;
+        if (Date.now() - startT > SWIPE_MAX_MS) return;
+        if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+        var sel = window.getSelection && window.getSelection();
+        if (sel && !sel.isCollapsed) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - startX;
+        var dy = t.clientY - startY;
+        if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (dx < 0) loadDaf(curIdx + 1);
+        else loadDaf(curIdx - 1);
+      },
+      { passive: true }
+    );
+  })();
+
+  var sheetMenu = null;
+  function closeSheetMenu() {
+    if (sheetMenu) {
+      sheetMenu.remove();
+      sheetMenu = null;
+    }
+  }
+  function gemaraUrlForHere() {
+    var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
+    return (
+      'gemara.html?tractate=' + encodeURIComponent(name) + '&daf=' + encodeURIComponent(D.dafEn)
+    );
+  }
+  function passageFromSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var range = sel.getRangeAt(0);
+    if (!R.grid.contains(range.commonAncestorContainer)) return null;
+    var nodes = R.grid.querySelectorAll('.w, .cw');
+    var heParts = [],
+      enParts = [],
+      seen = {},
+      segOrder = [],
+      segPicked = {},
+      seenComment = {};
+    var tokenIndex = {};
+    tokens.forEach(function (tk, i) {
+      tokenIndex[tk.key] = i;
+    });
+    nodes.forEach(function (node) {
+      if (!range.intersectsNode(node) || seen[node.dataset.key || node.textContent]) return;
+      seen[node.dataset.key || node.textContent] = true;
+      heParts.push((node.textContent || '').trim());
+      if (node.classList.contains('w')) {
+        // gemara words use the english of the translation segment each word falls in
+        var segIdx =
+          tokenIndex[node.dataset.key] === undefined
+            ? -1
+            : translationIndexAt(tokenIndex[node.dataset.key]);
+        var seg = segIdx >= 0 ? D.translations[segIdx] : null;
+        if (seg && seg.en) {
+          if (!segPicked[segIdx]) {
+            segPicked[segIdx] = 0;
+            segOrder.push(segIdx);
+            enParts.push(null); // filled in below once we know how much was selected
+          }
+          segPicked[segIdx]++;
+        }
+      } else if (node.dataset.hasEn === '1' && node.dataset.ci != null) {
+        var commentKey = node.dataset.src + ':' + node.dataset.ci;
+        if (seenComment[commentKey]) return;
+        seenComment[commentKey] = true;
+        var list = node.dataset.src === 'rashi' ? D.rashi : D.tosafot;
+        var c = list[+node.dataset.ci];
+        if (c && c.en) enParts.push(c.en);
+      }
+    });
+    if (!heParts.length) return null;
+    // a segment can run a whole paragraph, if only part of it is selected
+    // keep the start of its english instead of pasting all of it under a few words
+    var si = 0;
+    enParts = enParts.map(function (part) {
+      if (part !== null) return part;
+      var idx = segOrder[si++],
+        seg = D.translations[idx],
+        r = seg._range,
+        size = r ? r[1] - r[0] + 1 : 0;
+      return segPicked[idx] < size ? shortEnglish(seg.en, 300) : seg.en;
+    });
+    return {
+      type: 'passage',
+      ref: dafLabel(D.id),
+      he: heParts.join(' '),
+      en: enParts.join(' '),
+      url: gemaraUrlForHere(),
+      license: D.translations[0] && D.translations[0].credit ? D.translations[0].credit : '',
+    };
+  }
+  // cuts english to about max chars at a word break + adds an ellipsis
+  function shortEnglish(text, max) {
+    text = String(text || '').trim();
+    if (text.length <= max) return text;
+    var cut = text.slice(0, max);
+    var space = cut.lastIndexOf(' ');
+    if (space > max * 0.6) cut = cut.slice(0, space);
+    return cut.replace(/[\s,;:.\-\u2013\u2014]+$/, '') + '…';
+  }
+  function showToast(text) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = text;
+    t.classList.add('show');
+    setTimeout(function () {
+      t.classList.remove('show');
+    }, 2600);
+  }
+  // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires
+  function openSheetMenu(rect, block, focusMenu) {
+    closeSheetMenu();
+    sheetMenu = el('div', 'sheet-menu');
+    sheetMenu.setAttribute('role', 'menu');
+    var add = el('button', null, 'Add to sheet');
+    add.type = 'button';
+    add.setAttribute('role', 'menuitem');
+    add.addEventListener('click', function () {
+      closeSheetMenu();
+      if (!block || !window.IYUN_SHEET_DRAFT) return;
+      var result = window.IYUN_SHEET_DRAFT.addPassage(block);
+      showToast(
+        result.ok
+          ? 'Added to your sheet draft (' + result.count + '). Open Notes to arrange and publish.'
+          : result.error === 'duplicate'
+            ? 'That passage is already in your sheet draft.'
+            : result.error === 'full'
+              ? 'The sheet draft is full. Open Notes to publish or clear it.'
+              : 'Could not save the draft.'
+      );
+      window.getSelection().removeAllRanges();
+    });
+    sheetMenu.appendChild(add);
+    document.body.appendChild(sheetMenu);
+    // menu goes above the first selected line so it doesnt cover the selection, or under the last line if theres no room (header takes the top 58px)
+    var menuH = sheetMenu.offsetHeight || 52,
+      menuW = sheetMenu.offsetWidth || 190;
+    var top = rect.first.top - menuH - 8;
+    if (top < 58) top = rect.last.bottom + 8;
+    top = Math.min(top, window.innerHeight - menuH - 8);
+    var left = rect.box.left + rect.box.width / 2 - menuW / 2;
+    sheetMenu.style.left = Math.max(8, Math.min(window.innerWidth - menuW - 8, left)) + 'px';
+    sheetMenu.style.top = Math.max(58, top) + 'px';
+    if (focusMenu) add.focus();
+  }
+  // whole box of the selection + its first and last line, used to place the menu
+  function selectionRect() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    var range = sel.getRangeAt(0),
+      box = range.getBoundingClientRect();
+    if (!box || !(box.width || box.height)) return null;
+    var lines = Array.prototype.filter.call(range.getClientRects(), function (r) {
+      return r.width && r.height;
+    });
+    if (!lines.length) lines = [box];
+    lines.sort(function (a, b) {
+      return a.top - b.top;
+    });
+    return { box: box, first: lines[0], last: lines[lines.length - 1] };
+  }
+  function offerSheet(focusMenu) {
+    var block = passageFromSelection(),
+      rect = block && selectionRect();
+    if (block && rect) openSheetMenu(rect, block, focusMenu);
+  }
+  var mouseDown = false,
+    selTimer = null;
+  R.grid.addEventListener('mousedown', function () {
+    mouseDown = true;
+  });
+  document.addEventListener('mouseup', function () {
+    mouseDown = false;
+  });
+  R.grid.addEventListener('mouseup', function (e) {
+    if (e.button !== 0) return;
+    setTimeout(function () {
+      offerSheet(true);
+    }, 10);
+  });
+  // touch screens select w/ a long press + drag handles, which never fire mouseup on the grid
+  // so the menu also opens once the selection stops changing
+  document.addEventListener('selectionchange', function () {
+    clearTimeout(selTimer);
+    if (mouseDown) return;
+    selTimer = setTimeout(function () {
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
+      if (sheetMenu && document.activeElement && sheetMenu.contains(document.activeElement)) return;
+      offerSheet(false);
+    }, 450);
+  });
+  R.grid.addEventListener(
+    'touchend',
+    function () {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(function () {
+        offerSheet(false);
+      }, 450);
+    },
+    { passive: true }
+  );
+  function closeIfOutside(e) {
+    if (sheetMenu && !sheetMenu.contains(e.target)) closeSheetMenu();
+  }
+  document.addEventListener('mousedown', closeIfOutside);
+  document.addEventListener('touchstart', closeIfOutside, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSheetMenu();
   });
 })();

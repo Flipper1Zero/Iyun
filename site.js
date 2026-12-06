@@ -56,6 +56,39 @@
       '</small>';
     $('appCards').append(card);
   });
+  // learning progress from progress.js
+  // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
+  const progress = window.IYUN_PROGRESS;
+  function resumeLink(className) {
+    const last = progress && progress.last();
+    if (!last) return null;
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = progress.href(last.title, last.daf);
+    const kicker = document.createElement('span');
+    kicker.className = 'resume-kicker';
+    kicker.textContent = 'Continue learning';
+    const strong = document.createElement('strong');
+    strong.textContent = last.title + ' ' + last.daf;
+    a.append(kicker, strong);
+    const bar = progress.miniBar(last.title);
+    if (bar) {
+      const sum = progress.summary(last.title);
+      const small = document.createElement('small');
+      small.textContent = sum.learned + ' of ' + sum.total + ' amudim learned';
+      a.append(bar, small);
+    }
+    return a;
+  }
+  function renderResume() {
+    const link = resumeLink('resume-card');
+    $('resumeSlot').replaceChildren(...(link ? [link] : []));
+  }
+  renderResume();
+  window.addEventListener('iyun:progress', () => {
+    renderResume();
+    if (!$('library').hidden && !selected) renderGroups();
+  });
   // The library overlay shows one category at a time; `selected` is the open book, if any.
   let category = 'Tanach',
     selected = null;
@@ -95,6 +128,10 @@
     const root = $('libraryBody');
     root.replaceChildren();
     if (category.startsWith('Talmud')) root.append(talmudSubtabs());
+    if (category === 'Talmud') {
+      const resume = resumeLink('resume-row');
+      if (resume) root.append(resume);
+    }
     root.append(bookGroups());
     // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
     if (!window.IYUN_LIB.names)
@@ -152,6 +189,10 @@
       s.className = 'na';
       s.textContent = 'not in open library';
       b.append(s);
+    }
+    if (category === 'Talmud' && progress) {
+      const bar = progress.miniBar(progress.titleFor(book));
+      if (bar) b.append(bar);
     }
     b.onclick = () => showBook(book, groupName);
     return b;
@@ -235,7 +276,8 @@
     return { detail, edition, sections, note };
   }
   // One heading and its grid of links. A directory entry links to whole books, otherwise to sections of this book.
-  function sectionBlock(part, book, group, directory) {
+  // in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
+  function sectionBlock(part, book, group, directory, checklist) {
     const block = document.createElement('section');
     block.className = 'detail-section';
     const h = document.createElement('h3');
@@ -243,16 +285,81 @@
     block.append(h);
     const grid = document.createElement('div');
     grid.className = 'detail-grid';
+    const tractate = !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
     part.refs.forEach((ref) => {
-      const a = document.createElement('a');
-      a.href = directory
-        ? bookTarget(ref, category, null, group)
-        : bookTarget(book, category, ref, group);
-      a.textContent = ref;
-      grid.append(a);
+      const learned = !!tractate && progress.isLearned(tractate, ref);
+      let cell;
+      if (checklist && tractate) {
+        cell = document.createElement('button');
+        cell.type = 'button';
+        cell.setAttribute('aria-pressed', String(learned));
+        cell.onclick = () => {
+          const on = progress.toggle(tractate, ref).learned[ref];
+          cell.setAttribute('aria-pressed', String(!!on));
+          cell.classList.toggle('learned', !!on);
+          updateDetailProgress(tractate);
+        };
+      } else {
+        cell = document.createElement('a');
+        cell.href = directory
+          ? bookTarget(ref, category, null, group)
+          : bookTarget(book, category, ref, group);
+        if (learned) cell.setAttribute('aria-label', ref + ', learned');
+      }
+      cell.textContent = ref;
+      cell.classList.toggle('learned', learned);
+      grid.append(cell);
     });
     block.append(grid);
     return block;
+  }
+  // summary line at the top of a tractate: a bar, a count, a resume link + the checklist switch
+  function detailProgress(tractate, total, onChecklist) {
+    progress.setTotal(tractate, total);
+    const box = document.createElement('div');
+    box.className = 'detail-progress';
+    box.id = 'detailProgress';
+    const text = document.createElement('span');
+    text.className = 'detail-progress-text';
+    const track = document.createElement('span');
+    track.className = 'progress-mini wide';
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', tractate + ' progress');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.append(document.createElement('span'));
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'detail-checklist';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.textContent = 'Checklist';
+    toggle.title = 'Mark amudim as learned by hand';
+    toggle.onclick = () => {
+      const on = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(on));
+      toggle.textContent = on ? 'Done' : 'Checklist';
+      onChecklist(on);
+    };
+    box.append(track, text, toggle);
+    const last = progress.last();
+    if (last && last.title === tractate) {
+      const resume = document.createElement('a');
+      resume.className = 'detail-resume';
+      resume.href = progress.href(last.title, last.daf);
+      resume.textContent = 'Continue at ' + last.daf;
+      box.append(resume);
+    }
+    return box;
+  }
+  function updateDetailProgress(tractate) {
+    const box = $('detailProgress');
+    if (!box) return;
+    const sum = progress.summary(tractate);
+    box.querySelector('.detail-progress-text').textContent =
+      sum.learned + ' of ' + sum.total + ' amudim learned · ' + sum.percent + '%';
+    const track = box.querySelector('.progress-mini');
+    track.setAttribute('aria-valuenow', String(sum.percent));
+    track.firstChild.style.width = sum.percent + '%';
   }
   async function showBook(book, group) {
     selected = book;
@@ -270,9 +377,21 @@
           'This title is unavailable here because it is not in the open text library.';
         return;
       }
-      result.groups.forEach((part) =>
-        panel.sections.append(sectionBlock(part, book, group, result.directory))
-      );
+      const drawSections = (checklist) =>
+        panel.sections.replaceChildren(
+          ...result.groups.map((part) => sectionBlock(part, book, group, result.directory, checklist))
+        );
+      drawSections(false);
+      if (category === 'Talmud' && !result.directory && progress) {
+        // progress is saved under the librarys title, which needs the name list
+        await window.IYUN_LIB.load().catch(() => {});
+        if (selected !== book) return;
+        const tractate = progress.titleFor(book),
+          total = result.groups.reduce((n, part) => n + part.refs.length, 0);
+        panel.sections.before(detailProgress(tractate, total, drawSections));
+        updateDetailProgress(tractate);
+        if (window.IYUN_PACKS) panel.sections.before(window.IYUN_PACKS.control(tractate));
+      }
       panel.note.textContent = '';
     } catch {
       panel.note.textContent = 'Could not load sections. Check the library build.';
@@ -360,30 +479,126 @@
       .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
+  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader
+  // search-list.js handles arrows + enter
+  const resultsList = window.IYUN_SEARCH_LIST
+    ? window.IYUN_SEARCH_LIST.attach($('searchInput'), $('searchResults'), {
+        label: 'Search results',
+      })
+    : null;
+  let searchRun = 0,
+    talmudResult = null;
+  function resultGroup(label) {
+    const group = document.createElement('div');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label);
+    const title = document.createElement('div');
+    title.className = 'site-search-group';
+    title.setAttribute('aria-hidden', 'true');
+    title.textContent = label;
+    group.append(title);
+    return group;
+  }
   function renderSearch() {
     const raw = $('searchInput').value.trim(),
-      root = $('searchResults');
+      root = $('searchResults'),
+      run = ++searchRun;
+    talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
+    talmudResult = null;
     root.replaceChildren();
     // Starts the MiniSearch load in the background. Results fall back to substring matching until it is ready.
     loadSearchIndex();
     if (!raw) {
-      const p = document.createElement('p');
-      p.textContent =
-        'Search the book library by English or Hebrew name, or enter Hebrew text to search Berakhot.';
-      root.append(p);
+      $('searchHint').textContent =
+        'Search the book library by English or Hebrew name, or type Hebrew to search the text of every tractate.';
+      resultsList?.reset();
       return;
     }
     const hits = findBooks(raw);
-    hits.forEach((x) => root.append(bookHitLink(x)));
-    if (!hits.length) {
-      const p = document.createElement('p');
-      p.textContent = 'No book matches. Try another spelling, or search the text below.';
-      root.append(p);
+    $('searchHint').textContent = hits.length
+      ? ''
+      : 'No book matches. Try another spelling, or search the text below.';
+    if (hits.length) {
+      const books = resultGroup('Books');
+      hits.forEach((x) => books.append(bookHitLink(x)));
+      root.append(books);
     }
-    root.append(gemaraSearchLink(raw));
+    const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
+    const talmud = resultGroup('Talmud');
+    if (hebrew) {
+      const waiting = document.createElement('p');
+      waiting.className = 'site-search-wait';
+      waiting.textContent = 'Searching every tractate…';
+      talmud.append(waiting);
+      searchTalmud(raw, run, talmud, waiting);
+    }
+    talmud.append(gemaraSearchLink(raw));
+    root.append(talmud);
+    resultsList?.reset();
+  }
+  // daf-search.js + its index only load once someone types hebrew here
+  let dafSearchLoading = null;
+  function loadDafSearch() {
+    if (window.IYUN_DAF_SEARCH) return Promise.resolve(window.IYUN_DAF_SEARCH);
+    dafSearchLoading ||= new Promise((ok, no) => {
+      const sc = document.createElement('script');
+      sc.src = 'daf-search.js';
+      sc.onload = () => ok(window.IYUN_DAF_SEARCH);
+      sc.onerror = () => {
+        dafSearchLoading = null;
+        no(new Error('Could not load daf-search.js'));
+      };
+      document.head.append(sc);
+    });
+    return dafSearchLoading;
+  }
+  async function searchTalmud(raw, run, group, waiting) {
+    try {
+      const S = await loadDafSearch();
+      if (run !== searchRun) return;
+      const result = await S.search(raw);
+      if (run !== searchRun) return;
+      talmudResult = result;
+      const hits = await result.more(6, { budget: 300 });
+      if (run !== searchRun) return;
+      waiting.remove();
+      const link = group.lastChild;
+      hits.forEach((h) => group.insertBefore(talmudHitLink(S, h, raw), link));
+      if (!hits.length) {
+        const none = document.createElement('p');
+        none.className = 'site-search-wait';
+        none.textContent = result.done
+          ? 'No matches in the Talmud text.'
+          : 'No matches in the first ' + result.scanned + ' places. Search the whole Talmud below to keep going.';
+        group.insertBefore(none, link);
+      }
+      resultsList?.refresh();
+    } catch {
+      if (run === searchRun) waiting.textContent = 'The Talmud search index is not available here.';
+    }
+  }
+  function talmudHitLink(S, h, raw) {
+    const a = document.createElement('a');
+    a.setAttribute('role', 'option');
+    a.className = 'talmud-hit';
+    a.href = S.href(h, raw);
+    const strong = document.createElement('strong');
+    strong.textContent = h.tractate + ' ' + h.daf;
+    const snip = document.createElement('span');
+    snip.className = 'talmud-snip';
+    snip.lang = 'he';
+    snip.dir = 'rtl';
+    const mark = document.createElement('mark');
+    mark.textContent = h.snippet.match;
+    snip.append(h.snippet.before, mark, h.snippet.after);
+    const small = document.createElement('small');
+    small.textContent = h.source.charAt(0) + h.source.slice(1).toLowerCase();
+    a.append(strong, snip, small);
+    return a;
   }
   function bookHitLink(x) {
     const a = document.createElement('a');
+    a.setAttribute('role', 'option');
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
     strong.textContent = x.name;
@@ -392,12 +607,13 @@
     a.append(strong, small);
     return a;
   }
-  // Full-text search of the Gemara goes through the reader, so it is always offered last.
+  // every match opens in the daf readers search (set to all tractates) so its always offered last
   function gemaraSearchLink(raw) {
     const daf = document.createElement('a');
-    daf.href = 'gemara.html?search=' + encodeURIComponent(raw);
+    daf.setAttribute('role', 'option');
+    daf.href = 'gemara.html?search=' + encodeURIComponent(raw) + '&scope=all';
     const strong = document.createElement('strong');
-    strong.textContent = 'Search Berakhot for “' + raw + '”';
+    strong.textContent = 'Search the whole Talmud for “' + raw + '”';
     const small = document.createElement('small');
     small.textContent = 'Gemara, Rashi, Tosafot';
     daf.append(strong, small);

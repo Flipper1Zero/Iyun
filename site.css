@@ -891,3 +891,221 @@ html.cloud-off [data-cloud-only] {
 .site-search .site-search-results a {
   color: #2b3440;
 }
+/* learning progress: continue card, tractate bars + learned amudim */
+.resume-slot:empty {
+  display: none;
+}
+.resume-card,
+.resume-row {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #8c9bf366;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff17, #7f8dff12);
+  color: #eef2ff;
+  padding: 10px 22px 12px;
+  min-width: 220px;
+}
+.resume-card {
+  margin: -18px 0 42px;
+}
+.resume-row {
+  display: flex;
+  max-width: 340px;
+  margin: 0 auto 26px;
+}
+.resume-card:hover,
+.resume-row:hover,
+.resume-card:focus-visible,
+.resume-row:focus-visible {
+  background: linear-gradient(180deg, #ffffff2e, #8c9bff1c);
+  color: #fff;
+}
+.resume-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b7c6e4;
+}
+.resume-card strong,
+.resume-row strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+.resume-card small,
+.resume-row small {
+  color: #b9c2de;
+  font-size: 12px;
+}
+.progress-mini {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 4px;
+  margin: 4px auto 0;
+  border-radius: 999px;
+  background: #ffffff26;
+  overflow: hidden;
+}
+.progress-mini > span {
+  display: block;
+  height: 100%;
+  background: #6fe0a0;
+  border-radius: inherit;
+}
+.book-button .progress-mini {
+  margin: 4px auto 2px;
+  max-width: 70%;
+}
+.progress-mini.wide {
+  max-width: 260px;
+  margin: 0;
+  flex: 1;
+}
+.detail-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  max-width: 770px;
+  margin: 30px auto -20px;
+  font-size: 13px;
+  color: #b9c2de;
+}
+.detail-checklist,
+.detail-resume {
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: transparent;
+  color: #eef2ff;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.detail-checklist[aria-pressed='true'] {
+  background: #6fe0a033;
+  border-color: #6fe0a0;
+}
+.detail-grid button {
+  border: 1px solid #ffffff44;
+  background: #ffffff0c;
+  border-radius: 2px;
+  padding: 8px 3px;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  cursor: pointer;
+}
+.detail-grid .learned {
+  border-color: #6fe0a0aa;
+  background: #6fe0a026;
+}
+.detail-grid .learned::after {
+  content: ' ✓';
+  color: #6fe0a0;
+}
+/* search: hint line, group labels, talmud hits + the keyboard selection */
+.site-search-hint {
+  margin: 0;
+  padding: 12px 24px 0;
+  color: #667;
+  font-size: 13px;
+}
+.site-search-hint:empty {
+  display: none;
+}
+.site-search-group {
+  padding: 10px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #667;
+}
+.site-search-wait {
+  padding: 6px 14px !important;
+  font-size: 13px;
+}
+.site-search-results a.active {
+  background: #edf4ff;
+  box-shadow: inset 3px 0 0 #3b6fd8;
+}
+.site-search-results a.talmud-hit {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+}
+.talmud-snip {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 15px;
+  color: #2b3440;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talmud-snip mark {
+  background: #f4cf1a88;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+@media (max-width: 600px) {
+  .site-search-results a.talmud-hit {
+    grid-template-columns: 1fr auto;
+  }
+  .talmud-snip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
+}
+/* offline pack control on a tractates page */
+.book-detail .pack-control {
+  max-width: 520px;
+  margin: 34px auto -24px;
+  font-size: 13px;
+  color: #b9c2de;
+}
+.book-detail .pack-status {
+  margin: 0 0 8px;
+}
+.book-detail .pack-bar {
+  height: 5px;
+  margin: 0 auto 10px;
+  max-width: 320px;
+  border-radius: 999px;
+  background: #ffffff26;
+  overflow: hidden;
+}
+.book-detail .pack-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #8fc4ff;
+}
+.book-detail .pack-button {
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: transparent;
+  color: #eef2ff;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.book-detail .pack-button:hover:not(:disabled) {
+  background: #ffffff1c;
+}
+/* phone: checklist cells + the buttons next to them are full size tap targets */
+@media (max-width: 700px) {
+  .detail-grid button,
+  .detail-checklist,
+  .detail-resume,
+  .pack-button {
+    min-height: 44px;
+  }
+}
