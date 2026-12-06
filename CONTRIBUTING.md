@@ -19,12 +19,17 @@ Please run these:
     npm run meta:check          # shared <head> is in sync; `npm run meta` rewrites it
     npm run test:api            # accounts, sheets, groups, live events (Node server)
     npm run smoke               # browser tests; needs Playwright and Chromium
+    npm run check:precache      # the service worker's offline list covers every page's scripts and styles
+    npm run test:layout         # print layouts per kind of book
+    npm run test:compare        # compare page
+    npm run test:review         # review scripts
+    npm run test:lexicon        # dictionary builder + card (fixtures only)
 
 CI runs the same checks, so you will hear about any failure either way.
 
 ## Where help matters most
 
-1. **Reviewing annotations.** The Shakla v'Tarya markup in `annotations/` was drafted with machine help, and nobody has signed it off yet. To review a daf, check its ranges and roles against the Hebrew. Then follow the sign-off steps in the README, which use `npm run annotations:signoff`. The script records the reviewer and the date. Never mark a daf reviewed unless you have actually checked it.
+1. **Reviewing annotations.** The Shakla v'Tarya markup in `annotations/` was drafted with machine help, and nobody has signed it off yet. To review a daf, check its ranges and roles against the Hebrew. Then follow the steps in [docs/REVIEW.md](docs/REVIEW.md) and the README, which use `npm run annotations:signoff`. The script records the reviewer and the date. Never mark a daf reviewed unless you have actually checked it.
 2. **Open sources.** We want better English translations under open licenses, and we are missing some titles.
 3. **Bugs and accessibility.** Keyboard use, screen readers, phones, and Hebrew and right-to-left layout all need attention.
 
