@@ -30,6 +30,10 @@ The Shakla v'Tarya (argument-structure) annotations are **drafts**. They were pr
 
 They are offered under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because the Hebrew text they annotate is itself CC BY-SA on Wikisource.
 
+## Dictionary (none shipped yet)
+
+The tap-a-word dictionary has no data in this repository or in the built site. If one is added (for example Jastrow's _Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature_, 1903, public domain as a book), its source, its license and the license of the specific digitization must be confirmed first and credited here. The builder refuses entries that carry no license, and the card shows the dictionary's name and license. See `docs/DICTIONARY.md`.
+
 ## Trademarks
 
 Iyun is independent. Sefaria did not make it, endorse it, or run it. "Sefaria" is the name of its owner. We use the name only to say where the texts came from and what Iyun works with.

@@ -55,6 +55,13 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:progress` checks the learned list for each tractate: marking an amud by hand and after a few minutes of reading, the checklist, the resume card, and how two devices merge their progress through the Node server.
 - `npm run test:search` checks the search index and both searches (the reader's and the home page's) driven only from the keyboard, with axe on the open results.
 - `npm run test:packs` saves a tractate for offline use, then reads it with the network off through the real service worker.
+- `npm run check:precache` checks that the service worker's offline list has every script and style the pages load, so no page opens blank offline.
+- `npm run test:layout` checks which print layout each kind of book gets, and the Rema, responsa and Tosefta details against the real data.
+- `npm run test:compare` checks the compare page: two readers side by side, each moving on its own, swap, the picker, and stacking on a phone.
+- `npm run test:review` checks the review scripts: an AI check never approves a daf, and sign-off and revoke work.
+- `npm run test:lexicon` checks the dictionary builder and the tap-a-word card. It uses made-up fixtures only.
+
+What no automated test can cover (a real phone, a real screen reader) is in [docs/TESTING.md](docs/TESTING.md), with a checklist.
 
 Builds should be repeatable. The menu-name lookups live in `scripts/name-resolution.json`, and the calendar lives in `scripts/calendar-snapshot.json`. That way CI does not depend on Sefaria's live API. The API rate-limits CI runners, and once it quietly dropped hundreds of titles. A failed lookup now stops the build. To refresh the data, run `node scripts/build-texts.mjs --refresh-names` and `npm run build:calendar`. Then copy the new `texts/calendar.json` over the snapshot.
 
@@ -99,6 +106,10 @@ Known limits of the generator:
 
 Other pieces: the daily links (Weekly Parasha and Today's Daf) read a static calendar built from Sefaria's public calendar data. It currently runs to 2027-06-07 for Daf Yomi and to June 2028 for the parasha. After those dates the shortcuts keep their default targets. `npm run build:calendar` picks up later dates once the source has them. The Bereishit sample page (`markup.html`) shows five verses with word marking and a structure map.
 
+Compare two texts side by side with the Compare button on the daf and book pages (`compare.html`). Each pane is the normal reader with its own place and picker, and the address holds both, so a comparison can be shared. On a phone the panes stack.
+
+Tapping a word can open a dictionary card, but **the site ships with no dictionary data yet**. Nothing is shown until a licensed dump is supplied. See [docs/DICTIONARY.md](docs/DICTIONARY.md) for what was checked and what is needed. Plans for teacher tools, phrase-based notes and shiur rooms are proposals only, in [docs/proposals/](docs/proposals/).
+
 The study drawer has local tools: Markup, Punctuate, Flowcharts, Sync, Writer, TouchQuiz, Collections, Chavruta, Media, Live, Networks, and a text search called Golem. They save in your browser. Live follows a section between tabs, or between devices when you are signed in.
 
 ## Shakla v'Tarya markup and review
@@ -107,7 +118,7 @@ The study drawer has local tools: Markup, Punctuate, Flowcharts, Sync, Writer, T
 
 The validator also rejects mechanically repeated fixed-width ranges. Full word coverage does not prove the structure is right, so someone who knows the text has to read each daf.
 
-To review a daf, open [review.html](review.html). It lists every daf as reviewed, draft, or not yet drafted, and links into the reader. Check the daf against the Hebrew. Then download the sign-off file from that page. A maintainer applies it with `npm run annotations:signoff -- file.json`. The script refuses unless the daf is a draft whose Hebrew is unchanged. It records the reviewer and the date. A reviewed record must name its reviewer and a `reviewedAt` date in YYYY-MM-DD form. `npm run build:review-index` regenerates `annotations/index.json`, the data behind that page. The full build runs it for you.
+To review a daf, open [review.html](review.html). It lists the dapim waiting on a person in a set order, shows each as reviewed, AI-checked, AI-flagged, draft, or not yet drafted, and links into the reader. An AI check never counts as a review. The full steps, including how to record an AI check, are in [docs/REVIEW.md](docs/REVIEW.md). Check the daf against the Hebrew. Then download the sign-off file from that page. A maintainer applies it with `npm run annotations:signoff -- file.json`. The script refuses unless the daf is a draft whose Hebrew is unchanged. It records the reviewer and the date. A reviewed record must name its reviewer and a `reviewedAt` date in YYYY-MM-DD form. `npm run build:review-index` regenerates `annotations/index.json`, the data behind that page. The full build runs it for you.
 
 Tools for working on drafts:
 
