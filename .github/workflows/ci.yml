@@ -49,6 +49,8 @@ jobs:
         run: npm run verify
       - name: Verify Shakla v'Tarya annotations
         run: npm run verify:annotations
+      - name: Service worker precache covers every page's scripts and styles
+        run: npm run check:precache
       - name: Page metadata is in sync
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
