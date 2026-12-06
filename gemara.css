@@ -362,7 +362,7 @@ body {
 .daf-head {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  align-items: last baseline;
   padding: 2px 6px 11px;
   font-family: 'Frank Ruhl Libre', serif;
   color: var(--ink);
@@ -573,10 +573,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 .col-commentary p::after {
   content: ' ';
 }
-#colTosafot {
-  position: relative;
-  top: -2px;
-}
+/* tosafot used to be nudged up 2px, which left its 1st line higher than rashi's (measured), so now all 3 start level */
 
 /* Side margins */
 .col-margin {
