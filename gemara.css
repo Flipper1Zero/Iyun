@@ -21,7 +21,7 @@
   --bg: #f6efe0;
   --page: #faf4e6;
   --ink: #2c2415;
-  --ink-soft: #7b6e58;
+  --ink-soft: #66593f; /* dark enough for 4.5:1 on the sepia bars */
   --rule: #e7dcc6;
   --panel: #faf4e6;
   --panel-edge: #e7dcc6;
@@ -195,6 +195,124 @@ body {
   color: var(--ink);
 }
 
+/* thumb friendly prev/next on phone (the page rail is hidden there) */
+.mobile-amud {
+  display: none;
+  position: fixed;
+  z-index: 26;
+  inset-inline: 0;
+  /* gemara.js sets --amud-bar-bottom from the strips real height so the bar never covers it */
+  bottom: var(--amud-bar-bottom, calc(118px + env(safe-area-inset-bottom, 0px)));
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  pointer-events: none;
+}
+.mobile-amud button {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid var(--chrome-edge);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  color: var(--ink);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mobile-amud button:disabled {
+  opacity: 0.35;
+}
+.mobile-amud button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* current daf in the header, tapping it opens the daf jump */
+.top-daf {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.top-daf:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.top-daf-caret {
+  font-size: 10px;
+}
+.jump-msg:empty {
+  display: none;
+}
+.jump-msg {
+  color: #b42318;
+}
+
+.daf-jump-wrap {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.daf-jump-wrap input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.daf-jump-wrap input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.daf-jump-wrap button {
+  white-space: nowrap;
+}
+
+.sheet-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 180px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--chrome-edge);
+  background: var(--panel);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.sheet-menu button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.sheet-menu button:hover,
+.sheet-menu button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  outline: none;
+}
+
 /* Daf navigator inside the control center */
 .daf-nav {
   display: flex;
@@ -362,30 +480,39 @@ body.show-margins .col-margin {
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .w[data-cat] {
-  background: color-mix(in srgb, var(--fill) 70%, transparent);
+  background: color-mix(in srgb, var(--fill) 52%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 body:has(.daf-head) .col-main .w[data-cat] {
-  background: linear-gradient(
-    to bottom,
-    transparent 39%,
-    color-mix(in srgb, var(--c) 85%, #fff) 39% 64%,
-    transparent 64%
-  );
+  background: color-mix(in srgb, var(--c) 22%, var(--panel));
 }
 body.mode-single .w[data-cat]:not([data-cat-active]),
 body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   background: transparent !important;
 }
+:root[data-theme='sepia'] .w[data-cat] {
+  background: color-mix(in srgb, var(--fill) 48%, #f5eed8);
+}
+:root[data-theme='night'] .w[data-cat] {
+  background: color-mix(in srgb, var(--fill) 38%, #0f1424);
+}
 /* Highlight for the phrase currently read in the translation. It sits on top of any markup color. */
-/* Bright yellow for the reading focus. */
 .w.xl-active,
 .cw.xl-active {
-  box-shadow: inset 0 0 0 100px rgba(255, 236, 0, 0.85);
+  background: color-mix(in srgb, #ffe94d 72%, transparent);
+  box-shadow: none;
   border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+:root[data-theme='sepia'] .w.xl-active,
+:root[data-theme='sepia'] .cw.xl-active {
+  background: color-mix(in srgb, #ffe94d 62%, #f5eed8);
 }
 :root[data-theme='night'] .w.xl-active,
 :root[data-theme='night'] .cw.xl-active {
-  box-shadow: inset 0 0 0 100px rgba(255, 236, 0, 0.65);
+  background: color-mix(in srgb, #ffe94d 45%, #1a2038);
 }
 
 /* Ornament at the start of a perek */
@@ -637,9 +764,14 @@ body.control-hidden .xlation {
   line-height: 1.35;
   color: var(--ink-soft);
 }
-.xl-en strong {
+.xl-en strong,
+.xl-en .xl-literal {
   color: var(--ink);
   font-weight: 700;
+}
+.xl-en .xl-plain {
+  font-weight: 400;
+  color: var(--ink-soft);
 }
 .xl-he {
   font-size: var(--translation-size, 16px);
@@ -709,13 +841,18 @@ body.control-hidden .markbar {
   color: color-mix(in srgb, var(--c) 55%, #000);
   display: inline-flex;
   align-items: center;
-  gap: 0;
+  gap: 6px;
   padding: 3px 7px;
   border: 1px solid transparent;
   border-radius: 6px;
+  cursor: pointer;
 }
 .mb-cat .chip {
-  display: none;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--c);
 }
 .mb-cat.is-current {
   border-color: var(--c);
@@ -1149,6 +1286,9 @@ body.control-hidden .control {
   margin: 0 0 12px;
   font-weight: 700;
 }
+.row[hidden] {
+  display: none;
+}
 .row {
   display: flex;
   align-items: center;
@@ -1210,10 +1350,22 @@ body.control-hidden .control {
   line-height: 1.5;
 }
 
+/* only needs its own close button when it covers the whole page (phones) */
+.ctl-close {
+  display: none;
+}
+
 /* Smaller screens */
 @media (max-width: 900px) {
   :root {
     --control-w: 100%;
+  }
+  .ctl-close {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 14px;
+    font-weight: 600;
   }
   .layout {
     flex-direction: column;
@@ -1234,6 +1386,26 @@ body.control-hidden .control {
   }
   .page-rail {
     display: none;
+  }
+  .mobile-amud {
+    display: flex;
+  }
+  /* amud buttons above the strip are the only prev/next on a phone (phrases are still there by tapping the text, so the strips own arrows are hidden here) */
+  .xlation .xl-chev {
+    display: none;
+  }
+  .mb-modes button,
+  .mb-cat {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mb-close {
+    position: relative;
+  }
+  .mb-close::before {
+    content: '';
+    position: absolute;
+    inset: -13px;
   }
   .fab-apps {
     display: grid;
@@ -1258,16 +1430,6 @@ body.control-hidden .control {
   .xlation-expanded .xl-text {
     width: 100%;
     margin: 0;
-  }
-  .xlation-expanded .xl-chev {
-    position: absolute;
-    top: 7px;
-  }
-  .xlation-expanded #xlPrev {
-    left: 16px;
-  }
-  .xlation-expanded #xlNext {
-    right: 16px;
   }
   .xlation-expanded .xl-expand {
     position: absolute;
@@ -1346,8 +1508,12 @@ body.control-hidden .control {
     justify-content: center;
   }
   #bookmarkBtn,
-  #controlToggle {
+  #controlToggle,
+  .top-daf-name {
     display: none;
+  }
+  .top-daf {
+    padding: 4px 8px;
   }
   .fab-annotate {
     display: none;
@@ -1398,6 +1564,16 @@ body.control-hidden .control {
   }
   .xlation {
     bottom: 105px;
+  }
+  /* covers the gap under the markup bar so text doesnt scroll through it */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: auto 0 0;
+    height: 45px;
+    z-index: 23;
+    pointer-events: none;
+    background: var(--chrome);
   }
   .xlation:not(.xlation-expanded) {
     padding-block: 5px;
@@ -1585,4 +1761,216 @@ kbd {
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 0 4px;
+}
+
+/* header buttons + the add to sheet menu are 44px tall on phones and tablets */
+@media (max-width: 900px) {
+  .top-daf {
+    min-height: 44px;
+  }
+  .read-mode-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
+  .sheet-menu button {
+    min-height: 44px;
+  }
+}
+
+/* bigger hit areas on touch screens */
+@media (pointer: coarse) {
+  .top-daf,
+  .sheet-menu button {
+    min-height: 44px;
+  }
+  .read-mode-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .xl-chev {
+    width: 44px;
+    height: 44px;
+  }
+  .mb-modes button,
+  .mb-cat {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mb-close {
+    position: relative;
+  }
+  .mb-close::before {
+    content: '';
+    position: absolute;
+    inset: -13px;
+  }
+}
+
+/* reading mode: gemara at a readable size w/ rashi + tosafot stacked under it, the folio isnt scaled down here so text stays the size the reader picked */
+body.reading-mode .daf {
+  width: 100%;
+  max-width: 760px;
+  zoom: 1;
+}
+/* room at the end so the last lines can scroll up past the floating amud buttons + bars */
+body.reading-mode .reader {
+  padding-bottom: calc(var(--amud-bar-bottom, 220px) + 72px);
+}
+body.reading-mode .daf-head {
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+body.reading-mode .dh-side,
+body.reading-mode .dh-running {
+  font-size: 18px;
+}
+body.reading-mode .dh-running {
+  white-space: normal;
+}
+body.reading-mode .daf-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+body.reading-mode .col-main {
+  order: 0;
+  line-height: 1.6;
+  word-spacing: 2px;
+  text-align: right;
+  text-align-last: right;
+}
+body.reading-mode .col-margin,
+body.reading-mode .daf-bottom {
+  display: none !important;
+}
+body.reading-mode .col-commentary {
+  line-height: 1.6;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+body.reading-mode .col-commentary::before {
+  content: attr(aria-label);
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  direction: ltr;
+  text-align: left;
+}
+body.reading-mode .col-commentary:empty {
+  display: none;
+}
+body.reading-mode .perek {
+  margin: 12px 0 18px;
+}
+body.reading-mode .pk-frame {
+  width: min(300px, 100%);
+}
+body.reading-mode .pk-opener {
+  font-size: 28px;
+}
+.read-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 8px;
+  padding: 4px;
+  cursor: pointer;
+}
+.read-mode-btn[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+/* "Marking: Proof" pill, shows while a category chip is armed */
+.marking-pill {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--chrome-edge);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.marking-pill[hidden] {
+  display: none;
+}
+.marking-pill .chip {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.marking-pill button {
+  appearance: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.is-marking .col-main .w {
+  cursor: crosshair;
+}
+@media (pointer: coarse) {
+  .marking-pill button {
+    min-height: 44px;
+  }
+}
+:root[data-theme='night'] .marking-pill button {
+  color: #0b0f1a;
+}
+
+/* night: the light blue accent + darkened chip colors were too low contrast */
+:root[data-theme='night'] .mb-modes button.active {
+  color: #0b0f1a;
+}
+:root[data-theme='night'] .mb-cat {
+  color: color-mix(in srgb, var(--c) 45%, #fff);
+}
+:root[data-theme='sepia'] .mb-cat {
+  color: color-mix(in srgb, var(--c) 45%, #000);
+}
+:root[data-theme='night'] .topbar .reader-account,
+:root[data-theme='night'] .topbar .reader-divider {
+  color: var(--accent);
+}
+
+/* phone: amud buttons sit in a solid band above the strip so the last visible line is never under a button, scroll padding keeps searched or focused text clear of the bars, and while the marking pill shows the page leaves room at the top */
+@media (max-width: 900px) {
+  .mobile-amud {
+    height: 56px;
+    padding: 6px 8px;
+    background: var(--bg);
+    border-top: 1px solid var(--chrome-edge);
+    transform: translateY(8px); /* sits right on top of the strip */
+  }
+  html {
+    scroll-padding-top: 66px;
+    scroll-padding-bottom: calc(var(--amud-bar-bottom, 220px) + 64px);
+  }
+  body.is-marking .reader {
+    padding-top: 66px;
+  }
+  html:has(body.is-marking) {
+    scroll-padding-top: 122px;
+  }
 }

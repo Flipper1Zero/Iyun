@@ -16,6 +16,7 @@
     complex = false,
     segments = [],
     active = 0,
+    picked = false, // true once the reader picks a line, so + Sheet never adds line 1 by default
     words = [],
     tool = '',
     armed = '',
@@ -138,6 +139,7 @@
       segments = he.map((h, i) => ({ he: h, en: openEnglish ? en[i] || '' : '' }));
       if (!segments.length) segments = en.map((x) => ({ he: '', en: x }));
       active = 0;
+      picked = false;
       render();
       renderPhrase();
       $('sourceInfo').textContent = sourceSummary();
@@ -251,6 +253,7 @@
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));
+    picked = true;
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
@@ -308,7 +311,12 @@
   document.body.dataset.theme = $('theme').value;
   $('settingsToggle').onclick = () => {
     $('controls').hidden = !$('controls').hidden;
+    $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
+  // under 1150px the control center floats over the text, so it starts closed there
+  // (reader sees the text + the + Sheet button first)
+  if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
+  $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   $('notes').oninput = () => write(key('notes'), $('notes').value);
 
   // Bookmarks are one list for all books, keyed by section reference.
@@ -720,6 +728,9 @@
     },
     get active() {
       return active;
+    },
+    get picked() {
+      return picked;
     },
     get displayName() {
       return displayName;

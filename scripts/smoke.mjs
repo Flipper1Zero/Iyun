@@ -1,7 +1,7 @@
 // End-to-end smoke test. It starts server.js against a temporary data folder, drives
 // Chromium through the main user flows, saves screenshots to .smoke/ and exits 1 if
 // anything fails. It needs the built text library first (npm run build:texts && npm run build:dapim)
-// and Playwright (npm i --no-save playwright, or point NODE_PATH at an install).
+// and Playwright w/ its Chromium (npm install, then npx playwright install chromium).
 // Run: node scripts/smoke.mjs
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,14 +11,12 @@ import { createRequire } from 'node:module';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   shots = path.join(root, '.smoke');
 fs.mkdirSync(shots, { recursive: true });
-// Playwright is optional for the project, so fail with install instructions, not a stack trace.
+// playwright is a dev dependency but it may not be installed yet, so this fails w/ install instructions instead of a stack trace
 let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
-  console.error(
-    'Playwright is not installed. Run: npm i --no-save playwright && npx playwright install chromium'
-  );
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
   process.exit(1);
 }
 if (!fs.existsSync(path.join(root, 'texts', 'names.json'))) {
@@ -601,6 +599,34 @@ try {
     );
     ok('no horizontal scroll on phone: ' + u, overflowPx <= 2, 'overflow ' + overflowPx);
   }
+  // a new amud should open at the top even tho the window (not .reader) scrolls on a phone
+  await pm.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
+  await wait(1200);
+  await pm.evaluate(() => window.scrollTo(0, 1500));
+  await wait(150);
+  const scrolledDown = await pm.evaluate(() => window.scrollY);
+  await pm.click('#mobileNext');
+  await wait(500);
+  const afterNext = await pm.evaluate(() => ({
+    y: window.scrollY,
+    reader: document.querySelector('.reader').scrollTop,
+    daf: window.IYUN_READER.daf().dafEn,
+  }));
+  ok(
+    'next amud on phone starts at the top',
+    scrolledDown > 200 && afterNext.y === 0 && afterNext.reader === 0 && afterNext.daf === '10b',
+    JSON.stringify({ scrolledDown, ...afterNext })
+  );
+  await pm.evaluate(() => window.scrollTo(0, 1500));
+  await pm.tap('#jumpBtn');
+  await wait(200);
+  await pm.fill('#dafJump', 'Shabbat 12a');
+  await pm.press('#dafJump', 'Enter');
+  await wait(500);
+  ok(
+    'daf jump on phone starts at the top',
+    (await pm.evaluate(() => window.scrollY + ':' + window.IYUN_READER.daf().dafEn)) === '0:12a'
+  );
   await pm.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1200);
   await pm.click('#sectionsToggle');

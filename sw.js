@@ -3,7 +3,7 @@
    Texts are cached as you open them, up to a limit, so books you have read still open offline.
    /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
    Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v7';
+var VERSION = 'v8';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60;
@@ -35,6 +35,9 @@ var PRECACHE = [
   'i18n.js',
   'cloud.js',
   'site.js',
+  'daf-jump.js',
+  'en-typography.js',
+  'sheet-draft.js',
   'pwa.js',
   'review.js',
   'book.js',

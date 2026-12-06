@@ -12,7 +12,8 @@
     DAF_NOTES_KEY = 'iyun.daf.notes',
     SHEET_DRAFT_KEY = 'iyun.sheet.draft',
     SHEET_TITLE_KEY = 'iyun.sheet.title',
-    MAX_DRAFT_BLOCKS = 60,
+    // same limit the readers use when they add to the draft (sheet-draft.js)
+    MAX_DRAFT_BLOCKS = (window.IYUN_SHEET_DRAFT && window.IYUN_SHEET_DRAFT.maxBlocks) || 60,
     IMPORT_DIVIDER = '\n\n— imported —\n';
 
   function el(tag, cls, text) {

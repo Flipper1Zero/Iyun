@@ -19,15 +19,15 @@
     ['Vayechi', 47, 50],
   ];
   const chapters = [
-    ['Me’ematai', '2a', '13a'],
-    ['Hayah Kore', '13a', '17b'],
-    ['Mi Shemeto', '17b', '26a'],
-    ['Tefillat Hashahar', '26a', '30b'],
-    ['En Omdim', '30b', '35a'],
-    ['Ketzad Mevarkhim', '35a', '45a'],
-    ['Shloshah She’akhlu', '45a', '51b'],
-    ['Elu Devarim', '51b', '54a'],
-    ['Haro’eh', '54a', '64a'],
+    ['מֵאֵימָתַי · פרק א׳', 'Me’ematai', '2a', '13a'],
+    ['הָיָה קוֹרֵא · פרק ב׳', 'Hayah Kore', '13a', '17b'],
+    ['מִי שֶׁמֵּתוֹ · פרק ג׳', 'Mi Shemeto', '17b', '26a'],
+    ['תְּפִלַּת הַשַּׁחַר · פרק ד׳', 'Tefillat Hashahar', '26a', '30b'],
+    ['אֵין עוֹמְדִין · פרק ה׳', 'En Omdim', '30b', '35a'],
+    ['כֵּיצַד מְבָרְכִין · פרק ו׳', 'Ketzad Mevarkhim', '35a', '45a'],
+    ['שְׁלֹשָׁה שֶׁאָכְלוּ · פרק ז׳', 'Shloshah She’akhlu', '45a', '51b'],
+    ['אֵלּוּ דְבָרִים · פרק ח׳', 'Elu Devarim', '51b', '54a'],
+    ['הָרוֹאֶה · פרק ט׳', 'Haro’eh', '54a', '64a'],
   ];
   const editions = {
     'Tanach|Bereishit': 'THE ALBERT ‘BERO’ CHEHEBAR A”H EDITION',
@@ -37,7 +37,7 @@
     if (cat === 'Talmud')
       return (
         'gemara.html?tractate=' +
-        encodeURIComponent(book) +
+        encodeURIComponent(book === 'Brachot' ? 'Berakhot' : book) +
         (ref ? '&daf=' + encodeURIComponent(ref) : '')
       );
     return (
@@ -59,6 +59,26 @@
       out.push(Math.floor(i / 2) + (i % 2 ? 'b' : 'a'));
     return out;
   }
+  function gemaraTitle(book) {
+    return book === 'Brachot' ? 'Berakhot' : book;
+  }
+  function perekGroupsFromDapim(dapim) {
+    const groups = [];
+    let current = null;
+    (dapim || []).forEach((d) => {
+      if (d.perekFirstWord) {
+        if (current && current.refs.length) groups.push(current);
+        current = {
+          name: d.runningHead || d.perekFirstWord + ' פרק',
+          refs: [],
+        };
+      }
+      if (!current) current = { name: 'Daf', refs: [] };
+      if (d.dafEn) current.refs.push(d.dafEn);
+    });
+    if (current && current.refs.length) groups.push(current);
+    return groups;
+  }
   function grouped(ids, book, cat) {
     const valid = new Set(ids);
     if (cat === 'Tanach' && book === 'Bereishit')
@@ -72,11 +92,16 @@
         .filter((g) => g.refs.length);
     if (cat === 'Talmud' && book === 'Brachot')
       return chapters
-        .map(([name, a, b]) => ({ name, refs: amudRange(a, b).filter((x) => valid.has(x)) }))
+        .map(([name, _en, a, b]) => ({ name, refs: amudRange(a, b).filter((x) => valid.has(x)) }))
         .filter((g) => g.refs.length);
     return [{ name: cat === 'Talmud' ? 'Daf' : 'Chapters', refs: ids }];
   }
   const cache = new Map();
+  async function fetchJson(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('missing ' + url);
+    return r.json();
+  }
   async function detail(book, cat, group) {
     const key = cat + '|' + group + '|' + book;
     if (cache.has(key)) return cache.get(key);
@@ -88,6 +113,28 @@
           edition: editions[cat + '|' + book],
           groups: grouped(ids, book, cat),
         };
+      }
+      if (cat === 'Talmud' || cat === 'Talmud Yerushalmi') {
+        const names = await fetchJson('texts/names.json');
+        const title = gemaraTitle(book);
+        const slug = names.dafs && names.dafs[title];
+        if (slug) {
+          try {
+            const doc = await fetchJson('texts/daf/' + slug + '.json');
+            const refs = (doc.dapim || []).map((d) => d.dafEn);
+            const groups = perekGroupsFromDapim(doc.dapim);
+            return {
+              title: book,
+              edition:
+                editions[cat + '|' + book] ||
+                { Talmud: 'TALMUD BAVLI', 'Talmud Yerushalmi': 'TALMUD YERUSHALMI' }[cat] ||
+                cat.toUpperCase(),
+              groups: groups.length ? groups : grouped(refs, book, cat),
+            };
+          } catch (e) {
+            /* fall through to library outline */
+          }
+        }
       }
       await lib.load();
       const reason = lib.unavailable(cat, group, book);
@@ -126,7 +173,7 @@
       throw e;
     }
   }
-  window.IYUN_NAV = { href, detail };
+  window.IYUN_NAV = { href, detail, perekGroupsFromDapim };
   const toggle = document.getElementById('readerMenuToggle');
   if (!toggle) return;
   let category = 'Tanach',
@@ -249,6 +296,10 @@
         block.className = 'reader-library-section';
         const h = document.createElement('h2');
         h.textContent = part.name;
+        if (/[\u0590-\u05FF]/.test(part.name)) {
+          h.lang = 'he';
+          h.dir = 'rtl';
+        }
         block.append(h);
         const grid = document.createElement('div');
         grid.className = 'reader-library-grid';
