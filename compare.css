@@ -1,0 +1,118 @@
+/* compare.html: two reader pages side by side, each one is the normal reader page in a frame */
+.compare-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+}
+.compare-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line, #0003);
+  background: var(--panel, #fff);
+  flex-wrap: wrap;
+}
+.compare-bar h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.compare-home {
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+.compare-actions {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.compare-actions button,
+.compare-actions a {
+  border: 1px solid var(--line, #0004);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.compare-panes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.compare-panes.stacked {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.compare-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--line, #0003);
+}
+.compare-panes.stacked .compare-pane {
+  border-inline-end: 0;
+  border-bottom: 1px solid var(--line, #0003);
+}
+.compare-pane iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.compare-pane iframe[hidden] {
+  display: none;
+}
+.compare-pick {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+.compare-pick[hidden] {
+  display: none;
+}
+.compare-pick input {
+  padding: 8px 10px;
+  border: 1px solid var(--line, #0004);
+  border-radius: 8px;
+  font: inherit;
+}
+/* phones: always stacked, side by side is too narrow to read */
+@media (max-width: 800px) {
+  .compare-panes,
+  .compare-panes.stacked {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .compare-pane {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line, #0003);
+  }
+  #layout {
+    display: none;
+  }
+}
+.compare-pick .btn {
+  justify-self: start;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #0004);
+  background: var(--accent, #1d62b0);
+  color: #fff;
+  cursor: pointer;
+}
+.compare-pick .small {
+  margin: 0;
+  font-size: 13px;
+}

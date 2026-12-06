@@ -1,0 +1,24 @@
+/* reader pages inside the compare page: keep the top bar (it has the book picker + prev/next) and the text, drop the rest */
+.is-embed .site-footer,
+.is-embed .golem-fab,
+.is-embed .sections,
+.is-embed .controls,
+.is-embed #controlCenter,
+.is-embed .fab-annotate,
+.is-embed .attribution {
+  display: none !important;
+}
+.is-embed .topbar .wordmark,
+.is-embed .topbar #searchBtn,
+.is-embed .topbar #shareDaf,
+.is-embed .topbar #bookmarkBtn,
+.is-embed #compareBtn,
+.is-embed .topbar .reader-globe {
+  display: none;
+}
+.is-embed body {
+  min-height: 0;
+}
+.is-embed .reading-area {
+  padding-top: 8px;
+}
