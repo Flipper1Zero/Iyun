@@ -105,14 +105,14 @@
       ' reviewed by a person (' +
       pct(total.reviewed, all) +
       '), ' +
-      (total.aiChecked || 0) +
-      ' AI-checked and waiting on a person, ' +
-      (total.aiFlagged || 0) +
-      ' where the AI flagged problems, ' +
       total.draft +
-      ' machine-assisted drafts in all awaiting review (' +
+      ' machine-assisted drafts awaiting review (' +
       pct(total.draft, all) +
-      '), ' +
+      '; ' +
+      (total.aiChecked || 0) +
+      ' of them AI-checked, ' +
+      (total.aiFlagged || 0) +
+      ' with problems flagged by an AI), ' +
       total.missing +
       ' not yet drafted, out of ' +
       all +
@@ -187,7 +187,10 @@
     h.textContent = t.name;
     box.append(h);
     t.dapim.split(' ').forEach(function (entry) {
-      box.append(dafLink(t.name, entry));
+      var wrap = document.createElement('span');
+      wrap.className = 'dr-pair';
+      wrap.append(dafLink(t.name, entry), reviewLink(t.name, entry));
+      box.append(wrap);
     });
     $('soTractate').value = t.name;
     box.scrollIntoView({ block: 'nearest' });
@@ -197,9 +200,19 @@
     var parts = entry.split(':'),
       a = document.createElement('a');
     a.className = parts[1];
-    a.href = 'review.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + parts[0] + '#dr-h';
+    a.href = 'gemara.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + parts[0];
     a.textContent = parts[0];
     a.title = STATE_LABEL[parts[1]] || '';
+    return a;
+  }
+  // small link next to each daf that opens it for checking (the daf link itself still opens the reader)
+  function reviewLink(tractate, entry) {
+    var parts = entry.split(':'),
+      a = document.createElement('a');
+    a.className = 'rv';
+    a.href = 'review.html?tractate=' + encodeURIComponent(tractate) + '&daf=' + parts[0] + '#dr-h';
+    a.textContent = '✎';
+    a.setAttribute('aria-label', 'Review ' + tractate + ' ' + parts[0]);
     return a;
   }
 
