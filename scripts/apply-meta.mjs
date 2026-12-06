@@ -27,6 +27,12 @@ const pages = {
       'Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes.' +
       UNOFFICIAL,
   },
+  'compare.html': {
+    title: 'Compare texts · Iyun',
+    desc:
+      'Read two texts side by side, each with its own place in the text.' + UNOFFICIAL,
+    noindex: true,
+  },
   'markup.html': {
     title: 'Markup · Iyun',
     desc:

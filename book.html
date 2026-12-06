@@ -50,6 +50,8 @@
     <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="reader-library.css" />
     <link rel="stylesheet" href="book-layout.css" />
+    <link rel="stylesheet" href="embed.css" />
+    <script src="embed.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#bookText">Skip to the text</a>
@@ -212,6 +214,14 @@
           >
             ● Live: off
           </button>
+          <a
+            id="compareBtn"
+            class="tool-link"
+            href="compare.html"
+            title="Open this text next to another one"
+          >
+            <span aria-hidden="true">⇄</span> Compare
+          </a>
           <button id="printBtn" type="button" title="Print this section">
             <span aria-hidden="true">⎙</span> <span data-i18n="tool.print">Print</span>
           </button>

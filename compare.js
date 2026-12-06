@@ -1,0 +1,147 @@
+// Compare page: two normal reader pages (book.html / gemara.html) side by side in frames.
+// Each pane keeps its own place + its own book picker + prev/next, b/c it IS the regular reader page
+// (embed.js tells it that its framed so it can hide the extras). This page only holds the two addresses,
+// the swap + layout buttons, and a small picker for the second text.
+(function () {
+  'use strict';
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var LAYOUT_KEY = 'iyun.compare.stacked';
+  // only our own two reader pages can go in a frame, never an address from somebody's link
+  var SAFE = /^(book|gemara)\.html\?[^#\s]*$/;
+  var params = new URLSearchParams(location.search);
+  var state = { a: clean(params.get('a')), b: clean(params.get('b')) };
+  if (!state.a) state.a = 'book.html?name=Bereishit&category=Tanach';
+
+  function clean(v) {
+    return v && SAFE.test(v) ? v : '';
+  }
+  function frameOf(side) {
+    return $(side === 'a' ? 'frameA' : 'frameB');
+  }
+  // the address a frame is at right now (same site so we can read it), minus the file path
+  function currentOf(side) {
+    try {
+      var l = frameOf(side).contentWindow.location;
+      var addr = l.pathname.split('/').pop() + l.search;
+      return SAFE.test(addr) ? addr : '';
+    } catch (e) {
+      return '';
+    }
+  }
+  function show(side) {
+    var f = frameOf(side);
+    if (!state[side]) {
+      f.hidden = true;
+      f.removeAttribute('src');
+      if (side === 'b') $('pick').hidden = false;
+      return;
+    }
+    if (side === 'b') $('pick').hidden = true;
+    f.hidden = false;
+    if (currentOf(side) !== state[side]) f.src = state[side];
+  }
+  function syncUrl() {
+    var u = new URL(location.href);
+    u.search = '';
+    if (state.a) u.searchParams.set('a', state.a);
+    if (state.b) u.searchParams.set('b', state.b);
+    if (u.toString() !== location.href) history.replaceState(null, '', u.toString());
+    $('closeCompare').href = state.a || 'index.html';
+  }
+  // pick up where each pane is (the readers change the address as you move through the text)
+  function poll() {
+    ['a', 'b'].forEach(function (side) {
+      var now = currentOf(side);
+      if (now && now !== state[side]) state[side] = now;
+    });
+    syncUrl();
+  }
+  setInterval(poll, 700);
+  ['frameA', 'frameB'].forEach(function (id) {
+    $(id).addEventListener('load', poll);
+  });
+
+  $('swap').addEventListener('click', function () {
+    poll();
+    var t = state.a;
+    state.a = state.b;
+    state.b = t;
+    if (!state.a) state.a = 'book.html?name=Bereishit&category=Tanach'; // never leave the left side empty
+    ['a', 'b'].forEach(function (s) {
+      frameOf(s).removeAttribute('src');
+      show(s);
+    });
+    syncUrl();
+  });
+
+  function applyLayout(stacked) {
+    $('panes').classList.toggle('stacked', stacked);
+    $('layout').setAttribute('aria-pressed', stacked ? 'true' : 'false');
+    $('layout').textContent = stacked ? 'Put side by side' : 'Stack top and bottom';
+    try {
+      localStorage.setItem(LAYOUT_KEY, stacked ? '1' : '0');
+    } catch (e) {
+      /* storage can be blocked, the layout just wont be remembered */
+    }
+  }
+  $('layout').addEventListener('click', function () {
+    applyLayout($('layout').getAttribute('aria-pressed') !== 'true');
+  });
+  try {
+    applyLayout(localStorage.getItem(LAYOUT_KEY) === '1');
+  } catch (e) {
+    applyLayout(false);
+  }
+
+  // second text picker: any single book in the library or any Bavli tractate
+  var titles = null,
+    tractates = {};
+  window.IYUN_LIB.load().then(function (s) {
+    var books = Object.keys(s.books || {});
+    var dafs = Object.keys(s.dafs || {});
+    dafs.forEach(function (d) {
+      tractates[d] = true;
+    });
+    tractates.Berakhot = true;
+    titles = {};
+    books.concat(dafs, ['Berakhot']).forEach(function (t) {
+      titles[t] = true;
+    });
+    var list = $('titleList');
+    Object.keys(titles)
+      .sort()
+      .forEach(function (t) {
+        var o = document.createElement('option');
+        o.value = t;
+        list.appendChild(o);
+      });
+  });
+  function addressFor(title) {
+    if (tractates[title]) return 'gemara.html?tractate=' + encodeURIComponent(title);
+    return (
+      'book.html?name=' + encodeURIComponent(title) + '&category=' + encodeURIComponent('Library')
+    );
+  }
+  $('pick').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('pickTitle').value.trim();
+    if (!titles) {
+      $('pickMsg').textContent = 'The library is still loading, try again in a second.';
+      return;
+    }
+    if (!titles[title]) {
+      $('pickMsg').textContent = 'That title is not in the library. Pick one from the list.';
+      return;
+    }
+    $('pickMsg').textContent = '';
+    state.b = addressFor(title);
+    show('b');
+    syncUrl();
+  });
+
+  show('a');
+  show('b');
+  syncUrl();
+})();
