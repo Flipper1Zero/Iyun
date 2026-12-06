@@ -20,6 +20,7 @@
       showTosafot: true,
       showMargins: false,
       nikud: false,
+      punct: true,
       mainSize: 23,
       commSize: 20,
       theme: 'light',
@@ -144,6 +145,7 @@
     showTosafot: $('showTosafot'),
     showMargins: $('showMargins'),
     nikud: $('nikud'),
+    punct: $('punct'),
     mainSize: $('mainSize'),
     commSize: $('commSize'),
     theme: $('theme'),
@@ -277,6 +279,7 @@
       var displayHebrew = prefs.nikud ? tk.h : strip(tk.h);
       w.textContent = displayHebrew;
       if (
+        prefs.punct !== false &&
         window.IYUN_PUNCTUATION &&
         window.IYUN_PUNCTUATION[D.id] &&
         window.IYUN_PUNCTUATION[D.id][tk.key]
@@ -1132,6 +1135,7 @@
     document.body.classList.toggle('control-hidden', prefs.controlHidden);
     applyTextSizes();
     R.nikud.checked = prefs.nikud;
+    if (R.punct) R.punct.checked = prefs.punct !== false;
     R.showRashi.checked = prefs.showRashi;
     R.showTosafot.checked = prefs.showTosafot;
     if (R.showMargins) R.showMargins.checked = prefs.showMargins;
@@ -1422,6 +1426,13 @@
     renderHead();
     renderDaf();
   });
+  // punctuation is just added commas/periods on top of the plain text so let ppl turn it off
+  if (R.punct)
+    R.punct.addEventListener('change', function () {
+      prefs.punct = R.punct.checked;
+      savePrefs();
+      renderDaf();
+    });
   R.mainSize.addEventListener('input', function () {
     prefs.mainSize = +R.mainSize.value;
     applyTextSizes();
