@@ -252,12 +252,12 @@ body[data-family='mishnah'] .bk-comm {
   font-size: 0.92em;
 }
 
-/* yerushalmi: numbered halachot, plain hebrew w/ english beneath (korban haedah / pnei moshe not in the library so no side commentary) */
-body[data-family='yerushalmi'] .bk-row .verse-num::before {
+/* tosefta: rows are halachot, not mishnayot */
+body[data-family='tosefta'] .bk-row .verse-num::before {
   content: 'הלכה ';
   font-weight: 400;
 }
-body[data-family='yerushalmi'] .bk-row .verse-num {
+body[data-family='tosefta'] .bk-row .verse-num {
   min-width: 0;
   margin-inline: 0 0.5em;
   font-size: 0.6em;
@@ -274,19 +274,21 @@ body[data-family='halakhah'] .bk-row {
 body[data-family='halakhah'] .bk-row .verse-num::before {
   content: '';
 }
-body[data-family='halakhah'] .bk-row.rema .bk-he {
-  font: 0.85em/1.8 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
-  padding-inline-start: 1.6em;
-  color: #3b3a36;
-}
-body[data-family='halakhah'] .bk-row.rema .verse > .w:first-of-type {
+/* rema: label bold + the gloss starts a new line, a lone gloss (runs to the end of the seif) is set smaller like in print */
+body[data-family='halakhah'] .word.rema-label {
   font-weight: 700;
 }
-body[data-theme='night'][data-family='halakhah'] .bk-row.rema .bk-he {
-  color: #c9c6bd;
+body[data-family='halakhah'] .word.rema-label::before {
+  content: '';
+  display: block;
+  height: 0.35em;
+}
+body[data-family='halakhah'] .word.rema-gloss {
+  font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  font-size: 0.9em;
 }
 
-/* midrash: lemma (first words) bold on its own, wider spacing since the paragraphs run long */
+/* midrash: wider spacing since the paragraphs run long (no lemma styling, the data doesnt mark where a lemma ends) */
 body[data-family='midrash'] .bk-he {
   font-size: 1.2rem;
   line-height: 1.95;
@@ -294,9 +296,6 @@ body[data-family='midrash'] .bk-he {
 }
 body[data-family='midrash'] .bk-row {
   padding: 16px 10px;
-}
-body[data-family='midrash'] .bk-row .verse > .w:nth-of-type(-n + 3) {
-  font-weight: 700;
 }
 
 /* thought (chasidut, musar, kabbalah..): one sefer chapter, hebrew then english stacked (facing pages dont work on the web), garamond style english */
@@ -315,7 +314,10 @@ body[data-family='thought'] .bk-he {
   text-align: justify;
 }
 body[data-family='thought'] .bk-en {
-  font: 1.05rem/1.7 'EB Garamond', Georgia, serif;
+  font:
+    1.05rem/1.7 'EB Garamond',
+    Georgia,
+    serif;
   border-top: 1px dashed #0002;
   padding-top: 8px;
 }
@@ -339,18 +341,9 @@ body[data-family='liturgy'] .bk-row .verse-num {
   display: none;
 }
 
-/* responsa: each teshuvah is a numbered siman w/ a heading, justified hebrew */
-body[data-family='responsa'] .bk-row .verse-num::before {
-  content: 'סימן ';
-  font-weight: 400;
-}
+/* responsa: the section is the siman (title says סימן), rows inside are the paragraphs of the teshuvah so no number per row */
 body[data-family='responsa'] .bk-row .verse-num {
-  display: block;
-  min-width: 0;
-  margin: 0 0 4px;
-  font-size: 0.7em;
-  text-align: center;
-  vertical-align: baseline;
+  display: none;
 }
 body[data-family='responsa'] .bk-he {
   font-size: 1.15rem;
