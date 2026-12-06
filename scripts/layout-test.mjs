@@ -1,0 +1,172 @@
+// checks which print layout (family) each kind of book gets, and the stuff in them that was checked
+// against the real data (rema glosses in shulchan arukh, responsa title, tosefta labels)
+// run: node scripts/layout-test.mjs   (needs the built library + playwright, like the smoke test)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+if (!fs.existsSync(path.join(root, 'texts/names.json'))) {
+  console.error('The library is missing. Run: npm run build');
+  process.exit(1);
+}
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
+}
+const PORT = 8340 + Math.floor(Math.random() * 50),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'layout-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const browser = await chromium.launch();
+const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8')).books;
+async function open(name, category) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(BASE + '/book.html?name=' + encodeURIComponent(name) + '&category=' + category);
+  await page.waitForSelector('.bk-row', { timeout: 15000 });
+  return { page, ctx, errors };
+}
+try {
+  // which family each kind of book gets. commentaries stay plain b/c their rows are comments, not verses
+  const families = [
+    ['Genesis', 'Tanakh', 'tanakh'],
+    ['Rashi on Genesis', 'Tanakh', 'plain'],
+    ['Mishnah Arakhin', 'Mishnah', 'mishnah'],
+    ['Bartenura on Mishnah Arakhin', 'Mishnah', 'plain'],
+    ['Shulchan Arukh, Orach Chayim', 'Halakhah', 'halakhah'],
+    ['Mishnah Berurah', 'Halakhah', 'plain'],
+    ['Bamidbar Rabbah', 'Midrash', 'midrash'],
+    ['Akdamut Milin', 'Liturgy', 'liturgy'],
+    ['Teshuvot HaRivash', 'Responsa', 'responsa'],
+    ['Jerusalem Talmud Berakhot', 'Talmud', 'plain'],
+    ['Asarah Perakim LeRamchal', 'Kabbalah', 'thought'],
+  ];
+  for (const [name, cat, want] of families) {
+    if (!names[name]) {
+      ok(name + ' is in the library', false);
+      continue;
+    }
+    const { page, ctx, errors } = await open(name, cat);
+    const got = await page.evaluate(() => document.body.dataset.family);
+    ok(name + ' gets the ' + want + ' layout', got === want, 'got ' + got);
+    ok(name + ' loads with no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
+  // rema: marked by הגה inside the seif, so those words get the label style + new line, and a lone gloss is set smaller
+  {
+    const { page, ctx } = await open('Shulchan Arukh, Orach Chayim', 'Halakhah');
+    const r = await page.evaluate(() => {
+      const labels = [...document.querySelectorAll('.rema-label')];
+      return {
+        labels: labels.length,
+        allAreHagah: labels.every((w) => w.textContent.replace(/[^א-ת]/g, '') === 'הגה'),
+        bold: labels.length ? getComputedStyle(labels[0]).fontWeight : '',
+        gloss: document.querySelectorAll('.rema-gloss').length,
+        loneRows: document.querySelectorAll('.bk-row.rema').length,
+        // a gloss run only exists in rows w/ exactly one label
+        glossOnlyInLoneRows: [...document.querySelectorAll('.rema-gloss')].every((w) =>
+          w.closest('.bk-row').classList.contains('rema')
+        ),
+      };
+    });
+    ok('simanim 1 has הגה labels', r.labels >= 2, JSON.stringify(r));
+    ok('only the word הגה gets the label', r.allAreHagah);
+    ok('the label is bold', Number(r.bold) >= 600, r.bold);
+    ok(
+      'a gloss run is only styled in a seif with a single הגה',
+      r.glossOnlyInLoneRows && r.gloss > 0 && r.loneRows > 0,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+  // the Hebrew text itself must be the same w/ or w/o the layout (words untouched, just classes)
+  {
+    const { page, ctx } = await open('Shulchan Arukh, Orach Chayim', 'Halakhah');
+    const shown = await page.evaluate(() =>
+      [...document.querySelectorAll('.bk-he .word')].map((w) => w.textContent).join(' ')
+    );
+    const rec = JSON.parse(
+      fs.readFileSync(
+        path.join(root, 'texts/b/' + names['Shulchan Arukh, Orach Chayim'] + '.json'),
+        'utf8'
+      )
+    );
+    const first = (function f(v) {
+      return typeof v === 'string' ? v : f(Array.isArray(v) ? v[0] : Object.values(v)[0]);
+    })(rec.he);
+    const norm = (s) => s.replace(/\s+/g, ' ').trim();
+    ok(
+      'the layout does not change the words of the text',
+      norm(shown).startsWith(norm(first).slice(0, 80)),
+      norm(shown).slice(0, 80)
+    );
+    await ctx.close();
+  }
+  // responsa: the section is the siman, so the title says סימן and the rows (paragraphs) have no number each
+  {
+    const { page, ctx } = await open('Teshuvot HaRivash', 'Responsa');
+    const r = await page.evaluate(() => ({
+      title: document.querySelector('.bk-title-he').textContent,
+      visibleNums: [...document.querySelectorAll('.bk-row .verse-num')].filter(
+        (n) => getComputedStyle(n).display !== 'none'
+      ).length,
+    }));
+    ok(
+      'a responsa section is titled סימן, not פרק',
+      /סימן/.test(r.title) && !/פרק/.test(r.title),
+      r.title
+    );
+    ok(
+      'responsa paragraphs are not numbered as simanim',
+      r.visibleNums === 0,
+      String(r.visibleNums)
+    );
+    await ctx.close();
+  }
+  // tosefta rows are halachot (mishnah rows are mishnayot)
+  {
+    const toseftaName = Object.keys(names).find((n) => /^Tosefta /.test(n));
+    if (toseftaName) {
+      const { page, ctx } = await open(toseftaName, 'Tosefta');
+      const fam = await page.evaluate(() => document.body.dataset.family);
+      ok(toseftaName + ' gets the tosefta layout', fam === 'tosefta', fam);
+      await ctx.close();
+    }
+  }
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log(failed ? `\n${failed} of ${total} checks failed` : `\nAll ${total} checks passed`);
+process.exit(failed ? 1 : 0);
