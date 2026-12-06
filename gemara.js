@@ -639,6 +639,8 @@
       markWord(w);
       return;
     }
+    // dictionary card (does nothing when the library has no dictionary)
+    if (window.IYUN_LEX) window.IYUN_LEX.show(w);
     // no marker is picked, so show the translation of the phrase this word is in
     var idx = tokens.findIndex(function (tk) {
       return tk.key === key;
