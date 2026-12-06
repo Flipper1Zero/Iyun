@@ -44,6 +44,15 @@ const pages = [
   '/terms.html',
   '/notes.html',
   '/chavruta.html',
+  '/sheet.html',
+  '/markup.html',
+];
+// the main reading pages at phone width too (they reflow, so contrast + target size can differ)
+const phonePages = [
+  '/book.html?name=Bereishit&category=Tanach&ref=1',
+  '/gemara.html?tractate=Shabbat&daf=10a',
+  '/compare.html?a=book.html%3Fname%3DBereishit%26category%3DTanach&b=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a',
+  '/review.html',
 ];
 // same pages w/ search results open, at phone + desktop width, b/c a long result list scrolls and has to work from the keyboard too
 const homeSearch = async (p) => {
@@ -53,9 +62,22 @@ const homeSearch = async (p) => {
 };
 const views = [
   ...pages.map((u) => ({ u, width: 1280 })),
+  ...phonePages.map((u) => ({ u, width: 390 })),
   ...[390, 1440].flatMap((width) => [
-    { u: '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('שבת') + '&scope=here', width, wait: '#searchList .sr-item' },
-    { u: '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('רבי עקיבא') + '&scope=all', width, wait: '#searchList .sr-item' },
+    {
+      u:
+        '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('שבת') + '&scope=here',
+      width,
+      wait: '#searchList .sr-item',
+    },
+    {
+      u:
+        '/gemara.html?tractate=Shabbat&daf=10a&search=' +
+        encodeURIComponent('רבי עקיבא') +
+        '&scope=all',
+      width,
+      wait: '#searchList .sr-item',
+    },
     { u: '/', width, setup: homeSearch, label: '/ with the search open' },
   ]),
 ];
