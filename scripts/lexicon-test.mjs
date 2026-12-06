@@ -174,6 +174,35 @@ try {
     ok('no script errors with a dictionary', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+  // 3) the book reader: same card on tapping a Hebrew word in a row
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.route('**/texts/names.json', async (route) => {
+      const res = await route.fetch();
+      const j = await res.json();
+      j.lexicon = { name: 'Fixture Dictionary', license: 'Test only', count: 1 };
+      await route.fulfill({ response: res, json: j });
+    });
+    await page.route('**/texts/lexicon/*.json', async (route) => {
+      const key = await page.evaluate(() => window.__fixKey);
+      await route.fulfill({ json: { [key]: [{ h: 'BOOKFIX', d: 'book fixture meaning' }] } });
+    });
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh');
+    await page.waitForSelector('.bk-he .word', { timeout: 20000 });
+    await page.evaluate(() => {
+      window.__fixKey = window.IYUN_LEX.keyNorm(
+        document.querySelectorAll('.bk-he .word')[1].textContent
+      );
+    });
+    await page.click('.bk-he .word >> nth=1');
+    await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
+    ok(
+      'a tapped word in the book reader opens the card',
+      /BOOKFIX/.test(await page.$eval('.lex-card', (c) => c.innerText))
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

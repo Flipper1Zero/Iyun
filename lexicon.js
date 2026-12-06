@@ -133,5 +133,10 @@
       c.hidden = false;
     });
   }
+  // book reader: words are .word inside the Hebrew box of a row (the daf reader calls show() itself)
+  document.addEventListener('click', function (e) {
+    var w = e.target && e.target.closest ? e.target.closest('.bk-he .word') : null;
+    if (w) show(w);
+  });
   window.IYUN_LEX = { lookup: lookup, show: show, keyNorm: keyNorm, close: closeCard };
 })();

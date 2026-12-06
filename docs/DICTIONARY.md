@@ -40,7 +40,7 @@ The builder refuses a file with no license, skips entries without a headword or 
 
 ## How the card behaves
 
-- Tap a word in the daf: if the word (letters only, no niqqud, final letters folded) is a headword, a card shows the entry with the dictionary's name and license.
+- Tap a word in the daf or in the book reader: if the word (letters only, no niqqud, final letters folded) is a headword, a card shows the entry with the dictionary's name and license.
 - No exact match: it tries without 1–2 leading prefix letters (ו ה ד ב ל מ כ ש) and says plainly that it is a guess.
 - No match or no dictionary: nothing appears. Escape or ✕ closes the card.
 - Definitions are shown as text only, never as markup.
@@ -49,5 +49,4 @@ The builder refuses a file with no license, skips entries without a headword or 
 ## Not done yet
 
 - Real data, plus the license confirmation above.
-- Lookup in the book reader (`book.html`); it is only wired into the daf for now.
 - Mapping Aramaic inflection (plural endings, verb forms) to headwords; only prefixes are tried.
