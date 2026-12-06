@@ -70,6 +70,18 @@
           </g>
         </svg>
       </button>
+      <button
+        class="top-daf"
+        id="jumpBtn"
+        type="button"
+        title="Jump to a daf (j)"
+        aria-controls="dafJump"
+      >
+        <span class="top-daf-name" id="topDafName"></span>
+        <span id="mobileAmudLabel"></span>
+        <span class="visually-hidden">, jump to a daf</span>
+        <span class="top-daf-caret" aria-hidden="true">▾</span>
+      </button>
       <a class="wordmark" href="index.html">Iyun</a>
       <div class="top-right">
         <a
@@ -101,6 +113,27 @@
             <line x1="21" y1="21" x2="16.5" y2="16.5" />
           </svg>
         </button>
+        <button
+          class="top-ico learned-btn"
+          id="learnedBtn"
+          type="button"
+          aria-pressed="false"
+          title="Mark this amud as learned"
+          aria-label="Learned"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12.5l2.7 2.7L16 9.8" />
+          </svg>
+        </button>
         <button class="top-ico" id="bookmarkBtn" title="Bookmark this daf" aria-label="Bookmark">
           <svg
             viewBox="0 0 24 24"
@@ -128,6 +161,28 @@
             stroke-width="1.8"
           >
             <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
+          </svg>
+        </button>
+        <button
+          class="top-ico read-mode-btn"
+          id="readModeBtn"
+          type="button"
+          aria-pressed="false"
+          title="Reading mode: the Gemara at a readable size, with Rashi and Tosafot below"
+          aria-label="Reading mode"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"
+            />
           </svg>
         </button>
         <button
@@ -172,43 +227,64 @@
             type="search"
             id="searchInput"
             placeholder="Search Berakhot: Gemara, Rashi, Tosafot…"
+            aria-label="Search the text"
             autocomplete="off"
           />
           <button class="search-close" id="searchClose" aria-label="Close">Esc</button>
         </div>
-        <div class="search-results" id="searchResults"></div>
+        <div class="search-scope" role="group" aria-label="Search in">
+          <button type="button" id="scopeHere" aria-pressed="true">This tractate</button
+          ><button type="button" id="scopeAll" aria-pressed="false">All tractates</button>
+          <span class="search-keys" aria-hidden="true">↑ ↓ to choose · Enter to open</span>
+        </div>
+        <div class="search-results" id="searchResults" tabindex="0" role="region" aria-label="Search results">
+          <div class="sr-count" id="searchStatus" role="status"></div>
+          <div class="sr-list" id="searchList"></div>
+        </div>
       </div>
     </div>
 
     <div class="layout">
       <main class="reader">
+        <h1 class="visually-hidden">Gemara reader</h1>
         <!-- page nav rail -->
         <div class="page-rail">
-          <button class="rail-chev" id="railPrev" title="Previous amud">▲</button>
+          <button class="rail-chev" id="railPrev" title="Previous amud" aria-label="Previous amud">
+            ▲
+          </button>
           <span class="rail-daf" id="railDaf">2a</span>
-          <button class="rail-chev" id="railNext" title="Next amud">▼</button>
+          <button class="rail-chev" id="railNext" title="Next amud" aria-label="Next amud">
+            ▼
+          </button>
         </div>
 
         <div class="daf" id="daf">
           <div class="daf-head">
             <span class="dh-side dh-amud" id="headAmud"></span>
-            <span class="dh-running" id="headRunning"></span>
-            <span class="dh-side" id="headDaf"></span>
+            <span class="dh-running" id="headRunning" lang="he"></span>
+            <span class="dh-side" id="headDaf" lang="he"></span>
           </div>
 
           <div class="daf-grid" id="dafGrid">
             <aside
               class="col col-margin col-masoret"
               id="colMasoret"
+              lang="he"
               aria-label="Masoret HaShas"
             ></aside>
-            <section class="col col-commentary" id="colRashi" aria-label="Rashi"></section>
-            <section class="col col-main" id="colMain" aria-label="Gemara"></section>
-            <section class="col col-commentary" id="colTosafot" aria-label="Tosafot"></section>
-            <aside class="col col-margin col-ein" id="colEin" aria-label="Ein Mishpat"></aside>
+            <section class="col col-commentary" id="colRashi" lang="he" aria-label="Rashi"></section>
+            <section
+              class="col col-main"
+              id="colMain"
+              lang="he"
+              tabindex="0"
+              aria-label="Gemara (left and right arrow keys step through the phrases)"
+            ></section>
+            <section class="col col-commentary" id="colTosafot" lang="he" aria-label="Tosafot"></section>
+            <aside class="col col-margin col-ein" id="colEin" lang="he" aria-label="Ein Mishpat"></aside>
           </div>
 
-          <div class="daf-bottom" id="dafBottom" dir="rtl"></div>
+          <div class="daf-bottom" id="dafBottom" dir="rtl" lang="he"></div>
         </div>
 
         <!-- floating annotate button -->
@@ -246,6 +322,7 @@
 
       <!-- Control Center (hidden by default, opened with the gear) -->
       <aside class="control" id="controlCenter" aria-label="Control Center">
+        <button class="nav-btn ctl-close" id="controlClose" type="button">Close controls</button>
         <section class="ctl-block">
           <h2 class="ctl-title">Daf</h2>
           <select
@@ -253,6 +330,18 @@
             aria-label="Choose tractate"
             style="width: 100%; margin-bottom: 8px"
           ></select>
+          <div class="daf-jump-wrap">
+            <label class="visually-hidden" for="dafJump">Jump to a daf</label>
+            <input
+              id="dafJump"
+              type="search"
+              placeholder="Shabbat 10a or שבת י."
+              autocomplete="off"
+              enterkeyhint="go"
+            />
+            <button class="nav-btn" id="dafJumpGo" type="button">Go</button>
+          </div>
+          <p class="hint jump-msg" id="dafJumpMsg" aria-live="polite"></p>
           <div class="daf-nav">
             <button class="nav-btn" id="navPrev" title="Previous">‹ Prev</button>
             <select id="dafPicker" aria-label="Choose daf"></select>
@@ -264,6 +353,42 @@
             Download this daf’s markup draft
           </button>
         </section>
+        <section class="ctl-block" id="progressBlock">
+          <h2 class="ctl-title">Progress</h2>
+          <div class="progress-line">
+            <div
+              class="progress-bar"
+              id="progressBar"
+              role="progressbar"
+              aria-label="Amudim learned in this tractate"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span></span>
+            </div>
+            <span class="progress-text" id="progressText"></span>
+          </div>
+          <button class="nav-btn learned-toggle" id="learnedToggle" type="button" aria-pressed="false">
+            Mark as learned
+          </button>
+          <label class="row switch-row"
+            ><span>Mark an amud learned after a few minutes of reading</span
+            ><input type="checkbox" id="autoLearn" checked
+          /></label>
+          <details class="amud-checklist">
+            <summary>Amud checklist</summary>
+            <div class="amud-grid" id="amudChecklist" role="group" aria-label="Amud checklist"></div>
+          </details>
+          <p class="hint">
+            Tap an amud in the checklist to mark it by hand. Your place and progress stay on this
+            device, and sync to your account when you are signed in.
+          </p>
+        </section>
+        <section class="ctl-block" id="offlineBlock">
+          <h2 class="ctl-title">Offline</h2>
+          <div id="packSlot"></div>
+        </section>
         <section class="ctl-block">
           <h2 class="ctl-title">Commentaries</h2>
           <label class="row switch-row"
@@ -271,6 +396,9 @@
           /></label>
           <label class="row switch-row"
             ><span>Tosafot</span><input type="checkbox" id="showTosafot" checked
+          /></label>
+          <label class="row switch-row" id="showMarginsRow" hidden
+            ><span>Ein Mishpat and Masoret</span><input type="checkbox" id="showMargins"
           /></label>
           <p class="hint">Click a Rashi or Tosafot comment to see its translation.</p>
         </section>
@@ -312,10 +440,16 @@
         <section class="ctl-block ctl-note">
           <p>
             <strong>Shortcuts:</strong> <kbd>←</kbd>/<kbd>→</kbd> step translation ·
-            <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>b</kbd> bookmark
+            <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> jump to daf
+            · <kbd>b</kbd> bookmark · <kbd>l</kbd> mark the amud learned
           </p>
         </section>
       </aside>
+    </div>
+
+    <div class="mobile-amud" id="mobileAmud" aria-label="Previous and next amud">
+      <button type="button" id="mobilePrev" aria-label="Previous amud">‹</button>
+      <button type="button" id="mobileNext" aria-label="Next amud">›</button>
     </div>
 
     <!-- Phrase translation strip -->
@@ -335,6 +469,13 @@
       <button class="xl-chev" id="xlNext" aria-label="Next phrase">›</button>
     </div>
 
+    <!-- shows while a chip is armed, b/c then tapping a word marks it instead of translating -->
+    <div class="marking-pill" id="markingPill" role="status" hidden>
+      <span class="chip" id="markingChip" aria-hidden="true"></span>
+      <span>Marking: <strong id="markingName"></strong></span>
+      <button type="button" id="markingStop">Stop</button>
+    </div>
+
     <!-- Markup toolbar (Shakla v'Tarya) -->
     <div class="markbar" id="markbar">
       <div class="mb-modes" id="mbModes" role="group" aria-label="Scope">
@@ -346,7 +487,7 @@
       <div class="mb-cats" id="mbCats"></div>
       <div class="mb-right">
         <span class="mb-name" id="mbName"></span>
-        <button class="mb-close" id="mbClose" title="Close">✕</button>
+        <button class="mb-close" id="mbClose" title="Close" aria-label="Close markup bar">✕</button>
       </div>
     </div>
 
@@ -366,7 +507,8 @@
         <div>
           <button id="qsSmaller" title="Decrease page size">−</button
           ><button id="qsLarger" title="Increase page size">+</button>
-          <button id="qsDafView" class="active">Daf</button><button id="qsFullView">Full</button>
+          <button id="qsDafView" class="active">Daf</button><button id="qsFullView">Full</button
+          ><button id="qsReading">Read</button>
         </div>
       </div>
       <div class="qs-group">
@@ -393,7 +535,7 @@
       <div class="qs-group qs-more">
         <span>More</span>
         <div>
-          <button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
+          <button id="qsLearned" aria-pressed="false">Learned</button><button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
           ><button id="qsControl">Controls</button>
         </div>
       </div>
@@ -422,8 +564,14 @@
     <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
     <script src="i18n.js"></script>
+    <script src="progress.js"></script>
     <script src="reader-library.js"></script>
     <script src="cloud.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="en-typography.js"></script>
+    <script src="sheet-draft.js"></script>
+    <script src="search-list.js"></script>
+    <script src="offline-packs.js"></script>
     <script src="daf-loader.js"></script>
     <script src="pwa.js"></script>
     <script>

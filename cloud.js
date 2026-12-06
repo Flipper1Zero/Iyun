@@ -44,7 +44,13 @@
     if (!r.ok) throw Error(data.error || 'Request failed.');
     return data;
   }
-  // Uploads one key. Values that are not JSON are sent as plain strings.
+  // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync
+  // and changes never need a reload b/c the pages read progress straight from storage
+  function isProgressKey(k) {
+    return k.startsWith('iyun.progress.');
+  }
+  // uploads one key (values that arent json go up as plain strings)
+  // for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
   async function putState(key, raw) {
     let value;
     try {
@@ -52,8 +58,13 @@
     } catch {
       value = raw;
     }
-    await request('state', { method: 'PUT', body: JSON.stringify({ key, value }) });
+    const saved = await request('state', { method: 'PUT', body: JSON.stringify({ key, value }) });
+    if (isProgressKey(key) && saved && 'value' in saved) {
+      adoptProgress(key, saved.value);
+      return saved.value;
+    }
     snapshots.set(key, raw);
+    return value;
   }
   // Sends every key whose local value differs from the last snapshot.
   async function push() {
@@ -71,15 +82,34 @@
     snapshots.set(key, raw);
     return changed;
   }
+  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out
+  // the snapshot stays at the servers value so a mark it hasnt seen yet goes up on the next push
+  function adoptProgress(key, value) {
+    const P = window.IYUN_PROGRESS;
+    let local = null;
+    try {
+      local = JSON.parse(localStorage.getItem(key));
+    } catch {}
+    const merged = P && local ? P.mergeStateValue(key, value, local) : value;
+    const raw = JSON.stringify(merged);
+    const changed = localStorage.getItem(key) !== raw;
+    if (changed) localStorage.setItem(key, raw);
+    snapshots.set(key, JSON.stringify(value));
+    return changed;
+  }
   // Downloads the account's state. With reload set, the page reloads when something changed so the
   // open page shows the new data.
   async function pull(reload) {
     if (!cloud.user) return;
     const { items } = await request('state');
-    let changed = false;
+    let changed = false,
+      progressChanged = false;
     for (const item of items) {
-      if (adoptRemote(item.key, item.value)) changed = true;
+      if (isProgressKey(item.key)) {
+        if (adoptProgress(item.key, item.value)) progressChanged = true;
+      } else if (adoptRemote(item.key, item.value)) changed = true;
     }
+    if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     if (reload && changed) location.reload();
   }
   // The first sync after sign-in uploads keys the server has never seen, then the server wins for the
@@ -96,12 +126,15 @@
     const { items } = await request('state'),
       remote = new Map(items.map((x) => [x.key, x.value]));
     for (const k of keys()) {
-      if (!remote.has(k)) await putState(k, localStorage.getItem(k));
+      if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k)));
+      else if (!remote.has(k)) await putState(k, localStorage.getItem(k));
     }
     let changed = false;
     for (const [k, v] of remote) {
-      if (adoptRemote(k, v)) changed = true;
+      if (isProgressKey(k)) adoptProgress(k, v);
+      else if (adoptRemote(k, v)) changed = true;
     }
+    window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     // Reload once so the page picks up the pulled data. The flag in sessionStorage stops a reload loop.
     if (changed && sessionStorage.getItem('iyun.cloud.reloaded') !== '1') {
       sessionStorage.setItem('iyun.cloud.reloaded', '1');
@@ -133,6 +166,15 @@
     relay('message', 'iyun:cloudmessage');
   }
   cloud.request = request;
+  // pushes this browsers changes + pulls the accounts
+  // a sync thats still running gets reused so a slow request never has 2 pushes of the same key in flight
+  let syncing = null;
+  cloud.sync = function () {
+    syncing ||= sync(false).finally(() => {
+      syncing = null;
+    });
+    return syncing;
+  };
   // The group this tab uses for Live. It is kept per tab in sessionStorage, so tabs can differ.
   cloud.liveRoom = function () {
     try {
@@ -507,7 +549,7 @@
         prepareOwner(cloud.user);
         await sync(true);
         connectEvents();
-        setInterval(() => sync(false).catch(() => {}), SYNC_INTERVAL_MS);
+        setInterval(() => cloud.sync().catch(() => {}), SYNC_INTERVAL_MS);
       }
     } catch {
       if (!cloud.available) {

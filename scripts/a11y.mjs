@@ -43,18 +43,35 @@ const pages = [
   '/notes.html',
   '/chavruta.html',
 ];
+// same pages w/ search results open, at phone + desktop width, b/c a long result list scrolls and has to work from the keyboard too
+const homeSearch = async (p) => {
+  await p.keyboard.press('Control+k');
+  await p.keyboard.type('רבי עקיבא');
+  await p.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
+};
+const views = [
+  ...pages.map((u) => ({ u, width: 1280 })),
+  ...[390, 1440].flatMap((width) => [
+    { u: '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('שבת') + '&scope=here', width, wait: '#searchList .sr-item' },
+    { u: '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('רבי עקיבא') + '&scope=all', width, wait: '#searchList .sr-item' },
+    { u: '/', width, setup: homeSearch, label: '/ with the search open' },
+  ]),
+];
 const all = process.argv.includes('--all'),
-  browser = await chromium.launch(),
-  ctx = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
+  browser = await chromium.launch();
+let bad = 0;
+for (const view of views) {
+  const ctx = await browser.newContext({
+    viewport: { width: view.width, height: 900 },
     serviceWorkers: 'block',
   });
-let bad = 0;
-for (const u of pages) {
   const p = await ctx.newPage();
+  const u = view.u;
   await p.goto(BASE + u);
   // Give the page time to render its text before axe looks at it.
   await p.waitForTimeout(1800);
+  if (view.wait) await p.waitForSelector(view.wait, { timeout: 15000 });
+  if (view.setup) await view.setup(p);
   await p.addScriptTag({ content: axeSrc });
   const res = await p.evaluate(async () => {
     const r = await window.axe.run(document, {
@@ -72,8 +89,10 @@ for (const u of pages) {
   bad += serious.length;
   console.log(
     (serious.length ? '✗ ' : '✓ ') +
-      u +
-      '  serious/critical: ' +
+      (view.label || u) +
+      ' at ' +
+      view.width +
+      'px  serious/critical: ' +
       serious.length +
       (all ? '  other: ' + (res.length - serious.length) : '')
   );
@@ -81,7 +100,7 @@ for (const u of pages) {
     console.log(
       '    - [' + v.impact + '] ' + v.id + ' ×' + v.nodes + ' — ' + v.help + '  e.g. ' + v.sample
     );
-  await p.close();
+  await ctx.close();
 }
 await browser.close();
 srv.kill();
