@@ -28,6 +28,9 @@
     "smoke": "node scripts/smoke.mjs",
     "test:a11y": "node scripts/a11y.mjs",
     "test:api": "node scripts/api-test.mjs",
+    "test:jump": "node scripts/daf-jump-test.mjs",
+    "test:sheet-draft": "node scripts/sheet-draft-test.mjs",
+    "test:typography": "node scripts/en-typography-test.mjs",
     "start": "node server.js",
     "dev:worker": "wrangler dev",
     "upload": "node scripts/upload-site.mjs",
@@ -35,6 +38,7 @@
   },
   "devDependencies": {
     "axe-core": "^4.10.2",
+    "playwright": "^1.65.2",
     "wrangler": "^4"
   }
 }

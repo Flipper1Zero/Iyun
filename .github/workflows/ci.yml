@@ -55,6 +55,12 @@ jobs:
         run: npm run test:api
       - name: Assemble the deployable site
         run: npm run build:site
+      - name: Daf jump parser tests
+        run: npm run test:jump
+      - name: Source sheet draft tests
+        run: npm run test:sheet-draft
+      - name: Translation strip typography tests
+        run: npm run test:typography
       # Playwright isn't in package.json, so it is installed only here.
       - name: Install browser for smoke tests
         run: |
