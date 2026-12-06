@@ -1,0 +1,55 @@
+/* dictionary card shown when a word is tapped (only exists when the library has a dictionary) */
+.lex-card {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  max-height: 40vh;
+  overflow: auto;
+  z-index: 60;
+  padding: 14px 16px 12px;
+  background: var(--paper, #fffdf7);
+  color: var(--ink, #1b1a17);
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-size: 15px;
+}
+.lex-card[hidden] {
+  display: none;
+}
+.lex-close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  background: none;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+  color: inherit;
+  min-width: 32px;
+  min-height: 32px;
+}
+.lex-head {
+  font-family: 'Frank Ruhl Libre', 'Noto Serif Hebrew', serif;
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.lex-def {
+  margin: 2px 0 10px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.lex-note {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.8;
+}
+.lex-credit {
+  margin: 6px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}

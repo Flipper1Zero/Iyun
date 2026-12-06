@@ -80,6 +80,8 @@ jobs:
         run: npm run test:layout
       - name: Compare page (two texts side by side)
         run: npm run test:compare
+      - name: Dictionary builder + tap-a-word card (fixtures only)
+        run: npm run test:lexicon
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots
