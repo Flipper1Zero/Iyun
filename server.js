@@ -1040,6 +1040,10 @@ function sendFile(req, res, file) {
       'content-length': stat.size,
       'cache-control': 'no-cache',
       'x-content-type-options': 'nosniff',
+      // same set the production worker sends (worker/index.js SECURITY)
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      'x-frame-options': 'SAMEORIGIN',
+      'permissions-policy': 'camera=(), microphone=(), geolocation=()',
     });
     if (req.method === 'HEAD') res.end();
     else fs.createReadStream(file).pipe(res);

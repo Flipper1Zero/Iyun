@@ -120,6 +120,15 @@ class User {
   }
 }
 try {
+  // pages carry the same security headers the production worker sends
+  const page = await fetch(BASE + '/about.html');
+  ok(
+    'static pages send the security headers',
+    page.headers.get('x-content-type-options') === 'nosniff' &&
+      page.headers.get('x-frame-options') === 'SAMEORIGIN' &&
+      page.headers.get('referrer-policy') === 'strict-origin-when-cross-origin' &&
+      /camera=\(\)/.test(page.headers.get('permissions-policy') || '')
+  );
   // Sign-up, bad credentials and sessions.
   console.log('Accounts');
   const A = new User('ann'),
