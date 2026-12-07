@@ -222,6 +222,21 @@ try {
     })
   );
   ok('the Phrase note and Notes buttons are on screen, not past the edge', onScreen);
+  const hlShown = () => pp.$eval('#hlBar', (e) => e.getClientRects().length > 0);
+  ok('the highlighter is folded away until asked for', !(await hlShown()));
+  await touch('#mbMore');
+  ok('the Highlight button opens it', await hlShown());
+  ok(
+    'the Phrase note and Notes buttons are still on screen with it open',
+    await pp.evaluate(() =>
+      ['pnStart', 'pnList'].every((id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return r.right <= innerWidth && r.bottom <= innerHeight;
+      })
+    )
+  );
+  await touch('#mbMore');
+  ok('and it folds away again', !(await hlShown()));
   await touch('#pnStart');
   await touch('#colMain .w', 30);
   await touch('#colMain .w', 33);

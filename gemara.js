@@ -750,6 +750,13 @@
   R.mbClose.addEventListener('click', function () {
     toggleBar(false);
   });
+  var mbMore = document.getElementById('mbMore');
+  if (mbMore)
+    mbMore.addEventListener('click', function () {
+      var on = !document.body.classList.contains('mb-expanded');
+      document.body.classList.toggle('mb-expanded', on);
+      mbMore.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
   R.fabAnnotate.addEventListener('click', function () {
     toggleBar(!prefs.barOpen);
   });
