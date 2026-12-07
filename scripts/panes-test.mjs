@@ -1,0 +1,180 @@
+// checks the reading-mode tab bar (gemara / rashi / tosafot / all) in a phone-sized browser
+// run: node scripts/panes-test.mjs [--base=http://localhost:8000]   (needs the built library + playwright)
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const baseArg = process.argv.find((a) => a.startsWith('--base='));
+let BASE = baseArg ? baseArg.slice(7) : '';
+let server = null;
+let pass = 0;
+let fail = 0;
+function ok(name, cond, detail = '') {
+  if (cond) pass++;
+  else fail++;
+  console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? ' — ' + detail : ''));
+}
+if (!BASE) {
+  const port = 8300 + Math.floor(Math.random() * 500);
+  server = spawn('node', ['server.js'], {
+    env: { ...process.env, PORT: String(port), IYUN_DATA_DIR: '/tmp/iyun-panes-' + port },
+    stdio: 'ignore',
+  });
+  BASE = 'http://127.0.0.1:' + port;
+  for (let i = 0; i < 50; i++) {
+    try {
+      if ((await fetch(BASE + '/')).ok) break;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+const browser = await chromium.launch();
+// a real touch at the tab's position (page.tap scrolls the page first, which would hide what we are testing)
+const tapTab = async (page, id) => {
+  const box = await (await page.$('#' + id)).boundingBox();
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
+const shown = (page, id) =>
+  page.$eval(
+    '#' + id,
+    (e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0
+  );
+try {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 800 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: 'block',
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await page.waitForSelector('#colMain .w', { timeout: 20000 });
+  await page.waitForSelector('.pane-tab:not([hidden])');
+  console.log('Reading mode tabs');
+  const tabs = await page.$$eval('.pane-tab:not([hidden])', (b) => b.map((x) => x.textContent));
+  ok(
+    'tabs are Gemara, Rashi, Tosafot, All',
+    tabs.join(',') === 'Gemara,Rashi,Tosafot,All',
+    tabs.join(',')
+  );
+  ok(
+    'Gemara is the default and the only text shown',
+    (await shown(page, 'colMain')) &&
+      !(await shown(page, 'colRashi')) &&
+      !(await shown(page, 'colTosafot'))
+  );
+  const heights = await page.$$eval('.pane-tab:not([hidden])', (b) =>
+    b.map((x) => Math.round(x.getBoundingClientRect().height))
+  );
+  ok(
+    'every tab is at least 44px tall',
+    heights.every((h) => h >= 44),
+    heights.join(',')
+  );
+  const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  ok('no horizontal scrolling', noOverflow);
+  // scroll the gemara, switch to rashi and back: gemara keeps its place
+  await page.evaluate(() => window.scrollTo(0, 400));
+  const g1 = await page.evaluate(() => scrollY);
+  await tapTab(page, 'paneTab-rashi');
+  await page.waitForTimeout(250);
+  ok(
+    'Rashi tab shows only Rashi',
+    (await shown(page, 'colRashi')) &&
+      !(await shown(page, 'colMain')) &&
+      !(await shown(page, 'colTosafot'))
+  );
+  ok('a tab seen for the first time starts at its top', (await page.evaluate(() => scrollY)) < 5);
+  await page.evaluate(() => window.scrollTo(0, 250));
+  await tapTab(page, 'paneTab-gemara');
+  await page.waitForTimeout(250);
+  ok(
+    'going back to Gemara restores its scroll spot',
+    Math.abs((await page.evaluate(() => scrollY)) - g1) < 5,
+    String(await page.evaluate(() => scrollY)) + ' vs ' + g1
+  );
+  await tapTab(page, 'paneTab-rashi');
+  await page.waitForTimeout(250);
+  ok('and Rashi restores its own', Math.abs((await page.evaluate(() => scrollY)) - 250) < 5);
+  await tapTab(page, 'paneTab-tosafot');
+  await page.waitForTimeout(200);
+  ok(
+    'Tosafot tab shows only Tosafot',
+    (await shown(page, 'colTosafot')) &&
+      !(await shown(page, 'colRashi')) &&
+      !(await shown(page, 'colMain'))
+  );
+  await tapTab(page, 'paneTab-all');
+  await page.waitForTimeout(200);
+  ok(
+    'All shows the three stacked',
+    (await shown(page, 'colMain')) &&
+      (await shown(page, 'colRashi')) &&
+      (await shown(page, 'colTosafot'))
+  );
+  console.log('Keyboard + state');
+  await page.focus('#paneTab-all');
+  await page.keyboard.press('ArrowLeft');
+  ok(
+    'arrow keys move between tabs',
+    await page.evaluate(
+      () =>
+        document.activeElement.id === 'paneTab-tosafot' && document.body.dataset.pane === 'tosafot'
+    )
+  );
+  ok(
+    'only the selected tab is in the tab order',
+    await page.$$eval(
+      '.pane-tab',
+      (b) => b.filter((x) => !x.hidden && x.tabIndex === 0).length === 1
+    )
+  );
+  ok(
+    'the selected tab is marked for screen readers',
+    await page.$eval('#paneTab-tosafot', (b) => b.getAttribute('aria-selected') === 'true')
+  );
+  await page.reload();
+  await page.waitForSelector('.pane-tab:not([hidden])');
+  ok(
+    'the choice is remembered after a reload',
+    await page.evaluate(() => document.body.dataset.pane === 'tosafot')
+  );
+  await tapTab(page, 'paneTab-gemara');
+  console.log('Words still work');
+  await page.tap('#colMain .w >> nth=2');
+  await page.waitForTimeout(600);
+  ok(
+    'tapping a word in the Gemara tab still shows the translation strip',
+    await page.$eval('#xlText', (e) => e.innerText.trim().length > 10)
+  );
+  console.log('Desktop is untouched');
+  const d = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    serviceWorkers: 'block',
+  });
+  const dp = await d.newPage();
+  await dp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await dp.waitForSelector('#colMain .w', { timeout: 20000 });
+  ok(
+    'no tab bar on the desktop folio',
+    await dp.$eval('.pane-tabs', (e) => getComputedStyle(e).display === 'none')
+  );
+  ok(
+    'all three columns show on desktop',
+    (await shown(dp, 'colMain')) && (await shown(dp, 'colRashi')) && (await shown(dp, 'colTosafot'))
+  );
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await d.close();
+  await ctx.close();
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  if (server) server.kill();
+}
+console.log(
+  '\n' + (fail ? fail + ' failed, ' : 'All ') + pass + ' checks passed' + (fail ? '' : '')
+);
+process.exit(fail ? 1 : 0);
