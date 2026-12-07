@@ -62,7 +62,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:shiur` checks shiur rooms in the browser: questions, assignments with opt-in progress, the recap, late joiners and the teacher's pointer on the daf. The rules behind them are in `test:api`.
 - `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
 - `npm run test:dafyomi` checks the Daf Yomi page against the built calendar and the reader's progress store.
-- `npm run test:lexicon` checks the dictionary builder and the tap-a-word card. It uses made-up fixtures only.
+- `npm run test:lexicon` checks the dictionary builder, the Sefaria dump reader and the tap-a-word card. It uses made-up fixtures only and downloads nothing.
 
 What no automated test can cover (a real phone, a real screen reader) is in [docs/TESTING.md](docs/TESTING.md), with a checklist.
 

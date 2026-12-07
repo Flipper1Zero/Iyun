@@ -7,7 +7,10 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+import { Readable } from 'node:stream';
 import { keyNorm, plainText, buildLexicon } from './build-lexicon.mjs';
+import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from './fetch-jastrow.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -78,7 +81,111 @@ console.log('Builder');
     'a licensed file builds into --out only',
     cli([good, '--out', out]).status === 0 && fs.readdirSync(out).length === 1
   );
+  // regression: the input file as the only argument (no --out) used to be skipped, so nothing was built
+  const lone = cli([path.join(tmp, 'nolicense.jsonl')]);
+  ok(
+    'a lone input file is read (and refused for having no license), not ignored',
+    lone.status === 1 && /license/.test(lone.stderr),
+    lone.stdout + lone.stderr
+  );
   fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+console.log('Sefaria dump reader (fixtures built here, nothing downloaded)');
+{
+  // tiny BSON + tar writers so the real reader code is exercised without the 2.7 GB dump
+  const cstr = (s) => Buffer.concat([Buffer.from(s, 'utf8'), Buffer.from([0])]);
+  const elem = (t, k, body) => Buffer.concat([Buffer.from([t]), cstr(k), body]);
+  const str = (k, s) => {
+    const b = Buffer.from(s, 'utf8'),
+      n = Buffer.alloc(4);
+    n.writeInt32LE(b.length + 1);
+    return elem(0x02, k, Buffer.concat([n, b, Buffer.from([0])]));
+  };
+  const doc = (parts) => {
+    const body = Buffer.concat([...parts, Buffer.from([0])]),
+      n = Buffer.alloc(4);
+    n.writeInt32LE(body.length + 4);
+    return Buffer.concat([n, body]);
+  };
+  const sub = (k, d, arr) => elem(arr ? 0x04 : 0x03, k, d);
+  const entry = (lex, head, alts, senses) =>
+    doc([
+      str('parent_lexicon', lex),
+      str('headword', head),
+      sub('alt_headwords', doc(alts.map((a, i) => str(String(i), a))), true),
+      sub(
+        'content',
+        doc([
+          str('morphology', 'm.'),
+          sub('senses', doc(senses.map((s, i) => sub(String(i), s, false))), true),
+        ]),
+        false
+      ),
+    ]);
+  const sense = (num, def, kids) =>
+    doc(
+      [str('number', num), str('definition', def)].concat(
+        kids ? [sub('senses', doc(kids.map((s, i) => sub(String(i), s, false))), true)] : []
+      )
+    );
+  const bson = Buffer.concat([
+    entry(
+      'Jastrow Dictionary',
+      'אָב',
+      ['אַבָּא'],
+      [sense('1)', '<i>father</i>', [sense('a)', 'elder')])]
+    ),
+    entry('Some Other Dictionary', 'אָב', [], [sense('1)', 'not ours')]),
+    entry('Jastrow Dictionary', 'בַּיִת', [], []),
+  ]);
+  ok(
+    'bson reader round-trips strings, arrays and nested docs',
+    decodeBson(bson).doc.headword === 'אָב'
+  );
+  const got = entriesFromBson(bson);
+  ok(
+    'only the Jastrow entries are taken, ones without senses are skipped',
+    got.length === 2 && !got.some((e) => /not ours/.test(e.definition)),
+    JSON.stringify(got)
+  );
+  ok(
+    'the main headword comes first, the alternate spelling after',
+    got[0].headword === 'אָב' && got[1].headword === 'אַבָּא'
+  );
+  ok(
+    'senses keep their numbers and nesting without doubled brackets',
+    /1\) <i>father<\/i>\n {2}a\) elder/.test(definitionText(decodeBson(bson).doc.content)) &&
+      !/\)\)/.test(got[0].definition),
+    got[0].definition
+  );
+  const tarEntry = (name, data) => {
+    const h = Buffer.alloc(512);
+    h.write(name, 0);
+    h.write(data.length.toString(8).padStart(11, '0') + '\0', 124, 'ascii');
+    h.write('0', 156);
+    const pad = Buffer.alloc((512 - (data.length % 512)) % 512);
+    return Buffer.concat([h, data, pad]);
+  };
+  const tgz = zlib.gzipSync(
+    Buffer.concat([
+      tarEntry('./dump/sefaria/other.bson', Buffer.from('nope')),
+      tarEntry('./dump/sefaria/lexicon_entry.bson', bson),
+      Buffer.alloc(1024),
+    ])
+  );
+  // fed in small odd-sized pieces so headers and data straddle chunk boundaries
+  const pieces = [];
+  for (let i = 0; i < tgz.length; i += 97) pieces.push(tgz.subarray(i, i + 97));
+  const out = await extractFromTarGz(Readable.from(pieces), 'dump/sefaria/lexicon_entry.bson');
+  ok('the tar reader finds the one file across chunk boundaries', Buffer.compare(out, bson) === 0);
+  let threw = false;
+  try {
+    await extractFromTarGz(Readable.from([tgz]), 'dump/sefaria/missing.bson');
+  } catch {
+    threw = true;
+  }
+  ok('a missing file is an error, not an empty result', threw);
 }
 
 console.log('Tap-a-word card');
@@ -104,6 +211,13 @@ try {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    // a library that was built with a real dictionary must still be testable as "no dictionary"
+    await page.route('**/texts/names.json', async (route) => {
+      const res = await route.fetch();
+      const j = await res.json();
+      delete j.lexicon;
+      await route.fulfill({ response: res, json: j });
+    });
     await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
     await page.waitForSelector('#colMain .w', { timeout: 20000 });
     await page.click('#colMain .w >> nth=3');

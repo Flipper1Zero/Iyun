@@ -83,7 +83,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const outIdx = args.indexOf('--out');
   const outDir = outIdx >= 0 ? path.resolve(args[outIdx + 1]) : path.join(root, 'texts/lexicon');
   const patchNames = outIdx < 0;
-  const input = args.find((a, i) => !a.startsWith('--') && i !== outIdx + 1);
+  const input = args.find((a, i) => !a.startsWith('--') && (outIdx < 0 || i !== outIdx + 1));
   if (!input) {
     console.log('No dictionary file given, so no dictionary is built (nothing is invented).');
     console.log(
