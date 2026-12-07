@@ -26,9 +26,9 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 | Priority | Audit asks for | Iyun now |
 | --- | --- | --- |
 | P0 Find | alias-tolerant search, stable links | done and browser-tested; no class fallback (no classes yet) |
-| P0 Read | print-like + reflow views; return to the exact prior range | views done; **return to range not done** (reload loses place); keyboard and magnification not tested |
+| P0 Read | print-like + reflow views; return to the exact prior range | views done; return to place after reload done (PR #33); keyboard and magnification not tested |
 | P0 Trust | edition and capability indicators | mostly missing; only the per-daf Draft / AI-checked / Reviewed badge |
-| P1 Keep | private anchored notes, Recents, bookmarks | notes work incl. phone and refresh; Recents missing; duplicate and failure states not tested |
+| P1 Keep | private anchored notes, Recents, bookmarks | notes work incl. phone and refresh; Recents done (local only); duplicate and failure states not tested |
 | P1 Compare | commentary without losing place; layer legend | pane switching keeps place; no parallel pane; legend untested |
 | P1 Class | assignable link, invite-only class | not started; needs a second authorized test account and legal review |
 | P2 Extend | outline, synced shiur, editor | not started on purpose |
