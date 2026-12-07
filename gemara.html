@@ -57,7 +57,7 @@
     <script src="embed.js"></script>
     <link rel="stylesheet" href="reader-library.css" />
   </head>
-  <body>
+  <body class="control-hidden">
     <a class="skip-link" href="#dafGrid">Skip to the daf</a>
     <!-- App chrome: white bar, centered wordmark -->
     <header class="topbar">
@@ -65,7 +65,8 @@
         class="logo"
         id="readerMenuToggle"
         type="button"
-        title="Open book browser" aria-label="Open book browser"
+        title="Open book browser"
+        aria-label="Open book browser"
         aria-expanded="false"
       >
         <svg class="logo-mark" viewBox="0 0 28 24" aria-hidden="true">
@@ -261,7 +262,13 @@
           ><button type="button" id="scopeAll" aria-pressed="false">All tractates</button>
           <span class="search-keys" aria-hidden="true">↑ ↓ to choose · Enter to open</span>
         </div>
-        <div class="search-results" id="searchResults" tabindex="0" role="region" aria-label="Search results">
+        <div
+          class="search-results"
+          id="searchResults"
+          tabindex="0"
+          role="region"
+          aria-label="Search results"
+        >
           <div class="sr-count" id="searchStatus" role="status"></div>
           <div class="sr-list" id="searchList"></div>
         </div>
@@ -296,16 +303,34 @@
               lang="he"
               aria-label="Masoret HaShas"
             ></aside>
-            <section class="col col-commentary" id="colRashi" lang="he" aria-label="Rashi"></section>
+            <section
+              class="col col-commentary"
+              id="colRashi"
+              lang="he"
+              aria-label="Rashi"
+            ></section>
             <section
               class="col col-main"
               id="colMain"
               lang="he"
               tabindex="0"
               aria-label="Gemara (left and right arrow keys step through the phrases)"
+            >
+              <!-- shown until the daf data arrives, the reader clears it when it draws the text -->
+              <p class="loading-note" role="status" lang="en" dir="ltr">Loading the daf…</p>
+            </section>
+            <section
+              class="col col-commentary"
+              id="colTosafot"
+              lang="he"
+              aria-label="Tosafot"
             ></section>
-            <section class="col col-commentary" id="colTosafot" lang="he" aria-label="Tosafot"></section>
-            <aside class="col col-margin col-ein" id="colEin" lang="he" aria-label="Ein Mishpat"></aside>
+            <aside
+              class="col col-margin col-ein"
+              id="colEin"
+              lang="he"
+              aria-label="Ein Mishpat"
+            ></aside>
           </div>
 
           <div class="daf-bottom" id="dafBottom" dir="rtl" lang="he"></div>
@@ -393,7 +418,12 @@
             </div>
             <span class="progress-text" id="progressText"></span>
           </div>
-          <button class="nav-btn learned-toggle" id="learnedToggle" type="button" aria-pressed="false">
+          <button
+            class="nav-btn learned-toggle"
+            id="learnedToggle"
+            type="button"
+            aria-pressed="false"
+          >
             Mark as learned
           </button>
           <label class="row switch-row"
@@ -402,7 +432,12 @@
           /></label>
           <details class="amud-checklist">
             <summary>Amud checklist</summary>
-            <div class="amud-grid" id="amudChecklist" role="group" aria-label="Amud checklist"></div>
+            <div
+              class="amud-grid"
+              id="amudChecklist"
+              role="group"
+              aria-label="Amud checklist"
+            ></div>
           </details>
           <p class="hint">
             Tap an amud in the checklist to mark it by hand. Your place and progress stay on this
@@ -482,7 +517,9 @@
 
     <!-- Phrase translation strip -->
     <div class="xlation" id="xlation">
-      <button class="xl-chev" id="xlPrev" title="Previous phrase" aria-label="Previous phrase">‹</button>
+      <button class="xl-chev" id="xlPrev" title="Previous phrase" aria-label="Previous phrase">
+        ‹
+      </button>
       <div class="xl-text" id="xlText"></div>
       <button
         class="xl-expand"
@@ -514,23 +551,69 @@
       </div>
       <div class="mb-cats" id="mbCats"></div>
       <div class="hl-bar" id="hlBar" role="group" aria-label="Highlighter">
-        <button type="button" class="hl-btn" data-hl="yellow" aria-pressed="false" title="Highlight yellow" aria-label="Highlight yellow"></button>
-        <button type="button" class="hl-btn" data-hl="green" aria-pressed="false" title="Highlight green" aria-label="Highlight green"></button>
-        <button type="button" class="hl-btn" data-hl="blue" aria-pressed="false" title="Highlight blue" aria-label="Highlight blue"></button>
-        <button type="button" class="hl-btn" data-hl="pink" aria-pressed="false" title="Highlight pink" aria-label="Highlight pink"></button>
+        <button
+          type="button"
+          class="hl-btn"
+          data-hl="yellow"
+          aria-pressed="false"
+          title="Highlight yellow"
+          aria-label="Highlight yellow"
+        ></button>
+        <button
+          type="button"
+          class="hl-btn"
+          data-hl="green"
+          aria-pressed="false"
+          title="Highlight green"
+          aria-label="Highlight green"
+        ></button>
+        <button
+          type="button"
+          class="hl-btn"
+          data-hl="blue"
+          aria-pressed="false"
+          title="Highlight blue"
+          aria-label="Highlight blue"
+        ></button>
+        <button
+          type="button"
+          class="hl-btn"
+          data-hl="pink"
+          aria-pressed="false"
+          title="Highlight pink"
+          aria-label="Highlight pink"
+        ></button>
         <button type="button" class="hl-clear" id="hlClear">Clear highlights</button>
       </div>
       <div class="sp-bar" id="spBar">
-        <button type="button" class="sp-btn" id="pnPoint" aria-pressed="false" hidden>Point at a phrase (group)</button>
+        <button type="button" class="sp-btn" id="pnPoint" aria-pressed="false" hidden>
+          Point at a phrase (group)
+        </button>
         <span class="sp-hint" id="pnPointHint" role="status"></span>
       </div>
       <div class="pn-bar" id="pnBar" role="group" aria-label="Phrase notes">
         <button type="button" class="pn-btn" id="pnStart" aria-pressed="false">Phrase note</button>
-        <button type="button" class="pn-btn" id="pnList" title="Notes on this daf" aria-label="Notes on this daf, 0">Notes (0)</button>
+        <button
+          type="button"
+          class="pn-btn"
+          id="pnList"
+          title="Notes on this daf"
+          aria-label="Notes on this daf, 0"
+        >
+          Notes (0)
+        </button>
         <span class="pn-hint" id="pnHint" role="status"></span>
       </div>
       <div class="mb-right">
-        <button type="button" class="mb-more" id="mbMore" aria-expanded="false" aria-controls="hlBar mbCats">Highlight</button>
+        <button
+          type="button"
+          class="mb-more"
+          id="mbMore"
+          aria-expanded="false"
+          aria-controls="hlBar mbCats"
+        >
+          Highlight
+        </button>
         <span class="mb-name" id="mbName"></span>
         <button class="mb-close" id="mbClose" title="Close" aria-label="Close markup bar">✕</button>
       </div>
@@ -540,7 +623,8 @@
     <button
       class="quick-toggle"
       id="quickToggle"
-      title="Quick settings" aria-label="Quick settings"
+      title="Quick settings"
+      aria-label="Quick settings"
       aria-expanded="false"
       aria-controls="quickSettings"
     >
@@ -580,7 +664,8 @@
       <div class="qs-group qs-more">
         <span>More</span>
         <div>
-          <button id="qsLearned" aria-pressed="false">Learned</button><button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
+          <button id="qsLearned" aria-pressed="false">Learned</button
+          ><button id="qsBookmark">Bookmark</button><button id="qsShare">Share</button
           ><button id="qsControl">Controls</button>
         </div>
       </div>
