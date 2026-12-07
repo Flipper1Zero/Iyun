@@ -115,18 +115,23 @@
     $('dyStatus').textContent = 'This page needs the site scripts to load.';
     return;
   }
+  function calendarMissing() {
+    return navigator.onLine === false
+      ? 'You are offline and the Daf Yomi calendar is not saved on this device yet. Open this page once while online.'
+      : 'The Daf Yomi calendar is not available right now.';
+  }
   lib
     .calendar()
     .then(function (c) {
       if (!c || !c.daf) {
-        $('dyStatus').textContent = 'The Daf Yomi calendar is not available right now.';
+        $('dyStatus').textContent = calendarMissing();
         return;
       }
       cal = c;
       render();
     })
     .catch(function () {
-      $('dyStatus').textContent = 'The Daf Yomi calendar is not available right now.';
+      $('dyStatus').textContent = calendarMissing();
     });
   window.addEventListener('iyun:progress', function () {
     if (cal) render();

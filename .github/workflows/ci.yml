@@ -96,6 +96,8 @@ jobs:
         run: npm run test:panes
       - name: Markup status badge (draft, AI-checked, reviewed by a person)
         run: npm run test:chip
+      - name: Night and sepia theme contrast
+        run: npm run test:themes
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots

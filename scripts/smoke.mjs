@@ -301,7 +301,10 @@ try {
   console.log('Book navigation');
   await p.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
   await wait(1800);
-  ok('a volume picker with one entry opens that volume', !(await p.isVisible('text=Choose a volume or commentary')));
+  ok(
+    'a volume picker with one entry opens that volume',
+    !(await p.isVisible('text=Choose a volume or commentary'))
+  );
   await p.goto(BASE + '/book.html?name=Brachot&category=Mishnah&ref=1');
   await wait(1500);
   ok(
@@ -309,6 +312,21 @@ try {
     (await p.getAttribute('#sectionsList a:first-child', 'aria-label')) === 'Brachot 1' &&
       (await p.getAttribute('#sectionsList a:first-child', 'aria-current')) === 'location'
   );
+
+  // a book that fails to load while offline says so, rather than blaming the library
+  {
+    const oc = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const op = await oc.newPage();
+    await oc.route('**/texts/**', (r) => r.abort());
+    await op.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+    await op.goto(BASE + '/book.html?name=Shemot&category=Tanach&ref=3');
+    await wait(1800);
+    ok(
+      'offline and unsaved: the book page says it is offline',
+      /offline and this book is not saved/.test(await op.textContent('#bookText'))
+    );
+    await oc.close();
+  }
 
   // The book reader's own features: Targum, commentary, library button, shortcuts.
   console.log('Book reader tools');

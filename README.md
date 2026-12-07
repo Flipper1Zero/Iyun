@@ -63,6 +63,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:classroom` checks closed classrooms on the group page (off unless `CLASSROOMS_ENABLED=1`; see `docs/CLASSROOMS.md`).
 - `npm run test:panes` checks the reading-mode tab bar (Gemara, Rashi, Tosafot, All) on a phone-sized screen, including scroll position per tab.
 - `npm run test:chip` checks the markup status badge: draft, AI-checked and reviewed by a person are told apart, and an AI check is never shown as a person's review.
+- `npm run test:themes` runs the axe contrast rule on the main pages in the night and sepia themes.
 - `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
 - `npm run test:dafyomi` checks the Daf Yomi page against the built calendar and the reader's progress store.
 - `npm run test:lexicon` checks the dictionary builder, the Sefaria dump reader and the tap-a-word card. It uses made-up fixtures only and downloads nothing.

@@ -98,8 +98,12 @@
       await loadSection();
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
-      $('bookText').textContent = 'This book could not be loaded from the local library.';
-      $('sourceInfo').textContent = String(e.message);
+      $('bookText').textContent =
+        navigator.onLine === false
+          ? 'You are offline and this book is not saved on this device yet. When you are back online, open it once and it will work offline from then on.'
+          : 'This book could not be loaded. Check your connection and try again.';
+      $('sourceInfo').textContent = '';
+      console.warn('book load failed:', e.message);
     }
   }
 
@@ -199,7 +203,10 @@
   function showSectionError(e) {
     $('bookText').replaceChildren();
     const msg = document.createElement('p');
-    msg.textContent = 'This section could not be loaded: ' + e.message + '.';
+    msg.textContent =
+      navigator.onLine === false
+        ? 'You are offline and this section is not saved on this device yet.'
+        : 'This section could not be loaded: ' + e.message + '.';
     msg.setAttribute('role', 'alert');
     const retry = document.createElement('button');
     retry.type = 'button';

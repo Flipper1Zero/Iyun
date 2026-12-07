@@ -23,7 +23,7 @@ body[data-theme='sepia'] {
   --bg: #e9dfcd;
   --page: #faf2e3;
   --ink: #382a1b;
-  --muted: #81745e;
+  --muted: #66593f; /* 4.5:1 on the sepia page */
   --line: #d7c9ad;
   --panel: #f6ecdc;
 }
@@ -34,6 +34,7 @@ body[data-theme='night'] {
   --muted: #9ba9c4;
   --line: #33405a;
   --panel: #151e30;
+  --accent: #44a2ff; /* the day blue is too dark on night */
 }
 button,
 select,
