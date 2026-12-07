@@ -56,6 +56,7 @@
   }
   // exact headword first. then drop 1-2 leading prefix letters (ו ה ד ב ל מ כ ש), marked as a guess
   var PREFIX = 'והדבלמכש';
+  var SUFFIX = ['ימ', 'ות', 'ינ', 'תא', 'א', 'ה'];
   function lookup(word) {
     var key = keyNorm(word);
     if (!key) return Promise.resolve(null);
@@ -63,10 +64,19 @@
       if (!i) return null;
       return find(key).then(function (hit) {
         if (hit) return { key: key, entries: hit, guessed: false };
-        var tries = [];
-        if (key.length > 2 && PREFIX.indexOf(key[0]) >= 0) tries.push(key.slice(1));
+        // no exact entry: try dropping 1-2 leading prefix letters, then a plural/ending too. every one of these is a
+        // guess and the card says so. forms are in keyNorm shape (final letters already folded)
+        var bases = [];
+        if (key.length > 2 && PREFIX.indexOf(key[0]) >= 0) bases.push(key.slice(1));
         if (key.length > 3 && PREFIX.indexOf(key[0]) >= 0 && PREFIX.indexOf(key[1]) >= 0)
-          tries.push(key.slice(2));
+          bases.push(key.slice(2));
+        var tries = bases.slice();
+        [key].concat(bases).forEach(function (b) {
+          SUFFIX.forEach(function (suf) {
+            if (b.length - suf.length >= 3 && b.slice(-suf.length) === suf)
+              tries.push(b.slice(0, -suf.length));
+          });
+        });
         return tries.reduce(function (p, k) {
           return p.then(function (found) {
             if (found) return found;
@@ -94,10 +104,33 @@
     });
     return card;
   }
+  var noneTimer = null;
+  function showNone(text) {
+    var c = ensureCard();
+    c.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'lex-note lex-none';
+    p.setAttribute('role', 'status');
+    p.textContent =
+      'No dictionary entry found for ' +
+      String(text || '').trim() +
+      '. Jastrow lists base forms, so a conjugated or inflected word may not match.';
+    c.appendChild(p);
+    c.hidden = false;
+    clearTimeout(noneTimer);
+    noneTimer = setTimeout(function () {
+      if (c.querySelector('.lex-none')) c.hidden = true;
+    }, 4500);
+  }
   function show(wordEl) {
+    clearTimeout(noneTimer);
     var text = wordEl && wordEl.textContent;
     return lookup(text).then(function (r) {
-      if (!r) return;
+      if (!r) {
+        // say so instead of staying silent, a tap that does nothing reads as broken (only once the dictionary is loaded)
+        if (info) showNone(text);
+        return;
+      }
       var c = ensureCard();
       c.textContent = '';
       var close = document.createElement('button');
@@ -111,7 +144,7 @@
         var g = document.createElement('p');
         g.className = 'lex-note';
         g.textContent =
-          'No exact entry. Showing the closest match without the prefix letter, which may not be the right word.';
+          'No exact entry. Showing the closest match after dropping a prefix or ending, which may not be the right word.';
         c.appendChild(g);
       }
       r.entries.slice(0, 5).forEach(function (e) {

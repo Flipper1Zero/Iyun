@@ -960,8 +960,13 @@
       t._range &&
       window.IYUN_ARGUMENT_CUES &&
       window.IYUN_ARGUMENT_CUES.classify(t.en);
+    // the text shown is the tapped range's own translation when there is one, so label it by that range (not by
+    // whichever translation segment happens to be selected, that read RASHI over a gemara phrase)
+    var rangeDef = activeDefaults && activeRangeId !== null && activeDefaults.ranges[activeRangeId];
+    var stripLabel =
+      rangeText && rangeDef ? (rangeDef.start.charAt(0) === 'm' ? 'MISHNAH' : 'GEMARA') : t.label;
     renderStrip(
-      t.label,
+      stripLabel,
       '',
       rangeText || (prefs.translationLang === 'he' ? t.he || '' : t.en),
       activeDefaults && activeRangeId !== null
@@ -1129,7 +1134,9 @@
         ? ai
           ? 'Shakla v’Tarya: draft for this daf. ' +
             ai.actor +
-            (ai.verdict === 'agrees' ? ' checked it and agreed' : ' checked it and flagged problems') +
+            (ai.verdict === 'agrees'
+              ? ' checked it and agreed'
+              : ' checked it and flagged problems') +
             ', but no person has reviewed it yet.'
           : 'Shakla v’Tarya: complete draft for this daf; labels await editorial review.'
         : status === 'reviewed'
@@ -1603,7 +1610,9 @@
       all = $('scopeAll');
     // daf-loader.js names the tractate in the placeholder, so keep that for "this tractate"
     if (herePlaceholder === null) herePlaceholder = sEl.input.placeholder;
-    sEl.input.placeholder = scopeAll ? 'Search every tractate: Gemara, Rashi, Tosafot…' : herePlaceholder;
+    sEl.input.placeholder = scopeAll
+      ? 'Search every tractate: Gemara, Rashi, Tosafot…'
+      : herePlaceholder;
     if (here) here.setAttribute('aria-pressed', scopeAll ? 'false' : 'true');
     if (all) all.setAttribute('aria-pressed', scopeAll ? 'true' : 'false');
   }
@@ -1731,7 +1740,8 @@
       : result.done
         ? 'No matches in any tractate.'
         : 'No matches yet';
-    if (!result.done) text += '. Searched ' + result.scanned + ' of ' + result.candidates + ' places.';
+    if (!result.done)
+      text += '. Searched ' + result.scanned + ' of ' + result.candidates + ' places.';
     return text;
   }
   function showMoreAll(raw, run, first) {
@@ -1740,7 +1750,8 @@
       .more(ALL_PAGE, {
         budget: ALL_BUDGET,
         onProgress: function (scanned, total) {
-          if (run === searchRun) searchStatus.textContent = 'Searching… ' + scanned + ' of ' + total + ' places';
+          if (run === searchRun)
+            searchStatus.textContent = 'Searching… ' + scanned + ' of ' + total + ' places';
         },
       })
       .then(function (hits) {
@@ -1758,7 +1769,11 @@
         searchStatus.textContent = countText(result, shown);
         if (!result.done) {
           // a full page = probably more hits, a short one = the budget ran out first
-          var more = el('div', 'sr-item sr-more', hits.length >= ALL_PAGE ? 'Show more results' : 'Keep searching');
+          var more = el(
+            'div',
+            'sr-item sr-more',
+            hits.length >= ALL_PAGE ? 'Show more results' : 'Keep searching'
+          );
           more.setAttribute('role', 'option');
           more.addEventListener('click', function () {
             more.textContent = 'Loading…';
