@@ -3,7 +3,14 @@
   'use strict';
   var DRAFT_KEY = 'iyun.sheet.draft';
   var MAX_BLOCKS = 60;
-  var store = root.localStorage;
+  // reading root.localStorage itself can throw when cookies/storage are blocked
+  var store = (function () {
+    try {
+      return root.localStorage;
+    } catch (e) {
+      return null;
+    }
+  })();
   function readDraft() {
     if (!store) return [];
     try {

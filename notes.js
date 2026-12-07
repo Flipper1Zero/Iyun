@@ -87,7 +87,12 @@
   // Book notes come from localStorage, one key per note. Blank notes are skipped.
   function collectBookNotes() {
     var out = [];
-    for (var i = 0; i < localStorage.length; i++) {
+    try {
+      var count = localStorage.length;
+    } catch (e) {
+      return out; // storage blocked, so there are no local book notes to list
+    }
+    for (var i = 0; i < count; i++) {
       var key = localStorage.key(i),
         m = BOOK_NOTE_KEY.exec(key || '');
       if (!m) continue;

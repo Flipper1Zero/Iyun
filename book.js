@@ -37,7 +37,18 @@
     }
   }
   function write(k, v) {
-    localStorage.setItem(k, JSON.stringify(v));
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch {
+      /* blocked or full, the choice just wont be remembered */
+    }
+  }
+  function pref(k, fallback) {
+    try {
+      return localStorage.getItem(k) || fallback;
+    } catch {
+      return fallback;
+    }
   }
 
   // Reference used for bookmarks and live sync, e.g. "Genesis.1" or "Berakhot, 2a".
@@ -340,17 +351,17 @@
   $('phrasePrev').onclick = () => goSegment(active - 1);
   $('phraseNext').onclick = () => goSegment(active + 1);
   $('size').oninput = () => {
-    localStorage.setItem('iyun.book.size', $('size').value);
+    write('iyun.book.size', $('size').value);
     $('bookText').style.fontSize = $('size').value + 'px';
   };
-  $('size').value = localStorage.getItem('iyun.book.size') || 28;
+  $('size').value = pref('iyun.book.size', 28);
   $('vowels').onchange = render;
   $('translation').onchange = renderPhrase;
   $('theme').onchange = () => {
     document.body.dataset.theme = $('theme').value;
-    localStorage.setItem('iyun.book.theme', $('theme').value);
+    write('iyun.book.theme', $('theme').value);
   };
-  $('theme').value = localStorage.getItem('iyun.book.theme') || 'day';
+  $('theme').value = pref('iyun.book.theme', 'day');
   document.body.dataset.theme = $('theme').value;
   $('settingsToggle').onclick = () => {
     $('controls').hidden = !$('controls').hidden;
