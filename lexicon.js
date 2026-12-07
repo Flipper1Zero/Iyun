@@ -35,14 +35,24 @@
       : Promise.resolve(null);
     return ready;
   }
+  var shardFailed = false;
   function shard(letter) {
     var f = letter.codePointAt(0).toString(16);
     if (!shards[f]) {
+      // a 404 just means no headword starts with that letter. anything else (offline, server error) is a failed request,
+      // which is not the same as "no entry", so it is flagged and not remembered (the next tap tries again)
       shards[f] = fetch('texts/lexicon/' + f + '.json').then(
         function (r) {
-          return r.ok ? r.json() : {};
+          if (r.ok) return r.json();
+          if (r.status !== 404) {
+            shardFailed = true;
+            delete shards[f];
+          }
+          return {};
         },
         function () {
+          shardFailed = true;
+          delete shards[f];
           return {};
         }
       );
@@ -58,6 +68,13 @@
   var PREFIX = 'והדבלמכש';
   var SUFFIX = ['ימ', 'ות', 'ינ', 'תא', 'א', 'ה'];
   function lookup(word) {
+    shardFailed = false;
+    return lookupWord(word).then(function (r) {
+      // nothing found because the file did not load is not the same as nothing found
+      return !r && shardFailed ? { failed: true } : r;
+    });
+  }
+  function lookupWord(word) {
     var key = keyNorm(word);
     if (!key) return Promise.resolve(null);
     return init().then(function (i) {
@@ -105,16 +122,18 @@
     return card;
   }
   var noneTimer = null;
-  function showNone(text) {
+  // asMessage: text is already the whole message (a failed load), not a word that has no entry
+  function showNone(text, asMessage) {
     var c = ensureCard();
     c.textContent = '';
     var p = document.createElement('p');
     p.className = 'lex-note lex-none';
     p.setAttribute('role', 'status');
-    p.textContent =
-      'No dictionary entry found for ' +
-      String(text || '').trim() +
-      '. Jastrow lists base forms, so a conjugated or inflected word may not match.';
+    p.textContent = asMessage
+      ? text
+      : 'No dictionary entry found for ' +
+        String(text || '').trim() +
+        '. Jastrow lists base forms, so a conjugated or inflected word may not match.';
     c.appendChild(p);
     c.hidden = false;
     clearTimeout(noneTimer);
@@ -126,6 +145,15 @@
     clearTimeout(noneTimer);
     var text = wordEl && wordEl.textContent;
     return lookup(text).then(function (r) {
+      if (r && r.failed) {
+        showNone(
+          navigator.onLine === false
+            ? 'You are offline and the dictionary is not saved on this device yet. Open it once while online and it will work offline.'
+            : 'The dictionary could not be loaded. Check your connection and tap the word again.',
+          true
+        );
+        return;
+      }
       if (!r) {
         // say so instead of staying silent, a tap that does nothing reads as broken (only once the dictionary is loaded)
         if (info) showNone(text);

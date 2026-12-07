@@ -1,0 +1,35 @@
+# Katz-student benchmark: findings and ranked backlog
+
+Benchmark only: the Mercava audit was used to find gaps, nothing was copied from it, and unverified Mercava features (Katz Lessons, activation-gated Golem) are not requirements.
+Status words follow docs/STATUS.md. Nothing here is human verified or production deployed. No real-device testing was possible (headless Chromium only).
+
+## Verified this round (Auto-tested + Browser-tested at 390px phone and 1280px desktop)
+
+| Area | Result |
+| --- | --- |
+| Citation search | "Berachos 46a", "Berakhot 46a", "Brachot 46a", "ברכות מו ע״א" all offer the same daf first; Hebrew tractate alone offers the tractate; other Brachot books stay listed. `scripts/cite-test.mjs` |
+| Navigation | direct links (any spelling), reload, 45b → 46a → 46b, Back/Forward, out-of-range daf, bad Mishnah/Yerushalmi/Tanach refs all give clear states; native numbering kept |
+| Phone reading | single column default, Gemara/Rashi/Tosafot/All switch, place kept per pane; daf layout and desktop unchanged |
+| Help in context | word tap → Jastrow card; failed dictionary request now says "could not be loaded" instead of a false "No dictionary entry"; phrase strip labels match selection |
+| Private notes | fixed: on phones the Phrase note / Notes buttons were off-screen; the markup bar is now two rows. Note save → refresh → underline back → Notes list returns to the passage (`scripts/pnotes-test.mjs`, phone block) |
+| Golem panel | copy is clean and says AI questions are off on this site; passage search works |
+
+## Confirmed but not fixed (need a decision or access)
+
+1. **Production has no dictionary.** `texts/` is gitignored and `deploy.yml` never runs `build-lexicon`, which needs a 2.7 GB Sefaria dump plus a license check (docs/DICTIONARY.md). Word taps in production show "no dictionary". Needs an owner decision on where the built shards live.
+2. **Live site is stale (v7).** Deploy needs CLOUDFLARE_API_TOKEN / ACCOUNT_ID; none available here.
+3. **Draft markup ships in the public build** (`annotations/*.json`, status `draft`). Each daf shows a persistent "Draft · not reviewed" badge, but the text is still served. Whether drafts should be withheld from public builds is a policy call; not changed.
+4. **Scroll position resets to the top on reload** (pane is remembered, place is not). The Notes list is the current way back to a noted phrase.
+
+## Ranked backlog (next work, with reason)
+
+1. **Restore reading position on reload and when returning to a daf** — a student interrupted mid-daf loses their place; every audit persona hit it.
+2. **Ship the dictionary to production** (item 1 above) — the headline "tap a word" feature is empty on the live site.
+3. **Collapse the markup bar on phones** (hide highlighter/statement tools until asked) — it now takes about 136px of an 800px screen; reading space matters more than markup on a phone.
+4. **Hebrew search noise** — fuzzy matching returns unrelated results for short Hebrew queries.
+5. **Per-segment coverage indicators and edition badges** — students cannot tell which parts have translation or which edition they are reading.
+6. **Recent dapim list on home** — returning students re-type citations.
+7. Parallel-source pane, curated outline, class/invite flows — later; no student evidence yet.
+
+## Not started on purpose
+Lessons, AI features, full Mercava parity.

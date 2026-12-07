@@ -319,6 +319,52 @@ try {
     ok('no script errors with a dictionary', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+  // 2b) a dictionary file that fails to load is not the same as a word with no entry
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route('**/texts/names.json', async (route) => {
+      const res = await route.fetch();
+      const j = await res.json();
+      j.lexicon = { name: 'Fixture Dictionary', license: 'Test only', count: 2 };
+      await route.fulfill({ response: res, json: j });
+    });
+    let broken = true;
+    await page.route('**/texts/lexicon/*.json', async (route) => {
+      if (broken) return route.fulfill({ status: 500, body: 'oops' });
+      const key = await page.evaluate(() => window.__fixKey);
+      const map = {};
+      map[key] = [{ h: 'FIXTURE', d: 'fixture meaning' }];
+      await route.fulfill({ json: map });
+    });
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page.waitForSelector('#colMain .w', { timeout: 20000 });
+    await page.evaluate(() => {
+      const w = document.querySelectorAll('#colMain .w')[3];
+      window.__fixKey = window.IYUN_LEX.keyNorm(w.textContent);
+    });
+    await page.click('#colMain .w >> nth=3');
+    await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
+    const failedCard = await page.$eval('.lex-card', (c) => c.innerText);
+    ok(
+      'a dictionary file that fails to load says so, not "no entry"',
+      /could not be loaded/.test(failedCard) && !/No dictionary entry/.test(failedCard),
+      failedCard
+    );
+    broken = false;
+    await page.click('#colMain .w >> nth=3');
+    await page.waitForFunction(() => document.querySelector('.lex-card .lex-def'), null, {
+      timeout: 8000,
+    });
+    ok(
+      'tapping again after the failure works (the failure is not remembered)',
+      /FIXTURE/.test(await page.$eval('.lex-card', (c) => c.innerText))
+    );
+    ok('no script errors after a failed dictionary load', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
   // 3) the book reader: same card on tapping a Hebrew word in a row
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });

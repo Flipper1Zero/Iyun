@@ -1545,13 +1545,23 @@ body.control-hidden .control {
   .reader {
     padding-bottom: 180px;
   }
+  /* two rows on phones so the phrase note + notes buttons are on screen, not past the right edge */
+  :root {
+    --mb-h: 136px;
+  }
   .markbar {
     bottom: 45px;
-    height: 60px;
-    min-height: 60px;
-    flex-wrap: nowrap;
+    height: var(--mb-h);
+    min-height: var(--mb-h);
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 6px;
     gap: 6px;
     padding: 8px 26px 8px 8px;
+  }
+  .markbar .pn-bar {
+    order: 3;
+    flex: 0 0 100%;
   }
   .mb-modes {
     order: 0;
@@ -1586,7 +1596,7 @@ body.control-hidden .control {
     display: inline-flex;
   }
   .xlation {
-    bottom: 105px;
+    bottom: calc(45px + var(--mb-h));
   }
   /* covers the gap under the markup bar so text doesnt scroll through it */
   body::after {
