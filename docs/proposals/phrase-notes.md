@@ -1,6 +1,6 @@
 # Proposal: phrase-based notes (data design)
 
-Status: **design only. No database, server or client storage change has been made.** This needs your approval before any migration.
+Status: **implemented (client side only, no server or database change).** `phrase-notes.js`, tested by `npm run test:pnotes`. Defaults chosen for the open questions are listed under "Decisions taken".
 
 ## Today
 
@@ -46,3 +46,12 @@ Attach a note to a **phrase** (a range of words), not just a daf, so it can be s
 ## Risks
 
 Reflow or text-correction changes could move word keys; the `quote` fallback and the detached list cover that. Merging two devices' edits needs a rule (suggest last-write-wins per note id, since each note is its own object).
+
+## Decisions taken (you said "do all", these are the defaults, easy to change)
+
+1. Gesture: two taps (first word, then last word) instead of long-press + drag, so it works the same with a mouse, keyboard-less touch and assistive tech.
+2. Overlap: allowed, the shortest note shows on a word (`data-pn-note`).
+3. Sharing: private only for now.
+4. Limits: 2,000 characters, 200 notes per daf.
+5. Export: included in the JSON export (`phraseNotes`), import merges by note id and never overwrites.
+Merging devices is last-write-wins per key through the existing sync (the whole `iyun.daf.pnotes.v1` value), so two devices editing offline at once can lose one side's edits; a per-note merge would need a server change.

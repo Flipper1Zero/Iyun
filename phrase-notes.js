@@ -1,0 +1,332 @@
+// phrase notes on the daf: pick a range of words (tap the first, then the last), write a note, find it again later
+// stored client side under iyun.daf.pnotes.v1 = { dafId: [note] } so cloud.js syncs it w/ everything else, no server change
+// note = { id, dafId, start, end, quote, text, created, updated }, see docs/proposals/phrase-notes.md
+// user text only ever goes in w/ textContent / .value, never innerHTML
+(function () {
+  'use strict';
+  var KEY = 'iyun.daf.pnotes.v1',
+    MAX_LEN = 2000,
+    MAX_PER_DAF = 200;
+  var all = read(),
+    dafId = null,
+    mode = false,
+    first = null; // first tapped word while picking a range
+  var card = null,
+    listCard = null;
+
+  function read() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function words() {
+    return Array.prototype.slice.call(document.querySelectorAll('#colMain .w'));
+  }
+  function norm(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[֑-ׇ]/g, '')
+      .replace(/[^א-ת]/g, '');
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function mine() {
+    return (all[dafId] = all[dafId] || []);
+  }
+
+  // where a note sits in the words now: by key, else by its quote if that matches exactly once, else detached (null)
+  function locate(n, ws) {
+    var s = -1,
+      e = -1;
+    ws.forEach(function (w, i) {
+      if (w.dataset.key === n.start) s = i;
+      if (w.dataset.key === n.end) e = i;
+    });
+    if (s >= 0 && e >= s) return [s, e];
+    var q = norm(n.quote);
+    if (!q) return null;
+    var hits = [];
+    for (var i = 0; i < ws.length; i++) {
+      var acc = '';
+      for (var j = i; j < ws.length && acc.length < q.length; j++) {
+        acc += norm(ws[j].textContent);
+        if (acc === q) {
+          hits.push([i, j]);
+          break;
+        }
+        if (q.indexOf(acc) !== 0) break;
+      }
+    }
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  // underline the words of every note, a word under several notes shows the shortest one (so a small note isn't hidden by a big one)
+  function decorate() {
+    if (!dafId) return;
+    var ws = words(),
+      best = new Array(ws.length);
+    ws.forEach(function (w) {
+      delete w.dataset.pn;
+      delete w.dataset.pnNote;
+      if (w.dataset.pnTitle) {
+        w.removeAttribute('title');
+        delete w.dataset.pnTitle;
+      }
+    });
+    (all[dafId] || []).forEach(function (n) {
+      var r = locate(n, ws);
+      n._at = r; // runtime only, stripped on save below
+      if (!r) return;
+      for (var i = r[0]; i <= r[1]; i++)
+        if (!best[i] || r[1] - r[0] < best[i].len) best[i] = { len: r[1] - r[0], note: n };
+    });
+    best.forEach(function (b, i) {
+      if (!b) return;
+      ws[i].dataset.pn = '1';
+      ws[i].dataset.pnNote = b.note.text.slice(0, 120); // shortest note on top, kept even when a word already has its own title
+      if (!ws[i].title) {
+        ws[i].title = 'Note: ' + b.note.text.slice(0, 120);
+        ws[i].dataset.pnTitle = '1';
+      }
+    });
+    updateCount();
+  }
+  function persist() {
+    var clean = {};
+    Object.keys(all).forEach(function (d) {
+      if (!all[d].length) return;
+      clean[d] = all[d].map(function (n) {
+        return {
+          id: n.id,
+          dafId: n.dafId,
+          start: n.start,
+          end: n.end,
+          quote: n.quote,
+          text: n.text,
+          created: n.created,
+          updated: n.updated,
+        };
+      });
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(clean));
+    } catch (e) {}
+  }
+  function updateCount() {
+    var b = document.getElementById('pnList');
+    if (b) b.textContent = 'Notes on this daf (' + (all[dafId] || []).length + ')';
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function closeCards() {
+    if (card) card.remove();
+    if (listCard) listCard.remove();
+    card = listCard = null;
+  }
+
+  // editor for a new note (n.id missing) or an existing one
+  function edit(n, quote) {
+    closeCards();
+    card = el('div', 'pn-card');
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'Phrase note');
+    card.appendChild(el('div', 'pn-quote', quote));
+    var ta = el('textarea', 'pn-text');
+    ta.maxLength = MAX_LEN;
+    ta.rows = 4;
+    ta.setAttribute('aria-label', 'Your note on this phrase');
+    ta.value = n.text || '';
+    card.appendChild(ta);
+    var row = el('div', 'pn-row');
+    var saveB = el('button', 'pn-save', 'Save'),
+      cancelB = el('button', 'pn-cancel', 'Cancel');
+    saveB.type = cancelB.type = 'button';
+    saveB.addEventListener('click', function () {
+      var text = ta.value.trim();
+      if (!text) return;
+      var now = Date.now();
+      if (n.id) {
+        n.text = text;
+        n.updated = now;
+      } else {
+        if (mine().length >= MAX_PER_DAF) {
+          alert('This daf already has ' + MAX_PER_DAF + ' phrase notes.');
+          return;
+        }
+        n.id = uuid();
+        n.created = n.updated = now;
+        n.text = text;
+        mine().push(n);
+      }
+      persist();
+      closeCards();
+      decorate();
+    });
+    cancelB.addEventListener('click', closeCards);
+    row.appendChild(saveB);
+    row.appendChild(cancelB);
+    card.appendChild(row);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCards();
+    });
+    document.body.appendChild(card);
+    ta.focus();
+  }
+
+  function showList() {
+    closeCards();
+    listCard = el('div', 'pn-card pn-listcard');
+    listCard.setAttribute('role', 'dialog');
+    listCard.setAttribute('aria-label', 'Phrase notes on this daf');
+    var x = el('button', 'pn-x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Close');
+    x.addEventListener('click', closeCards);
+    listCard.appendChild(x);
+    var ns = all[dafId] || [];
+    if (!ns.length)
+      listCard.appendChild(
+        el('p', 'pn-empty', 'No phrase notes on this daf yet. Use "Phrase note" to add one.')
+      );
+    var ws = words();
+    ns.forEach(function (n) {
+      var r = locate(n, ws);
+      var item = el('div', 'pn-item');
+      var q = el('button', 'pn-itemquote', n.quote);
+      q.type = 'button';
+      if (r) {
+        q.addEventListener('click', function () {
+          closeCards();
+          ws[r[0]].scrollIntoView({ block: 'center' });
+        });
+      } else q.disabled = true;
+      item.appendChild(q);
+      if (!r)
+        item.appendChild(
+          el('div', 'pn-detached', 'Detached: these words are no longer found on the page.')
+        );
+      item.appendChild(el('div', 'pn-itemtext', n.text));
+      var eb = el('button', 'pn-small', 'Edit'),
+        db = el('button', 'pn-small', 'Delete');
+      eb.type = db.type = 'button';
+      eb.addEventListener('click', function () {
+        edit(n, n.quote);
+      });
+      db.addEventListener('click', function () {
+        if (!confirm('Delete this note?')) return;
+        all[dafId] = all[dafId].filter(function (m) {
+          return m.id !== n.id;
+        });
+        persist();
+        decorate();
+        showList();
+      });
+      item.appendChild(eb);
+      item.appendChild(db);
+      listCard.appendChild(item);
+    });
+    listCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCards();
+    });
+    document.body.appendChild(listCard);
+    x.focus();
+  }
+
+  function setMode(on) {
+    mode = !!on;
+    first = null;
+    document.body.classList.toggle('is-phrase-noting', mode);
+    var b = document.getElementById('pnStart'),
+      hint = document.getElementById('pnHint');
+    if (b) b.setAttribute('aria-pressed', mode ? 'true' : 'false');
+    if (hint) hint.textContent = mode ? 'Tap the first word of the phrase.' : '';
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#colMain .w[data-pn-first]'),
+      function (w) {
+        delete w.dataset.pnFirst;
+      }
+    );
+  }
+  // called by the reader on every word tap while the mode is on
+  function pick(w) {
+    var hint = document.getElementById('pnHint');
+    if (!first) {
+      first = w;
+      w.dataset.pnFirst = '1';
+      if (hint) hint.textContent = 'Now tap the last word (or the same word for one word).';
+      return;
+    }
+    var ws = words(),
+      a = ws.indexOf(first),
+      b = ws.indexOf(w);
+    if (a < 0 || b < 0) return setMode(false);
+    if (a > b) {
+      var t = a;
+      a = b;
+      b = t;
+    }
+    var quote = ws
+      .slice(a, b + 1)
+      .map(function (x) {
+        return x.textContent.trim();
+      })
+      .join(' ');
+    var n = {
+      dafId: dafId,
+      start: ws[a].dataset.key,
+      end: ws[b].dataset.key,
+      quote: quote,
+      text: '',
+    };
+    setMode(false);
+    edit(n, quote);
+  }
+
+  function bind() {
+    var s = document.getElementById('pnStart'),
+      l = document.getElementById('pnList');
+    if (s)
+      s.addEventListener('click', function () {
+        setMode(!mode);
+      });
+    if (l) l.addEventListener('click', showList);
+  }
+  window.addEventListener('iyun:daf', function (e) {
+    dafId = e.detail && e.detail.id;
+    all = read();
+    setMode(false);
+    closeCards();
+    decorate();
+  });
+
+  window.IYUN_PN = {
+    active: function () {
+      return mode;
+    },
+    pick: pick,
+    decorate: function (id) {
+      if (id) dafId = id;
+      decorate();
+    },
+    notes: function (id) {
+      return (read()[id] || []).slice();
+    },
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();

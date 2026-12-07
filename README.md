@@ -59,6 +59,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:layout` checks which print layout each kind of book gets, and the Rema, responsa and Tosefta details against the real data.
 - `npm run test:compare` checks the compare page: two readers side by side, each moving on its own, swap, the picker, and stacking on a phone.
 - `npm run test:review` checks the review scripts: an AI check never approves a daf, and sign-off and revoke work.
+- `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
 - `npm run test:lexicon` checks the dictionary builder and the tap-a-word card. It uses made-up fixtures only.
 
 What no automated test can cover (a real phone, a real screen reader) is in [docs/TESTING.md](docs/TESTING.md), with a checklist.

@@ -10,6 +10,7 @@
   // Each book note has its own key. Daf notes share one object, keyed by daf id.
   var BOOK_NOTE_KEY = /^iyun\.book\.(.+)\.([^.]+)\.(notes|writer)$/,
     DAF_NOTES_KEY = 'iyun.daf.notes',
+    PNOTES_KEY = 'iyun.daf.pnotes.v1',
     SHEET_DRAFT_KEY = 'iyun.sheet.draft',
     SHEET_TITLE_KEY = 'iyun.sheet.title',
     // same limit the readers use when they add to the draft (sheet-draft.js)
@@ -226,6 +227,7 @@
       }),
       bookmarks: { book: read('iyun.book.bookmarks', []), daf: read('iyun.daf.bm', []) },
       sheetDraft: read(SHEET_DRAFT_KEY, []),
+      phraseNotes: read(PNOTES_KEY, {}),
     };
   }
   $('exportJson').addEventListener('click', function () {
@@ -290,6 +292,36 @@
     // Only take the imported sheet draft if there is none here yet, so an import never replaces work in progress.
     if (Array.isArray(data.sheetDraft) && !readDraft().length)
       write(SHEET_DRAFT_KEY, data.sheetDraft.slice(0, MAX_DRAFT_BLOCKS));
+    // phrase notes merge by id (a note already here is kept as is), so an import never overwrites or duplicates
+    if (data.phraseNotes && typeof data.phraseNotes === 'object') {
+      var pn = read(PNOTES_KEY, {});
+      Object.keys(data.phraseNotes).forEach(function (d) {
+        if (!Array.isArray(data.phraseNotes[d])) return;
+        var have = (pn[d] = pn[d] || []);
+        data.phraseNotes[d].forEach(function (n) {
+          if (!n || typeof n.id !== 'string' || typeof n.text !== 'string' || !n.text.trim())
+            return;
+          if (
+            have.some(function (h) {
+              return h.id === n.id;
+            })
+          )
+            return;
+          have.push({
+            id: n.id,
+            dafId: d,
+            start: String(n.start || ''),
+            end: String(n.end || ''),
+            quote: String(n.quote || ''),
+            text: n.text.slice(0, 2000),
+            created: +n.created || Date.now(),
+            updated: +n.updated || Date.now(),
+          });
+          added++;
+        });
+      });
+      write(PNOTES_KEY, pn);
+    }
     return { added: added, merged: merged };
   }
   $('importFile').addEventListener('change', function () {
