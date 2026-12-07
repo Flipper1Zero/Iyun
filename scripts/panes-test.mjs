@@ -177,6 +177,23 @@ try {
     'a valid daf link shows no notice',
     (await bp.evaluate(() => document.getElementById('toast').textContent)) === ''
   );
+  console.log('Place on reload (phone)');
+  const rp = await ctx.newPage();
+  await rp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
+  await rp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await rp.waitForTimeout(800);
+  await rp.evaluate(() => window.scrollTo(0, 700));
+  await rp.waitForTimeout(600);
+  await rp.reload();
+  await rp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await rp.waitForTimeout(1200);
+  const back = await rp.evaluate(() => Math.round(window.scrollY));
+  ok('a reload returns to the same spot on the same daf', Math.abs(back - 700) <= 5, String(back));
+  await rp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=47a');
+  await rp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await rp.waitForTimeout(1000);
+  ok('a different daf starts at the top', (await rp.evaluate(() => window.scrollY)) === 0);
+  await rp.close();
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await d.close();
   await ctx.close();

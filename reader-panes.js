@@ -107,11 +107,48 @@
       window.scrollTo(0, y);
     });
   }
+  // where you were on the last daf (reading mode only, b/c on desktop the daf fits and the window doesnt scroll)
+  var POS = 'iyun.reader.pos.v1';
+  var restored = false,
+    saveTimer = 0;
+  function savePos() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      if (!dafId || !document.body.classList.contains('reading-mode')) return;
+      try {
+        localStorage.setItem(
+          POS,
+          JSON.stringify({ id: dafId, pane: effective(visible()), y: Math.round(window.scrollY) })
+        );
+      } catch (e) {}
+    }, 250);
+  }
+  window.addEventListener('scroll', savePos, { passive: true });
+  // only the first daf after a load goes back to the saved spot, and only if its the same daf + same tab
+  function restorePos() {
+    if (restored) return;
+    restored = true;
+    var p = null;
+    try {
+      p = JSON.parse(localStorage.getItem(POS) || 'null');
+    } catch (e) {}
+    if (!p || p.id !== dafId || !(p.y > 0) || p.pane !== effective(visible())) return;
+    var go = function () {
+      window.scrollTo(0, p.y);
+    };
+    requestAnimationFrame(go);
+    setTimeout(go, 300); // fonts + commentary can still change the height
+  }
   window.addEventListener('iyun:daf', function (e) {
     var id = e.detail && e.detail.id;
     if (id !== dafId) {
       dafId = id;
       scroll = {}; // a new daf starts at the top of every tab
+      setTimeout(function () {
+        refresh();
+        restorePos();
+      }, 0);
+      return;
     }
     setTimeout(refresh, 0);
   });
