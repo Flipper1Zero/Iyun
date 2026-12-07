@@ -473,11 +473,7 @@
       R.mbCats.appendChild(b);
     });
     updateMarkingPill();
-    R.mbName.textContent =
-      PAL.name +
-      (window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[D.id] === 'draft'
-        ? ' · Draft'
-        : '');
+    R.mbName.textContent = PAL.name; // the draft / reviewed state is the steady badge in review-chip.js
   }
   function setActiveCat(id) {
     if (id && activeHl) setActiveHl(null);
@@ -788,16 +784,6 @@
     meta.appendChild(el('span', 'xl-label', label));
     if (countText) meta.appendChild(el('span', 'xl-count', countText));
     if (credit) meta.appendChild(el('span', 'xl-source', credit));
-    if (window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[D.id] === 'draft') {
-      var aiNote = window.IYUN_AI_CHECK && window.IYUN_AI_CHECK[D.id];
-      meta.appendChild(
-        el(
-          'span',
-          'xl-source',
-          aiNote ? 'Draft markup · AI-checked, awaiting a person' : 'Draft markup · awaiting review'
-        )
-      );
-    }
     (categories || []).forEach(function (cat) {
       var badge = el('span', 'xl-category', cat.label);
       badge.style.setProperty('--c', cat.color);

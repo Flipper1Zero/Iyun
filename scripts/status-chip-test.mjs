@@ -1,0 +1,186 @@
+// checks the markup status badge: states + wording (an AI check is never shown as a person's review), the dialog, and that
+// the old per-tap "Draft markup" line is gone from the translation strip
+// run: node scripts/status-chip-test.mjs [--base=http://localhost:8000]
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const baseArg = process.argv.find((a) => a.startsWith('--base='));
+let BASE = baseArg ? baseArg.slice(7) : '';
+let server = null;
+let pass = 0;
+let fail = 0;
+function ok(name, cond, detail = '') {
+  if (cond) pass++;
+  else fail++;
+  console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? ' — ' + detail : ''));
+}
+if (!BASE) {
+  const port = 8800 + Math.floor(Math.random() * 500);
+  server = spawn('node', ['server.js'], {
+    env: { ...process.env, PORT: String(port), IYUN_DATA_DIR: '/tmp/iyun-chip-' + port },
+    stdio: 'ignore',
+  });
+  BASE = 'http://127.0.0.1:' + port;
+  for (let i = 0; i < 50; i++) {
+    try {
+      if ((await fetch(BASE + '/')).ok) break;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+// a real touch at the element (page.tap scrolls first and can time out on fixed bars)
+const touch = async (page, sel) => {
+  const box = await (await page.$(sel)).boundingBox();
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 800 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: 'block',
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await page.waitForSelector('#colMain .w', { timeout: 20000 });
+  const chip = '.review-chip-amud';
+  await page.waitForSelector(chip + ':not([hidden])');
+  console.log('A draft daf');
+  ok(
+    'the badge says Draft and not reviewed',
+    (await page.textContent(chip)) === 'Draft · not reviewed'
+  );
+  await page.tap('#colMain .w >> nth=2');
+  await page.waitForTimeout(500);
+  const strip = await page.$eval('#xlText', (e) => e.innerText);
+  ok(
+    'the translation strip no longer repeats the draft warning',
+    !/Draft markup|awaiting review/.test(strip),
+    strip
+  );
+  await page.keyboard.press('Escape'); // closes the dictionary card the word tap opened, it sits over the badge
+  await page.waitForTimeout(200);
+  const box = await (await page.$(chip)).boundingBox();
+  ok('the badge is a 44px touch target', box.height >= 44, String(box.height));
+  await touch(page, chip);
+  await page.waitForSelector('.rc-dialog:not([hidden])');
+  const dlg = await page.$eval('.rc-dialog', (e) => e.innerText);
+  ok(
+    'the dialog explains draft / AI-checked / reviewed',
+    /Draft/.test(dlg) && /AI-checked/.test(dlg) && /Reviewed by a person/.test(dlg)
+  );
+  ok(
+    'the dialog says an AI check is not a review',
+    /not a review/.test(dlg) && /never does/.test(dlg)
+  );
+  ok(
+    'focus moves into the dialog',
+    await page.evaluate(() => document.activeElement.classList.contains('rc-x'))
+  );
+  ok(
+    'the dialog links to the review page for this daf',
+    await page.$eval('.rc-link', (a) =>
+      /review\.html\?tractate=Berakhot&daf=2a/.test(a.getAttribute('href'))
+    )
+  );
+  await page.keyboard.press('Escape');
+  ok(
+    'Escape closes it and focus returns to the badge',
+    await page.evaluate(
+      () =>
+        document.querySelector('.rc-dialog').hidden &&
+        document.activeElement.classList.contains('review-chip')
+    )
+  );
+  console.log('Other states (the data is set in the page, the wording is what is checked)');
+  const label = async () => page.textContent(chip);
+  await page.evaluate(() => {
+    window.IYUN_AI_CHECK[window.IYUN_DAF_ID] = { actor: 'TestAI', verdict: 'agrees' };
+    window.dispatchEvent(
+      new CustomEvent('iyun:daf', { detail: { id: window.IYUN_DAF_ID, daf: '2a' } })
+    );
+  });
+  ok(
+    'an AI check reads "AI-checked · needs a person"',
+    (await label()) === 'AI-checked · needs a person',
+    await label()
+  );
+  ok('and never says reviewed', !/Reviewed/.test(await label()));
+  await page.evaluate(() => {
+    window.IYUN_AI_CHECK[window.IYUN_DAF_ID].verdict = 'issues';
+    window.dispatchEvent(
+      new CustomEvent('iyun:daf', { detail: { id: window.IYUN_DAF_ID, daf: '2a' } })
+    );
+  });
+  ok(
+    'flagged issues read as needing a person',
+    (await label()) === 'AI flagged issues · needs a person',
+    await label()
+  );
+  await page.evaluate(() => {
+    window.IYUN_ANNOTATION_STATUS[window.IYUN_DAF_ID] = 'reviewed';
+    window.IYUN_DEFAULT_MARKS[window.IYUN_DAF_ID] = Object.assign(
+      {},
+      window.IYUN_DEFAULT_MARKS[window.IYUN_DAF_ID],
+      { reviewer: 'Test Reviewer', reviewedAt: '2026-01-02' }
+    );
+    window.dispatchEvent(
+      new CustomEvent('iyun:daf', { detail: { id: window.IYUN_DAF_ID, daf: '2a' } })
+    );
+  });
+  ok(
+    'a signed-off daf reads "Reviewed by a person"',
+    (await label()) === 'Reviewed by a person',
+    await label()
+  );
+  await touch(page, chip);
+  await page.waitForSelector('.rc-dialog:not([hidden])');
+  const rd = await page.$eval('.rc-now', (e) => e.innerText);
+  ok(
+    'the dialog names the reviewer and date',
+    /Test Reviewer/.test(rd) && /2026-01-02/.test(rd),
+    rd
+  );
+  await page.keyboard.press('Escape');
+  console.log('A daf with no preset');
+  await page.evaluate(() => {
+    delete window.IYUN_ANNOTATION_STATUS[window.IYUN_DAF_ID];
+    window.dispatchEvent(
+      new CustomEvent('iyun:daf', { detail: { id: window.IYUN_DAF_ID, daf: '2a' } })
+    );
+  });
+  ok('no badge when there is nothing to label', await page.$eval(chip, (e) => e.hidden));
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+  const d = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    serviceWorkers: 'block',
+  });
+  const dp = await d.newPage();
+  await dp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await dp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await dp.waitForSelector('.review-chip-bar:not([hidden])');
+  ok(
+    'desktop shows the badge by the markup bar',
+    (await dp.textContent('.review-chip-bar')) === 'Draft · not reviewed'
+  );
+  ok(
+    'and not the phone one',
+    await dp.$eval(
+      '.review-chip-amud',
+      (e) => getComputedStyle(e).display === 'none' || e.getBoundingClientRect().width === 0
+    )
+  );
+  await d.close();
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  if (server) server.kill();
+}
+console.log('\n' + (fail ? fail + ' failed, ' : 'All ') + pass + ' checks passed');
+process.exit(fail ? 1 : 0);
