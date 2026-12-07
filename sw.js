@@ -4,7 +4,7 @@
    A tractate saved with offline-packs.js lives in its own cache and is never trimmed.
    /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
    Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v43';
+var VERSION = 'v44';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -59,6 +59,8 @@ var PRECACHE = [
   'en-typography.js',
   'sheet-draft.js',
   'pwa.js',
+  'share-daf.js',
+  'privacy-delete.js',
   'review.js',
   'compare.js',
   'lexicon.js',
@@ -261,7 +263,8 @@ self.addEventListener('fetch', function (e) {
   // a book or daf text in a saved pack gets read from the pack (also saves downloading a big tractate again)
   // the small index files still come from the network first so they stay current
   if (url.pathname.indexOf('/texts/') === 0) {
-    var bigText = url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0;
+    var bigText =
+      url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0;
     e.respondWith(
       (bigText ? fromPack(req) : Promise.resolve(null)).then(function (saved) {
         return (

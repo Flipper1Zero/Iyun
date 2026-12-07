@@ -36,7 +36,11 @@ const browser = await chromium.launch();
 try {
   for (const theme of ['night', 'sepia']) {
     for (const u of pages) {
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      // the test injects axe as an inline script, so it needs the page's content-security-policy out of the way (the app itself is checked by every other test)
+      const ctx = await browser.newContext({
+        bypassCSP: true,
+        viewport: { width: 390, height: 800 },
+      });
       const p = await ctx.newPage();
       await p.goto(BASE + u);
       await p.waitForTimeout(1800);
