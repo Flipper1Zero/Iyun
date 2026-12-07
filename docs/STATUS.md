@@ -1,5 +1,7 @@
 # Iyun status, backlog and blockers
 
+Short version for someone arriving cold: [FINAL-REPORT.md](FINAL-REPORT.md).
+
 Single place to resume from. Updated with each stage. Status words are used strictly:
 
 - **Implemented** = code merged. **Auto-tested** = an `npm run test:*` check covers it. **Browser-tested** = driven in real Chromium (Playwright) and looked at in screenshots. **Human verified** = a person used it on a real device. **Production deployed** = live on orbitdodge.com.
@@ -9,9 +11,9 @@ Single place to resume from. Updated with each stage. Status words are used stri
 
 | Item | State |
 | --- | --- |
-| Live site service worker | `v7` (checked 2026-12-07) |
-| `main` service worker | `v24` |
-| What that means | The live site is about seven releases behind `main`. It does not have the Daf Yomi page (404), the phone single-column reader, phrase notes, shiur rooms, the dictionary card, or compare. |
+| Live site service worker | `v7` (checked again 2026-12-07) |
+| `main` service worker | `v43` |
+| What that means | The live site is about thirty-six releases behind `main`. It does not have the Daf Yomi page (404), the phone single-column reader, phrase notes, shiur rooms, the dictionary card, or compare. |
 | Why it is not deployed | **Blocked.** This environment has no Cloudflare credentials (`wrangler whoami`: not authenticated), and the proxy refuses `gh api` calls under `actions/` (secrets, dispatch), so the Deploy workflow cannot be started from here. |
 | What unblocks it | Someone with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` runs Actions, Deploy, Run workflow. The workflow applies D1 migrations (including `0003_shiur_assignments.sql`, new tables only) and rebuilds the library. The dictionary is built by `scripts/fetch-jastrow.mjs` + `scripts/build-lexicon.mjs` and is not in `deploy.yml` yet (see backlog). |
 | Rollback | R2 objects are overwritten in place. Before a deploy, note the current `sw.js` version and the Worker version (`wrangler deployments list`). The Worker can be rolled back with `wrangler rollback`. The D1 migration only adds tables. |
