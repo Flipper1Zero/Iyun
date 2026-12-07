@@ -125,6 +125,14 @@ try {
   ok('one side alone does not count as learned', (await page.$$('#dyBehindList li')).length === 14);
   await page.click('#dyMark');
   ok('tapping again clears it', (await page.getAttribute('#dyMark', 'aria-pressed')) === 'false');
+  // Daf Yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
+  await page.goto(BASE + '/index.html');
+  ok('the home hero links to the Daf Yomi page', (await page.$$eval('.hero-shortcuts a[href="daf-yomi.html"]', (a) => a.length)) === 1);
+  ok('and so does the header menu', (await page.$$eval('.header-actions a[href="daf-yomi.html"]', (a) => a.length)) === 1);
+  for (const f of ['about', 'notes', 'chavruta', 'privacy', 'terms', 'review']) {
+    await page.goto(BASE + '/' + f + '.html');
+    ok(f + ' page has Daf Yomi in its top menu', (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) === 1);
+  }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } catch (e) {

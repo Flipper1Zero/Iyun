@@ -9,6 +9,7 @@
     he: {
       'nav.library': 'ספרייה',
       'nav.daf': 'דף',
+      'nav.dafyomi': 'דף יומי',
       'nav.notes': 'הערות',
       'nav.signin': 'כניסה',
       'nav.signup': 'הרשמה',
