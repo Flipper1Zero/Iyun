@@ -65,7 +65,8 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Search: typo tolerance now starts at 6 characters (a 3-4 letter Hebrew word with one wrong letter is a different word); "ברכות מו" is daf 46a, not Mishnah chapter 46; "Shabbat 10" lists the daf first, then the Mishnah chapter (`test:cite`, `test:jump`).
 - About page tables scroll inside the page at 320 px; `test:overflow` loads every main page at 320, 390 and 768 px (no sideways scroll, no console errors).
 - Keyboard: `d` opens the dictionary for the first word of the phrase being read (`test:lexicon`); words themselves are still not individually focusable (open gap).
-- Service worker `v35`.
+- Desktop: the amud rail no longer sits on top of the open control panel (`test:chip`). The daf picker marks dapim that open a chapter (`new chapter: <first word>`), from the daf data. Gap: Berakhot has only its first chapter start filled in (Shabbat has all 24), so most tractates show few or no markers until the perek data is completed; I did not fill it in by hand.
+- Service worker `v36`.
 
 ## Backlog (not started unless marked)
 

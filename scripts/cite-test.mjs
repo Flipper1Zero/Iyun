@@ -199,6 +199,16 @@ try {
     /99a is not in this edition/.test(await page.textContent('#toast'))
   );
 
+  console.log('picker shows where a chapter starts');
+  await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=20b');
+  await page.waitForSelector('#colMain .w');
+  const opts = await page.$$eval('#dafPicker option', (o) => o.map((x) => x.textContent));
+  ok(
+    'a daf that opens a chapter says so in the picker, the next one does not',
+    opts.includes('Shabbat 20b · new chapter: במה') && opts.includes('Shabbat 21a'),
+    JSON.stringify(opts.slice(36, 40))
+  );
+
   console.log('a shared phrase link');
   const strip = () =>
     page.evaluate(() =>

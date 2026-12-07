@@ -234,6 +234,14 @@ try {
     kinds.size === 5,
     JSON.stringify(lines)
   );
+  await dp.click('#jumpBtn'); // opens the control panel
+  await dp.waitForTimeout(400);
+  const railClear = await dp.evaluate(() => {
+    const r = document.querySelector('.page-rail').getBoundingClientRect();
+    const c = document.getElementById('controlCenter').getBoundingClientRect();
+    return c.width > 0 && r.right <= c.left;
+  });
+  ok('the page rail does not sit on top of the open control panel', railClear);
   await d.close();
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);

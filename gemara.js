@@ -1405,7 +1405,9 @@
 
   if (R.dafPicker) {
     DAFS.forEach(function (d) {
-      var o = el('option', null, D.masechetEn + ' ' + d.dafEn);
+      // a daf that opens a chapter says so, from the daf's own perek data (not every tractate has it filled in yet)
+      var opens = d.perekFirstWord ? ' · new chapter: ' + strip(d.perekFirstWord) : '';
+      var o = el('option', null, D.masechetEn + ' ' + d.dafEn + opens);
       o.value = d.id;
       R.dafPicker.appendChild(o);
     });
