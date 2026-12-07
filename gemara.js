@@ -42,6 +42,10 @@
   prefs.activeCat = null; // a saved marking color shouldn't be active on reload
   // on a phone the panel covers the whole page, so never bring it back open on load
   if (window.innerWidth <= 900) prefs.controlHidden = true;
+  var LS_HL = 'iyun.daf.highlights.v1';
+  var allHl = readStored(LS_HL) || {}; // { dafId: { wordKey: colorIdx } }, own layer so it never mixes w/ the shakla marks
+  var HL_COLORS = ['yellow', 'green', 'blue', 'pink'];
+  var activeHl = null; // like activeCat, not saved across reloads
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
@@ -297,6 +301,8 @@
         w.dataset.cue = cue.role || 'source';
         w.title = 'Discourse cue: ' + cue.meaning + '. Only this formula is identified.';
       }
+      var hl = allHl[D.id] && allHl[D.id][tk.key];
+      if (hl) w.dataset.hl = hl;
       w.appendChild(document.createTextNode(' '));
       seg.appendChild(w);
     });
@@ -473,6 +479,7 @@
         : '');
   }
   function setActiveCat(id) {
+    if (id && activeHl) setActiveHl(null);
     prefs.activeCat = id || null;
     savePrefs();
     renderCats();
@@ -494,7 +501,8 @@
       setActiveCat(null);
     });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && prefs.activeCat) setActiveCat(null);
+    if (e.key === 'Escape' && activeHl) setActiveHl(null);
+    else if (e.key === 'Escape' && prefs.activeCat) setActiveCat(null);
   });
   function applyMode() {
     document.body.classList.remove('mode-all', 'mode-single', 'mode-multiple');
@@ -509,6 +517,41 @@
       else delete w.dataset.catActive;
     });
   }
+  // personal highlighter (4 colors), tap a word to color it and tap again w/ the same color to clear
+  function highlightWord(w) {
+    var d = (allHl[D.id] = allHl[D.id] || {}),
+      key = w.dataset.key;
+    if (d[key] === activeHl) {
+      delete d[key];
+      delete w.dataset.hl;
+    } else {
+      d[key] = activeHl;
+      w.dataset.hl = activeHl;
+    }
+    writeStored(LS_HL, allHl);
+  }
+  function setActiveHl(color) {
+    activeHl = color || null;
+    if (activeHl && prefs.activeCat) setActiveCat(null); // one marker at a time
+    document.body.classList.toggle('is-highlighting', !!activeHl);
+    Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.hl === activeHl ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#hlBar .hl-btn'), function (b) {
+    b.addEventListener('click', function () {
+      setActiveHl(activeHl === b.dataset.hl ? null : b.dataset.hl);
+    });
+  });
+  if ($('hlClear'))
+    $('hlClear').addEventListener('click', function () {
+      if (!allHl[D.id] || !window.confirm('Clear all highlights on this daf?')) return;
+      delete allHl[D.id];
+      writeStored(LS_HL, allHl);
+      Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl]'), function (w) {
+        delete w.dataset.hl;
+      });
+    });
   function markWord(w) {
     var key = w.dataset.key;
     if (!prefs.activeCat) return;
@@ -633,6 +676,10 @@
     var key = w.dataset.key;
     if (window.IYUN_PUNCTUATE_CHAR !== undefined) {
       window.dispatchEvent(new CustomEvent('iyun:punctuate', { detail: { key: key } }));
+      return;
+    }
+    if (activeHl) {
+      highlightWord(w);
       return;
     }
     if (prefs.activeCat) {

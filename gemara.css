@@ -2165,3 +2165,63 @@ body.is-marking .col-main .w {
     min-height: 44px;
   }
 }
+
+/* personal highlighter, separate from the shakla marks (those use data-cat) */
+.hl-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 10px;
+}
+.hl-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #0003;
+  cursor: pointer;
+}
+.hl-btn[data-hl='yellow'] {
+  background: #ffe66d;
+}
+.hl-btn[data-hl='green'] {
+  background: #9be59b;
+}
+.hl-btn[data-hl='blue'] {
+  background: #8fd0ff;
+}
+.hl-btn[data-hl='pink'] {
+  background: #ffb3d1;
+}
+.hl-btn[aria-pressed='true'] {
+  border-color: var(--ink, #000);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--ink, #000);
+}
+.hl-clear {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  color: inherit;
+}
+.col-main .w[data-hl='yellow'] {
+  background: #ffe66dcc;
+  color: #1a1a1a;
+}
+.col-main .w[data-hl='green'] {
+  background: #9be59bcc;
+  color: #1a1a1a;
+}
+.col-main .w[data-hl='blue'] {
+  background: #8fd0ffcc;
+  color: #1a1a1a;
+}
+.col-main .w[data-hl='pink'] {
+  background: #ffb3d1cc;
+  color: #1a1a1a;
+}
+body.is-highlighting .col-main .w {
+  cursor: crosshair;
+}
