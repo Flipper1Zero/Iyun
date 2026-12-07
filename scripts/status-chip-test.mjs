@@ -242,6 +242,26 @@ try {
     return c.width > 0 && r.right <= c.left;
   });
   ok('the page rail does not sit on top of the open control panel', railClear);
+  // dialogs follow the night theme (they used to fall back to a light background under light text)
+  await dp.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'night');
+    document.body.dataset.theme = 'night';
+    document.querySelector('.review-chip-amud,.review-chip-bar').click();
+  });
+  await dp.waitForSelector('.rc-dialog:not([hidden])');
+  const nightDlg = await dp.evaluate(() => {
+    const lum = (c) => {
+      const m = c.match(/\d+/g).map(Number);
+      return (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000;
+    };
+    const d = getComputedStyle(document.querySelector('.rc-dialog'));
+    return { bg: lum(d.backgroundColor), fg: lum(d.color) };
+  });
+  ok(
+    'the markup dialog is dark with light text in the night theme',
+    nightDlg.bg < 90 && nightDlg.fg > 150,
+    JSON.stringify(nightDlg)
+  );
   await d.close();
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
