@@ -214,7 +214,7 @@ try {
     await page.click('#searchToggle');
     await page.fill('#searchInput', 'ברכות');
     await page.waitForSelector('#searchResults [role="group"] a strong');
-    const titles = await page.$$eval('#searchResults [role="group"]:first-child a strong', (ns) => ns.map((n) => n.textContent));
+    const titles = await page.$$eval('#searchResults [role="group"][aria-label="Books"] a strong', (ns) => ns.map((n) => n.textContent));
     const brachot = titles.filter((t) => /^Brachot/.test(t));
     ok('several books named Brachot are found', brachot.length >= 2, titles.join(' | '));
     ok('each one names its kind of text in the title', brachot.every((t) => /\((Mishnah|Talmud|Tosefta|Talmud Yerushalmi)\)$/.test(t)), brachot.join(' | '));
