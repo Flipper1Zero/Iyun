@@ -64,6 +64,8 @@ try {
     S = await user(on.base, 'student');
   await T.page.goto(on.base + '/chavruta.html');
   await T.page.waitForSelector('#newName', { timeout: 15000 });
+  // the option appears once the server's capability answer arrives, so wait for it instead of reading it the moment the form shows
+  await T.page.waitForSelector('#classOpt:not([hidden])', { timeout: 8000 }).catch(() => {});
   ok('the option is offered', !(await T.page.$eval('#classOpt', (e) => e.hidden)));
   await T.page.fill('#newName', 'Gemara 11A');
   await T.page.check('#classMode');
