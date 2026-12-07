@@ -101,11 +101,70 @@ try {
     mish.some((x) => /category=Mishnah/.test(x.href))
   );
 
+  console.log('chapter and verse cites in the other books');
+  const gen = await search('Genesis 1:3');
+  ok(
+    '"Genesis 1:3" goes to Bereishit chapter 1, verse 3',
+    gen[0]?.href === 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=1&seg=3',
+    JSON.stringify(gen[0])
+  );
+  await page.click('#searchResults [role=option]');
+  await page.waitForSelector('.verse');
+  await page.waitForTimeout(600);
+  const sel = await page.evaluate(() => [
+    document.querySelector('h1')?.innerText,
+    [...document.querySelectorAll('.w.selected, .verse .selected')].map(
+      (w) => w.closest('.verse').dataset.segment
+    )[0],
+  ]);
+  ok(
+    'the book opens on that chapter with verse 3 picked',
+    /BEREISHIT 1$/.test(sel[0]) && sel[1] === '2',
+    JSON.stringify(sel)
+  );
+  const heb = await search('תהילים כג');
+  ok(
+    'a Hebrew chapter ("תהילים כג") goes to Tehillim 23',
+    heb[0]?.href === 'book.html?name=Tehillim&category=Tanach&group=Ketuvim&ref=23',
+    JSON.stringify(heb[0])
+  );
+  const mc = await search('Mishnah Brachot 2');
+  ok(
+    '"Mishnah Brachot 2" is a Mishnah chapter, not a mistyped daf',
+    mc[0]?.href === 'book.html?name=Brachot&category=Mishnah&group=Zeraim&ref=2' &&
+      !/no 1a|runs from/.test(await page.textContent('#searchResults')),
+    JSON.stringify(mc[0])
+  );
+  const sam = await search('1 Samuel 3');
+  ok(
+    '"1 Samuel 3" is Shmuel I',
+    /name=Shmuel%20I&/.test(sam[0]?.href || ''),
+    JSON.stringify(sam[0])
+  );
+
+  const hd = await search('ברכות מו');
+  ok(
+    '"ברכות מו" is daf 46a, not a Mishnah chapter 46',
+    hd[0]?.href === 'gemara.html?tractate=Berakhot&daf=46a' &&
+      !hd.some((x) => /chapter 46/.test(x.text)),
+    JSON.stringify(hd[0])
+  );
+  const gm = await search('גמרא');
+  ok(
+    'a short Hebrew word does not fuzzy-match an unrelated book',
+    !gm.some((x) => /Tevat Gome|תיבת גמא/.test(x.text)),
+    JSON.stringify(gm.slice(0, 2))
+  );
+
   console.log('opening and moving');
   await search('Berachos 46a');
   await page.click('#searchResults [role=option]');
   await page.waitForSelector('#colMain .w');
-  ok('the link opens 46a', (await where()) === 'Berakhot 46a' && (await head()) === 'מו', await where());
+  ok(
+    'the link opens 46a',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו',
+    await where()
+  );
   await page.reload();
   await page.waitForSelector('#colMain .w');
   ok('reload stays on 46a', (await where()) === 'Berakhot 46a');
@@ -140,6 +199,64 @@ try {
     /99a is not in this edition/.test(await page.textContent('#toast'))
   );
 
+  console.log('a shared phrase link');
+  const strip = () =>
+    page.evaluate(() =>
+      document.querySelector('#xlText .xl-meta, #xlText')?.innerText.replace(/\s+/g, ' ')
+    );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=5');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    '?phrase=5 opens on the 5th phrase',
+    /guest asks that the host avoid shame/.test(await strip()),
+    await strip()
+  );
+  await page.click('#colMain .w >> nth=100');
+  await page.waitForTimeout(400);
+  const tapped = await page.evaluate(() => new URLSearchParams(location.search).get('phrase'));
+  ok('tapping another phrase puts its number in the address', tapped === '4', tapped);
+  await page.reload();
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    'a reload keeps that phrase',
+    /Yohanan says the host breaks bread/.test(await strip()),
+    await strip()
+  );
+  await page.click('#railNext');
+  await page.waitForTimeout(600);
+  ok(
+    'the next daf does not carry the phrase number over',
+    !(await page.evaluate(() => location.search.includes('phrase')))
+  );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=99');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(800);
+  ok('a phrase that does not exist says so', /no phrase 99/.test(await page.textContent('#toast')));
+
+  console.log('recently opened');
+  await page.evaluate(() => localStorage.removeItem('iyun.recent.v1')); // earlier checks opened other dapim
+  for (const d of ['2a', '46a', '47b']) {
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + d);
+    await page.waitForSelector('#colMain .w');
+    await page.waitForTimeout(300);
+  }
+  await page.goto(BASE + '/index.html');
+  await page.waitForSelector('.recent-row a');
+  const recent = await page.$$eval('.recent-row a', (a) =>
+    a.map((x) => [x.textContent, x.getAttribute('href')])
+  );
+  ok(
+    'home lists the dapim opened before the one it offers to continue, newest first',
+    JSON.stringify(recent.map((r) => r[0])) === JSON.stringify(['Berakhot 46a', 'Berakhot 2a']) &&
+      /Berakhot 47b/.test(await page.textContent('.resume-card')),
+    JSON.stringify(recent)
+  );
+  await page.click('.recent-row a');
+  await page.waitForSelector('#colMain .w');
+  ok('a recent link opens that daf', (await where()) === 'Berakhot 46a', await where());
+
   console.log('other texts keep their own numbering');
   const book = async (q) => {
     await page.goto(BASE + '/book.html?' + q);
@@ -162,7 +279,11 @@ try {
   r = await book('name=Bereishit&category=Tanach&ref=99');
   ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
   r = await book('name=Siddur%20Ashkenaz&category=Tefilla');
-  ok('Siddur opens on a named prayer, not a daf', /Modeh Ani/i.test(r.h1) && !r.note, JSON.stringify(r));
+  ok(
+    'Siddur opens on a named prayer, not a daf',
+    /Modeh Ani/i.test(r.h1) && !r.note,
+    JSON.stringify(r)
+  );
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } catch (e) {

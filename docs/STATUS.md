@@ -58,7 +58,12 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - The markup dialog counts Gemara, Rashi and Tosafot translations and markup phrases per daf, so a missing layer reads "none yet (0 of 4)" (`test:chip`).
 - On phones the highlighter and statement tools sit behind a Highlight button (`test:pnotes`).
 - A phrase note that cannot be stored keeps its card open and says why (`test:pnotes`).
-- Service worker `v28`.
+- Home lists the last five dapim opened on this device under "Continue learning" (local only, not synced; `test:cite`).
+- Search resolves chapter and verse cites in other books: "Genesis 1:3", "Psalms 23", "תהילים כג", "Mishnah Brachot 2", "ירושלמי ברכות א" go to that chapter (and verse) with the book's own numbering (`book-cite.js`, `test:jump`, `test:cite`). Not covered: Midrash, Halacha and other categories, Rashi-on-Torah style cites.
+- Phrase links: the address carries `?phrase=N` (the strip's own counter) when a phrase is picked; opening it lands on that phrase, reload keeps it, the next daf drops it, a number that does not exist says so (`test:cite`).
+- Argument roles no longer rely on color alone: Proof underline, Attack wavy, Defense double, Question dashed, Answer overline (`test:chip`). Not checked with a color-blind reader, only computed styles and a screenshot.
+- Search: typo tolerance now starts at 6 characters (a 3-4 letter Hebrew word with one wrong letter is a different word); "ברכות מו" is daf 46a, not Mishnah chapter 46; "Shabbat 10" lists the daf first, then the Mishnah chapter (`test:cite`, `test:jump`).
+- Service worker `v33`.
 
 ## Backlog (not started unless marked)
 

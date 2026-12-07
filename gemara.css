@@ -498,6 +498,40 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 :root[data-theme='night'] .w[data-cat] {
   background: color-mix(in srgb, var(--fill) 38%, #0f1424);
 }
+/* each argument role also has its own line style, so the role never depends on color alone */
+.w[data-cat='proof'],
+.w[data-cat='attack'],
+.w[data-cat='defense'],
+.w[data-cat='question'],
+.w[data-cat='answer'] {
+  text-decoration-color: var(--c);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.w[data-cat='proof'] {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+}
+.w[data-cat='attack'] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+}
+.w[data-cat='defense'] {
+  text-decoration-line: underline;
+  text-decoration-style: double;
+}
+.w[data-cat='question'] {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+}
+.w[data-cat='answer'] {
+  text-decoration-line: overline;
+  text-decoration-style: solid;
+}
+body.mode-single .w[data-cat]:not([data-cat-active]),
+body.mode-multiple .w[data-cat]:not([data-cat-active]) {
+  text-decoration: none;
+}
 /* Highlight for the phrase currently read in the translation. It sits on top of any markup color. */
 .w.xl-active,
 .cw.xl-active {

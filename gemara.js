@@ -721,6 +721,7 @@
     if (!D.translations.length && hasCue) {
       focusedWord = key;
       renderXlation(false);
+      if (activeRangeId !== null) syncPhraseUrl(activeRangeId + 1);
       return;
     }
     var segment = translationIndexAt(idx);
@@ -729,6 +730,7 @@
       focusedWord = key;
       savePrefs();
       renderXlation(false);
+      syncPhraseUrl(segment + 1);
     } else if (hasCue) {
       focusedWord = key;
       renderXlation(false);
@@ -935,6 +937,7 @@
         );
         appendHebrewCue();
         highlightSegment(0, scroll);
+        if (scroll) syncPhraseUrl(activeRangeId + 1);
         return;
       }
       showReadingCategories([]);
@@ -991,6 +994,7 @@
     }
     appendHebrewCue();
     highlightSegment(i, scroll);
+    if (scroll) syncPhraseUrl(i + 1);
     window.dispatchEvent(
       new CustomEvent('iyun:segmentchange', { detail: { daf: D.id, segment: i } })
     );
@@ -1164,6 +1168,15 @@
   // keeps the address bar on the amud were showing (reload used to land on the old one)
   // the first load rewrites the entry, every step after that adds one, so Back returns to the amud you came from
   var urlMode = 'replace';
+  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it
+  // the number is the one in the strip's "3 / 14" counter
+  function syncPhraseUrl(num) {
+    if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
+    var u = new URL(window.location.href);
+    if (u.searchParams.get('phrase') === String(num)) return;
+    u.searchParams.set('phrase', String(num));
+    history.replaceState(null, '', u);
+  }
   function syncUrl() {
     if (!window.history || !history.replaceState || urlMode === 'none') return;
     var now = window.IYUN_DAF_NOW(),
@@ -1172,6 +1185,7 @@
       return;
     u.searchParams.set('tractate', now.name);
     u.searchParams.set('daf', now.daf);
+    u.searchParams.delete('phrase'); // a phrase number only means something on its own daf
     if (urlMode === 'push') history.pushState(null, '', u);
     else history.replaceState(null, '', u);
   }
@@ -2016,8 +2030,22 @@
   loadDaf(curIdx);
   urlMode = 'push'; // from here on each amud step adds a history entry
   var params = new URLSearchParams(window.location.search),
+    sharedPhrase = Number(params.get('phrase')),
     requestedSearch = params.get('search'),
     requestedFind = params.get('find');
+  if (sharedPhrase > 0) {
+    var phraseCount =
+      D.translations.length ||
+      (DEFMARKS[D.id] && DEFMARKS[D.id].ranges ? DEFMARKS[D.id].ranges.length : 0);
+    if (sharedPhrase <= phraseCount) {
+      if (D.translations.length) prefs.xi = sharedPhrase - 1;
+      else {
+        activeRangeId = sharedPhrase - 1;
+        selectedRangeIds = [activeRangeId];
+      }
+      renderXlation(true);
+    } else showToast('This daf has no phrase ' + sharedPhrase + '.');
+  }
   if (requestedSearch) {
     if (params.get('scope') === 'all') scopeAll = true;
     else if (params.get('scope') === 'here') scopeAll = false;
