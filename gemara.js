@@ -834,6 +834,51 @@
     }
     R.xlText.scrollTop = 0;
   }
+  // says where the English under the strip comes from, so a draft line is never mistaken for a reviewed one:
+  // the preset markup's own wording follows that daf's review status, the open translation names its edition
+  function addProvenance(en, rangeId, credit) {
+    var meta = R.xlText.querySelector('.xl-meta');
+    if (!meta) return;
+    var text, title, cls;
+    var rec = DEFMARKS[D.id];
+    var range = rec && rec.ranges && rangeId !== null && rec.ranges[rangeId];
+    if (prefs.translationLang === 'he') {
+      text = 'Hebrew text';
+      title = 'The Hebrew of the daf itself, not a translation.';
+      cls = 'xl-prov';
+    } else if (!en) {
+      text = 'No English for this phrase';
+      title = 'Nothing is shown because no open English translation covers it.';
+      cls = 'xl-prov xl-prov-none';
+    } else if (range && range.en) {
+      var st = window.IYUN_REVIEW_CHIP && window.IYUN_REVIEW_CHIP.state();
+      if (st && st.key === 'reviewed') {
+        text = 'Translation reviewed by a person';
+        title = 'This wording was signed off with the rest of the markup on this daf.';
+        cls = 'xl-prov xl-prov-ok';
+      } else {
+        text = 'Draft translation · not reviewed';
+        title =
+          'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
+        cls = 'xl-prov xl-prov-draft';
+      }
+    } else if (credit) {
+      text =
+        'English · ' +
+        String(credit)
+          .split(' · ')[0]
+          .replace(/ - English$/, '');
+      title = credit;
+      cls = 'xl-prov';
+    } else {
+      text = 'English · open translation';
+      title = 'From the open translation this site is built with (see the credits).';
+      cls = 'xl-prov';
+    }
+    var b = el('span', cls, text);
+    b.title = title;
+    meta.appendChild(b);
+  }
   function appendHebrewCue() {
     var cue = focusedWord && hebrewCueByKey[focusedWord];
     if (!cue) return;
@@ -935,6 +980,7 @@
           null,
           readingCats.map(catById).filter(Boolean)
         );
+        addProvenance(rangeTranslation(activeRangeId, prefs.translationLang), activeRangeId, null);
         appendHebrewCue();
         highlightSegment(0, scroll);
         if (scroll) syncPhraseUrl(activeRangeId + 1);
@@ -984,6 +1030,11 @@
       null,
       categories,
       rangeText ? null : prefs.translationLang === 'en' ? t.credit || null : null
+    );
+    addProvenance(
+      rangeText || (prefs.translationLang === 'he' ? t.he || '' : t.en),
+      activeDefaults && activeRangeId !== null ? activeRangeId : null,
+      t.credit || null
     );
     if (cue) {
       var cueBadge = el('span', 'xl-cue', catById(cue).label + ' · English cue');

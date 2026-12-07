@@ -85,6 +85,11 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Checked with no change needed: Hebrew interface (no overflow or script errors on any page at 320, 390 and 1280 px) and keyboard focus (every tab stop on the main pages shows a ring).
 - Open: `compare.html` does not load the language script, so its chrome is English only (needs Hebrew wording, which is ChatGPT's); the interface is translated but the layout is not mirrored right-to-left; book and review pages were not inspected in print beyond producing a PDF. Service worker is at v43.
 
+## Coverage and parallel round (Auto-tested and Browser-tested; not Human verified, not Production deployed)
+
+- Each phrase in the translation strip carries a small label for where its English comes from: "Draft translation · not reviewed" (or "Translation reviewed by a person" once the daf is signed off), the open edition, "Hebrew text", or "No English for this phrase" (`test:chip`).
+- The compare page offers the same tractate in the Mishnah and the Yerushalmi when a daf is on the left, opening at chapter 1 (`test:compare`, 28 checks). Only the tractate is matched, nothing is invented. Service worker is at v45.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
