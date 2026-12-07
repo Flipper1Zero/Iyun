@@ -34,7 +34,7 @@ Already in Iyun: Vilna-style daf with Rashi and Tosafot, per-book layouts, tap-f
 
 ## Gaps worth considering, in order of value for effort
 
-1. **Learning schedules (Daf Yomi and similar).** Sefaria has them. Iyun has progress tracking but, as far as I can tell, no "today's daf" entry point. Small to build, and the schedule dates are public facts. Needs a decision on which cycles (Daf Yomi first).
+1. **Learning schedules.** _Correction:_ an earlier version of this note said Iyun had no "today's daf" entry point. It does (the home-page shortcut, calendar built to 2033), and a dedicated `daf-yomi.html` page has now been added (today, the coming week, learned state, a streak, and a 14-day catch-up list). What is still missing against Sefaria is the other cycles (Mishnah Yomi, Rambam, 929): those need calendar data that this environment could not fetch, and the dates should not be typed in from memory.
 2. **Dictionary data.** Still blocked on a licensed dump (see `docs/DICTIONARY.md`). This is the biggest content gap against Sefaria. Sefaria's own Dictionary of the Talmud may be a better first source than raw Jastrow, but its licence is unchecked.
 3. **Teacher sheets with flow charts and assessments (Mercava).** Iyun has sheets and assignments but no quiz or flow-chart builder. Grading and assessments were explicitly out of scope in the teacher-tools proposal. Decide before building.
 4. **A source-checked AI helper.** Several competitors added one in 2025–26. Iyun has an optional `/api/ai` route (needs a key) but nothing that answers only from cited library text. If built, it must show its sources and keep the AI-reviewed versus human-approved distinction. This is a product and cost decision.

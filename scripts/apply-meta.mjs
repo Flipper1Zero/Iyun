@@ -39,6 +39,10 @@ const pages = {
       'Color-code words in Bereishit with semantic palettes and see the structure of the passage.' +
       UNOFFICIAL,
   },
+  'daf-yomi.html': {
+    title: 'Daf Yomi · Iyun',
+    desc: 'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' + UNOFFICIAL,
+  },
   'notes.html': {
     title: 'My notes · Iyun',
     desc: 'All the notes you have written while studying, searchable, exportable and shareable as a source sheet.',

@@ -84,6 +84,8 @@ jobs:
         run: npm run test:compare
       - name: Dictionary builder + tap-a-word card (fixtures only)
         run: npm run test:lexicon
+      - name: Daf Yomi page
+        run: npm run test:dafyomi
       - name: Shiur rooms, questions, assignments and the teacher pointer
         run: npm run test:shiur
       - name: Phrase notes (pick, save, re-anchor, detach, export, import)

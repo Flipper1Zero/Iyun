@@ -1,0 +1,138 @@
+// tests the Daf Yomi page: today's daf from the built calendar, learned state shared with the reader, streak, last-14-days, coming week
+// run: node scripts/dafyomi-test.mjs   (needs the built library + playwright, like the smoke test)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+if (!fs.existsSync(path.join(root, 'texts/calendar.json'))) {
+  console.error('The library is missing. Run: npm run build');
+  process.exit(1);
+}
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
+}
+const cal = JSON.parse(fs.readFileSync(path.join(root, 'texts/calendar.json'), 'utf8'));
+const DAY = '2026-03-10'; // a fixed day inside the built calendar
+const idx = Math.round((Date.parse(DAY) - Date.parse(cal.start)) / 864e5);
+const parse = (r) => {
+  const m = /^(.*?)\s+(\d+)$/.exec(r);
+  return { name: m[1], num: m[2] };
+};
+const today = parse(cal.daf[idx]),
+  yest = parse(cal.daf[idx - 1]),
+  tomorrow = parse(cal.daf[idx + 1]);
+const PORT = 8600 + Math.floor(Math.random() * 40),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'dy-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.clock.install({ time: new Date(DAY + 'T12:00:00') });
+  await page.goto(BASE + '/daf-yomi.html');
+  await page.waitForSelector('#dyToday:not([hidden])', { timeout: 15000 });
+  console.log('Daf Yomi page');
+  ok(
+    "today's daf is the one in the calendar",
+    (await page.textContent('#dyTodayName')) === today.name + ' ' + today.num,
+    await page.textContent('#dyTodayName')
+  );
+  ok(
+    'both sides open the reader on that daf',
+    (await page.getAttribute('#dyOpenA', 'href')).endsWith('daf=' + today.num + 'a') &&
+      (await page.getAttribute('#dyOpenB', 'href')).endsWith('daf=' + today.num + 'b')
+  );
+  ok(
+    'the coming week lists 7 days starting tomorrow',
+    (await page.$$('#dyNextList li')).length === 7 &&
+      (await page.textContent('#dyNextList li')).includes(tomorrow.name + ' ' + tomorrow.num)
+  );
+  ok(
+    'with nothing learned, all 14 past days are listed as missed',
+    (await page.$$('#dyBehindList li')).length === 14
+  );
+  ok('no streak yet', /No streak yet/.test(await page.textContent('#dyStreak')));
+  await page.click('#dyMark');
+  const rec = await page.evaluate(
+    () => window.IYUN_PROGRESS.tractates().filter((r) => Object.keys(r.learned).length)[0]
+  );
+  ok(
+    "marking learns BOTH sides, in the reader's own progress store",
+    rec && !!rec.learned[today.num + 'a'] && !!rec.learned[today.num + 'b'],
+    JSON.stringify(rec)
+  );
+  ok(
+    'the button and streak update',
+    (await page.getAttribute('#dyMark', 'aria-pressed')) === 'true' &&
+      /Streak: 1 daf in a row/.test(await page.textContent('#dyStreak'))
+  );
+  // yesterday done too -> streak 2 and it leaves the missed list
+  await page.evaluate(
+    ([n, u]) => {
+      window.IYUN_PROGRESS.setLearned(window.IYUN_PROGRESS.titleFor(n), u + 'a', true);
+      window.IYUN_PROGRESS.setLearned(window.IYUN_PROGRESS.titleFor(n), u + 'b', true);
+    },
+    [yest.name, yest.num]
+  );
+  await page.waitForFunction(
+    () => /Streak: 2/.test(document.getElementById('dyStreak').textContent),
+    null,
+    { timeout: 5000 }
+  );
+  ok(
+    'learning yesterday in the reader makes the streak 2 live',
+    (await page.$$('#dyBehindList li')).length === 13
+  );
+  // one side only is not a learned daf
+  await page.evaluate(
+    ([n, u]) => window.IYUN_PROGRESS.setLearned(window.IYUN_PROGRESS.titleFor(n), u + 'b', false),
+    [yest.name, yest.num]
+  );
+  await page.waitForFunction(
+    () => /Streak: 1/.test(document.getElementById('dyStreak').textContent),
+    null,
+    { timeout: 5000 }
+  );
+  ok('one side alone does not count as learned', (await page.$$('#dyBehindList li')).length === 14);
+  await page.click('#dyMark');
+  ok('tapping again clears it', (await page.getAttribute('#dyMark', 'aria-pressed')) === 'false');
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log(failed ? `\n${failed} of ${total} checks failed` : `\nAll ${total} checks passed`);
+process.exit(failed ? 1 : 0);

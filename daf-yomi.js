@@ -1,0 +1,137 @@
+// Daf Yomi page: today's daf from the built calendar (texts/calendar.json), the coming week, and which of the last 14 dafim
+// are learned (both sides), using the same progress store as the reader (iyun.progress.*), so nothing new is saved
+// a daf counts as learned only when side a AND side b are marked, so it never reports more than the reader does
+(function () {
+  'use strict';
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var progress = window.IYUN_PROGRESS,
+    lib = window.IYUN_LIB;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function iso(d) {
+    var m = d.getMonth() + 1,
+      day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    return x;
+  }
+  // "Sanhedrin 15" -> { title, name, num }, anything else (a mishnah entry) is skipped
+  function parse(ref) {
+    var m = /^(.*?)\s+(\d{1,3})$/.exec(ref || '');
+    if (!m || /^Mishnah /.test(ref)) return null;
+    return { name: m[1], num: m[2], title: progress ? progress.titleFor(m[1]) : m[1] };
+  }
+  function url(p, side) {
+    return 'gemara.html?tractate=' + encodeURIComponent(p.name) + '&daf=' + p.num + side;
+  }
+  function done(p) {
+    return (
+      !!progress &&
+      progress.isLearned(p.title, p.num + 'a') &&
+      progress.isLearned(p.title, p.num + 'b')
+    );
+  }
+  function label(d) {
+    return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  function row(date, p, withDone) {
+    var li = el('li');
+    li.appendChild(el('span', 'dy-date', label(date)));
+    var a = el('a', null, p.name + ' ' + p.num);
+    a.href = url(p, 'a');
+    li.appendChild(a);
+    if (withDone && done(p)) li.appendChild(el('span', 'dy-done', 'learned'));
+    return li;
+  }
+  var cal = null;
+  function render() {
+    var now = new Date(),
+      idx = Math.round((Date.parse(iso(now)) - Date.parse(cal.start)) / 864e5),
+      today = parse(cal.daf[idx]);
+    if (!today) {
+      $('dyStatus').textContent = 'The calendar has no Daf Yomi entry for today.';
+      return;
+    }
+    $('dyStatus').textContent = '';
+    $('dyToday').hidden = $('dyNext').hidden = $('dyBehind').hidden = false;
+    $('dyTodayName').textContent = today.name + ' ' + today.num;
+    $('dyOpenA').href = url(today, 'a');
+    $('dyOpenB').href = url(today, 'b');
+    var learned = done(today),
+      mark = $('dyMark');
+    mark.setAttribute('aria-pressed', String(learned));
+    mark.textContent = learned ? '✓ Learned (tap to clear)' : 'Mark both sides learned';
+    mark.onclick = function () {
+      var on = !done(today);
+      progress.setLearned(today.title, today.num + 'a', on);
+      progress.setLearned(today.title, today.num + 'b', on);
+      render();
+    };
+    // streak: consecutive learned dafim ending today, or yesterday if today is not done yet
+    var streak = 0,
+      i = learned ? idx : idx - 1;
+    for (; i >= 0; i--) {
+      var p = parse(cal.daf[i]);
+      if (!p || !done(p)) break;
+      streak++;
+    }
+    $('dyStreak').textContent = streak
+      ? 'Streak: ' + streak + (streak === 1 ? ' daf' : ' dafim') + ' in a row.'
+      : 'No streak yet. Learn today’s daf to start one.';
+    // the last 14 days that are not learned
+    var list = $('dyBehindList'),
+      missed = 0,
+      seen = 0;
+    list.replaceChildren();
+    for (var k = 1; k <= 14; k++) {
+      var q = parse(cal.daf[idx - k]);
+      if (!q) continue;
+      seen++;
+      if (!done(q)) {
+        missed++;
+        list.appendChild(row(addDays(now, -k), q, false));
+      }
+    }
+    $('dyBehindNote').textContent = missed
+      ? missed + ' of the last ' + seen + ' dafim are not marked learned (both sides).'
+      : 'Nothing missed in the last ' + seen + ' days.';
+    // the coming week
+    var next = $('dyNextList');
+    next.replaceChildren();
+    for (var n = 1; n <= 7; n++) {
+      var r = parse(cal.daf[idx + n]);
+      if (r) next.appendChild(row(addDays(now, n), r, false));
+    }
+  }
+  if (!lib || !progress) {
+    $('dyStatus').textContent = 'This page needs the site scripts to load.';
+    return;
+  }
+  lib
+    .calendar()
+    .then(function (c) {
+      if (!c || !c.daf) {
+        $('dyStatus').textContent = 'The Daf Yomi calendar is not available right now.';
+        return;
+      }
+      cal = c;
+      render();
+    })
+    .catch(function () {
+      $('dyStatus').textContent = 'The Daf Yomi calendar is not available right now.';
+    });
+  window.addEventListener('iyun:progress', function () {
+    if (cal) render();
+  });
+  window.addEventListener('storage', function () {
+    if (cal) render();
+  });
+})();
