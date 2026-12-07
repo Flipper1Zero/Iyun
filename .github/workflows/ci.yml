@@ -98,6 +98,8 @@ jobs:
         run: npm run test:chip
       - name: Night and sepia theme contrast
         run: npm run test:themes
+      - name: Citation search and daf navigation (Berachos 46a in every spelling, Back/Forward)
+        run: npm run test:cite
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots

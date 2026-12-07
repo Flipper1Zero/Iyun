@@ -92,10 +92,25 @@
       outline = rec.outline || [];
       complex = outline.some((o) => o.pk);
       if (!outline.length) throw Error('No text in this book');
+      const missingRef =
+        params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))
         section = (outline.find((o) => o.id === '2a') || outline[0]).id;
       sectionList();
       await loadSection();
+      // a link to a section this book does not have used to open the first one w/o saying so
+      if (missingRef) {
+        const note = document.createElement('p');
+        note.id = 'refNotice';
+        note.setAttribute('role', 'status');
+        note.className = 'ref-notice';
+        note.textContent =
+          displayName + ' has no section “' + missingRef + '”. Showing ' + section + ' instead.';
+        $('bookText').before(note);
+        const url = new URL(location.href);
+        url.searchParams.set('ref', section);
+        history.replaceState(null, '', url);
+      }
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
       $('bookText').textContent =

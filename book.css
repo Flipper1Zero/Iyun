@@ -700,3 +700,15 @@ button {
   border-color: #1f9d55;
   color: #fff;
 }
+
+/* shown when a link names a section the book does not have */
+.ref-notice {
+  margin: 8px auto;
+  max-width: 720px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+}

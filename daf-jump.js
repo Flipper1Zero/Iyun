@@ -140,11 +140,13 @@
   function parseDafPart(text) {
     var s = String(text || '')
       .trim()
-      .replace(/^(daf|דף)\s*/i, '');
+      .replace(/^(daf|דף)\s*/i, '')
+      .replace(/(\d[ab])\.$/i, '$1'); // "46a." with a full stop after it
     if (!s) return null;
     var m = /^(\d{1,3})\s*([abאב]|[.:])?$/i.exec(s);
     if (m) return +m[1] + amudFrom(m[2]);
-    m = /^([\u05D0-\u05EA"'״׳]+?)\s*(?:(?:ע["'״׳]?|עמוד\s*)([אב])|([.:]))?$/.exec(s);
+    // "מו ע״א", "מו עמוד א", and a bare "מו א" / "מ״ו ב" all work
+    m = /^([\u05D0-\u05EA"'״׳]+?)\s*(?:(?:ע["'״׳]?\s*|עמוד\s*|\s)([אב])|([.:]))?$/.exec(s);
     if (m) {
       var num = hebrewNumeral(m[1]);
       if (num) return num + amudFrom(m[2] || m[3]);

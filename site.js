@@ -285,7 +285,8 @@
     block.append(h);
     const grid = document.createElement('div');
     grid.className = 'detail-grid';
-    const tractate = !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
+    const tractate =
+      !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
     part.refs.forEach((ref) => {
       const learned = !!tractate && progress.isLearned(tractate, ref);
       let cell;
@@ -379,7 +380,9 @@
       }
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
-          ...result.groups.map((part) => sectionBlock(part, book, group, result.directory, checklist))
+          ...result.groups.map((part) =>
+            sectionBlock(part, book, group, result.directory, checklist)
+          )
         );
       drawSections(false);
       if (category === 'Talmud' && !result.directory && progress) {
@@ -499,6 +502,44 @@
     group.append(title);
     return group;
   }
+  // a typed daf citation -> { group } w/ a link to that daf, or a plain explanation when the daf does not exist
+  function citeJump(raw) {
+    const J = window.IYUN_DAF_JUMP;
+    const r = J?.parseDafJump(raw, {});
+    if (!r) return null;
+    const info = J.tractates.find((t) => t.name === r.tractate);
+    const group = resultGroup('Go to');
+    const link = (daf, text) => {
+      const a = document.createElement('a');
+      a.setAttribute('role', 'option');
+      a.href =
+        'gemara.html?tractate=' +
+        encodeURIComponent(r.tractate) +
+        '&daf=' +
+        encodeURIComponent(daf);
+      const strong = document.createElement('strong');
+      strong.textContent = text;
+      const small = document.createElement('small');
+      small.textContent = 'Talmud Bavli' + (info ? ' · ' + info.he : '');
+      a.append(strong, small);
+      return a;
+    };
+    const nameOnly = !!J.resolveTractate(raw);
+    if (r.error) {
+      const msg = document.createElement('p');
+      msg.className = 'site-search-wait';
+      msg.setAttribute('role', 'status');
+      msg.textContent = 'Talmud Bavli: ' + r.error;
+      group.append(msg);
+      if (info)
+        group.append(link(info.first, 'Open ' + r.tractate + ' ' + info.first + ' instead'));
+    } else {
+      group.append(
+        link(r.daf, nameOnly ? r.tractate + ' · from ' + r.daf : r.tractate + ' ' + r.daf)
+      );
+    }
+    return { group };
+  }
   function renderSearch() {
     const raw = $('searchInput').value.trim(),
       root = $('searchResults'),
@@ -515,9 +556,12 @@
       return;
     }
     const hits = findBooks(raw);
-    $('searchHint').textContent = hits.length
-      ? ''
-      : 'No book matches. Try another spelling, or search the text below.';
+    // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf. This is the Bavli (daf numbering), so it says so,
+    // and the other Brachot books still show under Books
+    const jump = citeJump(raw);
+    if (jump) root.append(jump.group);
+    $('searchHint').textContent =
+      hits.length || jump ? '' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
       // several books can share a name (Brachot is a Mishnah, a Talmud, a Tosefta and a Yerushalmi), so say which one in the title
@@ -572,7 +616,9 @@
         none.className = 'site-search-wait';
         none.textContent = result.done
           ? 'No matches in the Talmud text.'
-          : 'No matches in the first ' + result.scanned + ' places. Search the whole Talmud below to keep going.';
+          : 'No matches in the first ' +
+            result.scanned +
+            ' places. Search the whole Talmud below to keep going.';
         group.insertBefore(none, link);
       }
       resultsList?.refresh();
