@@ -124,7 +124,11 @@
   }
   function updateCount() {
     var b = document.getElementById('pnList');
-    if (b) b.textContent = 'Notes on this daf (' + (all[dafId] || []).length + ')';
+    if (b) {
+      b.textContent = 'Notes (' + (all[dafId] || []).length + ')';
+      b.title = 'Notes on this daf';
+      b.setAttribute('aria-label', 'Notes on this daf, ' + (all[dafId] || []).length);
+    }
   }
 
   function el(tag, cls, text) {

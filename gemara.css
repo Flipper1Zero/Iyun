@@ -785,10 +785,21 @@ body.control-hidden .xlation {
   height: 56px;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 0 22px;
+  gap: 12px;
+  padding: 0 14px;
   background: var(--chrome);
   border-top: 1px solid var(--chrome-edge);
+}
+/* the bar is a fixed 56px tall, so nothing in it may wrap onto a second line and spill out */
+.markbar .pn-bar,
+.markbar .mb-right {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.markbar .pn-btn,
+.markbar .hl-clear,
+.markbar .mb-name {
+  white-space: nowrap;
 }
 body.control-hidden .markbar {
   right: 0;
@@ -901,23 +912,32 @@ body.control-hidden .markbar {
     width: min(1080px, calc(100vw - 40px));
     transform: translateX(-50%);
   }
+  /* the floating bar has two rows b/c its tools, phrase notes and the status badge do not fit in one at any desktop width */
+  :root {
+    --mb-h: 88px;
+  }
   .xlation {
-    bottom: 124px;
+    bottom: calc(70px + var(--mb-h));
     min-height: 66px;
     border: 1px solid var(--chrome-edge);
     border-radius: 13px;
   }
   .markbar {
     bottom: 60px;
-    height: 54px;
+    height: var(--mb-h);
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
     border: 1px solid var(--chrome-edge);
     border-radius: 13px;
   }
   body.quick-open.control-hidden::after {
-    height: 278px;
+    height: calc(224px + var(--mb-h));
   }
   body.quick-open .xlation {
-    bottom: 212px;
+    bottom: calc(158px + var(--mb-h));
   }
   body.quick-open .markbar {
     bottom: 148px;
