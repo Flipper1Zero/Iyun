@@ -64,7 +64,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:panes` checks the reading-mode tab bar (Gemara, Rashi, Tosafot, All) on a phone-sized screen, including scroll position per tab.
 - `npm run test:chip` checks the markup status badge: draft, AI-checked and reviewed by a person are told apart, and an AI check is never shown as a person's review.
 - `npm run test:overflow` opens every main page at 320, 390 and 768 px and fails on sideways scrolling, script errors or 4xx/5xx.
-- `npm run test:storage` loads the main pages with browser storage blocked, full or corrupt and fails on any script error.
+- `npm run test:storage` loads the main pages with browser storage blocked, full or corrupt, and with the texts unreachable, and fails on any script error or missing retry/message.
 - `npm run test:cite` checks the route to an assigned daf: search resolves Berachos/Berakhot/Brachot/ברכות 46a to the same daf, reload and Back/Forward keep the place, missing dapim and sections say so, and other texts keep their own numbering.
 - `npm run test:themes` runs the axe contrast rule on the main pages in the night and sepia themes.
 - `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
