@@ -57,6 +57,19 @@
     }
   }
   var D = DAFS[curIdx]; // the daf on screen
+  // a link to a daf this edition doesn't have used to open another daf w/o saying so
+  if (requestedDaf && D.id !== requestedDaf) {
+    var missingDaf = requestedDaf.replace(/^.*:/, '');
+    setTimeout(function () {
+      showToast(
+        'Daf ' +
+          missingDaf +
+          ' is not in this edition. Showing ' +
+          D.id.replace(/^.*:/, '') +
+          ' instead.'
+      );
+    }, 400);
+  }
   // Other tractates use ids like "shabbat-59b49f:2a". Berakhot just uses "2a".
   function dafLabel(id) {
     var i = id.indexOf(':');

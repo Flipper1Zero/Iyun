@@ -165,6 +165,18 @@ try {
     'all three columns show on desktop',
     (await shown(dp, 'colMain')) && (await shown(dp, 'colRashi')) && (await shown(dp, 'colTosafot'))
   );
+  // a link to a daf that doesn't exist says so instead of silently opening another
+  const bp = await d.newPage();
+  await bp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=999b');
+  await bp.waitForTimeout(1000);
+  const bt = await bp.evaluate(() => document.getElementById('toast').textContent);
+  ok('a missing daf link shows a notice', /999b is not in this edition/.test(bt), bt);
+  await bp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=3a');
+  await bp.waitForTimeout(1000);
+  ok(
+    'a valid daf link shows no notice',
+    (await bp.evaluate(() => document.getElementById('toast').textContent)) === ''
+  );
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await d.close();
   await ctx.close();
