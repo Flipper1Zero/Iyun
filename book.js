@@ -62,6 +62,9 @@
       a.href = sectionHref(o.id);
       a.textContent = o.id;
       a.className = o.id === section ? 'current' : '';
+      // bare "1", "2" mean nothing to a screen reader out of context
+      a.setAttribute('aria-label', displayName + ' ' + o.id);
+      if (o.id === section) a.setAttribute('aria-current', 'location');
       root.append(a);
     });
   }
@@ -109,6 +112,19 @@
     intro.textContent = 'Choose a volume or commentary:';
     intro.style.fontSize = '20px';
     $('bookText').append(intro);
+    const only = collectionTitles(info);
+    // a picker with one entry is just an extra tap
+    if (only.length === 1 && only[0] !== displayName) {
+      location.replace(
+        'book.html?name=' +
+          encodeURIComponent(only[0]) +
+          '&category=' +
+          encodeURIComponent(category) +
+          '&group=' +
+          encodeURIComponent(group)
+      );
+      return;
+    }
     collectionTitles(info).forEach((title) => {
       const a = document.createElement('a');
       a.href =
@@ -332,7 +348,10 @@
   // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
   $('topRef').onclick = () => {
     if (getComputedStyle($('sectionsToggle')).display !== 'none') $('sectionsToggle').click();
-    else ($('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a'))?.focus();
+    else
+      (
+        $('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a')
+      )?.focus();
   };
   $('findTop').onclick = () => $('findToggle').click();
   $('notes').oninput = () => write(key('notes'), $('notes').value);

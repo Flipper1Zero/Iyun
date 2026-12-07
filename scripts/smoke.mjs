@@ -297,6 +297,19 @@ try {
     (await p.$$eval('#colRashi span', (x) => x.length)) > 20
   );
 
+  // single-entry volume pickers open the volume, and chapter links say which book they belong to
+  console.log('Book navigation');
+  await p.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
+  await wait(1800);
+  ok('a volume picker with one entry opens that volume', !(await p.isVisible('text=Choose a volume or commentary')));
+  await p.goto(BASE + '/book.html?name=Brachot&category=Mishnah&ref=1');
+  await wait(1500);
+  ok(
+    'chapter links carry the book name and mark the current one',
+    (await p.getAttribute('#sectionsList a:first-child', 'aria-label')) === 'Brachot 1' &&
+      (await p.getAttribute('#sectionsList a:first-child', 'aria-current')) === 'location'
+  );
+
   // The book reader's own features: Targum, commentary, library button, shortcuts.
   console.log('Book reader tools');
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
