@@ -1,42 +1,35 @@
 # Aramaic–English dictionary (tap a word)
 
-Status: the lookup is built and tested, but **the site ships with no dictionary data yet**. A real dictionary has to be supplied and its license confirmed first. Nothing is invented: no data means no card.
+Status: the lookup is built and tested, and there is now a **tool that builds the real Jastrow dictionary** (about 32,500 headwords, 43,600 lookup keys with alternate spellings). The site ships with no dictionary data until someone runs the two commands below, because `texts/` is generated and not committed. Nothing is invented: no data means no card.
 
-## What was checked (and what was not)
-
-| Source                                                | Finding                                                                                                                                                                                                                                                                                             |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sefaria-Export (`books.json`, last export 2026-11-30) | Has only the **schema** of Jastrow (`schemas/Jastrow.json`, also Klein, Ben Yehuda, A Dictionary of the Talmud). The entries themselves are not in the export.                                                                                                                                      |
-| Sefer HeArukh in the export                           | Hebrew entries explaining Hebrew/Aramaic words (not English). The English "Community Translation" is a single short segment, so it is not a dictionary. Licensed CC0 but not usable for this feature.                                                                                               |
-| Sefaria lexicon API (`/api/words/...`)                | **Blocked from the build environment** (sefaria.org is not reachable through the session proxy), so nothing could be downloaded or checked here.                                                                                                                                                    |
-| Jastrow's text                                        | Published 1903, so the original is public domain in the US. That is the original book, not any particular digitization.                                                                                                                                                                             |
-| Sefaria's license for the Jastrow digitization        | **Not verified.** Sefaria says each text version has its own license and that unlabeled texts have not had their copyright status verified. A third-party Hugging Face repackaging claims CC BY 4.0 for its layout and public domain for the text, but that is the uploader's claim, not Sefaria's. |
-
-So the licensing question is open until someone looks at the license notice on Sefaria's Jastrow page (or the version metadata) and confirms it.
-
-## What is needed from you
-
-1. Get a Jastrow dump from a machine that can reach sefaria.org (or another source you are allowed to use), and confirm its license.
-2. Put it in the JSON Lines shape below, one entry per line, with the license in every line:
-
-```json
-{
-  "headword": "מילתא",
-  "definition": "word, matter ...",
-  "lexicon": "Jastrow Dictionary",
-  "license": "Public Domain"
-}
-```
-
-3. Build it into the library:
+## How to get the real dictionary
 
 ```bash
-node scripts/build-lexicon.mjs entries.jsonl
+node scripts/fetch-jastrow.mjs --out jastrow-entries.jsonl
+node scripts/build-lexicon.mjs jastrow-entries.jsonl
 ```
 
-This writes `texts/lexicon/` (sharded by first letter, so a tap fetches one small file) and adds a `lexicon` entry (name, license, count) to `texts/names.json`. Run it again after every `npm run build`, since that rebuilds `names.json`.
+Then `npm run build:site` (or the usual `npm run build`, and re-run the second command after it, since `npm run build` rewrites `names.json`) and deploy as usual. Both steps need only Node, no packages. The first one:
 
-The builder refuses a file with no license, skips entries without a headword or definition, and strips any HTML from definitions. If the source's own shape differs (for example the Sefaria API's nested senses), a small converter to the shape above is all that is needed; check it against the real data before relying on it.
+1. reads the license from Sefaria's own record of the Jastrow version (`/api/texts/versions/Jastrow`) and **stops if that record has no license**. At the time it was written, the record said `Public Domain`, version "London, Luzac, 1903", digitized by Sefaria.
+2. streams Sefaria's public database dump (`storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz`, about 2.7 GB, takes about a minute on a fast connection), keeps only the lexicon collection, and discards the rest.
+3. takes the entries whose lexicon is "Jastrow Dictionary", flattens the numbered senses to text, and adds the alternate spellings as extra lookup keys (after all the main headwords, so a main entry is always listed first). Entries that have only a grammar label and no sense text are skipped.
+
+If you are behind a proxy, Node needs `NODE_USE_ENV_PROXY=1` (and `NODE_EXTRA_CA_CERTS` for a custom CA) for the first command. To work from a copy of the collection you already have: `--bson path/to/lexicon_entry.bson`.
+
+## What was checked
+
+| Source                                   | Finding                                                                                                                                                                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sefaria-Export (`books.json`)            | Has only the **schema** of Jastrow, not the entries.                                                                                                                                                                   |
+| Sefaria lexicon API (`/api/words/...`)   | Works (the entry shape is the same as in the dump), but returns one headword per call, so a full crawl would be about 30,000 requests. The dump is the polite way to get everything.                                   |
+| Sefaria's own version record for Jastrow | `license: Public Domain`, `digitizedBySefaria: true`, `versionTitle: London, Luzac, 1903`, source `nli.org.il`. This is Sefaria stating the license of its own digitization, which is what the tool reads and credits. |
+| Jastrow's text                           | Published 1903, public domain in the US.                                                                                                                                                                               |
+| Hugging Face "NuBerea/jastrow-lexicon"   | Gated and a third-party repackaging, not needed now.                                                                                                                                                                   |
+
+Checked against real data: tapping a word in Berakhot 2a opens real entries (for example רבן, "chief, teacher … Rabban, a title of scholars"). The definitions keep Jastrow's abbreviations and cross-reference words; they are shown as plain text, so the links inside Sefaria's version are dropped.
+
+The builder refuses a file with no license, skips entries without a headword or definition, and strips any HTML from definitions. Re-run it after every `npm run build`.
 
 ## How the card behaves
 
@@ -48,5 +41,6 @@ The builder refuses a file with no license, skips entries without a headword or 
 
 ## Not done yet
 
-- Real data, plus the license confirmation above.
-- Mapping Aramaic inflection (plural endings, verb forms) to headwords; only prefixes are tried.
+- Mapping Aramaic inflection (plural endings, verb forms) to headwords. Only prefixes are tried, so an inflected form such as בערבין gets no card even though its root is in the dictionary.
+- Sefaria's Klein and Ben Yehuda dictionaries and "A Dictionary of the Talmud" are in the same dump, but their licenses were not checked, so they are not built.
+- The definitions are Jastrow's own, in English, with his abbreviations. Nothing was edited or translated.
