@@ -493,7 +493,8 @@
   }
   function findBooks(q) {
     if (searchIndex) {
-      const opt = { prefix: true, fuzzy: 0.2, boost: { name: 3, he: 3 } };
+      // typo tolerance only for longer words: on a 3-4 letter Hebrew word one wrong letter is a different word (גמרא vs גמא)
+      const opt = { prefix: true, fuzzy: q.length >= 6 ? 0.2 : 0, boost: { name: 3, he: 3 } };
       let r = searchIndex.search(q, { ...opt, combineWith: 'AND' });
       if (!r.length) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
       return r.slice(0, 55).map((h) => entries[h.id]);
@@ -542,7 +543,8 @@
       a.append(strong, small);
       return a;
     };
-    if (bc) {
+    const explicit = /^\s*(talmud\s+)?(mishn|yerushalmi|tanach|tanakh|משנה|ירושלמי|תנ)/i.test(raw);
+    const bcOption = () => {
       const where = bc.name + ' ' + bc.ref + (bc.seg ? ':' + bc.seg : '');
       const kind = bc.category === 'Talmud Yerushalmi' ? 'Yerushalmi' : bc.category;
       group.append(
@@ -560,8 +562,11 @@
           kind + (bc.seg ? ' · chapter ' + bc.ref + ', verse ' + bc.seg : ' · chapter ' + bc.ref)
         )
       );
+    };
+    if (!r) {
+      if (bc) bcOption();
+      return bc ? { group } : null;
     }
-    if (!r) return bc ? { group } : null;
     const daf = (d, text) =>
       option(
         'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + encodeURIComponent(d),
@@ -571,7 +576,10 @@
     const nameOnly = !!J.resolveTractate(raw);
     if (r.error) {
       // a chapter cite like "Mishnah Brachot 2" is not a mistyped daf, so the daf error stays out of the way
-      if (bc) return { group };
+      if (bc) {
+        bcOption();
+        return { group };
+      }
       const msg = document.createElement('p');
       msg.className = 'site-search-wait';
       msg.setAttribute('role', 'status');

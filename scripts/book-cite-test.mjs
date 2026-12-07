@@ -40,6 +40,8 @@ eq('ירושלמי ברכות א', 'Brachot|Talmud Yerushalmi|1|');
 eq('Yerushalmi Berachos 2', 'Brachot|Talmud Yerushalmi|2|');
 // not chapter cites
 eq('Shabbat 10b', null);
+eq('ברכות מו', null); // a daf, not a Mishnah chapter
+eq('Shabbat 10', 'Shabbat|Mishnah|10|');
 eq('Berachos 46a', null);
 eq('Genesis', null);
 eq('Berachos', null);

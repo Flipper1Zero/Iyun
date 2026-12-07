@@ -142,6 +142,20 @@ try {
     JSON.stringify(sam[0])
   );
 
+  const hd = await search('ברכות מו');
+  ok(
+    '"ברכות מו" is daf 46a, not a Mishnah chapter 46',
+    hd[0]?.href === 'gemara.html?tractate=Berakhot&daf=46a' &&
+      !hd.some((x) => /chapter 46/.test(x.text)),
+    JSON.stringify(hd[0])
+  );
+  const gm = await search('גמרא');
+  ok(
+    'a short Hebrew word does not fuzzy-match an unrelated book',
+    !gm.some((x) => /Tevat Gome|תיבת גמא/.test(x.text)),
+    JSON.stringify(gm.slice(0, 2))
+  );
+
   console.log('opening and moving');
   await search('Berachos 46a');
   await page.click('#searchResults [role=option]');

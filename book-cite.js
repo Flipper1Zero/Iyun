@@ -217,9 +217,12 @@
       var ch = numeral(loc[1]),
         vs = loc[2] ? numeral(loc[2]) : null;
       if (!ch || (loc[2] && !vs)) continue;
+      if (ch > 150) continue; // no chapter runs that long (Tehillim is the longest at 150)
       var typedName = words.slice(0, k).join(' ');
       for (var i = 0; i < cats.length; i++) {
         var name = lookupName(typedName, cats[i], catalog, jump);
+        // mishnah and yerushalmi chapters stop well before 40 (Kelim has 30), so "ברכות מו" is a daf, not a chapter
+        if (name && cats[i] !== 'Tanach' && ch > 40) continue;
         if (name)
           return {
             name: name,
