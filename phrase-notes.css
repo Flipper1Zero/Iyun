@@ -1,0 +1,110 @@
+/* phrase notes: words w/ a note get a dotted underline, picking a range shows the first word */
+.col-main .w[data-pn] {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.col-main .w[data-pn-first] {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+body.is-phrase-noting .col-main .w {
+  cursor: cell;
+}
+.pn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.pn-btn {
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pn-btn[aria-pressed='true'] {
+  background: var(--ink, #1b1a17);
+  color: var(--paper, #fffdf7);
+}
+.pn-hint {
+  font-size: 13px;
+}
+.pn-card {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  max-height: 60vh;
+  overflow: auto;
+  z-index: 61;
+  padding: 14px 16px 12px;
+  background: var(--paper, #fffdf7);
+  color: var(--ink, #1b1a17);
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-size: 15px;
+}
+.pn-quote,
+.pn-itemquote {
+  font-family: 'Frank Ruhl Libre', 'Noto Serif Hebrew', serif;
+  font-size: 1.2em;
+  direction: rtl;
+  text-align: right;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+.pn-quote {
+  cursor: default;
+  margin-bottom: 8px;
+}
+.pn-text {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 8px;
+}
+.pn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pn-save,
+.pn-cancel,
+.pn-small,
+.pn-x {
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pn-x {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  border: 0;
+}
+.pn-item {
+  border-top: 1px solid var(--rule, #d8d0bd);
+  padding: 8px 0;
+}
+.pn-itemtext {
+  margin: 4px 0 6px;
+  white-space: pre-wrap;
+}
+.pn-detached {
+  font-size: 13px;
+  font-style: italic;
+}
