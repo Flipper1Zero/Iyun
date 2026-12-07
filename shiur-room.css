@@ -1,0 +1,32 @@
+/* questions, assignments and the recap inside a group (chavruta.html) */
+.sr-card {
+  margin-top: 12px;
+}
+.sr-item {
+  border-top: 1px solid var(--rule, #d8d0bd);
+  padding: 8px 0;
+}
+.sr-meta {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.sr-answered {
+  font-size: 12px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-inline-start: 6px;
+}
+.sr-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sr-form .grow {
+  flex: 1 1 200px;
+}
+.sr-recap {
+  white-space: pre-wrap;
+  font-size: 14px;
+}

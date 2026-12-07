@@ -182,6 +182,8 @@
     paintMode();
     loadMembers();
     loadMessages();
+    // shiur-room.js draws the questions, assignments + recap for this room
+    window.dispatchEvent(new CustomEvent('iyun:roomselect', { detail: { room: current } }));
   }
   // A failed member refresh is not worth an error message. The next refresh retries.
   function loadMembers() {

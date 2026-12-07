@@ -10,6 +10,7 @@ const http = require('node:http'),
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./progress.js');
+const shiur = require('./shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
@@ -31,6 +32,14 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS sheets_user_idx ON sheets(user_id,created_at)',
   'CREATE TABLE IF NOT EXISTS sheet_reports(sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,reporter TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(sheet_id,reporter))',
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
+  // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
+  'CREATE TABLE IF NOT EXISTS room_passages(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,ref TEXT NOT NULL,segment INTEGER NOT NULL,url TEXT NOT NULL,shared_at TEXT NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS room_passages_idx ON room_passages(room_id,shared_at)',
+  'CREATE TABLE IF NOT EXISTS room_questions(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,ref TEXT NOT NULL,body TEXT NOT NULL,created_at TEXT NOT NULL,answered_at TEXT)',
+  'CREATE INDEX IF NOT EXISTS room_questions_idx ON room_questions(room_id,created_at)',
+  "CREATE TABLE IF NOT EXISTS assignments(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,ref TEXT NOT NULL,ref_end TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '',due_at TEXT,created_at TEXT NOT NULL)",
+  'CREATE INDEX IF NOT EXISTS assignments_idx ON assignments(room_id,created_at)',
+  'CREATE TABLE IF NOT EXISTS assignment_status(assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,opened_at TEXT,done_at TEXT,PRIMARY KEY(assignment_id,user_id))',
 ].forEach((sql) => db.exec(sql));
 
 // Content types for the static files we serve.
@@ -289,6 +298,11 @@ async function api(req, res, url) {
     return send(res, 200, { rooms: roomList(u.id) });
   if (pathname === '/api/rooms' && method === 'POST') return createRoom(req, res, u);
   if (pathname === '/api/rooms/join' && method === 'POST') return joinRoom(req, res, u);
+  const shiurPath =
+    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status))?$/.exec(
+      pathname
+    );
+  if (shiurPath) return shiurRoute(req, res, u, method, shiurPath);
   const roomPath = /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live)(?:\/([0-9a-f-]+))?)?$/.exec(
     pathname
   );
@@ -539,6 +553,12 @@ async function joinRoom(req, res, u) {
   const d = await body(req),
     room = db.prepare('SELECT * FROM rooms WHERE code=?').get(String(d.code || '').trim());
   if (!room) return error(res, 404, 'Invite code not found.');
+  if (
+    !roomMember(room.id, u.id) &&
+    db.prepare('SELECT COUNT(*) AS n FROM room_members WHERE room_id=?').get(room.id).n >=
+      shiur.MAX_MEMBERS
+  )
+    return error(res, 403, 'This group is full.');
   db.prepare('INSERT OR IGNORE INTO room_members(room_id,user_id) VALUES(?,?)').run(room.id, u.id);
   roomUsers(room.id).forEach((x) => emit(x, 'roomchange', { roomId: room.id }));
   return send(res, 200, { room: { id: room.id, name: room.name, code: room.code } });
@@ -596,9 +616,149 @@ function removeMember(res, u, rid, uid) {
   if (roomOwner(rid, uid))
     return error(res, 400, 'The owner cannot leave; delete the group instead.');
   db.prepare('DELETE FROM room_members WHERE room_id=? AND user_id=?').run(rid, uid);
+  // leaving also withdraws the shared progress (proposal: students can always leave and take their status with them)
+  db.prepare('DELETE FROM assignment_status WHERE room_id=? AND user_id=?').run(rid, uid);
   emit(uid, 'roomgone', { roomId: rid });
   roomUsers(rid).forEach((x) => emit(x, 'roomchange', { roomId: rid }));
   return send(res, 200, { ok: true });
+}
+
+// Shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments). Every one needs group membership,
+// the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner.
+async function shiurRoute(req, res, u, method, match) {
+  const [, rid, kind, itemId, action] = match;
+  if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
+  const owner = !!roomOwner(rid, u.id),
+    only = () => error(res, 403, 'Only the group owner can do that.');
+  const fanOut = (type, data) =>
+    roomUsers(rid).forEach((x) => emit(x, type, { roomId: rid, ...data }));
+  if (kind === 'state' && method === 'GET') {
+    const cur = db
+      .prepare(
+        'SELECT ref,segment,url,shared_at FROM room_passages WHERE room_id=? ORDER BY shared_at DESC LIMIT 1'
+      )
+      .get(rid);
+    return send(res, 200, { current: cur || null, owner });
+  }
+  if (kind === 'pointer' && method === 'POST') {
+    if (!owner) return only();
+    if (!limiter('pointer:' + u.id, 60, 10000)) return error(res, 429, 'Slow down.');
+    const c = shiur.cleanPointer(await body(req));
+    if (c.error) return error(res, 400, c.error);
+    fanOut('pointer', { ...c.value, from: u.name });
+    return send(res, 200, { ok: true });
+  }
+  if (kind === 'questions' && !itemId && method === 'GET') {
+    const rows = db
+      .prepare(
+        'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
+      )
+      .all(rid);
+    return send(res, 200, { questions: rows.reverse() });
+  }
+  if (kind === 'questions' && !itemId && method === 'POST') {
+    if (!limiter('question:' + u.id, 10, 60000)) return error(res, 429, 'Slow down.');
+    const c = shiur.cleanQuestion(await body(req));
+    if (c.error) return error(res, 400, c.error);
+    const q = {
+      id: crypto.randomUUID(),
+      ...c.value,
+      name: u.name,
+      userId: u.id,
+      created_at: new Date().toISOString(),
+      answered_at: null,
+    };
+    db.prepare(
+      'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
+    ).run(q.id, rid, u.id, q.ref, q.body, q.created_at);
+    fanOut('question', { question: q });
+    return send(res, 201, { question: q });
+  }
+  if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
+    if (!owner) return only();
+    const at = new Date().toISOString(),
+      r = db
+        .prepare('UPDATE room_questions SET answered_at=? WHERE id=? AND room_id=?')
+        .run(at, itemId, rid);
+    if (!r.changes) return error(res, 404, 'Question not found.');
+    fanOut('question', { answered: itemId, answered_at: at });
+    return send(res, 200, { ok: true, answered_at: at });
+  }
+  if (kind === 'recap' && method === 'GET') {
+    if (!owner) return only();
+    return send(res, 200, {
+      passages: db
+        .prepare(
+          'SELECT ref,segment,shared_at FROM room_passages WHERE room_id=? ORDER BY shared_at'
+        )
+        .all(rid),
+      questions: db
+        .prepare(
+          'SELECT q.ref,q.body,q.created_at,q.answered_at,u.name FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at'
+        )
+        .all(rid),
+    });
+  }
+  if (kind === 'assignments' && !itemId && method === 'GET') {
+    const rows = db
+      .prepare(
+        'SELECT id,ref,ref_end,note,due_at,created_at FROM assignments WHERE room_id=? ORDER BY created_at DESC LIMIT 100'
+      )
+      .all(rid);
+    // each student sees only their own status, the owner's list shows who chose to share (see the status route)
+    const mineRows = db
+      .prepare(
+        'SELECT assignment_id,opened_at,done_at FROM assignment_status WHERE room_id=? AND user_id=?'
+      )
+      .all(rid, u.id);
+    const mine = Object.fromEntries(mineRows.map((x) => [x.assignment_id, x]));
+    return send(res, 200, { assignments: rows.map((a) => ({ ...a, mine: mine[a.id] || null })) });
+  }
+  if (kind === 'assignments' && !itemId && method === 'POST') {
+    if (!owner) return only();
+    const c = shiur.cleanAssignment(await body(req));
+    if (c.error) return error(res, 400, c.error);
+    const a = { id: crypto.randomUUID(), ...c.value, created_at: new Date().toISOString() };
+    db.prepare(
+      'INSERT INTO assignments(id,room_id,owner_id,ref,ref_end,note,due_at,created_at) VALUES(?,?,?,?,?,?,?,?)'
+    ).run(a.id, rid, u.id, a.ref, a.ref_end, a.note, a.due_at, a.created_at);
+    fanOut('assignment', { assignment: a });
+    return send(res, 201, { assignment: a });
+  }
+  if (kind === 'assignments' && itemId && !action && method === 'DELETE') {
+    if (!owner) return only();
+    db.prepare('DELETE FROM assignments WHERE id=? AND room_id=?').run(itemId, rid);
+    return send(res, 200, { ok: true });
+  }
+  // a student's own choice to share: body { opened?: true, done?: true|false }, no row is made until they do
+  if (kind === 'assignments' && itemId && action === 'status' && method === 'POST') {
+    if (!db.prepare('SELECT 1 FROM assignments WHERE id=? AND room_id=?').get(itemId, rid))
+      return error(res, 404, 'Assignment not found.');
+    const d = await body(req),
+      now = new Date().toISOString(),
+      cur = db
+        .prepare(
+          'SELECT opened_at,done_at FROM assignment_status WHERE assignment_id=? AND user_id=?'
+        )
+        .get(itemId, u.id);
+    const opened = cur?.opened_at || (d.opened || d.done ? now : null),
+      done = d.done === true ? cur?.done_at || now : d.done === false ? null : cur?.done_at || null;
+    db.prepare(
+      'INSERT INTO assignment_status(assignment_id,user_id,room_id,opened_at,done_at) VALUES(?,?,?,?,?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET opened_at=excluded.opened_at,done_at=excluded.done_at'
+    ).run(itemId, u.id, rid, opened, done);
+    return send(res, 200, { ok: true, opened_at: opened, done_at: done });
+  }
+  // the owner sees only students who chose to share, never anyone else
+  if (kind === 'assignments' && itemId && action === 'status' && method === 'GET') {
+    if (!owner) return only();
+    const rows = db
+      .prepare(
+        'SELECT u.name,s.opened_at,s.done_at FROM assignment_status s JOIN users u ON u.id=s.user_id WHERE s.assignment_id=? AND s.room_id=? ORDER BY u.name'
+      )
+      .all(itemId, rid);
+    return send(res, 200, { shared: rows, members: roomUsers(rid).length });
+  }
+  return error(res, 404, 'Not found.');
 }
 
 // Tells everyone in the group which passage a member is reading.
@@ -607,6 +767,25 @@ async function shareLive(req, res, u, rid) {
     position = passagePosition(d);
   if (!position) return error(res, 400, 'Invalid passage.');
   const link = passageUrl(String(d.url || '').slice(0, 400));
+  // only the owner's shares are logged, they are the shiur's "current passage" for late joiners and the recap
+  if (roomOwner(rid, u.id)) {
+    const last = db
+      .prepare(
+        'SELECT ref,segment FROM room_passages WHERE room_id=? ORDER BY shared_at DESC LIMIT 1'
+      )
+      .get(rid);
+    if (!last || last.ref !== position.ref || last.segment !== position.segment)
+      db.prepare(
+        'INSERT INTO room_passages(id,room_id,ref,segment,url,shared_at) VALUES(?,?,?,?,?,?)'
+      ).run(
+        crypto.randomUUID(),
+        rid,
+        position.ref,
+        position.segment,
+        link,
+        new Date().toISOString()
+      );
+  }
   roomUsers(rid).forEach((x) =>
     emit(x, 'live', {
       ref: position.ref,

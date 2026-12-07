@@ -1,6 +1,15 @@
 # Proposal: teacher tools
 
-Status: **proposal only, nothing implemented.** Needs your decision on scope (questions at the end).
+Status: **implemented in its smallest form**: assign a passage or range with an optional note and due date, opt-in progress, and the existing per-passage messages plus the new question queue for prompts. Same tables as in the sketch (`assignments`, `assignment_status`, new tables only, `migrations/0003_shiur_assignments.sql`). Not built: sharing a prepared sheet or highlights with a group (item 3).
+
+### Decisions taken (you said "do all", easy to change)
+
+1. First user: one teacher with a group (owner = teacher, no role column, no school or multi-class structure).
+2. Progress sharing is opt-in per student, per assignment: no row exists until the student presses "I have read this", and the owner only ever sees students who did. Leaving a group deletes the student's rows.
+3. Age and school privacy: **not addressed**. This is still a product and legal decision, so this should not be used with minors in a school setting until that is decided.
+4. Due date: optional.
+
+Notes, highlights and bookmarks are never sent to the owner.
 
 ## What exists today (so this builds on it)
 

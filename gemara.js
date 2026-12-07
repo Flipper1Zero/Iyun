@@ -679,6 +679,10 @@
       window.dispatchEvent(new CustomEvent('iyun:punctuate', { detail: { key: key } }));
       return;
     }
+    if (window.IYUN_POINTER && window.IYUN_POINTER.picking()) {
+      window.IYUN_POINTER.pick(w);
+      return;
+    }
     if (window.IYUN_PN && window.IYUN_PN.active()) {
       window.IYUN_PN.pick(w);
       return;
