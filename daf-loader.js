@@ -96,6 +96,17 @@
     } catch (e) {
       /* without the built library only Berakhot is available */
     }
+    // a link w/ another spelling (Berachos, Shabbos, Succah) opens the same daf, and the address bar says the real name
+    var canon = want && window.IYUN_DAF_JUMP ? window.IYUN_DAF_JUMP.resolveTractate(want) : null;
+    if (canon && canon !== want && (canon === 'Berakhot' || !names || !names.names[want])) {
+      want = canon;
+      params.set('tractate', canon);
+      try {
+        history.replaceState(null, '', '?' + params.toString() + window.location.hash);
+      } catch (e) {
+        /* the daf still opens, the url just keeps the typed spelling */
+      }
+    }
     if (isBerakhot(want)) {
       await fillBerakhotEnglish(names);
     } else {
@@ -174,7 +185,11 @@
       var checks = await json('annotations/review-state.json');
       var mine = checks[window.IYUN_TRACTATE] || {};
       (window.IYUN_DAFS || []).forEach(function (daf) {
-        if (mine[daf.dafEn] && window.IYUN_ANNOTATION_STATUS && window.IYUN_ANNOTATION_STATUS[daf.id] === 'draft')
+        if (
+          mine[daf.dafEn] &&
+          window.IYUN_ANNOTATION_STATUS &&
+          window.IYUN_ANNOTATION_STATUS[daf.id] === 'draft'
+        )
           window.IYUN_AI_CHECK[daf.id] = mine[daf.dafEn];
       });
     } catch (e) {
@@ -183,7 +198,8 @@
     fillPicker(names, window.IYUN_TRACTATE);
     // the save for offline control in the control center (offline-packs.js)
     var packSlot = document.getElementById('packSlot');
-    if (packSlot && window.IYUN_PACKS) packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
+    if (packSlot && window.IYUN_PACKS)
+      packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
     await load('gemara.js');
     await load('reading-progress.js');
     await load('study-tools.js');

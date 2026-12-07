@@ -194,6 +194,56 @@ try {
   );
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
+
+  console.log('On a phone');
+  const pc = await browser.newContext({
+    viewport: { width: 390, height: 800 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: 'block',
+  });
+  const pp = await pc.newPage();
+  const perrs = [];
+  pp.on('pageerror', (e) => perrs.push(e.message));
+  const touch = async (sel, n = 0) => {
+    const h = (await pp.$$(sel))[n];
+    await h.scrollIntoViewIfNeeded();
+    const bx = await h.boundingBox();
+    await pp.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2);
+  };
+  const underlined = async () => (await pp.$$('#colMain .w[data-pn]')).length;
+  await pp.goto(URL_);
+  await pp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await pp.waitForTimeout(800);
+  const onScreen = await pp.evaluate(() =>
+    ['pnStart', 'pnList'].every((id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      return r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+    })
+  );
+  ok('the Phrase note and Notes buttons are on screen, not past the edge', onScreen);
+  await touch('#pnStart');
+  await touch('#colMain .w', 30);
+  await touch('#colMain .w', 33);
+  await pp.waitForSelector('.pn-card');
+  await pp.fill('.pn-text', 'phone test note');
+  await touch('.pn-save');
+  ok('a note saved with taps underlines the four words', (await underlined()) === 4);
+  await pp.reload();
+  await pp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await pp.waitForTimeout(800);
+  ok('after a reload the same four words are underlined', (await underlined()) === 4);
+  await touch('#pnList');
+  await pp.waitForSelector('.pn-listcard');
+  await touch('.pn-itemquote');
+  await pp.waitForTimeout(400);
+  const seen = await pp.evaluate(() => {
+    const r = document.querySelectorAll('#colMain .w')[30].getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= innerHeight;
+  });
+  ok('the notes list takes the student back to the noted words', seen);
+  ok('no phone script errors', perrs.length === 0, perrs.join(' | '));
+  await pc.close();
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

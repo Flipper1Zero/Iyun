@@ -168,6 +168,25 @@ try {
     'desktop shows the badge by the markup bar',
     (await dp.textContent('.review-chip-bar')) === 'Draft · not reviewed'
   );
+  // everything in the fixed-height markup bar has to stay inside it (the badge and phrase-note buttons used to spill out)
+  const spill = await dp.evaluate(() => {
+    const m = document.getElementById('markbar').getBoundingClientRect();
+    return [
+      ...document.querySelectorAll('#markbar button, #markbar .mb-name, #markbar .review-chip'),
+    ]
+      .filter((e) => e.getClientRects().length)
+      .filter((e) => {
+        const r = e.getBoundingClientRect();
+        return (
+          r.left < m.left - 1 ||
+          r.right > m.right + 1 ||
+          r.top < m.top - 1 ||
+          r.bottom > m.bottom + 1
+        );
+      })
+      .map((e) => e.id || e.className);
+  });
+  ok('desktop: nothing spills out of the markup bar', spill.length === 0, spill.join(', '));
   ok(
     'and not the phone one',
     await dp.$eval(

@@ -62,6 +62,9 @@
       a.href = sectionHref(o.id);
       a.textContent = o.id;
       a.className = o.id === section ? 'current' : '';
+      // bare "1", "2" mean nothing to a screen reader out of context
+      a.setAttribute('aria-label', displayName + ' ' + o.id);
+      if (o.id === section) a.setAttribute('aria-current', 'location');
       root.append(a);
     });
   }
@@ -89,14 +92,33 @@
       outline = rec.outline || [];
       complex = outline.some((o) => o.pk);
       if (!outline.length) throw Error('No text in this book');
+      const missingRef =
+        params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))
         section = (outline.find((o) => o.id === '2a') || outline[0]).id;
       sectionList();
       await loadSection();
+      // a link to a section this book does not have used to open the first one w/o saying so
+      if (missingRef) {
+        const note = document.createElement('p');
+        note.id = 'refNotice';
+        note.setAttribute('role', 'status');
+        note.className = 'ref-notice';
+        note.textContent =
+          displayName + ' has no section “' + missingRef + '”. Showing ' + section + ' instead.';
+        $('bookText').before(note);
+        const url = new URL(location.href);
+        url.searchParams.set('ref', section);
+        history.replaceState(null, '', url);
+      }
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
-      $('bookText').textContent = 'This book could not be loaded from the local library.';
-      $('sourceInfo').textContent = String(e.message);
+      $('bookText').textContent =
+        navigator.onLine === false
+          ? 'You are offline and this book is not saved on this device yet. When you are back online, open it once and it will work offline from then on.'
+          : 'This book could not be loaded. Check your connection and try again.';
+      $('sourceInfo').textContent = '';
+      console.warn('book load failed:', e.message);
     }
   }
 
@@ -109,6 +131,19 @@
     intro.textContent = 'Choose a volume or commentary:';
     intro.style.fontSize = '20px';
     $('bookText').append(intro);
+    const only = collectionTitles(info);
+    // a picker with one entry is just an extra tap
+    if (only.length === 1 && only[0] !== displayName) {
+      location.replace(
+        'book.html?name=' +
+          encodeURIComponent(only[0]) +
+          '&category=' +
+          encodeURIComponent(category) +
+          '&group=' +
+          encodeURIComponent(group)
+      );
+      return;
+    }
     collectionTitles(info).forEach((title) => {
       const a = document.createElement('a');
       a.href =
@@ -183,7 +218,10 @@
   function showSectionError(e) {
     $('bookText').replaceChildren();
     const msg = document.createElement('p');
-    msg.textContent = 'This section could not be loaded: ' + e.message + '.';
+    msg.textContent =
+      navigator.onLine === false
+        ? 'You are offline and this section is not saved on this device yet.'
+        : 'This section could not be loaded: ' + e.message + '.';
     msg.setAttribute('role', 'alert');
     const retry = document.createElement('button');
     retry.type = 'button';
@@ -332,7 +370,10 @@
   // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
   $('topRef').onclick = () => {
     if (getComputedStyle($('sectionsToggle')).display !== 'none') $('sectionsToggle').click();
-    else ($('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a'))?.focus();
+    else
+      (
+        $('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a')
+      )?.focus();
   };
   $('findTop').onclick = () => $('findToggle').click();
   $('notes').oninput = () => write(key('notes'), $('notes').value);

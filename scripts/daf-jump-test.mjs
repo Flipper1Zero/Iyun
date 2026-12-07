@@ -126,6 +126,23 @@ expect('סכה ב:', 'Sukkah', '2b');
 // hebrew cites
 expect('שבת י.', 'Shabbat', '10a');
 expect('שבת י:', 'Shabbat', '10b');
+// the four ways the Katz audit spelled the same daf, plus the gaps found while checking it
+for (const q of [
+  'Berachos 46a',
+  'Berakhot 46a',
+  'Brachot 46a',
+  'ברכות מו ע״א',
+  'ברכות מו ע"א',
+  'ברכות מ״ו א',
+  'ברכות מו עמוד א',
+  'Brachos 46a.',
+  'berachos46a',
+])
+  expect(q, 'Berakhot', '46a');
+expect('ברכות מו ע״ב', 'Berakhot', '46b');
+expect('ברכות מו ב', 'Berakhot', '46b');
+expect('ברכות', 'Berakhot', '2a');
+expect('Berachos', 'Berakhot', '2a');
 expect('ברכות ב', 'Berakhot', '2a');
 expect('ברכות ב:', 'Berakhot', '2b');
 expect('בבא מציעא נט:', 'Bava Metzia', '59b');

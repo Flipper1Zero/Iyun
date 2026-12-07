@@ -23,7 +23,7 @@ body[data-theme='sepia'] {
   --bg: #e9dfcd;
   --page: #faf2e3;
   --ink: #382a1b;
-  --muted: #81745e;
+  --muted: #66593f; /* 4.5:1 on the sepia page */
   --line: #d7c9ad;
   --panel: #f6ecdc;
 }
@@ -34,6 +34,7 @@ body[data-theme='night'] {
   --muted: #9ba9c4;
   --line: #33405a;
   --panel: #151e30;
+  --accent: #44a2ff; /* the day blue is too dark on night */
 }
 button,
 select,
@@ -698,4 +699,16 @@ button {
   background: #1f9d55;
   border-color: #1f9d55;
   color: #fff;
+}
+
+/* shown when a link names a section the book does not have */
+.ref-notice {
+  margin: 8px auto;
+  max-width: 720px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
 }

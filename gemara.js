@@ -1154,17 +1154,35 @@
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
   }
-  // keeps the address bar on the amud were showing (reload + back used to land on the old one)
+  // keeps the address bar on the amud were showing (reload used to land on the old one)
+  // the first load rewrites the entry, every step after that adds one, so Back returns to the amud you came from
+  var urlMode = 'replace';
   function syncUrl() {
-    if (!window.history || !history.replaceState) return;
+    if (!window.history || !history.replaceState || urlMode === 'none') return;
     var now = window.IYUN_DAF_NOW(),
       u = new URL(window.location.href);
     if (u.searchParams.get('tractate') === now.name && u.searchParams.get('daf') === now.daf)
       return;
     u.searchParams.set('tractate', now.name);
     u.searchParams.set('daf', now.daf);
-    history.replaceState(null, '', u);
+    if (urlMode === 'push') history.pushState(null, '', u);
+    else history.replaceState(null, '', u);
   }
+  // Back / Forward land on the amud in the address bar
+  window.addEventListener('popstate', function () {
+    var want = new URLSearchParams(window.location.search).get('daf');
+    if (!want) return;
+    var id = (window.IYUN_DAF_PREFIX || '') + want;
+    for (var i = 0; i < DAFS.length; i++) {
+      if (DAFS[i].id !== id) continue;
+      if (i !== curIdx) {
+        urlMode = 'none';
+        loadDaf(i);
+        urlMode = 'push';
+      }
+      return;
+    }
+  });
   function loadDaf(idx) {
     focusedWord = null;
     curIdx = Math.max(0, Math.min(DAFS.length - 1, idx));
@@ -1989,6 +2007,7 @@
   renderCats();
   renderBookmarks();
   loadDaf(curIdx);
+  urlMode = 'push'; // from here on each amud step adds a history entry
   var params = new URLSearchParams(window.location.search),
     requestedSearch = params.get('search'),
     requestedFind = params.get('find');
