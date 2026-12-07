@@ -95,6 +95,36 @@ try {
     }
     await ctx.close();
   }
+  // printing a daf: only the page itself, no toolbars or floating buttons, and it fits the paper width
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 1000, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
+    await page.waitForSelector('#colMain .w');
+    await page.emulateMedia({ media: 'print' });
+    const pr = await page.evaluate(() => {
+      const shown = (sel) =>
+        [...document.querySelectorAll(sel)].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return getComputedStyle(e).display !== 'none' && r.width > 0 && r.height > 0;
+        }).length;
+      const daf = document.querySelector('.daf').getBoundingClientRect();
+      return {
+        floating: shown('.markbar,.xlation,.page-rail,.golem-fab,.fab-apps,.quick-toggle'),
+        words: shown('.w'),
+        width: Math.round(daf.width),
+      };
+    });
+    ok(
+      'a printed daf has no toolbars or floating buttons and fits a letter page',
+      pr.floating === 0 && pr.words > 100 && pr.width <= 720,
+      JSON.stringify(pr)
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
