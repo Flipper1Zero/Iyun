@@ -43,6 +43,7 @@ const pages = [
   '/privacy.html',
   '/terms.html',
   '/notes.html',
+  '/daf-yomi.html',
   '/chavruta.html',
   '/sheet.html',
   '/markup.html',

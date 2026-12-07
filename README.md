@@ -61,6 +61,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:review` checks the review scripts: an AI check never approves a daf, and sign-off and revoke work.
 - `npm run test:shiur` checks shiur rooms in the browser: questions, assignments with opt-in progress, the recap, late joiners and the teacher's pointer on the daf. The rules behind them are in `test:api`.
 - `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
+- `npm run test:dafyomi` checks the Daf Yomi page against the built calendar and the reader's progress store.
 - `npm run test:lexicon` checks the dictionary builder and the tap-a-word card. It uses made-up fixtures only.
 
 What no automated test can cover (a real phone, a real screen reader) is in [docs/TESTING.md](docs/TESTING.md), with a checklist.
@@ -106,7 +107,7 @@ Known limits of the generator:
 - Berakhot-only features (the source English toggle and 2a phrase sync) are missing elsewhere.
 - Some general books have complex Sefaria structures that the simple section navigator does not cover.
 
-Other pieces: the daily links (Weekly Parasha and Today's Daf) read a static calendar built from Sefaria's public calendar data. It currently runs to 2027-06-07 for Daf Yomi and to June 2028 for the parasha. After those dates the shortcuts keep their default targets. `npm run build:calendar` picks up later dates once the source has them. The Bereishit sample page (`markup.html`) shows five verses with word marking and a structure map.
+Other pieces: the daily links (Weekly Parasha and Today's Daf) read a static calendar built from Sefaria's public calendar data. It currently runs to 2033-12-31 for Daf Yomi and to September 2030 for the parasha. `daf-yomi.html` shows today's daf, the coming week, and which of the last 14 dafim you have learned (both sides). After those dates the shortcuts keep their default targets. `npm run build:calendar` picks up later dates once the source has them. The Bereishit sample page (`markup.html`) shows five verses with word marking and a structure map.
 
 Compare two texts side by side with the Compare button on the daf and book pages (`compare.html`). Each pane is the normal reader with its own place and picker, and the address holds both, so a comparison can be shared. On a phone the panes stack.
 

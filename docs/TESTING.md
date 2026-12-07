@@ -12,6 +12,7 @@
 | `npm run test:review`                                                                            | AI checks never approve, sign-off, revoke                                                                     |
 | `npm run test:shiur`                                                                             | shiur rooms: questions, assignments with opt-in progress, recap, late joiner, teacher pointer                 |
 | `npm run test:pnotes`                                                                            | phrase notes: pick, save, edit, re-anchor, detach, export and import                                          |
+| `npm run test:dafyomi`                                                                           | Daf Yomi page: today's daf, both sides learned, streak, last 14 days, coming week                             |
 | `npm run test:lexicon`                                                                           | dictionary builder rules and the tap-a-word card (fixtures only)                                              |
 | `test:jump`, `test:progress`, `test:search`, `test:packs`, `test:sheet-draft`, `test:typography` | their feature areas                                                                                           |
 
