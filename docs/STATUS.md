@@ -60,7 +60,8 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - A phrase note that cannot be stored keeps its card open and says why (`test:pnotes`).
 - Home lists the last five dapim opened on this device under "Continue learning" (local only, not synced; `test:cite`).
 - Search resolves chapter and verse cites in other books: "Genesis 1:3", "Psalms 23", "תהילים כג", "Mishnah Brachot 2", "ירושלמי ברכות א" go to that chapter (and verse) with the book's own numbering (`book-cite.js`, `test:jump`, `test:cite`). Not covered: Midrash, Halacha and other categories, Rashi-on-Torah style cites.
-- Service worker `v30`.
+- Phrase links: the address carries `?phrase=N` (the strip's own counter) when a phrase is picked; opening it lands on that phrase, reload keeps it, the next daf drops it, a number that does not exist says so (`test:cite`).
+- Service worker `v31`.
 
 ## Backlog (not started unless marked)
 

@@ -128,6 +128,7 @@
   function restorePos() {
     if (restored) return;
     restored = true;
+    if (/[?&]phrase=/.test(location.search)) return; // a shared phrase link scrolls to the phrase instead
     var p = null;
     try {
       p = JSON.parse(localStorage.getItem(POS) || 'null');

@@ -185,6 +185,42 @@ try {
     /99a is not in this edition/.test(await page.textContent('#toast'))
   );
 
+  console.log('a shared phrase link');
+  const strip = () =>
+    page.evaluate(() =>
+      document.querySelector('#xlText .xl-meta, #xlText')?.innerText.replace(/\s+/g, ' ')
+    );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=5');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    '?phrase=5 opens on the 5th phrase',
+    /guest asks that the host avoid shame/.test(await strip()),
+    await strip()
+  );
+  await page.click('#colMain .w >> nth=100');
+  await page.waitForTimeout(400);
+  const tapped = await page.evaluate(() => new URLSearchParams(location.search).get('phrase'));
+  ok('tapping another phrase puts its number in the address', tapped === '4', tapped);
+  await page.reload();
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    'a reload keeps that phrase',
+    /Yohanan says the host breaks bread/.test(await strip()),
+    await strip()
+  );
+  await page.click('#railNext');
+  await page.waitForTimeout(600);
+  ok(
+    'the next daf does not carry the phrase number over',
+    !(await page.evaluate(() => location.search.includes('phrase')))
+  );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=99');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(800);
+  ok('a phrase that does not exist says so', /no phrase 99/.test(await page.textContent('#toast')));
+
   console.log('recently opened');
   await page.evaluate(() => localStorage.removeItem('iyun.recent.v1')); // earlier checks opened other dapim
   for (const d of ['2a', '46a', '47b']) {
