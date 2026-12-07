@@ -82,6 +82,48 @@
     });
     if (dialog && !dialog.hidden) fill();
   }
+  // what this daf actually has, counted from its own data, so a student can tell missing from present
+  function coverage() {
+    var id = window.IYUN_DAF_ID;
+    var D = (window.IYUN_DAFS || []).filter(function (d) {
+      return d.id === id;
+    })[0];
+    if (!D) return [];
+    var withEn = function (list) {
+      return (list || []).filter(function (c) {
+        return c && c.en;
+      }).length;
+    };
+    var line = function (label, have, total, none) {
+      if (!total) return [label, none];
+      if (have === total) return [label, 'all ' + total];
+      if (!have) return [label, 'none yet (0 of ' + total + ')'];
+      return [label, have + ' of ' + total];
+    };
+    var marks = window.IYUN_DEFAULT_MARKS && window.IYUN_DEFAULT_MARKS[id];
+    var n = marks && marks.ranges ? marks.ranges.length : 0;
+    return [
+      line(
+        'Gemara translation',
+        withEn(D.translations),
+        (D.translations || []).length,
+        'none'
+      ),
+      line(
+        'Rashi translation',
+        withEn(D.rashi),
+        (D.rashi || []).length,
+        'no Rashi on this daf'
+      ),
+      line(
+        'Tosafot translation',
+        withEn(D.tosafot),
+        (D.tosafot || []).length,
+        'no Tosafot on this daf'
+      ),
+      ['Argument markup', n ? n + ' phrases (see status above)' : 'none'],
+    ];
+  }
   function fill() {
     var s = state();
     dialog.textContent = '';
@@ -114,6 +156,17 @@
         s.actor + ' checked it and agreed. That is not a review: no person has reviewed it.';
     else now.textContent = 'This is a draft. Nobody has checked it yet.';
     dialog.appendChild(now);
+    var cov = document.createElement('dl');
+    cov.className = 'rc-cov';
+    cov.setAttribute('aria-label', 'What this daf has');
+    coverage().forEach(function (row) {
+      var dt = document.createElement('dt'),
+        dd = document.createElement('dd');
+      dt.textContent = row[0];
+      dd.textContent = row[1];
+      cov.append(dt, dd);
+    });
+    dialog.appendChild(cov);
     var ul = document.createElement('ul');
     ul.className = 'rc-ladder';
     LADDER.forEach(function (row) {

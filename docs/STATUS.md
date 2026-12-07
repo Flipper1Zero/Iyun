@@ -52,6 +52,14 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Screenshots: `docs/screens/` (index in `docs/screens/README.md`).
 - Ranked findings and the mapping to the audit's P0/P1/P2 table: `docs/BACKLOG.md`.
 
+## Follow-up round (Auto-tested and Browser-tested at 390 px; not Human verified, not Production deployed)
+
+- Reading position is restored on reload in phone reading mode, same daf and same tab only (`test:panes`).
+- The markup dialog counts Gemara, Rashi and Tosafot translations and markup phrases per daf, so a missing layer reads "none yet (0 of 4)" (`test:chip`).
+- On phones the highlighter and statement tools sit behind a Highlight button (`test:pnotes`).
+- A phrase note that cannot be stored keeps its card open and says why (`test:pnotes`).
+- Service worker `v28`.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.

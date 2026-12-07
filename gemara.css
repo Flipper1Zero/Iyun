@@ -804,6 +804,9 @@ body.control-hidden .xlation {
 body.control-hidden .markbar {
   right: 0;
 }
+.mb-more {
+  display: none;
+}
 .mb-modes {
   display: inline-flex;
   align-items: center;
@@ -1547,7 +1550,31 @@ body.control-hidden .control {
   }
   /* two rows on phones so the phrase note + notes buttons are on screen, not past the right edge */
   :root {
+    --mb-h: 100px;
+  }
+  body.mb-expanded {
     --mb-h: 136px;
+  }
+  /* the highlighter and statement tools stay folded until asked for, so the page gets the room */
+  body:not(.mb-expanded) .markbar .hl-bar,
+  body:not(.mb-expanded) .markbar .mb-cats {
+    display: none;
+  }
+  .mb-more {
+    display: inline-flex;
+    align-items: center;
+    appearance: none;
+    border: 1px solid var(--chrome-edge);
+    background: transparent;
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .mb-more[aria-expanded='true'] {
+    background: var(--accent);
+    color: #fff;
   }
   .markbar {
     bottom: 45px;
@@ -2267,4 +2294,13 @@ body.is-highlighting .col-main .w {
   .topbar .wordmark {
     display: none;
   }
+}
+
+.pn-error {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+[data-theme='night'] .pn-error {
+  color: #ff9a92;
 }
