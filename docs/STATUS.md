@@ -68,6 +68,13 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Desktop: the amud rail no longer sits on top of the open control panel (`test:chip`). The daf picker marks dapim that open a chapter (`new chapter: <first word>`), from the daf data. Gap: Berakhot has only its first chapter start filled in (Shabbat has all 24), so most tractates show few or no markers until the perek data is completed; I did not fill it in by hand.
 - Service worker `v36`.
 
+## Polish round (merged in PR #33; Auto-tested and Browser-tested at 390 px and 1280 px; not Human verified, not Production deployed)
+
+- Reload keeps your place on a daf; typed chapter/verse and Hebrew cites open the right book section; Recents (local only) on the home page; `?phrase=N` deep links.
+- Narrow-screen overflow fixed and covered by `npm run test:overflow`; page rail no longer overlaps the open control panel.
+- Night-theme fix: the markup dialog, note card and dictionary card used an undefined `--paper` color and showed light backgrounds under light text. They now use the page panel color (axe contrast probe clean in light, night and sepia, phone and desktop).
+- Data layout is documented in `docs/DATA-LAYOUT.md`. Service worker is at v37.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
