@@ -225,7 +225,11 @@ async function api(req, env) {
     p = url.pathname,
     m = req.method;
   if (p === '/api/status' && m === 'GET')
-    return json(200, { server: true, ai: !!env.OPENAI_API_KEY });
+    return json(200, {
+      server: true,
+      ai: !!env.OPENAI_API_KEY,
+      classrooms: env.CLASSROOMS_ENABLED === '1',
+    });
   if (p === '/api/auth/me' && m === 'GET') return json(200, { user: await currentUser(env, req) });
   if (p === '/api/auth/signup' && m === 'POST') {
     if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
@@ -474,7 +478,7 @@ async function api(req, env) {
   if (p === '/api/rooms' && m === 'GET') {
     const rows = (
       await env.DB.prepare(
-        "SELECT r.id,r.name,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
+        "SELECT r.id,r.name,r.mode,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
       )
         .bind(u.id)
         .all()
@@ -486,20 +490,20 @@ async function api(req, env) {
       name = String(d.name || '').trim();
     if (name.length < 1 || name.length > 80)
       return fail(400, 'Enter a group name up to 80 characters.');
+    // closed classrooms are legally sensitive (minors, schools), so the site has to opt in, see docs/CLASSROOMS.md
+    const mode = d.mode === 'class' ? 'class' : 'open';
+    if (mode === 'class' && env.CLASSROOMS_ENABLED !== '1')
+      return fail(403, 'Closed classrooms are not turned on for this site.');
     const id = crypto.randomUUID(),
       code = b64url(crypto.getRandomValues(new Uint8Array(6))),
       now = new Date().toISOString();
     await env.DB.batch([
-      env.DB.prepare('INSERT INTO rooms(id,name,code,owner_id,created_at) VALUES(?,?,?,?,?)').bind(
-        id,
-        name,
-        code,
-        u.id,
-        now
-      ),
+      env.DB.prepare(
+        'INSERT INTO rooms(id,name,code,owner_id,created_at,mode) VALUES(?,?,?,?,?,?)'
+      ).bind(id, name, code, u.id, now, mode),
       env.DB.prepare('INSERT INTO room_members(room_id,user_id) VALUES(?,?)').bind(id, u.id),
     ]);
-    return json(201, { room: { id, name, code, created_at: now } });
+    return json(201, { room: { id, name, code, created_at: now, mode } });
   }
   if (p === '/api/rooms/join' && m === 'POST') {
     const d = await body(req),
@@ -522,7 +526,7 @@ async function api(req, env) {
     await Promise.all(
       (await roomUsers(env, room.id)).map((x) => emit(env, x, 'roomchange', { roomId: room.id }))
     );
-    return json(200, { room: { id: room.id, name: room.name, code: room.code } });
+    return json(200, { room: { id: room.id, name: room.name, code: room.code, mode: room.mode } });
   }
   // Shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress.
   const shiurMatch =
@@ -534,9 +538,15 @@ async function api(req, env) {
     if (!(await isMember(env, rid, u.id))) return fail(403, 'This group is private.');
     const owner = !!(await isOwner(env, rid, u.id)),
       only = () => fail(403, 'Only the group owner can do that.'),
-      fanOut = async (type, data) =>
+      roomRow = await env.DB.prepare('SELECT mode,owner_id FROM rooms WHERE id=?')
+        .bind(rid)
+        .first(),
+      classRoom = roomRow?.mode === 'class',
+      fanOut = async (type, data, only2) =>
         Promise.all(
-          (await roomUsers(env, rid)).map((x) => emit(env, x, type, { roomId: rid, ...data }))
+          (await roomUsers(env, rid))
+            .filter((x) => !only2 || only2.includes(x))
+            .map((x) => emit(env, x, type, { roomId: rid, ...data }))
         );
     if (kind === 'state' && m === 'GET') {
       const cur = await env.DB.prepare(
@@ -562,7 +572,9 @@ async function api(req, env) {
           .bind(rid)
           .all()
       ).results;
-      return json(200, { questions: rows.reverse() });
+      // in a closed classroom a student sees only their own questions
+      const visible = classRoom && !owner ? rows.filter((q) => q.userId === u.id) : rows;
+      return json(200, { questions: visible.reverse() });
     }
     if (kind === 'questions' && !itemId && m === 'POST') {
       if (await limited(env, req, 'question', 10, 60000, u.id)) return fail(429, 'Slow down.');
@@ -581,7 +593,7 @@ async function api(req, env) {
       )
         .bind(q.id, rid, u.id, q.ref, q.body, q.created_at)
         .run();
-      await fanOut('question', { question: q });
+      await fanOut('question', { question: q }, classRoom ? [roomRow.owner_id, u.id] : null);
       return json(201, { question: q });
     }
     if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
@@ -591,7 +603,14 @@ async function api(req, env) {
           .bind(at, itemId, rid)
           .run();
       if (!r.meta.changes) return fail(404, 'Question not found.');
-      await fanOut('question', { answered: itemId, answered_at: at });
+      const asker = (
+        await env.DB.prepare('SELECT user_id FROM room_questions WHERE id=?').bind(itemId).first()
+      )?.user_id;
+      await fanOut(
+        'question',
+        { answered: itemId, answered_at: at },
+        classRoom ? [roomRow.owner_id, asker] : null
+      );
       return json(200, { ok: true, answered_at: at });
     }
     if (kind === 'recap' && m === 'GET') {
@@ -693,7 +712,7 @@ async function api(req, env) {
   }
   // Group routes: /api/rooms/:id, with optional /members, /live or /messages below it.
   const roomMatch =
-    /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live|messages)(?:\/([0-9a-f-]+))?)?$/.exec(p);
+    /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live|messages|code)(?:\/([0-9a-f-]+))?)?$/.exec(p);
   if (roomMatch) {
     const [, rid, sub, uid] = roomMatch;
     if (!(await isMember(env, rid, u.id))) return fail(403, 'This group is private.');
@@ -714,18 +733,39 @@ async function api(req, env) {
       return json(200, { ok: true });
     }
     if (sub === 'members' && !uid && m === 'GET') {
-      const rows = (
+      const mode = (await env.DB.prepare('SELECT mode FROM rooms WHERE id=?').bind(rid).first())
+          ?.mode,
+        owner = !!(await isOwner(env, rid, u.id));
+      let rows = (
         await env.DB.prepare(
           "SELECT u.id,u.name,CASE WHEN r.owner_id=u.id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN users u ON u.id=m.user_id JOIN rooms r ON r.id=m.room_id WHERE m.room_id=? ORDER BY role DESC,u.name"
         )
           .bind(rid)
           .all()
       ).results;
+      const count = rows.length,
+        hide = mode === 'class' && !owner;
+      // a student in a closed classroom sees the teacher and themself, not the other students (names or presence)
+      if (hide) rows = rows.filter((r) => r.role === 'owner' || r.id === u.id);
       return json(200, {
+        mode,
+        count,
         members: await Promise.all(
-          rows.map(async (r) => ({ ...r, online: await isOnline(env, r.id) }))
+          rows.map(async (r) => ({
+            ...r,
+            online: hide && r.id !== u.id && r.role !== 'owner' ? false : await isOnline(env, r.id),
+          }))
         ),
       });
+    }
+    // The owner can replace the invite code (stops a leaked code from adding anyone new). Members stay.
+    if (sub === 'code' && m === 'POST') {
+      if (!(await isOwner(env, rid, u.id)))
+        return fail(403, 'Only the group owner can change the invite code.');
+      if (await limited(env, req, 'rotate', 10, 60000, u.id)) return fail(429, 'Slow down.');
+      const code = b64url(crypto.getRandomValues(new Uint8Array(6)));
+      await env.DB.prepare('UPDATE rooms SET code=? WHERE id=?').bind(code, rid).run();
+      return json(200, { ok: true, code });
     }
     if (sub === 'members' && uid && m === 'DELETE') {
       if (uid !== u.id && !(await isOwner(env, rid, u.id)))
@@ -792,6 +832,15 @@ async function api(req, env) {
       return json(200, { messages: rows });
     }
     if (sub === 'messages' && m === 'POST') {
+      if (
+        (await env.DB.prepare('SELECT mode FROM rooms WHERE id=?').bind(rid).first())?.mode ===
+          'class' &&
+        !(await isOwner(env, rid, u.id))
+      )
+        return fail(
+          403,
+          'Only the teacher can post here. Use the question queue to ask something.'
+        );
       const d = await body(req),
         ref = String(d.ref || '').slice(0, 160),
         message = String(d.body || '').trim();
@@ -1089,11 +1138,14 @@ export class Hub {
     try {
       const rows = (
         await this.env.DB.prepare(
-          'SELECT DISTINCT m2.user_id AS id FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id WHERE m1.user_id=? AND m2.user_id<>?'
+          'SELECT DISTINCT m2.user_id AS id,r.mode,r.owner_id FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id JOIN rooms r ON r.id=m1.room_id WHERE m1.user_id=? AND m2.user_id<>?'
         )
           .bind(this.uid, this.uid)
           .all()
-      ).results;
+      ).results.filter(
+        // in a closed classroom students never learn who else is online, only the teacher sees students and students see the teacher
+        (r) => r.mode !== 'class' || r.id === r.owner_id || this.uid === r.owner_id
+      );
       await Promise.all(
         rows.map((r) =>
           this.env.HUB.get(this.env.HUB.idFromName(r.id))

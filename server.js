@@ -41,6 +41,16 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS assignments_idx ON assignments(room_id,created_at)',
   'CREATE TABLE IF NOT EXISTS assignment_status(assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,opened_at TEXT,done_at TEXT,PRIMARY KEY(assignment_id,user_id))',
 ].forEach((sql) => db.exec(sql));
+// older databases predate closed classrooms (migrations/0004): add the one column, existing rooms stay 'open'
+if (
+  !db
+    .prepare('PRAGMA table_info(rooms)')
+    .all()
+    .some((c) => c.name === 'mode')
+)
+  db.exec("ALTER TABLE rooms ADD COLUMN mode TEXT NOT NULL DEFAULT 'open'");
+// closed classrooms are legally sensitive (minors, schools), so creating one needs the site to opt in, see docs/CLASSROOMS.md
+const classroomsEnabled = () => process.env.CLASSROOMS_ENABLED === '1';
 
 // Content types for the static files we serve.
 const mime = {
@@ -171,10 +181,12 @@ function roomMember(roomId, userId) {
 function roomList(userId) {
   return db
     .prepare(
-      "SELECT r.id,r.name,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
+      "SELECT r.id,r.name,r.mode,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
     )
     .all(userId);
 }
+const roomMode = (roomId) =>
+  db.prepare('SELECT mode FROM rooms WHERE id=?').get(roomId)?.mode || 'open';
 function roomOwner(roomId, userId) {
   return db.prepare('SELECT 1 FROM rooms WHERE id=? AND owner_id=?').get(roomId, userId);
 }
@@ -255,10 +267,13 @@ const isOnline = (id) => (events.get(id)?.size || 0) > 0;
 function announcePresence(userId, online) {
   const groupmates = db
     .prepare(
-      'SELECT DISTINCT m2.user_id AS id FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id WHERE m1.user_id=? AND m2.user_id<>?'
+      'SELECT DISTINCT m2.user_id AS id,r.mode,r.owner_id FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id JOIN rooms r ON r.id=m1.room_id WHERE m1.user_id=? AND m2.user_id<>?'
     )
     .all(userId, userId);
-  for (const row of groupmates) emit(row.id, 'presence', { userId, online });
+  // in a closed classroom students never learn who else is online, only the teacher sees students and students see the teacher
+  for (const row of groupmates)
+    if (row.mode !== 'class' || row.id === row.owner_id || userId === row.owner_id)
+      emit(row.id, 'presence', { userId, online });
 }
 // Admin routes need ADMIN_KEY to be set and sent as a bearer token. Without a key they
 // answer 404, so they do not reveal that they exist.
@@ -271,7 +286,11 @@ async function api(req, res, url) {
   const method = req.method,
     pathname = url.pathname;
   if (pathname === '/api/status' && method === 'GET')
-    return send(res, 200, { server: true, ai: !!process.env.OPENAI_API_KEY });
+    return send(res, 200, {
+      server: true,
+      ai: !!process.env.OPENAI_API_KEY,
+      classrooms: classroomsEnabled(),
+    });
   if (pathname === '/api/auth/me' && method === 'GET') return send(res, 200, { user: user(req) });
   if (pathname === '/api/auth/signup' && method === 'POST') return signUp(req, res);
   if (pathname === '/api/auth/signin' && method === 'POST') return signIn(req, res);
@@ -303,7 +322,7 @@ async function api(req, res, url) {
       pathname
     );
   if (shiurPath) return shiurRoute(req, res, u, method, shiurPath);
-  const roomPath = /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live)(?:\/([0-9a-f-]+))?)?$/.exec(
+  const roomPath = /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live|code)(?:\/([0-9a-f-]+))?)?$/.exec(
     pathname
   );
   if (roomPath && (await roomRoute(req, res, u, method, roomPath))) return;
@@ -533,20 +552,24 @@ async function createRoom(req, res, u) {
     name = String(d.name || '').trim();
   if (name.length < 1 || name.length > 80)
     return error(res, 400, 'Enter a group name up to 80 characters.');
+  const mode = d.mode === 'class' ? 'class' : 'open';
+  if (mode === 'class' && !classroomsEnabled())
+    return error(res, 403, 'Closed classrooms are not turned on for this site.');
   const id = crypto.randomUUID(),
     code = crypto.randomBytes(6).toString('base64url'),
     now = new Date().toISOString();
   inTransaction(() => {
-    db.prepare('INSERT INTO rooms(id,name,code,owner_id,created_at) VALUES(?,?,?,?,?)').run(
+    db.prepare('INSERT INTO rooms(id,name,code,owner_id,created_at,mode) VALUES(?,?,?,?,?,?)').run(
       id,
       name,
       code,
       u.id,
-      now
+      now,
+      mode
     );
     db.prepare('INSERT INTO room_members(room_id,user_id) VALUES(?,?)').run(id, u.id);
   });
-  return send(res, 201, { room: { id, name, code, created_at: now } });
+  return send(res, 201, { room: { id, name, code, created_at: now, mode } });
 }
 
 async function joinRoom(req, res, u) {
@@ -561,7 +584,9 @@ async function joinRoom(req, res, u) {
     return error(res, 403, 'This group is full.');
   db.prepare('INSERT OR IGNORE INTO room_members(room_id,user_id) VALUES(?,?)').run(room.id, u.id);
   roomUsers(room.id).forEach((x) => emit(x, 'roomchange', { roomId: room.id }));
-  return send(res, 200, { room: { id: room.id, name: room.name, code: room.code } });
+  return send(res, 200, {
+    room: { id: room.id, name: room.name, code: room.code, mode: room.mode },
+  });
 }
 
 // Group routes: rename or delete a group, list or remove members, and share a live
@@ -574,7 +599,8 @@ async function roomRoute(req, res, u, method, match) {
   }
   if (!sub && method === 'PATCH') await renameRoom(req, res, u, rid);
   else if (!sub && method === 'DELETE') deleteRoom(res, u, rid);
-  else if (sub === 'members' && !uid && method === 'GET') listMembers(res, rid);
+  else if (sub === 'members' && !uid && method === 'GET') listMembers(res, u, rid);
+  else if (sub === 'code' && method === 'POST') rotateCode(res, u, rid);
   else if (sub === 'members' && uid && method === 'DELETE') removeMember(res, u, rid, uid);
   else if (sub === 'live' && method === 'POST') await shareLive(req, res, u, rid);
   else return false;
@@ -599,13 +625,36 @@ function deleteRoom(res, u, rid) {
   return send(res, 200, { ok: true });
 }
 
-function listMembers(res, rid) {
-  const rows = db
+function listMembers(res, u, rid) {
+  const mode = roomMode(rid),
+    owner = !!roomOwner(rid, u.id);
+  let rows = db
     .prepare(
       "SELECT u.id,u.name,CASE WHEN r.owner_id=u.id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN users u ON u.id=m.user_id JOIN rooms r ON r.id=m.room_id WHERE m.room_id=? ORDER BY role DESC,u.name"
     )
     .all(rid);
-  return send(res, 200, { members: rows.map((m) => ({ ...m, online: isOnline(m.id) })) });
+  const count = rows.length;
+  // a student in a closed classroom sees the teacher and themself, not the other students (names or presence)
+  if (mode === 'class' && !owner) rows = rows.filter((m) => m.role === 'owner' || m.id === u.id);
+  return send(res, 200, {
+    mode,
+    count,
+    members: rows.map((m) => ({
+      ...m,
+      online:
+        mode === 'class' && !owner && m.id !== u.id && m.role !== 'owner' ? false : isOnline(m.id),
+    })),
+  });
+}
+
+// The owner can replace the invite code (stops a leaked code from adding anyone new). Members stay.
+function rotateCode(res, u, rid) {
+  if (!roomOwner(rid, u.id))
+    return error(res, 403, 'Only the group owner can change the invite code.');
+  if (!limiter('rotate:' + u.id, 10, 60000)) return error(res, 429, 'Slow down.');
+  const code = crypto.randomBytes(6).toString('base64url');
+  db.prepare('UPDATE rooms SET code=? WHERE id=?').run(code, rid);
+  return send(res, 200, { ok: true, code });
 }
 
 // Members may leave on their own. The owner may remove anyone, but cannot leave.
@@ -630,8 +679,12 @@ async function shiurRoute(req, res, u, method, match) {
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
   const owner = !!roomOwner(rid, u.id),
     only = () => error(res, 403, 'Only the group owner can do that.');
-  const fanOut = (type, data) =>
-    roomUsers(rid).forEach((x) => emit(x, type, { roomId: rid, ...data }));
+  const classRoom = roomMode(rid) === 'class';
+  const ownerId = db.prepare('SELECT owner_id FROM rooms WHERE id=?').get(rid)?.owner_id;
+  const fanOut = (type, data, only2) =>
+    roomUsers(rid).forEach((x) => {
+      if (!only2 || only2.includes(x)) emit(x, type, { roomId: rid, ...data });
+    });
   if (kind === 'state' && method === 'GET') {
     const cur = db
       .prepare(
@@ -654,7 +707,9 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
       )
       .all(rid);
-    return send(res, 200, { questions: rows.reverse() });
+    // in a closed classroom a student sees only their own questions
+    const visible = classRoom && !owner ? rows.filter((q) => q.userId === u.id) : rows;
+    return send(res, 200, { questions: visible.reverse() });
   }
   if (kind === 'questions' && !itemId && method === 'POST') {
     if (!limiter('question:' + u.id, 10, 60000)) return error(res, 429, 'Slow down.');
@@ -671,7 +726,7 @@ async function shiurRoute(req, res, u, method, match) {
     db.prepare(
       'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
     ).run(q.id, rid, u.id, q.ref, q.body, q.created_at);
-    fanOut('question', { question: q });
+    fanOut('question', { question: q }, classRoom ? [ownerId, u.id] : null);
     return send(res, 201, { question: q });
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
@@ -681,7 +736,8 @@ async function shiurRoute(req, res, u, method, match) {
         .prepare('UPDATE room_questions SET answered_at=? WHERE id=? AND room_id=?')
         .run(at, itemId, rid);
     if (!r.changes) return error(res, 404, 'Question not found.');
-    fanOut('question', { answered: itemId, answered_at: at });
+    const asker = db.prepare('SELECT user_id FROM room_questions WHERE id=?').get(itemId)?.user_id;
+    fanOut('question', { answered: itemId, answered_at: at }, classRoom ? [ownerId, asker] : null);
     return send(res, 200, { ok: true, answered_at: at });
   }
   if (kind === 'recap' && method === 'GET') {
@@ -820,6 +876,12 @@ function listMessages(res, u, roomId, url) {
 
 async function postMessage(req, res, u, roomId) {
   if (!roomMember(roomId, u.id)) return error(res, 403, 'This group is private.');
+  if (roomMode(roomId) === 'class' && !roomOwner(roomId, u.id))
+    return error(
+      res,
+      403,
+      'Only the teacher can post here. Use the question queue to ask something.'
+    );
   const d = await body(req),
     ref = String(d.ref || '').slice(0, 160),
     message = String(d.body || '').trim();

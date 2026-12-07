@@ -88,10 +88,14 @@ jobs:
         run: npm run test:dafyomi
       - name: Shiur rooms, questions, assignments and the teacher pointer
         run: npm run test:shiur
+      - name: Closed classrooms (teacher-owned, protective defaults, off unless enabled)
+        run: npm run test:classroom
       - name: Phrase notes (pick, save, re-anchor, detach, export, import)
         run: npm run test:pnotes
       - name: Reading-mode tabs (Gemara, Rashi, Tosafot, All)
         run: npm run test:panes
+      - name: Markup status badge (draft, AI-checked, reviewed by a person)
+        run: npm run test:chip
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots
