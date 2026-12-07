@@ -111,7 +111,8 @@
         el(
           'small',
           null,
-          r.role +
+          (r.mode === 'class' ? 'classroom · ' : '') +
+            r.role +
             ' · ' +
             r.members +
             ' member' +
@@ -129,7 +130,10 @@
     var n = $('newName').value.trim();
     if (!n) return;
     cloud
-      .request('rooms', { method: 'POST', body: JSON.stringify({ name: n }) })
+      .request('rooms', {
+        method: 'POST',
+        body: JSON.stringify({ name: n, mode: $('classMode').checked ? 'class' : 'open' }),
+      })
       .then(function (r) {
         $('newName').value = '';
         $('sideMsg').textContent = 'Group created.';
@@ -148,6 +152,23 @@
         return loadRooms(r.room.id);
       });
   }
+  $('rotateBtn').addEventListener('click', function () {
+    if (!current) return;
+    if (
+      !confirm('Replace the invite code? The old code and link stop working. Current members stay.')
+    )
+      return;
+    cloud
+      .request('rooms/' + current.id + '/code', { method: 'POST' })
+      .then(function (r) {
+        current.code = r.code;
+        $('inviteCode').textContent = 'Invite code: ' + current.code;
+        $('roomMsg').textContent = 'New invite code ready.';
+      })
+      .catch(function (e) {
+        $('roomMsg').textContent = e.message;
+      });
+  });
   $('joinBtn').addEventListener('click', function () {
     var c = $('joinCode').value.trim();
     if (c)
@@ -176,6 +197,8 @@
     $('roomName').textContent = current.name;
     $('inviteCode').textContent = 'Invite code: ' + current.code;
     $('renameBtn').hidden = current.role !== 'owner';
+    $('rotateBtn').hidden = current.role !== 'owner';
+    paintClassMode();
     $('leaveBtn').textContent = current.role === 'owner' ? 'Delete group' : 'Leave';
     cloud.setLiveRoom(id);
     paintRooms();
@@ -184,6 +207,18 @@
     loadMessages();
     // shiur-room.js draws the questions, assignments + recap for this room
     window.dispatchEvent(new CustomEvent('iyun:roomselect', { detail: { room: current } }));
+  }
+  // a closed classroom: students only read the teacher's posts (they ask through the question queue), and are told what is hidden
+  function paintClassMode() {
+    var closed = current && current.mode === 'class',
+      student = closed && current.role !== 'owner';
+    $('classNote').hidden = !closed;
+    $('classNote').textContent = closed
+      ? student
+        ? 'Closed classroom. Only the teacher posts here, and you see only the teacher and yourself. Ask a question below and only the teacher sees it.'
+        : 'Closed classroom. Students see only you and their own questions, cannot post, and cannot see who else is online.'
+      : '';
+    $('composer').hidden = !!student;
   }
   // A failed member refresh is not worth an error message. The next refresh retries.
   function loadMembers() {
@@ -195,6 +230,8 @@
         // The user may have switched rooms while the request was in flight.
         if (!current || current.id !== rid) return;
         members = r.members;
+        // a student's list is only the teacher + themself in a closed classroom, so say how many are in the class
+        current.count = r.count;
         paintMembers();
       })
       .catch(function () {});
@@ -217,6 +254,8 @@
       if (current.role === 'owner' && m.role !== 'owner') s.appendChild(removeMemberButton(m));
       box.appendChild(s);
     });
+    if (current.mode === 'class' && current.role !== 'owner' && current.count)
+      box.appendChild(el('span', 'muted', current.count + ' people in this class'));
   }
   // Owner-only control that removes a member after a confirmation.
   function removeMemberButton(m) {
@@ -509,6 +548,8 @@
     }
     $('gate').hidden = true;
     $('app').hidden = false;
+    // closed classrooms only show up where the site has turned them on
+    $('classOpt').hidden = !cloud.classrooms;
     var startup = loadRooms();
     // Join only after the room list has loaded. Then drop ?join= so a reload does not join again.
     if (invite)

@@ -31,6 +31,7 @@ if (!BASE) {
       HOST: '127.0.0.1',
       IYUN_DATA_DIR: data,
       ADMIN_KEY: ADMIN,
+      CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
     },
     stdio: 'ignore',
   });
@@ -437,6 +438,172 @@ try {
   );
 
   // Deleting an account needs the password and should take the user's data with it.
+  // Closed classrooms: teacher-owned, protective by default. Behind CLASSROOMS_ENABLED, off unless a site opts in.
+  console.log('Closed classrooms');
+  const classStatus = (await new User('anon-st').call('GET', 'status')).json;
+  if (!classStatus.classrooms) {
+    const T0 = new User('tea0');
+    await T0.signup();
+    ok(
+      'classrooms off: creating one is refused and no room is made',
+      (await T0.call('POST', 'rooms', { name: 'Class', mode: 'class' })).status === 403 &&
+        (await T0.call('GET', 'rooms')).json.rooms.length === 0
+    );
+  } else {
+    const T = new User('teach'),
+      S1 = new User('stu1'),
+      S2 = new User('stu2'),
+      S3 = new User('stu3');
+    await T.signup();
+    await S1.signup();
+    await S2.signup();
+    await S3.signup();
+    const cr = await T.call('POST', 'rooms', { name: 'Gemara 11A', mode: 'class' });
+    ok('a teacher can make a closed classroom', cr.status === 201 && cr.json.room.mode === 'class');
+    const CR = 'rooms/' + cr.json.room.id + '/';
+    ok(
+      'a plain group is still open',
+      (await T.call('POST', 'rooms', { name: 'chavrusa' })).json.room.mode === 'open'
+    );
+    await S1.call('POST', 'rooms/join', { code: cr.json.room.code });
+    await S2.call('POST', 'rooms/join', { code: cr.json.room.code });
+    T.stream();
+    S1.stream();
+    S2.stream();
+    await wait(400);
+    const tm = (await T.call('GET', CR + 'members')).json;
+    ok('the teacher sees every member', tm.members.length === 3 && tm.count === 3);
+    const sm = (await S1.call('GET', CR + 'members')).json;
+    ok(
+      'a student sees the teacher and themself, not other students',
+      sm.members.length === 2 &&
+        sm.members.some((x) => x.role === 'owner') &&
+        sm.members.some((x) => x.id === S1.id) &&
+        !sm.members.some((x) => x.id === S2.id)
+    );
+    ok('and still sees how many are in the class', sm.count === 3);
+    ok(
+      'a student cannot post to the class',
+      (await S1.call('POST', CR + 'messages', { body: 'hi all', ref: '' })).status === 403
+    );
+    ok(
+      'the teacher can, and students can read it',
+      (await T.call('POST', CR + 'messages', { body: 'read 2a tonight', ref: '' })).status ===
+        201 && (await S1.call('GET', CR + 'messages')).json.messages.length === 1
+    );
+    const q = (await S1.call('POST', CR + 'questions', { ref: 'Berakhot.2a', body: 'why here?' }))
+      .json.question;
+    ok(
+      'a student can still ask the teacher a question',
+      !!q?.id && (await T.call('GET', CR + 'questions')).json.questions.length === 1
+    );
+    ok(
+      'other students do not see that question',
+      (await S2.call('GET', CR + 'questions')).json.questions.length === 0 &&
+        (await S1.call('GET', CR + 'questions')).json.questions.length === 1
+    );
+    await wait(400);
+    ok(
+      'the question event reached only the teacher and the asker',
+      T.got('question', (d) => d.question?.id === q.id) &&
+        S1.got('question', (d) => d.question?.id === q.id) &&
+        !S2.got('question', (d) => d.question?.id === q.id)
+    );
+    await T.call('POST', CR + 'questions/' + q.id + '/answered');
+    await wait(300);
+    ok(
+      'the answered event also stayed between teacher and asker',
+      S1.got('question', (d) => d.answered === q.id) &&
+        !S2.got('question', (d) => d.answered === q.id)
+    );
+    // presence: students never hear about each other, the teacher hears about students
+    await S3.call('POST', 'rooms/join', { code: cr.json.room.code });
+    S3.stream();
+    await wait(700);
+    ok(
+      'the teacher is told when a student comes online',
+      T.got('presence', (d) => d.userId === S3.id)
+    );
+    ok(
+      'other students are not told who else is online',
+      !S2.got('presence', (d) => d.userId === S3.id) &&
+        !S2.got('presence', (d) => d.userId === S1.id)
+    );
+    ok(
+      'a student cannot rotate the invite code',
+      (await S1.call('POST', CR + 'code')).status === 403
+    );
+    const rot = await T.call('POST', CR + 'code');
+    ok(
+      'the teacher can rotate it, the old code stops working',
+      rot.status === 200 &&
+        rot.json.code !== cr.json.room.code &&
+        (await new User('x1').call('POST', 'rooms/join', { code: cr.json.room.code })).status ===
+          401
+    );
+    ok(
+      'the new code works',
+      (await S3.call('POST', 'rooms/join', { code: rot.json.code })).status === 200
+    );
+    ok(
+      'an outsider cannot read the class',
+      (await new User('out').call('GET', CR + 'members')).status === 401
+    );
+    const O = new User('outsider');
+    await O.signup();
+    ok(
+      'a signed-in outsider is refused members, questions and messages',
+      (await O.call('GET', CR + 'members')).status === 403 &&
+        (await O.call('GET', CR + 'questions')).status === 403 &&
+        (await O.call('GET', CR + 'messages')).status === 403
+    );
+    ok(
+      'leaving removes a student from the class',
+      (await S2.call('DELETE', CR + 'members/' + S2.id)).status === 200 &&
+        (await S2.call('GET', CR + 'members')).status === 403
+    );
+    T.close();
+    S1.close();
+    S2.close();
+    S3.close();
+  }
+  if (!args.base) {
+    // the flag really is off by default: a second server with no CLASSROOMS_ENABLED
+    const p2 = 8500 + Math.floor(Math.random() * 90),
+      d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'api-off-')),
+      env2 = { ...process.env, PORT: String(p2), HOST: '127.0.0.1', IYUN_DATA_DIR: d2 };
+    delete env2.CLASSROOMS_ENABLED;
+    const off = spawn(process.execPath, ['server.js'], { cwd: root, env: env2, stdio: 'ignore' });
+    for (let i = 0; i < 50; i++) {
+      try {
+        if ((await fetch('http://127.0.0.1:' + p2 + '/api/status')).ok) break;
+      } catch {}
+      await wait(200);
+    }
+    const status = await (await fetch('http://127.0.0.1:' + p2 + '/api/status')).json();
+    const su = await fetch('http://127.0.0.1:' + p2 + '/api/auth/signup', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        name: 'off',
+        email: 'off' + Date.now() + '@example.com',
+        password: 'password-off1',
+      }),
+    });
+    const ck = /iyun_session=([^;]*)/.exec(su.headers.get('set-cookie') || '')?.[1];
+    const mk = await fetch('http://127.0.0.1:' + p2 + '/api/rooms', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', cookie: 'iyun_session=' + ck },
+      body: JSON.stringify({ name: 'Class', mode: 'class' }),
+    });
+    ok('by default the status says classrooms are off', status.classrooms === false);
+    ok('and a default server refuses to create one', mk.status === 403);
+    off.kill();
+    try {
+      fs.rmSync(d2, { recursive: true, force: true });
+    } catch {}
+  }
+
   console.log('Account deletion');
   ok(
     'wrong password does not delete',
