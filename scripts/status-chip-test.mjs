@@ -73,6 +73,15 @@ try {
     'the dialog explains draft / AI-checked / reviewed',
     /Draft/.test(dlg) && /AI-checked/.test(dlg) && /Reviewed by a person/.test(dlg)
   );
+  const cov = await page.$eval('.rc-cov', (e) => e.innerText);
+  ok(
+    'the dialog counts what this daf has: Gemara, Rashi, Tosafot, markup',
+    /Gemara translation\s+all \d+/.test(cov) &&
+      /Rashi translation/.test(cov) &&
+      /Tosafot translation/.test(cov) &&
+      /Argument markup\s+\d+ phrases/.test(cov),
+    cov
+  );
   ok(
     'the dialog says an AI check is not a review',
     /not a review/.test(dlg) && /never does/.test(dlg)
@@ -154,6 +163,18 @@ try {
     );
   });
   ok('no badge when there is nothing to label', await page.$eval(chip, (e) => e.hidden));
+  console.log('A daf where a layer is missing');
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
+  await page.waitForSelector('#colMain .w', { timeout: 20000 });
+  await page.waitForSelector(chip + ':not([hidden])');
+  await touch(page, chip);
+  await page.waitForSelector('.rc-dialog:not([hidden])');
+  const miss = await page.$eval('.rc-cov', (e) => e.innerText);
+  ok(
+    'Tosafot with no English reads "none yet (0 of 4)", not blank',
+    /Tosafot translation\s+none yet \(0 of 4\)/.test(miss),
+    miss
+  );
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
   const d = await browser.newContext({

@@ -121,3 +121,19 @@
 .rc-link {
   font-weight: 600;
 }
+
+.rc-cov {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.rc-cov dt {
+  font-weight: 400;
+}
+.rc-cov dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}
