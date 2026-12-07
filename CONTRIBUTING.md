@@ -24,6 +24,7 @@ Please run these:
     npm run test:compare        # compare page
     npm run test:review         # review scripts
     npm run test:lexicon        # dictionary builder + card (fixtures only)
+    npm run test:pnotes         # phrase notes on the daf
 
 CI runs the same checks, so you will hear about any failure either way.
 
