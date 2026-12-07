@@ -47,7 +47,7 @@ Because the audit ranks trust indicators P0, item 5 should move up to second aft
 5. Per-segment coverage: the markup dialog now lists which layers have translation and markup for the daf (done); per-phrase badges and edition indicators on the page itself are still open.
 6. ~~Recent dapim list on home~~ — done: the last five dapim opened on this device sit under "Continue learning" (local only, not synced; `test:cite`).
 7. Parallel-source pane, curated outline, class/invite flows — later; no student evidence yet.
-8. Content-security-policy: needs a nonce or hash pass first, pages use inline scripts (`gemara.html`, `privacy.html`).
+8. ~~Content-security-policy~~ — done: the two inline scripts moved to `share-daf.js` and `privacy-delete.js`; both the Node server and the worker send `script-src 'self'` (styles allow inline, since some pages set style attributes).
 9. Compare page Hebrew chrome and right-to-left layout mirroring — needs Hebrew wording (ChatGPT's) before wiring.
 
 ## Not started on purpose

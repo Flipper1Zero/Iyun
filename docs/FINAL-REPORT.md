@@ -10,7 +10,7 @@ The benchmark was the Katz student audit (a Berachos student on a phone). Everyt
 - **Read on a phone:** one column at a time, a two-row markup bar with the highlighter folded away, the place kept across reloads, a loading state on slow connections, a printable daf.
 - **Trust what you read:** a persistent review-status chip (draft, AI-checked, human-reviewed) with a per-layer coverage list in its dialog. An AI check never counts as a human review.
 - **Help in context:** word lookup card (with a stem guess for inflected words), phrase notes that survive a refresh and open back at the passage, argument roles shown by line style as well as color.
-- **Robustness:** blocked, full or corrupt browser storage; unreachable texts or API; narrow screens; night and sepia contrast; keyboard route; matching security headers on the Node server; permission boundaries for classrooms and rooms (synthetic accounts only).
+- **Robustness:** blocked, full or corrupt browser storage; unreachable texts or API; narrow screens; night and sepia contrast; keyboard route; security headers (including a script-src 'self' content-security-policy) on both the Node server and the worker; permission boundaries for classrooms and rooms (synthetic accounts only).
 
 The test suite is 22 scripts, all run in CI (`.github/workflows/ci.yml`). Each fix this session came with a check that fails without it.
 
@@ -23,7 +23,6 @@ The test suite is 22 scripts, all run in CI (`.github/workflows/ci.yml`). Each f
 | Draft markup is public behind a "Draft · not reviewed" badge | A publishing policy call | Site owner |
 | Classrooms and invites for real students | Off by default; the age, consent and school-authorization text is a draft ([POLICY-DRAFTS.md](POLICY-DRAFTS.md)) and needs legal review | Site owner, with legal advice |
 | Hebrew wording for the compare page, right-to-left mirroring | Wording is ChatGPT's; wiring follows once strings exist | ChatGPT, then code |
-| Content-security-policy | Pages use inline scripts, so it needs a nonce or hash pass first | Code, later |
 | Berakhot chapter starts | The source has no chapter markup and none was invented | Needs a trustworthy source |
 | Real phone, screen reader and teacher testing | No automated test can stand in; see [TESTING.md](TESTING.md) | People |
 

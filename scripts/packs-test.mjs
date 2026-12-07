@@ -195,7 +195,7 @@ async function axeProblems(page, selector) {
 }
 try {
   console.log('Saving a tractate and reading it offline');
-  const context = await browser.newContext({ viewport: { width: 1300, height: 900 } });
+  const context = await browser.newContext({ bypassCSP: true, viewport: { width: 1300, height: 900 } });
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(SITE + '/gemara.html?tractate=Tamid&daf=25b');

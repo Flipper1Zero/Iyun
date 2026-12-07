@@ -127,7 +127,8 @@ try {
     page.headers.get('x-content-type-options') === 'nosniff' &&
       page.headers.get('x-frame-options') === 'SAMEORIGIN' &&
       page.headers.get('referrer-policy') === 'strict-origin-when-cross-origin' &&
-      /camera=\(\)/.test(page.headers.get('permissions-policy') || '')
+      /camera=\(\)/.test(page.headers.get('permissions-policy') || '') &&
+      /script-src 'self'(;|$)/.test(page.headers.get('content-security-policy') || '')
   );
   // Sign-up, bad credentials and sessions.
   console.log('Accounts');

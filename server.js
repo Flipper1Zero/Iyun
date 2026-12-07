@@ -1044,11 +1044,15 @@ function sendFile(req, res, file) {
       'referrer-policy': 'strict-origin-when-cross-origin',
       'x-frame-options': 'SAMEORIGIN',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+      'content-security-policy': CSP,
     });
     if (req.method === 'HEAD') res.end();
     else fs.createReadStream(file).pipe(res);
   });
 }
+// inline scripts are not allowed (they live in .js files); inline styles are, since some pages set style attributes
+const CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 // Serves the site's files. Short URLs such as /about and /s/<id> are mapped to their
 // HTML pages first.
 function staticFile(req, res, url) {

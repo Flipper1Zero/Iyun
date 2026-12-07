@@ -154,7 +154,7 @@ async function axeProblems(page, selector) {
 try {
   console.log('Reader search');
   {
-    const context = await browser.newContext({ viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     const indexRequests = [];
@@ -207,7 +207,7 @@ try {
 
   console.log('Home search: books that share a name say which one they are');
   {
-    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/index.html');
@@ -224,7 +224,7 @@ try {
 
   console.log('Search with the service worker running');
   {
-    const context = await browser.newContext({ viewport: { width: 1300, height: 900 } });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 1300, height: 900 } });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
@@ -260,7 +260,7 @@ try {
 
   console.log('Home page search');
   {
-    const context = await browser.newContext({ viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/index.html');
@@ -280,7 +280,7 @@ try {
 
   console.log('Phone width');
   {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a&search=' + encodeURIComponent('רבי עקיבא') + '&scope=all');

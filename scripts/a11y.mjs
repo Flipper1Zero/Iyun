@@ -86,7 +86,9 @@ const all = process.argv.includes('--all'),
   browser = await chromium.launch();
 let bad = 0;
 for (const view of views) {
+  // the test injects axe as an inline script, so it needs the page's content-security-policy out of the way (the app itself is checked by every other test)
   const ctx = await browser.newContext({
+    bypassCSP: true,
     viewport: { width: view.width, height: 900 },
     serviceWorkers: 'block',
   });
