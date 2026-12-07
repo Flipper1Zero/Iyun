@@ -120,7 +120,10 @@
     });
     try {
       localStorage.setItem(KEY, JSON.stringify(clean));
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   function updateCount() {
     var b = document.getElementById('pnList');
@@ -157,6 +160,8 @@
     ta.value = n.text || '';
     card.appendChild(ta);
     var row = el('div', 'pn-row');
+    var err = el('p', 'pn-error');
+    err.setAttribute('role', 'alert');
     var saveB = el('button', 'pn-save', 'Save'),
       cancelB = el('button', 'pn-cancel', 'Cancel');
     saveB.type = cancelB.type = 'button';
@@ -164,6 +169,8 @@
       var text = ta.value.trim();
       if (!text) return;
       var now = Date.now();
+      var prev = { text: n.text, updated: n.updated },
+        added = false;
       if (n.id) {
         n.text = text;
         n.updated = now;
@@ -176,8 +183,24 @@
         n.created = n.updated = now;
         n.text = text;
         mine().push(n);
+        added = true;
       }
-      persist();
+      if (!persist()) {
+        // storage is full or blocked: undo, keep the card open w/ the text so nothing typed is lost
+        if (added) {
+          all[dafId] = mine().filter(function (m) {
+            return m !== n;
+          });
+          delete n.id;
+        } else {
+          n.text = prev.text;
+          n.updated = prev.updated;
+        }
+        if (!err.parentNode) card.insertBefore(err, row);
+        err.textContent =
+          'Could not save this note: this browser is not letting the page store data (storage may be full or blocked). Your text is still here.';
+        return;
+      }
       closeCards();
       decorate();
     });

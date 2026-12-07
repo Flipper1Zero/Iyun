@@ -257,6 +257,34 @@ try {
     return r.top >= 0 && r.bottom <= innerHeight;
   });
   ok('the notes list takes the student back to the noted words', seen);
+  // storage refuses writes (full or blocked): the card must stay open with the text and say so, and no note may be kept
+  await pp.evaluate(() => {
+    window.__setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => {
+      throw new Error('quota');
+    };
+  });
+  await touch('#pnStart');
+  await touch('#colMain .w', 60);
+  await touch('#colMain .w', 61);
+  await pp.waitForSelector('.pn-card');
+  await pp.fill('.pn-text', 'will not be stored');
+  await touch('.pn-save');
+  await pp.waitForTimeout(200);
+  ok(
+    'a failed save keeps the card open and says why',
+    (await pp.$('.pn-card')) !== null && /Could not save/.test(await pp.textContent('.pn-error'))
+  );
+  ok('and the notes count did not grow', /Notes \(1\)/.test(await pp.textContent('#pnList')));
+  await pp.evaluate(() => {
+    Storage.prototype.setItem = window.__setItem;
+  });
+  await touch('.pn-save');
+  await pp.waitForTimeout(200);
+  ok(
+    'saving again once storage works keeps exactly one new note',
+    /Notes \(2\)/.test(await pp.textContent('#pnList')) && (await pp.$('.pn-card')) === null
+  );
   ok('no phone script errors', perrs.length === 0, perrs.join(' | '));
   await pc.close();
 } catch (e) {
