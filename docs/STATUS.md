@@ -10,7 +10,7 @@ Single place to resume from. Updated with each stage. Status words are used stri
 | Item | State |
 | --- | --- |
 | Live site service worker | `v7` (checked 2026-12-07) |
-| `main` service worker | `v14` |
+| `main` service worker | `v18` |
 | What that means | The live site is about seven releases behind `main`. It does not have the Daf Yomi page (404), the phone single-column reader, phrase notes, shiur rooms, the dictionary card, or compare. |
 | Why it is not deployed | **Blocked.** This environment has no Cloudflare credentials (`wrangler whoami`: not authenticated), and the proxy refuses `gh api` calls under `actions/` (secrets, dispatch), so the Deploy workflow cannot be started from here. |
 | What unblocks it | Someone with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` runs Actions, Deploy, Run workflow. The workflow applies D1 migrations (including `0003_shiur_assignments.sql`, new tables only) and rebuilds the library. The dictionary is built by `scripts/fetch-jastrow.mjs` + `scripts/build-lexicon.mjs` and is not in `deploy.yml` yet (see backlog). |
@@ -36,11 +36,18 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Translation strip label now follows the range being shown (GEMARA or MISHNAH), not the selected Rashi segment.
 - Golem panel copy and search placeholder.
 
+## Stages 1-4 (all merged to `main`; all Auto-tested and Browser-tested; none Human verified or Production deployed)
+
+- Stage 1: phone daf reader is one column at a time with a fixed tab bar and remembered pane (PR #22, `test:panes`).
+- Stage 2: persistent markup review-status badge distinguishing draft, AI-checked and human-reviewed; it never claims human review (0 of 5,349 dapim are human-reviewed today) (PR #25, `test:chip`).
+- Stage 3: Daf Yomi in the primary nav, labels/tooltips on icon-only buttons, search results show the book name when titles repeat (PR #26).
+- Stage 4: closed classrooms behind `CLASSROOMS_ENABLED=1` (off by default; both Node server and Worker; migration `0004_classroom_mode.sql`) (PR #24, `test:classroom`); legal research and draft policies in `docs/LEGAL-RESEARCH.md`, `docs/POLICY-DRAFTS.md`, `docs/CLASSROOMS.md`. **Drafts only: not legal advice, need professional review before any real school or minor uses classrooms.**
+- Per-category load audit: see `docs/AUDIT.md`.
+
 ## Backlog (not started unless marked)
 
 1. Add the dictionary build to `deploy.yml` so a deploy includes it.
-2. Stage 1: audit the phone reader further (toolbar density, reading-position keeping, landscape, tablet).
-3. Stage 2: persistent review-status indicator.
-4. Stage 3: search result categories, Daf Yomi in the nav, labels on icon-only controls, empty/error/offline states.
-5. Stage 4: classroom privacy defaults, policies drafts (need professional review).
-6. Stage 5: features chosen from the comparison in `docs/COMPARISON.md`.
+2. Persona audits (Katz student, rebbe, teacher, Daf Yomi learner, first-time visitor, mobile-only, accessibility) against a current build, plus per-book content checks.
+3. Remaining Stage 3: invalid-daf notice, chapter-link aria-labels in `book.html`, offline/empty/error state review, light/dark review, one-entry volume pickers open directly.
+4. Stage 5: features chosen from `docs/COMPARISON.md` (learning cycles, audio, teacher-reviewed materials, sheets, progress, cross-references), only if useful, integrated and tested.
+5. Real-device testing: Blocked, no device.
