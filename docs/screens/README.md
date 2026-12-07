@@ -21,3 +21,4 @@ Captured in headless Chromium on 2026-12-07 against a local server (phone 390x80
 | desktop-2-daf-46a | traditional daf layout |
 | desktop-3-word-lookup | word tap on desktop |
 | desktop-4-yerushalmi-brachot | non-Bavli text: Yerushalmi Brachot |
+| phone-14-what-this-daf-has | the "About the markup" dialog counting translations and markup for 46a |
