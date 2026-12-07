@@ -32,7 +32,7 @@
     "smoke": "node scripts/smoke.mjs",
     "test:a11y": "node scripts/a11y.mjs",
     "test:api": "node scripts/api-test.mjs",
-    "test:jump": "node scripts/daf-jump-test.mjs",
+    "test:jump": "node scripts/daf-jump-test.mjs && node scripts/book-cite-test.mjs",
     "test:sheet-draft": "node scripts/sheet-draft-test.mjs",
     "test:typography": "node scripts/en-typography-test.mjs",
     "test:progress": "node scripts/progress-test.mjs",

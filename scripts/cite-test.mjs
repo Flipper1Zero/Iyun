@@ -101,6 +101,47 @@ try {
     mish.some((x) => /category=Mishnah/.test(x.href))
   );
 
+  console.log('chapter and verse cites in the other books');
+  const gen = await search('Genesis 1:3');
+  ok(
+    '"Genesis 1:3" goes to Bereishit chapter 1, verse 3',
+    gen[0]?.href === 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=1&seg=3',
+    JSON.stringify(gen[0])
+  );
+  await page.click('#searchResults [role=option]');
+  await page.waitForSelector('.verse');
+  await page.waitForTimeout(600);
+  const sel = await page.evaluate(() => [
+    document.querySelector('h1')?.innerText,
+    [...document.querySelectorAll('.w.selected, .verse .selected')].map(
+      (w) => w.closest('.verse').dataset.segment
+    )[0],
+  ]);
+  ok(
+    'the book opens on that chapter with verse 3 picked',
+    /BEREISHIT 1$/.test(sel[0]) && sel[1] === '2',
+    JSON.stringify(sel)
+  );
+  const heb = await search('תהילים כג');
+  ok(
+    'a Hebrew chapter ("תהילים כג") goes to Tehillim 23',
+    heb[0]?.href === 'book.html?name=Tehillim&category=Tanach&group=Ketuvim&ref=23',
+    JSON.stringify(heb[0])
+  );
+  const mc = await search('Mishnah Brachot 2');
+  ok(
+    '"Mishnah Brachot 2" is a Mishnah chapter, not a mistyped daf',
+    mc[0]?.href === 'book.html?name=Brachot&category=Mishnah&group=Zeraim&ref=2' &&
+      !/no 1a|runs from/.test(await page.textContent('#searchResults')),
+    JSON.stringify(mc[0])
+  );
+  const sam = await search('1 Samuel 3');
+  ok(
+    '"1 Samuel 3" is Shmuel I',
+    /name=Shmuel%20I&/.test(sam[0]?.href || ''),
+    JSON.stringify(sam[0])
+  );
+
   console.log('opening and moving');
   await search('Berachos 46a');
   await page.click('#searchResults [role=option]');

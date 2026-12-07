@@ -527,36 +527,60 @@
   function citeJump(raw) {
     const J = window.IYUN_DAF_JUMP;
     const r = J?.parseDafJump(raw, {});
-    if (!r) return null;
-    const info = J.tractates.find((t) => t.name === r.tractate);
+    // "Genesis 1:3", "Psalms 23", "Mishnah Brachot 2" go to that chapter (and verse) in the book itself
+    const bc = window.IYUN_BOOK_CITE?.parseBookCite(raw, catalog, J);
+    const info = r && J.tractates.find((t) => t.name === r.tractate);
     const group = resultGroup('Go to');
-    const link = (daf, text) => {
+    const option = (href, text, sub) => {
       const a = document.createElement('a');
       a.setAttribute('role', 'option');
-      a.href =
-        'gemara.html?tractate=' +
-        encodeURIComponent(r.tractate) +
-        '&daf=' +
-        encodeURIComponent(daf);
+      a.href = href;
       const strong = document.createElement('strong');
       strong.textContent = text;
       const small = document.createElement('small');
-      small.textContent = 'Talmud Bavli' + (info ? ' · ' + info.he : '');
+      small.textContent = sub;
       a.append(strong, small);
       return a;
     };
+    if (bc) {
+      const where = bc.name + ' ' + bc.ref + (bc.seg ? ':' + bc.seg : '');
+      const kind = bc.category === 'Talmud Yerushalmi' ? 'Yerushalmi' : bc.category;
+      group.append(
+        option(
+          'book.html?name=' +
+            encodeURIComponent(bc.name) +
+            '&category=' +
+            encodeURIComponent(bc.category) +
+            '&group=' +
+            encodeURIComponent(bc.group) +
+            '&ref=' +
+            encodeURIComponent(bc.ref) +
+            (bc.seg ? '&seg=' + encodeURIComponent(bc.seg) : ''),
+          where,
+          kind + (bc.seg ? ' · chapter ' + bc.ref + ', verse ' + bc.seg : ' · chapter ' + bc.ref)
+        )
+      );
+    }
+    if (!r) return bc ? { group } : null;
+    const daf = (d, text) =>
+      option(
+        'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + encodeURIComponent(d),
+        text,
+        'Talmud Bavli' + (info ? ' · ' + info.he : '')
+      );
     const nameOnly = !!J.resolveTractate(raw);
     if (r.error) {
+      // a chapter cite like "Mishnah Brachot 2" is not a mistyped daf, so the daf error stays out of the way
+      if (bc) return { group };
       const msg = document.createElement('p');
       msg.className = 'site-search-wait';
       msg.setAttribute('role', 'status');
       msg.textContent = 'Talmud Bavli: ' + r.error;
       group.append(msg);
-      if (info)
-        group.append(link(info.first, 'Open ' + r.tractate + ' ' + info.first + ' instead'));
+      if (info) group.append(daf(info.first, 'Open ' + r.tractate + ' ' + info.first + ' instead'));
     } else {
       group.append(
-        link(r.daf, nameOnly ? r.tractate + ' · from ' + r.daf : r.tractate + ' ' + r.daf)
+        daf(r.daf, nameOnly ? r.tractate + ' · from ' + r.daf : r.tractate + ' ' + r.daf)
       );
     }
     return { group };

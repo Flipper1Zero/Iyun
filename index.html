@@ -59,7 +59,8 @@
       <button
         class="chrome-button menu-toggle"
         id="menuToggle"
-        title="Open book browser" aria-label="Open book browser"
+        title="Open book browser"
+        aria-label="Open book browser"
         aria-expanded="false"
       >
         <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -75,7 +76,14 @@
           ><span class="separator">|</span
           ><button id="signUp" class="text-button" data-i18n="nav.signup">Sign up</button></span
         >
-        <button class="chrome-button search-toggle" id="searchToggle" title="Search" aria-label="Search">⌕</button>
+        <button
+          class="chrome-button search-toggle"
+          id="searchToggle"
+          title="Search"
+          aria-label="Search"
+        >
+          ⌕
+        </button>
         <button
           class="chrome-button"
           id="languageToggle"
@@ -157,9 +165,7 @@
             Load an audio file from your device and tie the current phrase to a moment in the
             recording. The text follows as it plays; the file never leaves your browser.
           </p>
-          <a class="feature-cta" href="gemara.html?daf=2a&amp;tool=sync"
-            >Try Sync <span>↗</span></a
-          >
+          <a class="feature-cta" href="gemara.html?daf=2a&amp;tool=sync">Try Sync <span>↗</span></a>
         </div>
       </section>
       <section class="feature" id="punctuate">
@@ -337,6 +343,7 @@
     <script src="reader-library.js"></script>
     <script src="cloud.js"></script>
     <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
     <script src="search-list.js"></script>
     <script src="offline-packs.js"></script>
     <script src="site.js"></script>
