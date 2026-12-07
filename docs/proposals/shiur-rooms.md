@@ -1,6 +1,16 @@
 # Proposal: classroom / shiur rooms
 
-Status: **proposal only, nothing implemented.**
+Status: **implemented** (late-join state, teacher pointer, question queue, session recap; follow mode and presence already existed). Server: `server.js` + `worker/index.js` + `migrations/0003_shiur_assignments.sql` (new tables only). Client: `shiur-room.js` (group page), `shiur-pointer.js` (daf). Tests: `test:api` (rules, also run against the Worker) and `test:shiur` (browser).
+
+### Decisions taken (you said "do all", easy to change)
+
+1. Size: a group is capped at 500 members (`shiur.js`); live state is not held in server memory at all (the current passage is the newest row in `room_passages`), so it works the same on the Worker and a single Node server. Beyond a few hundred people at once, event fan-out is the thing to measure.
+2. Follow mode stays optional per student (never locked), and the pointer only moves someone who is following.
+3. Recap: owner only.
+4. Invite-only (unchanged). No public rooms, no audio or video.
+5. Not done: report-to-owner on messages (only needed before opening rooms beyond invite-only).
+
+Pointer events are owner-only and rate limited (60 per 10 seconds). Nothing about the pointer is stored.
 
 ## What already works
 

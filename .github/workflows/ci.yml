@@ -84,6 +84,8 @@ jobs:
         run: npm run test:compare
       - name: Dictionary builder + tap-a-word card (fixtures only)
         run: npm run test:lexicon
+      - name: Shiur rooms, questions, assignments and the teacher pointer
+        run: npm run test:shiur
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
       - name: Upload screenshots

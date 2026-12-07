@@ -282,6 +282,137 @@ try {
     'off-site live links are dropped',
     B.got('live', (d) => d.ref === 'x' && d.url === '')
   );
+  // Shiur rooms + teacher tools: late-join state, pointer, questions, recap, assignments + opt-in progress.
+  console.log('Shiur rooms and assignments');
+  const R = 'rooms/' + room.id + '/';
+  const st = (await B.call('GET', R + 'state')).json;
+  ok(
+    "late joiner gets the owner's newest shared passage",
+    st.current?.ref === 'x' && st.owner === false,
+    JSON.stringify(st)
+  );
+  ok('state is private to members', (await C.call('GET', R + 'state')).status === 403);
+  ok(
+    'a student cannot move the pointer',
+    (await B.call('POST', R + 'pointer', { ref: 'Berakhot.2a', start: 'g1', end: 'g3' })).status ===
+      403
+  );
+  ok(
+    'a bad pointer is refused',
+    (await A.call('POST', R + 'pointer', { ref: 'Berakhot.2a' })).status === 400
+  );
+  await A.call('POST', R + 'pointer', {
+    ref: 'Berakhot.2a',
+    start: 'g1',
+    end: 'g3',
+    quote: 'מאימתי',
+  });
+  await wait(400);
+  ok(
+    "the owner's pointer reaches students live",
+    B.got('pointer', (d) => d.start === 'g1' && d.end === 'g3' && d.from === 'ann')
+  );
+  const q = (
+    await B.call('POST', R + 'questions', { ref: 'Berakhot.2a', body: '<b>why</b> ערבין?' })
+  ).json.question;
+  ok('a student can ask a question tied to a passage', !!q?.id && q.userId === B.id);
+  await wait(300);
+  ok(
+    'the owner hears about it live',
+    A.got('question', (d) => d.question?.id === q.id)
+  );
+  ok(
+    'a blank question is refused',
+    (await B.call('POST', R + 'questions', { body: '  ' })).status === 400
+  );
+  ok(
+    'a student cannot mark it answered',
+    (await B.call('POST', R + 'questions/' + q.id + '/answered')).status === 403
+  );
+  ok(
+    'the owner marks it answered',
+    (await A.call('POST', R + 'questions/' + q.id + '/answered')).status === 200
+  );
+  const ql = (await B.call('GET', R + 'questions')).json.questions;
+  ok(
+    'the list shows it as answered, text kept as text',
+    ql.length === 1 && !!ql[0].answered_at && ql[0].body === '<b>why</b> ערבין?'
+  );
+  ok('recap is owner only', (await B.call('GET', R + 'recap')).status === 403);
+  const rc = (await A.call('GET', R + 'recap')).json;
+  ok(
+    'recap lists passages covered + questions asked',
+    rc.passages.length >= 2 && rc.questions.length === 1
+  );
+  const asg = await B.call('POST', R + 'assignments', { ref: 'Berakhot.2a' });
+  ok('a student cannot assign', asg.status === 403);
+  ok(
+    'a bad due date is refused',
+    (await A.call('POST', R + 'assignments', { ref: 'Berakhot.2a', due_at: 'soon-ish' })).status ===
+      400
+  );
+  const as1 = (
+    await A.call('POST', R + 'assignments', {
+      ref: 'Berakhot.2a',
+      ref_end: 'Berakhot.3b',
+      note: 'bring one question',
+      due_at: '2031-01-05',
+    })
+  ).json.assignment;
+  ok(
+    'the owner assigns a range with a note + due date',
+    !!as1?.id && as1.due_at.startsWith('2031-01-05')
+  );
+  await wait(300);
+  ok(
+    'students are told live',
+    B.got('assignment', (d) => d.assignment?.id === as1.id)
+  );
+  ok(
+    'students see it with no status of their own yet',
+    (await B.call('GET', R + 'assignments')).json.assignments[0].mine === null
+  );
+  ok(
+    'with no one sharing, the owner sees nobody',
+    (await A.call('GET', R + 'assignments/' + as1.id + '/status')).json.shared.length === 0
+  );
+  ok(
+    'students cannot read the roster',
+    (await B.call('GET', R + 'assignments/' + as1.id + '/status')).status === 403
+  );
+  await B.call('POST', R + 'assignments/' + as1.id + '/status', { done: true });
+  const shared = (await A.call('GET', R + 'assignments/' + as1.id + '/status')).json;
+  ok(
+    'after a student opts in the owner sees only their name + done',
+    shared.shared.length === 1 && shared.shared[0].name === 'ben' && !!shared.shared[0].done_at
+  );
+  ok(
+    'the student sees their own status',
+    !!(await B.call('GET', R + 'assignments')).json.assignments[0].mine?.done_at
+  );
+  ok(
+    'a student can undo done',
+    (await B.call('POST', R + 'assignments/' + as1.id + '/status', { done: false })).json
+      .done_at === null
+  );
+  await B.call('POST', R + 'assignments/' + as1.id + '/status', { done: true });
+  ok(
+    'a student cannot delete the assignment',
+    (await B.call('DELETE', R + 'assignments/' + as1.id)).status === 403
+  );
+  // leaving the group takes the shared status with it
+  ok('leaving the group works', (await B.call('DELETE', R + 'members/' + B.id)).status === 200);
+  ok(
+    'and removes their shared status',
+    (await A.call('GET', R + 'assignments/' + as1.id + '/status')).json.shared.length === 0
+  );
+  await B.call('POST', 'rooms/join', { code: room.code });
+  ok(
+    'the owner deletes the assignment',
+    (await A.call('DELETE', R + 'assignments/' + as1.id)).status === 200 &&
+      (await A.call('GET', R + 'assignments')).json.assignments.length === 0
+  );
+
   B.close();
   await wait(1200);
   const membersAfterClose = (await A.call('GET', 'rooms/' + room.id + '/members')).json.members;

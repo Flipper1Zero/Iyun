@@ -10,6 +10,7 @@
 | `npm run test:layout`                                                                            | print layout family per kind of text, rema/responsa/tosefta details                                           |
 | `npm run test:compare`                                                                           | two panes, independent navigation, swap, picker, safety, phone stacking                                       |
 | `npm run test:review`                                                                            | AI checks never approve, sign-off, revoke                                                                     |
+| `npm run test:shiur`                                                                             | shiur rooms: questions, assignments with opt-in progress, recap, late joiner, teacher pointer                 |
 | `npm run test:lexicon`                                                                           | dictionary builder rules and the tap-a-word card (fixtures only)                                              |
 | `test:jump`, `test:progress`, `test:search`, `test:packs`, `test:sheet-draft`, `test:typography` | their feature areas                                                                                           |
 
