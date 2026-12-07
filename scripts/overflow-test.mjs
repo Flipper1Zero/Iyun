@@ -49,6 +49,8 @@ const PAGES = [
   'review.html?tractate=Berakhot&daf=46a',
   'compare.html',
   'notes.html',
+  'markup.html',
+  'sheet.html',
   'chavruta.html',
   'about.html',
   'privacy.html',
