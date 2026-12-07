@@ -242,6 +242,26 @@ try {
     return c.width > 0 && r.right <= c.left;
   });
   ok('the page rail does not sit on top of the open control panel', railClear);
+  // the strip says where the English comes from: a preset (draft) line is labeled a draft translation, Hebrew mode says Hebrew text
+  const prov = await dp.evaluate(() =>
+    [...document.querySelectorAll('#xlText .xl-meta .xl-prov')].map((x) => x.textContent)
+  );
+  ok(
+    'the phrase strip labels a draft translation as not reviewed',
+    prov.length === 1 && /^Draft translation/.test(prov[0]),
+    prov.join('|')
+  );
+  await dp.evaluate(() => document.getElementById('qsHebrew').click());
+  await dp.waitForTimeout(400);
+  const provHe = await dp.evaluate(() =>
+    [...document.querySelectorAll('#xlText .xl-meta .xl-prov')].map((x) => x.textContent)
+  );
+  ok(
+    'and says Hebrew text when the strip shows the Hebrew',
+    provHe.length === 1 && provHe[0] === 'Hebrew text',
+    provHe.join('|')
+  );
+  await dp.evaluate(() => document.getElementById('qsEnglish').click());
   // dialogs follow the night theme (they used to fall back to a light background under light text)
   await dp.evaluate(() => {
     document.documentElement.setAttribute('data-theme', 'night');

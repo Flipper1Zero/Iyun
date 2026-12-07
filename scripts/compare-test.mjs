@@ -231,6 +231,37 @@ try {
       da
     );
     await d.ctx.close();
+    // a daf on the left offers the same tractate in the Mishnah and the Yerushalmi on the right
+    const sg = await open(
+      '/compare.html?a=' + encodeURIComponent('gemara.html?tractate=Berakhot&daf=46a')
+    );
+    await sg.page.waitForSelector('#suggestList button', { timeout: 15000 });
+    const names = await sg.page.$$eval('#suggestList button', (b) => b.map((x) => x.textContent));
+    ok(
+      'a daf on the left suggests its Mishnah and Yerushalmi tractate',
+      names.length === 2 && /^Mishnah /.test(names[0]) && /^Talmud Yerushalmi /.test(names[1]),
+      names.join(' | ')
+    );
+    await sg.page.click('#suggestList button >> nth=0');
+    await sg.page.waitForTimeout(800);
+    const src = await sg.page.$eval('#frameB', (f) => f.getAttribute('src'));
+    ok(
+      'choosing the Mishnah opens it at chapter 1 on the right',
+      /category=Mishnah/.test(src || '') &&
+        /ref=1/.test(src || '') &&
+        (await sg.page.$eval('#suggest', (e) => e.hidden)),
+      src
+    );
+    await sg.ctx.close();
+    const bk = await open(
+      '/compare.html?a=' + encodeURIComponent('book.html?name=Bereishit&category=Tanach')
+    );
+    await bk.page.waitForTimeout(1200);
+    ok(
+      'a Tanach book on the left suggests nothing',
+      await bk.page.$eval('#suggest', (e) => e.hidden)
+    );
+    await bk.ctx.close();
   }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);

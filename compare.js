@@ -147,7 +147,45 @@
     syncUrl();
   });
 
+  // when the left side is a daf, offer the same tractate in the Mishnah and the Yerushalmi. Only the tractate is matched (no
+  // chapter mapping exists for a daf), so these open at chapter 1.
+  function suggestParallels() {
+    var m = /^gemara\.html\?(?:[^#]*&)?tractate=([^&#]+)/.exec(state.a || '');
+    var BC = window.IYUN_BOOK_CITE,
+      J = window.IYUN_DAF_JUMP;
+    if (!m || !BC || !window.IYUN_CATALOG || state.b) return;
+    var tractate = decodeURIComponent(m[1]);
+    var list = $('suggestList');
+    [
+      ['Mishnah', 'Mishnah '],
+      ['Talmud Yerushalmi', 'Yerushalmi '],
+    ].forEach(function (c) {
+      var hit = BC.parseBookCite(c[1] + tractate + ' 1', window.IYUN_CATALOG, J);
+      if (!hit || hit.category !== c[0]) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = c[0] + ' ' + hit.name;
+      b.addEventListener('click', function () {
+        state.b =
+          'book.html?name=' +
+          encodeURIComponent(hit.name) +
+          '&category=' +
+          encodeURIComponent(hit.category) +
+          '&group=' +
+          encodeURIComponent(hit.group) +
+          '&ref=1';
+        $('suggest').hidden = true;
+        show('b');
+        syncUrl();
+      });
+      list.appendChild(b);
+    });
+    $('suggest').hidden = !list.children.length;
+  }
+
   show('a');
   show('b');
   syncUrl();
+  suggestParallels();
 })();

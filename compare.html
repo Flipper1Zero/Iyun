@@ -75,6 +75,12 @@
           <datalist id="titleList"></datalist>
           <button class="btn" type="submit">Open</button>
           <p class="small" id="pickMsg" role="status"></p>
+          <div class="compare-suggest" id="suggest" hidden>
+            <p class="small" id="suggestHead">
+              Same tractate elsewhere (opens at chapter 1, then move to the chapter you want):
+            </p>
+            <div id="suggestList"></div>
+          </div>
         </form>
         <iframe id="frameB" title="Second text" hidden></iframe>
       </section>
@@ -82,6 +88,8 @@
     <script src="catalog.js"></script>
     <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
     <script src="pwa.js"></script>
     <script src="compare.js"></script>
   </body>

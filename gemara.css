@@ -2376,3 +2376,21 @@ body.is-highlighting .col-main .w {
     overflow: visible !important;
   }
 }
+
+/* where the English comes from, next to the phrase counter */
+.xl-prov {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.xl-prov-draft {
+  border-color: var(--accent, #0b66c3);
+  color: var(--accent, #0b66c3);
+}
+.xl-prov-none {
+  border-style: dashed;
+}
