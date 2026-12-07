@@ -1,0 +1,46 @@
+# Closed classrooms
+
+Status: **implemented and tested in a browser and over the API (Node server and Worker locally). Not deployed. Off by default. Not legally reviewed.** Do not enable for real students until `docs/POLICY-DRAFTS.md` has been reviewed (see `docs/LEGAL-RESEARCH.md`).
+
+## What it is
+
+A group has a `mode`: `open` (the existing kind, unchanged) or `class`. A closed classroom is for a teacher with a class. The defaults protect the students:
+
+| | Open group (unchanged) | Closed classroom |
+| --- | --- | --- |
+| Who can post messages | every member | only the owner (teacher) |
+| What a member sees in the member list | everyone, with presence | students: the teacher and themself, plus a head count. Teacher: everyone |
+| Presence ("online") events | to every member | the teacher hears about students, students hear only about the teacher, never about each other |
+| Questions | everyone sees all | a student sees only their own; the teacher sees all |
+| Question events | to everyone | to the teacher and the asker only |
+| Invite code | fixed | the owner can replace it at any time; members stay, the old code stops working |
+| Progress on assignments | opt-in, owner sees only students who opted in | same |
+| Leaving | removes membership and the member's shared progress | same |
+
+Things that were already true and still are: the teacher can remove anyone, delete the room (which deletes its messages, questions and assignments), and a member can delete their account.
+
+## The switch
+
+Creating a closed classroom is refused (`403`) unless the site sets `CLASSROOMS_ENABLED=1`:
+
+- Node server: environment variable `CLASSROOMS_ENABLED=1`.
+- Worker: a variable of the same name (`wrangler.jsonc` `vars`, or `--var CLASSROOMS_ENABLED:1` for `wrangler dev`).
+- `GET /api/status` reports `classrooms: true|false`; the group page only shows the "Closed classroom" checkbox when it is true.
+
+Existing closed classrooms keep their protections even if the flag is later turned off (the flag only gates creating new ones).
+
+## Data
+
+`migrations/0004_classroom_mode.sql` adds one column, `rooms.mode TEXT NOT NULL DEFAULT 'open'`. Additive only: nothing is rewritten or dropped, every existing room stays `open`. The Node server adds the column itself on start if it is missing. The Deploy workflow applies migrations before deploying the Worker, which is the order this code needs.
+
+Rollback: the column is harmless if the old code runs against it. To go back, deploy the previous Worker; the extra column can stay.
+
+## Permissions
+
+- Teacher = the room owner. Student = any other member. There is no separate administrator role yet; site-wide moderation is the existing `ADMIN_KEY` routes (reports of public source sheets).
+- Not built: a school-wide account or roster, co-teachers, per-student blocking or message reporting (students cannot post, so there is nothing to report in a closed classroom), age or consent collection (see the drafts), data export for a parent or school.
+
+## Tests
+
+- `npm run test:api` has a "Closed classrooms" section (member list, posting, question isolation incl. live events, presence, code rotation, outsiders, the flag off by default). Run it against the Worker too: `wrangler d1 migrations apply orbitdodge-mercava --local`, `wrangler dev --local --var ADMIN_KEY:k --var CLASSROOMS_ENABLED:1`, then `node scripts/api-test.mjs --base=http://localhost:8787 --admin-key=k`.
+- `npm run test:classroom` drives the group page with a teacher and a student.

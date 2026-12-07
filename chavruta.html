@@ -227,6 +227,11 @@
                 Join
               </button>
             </div>
+            <label id="classOpt" class="small" hidden
+              ><input type="checkbox" id="classMode" /> Closed classroom: students see only you and
+              their own questions, and only you post. For a class you teach, with your school’s
+              permission.</label
+            >
             <p id="sideMsg" class="small" role="status"></p>
           </div>
           <div id="rooms"></div>
@@ -243,9 +248,12 @@
               <h2 id="roomName" class="grow" style="margin: 0"></h2>
               <button class="btn secondary" id="inviteBtn" type="button">Copy invite link</button
               ><button class="btn secondary" id="renameBtn" type="button" hidden>Rename</button
+              ><button class="btn secondary" id="rotateBtn" type="button" hidden>
+                New invite code</button
               ><button class="btn danger" id="leaveBtn" type="button">Leave</button>
             </div>
             <p class="small muted" id="inviteCode"></p>
+            <p class="small muted" id="classNote" hidden></p>
             <div class="members" id="members" aria-label="Members"></div>
             <div class="card">
               <h3 style="margin-top: 0">Live</h3>

@@ -3,7 +3,14 @@
 // On a static host every call fails quietly and the site runs on its own, locally. Exposed as window.IYUN_CLOUD.
 (function () {
   'use strict';
-  const cloud = { available: false, ai: false, user: null, events: null, ready: null };
+  const cloud = {
+    available: false,
+    ai: false,
+    classrooms: false,
+    user: null,
+    events: null,
+    ready: null,
+  };
   // How often a signed-in page pushes its changes and pulls everyone else's.
   const SYNC_INTERVAL_MS = 8000;
   // Set once the server has answered (or not) this session, so other pages can skip the probe.
@@ -543,6 +550,7 @@
       if (!status.server) throw Error('no backend');
       cloud.available = true;
       cloud.ai = !!status.ai;
+      cloud.classrooms = !!status.classrooms;
       markCloudState(true);
       try {
         sessionStorage.setItem(PROBE_KEY, 'on');
