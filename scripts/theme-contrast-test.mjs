@@ -47,7 +47,11 @@ try {
       await p.addScriptTag({ content: axeSrc });
       const bad = await p.evaluate(async () => {
         const r = await axe.run({ runOnly: ['color-contrast'] });
-        return r.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')));
+        return r.violations.flatMap((v) =>
+          v.nodes.map(
+            (n) => n.target.join(' ') + ' (' + (n.any[0]?.message || '').slice(0, 160) + ')'
+          )
+        );
       });
       const good = bad.length === 0;
       console.log(
