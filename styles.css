@@ -552,3 +552,25 @@ body.control-hidden .control {
     padding: 36px 20px 30px;
   }
 }
+
+/* narrow phones: the four header links no longer push the page wider than the screen */
+@media (max-width: 520px) {
+  .top-right {
+    gap: 4px;
+  }
+  .apps {
+    gap: 0;
+  }
+  .apps a {
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 360px) {
+  .apps a {
+    padding: 5px 3px;
+    font-size: 12px;
+  }
+  .top-right {
+    gap: 2px;
+  }
+}
