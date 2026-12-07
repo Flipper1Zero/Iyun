@@ -520,7 +520,10 @@
       : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
-      hits.forEach((x) => books.append(bookHitLink(x)));
+      // several books can share a name (Brachot is a Mishnah, a Talmud, a Tosefta and a Yerushalmi), so say which one in the title
+      const seen = {};
+      hits.forEach((x) => (seen[x.name] = (seen[x.name] || 0) + 1));
+      hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1)));
       root.append(books);
     }
     const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
@@ -596,14 +599,14 @@
     a.append(strong, snip, small);
     return a;
   }
-  function bookHitLink(x) {
+  function bookHitLink(x, shared) {
     const a = document.createElement('a');
     a.setAttribute('role', 'option');
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
-    strong.textContent = x.name;
+    strong.textContent = shared ? x.name + ' (' + x.cat + ')' : x.name;
     const small = document.createElement('small');
-    small.textContent = x.cat + (x.he ? ' · ' + x.he : '');
+    small.textContent = shared ? x.he || '' : x.cat + (x.he ? ' · ' + x.he : '');
     a.append(strong, small);
     return a;
   }

@@ -205,6 +205,23 @@ try {
     await context.close();
   }
 
+  console.log('Home search: books that share a name say which one they are');
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(BASE + '/index.html');
+    await page.click('#searchToggle');
+    await page.fill('#searchInput', 'ברכות');
+    await page.waitForSelector('#searchResults [role="group"] a strong');
+    const titles = await page.$$eval('#searchResults [role="group"]:first-child a strong', (ns) => ns.map((n) => n.textContent));
+    const brachot = titles.filter((t) => /^Brachot/.test(t));
+    ok('several books named Brachot are found', brachot.length >= 2, titles.join(' | '));
+    ok('each one names its kind of text in the title', brachot.every((t) => /\((Mishnah|Talmud|Tosefta|Talmud Yerushalmi)\)$/.test(t)), brachot.join(' | '));
+    ok('and the titles are all different', new Set(brachot).size === brachot.length);
+    await context.close();
+  }
+
   console.log('Search with the service worker running');
   {
     const context = await browser.newContext({ viewport: { width: 1300, height: 900 } });

@@ -59,21 +59,23 @@
       <button
         class="chrome-button menu-toggle"
         id="menuToggle"
-        aria-label="Open book browser"
+        title="Open book browser" aria-label="Open book browser"
         aria-expanded="false"
       >
         <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
       <a class="brand" href="index.html">Iyun</a>
       <nav class="header-actions" aria-label="Account and search">
-        <a class="text-button" href="notes.html" data-i18n="nav.notes">Notes</a
+        <a class="text-button" href="daf-yomi.html" data-i18n="nav.dafyomi">Daf Yomi</a
+        ><span class="separator">|</span
+        ><a class="text-button" href="notes.html" data-i18n="nav.notes">Notes</a
         ><span class="separator" data-cloud-only>|</span>
         <span class="account-links" data-cloud-only
           ><button id="signIn" class="text-button" data-i18n="nav.signin">Sign in</button
           ><span class="separator">|</span
           ><button id="signUp" class="text-button" data-i18n="nav.signup">Sign up</button></span
         >
-        <button class="chrome-button search-toggle" id="searchToggle" aria-label="Search">⌕</button>
+        <button class="chrome-button search-toggle" id="searchToggle" title="Search" aria-label="Search">⌕</button>
         <button
           class="chrome-button"
           id="languageToggle"
@@ -93,6 +95,7 @@
             href="book.html?name=Bereishit&amp;category=Tanach"
             data-i18n="home.parasha"
             >Weekly Parasha</a
+          ><a href="daf-yomi.html" data-i18n="nav.dafyomi">Daf Yomi</a
           ><a id="todayDaf" href="gemara.html?daf=2a" data-i18n="home.daf">Today's Daf</a>
         </div>
         <div class="hero-center">
@@ -102,7 +105,7 @@
           </p>
           <div class="resume-slot" id="resumeSlot"></div>
           <div class="hero-apps" id="heroApps"></div>
-          <a href="#discover" class="hero-down" aria-label="Explore">⌄</a>
+          <a href="#discover" class="hero-down" title="Explore" aria-label="Explore">⌄</a>
         </div>
       </section>
       <section class="feature feature-intro" id="discover">
