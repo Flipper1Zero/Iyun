@@ -40,13 +40,15 @@ Not verified from the audit: shared link highlights its passage; markup colors a
 Because the audit ranks trust indicators P0, item 5 should move up to second after reading position.
 
 
-1. **Restore reading position on reload and when returning to a daf** — a student interrupted mid-daf loses their place; every audit persona hit it.
-2. **Ship the dictionary to production** (item 1 above) — the headline "tap a word" feature is empty on the live site.
-3. **Collapse the markup bar on phones** (hide highlighter/statement tools until asked) — it now takes about 136px of an 800px screen; reading space matters more than markup on a phone.
-4. **Hebrew search noise** — fuzzy matching returns unrelated results for short Hebrew queries.
-5. **Per-segment coverage indicators and edition badges** — students cannot tell which parts have translation or which edition they are reading.
+1. ~~Restore reading position on reload~~ — done (PR #33, `test:panes`).
+2. **Ship the dictionary to production** — needs an owner decision (source dump, license check, build in deploy), see docs/DICTIONARY.md. Blocked, not started.
+3. ~~Collapse the markup bar on phones~~ — done (two rows, highlighter folded until asked).
+4. ~~Hebrew search noise~~ — fuzzy title matching now only for queries of 6+ characters (`test:search`).
+5. Per-segment coverage: the markup dialog now lists which layers have translation and markup for the daf (done); per-phrase badges and edition indicators on the page itself are still open.
 6. ~~Recent dapim list on home~~ — done: the last five dapim opened on this device sit under "Continue learning" (local only, not synced; `test:cite`).
 7. Parallel-source pane, curated outline, class/invite flows — later; no student evidence yet.
+8. Content-security-policy: needs a nonce or hash pass first, pages use inline scripts (`gemara.html`, `privacy.html`).
+9. Compare page Hebrew chrome and right-to-left layout mirroring — needs Hebrew wording (ChatGPT's) before wiring.
 
 ## Not started on purpose
 Lessons, AI features, full Mercava parity.
