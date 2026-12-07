@@ -123,6 +123,30 @@ try {
       );
     await ctx.close();
   }
+  // slow connection: the daf page says it is loading and keeps the phone control panel out of the way until the text arrives
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const p = await ctx.newPage();
+    await p.route(/\/(texts|annotations|api)\//, async (r) => {
+      await new Promise((s) => setTimeout(s, 2500));
+      r.continue();
+    });
+    await p.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a', { waitUntil: 'commit' });
+    await p.waitForTimeout(1200);
+    const st = await p.evaluate(() => ({
+      note: /Loading the daf/.test(document.body.innerText),
+      hidden: document.body.classList.contains('control-hidden'),
+    }));
+    ok(
+      'daf page shows a loading note and no open control panel while the text is slow',
+      st.note && st.hidden,
+      JSON.stringify(st)
+    );
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.kill();
