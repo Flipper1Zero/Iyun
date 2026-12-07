@@ -2350,3 +2350,29 @@ body.is-highlighting .col-main .w {
     system-ui,
     sans-serif;
 }
+
+/* printing a daf: just the page itself, scaled to fit the paper width (the toolbars and floating buttons are screen only) */
+@media print {
+  .markbar,
+  .xlation,
+  .page-rail,
+  .review-chip,
+  .review-chip-bar,
+  .rc-dialog,
+  .pn-card,
+  .lex-card,
+  .control,
+  #controlCenter,
+  .golem-fab,
+  .fab-apps,
+  .quick-toggle,
+  .quick {
+    display: none !important;
+  }
+  .daf {
+    zoom: 0.64 !important;
+  }
+  .reader {
+    overflow: visible !important;
+  }
+}
