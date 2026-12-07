@@ -1,0 +1,104 @@
+// every main page at 320, 390 and 768 px wide: no sideways page scroll, no script or console errors, no 4xx/5xx
+// run: node scripts/overflow-test.mjs   (needs the built library + playwright)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  if (!condition) console.log('  ✗ ' + name + (detail ? '  → ' + detail : ''));
+}
+const PORT = 8750 + Math.floor(Math.random() * 40),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'overflow-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const PAGES = [
+  'index.html',
+  'gemara.html?tractate=Berakhot&daf=46a',
+  'gemara.html?tractate=Shabbat&daf=10b',
+  'book.html?name=Bereishit&category=Tanach&group=Torah&ref=1',
+  'book.html?name=Brachot&category=Mishnah&group=Zeraim&ref=1',
+  'book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=1',
+  'book.html?name=Siddur%20Ashkenaz&category=Tefilla',
+  'daf-yomi.html',
+  'review.html?tractate=Berakhot&daf=46a',
+  'compare.html',
+  'notes.html',
+  'chavruta.html',
+  'about.html',
+  'privacy.html',
+  'terms.html',
+];
+const browser = await chromium.launch();
+try {
+  for (const [w, h] of [
+    [320, 640],
+    [390, 800],
+    [768, 1024],
+  ]) {
+    const ctx = await browser.newContext({
+      viewport: { width: w, height: h },
+      isMobile: w < 600,
+      hasTouch: w < 600,
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(e.message));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 80));
+    });
+    for (const u of PAGES) {
+      errs.length = 0;
+      const res = await page.goto(BASE + '/' + u).catch(() => null);
+      await page.waitForTimeout(700);
+      const o = await page.evaluate(() => ({
+        extra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }));
+      ok(
+        w + 'px ' + u + ' loads cleanly and does not scroll sideways',
+        res && res.status() < 400 && o.extra <= 1 && errs.length === 0,
+        'status ' +
+          (res && res.status()) +
+          ', ' +
+          o.extra +
+          'px extra, ' +
+          errs.slice(0, 2).join(' | ')
+      );
+    }
+    await ctx.close();
+  }
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log(failed ? failed + ' failed of ' + total : 'All ' + total + ' checks passed');
+process.exit(failed ? 1 : 0);
