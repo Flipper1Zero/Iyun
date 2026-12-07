@@ -118,7 +118,11 @@
     var r = cleanRecord(record),
       learned = Object.keys(r.learned).length,
       total = Math.max(r.total, learned);
-    return { learned: learned, total: total, percent: total ? Math.round((learned / total) * 100) : 0 };
+    return {
+      learned: learned,
+      total: total,
+      percent: total ? Math.round((learned / total) * 100) : 0,
+    };
   }
 
   // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global)
@@ -221,7 +225,12 @@
     try {
       store = makeStore(root.localStorage);
     } catch (e) {
-      store = makeStore({ length: 0, key: function () {}, getItem: function () {}, setItem: function () {} });
+      store = makeStore({
+        length: 0,
+        key: function () {},
+        getItem: function () {},
+        setItem: function () {},
+      });
     }
     Object.keys(store).forEach(function (k) {
       api[k] = store[k];
@@ -229,7 +238,9 @@
     // link to the daf reader for a tractate + amud
     api.href = function (title, daf) {
       return (
-        'gemara.html?tractate=' + encodeURIComponent(title) + (daf ? '&daf=' + encodeURIComponent(daf) : '')
+        'gemara.html?tractate=' +
+        encodeURIComponent(title) +
+        (daf ? '&daf=' + encodeURIComponent(daf) : '')
       );
     };
     // library menus use catalog names like "Hullin" or "Brachot" but the reader saves progress under the librarys own title ("Chullin", "Berakhot")
@@ -238,6 +249,32 @@
       var names = root.IYUN_LIB && root.IYUN_LIB.names && root.IYUN_LIB.names.names,
         hit = names && names[name];
       return (hit && !hit.missing && hit.title) || name;
+    };
+    // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
+    var RECENT_KEY = 'iyun.recent.v1';
+    api.recent = function () {
+      try {
+        var v = JSON.parse(root.localStorage.getItem(RECENT_KEY) || '[]');
+        return Array.isArray(v)
+          ? v
+              .filter(function (r) {
+                return r && typeof r.title === 'string' && /^\d+[ab]$/.test(r.daf);
+              })
+              .slice(0, 6)
+          : [];
+      } catch (e) {
+        return [];
+      }
+    };
+    api.pushRecent = function (title, daf) {
+      if (!title || !/^\d+[ab]$/.test(daf || '')) return;
+      var list = api.recent().filter(function (r) {
+        return !(r.title === title && r.daf === daf);
+      });
+      list.unshift({ title: title, daf: daf });
+      try {
+        root.localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+      } catch (e) {}
     };
     // thin progress bar for the library grids, or null when nothings learned yet
     api.miniBar = function (title) {

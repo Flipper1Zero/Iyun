@@ -1109,3 +1109,25 @@ html.cloud-off [data-cloud-only] {
     min-height: 44px;
   }
 }
+
+.recent-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin: -26px 0 36px;
+  font-size: 13px;
+  color: #b9c2de;
+}
+.recent-row a {
+  color: #eef2ff;
+  border: 1px solid #8c9bf355;
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 24px;
+}
+.recent-row a:hover,
+.recent-row a:focus-visible {
+  background: #ffffff22;
+}

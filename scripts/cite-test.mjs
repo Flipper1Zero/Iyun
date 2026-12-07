@@ -105,7 +105,11 @@ try {
   await search('Berachos 46a');
   await page.click('#searchResults [role=option]');
   await page.waitForSelector('#colMain .w');
-  ok('the link opens 46a', (await where()) === 'Berakhot 46a' && (await head()) === 'מו', await where());
+  ok(
+    'the link opens 46a',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו',
+    await where()
+  );
   await page.reload();
   await page.waitForSelector('#colMain .w');
   ok('reload stays on 46a', (await where()) === 'Berakhot 46a');
@@ -140,6 +144,28 @@ try {
     /99a is not in this edition/.test(await page.textContent('#toast'))
   );
 
+  console.log('recently opened');
+  await page.evaluate(() => localStorage.removeItem('iyun.recent.v1')); // earlier checks opened other dapim
+  for (const d of ['2a', '46a', '47b']) {
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + d);
+    await page.waitForSelector('#colMain .w');
+    await page.waitForTimeout(300);
+  }
+  await page.goto(BASE + '/index.html');
+  await page.waitForSelector('.recent-row a');
+  const recent = await page.$$eval('.recent-row a', (a) =>
+    a.map((x) => [x.textContent, x.getAttribute('href')])
+  );
+  ok(
+    'home lists the dapim opened before the one it offers to continue, newest first',
+    JSON.stringify(recent.map((r) => r[0])) === JSON.stringify(['Berakhot 46a', 'Berakhot 2a']) &&
+      /Berakhot 47b/.test(await page.textContent('.resume-card')),
+    JSON.stringify(recent)
+  );
+  await page.click('.recent-row a');
+  await page.waitForSelector('#colMain .w');
+  ok('a recent link opens that daf', (await where()) === 'Berakhot 46a', await where());
+
   console.log('other texts keep their own numbering');
   const book = async (q) => {
     await page.goto(BASE + '/book.html?' + q);
@@ -162,7 +188,11 @@ try {
   r = await book('name=Bereishit&category=Tanach&ref=99');
   ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
   r = await book('name=Siddur%20Ashkenaz&category=Tefilla');
-  ok('Siddur opens on a named prayer, not a daf', /Modeh Ani/i.test(r.h1) && !r.note, JSON.stringify(r));
+  ok(
+    'Siddur opens on a named prayer, not a daf',
+    /Modeh Ani/i.test(r.h1) && !r.note,
+    JSON.stringify(r)
+  );
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } catch (e) {

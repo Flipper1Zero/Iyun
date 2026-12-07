@@ -80,9 +80,30 @@
     }
     return a;
   }
+  // the last few dapim opened on this device, under the continue card
+  function recentRow(skip) {
+    const list = ((progress && progress.recent && progress.recent()) || []).filter(
+      (r) => !(skip && r.title === skip.title && r.daf === skip.daf)
+    );
+    if (!list.length) return null;
+    const row = document.createElement('nav');
+    row.className = 'recent-row';
+    row.setAttribute('aria-label', 'Recently opened');
+    const label = document.createElement('span');
+    label.textContent = 'Recent';
+    row.append(label);
+    list.slice(0, 5).forEach((r) => {
+      const a = document.createElement('a');
+      a.href = progress.href(r.title, r.daf);
+      a.textContent = r.title + ' ' + r.daf;
+      row.append(a);
+    });
+    return row;
+  }
   function renderResume() {
     const link = resumeLink('resume-card');
-    $('resumeSlot').replaceChildren(...(link ? [link] : []));
+    const recents = recentRow(progress && progress.last && progress.last());
+    $('resumeSlot').replaceChildren(...(link ? [link] : []), ...(recents ? [recents] : []));
   }
   renderResume();
   window.addEventListener('iyun:progress', () => {

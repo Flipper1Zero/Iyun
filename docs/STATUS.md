@@ -58,7 +58,8 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - The markup dialog counts Gemara, Rashi and Tosafot translations and markup phrases per daf, so a missing layer reads "none yet (0 of 4)" (`test:chip`).
 - On phones the highlighter and statement tools sit behind a Highlight button (`test:pnotes`).
 - A phrase note that cannot be stored keeps its card open and says why (`test:pnotes`).
-- Service worker `v28`.
+- Home lists the last five dapim opened on this device under "Continue learning" (local only, not synced; `test:cite`).
+- Service worker `v29`.
 
 ## Backlog (not started unless marked)
 

@@ -72,18 +72,23 @@
       bar.firstElementChild.style.width = sum.percent + '%';
     }
     if ($('progressText'))
-      $('progressText').textContent = sum.learned + ' of ' + sum.total + ' amudim · ' + sum.percent + '%';
+      $('progressText').textContent =
+        sum.learned + ' of ' + sum.total + ' amudim · ' + sum.percent + '%';
     var toggle = $('learnedToggle');
     if (toggle) {
       toggle.setAttribute('aria-pressed', here ? 'true' : 'false');
-      toggle.textContent = here ? '✓ ' + current + ' is learned' : 'Mark ' + current + ' as learned';
+      toggle.textContent = here
+        ? '✓ ' + current + ' is learned'
+        : 'Mark ' + current + ' as learned';
     }
     ['learnedBtn', 'qsLearned'].forEach(function (id) {
       var b = $(id);
       if (!b) return;
       b.setAttribute('aria-pressed', here ? 'true' : 'false');
       b.classList.toggle('active', here);
-      b.title = here ? title + ' ' + current + ' is learned. Click to clear it.' : 'Mark this amud as learned';
+      b.title = here
+        ? title + ' ' + current + ' is learned. Click to clear it.'
+        : 'Mark this amud as learned';
     });
     if ($('autoLearn')) $('autoLearn').checked = autoOn();
     renderChecklist(record);
@@ -118,6 +123,7 @@
     secondsHere = 0;
     noteActivity();
     P.setLast(title, current);
+    P.pushRecent(title, current);
     render();
   });
   // another tab or the cloud sync changed progress
@@ -143,7 +149,8 @@
       } catch (e) {}
     });
   document.addEventListener('keydown', function (e) {
-    var typing = /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
+    var typing =
+      /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
     if (typing || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     var overlay = $('searchOverlay');
     if (overlay && !overlay.hidden) return;
@@ -152,5 +159,6 @@
 
   P.setTotal(title, dafs.length);
   P.setLast(title, current);
+  P.pushRecent(title, current);
   render();
 })();

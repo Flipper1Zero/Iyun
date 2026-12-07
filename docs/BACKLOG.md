@@ -45,7 +45,7 @@ Because the audit ranks trust indicators P0, item 5 should move up to second aft
 3. **Collapse the markup bar on phones** (hide highlighter/statement tools until asked) — it now takes about 136px of an 800px screen; reading space matters more than markup on a phone.
 4. **Hebrew search noise** — fuzzy matching returns unrelated results for short Hebrew queries.
 5. **Per-segment coverage indicators and edition badges** — students cannot tell which parts have translation or which edition they are reading.
-6. **Recent dapim list on home** — returning students re-type citations.
+6. ~~Recent dapim list on home~~ — done: the last five dapim opened on this device sit under "Continue learning" (local only, not synced; `test:cite`).
 7. Parallel-source pane, curated outline, class/invite flows — later; no student evidence yet.
 
 ## Not started on purpose
