@@ -11,12 +11,13 @@
 | `npm run test:compare`                                                                           | two panes, independent navigation, swap, picker, safety, phone stacking                                       |
 | `npm run test:review`                                                                            | AI checks never approve, sign-off, revoke                                                                     |
 | `npm run test:shiur`                                                                             | shiur rooms: questions, assignments with opt-in progress, recap, late joiner, teacher pointer                 |
+| `npm run test:pnotes`                                                                            | phrase notes: pick, save, edit, re-anchor, detach, export and import                                          |
 | `npm run test:lexicon`                                                                           | dictionary builder rules and the tap-a-word card (fixtures only)                                              |
 | `test:jump`, `test:progress`, `test:search`, `test:packs`, `test:sheet-draft`, `test:typography` | their feature areas                                                                                           |
 
 ## Gaps no automated test can close (need a real device)
 
-1. **Long-press selection on a phone.** Headless Chromium has no touch text selection, so the phrase-selection gesture planned for phrase notes cannot be verified here.
+1. **Touch selection on a phone.** Phrase notes use two taps (not long-press), which headless Chromium can exercise, but how it feels on a real phone is only covered by the checklist below (the owner reported the first checklist run passed).
 2. **A real screen reader.** axe finds missing names, roles and contrast, but not whether VoiceOver/TalkBack/NVDA read a daf in a sensible order.
 3. **Printed-edition fidelity.** Layouts were checked against the data, not against a physical page.
 4. **Real network conditions:** offline packs on a flaky connection, service-worker updates on an old installed copy.

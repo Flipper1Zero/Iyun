@@ -308,6 +308,7 @@
     });
     c.appendChild(seg);
     applyMode();
+    if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
   }
 
   // Commentary is split into one span per word so it can wrap around the columns.
@@ -680,6 +681,10 @@
     }
     if (window.IYUN_POINTER && window.IYUN_POINTER.picking()) {
       window.IYUN_POINTER.pick(w);
+      return;
+    }
+    if (window.IYUN_PN && window.IYUN_PN.active()) {
+      window.IYUN_PN.pick(w);
       return;
     }
     if (activeHl) {
