@@ -103,18 +103,8 @@
     var marks = window.IYUN_DEFAULT_MARKS && window.IYUN_DEFAULT_MARKS[id];
     var n = marks && marks.ranges ? marks.ranges.length : 0;
     return [
-      line(
-        'Gemara translation',
-        withEn(D.translations),
-        (D.translations || []).length,
-        'none'
-      ),
-      line(
-        'Rashi translation',
-        withEn(D.rashi),
-        (D.rashi || []).length,
-        'no Rashi on this daf'
-      ),
+      line('Gemara translation', withEn(D.translations), (D.translations || []).length, 'none'),
+      line('Rashi translation', withEn(D.rashi), (D.rashi || []).length, 'no Rashi on this daf'),
       line(
         'Tosafot translation',
         withEn(D.tosafot),
@@ -205,8 +195,25 @@
       dialog.className = 'rc-dialog';
       dialog.setAttribute('role', 'dialog');
       dialog.setAttribute('aria-labelledby', 'rcTitle');
+      dialog.setAttribute('aria-modal', 'true');
+      // focus stays in the dialog while it is open (tab wraps), so a keyboard user cannot end up behind it
       dialog.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') close();
+        if (e.key !== 'Tab') return;
+        var items = dialog.querySelectorAll('button, a[href]');
+        if (!items.length) return;
+        var first = items[0],
+          last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+      // escape closes it wherever focus is
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dialog && !dialog.hidden) close();
       });
       document.body.appendChild(dialog);
     }
