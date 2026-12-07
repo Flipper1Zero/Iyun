@@ -10,7 +10,7 @@ Single place to resume from. Updated with each stage. Status words are used stri
 | Item | State |
 | --- | --- |
 | Live site service worker | `v7` (checked 2026-12-07) |
-| `main` service worker | `v18` |
+| `main` service worker | `v24` |
 | What that means | The live site is about seven releases behind `main`. It does not have the Daf Yomi page (404), the phone single-column reader, phrase notes, shiur rooms, the dictionary card, or compare. |
 | Why it is not deployed | **Blocked.** This environment has no Cloudflare credentials (`wrangler whoami`: not authenticated), and the proxy refuses `gh api` calls under `actions/` (secrets, dispatch), so the Deploy workflow cannot be started from here. |
 | What unblocks it | Someone with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` runs Actions, Deploy, Run workflow. The workflow applies D1 migrations (including `0003_shiur_assignments.sql`, new tables only) and rebuilds the library. The dictionary is built by `scripts/fetch-jastrow.mjs` + `scripts/build-lexicon.mjs` and is not in `deploy.yml` yet (see backlog). |
@@ -44,7 +44,18 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Stage 4: closed classrooms behind `CLASSROOMS_ENABLED=1` (off by default; both Node server and Worker; migration `0004_classroom_mode.sql`) (PR #24, `test:classroom`); legal research and draft policies in `docs/LEGAL-RESEARCH.md`, `docs/POLICY-DRAFTS.md`, `docs/CLASSROOMS.md`. **Drafts only: not legal advice, need professional review before any real school or minor uses classrooms.**
 - Per-category load audit: see `docs/AUDIT.md`.
 
+## Katz-student benchmark round (merged in PR #29; Auto-tested and Browser-tested at 390 px and 1280 px; not Human verified, not Production deployed)
+
+- Citation search: "Berachos / Berakhot / Brachot 46a" and the Hebrew form resolve to the same daf from home search; direct links in any spelling are corrected; Back/Forward walk between dapim; a missing daf or section says so (`test:cite`, 25 checks, `test:jump`, 268 checks).
+- Dictionary: a failed shard request now says the entry could not be loaded instead of "No dictionary entry" (`test:lexicon`, 28 checks).
+- Phone notes: the Phrase note and Notes buttons were off-screen on phones. The markup bar is now two rows there. Save, refresh, underline restored and Notes list scrolls to the passage (`test:pnotes`, phone block, 23 checks).
+- Screenshots: `docs/screens/` (index in `docs/screens/README.md`).
+- Ranked findings and the mapping to the audit's P0/P1/P2 table: `docs/BACKLOG.md`.
+
 ## Backlog (not started unless marked)
+
+Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; items 3 is done.
+
 
 1. Add the dictionary build to `deploy.yml` so a deploy includes it.
 2. Persona audits (Katz student, rebbe, teacher, Daf Yomi learner, first-time visitor, mobile-only, accessibility) against a current build, plus per-book content checks.
