@@ -215,6 +215,25 @@ try {
       (e) => getComputedStyle(e).display === 'none' || e.getBoundingClientRect().width === 0
     )
   );
+  // each argument role has its own line style, so no role is told apart by color alone
+  await dp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a'); // this daf uses every role
+  await dp.waitForSelector('#colMain .w', { timeout: 20000 });
+  await dp.click('#mbModes [data-mode=all]');
+  await dp.waitForTimeout(400);
+  const lines = await dp.evaluate(() => {
+    const o = {};
+    document.querySelectorAll('#colMain .w[data-cat]').forEach((w) => {
+      const c = getComputedStyle(w);
+      o[w.dataset.cat] = c.textDecorationLine + ' ' + c.textDecorationStyle;
+    });
+    return o;
+  });
+  const kinds = new Set(Object.values(lines).filter((v) => !v.startsWith('none')));
+  ok(
+    'the five non-default roles each get a different line style',
+    kinds.size === 5,
+    JSON.stringify(lines)
+  );
   await d.close();
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
