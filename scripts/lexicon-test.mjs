@@ -284,7 +284,38 @@ try {
     });
     await page.click('#colMain .w >> nth=5');
     await page.waitForTimeout(500);
-    ok('a word with no entry shows nothing', await page.$eval('.lex-card', (c) => c.hidden));
+    ok(
+      'a word with no entry says so (not silence) and takes no definition',
+      await page.$eval(
+        '.lex-card',
+        (c) => !c.hidden && /No dictionary entry/.test(c.innerText) && !c.querySelector('.lex-def')
+      )
+    );
+    // an inflected word: the stem (plural ending dropped) is found, and the card says it is a guess
+    const inflected = await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#colMain .w')];
+      const i = ws.findIndex((w) => {
+        const k = window.IYUN_LEX.keyNorm(w.textContent);
+        return k.length >= 5 && /(ימ|ות)$/.test(k) && !/^[והדבלמכש]/.test(k);
+      });
+      if (i < 0) return null;
+      const k = window.IYUN_LEX.keyNorm(ws[i].textContent);
+      window.__fixKey = k.slice(0, -2);
+      return i;
+    });
+    ok('the daf has a plural word to test with', inflected !== null);
+    if (inflected !== null) {
+      await page.evaluate((i) => document.querySelectorAll('#colMain .w')[i].click(), inflected);
+      await page.waitForFunction(() => document.querySelector('.lex-card .lex-def'), null, {
+        timeout: 8000,
+      });
+      const guess = await page.$eval('.lex-card', (c) => c.innerText);
+      ok(
+        'an inflected word falls back to its stem and is marked as a guess',
+        /FIXTURE/.test(guess) && /No exact entry/.test(guess),
+        guess
+      );
+    }
     ok('no script errors with a dictionary', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

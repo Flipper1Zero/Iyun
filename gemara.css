@@ -1487,6 +1487,11 @@ body.control-hidden .control {
   .wordmark {
     display: block;
     font-size: 18px;
+    /* in the flow, not centered over the controls (it sat on the search icon at 390px) */
+    position: static;
+    transform: none;
+    pointer-events: auto;
+    margin-inline-start: 4px;
   }
   .top-right {
     gap: 6px;
@@ -2224,4 +2229,11 @@ body.is-marking .col-main .w {
 }
 body.is-highlighting .col-main .w {
   cursor: crosshair;
+}
+
+/* very narrow phones: no room for the wordmark next to the controls, the book browser button still goes home */
+@media (max-width: 359px) {
+  .topbar .wordmark {
+    display: none;
+  }
 }

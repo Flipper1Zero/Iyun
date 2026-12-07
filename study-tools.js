@@ -598,10 +598,12 @@
   // Search for passages on this daf. The AI question is added later, once
   // cloud.js reports whether this user can ask it.
   function renderGolem() {
-    paragraph('Find a passage locally, or ask an AI question when the server has an API key.');
+    paragraph(
+      'Search this daf for a word or phrase. Asking an AI question is available only where the site has it turned on.'
+    );
     var input = node('input');
     input.type = 'search';
-    input.placeholder = 'Ask about a word or phrase…';
+    input.placeholder = 'Search this daf…';
     content.appendChild(input);
     var list = node('div', 'tool-list');
     content.appendChild(list);
@@ -624,8 +626,16 @@
     if (cloud)
       cloud.ready.then(function () {
         if (currentTool !== 'golem') return;
-        if (!cloud.user || !cloud.ai) {
-          paragraph('AI answers require a signed-in account and a server API key.');
+        if (!cloud.ai) {
+          paragraph(
+            'AI questions are not turned on for this site. Passage search above still works.'
+          );
+          return;
+        }
+        if (!cloud.user) {
+          paragraph(
+            'Sign in to ask an AI question. Passage search above works without an account.'
+          );
           return;
         }
         mountAskGolem(input);
