@@ -54,7 +54,7 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 
 ## Backlog (not started unless marked)
 
-Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; items 3 is done.
+Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
 
 
 1. Add the dictionary build to `deploy.yml` so a deploy includes it.
