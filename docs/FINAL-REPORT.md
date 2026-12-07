@@ -29,4 +29,4 @@ The test suite is 22 scripts, all run in CI (`.github/workflows/ci.yml`). Each f
 
 ## To resume
 
-`git pull`, then `npm install`, `npm run build` (needs the Sefaria export), `node server.js`. Run any suite with `npm run test:<name>`; the CI workflow lists them all. Bump `VERSION` in `sw.js` whenever a precached file changes and run `npm run check:precache`.
+`git pull`, then `npm run build` (downloads the open texts and builds the library), then `npm start`. Run any suite with `npm run test:<name>`; the CI workflow lists them all. Bump `VERSION` in `sw.js` whenever a precached file changes and run `npm run check:precache`.
