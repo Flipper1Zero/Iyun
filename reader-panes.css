@@ -1,0 +1,57 @@
+/* tab bar for reading mode, see reader-panes.js. it only exists in reading mode (phones + narrow windows) */
+.pane-tabs {
+  display: none;
+}
+body.reading-mode .pane-tabs {
+  display: flex;
+  gap: 4px;
+  /* fixed, not sticky: .reader is an overflow container that never scrolls, so sticky has nothing to stick to */
+  position: fixed;
+  top: 50px; /* under the top bar */
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  padding: 6px max(12px, calc((100vw - 760px) / 2));
+  background: var(--chrome, var(--paper, #fff));
+  border-bottom: 1px solid var(--rule, #d8d0bd);
+}
+/* room for the fixed bar so the daf heading isn't under it */
+body.reading-mode .daf {
+  padding-top: 58px;
+}
+.pane-tab {
+  flex: 1 1 0;
+  min-height: 44px; /* touch target */
+  padding: 0 8px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft, #555);
+  font:
+    600 14px 'Open Sans',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.pane-tab[hidden] {
+  display: none;
+}
+.pane-tab[aria-selected='true'] {
+  color: var(--accent, #0b66c3);
+  border-color: color-mix(in srgb, var(--accent, #0b66c3) 45%, transparent);
+  background: color-mix(in srgb, var(--accent, #0b66c3) 10%, transparent);
+}
+.pane-tab:focus-visible {
+  outline: 2px solid var(--accent, #0b66c3);
+  outline-offset: 2px;
+}
+/* one pane at a time, "All" leaves the stacked page alone */
+body.reading-mode[data-pane='gemara'] #colRashi,
+body.reading-mode[data-pane='gemara'] #colTosafot,
+body.reading-mode[data-pane='rashi'] #colMain,
+body.reading-mode[data-pane='rashi'] #colTosafot,
+body.reading-mode[data-pane='tosafot'] #colMain,
+body.reading-mode[data-pane='tosafot'] #colRashi {
+  display: none;
+}
