@@ -75,6 +75,14 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Night-theme fix: the markup dialog, note card and dictionary card used an undefined `--paper` color and showed light backgrounds under light text. They now use the page panel color (axe contrast probe clean in light, night and sepia, phone and desktop).
 - Data layout is documented in `docs/DATA-LAYOUT.md`. Service worker is at v37.
 
+## Robustness round (merged in PRs #36-#40; Auto-tested and Browser-tested; not Human verified, not Production deployed)
+
+- Blocked, full or corrupt browser storage no longer breaks the daf, book, notes or compare pages (`npm run test:storage`, 27 checks, in CI).
+- When texts or the api cannot be reached the book page offers "Try again" and compare says the library list is unavailable; a slow daf load shows "Loading the daf…" and keeps the phone control panel closed.
+- Header links fit 320 px on the markup page; a printed daf fits the paper and drops the toolbars and floating buttons (`npm run test:overflow`, 52 checks).
+- Checked with no change needed: Hebrew interface (no overflow or script errors on any page at 320, 390 and 1280 px) and keyboard focus (every tab stop on the main pages shows a ring).
+- Open: `compare.html` does not load the language script, so its chrome is English only (needs Hebrew wording, which is ChatGPT's); the interface is translated but the layout is not mirrored right-to-left; book and review pages were not inspected in print beyond producing a PDF. Service worker is at v43.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
