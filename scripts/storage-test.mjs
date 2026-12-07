@@ -89,6 +89,40 @@ try {
       await ctx.close();
     }
   }
+  // the texts and api are unreachable: pages say so and offer a retry instead of sitting on "Loading…" or failing quietly
+  for (const [f, label] of [
+    ['book.html?name=Bereishit&category=Tanach&group=Torah&ref=1', 'book page'],
+    ['compare.html', 'compare page'],
+  ]) {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const p = await ctx.newPage();
+    const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message.slice(0, 100)));
+    await p.route(/\/(texts|annotations|api)\//, (r) => r.abort());
+    await p.goto(BASE + '/' + f);
+    await p.waitForTimeout(1500);
+    const st = await p.evaluate(() => ({
+      loading: /Loading…/.test(document.body.innerText),
+      retry: !!document.querySelector('.retry'),
+      msg: (document.getElementById('pickMsg') || {}).textContent || '',
+    }));
+    if (label === 'book page')
+      ok(
+        'book page offers a retry and stops saying Loading when the text will not load',
+        st.retry && !st.loading,
+        JSON.stringify(st)
+      );
+    else
+      ok(
+        'compare page says when the library list will not load, with no script error',
+        !!st.msg && !errs.length,
+        JSON.stringify(st) + errs[0]
+      );
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.kill();

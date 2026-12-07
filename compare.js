@@ -98,26 +98,32 @@
   // second text picker: any single book in the library or any Bavli tractate
   var titles = null,
     tractates = {};
-  window.IYUN_LIB.load().then(function (s) {
-    var books = Object.keys(s.books || {});
-    var dafs = Object.keys(s.dafs || {});
-    dafs.forEach(function (d) {
-      tractates[d] = true;
-    });
-    tractates.Berakhot = true;
-    titles = {};
-    books.concat(dafs, ['Berakhot']).forEach(function (t) {
-      titles[t] = true;
-    });
-    var list = $('titleList');
-    Object.keys(titles)
-      .sort()
-      .forEach(function (t) {
-        var o = document.createElement('option');
-        o.value = t;
-        list.appendChild(o);
+  window.IYUN_LIB.load()
+    .then(function (s) {
+      var books = Object.keys(s.books || {});
+      var dafs = Object.keys(s.dafs || {});
+      dafs.forEach(function (d) {
+        tractates[d] = true;
       });
-  });
+      tractates.Berakhot = true;
+      titles = {};
+      books.concat(dafs, ['Berakhot']).forEach(function (t) {
+        titles[t] = true;
+      });
+      var list = $('titleList');
+      Object.keys(titles)
+        .sort()
+        .forEach(function (t) {
+          var o = document.createElement('option');
+          o.value = t;
+          list.appendChild(o);
+        });
+    })
+    .catch(function () {
+      // library list did not load (offline?), the picker says so instead of failing quietly
+      $('pickMsg').textContent =
+        'The library list could not be loaded. Check your connection and reload to pick a second text.';
+    });
   function addressFor(title) {
     if (tractates[title]) return 'gemara.html?tractate=' + encodeURIComponent(title);
     return (

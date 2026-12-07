@@ -129,6 +129,13 @@
           ? 'You are offline and this book is not saved on this device yet. When you are back online, open it once and it will work offline from then on.'
           : 'This book could not be loaded. Check your connection and try again.';
       $('sourceInfo').textContent = '';
+      $('reference').textContent = '';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'retry';
+      retry.textContent = 'Try again';
+      retry.onclick = () => location.reload();
+      $('bookText').append(retry);
       console.warn('book load failed:', e.message);
     }
   }
