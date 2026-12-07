@@ -274,6 +274,10 @@
   transform: translateY(-50%);
   z-index: 20;
 }
+/* with the control panel open the rail sits left of it, not on top of its text */
+body:not(.control-hidden) .page-rail {
+  right: calc(var(--control-w, 300px) + 14px) !important;
+}
 .rail-chev {
   border: 0 !important;
   background: none !important;

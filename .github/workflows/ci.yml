@@ -68,6 +68,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
+        run: npm run test:overflow
       - name: Accessibility (axe-core, serious and critical issues fail)
         run: npm run test:a11y
       - name: Smoke tests

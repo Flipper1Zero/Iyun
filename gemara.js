@@ -1405,7 +1405,9 @@
 
   if (R.dafPicker) {
     DAFS.forEach(function (d) {
-      var o = el('option', null, D.masechetEn + ' ' + d.dafEn);
+      // a daf that opens a chapter says so, from the daf's own perek data (not every tractate has it filled in yet)
+      var opens = d.perekFirstWord ? ' · new chapter: ' + strip(d.perekFirstWord) : '';
+      var o = el('option', null, D.masechetEn + ' ' + d.dafEn + opens);
       o.value = d.id;
       R.dafPicker.appendChild(o);
     });
@@ -2009,6 +2011,14 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
+    else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      // keyboard route to the dictionary: the first word of the phrase being read
+      var word = R.colMain && R.colMain.querySelector('.w[data-cat-active], .w.xl-active');
+      if (word && window.IYUN_LEX) {
+        e.preventDefault();
+        window.IYUN_LEX.show(word);
+      }
+    }
   });
 
   function updateDafScale() {
