@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="embed.css" />
     <link rel="stylesheet" href="lexicon.css" />
+    <link rel="stylesheet" href="shiur-pointer.css" />
     <link rel="stylesheet" href="phrase-notes.css" />
     <script src="embed.js"></script>
     <link rel="stylesheet" href="reader-library.css" />
@@ -516,6 +517,10 @@
         <button type="button" class="hl-btn" data-hl="pink" aria-pressed="false" aria-label="Highlight pink"></button>
         <button type="button" class="hl-clear" id="hlClear">Clear highlights</button>
       </div>
+      <div class="sp-bar" id="spBar">
+        <button type="button" class="sp-btn" id="pnPoint" aria-pressed="false" hidden>Point at a phrase (group)</button>
+        <span class="sp-hint" id="pnPointHint" role="status"></span>
+      </div>
       <div class="pn-bar" id="pnBar" role="group" aria-label="Phrase notes">
         <button type="button" class="pn-btn" id="pnStart" aria-pressed="false">Phrase note</button>
         <button type="button" class="pn-btn" id="pnList">Notes on this daf (0)</button>
@@ -610,6 +615,7 @@
     <script src="offline-packs.js"></script>
     <script src="daf-loader.js"></script>
     <script src="lexicon.js"></script>
+    <script src="shiur-pointer.js"></script>
     <script src="phrase-notes.js"></script>
     <script src="pwa.js"></script>
     <script>

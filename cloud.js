@@ -164,6 +164,10 @@
       if (d.roomId === cloud.liveRoom()) cloud.setLiveRoom('');
     });
     relay('message', 'iyun:cloudmessage');
+    // shiur room events (pointer, questions, assignments) only matter for the group the page is open on
+    relay('pointer', 'iyun:cloudpointer', (d) => d.roomId === cloud.liveRoom());
+    relay('question', 'iyun:cloudquestion');
+    relay('assignment', 'iyun:cloudassignment');
   }
   cloud.request = request;
   // pushes this browsers changes + pulls the accounts

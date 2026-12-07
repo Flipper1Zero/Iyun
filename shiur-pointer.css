@@ -1,0 +1,26 @@
+/* the teacher's pointer: a phrase lights up for a few seconds on the students' daf */
+.col-main .w[data-pointer] {
+  background: #ffd24acc;
+  color: #1a1a1a;
+  outline: 2px solid #b07a00;
+  border-radius: 3px;
+}
+.sp-btn {
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sp-btn[hidden] {
+  display: none;
+}
+.sp-btn[aria-pressed='true'] {
+  background: var(--ink, #1b1a17);
+  color: var(--paper, #fffdf7);
+}
+.sp-hint {
+  font-size: 13px;
+}

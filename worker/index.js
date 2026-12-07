@@ -3,6 +3,7 @@
 // Every other path is served from the R2 bucket bound as SITE.
 // Keep the API behaviour in step with server.js.
 import progress from '../progress.js';
+import shiur from '../shiur.js';
 const enc = new TextEncoder();
 // Small helpers: JSON responses, hex and base64url encoding, hashing and random tokens.
 const json = (status, data, headers = {}) =>
@@ -191,16 +192,21 @@ const roomUsers = async (env, rid) =>
 // otherwise the merge runs again on the newer copy (node server doesnt need this, it reads + writes in one sync step)
 async function saveMerged(env, userId, key, incoming) {
   for (let attempt = 0; attempt < 30; attempt++) {
-    const row = await env.DB.prepare('SELECT value,updated_at FROM user_state WHERE user_id=? AND key=?')
+    const row = await env.DB.prepare(
+      'SELECT value,updated_at FROM user_state WHERE user_id=? AND key=?'
+    )
       .bind(userId, key)
       .first();
     const merged = progress.mergeStateValue(key, row ? JSON.parse(row.value) : null, incoming),
       value = JSON.stringify(merged);
-    if (value === undefined || value.length > 150000) return { status: 400, error: 'State item is too large.' };
+    if (value === undefined || value.length > 150000)
+      return { status: 400, error: 'State item is too large.' };
     // always move updated_at forward so 2 saves in the same ms still tell apart
     const now = row ? Math.max(Date.now(), row.updated_at + 1) : Date.now();
     const result = row
-      ? await env.DB.prepare('UPDATE user_state SET value=?,updated_at=? WHERE user_id=? AND key=? AND updated_at=?')
+      ? await env.DB.prepare(
+          'UPDATE user_state SET value=?,updated_at=? WHERE user_id=? AND key=? AND updated_at=?'
+        )
           .bind(value, now, userId, key, row.updated_at)
           .run()
       : await env.DB.prepare(
@@ -501,6 +507,15 @@ async function api(req, env) {
         .bind(String(d.code || '').trim())
         .first();
     if (!room) return fail(404, 'Invite code not found.');
+    if (
+      !(await isMember(env, room.id, u.id)) &&
+      (
+        await env.DB.prepare('SELECT COUNT(*) AS n FROM room_members WHERE room_id=?')
+          .bind(room.id)
+          .first()
+      ).n >= shiur.MAX_MEMBERS
+    )
+      return fail(403, 'This group is full.');
     await env.DB.prepare('INSERT OR IGNORE INTO room_members(room_id,user_id) VALUES(?,?)')
       .bind(room.id, u.id)
       .run();
@@ -508,6 +523,173 @@ async function api(req, env) {
       (await roomUsers(env, room.id)).map((x) => emit(env, x, 'roomchange', { roomId: room.id }))
     );
     return json(200, { room: { id: room.id, name: room.name, code: room.code } });
+  }
+  // Shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress.
+  const shiurMatch =
+    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status))?$/.exec(
+      p
+    );
+  if (shiurMatch) {
+    const [, rid, kind, itemId, action] = shiurMatch;
+    if (!(await isMember(env, rid, u.id))) return fail(403, 'This group is private.');
+    const owner = !!(await isOwner(env, rid, u.id)),
+      only = () => fail(403, 'Only the group owner can do that.'),
+      fanOut = async (type, data) =>
+        Promise.all(
+          (await roomUsers(env, rid)).map((x) => emit(env, x, type, { roomId: rid, ...data }))
+        );
+    if (kind === 'state' && m === 'GET') {
+      const cur = await env.DB.prepare(
+        'SELECT ref,segment,url,shared_at FROM room_passages WHERE room_id=? ORDER BY shared_at DESC LIMIT 1'
+      )
+        .bind(rid)
+        .first();
+      return json(200, { current: cur || null, owner });
+    }
+    if (kind === 'pointer' && m === 'POST') {
+      if (!owner) return only();
+      if (await limited(env, req, 'pointer', 60, 10000, u.id)) return fail(429, 'Slow down.');
+      const c = shiur.cleanPointer(await body(req));
+      if (c.error) return fail(400, c.error);
+      await fanOut('pointer', { ...c.value, from: u.name });
+      return json(200, { ok: true });
+    }
+    if (kind === 'questions' && !itemId && m === 'GET') {
+      const rows = (
+        await env.DB.prepare(
+          'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
+        )
+          .bind(rid)
+          .all()
+      ).results;
+      return json(200, { questions: rows.reverse() });
+    }
+    if (kind === 'questions' && !itemId && m === 'POST') {
+      if (await limited(env, req, 'question', 10, 60000, u.id)) return fail(429, 'Slow down.');
+      const c = shiur.cleanQuestion(await body(req));
+      if (c.error) return fail(400, c.error);
+      const q = {
+        id: crypto.randomUUID(),
+        ...c.value,
+        name: u.name,
+        userId: u.id,
+        created_at: new Date().toISOString(),
+        answered_at: null,
+      };
+      await env.DB.prepare(
+        'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
+      )
+        .bind(q.id, rid, u.id, q.ref, q.body, q.created_at)
+        .run();
+      await fanOut('question', { question: q });
+      return json(201, { question: q });
+    }
+    if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
+      if (!owner) return only();
+      const at = new Date().toISOString(),
+        r = await env.DB.prepare('UPDATE room_questions SET answered_at=? WHERE id=? AND room_id=?')
+          .bind(at, itemId, rid)
+          .run();
+      if (!r.meta.changes) return fail(404, 'Question not found.');
+      await fanOut('question', { answered: itemId, answered_at: at });
+      return json(200, { ok: true, answered_at: at });
+    }
+    if (kind === 'recap' && m === 'GET') {
+      if (!owner) return only();
+      return json(200, {
+        passages: (
+          await env.DB.prepare(
+            'SELECT ref,segment,shared_at FROM room_passages WHERE room_id=? ORDER BY shared_at'
+          )
+            .bind(rid)
+            .all()
+        ).results,
+        questions: (
+          await env.DB.prepare(
+            'SELECT q.ref,q.body,q.created_at,q.answered_at,u.name FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at'
+          )
+            .bind(rid)
+            .all()
+        ).results,
+      });
+    }
+    if (kind === 'assignments' && !itemId && m === 'GET') {
+      const rows = (
+        await env.DB.prepare(
+          'SELECT id,ref,ref_end,note,due_at,created_at FROM assignments WHERE room_id=? ORDER BY created_at DESC LIMIT 100'
+        )
+          .bind(rid)
+          .all()
+      ).results;
+      const mine = Object.fromEntries(
+        (
+          await env.DB.prepare(
+            'SELECT assignment_id,opened_at,done_at FROM assignment_status WHERE room_id=? AND user_id=?'
+          )
+            .bind(rid, u.id)
+            .all()
+        ).results.map((x) => [x.assignment_id, x])
+      );
+      return json(200, { assignments: rows.map((a) => ({ ...a, mine: mine[a.id] || null })) });
+    }
+    if (kind === 'assignments' && !itemId && m === 'POST') {
+      if (!owner) return only();
+      const c = shiur.cleanAssignment(await body(req));
+      if (c.error) return fail(400, c.error);
+      const a = { id: crypto.randomUUID(), ...c.value, created_at: new Date().toISOString() };
+      await env.DB.prepare(
+        'INSERT INTO assignments(id,room_id,owner_id,ref,ref_end,note,due_at,created_at) VALUES(?,?,?,?,?,?,?,?)'
+      )
+        .bind(a.id, rid, u.id, a.ref, a.ref_end, a.note, a.due_at, a.created_at)
+        .run();
+      await fanOut('assignment', { assignment: a });
+      return json(201, { assignment: a });
+    }
+    if (kind === 'assignments' && itemId && !action && m === 'DELETE') {
+      if (!owner) return only();
+      // status rows go with it (D1 does not always enforce the cascade, so delete them by hand)
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM assignment_status WHERE assignment_id=?').bind(itemId),
+        env.DB.prepare('DELETE FROM assignments WHERE id=? AND room_id=?').bind(itemId, rid),
+      ]);
+      return json(200, { ok: true });
+    }
+    if (kind === 'assignments' && itemId && action === 'status' && m === 'POST') {
+      if (
+        !(await env.DB.prepare('SELECT 1 AS x FROM assignments WHERE id=? AND room_id=?')
+          .bind(itemId, rid)
+          .first())
+      )
+        return fail(404, 'Assignment not found.');
+      const d = await body(req),
+        now = new Date().toISOString(),
+        cur = await env.DB.prepare(
+          'SELECT opened_at,done_at FROM assignment_status WHERE assignment_id=? AND user_id=?'
+        )
+          .bind(itemId, u.id)
+          .first();
+      const opened = cur?.opened_at || (d.opened || d.done ? now : null),
+        done =
+          d.done === true ? cur?.done_at || now : d.done === false ? null : cur?.done_at || null;
+      await env.DB.prepare(
+        'INSERT INTO assignment_status(assignment_id,user_id,room_id,opened_at,done_at) VALUES(?,?,?,?,?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET opened_at=excluded.opened_at,done_at=excluded.done_at'
+      )
+        .bind(itemId, u.id, rid, opened, done)
+        .run();
+      return json(200, { ok: true, opened_at: opened, done_at: done });
+    }
+    if (kind === 'assignments' && itemId && action === 'status' && m === 'GET') {
+      if (!owner) return only();
+      const rows = (
+        await env.DB.prepare(
+          'SELECT u.name,s.opened_at,s.done_at FROM assignment_status s JOIN users u ON u.id=s.user_id WHERE s.assignment_id=? AND s.room_id=? ORDER BY u.name'
+        )
+          .bind(itemId, rid)
+          .all()
+      ).results;
+      return json(200, { shared: rows, members: (await roomUsers(env, rid)).length });
+    }
+    return fail(404, 'Not found.');
   }
   // Group routes: /api/rooms/:id, with optional /members, /live or /messages below it.
   const roomMatch =
@@ -553,6 +735,10 @@ async function api(req, env) {
       await env.DB.prepare('DELETE FROM room_members WHERE room_id=? AND user_id=?')
         .bind(rid, uid)
         .run();
+      // leaving also withdraws the shared progress
+      await env.DB.prepare('DELETE FROM assignment_status WHERE room_id=? AND user_id=?')
+        .bind(rid, uid)
+        .run();
       await emit(env, uid, 'roomgone', { roomId: rid });
       await Promise.all(
         (await roomUsers(env, rid)).map((x) => emit(env, x, 'roomchange', { roomId: rid }))
@@ -568,6 +754,20 @@ async function api(req, env) {
         return fail(400, 'Invalid passage.');
       const link = safeUrl(String(d.url || '').slice(0, 400)),
         users = await roomUsers(env, rid);
+      // only the owner's shares are logged (late joiners + recap)
+      if (await isOwner(env, rid, u.id)) {
+        const last = await env.DB.prepare(
+          'SELECT ref,segment FROM room_passages WHERE room_id=? ORDER BY shared_at DESC LIMIT 1'
+        )
+          .bind(rid)
+          .first();
+        if (!last || last.ref !== ref || last.segment !== segment)
+          await env.DB.prepare(
+            'INSERT INTO room_passages(id,room_id,ref,segment,url,shared_at) VALUES(?,?,?,?,?,?)'
+          )
+            .bind(crypto.randomUUID(), rid, ref, segment, link, new Date().toISOString())
+            .run();
+      }
       await Promise.all(
         users.map((x) =>
           emit(env, x, 'live', { ref, segment, roomId: rid, from: u.name, fromId: u.id, url: link })
