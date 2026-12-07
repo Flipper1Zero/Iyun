@@ -64,7 +64,7 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Argument roles no longer rely on color alone: Proof underline, Attack wavy, Defense double, Question dashed, Answer overline (`test:chip`). Not checked with a color-blind reader, only computed styles and a screenshot.
 - Search: typo tolerance now starts at 6 characters (a 3-4 letter Hebrew word with one wrong letter is a different word); "ברכות מו" is daf 46a, not Mishnah chapter 46; "Shabbat 10" lists the daf first, then the Mishnah chapter (`test:cite`, `test:jump`).
 - About page tables scroll inside the page at 320 px; `test:overflow` loads every main page at 320, 390 and 768 px (no sideways scroll, no console errors).
-- Keyboard: `d` opens the dictionary for the first word of the phrase being read (`test:lexicon`); words themselves are still not individually focusable (open gap).
+- Keyboard: `d` opens the dictionary for the first word of the phrase being read (`test:lexicon`); words themselves are deliberately not individual tab stops (a daf has thousands, which would trap keyboard users). Keyboard route instead: Left/Right step phrase by phrase, `d` looks up the active phrase's first word, `[`/`]` change daf, `j` jumps, `/` searches. Word-by-word stepping with a roving focus is a possible later addition.
 - Desktop: the amud rail no longer sits on top of the open control panel (`test:chip`). The daf picker marks dapim that open a chapter (`new chapter: <first word>`), from the daf data. Gap: Berakhot has only its first chapter start filled in (Shabbat has all 24), so most tractates show few or no markers until the perek data is completed; I did not fill it in by hand.
 - Service worker `v36`.
 
