@@ -60,6 +60,7 @@ There is no single test command. These are the checks. CI runs all of them on ev
 - `npm run test:compare` checks the compare page: two readers side by side, each moving on its own, swap, the picker, and stacking on a phone.
 - `npm run test:review` checks the review scripts: an AI check never approves a daf, and sign-off and revoke work.
 - `npm run test:shiur` checks shiur rooms in the browser: questions, assignments with opt-in progress, the recap, late joiners and the teacher's pointer on the daf. The rules behind them are in `test:api`.
+- `npm run test:classroom` checks closed classrooms on the group page (off unless `CLASSROOMS_ENABLED=1`; see `docs/CLASSROOMS.md`).
 - `npm run test:pnotes` checks phrase notes (pick a range, save, re-anchor, detach, export, import).
 - `npm run test:dafyomi` checks the Daf Yomi page against the built calendar and the reader's progress store.
 - `npm run test:lexicon` checks the dictionary builder, the Sefaria dump reader and the tap-a-word card. It uses made-up fixtures only and downloads nothing.
