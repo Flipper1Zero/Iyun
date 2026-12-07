@@ -2009,6 +2009,14 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
+    else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      // keyboard route to the dictionary: the first word of the phrase being read
+      var word = R.colMain && R.colMain.querySelector('.w[data-cat-active], .w.xl-active');
+      if (word && window.IYUN_LEX) {
+        e.preventDefault();
+        window.IYUN_LEX.show(word);
+      }
+    }
   });
 
   function updateDafScale() {

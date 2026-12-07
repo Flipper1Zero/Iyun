@@ -273,6 +273,19 @@ try {
         return page.$eval('.lex-card', (c) => c.hidden);
       })()
     );
+    await page.evaluate(() => {
+      // the fixture dictionary answers for this one word: the first word of the phrase being read
+      window.__fixKey = window.IYUN_LEX.keyNorm(
+        document.querySelector('#colMain .w[data-cat-active]').textContent
+      );
+    });
+    await page.keyboard.press('d');
+    await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
+    ok(
+      'the d key opens the dictionary for the phrase being read (no tap needed)',
+      /FIXTURE/.test(await page.$eval('.lex-card', (c) => c.innerText))
+    );
+    await page.keyboard.press('Escape');
     ok(
       'only the needed shard file was fetched',
       /texts\/lexicon\/[0-9a-f]+\.json$/.test(shardFile || ''),
