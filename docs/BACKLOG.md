@@ -35,6 +35,35 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 
 Not verified from the audit: shared link highlights its passage; markup colors also carry a label or symbol; a visible "Go to text" field inside the reader.
 
+## Persona test findings (2026-12-08)
+
+Three Haiku agents used a local build as a student on a phone, a rebbe with a class, and an adult learner with a chavrusa. Their reports are model output; the bugs below were re-checked by hand before fixing. Feature ideas are their suggestions, not verified demand.
+
+### Fixed (PRs #70-#72)
+
+Assignment status counted the teacher as a student; a duplicate `classNote` id; hard-to-read invite codes; the daf header's gear (Control Center: theme, text size, offline save) was hidden everywhere, so offline save was unreachable; doubled close button in search boxes; jump box always suggested Shabbat; wrong "Sheet button" copy.
+
+### Ranked to build next (no outside input needed)
+
+1. Daf progress: marking Berakhot learned does not count toward the Daf Yomi streak, and the page says "No streak yet". Add a streak for any daf learned, keep the cycle view separate.
+2. Catch-up: one control to mark a run of recent dapim learned, instead of 14 separate links.
+3. English search: today only Hebrew finds anything. Search the English text where it exists and accept common transliterations of tractate and topic names.
+4. Teacher answers: a reply field on a student's question (only the teacher and that student see it).
+5. CSV export of assignment progress for students who chose to share.
+6. Live follow on the daf reader (today only the book reader has it; the daf reader's Live panel only works between tabs of one browser).
+7. Study cards: review across dapim instead of only on the daf they were made on.
+8. Printable handout: the printed daf puts the translation strip over the lower text.
+9. Unread indicator and clearer placement for chavruta chat; a chavrusa group should not read like a school class.
+10. Other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi) and a siyum or days-left view.
+11. Daily reminder (needs a decision: push, email or none).
+
+### Needs an owner decision first
+
+- "Who has not done the assignment": today students opt in to share progress, and the lawyer reviewed that design. Showing non-sharers changes the privacy model.
+- Age gate at sign-up: the policy says 13 but sign-up asks nothing.
+- Audio shiurim and Steinsaltz-style explanations (licensing).
+- Catch-up and streak wording on the Daf Yomi page (English wording the learner found discouraging).
+
 ## Plan (rewritten 2026-12-08, after the owner's decisions)
 
 Everything the code can do without the live site is merged. The work now is getting it live and then checking it there.
