@@ -163,14 +163,27 @@
             );
           if (x.answered_at) head.appendChild(el('span', 'sr-answered', 'answered'));
           item.append(head, el('div', null, x.body));
-          if (isOwner && !x.answered_at)
-            item.appendChild(
-              btn('Mark answered', function () {
-                cloud
-                  .request(path('questions/' + x.id + '/answered'), { method: 'POST' })
-                  .then(loadQuestions);
-              })
-            );
+          if (x.reply) item.appendChild(el('div', 'sr-reply', 'Reply: ' + x.reply));
+          if (isOwner && !x.answered_at) {
+            // a short reply the asker sees under their question; leave it empty to only mark the question answered
+            var box = el('textarea');
+            box.rows = 2;
+            box.maxLength = 1000;
+            box.placeholder = 'Write a reply (optional)';
+            box.setAttribute('aria-label', 'Reply to this question');
+            var send = btn('Mark answered', function () {
+              cloud
+                .request(path('questions/' + x.id + '/answered'), {
+                  method: 'POST',
+                  body: JSON.stringify({ reply: box.value }),
+                })
+                .then(loadQuestions);
+            });
+            box.addEventListener('input', function () {
+              send.textContent = box.value.trim() ? 'Send reply' : 'Mark answered';
+            });
+            item.append(box, send);
+          }
           qBox.appendChild(item);
         });
       })

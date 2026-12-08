@@ -457,7 +457,7 @@ async function api(req, env) {
         ),
         messages: await all('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
         questions: await all(
-          'SELECT room_id,ref,body,created_at,answered_at FROM room_questions WHERE user_id=?'
+          'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
         ),
         assignmentProgress: await all(
           'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
@@ -652,7 +652,7 @@ async function api(req, env) {
     if (kind === 'questions' && !itemId && m === 'GET') {
       const rows = (
         await env.DB.prepare(
-          'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
+          'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,q.reply,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
         )
           .bind(rid)
           .all()
@@ -672,6 +672,7 @@ async function api(req, env) {
         userId: u.id,
         created_at: new Date().toISOString(),
         answered_at: null,
+        reply: null,
       };
       await env.DB.prepare(
         'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
@@ -683,9 +684,15 @@ async function api(req, env) {
     }
     if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
       if (!owner) return only();
-      const at = new Date().toISOString(),
-        r = await env.DB.prepare('UPDATE room_questions SET answered_at=? WHERE id=? AND room_id=?')
-          .bind(at, itemId, rid)
+      // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
+      const reply = String((await body(req)).reply || '')
+          .trim()
+          .slice(0, 1000),
+        at = new Date().toISOString(),
+        r = await env.DB.prepare(
+          'UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?'
+        )
+          .bind(at, reply || null, itemId, rid)
           .run();
       if (!r.meta.changes) return fail(404, 'Question not found.');
       const asker = (
@@ -693,10 +700,10 @@ async function api(req, env) {
       )?.user_id;
       await fanOut(
         'question',
-        { answered: itemId, answered_at: at },
+        { answered: itemId, answered_at: at, reply: reply || null },
         classRoom ? [roomRow.owner_id, asker] : null
       );
-      return json(200, { ok: true, answered_at: at });
+      return json(200, { ok: true, answered_at: at, reply: reply || null });
     }
     if (kind === 'recap' && m === 'GET') {
       if (!owner) return only();
