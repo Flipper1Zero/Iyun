@@ -188,6 +188,15 @@ try {
         rows[1][0].includes(amudToday.cycleName + ' ' + amudToday.daf + amudToday.side),
       JSON.stringify([rows[0][0], rows[1][0], nachToday, amudToday])
     );
+    const JC = require('../jewish-calendar.js'),
+      jline = await page.$eval('#dyJewishDay', (e) => e.textContent),
+      jobs = JC.observances(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+    ok(
+      "today's Hebrew date and any holiday are shown under the daf",
+      jline.startsWith(JC.label(nowD.getFullYear(), nowD.getMonth(), nowD.getDate())) &&
+        jobs.every((o) => jline.includes(o)),
+      jline
+    );
     const links = await page.$$eval('#dyCyclesList a', (as) =>
       as.map((a) => a.getAttribute('href'))
     );
