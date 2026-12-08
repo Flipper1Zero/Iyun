@@ -161,6 +161,32 @@ try {
       await ctx.close();
     }
   }
+  // reduced motion: scripted scrolls must not glide
+  for (const [reduce, want] of [
+    ['reduce', 'auto'],
+    ['no-preference', 'smooth'],
+  ]) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', reducedMotion: reduce });
+    await ctx.addInitScript(() => {
+      window.__sb = [];
+      const o = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (a) {
+        window.__sb.push(a && a.behavior);
+        return o.call(this, a);
+      };
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1&seg=2');
+    await page.waitForSelector('.bk-row', { timeout: 15000 });
+    await page.waitForTimeout(800);
+    const sb = await page.evaluate(() => window.__sb);
+    ok(
+      'scripted scroll uses ' + want + ' with motion ' + reduce,
+      sb.length > 0 && sb.every((b) => b === want),
+      sb.join()
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
