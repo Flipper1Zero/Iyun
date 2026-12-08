@@ -60,10 +60,10 @@ Everything the code can do without the live site is merged. The work now is gett
 ### 4. Product gaps (mine, when asked or when something breaks)
 
 1. A private channel for safety reports and parent or school requests. Today they use the public issues page.
-2. Right-to-left mirroring on the other pages (only the compare bar and picker mirror).
+2. Right-to-left: the compare bar and picker and the header and footer of the info pages and home mirror. The page text is not translated, so it keeps its own direction; the daf and book reader toolbars do not mirror yet.
 3. One consistent page-title brand ("Iyun" versus "Torah study").
 4. Dictionary: noun endings and prefixes are already tried (as labeled guesses); verb conjugation is not mapped, and the other Sefaria dictionaries have no license check yet.
-5. Magnification testing and a student trial.
+5. Magnification: reflow at 400% is the same as a 320 px viewport, which is tested for overflow in English and Hebrew. Text-only enlargement and a student trial are still open.
 
 ### Done
 

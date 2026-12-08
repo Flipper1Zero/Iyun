@@ -237,6 +237,35 @@ try {
     ok('the daf search box shows a focus ring', /solid [1-9]/.test(ring), ring);
     await ctx.close();
   }
+  // Hebrew interface: the header of the info pages reads right to left and nothing overflows
+  {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width: 320, height: 800 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    await ctx.addInitScript(() => {
+      try {
+        localStorage.setItem('iyun.ui.lang', 'he');
+      } catch (e) {}
+    });
+    const page = await ctx.newPage();
+    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'privacy.html']) {
+      await page.goto(BASE + '/' + url);
+      await page.waitForTimeout(500);
+      const r = await page.evaluate(() => ({
+        ow: document.documentElement.scrollWidth - innerWidth,
+        dir: getComputedStyle(document.querySelector('.page-head, .site-header')).direction,
+      }));
+      ok(
+        'Hebrew header is right to left with no overflow at 320 px on ' + url,
+        r.ow <= 0 && r.dir === 'rtl',
+        JSON.stringify(r)
+      );
+    }
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
