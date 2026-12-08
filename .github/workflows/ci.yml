@@ -74,6 +74,8 @@ jobs:
         run: npm run test:storage
       - name: The public build ships no draft annotations
         run: npm run test:public-build
+      - name: Nach Yomi and Amud Yomi match their published schedules
+        run: npm run test:cycles
       - name: Accessibility (axe-core, serious and critical issues fail)
         run: npm run test:a11y
       - name: Smoke tests

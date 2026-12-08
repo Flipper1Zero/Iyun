@@ -161,8 +161,8 @@ try {
     );
     const heads = await page.$$eval('#dyCyclesList h3', (ns) => ns.map((n) => n.textContent));
     ok(
-      'with Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi',
-      heads.join() === 'Mishnah Yomi,Yerushalmi Yomi,Tanakh Yomi',
+      'with Nach Yomi, Amud Yomi, Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi',
+      heads.join() === 'Nach Yomi,Amud Yomi (Dirshu),Mishnah Yomi,Yerushalmi Yomi,Tanakh Yomi',
       heads.join()
     );
     const rows = await page.$$eval('#dyCyclesList ul', (ul) =>
@@ -170,25 +170,42 @@ try {
     );
     ok(
       'each shows today and the next three days',
-      rows.length === 3 && rows.every((r) => r.length === 4 && /^Today/.test(r[0])),
+      rows.length === 5 && rows.every((r) => r.length === 4 && /^Today/.test(r[0])),
       JSON.stringify(rows[0])
     );
     ok(
       "today's Mishnah Yomi reading is the calendar's",
-      rows[0][0].includes(cal.mishnah[idx]),
-      rows[0][0] + ' vs ' + cal.mishnah[idx]
+      rows[2][0].includes(cal.mishnah[idx]),
+      rows[2][0] + ' vs ' + cal.mishnah[idx]
+    );
+    const CY = require('../learning-cycles.js'),
+      nowD = new Date(DAY + 'T12:00:00'),
+      nachToday = CY.nachYomi(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()),
+      amudToday = CY.amudYomi(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+    ok(
+      "today's Nach Yomi and Amud Yomi readings are the computed ones",
+      rows[0][0].includes(nachToday.book + ' ' + nachToday.chapter) &&
+        rows[1][0].includes(amudToday.cycleName + ' ' + amudToday.daf + amudToday.side),
+      JSON.stringify([rows[0][0], rows[1][0], nachToday, amudToday])
     );
     const links = await page.$$eval('#dyCyclesList a', (as) =>
       as.map((a) => a.getAttribute('href'))
     );
     ok(
       'the readings link to the book reader (Mishnah and Tanakh at their chapter, the Yerushalmi at the tractate)',
-      links.length >= 9 &&
-        links.every((h) => /^book\.html\?name=.+&category=.+&group=.+/.test(h)) &&
+      links.length >= 15 &&
+        links
+          .filter((h) => /^book\.html/.test(h))
+          .every((h) => /^book\.html\?name=.+&category=.+&group=.+/.test(h)) &&
         links
           .filter((h) => /category=Talmud%20Yerushalmi/.test(h))
           .every((h) => !/&ref=/.test(h)) &&
-        links.filter((h) => !/Yerushalmi/.test(h)).every((h) => /&ref=\d+$/.test(h)),
+        links
+          .filter((h) => /^book\.html/.test(h) && !/Yerushalmi/.test(h))
+          .every((h) => /&ref=\d+$/.test(h)) &&
+        links
+          .filter((h) => /^gemara\.html/.test(h))
+          .every((h) => /^gemara\.html\?tractate=.+&daf=\d+[ab]$/.test(h)),
       links.slice(0, 3).join(' | ')
     );
   }
