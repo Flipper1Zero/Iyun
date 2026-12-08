@@ -23,7 +23,11 @@ async function start(flag) {
     data = fs.mkdtempSync(path.join(os.tmpdir(), 'class-')),
     env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', IYUN_DATA_DIR: data };
   delete env.CLASSROOMS_ENABLED;
-  if (flag) env.CLASSROOMS_ENABLED = '1';
+  delete env.CO_TEACHERS_ENABLED;
+  if (flag) {
+    env.CLASSROOMS_ENABLED = '1';
+    env.CO_TEACHERS_ENABLED = '1';
+  }
   const srv = spawn(process.execPath, ['server.js'], { cwd: root, env, stdio: 'ignore' });
   const base = 'http://127.0.0.1:' + port;
   for (let i = 0; i < 50; i++) {
@@ -38,7 +42,12 @@ const browser = await chromium.launch();
 async function user(base, name) {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const r = await ctx.request.post(base + '/api/auth/signup', {
-    data: { name, email: name + Date.now() + '@example.com', password: 'password-' + name, ageConfirmed: true },
+    data: {
+      name,
+      email: name + Date.now() + '@example.com',
+      password: 'password-' + name,
+      ageConfirmed: true,
+    },
   });
   if (!r.ok()) throw new Error('signup failed for ' + name);
   const page = await ctx.newPage();
@@ -124,6 +133,42 @@ try {
       names.some((n) => /you/.test(n)) &&
       names.some((n) => /2 people in this class/.test(n)),
     names.join(' | ')
+  );
+  // the owner makes the student a co-teacher on the group page, and the student then gets the teacher's view
+  await T.page
+    .waitForFunction(
+      () =>
+        [...document.querySelectorAll('#members > span')].some((s) =>
+          /student/.test(s.textContent)
+        ),
+      null,
+      { timeout: 15000 }
+    )
+    .catch(() => {});
+  ok(
+    'the owner is offered Make co-teacher beside a student',
+    (await T.page.$$eval('#members .role-btn', (b) => b.map((x) => x.textContent))).includes(
+      'Make co-teacher'
+    )
+  );
+  await T.page.click('#members .role-btn');
+  await T.page.waitForFunction(
+    () =>
+      [...document.querySelectorAll('#members > span')].some((s) =>
+        /co-teacher\)/.test(s.textContent)
+      ),
+    null,
+    { timeout: 15000 }
+  );
+  ok('the member list now says co-teacher', true);
+  await S.page.reload();
+  await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
+  ok(
+    'the co-teacher has a message composer and the teacher’s note, and no rename or invite-code controls',
+    (await S.page.$eval('#composer', (e) => !e.hidden && getComputedStyle(e).display !== 'none')) &&
+      /Students see only you/.test(await S.page.textContent('#classNote')) &&
+      (await S.page.$eval('#rotateBtn', (e) => e.hidden)) &&
+      (await S.page.$eval('#renameBtn', (e) => e.hidden))
   );
   ok(
     'no script errors',

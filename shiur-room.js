@@ -379,7 +379,8 @@
 
   window.addEventListener('iyun:roomselect', function (e) {
     room = e.detail.room;
-    isOwner = room.role === 'owner';
+    // the owner and a co-teacher have the teacher's tools, only the owner can rename or delete the class (cloud.js)
+    isOwner = room.role === 'owner' || room.role === 'coteacher';
     paint();
     // a student who joins late learns where the teacher is
     cloud
