@@ -358,6 +358,35 @@ try {
     );
     await ctx.close();
   }
+  // sign-up asks for the age statement on both forms, and not when signing in
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/index.html');
+    await page.click('#signUp');
+    ok(
+      'the home sign-up form shows a required age statement',
+      await page.evaluate(
+        () =>
+          !document.getElementById('accountAgeRow').hidden &&
+          document.getElementById('accountAge').required
+      )
+    );
+    await page.goto(BASE + '/chavruta.html');
+    await page.waitForSelector('#aSwitch', { timeout: 15000 });
+    ok(
+      'the chavruta sign-in form has no age statement',
+      await page.$eval('#ageRow', (e) => e.hidden)
+    );
+    await page.click('#aSwitch');
+    ok(
+      'and creating an account there shows a required one',
+      await page.evaluate(
+        () => !document.getElementById('ageRow').hidden && document.getElementById('aAge').required
+      )
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

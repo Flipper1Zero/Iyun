@@ -47,6 +47,8 @@
   function paintAuth() {
     $('authTitle').textContent = signup ? 'Create an account' : 'Sign in';
     $('nameRow').hidden = !signup;
+    $('ageRow').hidden = !signup;
+    $('aAge').required = signup;
     $('aSubmit').textContent = signup ? 'Create account' : 'Sign in';
     $('aSwitch').textContent = signup ? 'I already have an account' : 'Create an account';
     // Password managers use this hint to decide whether to offer a saved or a new password.
@@ -62,7 +64,7 @@
     msg.textContent = 'One moment…';
     $('aSubmit').disabled = true;
     var p = signup
-      ? cloud.signUp($('aName').value.trim(), $('aEmail').value.trim(), $('aPw').value)
+      ? cloud.signUp($('aName').value.trim(), $('aEmail').value.trim(), $('aPw').value, $('aAge').checked)
       : cloud.signIn($('aEmail').value.trim(), $('aPw').value);
     p.then(function () {
       // Reload so the whole page starts over as a signed-in user.

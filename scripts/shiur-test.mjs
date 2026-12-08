@@ -45,7 +45,12 @@ const browser = await chromium.launch();
 async function user(name) {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const r = await ctx.request.post(BASE + '/api/auth/signup', {
-    data: { name, email: name + Date.now() + '@example.com', password: 'password-' + name },
+    data: {
+      name,
+      email: name + Date.now() + '@example.com',
+      password: 'password-' + name,
+      ageConfirmed: true,
+    },
   });
   if (!r.ok()) throw new Error('signup failed for ' + name);
   const page = await ctx.newPage();
@@ -54,50 +59,129 @@ async function user(name) {
   page.on('dialog', (d) => d.accept());
   return { ctx, page, api: ctx.request };
 }
+// the CSV builder on its own
+{
+  const SH = require('../shiur.js');
+  ok('a CSV cell with a comma or quote is quoted', SH.csvCell('A "B", C') === '"A ""B"", C"');
+  ok(
+    'a name that looks like a formula is defused',
+    SH.csvCell('=1+1') === "'=1+1" && SH.csvCell('@x') === "'@x" && SH.csvCell('-5') === "'-5"
+  );
+  ok(
+    'only students who shared are listed, with the count',
+    SH.progressCsv([{ id: 'a', ref: 'Berakhot 2a' }], {
+      a: { shared: [{ name: 'Ann', done_at: 't' }], members: 3 },
+    }).includes('Ann,done') &&
+      SH.progressCsv([{ id: 'a', ref: 'Berakhot 2a' }], { a: { shared: [], members: 3 } }).includes(
+        '0 of 3 students chose to share'
+      )
+  );
+}
 try {
   const A = await user('teacher'),
     B = await user('student');
-  const room = (await (await A.api.post(BASE + '/api/rooms', { data: { name: 'Shiur' } })).json()).room;
+  const room = (await (await A.api.post(BASE + '/api/rooms', { data: { name: 'Shiur' } })).json())
+    .room;
   await B.api.post(BASE + '/api/rooms/join', { data: { code: room.code } });
   await A.page.goto(BASE + '/chavruta.html');
   await B.page.goto(BASE + '/chavruta.html');
   await A.page.waitForSelector('#shiurPanel .sr-card', { timeout: 15000 });
   await B.page.waitForSelector('#shiurPanel .sr-card', { timeout: 15000 });
   console.log('Group page');
-  ok('the owner has the assign form and the recap', (await A.page.$('input[aria-label="Passage to assign"]')) !== null && (await A.page.$('text=Show recap')) !== null);
-  ok('a student has neither', (await B.page.$('input[aria-label="Passage to assign"]')) === null && (await B.page.$('text=Show recap')) === null);
+  ok(
+    'the owner has the assign form and the recap',
+    (await A.page.$('input[aria-label="Passage to assign"]')) !== null &&
+      (await A.page.$('text=Show recap')) !== null
+  );
+  ok(
+    'a student has neither',
+    (await B.page.$('input[aria-label="Passage to assign"]')) === null &&
+      (await B.page.$('text=Show recap')) === null
+  );
   await A.page.fill('input[aria-label="Passage to assign"]', 'Berakhot 2a');
   await A.page.fill('input[aria-label="Assign up to"]', 'Berakhot 3b');
   await A.page.fill('input[aria-label="Note for students"]', 'bring one question');
   await A.page.fill('input[aria-label="Due date (optional)"]', '2031-01-05');
   await A.page.click('text=Assign >> nth=-1');
   await B.page.waitForSelector('text=Berakhot 2a to Berakhot 3b', { timeout: 8000 });
-  ok('the student sees the assignment live, with the note', /bring one question/.test(await B.page.textContent('#shiurPanel')));
+  ok(
+    'the student sees the assignment live, with the note',
+    /bring one question/.test(await B.page.textContent('#shiurPanel'))
+  );
   ok('the owner sees nobody shared yet', true);
   await B.page.click('text=I have read this (tell the group owner)');
   await B.page.waitForSelector('text=Undo: I have read this');
   await A.page.click('text=See who shared');
   await A.page.waitForSelector('text=student (done)', { timeout: 5000 });
   ok('after the student opts in, the owner sees their name', true);
-  await B.page.fill('textarea[aria-label="Your question"]', '<img src=x onerror="window.__x=1"> why ערבין?');
+  // the owner can download the shared progress as a CSV file
+  const [csvDownload] = await Promise.all([
+    A.page.waitForEvent('download'),
+    A.page.click('text=Download progress (CSV)'),
+  ]);
+  const csv = fs.readFileSync(await csvDownload.path(), 'utf8');
+  ok(
+    'the progress downloads as a CSV file',
+    csvDownload.suggestedFilename() === 'iyun-class-progress.csv'
+  );
+  ok(
+    'with the student who shared, as done, and how many chose to share',
+    /student,done,/.test(csv) && /of \d+ students chose to share/.test(csv),
+    csv.slice(0, 250)
+  );
+  ok(
+    'a student does not get the button',
+    (await B.page.$('text=Download progress (CSV)')) === null
+  );
+  await B.page.fill(
+    'textarea[aria-label="Your question"]',
+    '<img src=x onerror="window.__x=1"> why ערבין?'
+  );
   await B.page.click('text=Ask');
   await A.page.waitForSelector('#shiurPanel >> text=why ערבין', { timeout: 8000 });
   ok('the owner sees the question live', true);
-  ok('markup in a question stays text', (await A.page.$('#shiurPanel img')) === null && (await A.page.evaluate(() => window.__x)) === undefined);
-  await A.page.click('text=Mark answered');
+  ok(
+    'markup in a question stays text',
+    (await A.page.$('#shiurPanel img')) === null &&
+      (await A.page.evaluate(() => window.__x)) === undefined
+  );
+  ok(
+    'the button says Mark answered while the reply box is empty',
+    (await A.page.textContent('#shiurPanel >> text=Mark answered')) === 'Mark answered'
+  );
+  await A.page.fill(
+    'textarea[aria-label="Reply to this question"]',
+    'Look at the first line of Rashi.'
+  );
+  ok('and Send reply once there is text', await A.page.isVisible('#shiurPanel >> text=Send reply'));
+  await A.page.click('#shiurPanel >> text=Send reply');
   await B.page.waitForSelector('.sr-answered', { timeout: 8000 });
   ok('the student sees it marked answered', true);
+  await B.page.waitForSelector('.sr-reply', { timeout: 8000 });
+  ok(
+    'and the written reply under their question',
+    /Look at the first line of Rashi/.test(await B.page.textContent('.sr-reply'))
+  );
   // late joiner lands on the teacher's passage
-  await A.api.post(BASE + '/api/rooms/' + room.id + '/live', { data: { ref: 'Berakhot.2a', segment: 2, url: 'gemara.html?tractate=Berakhot&daf=2a' } });
+  await A.api.post(BASE + '/api/rooms/' + room.id + '/live', {
+    data: { ref: 'Berakhot.2a', segment: 2, url: 'gemara.html?tractate=Berakhot&daf=2a' },
+  });
   const C = await user('latecomer');
   await C.api.post(BASE + '/api/rooms/join', { data: { code: room.code } });
   await C.page.goto(BASE + '/chavruta.html');
   await C.page.waitForSelector('#liveBanner:not([hidden])', { timeout: 10000 });
-  ok('a late joiner is shown where the teacher is', /Berakhot\.2a/.test(await C.page.textContent('#liveBanner')) && (await C.page.$('#liveBanner a')) !== null);
+  ok(
+    'a late joiner is shown where the teacher is',
+    /Berakhot\.2a/.test(await C.page.textContent('#liveBanner')) &&
+      (await C.page.$('#liveBanner a')) !== null
+  );
   await A.page.click('text=Show recap');
   await A.page.waitForSelector('.sr-recap', { timeout: 5000 });
   const recap = await A.page.textContent('.sr-recap');
-  ok('the recap lists the passage and the question', /Berakhot\.2a/.test(recap) && /why ערבין/.test(recap));
+  ok(
+    'the recap lists the passage and the question',
+    /Berakhot\.2a/.test(recap) && /why ערבין/.test(recap)
+  );
 
   console.log('Pointer on the daf');
   for (const U of [A, B]) {
@@ -114,21 +198,41 @@ try {
   }, room.id);
   await B.page.waitForTimeout(800);
   if (!(await A.page.isVisible('#pnPoint'))) await A.page.click('#fabAnnotate');
-  ok('only a leading owner sees the point button', (await A.page.isVisible('#pnPoint')) && !(await B.page.isVisible('#pnPoint')));
+  ok(
+    'only a leading owner sees the point button',
+    (await A.page.isVisible('#pnPoint')) && !(await B.page.isVisible('#pnPoint'))
+  );
   await A.page.click('#pnPoint');
   await A.page.click('#colMain .w >> nth=2');
   await A.page.click('#colMain .w >> nth=4');
   await B.page.waitForSelector('#colMain .w[data-pointer]', { timeout: 8000 });
-  ok('the followers see the 3 words light up', (await B.page.$$('#colMain .w[data-pointer]')).length === 3);
-  await B.page.waitForFunction(() => !document.querySelector('#colMain .w[data-pointer]'), null, { timeout: 12000 });
-  ok('and it fades by itself, nothing is saved', (await B.page.evaluate(() => Object.keys(localStorage).filter((k) => /point/i.test(k)).length)) === 0);
+  ok(
+    'the followers see the 3 words light up',
+    (await B.page.$$('#colMain .w[data-pointer]')).length === 3
+  );
+  await B.page.waitForFunction(() => !document.querySelector('#colMain .w[data-pointer]'), null, {
+    timeout: 12000,
+  });
+  ok(
+    'and it fades by itself, nothing is saved',
+    (await B.page.evaluate(
+      () => Object.keys(localStorage).filter((k) => /point/i.test(k)).length
+    )) === 0
+  );
   await B.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('off'));
   await A.page.click('#pnPoint');
   await A.page.click('#colMain .w >> nth=6');
   await A.page.click('#colMain .w >> nth=7');
   await B.page.waitForTimeout(1200);
-  ok('someone reading ahead (follow off) is not pulled around', (await B.page.$('#colMain .w[data-pointer]')) === null);
-  ok('no script errors', A.page.errors.length + B.page.errors.length + C.page.errors.length === 0, [...A.page.errors, ...B.page.errors, ...C.page.errors].join(' | '));
+  ok(
+    'someone reading ahead (follow off) is not pulled around',
+    (await B.page.$('#colMain .w[data-pointer]')) === null
+  );
+  ok(
+    'no script errors',
+    A.page.errors.length + B.page.errors.length + C.page.errors.length === 0,
+    [...A.page.errors, ...B.page.errors, ...C.page.errors].join(' | ')
+  );
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

@@ -153,6 +153,27 @@ try {
     (await page.$$('#dyBehindList li')).length === 0 &&
       (await page.$eval('#dyCatchUp', (e) => e.hidden))
   );
+  // daily reminder: a calendar file with a repeating event, made in the browser
+  await page.fill('#dyRemindTime', '06:45');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#dyRemindBtn')]);
+  const icsPath = await download.path();
+  const ics = fs.readFileSync(icsPath, 'utf8');
+  ok(
+    'the reminder downloads as an .ics file',
+    download.suggestedFilename() === 'iyun-daily-daf.ics'
+  );
+  ok(
+    'it is a daily repeating event at the chosen local time, with CRLF line ends',
+    /BEGIN:VCALENDAR\r\n/.test(ics) &&
+      /RRULE:FREQ=DAILY/.test(ics) &&
+      /DTSTART:\d{8}T064500\r\n/.test(ics),
+    ics.slice(0, 200)
+  );
+  ok('and links back to the Daf Yomi page', /URL:http:\/\/[^\r\n]+\/daf-yomi\.html/.test(ics));
+  ok(
+    'a missing time makes no file',
+    (await page.evaluate(() => window.IYUN_DAFYOMI.makeIcs('', 'http://x/'))) === null
+  );
   // Daf Yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
   await page.goto(BASE + '/index.html');
   ok(

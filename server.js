@@ -52,6 +52,14 @@ if (
     .some((c) => c.name === 'mode')
 )
   db.exec("ALTER TABLE rooms ADD COLUMN mode TEXT NOT NULL DEFAULT 'open'");
+// older databases predate teacher replies (migrations/0006): add the one nullable column
+if (
+  !db
+    .prepare('PRAGMA table_info(room_questions)')
+    .all()
+    .some((c) => c.name === 'reply')
+)
+  db.exec('ALTER TABLE room_questions ADD COLUMN reply TEXT');
 // closed classrooms are legally sensitive (minors, schools), so creating one needs the site to opt in, see docs/CLASSROOMS.md
 const classroomsEnabled = () => process.env.CLASSROOMS_ENABLED === '1';
 
@@ -367,6 +375,7 @@ async function signUp(req, res) {
     password.length > 200
   )
     return error(res, 400, 'Enter a name, valid email, and password of at least eight characters.');
+  if (d.ageConfirmed !== true) return error(res, 400, 'Please confirm the age statement to create an account.');
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email))
     return error(res, 409, 'An account with this email already exists.');
   const salt = crypto.randomBytes(24).toString('hex'),
@@ -558,7 +567,7 @@ function exportAccount(res, u) {
     ),
     messages: q('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
     questions: q(
-      'SELECT room_id,ref,body,created_at,answered_at FROM room_questions WHERE user_id=?'
+      'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
     ),
     assignmentProgress: q(
       'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
@@ -784,7 +793,7 @@ async function shiurRoute(req, res, u, method, match) {
   if (kind === 'questions' && !itemId && method === 'GET') {
     const rows = db
       .prepare(
-        'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
+        'SELECT q.id,q.ref,q.body,q.created_at,q.answered_at,q.reply,u.name,q.user_id AS userId FROM room_questions q JOIN users u ON u.id=q.user_id WHERE q.room_id=? ORDER BY q.created_at DESC LIMIT 200'
       )
       .all(rid);
     // in a closed classroom a student sees only their own questions
@@ -802,6 +811,7 @@ async function shiurRoute(req, res, u, method, match) {
       userId: u.id,
       created_at: new Date().toISOString(),
       answered_at: null,
+      reply: null,
     };
     db.prepare(
       'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
@@ -811,14 +821,22 @@ async function shiurRoute(req, res, u, method, match) {
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
-    const at = new Date().toISOString(),
+    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
+    const reply = String((await body(req)).reply || '')
+        .trim()
+        .slice(0, 1000),
+      at = new Date().toISOString(),
       r = db
-        .prepare('UPDATE room_questions SET answered_at=? WHERE id=? AND room_id=?')
-        .run(at, itemId, rid);
+        .prepare('UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?')
+        .run(at, reply || null, itemId, rid);
     if (!r.changes) return error(res, 404, 'Question not found.');
     const asker = db.prepare('SELECT user_id FROM room_questions WHERE id=?').get(itemId)?.user_id;
-    fanOut('question', { answered: itemId, answered_at: at }, classRoom ? [ownerId, asker] : null);
-    return send(res, 200, { ok: true, answered_at: at });
+    fanOut(
+      'question',
+      { answered: itemId, answered_at: at, reply: reply || null },
+      classRoom ? [ownerId, asker] : null
+    );
+    return send(res, 200, { ok: true, answered_at: at, reply: reply || null });
   }
   if (kind === 'recap' && method === 'GET') {
     if (!owner) return only();

@@ -38,7 +38,7 @@ const browser = await chromium.launch();
 async function user(base, name) {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const r = await ctx.request.post(base + '/api/auth/signup', {
-    data: { name, email: name + Date.now() + '@example.com', password: 'password-' + name },
+    data: { name, email: name + Date.now() + '@example.com', password: 'password-' + name, ageConfirmed: true },
   });
   if (!r.ok()) throw new Error('signup failed for ' + name);
   const page = await ctx.newPage();

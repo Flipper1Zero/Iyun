@@ -61,6 +61,13 @@ Only Hebrew finds text across the Talmud, because the Bavli files hold no Englis
 10. Other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi) and a siyum or days-left view.
 11. Daily reminder (needs a decision: push, email or none).
 
+### Decisions made by the assistant on the owner's behalf (2026-12-08, the owner said "you decide")
+
+- **Who has not done the assignment:** no change. Students keep choosing whether to share progress; the lawyer reviewed that design and a roster of non-sharers would change it. The teacher still sees "N of M students shared", and can post to the class to ask.
+- **Age gate:** sign-up now requires ticking "I am 13 or older, or my teacher set this up for me with my school's or a parent's permission", matching the published terms. The server and Worker refuse sign-up without it. The statement is not stored with the account.
+- **Reminders:** no push and no email (no new paid service, no new data held). Instead a downloadable calendar file with a daily repeating event, which the learner's own calendar app turns into a reminder.
+- **Audio and licensed explanations:** not added. Nothing here can be offered without a license check, and the project does not host audio. Revisit when a source with a clear license is chosen.
+
 ### Needs an owner decision first
 
 - "Who has not done the assignment": today students opt in to share progress, and the lawyer reviewed that design. Showing non-sharers changes the privacy model.

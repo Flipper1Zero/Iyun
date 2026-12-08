@@ -33,7 +33,51 @@
       value: { ref: ref, ref_end: str(d.ref_end, 160), note: str(d.note, 500), due_at: due },
     };
   }
+  // one CSV cell: quoted when it needs to be, and a leading = + - @ is defused so a spreadsheet never runs a student's name as a formula
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  // assignments: [{ id, ref, ref_end, due_at }], statuses: { id: { shared: [{ name, opened_at, done_at }], members } }
+  // only students who chose to share appear; the last lines say how many that is, so a missing name is not read as "did nothing"
+  function progressCsv(assignments, statuses) {
+    var rows = [['Assignment', 'To', 'Due', 'Student', 'Status', 'Opened', 'Done']];
+    (assignments || []).forEach(function (a) {
+      var s = (statuses && statuses[a.id]) || { shared: [], members: 0 };
+      (s.shared || []).forEach(function (m) {
+        rows.push([
+          a.ref,
+          a.ref_end || '',
+          a.due_at || '',
+          m.name,
+          m.done_at ? 'done' : 'opened',
+          m.opened_at || '',
+          m.done_at || '',
+        ]);
+      });
+    });
+    rows.push([]);
+    (assignments || []).forEach(function (a) {
+      var s = (statuses && statuses[a.id]) || { shared: [], members: 0 };
+      rows.push([
+        a.ref +
+          ': ' +
+          (s.shared || []).length +
+          ' of ' +
+          (s.members || 0) +
+          ' students chose to share their progress',
+      ]);
+    });
+    return rows
+      .map(function (r) {
+        return r.map(csvCell).join(',');
+      })
+      .join('\r\n');
+  }
   var api = {
+    csvCell: csvCell,
+    progressCsv: progressCsv,
     MAX_MEMBERS: MAX_MEMBERS,
     cleanQuestion: cleanQuestion,
     cleanPointer: cleanPointer,

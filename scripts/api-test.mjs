@@ -80,6 +80,7 @@ class User {
       name: this.name,
       email: this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com',
       password: 'password-' + this.name,
+      ageConfirmed: true,
     });
     this.id = r.json.user?.id;
     return r.status === 200 || r.status === 201;
@@ -360,7 +361,33 @@ try {
     'the owner marks it answered',
     (await A.call('POST', R + 'questions/' + q.id + '/answered')).status === 200
   );
-  const ql = (await B.call('GET', R + 'questions')).json.questions;
+  const q2 = (await B.call('POST', R + 'questions', { ref: 'Berakhot.2b', body: 'and here?' })).json
+    .question;
+  ok(
+    'a student cannot attach a reply by marking it answered',
+    (await B.call('POST', R + 'questions/' + q2.id + '/answered', { reply: 'x' })).status === 403
+  );
+  const replied = await A.call('POST', R + 'questions/' + q2.id + '/answered', {
+    reply: '  See Rashi on the first line.  ' + 'x'.repeat(1200),
+  });
+  ok(
+    'the owner can answer with a written reply, trimmed and capped at 1000 characters',
+    replied.status === 200 &&
+      replied.json.reply.startsWith('See Rashi') &&
+      replied.json.reply.length === 1000,
+    String(replied.json.reply?.length)
+  );
+  ok(
+    'the reply shows with the question for the asker',
+    (await B.call('GET', R + 'questions')).json.questions.some(
+      (x) => x.id === q2.id && /^See Rashi/.test(x.reply || '')
+    )
+  );
+  ok(
+    'a plain Mark answered keeps working with no reply',
+    (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q.id).reply === null
+  );
+  const ql = (await B.call('GET', R + 'questions')).json.questions.filter((x) => x.id === q.id);
   ok(
     'the list shows it as answered, text kept as text',
     ql.length === 1 && !!ql[0].answered_at && ql[0].body === '<b>why</b> ערבין?'
@@ -369,7 +396,7 @@ try {
   const rc = (await A.call('GET', R + 'recap')).json;
   ok(
     'recap lists passages covered + questions asked',
-    rc.passages.length >= 2 && rc.questions.length === 1
+    rc.passages.length >= 2 && rc.questions.length === 2
   );
   const asg = await B.call('POST', R + 'assignments', { ref: 'Berakhot.2a' });
   ok('a student cannot assign', asg.status === 403);
@@ -539,8 +566,18 @@ try {
         S1.got('question', (d) => d.question?.id === q.id) &&
         !S2.got('question', (d) => d.question?.id === q.id)
     );
-    await T.call('POST', CR + 'questions/' + q.id + '/answered');
+    await T.call('POST', CR + 'questions/' + q.id + '/answered', {
+      reply: 'Because of the Mishna.',
+    });
     await wait(300);
+    ok(
+      'in a closed classroom the reply reaches the asker, not another student',
+      (await S1.call('GET', CR + 'questions')).json.questions[0].reply ===
+        'Because of the Mishna.' &&
+        (await S2.call('GET', CR + 'questions')).json.questions.length === 0 &&
+        S1.got('question', (d) => d.answered === q.id && d.reply === 'Because of the Mishna.') &&
+        !S2.got('question', (d) => d.answered === q.id)
+    );
     ok(
       'the answered event also stayed between teacher and asker',
       S1.got('question', (d) => d.answered === q.id) &&
@@ -618,6 +655,7 @@ try {
         name: 'off',
         email: 'off' + Date.now() + '@example.com',
         password: 'password-off1',
+        ageConfirmed: true,
       }),
     });
     const ck = /iyun_session=([^;]*)/.exec(su.headers.get('set-cookie') || '')?.[1];
@@ -634,6 +672,21 @@ try {
     } catch {}
   }
 
+  console.log('Age statement at sign-up');
+  {
+    // one call only: sign-ups and wrong passwords share one small rate limit, and every other sign-up in this file sends the statement
+    const anon = new User('anon9');
+    const r = await anon.call('POST', 'auth/signup', {
+      name: 'nobody',
+      email: 'nobody' + Date.now() + '@example.com',
+      password: 'password-nobody',
+    });
+    ok(
+      'sign-up without the age statement is refused',
+      r.status === 400 && /age statement/.test(r.json.error || ''),
+      JSON.stringify(r)
+    );
+  }
   console.log('Private contact');
   {
     const anon = new User('anon8');

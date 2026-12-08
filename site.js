@@ -785,6 +785,8 @@
     $('accountSubmit').textContent = kind === 'signup' ? 'Create account' : 'Sign in';
     $('accountName').parentElement.hidden = kind !== 'signup';
     $('accountName').required = kind === 'signup';
+    $('accountAgeRow').hidden = kind !== 'signup';
+    $('accountAge').required = kind === 'signup';
     $('accountPassword').autocomplete = kind === 'signup' ? 'new-password' : 'current-password';
     $('accountIntro').textContent = window.IYUN_CLOUD?.available
       ? 'Your notes and marks sync when you sign in on another device.'
@@ -815,7 +817,7 @@
     try {
       $('accountSubmit').disabled = true;
       await (accountMode === 'signup'
-        ? cloud.signUp(name, email, password)
+        ? cloud.signUp(name, email, password, $('accountAge').checked)
         : cloud.signIn(email, password));
       $('accountStatus').textContent = 'Signed in. Your study data is syncing.';
       setTimeout(() => location.reload(), 500);

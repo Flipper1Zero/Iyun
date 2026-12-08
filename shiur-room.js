@@ -163,14 +163,27 @@
             );
           if (x.answered_at) head.appendChild(el('span', 'sr-answered', 'answered'));
           item.append(head, el('div', null, x.body));
-          if (isOwner && !x.answered_at)
-            item.appendChild(
-              btn('Mark answered', function () {
-                cloud
-                  .request(path('questions/' + x.id + '/answered'), { method: 'POST' })
-                  .then(loadQuestions);
-              })
-            );
+          if (x.reply) item.appendChild(el('div', 'sr-reply', 'Reply: ' + x.reply));
+          if (isOwner && !x.answered_at) {
+            // a short reply the asker sees under their question; leave it empty to only mark the question answered
+            var box = el('textarea');
+            box.rows = 2;
+            box.maxLength = 1000;
+            box.placeholder = 'Write a reply (optional)';
+            box.setAttribute('aria-label', 'Reply to this question');
+            var send = btn('Mark answered', function () {
+              cloud
+                .request(path('questions/' + x.id + '/answered'), {
+                  method: 'POST',
+                  body: JSON.stringify({ reply: box.value }),
+                })
+                .then(loadQuestions);
+            });
+            box.addEventListener('input', function () {
+              send.textContent = box.value.trim() ? 'Send reply' : 'Mark answered';
+            });
+            item.append(box, send);
+          }
           qBox.appendChild(item);
         });
       })
@@ -186,6 +199,31 @@
         aBox.replaceChildren();
         if (!r.assignments.length)
           aBox.appendChild(el('p', 'small muted', 'Nothing assigned yet.'));
+        if (isOwner && r.assignments.length)
+          aBox.appendChild(
+            btn('Download progress (CSV)', function () {
+              // one request per assignment, then a file made in the browser; only students who chose to share are in it
+              var statuses = {};
+              Promise.all(
+                r.assignments.map(function (a) {
+                  return cloud.request(path('assignments/' + a.id + '/status')).then(function (s) {
+                    statuses[a.id] = s;
+                  });
+                })
+              ).then(function () {
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(
+                  new Blob(['\ufeff' + window.IYUN_SHIUR.progressCsv(r.assignments, statuses)], {
+                    type: 'text/csv',
+                  })
+                );
+                link.download = 'iyun-class-progress.csv';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+              });
+            })
+          );
         r.assignments.forEach(function (x) {
           var item = el('div', 'sr-item');
           item.appendChild(el('strong', null, x.ref + (x.ref_end ? ' to ' + x.ref_end : '')));
