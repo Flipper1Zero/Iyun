@@ -29,7 +29,8 @@ const dup = list.filter((x, i) => list.indexOf(x) !== i);
 if (dup.length) fail('listed twice: ' + [...new Set(dup)].join(', '));
 for (const page of list.filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
-  if (!/<link[^>]*rel="stylesheet"/.test(html)) fail(page + ' links no stylesheet, it would render unstyled');
+  if (!/<link[^>]*rel="stylesheet"/.test(html))
+    fail(page + ' links no stylesheet, it would render unstyled');
   for (const m of html.matchAll(
     /<(?:script|link)\b[^>]*?(?:src|href)="([^"?#]+\.(?:js|css))[^"]*"/g
   )) {
@@ -37,6 +38,18 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
     if (/^(https?:)?\/\//.test(u)) continue;
     if (!set.has(u.replace(/^\//, ''))) fail(page + ' loads ' + u + ' but it is not precached');
   }
+}
+// a page marked noindex does not belong in the sitemap
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const m of sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)) {
+  const f = m[1] || 'index.html';
+  const file = path.join(root, f);
+  if (
+    f.endsWith('.html') &&
+    fs.existsSync(file) &&
+    /name="robots" content="[^"]*noindex/.test(fs.readFileSync(file, 'utf8'))
+  )
+    fail('sitemap lists ' + f + ' but the page is noindex');
 }
 console.log(bad ? `\n${bad} problem(s)` : `precache list ok (${list.length} entries)`);
 process.exit(bad ? 1 : 0);
