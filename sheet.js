@@ -93,6 +93,111 @@
     });
     $('actions').hidden = false;
     if (sheet.mine) $('deleteBtn').hidden = false;
+    if (sheet.allowQuestions) setupQuestions(sheet);
+  }
+  // Questions from signed-in readers: the author sees all of them and can answer, a reader sees only their own thread.
+  function setupQuestions(sheet) {
+    var box = $('askBox'),
+      list = $('askList'),
+      msg = $('askMsg'),
+      api = '/api/sheets/' + id + '/questions';
+    box.hidden = false;
+    function call(url, opts) {
+      return fetch(
+        url,
+        Object.assign(
+          { credentials: 'same-origin', headers: { 'content-type': 'application/json' } },
+          opts
+        )
+      ).then(function (r) {
+        return r
+          .json()
+          .catch(function () {
+            return {};
+          })
+          .then(function (d) {
+            if (!r.ok) throw new Error(d.error || 'That did not work.');
+            return d;
+          });
+      });
+    }
+    function render(rows) {
+      list.replaceChildren();
+      rows.forEach(function (q) {
+        var li = el('li');
+        li.appendChild(el('p', null, (q.name ? q.name + ': ' : '') + q.body));
+        if (q.reply) li.appendChild(el('p', 'small muted', 'Answer: ' + q.reply));
+        else if (sheet.mine) {
+          var ta = el('textarea');
+          ta.rows = 2;
+          ta.maxLength = 1000;
+          ta.setAttribute('aria-label', 'Your answer');
+          var send = el('button', 'btn secondary', 'Answer');
+          send.type = 'button';
+          send.addEventListener('click', function () {
+            call(api + '/' + q.id + '/reply', {
+              method: 'POST',
+              body: JSON.stringify({ reply: ta.value }),
+            })
+              .then(load)
+              .catch(function (e) {
+                msg.textContent = e.message;
+              });
+          });
+          li.appendChild(ta);
+          li.appendChild(send);
+        }
+        var del = el('button', 'btn secondary', 'Delete');
+        del.type = 'button';
+        del.addEventListener('click', function () {
+          if (!confirm('Delete this question?')) return;
+          call(api + '/' + q.id, { method: 'DELETE' })
+            .then(load)
+            .catch(function (e) {
+              msg.textContent = e.message;
+            });
+        });
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+    function load() {
+      call(api)
+        .then(function (d) {
+          msg.textContent = '';
+          render(d.questions);
+        })
+        .catch(function (e) {
+          // not signed in (401) is the normal state for a visitor
+          msg.textContent = '';
+          $('askNote').textContent = /sign in/i.test(e.message)
+            ? 'Sign in from the home page to send the author a question.'
+            : e.message;
+        });
+    }
+    if (sheet.mine) {
+      $('askNote').textContent =
+        'Signed-in readers can send you questions here. Only you and the person who asked can see a question and its answer.';
+    } else {
+      $('askNote').textContent =
+        'Only you and the author can see your question and the answer. Do not include private information.';
+      $('askForm').hidden = false;
+      $('askSend').addEventListener('click', function () {
+        msg.textContent = 'Sending…';
+        call(api, { method: 'POST', body: JSON.stringify({ body: $('askText').value }) })
+          .then(function () {
+            $('askText').value = '';
+            msg.textContent = 'Sent. The author will see it here.';
+            load();
+          })
+          .catch(function (e) {
+            msg.textContent = /Sign in/i.test(e.message)
+              ? 'Sign in from the home page to send the author a question.'
+              : e.message;
+          });
+      });
+    }
+    load();
   }
   function blockCard(b) {
     var card = el('div', 'card');

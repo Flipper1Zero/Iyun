@@ -47,6 +47,7 @@ if (!BASE) {
       ADMIN_KEY: ADMIN,
       CONTACT_WEBHOOK_URL: 'http://127.0.0.1:' + hook.address().port + '/',
       CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
+      SHEET_QUESTIONS_ENABLED: '1', // same for questions on sheets
     },
     stdio: 'ignore',
   });
@@ -307,6 +308,96 @@ try {
     (await A.call('GET', 'sheets')).json.sheets.some((x) => x.id === csId && x.room_id === room.id)
   );
   await A.call('DELETE', 'sheets/' + csId);
+
+  // questions on a sheet: the author opts in per sheet, only signed-in readers can ask, each reader sees only their own thread
+  const qs = await A.call('POST', 'sheets', {
+    title: 'With questions',
+    allowQuestions: true,
+    blocks: [{ type: 'note', text: 'ask me' }],
+  });
+  const qsId = qs.json.id,
+    noQs = await A.call('POST', 'sheets', {
+      title: 'No questions',
+      blocks: [{ type: 'note', text: 'x' }],
+    });
+  ok(
+    'the status says sheet questions are on, and the sheet says the author allows them',
+    (await new User('anon-q').call('GET', 'status')).json.sheetQuestions === true &&
+      (await new User('anon-q2').call('GET', 'sheets/' + qsId)).json.sheet.allowQuestions ===
+        true &&
+      (await new User('anon-q3').call('GET', 'sheets/' + noQs.json.id)).json.sheet
+        .allowQuestions === false
+  );
+  ok(
+    'a signed-out visitor cannot ask',
+    (await new User('anon-q4').call('POST', 'sheets/' + qsId + '/questions', { body: 'hi?' }))
+      .status === 401
+  );
+  ok(
+    'nobody can ask on a sheet whose author did not allow it',
+    (await C.call('POST', 'sheets/' + noQs.json.id + '/questions', { body: 'hi?' })).status === 403
+  );
+  ok(
+    'the author cannot ask on their own sheet',
+    (await A.call('POST', 'sheets/' + qsId + '/questions', { body: 'hi?' })).status === 400
+  );
+  ok(
+    'an empty question is refused',
+    (await C.call('POST', 'sheets/' + qsId + '/questions', { body: '   ' })).status === 400
+  );
+  const asked = await C.call('POST', 'sheets/' + qsId + '/questions', {
+    body: 'What is the source of this?',
+  });
+  ok('a signed-in reader can ask', asked.status === 201 && asked.json.question.mine === true);
+  const qid = asked.json.question.id;
+  const authorView = (await A.call('GET', 'sheets/' + qsId + '/questions')).json.questions,
+    otherView = (await B.call('GET', 'sheets/' + qsId + '/questions')).json.questions,
+    askerView = (await C.call('GET', 'sheets/' + qsId + '/questions')).json.questions;
+  ok(
+    'the author sees every question with the asker’s name, another reader sees none, the asker sees their own',
+    authorView.length === 1 &&
+      !!authorView[0].name &&
+      otherView.length === 0 &&
+      askerView.length === 1 &&
+      askerView[0].name === undefined
+  );
+  ok(
+    'only the author can answer',
+    (await B.call('POST', 'sheets/' + qsId + '/questions/' + qid + '/reply', { reply: 'x' }))
+      .status === 403 &&
+      (await C.call('POST', 'sheets/' + qsId + '/questions/' + qid + '/reply', { reply: 'x' }))
+        .status === 403
+  );
+  ok(
+    'the author answers and the asker sees it',
+    (
+      await A.call('POST', 'sheets/' + qsId + '/questions/' + qid + '/reply', {
+        reply: 'Berakhot 2a',
+      })
+    ).status === 200 &&
+      (await C.call('GET', 'sheets/' + qsId + '/questions')).json.questions[0].reply ===
+        'Berakhot 2a'
+  );
+  ok(
+    'a reader cannot delete someone else’s question',
+    (await B.call('DELETE', 'sheets/' + qsId + '/questions/' + qid)).status === 403
+  );
+  for (let i = 0; i < 3; i++)
+    await C.call('POST', 'sheets/' + qsId + '/questions', { body: 'more ' + i });
+  ok(
+    'at most three unanswered questions per reader per sheet',
+    (await C.call('POST', 'sheets/' + qsId + '/questions', { body: 'one too many' })).status === 429
+  );
+  ok(
+    'the asker can delete their own question',
+    (await C.call('DELETE', 'sheets/' + qsId + '/questions/' + qid)).status === 200
+  );
+  ok(
+    'the data export includes the questions a user asked',
+    (await C.call('GET', 'account/export')).json.sheetQuestions?.length >= 3
+  );
+  await A.call('DELETE', 'sheets/' + qsId);
+  await A.call('DELETE', 'sheets/' + noQs.json.id);
   await wait(700);
   ok(
     'A is told a member joined (roomchange event)',
@@ -730,6 +821,7 @@ try {
       d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'api-off-')),
       env2 = { ...process.env, PORT: String(p2), HOST: '127.0.0.1', IYUN_DATA_DIR: d2 };
     delete env2.CLASSROOMS_ENABLED;
+    delete env2.SHEET_QUESTIONS_ENABLED;
     const off = spawn(process.execPath, ['server.js'], { cwd: root, env: env2, stdio: 'ignore' });
     for (let i = 0; i < 50; i++) {
       try {
@@ -754,7 +846,10 @@ try {
       headers: { 'content-type': 'application/json', cookie: 'iyun_session=' + ck },
       body: JSON.stringify({ name: 'Class', mode: 'class' }),
     });
-    ok('by default the status says classrooms are off', status.classrooms === false);
+    ok(
+      'by default the status says classrooms and sheet questions are off',
+      status.classrooms === false && status.sheetQuestions === false
+    );
     ok('and a default server refuses to create one', mk.status === 403);
     off.kill();
     try {

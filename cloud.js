@@ -7,6 +7,7 @@
     available: false,
     ai: false,
     classrooms: false,
+    sheetQuestions: false,
     user: null,
     events: null,
     ready: null,
@@ -551,6 +552,7 @@
       cloud.available = true;
       cloud.ai = !!status.ai;
       cloud.classrooms = !!status.classrooms;
+      cloud.sheetQuestions = !!status.sheetQuestions;
       markCloudState(true);
       try {
         sessionStorage.setItem(PROBE_KEY, 'on');

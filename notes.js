@@ -568,6 +568,11 @@
       ? 'Only people signed in to that class (and you) can open the link. It is not shown in search or to anyone else.'
       : 'Anyone who has the link can read it.';
   });
+  // the questions option only appears where the site has switched questions on
+  if (cloud)
+    cloud.ready.then(function (c) {
+      $('sheetAskRow').hidden = !c.sheetQuestions;
+    });
   if (cloud) cloud.ready.then(loadAudiences);
   $('publish').addEventListener('click', function () {
     var msg = $('publishMsg'),
@@ -587,6 +592,7 @@
           blocks: blocks,
           dedication: $('sheetDedication').value.trim(),
           roomId: $('sheetAudience').value || undefined,
+          allowQuestions: $('sheetAllowQuestions').checked,
         }),
       })
       .then(function (r) {

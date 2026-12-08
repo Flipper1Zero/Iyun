@@ -62,6 +62,20 @@ if (
   )
     db.exec('ALTER TABLE sheets ADD COLUMN ' + col);
 });
+// older databases predate questions on sheets (migrations/0008)
+if (
+  !db
+    .prepare('PRAGMA table_info(sheets)')
+    .all()
+    .some((c) => c.name === 'allow_questions')
+)
+  db.exec('ALTER TABLE sheets ADD COLUMN allow_questions INTEGER NOT NULL DEFAULT 0');
+db.exec(
+  'CREATE TABLE IF NOT EXISTS sheet_questions(id TEXT PRIMARY KEY,sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,body TEXT NOT NULL,created_at TEXT NOT NULL,reply TEXT,replied_at TEXT)'
+);
+db.exec(
+  'CREATE INDEX IF NOT EXISTS sheet_questions_sheet_idx ON sheet_questions(sheet_id,created_at)'
+);
 // older databases predate teacher replies (migrations/0006): add the one nullable column
 if (
   !db
@@ -72,6 +86,8 @@ if (
   db.exec('ALTER TABLE room_questions ADD COLUMN reply TEXT');
 // closed classrooms are legally sensitive (minors, schools), so creating one needs the site to opt in, see docs/CLASSROOMS.md
 const classroomsEnabled = () => process.env.CLASSROOMS_ENABLED === '1';
+// questions from readers to a sheet's author reach people who are not in any class, so the site has to opt in to them as well
+const sheetQuestionsEnabled = () => process.env.SHEET_QUESTIONS_ENABLED === '1';
 
 // Content types for the static files we serve.
 const mime = {
@@ -318,6 +334,7 @@ async function api(req, res, url) {
       server: true,
       ai: !!process.env.OPENAI_API_KEY,
       classrooms: classroomsEnabled(),
+      sheetQuestions: sheetQuestionsEnabled(),
     });
   if (pathname === '/api/auth/me' && method === 'GET') return send(res, 200, { user: user(req) });
   if (pathname === '/api/auth/signup' && method === 'POST') return signUp(req, res);
@@ -342,6 +359,9 @@ async function api(req, res, url) {
   if (pathname === '/api/account/export' && method === 'GET') return exportAccount(res, u);
   if (pathname === '/api/sheets' && method === 'GET') return listMySheets(res, u);
   if (pathname === '/api/sheets' && method === 'POST') return createSheet(req, res, u);
+  const sheetQ =
+    /^\/api\/sheets\/([0-9a-f]{12,40})\/questions(?:\/([0-9a-f-]{36})(\/reply)?)?$/.exec(pathname);
+  if (sheetQ) return sheetQuestions(req, res, u, method, sheetQ[1], sheetQ[2], !!sheetQ[3]);
   const ownSheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (ownSheetRoute && method === 'DELETE') return deleteMySheet(res, u, ownSheetRoute[1]);
   if (pathname === '/api/state' && method === 'GET') return listState(res, u);
@@ -431,7 +451,7 @@ function signOut(req, res) {
 function readSheet(req, res, id) {
   const row = db
     .prepare(
-      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
+      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,s.allow_questions,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
     )
     .get(id);
   if (!row) return error(res, 404, 'This sheet does not exist or was deleted.');
@@ -462,6 +482,7 @@ function readSheet(req, res, id) {
       hidden: !!row.hidden,
       mine: !!(me && me.id === row.user_id),
       dedication: row.dedication || '',
+      allowQuestions: !!row.allow_questions && sheetQuestionsEnabled(),
       classOnly: row.room_id ? row.room_name || 'a class that no longer exists' : '',
     },
   });
@@ -608,6 +629,9 @@ function exportAccount(res, u) {
       "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
     ),
     messages: q('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
+    sheetQuestions: q(
+      'SELECT sheet_id,body,created_at,reply,replied_at FROM sheet_questions WHERE user_id=?'
+    ),
     questions: q(
       'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
     ),
@@ -639,13 +663,115 @@ async function createSheet(req, res, u) {
     dedication = String(d.dedication || '')
       .trim()
       .slice(0, 200),
-    roomId = d.roomId ? String(d.roomId) : null;
+    roomId = d.roomId ? String(d.roomId) : null,
+    allowQuestions = d.allowQuestions && sheetQuestionsEnabled() ? 1 : 0;
   // a class-only sheet can only go to a class the author belongs to
   if (roomId && !roomMember(roomId, u.id)) return error(res, 403, 'You are not in that class.');
   db.prepare(
-    'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication) VALUES(?,?,?,?,?,?,?)'
-  ).run(id, u.id, clean.title, clean.json, new Date().toISOString(), roomId, dedication);
+    'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication,allow_questions) VALUES(?,?,?,?,?,?,?,?)'
+  ).run(
+    id,
+    u.id,
+    clean.title,
+    clean.json,
+    new Date().toISOString(),
+    roomId,
+    dedication,
+    allowQuestions
+  );
   return send(res, 201, { id, url: '/s/' + id });
+}
+
+// Questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too).
+// The author sees every question on the sheet, a reader sees only their own and the replies to them.
+async function sheetQuestions(req, res, u, method, sheetId, qid, isReply) {
+  if (!sheetQuestionsEnabled()) return error(res, 404, 'Questions on sheets are not switched on.');
+  const sheet = db
+    .prepare('SELECT id,user_id,hidden,room_id,allow_questions FROM sheets WHERE id=?')
+    .get(sheetId);
+  if (!sheet || sheet.hidden) return error(res, 404, 'This sheet does not exist or is hidden.');
+  const author = sheet.user_id === u.id;
+  // a class-only sheet is only open to its author and class members, so only they can ask
+  if (sheet.room_id && !author && !roomMember(sheet.room_id, u.id))
+    return error(res, 403, 'This sheet is shared with a class you are not in.');
+  const shape = (r) => ({
+    id: r.id,
+    body: r.body,
+    created_at: r.created_at,
+    reply: r.reply,
+    replied_at: r.replied_at,
+    name: author ? r.name : undefined,
+    mine: r.user_id === u.id,
+  });
+  if (!qid && method === 'GET') {
+    const rows = author
+      ? db
+          .prepare(
+            'SELECT q.*,u.name FROM sheet_questions q JOIN users u ON u.id=q.user_id WHERE q.sheet_id=? ORDER BY q.created_at DESC LIMIT 200'
+          )
+          .all(sheetId)
+      : db
+          .prepare(
+            'SELECT * FROM sheet_questions WHERE sheet_id=? AND user_id=? ORDER BY created_at DESC LIMIT 50'
+          )
+          .all(sheetId, u.id);
+    return send(res, 200, { questions: rows.map(shape), allowQuestions: !!sheet.allow_questions });
+  }
+  if (!qid && method === 'POST') {
+    if (author) return error(res, 400, 'This is your own sheet.');
+    if (!sheet.allow_questions)
+      return error(res, 403, 'The author has not turned on questions for this sheet.');
+    if (!limiter('sheetq:' + u.id, 5, 3600e3))
+      return error(res, 429, 'You have asked several questions recently. Try again later.');
+    const text = String((await body(req)).body || '')
+      .trim()
+      .slice(0, 500);
+    if (!text) return error(res, 400, 'Write your question first.');
+    const open = db
+      .prepare(
+        'SELECT COUNT(*) AS n FROM sheet_questions WHERE sheet_id=? AND user_id=? AND reply IS NULL'
+      )
+      .get(sheetId, u.id).n;
+    if (open >= 3)
+      return error(res, 429, 'You already have three unanswered questions on this sheet.');
+    const id = crypto.randomUUID(),
+      at = new Date().toISOString();
+    db.prepare(
+      'INSERT INTO sheet_questions(id,sheet_id,user_id,body,created_at) VALUES(?,?,?,?,?)'
+    ).run(id, sheetId, u.id, text, at);
+    return send(res, 201, {
+      question: shape({
+        id,
+        body: text,
+        created_at: at,
+        reply: null,
+        replied_at: null,
+        user_id: u.id,
+      }),
+    });
+  }
+  const q =
+    qid && db.prepare('SELECT * FROM sheet_questions WHERE id=? AND sheet_id=?').get(qid, sheetId);
+  if (!q) return error(res, 404, 'No such question.');
+  if (isReply && method === 'POST') {
+    if (!author) return error(res, 403, 'Only the sheet’s author can answer.');
+    const reply = String((await body(req)).reply || '')
+      .trim()
+      .slice(0, 1000);
+    if (!reply) return error(res, 400, 'Write an answer first.');
+    db.prepare('UPDATE sheet_questions SET reply=?,replied_at=? WHERE id=?').run(
+      reply,
+      new Date().toISOString(),
+      qid
+    );
+    return send(res, 200, { ok: true });
+  }
+  if (!isReply && method === 'DELETE') {
+    if (!author && q.user_id !== u.id) return error(res, 403, 'That is not your question.');
+    db.prepare('DELETE FROM sheet_questions WHERE id=?').run(qid);
+    return send(res, 200, { ok: true });
+  }
+  return error(res, 404, 'Not found.');
 }
 
 function deleteMySheet(res, u, id) {
