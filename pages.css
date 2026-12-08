@@ -270,3 +270,53 @@ body.page {
     padding: 26px 16px 56px;
   }
 }
+
+/* Printing the info pages, source sheets and the group page: black on white, no navigation, no buttons or forms */
+@media print {
+  html,
+  body,
+  .page {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .page-head,
+  .page-foot,
+  .skip-link,
+  .toast,
+  .btn,
+  button,
+  textarea,
+  input,
+  select,
+  #actions,
+  #reportBox,
+  .page-main > nav,
+  aside {
+    display: none !important;
+  }
+  .page-main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .page a,
+  .page h1,
+  .page h2,
+  .page h3,
+  .page p,
+  .page li,
+  .page .muted,
+  .page .small {
+    color: #000 !important;
+  }
+  .card,
+  .sr-item {
+    background: none !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .page a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}
