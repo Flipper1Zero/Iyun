@@ -381,6 +381,33 @@ async function api(req, env) {
   // Everything below needs a signed-in user.
   const u = await currentUser(env, req);
   if (!u) return fail(401, 'Sign in to use this feature.');
+  // Everything the site holds about the signed-in user, as one JSON download. No password hash or salt.
+  if (p === '/api/account/export' && m === 'GET') {
+    const all = async (sql) => (await env.DB.prepare(sql).bind(u.id).all()).results,
+      acct = await env.DB.prepare('SELECT email,name,created_at FROM users WHERE id=?')
+        .bind(u.id)
+        .first();
+    return json(
+      200,
+      {
+        exportedAt: new Date().toISOString(),
+        account: { email: acct.email, name: acct.name, createdAt: acct.created_at },
+        synced: await all('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
+        sheets: await all('SELECT id,title,body,created_at,hidden FROM sheets WHERE user_id=?'),
+        groups: await all(
+          "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
+        ),
+        messages: await all('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
+        questions: await all(
+          'SELECT room_id,ref,body,created_at,answered_at FROM room_questions WHERE user_id=?'
+        ),
+        assignmentProgress: await all(
+          'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
+        ),
+      },
+      { 'content-disposition': 'attachment; filename="iyun-my-data.json"' }
+    );
+  }
   if (p === '/api/account' && m === 'DELETE') {
     if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
     const d = await body(req),
