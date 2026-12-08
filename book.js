@@ -210,7 +210,7 @@
       $('notes').value = read(key('notes'), '');
       updateBookmark();
       sectionList();
-      document.title = displayName + ' ' + section + ' · Torah study';
+      document.title = displayName + ' ' + section + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
