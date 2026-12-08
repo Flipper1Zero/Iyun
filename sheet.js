@@ -63,7 +63,7 @@
     });
 
   function showSheet(sheet) {
-    document.title = sheet.title + ' · Torah study sheet';
+    document.title = sheet.title + ' · Iyun';
     $('title').textContent = sheet.title;
     $('byline').textContent =
       'By ' + sheet.author + ' · ' + new Date(sheet.created_at).toLocaleDateString();

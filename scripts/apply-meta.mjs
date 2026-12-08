@@ -139,8 +139,11 @@ for (const [file, p] of Object.entries(pages)) {
   const squash = (text) => text.replace(/\s+/g, '').replace(/\/>/g, '>');
   const current = src.match(/<!--meta:start-->[\s\S]*?<!--meta:end-->/)[0];
   const wanted = block(file, p);
-  const next = src.replace(current, wanted);
-  if (squash(current) !== squash(wanted)) {
+  // the <title> follows the same title as the social previews, so a page is named the same everywhere
+  const titleTag = '<title>' + esc(p.title) + '</title>';
+  const next = src.replace(current, wanted).replace(/<title>[^<]*<\/title>/, titleTag);
+  const titleStale = !src.includes(titleTag);
+  if (squash(current) !== squash(wanted) || titleStale) {
     stale.push(file);
     if (!process.argv.includes('--check')) fs.writeFileSync(fp, next);
   }
