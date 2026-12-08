@@ -131,7 +131,15 @@
       });
       a.appendChild(af);
     }
-    panel.append(q, a);
+    // a plain chavrusa group is not a class: the questions and assignments sit folded away for its members, and open
+    // for the group owner and in a closed classroom
+    var holder = panel;
+    if (room.mode !== 'class' && !isOwner) {
+      holder = el('details', 'sr-tools');
+      holder.appendChild(el('summary', null, 'Questions and assignments (for a shiur or class)'));
+      panel.appendChild(holder);
+    }
+    holder.append(q, a);
     if (isOwner) {
       var r = el('section', 'card sr-card');
       r.appendChild(el('h3', null, 'Session recap'));
