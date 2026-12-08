@@ -59,9 +59,9 @@ Everything the code can do without the live site is merged. The work now is gett
 
 ### 4. Product gaps (mine, when asked or when something breaks)
 
-1. A private channel for safety reports and parent or school requests. Today they use the public issues page.
+1. ~~A private channel for safety reports and parent or school requests~~: done, a form on the privacy page (`POST /api/contact`). Messages are only readable with the admin key, and nothing notifies the operator, so someone has to look: `curl -H "Authorization: Bearer $ADMIN_KEY" https://orbitdodge.com/api/admin/contact`. Mark one handled or delete it with `POST /api/admin/contact/<id>` and `{"action":"handled"|"delete"}`. A notification (email, webhook) is not built.
 2. Right-to-left mirroring on the other pages (only the compare bar and picker mirror).
-3. One consistent page-title brand ("Iyun" versus "Torah study").
+3. ~~One consistent page-title brand~~: done, every title ends in Iyun (PR #66).
 4. Dictionary: inflected Aramaic forms do not find their headword yet, and the other Sefaria dictionaries have no license check yet.
 5. Magnification testing and a student trial.
 

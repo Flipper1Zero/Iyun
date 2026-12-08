@@ -237,6 +237,29 @@ try {
     ok('the daf search box shows a focus ring', /solid [1-9]/.test(ring), ring);
     await ctx.close();
   }
+  // the private contact form on the privacy page sends and says so
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/privacy.html');
+    await page.selectOption('#contactKind', 'parent-school');
+    await page.fill('#contactMsg', 'Please tell me what is stored about my child.');
+    await page.click('#contactSend');
+    await page
+      .waitForFunction(
+        () => /Sent/.test(document.getElementById('contactStatus').textContent),
+        null,
+        { timeout: 8000 }
+      )
+      .catch(() => {});
+    ok(
+      'the contact form confirms it was sent',
+      /Sent/.test(await page.textContent('#contactStatus')),
+      await page.textContent('#contactStatus')
+    );
+    ok('and clears the message', (await page.inputValue('#contactMsg')) === '');
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

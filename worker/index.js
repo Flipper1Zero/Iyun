@@ -344,6 +344,58 @@ async function api(req, env) {
     return json(200, { ok: true });
   }
   // Moderation needs the ADMIN_KEY secret. Without it these routes return 404, so they look absent.
+  // Private contact form: a safety report or a parent or school request. No sign-in needed. Only the admin key reads it.
+  if (p === '/api/contact' && m === 'POST') {
+    const who = 'ip:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 16);
+    if (await limited(env, req, 'contact', 5, 3600e3, who))
+      return fail(429, 'Too many messages. Try again later.');
+    const d = await body(req),
+      kind = ['safety', 'parent-school', 'other'].includes(d.kind) ? d.kind : 'other',
+      text = String(d.message || '')
+        .trim()
+        .slice(0, 3000),
+      replyTo = String(d.replyTo || '')
+        .trim()
+        .slice(0, 200);
+    if (text.length < 10) return fail(400, 'Please write a few words about what you need.');
+    await env.DB.prepare(
+      'INSERT INTO contact_messages(id,kind,body,reply_to,created_at) VALUES(?,?,?,?,?)'
+    )
+      .bind(
+        [...crypto.getRandomValues(new Uint8Array(12))]
+          .map((x) => x.toString(16).padStart(2, '0'))
+          .join(''),
+        kind,
+        text,
+        replyTo,
+        new Date().toISOString()
+      )
+      .run();
+    return json(200, { ok: true });
+  }
+  if (p === '/api/admin/contact' && m === 'GET') {
+    if (!adminOk(env, req)) return fail(404, 'API route not found.');
+    return json(200, {
+      messages: (
+        await env.DB.prepare(
+          'SELECT id,kind,body,reply_to AS replyTo,created_at AS createdAt,handled FROM contact_messages ORDER BY handled ASC,created_at DESC LIMIT 200'
+        ).all()
+      ).results,
+    });
+  }
+  const contactAdmin = /^\/api\/admin\/contact\/([0-9a-f]{12,40})$/.exec(p);
+  if (contactAdmin && m === 'POST') {
+    if (!adminOk(env, req)) return fail(404, 'API route not found.');
+    const action = String((await body(req)).action || '');
+    if (action === 'handled')
+      await env.DB.prepare('UPDATE contact_messages SET handled=1 WHERE id=?')
+        .bind(contactAdmin[1])
+        .run();
+    else if (action === 'delete')
+      await env.DB.prepare('DELETE FROM contact_messages WHERE id=?').bind(contactAdmin[1]).run();
+    else return fail(400, 'Action must be handled or delete.');
+    return json(200, { ok: true });
+  }
   if (p === '/api/admin/reports' && m === 'GET') {
     if (!adminOk(env, req)) return fail(404, 'API route not found.');
     const rows = (

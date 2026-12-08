@@ -625,6 +625,54 @@ try {
     } catch {}
   }
 
+  console.log('Private contact');
+  {
+    const anon = new User('anon8');
+    const bad = await anon.call('POST', 'contact', { kind: 'safety', message: 'hi' });
+    ok('a too-short message is refused', bad.status === 400);
+    const sent = await anon.call('POST', 'contact', {
+      kind: 'safety',
+      message: 'A student was contacted by someone outside the class.',
+      replyTo: 'parent@example.com',
+    });
+    ok('anyone can send a private message without signing in', sent.status === 200 && sent.json.ok);
+    ok('the public cannot read them', (await anon.call('GET', 'admin/contact')).status === 404);
+    const key = ADMIN;
+    if (key) {
+      const list = await anon.call('GET', 'admin/contact', undefined, {
+        authorization: 'Bearer ' + key,
+      });
+      const mine = list.json.messages?.find((x) => /outside the class/.test(x.body));
+      ok(
+        'the admin key lists it with its kind and reply address',
+        !!mine && mine.kind === 'safety' && mine.replyTo === 'parent@example.com'
+      );
+      ok(
+        'the admin can mark it handled',
+        mine &&
+          (
+            await anon.call(
+              'POST',
+              'admin/contact/' + mine.id,
+              { action: 'handled' },
+              { authorization: 'Bearer ' + key }
+            )
+          ).status === 200
+      );
+      ok(
+        'and delete it',
+        mine &&
+          (
+            await anon.call(
+              'POST',
+              'admin/contact/' + mine.id,
+              { action: 'delete' },
+              { authorization: 'Bearer ' + key }
+            )
+          ).status === 200
+      );
+    }
+  }
   console.log('Data export');
   {
     const x = await B.call('GET', 'account/export');
