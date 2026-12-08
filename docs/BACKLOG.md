@@ -83,40 +83,51 @@ Not built: other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi). There is 
 - Audio shiurim and Steinsaltz-style explanations (licensing).
 - Catch-up and streak wording on the Daf Yomi page (English wording the learner found discouraging).
 
-## Plan (rewritten 2026-12-08, after the owner's decisions)
+## Plan (rewritten 2026-12-08, after the persona-test features)
 
-Everything the code can do without the live site is merged. The work now is getting it live and then checking it there.
+Legend: **You** = needs the owner; **People** = a Hebrew editor, reviewers or students; **Me** = the assistant can do it alone; effort S, M or L.
 
-### 1. Go live (owner action, then I verify)
+### Phase 1: go live (You, then Me)
 
-1. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (or give them through the secure credential form).
-2. Run the Deploy workflow (Actions tab). It builds the texts, the Jastrow dictionary and the site, applies migrations, deploys the Worker, uploads to R2 and checks the host. The dictionary download is about 2.7 GB, so the first run is slow.
-3. If the run fails, I read the log and fix the workflow.
+1. **You:** add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets (or give them through the secure credential form).
+2. **You:** confirm `ADMIN_KEY` is a Worker secret, and tell me any plain Worker variables set in the Cloudflare dashboard (the `vars` block in `wrangler.jsonc` may replace them).
+3. **You:** run the Deploy workflow. The first run downloads about 2.7 GB for the dictionary.
+4. **Me, if it fails:** read the log and fix the workflow.
 
-### 2. After the first deploy (mine)
+### Phase 2: check it live (Me)
 
-1. Check the live site over HTTPS: word taps show Jastrow cards, no draft markup is served, security headers and gzip are present, the privacy and terms pages show the classroom section, and the compare page works in Hebrew.
-2. Run the existing suites against the live base URL where they support it, and `verify-library.mjs --base`.
-3. Fix whatever the live site shows that local testing did not.
-4. Record the result in STATUS.md with the status word **Production deployed** only for what was actually checked live.
+1. Walk the live site: dictionary cards, no draft markup, security headers and gzip, privacy and terms classroom text, age statement at sign-up, contact form, Hebrew compare page, Control Center gear on a phone, Live follow with two accounts.
+2. Run the suites that support a base URL against the live host, plus `verify-library.mjs --base`.
+3. Fix what the live site shows. Record **Production deployed** in STATUS.md only for what was checked live.
 
-### 3. Content
+### Phase 3: people (People)
 
-1. Review the Berakhot drafts (PR #1) and later tractates. Annotations appear on the live site only after human review, because drafts are withheld.
-2. A Hebrew editor's pass over the compare page wording (the `compare.*` keys in `i18n.js`) and the classroom text on the privacy and terms pages.
+1. Review dapim so markup can ship: ChatGPT checks, then a named person signs off with `npm run annotation...`. Start with Berakhot (PR #1). Until then the live site shows no argument markup.
+2. A Hebrew editor's pass: the `compare.*` strings in `i18n.js`, the classroom text on the privacy and terms pages.
+3. A student trial with real students on real phones; a screen-reader and magnification pass on the new features (Live follow, study cards, Control Center gear, print).
 
-### 4. Product gaps (mine, when asked or when something breaks)
+### Phase 4: close the gaps in what is built (Me, in this order)
 
-1. ~~A private channel for safety reports and parent or school requests~~: done, a form on the privacy page (`POST /api/contact`). Messages are only readable with the admin key, and nothing notifies the operator, so someone has to look: `curl -H "Authorization: Bearer $ADMIN_KEY" https://orbitdodge.com/api/admin/contact`. Mark one handled or delete it with `POST /api/admin/contact/<id>` and `{"action":"handled"|"delete"}`. A notification (email, webhook) is not built.
-2. Right-to-left: the compare bar and picker and the header and footer of the info pages and home mirror. The page text is not translated, so it keeps its own direction; the daf and book reader toolbars do not mirror yet.
-3. ~~One consistent page-title brand~~: done, every title ends in Iyun (PR #66).
-4. Dictionary: noun endings and prefixes are already tried (as labeled guesses); verb conjugation is not mapped, and the other Sefaria dictionaries have no license check yet.
-5. Magnification: reflow at 400% is the same as a 320 px viewport, which is tested for overflow in English and Hebrew. Text-only enlargement and a student trial are still open.
+1. **Contact messages notify the operator** (S-M): an email or webhook when one arrives. Needs your choice of channel. Today someone must check the admin route.
+2. **Teacher replies: edit and delete a reply** (S), and show a student a "new reply" marker (S).
+3. **Printable handouts for source sheets and class questions** (S-M). The daf print is fixed; the rest is not.
+4. **Study cards: check that they sync with an account** (S); if not, sync them (M).
+5. **Live follow: test on the live Worker** (S, after deploy), and a clear "following X" label (S).
+6. **Chavruta page:** unread marker for chat, and wording that does not read like a school class for a plain chavrusa group (S).
+7. **Catch-up and streak copy** that is not discouraging (S, needs your wording call; English UI wording).
+8. **Dictionary:** verb forms to roots (L, risky: a wrong guess shows a wrong entry), and a license check for the other Sefaria dictionaries (M).
+9. **Right-to-left** on the daf and book reader toolbars (M, needs Hebrew wording review first).
 
-### Done
+### Phase 5: unbuilt features and ideas
 
-Find, read, trust, keep, compare, hardening, classrooms (policy published, switched on), account export, dictionary in the deploy, drafts withheld from the public build, compare page in Hebrew. Details are in STATUS.md.
+- **Other learning cycles** (Mishnah Yomi, Amud Yomi, Nach Yomi) (M each): blocked until a verified calendar source exists; dates are not guessed.
+- **Real English search** (L): needs English text for every daf. Only the glossary exists. A licensed English translation of the Bavli would be the path.
+- **Audio shiurim and Steinsaltz-style explanations** (L): licensing decision first.
+- **Per-student or per-group assignments**, **co-teacher role**, **roster import**, **grades and attendance** (M-L): classroom depth; each needs a privacy review before building.
+- **"Who has not done it" list** (S): decided against for now (students opt in); revisit only with your lawyer.
+- **Ask a teacher outside a group** (M), **spaced-repetition across devices with streak-style nudges** (M), **bookmarks and recents sync** (S), **dedications and yahrzeit learning** (M), **calendar extras: zmanim, chagim, omer** (M), **installable-app prompt polish** (S).
+- **Private class-only source sheets** (S-M).
 
-### Not started on purpose
+### Always on (Me)
 
-Lessons, AI features, curated outlines, daf-to-chapter mapping (no trustworthy source), full Mercava parity.
+Keep STATUS.md current after each merged round; keep CI green; no AI-checked work labeled human-reviewed; no new paid services; nothing shipped to the public repo that should not be there.
