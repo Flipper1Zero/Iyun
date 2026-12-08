@@ -3,6 +3,7 @@
   if (!C) return;
   C.ready.then(function (c) {
     if (!c.available || !c.user) return;
+    document.getElementById('exportBox').hidden = false;
     document.getElementById('deleteBox').hidden = false;
     document.getElementById('deleteHint').hidden = true;
     document.getElementById('deleteWho').textContent = 'Signed in as ' + c.user.name + '.';
