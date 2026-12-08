@@ -38,6 +38,12 @@ jobs:
             library-
       - name: Build the text library
         run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
+      # Jastrow from Sefaria's public dump. fetch-jastrow stops if Sefaria's own record of the version has no license.
+      # Runs after the text build because that rewrites names.json, and build-lexicon patches it.
+      - name: Build the Jastrow dictionary
+        run: |
+          node scripts/fetch-jastrow.mjs --out jastrow-entries.jsonl
+          node scripts/build-lexicon.mjs jastrow-entries.jsonl
       - name: Save downloaded source files (even if a later step fails)
         if: always()
         uses: actions/cache/save@v4
