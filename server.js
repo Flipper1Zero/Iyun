@@ -375,7 +375,8 @@ async function signUp(req, res) {
     password.length > 200
   )
     return error(res, 400, 'Enter a name, valid email, and password of at least eight characters.');
-  if (d.ageConfirmed !== true) return error(res, 400, 'Please confirm the age statement to create an account.');
+  if (d.ageConfirmed !== true)
+    return error(res, 400, 'Please confirm the age statement to create an account.');
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email))
     return error(res, 409, 'An account with this email already exists.');
   const salt = crypto.randomBytes(24).toString('hex'),
@@ -822,14 +823,25 @@ async function shiurRoute(req, res, u, method, match) {
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
     // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
-    const reply = String((await body(req)).reply || '')
+    // calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the
+    // reply key out keeps whatever reply is there
+    const d = await body(req),
+      hasReply = 'reply' in d,
+      sent = String(d.reply || '')
         .trim()
         .slice(0, 1000),
-      at = new Date().toISOString(),
-      r = db
-        .prepare('UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?')
-        .run(at, reply || null, itemId, rid);
-    if (!r.changes) return error(res, 404, 'Question not found.');
+      prev = db
+        .prepare('SELECT answered_at,reply FROM room_questions WHERE id=? AND room_id=?')
+        .get(itemId, rid);
+    if (!prev) return error(res, 404, 'Question not found.');
+    const reply = hasReply ? sent : prev.reply || '',
+      at = prev.answered_at || new Date().toISOString();
+    db.prepare('UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?').run(
+      at,
+      reply || null,
+      itemId,
+      rid
+    );
     const asker = db.prepare('SELECT user_id FROM room_questions WHERE id=?').get(itemId)?.user_id;
     fanOut(
       'question',

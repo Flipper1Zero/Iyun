@@ -254,7 +254,8 @@ async function api(req, env) {
       password.length > 200
     )
       return fail(400, 'Enter a name, valid email, and password of at least eight characters.');
-    if (d.ageConfirmed !== true) return fail(400, 'Please confirm the age statement to create an account.');
+    if (d.ageConfirmed !== true)
+      return fail(400, 'Please confirm the age statement to create an account.');
     if (await env.DB.prepare('SELECT 1 AS x FROM users WHERE email=?').bind(email).first())
       return fail(409, 'An account with this email already exists.');
     const salt = rand(24),
@@ -686,16 +687,26 @@ async function api(req, env) {
     if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
       if (!owner) return only();
       // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
-      const reply = String((await body(req)).reply || '')
+      // calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the
+      // reply key out keeps whatever reply is there
+      const d = await body(req),
+        hasReply = 'reply' in d,
+        sent = String(d.reply || '')
           .trim()
           .slice(0, 1000),
-        at = new Date().toISOString(),
-        r = await env.DB.prepare(
-          'UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?'
+        prev = await env.DB.prepare(
+          'SELECT answered_at,reply FROM room_questions WHERE id=? AND room_id=?'
         )
-          .bind(at, reply || null, itemId, rid)
-          .run();
-      if (!r.meta.changes) return fail(404, 'Question not found.');
+          .bind(itemId, rid)
+          .first();
+      if (!prev) return fail(404, 'Question not found.');
+      const reply = hasReply ? sent : prev.reply || '',
+        at = prev.answered_at || new Date().toISOString();
+      await env.DB.prepare(
+        'UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?'
+      )
+        .bind(at, reply || null, itemId, rid)
+        .run();
       const asker = (
         await env.DB.prepare('SELECT user_id FROM room_questions WHERE id=?').bind(itemId).first()
       )?.user_id;

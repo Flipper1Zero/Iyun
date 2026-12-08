@@ -162,6 +162,27 @@ try {
     'and the written reply under their question',
     /Look at the first line of Rashi/.test(await B.page.textContent('.sr-reply'))
   );
+  ok(
+    'a reply the student has not seen is marked New',
+    (await B.page.$('.sr-reply .sr-new')) !== null
+  );
+  await A.page.fill(
+    'textarea[aria-label="Edit the reply to this question"]',
+    'Edited: look at the second line.'
+  );
+  await A.page.click('#shiurPanel >> text=Save reply');
+  await B.page.waitForFunction(
+    () =>
+      /Edited: look at the second line/.test(
+        document.querySelector('.sr-reply')?.textContent || ''
+      ),
+    null,
+    { timeout: 8000 }
+  );
+  ok('the teacher can edit the reply and the student sees the change', true);
+  await A.page.click('#shiurPanel >> text=Remove reply');
+  await B.page.waitForFunction(() => !document.querySelector('.sr-reply'), null, { timeout: 8000 });
+  ok('and remove it', (await B.page.$('.sr-answered')) !== null);
   // late joiner lands on the teacher's passage
   await A.api.post(BASE + '/api/rooms/' + room.id + '/live', {
     data: { ref: 'Berakhot.2a', segment: 2, url: 'gemara.html?tractate=Berakhot&daf=2a' },

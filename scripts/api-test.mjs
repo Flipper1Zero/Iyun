@@ -383,6 +383,40 @@ try {
       (x) => x.id === q2.id && /^See Rashi/.test(x.reply || '')
     )
   );
+  const firstAt = (await B.call('GET', R + 'questions')).json.questions.find(
+    (x) => x.id === q2.id
+  ).answered_at;
+  const edited = await A.call('POST', R + 'questions/' + q2.id + '/answered', {
+    reply: 'Better: see Tosafot too.',
+  });
+  const afterEdit = (await B.call('GET', R + 'questions')).json.questions.find(
+    (x) => x.id === q2.id
+  );
+  ok(
+    'the owner can edit the reply and the first answered time is kept',
+    edited.status === 200 &&
+      afterEdit.reply === 'Better: see Tosafot too.' &&
+      afterEdit.answered_at === firstAt
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered');
+  ok(
+    'marking answered again without a reply key keeps the reply',
+    (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q2.id).reply ===
+      'Better: see Tosafot too.'
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered', { reply: '' });
+  const removed = (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q2.id);
+  ok(
+    'an empty reply removes it but the question stays answered',
+    removed.reply === null && !!removed.answered_at
+  );
+  ok(
+    'a student cannot edit or remove a reply',
+    (await B.call('POST', R + 'questions/' + q2.id + '/answered', { reply: 'mine' })).status === 403
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered', {
+    reply: 'See Rashi on the first line.',
+  });
   ok(
     'a plain Mark answered keeps working with no reply',
     (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q.id).reply === null
