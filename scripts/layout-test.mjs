@@ -289,7 +289,6 @@ try {
     }
     await ctx.close();
   }
-<<<<<<< HEAD
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
@@ -320,7 +319,8 @@ try {
       })
     );
     ok('the browser clear button inside search boxes is hidden by a rule', hidden);
-=======
+    await ctx.close();
+  }
   // the Control Center (theme, text size, offline save) can be reached from the header on a phone
   for (const w of [320, 390]) {
     const ctx = await browser.newContext({
@@ -356,7 +356,6 @@ try {
           !!document.getElementById('packSlot').offsetWidth
       )
     );
->>>>>>> origin/main
     await ctx.close();
   }
 } catch (e) {
