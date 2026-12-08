@@ -35,6 +35,30 @@ function memoryStorage() {
 
 console.log('progress.js on its own');
 {
+  // streaks count days with any learning, in any tractate
+  ok('no days means no streak', P.streakOf([], '2026-12-08') === 0);
+  ok(
+    'learning today and yesterday is a 2 day streak',
+    P.streakOf(['2026-12-07', '2026-12-08'], '2026-12-08') === 2
+  );
+  ok(
+    'a streak holds if today is still empty but yesterday had learning',
+    P.streakOf(['2026-12-06', '2026-12-07'], '2026-12-08') === 2
+  );
+  ok('a gap of one day ends it', P.streakOf(['2026-12-05', '2026-12-08'], '2026-12-08') === 1);
+  ok(
+    'month and year ends are handled',
+    P.streakOf(['2026-12-31', '2027-01-01'], '2027-01-01') === 2
+  );
+  const s2 = P.makeStore(memoryStorage(), () => new Date(2026, 11, 8, 12).getTime());
+  s2.setLearned('Berakhot', '2a', true);
+  ok(
+    'activeDays lists the local date of anything learned, in any tractate',
+    JSON.stringify(s2.activeDays()) === '["2026-12-08"]',
+    JSON.stringify(s2.activeDays())
+  );
+}
+{
   let clock = 1000;
   const storage = memoryStorage(),
     store = P.makeStore(storage, () => clock);

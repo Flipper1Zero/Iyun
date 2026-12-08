@@ -126,6 +126,32 @@
   }
 
   // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global)
+  // the local calendar date (yyyy-mm-dd) of a timestamp
+  function dayOf(ms) {
+    var d = new Date(ms),
+      m = d.getMonth() + 1,
+      day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function shiftDay(iso, n) {
+    var p = iso.split('-'),
+      d = new Date(+p[0], +p[1] - 1, +p[2] + n);
+    return dayOf(d.getTime());
+  }
+  // days in a row on which something was learned, ending today, or yesterday if today has nothing yet
+  function streakOf(days, today) {
+    var set = {};
+    (days || []).forEach(function (d) {
+      set[d] = true;
+    });
+    var cur = set[today] ? today : shiftDay(today, -1),
+      n = 0;
+    while (set[cur]) {
+      n++;
+      cur = shiftDay(cur, -1);
+    }
+    return n;
+  }
   function makeStore(storage, now) {
     now = now || Date.now;
     function read(key) {
@@ -190,6 +216,16 @@
         if (prev && prev.title === title && prev.daf === daf) return;
         write(LAST_KEY, { title: title, daf: daf, at: now() });
       },
+      // the local dates on which any amud of any tractate was marked learned (and not cleared since)
+      activeDays: function () {
+        var seen = {};
+        store.tractates().forEach(function (r) {
+          Object.keys(r.learned).forEach(function (a) {
+            seen[dayOf(r.learned[a])] = true;
+          });
+        });
+        return Object.keys(seen).sort();
+      },
       // every tractate this device has any progress for, newest first
       tractates: function () {
         var out = [];
@@ -217,6 +253,8 @@
     amudOrder: amudOrder,
     learnedList: learnedList,
     summaryOf: summaryOf,
+    dayOf: dayOf,
+    streakOf: streakOf,
     makeStore: makeStore,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
