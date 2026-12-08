@@ -262,6 +262,26 @@ try {
     provHe.join('|')
   );
   await dp.evaluate(() => document.getElementById('qsEnglish').click());
+  // keyboard: tab stays inside the open dialog, and escape closes it from anywhere and gives focus back
+  await dp.evaluate(() => {
+    document.documentElement.removeAttribute('data-theme');
+    delete document.body.dataset.theme;
+    window.IYUN_REVIEW_CHIP.open(document.querySelector('.review-chip-bar'));
+  });
+  for (let i = 0; i < 6; i++) await dp.keyboard.press('Tab');
+  ok(
+    'tab stays inside the markup dialog',
+    await dp.evaluate(() => !!document.activeElement.closest('.rc-dialog'))
+  );
+  await dp.keyboard.press('Escape');
+  ok(
+    'escape closes it and focus goes back to the chip',
+    await dp.evaluate(
+      () =>
+        document.querySelector('.rc-dialog').hidden &&
+        document.activeElement.classList.contains('review-chip')
+    )
+  );
   // dialogs follow the night theme (they used to fall back to a light background under light text)
   await dp.evaluate(() => {
     document.documentElement.setAttribute('data-theme', 'night');
