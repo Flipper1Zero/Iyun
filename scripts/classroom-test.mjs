@@ -56,7 +56,7 @@ try {
   await T0.page.goto(off.base + '/chavruta.html');
   await T0.page.waitForSelector('#newName', { timeout: 15000 });
   ok('no closed-classroom option is offered', await T0.page.$eval('#classOpt', (e) => e.hidden));
-  ok('and no collection notice', await T0.page.$eval('#classNote', (e) => e.hidden));
+  ok('and no collection notice', await T0.page.$eval('#classCollectNote', (e) => e.hidden));
 
   console.log('Classrooms on');
   const on = await start(true);
@@ -71,7 +71,7 @@ try {
   ok(
     'the join screen says what a classroom collects and links to the privacy page',
     await T.page.$eval(
-      '#classNote',
+      '#classCollectNote',
       (e) =>
         !e.hidden &&
         /collect/.test(e.textContent) &&
