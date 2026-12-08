@@ -153,6 +153,45 @@ try {
     (await page.$$('#dyBehindList li')).length === 0 &&
       (await page.$eval('#dyCatchUp', (e) => e.hidden))
   );
+  // the other daily cycles from Sefaria's calendar: today and three more days, each opening its chapter in the reader
+  if (cal.mishnah) {
+    ok(
+      'the other daily cycles section is shown',
+      !(await page.$eval('#dyCycles', (e) => e.hidden))
+    );
+    const heads = await page.$$eval('#dyCyclesList h3', (ns) => ns.map((n) => n.textContent));
+    ok(
+      'with Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi',
+      heads.join() === 'Mishnah Yomi,Yerushalmi Yomi,Tanakh Yomi',
+      heads.join()
+    );
+    const rows = await page.$$eval('#dyCyclesList ul', (ul) =>
+      ul.map((u) => [...u.querySelectorAll('li')].map((li) => li.textContent))
+    );
+    ok(
+      'each shows today and the next three days',
+      rows.length === 3 && rows.every((r) => r.length === 4 && /^Today/.test(r[0])),
+      JSON.stringify(rows[0])
+    );
+    ok(
+      "today's Mishnah Yomi reading is the calendar's",
+      rows[0][0].includes(cal.mishnah[idx]),
+      rows[0][0] + ' vs ' + cal.mishnah[idx]
+    );
+    const links = await page.$$eval('#dyCyclesList a', (as) =>
+      as.map((a) => a.getAttribute('href'))
+    );
+    ok(
+      'the readings link to the book reader (Mishnah and Tanakh at their chapter, the Yerushalmi at the tractate)',
+      links.length >= 9 &&
+        links.every((h) => /^book\.html\?name=.+&category=.+&group=.+/.test(h)) &&
+        links
+          .filter((h) => /category=Talmud%20Yerushalmi/.test(h))
+          .every((h) => !/&ref=/.test(h)) &&
+        links.filter((h) => !/Yerushalmi/.test(h)).every((h) => /&ref=\d+$/.test(h)),
+      links.slice(0, 3).join(' | ')
+    );
+  }
   // the siyum: days until Niddah 73a, from the built calendar
   const endIdx = cal.daf.findIndex((d) => /^Niddah 73a?$/.test(d));
   const left = endIdx - idx;

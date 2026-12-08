@@ -143,6 +143,60 @@
         (missed === 1 ? 'is' : 'are') +
         ' waiting for you, whenever you are ready. Opening a daf and marking both sides learned counts it.'
       : 'You are caught up for the last ' + seen + ' days.';
+    // the other daily cycles Sefaria's calendar has: Mishnah Yomi, Yerushalmi Yomi, Tanakh Yomi. Each day's reading opens its
+    // chapter in the reader (a reading can run across chapters; the link goes to the first)
+    var CYCLES = [
+      ['mishnah', 'Mishnah Yomi', /^Mishnah (.+?) (\d+):/, 'Mishnah '],
+      ['yerushalmi', 'Yerushalmi Yomi', /^Jerusalem Talmud (.+?) (\d+):/, 'Yerushalmi '],
+      ['tanakh', 'Tanakh Yomi', /^(.+?) (\d+):/, ''],
+    ];
+    function cycleUrl(ref, pattern, prefix) {
+      var m = pattern.exec(ref || ''),
+        BC = window.IYUN_BOOK_CITE;
+      if (!m || !BC || !window.IYUN_CATALOG) return '';
+      var hit = BC.parseBookCite(
+        prefix + m[1] + ' ' + m[2],
+        window.IYUN_CATALOG,
+        window.IYUN_DAF_JUMP
+      );
+      if (!hit) return '';
+      return (
+        'book.html?name=' +
+        encodeURIComponent(hit.name) +
+        '&category=' +
+        encodeURIComponent(hit.category) +
+        '&group=' +
+        encodeURIComponent(hit.group) +
+        // the Yerushalmi is divided by folio (2a, 2b ...), not by the chapter number the calendar gives, and no mapping from
+        // one to the other exists here, so it opens at the start of the tractate
+        (hit.category === 'Talmud Yerushalmi' ? '' : '&ref=' + m[2])
+      );
+    }
+    var cycleBox = $('dyCyclesList'),
+      anyCycle = false;
+    cycleBox.replaceChildren();
+    CYCLES.forEach(function (c) {
+      var list = cal[c[0]];
+      if (!list || !list[idx]) return;
+      anyCycle = true;
+      cycleBox.appendChild(el('h3', null, c[1]));
+      var ul = el('ul', 'dy-list');
+      for (var n = 0; n <= 3; n++) {
+        var ref = list[idx + n];
+        if (!ref) continue;
+        var li = el('li');
+        li.appendChild(el('span', 'dy-date', n === 0 ? 'Today' : label(addDays(now, n))));
+        var url = cycleUrl(ref, c[2], c[3]);
+        if (url) {
+          var a = el('a', null, ref);
+          a.href = url;
+          li.appendChild(a);
+        } else li.appendChild(document.createTextNode(ref));
+        ul.appendChild(li);
+      }
+      cycleBox.appendChild(ul);
+    });
+    $('dyCycles').hidden = !anyCycle;
     // the siyum: the next day the calendar reaches the last daf of Shas (Niddah 73), and how many amudim this device has marked
     var end = -1;
     for (var e = idx; e < cal.daf.length; e++)

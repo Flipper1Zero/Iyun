@@ -25,14 +25,25 @@ export function loadTractates(rootDir = root) {
   if (!fs.existsSync(namesFile)) return list;
   const names = JSON.parse(fs.readFileSync(namesFile, 'utf8'));
   for (const [title, file] of Object.entries(names.dafs || {})) {
-    const doc = JSON.parse(fs.readFileSync(path.join(rootDir, 'texts', 'daf', file + '.json'), 'utf8'));
+    const doc = JSON.parse(
+      fs.readFileSync(path.join(rootDir, 'texts', 'daf', file + '.json'), 'utf8')
+    );
     list.push({ title, he: doc.heName || '', dapim: doc.dapim });
   }
   return list;
 }
 
 // text of one amud for each source: gemara w/ its mishnah, then all of rashi, then all of tosafot
-function sourcesOf(daf) {
+function sourcesOf(daf, lang = 'he') {
+  if (lang === 'en') {
+    // the English translations: the strip under the page (Gemara, with its mishnah), then English Rashi, then English Tosafot
+    const en = (list) => (list || []).map((c) => c.en || '').join(' ');
+    return [
+      S.normalizeEn(en(daf.translations)),
+      S.normalizeEn(en(daf.rashi)),
+      S.normalizeEn(en(daf.tosafot)),
+    ];
+  }
   const comments = (list) => (list || []).map((c) => c.dh + ' ' + c.text).join(' ');
   return [
     S.normalize((daf.mishnah || '') + ' ' + (daf.gemara || '')),
@@ -41,16 +52,31 @@ function sourcesOf(daf) {
   ];
 }
 
-export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_BUCKETS } = {}) {
-  const manifest = { version: 2, chunkSize: CHUNK_SIZE, pairMin, pairBuckets, tractates: [], shards: [] };
+export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lang = 'he' } = {}) {
+  // English has no prefix letters and its common words are far more common, so it has no word pairs: a phrase is checked against the text
+  if (pairMin === undefined) pairMin = lang === 'en' ? 0 : PAIR_MIN;
+  const L = S.LANGS[lang];
+  const manifest = {
+    version: 2,
+    chunkSize: CHUNK_SIZE,
+    pairMin,
+    pairBuckets,
+    tractates: [],
+    shards: [],
+  };
   const words = new Map(); // word -> Set of postings
   const chunks = [];
   const texts = []; // [posting, text] for the pair pass
   let place = 0;
   for (const t of tractates) {
-    manifest.tractates.push({ title: t.title, he: t.he, start: place, amudim: t.dapim.map((d) => d.dafEn) });
+    manifest.tractates.push({
+      title: t.title,
+      he: t.he,
+      start: place,
+      amudim: t.dapim.map((d) => d.dafEn),
+    });
     for (const daf of t.dapim) {
-      const sources = sourcesOf(daf);
+      const sources = sourcesOf(daf, lang);
       const chunk = Math.floor(place / CHUNK_SIZE);
       chunks[chunk] ||= [[], [], []];
       sources.forEach((text, source) => {
@@ -58,7 +84,7 @@ export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_B
         const posting = place * 4 + source;
         if (text) texts.push([posting, text]);
         for (const word of text ? text.split(' ') : []) {
-          for (const form of S.variants(word)) {
+          for (const form of lang === 'en' ? [word] : S.variants(word)) {
             if (form.length < 2) continue;
             if (!words.has(form)) words.set(form, new Set());
             words.get(form).add(posting);
@@ -70,13 +96,13 @@ export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_B
   }
   const shards = new Map();
   for (const [word, set] of words) {
-    const key = S.shardKey(word);
+    const key = L.shardKey(word);
     if (!shards.has(key)) shards.set(key, {});
     shards.get(key)[word] = S.encodePostings([...set].sort((a, b) => a - b));
   }
   // left word of a pair can carry front letters like the first word of a search, right word is listed as written
   // postings come in order b/c texts are in order
-  const common = (w) => words.has(w) && words.get(w).size >= pairMin;
+  const common = (w) => pairMin > 0 && words.has(w) && words.get(w).size >= pairMin;
   const pairs = new Map();
   for (const [posting, text] of texts) {
     const list = text.split(' ');
@@ -92,7 +118,8 @@ export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_B
     }
   }
   const pairFiles = Array.from({ length: pairBuckets }, () => ({}));
-  for (const [key, list] of pairs) pairFiles[S.pairBucket(key, pairBuckets)][key] = S.encodePostings(list);
+  for (const [key, list] of pairs)
+    pairFiles[S.pairBucket(key, pairBuckets)][key] = S.encodePostings(list);
   manifest.shards = [...shards.keys()].sort();
   manifest.amudim = place;
   manifest.words = words.size;
@@ -104,17 +131,21 @@ export function buildIndex(tractates, { pairMin = PAIR_MIN, pairBuckets = PAIR_B
 // a deploy then never mixes an old manifest w/ new files b/c the old folder stays where it was until its cleaned up
 export function writeIndex(index, dir = out) {
   const files = [];
-  for (const [key, shard] of index.shards) files.push(['w/' + key + '.json', JSON.stringify(shard)]);
+  for (const [key, shard] of index.shards)
+    files.push(['w/' + key + '.json', JSON.stringify(shard)]);
   index.pairFiles.forEach((bucket, n) => files.push(['p/' + n + '.json', JSON.stringify(bucket)]));
   index.chunks.forEach((chunk, n) =>
-    chunk.forEach((texts, source) => files.push(['t/' + source + '/' + n + '.json', JSON.stringify(texts)]))
+    chunk.forEach((texts, source) =>
+      files.push(['t/' + source + '/' + n + '.json', JSON.stringify(texts)])
+    )
   );
   const hash = crypto.createHash('sha256');
   for (const [rel, text] of files) hash.update(rel + '\n' + text + '\n');
   const folder = hash.digest('hex').slice(0, 12);
   const manifest = { ...index.manifest, dir: folder + '/' };
   fs.rmSync(dir, { recursive: true, force: true });
-  for (const sub of ['w', 'p', 't/0', 't/1', 't/2']) fs.mkdirSync(path.join(dir, folder, sub), { recursive: true });
+  for (const sub of ['w', 'p', 't/0', 't/1', 't/2'])
+    fs.mkdirSync(path.join(dir, folder, sub), { recursive: true });
   let bytes = 0;
   for (const [rel, text] of files) {
     bytes += text.length;
@@ -128,7 +159,24 @@ export function writeIndex(index, dir = out) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const started = Date.now();
-  const index = buildIndex(loadTractates());
+  const tractates = loadTractates();
+  // the English index (translations) goes next to the Hebrew one
+  const en = buildIndex(tractates, { lang: 'en' });
+  const enBytes = writeIndex(en, path.join(root, 'texts', 'search-en'));
+  console.log(
+    'english index:',
+    en.manifest.amudim,
+    'amudim,',
+    en.manifest.words,
+    'words,',
+    en.manifest.shards.length,
+    'word files,',
+    en.chunks.length,
+    'text files,',
+    (enBytes / 1e6).toFixed(1),
+    'MB'
+  );
+  const index = buildIndex(tractates);
   const bytes = writeIndex(index);
   console.log(
     'search index:',

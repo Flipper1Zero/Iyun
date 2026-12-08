@@ -26,6 +26,9 @@ for (
   days.push(new Date(d));
 const iso = (d) => d.toISOString().slice(0, 10),
   daf = new Array(days.length).fill(''),
+  // the other daily cycles Sefaria's calendar publishes, one reference per day (empty when the source has none)
+  CYCLES = { mishnah: 'Daily Mishnah', yerushalmi: 'Yerushalmi Yomi', tanakh: 'Tanakh Yomi' },
+  cycles = Object.fromEntries(Object.keys(CYCLES).map((k) => [k, new Array(days.length).fill('')])),
   parasha = {};
 let i = 0,
   done = 0;
@@ -36,9 +39,13 @@ async function one(k) {
   const cacheFile = path.join(cacheDir, iso(d) + '.json');
   if (fs.existsSync(cacheFile)) {
     const c = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-    daf[k] = c.daf;
-    if (c.parasha) parasha[iso(d)] = c.parasha;
-    return;
+    // older cache files predate the other cycles, those days are fetched again
+    if (c.cycles) {
+      daf[k] = c.daf;
+      for (const name of Object.keys(CYCLES)) cycles[name][k] = c.cycles[name] || '';
+      if (c.parasha) parasha[iso(d)] = c.parasha;
+      return;
+    }
   }
   const url =
     'https://www.sefaria.org/api/calendars?year=' +
@@ -55,13 +62,19 @@ async function one(k) {
       const j = await r.json();
       const items = j.calendar_items || [];
       daf[k] = items.find((x) => x.title?.en === 'Daf Yomi')?.ref || '';
+      for (const [name, title] of Object.entries(CYCLES))
+        cycles[name][k] = items.find((x) => x.title?.en === title)?.ref || '';
       if (d.getUTCDay() === 6) {
         const p = items.find((x) => x.title?.en === 'Parashat Hashavua');
         if (p) parasha[iso(d)] = { ref: p.ref, name: p.displayValue?.en || '' };
       }
       fs.writeFileSync(
         cacheFile,
-        JSON.stringify({ daf: daf[k], parasha: parasha[iso(d)] || null })
+        JSON.stringify({
+          daf: daf[k],
+          cycles: Object.fromEntries(Object.keys(CYCLES).map((n) => [n, cycles[n][k]])),
+          parasha: parasha[iso(d)] || null,
+        })
       );
       return;
     } catch (e) {
@@ -101,7 +114,7 @@ if (pending.length) {
 fs.mkdirSync(path.join(root, 'texts'), { recursive: true });
 fs.writeFileSync(
   path.join(root, 'texts', 'calendar.json'),
-  JSON.stringify({ start: iso(days[0]), end: iso(days[days.length - 1]), daf, parasha })
+  JSON.stringify({ start: iso(days[0]), end: iso(days[days.length - 1]), daf, ...cycles, parasha })
 );
 console.log(
   'days',

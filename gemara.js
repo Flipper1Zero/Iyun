@@ -1796,7 +1796,7 @@
     if (listbox) listbox.reset();
   }
   // one hit in the list, text goes in w/ textContent so nothing in the data can turn into markup
-  function resultItem(label, source, snip) {
+  function resultItem(label, source, snip, lang) {
     var item = el('div', 'sr-item');
     item.setAttribute('role', 'option');
     var head = el('div', 'sr-head');
@@ -1804,7 +1804,8 @@
     head.appendChild(el('span', 'sr-src', source));
     item.appendChild(head);
     var text = el('div', 'sr-snip');
-    text.lang = 'he';
+    if (lang === 'en') text.dir = 'ltr';
+    text.lang = lang || 'he';
     text.appendChild(document.createTextNode(snip.before));
     text.appendChild(el('mark', null, snip.match));
     text.appendChild(document.createTextNode(snip.after));
@@ -1867,7 +1868,12 @@
         var oldMore = searchList.querySelector('.sr-more');
         if (oldMore) oldMore.remove();
         hits.forEach(function (h) {
-          var item = resultItem(h.tractate + ' ' + h.daf, h.source, h.snippet);
+          var item = resultItem(
+            h.tractate + ' ' + h.daf,
+            h.source + (h.lang === 'en' ? ' (English)' : ''),
+            h.snippet,
+            h.lang
+          );
           item.addEventListener('click', function () {
             openAllHit(h, raw);
           });
