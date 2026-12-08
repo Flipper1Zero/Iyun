@@ -289,6 +289,43 @@ try {
     }
     await ctx.close();
   }
+  // the Control Center (theme, text size, offline save) can be reached from the header on a phone
+  for (const w of [320, 390]) {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width: w, height: 800 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
+    await page.waitForSelector('#controlToggle', { timeout: 15000 });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(() => {
+      const t = document.getElementById('controlToggle').getBoundingClientRect();
+      return {
+        right: Math.round(t.right),
+        width: Math.round(t.width),
+        over: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    ok(
+      'the gear is visible inside the header at ' + w + ' px',
+      r.width > 0 && r.right <= w && r.over <= 0,
+      JSON.stringify(r)
+    );
+    await page.click('#controlToggle');
+    await page.waitForTimeout(400);
+    ok(
+      'it opens the Control Center with the theme and offline controls at ' + w + ' px',
+      await page.evaluate(
+        () =>
+          !!document.getElementById('theme').offsetWidth &&
+          !!document.getElementById('packSlot').offsetWidth
+      )
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
