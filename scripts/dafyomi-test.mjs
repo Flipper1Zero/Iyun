@@ -153,6 +153,38 @@ try {
     (await page.$$('#dyBehindList li')).length === 0 &&
       (await page.$eval('#dyCatchUp', (e) => e.hidden))
   );
+  // the siyum: days until Niddah 73a, from the built calendar
+  const endIdx = cal.daf.findIndex((d) => /^Niddah 73a?$/.test(d));
+  const left = endIdx - idx;
+  ok(
+    'the siyum card says how many days are left to the last daf of Shas',
+    endIdx > idx &&
+      new RegExp('Niddah 73\\) is .*, ' + left + ' days from now').test(
+        await page.textContent('#dySiyumText')
+      ),
+    await page.textContent('#dySiyumText')
+  );
+  {
+    const ctx2 = await browser.newContext({ serviceWorkers: 'block' });
+    const p2 = await ctx2.newPage();
+    const endDay = new Date(Date.parse(cal.start) + endIdx * 864e5).toISOString().slice(0, 10);
+    await p2.clock.install({ time: new Date(endDay + 'T12:00:00') });
+    await p2.goto(BASE + '/daf-yomi.html');
+    await p2.waitForSelector('#dyToday:not([hidden])', { timeout: 15000 });
+    ok(
+      'on the day itself the page names the siyum and the one sided last daf',
+      /Today is the siyum/.test(await p2.textContent('#dySiyumText')) &&
+        /Niddah 73/.test(await p2.textContent('#dyTodayName'))
+    );
+    await p2.click('#dyMark');
+    ok(
+      'Niddah 73a alone counts as learned',
+      (await p2.getAttribute('#dyMark', 'aria-pressed')) === 'true' &&
+        (await p2.evaluate(() => window.IYUN_PROGRESS.isLearned('Niddah', '73a'))) &&
+        !(await p2.evaluate(() => window.IYUN_PROGRESS.isLearned('Niddah', '73b')))
+    );
+    await ctx2.close();
+  }
   // daily reminder: a calendar file with a repeating event, made in the browser
   await page.fill('#dyRemindTime', '06:45');
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#dyRemindBtn')]);
