@@ -35,20 +35,41 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 
 Not verified from the audit: shared link highlights its passage; markup colors also carry a label or symbol; a visible "Go to text" field inside the reader.
 
-## Ranked backlog (next work, with reason)
+## Plan (rewritten 2026-12-08)
 
-Because the audit ranks trust indicators P0, item 5 should move up to second after reading position.
+Ordering rule: anything that stops a student from reading or finding a daf comes first, then trust, then keeping and comparing, then classes.
 
+### Done (merged; Auto-tested and Browser-tested, not Human verified, not Production deployed)
 
-1. ~~Restore reading position on reload~~ — done (PR #33, `test:panes`).
-2. **Ship the dictionary to production** — needs an owner decision (source dump, license check, build in deploy), see docs/DICTIONARY.md. Blocked, not started.
-3. ~~Collapse the markup bar on phones~~ — done (two rows, highlighter folded until asked).
-4. ~~Hebrew search noise~~ — fuzzy title matching now only for queries of 6+ characters (`test:search`).
-5. ~~Per-segment coverage and edition badges~~ — done: the dialog lists layers per daf, and every phrase in the strip now says where its English comes from (draft translation not reviewed, reviewed, named open edition, Hebrew text, or no English).
-6. ~~Recent dapim list on home~~ — done: the last five dapim opened on this device sit under "Continue learning" (local only, not synced; `test:cite`).
-7. Parallel-source pane: the compare page already shows two readers side by side; a daf on the left now suggests the same tractate in the Mishnah and the Yerushalmi (opens at chapter 1, no daf-to-chapter mapping exists and none is invented). Curated outline and class/invite flows — later; no student evidence yet.
-8. ~~Content-security-policy~~ — done: the two inline scripts moved to `share-daf.js` and `privacy-delete.js`; both the Node server and the worker send `script-src 'self'` (styles allow inline, since some pages set style attributes).
-9. Compare page Hebrew chrome and right-to-left layout mirroring — needs Hebrew wording (ChatGPT's) before wiring.
+- Find: alias-tolerant citation search, stable links, Hebrew search noise fixed.
+- Read: phone single column, Gemara/Rashi/Tosafot switch, place restored on reload, print layout, reduced-motion respected, touch-sized controls, visible focus rings, narrow-phone headers, night-theme contrast.
+- Trust: per-daf and per-phrase provenance labels, draft badge, dialog focus trap.
+- Keep: private phrase notes (phone and refresh), recent dapim, safe behavior when browser storage is blocked.
+- Compare: two-reader page, parallel suggestions (Mishnah, Yerushalmi), failure and retry states.
+- Hardening: security headers and CSP on the server and worker, gzip on the Node server, offline first visit, every page styled (guarded by `check:precache`), no console errors on any page in English or Hebrew.
 
-## Not started on purpose
-Lessons, AI features, full Mercava parity.
+### Mine to do next (no outside input needed)
+
+1. Keep auditing in small passes: slow or failing network responses, malformed API data, long-text performance, and any page not yet probed at 320 px.
+2. Add a permanent test for the search-input focus ring and for touch-target sizes, so those fixes cannot regress.
+3. Keep STATUS.md current after each merged round.
+
+### Waiting on the owner
+
+1. **Dictionary in production** (was backlog item 2): needs the source dump, license check and a decision on where built shards live, see docs/DICTIONARY.md. Until then word taps in production say the dictionary is unavailable.
+2. **Deploy** (live site is a stale v7 build): needs the Cloudflare token and account id.
+3. **Draft markup policy**: whether `draft` annotations should be served publicly. They currently are, behind the visible badge.
+4. **Classroom and invite flows**: need legal review (docs/CLASSROOMS.md, docs/POLICY-DRAFTS.md) and a second authorized test account.
+
+### Waiting on ChatGPT (Hebrew and UI wording)
+
+1. Hebrew chrome for the compare page and right-to-left mirroring.
+2. A consistent page-title brand ("Iyun" versus "Torah study" appear on different pages).
+
+### Needs real devices or people
+
+Real-phone and screen-reader passes, magnification, and a student trial. Headless Chromium cannot stand in for these.
+
+### Not started on purpose
+
+Lessons, AI features, curated outlines, daf-to-chapter mapping (no trustworthy source), full Mercava parity.
