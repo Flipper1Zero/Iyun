@@ -130,6 +130,39 @@ try {
     );
     await ctx.close();
   }
+  // printing the info pages, sheets and the group page: dark text on white, no navigation or buttons
+  for (const url of ['about.html', 'sheet.html', 'privacy.html', 'chavruta.html']) {
+    const ctx = await browser.newContext({
+      viewport: { width: 794, height: 1000 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/' + url);
+    await page.waitForTimeout(500);
+    await page.emulateMedia({ media: 'print' });
+    const r = await page.evaluate(() => {
+      const shown = (sel) =>
+        [...document.querySelectorAll(sel)].filter(
+          (e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0
+        ).length;
+      const h = document.querySelector('main h1, main h2, h1');
+      const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
+      const text = rgb(getComputedStyle(h).color),
+        bg = rgb(getComputedStyle(document.body).backgroundColor);
+      return {
+        nav: shown('.page-head, .page-foot'),
+        buttons: shown('main button, main .btn'),
+        textDark: Math.max(...text) < 80,
+        bgLight: Math.min(...bg) > 230,
+      };
+    });
+    ok(
+      'printing ' + url + ' gives dark text on white with no navigation or buttons',
+      r.nav === 0 && r.buttons === 0 && r.textDark && r.bgLight,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

@@ -92,11 +92,74 @@
     return b.at >= a.at ? b : a;
   }
 
+  // study cards: { dafId: [{ segment, question, answer, box?, due? }] }. Two devices' cards are joined (a card is the same card
+  // when question and answer match), and when both have it the one reviewed further (higher box, then later due) wins
+  var QUIZ_KEY = 'iyun.daf.quiz.v1';
+  function cleanCards(v) {
+    var out = {},
+      total = 0;
+    if (!isObject(v)) return out;
+    Object.keys(v)
+      .slice(0, 400)
+      .forEach(function (daf) {
+        if (!Array.isArray(v[daf])) return;
+        var list = [];
+        v[daf].slice(0, 200).forEach(function (c) {
+          if (
+            !isObject(c) ||
+            typeof c.question !== 'string' ||
+            typeof c.answer !== 'string' ||
+            total >= 4000
+          )
+            return;
+          var card = {
+            segment: Number.isInteger(c.segment) && c.segment >= 0 ? c.segment : 0,
+            question: c.question.slice(0, 1000),
+            answer: c.answer.slice(0, 2000),
+          };
+          if (Number.isInteger(c.box) && c.box >= 0 && c.box <= 5) card.box = c.box;
+          if (typeof c.due === 'string' && /^\d{4}-\d\d-\d\d$/.test(c.due)) card.due = c.due;
+          list.push(card);
+          total++;
+        });
+        if (list.length) out[daf.slice(0, 80)] = list;
+      });
+    return out;
+  }
+  function mergeCards(a, b) {
+    var x = cleanCards(a),
+      y = cleanCards(b),
+      out = {};
+    Object.keys(x)
+      .concat(Object.keys(y))
+      .forEach(function (daf) {
+        if (out[daf]) return;
+        var byKey = {},
+          order = [];
+        (x[daf] || []).concat(y[daf] || []).forEach(function (c) {
+          var k = c.question + '\u0000' + c.answer,
+            have = byKey[k];
+          if (!have) {
+            byKey[k] = c;
+            order.push(k);
+          } else if (
+            (c.box || 0) > (have.box || 0) ||
+            ((c.box || 0) === (have.box || 0) && (c.due || '') > (have.due || ''))
+          )
+            byKey[k] = c;
+        });
+        out[daf] = order.map(function (k) {
+          return byKey[k];
+        });
+      });
+    return out;
+  }
   // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
   // progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
+    if (key === QUIZ_KEY) return mergeCards(saved, incoming);
     if (key.indexOf(PREFIX) === 0) {
       if (saved === undefined || saved === null) return cleanRecord(incoming, '', now);
       return mergeRecords(saved, incoming, now);
@@ -253,6 +316,7 @@
     amudOrder: amudOrder,
     learnedList: learnedList,
     summaryOf: summaryOf,
+    mergeCards: mergeCards,
     dayOf: dayOf,
     streakOf: streakOf,
     makeStore: makeStore,

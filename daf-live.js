@@ -21,10 +21,16 @@
       encodeURIComponent(d.dafEn)
     );
   }
+  var leader = ''; // who is leading, learned from the first position they send
   function paint() {
     var mode = cloud.liveMode();
     chip.textContent =
-      '● Live: ' + (mode === 'follow' ? 'following' : mode === 'lead' ? 'leading' : 'off');
+      '● Live: ' +
+      (mode === 'follow'
+        ? 'following' + (leader ? ' ' + leader : '')
+        : mode === 'lead'
+          ? 'leading'
+          : 'off');
     chip.setAttribute('aria-pressed', String(mode !== 'off'));
     chip.classList.toggle('live-on', mode !== 'off');
   }
@@ -68,8 +74,12 @@
     // following: move to the leader's daf and phrase; another tractate means a page load
     window.addEventListener('iyun:cloudlive', function (e) {
       if (c.liveMode() !== 'follow') return;
-      var d = e.detail || {},
-        m = /^gemara\.html\?tractate=([^&]+)&daf=(\d{1,3}[ab])$/.exec(d.url || '');
+      var d = e.detail || {};
+      if (typeof d.from === 'string' && d.from && d.from !== leader) {
+        leader = d.from.slice(0, 40);
+        paint();
+      }
+      var m = /^gemara\.html\?tractate=([^&]+)&daf=(\d{1,3}[ab])$/.exec(d.url || '');
       if (!m) return;
       if (decodeURIComponent(m[1]) !== tractate()) {
         location.href = d.url;

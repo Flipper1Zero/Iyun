@@ -106,17 +106,14 @@ Legend: **You** = needs the owner; **People** = a Hebrew editor, reviewers or st
 2. A Hebrew editor's pass: the `compare.*` strings in `i18n.js`, the classroom text on the privacy and terms pages.
 3. A student trial with real students on real phones; a screen-reader and magnification pass on the new features (Live follow, study cards, Control Center gear, print).
 
-### Phase 4: close the gaps in what is built (Me, in this order)
+### Phase 4: close the gaps in what is built (Me) — status
 
-1. **Contact messages notify the operator** (S-M): an email or webhook when one arrives. Needs your choice of channel. Today someone must check the admin route.
-2. **Teacher replies: edit and delete a reply** (S), and show a student a "new reply" marker (S).
-3. **Printable handouts for source sheets and class questions** (S-M). The daf print is fixed; the rest is not.
-4. **Study cards: check that they sync with an account** (S); if not, sync them (M).
-5. **Live follow: test on the live Worker** (S, after deploy), and a clear "following X" label (S).
-6. **Chavruta page:** unread marker for chat, and wording that does not read like a school class for a plain chavrusa group (S).
-7. **Catch-up and streak copy** that is not discouraging (S, needs your wording call; English UI wording).
-8. **Dictionary:** verb forms to roots (L, risky: a wrong guess shows a wrong entry), and a license check for the other Sefaria dictionaries (M).
-9. **Right-to-left** on the daf and book reader toolbars (M, needs Hebrew wording review first).
+Done (2026-12-08): contact messages can ping a webhook (`CONTACT_WEBHOOK_URL`, a Slack, Discord or ntfy address; it sends the kind only, never the text or reply address; unset means no ping); teachers can edit or remove a reply and students see a New marker; print views for info pages, sheets and the group page; study cards from two devices are joined on sync instead of the last device winning; the Live chip names who is being followed; a plain group member sees the questions and assignments folded away; kinder catch-up wording; unread chat markers already existed (room badge and tab title).
+
+Still open:
+1. Test Live follow on the live Worker (after deploy).
+2. Dictionary: verb forms to roots (L, risky: a wrong guess shows a wrong entry), and a license check for the other Sefaria dictionaries (M).
+3. Right-to-left on the daf and book reader toolbars (M, after a Hebrew review of the wording).
 
 ### Phase 5: unbuilt features and ideas
 

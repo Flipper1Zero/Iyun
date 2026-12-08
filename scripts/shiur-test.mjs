@@ -42,8 +42,15 @@ for (let i = 0; i < 50; i++) {
   await new Promise((r) => setTimeout(r, 200));
 }
 const browser = await chromium.launch();
-async function user(name) {
+async function user(name, keepToolsFolded = false) {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  // the questions and assignments are folded for a plain group member; most of this test uses them, so open them as they appear
+  if (!keepToolsFolded)
+    await ctx.addInitScript(() => {
+      new MutationObserver(() =>
+        document.querySelectorAll('details.sr-tools:not([open])').forEach((d) => (d.open = true))
+      ).observe(document, { childList: true, subtree: true });
+    });
   const r = await ctx.request.post(BASE + '/api/auth/signup', {
     data: {
       name,
@@ -162,11 +169,32 @@ try {
     'and the written reply under their question',
     /Look at the first line of Rashi/.test(await B.page.textContent('.sr-reply'))
   );
+  ok(
+    'a reply the student has not seen is marked New',
+    (await B.page.$('.sr-reply .sr-new')) !== null
+  );
+  await A.page.fill(
+    'textarea[aria-label="Edit the reply to this question"]',
+    'Edited: look at the second line.'
+  );
+  await A.page.click('#shiurPanel >> text=Save reply');
+  await B.page.waitForFunction(
+    () =>
+      /Edited: look at the second line/.test(
+        document.querySelector('.sr-reply')?.textContent || ''
+      ),
+    null,
+    { timeout: 8000 }
+  );
+  ok('the teacher can edit the reply and the student sees the change', true);
+  await A.page.click('#shiurPanel >> text=Remove reply');
+  await B.page.waitForFunction(() => !document.querySelector('.sr-reply'), null, { timeout: 8000 });
+  ok('and remove it', (await B.page.$('.sr-answered')) !== null);
   // late joiner lands on the teacher's passage
   await A.api.post(BASE + '/api/rooms/' + room.id + '/live', {
     data: { ref: 'Berakhot.2a', segment: 2, url: 'gemara.html?tractate=Berakhot&daf=2a' },
   });
-  const C = await user('latecomer');
+  const C = await user('latecomer', true);
   await C.api.post(BASE + '/api/rooms/join', { data: { code: room.code } });
   await C.page.goto(BASE + '/chavruta.html');
   await C.page.waitForSelector('#liveBanner:not([hidden])', { timeout: 10000 });
@@ -174,6 +202,12 @@ try {
     'a late joiner is shown where the teacher is',
     /Berakhot\.2a/.test(await C.page.textContent('#liveBanner')) &&
       (await C.page.$('#liveBanner a')) !== null
+  );
+  await C.page.waitForSelector('#shiurPanel details.sr-tools', { timeout: 8000 });
+  ok(
+    'a plain group member sees the questions and assignments folded away',
+    (await C.page.$eval('details.sr-tools', (d) => !d.open)) &&
+      /Questions and assignments/.test(await C.page.textContent('details.sr-tools summary'))
   );
   await A.page.click('text=Show recap');
   await A.page.waitForSelector('.sr-recap', { timeout: 5000 });
@@ -238,6 +272,11 @@ try {
     timeout: 10000,
   });
   ok('when the leader turns to 2b the follower does too', true);
+  ok(
+    'the chip names who is being followed',
+    /following teacher/.test(await B.page.textContent('#dafLiveChip')),
+    await B.page.textContent('#dafLiveChip')
+  );
   await A.page.evaluate(() => window.IYUN_READER.goSegment(3));
   await B.page.waitForFunction(() => window.IYUN_READER.segment() === 3, null, { timeout: 10000 });
   ok('and when the leader moves to phrase 4 the follower follows', true);

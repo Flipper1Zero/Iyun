@@ -375,7 +375,8 @@ async function signUp(req, res) {
     password.length > 200
   )
     return error(res, 400, 'Enter a name, valid email, and password of at least eight characters.');
-  if (d.ageConfirmed !== true) return error(res, 400, 'Please confirm the age statement to create an account.');
+  if (d.ageConfirmed !== true)
+    return error(res, 400, 'Please confirm the age statement to create an account.');
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email))
     return error(res, 409, 'An account with this email already exists.');
   const salt = crypto.randomBytes(24).toString('hex'),
@@ -483,7 +484,22 @@ async function sendContact(req, res) {
   db.prepare(
     'INSERT INTO contact_messages(id,kind,body,reply_to,created_at) VALUES(?,?,?,?,?)'
   ).run(crypto.randomBytes(12).toString('hex'), kind, text, replyTo, new Date().toISOString());
+  notifyContact(kind);
   return send(res, 200, { ok: true });
+}
+// An optional ping so someone notices a new private message: POSTs a short notice (the kind only, never the message text or the
+// reply address) to CONTACT_WEBHOOK_URL, which can be a Slack, Discord or ntfy address. Failures are ignored.
+function notifyContact(kind) {
+  const url = process.env.CONTACT_WEBHOOK_URL;
+  if (!url || !/^https?:\/\//.test(url)) return;
+  const text =
+    'New private message on Iyun (' + kind + '). Read it with the admin key at /api/admin/contact.';
+  fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text, content: text }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => {});
 }
 function listContact(req, res) {
   if (!adminOk(req)) return error(res, 404, 'API route not found.');
@@ -822,14 +838,25 @@ async function shiurRoute(req, res, u, method, match) {
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
     // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
-    const reply = String((await body(req)).reply || '')
+    // calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the
+    // reply key out keeps whatever reply is there
+    const d = await body(req),
+      hasReply = 'reply' in d,
+      sent = String(d.reply || '')
         .trim()
         .slice(0, 1000),
-      at = new Date().toISOString(),
-      r = db
-        .prepare('UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?')
-        .run(at, reply || null, itemId, rid);
-    if (!r.changes) return error(res, 404, 'Question not found.');
+      prev = db
+        .prepare('SELECT answered_at,reply FROM room_questions WHERE id=? AND room_id=?')
+        .get(itemId, rid);
+    if (!prev) return error(res, 404, 'Question not found.');
+    const reply = hasReply ? sent : prev.reply || '',
+      at = prev.answered_at || new Date().toISOString();
+    db.prepare('UPDATE room_questions SET answered_at=?, reply=? WHERE id=? AND room_id=?').run(
+      at,
+      reply || null,
+      itemId,
+      rid
+    );
     const asker = db.prepare('SELECT user_id FROM room_questions WHERE id=?').get(itemId)?.user_id;
     fanOut(
       'question',

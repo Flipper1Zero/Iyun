@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import http from 'node:http';
 import { spawn } from 'node:child_process';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = Object.fromEntries(
@@ -15,7 +16,9 @@ const args = Object.fromEntries(
 );
 let BASE = args.base,
   srv = null,
-  data = null;
+  data = null,
+  hook = null,
+  hookGot = [];
 const ADMIN = args['admin-key'] || 'api-test-admin';
 // No --base given: start our own server on a random port with throwaway data,
 // so the run never touches real data or a dev server.
@@ -23,6 +26,17 @@ if (!BASE) {
   const PORT = 8400 + Math.floor(Math.random() * 90);
   BASE = 'http://127.0.0.1:' + PORT;
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'api-'));
+  // a tiny receiver for the contact webhook, so the test can see what would be sent
+  hookGot = [];
+  hook = http.createServer((req, res) => {
+    let b = '';
+    req.on('data', (c) => (b += c));
+    req.on('end', () => {
+      hookGot.push(b);
+      res.end('ok');
+    });
+  });
+  await new Promise((r) => hook.listen(0, '127.0.0.1', r));
   srv = spawn(process.execPath, ['server.js'], {
     cwd: root,
     env: {
@@ -31,6 +45,7 @@ if (!BASE) {
       HOST: '127.0.0.1',
       IYUN_DATA_DIR: data,
       ADMIN_KEY: ADMIN,
+      CONTACT_WEBHOOK_URL: 'http://127.0.0.1:' + hook.address().port + '/',
       CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
     },
     stdio: 'ignore',
@@ -383,6 +398,40 @@ try {
       (x) => x.id === q2.id && /^See Rashi/.test(x.reply || '')
     )
   );
+  const firstAt = (await B.call('GET', R + 'questions')).json.questions.find(
+    (x) => x.id === q2.id
+  ).answered_at;
+  const edited = await A.call('POST', R + 'questions/' + q2.id + '/answered', {
+    reply: 'Better: see Tosafot too.',
+  });
+  const afterEdit = (await B.call('GET', R + 'questions')).json.questions.find(
+    (x) => x.id === q2.id
+  );
+  ok(
+    'the owner can edit the reply and the first answered time is kept',
+    edited.status === 200 &&
+      afterEdit.reply === 'Better: see Tosafot too.' &&
+      afterEdit.answered_at === firstAt
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered');
+  ok(
+    'marking answered again without a reply key keeps the reply',
+    (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q2.id).reply ===
+      'Better: see Tosafot too.'
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered', { reply: '' });
+  const removed = (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q2.id);
+  ok(
+    'an empty reply removes it but the question stays answered',
+    removed.reply === null && !!removed.answered_at
+  );
+  ok(
+    'a student cannot edit or remove a reply',
+    (await B.call('POST', R + 'questions/' + q2.id + '/answered', { reply: 'mine' })).status === 403
+  );
+  await A.call('POST', R + 'questions/' + q2.id + '/answered', {
+    reply: 'See Rashi on the first line.',
+  });
   ok(
     'a plain Mark answered keeps working with no reply',
     (await B.call('GET', R + 'questions')).json.questions.find((x) => x.id === q.id).reply === null
@@ -698,6 +747,15 @@ try {
       replyTo: 'parent@example.com',
     });
     ok('anyone can send a private message without signing in', sent.status === 200 && sent.json.ok);
+    await wait(500);
+    if (hook)
+      ok(
+        'the webhook is told a message arrived, with its kind but not its text or reply address',
+        hookGot.length === 1 &&
+          /\(safety\)/.test(hookGot[0]) &&
+          !/outside the class|parent@example/.test(hookGot[0]),
+        hookGot.join(' | ')
+      );
     ok('the public cannot read them', (await anon.call('GET', 'admin/contact')).status === 404);
     const key = ADMIN;
     if (key) {
@@ -734,6 +792,23 @@ try {
           ).status === 200
       );
     }
+  }
+  console.log('Study cards sync');
+  {
+    const K = 'iyun.daf.quiz.v1';
+    await B.call('PUT', 'state', {
+      key: K,
+      value: { 'berakhot-2a': [{ segment: 0, question: 'Q1', answer: 'A1' }] },
+    });
+    const r = await B.call('PUT', 'state', {
+      key: K,
+      value: { 'berakhot-2a': [{ segment: 1, question: 'Q2', answer: 'A2' }] },
+    });
+    ok(
+      'cards saved from a second device are joined with the first, not replaced',
+      r.status === 200 && r.json.value['berakhot-2a'].length === 2,
+      JSON.stringify(r.json).slice(0, 160)
+    );
   }
   console.log('Data export');
   {

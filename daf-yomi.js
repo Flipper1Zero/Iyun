@@ -136,8 +136,13 @@
       render();
     };
     $('dyBehindNote').textContent = missed
-      ? missed + ' of the last ' + seen + ' dafim are not marked learned (both sides).'
-      : 'Nothing missed in the last ' + seen + ' days.';
+      ? (missed === 1 ? '1 daf' : missed + ' dafim') +
+        ' from the last ' +
+        seen +
+        ' days ' +
+        (missed === 1 ? 'is' : 'are') +
+        ' waiting for you, whenever you are ready. Opening a daf and marking both sides learned counts it.'
+      : 'You are caught up for the last ' + seen + ' days.';
     // the siyum: the next day the calendar reaches the last daf of Shas (Niddah 73), and how many amudim this device has marked
     var end = -1;
     for (var e = idx; e < cal.daf.length; e++)

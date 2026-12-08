@@ -131,7 +131,15 @@
       });
       a.appendChild(af);
     }
-    panel.append(q, a);
+    // a plain chavrusa group is not a class: the questions and assignments sit folded away for its members, and open
+    // for the group owner and in a closed classroom
+    var holder = panel;
+    if (room.mode !== 'class' && !isOwner) {
+      holder = el('details', 'sr-tools');
+      holder.appendChild(el('summary', null, 'Questions and assignments (for a shiur or class)'));
+      panel.appendChild(holder);
+    }
+    holder.append(q, a);
     if (isOwner) {
       var r = el('section', 'card sr-card');
       r.appendChild(el('h3', null, 'Session recap'));
@@ -146,6 +154,31 @@
     loadAssignments();
   }
 
+  // replies a student has already looked at, kept in this browser (question id and the reply text, so an edited reply is new again)
+  var SEEN_KEY = 'iyun.seenReplies';
+  function seenList() {
+    try {
+      var v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function replyKey(x) {
+    return x.id + '|' + x.reply;
+  }
+  function replySeen(x) {
+    return seenList().indexOf(replyKey(x)) >= 0;
+  }
+  function markReplySeen(x) {
+    try {
+      var list = seenList();
+      if (list.indexOf(replyKey(x)) < 0) list.push(replyKey(x));
+      localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-200)));
+    } catch (e) {
+      /* storage blocked: the marker just shows again */
+    }
+  }
   function loadQuestions() {
     var rid = room.id;
     cloud
@@ -163,7 +196,49 @@
             );
           if (x.answered_at) head.appendChild(el('span', 'sr-answered', 'answered'));
           item.append(head, el('div', null, x.body));
-          if (x.reply) item.appendChild(el('div', 'sr-reply', 'Reply: ' + x.reply));
+          if (x.reply) {
+            var replyLine = el('div', 'sr-reply', 'Reply: ' + x.reply);
+            // a student sees a New marker on a reply they have not seen yet; it counts as seen once it has been on screen a few seconds
+            if (!isOwner && !replySeen(x)) {
+              replyLine.appendChild(el('span', 'sr-new', 'New'));
+              setTimeout(function () {
+                markReplySeen(x);
+              }, 4000);
+            }
+            item.appendChild(replyLine);
+          }
+          if (isOwner && x.answered_at) {
+            // the teacher can change or remove a reply, or add one to a question already marked answered
+            var edit = el('textarea');
+            edit.rows = 2;
+            edit.maxLength = 1000;
+            edit.value = x.reply || '';
+            edit.placeholder = 'Write a reply';
+            edit.setAttribute('aria-label', 'Edit the reply to this question');
+            var bar = el('div', 'tool-row');
+            bar.append(
+              btn(x.reply ? 'Save reply' : 'Add reply', function () {
+                cloud
+                  .request(path('questions/' + x.id + '/answered'), {
+                    method: 'POST',
+                    body: JSON.stringify({ reply: edit.value }),
+                  })
+                  .then(loadQuestions);
+              })
+            );
+            if (x.reply)
+              bar.append(
+                btn('Remove reply', function () {
+                  cloud
+                    .request(path('questions/' + x.id + '/answered'), {
+                      method: 'POST',
+                      body: JSON.stringify({ reply: '' }),
+                    })
+                    .then(loadQuestions);
+                })
+              );
+            item.append(edit, bar);
+          }
           if (isOwner && !x.answered_at) {
             // a short reply the asker sees under their question; leave it empty to only mark the question answered
             var box = el('textarea');
