@@ -6,6 +6,12 @@ import progress from '../progress.js';
 import shiur from '../shiur.js';
 const enc = new TextEncoder();
 // Small helpers: JSON responses, hex and base64url encoding, hashing and random tokens.
+// invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
+const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
+const inviteCode = () =>
+  [...crypto.getRandomValues(new Uint8Array(10))]
+    .map((b) => CODE_CHARS[b % CODE_CHARS.length])
+    .join('');
 const json = (status, data, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
@@ -574,7 +580,7 @@ async function api(req, env) {
     if (mode === 'class' && env.CLASSROOMS_ENABLED !== '1')
       return fail(403, 'Closed classrooms are not turned on for this site.');
     const id = crypto.randomUUID(),
-      code = b64url(crypto.getRandomValues(new Uint8Array(6))),
+      code = inviteCode(),
       now = new Date().toISOString();
     await env.DB.batch([
       env.DB.prepare(
@@ -785,7 +791,11 @@ async function api(req, env) {
           .bind(itemId, rid)
           .all()
       ).results;
-      return json(200, { shared: rows, members: (await roomUsers(env, rid)).length });
+      // students only: the owner is a member of the room but is not one of the people being counted
+      return json(200, {
+        shared: rows,
+        members: Math.max(0, (await roomUsers(env, rid)).length - 1),
+      });
     }
     return fail(404, 'Not found.');
   }
@@ -842,7 +852,7 @@ async function api(req, env) {
       if (!(await isOwner(env, rid, u.id)))
         return fail(403, 'Only the group owner can change the invite code.');
       if (await limited(env, req, 'rotate', 10, 60000, u.id)) return fail(429, 'Slow down.');
-      const code = b64url(crypto.getRandomValues(new Uint8Array(6)));
+      const code = inviteCode();
       await env.DB.prepare('UPDATE rooms SET code=? WHERE id=?').bind(code, rid).run();
       return json(200, { ok: true, code });
     }
