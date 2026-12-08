@@ -1821,7 +1821,9 @@
       .then(function (result) {
         if (run !== searchRun) return;
         allResult = result;
-        return showMoreAll(raw, run, true);
+        // an English-letter query that is a known word was searched as Hebrew; mark and link with the Hebrew
+        allAsked = result.asked || '';
+        return showMoreAll(result.query || raw, run, true);
       })
       .catch(function () {
         if (run !== searchRun) return;
@@ -1832,6 +1834,10 @@
   // each step checks at most ALL_BUDGET places, so a phrase w/ few hits stops + asks before it reads much more of the index
   var ALL_PAGE = 30,
     ALL_BUDGET = 600;
+  var allAsked = '';
+  function searchBoxText() {
+    return ($('searchInput') && $('searchInput').value.trim()) || '';
+  }
   function countText(result, shown) {
     var text = shown
       ? shown + (result.done ? '' : '+') + ' match' + (shown > 1 ? 'es' : '') + ' across the Talmud'
@@ -1840,6 +1846,10 @@
         : 'No matches yet';
     if (!result.done)
       text += '. Searched ' + result.scanned + ' of ' + result.candidates + ' places.';
+    if (allAsked) text = 'Searching for ' + result.query + ' (“' + allAsked + '”). ' + text;
+    else if (!shown && result.done && /^[\x20-\x7e]+$/.test(searchBoxText()))
+      text +=
+        ' The Talmud text is Hebrew, so search in Hebrew letters, or try a well known word such as “shema” or “shabbat”.';
     return text;
   }
   function showMoreAll(raw, run, first) {

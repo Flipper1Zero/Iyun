@@ -631,6 +631,19 @@
       waiting.textContent = 'Searching every tractate…';
       talmud.append(waiting);
       searchTalmud(raw, run, talmud, waiting);
+    } else if (raw.length >= 3 && /^[\x20-\x7e]+$/.test(raw)) {
+      // a well known word in English letters ("shema", "Rabbi Akiva") is searched as its Hebrew
+      loadDafSearch()
+        .then((S) => {
+          if (run !== searchRun || !S.transliterate(raw)) return;
+          const waiting = document.createElement('p');
+          waiting.className = 'site-search-wait';
+          waiting.textContent = 'Searching every tractate…';
+          talmud.insertBefore(waiting, talmud.lastChild);
+          resultsList?.refresh();
+          return searchTalmud(raw, run, talmud, waiting);
+        })
+        .catch(() => {});
     }
     talmud.append(gemaraSearchLink(raw));
     root.append(talmud);
@@ -659,6 +672,15 @@
       const result = await S.search(raw);
       if (run !== searchRun) return;
       talmudResult = result;
+      // an English-letter query that is a known word was searched as Hebrew; link and mark with the Hebrew
+      if (result.asked) {
+        const note = document.createElement('p');
+        note.className = 'site-search-wait';
+        note.textContent =
+          'Searching the Talmud for ' + result.query + ' (“' + result.asked + '”).';
+        group.insertBefore(note, waiting);
+        raw = result.query;
+      }
       const hits = await result.more(6, { budget: 300 });
       if (run !== searchRun) return;
       waiting.remove();

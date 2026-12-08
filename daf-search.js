@@ -113,12 +113,84 @@
       if (end === text.length || text[end] === ' ') {
         var start = text.lastIndexOf(' ', at - 1) + 1;
         if (start === at) return at;
-        var word = text.slice(start, text.indexOf(' ', start) < 0 ? text.length : text.indexOf(' ', start));
+        var word = text.slice(
+          start,
+          text.indexOf(' ', start) < 0 ? text.length : text.indexOf(' ', start)
+        );
         if (variants(word).indexOf(word.slice(at - start)) > 0) return at;
       }
       at = text.indexOf(phrase, at + 1);
     }
     return -1;
+  }
+
+  // Common names and terms written in English letters -> the Hebrew word to search for. The Talmud text is Hebrew, so an English
+  // query finds nothing unless it is one of these well known words (a short list of plain dictionary equivalents, nothing translated).
+  var GLOSSARY = [
+    [['shema', 'shma'], 'שמע'],
+    [['kriat shema', 'krias shema', 'keriat shema'], 'קריאת שמע'],
+    [['brachot', 'berachot', 'berakhot', 'berachos', 'brachos'], 'ברכות'],
+    [['shabbat', 'shabbos', 'shabbath', 'shabbas'], 'שבת'],
+    [['tefillah', 'tefila', 'tfilah'], 'תפלה'],
+    [['tefillin', 'tfillin', 'tefilin'], 'תפילין'],
+    [['tzitzit', 'tzitzis', 'tzizit'], 'ציצית'],
+    [['mezuzah', 'mezuza'], 'מזוזה'],
+    [['sukkah', 'sukka', 'succah'], 'סוכה'],
+    [['lulav'], 'לולב'],
+    [['esrog', 'etrog'], 'אתרוג'],
+    [['matzah', 'matza', 'matzo'], 'מצה'],
+    [['chametz', 'hametz'], 'חמץ'],
+    [['kiddush'], 'קידוש'],
+    [['havdalah', 'havdala'], 'הבדלה'],
+    [['kohen', 'cohen'], 'כהן'],
+    [['levi', 'levite'], 'לוי'],
+    [['korban', 'korbanos', 'korbanot'], 'קרבן'],
+    [['terumah', 'trumah'], 'תרומה'],
+    [['maaser'], 'מעשר'],
+    [['shemitah', 'shmita', 'shmitah'], 'שמיטה'],
+    [['bris', 'brit'], 'ברית'],
+    [['milah', 'mila'], 'מילה'],
+    [['tzedakah', 'tzedaka'], 'צדקה'],
+    [['lashon hara'], 'לשון הרע'],
+    [['kedusha', 'kedushah'], 'קדושה'],
+    [['niddah', 'nidah'], 'נדה'],
+    [['ketubah', 'kesubah', 'ketuba'], 'כתובה'],
+    [['get'], 'גט'],
+    [['chuppah', 'chupah'], 'חופה'],
+    [['kavod'], 'כבוד'],
+    [['shalom'], 'שלום'],
+    [['torah', 'tora'], 'תורה'],
+    [['mitzvah', 'mitzva', 'mitzvos', 'mitzvot'], 'מצוה'],
+    [['halacha', 'halachah', 'halakha'], 'הלכה'],
+    [['aggadah', 'agada', 'aggada'], 'אגדה'],
+    [['mishnah', 'mishna'], 'משנה'],
+    [['gemara', 'gemora'], 'גמרא'],
+    [['avraham', 'abraham'], 'אברהם'],
+    [['moshe', 'moses'], 'משה'],
+    [['dovid', 'david'], 'דוד'],
+    [['yaakov', 'jacob'], 'יעקב'],
+    [['yitzchak', 'isaac'], 'יצחק'],
+    [['rabbi akiva', 'rabbi akiba'], 'רבי עקיבא'],
+    [['rabbi eliezer'], 'רבי אליעזר'],
+    [['rabbi meir'], 'רבי מאיר'],
+    [['rabbi yehuda'], 'רבי יהודה'],
+    [['rabban gamliel'], 'רבן גמליאל'],
+    [['hillel'], 'הלל'],
+    [['shammai', 'shamai'], 'שמאי'],
+  ];
+  // "Sh'ma" / "shema" -> "שמע", only for a query with no Hebrew letters in it; null when the word is not in the list
+  function transliterate(q) {
+    if (!q || /[֐-׿]/.test(q)) return null;
+    var key = String(q)
+      .toLowerCase()
+      .replace(/['’`\-]/g, '')
+      .replace(/[^a-z ]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+    if (!key) return null;
+    for (var i = 0; i < GLOSSARY.length; i++)
+      if (GLOSSARY[i][0].indexOf(key) >= 0) return GLOSSARY[i][1];
+    return null;
   }
 
   var shared = {
@@ -134,6 +206,7 @@
     snippet: snippet,
     pairBucket: pairBucket,
     findPhrase: findPhrase,
+    transliterate: transliterate,
   };
   // the search itself, `base` is where the index lives and `fetchJson` can be swapped in tests
   function createSearch(base, fetchJson) {
@@ -216,7 +289,16 @@
     }
     // finds the places that have every query word + every pair of neighbouring common words
     // resolves w/ a result whose more() checks the exact phrase against the text
+    // an English-letter query that is a known word is searched as its Hebrew; the result says what was actually searched
     function search(q) {
+      var he = transliterate(q);
+      return searchHebrew(he || q).then(function (result) {
+        result.query = he || q;
+        result.asked = he ? q : '';
+        return result;
+      });
+    }
+    function searchHebrew(q) {
       var phrase = normalize(q),
         all = wordsOf(q),
         words = queryWords(q);
@@ -236,7 +318,8 @@
             for (var i = 0; i + 1 < all.length; i++) {
               var a = all[i],
                 b = all[i + 1];
-              if (count[a] >= m.pairMin && count[b] >= m.pairMin) pairs.push(postingsForPair(a, b, m));
+              if (count[a] >= m.pairMin && count[b] >= m.pairMin)
+                pairs.push(postingsForPair(a, b, m));
             }
           return Promise.all(pairs).then(function (pairLists) {
             var every = lists.concat(pairLists).sort(function (x, y) {
@@ -259,7 +342,9 @@
       };
     }
     function fileOf(m, posting) {
-      return m.dir + 't/' + (posting & 3) + '/' + Math.floor((posting >> 2) / m.chunkSize) + '.json';
+      return (
+        m.dir + 't/' + (posting & 3) + '/' + Math.floor((posting >> 2) / m.chunkSize) + '.json'
+      );
     }
     // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel()
     // opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
