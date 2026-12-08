@@ -61,6 +61,7 @@ try {
   await page.goto(BASE + '/daf-yomi.html');
   await page.waitForSelector('#dyToday:not([hidden])', { timeout: 15000 });
   console.log('Daf Yomi page');
+  ok('the page is styled (stylesheets linked)', (await page.$$eval('link[rel=stylesheet]', (l) => l.length)) >= 3);
   ok(
     "today's daf is the one in the calendar",
     (await page.textContent('#dyTodayName')) === today.name + ' ' + today.num,

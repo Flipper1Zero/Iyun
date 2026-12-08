@@ -185,3 +185,51 @@ button:focus:not(:focus-visible) {
     font-size: 20pt !important;
   }
 }
+
+/* touch targets: bigger hit areas for primary controls on touch screens */
+@media (pointer: coarse) {
+  .apps a,
+  .top-right a,
+  .page-head nav a,
+  .page-head .brand,
+  .header-actions a,
+  .header-actions button,
+  .site-header .brand,
+  #mbMore,
+  #mbClose,
+  .compare-home,
+  #compare-home,
+  .logo,
+  .wordmark,
+  .chrome-button,
+  #weeklyParasha,
+  #readerMenuToggle,
+  #helpBtn,
+  #langToggle,
+  .top-ico,
+  #swap,
+  #closeCompare,
+  .btn,
+  #theme {
+    min-height: 36px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lang-toggle {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 9px !important;
+  }
+  .top-ico,
+  #readerMenuToggle,
+  #helpBtn {
+    min-width: 36px;
+  }
+  #prev,
+  #next {
+    min-width: 40px;
+    min-height: 44px;
+  }
+}
