@@ -1561,13 +1561,33 @@ body.control-hidden .control {
     font-size: 12px;
   }
   .top-ico {
-    width: 30px;
+    width: 28px;
     height: 30px;
     align-items: center;
     justify-content: center;
   }
+  /* the gear (Control Center: theme, text size, offline) has to fit beside the other icons on a 320 px phone */
+  .topbar #controlToggle {
+    width: 28px;
+    padding: 0;
+  }
+  .topbar .top-ico,
+  .topbar #controlToggle {
+    width: 30px;
+    min-width: 30px;
+  }
+  .topbar #controlToggle {
+    width: 28px;
+    min-width: 28px;
+  }
+  .topbar {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .top-right {
+    gap: 3px;
+  }
   #bookmarkBtn,
-  #controlToggle,
   .top-daf-name {
     display: none;
   }
@@ -2323,7 +2343,7 @@ body.is-highlighting .col-main .w {
 }
 
 /* very narrow phones: no room for the wordmark next to the controls, the book browser button still goes home */
-@media (max-width: 359px) {
+@media (max-width: 399px) {
   .topbar .wordmark {
     display: none;
   }

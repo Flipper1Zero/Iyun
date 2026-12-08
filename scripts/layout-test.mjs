@@ -289,6 +289,7 @@ try {
     }
     await ctx.close();
   }
+<<<<<<< HEAD
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
@@ -319,6 +320,43 @@ try {
       })
     );
     ok('the browser clear button inside search boxes is hidden by a rule', hidden);
+=======
+  // the Control Center (theme, text size, offline save) can be reached from the header on a phone
+  for (const w of [320, 390]) {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width: w, height: 800 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a');
+    await page.waitForSelector('#controlToggle', { timeout: 15000 });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(() => {
+      const t = document.getElementById('controlToggle').getBoundingClientRect();
+      return {
+        right: Math.round(t.right),
+        width: Math.round(t.width),
+        over: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    ok(
+      'the gear is visible inside the header at ' + w + ' px',
+      r.width > 0 && r.right <= w && r.over <= 0,
+      JSON.stringify(r)
+    );
+    await page.click('#controlToggle');
+    await page.waitForTimeout(400);
+    ok(
+      'it opens the Control Center with the theme and offline controls at ' + w + ' px',
+      await page.evaluate(
+        () =>
+          !!document.getElementById('theme').offsetWidth &&
+          !!document.getElementById('packSlot').offsetWidth
+      )
+    );
+>>>>>>> origin/main
     await ctx.close();
   }
 } catch (e) {
