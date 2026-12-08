@@ -56,6 +56,7 @@ try {
   await T0.page.goto(off.base + '/chavruta.html');
   await T0.page.waitForSelector('#newName', { timeout: 15000 });
   ok('no closed-classroom option is offered', await T0.page.$eval('#classOpt', (e) => e.hidden));
+  ok('and no collection notice', await T0.page.$eval('#classNote', (e) => e.hidden));
 
   console.log('Classrooms on');
   const on = await start(true);
@@ -67,6 +68,16 @@ try {
   // the option appears once the server's capability answer arrives, so wait for it instead of reading it the moment the form shows
   await T.page.waitForSelector('#classOpt:not([hidden])', { timeout: 8000 }).catch(() => {});
   ok('the option is offered', !(await T.page.$eval('#classOpt', (e) => e.hidden)));
+  ok(
+    'the join screen says what a classroom collects and links to the privacy page',
+    await T.page.$eval(
+      '#classNote',
+      (e) =>
+        !e.hidden &&
+        /collect/.test(e.textContent) &&
+        !!e.querySelector('a[href="privacy.html#groups"]')
+    )
+  );
   await T.page.fill('#newName', 'Gemara 11A');
   await T.page.check('#classMode');
   await T.page.click('#createBtn');

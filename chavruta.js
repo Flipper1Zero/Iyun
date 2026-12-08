@@ -550,6 +550,7 @@
     $('app').hidden = false;
     // closed classrooms only show up where the site has turned them on
     $('classOpt').hidden = !cloud.classrooms;
+    $('classNote').hidden = !cloud.classrooms;
     var startup = loadRooms();
     // Join only after the room list has loaded. Then drop ?join= so a reload does not join again.
     if (invite)

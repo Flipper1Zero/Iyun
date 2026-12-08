@@ -1,6 +1,6 @@
 # Closed classrooms
 
-Status: **implemented and tested in a browser and over the API (Node server and Worker locally). Not deployed. Off by default. Not legally reviewed.** Do not enable for real students until `docs/POLICY-DRAFTS.md` has been reviewed (see `docs/LEGAL-RESEARCH.md`).
+Status: **implemented and tested in a browser and over the API (Node server and Worker locally). Not deployed yet. Switched on in `wrangler.jsonc` (`CLASSROOMS_ENABLED`) after the owner's lawyer reviewed `docs/POLICY-DRAFTS.md` (the owner's report, 2026-12-08); the policy text is published on the privacy and terms pages.** The Node server still needs the environment variable.
 
 ## What it is
 

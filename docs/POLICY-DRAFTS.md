@@ -1,12 +1,12 @@
 # Draft privacy, age and consent text
 
-**DRAFT. Not reviewed by a lawyer. Do not publish as-is, and do not enable classroom mode for real students until this has been reviewed.** Placeholders in [brackets] need a decision by whoever operates the site. See `docs/LEGAL-RESEARCH.md` for what each point rests on and what is still unresearched.
+**Status (2026-12-08):** the owner reports their lawyer reviewed this text and found it good. The review itself is not in this repository, so nothing here claims what was or was not checked. The owner chose the open values: minimum age 13, retention until the teacher or the account deletes it, and the project's public GitHub issues page as the contact. The text is published in `privacy.html` (section "Groups and closed classrooms") and `terms.html` (section 7), and classroom mode is switched on in `wrangler.jsonc`. See `docs/LEGAL-RESEARCH.md` for what each point rests on.
 
 ## 1. Who can use groups (age)
 
-> Iyun groups are for people aged [13 / 16 / 18: to be decided with advice]. If you are under [age], use Iyun only with a parent's or teacher's permission, and only in a classroom your teacher set up. Reading texts never needs an account.
+> Iyun groups are for people aged 13. If you are under 13, use Iyun only with a parent's or teacher's permission, and only in a classroom your teacher set up. Reading texts never needs an account.
 
-Open decision: the current Terms do not state a minimum age. Until one is chosen, classroom mode stays behind the `CLASSROOMS_ENABLED` flag, which is off.
+Decided: 13. The Terms now state it.
 
 ## 2. What a closed classroom collects
 
@@ -23,7 +23,7 @@ In a closed classroom students do not see each other's names, whether anyone is 
 
 ## 4. Consent and school authorization (to review)
 
-> A teacher may create a closed classroom only for a class they teach, and confirms that their school permits the use of Iyun. Where a student is under [age], the school or a parent must have authorized the student to join.
+> A teacher may create a closed classroom only for a class they teach, and confirms that their school permits the use of Iyun. Where a student is under 13, the school or a parent must have authorized the student to join.
 
 Open question: whether school authorization is enough, and what notice the site owes the school and the parents. See legal research, COPPA and FERPA sections.
 
@@ -32,14 +32,14 @@ Open question: whether school authorization is enough, and what notice the site 
 - A student can leave a classroom at any time; this deletes their assignment status in it.
 - A student can delete their account at any time (Settings, or `DELETE /api/account`); this deletes their data.
 - A teacher can remove a student, rotate the invite code, or delete the classroom, which deletes its questions, assignments and messages.
-- [Retention: how long questions and messages are kept after a class ends, to be decided; the code keeps them until a teacher deletes the classroom or the account is deleted.]
-- [Who a parent or school contacts to request review or deletion: to be decided.]
+- Retention: questions and messages are kept until the teacher deletes the classroom or the account that wrote them is deleted.
+- Parents and schools contact the project through its public GitHub issues page and are told not to post a student's personal details there.
 
 ## 6. Reporting and moderation
 
 - Teachers control all posting in a closed classroom, so students cannot post to each other.
 - Public source sheets can be reported; reports are reviewed with the admin key (existing behavior).
-- [A contact address for safety reports: to be decided.]
+- Safety reports use the same issues page. A private channel does not exist yet; adding one is the main open improvement.
 
 ## 7. Things this project cannot promise
 

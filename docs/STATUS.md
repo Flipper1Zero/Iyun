@@ -105,7 +105,7 @@ Probed and found clean: console errors and failed requests on all 13 pages (Engl
 - Dictionary: use Sefaria's Jastrow. Deploy builds it and verifies the shards (PR #60). Live only after the Deploy workflow runs.
 - Deploy: the owner will provide the Cloudflare token and account id. Nothing is deployed yet.
 - Draft markup: not shipped in the public build (PR #60, `test:public-build`). The review tool and dev server still read drafts from the repo.
-- Classroom and invite flows: built, off by default, awaiting the owner's lawyer review. Download-my-data added (PR #61).
+- Classroom and invite flows: built; the owner reports their lawyer approved the policy text. Now published on the privacy and terms pages and switched on in `wrangler.jsonc` (live once Deploy runs). Age 13, retention until teacher or account deletes, contact via the public issues page. Download-my-data added (PR #61).
 - Compare page Hebrew and right-to-left bar: done (PR #62); the wording was drafted by the assistant and needs a Hebrew editor's review.
 - Phone and screen-reader testing: reported done and good by the owner. Recorded as the owner's report, not re-verified here.
 
