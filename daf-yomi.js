@@ -45,6 +45,19 @@
       (p.onlyA || progress.isLearned(p.title, p.num + 'b'))
     );
   }
+  // the Hebrew date and any holiday, fast, Rosh Chodesh or Omer count for a day, or '' when the calendar script is not there
+  function jewishLine(d, withDate) {
+    var C = window.IYUN_CALENDAR;
+    if (!C) return '';
+    var y = d.getFullYear(),
+      m = d.getMonth(),
+      day = d.getDate(),
+      list = C.observances(y, m, day);
+    return (
+      (withDate === false ? '' : C.label(y, m, day)) +
+      (list.length ? (withDate === false ? '' : ' · ') + list.join(' · ') : '')
+    );
+  }
   function label(d) {
     return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   }
@@ -54,6 +67,8 @@
     var a = el('a', null, p.name + ' ' + p.num);
     a.href = url(p, 'a');
     li.appendChild(a);
+    var jl = jewishLine(date, false);
+    if (jl) li.appendChild(el('span', 'dy-hol small muted', ' · ' + jl));
     if (withDone && done(p)) li.appendChild(el('span', 'dy-done', 'learned'));
     return li;
   }
@@ -69,6 +84,7 @@
     $('dyStatus').textContent = '';
     $('dyToday').hidden = $('dyNext').hidden = $('dyBehind').hidden = false;
     $('dyTodayName').textContent = today.name + ' ' + today.num;
+    $('dyJewishDay').textContent = jewishLine(now);
     $('dyOpenA').href = url(today, 'a');
     $('dyOpenB').href = url(today, 'b');
     var learned = done(today),

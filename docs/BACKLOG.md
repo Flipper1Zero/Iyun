@@ -5,14 +5,14 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 
 ## Verified this round (Auto-tested + Browser-tested at 390px phone and 1280px desktop)
 
-| Area | Result |
-| --- | --- |
-| Citation search | "Berachos 46a", "Berakhot 46a", "Brachot 46a", "ברכות מו ע״א" all offer the same daf first; Hebrew tractate alone offers the tractate; other Brachot books stay listed. `scripts/cite-test.mjs` |
-| Navigation | direct links (any spelling), reload, 45b → 46a → 46b, Back/Forward, out-of-range daf, bad Mishnah/Yerushalmi/Tanach refs all give clear states; native numbering kept |
-| Phone reading | single column default, Gemara/Rashi/Tosafot/All switch, place kept per pane; daf layout and desktop unchanged |
-| Help in context | word tap → Jastrow card; failed dictionary request now says "could not be loaded" instead of a false "No dictionary entry"; phrase strip labels match selection |
-| Private notes | fixed: on phones the Phrase note / Notes buttons were off-screen; the markup bar is now two rows. Note save → refresh → underline back → Notes list returns to the passage (`scripts/pnotes-test.mjs`, phone block) |
-| Golem panel | copy is clean and says AI questions are off on this site; passage search works |
+| Area            | Result                                                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Citation search | "Berachos 46a", "Berakhot 46a", "Brachot 46a", "ברכות מו ע״א" all offer the same daf first; Hebrew tractate alone offers the tractate; other Brachot books stay listed. `scripts/cite-test.mjs`                     |
+| Navigation      | direct links (any spelling), reload, 45b → 46a → 46b, Back/Forward, out-of-range daf, bad Mishnah/Yerushalmi/Tanach refs all give clear states; native numbering kept                                               |
+| Phone reading   | single column default, Gemara/Rashi/Tosafot/All switch, place kept per pane; daf layout and desktop unchanged                                                                                                       |
+| Help in context | word tap → Jastrow card; failed dictionary request now says "could not be loaded" instead of a false "No dictionary entry"; phrase strip labels match selection                                                     |
+| Private notes   | fixed: on phones the Phrase note / Notes buttons were off-screen; the markup bar is now two rows. Note save → refresh → underline back → Notes list returns to the passage (`scripts/pnotes-test.mjs`, phone block) |
+| Golem panel     | copy is clean and says AI questions are off on this site; passage search works                                                                                                                                      |
 
 ## Confirmed but not fixed (need a decision or access)
 
@@ -23,15 +23,15 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 
 ## The audit's own P0/P1/P2 table versus Iyun
 
-| Priority | Audit asks for | Iyun now |
-| --- | --- | --- |
-| P0 Find | alias-tolerant search, stable links | done and browser-tested; no class fallback (no classes yet) |
-| P0 Read | print-like + reflow views; return to the exact prior range | views done; return to place after reload done (PR #33); keyboard route works (phrase stepping, `d`, `j`, `/`); magnification not tested |
-| P0 Trust | edition and capability indicators | mostly missing; only the per-daf Draft / AI-checked / Reviewed badge |
-| P1 Keep | private anchored notes, Recents, bookmarks | notes work incl. phone and refresh; Recents done (local only); duplicate and failure states not tested |
-| P1 Compare | commentary without losing place; layer legend | pane switching keeps place; no parallel pane; legend untested |
-| P1 Class | assignable link, invite-only class | not started; needs a second authorized test account and legal review |
-| P2 Extend | outline, synced shiur, editor | not started on purpose |
+| Priority   | Audit asks for                                             | Iyun now                                                                                                                                |
+| ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| P0 Find    | alias-tolerant search, stable links                        | done and browser-tested; no class fallback (no classes yet)                                                                             |
+| P0 Read    | print-like + reflow views; return to the exact prior range | views done; return to place after reload done (PR #33); keyboard route works (phrase stepping, `d`, `j`, `/`); magnification not tested |
+| P0 Trust   | edition and capability indicators                          | mostly missing; only the per-daf Draft / AI-checked / Reviewed badge                                                                    |
+| P1 Keep    | private anchored notes, Recents, bookmarks                 | notes work incl. phone and refresh; Recents done (local only); duplicate and failure states not tested                                  |
+| P1 Compare | commentary without losing place; layer legend              | pane switching keeps place; no parallel pane; legend untested                                                                           |
+| P1 Class   | assignable link, invite-only class                         | not started; needs a second authorized test account and legal review                                                                    |
+| P2 Extend  | outline, synced shiur, editor                              | not started on purpose                                                                                                                  |
 
 Not verified from the audit: shared link highlights its passage; markup colors also carry a label or symbol; a visible "Go to text" field inside the reader.
 
@@ -111,6 +111,7 @@ Legend: **You** = needs the owner; **People** = a Hebrew editor, reviewers or st
 Done (2026-12-08): contact messages can ping a webhook (`CONTACT_WEBHOOK_URL`, a Slack, Discord or ntfy address; it sends the kind only, never the text or reply address; unset means no ping); teachers can edit or remove a reply and students see a New marker; print views for info pages, sheets and the group page; study cards from two devices are joined on sync instead of the last device winning; the Live chip names who is being followed; a plain group member sees the questions and assignments folded away; kinder catch-up wording; unread chat markers already existed (room badge and tab title).
 
 Still open:
+
 1. Test Live follow on the live Worker (after deploy).
 2. Dictionary: verb forms to roots (L, risky: a wrong guess shows a wrong entry), and a license check for the other Sefaria dictionaries (M).
 3. Right-to-left on the daf and book reader toolbars (M, after a Hebrew review of the wording).
@@ -120,12 +121,15 @@ Still open:
 Corrected 2026-12-08: two items listed here as blocked were not. The owner pointed at the data already in reach, and it was: the build data has English translations for all 5,224 dapim (Gemara strip, English Rashi, English Tosafot where it exists), and Sefaria's open calendar API (already used for Daf Yomi) publishes Daily Mishnah, Yerushalmi Yomi and Tanakh Yomi. Both are built now (see "Built" below).
 
 Built:
+
 - **English search across the whole Talmud** (`texts/search-en`, built by `npm run build:search` together with the Hebrew index): every word must appear, any order; "quotes" for an exact phrase; credits the editions (mostly the William Davidson Edition, CC BY-NC, plus Daf Shevui and a Sefaria community translation, CC0). Home search sends English letters here unless the query is a known Hebrew-spelling word (those still search the Hebrew), and a query that is one word naming a book stays with the book list.
 - **Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi** from Sefaria's calendar, on the Daf Yomi page: today and the next three days, each linked to the reader (Mishnah and Tanakh at the chapter; the Yerushalmi at the tractate, since its sections are folios and no chapter-to-folio mapping exists here). The calendar window is now 2026-2028 and is regenerated into `scripts/calendar-snapshot.json`.
 - **Nach Yomi and Amud Yomi (Dirshu)**, also on the Daf Yomi page: both are plain arithmetic (a start date, an order and counts), so they are worked out in `learning-cycles.js` for any day instead of read from a calendar file. The numbers come from the BSD 2-Clause @hebcal/learning package (the earlier note that it was GPL was wrong: its LICENSE file says BSD-2-Clause; the notice is kept in the source and on the about page). `scripts/cycles-test.mjs` checks the package's own documented examples (8 April 2024 is I Samuel 23 and Shabbat 27a) and both cycle edges. The cycle includes Shekalim, Kinnim and Midot, which this site has no Bavli text for, so those days show as text without a link.
+- **Jewish calendar on the Daf Yomi page** (zmanim excluded): the Hebrew date, holidays, fasts (moved when they fall on Shabbat), Rosh Chodesh and the Omer count, worked out in `jewish-calendar.js` from the browser's built-in Hebrew calendar. Diaspora dates, day runs from midnight. `scripts/calendar-test.mjs` checks 32 dates (Rosh Hashanah, Chanukah, Purim in a leap year, the shifted fasts of 2024 and 2025, the Omer from day 1 to 49). Not built: zmanim (needs a location, and sunset times are worth their own review).
 - **Deploy gap closed:** the Deploy workflow did not run `build:search` or `build:packs`, so a deploy would have had no cross-tractate search and no offline downloads. It does now.
 
 Still not built, with the real reason:
+
 - **Audio shiurim and Steinsaltz-style explanations:** licensing decision.
 - **Classroom depth** (per-student or per-group assignments, co-teachers, roster import, grades and attendance): not a data problem; each changes what is stored about students and needs the owner's lawyer first.
 - **"Who has not done it" list:** decided against for now (students opt in).
