@@ -35,6 +35,33 @@ function memoryStorage() {
 
 console.log('progress.js on its own');
 {
+  // study cards from two devices are joined, not replaced
+  const a = {
+    'berakhot-2a': [{ segment: 0, question: 'Q1', answer: 'A1', box: 1, due: '2026-12-09' }],
+    'shabbat-2a': [{ segment: 1, question: 'Q9', answer: 'A9' }],
+  };
+  const b = {
+    'berakhot-2a': [
+      { segment: 0, question: 'Q1', answer: 'A1', box: 3, due: '2026-12-20' },
+      { segment: 2, question: 'Q2', answer: 'A2' },
+    ],
+  };
+  const m = P.mergeStateValue('iyun.daf.quiz.v1', a, b);
+  ok(
+    'cards from both devices survive',
+    m['berakhot-2a'].length === 2 && m['shabbat-2a'].length === 1
+  );
+  ok(
+    'a card on both devices keeps the one reviewed further',
+    m['berakhot-2a'].find((c) => c.question === 'Q1').box === 3
+  );
+  ok(
+    'junk in a card list is dropped',
+    P.mergeCards({ x: [{ question: 5 }, null, { question: 'q', answer: 'a', box: 99 }] }, {}).x[0]
+      .box === undefined
+  );
+}
+{
   // streaks count days with any learning, in any tractate
   ok('no days means no streak', P.streakOf([], '2026-12-08') === 0);
   ok(

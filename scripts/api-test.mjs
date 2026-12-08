@@ -735,6 +735,23 @@ try {
       );
     }
   }
+  console.log('Study cards sync');
+  {
+    const K = 'iyun.daf.quiz.v1';
+    await B.call('PUT', 'state', {
+      key: K,
+      value: { 'berakhot-2a': [{ segment: 0, question: 'Q1', answer: 'A1' }] },
+    });
+    const r = await B.call('PUT', 'state', {
+      key: K,
+      value: { 'berakhot-2a': [{ segment: 1, question: 'Q2', answer: 'A2' }] },
+    });
+    ok(
+      'cards saved from a second device are joined with the first, not replaced',
+      r.status === 200 && r.json.value['berakhot-2a'].length === 2,
+      JSON.stringify(r.json).slice(0, 160)
+    );
+  }
   console.log('Data export');
   {
     const x = await B.call('GET', 'account/export');
