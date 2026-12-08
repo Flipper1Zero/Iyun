@@ -468,6 +468,45 @@ try {
       (await anon.$$eval('.he-text', (x) => x.length)) > 0
   );
   await anon.screenshot({ path: path.join(shots, 'sheet.png') });
+  // a second sheet: a dedication, and limited to one class
+  await pa.evaluate(() =>
+    window.IYUN_CLOUD.request('rooms', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Smoke class' }),
+    })
+  );
+  await pa.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1&seg=3');
+  await wait(1200);
+  await pa.click('#sheetBtn');
+  await pa.goto(BASE + '/notes.html');
+  await wait(900);
+  await pa.fill('#sheetTitle', 'Class sheet');
+  await pa.fill('#sheetDedication', 'In honor of the smoke class');
+  ok(
+    'the audience menu lists the author’s class',
+    (await pa.$$eval('#sheetAudience option', (o) => o.map((x) => x.textContent))).some((t) =>
+      /Smoke class/.test(t)
+    )
+  );
+  await pa.selectOption('#sheetAudience', { index: 1 });
+  await pa.click('#publish');
+  await wait(900);
+  const classHref = await pa.getAttribute('#publishMsg a', 'href');
+  const anon2 = await (await ctx()).newPage();
+  await anon2.goto(BASE + classHref);
+  await wait(900);
+  ok(
+    'a signed-out visitor is told to sign in and sees none of the sheet',
+    /Sign in to open it/.test(await anon2.textContent('#status')) &&
+      (await anon2.$$eval('.he-text', (x) => x.length)) === 0
+  );
+  await pa.goto(BASE + classHref);
+  await wait(900);
+  ok(
+    'the author sees the dedication and the class-only notice',
+    /In honor of the smoke class/.test(await pa.textContent('main')) &&
+      /Shared only with members of Smoke class/.test(await pa.textContent('main'))
+  );
   const sid = href.split('/').pop();
   let hidden = false;
   for (let i = 0; i < 3; i++) {
