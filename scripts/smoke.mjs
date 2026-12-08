@@ -75,7 +75,8 @@ async function signup(page, name) {
       await window.IYUN_CLOUD.signUp(
         n,
         n + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com',
-        'password-' + n
+        'password-' + n,
+        true
       );
       return 'ok';
     } catch (e) {
