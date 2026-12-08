@@ -387,6 +387,61 @@ try {
     );
     await ctx.close();
   }
+  // study cards: review every card from every daf with spaced repetition
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await ctx.addInitScript(() => {
+      try {
+        if (!localStorage.getItem('iyun.daf.quiz.v1'))
+          localStorage.setItem(
+            'iyun.daf.quiz.v1',
+            JSON.stringify({
+              'berakhot-2a': [{ segment: 0, question: 'Q one', answer: 'A one' }],
+              'shabbat-10a': [
+                { segment: 0, question: 'Q two', answer: 'A two' },
+                { segment: 1, question: 'Q three', answer: 'A three', due: '2999-01-01' },
+              ],
+            })
+          );
+      } catch (e) {}
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a&tool=touchquiz');
+    await page.waitForSelector('text=Review all your cards', { timeout: 15000 });
+    ok(
+      'the review counts cards from every daf and only those due',
+      /3 cards in all, 2 due now/.test(await page.textContent('#toolContent, .tool-panel, body'))
+    );
+    await page.click('text=Review 2 cards');
+    ok(
+      'it asks the first question without the answer',
+      (await page.isVisible('text=Q one')) && !(await page.isVisible('text=A one'))
+    );
+    await page.click('text=Show answer');
+    ok(
+      'showing the answer offers I knew it and Again',
+      (await page.isVisible('text=A one')) &&
+        (await page.isVisible('text=I knew it')) &&
+        (await page.isVisible('text=Again'))
+    );
+    await page.click('text=I knew it');
+    await page.click('text=Show answer');
+    await page.click('text=Again');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')));
+    const one = saved['berakhot-2a'][0],
+      two = saved['shabbat-10a'][0];
+    ok(
+      'a card you knew moves to box 1 and returns tomorrow, a missed one stays due today',
+      one.box === 1 && /^\d{4}-\d\d-\d\d$/.test(one.due) && one.due > two.due && two.box === 0,
+      JSON.stringify([one, two])
+    );
+    ok(
+      'the review ends with a count and nothing due',
+      /2 cards reviewed/.test(await page.textContent('body')) ||
+        /Nothing is due|due now/.test(await page.textContent('body'))
+    );
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

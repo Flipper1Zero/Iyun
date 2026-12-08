@@ -486,6 +486,117 @@
       });
     }
     show();
+    renderCardReview(cards);
+  }
+
+  // Review every card from every daf in one go, with simple spaced repetition: a card you knew comes back after
+  // 1, 2, 4, 8, then 16 days, a card you missed comes back today. Each card keeps its own box and due date.
+  var GAPS = [1, 2, 4, 8, 16];
+  function todayIso() {
+    var d = new Date(),
+      m = d.getMonth() + 1,
+      day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function addDaysIso(iso, n) {
+    var p = iso.split('-'),
+      d = new Date(+p[0], +p[1] - 1, +p[2] + n),
+      m = d.getMonth() + 1,
+      day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function renderCardReview(cards) {
+    var box = node('div', 'tool-list'),
+      heading = node('h3', null, 'Review all your cards');
+    content.appendChild(heading);
+    content.appendChild(box);
+    function every() {
+      var out = [];
+      Object.keys(cards).forEach(function (daf) {
+        (cards[daf] || []).forEach(function (card) {
+          out.push(card);
+        });
+      });
+      return out;
+    }
+    function due() {
+      var t = todayIso();
+      return every().filter(function (c) {
+        return !c.due || c.due <= t;
+      });
+    }
+    function idle() {
+      box.replaceChildren();
+      var all = every(),
+        d = due();
+      if (!all.length) {
+        box.appendChild(node('p', 'small muted', 'No cards yet. Save a card above on any daf.'));
+        return;
+      }
+      box.appendChild(
+        node(
+          'p',
+          'small muted',
+          all.length +
+            (all.length === 1 ? ' card' : ' cards') +
+            ' in all, ' +
+            d.length +
+            ' due now.'
+        )
+      );
+      if (d.length)
+        button(box, 'Review ' + d.length + (d.length === 1 ? ' card' : ' cards'), function () {
+          ask(d, 0);
+        });
+      else {
+        var next = all
+          .map(function (c) {
+            return c.due;
+          })
+          .sort()[0];
+        box.appendChild(
+          node('p', 'small', 'Nothing is due. The next card comes back on ' + next + '.')
+        );
+      }
+    }
+    function ask(queue, i) {
+      box.replaceChildren();
+      if (i >= queue.length) {
+        write('iyun.daf.quiz.v1', cards);
+        box.appendChild(
+          node(
+            'p',
+            null,
+            'Done. ' + queue.length + (queue.length === 1 ? ' card' : ' cards') + ' reviewed.'
+          )
+        );
+        idle();
+        return;
+      }
+      var card = queue[i];
+      box.appendChild(node('p', 'small muted', 'Card ' + (i + 1) + ' of ' + queue.length));
+      box.appendChild(node('p', null, card.question));
+      var actions = node('div', 'tool-row');
+      box.appendChild(actions);
+      button(actions, 'Show answer', function () {
+        actions.replaceChildren();
+        box.insertBefore(node('p', 'sr-reply', card.answer), actions);
+        function rate(knew) {
+          var b = knew ? Math.min((card.box || 0) + 1, GAPS.length) : 0;
+          card.box = b;
+          card.due = knew ? addDaysIso(todayIso(), GAPS[b - 1]) : todayIso();
+          write('iyun.daf.quiz.v1', cards);
+          ask(queue, i + 1);
+        }
+        button(actions, 'I knew it', function () {
+          rate(true);
+        });
+        button(actions, 'Again', function () {
+          rate(false);
+        });
+      });
+    }
+    idle();
   }
 
   function renderCollections() {
