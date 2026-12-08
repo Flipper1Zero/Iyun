@@ -96,6 +96,10 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Found and fixed: daf-yomi.html linked no stylesheets and rendered unstyled; the precache check now fails if any page links none. Fixing it exposed a link-button contrast bug, also fixed.
 - Still small by design: inline links inside prose.
 
+## Hardening audits with no change needed (Auto-tested and Browser-tested; not Human verified, not Production deployed)
+
+Probed and found clean: console errors and failed requests on all 13 pages (English and Hebrew, 390 px); offline first visit; failing, malformed and empty text and API responses on seven pages; browser storage that throws on every write; keyboard-only tabbing with a visible ring on every stop (11 pages); horizontal overflow at 320 and 360 px (English and Hebrew); long-text pages (Rashi on Genesis, Tehillim, Bava Batra 100a) under 3,000 DOM nodes and 162 ms longest task; relative doc links and npm script names in the docs; every test script is in CI. Fixes that came out of this stretch (PRs #53-#57): gzip on the Node server, reduced motion for scripted scrolls, focus rings on search inputs, two regression tests.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
