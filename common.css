@@ -233,3 +233,17 @@ button:focus:not(:focus-visible) {
     min-height: 44px;
   }
 }
+@media (pointer: coarse) {
+  .site-footer a,
+  .page-foot a,
+  .footer-links a,
+  .sub-link,
+  #footerSignIn,
+  #footerSignUp {
+    display: inline-block;
+    padding: 9px 6px;
+  }
+  .sub-link {
+    display: block;
+  }
+}
