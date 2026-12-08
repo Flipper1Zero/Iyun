@@ -29,6 +29,7 @@ const dup = list.filter((x, i) => list.indexOf(x) !== i);
 if (dup.length) fail('listed twice: ' + [...new Set(dup)].join(', '));
 for (const page of list.filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
+  if (!/<link[^>]*rel="stylesheet"/.test(html)) fail(page + ' links no stylesheet, it would render unstyled');
   for (const m of html.matchAll(
     /<(?:script|link)\b[^>]*?(?:src|href)="([^"?#]+\.(?:js|css))[^"]*"/g
   )) {
