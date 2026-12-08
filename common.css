@@ -267,3 +267,11 @@ button:focus:not(:focus-visible) {
     outline-color: Highlight;
   }
 }
+/* Hebrew interface: the page header (brand, menu, language button) reads right to left. The page text itself is not
+   translated and keeps its own direction. */
+html[data-ui-lang='he'] .page-head,
+html[data-ui-lang='he'] .site-header,
+html[data-ui-lang='he'] .page-foot,
+html[data-ui-lang='he'] .home-footer {
+  direction: rtl;
+}
