@@ -193,6 +193,90 @@
     return null;
   }
 
+  // English: the same index design for the English translations (Gemara, Rashi, Tosafot). Words are lowercased letters and digits,
+  // there are no prefix forms, and a phrase must match whole words. Very common words are left out of a query unless it is only those.
+  var STOP = {};
+  'the of and a an to in is it that this for on as be by or are was with not he his from at but they if what which who one said'
+    .split(' ')
+    .forEach(function (w) {
+      STOP[w] = true;
+    });
+  function normalizeEn(text) {
+    return String(text || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&[a-z]+;/g, ' ')
+      .toLowerCase()
+      .replace(/[‘’ʼ`']/g, '')
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function wordsOfEn(text) {
+    var n = normalizeEn(text);
+    return n ? n.split(' ') : [];
+  }
+  function shardKeyEn(word) {
+    var key = '';
+    for (var i = 0; i < 2 && i < word.length; i++) {
+      var c = word.charAt(i);
+      key += /[a-z0-9]/.test(c) ? c : '_';
+    }
+    return key;
+  }
+  function queryWordsEn(q) {
+    var seen = {},
+      all = [],
+      keep = [];
+    wordsOfEn(q).forEach(function (w) {
+      if (w.length < 2 || seen[w]) return;
+      seen[w] = true;
+      all.push(w);
+      if (!STOP[w]) keep.push(w);
+    });
+    return keep.length ? keep : all;
+  }
+  function findPhraseEn(text, phrase) {
+    var at = text.indexOf(phrase);
+    while (at >= 0) {
+      var end = at + phrase.length;
+      if ((at === 0 || text[at - 1] === ' ') && (end === text.length || text[end] === ' '))
+        return at;
+      at = text.indexOf(phrase, at + 1);
+    }
+    return -1;
+  }
+  // English queries match when every word is in the passage, in any order; a query in "quotes" must match as an exact phrase.
+  // Returns where the first query word stands (and its length) or null when some word is missing.
+  function findAllWordsEn(text, words) {
+    var first = null;
+    for (var i = 0; i < words.length; i++) {
+      var at = findPhraseEn(text, words[i]);
+      if (at < 0) return null;
+      if (!first || at < first.at) first = { at: at, len: words[i].length };
+    }
+    return first;
+  }
+  // everything a language needs, so one search engine serves Hebrew and English
+  var LANGS = {
+    he: {
+      normalize: normalize,
+      wordsOf: wordsOf,
+      queryWords: queryWords,
+      shardKey: shardKey,
+      findPhrase: findPhrase,
+      SOURCES: SOURCES,
+    },
+    en: {
+      normalize: normalizeEn,
+      wordsOf: wordsOfEn,
+      queryWords: queryWordsEn,
+      shardKey: shardKeyEn,
+      findPhrase: findPhraseEn,
+      findAllWords: findAllWordsEn,
+      SOURCES: SOURCES,
+    },
+  };
+
   var shared = {
     SOURCES: SOURCES,
     normalize: normalize,
@@ -207,10 +291,17 @@
     pairBucket: pairBucket,
     findPhrase: findPhrase,
     transliterate: transliterate,
+    normalizeEn: normalizeEn,
+    wordsOfEn: wordsOfEn,
+    shardKeyEn: shardKeyEn,
+    queryWordsEn: queryWordsEn,
+    findPhraseEn: findPhraseEn,
+    LANGS: LANGS,
   };
   // the search itself, `base` is where the index lives and `fetchJson` can be swapped in tests
-  function createSearch(base, fetchJson) {
-    base = base || 'texts/search/';
+  function createSearch(base, fetchJson, lang) {
+    var L = LANGS[lang === 'en' ? 'en' : 'he'];
+    base = base || (lang === 'en' ? 'texts/search-en/' : 'texts/search/');
     fetchJson =
       fetchJson ||
       function (url) {
@@ -261,7 +352,7 @@
     }
     // every posting for a word, under any of the forms it was listed under
     function postingsFor(word, m) {
-      var key = shardKey(word);
+      var key = L.shardKey(word);
       if (m.shards.indexOf(key) < 0) return Promise.resolve([]);
       return load(m.dir + 'w/' + key + '.json').then(function (shard) {
         return decodePostings(shard[word]);
@@ -291,7 +382,8 @@
     // resolves w/ a result whose more() checks the exact phrase against the text
     // an English-letter query that is a known word is searched as its Hebrew; the result says what was actually searched
     function search(q) {
-      var he = transliterate(q);
+      // an English-letter query that is a known word searches the Hebrew index; the English engine never maps
+      var he = L === LANGS.he ? transliterate(q) : null;
       return searchHebrew(he || q).then(function (result) {
         result.query = he || q;
         result.asked = he ? q : '';
@@ -299,9 +391,11 @@
       });
     }
     function searchHebrew(q) {
-      var phrase = normalize(q),
-        all = wordsOf(q),
-        words = queryWords(q);
+      var phrase = L.normalize(q),
+        all = L.wordsOf(q),
+        words = L.queryWords(q),
+        // Hebrew is always an exact phrase; English is any order unless the query is in "quotes"
+        exact = L === LANGS.he || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
       if (!words.length) return Promise.resolve(emptyResult());
       return manifest().then(function (m) {
         return Promise.all(
@@ -325,7 +419,7 @@
             var every = lists.concat(pairLists).sort(function (x, y) {
               return x.length - y.length;
             });
-            return resultFor(m, phrase, every.reduce(intersect));
+            return resultFor(m, phrase, every.reduce(intersect), exact ? null : words);
           });
         });
       });
@@ -348,7 +442,7 @@
     }
     // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel()
     // opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
-    function resultFor(m, phrase, places) {
+    function resultFor(m, phrase, places, anyOrder) {
       var next = 0,
         cancelled = false,
         AHEAD = 8;
@@ -381,15 +475,18 @@
             return loadText(fileOf(m, posting)).then(function (chunk) {
               if (cancelled) return step();
               var text = chunk[place % m.chunkSize] || '',
-                at = findPhrase(text, phrase);
+                found = anyOrder ? L.findAllWords(text, anyOrder) : null,
+                at = anyOrder ? (found ? found.at : -1) : L.findPhrase(text, phrase),
+                len = anyOrder && found ? found.len : phrase.length;
               if (at >= 0) {
                 var where = locate(m, place);
                 hits.push({
                   tractate: where.tractate,
                   he: where.he,
                   daf: where.daf,
-                  source: SOURCES[source],
-                  snippet: snippet(text, at, phrase.length),
+                  source: L.SOURCES[source],
+                  lang: lang === 'en' ? 'en' : 'he',
+                  snippet: snippet(text, at, len),
                 });
               }
               if (opts.onProgress && checked % 20 === 0) opts.onProgress(next, places.length);
@@ -410,9 +507,16 @@
   }
   var instance = null;
   // one shared instance per page, made the first time something searches
+  var englishInstance = null;
   shared.search = function (q) {
-    if (!instance) instance = createSearch();
-    return instance.search(q);
+    var hebrew = /[\u0590-\u05FF]/.test(q) || !!transliterate(q) || !/[a-z]/i.test(q);
+    if (hebrew) {
+      if (!instance) instance = createSearch();
+      return instance.search(q);
+    }
+    // English letters that are not a known Hebrew-spelling word: search the English translations
+    if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
+    return englishInstance.search(q);
   };
   // link to the daf, w/ the phrase to highlight once it opens
   shared.href = function (hit, q) {
@@ -421,8 +525,8 @@
       encodeURIComponent(hit.tractate) +
       '&daf=' +
       encodeURIComponent(hit.daf) +
-      '&find=' +
-      encodeURIComponent(q)
+      // the reader marks Hebrew phrases; an English hit just opens the daf
+      (hit.lang === 'en' ? '' : '&find=' + encodeURIComponent(q))
     );
   };
   root.IYUN_DAF_SEARCH = shared;

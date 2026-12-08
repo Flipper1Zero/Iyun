@@ -117,13 +117,19 @@ Still open:
 
 ### Phase 5: unbuilt features and ideas
 
-- **Other learning cycles** (Mishnah Yomi, Amud Yomi, Nach Yomi) (M each): blocked until a verified calendar source exists; dates are not guessed.
-- **Real English search** (L): needs English text for every daf. Only the glossary exists. A licensed English translation of the Bavli would be the path.
-- **Audio shiurim and Steinsaltz-style explanations** (L): licensing decision first.
-- **Per-student or per-group assignments**, **co-teacher role**, **roster import**, **grades and attendance** (M-L): classroom depth; each needs a privacy review before building.
-- **"Who has not done it" list** (S): decided against for now (students opt in); revisit only with your lawyer.
-- **Ask a teacher outside a group** (M), **spaced-repetition across devices with streak-style nudges** (M), **bookmarks and recents sync** (S), **dedications and yahrzeit learning** (M), **calendar extras: zmanim, chagim, omer** (M), **installable-app prompt polish** (S).
-- **Private class-only source sheets** (S-M).
+Corrected 2026-12-08: two items listed here as blocked were not. The owner pointed at the data already in reach, and it was: the build data has English translations for all 5,224 dapim (Gemara strip, English Rashi, English Tosafot where it exists), and Sefaria's open calendar API (already used for Daf Yomi) publishes Daily Mishnah, Yerushalmi Yomi and Tanakh Yomi. Both are built now (see "Built" below).
+
+Built:
+- **English search across the whole Talmud** (`texts/search-en`, built by `npm run build:search` together with the Hebrew index): every word must appear, any order; "quotes" for an exact phrase; credits the editions (mostly the William Davidson Edition, CC BY-NC, plus Daf Shevui and a Sefaria community translation, CC0). Home search sends English letters here unless the query is a known Hebrew-spelling word (those still search the Hebrew), and a query that is one word naming a book stays with the book list.
+- **Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi** from Sefaria's calendar, on the Daf Yomi page: today and the next three days, each linked to the reader (Mishnah and Tanakh at the chapter; the Yerushalmi at the tractate, since its sections are folios and no chapter-to-folio mapping exists here). The calendar window is now 2026-2028 and is regenerated into `scripts/calendar-snapshot.json`.
+- **Deploy gap closed:** the Deploy workflow did not run `build:search` or `build:packs`, so a deploy would have had no cross-tractate search and no offline downloads. It does now.
+
+Still not built, with the real reason:
+- **Amud Yomi** and **Nach Yomi** (a separate cycle from Sefaria's Tanakh Yomi): no open source for either in the data reachable from here. Hebcal's learning library has Nach Yomi but is GPL-2.0, which has not been checked against this project's license; Amud Yomi has no open calendar found.
+- **Audio shiurim and Steinsaltz-style explanations:** licensing decision.
+- **Classroom depth** (per-student or per-group assignments, co-teachers, roster import, grades and attendance): not a data problem; each changes what is stored about students and needs the owner's lawyer first.
+- **"Who has not done it" list:** decided against for now (students opt in).
+- **Smaller ideas:** ask a teacher outside a group, bookmark and recents sync, dedications and yahrzeit learning, a zmanim, chagim and omer calendar, private class-only source sheets.
 
 ### Always on (Me)
 

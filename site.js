@@ -632,10 +632,14 @@
       talmud.append(waiting);
       searchTalmud(raw, run, talmud, waiting);
     } else if (raw.length >= 3 && /^[\x20-\x7e]+$/.test(raw)) {
-      // a well known word in English letters ("shema", "Rabbi Akiva") is searched as its Hebrew
+      // English letters: a well known word ("shema", "Rabbi Akiva") is searched as its Hebrew, anything else in the English
+      // translations. A query that names a book ("Genesis") is left to the book list unless it has several words
       loadDafSearch()
         .then((S) => {
-          if (run !== searchRun || !S.transliterate(raw)) return;
+          if (run !== searchRun) return;
+          // a known Hebrew-spelling word is always searched; other English is searched in the translations unless it names a
+          // book (one word with a book match) such as "Genesis"
+          if (hits.length && !S.transliterate(raw) && !/\s/.test(raw.trim())) return;
           const waiting = document.createElement('p');
           waiting.className = 'site-search-wait';
           waiting.textContent = 'Searching every tractate…';
@@ -681,6 +685,14 @@
         group.insertBefore(note, waiting);
         raw = result.query;
       }
+      const english = !/[\u0590-\u05FF]/.test(result.query || raw) && !result.asked;
+      if (english) {
+        const credit = document.createElement('p');
+        credit.className = 'site-search-wait';
+        credit.textContent =
+          'Searching the English translations (William Davidson Edition and the other open editions credited on each daf). Every word must appear; put the words in quotes for an exact phrase.';
+        group.insertBefore(credit, waiting);
+      }
       const hits = await result.more(6, { budget: 300 });
       if (run !== searchRun) return;
       waiting.remove();
@@ -710,13 +722,14 @@
     strong.textContent = h.tractate + ' ' + h.daf;
     const snip = document.createElement('span');
     snip.className = 'talmud-snip';
-    snip.lang = 'he';
-    snip.dir = 'rtl';
+    snip.lang = h.lang === 'en' ? 'en' : 'he';
+    snip.dir = h.lang === 'en' ? 'ltr' : 'rtl';
     const mark = document.createElement('mark');
     mark.textContent = h.snippet.match;
     snip.append(h.snippet.before, mark, h.snippet.after);
     const small = document.createElement('small');
-    small.textContent = h.source.charAt(0) + h.source.slice(1).toLowerCase();
+    small.textContent =
+      h.source.charAt(0) + h.source.slice(1).toLowerCase() + (h.lang === 'en' ? ' (English)' : '');
     a.append(strong, snip, small);
     return a;
   }

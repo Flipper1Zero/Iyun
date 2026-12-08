@@ -57,6 +57,44 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'search-index-'));
 writeIndex(index, dir);
 const small = fromDisk(dir);
 {
+  // the English index: translations, English Rashi and English Tosafot, matched in any order unless quoted
+  const enFixture = [
+    {
+      title: 'Alpha',
+      he: 'אלפא',
+      dapim: [
+        { dafEn: '2a', translations: [{ en: 'From when does one recite the Shema in the evening? From when the priests enter to eat teruma.' }], rashi: [{ en: 'The evening begins at nightfall.' }], tosafot: [] },
+        { dafEn: '2b', translations: [{ en: 'One who sees a rainbow recites a blessing.' }], rashi: [], tosafot: [{ en: 'Tosafot asks about the Shema <b>again</b>.' }] },
+      ],
+    },
+  ];
+  const enDir = fs.mkdtempSync(path.join(os.tmpdir(), 'search-en-'));
+  writeIndex(buildIndex(enFixture, { lang: 'en' }), enDir);
+  const en = S.createSearch(enDir + '/', async (file) => JSON.parse(fs.readFileSync(file, 'utf8')), 'en');
+  const run = async (q) => {
+    const r = await en.search(q);
+    return { r, hits: await r.more(10) };
+  };
+  ok('English text is lowercased and stripped of markup and punctuation', S.normalizeEn('The <b>Shema</b>, in the evening!') === 'the shema in the evening');
+  ok('very common words are dropped from a query unless it is only those', S.queryWordsEn('the shema in the evening').join() === 'shema,evening' && S.queryWordsEn('the of').join() === 'the,of');
+  let x = await run('shema evening');
+  ok('every word must appear, in any order', x.hits.length === 1 && x.hits[0].daf === '2a' && x.hits[0].lang === 'en' && x.hits[0].source === 'GEMARA', JSON.stringify(x.hits.map((h) => h.daf)));
+  x = await run('evening shema');
+  ok('so word order does not matter', x.hits.length === 1);
+  x = await run('"in the evening"');
+  ok('quotes ask for the exact phrase', x.hits.length === 1 && x.hits[0].snippet.match === 'in the evening');
+  x = await run('"evening the in"');
+  ok('and then the order does matter', x.hits.length === 0);
+  x = await run('shema');
+  ok('English Tosafot is searched too and says which source', x.hits.map((h) => h.daf + h.source).sort().join() === '2aGEMARA,2bTOSAFOT', x.hits.map((h) => h.daf + h.source).join());
+  x = await run('nightfall');
+  ok('and English Rashi', x.hits.length === 1 && x.hits[0].source === 'RASHI');
+  x = await run('rainbow');
+  ok('a word with one hit finds just that daf', x.hits.length === 1 && x.hits[0].daf === '2b');
+  x = await run('xylophone');
+  ok('a word nowhere in the text finds nothing', x.hits.length === 0 && x.r.done);
+}
+{
   const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
   ok('the manifest lists both tractates in order', m.tractates.map((t) => t.title + ':' + t.start).join() === 'Alpha:0,Beta:2');
   ok('every word file in the manifest exists', m.shards.every((k) => fs.existsSync(path.join(dir, m.dir, 'w', k + '.json'))));
@@ -278,6 +316,16 @@ try {
     await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
     const note = await page.$$eval('#searchResults .site-search-wait', (ns) => ns.map((n) => n.textContent).join(' | '));
     ok('English letters find the Hebrew text and say what was searched', /שמע/.test(note) && /shema/.test(note), note);
+    await page.fill('#searchInput', 'מאימתי קורין');
+    await page.waitForSelector('#searchResults a.talmud-hit');
+    // anything else in English letters searches the English translations, and says so
+    await page.fill('#searchInput', 'recite evening');
+    await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 20000 });
+    const enHits = await page.$$eval('#searchResults a.talmud-hit', (ns) => ns.map((n) => ({ href: n.getAttribute('href'), text: n.textContent, lang: n.querySelector('.talmud-snip').lang })));
+    const enNote = await page.$$eval('#searchResults .site-search-wait', (ns) => ns.map((n) => n.textContent).join(' | '));
+    ok('English words find English translation hits', enHits.length > 0 && enHits.every((h) => h.lang === 'en' && /\(English\)/.test(h.text)), JSON.stringify(enHits[0]));
+    ok('their links open the daf with no Hebrew find phrase', enHits.every((h) => /gemara\.html\?tractate=/.test(h.href) && !/find=/.test(h.href)));
+    ok('and the page says it searched the English translations', /English translations/.test(enNote), enNote);
     await page.fill('#searchInput', 'מאימתי קורין');
     await page.waitForSelector('#searchResults a.talmud-hit');
     await page.keyboard.press('ArrowDown');
