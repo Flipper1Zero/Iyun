@@ -154,12 +154,117 @@
       });
     return out;
   }
+  // bookmarks. The lists the readers show stay plain arrays (iyun.daf.bm for dapim, iyun.book.bookmarks for book sections), and next to
+  // them goes one record of the last thing done to each bookmark: { 'daf:2a': [time, 1], 'book:Genesis.1': [time, 0] } where 1 means
+  // added and 0 means removed. Two devices' records are merged item by item (the later action wins), and the lists are rebuilt from the
+  // record after every sync, so a removal on one device sticks and an add on another is not lost
+  var BM_KEY = 'iyun.bm.state.v1',
+    BM_LISTS = { daf: 'iyun.daf.bm', book: 'iyun.book.bookmarks' };
+  function cleanBm(v) {
+    var out = {},
+      ids = [];
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    Object.keys(v).forEach(function (k) {
+      var e = v[k];
+      if (!/^(daf|book):.{1,150}$/.test(k) || !Array.isArray(e)) return;
+      var t = Number(e[0]);
+      if (!isFinite(t) || t < 0) return;
+      out[k] = [Math.floor(t), e[1] ? 1 : 0];
+      ids.push(k);
+    });
+    // keep the record small: when it is too long the oldest removals go first
+    if (ids.length > 2000) {
+      ids
+        .sort(function (p, q) {
+          return out[p][1] - out[q][1] || out[p][0] - out[q][0];
+        })
+        .slice(0, ids.length - 2000)
+        .forEach(function (k) {
+          delete out[k];
+        });
+    }
+    return out;
+  }
+  function mergeBm(saved, incoming) {
+    var a = cleanBm(saved),
+      b = cleanBm(incoming),
+      out = {};
+    Object.keys(a).forEach(function (k) {
+      out[k] = a[k];
+    });
+    Object.keys(b).forEach(function (k) {
+      // on a tie the removal wins, so a bookmark never comes back by accident
+      if (!out[k] || b[k][0] > out[k][0] || (b[k][0] === out[k][0] && !b[k][1])) out[k] = b[k];
+    });
+    return out;
+  }
+  function readJson(storage, key, fallback) {
+    try {
+      var v = JSON.parse(storage.getItem(key));
+      return v === null || v === undefined ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  // call this when a bookmark is added (on = true) or removed (on = false), kind is 'daf' or 'book'
+  function noteBookmark(storage, kind, id, on, now) {
+    if (!BM_LISTS[kind] || !id) return;
+    var rec = cleanBm(readJson(storage, BM_KEY, {}));
+    rec[kind + ':' + id] = [now || Date.now(), on ? 1 : 0];
+    storage.setItem(BM_KEY, JSON.stringify(rec));
+  }
+  // rebuilds both lists from the record (bookmarks that are in a list but not in the record yet count as added long ago). Returns true
+  // when a list changed, so a page that is open can reload
+  function reconcileBookmarks(storage) {
+    var rec = cleanBm(readJson(storage, BM_KEY, {})),
+      changed = false;
+    Object.keys(BM_LISTS).forEach(function (kind) {
+      var list = readJson(storage, BM_LISTS[kind], []);
+      if (!Array.isArray(list)) list = [];
+      list.forEach(function (id) {
+        if (typeof id === 'string' && !rec[kind + ':' + id]) rec[kind + ':' + id] = [0, 1];
+      });
+      var order = {};
+      list.forEach(function (id, i) {
+        order[id] = i;
+      });
+      var next = Object.keys(rec)
+        .filter(function (k) {
+          return k.indexOf(kind + ':') === 0 && rec[k][1];
+        })
+        .map(function (k) {
+          return k.slice(kind.length + 1);
+        })
+        .sort(function (p, q) {
+          var tp = rec[kind + ':' + p][0],
+            tq = rec[kind + ':' + q][0];
+          // oldest first, and bookmarks with no time keep the order they had
+          return (
+            tp - tq ||
+            (order[p] === undefined ? 1e9 : order[p]) - (order[q] === undefined ? 1e9 : order[q])
+          );
+        });
+      if (JSON.stringify(next) !== JSON.stringify(list)) {
+        storage.setItem(BM_LISTS[kind], JSON.stringify(next));
+        changed = true;
+      }
+    });
+    var raw = JSON.stringify(rec);
+    if (storage.getItem(BM_KEY) !== raw) storage.setItem(BM_KEY, raw);
+    return changed;
+  }
+  // true for the keys the servers merge with the saved copy instead of replacing it
+  function isMergedKey(key) {
+    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY;
+  }
+
   // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
   // progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
     if (key === QUIZ_KEY) return mergeCards(saved, incoming);
+    if (key === BM_KEY) return mergeBm(saved, incoming);
     if (key.indexOf(PREFIX) === 0) {
       if (saved === undefined || saved === null) return cleanRecord(incoming, '', now);
       return mergeRecords(saved, incoming, now);
@@ -317,6 +422,11 @@
     learnedList: learnedList,
     summaryOf: summaryOf,
     mergeCards: mergeCards,
+    BM_KEY: BM_KEY,
+    mergeBm: mergeBm,
+    noteBookmark: noteBookmark,
+    reconcileBookmarks: reconcileBookmarks,
+    isMergedKey: isMergedKey,
     dayOf: dayOf,
     streakOf: streakOf,
     makeStore: makeStore,

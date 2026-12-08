@@ -161,6 +161,89 @@ console.log('progress.js on its own');
     'other keys are replaced, not merged',
     P.mergeStateValue('iyun.daf.bm', ['2a'], ['3a'])[0] === '3a'
   );
+  // bookmarks: lists stay plain arrays, a record of the last add or remove per bookmark is merged item by item
+  const mem = () => {
+    const m = {};
+    return {
+      getItem: (k) => (k in m ? m[k] : null),
+      setItem: (k, v) => {
+        m[k] = String(v);
+      },
+      m,
+    };
+  };
+  const BMK = P.BM_KEY;
+  ok(
+    'bookmark records merge item by item, the later action wins and a tie removes',
+    (() => {
+      const r = P.mergeStateValue(
+        BMK,
+        { 'daf:2a': [10, 1], 'daf:3a': [10, 1], 'daf:4a': [5, 1] },
+        { 'daf:2a': [20, 0], 'daf:3a': [5, 0], 'daf:4a': [5, 0], 'book:Genesis.1': [7, 1] }
+      );
+      return (
+        r['daf:2a'][1] === 0 &&
+        r['daf:3a'][1] === 1 &&
+        r['daf:4a'][1] === 0 &&
+        r['book:Genesis.1'][1] === 1
+      );
+    })()
+  );
+  ok(
+    'a bookmark record with junk in it is cleaned, not trusted',
+    JSON.stringify(
+      P.mergeBm(null, { x: [1, 1], 'daf:2a': 'no', 'daf:3a': ['a', 1], 'daf:5a': [4.9, 'y'] })
+    ) === JSON.stringify({ 'daf:5a': [4, 1] })
+  );
+  ok(
+    'the servers merge the bookmark record and progress keys but not other keys',
+    P.isMergedKey(BMK) &&
+      P.isMergedKey('iyun.progress.x') &&
+      P.isMergedKey('iyun.daf.quiz.v1') &&
+      !P.isMergedKey('iyun.daf.bm')
+  );
+  // two devices: the bmLaptop removes 3a, the bmPhone (not yet synced) adds 9a, both started with 2a and 3a
+  const bmLaptop = mem(),
+    bmPhone = mem();
+  for (const d of [bmLaptop, bmPhone]) d.setItem('iyun.daf.bm', JSON.stringify(['2a', '3a']));
+  P.reconcileBookmarks(bmLaptop);
+  P.reconcileBookmarks(bmPhone);
+  bmLaptop.setItem('iyun.daf.bm', JSON.stringify(['2a']));
+  P.noteBookmark(bmLaptop, 'daf', '3a', false, 1000);
+  bmPhone.setItem('iyun.daf.bm', JSON.stringify(['2a', '3a', '9a']));
+  P.noteBookmark(bmPhone, 'daf', '9a', true, 2000);
+  // each side receives the other's record the way cloud.js does it (merge, then rebuild the lists)
+  const exchange = (to, from) => {
+    to.setItem(
+      BMK,
+      JSON.stringify(P.mergeBm(JSON.parse(from.getItem(BMK)), JSON.parse(to.getItem(BMK))))
+    );
+    P.reconcileBookmarks(to);
+  };
+  exchange(bmLaptop, bmPhone);
+  exchange(bmPhone, bmLaptop);
+  ok(
+    'a removal on one device and an add on another both survive a sync, on both devices',
+    bmLaptop.getItem('iyun.daf.bm') === JSON.stringify(['2a', '9a']) &&
+      bmPhone.getItem('iyun.daf.bm') === JSON.stringify(['2a', '9a']),
+    bmLaptop.getItem('iyun.daf.bm') + ' / ' + bmPhone.getItem('iyun.daf.bm')
+  );
+  // removing then adding again on the bmPhone later brings it back everywhere
+  P.noteBookmark(bmPhone, 'daf', '3a', true, 5000);
+  bmPhone.setItem('iyun.daf.bm', JSON.stringify(['2a', '9a', '3a']));
+  exchange(bmLaptop, bmPhone);
+  ok(
+    'adding a removed bookmark again later wins over the old removal',
+    bmLaptop.getItem('iyun.daf.bm') === JSON.stringify(['2a', '9a', '3a']),
+    bmLaptop.getItem('iyun.daf.bm')
+  );
+  const legacy = mem();
+  legacy.setItem('iyun.book.bookmarks', JSON.stringify(['Genesis.1', 'Exodus.2']));
+  ok(
+    'bookmarks saved before the record existed keep their order and are not lost',
+    P.reconcileBookmarks(legacy) === false &&
+      legacy.getItem('iyun.book.bookmarks') === JSON.stringify(['Genesis.1', 'Exodus.2'])
+  );
   ok(
     'a clean first save is kept as sent',
     JSON.stringify(P.mergeStateValue('iyun.progress.shabbat', null, phone)) ===
@@ -509,6 +592,44 @@ try {
       'and it reaches the server on the next sync',
       !!onServer?.learned?.['8b'],
       JSON.stringify(onServer?.learned)
+    );
+    // bookmarks: an add on one device reaches the other, and a removal sticks instead of coming back
+    const bmList = (pg) => pg.evaluate(() => localStorage.getItem('iyun.daf.bm'));
+    await one.page.evaluate(() => {
+      const P = window.IYUN_PROGRESS;
+      localStorage.setItem('iyun.daf.bm', JSON.stringify(['11a', '12a']));
+      P.noteBookmark(localStorage, 'daf', '11a', true);
+      P.noteBookmark(localStorage, 'daf', '12a', true);
+      return window.IYUN_CLOUD.sync();
+    });
+    await two.page.evaluate(() => window.IYUN_CLOUD.sync()).catch(() => {});
+    await two.page
+      .waitForFunction(() => (localStorage.getItem('iyun.daf.bm') || '').includes('12a'), null, {
+        timeout: 20000,
+      })
+      .catch(() => {});
+    ok(
+      'a bookmark added on one device shows up on the other',
+      JSON.parse((await bmList(two.page)) || '[]').join() === '11a,12a',
+      await bmList(two.page)
+    );
+    await one.page.evaluate(() => {
+      localStorage.setItem('iyun.daf.bm', JSON.stringify(['11a']));
+      window.IYUN_PROGRESS.noteBookmark(localStorage, 'daf', '12a', false);
+      return window.IYUN_CLOUD.sync();
+    });
+    await two.page.evaluate(() => window.IYUN_CLOUD.sync()).catch(() => {});
+    await two.page
+      .waitForFunction(() => !(localStorage.getItem('iyun.daf.bm') || '').includes('12a'), null, {
+        timeout: 20000,
+      })
+      .catch(() => {});
+    await one.page.evaluate(() => window.IYUN_CLOUD.sync());
+    ok(
+      'a bookmark removed on one device is gone on the other and does not come back',
+      JSON.parse((await bmList(two.page)) || '[]').join() === '11a' &&
+        JSON.parse((await bmList(one.page)) || '[]').join() === '11a',
+      (await bmList(two.page)) + ' / ' + (await bmList(one.page))
     );
     await one.page.unroute('**/api/state');
     await one.context.close();
