@@ -100,6 +100,15 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 
 Probed and found clean: console errors and failed requests on all 13 pages (English and Hebrew, 390 px); offline first visit; failing, malformed and empty text and API responses on seven pages; browser storage that throws on every write; keyboard-only tabbing with a visible ring on every stop (11 pages); horizontal overflow at 320 and 360 px (English and Hebrew); long-text pages (Rashi on Genesis, Tehillim, Bava Batra 100a) under 3,000 DOM nodes and 162 ms longest task; relative doc links and npm script names in the docs; every test script is in CI. Fixes that came out of this stretch (PRs #53-#57): gzip on the Node server, reduced motion for scripted scrolls, focus rings on search inputs, two regression tests.
 
+## Owner decisions (2026-12-08)
+
+- Dictionary: use Sefaria's Jastrow. Deploy builds it and verifies the shards (PR #60). Live only after the Deploy workflow runs.
+- Deploy: the owner will provide the Cloudflare token and account id. Nothing is deployed yet.
+- Draft markup: not shipped in the public build (PR #60, `test:public-build`). The review tool and dev server still read drafts from the repo.
+- Classroom and invite flows: built, off by default, awaiting the owner's lawyer review. Download-my-data added (PR #61).
+- Compare page Hebrew and right-to-left bar: done (PR #62); the wording was drafted by the assistant and needs a Hebrew editor's review.
+- Phone and screen-reader testing: reported done and good by the owner. Recorded as the owner's report, not re-verified here.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
