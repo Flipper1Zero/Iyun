@@ -36,9 +36,39 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
+// Public build policy: draft (not yet human-reviewed) annotations are not shipped. Per-daf records whose status is
+// 'draft' are dropped from each tractate file, and files with nothing left are skipped. The small metadata files
+// (index, review-state, review-priority) carry counts only and stay. Set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds).
+const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
+let withheld = 0;
+function putAnnotations() {
+  const dir = path.join(root, 'annotations');
+  if (!fs.existsSync(dir)) return 0;
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.json')) continue;
+    const rel = path.join('annotations', f);
+    const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+    if (includeDrafts || !data.dapim || typeof data.dapim !== 'object') {
+      put(rel);
+      n++;
+      continue;
+    }
+    const kept = {};
+    for (const [daf, rec] of Object.entries(data.dapim))
+      if (rec && rec.status !== 'draft') kept[daf] = rec;
+      else withheld++;
+    if (!Object.keys(kept).length) continue;
+    const to = path.join(dist, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, JSON.stringify({ ...data, dapim: kept }));
+    n++;
+  }
+  return n;
+}
 const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   texts = putDir('texts'),
-  annotations = putDir('annotations');
+  annotations = putAnnotations();
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
   'dist ready:',
@@ -49,5 +79,5 @@ console.log(
   texts,
   'text files,',
   annotations,
-  'annotation files'
+  'annotation files' + (withheld ? ' (' + withheld + ' draft dapim withheld)' : '')
 );

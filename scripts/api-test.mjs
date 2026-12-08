@@ -625,6 +625,24 @@ try {
     } catch {}
   }
 
+  console.log('Data export');
+  {
+    const x = await B.call('GET', 'account/export');
+    ok(
+      'a signed-in user can download their data',
+      x.status === 200 &&
+        x.json.account &&
+        x.json.account.name === 'ben' &&
+        Array.isArray(x.json.sheets) &&
+        Array.isArray(x.json.groups),
+      JSON.stringify(x.json).slice(0, 120)
+    );
+    ok('the export has no password hash or salt', !/"(hash|salt)"/.test(JSON.stringify(x.json)));
+    ok(
+      'signed-out callers get nothing',
+      (await new User('anon7').call('GET', 'account/export')).status === 401
+    );
+  }
   console.log('Account deletion');
   ok(
     'wrong password does not delete',

@@ -308,6 +308,7 @@ async function api(req, res, url) {
   const u = requireUser(req, res);
   if (!u) return;
   if (pathname === '/api/account' && method === 'DELETE') return deleteAccount(req, res, u);
+  if (pathname === '/api/account/export' && method === 'GET') return exportAccount(res, u);
   if (pathname === '/api/sheets' && method === 'GET') return listMySheets(res, u);
   if (pathname === '/api/sheets' && method === 'POST') return createSheet(req, res, u);
   const ownSheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
@@ -488,6 +489,31 @@ async function deleteAccount(req, res, u) {
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
   });
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
+}
+
+// Everything the site holds about the signed-in user, as one JSON download. No password hash or salt.
+function exportAccount(res, u) {
+  const q = (sql) => db.prepare(sql).all(u.id),
+    acct = db.prepare('SELECT email,name,created_at FROM users WHERE id=?').get(u.id);
+  const data = {
+    exportedAt: new Date().toISOString(),
+    account: { email: acct.email, name: acct.name, createdAt: acct.created_at },
+    synced: q('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
+    sheets: q('SELECT id,title,body,created_at,hidden FROM sheets WHERE user_id=?'),
+    groups: q(
+      "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
+    ),
+    messages: q('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
+    questions: q(
+      'SELECT room_id,ref,body,created_at,answered_at FROM room_questions WHERE user_id=?'
+    ),
+    assignmentProgress: q(
+      'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
+    ),
+  };
+  return send(res, 200, data, {
+    'content-disposition': 'attachment; filename="iyun-my-data.json"',
+  });
 }
 
 function listMySheets(res, u) {

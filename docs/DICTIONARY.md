@@ -2,6 +2,10 @@
 
 Status: the lookup is built and tested, and there is now a **tool that builds the real Jastrow dictionary** (about 32,500 headwords, 43,600 lookup keys with alternate spellings). The site ships with no dictionary data until someone runs the two commands below, because `texts/` is generated and not committed. Nothing is invented: no data means no card.
 
+## Production (decided 2026-12-08)
+
+The owner chose to use Sefaria's Jastrow. The Deploy workflow now runs the two commands below after the text build (before `build:site`), and `verify-library.mjs --base` checks that every dictionary shard is served from the deployed host. The license check in `fetch-jastrow.mjs` still stops the build if Sefaria's record has no license. Nothing is deployed until someone runs the Deploy workflow.
+
 ## How to get the real dictionary
 
 ```bash
