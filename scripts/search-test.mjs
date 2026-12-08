@@ -27,6 +27,8 @@ ok('front letters are taken off for the index', S.variants('ובתפילין').j
 ok('short words keep at least two letters', S.variants('בו').join() === 'בו');
 ok('shard keys are plain ASCII', S.shardKey('שבת') === '2501');
 ok('postings survive the gap encoding', S.decodePostings(S.encodePostings([3, 7, 7, 20])).join() === '3,7,7,20');
+ok('a well known word in English letters maps to its Hebrew', S.transliterate("Sh'ma") === 'שמע' && S.transliterate('Rabbi Akiva') === 'רבי עקיבא' && S.transliterate('SHABBOS') === 'שבת');
+ok('other English words and Hebrew queries are left alone', S.transliterate('why evening') === null && S.transliterate('akiva rabbi') === null && S.transliterate('שמע') === null && S.transliterate('') === null);
 ok('intersect keeps what both lists share', S.intersect([1, 4, 6, 9], [4, 5, 9, 10]).join() === '4,9');
 ok('one-letter query words are not looked up', S.queryWords('ר׳ ש בתפילין').join() === 'בתפילין');
 ok('a phrase has to end at the end of a word', S.findPhrase('רבא אמרו ליה', 'רבא אמר') === -1 && S.findPhrase('רבא אמר ליה', 'רבא אמר') === 0);
@@ -271,6 +273,13 @@ try {
     ok('Hebrew text finds hits in the Talmud', hits.some((t) => t.startsWith('Berakhot 2a')), hits.slice(0, 3).join(' | '));
     ok('the last option opens every match in the reader', /Search the whole Talmud/.test(hits.at(-1)));
     ok('axe finds no serious problems in the home search', (await axeProblems(page, '#siteSearch')).length === 0, JSON.stringify(await axeProblems(page, '#siteSearch')));
+    // a well known word in English letters is searched as its Hebrew, and says so
+    await page.fill('#searchInput', 'shema');
+    await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
+    const note = await page.$$eval('#searchResults .site-search-wait', (ns) => ns.map((n) => n.textContent).join(' | '));
+    ok('English letters find the Hebrew text and say what was searched', /שמע/.test(note) && /shema/.test(note), note);
+    await page.fill('#searchInput', 'מאימתי קורין');
+    await page.waitForSelector('#searchResults a.talmud-hit');
     await page.keyboard.press('ArrowDown');
     const chosen = await page.$eval('#searchResults [aria-selected="true"]', (n) => n.getAttribute('href'));
     await Promise.all([page.waitForURL(/gemara\.html/), page.keyboard.press('Enter')]);

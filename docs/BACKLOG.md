@@ -43,6 +43,10 @@ Three Haiku agents used a local build as a student on a phone, a rebbe with a cl
 
 Assignment status counted the teacher as a student; a duplicate `classNote` id; hard-to-read invite codes; the daf header's gear (Control Center: theme, text size, offline save) was hidden everywhere, so offline save was unreachable; doubled close button in search boxes; jump box always suggested Shabbat; wrong "Sheet button" copy.
 
+### English search (built as far as the data allows)
+
+Only Hebrew finds text across the Talmud, because the Bavli files hold no English (the English strip exists for a few tractates). Real English search needs English text for every daf, which does not exist here and is not invented. What is built: a list of about 50 well known names and terms (shema, shabbat, tefillin, Rabbi Akiva, ...) in common English spellings, each mapped to its plain Hebrew word, so typing one searches the Hebrew and says what was searched. Any other English query says the text is Hebrew and suggests a known word.
+
 ### Ranked to build next (no outside input needed)
 
 1. Daf progress: marking Berakhot learned does not count toward the Daf Yomi streak, and the page says "No streak yet". Add a streak for any daf learned, keep the cycle view separate.
