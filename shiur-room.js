@@ -199,6 +199,31 @@
         aBox.replaceChildren();
         if (!r.assignments.length)
           aBox.appendChild(el('p', 'small muted', 'Nothing assigned yet.'));
+        if (isOwner && r.assignments.length)
+          aBox.appendChild(
+            btn('Download progress (CSV)', function () {
+              // one request per assignment, then a file made in the browser; only students who chose to share are in it
+              var statuses = {};
+              Promise.all(
+                r.assignments.map(function (a) {
+                  return cloud.request(path('assignments/' + a.id + '/status')).then(function (s) {
+                    statuses[a.id] = s;
+                  });
+                })
+              ).then(function () {
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(
+                  new Blob(['\ufeff' + window.IYUN_SHIUR.progressCsv(r.assignments, statuses)], {
+                    type: 'text/csv',
+                  })
+                );
+                link.download = 'iyun-class-progress.csv';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+              });
+            })
+          );
         r.assignments.forEach(function (x) {
           var item = el('div', 'sr-item');
           item.appendChild(el('strong', null, x.ref + (x.ref_end ? ' to ' + x.ref_end : '')));

@@ -66,6 +66,7 @@ var PRECACHE = [
   'compare.js',
   'lexicon.js',
   'shiur-pointer.js',
+  'shiur.js',
   'shiur-room.js',
   'phrase-notes.js',
   'reader-panes.js',

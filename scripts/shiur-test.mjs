@@ -45,7 +45,12 @@ const browser = await chromium.launch();
 async function user(name) {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const r = await ctx.request.post(BASE + '/api/auth/signup', {
-    data: { name, email: name + Date.now() + '@example.com', password: 'password-' + name, ageConfirmed: true },
+    data: {
+      name,
+      email: name + Date.now() + '@example.com',
+      password: 'password-' + name,
+      ageConfirmed: true,
+    },
   });
   if (!r.ok()) throw new Error('signup failed for ' + name);
   const page = await ctx.newPage();
@@ -53,6 +58,24 @@ async function user(name) {
   page.on('pageerror', (e) => page.errors.push(e.message));
   page.on('dialog', (d) => d.accept());
   return { ctx, page, api: ctx.request };
+}
+// the CSV builder on its own
+{
+  const SH = require('../shiur.js');
+  ok('a CSV cell with a comma or quote is quoted', SH.csvCell('A "B", C') === '"A ""B"", C"');
+  ok(
+    'a name that looks like a formula is defused',
+    SH.csvCell('=1+1') === "'=1+1" && SH.csvCell('@x') === "'@x" && SH.csvCell('-5') === "'-5"
+  );
+  ok(
+    'only students who shared are listed, with the count',
+    SH.progressCsv([{ id: 'a', ref: 'Berakhot 2a' }], {
+      a: { shared: [{ name: 'Ann', done_at: 't' }], members: 3 },
+    }).includes('Ann,done') &&
+      SH.progressCsv([{ id: 'a', ref: 'Berakhot 2a' }], { a: { shared: [], members: 3 } }).includes(
+        '0 of 3 students chose to share'
+      )
+  );
 }
 try {
   const A = await user('teacher'),
@@ -91,6 +114,25 @@ try {
   await A.page.click('text=See who shared');
   await A.page.waitForSelector('text=student (done)', { timeout: 5000 });
   ok('after the student opts in, the owner sees their name', true);
+  // the owner can download the shared progress as a CSV file
+  const [csvDownload] = await Promise.all([
+    A.page.waitForEvent('download'),
+    A.page.click('text=Download progress (CSV)'),
+  ]);
+  const csv = fs.readFileSync(await csvDownload.path(), 'utf8');
+  ok(
+    'the progress downloads as a CSV file',
+    csvDownload.suggestedFilename() === 'iyun-class-progress.csv'
+  );
+  ok(
+    'with the student who shared, as done, and how many chose to share',
+    /student,done,/.test(csv) && /of \d+ students chose to share/.test(csv),
+    csv.slice(0, 250)
+  );
+  ok(
+    'a student does not get the button',
+    (await B.page.$('text=Download progress (CSV)')) === null
+  );
   await B.page.fill(
     'textarea[aria-label="Your question"]',
     '<img src=x onerror="window.__x=1"> why ערבין?'
