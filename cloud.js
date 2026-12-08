@@ -8,6 +8,7 @@
     ai: false,
     classrooms: false,
     sheetQuestions: false,
+    coTeachers: false,
     user: null,
     events: null,
     ready: null,
@@ -283,7 +284,7 @@
   // "member" or "members", with the group's role and invite code.
   function roomSummary(room) {
     return (
-      room.role +
+      (room.role === 'coteacher' ? 'co-teacher' : room.role) +
       ' · ' +
       room.members +
       ' member' +
@@ -299,20 +300,70 @@
     try {
       const m = await request('rooms/' + room.id + '/members');
       members.replaceChildren();
+      const owner = room.role === 'owner',
+        teacher = owner || room.role === 'coteacher';
       m.members.forEach((x) => {
-        const row = node('p', x.name + (x.role === 'owner' ? ' (owner)' : ''));
-        if (room.role === 'owner' && x.role !== 'owner')
+        const row = node(
+          'p',
+          x.name + (x.role === 'owner' ? ' (owner)' : x.role === 'coteacher' ? ' (co-teacher)' : '')
+        );
+        // a teacher removes students, only the owner removes a co-teacher
+        if (x.role !== 'owner' && (owner || (teacher && x.role === 'member')))
           button(row, 'Remove', () =>
             ui.act(
               () => request('rooms/' + room.id + '/members/' + x.id, { method: 'DELETE' }),
               'Removed ' + x.name + '.'
             )
           );
+        // the owner of a closed classroom can make a member a co-teacher (where the site allows it) or a plain member again
+        if (
+          owner &&
+          m.mode === 'class' &&
+          x.role !== 'owner' &&
+          (x.role === 'coteacher' || cloud.coTeachers)
+        )
+          button(row, x.role === 'coteacher' ? 'Make a plain member' : 'Make co-teacher', () =>
+            ui.act(
+              () =>
+                request('rooms/' + room.id + '/members/' + x.id + '/role', {
+                  method: 'POST',
+                  body: JSON.stringify({ role: x.role === 'coteacher' ? 'member' : 'coteacher' }),
+                }),
+              x.role === 'coteacher'
+                ? x.name + ' is a plain member again.'
+                : x.name + ' is now a co-teacher.'
+            )
+          );
         members.append(row);
       });
+      // the roster: names, roles and join dates as a CSV file (no email addresses), for teachers of a closed classroom
+      if (teacher && m.mode === 'class')
+        button(members, 'Download roster (CSV)', () => downloadRoster(room, m.members));
     } catch (e) {
       ui.status.textContent = e.message;
     }
+  }
+  // a CSV the teacher can open in a spreadsheet. Cells that start with = + - or @ get a leading quote so a spreadsheet never runs them as a formula
+  function downloadRoster(room, list) {
+    const cell = (v) => {
+      let t = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+      return '"' + t.replace(/"/g, '""') + '"';
+    };
+    const lines = [['Name', 'Role', 'Joined'].map(cell).join(',')].concat(
+      list.map((x) =>
+        [x.name, x.role === 'coteacher' ? 'co-teacher' : x.role, x.joinedAt || '']
+          .map(cell)
+          .join(',')
+      )
+    );
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' }));
+    a.download = 'roster-' + room.name.replace(/[^\w\u0590-\u05ff-]+/g, '-').slice(0, 40) + '.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
   function renameRoom(room, ui) {
     const n = prompt('New group name', room.name);
@@ -563,6 +614,7 @@
       cloud.ai = !!status.ai;
       cloud.classrooms = !!status.classrooms;
       cloud.sheetQuestions = !!status.sheetQuestions;
+      cloud.coTeachers = !!status.coTeachers;
       markCloudState(true);
       try {
         sessionStorage.setItem(PROBE_KEY, 'on');

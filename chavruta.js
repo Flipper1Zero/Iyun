@@ -64,7 +64,12 @@
     msg.textContent = 'One moment…';
     $('aSubmit').disabled = true;
     var p = signup
-      ? cloud.signUp($('aName').value.trim(), $('aEmail').value.trim(), $('aPw').value, $('aAge').checked)
+      ? cloud.signUp(
+          $('aName').value.trim(),
+          $('aEmail').value.trim(),
+          $('aPw').value,
+          $('aAge').checked
+        )
       : cloud.signIn($('aEmail').value.trim(), $('aPw').value);
     p.then(function () {
       // Reload so the whole page starts over as a signed-in user.
@@ -213,7 +218,7 @@
   // a closed classroom: students only read the teacher's posts (they ask through the question queue), and are told what is hidden
   function paintClassMode() {
     var closed = current && current.mode === 'class',
-      student = closed && current.role !== 'owner';
+      student = closed && current.role !== 'owner' && current.role !== 'coteacher';
     $('classNote').hidden = !closed;
     $('classNote').textContent = closed
       ? student
@@ -248,16 +253,73 @@
       s.appendChild(
         document.createTextNode(
           m.name +
-            (m.role === 'owner' ? ' (owner)' : '') +
+            (m.role === 'owner' ? ' (owner)' : m.role === 'coteacher' ? ' (co-teacher)' : '') +
             (cloud.user && m.id === cloud.user.id ? ' (you)' : '')
         )
       );
       s.title = online ? 'Online' : 'Offline';
-      if (current.role === 'owner' && m.role !== 'owner') s.appendChild(removeMemberButton(m));
+      // a teacher removes students, only the owner removes a co-teacher
+      if (
+        m.role !== 'owner' &&
+        (current.role === 'owner' || (current.role === 'coteacher' && m.role === 'member'))
+      )
+        s.appendChild(removeMemberButton(m));
+      // the owner of a closed classroom can make a member a co-teacher (where the site allows it) or a plain member again
+      if (
+        current.role === 'owner' &&
+        current.mode === 'class' &&
+        m.role !== 'owner' &&
+        (m.role === 'coteacher' || cloud.coTeachers)
+      )
+        s.appendChild(roleButton(m));
       box.appendChild(s);
     });
-    if (current.mode === 'class' && current.role !== 'owner' && current.count)
+    if (
+      current.mode === 'class' &&
+      current.role !== 'owner' &&
+      current.role !== 'coteacher' &&
+      current.count
+    )
       box.appendChild(el('span', 'muted', current.count + ' people in this class'));
+  }
+  // Owner-only control that makes a member a co-teacher, or a plain member again
+  function roleButton(m) {
+    var b = el(
+      'button',
+      'role-btn',
+      m.role === 'coteacher' ? 'Make a plain member' : 'Make co-teacher'
+    );
+    b.type = 'button';
+    b.style.cssText =
+      'margin-left:6px;background:none;border:0;color:#9ac7ff;cursor:pointer;text-decoration:underline';
+    b.addEventListener('click', function () {
+      var role = m.role === 'coteacher' ? 'member' : 'coteacher';
+      if (
+        role === 'coteacher' &&
+        !confirm(
+          m.name +
+            ' will be able to post, see every question and everyone who shared progress, and remove students. Make them a co-teacher?'
+        )
+      )
+        return;
+      cloud
+        .request('rooms/' + current.id + '/members/' + m.id + '/role', {
+          method: 'POST',
+          body: JSON.stringify({ role: role }),
+        })
+        .then(function () {
+          toast(
+            role === 'coteacher'
+              ? m.name + ' is now a co-teacher.'
+              : m.name + ' is a plain member again.'
+          );
+          loadMembers();
+        })
+        .catch(function (e) {
+          toast(e.message);
+        });
+    });
+    return b;
   }
   // Owner-only control that removes a member after a confirmation.
   function removeMemberButton(m) {

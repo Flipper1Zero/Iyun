@@ -6,16 +6,16 @@ Status: **implemented and tested in a browser and over the API (Node server and 
 
 A group has a `mode`: `open` (the existing kind, unchanged) or `class`. A closed classroom is for a teacher with a class. The defaults protect the students:
 
-| | Open group (unchanged) | Closed classroom |
-| --- | --- | --- |
-| Who can post messages | every member | only the owner (teacher) |
-| What a member sees in the member list | everyone, with presence | students: the teacher and themself, plus a head count. Teacher: everyone |
-| Presence ("online") events | to every member | the teacher hears about students, students hear only about the teacher, never about each other |
-| Questions | everyone sees all | a student sees only their own; the teacher sees all |
-| Question events | to everyone | to the teacher and the asker only |
-| Invite code | fixed | the owner can replace it at any time; members stay, the old code stops working |
-| Progress on assignments | opt-in, owner sees only students who opted in | same |
-| Leaving | removes membership and the member's shared progress | same |
+|                                       | Open group (unchanged)                              | Closed classroom                                                                               |
+| ------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Who can post messages                 | every member                                        | only the owner (teacher)                                                                       |
+| What a member sees in the member list | everyone, with presence                             | students: the teacher and themself, plus a head count. Teacher: everyone                       |
+| Presence ("online") events            | to every member                                     | the teacher hears about students, students hear only about the teacher, never about each other |
+| Questions                             | everyone sees all                                   | a student sees only their own; the teacher sees all                                            |
+| Question events                       | to everyone                                         | to the teacher and the asker only                                                              |
+| Invite code                           | fixed                                               | the owner can replace it at any time; members stay, the old code stops working                 |
+| Progress on assignments               | opt-in, owner sees only students who opted in       | same                                                                                           |
+| Leaving                               | removes membership and the member's shared progress | same                                                                                           |
 
 Things that were already true and still are: the teacher can remove anyone, delete the room (which deletes its messages, questions and assignments), and a member can delete their account.
 
@@ -34,6 +34,22 @@ Existing closed classrooms keep their protections even if the flag is later turn
 `migrations/0004_classroom_mode.sql` adds one column, `rooms.mode TEXT NOT NULL DEFAULT 'open'`. Additive only: nothing is rewritten or dropped, every existing room stays `open`. The Node server adds the column itself on start if it is missing. The Deploy workflow applies migrations before deploying the Worker, which is the order this code needs.
 
 Rollback: the column is harmless if the old code runs against it. To go back, deploy the previous Worker; the extra column can stay.
+
+## Co-teachers and the roster (built, off unless the site sets `CO_TEACHERS_ENABLED=1`)
+
+The owner of a closed classroom can make a member a **co-teacher**, and make them a plain member again. Making one is refused (`403`) unless the site sets `CO_TEACHERS_ENABLED=1` (`/api/status` reports `coTeachers`); a co-teacher who already exists keeps working if the flag is turned off, and can always be turned back into a member. Only closed classrooms have co-teachers.
+
+|                                                                                         | Student | Co-teacher | Owner                  |
+| --------------------------------------------------------------------------------------- | ------- | ---------- | ---------------------- |
+| Post to the class, see every question, answer, set assignments, see who shared progress | no      | yes        | yes                    |
+| See every member and when they joined (the roster)                                      | no      | yes        | yes                    |
+| Remove a student                                                                        | no      | yes        | yes                    |
+| Remove a co-teacher, change roles, rename, delete the class, rotate the code            | no      | no         | yes                    |
+| Leave the class                                                                         | yes     | yes        | no (delete it instead) |
+
+Students see both kinds of teacher and themself, and never other students. Question and presence events reach every teacher and the asker only. The assignment head count does not count teachers as students. A teacher downloads the **roster** as a CSV (name, role, join date, no email addresses; cells that could run as a spreadsheet formula get a leading quote) from the member list. `migrations/0009_co_teachers.sql` adds `room_members.role` and `room_members.joined_at`; members who joined before it have no join date.
+
+Not built: **grades** (any mark or score about a student is assessment data about minors and needs its own legal design first), per-teacher visibility rules, and ownership transfer. Co-teachers give another adult access to students' questions and shared progress, so this belongs on the lawyer's list with the rest of this document.
 
 ## Permissions
 

@@ -76,6 +76,16 @@ db.exec(
 db.exec(
   'CREATE INDEX IF NOT EXISTS sheet_questions_sheet_idx ON sheet_questions(sheet_id,created_at)'
 );
+// older databases predate co-teachers (migrations/0009): add the two columns, every existing member stays a plain member
+["role TEXT NOT NULL DEFAULT 'member'", 'joined_at TEXT'].forEach((col) => {
+  if (
+    !db
+      .prepare('PRAGMA table_info(room_members)')
+      .all()
+      .some((c) => c.name === col.split(' ')[0])
+  )
+    db.exec('ALTER TABLE room_members ADD COLUMN ' + col);
+});
 // older databases predate teacher replies (migrations/0006): add the one nullable column
 if (
   !db
@@ -88,6 +98,8 @@ if (
 const classroomsEnabled = () => process.env.CLASSROOMS_ENABLED === '1';
 // questions from readers to a sheet's author reach people who are not in any class, so the site has to opt in to them as well
 const sheetQuestionsEnabled = () => process.env.SHEET_QUESTIONS_ENABLED === '1';
+// co-teachers give another adult the teacher's powers over a class, so making one needs the site to opt in too (existing ones keep working if it is turned off)
+const coTeachersEnabled = () => process.env.CO_TEACHERS_ENABLED === '1';
 
 // Content types for the static files we serve.
 const mime = {
@@ -225,7 +237,7 @@ function roomMember(roomId, userId) {
 function roomList(userId) {
   return db
     .prepare(
-      "SELECT r.id,r.name,r.mode,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
+      "SELECT r.id,r.name,r.mode,r.code,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role,(SELECT COUNT(*) FROM room_members x WHERE x.room_id=r.id) AS members FROM rooms r JOIN room_members m ON r.id=m.room_id WHERE m.user_id=? ORDER BY r.created_at DESC"
     )
     .all(userId);
 }
@@ -233,6 +245,24 @@ const roomMode = (roomId) =>
   db.prepare('SELECT mode FROM rooms WHERE id=?').get(roomId)?.mode || 'open';
 function roomOwner(roomId, userId) {
   return db.prepare('SELECT 1 FROM rooms WHERE id=? AND owner_id=?').get(roomId, userId);
+}
+// a teacher is the owner or a co-teacher: they can post, see every question and everyone's shared progress, answer, set assignments and remove students
+function roomTeacher(roomId, userId) {
+  return (
+    roomOwner(roomId, userId) ||
+    db
+      .prepare("SELECT 1 FROM room_members WHERE room_id=? AND user_id=? AND role='coteacher'")
+      .get(roomId, userId)
+  );
+}
+// the owner first, then the co-teachers
+function teacherIds(roomId) {
+  const owner = db.prepare('SELECT owner_id FROM rooms WHERE id=?').get(roomId)?.owner_id;
+  const co = db
+    .prepare("SELECT user_id FROM room_members WHERE room_id=? AND role='coteacher'")
+    .all(roomId)
+    .map((r) => r.user_id);
+  return owner ? [owner, ...co] : co;
 }
 function roomUsers(roomId) {
   return db
@@ -311,12 +341,12 @@ const isOnline = (id) => (events.get(id)?.size || 0) > 0;
 function announcePresence(userId, online) {
   const groupmates = db
     .prepare(
-      'SELECT DISTINCT m2.user_id AS id,r.mode,r.owner_id FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id JOIN rooms r ON r.id=m1.room_id WHERE m1.user_id=? AND m2.user_id<>?'
+      'SELECT DISTINCT m2.user_id AS id,r.mode,m1.room_id AS rid FROM room_members m1 JOIN room_members m2 ON m1.room_id=m2.room_id JOIN rooms r ON r.id=m1.room_id WHERE m1.user_id=? AND m2.user_id<>?'
     )
     .all(userId, userId);
   // in a closed classroom students never learn who else is online, only the teacher sees students and students see the teacher
   for (const row of groupmates)
-    if (row.mode !== 'class' || row.id === row.owner_id || userId === row.owner_id)
+    if (row.mode !== 'class' || roomTeacher(row.rid, row.id) || roomTeacher(row.rid, userId))
       emit(row.id, 'presence', { userId, online });
 }
 // Admin routes need ADMIN_KEY to be set and sent as a bearer token. Without a key they
@@ -335,6 +365,7 @@ async function api(req, res, url) {
       ai: !!process.env.OPENAI_API_KEY,
       classrooms: classroomsEnabled(),
       sheetQuestions: sheetQuestionsEnabled(),
+      coTeachers: coTeachersEnabled(),
     });
   if (pathname === '/api/auth/me' && method === 'GET') return send(res, 200, { user: user(req) });
   if (pathname === '/api/auth/signup' && method === 'POST') return signUp(req, res);
@@ -375,6 +406,8 @@ async function api(req, res, url) {
       pathname
     );
   if (shiurPath) return shiurRoute(req, res, u, method, shiurPath);
+  const rolePath = /^\/api\/rooms\/([0-9a-f-]+)\/members\/([0-9a-f-]+)\/role$/.exec(pathname);
+  if (rolePath && method === 'POST') return setMemberRole(req, res, u, rolePath[1], rolePath[2]);
   const roomPath = /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live|code)(?:\/([0-9a-f-]+))?)?$/.exec(
     pathname
   );
@@ -626,7 +659,7 @@ function exportAccount(res, u) {
     synced: q('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
     sheets: q('SELECT id,title,body,created_at,hidden FROM sheets WHERE user_id=?'),
     groups: q(
-      "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
+      "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
     ),
     messages: q('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
     sheetQuestions: q(
@@ -826,7 +859,11 @@ async function createRoom(req, res, u) {
       now,
       mode
     );
-    db.prepare('INSERT INTO room_members(room_id,user_id) VALUES(?,?)').run(id, u.id);
+    db.prepare('INSERT INTO room_members(room_id,user_id,joined_at) VALUES(?,?,?)').run(
+      id,
+      u.id,
+      new Date().toISOString()
+    );
   });
   return send(res, 201, { room: { id, name, code, created_at: now, mode } });
 }
@@ -841,7 +878,11 @@ async function joinRoom(req, res, u) {
       shiur.MAX_MEMBERS
   )
     return error(res, 403, 'This group is full.');
-  db.prepare('INSERT OR IGNORE INTO room_members(room_id,user_id) VALUES(?,?)').run(room.id, u.id);
+  db.prepare('INSERT OR IGNORE INTO room_members(room_id,user_id,joined_at) VALUES(?,?,?)').run(
+    room.id,
+    u.id,
+    new Date().toISOString()
+  );
   roomUsers(room.id).forEach((x) => emit(x, 'roomchange', { roomId: room.id }));
   return send(res, 200, {
     room: { id: room.id, name: room.name, code: room.code, mode: room.mode },
@@ -886,22 +927,30 @@ function deleteRoom(res, u, rid) {
 
 function listMembers(res, u, rid) {
   const mode = roomMode(rid),
-    owner = !!roomOwner(rid, u.id);
+    teacher = !!roomTeacher(rid, u.id),
+    rank = { owner: 0, coteacher: 1, member: 2 };
   let rows = db
     .prepare(
-      "SELECT u.id,u.name,CASE WHEN r.owner_id=u.id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN users u ON u.id=m.user_id JOIN rooms r ON r.id=m.room_id WHERE m.room_id=? ORDER BY role DESC,u.name"
+      "SELECT u.id,u.name,CASE WHEN r.owner_id=u.id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role,m.joined_at AS joinedAt FROM room_members m JOIN users u ON u.id=m.user_id JOIN rooms r ON r.id=m.room_id WHERE m.room_id=? ORDER BY u.name"
     )
-    .all(rid);
+    .all(rid)
+    .sort((a, b) => rank[a.role] - rank[b.role]);
   const count = rows.length;
-  // a student in a closed classroom sees the teacher and themself, not the other students (names or presence)
-  if (mode === 'class' && !owner) rows = rows.filter((m) => m.role === 'owner' || m.id === u.id);
+  // a student in a closed classroom sees the teachers and themself, not the other students (names or presence)
+  if (mode === 'class' && !teacher) rows = rows.filter((m) => m.role !== 'member' || m.id === u.id);
   return send(res, 200, {
     mode,
     count,
     members: rows.map((m) => ({
-      ...m,
+      id: m.id,
+      name: m.name,
+      role: m.role,
+      // only a teacher sees when someone joined (the roster)
+      joinedAt: teacher ? m.joinedAt || null : undefined,
       online:
-        mode === 'class' && !owner && m.id !== u.id && m.role !== 'owner' ? false : isOnline(m.id),
+        mode === 'class' && !teacher && m.id !== u.id && m.role === 'member'
+          ? false
+          : isOnline(m.id),
     })),
   });
 }
@@ -916,11 +965,31 @@ function rotateCode(res, u, rid) {
   return send(res, 200, { ok: true, code });
 }
 
+// The owner of a closed classroom can make a member a co-teacher, or a plain member again. Making one needs the site's CO_TEACHERS_ENABLED.
+async function setMemberRole(req, res, u, rid, uid) {
+  if (!roomOwner(rid, u.id)) return error(res, 403, 'Only the group owner can change roles.');
+  if (roomMode(rid) !== 'class') return error(res, 400, 'Co-teachers are for closed classrooms.');
+  const role = (await body(req)).role;
+  if (role !== 'coteacher' && role !== 'member')
+    return error(res, 400, 'Choose coteacher or member.');
+  if (role === 'coteacher' && !coTeachersEnabled())
+    return error(res, 403, 'Co-teachers are not switched on for this site.');
+  if (roomOwner(rid, uid)) return error(res, 400, 'The owner is already the teacher.');
+  const r = db
+    .prepare('UPDATE room_members SET role=? WHERE room_id=? AND user_id=?')
+    .run(role, rid, uid);
+  if (!r.changes) return error(res, 404, 'That person is not in this group.');
+  roomUsers(rid).forEach((x) => emit(x, 'roomchange', { roomId: rid }));
+  return send(res, 200, { ok: true, role });
+}
+
 // Members may leave on their own. The owner may remove anyone, but cannot leave.
 function removeMember(res, u, rid, uid) {
   const owner = roomOwner(rid, u.id);
-  if (uid !== u.id && !owner)
-    return error(res, 403, 'Only the group owner can remove other members.');
+  if (uid !== u.id && !roomTeacher(rid, u.id))
+    return error(res, 403, 'Only a teacher of the group can remove other members.');
+  if (uid !== u.id && !owner && roomTeacher(rid, uid))
+    return error(res, 403, 'Only the group owner can remove a co-teacher.');
   if (roomOwner(rid, uid))
     return error(res, 400, 'The owner cannot leave; delete the group instead.');
   db.prepare('DELETE FROM room_members WHERE room_id=? AND user_id=?').run(rid, uid);
@@ -936,10 +1005,10 @@ function removeMember(res, u, rid, uid) {
 async function shiurRoute(req, res, u, method, match) {
   const [, rid, kind, itemId, action] = match;
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
-  const owner = !!roomOwner(rid, u.id),
-    only = () => error(res, 403, 'Only the group owner can do that.');
+  const owner = !!roomTeacher(rid, u.id),
+    only = () => error(res, 403, 'Only a teacher of the group can do that.');
   const classRoom = roomMode(rid) === 'class';
-  const ownerId = db.prepare('SELECT owner_id FROM rooms WHERE id=?').get(rid)?.owner_id;
+  const teachers = teacherIds(rid);
   const fanOut = (type, data, only2) =>
     roomUsers(rid).forEach((x) => {
       if (!only2 || only2.includes(x)) emit(x, type, { roomId: rid, ...data });
@@ -986,7 +1055,7 @@ async function shiurRoute(req, res, u, method, match) {
     db.prepare(
       'INSERT INTO room_questions(id,room_id,user_id,ref,body,created_at) VALUES(?,?,?,?,?,?)'
     ).run(q.id, rid, u.id, q.ref, q.body, q.created_at);
-    fanOut('question', { question: q }, classRoom ? [ownerId, u.id] : null);
+    fanOut('question', { question: q }, classRoom ? [...teachers, u.id] : null);
     return send(res, 201, { question: q });
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
@@ -1015,7 +1084,7 @@ async function shiurRoute(req, res, u, method, match) {
     fanOut(
       'question',
       { answered: itemId, answered_at: at, reply: reply || null },
-      classRoom ? [ownerId, asker] : null
+      classRoom ? [...teachers, asker] : null
     );
     return send(res, 200, { ok: true, answered_at: at, reply: reply || null });
   }
@@ -1092,7 +1161,10 @@ async function shiurRoute(req, res, u, method, match) {
       )
       .all(itemId, rid);
     // students only: the owner is a member of the room but is not one of the people being counted
-    return send(res, 200, { shared: rows, members: Math.max(0, roomUsers(rid).length - 1) });
+    return send(res, 200, {
+      shared: rows,
+      members: Math.max(0, roomUsers(rid).length - teachers.length),
+    });
   }
   return error(res, 404, 'Not found.');
 }
@@ -1104,7 +1176,7 @@ async function shareLive(req, res, u, rid) {
   if (!position) return error(res, 400, 'Invalid passage.');
   const link = passageUrl(String(d.url || '').slice(0, 400));
   // only the owner's shares are logged, they are the shiur's "current passage" for late joiners and the recap
-  if (roomOwner(rid, u.id)) {
+  if (roomTeacher(rid, u.id)) {
     const last = db
       .prepare(
         'SELECT ref,segment FROM room_passages WHERE room_id=? ORDER BY shared_at DESC LIMIT 1'
@@ -1156,7 +1228,7 @@ function listMessages(res, u, roomId, url) {
 
 async function postMessage(req, res, u, roomId) {
   if (!roomMember(roomId, u.id)) return error(res, 403, 'This group is private.');
-  if (roomMode(roomId) === 'class' && !roomOwner(roomId, u.id))
+  if (roomMode(roomId) === 'class' && !roomTeacher(roomId, u.id))
     return error(
       res,
       403,

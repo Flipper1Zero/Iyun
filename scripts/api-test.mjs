@@ -48,6 +48,7 @@ if (!BASE) {
       CONTACT_WEBHOOK_URL: 'http://127.0.0.1:' + hook.address().port + '/',
       CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
       SHEET_QUESTIONS_ENABLED: '1', // same for questions on sheets
+      CO_TEACHERS_ENABLED: '1', // and for co-teachers
     },
     stdio: 'ignore',
   });
@@ -810,6 +811,124 @@ try {
       (await S2.call('DELETE', CR + 'members/' + S2.id)).status === 200 &&
         (await S2.call('GET', CR + 'members')).status === 403
     );
+    // S2 left the class earlier in this section, so S2 joins again with the current code
+    await S2.call('POST', 'rooms/join', { code: (await T.call('POST', CR + 'code')).json.code });
+    // co-teachers: the owner makes S1 a second teacher with the teacher's powers over students, but not over the class itself
+    ok(
+      'a student cannot make anyone a co-teacher',
+      (await S2.call('POST', CR + 'members/' + S1.id + '/role', { role: 'coteacher' })).status ===
+        403
+    );
+    ok(
+      'a role other than coteacher or member is refused',
+      (await T.call('POST', CR + 'members/' + S1.id + '/role', { role: 'owner' })).status === 400
+    );
+    ok(
+      'the owner makes a student a co-teacher',
+      (await T.call('POST', CR + 'members/' + S1.id + '/role', { role: 'coteacher' })).status ===
+        200
+    );
+    const ctView = (await S2.call('GET', CR + 'members')).json.members;
+    ok(
+      'students now see both teachers and themself, still not other students',
+      ctView.length === 3 &&
+        ctView.filter((x) => x.role === 'owner' || x.role === 'coteacher').length === 2 &&
+        !ctView.some((x) => x.id === S3.id) &&
+        ctView.every((x) => x.joinedAt === undefined)
+    );
+    const ctTeacherView = (await S1.call('GET', CR + 'members')).json.members;
+    ok(
+      'a co-teacher sees every member with the date they joined, listed after the owner',
+      ctTeacherView.length === 4 &&
+        ctTeacherView[0].role === 'owner' &&
+        ctTeacherView[1].role === 'coteacher' &&
+        ctTeacherView.every((x) => /^\d{4}-\d\d-\d\dT/.test(x.joinedAt || ''))
+    );
+    ok(
+      'a co-teacher can post to the class',
+      (await S1.call('POST', CR + 'messages', { body: 'from the co-teacher', ref: '' })).status ===
+        201
+    );
+    const q2 = (await S2.call('POST', CR + 'questions', { ref: 'Berakhot.2b', body: 'and here?' }))
+      .json.question;
+    ok(
+      'a co-teacher sees every question, another student still sees only their own',
+      (await S1.call('GET', CR + 'questions')).json.questions.length === 2 &&
+        (await S3.call('GET', CR + 'questions')).json.questions.length === 0
+    );
+    ok(
+      'a co-teacher can answer',
+      (await S1.call('POST', CR + 'questions/' + q2.id + '/answered', { reply: 'Look at Rashi.' }))
+        .status === 200 &&
+        (await S2.call('GET', CR + 'questions')).json.questions[0].reply === 'Look at Rashi.'
+    );
+    const asg = await S1.call('POST', CR + 'assignments', {
+      ref: 'Berakhot.3a',
+      note: 'by Sunday',
+    });
+    ok(
+      'a co-teacher can set an assignment and see who shared their progress',
+      asg.status === 201 &&
+        (await S1.call('GET', CR + 'assignments/' + asg.json.assignment.id + '/status')).status ===
+          200
+    );
+    ok(
+      'the assignment head count does not count either teacher as a student',
+      (await S1.call('GET', CR + 'assignments/' + asg.json.assignment.id + '/status')).json
+        .members === 2
+    );
+    ok(
+      'a co-teacher cannot rename, delete, rotate the code or change roles',
+      (await S1.call('PATCH', 'rooms/' + cr.json.room.id, { name: 'x' })).status === 403 &&
+        (await S1.call('POST', CR + 'code')).status === 403 &&
+        (await S1.call('POST', CR + 'members/' + S2.id + '/role', { role: 'coteacher' })).status ===
+          403 &&
+        (await S1.call('DELETE', 'rooms/' + cr.json.room.id)).status === 403
+    );
+    ok(
+      'a co-teacher cannot remove the owner',
+      (await S1.call('DELETE', CR + 'members/' + T.id)).status === 403 &&
+        (await T.call('GET', CR + 'members')).json.members.some((x) => x.role === 'owner')
+    );
+    ok(
+      'a student still cannot remove anyone',
+      (await S2.call('DELETE', CR + 'members/' + S3.id)).status === 403
+    );
+    ok(
+      'a co-teacher can remove a student',
+      (await S1.call('DELETE', CR + 'members/' + S3.id)).status === 200 &&
+        (await T.call('GET', CR + 'members')).json.count === 3
+    );
+    ok(
+      'only the owner can remove a co-teacher, and the owner can',
+      (await S2.call('DELETE', CR + 'members/' + S1.id)).status === 403 &&
+        (await T.call('DELETE', CR + 'members/' + S1.id)).status === 200
+    );
+    ok(
+      'a removed co-teacher is out of the class',
+      (await S1.call('GET', CR + 'members')).status === 403
+    );
+    ok(
+      'a co-teacher can be turned back into a plain member',
+      (await S2.call('POST', 'rooms/join', { code: (await T.call('POST', CR + 'code')).json.code }))
+        .status === 200 &&
+        (await T.call('POST', CR + 'members/' + S2.id + '/role', { role: 'coteacher' })).status ===
+          200 &&
+        (await T.call('POST', CR + 'members/' + S2.id + '/role', { role: 'member' })).status ===
+          200 &&
+        (await S2.call('POST', CR + 'messages', { body: 'no', ref: '' })).status === 403
+    );
+    ok(
+      'a plain open group cannot have co-teachers',
+      (await (async () => {
+        const g = (await T.call('POST', 'rooms', { name: 'open group' })).json.room;
+        return (
+          await T.call('POST', 'rooms/' + g.id + '/members/' + S2.id + '/role', {
+            role: 'coteacher',
+          })
+        ).status;
+      })()) === 400
+    );
     T.close();
     S1.close();
     S2.close();
@@ -822,6 +941,7 @@ try {
       env2 = { ...process.env, PORT: String(p2), HOST: '127.0.0.1', IYUN_DATA_DIR: d2 };
     delete env2.CLASSROOMS_ENABLED;
     delete env2.SHEET_QUESTIONS_ENABLED;
+    delete env2.CO_TEACHERS_ENABLED;
     const off = spawn(process.execPath, ['server.js'], { cwd: root, env: env2, stdio: 'ignore' });
     for (let i = 0; i < 50; i++) {
       try {
@@ -848,7 +968,7 @@ try {
     });
     ok(
       'by default the status says classrooms and sheet questions are off',
-      status.classrooms === false && status.sheetQuestions === false
+      status.classrooms === false && status.sheetQuestions === false && status.coTeachers === false
     );
     ok('and a default server refuses to create one', mk.status === 403);
     off.kill();
