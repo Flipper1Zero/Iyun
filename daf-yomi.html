@@ -71,6 +71,20 @@
         <ul id="dyBehindList" class="dy-list"></ul>
         <p><button class="btn secondary" id="dyCatchUp" type="button" hidden></button></p>
       </section>
+      <section id="dyRemind" aria-labelledby="dyRemindH">
+        <h2 id="dyRemindH">A daily reminder</h2>
+        <p class="small muted">
+          Iyun sends no notifications and keeps no email address for this. Pick a time and download
+          a calendar file; your own calendar app (phone or computer) will then remind you every day.
+        </p>
+        <div class="row">
+          <label for="dyRemindTime">Time</label>
+          <input id="dyRemindTime" type="time" value="07:30" />
+          <button class="btn secondary" id="dyRemindBtn" type="button">
+            Download calendar reminder
+          </button>
+        </div>
+      </section>
       <section id="dyNext" hidden aria-labelledby="dyNextH">
         <h2 id="dyNextH">The coming week</h2>
         <ul id="dyNextList" class="dy-list"></ul>
