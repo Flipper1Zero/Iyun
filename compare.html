@@ -49,40 +49,64 @@
     <link rel="stylesheet" href="compare.css" />
   </head>
   <body class="compare-page">
-    <a class="skip-link" href="#panes">Skip to the texts</a>
+    <a class="skip-link" href="#panes" data-i18n="compare.skip">Skip to the texts</a>
     <header class="compare-bar">
       <a class="compare-home" href="index.html">Iyun</a>
-      <h1>Compare texts</h1>
-      <div class="compare-actions" role="toolbar" aria-label="Compare options">
-        <button type="button" id="swap">Swap sides</button>
+      <h1 data-i18n="compare.title">Compare texts</h1>
+      <div
+        class="compare-actions"
+        role="toolbar"
+        aria-label="Compare options"
+        data-i18n-title="compare.options"
+      >
+        <button type="button" id="swap" data-i18n="compare.swap">Swap sides</button>
         <button type="button" id="layout" aria-pressed="false">Stack top and bottom</button>
-        <a id="closeCompare" href="gemara.html">Back to one text</a>
+        <a id="closeCompare" href="gemara.html" data-i18n="compare.back">Back to one text</a>
+        <button
+          class="lang-toggle"
+          data-lang-toggle
+          type="button"
+          aria-label="Switch interface language"
+        >
+          עב
+        </button>
       </div>
     </header>
     <main id="panes" class="compare-panes">
-      <section class="compare-pane" id="paneA" aria-label="Left text">
-        <iframe id="frameA" title="First text" hidden></iframe>
+      <section
+        class="compare-pane"
+        id="paneA"
+        aria-label="Left text"
+        data-i18n-title="compare.left"
+      >
+        <iframe id="frameA" title="First text" data-i18n-title="compare.first" hidden></iframe>
       </section>
-      <section class="compare-pane" id="paneB" aria-label="Right text">
+      <section
+        class="compare-pane"
+        id="paneB"
+        aria-label="Right text"
+        data-i18n-title="compare.right"
+      >
         <form class="compare-pick" id="pick">
-          <label for="pickTitle">Open a second text</label>
+          <label for="pickTitle" data-i18n="compare.pick">Open a second text</label>
           <input
             id="pickTitle"
             list="titleList"
             autocomplete="off"
             placeholder="e.g. Rashi on Genesis"
+            data-i18n-ph="compare.ph"
           />
           <datalist id="titleList"></datalist>
-          <button class="btn" type="submit">Open</button>
+          <button class="btn" type="submit" data-i18n="compare.open">Open</button>
           <p class="small" id="pickMsg" role="status"></p>
           <div class="compare-suggest" id="suggest" hidden>
-            <p class="small" id="suggestHead">
+            <p class="small" id="suggestHead" data-i18n="compare.suggest">
               Same tractate elsewhere (opens at chapter 1, then move to the chapter you want):
             </p>
             <div id="suggestList"></div>
           </div>
         </form>
-        <iframe id="frameB" title="Second text" hidden></iframe>
+        <iframe id="frameB" title="Second text" data-i18n-title="compare.second" hidden></iframe>
       </section>
     </main>
     <script src="catalog.js"></script>
@@ -90,6 +114,7 @@
     <script src="library.js"></script>
     <script src="daf-jump.js"></script>
     <script src="book-cite.js"></script>
+    <script src="i18n.js"></script>
     <script src="pwa.js"></script>
     <script src="compare.js"></script>
   </body>

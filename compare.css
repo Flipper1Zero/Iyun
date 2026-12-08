@@ -125,3 +125,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Hebrew interface: the bar and the picker read right to left, the texts in the frames keep their own direction */
+html[data-ui-lang='he'] .compare-bar,
+html[data-ui-lang='he'] .compare-pick {
+  direction: rtl;
+}

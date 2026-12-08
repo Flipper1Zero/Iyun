@@ -7,6 +7,26 @@
   var DICT = {
     en: {},
     he: {
+      // compare page (wording drafted by the assistant at the owner's request; not yet reviewed by a Hebrew editor)
+      'compare.skip': 'דילוג לטקסטים',
+      'compare.title': 'השוואת טקסטים',
+      'compare.options': 'אפשרויות השוואה',
+      'compare.swap': 'החלפת צדדים',
+      'compare.stack': 'ערימה למעלה ולמטה',
+      'compare.side': 'זה לצד זה',
+      'compare.back': 'חזרה לטקסט אחד',
+      'compare.left': 'טקסט שמאלי',
+      'compare.right': 'טקסט ימני',
+      'compare.first': 'טקסט ראשון',
+      'compare.second': 'טקסט שני',
+      'compare.pick': 'פתיחת טקסט שני',
+      'compare.ph': 'למשל: רש״י על בראשית',
+      'compare.open': 'פתיחה',
+      'compare.suggest': 'אותה מסכת במקום אחר (נפתח בפרק א׳, ואז עוברים לפרק הרצוי):',
+      'compare.libfail':
+        'לא ניתן לטעון את רשימת הספרייה. בדקו את החיבור ורעננו כדי לבחור טקסט שני.',
+      'compare.loading': 'הספרייה עדיין נטענת, נסו שוב בעוד רגע.',
+      'compare.unknown': 'הכותרת הזו אינה בספרייה. בחרו מהרשימה.',
       'nav.library': 'ספרייה',
       'nav.daf': 'דף',
       'nav.dafyomi': 'דף יומי',

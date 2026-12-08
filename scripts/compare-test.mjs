@@ -263,6 +263,66 @@ try {
     );
     await bk.ctx.close();
   }
+  console.log('Hebrew interface');
+  {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width: 1300, height: 800 },
+    });
+    await ctx.addInitScript(() => {
+      try {
+        localStorage.setItem('iyun.ui.lang', 'he');
+      } catch (e) {}
+    });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(BASE + '/compare.html?a=' + enc(B));
+    await page.waitForTimeout(1200);
+    const t = await page.evaluate(() => ({
+      title: document.querySelector('h1').textContent,
+      swap: document.getElementById('swap').textContent,
+      layout: document.getElementById('layout').textContent,
+      pick: document.querySelector('label[for=pickTitle]').textContent,
+      ph: document.getElementById('pickTitle').placeholder,
+      dir: getComputedStyle(document.querySelector('.compare-bar')).direction,
+      lang: document.documentElement.lang,
+      sugg: [...document.querySelectorAll('#suggestList button')]
+        .map((b) => b.textContent)
+        .join('|'),
+    }));
+    ok(
+      'the heading, buttons and picker are in Hebrew',
+      /[א-ת]/.test(t.title + t.swap + t.layout + t.pick + t.ph),
+      JSON.stringify(t)
+    );
+    ok(
+      'the bar reads right to left and the page language is he',
+      t.dir === 'rtl' && t.lang === 'he',
+      t.dir + ' ' + t.lang
+    );
+    ok('the suggestion buttons use the Hebrew tab names', /משנה/.test(t.sugg), t.sugg);
+    await page.click('#layout');
+    ok(
+      'the layout button label stays Hebrew after a click',
+      /[א-ת]/.test(await page.textContent('#layout'))
+    );
+    await page.fill('#pickTitle', 'no such title');
+    await page.click('#pick button[type=submit]');
+    ok(
+      'the not-found message is Hebrew',
+      /[א-ת]/.test(await page.textContent('#pickMsg')),
+      await page.textContent('#pickMsg')
+    );
+    await page.click('[data-lang-toggle]');
+    ok(
+      'switching back to English restores the English message and labels',
+      /not in the library/.test(await page.textContent('#pickMsg')) &&
+        (await page.textContent('h1')) === 'Compare texts'
+    );
+    ok('no script errors', errors.length === 0, errors.join('; '));
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {

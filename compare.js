@@ -76,10 +76,28 @@
     syncUrl();
   });
 
-  function applyLayout(stacked) {
+  // interface strings: Hebrew when the reader chose it (i18n.js), English otherwise
+  function T(key, en) {
+    return window.IYUN_I18N ? window.IYUN_I18N.t(key, en) : en;
+  }
+  function say(key, en) {
+    $('pickMsg').dataset.k = key ? key + '|' + en : '';
+    $('pickMsg').textContent = key ? T(key, en) : '';
+  }
+  window.addEventListener('iyun:lang', function () {
+    var k = ($('pickMsg').dataset.k || '').split('|');
+    if (k[0]) say(k[0], k.slice(1).join('|'));
+    applyLayout($('layout').getAttribute('aria-pressed') === 'true', true);
+    $('suggestList').textContent = '';
+    suggestParallels();
+  });
+  function applyLayout(stacked, keep) {
     $('panes').classList.toggle('stacked', stacked);
     $('layout').setAttribute('aria-pressed', stacked ? 'true' : 'false');
-    $('layout').textContent = stacked ? 'Put side by side' : 'Stack top and bottom';
+    $('layout').textContent = stacked
+      ? T('compare.side', 'Put side by side')
+      : T('compare.stack', 'Stack top and bottom');
+    if (keep) return;
     try {
       localStorage.setItem(LAYOUT_KEY, stacked ? '1' : '0');
     } catch (e) {
@@ -121,8 +139,10 @@
     })
     .catch(function () {
       // library list did not load (offline?), the picker says so instead of failing quietly
-      $('pickMsg').textContent =
-        'The library list could not be loaded. Check your connection and reload to pick a second text.';
+      say(
+        'compare.libfail',
+        'The library list could not be loaded. Check your connection and reload to pick a second text.'
+      );
     });
   function addressFor(title) {
     if (tractates[title]) return 'gemara.html?tractate=' + encodeURIComponent(title);
@@ -134,14 +154,14 @@
     e.preventDefault();
     var title = $('pickTitle').value.trim();
     if (!titles) {
-      $('pickMsg').textContent = 'The library is still loading, try again in a second.';
+      say('compare.loading', 'The library is still loading, try again in a second.');
       return;
     }
     if (!titles[title]) {
-      $('pickMsg').textContent = 'That title is not in the library. Pick one from the list.';
+      say('compare.unknown', 'That title is not in the library. Pick one from the list.');
       return;
     }
-    $('pickMsg').textContent = '';
+    say();
     state.b = addressFor(title);
     show('b');
     syncUrl();
@@ -165,7 +185,8 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn';
-      b.textContent = c[0] + ' ' + hit.name;
+      var tabName = window.IYUN_I18N ? window.IYUN_I18N.tab(c[0]) : c[0];
+      b.textContent = tabName + ' ' + hit.name;
       b.addEventListener('click', function () {
         state.b =
           'book.html?name=' +
