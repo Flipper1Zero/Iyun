@@ -35,40 +35,39 @@ Status words follow docs/STATUS.md. Nothing here is human verified or production
 
 Not verified from the audit: shared link highlights its passage; markup colors also carry a label or symbol; a visible "Go to text" field inside the reader.
 
-## Plan (rewritten 2026-12-08)
+## Plan (rewritten 2026-12-08, after the owner's decisions)
 
-Ordering rule: anything that stops a student from reading or finding a daf comes first, then trust, then keeping and comparing, then classes.
+Everything the code can do without the live site is merged. The work now is getting it live and then checking it there.
 
-### Done (merged; Auto-tested and Browser-tested, not Human verified, not Production deployed)
+### 1. Go live (owner action, then I verify)
 
-- Find: alias-tolerant citation search, stable links, Hebrew search noise fixed.
-- Read: phone single column, Gemara/Rashi/Tosafot switch, place restored on reload, print layout, reduced-motion respected, touch-sized controls, visible focus rings, narrow-phone headers, night-theme contrast.
-- Trust: per-daf and per-phrase provenance labels, draft badge, dialog focus trap.
-- Keep: private phrase notes (phone and refresh), recent dapim, safe behavior when browser storage is blocked.
-- Compare: two-reader page, parallel suggestions (Mishnah, Yerushalmi), failure and retry states.
-- Hardening: security headers and CSP on the server and worker, gzip on the Node server, offline first visit, every page styled (guarded by `check:precache`), no console errors on any page in English or Hebrew.
+1. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (or give them through the secure credential form).
+2. Run the Deploy workflow (Actions tab). It builds the texts, the Jastrow dictionary and the site, applies migrations, deploys the Worker, uploads to R2 and checks the host. The dictionary download is about 2.7 GB, so the first run is slow.
+3. If the run fails, I read the log and fix the workflow.
 
-### Mine to do next (no outside input needed)
+### 2. After the first deploy (mine)
 
-1. Keep auditing in small passes: slow or failing network responses, malformed API data, long-text performance, and any page not yet probed at 320 px.
-2. Add a permanent test for the search-input focus ring and for touch-target sizes, so those fixes cannot regress.
-3. Keep STATUS.md current after each merged round.
+1. Check the live site over HTTPS: word taps show Jastrow cards, no draft markup is served, security headers and gzip are present, the privacy and terms pages show the classroom section, and the compare page works in Hebrew.
+2. Run the existing suites against the live base URL where they support it, and `verify-library.mjs --base`.
+3. Fix whatever the live site shows that local testing did not.
+4. Record the result in STATUS.md with the status word **Production deployed** only for what was actually checked live.
 
-### Waiting on the owner
+### 3. Content
 
-1. ~~Dictionary in production~~: decided, use Sefaria's Jastrow. The Deploy workflow builds it and verifies the shards (docs/DICTIONARY.md). Live once someone runs Deploy.
-2. **Deploy** (live site is a stale v7 build): the owner will supply the Cloudflare token and account id (repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID); then run the Deploy workflow.
-3. ~~Draft markup policy~~: decided, drafts are not shipped in the public build (`scripts/build-site.mjs`; `IYUN_INCLUDE_DRAFTS=1` for preview builds; `test:public-build`). The Node dev server and the review tool still read them from the repo.
-4. ~~Classroom and invite flows~~: the owner's lawyer reviewed the policy text (owner's report). Published on the privacy and terms pages with age 13, retention until the teacher or account deletes, contact via the public issues page; `CLASSROOMS_ENABLED` is on in `wrangler.jsonc`, live once Deploy runs. A private safety-report channel does not exist yet.
+1. Review the Berakhot drafts (PR #1) and later tractates. Annotations appear on the live site only after human review, because drafts are withheld.
+2. A Hebrew editor's pass over the compare page wording (the `compare.*` keys in `i18n.js`) and the classroom text on the privacy and terms pages.
 
-### Waiting on ChatGPT (Hebrew and UI wording)
+### 4. Product gaps (mine, when asked or when something breaks)
 
-1. ~~Hebrew chrome for the compare page~~: done at the owner's request (the wording was drafted by the assistant, so it still wants a Hebrew editor's pass; strings are the `compare.*` keys in `i18n.js`). The bar and picker mirror right to left; the other pages still do not.
-2. A consistent page-title brand ("Iyun" versus "Torah study" appear on different pages).
+1. A private channel for safety reports and parent or school requests. Today they use the public issues page.
+2. Right-to-left mirroring on the other pages (only the compare bar and picker mirror).
+3. One consistent page-title brand ("Iyun" versus "Torah study").
+4. Dictionary: inflected Aramaic forms do not find their headword yet, and the other Sefaria dictionaries have no license check yet.
+5. Magnification testing and a student trial.
 
-### Real devices and people
+### Done
 
-The owner reports phone and screen-reader testing is done and looks good (2026-12-08). No details were recorded, so this file does not claim specific devices or readers; STATUS.md keeps those rows as the owner's report. Magnification and a student trial are still open.
+Find, read, trust, keep, compare, hardening, classrooms (policy published, switched on), account export, dictionary in the deploy, drafts withheld from the public build, compare page in Hebrew. Details are in STATUS.md.
 
 ### Not started on purpose
 
