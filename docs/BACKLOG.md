@@ -63,7 +63,7 @@ Ordering rule: anything that stops a student from reading or finding a daf comes
 
 ### Waiting on ChatGPT (Hebrew and UI wording)
 
-1. Hebrew chrome for the compare page and right-to-left mirroring.
+1. ~~Hebrew chrome for the compare page~~: done at the owner's request (the wording was drafted by the assistant, so it still wants a Hebrew editor's pass; strings are the `compare.*` keys in `i18n.js`). The bar and picker mirror right to left; the other pages still do not.
 2. A consistent page-title brand ("Iyun" versus "Torah study" appear on different pages).
 
 ### Needs real devices or people
