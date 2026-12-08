@@ -298,12 +298,25 @@ async function api(req, env) {
   const sheetMatch = /^\/api\/sheets\/([0-9a-f]{12,40})(\/report)?$/.exec(p);
   if (sheetMatch && m === 'GET' && !sheetMatch[2]) {
     const row = await env.DB.prepare(
-      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,u.name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
+      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
     )
       .bind(sheetMatch[1])
       .first();
     if (!row) return fail(404, 'This sheet does not exist or was deleted.');
     const me = await currentUser(env, req);
+    // a class-only sheet opens for its author, members of that class and the admin, nobody else (also not after the class is deleted)
+    if (
+      row.room_id &&
+      !(me && me.id === row.user_id) &&
+      !adminOk(env, req) &&
+      !(me && row.room_name && (await isMember(env, row.room_id, me.id)))
+    )
+      return fail(
+        me ? 403 : 401,
+        me
+          ? 'This sheet is shared with a class you are not in.'
+          : 'This sheet is shared with a class. Sign in to open it.'
+      );
     // Hidden sheets stay visible to their author and to the admin.
     if (row.hidden && !(me && me.id === row.user_id) && !adminOk(env, req))
       return fail(410, 'This sheet was hidden after reports and is waiting for review.');
@@ -316,6 +329,8 @@ async function api(req, env) {
         blocks: JSON.parse(row.body),
         hidden: !!row.hidden,
         mine: !!(me && me.id === row.user_id),
+        dedication: row.dedication || '',
+        classOnly: row.room_id ? row.room_name || 'a class that no longer exists' : '',
       },
     });
   }
@@ -517,7 +532,7 @@ async function api(req, env) {
     return json(200, {
       sheets: (
         await env.DB.prepare(
-          'SELECT id,title,created_at,hidden,report_count FROM sheets WHERE user_id=? ORDER BY created_at DESC LIMIT 200'
+          'SELECT id,title,created_at,hidden,report_count,room_id,dedication FROM sheets WHERE user_id=? ORDER BY created_at DESC LIMIT 200'
         )
           .bind(u.id)
           .all()
@@ -528,9 +543,18 @@ async function api(req, env) {
       return fail(429, 'You have published many sheets recently. Try again later.');
     const d = await body(req),
       clean = cleanSheet(d),
-      id = rand(8);
-    await env.DB.prepare('INSERT INTO sheets(id,user_id,title,body,created_at) VALUES(?,?,?,?,?)')
-      .bind(id, u.id, clean.title, clean.json, new Date().toISOString())
+      id = rand(8),
+      dedication = String(d.dedication || '')
+        .trim()
+        .slice(0, 200),
+      roomId = d.roomId ? String(d.roomId) : null;
+    // a class-only sheet can only go to a class the author belongs to
+    if (roomId && !(await isMember(env, roomId, u.id)))
+      return fail(403, 'You are not in that class.');
+    await env.DB.prepare(
+      'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication) VALUES(?,?,?,?,?,?,?)'
+    )
+      .bind(id, u.id, clean.title, clean.json, new Date().toISOString(), roomId, dedication)
       .run();
     return json(201, { id, url: '/s/' + id });
   }

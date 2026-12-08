@@ -52,6 +52,16 @@ if (
     .some((c) => c.name === 'mode')
 )
   db.exec("ALTER TABLE rooms ADD COLUMN mode TEXT NOT NULL DEFAULT 'open'");
+// older databases predate class-only sheets and dedications (migrations/0007)
+['room_id TEXT', "dedication TEXT NOT NULL DEFAULT ''"].forEach((col) => {
+  if (
+    !db
+      .prepare('PRAGMA table_info(sheets)')
+      .all()
+      .some((c) => c.name === col.split(' ')[0])
+  )
+    db.exec('ALTER TABLE sheets ADD COLUMN ' + col);
+});
 // older databases predate teacher replies (migrations/0006): add the one nullable column
 if (
   !db
@@ -421,11 +431,25 @@ function signOut(req, res) {
 function readSheet(req, res, id) {
   const row = db
     .prepare(
-      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,u.name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
+      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
     )
     .get(id);
   if (!row) return error(res, 404, 'This sheet does not exist or was deleted.');
   const me = user(req);
+  // a class-only sheet opens for its author, members of that class and the admin, nobody else (also not after the class is deleted)
+  if (
+    row.room_id &&
+    !(me && me.id === row.user_id) &&
+    !adminOk(req) &&
+    !(me && row.room_name && roomMember(row.room_id, me.id))
+  )
+    return error(
+      res,
+      me ? 403 : 401,
+      me
+        ? 'This sheet is shared with a class you are not in.'
+        : 'This sheet is shared with a class. Sign in to open it.'
+    );
   if (row.hidden && !(me && me.id === row.user_id) && !adminOk(req))
     return error(res, 410, 'This sheet was hidden after reports and is waiting for review.');
   return send(res, 200, {
@@ -437,6 +461,8 @@ function readSheet(req, res, id) {
       blocks: JSON.parse(row.body),
       hidden: !!row.hidden,
       mine: !!(me && me.id === row.user_id),
+      dedication: row.dedication || '',
+      classOnly: row.room_id ? row.room_name || 'a class that no longer exists' : '',
     },
   });
 }
@@ -598,7 +624,7 @@ function listMySheets(res, u) {
   return send(res, 200, {
     sheets: db
       .prepare(
-        'SELECT id,title,created_at,hidden,report_count FROM sheets WHERE user_id=? ORDER BY created_at DESC LIMIT 200'
+        'SELECT id,title,created_at,hidden,report_count,room_id,dedication FROM sheets WHERE user_id=? ORDER BY created_at DESC LIMIT 200'
       )
       .all(u.id),
   });
@@ -609,14 +635,16 @@ async function createSheet(req, res, u) {
     return error(res, 429, 'You have published many sheets recently. Try again later.');
   const d = await body(req),
     clean = cleanSheet(d),
-    id = crypto.randomBytes(8).toString('hex');
-  db.prepare('INSERT INTO sheets(id,user_id,title,body,created_at) VALUES(?,?,?,?,?)').run(
-    id,
-    u.id,
-    clean.title,
-    clean.json,
-    new Date().toISOString()
-  );
+    id = crypto.randomBytes(8).toString('hex'),
+    dedication = String(d.dedication || '')
+      .trim()
+      .slice(0, 200),
+    roomId = d.roomId ? String(d.roomId) : null;
+  // a class-only sheet can only go to a class the author belongs to
+  if (roomId && !roomMember(roomId, u.id)) return error(res, 403, 'You are not in that class.');
+  db.prepare(
+    'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication) VALUES(?,?,?,?,?,?,?)'
+  ).run(id, u.id, clean.title, clean.json, new Date().toISOString(), roomId, dedication);
   return send(res, 201, { id, url: '/s/' + id });
 }
 

@@ -5,22 +5,45 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>My notes · Iyun</title>
     <!--meta:start-->
-  <meta name="description" content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet.">
-  <meta name="robots" content="noindex,follow">
-  <meta name="theme-color" content="#050a31">
-  <link rel="canonical" href="https://orbitdodge.com/notes.html">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
-  <meta property="og:title" content="My notes · Iyun"><meta property="og:description" content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet.">
-  <meta property="og:url" content="https://orbitdodge.com/notes.html"><meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="My notes · Iyun"><meta name="twitter:description" content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet.">
-  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
-  <!--meta:end-->
+    <meta
+      name="description"
+      content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet."
+    />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#050a31" />
+    <link rel="canonical" href="https://orbitdodge.com/notes.html" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Iyun" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iyun · Torah study" />
+    <meta property="og:title" content="My notes · Iyun" />
+    <meta
+      property="og:description"
+      content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet."
+    />
+    <meta property="og:url" content="https://orbitdodge.com/notes.html" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Torah study: an open book under a star on a night sky" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="My notes · Iyun" />
+    <meta
+      name="twitter:description"
+      content="All the notes you have written while studying, searchable, exportable and shareable as a source sheet."
+    />
+    <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Torah study: an open book under a star on a night sky"
+    />
+    <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="cosmos.css" />
     <link rel="stylesheet" href="common.css" />
@@ -88,9 +111,9 @@
 
       <h2 id="sheet">Source sheet</h2>
       <p class="muted">
-        Collect passages (select text in the reader, then choose <strong>Add to sheet</strong>) and your notes,
-        arrange them, and publish a public link anyone can read. Sheets are public: do not include
-        private information.
+        Collect passages (select text in the reader, then choose <strong>Add to sheet</strong>) and
+        your notes, arrange them, and publish a public link anyone can read. Sheets are public: do
+        not include private information.
       </p>
       <div class="card">
         <label for="sheetTitle">Title</label>
@@ -100,6 +123,21 @@
           maxlength="120"
           placeholder="For example: The first mishnah of Berakhot"
         />
+        <label for="sheetDedication" style="margin-top: 12px">Dedication (optional)</label>
+        <input
+          id="sheetDedication"
+          type="text"
+          maxlength="200"
+          placeholder="For example: לעילוי נשמת … or In honor of …"
+        />
+        <p class="small muted">
+          Shown at the top of the sheet. Do not include private information.
+        </p>
+        <label for="sheetAudience">Who can open it</label>
+        <select id="sheetAudience">
+          <option value="">Anyone with the link</option>
+        </select>
+        <p id="sheetAudienceNote" class="small muted"></p>
         <div id="blocks" style="margin-top: 12px"></div>
         <div class="row" style="margin-top: 10px">
           <button class="btn secondary" id="addText" type="button">Add a text block</button>

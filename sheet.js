@@ -67,6 +67,18 @@
     $('title').textContent = sheet.title;
     $('byline').textContent =
       'By ' + sheet.author + ' · ' + new Date(sheet.created_at).toLocaleDateString();
+    // a dedication and a class-only notice come before the sources
+    var intro = [];
+    if (sheet.dedication) intro.push(el('p', 'notice', sheet.dedication));
+    if (sheet.classOnly)
+      intro.push(
+        el(
+          'p',
+          'small muted',
+          'Shared only with members of ' + sheet.classOnly + '. Do not pass the link on.'
+        )
+      );
+    if (intro.length) $('byline').after.apply($('byline'), intro);
     if (sheet.hidden)
       $('status').replaceChildren(
         el(

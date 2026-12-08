@@ -266,6 +266,47 @@ try {
   );
   const join = await B.call('POST', 'rooms/join', { code: room.code });
   ok('join with invite code', join.status === 200);
+  // a sheet can carry a dedication and be limited to one class: A is in the class with B, C is not
+  const cs = await A.call('POST', 'sheets', {
+    title: 'Class only',
+    dedication: '  In honor of the class  ',
+    roomId: room.id,
+    blocks: [{ type: 'note', text: 'for the class' }],
+  });
+  ok('a class-only sheet with a dedication is created', cs.status === 201);
+  const csId = cs.json.id,
+    csAnon = await new User('anon-cs').call('GET', 'sheets/' + csId),
+    csC = await C.call('GET', 'sheets/' + csId),
+    csB = await B.call('GET', 'sheets/' + csId),
+    csA = await A.call('GET', 'sheets/' + csId);
+  ok(
+    'a class-only sheet is closed to signed-out visitors (401) and to people outside the class (403)',
+    csAnon.status === 401 &&
+      csC.status === 403 &&
+      !JSON.stringify(csC.json).includes('for the class')
+  );
+  ok(
+    'a class member and the author can open it, with the dedication trimmed and the class named',
+    csB.status === 200 &&
+      csA.status === 200 &&
+      csB.json.sheet.dedication === 'In honor of the class' &&
+      csB.json.sheet.classOnly === 'Beit Test'
+  );
+  ok(
+    'a sheet cannot be limited to a class its author is not in',
+    (
+      await C.call('POST', 'sheets', {
+        title: 'x',
+        roomId: room.id,
+        blocks: [{ type: 'note', text: 'x' }],
+      })
+    ).status === 403
+  );
+  ok(
+    'my sheets list says which are class-only',
+    (await A.call('GET', 'sheets')).json.sheets.some((x) => x.id === csId && x.room_id === room.id)
+  );
+  await A.call('DELETE', 'sheets/' + csId);
   await wait(700);
   ok(
     'A is told a member joined (roomchange event)',

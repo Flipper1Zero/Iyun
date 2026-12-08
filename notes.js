@@ -481,6 +481,7 @@
     link.textContent = sheet.title;
     row.appendChild(link);
     if (sheet.hidden) row.appendChild(el('span', 'small', 'hidden after reports'));
+    if (sheet.room_id) row.appendChild(el('span', 'small', 'class only'));
     var del = el('button', 'btn secondary', 'Delete');
     del.type = 'button';
     del.addEventListener('click', function () {
@@ -546,6 +547,28 @@
     if (!blocks.length) return 'The draft is empty.';
     return '';
   }
+  // the classes the signed-in author belongs to can be chosen as the only audience of a sheet
+  function loadAudiences() {
+    var sel = $('sheetAudience');
+    if (!cloud || !cloud.user || sel.options.length > 1) return;
+    cloud
+      .request('rooms')
+      .then(function (r) {
+        (r.rooms || []).forEach(function (room) {
+          var o = document.createElement('option');
+          o.value = room.id;
+          o.textContent = 'Only members of ' + room.name;
+          sel.appendChild(o);
+        });
+      })
+      .catch(function () {});
+  }
+  $('sheetAudience').addEventListener('change', function () {
+    $('sheetAudienceNote').textContent = this.value
+      ? 'Only people signed in to that class (and you) can open the link. It is not shown in search or to anyone else.'
+      : 'Anyone who has the link can read it.';
+  });
+  if (cloud) cloud.ready.then(loadAudiences);
   $('publish').addEventListener('click', function () {
     var msg = $('publishMsg'),
       blocks = readDraft(),
@@ -557,7 +580,15 @@
     }
     msg.textContent = 'Publishing…';
     cloud
-      .request('sheets', { method: 'POST', body: JSON.stringify({ title: title, blocks: blocks }) })
+      .request('sheets', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: title,
+          blocks: blocks,
+          dedication: $('sheetDedication').value.trim(),
+          roomId: $('sheetAudience').value || undefined,
+        }),
+      })
       .then(function (r) {
         showPublishedLink(msg, r.url);
         renderPublishedSheets();
