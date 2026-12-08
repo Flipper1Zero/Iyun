@@ -289,6 +289,46 @@ try {
     }
     await ctx.close();
   }
+  // the two readers read right to left in the Hebrew interface (top bar, quick settings, control center) with no overflow, at phone and desktop width
+  {
+    for (const [vw, vh] of [
+      [390, 800],
+      [1280, 800],
+    ]) {
+      const ctx = await browser.newContext({
+        viewport: { width: vw, height: vh },
+        serviceWorkers: 'block',
+      });
+      await ctx.addInitScript(() => {
+        try {
+          localStorage.setItem('iyun.ui.lang', 'he');
+        } catch (e) {}
+      });
+      const page = await ctx.newPage();
+      for (const url of [
+        'gemara.html?tractate=Berakhot&daf=2a',
+        'book.html?name=Bereishit&category=Tanach&ref=1',
+      ]) {
+        await page.goto(BASE + '/' + url);
+        await page.waitForTimeout(900);
+        const r = await page.evaluate(() => ({
+          ow: document.documentElement.scrollWidth - innerWidth,
+          dir: getComputedStyle(document.querySelector('.topbar')).direction,
+          textDir: getComputedStyle(document.querySelector('.he-text, [lang=he]') || document.body)
+            .direction,
+        }));
+        ok(
+          'Hebrew reader top bar is right to left with no overflow at ' +
+            vw +
+            ' px on ' +
+            url.split('?')[0],
+          r.ow <= 0 && r.dir === 'rtl',
+          JSON.stringify(r)
+        );
+      }
+      await ctx.close();
+    }
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });

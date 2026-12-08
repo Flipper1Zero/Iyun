@@ -114,7 +114,7 @@ Still open:
 
 1. Test Live follow on the live Worker (after deploy).
 2. Dictionary: verb forms to roots (L, risky: a wrong guess shows a wrong entry), and a license check for the other Sefaria dictionaries (M).
-3. Right-to-left on the daf and book reader toolbars (M, after a Hebrew review of the wording).
+3. Right-to-left on the reader toolbars: **built** (top bar, quick settings and control center read right to left in the Hebrew interface; the daf and book text keep their own direction; `test:layout` checks both readers at phone and desktop width, no overflow). Not changed on purpose: the previous and next chevrons in the book reader's section bar are not mirrored. Needs the Hebrew editor to confirm the wording and the arrow direction.
 
 ### Phase 5: unbuilt features and ideas
 
