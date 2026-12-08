@@ -5,6 +5,12 @@
 
 (function () {
   'use strict';
+  // scrolling jumps instead of gliding when the reader asked for less motion
+  function smoothScroll() {
+    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+  }
   var DAFS = window.IYUN_DAFS;
   var PAL = window.IYUN_PALETTE;
   var DEFMARKS = window.IYUN_DEFAULT_MARKS || {};
@@ -896,7 +902,7 @@
     if (DEFMARKS[D.id] && activeRangeId !== null) {
       var firstRangeWord = R.colMain.querySelector('.w[data-range="' + activeRangeId + '"]');
       if (firstRangeWord && scroll)
-        firstRangeWord.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        firstRangeWord.scrollIntoView({ block: 'center', behavior: smoothScroll() });
       return;
     }
     var seg = D.translations[i];
@@ -913,7 +919,7 @@
         if (!first) first = w;
       }
     }
-    if (first && scroll) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (first && scroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
   // Tracks what the strip shows, so the arrow buttons step through the right list.
   var curView = { type: 'gemara', idx: 0 };
@@ -1072,7 +1078,7 @@
     var w = R.colMain.querySelector('.w[data-key="' + tk.key + '"]');
     if (w) {
       w.classList.add('xl-active');
-      if (scroll) w.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (scroll) w.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     }
   }
   // Show the translation for a Rashi or Tosafot comment and highlight it.
@@ -1108,7 +1114,8 @@
       'commentary'
     );
     if (prefs.barOpen) R.xlation.style.display = '';
-    if (first && scroll !== false) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (first && scroll !== false)
+      first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
   // Move to the previous or next item in whatever the strip is showing.
   function stepStrip(dir) {
@@ -1924,7 +1931,7 @@
         }
       });
     });
-    if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
 
   function isBookmarked() {

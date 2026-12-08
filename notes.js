@@ -4,6 +4,12 @@
 // User text is always written with textContent, never innerHTML, so a note cannot inject markup.
 (function () {
   'use strict';
+  // scrolling jumps instead of gliding when the reader asked for less motion
+  function smoothScroll() {
+    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+  }
   var $ = function (id) {
     return document.getElementById(id);
   };
@@ -462,7 +468,7 @@
     renderNotes();
     renderDraft();
     toast('Added ' + plural(picks.length, 'note') + ' to the draft.');
-    $('sheet').scrollIntoView({ behavior: 'smooth' });
+    $('sheet').scrollIntoView({ behavior: smoothScroll() });
   });
 
   // Published sheets are stored on the server, so this part needs the sync server and a signed-in account.

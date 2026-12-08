@@ -3,6 +3,12 @@
 // notes and the rest). book-layout.js adds the printed-page layout on top of this.
 (function () {
   'use strict';
+  // scrolling jumps instead of gliding when the reader asked for less motion
+  function smoothScroll() {
+    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+  }
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search),
     displayName = params.get('name') || 'Bereishit',
@@ -320,7 +326,7 @@
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
     document
       .querySelector('.verse[data-segment="' + active + '"]')
-      ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      ?.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     if (channel && broadcast) channel.postMessage({ ref: sectionRef(), segment: active });
     if (cloud?.user && broadcast && cloud.liveMode() === 'lead')
       cloud
