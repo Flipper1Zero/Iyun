@@ -90,6 +90,12 @@ Both personas were run against the live site, which is the stale `v7` build. Sev
 - Each phrase in the translation strip carries a small label for where its English comes from: "Draft translation · not reviewed" (or "Translation reviewed by a person" once the daf is signed off), the open edition, "Hebrew text", or "No English for this phrase" (`test:chip`).
 - The compare page offers the same tractate in the Mishnah and the Yerushalmi when a daf is on the left, opening at chapter 1 (`test:compare`, 28 checks). Only the tractate is matched, nothing is invented. Service worker is at v45.
 
+## Touch-target round (merged in PRs #48-#51; Auto-tested and Browser-tested at 390 px; not Human verified, not Production deployed)
+
+- Header links, language toggles, help and menu buttons, compare buttons, book prev/next, footer links and home buttons now have touch-sized hit areas on coarse pointers (common.css).
+- Found and fixed: daf-yomi.html linked no stylesheets and rendered unstyled; the precache check now fails if any page links none. Fixing it exposed a link-button contrast bug, also fixed.
+- Still small by design: inline links inside prose.
+
 ## Backlog (not started unless marked)
 
 Current ranked backlog with reasons is in `docs/BACKLOG.md`. The older list below is kept for history; item 3 is done.
