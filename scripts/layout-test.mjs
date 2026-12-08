@@ -187,6 +187,56 @@ try {
     );
     await ctx.close();
   }
+  // touch screens: primary controls are not tiny (the small ones were fixed in the touch-target pass)
+  {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width: 390, height: 800 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await ctx.newPage();
+    for (const url of ['index.html', 'about.html', 'daf-yomi.html', 'compare.html']) {
+      await page.goto(BASE + '/' + url);
+      await page.waitForTimeout(500);
+      const small = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.apps a, .page-head nav a, .lang-toggle, .footer-links a, .page-foot a'
+          ),
+        ]
+          .filter((e) => e.getBoundingClientRect().width && e.getBoundingClientRect().height < 30)
+          .map(
+            (e) =>
+              (e.id || e.className || e.tagName) +
+              ' ' +
+              Math.round(e.getBoundingClientRect().height)
+          )
+      );
+      ok(
+        'no tiny header or footer controls on ' + url + ' with touch',
+        small.length === 0,
+        small.join(', ')
+      );
+    }
+    await ctx.close();
+  }
+  // inputs that hide their own outline show a focus ring on the box around them
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page.waitForSelector('#searchInput', { state: 'attached', timeout: 15000 });
+    await page.waitForTimeout(1500);
+    await page.keyboard.press('/');
+    await page.waitForTimeout(400);
+    const ring = await page.evaluate(() => {
+      const w = document.activeElement?.closest('.search-top');
+      return w ? getComputedStyle(w).outlineStyle + ' ' + getComputedStyle(w).outlineWidth : 'none';
+    });
+    ok('the daf search box shows a focus ring', /solid [1-9]/.test(ring), ring);
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
