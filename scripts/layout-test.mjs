@@ -289,6 +289,38 @@ try {
     }
     await ctx.close();
   }
+  // the jump box names the tractate being read, and a search box shows one close button, not two
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page
+      .waitForFunction(
+        () => /Berakhot/.test(document.getElementById('dafJump').placeholder),
+        null,
+        { timeout: 15000 }
+      )
+      .catch(() => {});
+    ok(
+      'the jump box suggests a daf of this tractate',
+      /^Berakhot 10a/.test(await page.getAttribute('#dafJump', 'placeholder')),
+      await page.getAttribute('#dafJump', 'placeholder')
+    );
+    await page.goto(BASE + '/index.html');
+    const hidden = await page.evaluate(() =>
+      [...document.styleSheets].some((sh) => {
+        try {
+          return [...sh.cssRules].some(
+            (r) => /search-cancel-button/.test(r.selectorText || '') && r.style.display === 'none'
+          );
+        } catch (e) {
+          return false;
+        }
+      })
+    );
+    ok('the browser clear button inside search boxes is hidden by a rule', hidden);
+    await ctx.close();
+  }
   // the Control Center (theme, text size, offline save) can be reached from the header on a phone
   for (const w of [320, 390]) {
     const ctx = await browser.newContext({
