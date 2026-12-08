@@ -561,8 +561,8 @@ async function api(req, env) {
     if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
       return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
-    // progress gets merged w/ the saved copy (see progress.js), everything else is replaced
-    if (key.startsWith('iyun.progress.')) {
+    // progress and study cards get merged w/ the saved copy (see progress.js), everything else is replaced
+    if (key.startsWith('iyun.progress.') || key === 'iyun.daf.quiz.v1') {
       const saved = await saveMerged(env, u.id, key, d.value);
       if (saved.error) return fail(saved.status, saved.error);
       return json(200, { ok: true, updatedAt: saved.updatedAt, value: saved.value });
