@@ -275,6 +275,13 @@ html[data-ui-lang='he'] .page-foot,
 html[data-ui-lang='he'] .home-footer {
   direction: rtl;
 }
+/* Hebrew interface in the two readers: the top bar, the quick settings and the control center read right to left too. The daf and book
+   text keep their own direction, set on the text itself. */
+html[data-ui-lang='he'] .topbar,
+html[data-ui-lang='he'] .quick-settings,
+html[data-ui-lang='he'] .controls {
+  direction: rtl;
+}
 /* the browser's own clear button inside a search box doubled up with our close button */
 input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none;
