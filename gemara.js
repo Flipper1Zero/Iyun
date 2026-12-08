@@ -1962,6 +1962,9 @@
     if (i >= 0) bookmarks.splice(i, 1);
     else bookmarks.push(D.id);
     writeStored(LS_BM, bookmarks);
+    // the sync record remembers removals too, so another device does not bring this bookmark back
+    if (window.IYUN_PROGRESS && window.IYUN_PROGRESS.noteBookmark)
+      window.IYUN_PROGRESS.noteBookmark(localStorage, 'daf', D.id, i < 0);
     renderBookmarks();
     updateBookmarkBtn();
   }
@@ -2006,6 +2009,8 @@
         if (i >= 0) {
           bookmarks.splice(i, 1);
           writeStored(LS_BM, bookmarks);
+          if (window.IYUN_PROGRESS && window.IYUN_PROGRESS.noteBookmark)
+            window.IYUN_PROGRESS.noteBookmark(localStorage, 'daf', id, false);
           renderBookmarks();
           updateBookmarkBtn();
         }

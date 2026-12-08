@@ -410,6 +410,9 @@
     if (i < 0) list.push(id);
     else list.splice(i, 1);
     write('iyun.book.bookmarks', list);
+    // the sync record remembers removals too, so another device does not bring this bookmark back
+    if (window.IYUN_PROGRESS && window.IYUN_PROGRESS.noteBookmark)
+      window.IYUN_PROGRESS.noteBookmark(localStorage, 'book', id, i < 0);
     updateBookmark();
   };
   function updateBookmark() {

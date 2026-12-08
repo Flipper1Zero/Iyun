@@ -55,7 +55,13 @@
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync
   // and changes never need a reload b/c the pages read progress straight from storage
   function isProgressKey(k) {
-    return k.startsWith('iyun.progress.');
+    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1';
+  }
+  // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from
+  // before the record existed are in it, and after one so another device's removals and additions show up
+  function reconcileBookmarks() {
+    const P = window.IYUN_PROGRESS;
+    return !!(P && P.reconcileBookmarks && P.reconcileBookmarks(localStorage));
   }
   // uploads one key (values that arent json go up as plain strings)
   // for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
@@ -77,6 +83,7 @@
   // Sends every key whose local value differs from the last snapshot.
   async function push() {
     if (!cloud.user) return;
+    reconcileBookmarks();
     for (const k of keys()) {
       const raw = localStorage.getItem(k);
       if (snapshots.get(k) !== raw) await putState(k, raw);
@@ -117,6 +124,7 @@
         if (adoptProgress(item.key, item.value)) progressChanged = true;
       } else if (adoptRemote(item.key, item.value)) changed = true;
     }
+    if (reconcileBookmarks()) changed = true;
     if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     if (reload && changed) location.reload();
   }
@@ -131,6 +139,7 @@
     }
   }
   async function firstSync() {
+    reconcileBookmarks();
     const { items } = await request('state'),
       remote = new Map(items.map((x) => [x.key, x.value]));
     for (const k of keys()) {
@@ -142,6 +151,7 @@
       if (isProgressKey(k)) adoptProgress(k, v);
       else if (adoptRemote(k, v)) changed = true;
     }
+    if (reconcileBookmarks()) changed = true;
     window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     // Reload once so the page picks up the pulled data. The flag in sessionStorage stops a reload loop.
     if (changed && sessionStorage.getItem('iyun.cloud.reloaded') !== '1') {

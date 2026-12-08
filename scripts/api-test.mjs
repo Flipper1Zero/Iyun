@@ -946,6 +946,26 @@ try {
       JSON.stringify(r.json).slice(0, 160)
     );
   }
+  console.log('Bookmark sync');
+  {
+    const K = 'iyun.bm.state.v1';
+    await B.call('PUT', 'state', { key: K, value: { 'daf:2a': [10, 1], 'daf:3a': [10, 1] } });
+    const r = await B.call('PUT', 'state', {
+      key: K,
+      value: { 'daf:3a': [20, 0], 'book:Genesis.1': [5, 1] },
+    });
+    const v = r.json.value || {};
+    ok(
+      'bookmark records from two devices are merged item by item, the later action wins',
+      r.status === 200 &&
+        v['daf:2a']?.[1] === 1 &&
+        v['daf:3a']?.[1] === 0 &&
+        v['book:Genesis.1']?.[1] === 1,
+      JSON.stringify(r.json).slice(0, 200)
+    );
+    const late = await B.call('PUT', 'state', { key: K, value: { 'daf:3a': [15, 1] } });
+    ok('an older add does not undo a newer removal', late.json.value?.['daf:3a']?.[1] === 0);
+  }
   console.log('Data export');
   {
     const x = await B.call('GET', 'account/export');

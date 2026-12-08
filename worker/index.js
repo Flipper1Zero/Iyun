@@ -706,7 +706,7 @@ async function api(req, env) {
       return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
     // progress and study cards get merged w/ the saved copy (see progress.js), everything else is replaced
-    if (key.startsWith('iyun.progress.') || key === 'iyun.daf.quiz.v1') {
+    if (progress.isMergedKey(key)) {
       const saved = await saveMerged(env, u.id, key, d.value);
       if (saved.error) return fail(saved.status, saved.error);
       return json(200, { ok: true, updatedAt: saved.updatedAt, value: saved.value });
