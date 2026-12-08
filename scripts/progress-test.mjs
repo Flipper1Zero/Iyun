@@ -394,7 +394,7 @@ try {
     await one.page.evaluate(async (a) => {
       await window.IYUN_CLOUD.ready;
       window.IYUN_PROGRESS.setLearned('Berakhot', '2a', true);
-      await window.IYUN_CLOUD.signUp(a.name, a.email, a.password);
+      await window.IYUN_CLOUD.signUp(a.name, a.email, a.password, true);
     }, account);
     // device two marked 5b before it ever signed in, signing in has to keep 5b + bring down 2a
     const two = await newPage();
