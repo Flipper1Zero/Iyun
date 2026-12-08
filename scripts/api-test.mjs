@@ -130,6 +130,17 @@ try {
       /camera=\(\)/.test(page.headers.get('permissions-policy') || '') &&
       /script-src 'self'(;|$)/.test(page.headers.get('content-security-policy') || '')
   );
+  // big text files are gzipped when asked for, and sent as-is otherwise
+  const gzPage = await fetch(BASE + '/about.html', { headers: { 'accept-encoding': 'gzip' } });
+  const plainPage = await fetch(BASE + '/about.html', {
+    headers: { 'accept-encoding': 'identity' },
+  });
+  ok(
+    'static files are gzipped on request and plain otherwise',
+    gzPage.headers.get('content-encoding') === 'gzip' &&
+      !plainPage.headers.get('content-encoding') &&
+      (await gzPage.text()) === (await plainPage.text())
+  );
   // Sign-up, bad credentials and sessions.
   console.log('Accounts');
   const A = new User('ann'),

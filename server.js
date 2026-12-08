@@ -6,7 +6,8 @@
 const http = require('node:http'),
   fs = require('node:fs'),
   path = require('node:path'),
-  crypto = require('node:crypto');
+  crypto = require('node:crypto'),
+  zlib = require('node:zlib');
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./progress.js');
@@ -1035,9 +1036,16 @@ function isBlockedPath(decoded) {
 function sendFile(req, res, file) {
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) return error(res, 404, 'Not found.');
+    // gzip the text types when the browser takes it, the big json/js files shrink about 5x (production gets this from cloudflare)
+    const gz =
+      stat.size > 1024 &&
+      /\.(html|css|js|mjs|json|svg|webmanifest|txt)$/.test(file) &&
+      /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     res.writeHead(200, {
       'content-type': mime[path.extname(file)] || 'application/octet-stream',
-      'content-length': stat.size,
+      ...(gz
+        ? { 'content-encoding': 'gzip', vary: 'Accept-Encoding' }
+        : { 'content-length': stat.size }),
       'cache-control': 'no-cache',
       'x-content-type-options': 'nosniff',
       // same set the production worker sends (worker/index.js SECURITY)
@@ -1047,6 +1055,10 @@ function sendFile(req, res, file) {
       'content-security-policy': CSP,
     });
     if (req.method === 'HEAD') res.end();
+    else if (gz)
+      fs.createReadStream(file)
+        .pipe(zlib.createGzip({ level: 5 }))
+        .pipe(res);
     else fs.createReadStream(file).pipe(res);
   });
 }
