@@ -83,23 +83,51 @@
       if (!p || !done(p)) break;
       streak++;
     }
-    $('dyStreak').textContent = streak
-      ? 'Streak: ' + streak + (streak === 1 ? ' daf' : ' dafim') + ' in a row.'
-      : 'No streak yet. Learn today’s daf to start one.';
+    // any-daf streak: days in a row on which you learned something, in any tractate
+    var anyDays = progress.streakOf(progress.activeDays(), iso(now)),
+      parts = [];
+    if (anyDays)
+      parts.push(
+        'Learning streak: ' + anyDays + (anyDays === 1 ? ' day' : ' days') + ' in a row (any daf).'
+      );
+    if (streak)
+      parts.push('Daf Yomi streak: ' + streak + (streak === 1 ? ' daf' : ' dafim') + ' in a row.');
+    $('dyStreak').textContent = parts.length
+      ? parts.join(' ')
+      : 'No streak yet. Learn any daf today to start one.';
     // the last 14 days that are not learned
     var list = $('dyBehindList'),
       missed = 0,
       seen = 0;
     list.replaceChildren();
+    var missedList = [];
     for (var k = 1; k <= 14; k++) {
       var q = parse(cal.daf[idx - k]);
       if (!q) continue;
       seen++;
       if (!done(q)) {
         missed++;
+        missedList.push(q);
         list.appendChild(row(addDays(now, -k), q, false));
       }
     }
+    // one tap to mark all of them learned, with a second tap to confirm so it cannot happen by accident
+    var catchUp = $('dyCatchUp');
+    catchUp.hidden = !missedList.length;
+    catchUp.textContent = 'I learned these: mark all ' + missedList.length + ' as learned';
+    catchUp.dataset.armed = '';
+    catchUp.onclick = function () {
+      if (!catchUp.dataset.armed) {
+        catchUp.dataset.armed = '1';
+        catchUp.textContent = 'Tap again to mark ' + missedList.length + ' dafim (both sides) learned';
+        return;
+      }
+      missedList.forEach(function (p) {
+        progress.setLearned(p.title, p.num + 'a', true);
+        progress.setLearned(p.title, p.num + 'b', true);
+      });
+      render();
+    };
     $('dyBehindNote').textContent = missed
       ? missed + ' of the last ' + seen + ' dafim are not marked learned (both sides).'
       : 'Nothing missed in the last ' + seen + ' days.';

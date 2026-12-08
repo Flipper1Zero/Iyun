@@ -61,7 +61,10 @@ try {
   await page.goto(BASE + '/daf-yomi.html');
   await page.waitForSelector('#dyToday:not([hidden])', { timeout: 15000 });
   console.log('Daf Yomi page');
-  ok('the page is styled (stylesheets linked)', (await page.$$eval('link[rel=stylesheet]', (l) => l.length)) >= 3);
+  ok(
+    'the page is styled (stylesheets linked)',
+    (await page.$$eval('link[rel=stylesheet]', (l) => l.length)) >= 3
+  );
   ok(
     "today's daf is the one in the calendar",
     (await page.textContent('#dyTodayName')) === today.name + ' ' + today.num,
@@ -94,7 +97,12 @@ try {
   ok(
     'the button and streak update',
     (await page.getAttribute('#dyMark', 'aria-pressed')) === 'true' &&
-      /Streak: 1 daf in a row/.test(await page.textContent('#dyStreak'))
+      /Daf Yomi streak: 1 daf in a row/.test(await page.textContent('#dyStreak'))
+  );
+  ok(
+    'the learning streak line shows too',
+    /Learning streak: 1 day in a row/.test(await page.textContent('#dyStreak')),
+    await page.textContent('#dyStreak')
   );
   // yesterday done too -> streak 2 and it leaves the missed list
   await page.evaluate(
@@ -105,7 +113,7 @@ try {
     [yest.name, yest.num]
   );
   await page.waitForFunction(
-    () => /Streak: 2/.test(document.getElementById('dyStreak').textContent),
+    () => /Daf Yomi streak: 2/.test(document.getElementById('dyStreak').textContent),
     null,
     { timeout: 5000 }
   );
@@ -119,20 +127,48 @@ try {
     [yest.name, yest.num]
   );
   await page.waitForFunction(
-    () => /Streak: 1/.test(document.getElementById('dyStreak').textContent),
+    () => /Daf Yomi streak: 1/.test(document.getElementById('dyStreak').textContent),
     null,
     { timeout: 5000 }
   );
   ok('one side alone does not count as learned', (await page.$$('#dyBehindList li')).length === 14);
   await page.click('#dyMark');
   ok('tapping again clears it', (await page.getAttribute('#dyMark', 'aria-pressed')) === 'false');
+  // catch-up: one button marks every missed daf of the last 14 days, after a second tap to confirm
+  ok(
+    'the catch-up button is offered with the missed count',
+    !(await page.$eval('#dyCatchUp', (e) => e.hidden)) &&
+      /mark all 14/.test(await page.textContent('#dyCatchUp')),
+    await page.textContent('#dyCatchUp')
+  );
+  await page.click('#dyCatchUp');
+  ok(
+    'the first tap only asks to confirm and learns nothing',
+    /Tap again/.test(await page.textContent('#dyCatchUp')) &&
+      (await page.$$('#dyBehindList li')).length === 14
+  );
+  await page.click('#dyCatchUp');
+  ok(
+    'the second tap marks them all learned',
+    (await page.$$('#dyBehindList li')).length === 0 &&
+      (await page.$eval('#dyCatchUp', (e) => e.hidden))
+  );
   // Daf Yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
   await page.goto(BASE + '/index.html');
-  ok('the home hero links to the Daf Yomi page', (await page.$$eval('.hero-shortcuts a[href="daf-yomi.html"]', (a) => a.length)) === 1);
-  ok('and so does the header menu', (await page.$$eval('.header-actions a[href="daf-yomi.html"]', (a) => a.length)) === 1);
+  ok(
+    'the home hero links to the Daf Yomi page',
+    (await page.$$eval('.hero-shortcuts a[href="daf-yomi.html"]', (a) => a.length)) === 1
+  );
+  ok(
+    'and so does the header menu',
+    (await page.$$eval('.header-actions a[href="daf-yomi.html"]', (a) => a.length)) === 1
+  );
   for (const f of ['about', 'notes', 'chavruta', 'privacy', 'terms', 'review']) {
     await page.goto(BASE + '/' + f + '.html');
-    ok(f + ' page has Daf Yomi in its top menu', (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) === 1);
+    ok(
+      f + ' page has Daf Yomi in its top menu',
+      (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) === 1
+    );
   }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
