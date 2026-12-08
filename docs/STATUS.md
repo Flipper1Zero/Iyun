@@ -11,12 +11,12 @@ Single place to resume from. Updated with each stage. Status words are used stri
 
 | Item | State |
 | --- | --- |
-| Live site service worker | `v7` (checked again 2026-12-07) |
-| `main` service worker | `v43` |
-| What that means | The live site is about thirty-six releases behind `main`. It does not have the Daf Yomi page (404), the phone single-column reader, phrase notes, shiur rooms, the dictionary card, or compare. |
-| Why it is not deployed | **Blocked.** This environment has no Cloudflare credentials (`wrangler whoami`: not authenticated), and the proxy refuses `gh api` calls under `actions/` (secrets, dispatch), so the Deploy workflow cannot be started from here. |
-| What unblocks it | Someone with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` runs Actions, Deploy, Run workflow. The workflow applies D1 migrations (including `0003_shiur_assignments.sql`, new tables only) and rebuilds the library. The dictionary is built by `scripts/fetch-jastrow.mjs` + `scripts/build-lexicon.mjs` and is not in `deploy.yml` yet (see backlog). |
-| Rollback | R2 objects are overwritten in place. Before a deploy, note the current `sw.js` version and the Worker version (`wrangler deployments list`). The Worker can be rolled back with `wrangler rollback`. The D1 migration only adds tables. |
+| Live site service worker | `v74` (checked 2026-12-08) |
+| `main` service worker | `v74` |
+| What that means | Deployed 2026-12-08 from `main` after PR #85 merged: D1 migrations 0003 to 0006 applied, Worker `orbitdodge-mercava` deployed (classrooms on), 8,347 site files uploaded to R2 (drafts withheld). |
+| Checked live | `daf-yomi.html` shows Nach Yomi and Amud Yomi; a daf page loads text; `/api/status` answers 200 with classrooms on; `/api/auth/signup` rejects an empty body with 400; `verify-library` on the live host: 2,136 checked, 0 missing. Not checked live: signing in, classrooms with real accounts, the Worker `ADMIN_KEY` secret (set or not is unknown from here), offline mode on a returning visitor. |
+| Known cosmetic issue | Cloudflare's injected analytics beacon is blocked by the site's `script-src 'self'` policy, so the browser console shows two CSP errors per page. Turn off Web Analytics for the site in the Cloudflare dashboard, or leave it; nothing on the page breaks. |
+| Rollback | Note the previous Worker version before the next deploy (`wrangler deployments list`). The Worker can be rolled back with `wrangler rollback`. R2 objects are overwritten in place. The migrations only add tables and columns. |
 
 ## Findings from the two persona runs (simulated, real browser)
 
