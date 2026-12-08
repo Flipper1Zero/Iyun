@@ -62,7 +62,7 @@ Everything the code can do without the live site is merged. The work now is gett
 1. A private channel for safety reports and parent or school requests. Today they use the public issues page.
 2. Right-to-left mirroring on the other pages (only the compare bar and picker mirror).
 3. One consistent page-title brand ("Iyun" versus "Torah study").
-4. Dictionary: inflected Aramaic forms do not find their headword yet, and the other Sefaria dictionaries have no license check yet.
+4. Dictionary: noun endings and prefixes are already tried (as labeled guesses); verb conjugation is not mapped, and the other Sefaria dictionaries have no license check yet.
 5. Magnification testing and a student trial.
 
 ### Done

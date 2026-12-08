@@ -45,6 +45,6 @@ The builder refuses a file with no license, skips entries without a headword or 
 
 ## Not done yet
 
-- Mapping Aramaic inflection (plural endings, verb forms) to headwords. Only prefixes are tried, so an inflected form such as בערבין gets no card even though its root is in the dictionary.
+- Verb conjugation. Prefixes (ו ה ד ב ל מ כ ש, one or two) and a few noun endings (plural ים and ות, ין, definite א, תא, ה) are tried, and every such match is labeled as a guess on the card. Verb forms are not mapped to roots, because guessing those would show wrong entries.
 - Sefaria's Klein and Ben Yehuda dictionaries and "A Dictionary of the Talmud" are in the same dump, but their licenses were not checked, so they are not built.
 - The definitions are Jastrow's own, in English, with his abbreviations. Nothing was edited or translated.
