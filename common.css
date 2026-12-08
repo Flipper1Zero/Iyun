@@ -239,11 +239,19 @@ button:focus:not(:focus-visible) {
   .footer-links a,
   .sub-link,
   #footerSignIn,
-  #footerSignUp {
+  #footerSignUp,
+  .footer-links button {
     display: inline-block;
     padding: 9px 6px;
   }
   .sub-link {
     display: block;
+  }
+}
+@media (pointer: coarse) {
+  .home-footer button,
+  .library-head .chrome-button {
+    min-height: 36px;
+    padding-block: 8px;
   }
 }
