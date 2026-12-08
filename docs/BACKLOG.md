@@ -59,7 +59,7 @@ Ordering rule: anything that stops a student from reading or finding a daf comes
 1. ~~Dictionary in production~~: decided, use Sefaria's Jastrow. The Deploy workflow builds it and verifies the shards (docs/DICTIONARY.md). Live once someone runs Deploy.
 2. **Deploy** (live site is a stale v7 build): the owner will supply the Cloudflare token and account id (repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID); then run the Deploy workflow.
 3. ~~Draft markup policy~~: decided, drafts are not shipped in the public build (`scripts/build-site.mjs`; `IYUN_INCLUDE_DRAFTS=1` for preview builds; `test:public-build`). The Node dev server and the review tool still read them from the repo.
-4. **Classroom and invite flows**: built and tested (docs/CLASSROOMS.md), plus a download-my-data export (PR #61). Still off by default (`CLASSROOMS_ENABLED`). The owner is arranging a lawyer's review of docs/POLICY-DRAFTS.md; turn the flag on only after that.
+4. ~~Classroom and invite flows~~: the owner's lawyer reviewed the policy text (owner's report). Published on the privacy and terms pages with age 13, retention until the teacher or account deletes, contact via the public issues page; `CLASSROOMS_ENABLED` is on in `wrangler.jsonc`, live once Deploy runs. A private safety-report channel does not exist yet.
 
 ### Waiting on ChatGPT (Hebrew and UI wording)
 
