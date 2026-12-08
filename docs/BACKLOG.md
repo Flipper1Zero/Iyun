@@ -59,16 +59,16 @@ Ordering rule: anything that stops a student from reading or finding a daf comes
 1. ~~Dictionary in production~~: decided, use Sefaria's Jastrow. The Deploy workflow builds it and verifies the shards (docs/DICTIONARY.md). Live once someone runs Deploy.
 2. **Deploy** (live site is a stale v7 build): the owner will supply the Cloudflare token and account id (repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID); then run the Deploy workflow.
 3. ~~Draft markup policy~~: decided, drafts are not shipped in the public build (`scripts/build-site.mjs`; `IYUN_INCLUDE_DRAFTS=1` for preview builds; `test:public-build`). The Node dev server and the review tool still read them from the repo.
-4. **Classroom and invite flows**: need legal review (docs/CLASSROOMS.md, docs/POLICY-DRAFTS.md) and a second authorized test account.
+4. **Classroom and invite flows**: built and tested (docs/CLASSROOMS.md), plus a download-my-data export (PR #61). Still off by default (`CLASSROOMS_ENABLED`). The owner is arranging a lawyer's review of docs/POLICY-DRAFTS.md; turn the flag on only after that.
 
 ### Waiting on ChatGPT (Hebrew and UI wording)
 
 1. ~~Hebrew chrome for the compare page~~: done at the owner's request (the wording was drafted by the assistant, so it still wants a Hebrew editor's pass; strings are the `compare.*` keys in `i18n.js`). The bar and picker mirror right to left; the other pages still do not.
 2. A consistent page-title brand ("Iyun" versus "Torah study" appear on different pages).
 
-### Needs real devices or people
+### Real devices and people
 
-Real-phone and screen-reader passes, magnification, and a student trial. Headless Chromium cannot stand in for these.
+The owner reports phone and screen-reader testing is done and looks good (2026-12-08). No details were recorded, so this file does not claim specific devices or readers; STATUS.md keeps those rows as the owner's report. Magnification and a student trial are still open.
 
 ### Not started on purpose
 
