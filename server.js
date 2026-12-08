@@ -484,7 +484,22 @@ async function sendContact(req, res) {
   db.prepare(
     'INSERT INTO contact_messages(id,kind,body,reply_to,created_at) VALUES(?,?,?,?,?)'
   ).run(crypto.randomBytes(12).toString('hex'), kind, text, replyTo, new Date().toISOString());
+  notifyContact(kind);
   return send(res, 200, { ok: true });
+}
+// An optional ping so someone notices a new private message: POSTs a short notice (the kind only, never the message text or the
+// reply address) to CONTACT_WEBHOOK_URL, which can be a Slack, Discord or ntfy address. Failures are ignored.
+function notifyContact(kind) {
+  const url = process.env.CONTACT_WEBHOOK_URL;
+  if (!url || !/^https?:\/\//.test(url)) return;
+  const text =
+    'New private message on Iyun (' + kind + '). Read it with the admin key at /api/admin/contact.';
+  fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text, content: text }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => {});
 }
 function listContact(req, res) {
   if (!adminOk(req)) return error(res, 404, 'API route not found.');

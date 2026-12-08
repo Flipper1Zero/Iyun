@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import http from 'node:http';
 import { spawn } from 'node:child_process';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = Object.fromEntries(
@@ -15,7 +16,9 @@ const args = Object.fromEntries(
 );
 let BASE = args.base,
   srv = null,
-  data = null;
+  data = null,
+  hook = null,
+  hookGot = [];
 const ADMIN = args['admin-key'] || 'api-test-admin';
 // No --base given: start our own server on a random port with throwaway data,
 // so the run never touches real data or a dev server.
@@ -23,6 +26,17 @@ if (!BASE) {
   const PORT = 8400 + Math.floor(Math.random() * 90);
   BASE = 'http://127.0.0.1:' + PORT;
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'api-'));
+  // a tiny receiver for the contact webhook, so the test can see what would be sent
+  hookGot = [];
+  hook = http.createServer((req, res) => {
+    let b = '';
+    req.on('data', (c) => (b += c));
+    req.on('end', () => {
+      hookGot.push(b);
+      res.end('ok');
+    });
+  });
+  await new Promise((r) => hook.listen(0, '127.0.0.1', r));
   srv = spawn(process.execPath, ['server.js'], {
     cwd: root,
     env: {
@@ -31,6 +45,7 @@ if (!BASE) {
       HOST: '127.0.0.1',
       IYUN_DATA_DIR: data,
       ADMIN_KEY: ADMIN,
+      CONTACT_WEBHOOK_URL: 'http://127.0.0.1:' + hook.address().port + '/',
       CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
     },
     stdio: 'ignore',
@@ -732,6 +747,15 @@ try {
       replyTo: 'parent@example.com',
     });
     ok('anyone can send a private message without signing in', sent.status === 200 && sent.json.ok);
+    await wait(500);
+    if (hook)
+      ok(
+        'the webhook is told a message arrived, with its kind but not its text or reply address',
+        hookGot.length === 1 &&
+          /\(safety\)/.test(hookGot[0]) &&
+          !/outside the class|parent@example/.test(hookGot[0]),
+        hookGot.join(' | ')
+      );
     ok('the public cannot read them', (await anon.call('GET', 'admin/contact')).status === 404);
     const key = ADMIN;
     if (key) {

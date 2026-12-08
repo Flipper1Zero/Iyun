@@ -379,6 +379,23 @@ async function api(req, env) {
         new Date().toISOString()
       )
       .run();
+    // an optional ping so someone notices a new private message: only the kind goes out, never the text or the reply address
+    if (/^https?:\/\//.test(env.CONTACT_WEBHOOK_URL || '')) {
+      const text =
+        'New private message on Iyun (' +
+        kind +
+        '). Read it with the admin key at /api/admin/contact.';
+      try {
+        await fetch(env.CONTACT_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text, content: text }),
+          signal: AbortSignal.timeout(3000),
+        });
+      } catch {
+        /* the message is saved either way */
+      }
+    }
     return json(200, { ok: true });
   }
   if (p === '/api/admin/contact' && m === 'GET') {
