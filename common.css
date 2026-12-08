@@ -255,3 +255,15 @@ button:focus:not(:focus-visible) {
     padding-block: 8px;
   }
 }
+/* inputs that hide their own outline show the focus ring on the box around them */
+.find-bar:focus-within,
+.search-top:focus-within {
+  outline: 2px solid #3d93ed;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .find-bar:focus-within,
+  .search-top:focus-within {
+    outline-color: Highlight;
+  }
+}
