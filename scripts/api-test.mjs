@@ -80,6 +80,7 @@ class User {
       name: this.name,
       email: this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com',
       password: 'password-' + this.name,
+      ageConfirmed: true,
     });
     this.id = r.json.user?.id;
     return r.status === 200 || r.status === 201;
@@ -618,6 +619,7 @@ try {
         name: 'off',
         email: 'off' + Date.now() + '@example.com',
         password: 'password-off1',
+        ageConfirmed: true,
       }),
     });
     const ck = /iyun_session=([^;]*)/.exec(su.headers.get('set-cookie') || '')?.[1];
@@ -634,6 +636,21 @@ try {
     } catch {}
   }
 
+  console.log('Age statement at sign-up');
+  {
+    // one call only: sign-ups and wrong passwords share one small rate limit, and every other sign-up in this file sends the statement
+    const anon = new User('anon9');
+    const r = await anon.call('POST', 'auth/signup', {
+      name: 'nobody',
+      email: 'nobody' + Date.now() + '@example.com',
+      password: 'password-nobody',
+    });
+    ok(
+      'sign-up without the age statement is refused',
+      r.status === 400 && /age statement/.test(r.json.error || ''),
+      JSON.stringify(r)
+    );
+  }
   console.log('Private contact');
   {
     const anon = new User('anon8');

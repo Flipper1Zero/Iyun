@@ -254,6 +254,7 @@ async function api(req, env) {
       password.length > 200
     )
       return fail(400, 'Enter a name, valid email, and password of at least eight characters.');
+    if (d.ageConfirmed !== true) return fail(400, 'Please confirm the age statement to create an account.');
     if (await env.DB.prepare('SELECT 1 AS x FROM users WHERE email=?').bind(email).first())
       return fail(409, 'An account with this email already exists.');
     const salt = rand(24),

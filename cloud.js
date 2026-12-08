@@ -236,10 +236,10 @@
     });
     return startSession(data.user);
   };
-  cloud.signUp = async function (name, email, password) {
+  cloud.signUp = async function (name, email, password, ageConfirmed) {
     const data = await request('auth/signup', {
       method: 'POST',
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, ageConfirmed: ageConfirmed === true }),
     });
     return startSession(data.user);
   };

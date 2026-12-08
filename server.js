@@ -367,6 +367,7 @@ async function signUp(req, res) {
     password.length > 200
   )
     return error(res, 400, 'Enter a name, valid email, and password of at least eight characters.');
+  if (d.ageConfirmed !== true) return error(res, 400, 'Please confirm the age statement to create an account.');
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email))
     return error(res, 409, 'An account with this email already exists.');
   const salt = crypto.randomBytes(24).toString('hex'),
