@@ -119,7 +119,8 @@
     catchUp.onclick = function () {
       if (!catchUp.dataset.armed) {
         catchUp.dataset.armed = '1';
-        catchUp.textContent = 'Tap again to mark ' + missedList.length + ' dafim (both sides) learned';
+        catchUp.textContent =
+          'Tap again to mark ' + missedList.length + ' dafim (both sides) learned';
         return;
       }
       missedList.forEach(function (p) {
@@ -139,6 +140,62 @@
       if (r) next.appendChild(row(addDays(now, n), r, false));
     }
   }
+  // a daily repeating calendar event as an .ics file (floating local time, so it rings at that hour wherever you are)
+  function makeIcs(time, link, now) {
+    var m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time || '');
+    if (!m) return null;
+    var d = now || new Date(),
+      p2 = function (n) {
+        return (n < 10 ? '0' : '') + n;
+      },
+      day = '' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()),
+      stamp =
+        d.getUTCFullYear() +
+        p2(d.getUTCMonth() + 1) +
+        p2(d.getUTCDate()) +
+        'T' +
+        p2(d.getUTCHours()) +
+        p2(d.getUTCMinutes()) +
+        p2(d.getUTCSeconds()) +
+        'Z';
+    return [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Iyun//Daf Yomi reminder//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:iyun-daily-daf-reminder@iyun',
+      'DTSTAMP:' + stamp,
+      'DTSTART:' + day + 'T' + m[1] + m[2] + '00',
+      'DURATION:PT15M',
+      'RRULE:FREQ=DAILY',
+      'SUMMARY:Learn today\u2019s daf',
+      'DESCRIPTION:Open ' + link,
+      'URL:' + link,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Learn today\u2019s daf',
+      'TRIGGER:PT0M',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+      '',
+    ].join('\r\n');
+  }
+  window.IYUN_DAFYOMI = { makeIcs: makeIcs };
+  $('dyRemindBtn').addEventListener('click', function () {
+    var ics = makeIcs($('dyRemindTime').value, location.origin + '/daf-yomi.html');
+    if (!ics) {
+      $('dyStatus').textContent = 'Pick a time first.';
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'iyun-daily-daf.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
   if (!lib || !progress) {
     $('dyStatus').textContent = 'This page needs the site scripts to load.';
     return;
