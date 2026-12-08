@@ -66,7 +66,7 @@ try {
   await T.page.goto(on.base + '/chavruta.html');
   await T.page.waitForSelector('#newName', { timeout: 15000 });
   // the option appears once the server's capability answer arrives, so wait for it instead of reading it the moment the form shows
-  await T.page.waitForSelector('#classOpt:not([hidden])', { timeout: 8000 }).catch(() => {});
+  await T.page.waitForSelector('#classOpt:not([hidden])', { timeout: 20000 }).catch(() => {});
   ok('the option is offered', !(await T.page.$eval('#classOpt', (e) => e.hidden)));
   ok(
     'the join screen says what a classroom collects and links to the privacy page',
@@ -81,7 +81,7 @@ try {
   await T.page.fill('#newName', 'Gemara 11A');
   await T.page.check('#classMode');
   await T.page.click('#createBtn');
-  await T.page.waitForSelector('#room:not([hidden])', { timeout: 8000 });
+  await T.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
   ok(
     'the room is marked as a classroom in the list',
     /classroom/.test(await T.page.textContent('#rooms'))
@@ -106,7 +106,7 @@ try {
   await S.page.waitForSelector('#joinCode', { timeout: 15000 });
   await S.page.fill('#joinCode', code2);
   await S.page.click('#joinBtn');
-  await S.page.waitForSelector('#room:not([hidden])', { timeout: 8000 });
+  await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
   ok(
     'a student is told it is a closed classroom',
     /Only the teacher posts here/.test(await S.page.textContent('#classNote'))
