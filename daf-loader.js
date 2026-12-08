@@ -196,6 +196,9 @@
       /* no checks recorded */
     }
     fillPicker(names, window.IYUN_TRACTATE);
+    // the jump box suggests a daf of the tractate being read, not always Shabbat
+    var jumpBox = document.getElementById('dafJump');
+    if (jumpBox && window.IYUN_TRACTATE) jumpBox.placeholder = window.IYUN_TRACTATE + ' 10a';
     // the save for offline control in the control center (offline-packs.js)
     var packSlot = document.getElementById('packSlot');
     if (packSlot && window.IYUN_PACKS)
