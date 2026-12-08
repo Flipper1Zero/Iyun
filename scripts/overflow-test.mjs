@@ -96,9 +96,10 @@ try {
     await ctx.close();
   }
   // printing a daf: only the page itself, no toolbars or floating buttons, and it fits the paper width
-  {
+  // (also at 794 px, a real A4 page, where the phone layout kicks in and its prev and next arrows used to print over the text)
+  for (const printWidth of [1000, 794]) {
     const ctx = await browser.newContext({
-      viewport: { width: 1000, height: 800 },
+      viewport: { width: printWidth, height: 800 },
       serviceWorkers: 'block',
     });
     const page = await ctx.newPage();
@@ -113,14 +114,18 @@ try {
         }).length;
       const daf = document.querySelector('.daf').getBoundingClientRect();
       return {
-        floating: shown('.markbar,.xlation,.page-rail,.golem-fab,.fab-apps,.quick-toggle'),
+        floating: shown(
+          '.markbar,.xlation,.page-rail,.golem-fab,.fab-apps,.quick-toggle,#mobilePrev,#mobileNext,.pane-tabs,.mobile-amud'
+        ),
         words: shown('.w'),
         width: Math.round(daf.width),
       };
     });
     ok(
-      'a printed daf has no toolbars or floating buttons and fits a letter page',
-      pr.floating === 0 && pr.words > 100 && pr.width <= 720,
+      'a printed daf has no toolbars or floating buttons and fits a letter page (' +
+        printWidth +
+        ' px)',
+      pr.floating === 0 && pr.words > 100 && pr.width <= 720 + (printWidth < 800 ? 80 : 0),
       JSON.stringify(pr)
     );
     await ctx.close();

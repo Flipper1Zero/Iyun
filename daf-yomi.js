@@ -25,9 +25,15 @@
   }
   // "Sanhedrin 15" -> { title, name, num }, anything else (a mishnah entry) is skipped
   function parse(ref) {
-    var m = /^(.*?)\s+(\d{1,3})$/.exec(ref || '');
+    var m = /^(.*?)\s+(\d{1,3})(a?)$/.exec(ref || '');
     if (!m || /^Mishnah /.test(ref)) return null;
-    return { name: m[1], num: m[2], title: progress ? progress.titleFor(m[1]) : m[1] };
+    // the very last daf of Shas, Niddah 73a, has only one side
+    return {
+      name: m[1],
+      num: m[2],
+      onlyA: !!m[3],
+      title: progress ? progress.titleFor(m[1]) : m[1],
+    };
   }
   function url(p, side) {
     return 'gemara.html?tractate=' + encodeURIComponent(p.name) + '&daf=' + p.num + side;
@@ -36,7 +42,7 @@
     return (
       !!progress &&
       progress.isLearned(p.title, p.num + 'a') &&
-      progress.isLearned(p.title, p.num + 'b')
+      (p.onlyA || progress.isLearned(p.title, p.num + 'b'))
     );
   }
   function label(d) {
@@ -72,7 +78,7 @@
     mark.onclick = function () {
       var on = !done(today);
       progress.setLearned(today.title, today.num + 'a', on);
-      progress.setLearned(today.title, today.num + 'b', on);
+      if (!today.onlyA) progress.setLearned(today.title, today.num + 'b', on);
       render();
     };
     // streak: consecutive learned dafim ending today, or yesterday if today is not done yet
@@ -125,13 +131,43 @@
       }
       missedList.forEach(function (p) {
         progress.setLearned(p.title, p.num + 'a', true);
-        progress.setLearned(p.title, p.num + 'b', true);
+        if (!p.onlyA) progress.setLearned(p.title, p.num + 'b', true);
       });
       render();
     };
     $('dyBehindNote').textContent = missed
       ? missed + ' of the last ' + seen + ' dafim are not marked learned (both sides).'
       : 'Nothing missed in the last ' + seen + ' days.';
+    // the siyum: the next day the calendar reaches the last daf of Shas (Niddah 73), and how many amudim this device has marked
+    var end = -1;
+    for (var e = idx; e < cal.daf.length; e++)
+      if (/^Niddah 73a?$/.test(cal.daf[e])) {
+        end = e;
+        break;
+      }
+    if (end >= 0) {
+      var left = end - idx;
+      $('dySiyum').hidden = false;
+      $('dySiyumText').textContent =
+        left === 0
+          ? 'Today is the siyum: Niddah 73 is the last daf of Shas.'
+          : 'The siyum of this cycle (Niddah 73) is ' +
+            label(addDays(now, left)) +
+            ', ' +
+            left +
+            (left === 1 ? ' day' : ' days') +
+            ' from now.';
+      var marked = 0;
+      progress.tractates().forEach(function (r) {
+        marked += Object.keys(r.learned).length;
+      });
+      $('dyTotal').textContent = marked
+        ? 'You have marked ' +
+          marked +
+          (marked === 1 ? ' amud' : ' amudim') +
+          ' learned on this device, in any tractate.'
+        : 'Marks you make while learning count here.';
+    }
     // the coming week
     var next = $('dyNextList');
     next.replaceChildren();
