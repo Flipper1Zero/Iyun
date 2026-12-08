@@ -38,6 +38,7 @@ Rollback: the column is harmless if the old code runs against it. To go back, de
 ## Permissions
 
 - Teacher = the room owner. Student = any other member. There is no separate administrator role yet; site-wide moderation is the existing `ADMIN_KEY` routes (reports of public source sheets).
+- A private contact form on the privacy page (`/api/contact`, admin-only reading) takes safety reports and parent or school requests.
 - Not built: a school-wide account or roster, co-teachers, per-student blocking or message reporting (students cannot post, so there is nothing to report in a closed classroom), age or consent collection (see the drafts), data export for a parent or school.
 
 ## Tests

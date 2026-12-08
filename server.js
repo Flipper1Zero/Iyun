@@ -33,6 +33,8 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS sheets_user_idx ON sheets(user_id,created_at)',
   'CREATE TABLE IF NOT EXISTS sheet_reports(sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,reporter TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(sheet_id,reporter))',
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
+  // private contact messages (same as migrations/0005_contact.sql)
+  "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
   // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
   'CREATE TABLE IF NOT EXISTS room_passages(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,ref TEXT NOT NULL,segment INTEGER NOT NULL,url TEXT NOT NULL,shared_at TEXT NOT NULL)',
   'CREATE INDEX IF NOT EXISTS room_passages_idx ON room_passages(room_id,shared_at)',
@@ -301,6 +303,10 @@ async function api(req, res, url) {
   const sheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})(\/report)?$/.exec(pathname);
   if (sheetRoute && method === 'GET' && !sheetRoute[2]) return readSheet(req, res, sheetRoute[1]);
   if (sheetRoute && sheetRoute[2] && method === 'POST') return reportSheet(req, res, sheetRoute[1]);
+  if (pathname === '/api/contact' && method === 'POST') return sendContact(req, res);
+  if (pathname === '/api/admin/contact' && method === 'GET') return listContact(req, res);
+  const contactAdmin = /^\/api\/admin\/contact\/([0-9a-f]{12,40})$/.exec(pathname);
+  if (contactAdmin && method === 'POST') return handleContact(req, res, contactAdmin[1]);
   if (pathname === '/api/admin/reports' && method === 'GET') return listReports(req, res);
   const adminSheetRoute = /^\/api\/admin\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (adminSheetRoute && method === 'POST') return moderateSheet(req, res, adminSheetRoute[1]);
@@ -440,6 +446,46 @@ async function reportSheet(req, res, id) {
     db.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?').run(row.id);
     db.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3').run(row.id);
   }
+  return send(res, 200, { ok: true });
+}
+
+// Private contact form: a safety report or a parent or school request. No sign-in needed. Only the admin key reads it.
+const CONTACT_KINDS = ['safety', 'parent-school', 'other'];
+async function sendContact(req, res) {
+  const who = 'ip:' + sha(String(req.socket.remoteAddress || '')).slice(0, 16);
+  if (!limiter('contact:' + who, 5, 3600e3))
+    return error(res, 429, 'Too many messages. Try again later.');
+  const d = await body(req),
+    kind = CONTACT_KINDS.includes(d.kind) ? d.kind : 'other',
+    text = String(d.message || '')
+      .trim()
+      .slice(0, 3000),
+    replyTo = String(d.replyTo || '')
+      .trim()
+      .slice(0, 200);
+  if (text.length < 10) return error(res, 400, 'Please write a few words about what you need.');
+  db.prepare(
+    'INSERT INTO contact_messages(id,kind,body,reply_to,created_at) VALUES(?,?,?,?,?)'
+  ).run(crypto.randomBytes(12).toString('hex'), kind, text, replyTo, new Date().toISOString());
+  return send(res, 200, { ok: true });
+}
+function listContact(req, res) {
+  if (!adminOk(req)) return error(res, 404, 'API route not found.');
+  return send(res, 200, {
+    messages: db
+      .prepare(
+        'SELECT id,kind,body,reply_to AS replyTo,created_at AS createdAt,handled FROM contact_messages ORDER BY handled ASC,created_at DESC LIMIT 200'
+      )
+      .all(),
+  });
+}
+async function handleContact(req, res, id) {
+  if (!adminOk(req)) return error(res, 404, 'API route not found.');
+  const d = await body(req),
+    action = String(d.action || '');
+  if (action === 'handled') db.prepare('UPDATE contact_messages SET handled=1 WHERE id=?').run(id);
+  else if (action === 'delete') db.prepare('DELETE FROM contact_messages WHERE id=?').run(id);
+  else return error(res, 400, 'Action must be handled or delete.');
   return send(res, 200, { ok: true });
 }
 

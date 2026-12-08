@@ -33,13 +33,13 @@ Open question: whether school authorization is enough, and what notice the site 
 - A student can delete their account at any time (Settings, or `DELETE /api/account`); this deletes their data.
 - A teacher can remove a student, rotate the invite code, or delete the classroom, which deletes its questions, assignments and messages.
 - Retention: questions and messages are kept until the teacher deletes the classroom or the account that wrote them is deleted.
-- Parents and schools contact the project through its public GitHub issues page and are told not to post a student's personal details there.
+- Parents and schools use the private contact form on the privacy page (stored in the site database, readable only with the admin key), and are told not to use the public issues page for anything about a student.
 
 ## 6. Reporting and moderation
 
 - Teachers control all posting in a closed classroom, so students cannot post to each other.
 - Public source sheets can be reported; reports are reviewed with the admin key (existing behavior).
-- Safety reports use the same issues page. A private channel does not exist yet; adding one is the main open improvement.
+- Safety reports use the same private contact form.
 
 ## 7. Things this project cannot promise
 
