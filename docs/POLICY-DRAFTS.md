@@ -14,6 +14,7 @@ Plain list, to be repeated on the join screen:
 
 - Your name as your teacher sees it, and your email only for sign-in (never shown to other students).
 - Questions you choose to send your teacher, and messages your teacher posts.
+- Questions you choose to send the author of a published sheet, and the author's answers (only where the site has switched this on; seen only by you and that author, and deleted with either account or with the sheet).
 - If you turn it on: which assignments you opened or finished. Your teacher sees this only for assignments you chose to share.
 - Nothing is sold, shared with advertisers or used for profiling. There are no ads or third-party trackers.
 

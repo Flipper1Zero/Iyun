@@ -235,6 +235,7 @@ async function api(req, env) {
       server: true,
       ai: !!env.OPENAI_API_KEY,
       classrooms: env.CLASSROOMS_ENABLED === '1',
+      sheetQuestions: env.SHEET_QUESTIONS_ENABLED === '1',
     });
   if (p === '/api/auth/me' && m === 'GET') return json(200, { user: await currentUser(env, req) });
   if (p === '/api/auth/signup' && m === 'POST') {
@@ -298,7 +299,7 @@ async function api(req, env) {
   const sheetMatch = /^\/api\/sheets\/([0-9a-f]{12,40})(\/report)?$/.exec(p);
   if (sheetMatch && m === 'GET' && !sheetMatch[2]) {
     const row = await env.DB.prepare(
-      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
+      'SELECT s.id,s.title,s.body,s.created_at,s.hidden,s.user_id,s.room_id,s.dedication,s.allow_questions,u.name,(SELECT name FROM rooms WHERE id=s.room_id) AS room_name FROM sheets s JOIN users u ON u.id=s.user_id WHERE s.id=?'
     )
       .bind(sheetMatch[1])
       .first();
@@ -330,6 +331,7 @@ async function api(req, env) {
         hidden: !!row.hidden,
         mine: !!(me && me.id === row.user_id),
         dedication: row.dedication || '',
+        allowQuestions: !!row.allow_questions && env.SHEET_QUESTIONS_ENABLED === '1',
         classOnly: row.room_id ? row.room_name || 'a class that no longer exists' : '',
       },
     });
@@ -490,6 +492,9 @@ async function api(req, env) {
           "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
         ),
         messages: await all('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
+        sheetQuestions: await all(
+          'SELECT sheet_id,body,created_at,reply,replied_at FROM sheet_questions WHERE user_id=?'
+        ),
         questions: await all(
           'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
         ),
@@ -547,16 +552,131 @@ async function api(req, env) {
       dedication = String(d.dedication || '')
         .trim()
         .slice(0, 200),
-      roomId = d.roomId ? String(d.roomId) : null;
+      roomId = d.roomId ? String(d.roomId) : null,
+      allowQuestions = d.allowQuestions && env.SHEET_QUESTIONS_ENABLED === '1' ? 1 : 0;
     // a class-only sheet can only go to a class the author belongs to
     if (roomId && !(await isMember(env, roomId, u.id)))
       return fail(403, 'You are not in that class.');
     await env.DB.prepare(
-      'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication) VALUES(?,?,?,?,?,?,?)'
+      'INSERT INTO sheets(id,user_id,title,body,created_at,room_id,dedication,allow_questions) VALUES(?,?,?,?,?,?,?,?)'
     )
-      .bind(id, u.id, clean.title, clean.json, new Date().toISOString(), roomId, dedication)
+      .bind(
+        id,
+        u.id,
+        clean.title,
+        clean.json,
+        new Date().toISOString(),
+        roomId,
+        dedication,
+        allowQuestions
+      )
       .run();
     return json(201, { id, url: '/s/' + id });
+  }
+  // Questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too).
+  // The author sees every question on the sheet, a reader sees only their own and the replies to them.
+  const sheetQ =
+    /^\/api\/sheets\/([0-9a-f]{12,40})\/questions(?:\/([0-9a-f-]{36})(\/reply)?)?$/.exec(p);
+  if (sheetQ) {
+    if (env.SHEET_QUESTIONS_ENABLED !== '1')
+      return fail(404, 'Questions on sheets are not switched on.');
+    const sheetId = sheetQ[1],
+      qid = sheetQ[2],
+      isReply = !!sheetQ[3],
+      sheet = await env.DB.prepare(
+        'SELECT id,user_id,hidden,room_id,allow_questions FROM sheets WHERE id=?'
+      )
+        .bind(sheetId)
+        .first();
+    if (!sheet || sheet.hidden) return fail(404, 'This sheet does not exist or is hidden.');
+    const author = sheet.user_id === u.id;
+    // a class-only sheet is only open to its author and class members, so only they can ask
+    if (sheet.room_id && !author && !(await isMember(env, sheet.room_id, u.id)))
+      return fail(403, 'This sheet is shared with a class you are not in.');
+    const shape = (r) => ({
+      id: r.id,
+      body: r.body,
+      created_at: r.created_at,
+      reply: r.reply,
+      replied_at: r.replied_at,
+      name: author ? r.name : undefined,
+      mine: r.user_id === u.id,
+    });
+    if (!qid && m === 'GET') {
+      const rows = (
+        author
+          ? await env.DB.prepare(
+              'SELECT q.*,u.name FROM sheet_questions q JOIN users u ON u.id=q.user_id WHERE q.sheet_id=? ORDER BY q.created_at DESC LIMIT 200'
+            )
+              .bind(sheetId)
+              .all()
+          : await env.DB.prepare(
+              'SELECT * FROM sheet_questions WHERE sheet_id=? AND user_id=? ORDER BY created_at DESC LIMIT 50'
+            )
+              .bind(sheetId, u.id)
+              .all()
+      ).results;
+      return json(200, { questions: rows.map(shape), allowQuestions: !!sheet.allow_questions });
+    }
+    if (!qid && m === 'POST') {
+      if (author) return fail(400, 'This is your own sheet.');
+      if (!sheet.allow_questions)
+        return fail(403, 'The author has not turned on questions for this sheet.');
+      if (await limited(env, req, 'sheetq', 5, 3600e3, u.id))
+        return fail(429, 'You have asked several questions recently. Try again later.');
+      const text = String((await body(req)).body || '')
+        .trim()
+        .slice(0, 500);
+      if (!text) return fail(400, 'Write your question first.');
+      const open = (
+        await env.DB.prepare(
+          'SELECT COUNT(*) AS n FROM sheet_questions WHERE sheet_id=? AND user_id=? AND reply IS NULL'
+        )
+          .bind(sheetId, u.id)
+          .first()
+      ).n;
+      if (open >= 3) return fail(429, 'You already have three unanswered questions on this sheet.');
+      const id = crypto.randomUUID(),
+        at = new Date().toISOString();
+      await env.DB.prepare(
+        'INSERT INTO sheet_questions(id,sheet_id,user_id,body,created_at) VALUES(?,?,?,?,?)'
+      )
+        .bind(id, sheetId, u.id, text, at)
+        .run();
+      return json(201, {
+        question: shape({
+          id,
+          body: text,
+          created_at: at,
+          reply: null,
+          replied_at: null,
+          user_id: u.id,
+        }),
+      });
+    }
+    const q = qid
+      ? await env.DB.prepare('SELECT * FROM sheet_questions WHERE id=? AND sheet_id=?')
+          .bind(qid, sheetId)
+          .first()
+      : null;
+    if (!q) return fail(404, 'No such question.');
+    if (isReply && m === 'POST') {
+      if (!author) return fail(403, 'Only the sheet’s author can answer.');
+      const reply = String((await body(req)).reply || '')
+        .trim()
+        .slice(0, 1000);
+      if (!reply) return fail(400, 'Write an answer first.');
+      await env.DB.prepare('UPDATE sheet_questions SET reply=?,replied_at=? WHERE id=?')
+        .bind(reply, new Date().toISOString(), qid)
+        .run();
+      return json(200, { ok: true });
+    }
+    if (!isReply && m === 'DELETE') {
+      if (!author && q.user_id !== u.id) return fail(403, 'That is not your question.');
+      await env.DB.prepare('DELETE FROM sheet_questions WHERE id=?').bind(qid).run();
+      return json(200, { ok: true });
+    }
+    return fail(404, 'Not found.');
   }
   const ownSheetMatch = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(p);
   if (ownSheetMatch && m === 'DELETE') {

@@ -35,6 +35,7 @@ const srv = spawn(process.execPath, ['server.js'], {
     HOST: '127.0.0.1',
     IYUN_DATA_DIR: data,
     ADMIN_KEY: 'smoke-admin',
+    SHEET_QUESTIONS_ENABLED: '1',
   },
   stdio: 'ignore',
 });
@@ -506,6 +507,56 @@ try {
     'the author sees the dedication and the class-only notice',
     /In honor of the smoke class/.test(await pa.textContent('main')) &&
       /Shared only with members of Smoke class/.test(await pa.textContent('main'))
+  );
+  // questions on a sheet: the author opts in, a signed-in reader asks, the author answers, the reader sees the answer
+  await pa.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1&seg=3');
+  await wait(1200);
+  await pa.click('#sheetBtn');
+  await pa.goto(BASE + '/notes.html');
+  await wait(900);
+  ok(
+    'the questions option appears when the site has it on',
+    await pa.isVisible('#sheetAllowQuestions')
+  );
+  await pa.fill('#sheetTitle', 'Question sheet');
+  await pa.check('#sheetAllowQuestions');
+  await pa.click('#publish');
+  await wait(900);
+  const qHref = await pa.getAttribute('#publishMsg a', 'href');
+  const bobCtx = await ctx(),
+    bob = await bobCtx.newPage();
+  await bob.goto(BASE + '/');
+  await wait(300);
+  await signup(bob, 'bob');
+  await bob.goto(BASE + qHref);
+  await wait(900);
+  ok('a signed-in reader sees the question box', await bob.isVisible('#askText'));
+  await bob.fill('#askText', 'Where does this come from?');
+  await bob.click('#askSend');
+  await wait(900);
+  ok(
+    'the reader sees their own question afterwards',
+    /Where does this come from\?/.test(await bob.textContent('#askList'))
+  );
+  await pa.goto(BASE + qHref);
+  await wait(900);
+  ok(
+    'the author sees the question with the reader’s name',
+    /bob: Where does this come from\?/.test(await pa.textContent('#askList'))
+  );
+  await pa.fill('#askList textarea', 'Berakhot 2a');
+  await pa.click('#askList button:has-text("Answer")');
+  await wait(900);
+  await bob.goto(BASE + qHref);
+  await wait(900);
+  ok('the reader sees the answer', /Answer: Berakhot 2a/.test(await bob.textContent('#askList')));
+  const anon3 = await (await ctx()).newPage();
+  await anon3.goto(BASE + qHref);
+  await wait(900);
+  ok(
+    'a signed-out visitor is told to sign in and cannot see questions',
+    /Sign in from the home page/.test(await anon3.textContent('#askNote')) &&
+      !/Where does this come from/.test(await anon3.textContent('main'))
   );
   const sid = href.split('/').pop();
   let hidden = false;
