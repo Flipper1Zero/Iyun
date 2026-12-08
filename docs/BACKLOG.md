@@ -47,19 +47,20 @@ Assignment status counted the teacher as a student; a duplicate `classNote` id; 
 
 Only Hebrew finds text across the Talmud, because the Bavli files hold no English (the English strip exists for a few tractates). Real English search needs English text for every daf, which does not exist here and is not invented. What is built: a list of about 50 well known names and terms (shema, shabbat, tefillin, Rabbi Akiva, ...) in common English spellings, each mapped to its plain Hebrew word, so typing one searches the Hebrew and says what was searched. Any other English query says the text is Hebrew and suggests a known word.
 
-### Ranked to build next (no outside input needed)
+### Built from the persona findings (2026-12-08)
 
-1. Daf progress: marking Berakhot learned does not count toward the Daf Yomi streak, and the page says "No streak yet". Add a streak for any daf learned, keep the cycle view separate.
-2. Catch-up: one control to mark a run of recent dapim learned, instead of 14 separate links.
-3. English search: today only Hebrew finds anything. Search the English text where it exists and accept common transliterations of tractate and topic names.
-4. Teacher answers: a reply field on a student's question (only the teacher and that student see it).
-5. CSV export of assignment progress for students who chose to share.
-6. Live follow on the daf reader (today only the book reader has it; the daf reader's Live panel only works between tabs of one browser).
-7. Study cards: review across dapim instead of only on the daf they were made on.
-8. Printable handout: the printed daf puts the translation strip over the lower text.
-9. Unread indicator and clearer placement for chavruta chat; a chavrusa group should not read like a school class.
-10. Other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi) and a siyum or days-left view.
-11. Daily reminder (needs a decision: push, email or none).
+1. Any-daf learning streak, next to the Daf Yomi cycle streak (PR #74).
+2. One-tap catch-up for the last 14 days, with a confirming second tap (#74).
+3. English search: a glossary of about 50 well known words searched as Hebrew (#77); real English search needs English text that does not exist here.
+4. Teacher written replies to student questions (migration 0006).
+5. CSV download of shared assignment progress, listing only students who chose to share.
+6. Live follow on the daf reader (`daf-live.js`, in the Control Center), same group and modes as the book reader.
+7. Study cards: review all cards from every daf with spaced repetition (1, 2, 4, 8, 16 days).
+8. Printable handout: no phone-layout arrows or pane tabs printed on an A4 page.
+9. Siyum card on the Daf Yomi page: days to Niddah 73a, and how many amudim this device has marked.
+10. Reminders as a downloadable calendar file (no push, no email).
+
+Not built: other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi). There is no verified calendar for them in this project and dates are not guessed. Audio and licensed explanations are not added. "Who has not done the assignment" is unchanged by decision (students opt in).
 
 ### Decisions made by the assistant on the owner's behalf (2026-12-08, the owner said "you decide")
 

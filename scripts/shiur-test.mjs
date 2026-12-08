@@ -224,6 +224,31 @@ try {
   await A.page.click('#colMain .w >> nth=6');
   await A.page.click('#colMain .w >> nth=7');
   await B.page.waitForTimeout(1200);
+  // live follow on the daf reader: the leader changes daf and phrase, the follower goes along
+  console.log('Live follow on the daf');
+  await A.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('lead'));
+  await B.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('follow'));
+  ok(
+    'the Live chip shows the mode and is not hidden for a signed-in user',
+    (await B.page.textContent('#dafLiveChip')) === '● Live: following' &&
+      (await B.page.$eval('#liveBlock', (e) => !e.hidden))
+  );
+  await A.page.evaluate(() => window.IYUN_READER.openDaf('2b'));
+  await B.page.waitForFunction(() => window.IYUN_READER.daf().dafEn === '2b', null, {
+    timeout: 10000,
+  });
+  ok('when the leader turns to 2b the follower does too', true);
+  await A.page.evaluate(() => window.IYUN_READER.goSegment(3));
+  await B.page.waitForFunction(() => window.IYUN_READER.segment() === 3, null, { timeout: 10000 });
+  ok('and when the leader moves to phrase 4 the follower follows', true);
+  await B.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('off'));
+  await A.page.evaluate(() => window.IYUN_READER.openDaf('3a'));
+  await B.page.waitForTimeout(1500);
+  ok(
+    'a follower who switches Live off is not pulled along',
+    (await B.page.evaluate(() => window.IYUN_READER.daf().dafEn)) === '2b'
+  );
+  await A.page.evaluate(() => window.IYUN_CLOUD.setLiveMode('off'));
   ok(
     'someone reading ahead (follow off) is not pulled around',
     (await B.page.$('#colMain .w[data-pointer]')) === null

@@ -2165,6 +2165,15 @@
         })[0] || null
       );
     },
+    // opens another daf of this tractate by its name ("46b"); false when it is not in this edition
+    openDaf: function (dafEn) {
+      for (var n = 0; n < DAFS.length; n++)
+        if (DAFS[n].dafEn === dafEn) {
+          if (n !== curIdx) loadDaf(n);
+          return true;
+        }
+      return false;
+    },
     goSegment: function (i) {
       if (!D.translations.length) return;
       prefs.navMode = 'phrases';

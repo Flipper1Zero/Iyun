@@ -421,6 +421,17 @@
             device, and sync to your account when you are signed in.
           </p>
         </section>
+        <section class="ctl-block" id="liveBlock" hidden>
+          <h2 class="ctl-title">Live</h2>
+          <p class="hint">
+            Follow a partner or your rebbe through the daf, or lead and let them follow. It needs an
+            account and a group chosen on the Chavruta page.
+          </p>
+          <button type="button" id="dafLiveChip" class="btn secondary" aria-pressed="false">
+            ● Live: off
+          </button>
+          <p id="liveStatus" class="small" role="status"></p>
+        </section>
         <section class="ctl-block" id="offlineBlock">
           <h2 class="ctl-title">Offline</h2>
           <div id="packSlot"></div>
@@ -679,6 +690,7 @@
     <script src="sheet-draft.js"></script>
     <script src="search-list.js"></script>
     <script src="offline-packs.js"></script>
+    <script src="daf-live.js"></script>
     <script src="daf-loader.js"></script>
     <script src="lexicon.js"></script>
     <script src="shiur-pointer.js"></script>
