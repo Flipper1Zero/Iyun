@@ -56,9 +56,9 @@ Ordering rule: anything that stops a student from reading or finding a daf comes
 
 ### Waiting on the owner
 
-1. **Dictionary in production** (was backlog item 2): needs the source dump, license check and a decision on where built shards live, see docs/DICTIONARY.md. Until then word taps in production say the dictionary is unavailable.
-2. **Deploy** (live site is a stale v7 build): needs the Cloudflare token and account id.
-3. **Draft markup policy**: whether `draft` annotations should be served publicly. They currently are, behind the visible badge.
+1. ~~Dictionary in production~~: decided, use Sefaria's Jastrow. The Deploy workflow builds it and verifies the shards (docs/DICTIONARY.md). Live once someone runs Deploy.
+2. **Deploy** (live site is a stale v7 build): the owner will supply the Cloudflare token and account id (repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID); then run the Deploy workflow.
+3. ~~Draft markup policy~~: decided, drafts are not shipped in the public build (`scripts/build-site.mjs`; `IYUN_INCLUDE_DRAFTS=1` for preview builds; `test:public-build`). The Node dev server and the review tool still read them from the repo.
 4. **Classroom and invite flows**: need legal review (docs/CLASSROOMS.md, docs/POLICY-DRAFTS.md) and a second authorized test account.
 
 ### Waiting on ChatGPT (Hebrew and UI wording)

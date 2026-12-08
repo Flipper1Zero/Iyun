@@ -217,6 +217,10 @@ if (args.base) {
   ];
   for (const f of Object.values(namesIndex.books)) urls.push('/texts/b/' + f + '.json');
   for (const f of Object.values(namesIndex.dafs || {})) urls.push('/texts/daf/' + f + '.json');
+  // dictionary shards, only when the build made them
+  const lexDir = path.join(root, 'texts/lexicon');
+  if (namesIndex.lexicon && fs.existsSync(lexDir))
+    for (const f of fs.readdirSync(lexDir)) urls.push('/texts/lexicon/' + f);
   let i = 0,
     miss = [];
   await Promise.all(
