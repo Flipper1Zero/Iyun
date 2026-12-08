@@ -243,6 +243,11 @@ try {
   await wait(700);
   B.stream();
   await wait(700);
+  ok(
+    'a new invite code is 10 easy characters with no hyphen',
+    /^[a-hj-km-np-z2-9]{10}$/.test(room.code),
+    room.code
+  );
   const join = await B.call('POST', 'rooms/join', { code: room.code });
   ok('join with invite code', join.status === 200);
   await wait(700);
@@ -397,6 +402,10 @@ try {
   ok(
     'with no one sharing, the owner sees nobody',
     (await A.call('GET', R + 'assignments/' + as1.id + '/status')).json.shared.length === 0
+  );
+  ok(
+    'the member count for an assignment does not include the teacher',
+    (await A.call('GET', R + 'assignments/' + as1.id + '/status')).json.members === 1
   );
   ok(
     'students cannot read the roster',

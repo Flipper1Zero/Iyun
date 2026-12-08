@@ -87,6 +87,13 @@ function inTransaction(work) {
     throw e;
   }
 }
+// invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
+const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
+function inviteCode() {
+  let c = '';
+  for (const b of crypto.randomBytes(10)) c += CODE_CHARS[b % CODE_CHARS.length];
+  return c;
+}
 function send(res, status, data, headers = {}) {
   res.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
@@ -629,7 +636,7 @@ async function createRoom(req, res, u) {
   if (mode === 'class' && !classroomsEnabled())
     return error(res, 403, 'Closed classrooms are not turned on for this site.');
   const id = crypto.randomUUID(),
-    code = crypto.randomBytes(6).toString('base64url'),
+    code = inviteCode(),
     now = new Date().toISOString();
   inTransaction(() => {
     db.prepare('INSERT INTO rooms(id,name,code,owner_id,created_at,mode) VALUES(?,?,?,?,?,?)').run(
@@ -725,7 +732,7 @@ function rotateCode(res, u, rid) {
   if (!roomOwner(rid, u.id))
     return error(res, 403, 'Only the group owner can change the invite code.');
   if (!limiter('rotate:' + u.id, 10, 60000)) return error(res, 429, 'Slow down.');
-  const code = crypto.randomBytes(6).toString('base64url');
+  const code = inviteCode();
   db.prepare('UPDATE rooms SET code=? WHERE id=?').run(code, rid);
   return send(res, 200, { ok: true, code });
 }
@@ -885,7 +892,8 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT u.name,s.opened_at,s.done_at FROM assignment_status s JOIN users u ON u.id=s.user_id WHERE s.assignment_id=? AND s.room_id=? ORDER BY u.name'
       )
       .all(itemId, rid);
-    return send(res, 200, { shared: rows, members: roomUsers(rid).length });
+    // students only: the owner is a member of the room but is not one of the people being counted
+    return send(res, 200, { shared: rows, members: Math.max(0, roomUsers(rid).length - 1) });
   }
   return error(res, 404, 'Not found.');
 }
