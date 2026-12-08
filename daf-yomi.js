@@ -172,9 +172,74 @@
         (hit.category === 'Talmud Yerushalmi' ? '' : '&ref=' + m[2])
       );
     }
+    // Nach Yomi and Amud Yomi are arithmetic (learning-cycles.js), so they are worked out for any day, not read from the calendar
+    function bookUrl(name, chapter) {
+      var BC = window.IYUN_BOOK_CITE,
+        hit =
+          BC && window.IYUN_CATALOG
+            ? BC.parseBookCite(name + ' ' + chapter, window.IYUN_CATALOG, window.IYUN_DAF_JUMP)
+            : null;
+      return hit
+        ? 'book.html?name=' +
+            encodeURIComponent(hit.name) +
+            '&category=' +
+            encodeURIComponent(hit.category) +
+            '&group=' +
+            encodeURIComponent(hit.group) +
+            '&ref=' +
+            chapter
+        : '';
+    }
+    var COMPUTED = window.IYUN_CYCLES
+      ? [
+          [
+            'Nach Yomi',
+            function (dt) {
+              var r = window.IYUN_CYCLES.nachYomi(dt.getFullYear(), dt.getMonth(), dt.getDate());
+              return r ? { text: r.book + ' ' + r.chapter, url: bookUrl(r.book, r.chapter) } : null;
+            },
+          ],
+          [
+            'Amud Yomi (Dirshu)',
+            function (dt) {
+              var r = window.IYUN_CYCLES.amudYomi(dt.getFullYear(), dt.getMonth(), dt.getDate());
+              if (!r) return null;
+              return {
+                text: r.cycleName + ' ' + r.daf + r.side,
+                url: r.onSite
+                  ? 'gemara.html?tractate=' +
+                    encodeURIComponent(r.tractate) +
+                    '&daf=' +
+                    r.daf +
+                    r.side
+                  : '',
+              };
+            },
+          ],
+        ]
+      : [];
     var cycleBox = $('dyCyclesList'),
       anyCycle = false;
     cycleBox.replaceChildren();
+    COMPUTED.forEach(function (c) {
+      anyCycle = true;
+      cycleBox.appendChild(el('h3', null, c[0]));
+      var ul = el('ul', 'dy-list');
+      for (var n = 0; n <= 3; n++) {
+        var day = addDays(now, n),
+          r = c[1](day);
+        if (!r) continue;
+        var li = el('li');
+        li.appendChild(el('span', 'dy-date', n === 0 ? 'Today' : label(day)));
+        if (r.url) {
+          var a = el('a', null, r.text);
+          a.href = r.url;
+          li.appendChild(a);
+        } else li.appendChild(document.createTextNode(r.text));
+        ul.appendChild(li);
+      }
+      cycleBox.appendChild(ul);
+    });
     CYCLES.forEach(function (c) {
       var list = cal[c[0]];
       if (!list || !list[idx]) return;

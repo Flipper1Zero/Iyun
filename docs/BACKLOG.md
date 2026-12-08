@@ -60,7 +60,7 @@ Only Hebrew finds text across the Talmud, because the Bavli files hold no Englis
 9. Siyum card on the Daf Yomi page: days to Niddah 73a, and how many amudim this device has marked.
 10. Reminders as a downloadable calendar file (no push, no email).
 
-Not built: other learning cycles (Mishnah Yomi, Amud Yomi, Nach Yomi). There is no verified calendar for them in this project and dates are not guessed. Audio and licensed explanations are not added. "Who has not done the assignment" is unchanged by decision (students opt in).
+Learning cycles: Mishnah, Yerushalmi, Tanakh, Nach and Amud Yomi are built. Audio and licensed explanations are not added. "Who has not done the assignment" is unchanged by decision (students opt in).
 
 ### Decisions made by the assistant on the owner's behalf (2026-12-08, the owner said "you decide")
 
@@ -122,10 +122,10 @@ Corrected 2026-12-08: two items listed here as blocked were not. The owner point
 Built:
 - **English search across the whole Talmud** (`texts/search-en`, built by `npm run build:search` together with the Hebrew index): every word must appear, any order; "quotes" for an exact phrase; credits the editions (mostly the William Davidson Edition, CC BY-NC, plus Daf Shevui and a Sefaria community translation, CC0). Home search sends English letters here unless the query is a known Hebrew-spelling word (those still search the Hebrew), and a query that is one word naming a book stays with the book list.
 - **Mishnah Yomi, Yerushalmi Yomi and Tanakh Yomi** from Sefaria's calendar, on the Daf Yomi page: today and the next three days, each linked to the reader (Mishnah and Tanakh at the chapter; the Yerushalmi at the tractate, since its sections are folios and no chapter-to-folio mapping exists here). The calendar window is now 2026-2028 and is regenerated into `scripts/calendar-snapshot.json`.
+- **Nach Yomi and Amud Yomi (Dirshu)**, also on the Daf Yomi page: both are plain arithmetic (a start date, an order and counts), so they are worked out in `learning-cycles.js` for any day instead of read from a calendar file. The numbers come from the BSD 2-Clause @hebcal/learning package (the earlier note that it was GPL was wrong: its LICENSE file says BSD-2-Clause; the notice is kept in the source and on the about page). `scripts/cycles-test.mjs` checks the package's own documented examples (8 April 2024 is I Samuel 23 and Shabbat 27a) and both cycle edges. The cycle includes Shekalim, Kinnim and Midot, which this site has no Bavli text for, so those days show as text without a link.
 - **Deploy gap closed:** the Deploy workflow did not run `build:search` or `build:packs`, so a deploy would have had no cross-tractate search and no offline downloads. It does now.
 
 Still not built, with the real reason:
-- **Amud Yomi** and **Nach Yomi** (a separate cycle from Sefaria's Tanakh Yomi): no open source for either in the data reachable from here. Hebcal's learning library has Nach Yomi but is GPL-2.0, which has not been checked against this project's license; Amud Yomi has no open calendar found.
 - **Audio shiurim and Steinsaltz-style explanations:** licensing decision.
 - **Classroom depth** (per-student or per-group assignments, co-teachers, roster import, grades and attendance): not a data problem; each changes what is stored about students and needs the owner's lawyer first.
 - **"Who has not done it" list:** decided against for now (students opt in).
