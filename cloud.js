@@ -26,7 +26,14 @@
     const result = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('iyun.') && k !== 'iyun.localProfile' && k !== 'iyun.cloud.owner')
+      // the place chosen for zmanim stays on this device, it is never synced
+      if (
+        k &&
+        k.startsWith('iyun.') &&
+        k !== 'iyun.localProfile' &&
+        k !== 'iyun.cloud.owner' &&
+        k !== 'iyun.zmanim.place'
+      )
         result.push(k);
     }
     return result;

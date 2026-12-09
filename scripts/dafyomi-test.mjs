@@ -197,6 +197,71 @@ try {
         jobs.every((o) => jline.includes(o)),
       jline
     );
+    // the times panel: nothing is shown until a place is chosen, then the times come from zmanim.js, and the place stays on this device
+    const ZM = require('../zmanim.js'),
+      zNote = await page.$eval('#dyZmanimNote', (e) => e.hidden),
+      zRows0 = await page.$$eval('#dyZmanimList li', (l) => l.length);
+    ok(
+      'the times panel starts empty with a note about what stays on the device',
+      zNote && zRows0 === 0 && /not sent anywhere/.test(await page.textContent('#dyZmanimIntro'))
+    );
+    const jIdx = ZM.PLACES.findIndex((p) => p.name === 'Jerusalem');
+    await page.selectOption('#dyPlace', String(jIdx));
+    const jp = ZM.PLACES[jIdx],
+      jd = ZM.today(jp.tz, nowD),
+      jt = ZM.zmanim(jd[0], jd[1], jd[2], jp.lat, jp.lon),
+      zRows = await page.$$eval('#dyZmanimList li', (l) => l.map((x) => x.textContent));
+    ok(
+      'choosing Jerusalem shows sunrise and sunset from the calculation, in 24-hour time',
+      zRows.some(
+        (r) => r.startsWith(ZM.clock(jt.sunrise, jp.tz, 'nearest')) && /Sunrise/.test(r)
+      ) && zRows.some((r) => r.startsWith(ZM.clock(jt.sunset, jp.tz, 'down')) && /Sunset/.test(r)),
+      zRows.join(' | ')
+    );
+    ok(
+      'every row says which opinion it follows',
+      zRows.filter((r) => /Gra|Magen Avraham|Rabbeinu Tam|°/.test(r)).length >= 5
+    );
+    ok(
+      'the caveat about customs and rulings is shown',
+      !(await page.$eval('#dyZmanimNote', (e) => e.hidden)) &&
+        /ask\s+your\s+rabbi/.test(await page.textContent('#dyZmanimNote'))
+    );
+    const stored = await page.evaluate(() => localStorage.getItem('iyun.zmanim.place'));
+    ok('the place is kept in this browser', !!stored && /Asia\/Jerusalem/.test(stored), stored);
+    ok(
+      'and the sync leaves that key out',
+      /k !== 'iyun\.zmanim\.place'/.test(fs.readFileSync(path.join(root, 'cloud.js'), 'utf8'))
+    );
+    await page.selectOption('#dyPlace', '__other');
+    await page.fill('#dyLat', '95');
+    await page.fill('#dyLon', '10');
+    await page.fill('#dyTz', 'Europe/Paris');
+    await page.click('#dyPlaceSave');
+    ok(
+      'a latitude out of range is refused with a message that says what is allowed',
+      /from -90/.test(await page.textContent('#dyZmanimMsg'))
+    );
+    await page.fill('#dyLat', '48,86');
+    await page.fill('#dyTz', 'Nowhere/Land');
+    await page.click('#dyPlaceSave');
+    ok(
+      'an unknown time zone is refused with an example',
+      /such as Asia\/Jerusalem/.test(await page.textContent('#dyZmanimMsg'))
+    );
+    await page.fill('#dyTz', 'Europe/Paris');
+    await page.click('#dyPlaceSave');
+    ok(
+      'a comma works as the decimal mark and a typed place shows times',
+      (await page.$$eval('#dyZmanimList li', (l) => l.length)) >= 10 &&
+        /"lat":48.86/.test(await page.evaluate(() => localStorage.getItem('iyun.zmanim.place')))
+    );
+    await page.click('#dyPlaceForget');
+    ok(
+      'forgetting the place clears the times and the stored place',
+      (await page.$$eval('#dyZmanimList li', (l) => l.length)) === 0 &&
+        (await page.evaluate(() => localStorage.getItem('iyun.zmanim.place'))) === null
+    );
     const links = await page.$$eval('#dyCyclesList a', (as) =>
       as.map((a) => a.getAttribute('href'))
     );
