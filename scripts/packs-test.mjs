@@ -348,6 +348,18 @@ try {
     'the progress bar is gone when it is done',
     await page.$eval('#packSlot .pack-bar', (n) => n.hidden)
   );
+  const packNote = await page.$eval('#packSlot .pack-note', (n) => ({
+    hidden: n.hidden,
+    text: n.textContent,
+  }));
+  ok(
+    'a saved copy says that a browser can clear stored files and what to do then',
+    !packNote.hidden &&
+      /clear saved files/.test(packNote.text) &&
+      /iPhone and iPad/.test(packNote.text) &&
+      /save it again/.test(packNote.text),
+    JSON.stringify(packNote)
+  );
 
   const copies = await page.evaluate(async () => {
     const found = [];

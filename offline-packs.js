@@ -102,7 +102,10 @@
         parts = [];
       function next() {
         return reader.read().then(function (step) {
-          if (step.done) return new Response(new Blob(parts, { type: type }), { headers: { 'content-type': type } });
+          if (step.done)
+            return new Response(new Blob(parts, { type: type }), {
+              headers: { 'content-type': type },
+            });
           parts.push(step.value);
           onBytes(step.value.byteLength);
           return next();
@@ -199,7 +202,10 @@
               return env
                 .fetch(packUrl(url), { cache: 'no-store' })
                 .then(function (res) {
-                  if (!res.ok) throw new Error('Could not download ' + files[i].url + ' (' + res.status + ').');
+                  if (!res.ok)
+                    throw new Error(
+                      'Could not download ' + files[i].url + ' (' + res.status + ').'
+                    );
                   return readWithProgress(res, function (n) {
                     done += n;
                     onProgress(Math.min(done, total), total);
@@ -240,7 +246,12 @@
                   savedAt: Date.now(),
                 };
                 return cache
-                  .put(abs(infoKey(title)), new Response(JSON.stringify(info), { headers: { 'content-type': 'application/json' } }))
+                  .put(
+                    abs(infoKey(title)),
+                    new Response(JSON.stringify(info), {
+                      headers: { 'content-type': 'application/json' },
+                    })
+                  )
                   .then(function () {
                     return dropOtherCopies(info.files.map(abs));
                   })
@@ -297,7 +308,15 @@
         });
       });
     }
-    return { list: list, status: status, saved: saved, size: size, download: download, remove: remove, plan: planPack };
+    return {
+      list: list,
+      status: status,
+      saved: saved,
+      size: size,
+      download: download,
+      remove: remove,
+      plan: planPack,
+    };
   }
 
   var api = { CACHE: CACHE, formatBytes: formatBytes, planPack: planPack, makePacks: makePacks };
@@ -342,25 +361,43 @@
     var button = doc.createElement('button');
     button.type = 'button';
     button.className = 'pack-button';
-    box.append(text, bar, button);
+    // a plain note once it is saved: browsers can clear stored files, so say what to do if a copy goes missing
+    var note = doc.createElement('p');
+    note.className = 'hint pack-note';
+    note.hidden = true;
+    box.append(text, bar, button, note);
     var busy = false;
 
     function showSaved(info) {
       text.textContent =
-        title + ' is saved on this device (' + formatBytes(info.bytes) + '), so it opens without a connection.';
+        title +
+        ' is saved on this device (' +
+        formatBytes(info.bytes) +
+        '), so it opens without a connection.';
       button.textContent = 'Remove offline copy';
       button.dataset.action = 'remove';
       button.disabled = false;
       bar.hidden = true;
+      note.textContent =
+        'A browser can clear saved files when the device runs low on space, and Safari on iPhone and iPad may clear them after about a week without use. If a copy goes missing, save it again.';
+      note.hidden = false;
     }
     function showNotSaved(sizes) {
       text.textContent =
-        'Save ' + title + ' to read it with no connection. The download is ' + formatBytes(sizes.total) +
-        (sizes.shared ? ', which includes ' + formatBytes(sizes.shared) + ' of reader files saved once for every tractate.' : '.');
+        'Save ' +
+        title +
+        ' to read it with no connection. The download is ' +
+        formatBytes(sizes.total) +
+        (sizes.shared
+          ? ', which includes ' +
+            formatBytes(sizes.shared) +
+            ' of reader files saved once for every tractate.'
+          : '.');
       button.textContent = 'Save for offline';
       button.dataset.action = 'save';
       button.disabled = false;
       bar.hidden = true;
+      note.hidden = true;
     }
     function refresh() {
       return Promise.all([api.list(), api.status(title)])
@@ -391,14 +428,16 @@
         return;
       }
       // ask the browser to keep this storage even when space runs low (fine if it says no)
-      if (root.navigator.storage && root.navigator.storage.persist) root.navigator.storage.persist().catch(function () {});
+      if (root.navigator.storage && root.navigator.storage.persist)
+        root.navigator.storage.persist().catch(function () {});
       bar.hidden = false;
       api
         .download(title, function (done, total) {
           var pct = total ? Math.round((done / total) * 100) : 0;
           bar.setAttribute('aria-valuenow', String(pct));
           bar.firstChild.style.width = pct + '%';
-          text.textContent = 'Saving ' + title + '… ' + formatBytes(done) + ' of ' + formatBytes(total);
+          text.textContent =
+            'Saving ' + title + '… ' + formatBytes(done) + ' of ' + formatBytes(total);
         })
         .then(function (info) {
           busy = false;
@@ -408,7 +447,10 @@
           busy = false;
           bar.hidden = true;
           button.disabled = false;
-          text.textContent = 'The download stopped: ' + String(e.message || 'network error').replace(/[.!?]?$/, '.') + ' Nothing was kept, so you can try again.';
+          text.textContent =
+            'The download stopped: ' +
+            String(e.message || 'network error').replace(/[.!?]?$/, '.') +
+            ' Nothing was kept, so you can try again.';
           button.textContent = 'Try again';
         });
     });
