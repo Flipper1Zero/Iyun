@@ -329,6 +329,32 @@ try {
         guess
       );
     }
+    // a conjugated verb: the root is offered through the card's lookup, marked as a guess, and a tap fetches only a few letter files
+    await page.evaluate(() => {
+      window.__fixKey = window.IYUN_LEX.keyNorm('אמר');
+    });
+    const verb = await page.evaluate(async () => {
+      const r = await window.IYUN_LEX.lookup('ויאמרו');
+      return r && { key: r.key, guessed: r.guessed, failed: r.failed };
+    });
+    ok(
+      'a conjugated verb falls back to its root, marked as a guess',
+      verb && verb.key === 'אמר' && verb.guessed === true,
+      JSON.stringify(verb)
+    );
+    let shardFetches = 0;
+    page.on('request', (rq) => {
+      if (/texts\/lexicon\/[0-9a-f]+\.json$/.test(rq.url())) shardFetches++;
+    });
+    await page.evaluate(() => {
+      window.__fixKey = 'zzzz';
+    });
+    await page.evaluate(() => window.IYUN_LEX.lookup('ויתהלכו'));
+    ok(
+      'a tap on a word with no entry fetches at most six dictionary files',
+      shardFetches <= 6,
+      String(shardFetches)
+    );
     ok('no script errors with a dictionary', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
