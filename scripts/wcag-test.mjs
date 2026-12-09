@@ -45,6 +45,12 @@ const PAGES = [
   ['Daf Yomi', '/daf-yomi.html'],
   ['notes', '/notes.html'],
   ['about', '/about.html'],
+  ['glossary', '/glossary.html'],
+  ['letters', '/letters.html'],
+  ['compare', '/compare.html'],
+  ['chavruta', '/chavruta.html'],
+  ['privacy', '/privacy.html'],
+  ['terms', '/terms.html'],
 ];
 const SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }`;
 const browser = await chromium.launch();
