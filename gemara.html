@@ -454,6 +454,11 @@
             ><span>Ein Mishpat and Masoret</span><input type="checkbox" id="showMargins"
           /></label>
           <p class="hint">Click a Rashi or Tosafot comment to see its translation.</p>
+          <div id="moreComm" hidden>
+            <h3 class="ctl-sub">More commentaries on this amud</h3>
+            <ul id="moreCommList" class="more-comm"></ul>
+            <p class="hint">Each opens in the book reader at this amud.</p>
+          </div>
         </section>
         <section class="ctl-block">
           <h2 class="ctl-title">Text</h2>
@@ -706,6 +711,7 @@
     <script src="reader-panes.js"></script>
     <script src="review-chip.js"></script>
     <script src="reader-keep-place.js"></script>
+    <script src="reader-more-commentaries.js"></script>
     <script src="pwa.js"></script>
     <script src="share-daf.js"></script>
   </body>

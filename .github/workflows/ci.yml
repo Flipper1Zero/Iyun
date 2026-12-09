@@ -37,7 +37,7 @@ jobs:
           for f in worker/index.js server.js *.js scripts/*.mjs; do node --check "$f"; done
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
-        run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
+        run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
       # Saved even on failure so a retry doesn't re-download everything.
       - name: Save downloaded source files (even if a later step fails)
         if: always()
@@ -88,6 +88,8 @@ jobs:
         run: npm run test:wcag
       - name: The saved-words list keeps, dedupes and exports safely
         run: npm run test:words
+      - name: The commentary index lists the right commentaries and amudim
+        run: npm run test:commentary-index
       - name: Smoke tests
         run: npm run smoke
       - name: Learning progress (resume, checklist, sync between devices)
