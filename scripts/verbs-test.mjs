@@ -6,7 +6,13 @@ import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { freePort } from './free-port.mjs';
-const { chromium } = createRequire('/opt/node-tools/node_modules/')('playwright');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
+}
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
