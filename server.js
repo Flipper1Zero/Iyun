@@ -42,6 +42,7 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS room_questions_idx ON room_questions(room_id,created_at)',
   "CREATE TABLE IF NOT EXISTS assignments(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,ref TEXT NOT NULL,ref_end TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '',due_at TEXT,created_at TEXT NOT NULL)",
   'CREATE INDEX IF NOT EXISTS assignments_idx ON assignments(room_id,created_at)',
+  "CREATE TABLE IF NOT EXISTS assignment_grades(assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,grade TEXT NOT NULL,comment TEXT NOT NULL DEFAULT '',graded_at TEXT NOT NULL,PRIMARY KEY(assignment_id,user_id))",
   'CREATE TABLE IF NOT EXISTS assignment_status(assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,opened_at TEXT,done_at TEXT,PRIMARY KEY(assignment_id,user_id))',
 ].forEach((sql) => db.exec(sql));
 // older databases predate closed classrooms (migrations/0004): add the one column, existing rooms stay 'open'
@@ -100,6 +101,8 @@ const classroomsEnabled = () => process.env.CLASSROOMS_ENABLED === '1';
 const sheetQuestionsEnabled = () => process.env.SHEET_QUESTIONS_ENABLED === '1';
 // co-teachers give another adult the teacher's powers over a class, so making one needs the site to opt in too (existing ones keep working if it is turned off)
 const coTeachersEnabled = () => process.env.CO_TEACHERS_ENABLED === '1';
+// grades are assessment data about students, so recording one needs the site to opt in (existing grades stay visible to their student if it is turned off)
+const gradesEnabled = () => process.env.GRADES_ENABLED === '1';
 
 // Content types for the static files we serve.
 const mime = {
@@ -366,6 +369,7 @@ async function api(req, res, url) {
       classrooms: classroomsEnabled(),
       sheetQuestions: sheetQuestionsEnabled(),
       coTeachers: coTeachersEnabled(),
+      grades: gradesEnabled(),
     });
   if (pathname === '/api/auth/me' && method === 'GET') return send(res, 200, { user: user(req) });
   if (pathname === '/api/auth/signup' && method === 'POST') return signUp(req, res);
@@ -402,7 +406,7 @@ async function api(req, res, url) {
   if (pathname === '/api/rooms' && method === 'POST') return createRoom(req, res, u);
   if (pathname === '/api/rooms/join' && method === 'POST') return joinRoom(req, res, u);
   const shiurPath =
-    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status))?$/.exec(
+    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status|grades)(?:\/([0-9a-f-]+))?)?$/.exec(
       pathname
     );
   if (shiurPath) return shiurRoute(req, res, u, method, shiurPath);
@@ -664,6 +668,9 @@ function exportAccount(res, u) {
     messages: q('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
     sheetQuestions: q(
       'SELECT sheet_id,body,created_at,reply,replied_at FROM sheet_questions WHERE user_id=?'
+    ),
+    grades: q(
+      'SELECT assignment_id,room_id,grade,comment,graded_at FROM assignment_grades WHERE user_id=?'
     ),
     questions: q(
       'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
@@ -995,6 +1002,8 @@ function removeMember(res, u, rid, uid) {
   db.prepare('DELETE FROM room_members WHERE room_id=? AND user_id=?').run(rid, uid);
   // leaving also withdraws the shared progress (proposal: students can always leave and take their status with them)
   db.prepare('DELETE FROM assignment_status WHERE room_id=? AND user_id=?').run(rid, uid);
+  // a student who leaves, or is removed, takes their grades with them
+  db.prepare('DELETE FROM assignment_grades WHERE room_id=? AND user_id=?').run(rid, uid);
   emit(uid, 'roomgone', { roomId: rid });
   roomUsers(rid).forEach((x) => emit(x, 'roomchange', { roomId: rid }));
   return send(res, 200, { ok: true });
@@ -1003,7 +1012,7 @@ function removeMember(res, u, rid, uid) {
 // Shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments). Every one needs group membership,
 // the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner.
 async function shiurRoute(req, res, u, method, match) {
-  const [, rid, kind, itemId, action] = match;
+  const [, rid, kind, itemId, action, target] = match;
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
   const owner = !!roomTeacher(rid, u.id),
     only = () => error(res, 403, 'Only a teacher of the group can do that.');
@@ -1116,7 +1125,18 @@ async function shiurRoute(req, res, u, method, match) {
       )
       .all(rid, u.id);
     const mine = Object.fromEntries(mineRows.map((x) => [x.assignment_id, x]));
-    return send(res, 200, { assignments: rows.map((a) => ({ ...a, mine: mine[a.id] || null })) });
+    // a student sees their own grade on each assignment, nobody else's
+    const myGrades = Object.fromEntries(
+      db
+        .prepare(
+          'SELECT assignment_id,grade,comment,graded_at FROM assignment_grades WHERE room_id=? AND user_id=?'
+        )
+        .all(rid, u.id)
+        .map((x) => [x.assignment_id, x])
+    );
+    return send(res, 200, {
+      assignments: rows.map((a) => ({ ...a, mine: mine[a.id] || null, grade: myGrades[a.id] || null })),
+    });
   }
   if (kind === 'assignments' && !itemId && method === 'POST') {
     if (!owner) return only();
@@ -1151,6 +1171,41 @@ async function shiurRoute(req, res, u, method, match) {
       'INSERT INTO assignment_status(assignment_id,user_id,room_id,opened_at,done_at) VALUES(?,?,?,?,?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET opened_at=excluded.opened_at,done_at=excluded.done_at'
     ).run(itemId, u.id, rid, opened, done);
     return send(res, 200, { ok: true, opened_at: opened, done_at: done });
+  }
+  // grades: a teacher of a closed classroom records one per student per assignment, the teachers see all of them, a student sees only their own
+  if (kind === 'assignments' && itemId && action === 'grades') {
+    if (!db.prepare('SELECT 1 FROM assignments WHERE id=? AND room_id=?').get(itemId, rid))
+      return error(res, 404, 'Assignment not found.');
+    if (method === 'GET') {
+      const rows = db
+        .prepare(
+          'SELECT g.user_id AS userId,u.name,g.grade,g.comment,g.graded_at FROM assignment_grades g JOIN users u ON u.id=g.user_id WHERE g.assignment_id=? AND g.room_id=? ORDER BY u.name'
+        )
+        .all(itemId, rid);
+      return send(res, 200, { grades: owner ? rows : rows.filter((g) => g.userId === u.id) });
+    }
+    if (!owner) return only();
+    if (!gradesEnabled() && method === 'PUT')
+      return error(res, 403, 'Grades are not switched on for this site.');
+    if (roomMode(rid) !== 'class') return error(res, 400, 'Grades are for closed classrooms.');
+    if (!target || !roomMember(rid, target) || roomTeacher(rid, target))
+      return error(res, 404, 'That student is not in this class.');
+    if (method === 'DELETE') {
+      db.prepare('DELETE FROM assignment_grades WHERE assignment_id=? AND user_id=?').run(itemId, target);
+      return send(res, 200, { ok: true });
+    }
+    if (method === 'PUT') {
+      const d = await body(req),
+        grade = String(d.grade || '').trim().slice(0, 20),
+        comment = String(d.comment || '').trim().slice(0, 300);
+      if (!grade) return error(res, 400, 'Write a grade, for example 95 or A-.');
+      db.prepare(
+        'INSERT INTO assignment_grades(assignment_id,user_id,room_id,grade,comment,graded_at) VALUES(?,?,?,?,?,?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET grade=excluded.grade,comment=excluded.comment,graded_at=excluded.graded_at'
+      ).run(itemId, target, rid, grade, comment, new Date().toISOString());
+      emit(target, 'grade', { roomId: rid, assignmentId: itemId });
+      return send(res, 200, { ok: true });
+    }
+    return error(res, 404, 'Not found.');
   }
   // the owner sees only students who chose to share, never anyone else
   if (kind === 'assignments' && itemId && action === 'status' && method === 'GET') {

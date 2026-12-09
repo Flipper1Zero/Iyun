@@ -9,6 +9,7 @@
     classrooms: false,
     sheetQuestions: false,
     coTeachers: false,
+    grades: false,
     user: null,
     events: null,
     ready: null,
@@ -622,6 +623,7 @@
       cloud.classrooms = !!status.classrooms;
       cloud.sheetQuestions = !!status.sheetQuestions;
       cloud.coTeachers = !!status.coTeachers;
+      cloud.grades = !!status.grades;
       markCloudState(true);
       try {
         sessionStorage.setItem(PROBE_KEY, 'on');

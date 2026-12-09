@@ -49,6 +49,7 @@ if (!BASE) {
       CLASSROOMS_ENABLED: '1', // the classroom checks below need it, the off-by-default case has its own server
       SHEET_QUESTIONS_ENABLED: '1', // same for questions on sheets
       CO_TEACHERS_ENABLED: '1', // and for co-teachers
+      GRADES_ENABLED: '1', // and for grades
     },
     stdio: 'ignore',
   });
@@ -813,6 +814,96 @@ try {
     );
     // S2 left the class earlier in this section, so S2 joins again with the current code
     await S2.call('POST', 'rooms/join', { code: (await T.call('POST', CR + 'code')).json.code });
+    // grades: a teacher records one per student per assignment, the teachers see all, a student sees only their own, nobody else sees any
+    ok(
+      'the status says grades are on',
+      (await new User('anon-g').call('GET', 'status')).json.grades === true
+    );
+    const gAsg = (
+        await T.call('POST', CR + 'assignments', { ref: 'Berakhot.4a', note: 'for the grades' })
+      ).json.assignment,
+      G = CR + 'assignments/' + gAsg.id + '/grades/';
+    ok(
+      'a student cannot record a grade',
+      (await S2.call('PUT', G + S3.id, { grade: '100' })).status === 403
+    );
+    ok(
+      'an empty grade is refused with an example',
+      (await T.call('PUT', G + S2.id, { grade: '   ' })).status === 400
+    );
+    ok(
+      'a teacher cannot grade themself or someone who is not in the class',
+      (await T.call('PUT', G + T.id, { grade: '100' })).status === 404 &&
+        (await T.call('PUT', G + O.id, { grade: '100' })).status === 404
+    );
+    ok(
+      'the teacher records a grade with a comment',
+      (await T.call('PUT', G + S2.id, { grade: ' 95 ', comment: 'Careful reading of the Rashi.' }))
+        .status === 200
+    );
+    await T.call('PUT', G + S3.id, { grade: 'x'.repeat(40) });
+    const tAll = (await T.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades,
+      s2Own = (await S2.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades,
+      s1None = (await S1.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades;
+    ok(
+      'the teacher sees every grade with names, a student sees only their own, a student with none sees none',
+      tAll.length === 2 &&
+        tAll.every((g) => !!g.name) &&
+        s2Own.length === 1 &&
+        s2Own[0].grade === '95' &&
+        s2Own[0].comment === 'Careful reading of the Rashi.' &&
+        s1None.length === 0
+    );
+    ok(
+      'a grade is cut to twenty characters',
+      tAll.find((g) => g.userId === S3.id).grade.length === 20
+    );
+    const s2List = (await S2.call('GET', CR + 'assignments')).json.assignments.find(
+        (a) => a.id === gAsg.id
+      ),
+      s1List = (await S1.call('GET', CR + 'assignments')).json.assignments.find(
+        (a) => a.id === gAsg.id
+      );
+    ok(
+      'the assignment list shows a student their own grade and nobody else’s',
+      s2List.grade?.grade === '95' && s1List.grade === null
+    );
+    await T.call('PUT', G + S2.id, { grade: '97' });
+    ok(
+      'grading again replaces the grade',
+      (await S2.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades[0].grade ===
+        '97' &&
+        (await T.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades.length === 2
+    );
+    ok(
+      'the data export includes a student’s own grades',
+      (await S2.call('GET', 'account/export')).json.grades?.some((g) => g.grade === '97')
+    );
+    ok(
+      'a student cannot delete a grade, the teacher can',
+      (await S2.call('DELETE', G + S2.id)).status === 403 &&
+        (await T.call('DELETE', G + S2.id)).status === 200 &&
+        (await S2.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades.length === 0
+    );
+    // a student who leaves takes their grades with them
+    await S3.call('DELETE', CR + 'members/' + S3.id);
+    await S3.call('POST', 'rooms/join', { code: (await T.call('POST', CR + 'code')).json.code });
+    ok(
+      'a student who leaves and comes back has no grade left',
+      (await T.call('GET', CR + 'assignments/' + gAsg.id + '/grades')).json.grades.length === 0 &&
+        (await S3.call('GET', CR + 'assignments')).json.assignments.find((a) => a.id === gAsg.id)
+          .grade === null
+    );
+    ok(
+      'deleting the assignment deletes its grades',
+      (await (async () => {
+        await T.call('PUT', G + S2.id, { grade: '88' });
+        await T.call('DELETE', CR + 'assignments/' + gAsg.id);
+        return (await S2.call('GET', CR + 'assignments')).json.assignments.some(
+          (a) => a.id === gAsg.id
+        );
+      })()) === false
+    );
     // co-teachers: the owner makes S1 a second teacher with the teacher's powers over students, but not over the class itself
     ok(
       'a student cannot make anyone a co-teacher',
@@ -942,6 +1033,7 @@ try {
     delete env2.CLASSROOMS_ENABLED;
     delete env2.SHEET_QUESTIONS_ENABLED;
     delete env2.CO_TEACHERS_ENABLED;
+    delete env2.GRADES_ENABLED;
     const off = spawn(process.execPath, ['server.js'], { cwd: root, env: env2, stdio: 'ignore' });
     for (let i = 0; i < 50; i++) {
       try {
@@ -968,7 +1060,10 @@ try {
     });
     ok(
       'by default the status says classrooms and sheet questions are off',
-      status.classrooms === false && status.sheetQuestions === false && status.coTeachers === false
+      status.classrooms === false &&
+        status.sheetQuestions === false &&
+        status.coTeachers === false &&
+        status.grades === false
     );
     ok('and a default server refuses to create one', mk.status === 403);
     off.kill();
