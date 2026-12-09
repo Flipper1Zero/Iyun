@@ -2,6 +2,7 @@
 // run: node scripts/panes-test.mjs [--base=http://localhost:8000]   (needs the built library + playwright)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import { freePort } from './free-port.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const baseArg = process.argv.find((a) => a.startsWith('--base='));
@@ -15,7 +16,7 @@ function ok(name, cond, detail = '') {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? ' — ' + detail : ''));
 }
 if (!BASE) {
-  const port = 8300 + Math.floor(Math.random() * 500);
+  const port = await freePort();
   server = spawn('node', ['server.js'], {
     env: { ...process.env, PORT: String(port), IYUN_DATA_DIR: '/tmp/iyun-panes-' + port },
     stdio: 'ignore',

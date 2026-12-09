@@ -12,6 +12,7 @@ import { Readable } from 'node:stream';
 import { keyNorm, plainText, buildLexicon } from './build-lexicon.mjs';
 import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from './fetch-jastrow.mjs';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 let chromium;
@@ -189,7 +190,7 @@ console.log('Sefaria dump reader (fixtures built here, nothing downloaded)');
 }
 
 console.log('Tap-a-word card');
-const PORT = 8450 + Math.floor(Math.random() * 40),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'lexcard-'));
 const srv = spawn(process.execPath, ['server.js'], {

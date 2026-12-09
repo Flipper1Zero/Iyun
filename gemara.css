@@ -2417,3 +2417,24 @@ body.is-highlighting .col-main .w {
 .xl-prov-none {
   border-style: dashed;
 }
+
+/* the translation strip and the markup bar float over the bottom of the page (about 70 + 88 + 66 pixels), so the footer links get room above
+   them and, on a phone, the floating Golem button sits above them too: a control that has keyboard focus must not be completely hidden behind a bar (WCAG 2.4.11) */
+body .site-footer {
+  padding-bottom: calc(var(--mb-h, 88px) + 176px);
+}
+html {
+  scroll-padding-bottom: calc(var(--mb-h, 88px) + 176px);
+}
+@media (max-width: 700px) {
+  /* on a phone the review chip floats above the strip as well */
+  body .site-footer {
+    padding-bottom: calc(var(--mb-h, 88px) + 250px);
+  }
+  html {
+    scroll-padding-bottom: calc(var(--mb-h, 88px) + 250px);
+  }
+  body .golem-fab {
+    bottom: calc(var(--mb-h, 88px) + 62px);
+  }
+}

@@ -6,11 +6,12 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
-const PORT = 8500 + Math.floor(Math.random() * 40),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-'));
 const srv = spawn(process.execPath, ['server.js'], {

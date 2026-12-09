@@ -29,8 +29,7 @@ const pages = {
   },
   'compare.html': {
     title: 'Compare texts · Iyun',
-    desc:
-      'Read two texts side by side, each with its own place in the text.' + UNOFFICIAL,
+    desc: 'Read two texts side by side, each with its own place in the text.' + UNOFFICIAL,
     noindex: true,
   },
   'markup.html': {
@@ -41,7 +40,9 @@ const pages = {
   },
   'daf-yomi.html': {
     title: 'Daf Yomi · Iyun',
-    desc: 'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' + UNOFFICIAL,
+    desc:
+      'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' +
+      UNOFFICIAL,
   },
   'notes.html': {
     title: 'My notes · Iyun',

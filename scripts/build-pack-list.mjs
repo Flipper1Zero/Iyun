@@ -29,10 +29,15 @@ export function buildPackList(rootDir = root) {
   const berakhot = names.books && names.books.Berakhot;
   tractates.Berakhot = { files: berakhot ? [entry('texts/b/' + berakhot + '.json')] : [] };
   for (const [title, file] of Object.entries(names.dafs || {}))
-    tractates[title] = { files: [entry('texts/daf/' + file + '.json')], annotations: 'annotations/' + file + '.json' };
+    tractates[title] = {
+      files: [entry('texts/daf/' + file + '.json')],
+      annotations: 'annotations/' + file + '.json',
+    };
   tractates.Berakhot.annotations = 'annotations/berakhot.json';
   for (const t of Object.values(tractates)) t.bytes = t.files.reduce((n, f) => n + f.bytes, 0);
-  const shared = readerFiles(rootDir).filter((f) => fs.existsSync(path.join(rootDir, f))).map(entry);
+  const shared = readerFiles(rootDir)
+    .filter((f) => fs.existsSync(path.join(rootDir, f)))
+    .map(entry);
   return {
     version: 1,
     shared,

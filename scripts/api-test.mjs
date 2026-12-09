@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -23,7 +24,7 @@ const ADMIN = args['admin-key'] || 'api-test-admin';
 // No --base given: start our own server on a random port with throwaway data,
 // so the run never touches real data or a dev server.
 if (!BASE) {
-  const PORT = 8400 + Math.floor(Math.random() * 90);
+  const PORT = await freePort();
   BASE = 'http://127.0.0.1:' + PORT;
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'api-'));
   // a tiny receiver for the contact webhook, so the test can see what would be sent
@@ -1027,7 +1028,7 @@ try {
   }
   if (!args.base) {
     // the flag really is off by default: a second server with no CLASSROOMS_ENABLED
-    const p2 = 8500 + Math.floor(Math.random() * 90),
+    const p2 = await freePort(),
       d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'api-off-')),
       env2 = { ...process.env, PORT: String(p2), HOST: '127.0.0.1', IYUN_DATA_DIR: d2 };
     delete env2.CLASSROOMS_ENABLED;

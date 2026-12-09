@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 let chromium;
@@ -37,7 +38,7 @@ const parse = (r) => {
 const today = parse(cal.daf[idx]),
   yest = parse(cal.daf[idx - 1]),
   tomorrow = parse(cal.daf[idx + 1]);
-const PORT = 8600 + Math.floor(Math.random() * 40),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'dy-'));
 const srv = spawn(process.execPath, ['server.js'], {

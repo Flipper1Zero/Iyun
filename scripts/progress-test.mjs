@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const P = require(path.join(root, 'progress.js'));
@@ -311,7 +312,7 @@ if (!fs.existsSync(path.join(root, 'texts', 'names.json'))) {
   console.error('texts/ is missing. Run: npm run build:texts && npm run build:dapim');
   process.exit(1);
 }
-const PORT = 8240 + Math.floor(Math.random() * 50),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'progress-'));
 const srv = spawn(process.execPath, ['server.js'], {
