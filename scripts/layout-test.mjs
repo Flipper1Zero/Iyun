@@ -330,6 +330,59 @@ try {
       await ctx.close();
     }
   }
+  // turning the phone sideways and back keeps the words being read on screen (the layout reflows, the page used to stay at the same offset)
+  {
+    for (const [name, url, sel] of [
+      ['daf reader', '/gemara.html?tractate=Berakhot&daf=3a', '.col-main .w'],
+      ['book reader', '/book.html?name=Bereishit&category=Tanach&ref=2', '.bk-he .word'],
+    ]) {
+      const ctx = await browser.newContext({
+        viewport: { width: 390, height: 800 },
+        isMobile: true,
+        hasTouch: true,
+        serviceWorkers: 'block',
+      });
+      const page = await ctx.newPage();
+      await page.goto(BASE + url);
+      await page.waitForTimeout(1800);
+      await page.evaluate(() =>
+        window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.3))
+      );
+      await page.waitForTimeout(600);
+      const probe = await page.evaluate((sel) => {
+        const w = [...document.querySelectorAll(sel)].find((x) => {
+          const r = x.getBoundingClientRect();
+          return r.width && r.top > 70 && r.top < 780;
+        });
+        if (!w) return null;
+        window.__probe = w.textContent;
+        window.__probeSel = sel;
+        return w.textContent;
+      }, sel);
+      const visible = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll(window.__probeSel)]
+            .filter((x) => x.textContent === window.__probe)
+            .some((x) => {
+              const r = x.getBoundingClientRect();
+              return r.height && r.top >= 0 && r.bottom <= innerHeight;
+            })
+        );
+      await page.setViewportSize({ width: 800, height: 390 });
+      await page.waitForTimeout(900);
+      const sideways = await visible();
+      await page.setViewportSize({ width: 390, height: 800 });
+      await page.waitForTimeout(900);
+      const upright = await visible();
+      ok(
+        name +
+          ' keeps the words you were reading on screen when the phone is turned sideways and back',
+        !!probe && sideways && upright,
+        JSON.stringify({ probe, sideways, upright })
+      );
+      await ctx.close();
+    }
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
