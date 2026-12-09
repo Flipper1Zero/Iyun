@@ -429,6 +429,68 @@ try {
     );
     await ctx.close();
   }
+  // My words on the Notes page: the saved words are listed, can be removed one by one and downloaded as a CSV, and stay on this device
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+      acceptDownloads: true,
+    });
+    await ctx.addInitScript(() => {
+      try {
+        if (!localStorage.getItem('iyun.words.v1'))
+          localStorage.setItem(
+            'iyun.words.v1',
+            JSON.stringify([
+              { id: 'a1', form: 'ויאמרו', head: 'אמר', def: 'to say', at: Date.UTC(2026, 11, 1) },
+              { id: 'b2', form: '=1+1', head: 'בית', def: 'house', at: Date.UTC(2026, 11, 2) },
+            ])
+          );
+      } catch (e) {}
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/notes.html');
+    await page.waitForTimeout(800);
+    const rows = await page.$$eval('#wordList .card', (c) =>
+      c.map((x) => x.textContent.replace(/\s+/g, ' ').trim())
+    );
+    ok(
+      'My words lists the saved words, newest first, with how they were seen and their meaning',
+      rows.length === 2 &&
+        /בית/.test(rows[0]) &&
+        /house/.test(rows[0]) &&
+        /ויאמרו/.test(rows[1]) &&
+        /seen as/.test(rows[1]) &&
+        (await page.textContent('#wordCount')).trim() === '2 words',
+      JSON.stringify(rows)
+    );
+    ok(
+      'and says they stay in this browser and are not synced',
+      /not synced to your account/.test((await page.textContent('#words + p')).replace(/\s+/g, ' '))
+    );
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#wordsCsv')]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8');
+    ok(
+      'the CSV download has the header and a formula-safe cell',
+      dl.suggestedFilename() === 'my-words.csv' &&
+        csv.startsWith('\ufeff"Word as seen","Headword","Meaning","Saved"') &&
+        csv.includes('"\'=1+1"'),
+      csv.slice(0, 120)
+    );
+    await page.click('#wordList .card:first-child button');
+    ok(
+      'removing a word takes it off the list and out of storage',
+      (await page.$$eval('#wordList .card', (c) => c.length)) === 1 &&
+        (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.words.v1')).length)) === 1
+    );
+    await page.click('#wordList .card button');
+    ok(
+      'an empty list says how to save a word and hides the download',
+      !(await page.$eval('#wordEmpty', (e) => e.hidden)) &&
+        (await page.$eval('#wordsCsv', (e) => e.hidden))
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
