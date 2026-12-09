@@ -536,6 +536,74 @@ try {
     );
     await ctx.close();
   }
+  // more commentaries on the amud being read: links into the book reader, only to commentaries that have comments on that amud
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=3a');
+    await page
+      .waitForFunction(() => document.querySelectorAll('#moreCommList a').length > 0, null, {
+        timeout: 15000,
+      })
+      .catch(() => {});
+    const r = await page.evaluate(async () => {
+      const ix = await (await fetch('texts/commentary-index.json')).json();
+      const want = ix.Berakhot.filter((c) => (',' + c.a + ',').includes(',3a,')).map((c) => c.t);
+      const got = [...document.querySelectorAll('#moreCommList a')].map((a) =>
+        decodeURIComponent(new URL(a.href).searchParams.get('name'))
+      );
+      return {
+        want,
+        got,
+        hrefs: [...document.querySelectorAll('#moreCommList a')].map((a) => a.getAttribute('href')),
+        hidden: document.getElementById('moreComm').hidden,
+      };
+    });
+    ok(
+      'the daf reader lists exactly the commentaries that have comments on this amud, none of them Rashi or Tosafot',
+      r.want.length > 0 &&
+        JSON.stringify(r.want) === JSON.stringify(r.got) &&
+        !r.got.some((t) => /^(Rashi|Tosafot) on /.test(t)) &&
+        !r.hidden,
+      JSON.stringify(r)
+    );
+    ok(
+      'each link opens the book reader at this amud',
+      r.hrefs.every((h) => /^book\.html\?name=.+&category=Talmud&ref=3a$/.test(h)),
+      JSON.stringify(r.hrefs)
+    );
+    // the list follows the amud: go to another amud and it changes to match
+    await page.evaluate(() => window.IYUN_READER.openDaf('5b'));
+    const moved = await page.evaluate(() => window.IYUN_READER.daf().dafEn);
+    if (moved !== '3a') {
+      await page.waitForTimeout(800);
+      const r2 = await page.evaluate(async () => {
+        const ix = await (await fetch('texts/commentary-index.json')).json(),
+          amud = window.IYUN_READER.daf().dafEn;
+        return {
+          amud,
+          want: ix.Berakhot.filter((c) => (',' + c.a + ',').includes(',' + amud + ',')).length,
+          got: document.querySelectorAll('#moreCommList a').length,
+        };
+      });
+      ok('and the list follows the amud when it changes', r2.want === r2.got, JSON.stringify(r2));
+    }
+    await page.evaluate(() => {
+      if (document.body.classList.contains('control-hidden'))
+        document.getElementById('controlToggle').click();
+    });
+    await page.click('#moreCommList a');
+    await page.waitForSelector('.bk-he .word', { timeout: 15000 });
+    ok(
+      'a link opens that commentary in the book reader',
+      /Berakhot/.test(await page.textContent('h1')) &&
+        (await page.$$eval('.bk-he .word', (w) => w.length)) > 0
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
