@@ -490,6 +490,74 @@ try {
     );
     await ctx.close();
   }
+  // 4) the grammar part of the card for a Hebrew Bible word (data for Genesis 1:1 only, as a fixture shaped like texts/oshb/Gen.json)
+  for (const mode of ['data', 'missing', 'misaligned']) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.route('**/texts/names.json', async (route) => {
+      const res = await route.fetch();
+      const j = await res.json();
+      j.lexicon = { name: 'Fixture Dictionary', license: 'Test only', count: 1 };
+      await route.fulfill({ response: res, json: j });
+    });
+    await page.route('**/texts/lexicon/*.json', async (route) => {
+      const key = await page.evaluate(() => window.__fixKey);
+      await route.fulfill({ json: { [key]: [{ h: 'BOOKFIX', d: 'book fixture meaning' }] } });
+    });
+    const verse1 = [
+      'בראשית|b/7225|HR/Ncfsa',
+      'ברא|1254 a|HVqp3ms',
+      'אלהים|430|HNcmpa',
+      'את|853|HTo',
+      'השמים|d/8064|HTd/Ncmpa',
+      'ואת|c/853|HC/To',
+      'הארץ|d/776|HTd/Ncbsa',
+    ];
+    await page.route('**/texts/oshb/Gen.json', async (route) => {
+      if (mode === 'missing') return route.fulfill({ status: 404, body: 'no' });
+      // misaligned: the data has a different spelling for one word, so the verse must give nothing
+      const words =
+        mode === 'misaligned' ? verse1.map((w, i) => (i === 2 ? 'אלוהים|430|HNcmpa' : w)) : verse1;
+      await route.fulfill({ json: { '1:1': words } });
+    });
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh');
+    await page.waitForSelector('.bk-he .word', { timeout: 20000 });
+    await page.evaluate(() => {
+      window.__fixKey = window.IYUN_LEX.keyNorm(
+        document.querySelectorAll('.bk-he .word')[1].textContent
+      );
+    });
+    await page.click('.bk-he .word >> nth=1');
+    await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
+    await page.waitForTimeout(800);
+    const text = await page.$eval('.lex-card', (c) => c.innerText);
+    if (mode === 'data') {
+      ok(
+        'the grammar part names the form of the tapped word',
+        /Grammar of this word/.test(text) &&
+          /qal, perfect, third person, masculine, singular/.test(text),
+        text
+      );
+      ok('the dictionary part is still there', /BOOKFIX/.test(text));
+      ok(
+        'the grammar part says it is not the meaning and credits its source',
+        /form of the word/.test(text) &&
+          /Open Scriptures Hebrew Bible/.test(text) &&
+          /CC BY 4\.0/.test(text)
+      );
+      ok('only the tapped word is described', !/feminine, singular, absolute/.test(text));
+    } else {
+      ok(
+        'no grammar part when the data ' + (mode === 'missing' ? 'is missing' : 'does not line up'),
+        !/Grammar of this word/.test(text) && /BOOKFIX/.test(text),
+        text
+      );
+    }
+    ok('no script errors with grammar data ' + mode, errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
