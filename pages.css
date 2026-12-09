@@ -363,6 +363,28 @@ body.page {
 .gloss-table td {
   text-align: left;
 }
+/* on a phone the three columns have to fit the screen, or the meaning, which is the point of the page, is cut off: tighter cells, and the Hebrew and the meaning may wrap */
+@media (max-width: 560px) {
+  .gloss-table {
+    width: 100%;
+    min-width: 0;
+  }
+  .gloss-table th,
+  .gloss-table td {
+    padding: 8px 6px;
+  }
+  .gloss-table th.gloss-he {
+    white-space: normal;
+    font-size: 22px;
+    line-height: 1.3;
+    width: 34%;
+  }
+  .gloss-table td {
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
 
 /* verb stems practice (verbs.html) */
 .drill-verse {

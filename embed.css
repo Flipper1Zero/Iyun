@@ -22,3 +22,18 @@
 .is-embed .reading-area {
   padding-top: 8px;
 }
+
+/* the book reader's three-column grid (sections, text, controls) is still in force above 1150 px even though the sections and controls are hidden here,
+   so the text landed in the 190 px column and was about 24 px wide when the frame was wide (compare stacked top and bottom, or a very wide screen) */
+.is-embed .book-shell {
+  display: block;
+  min-height: 0;
+  padding-bottom: 24px;
+}
+/* the markup tools and the floating apps button cover the text of a frame that is only half the screen high, and the button that opens the markup tools is already hidden here */
+.is-embed .markbar,
+.is-embed .marking-pill,
+.is-embed .apps-fab,
+.is-embed .fab-apps {
+  display: none !important;
+}

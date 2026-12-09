@@ -363,11 +363,17 @@
   $('next').onclick = () => shiftSection(1);
   $('phrasePrev').onclick = () => goSegment(active - 1);
   $('phraseNext').onclick = () => goSegment(active + 1);
+  // the family styles size the Hebrew in rem, so the slider also sets a scale they multiply by (28 is the default size)
+  const applySize = () => {
+    $('bookText').style.fontSize = $('size').value + 'px';
+    document.body.style.setProperty('--he-scale', String(Number($('size').value) / 28));
+  };
   $('size').oninput = () => {
     write('iyun.book.size', $('size').value);
-    $('bookText').style.fontSize = $('size').value + 'px';
+    applySize();
   };
   $('size').value = pref('iyun.book.size', 28);
+  applySize();
   $('vowels').onchange = render;
   $('translation').onchange = renderPhrase;
   $('theme').onchange = () => {

@@ -204,6 +204,37 @@ try {
     await ctx.close();
   }
 
+  console.log('Stacked top and bottom on a wide screen');
+  {
+    // a frame that is wide but only half the screen high: the book reader's three columns used to leave its text about 24 px wide
+    const { page, ctx, errors } = await open('/compare.html?a=' + enc(A) + '&b=' + enc(B));
+    await page.waitForSelector('#layout');
+    await page.click('#layout');
+    await wait(2500);
+    const frame = await pane(page, 'frameA');
+    await frame.waitForSelector('.bk-he .word', { timeout: 20000 });
+    const w = await frame.$eval('#bookText', (e) => e.getBoundingClientRect().width);
+    ok('the book pane keeps a readable width when stacked', w > 500, String(w));
+    const covered = await (
+      await pane(page, 'frameB')
+    ).evaluate(() => {
+      const shown = (s) => {
+        const e = document.querySelector(s);
+        return !!e && getComputedStyle(e).display !== 'none';
+      };
+      return { markbar: shown('#markbar'), apps: shown('#appsToggle') };
+    });
+    ok(
+      'the markup bar and the floating apps button do not cover the text of a pane',
+      !covered.markbar && !covered.apps,
+      JSON.stringify(covered)
+    );
+    const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    ok('the compare page uses the site font', /Open Sans/.test(font), font);
+    ok('no script errors when stacked', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
   console.log('Entry buttons');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=2');
