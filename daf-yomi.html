@@ -88,6 +88,44 @@
           <button class="btn secondary" id="dyMark" type="button" aria-pressed="false"></button>
         </div>
         <p id="dyStreak" class="small"></p>
+        <p id="dyListen" class="small muted">
+          Audio: you can listen to today’s daf on
+          <a href="https://www.dafyomi.org/" target="_blank" rel="noopener noreferrer"
+            >DafYomi.org</a
+          >, an outside website with its own terms. Iyun does not host or send it anything.
+        </p>
+      </section>
+      <section id="dyZmanim" class="card" aria-labelledby="dyZmanimH">
+        <h2 id="dyZmanimH" style="margin-top: 0">Times today</h2>
+        <p class="small muted" id="dyZmanimIntro">
+          Choose a place to see today’s halachic times. They are worked out on this device from the
+          position of the sun. The place you choose stays on this device: it is not sent anywhere
+          and not synced to your account.
+        </p>
+        <div class="row">
+          <label for="dyPlace">Place</label>
+          <select id="dyPlace"></select>
+          <button class="btn secondary" id="dyPlaceForget" type="button" hidden>
+            Forget this place
+          </button>
+        </div>
+        <div id="dyPlaceOther" class="row" hidden>
+          <label for="dyLat">Latitude</label>
+          <input id="dyLat" type="text" inputmode="decimal" size="9" placeholder="31.77" />
+          <label for="dyLon">Longitude</label>
+          <input id="dyLon" type="text" inputmode="decimal" size="9" placeholder="35.21" />
+          <label for="dyTz">Time zone</label>
+          <input id="dyTz" type="text" size="20" placeholder="Asia/Jerusalem" />
+          <button class="btn" id="dyPlaceSave" type="button">Show times</button>
+        </div>
+        <p id="dyZmanimMsg" class="small" role="status" aria-live="polite"></p>
+        <ul id="dyZmanimList" class="dy-list"></ul>
+        <p id="dyZmanimNote" class="small muted" hidden>
+          Times are calculated for convenience and vary by custom, by a few minutes with elevation
+          and local conditions, and from the printed calendar of your community. For a ruling, ask
+          your rabbi or use your local calendar. North is positive latitude, east is positive
+          longitude.
+        </p>
       </section>
       <section id="dyZmanim" class="card" aria-labelledby="dyZmanimH">
         <h2 id="dyZmanimH" style="margin-top: 0">Times today</h2>
