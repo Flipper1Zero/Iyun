@@ -2,6 +2,7 @@
 // site enables classrooms, a student sees a read-only class with no composer, the teacher keeps controls
 // run: node scripts/classroom-test.mjs   (needs the built library + playwright)
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -18,8 +19,19 @@ function ok(name, condition, detail = '') {
   if (!condition) failed++;
   console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
 }
+// a free port from the operating system. two servers started one after the other must never share a port: with a random pick from a short
+// range the second one occasionally failed to start and the test then talked to the first (the off server) while it expected the on one
+const freePort = () =>
+  new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.on('error', reject);
+    s.listen(0, '127.0.0.1', () => {
+      const p = s.address().port;
+      s.close(() => resolve(p));
+    });
+  });
 async function start(flag) {
-  const port = 8600 + Math.floor(Math.random() * 80),
+  const port = await freePort(),
     data = fs.mkdtempSync(path.join(os.tmpdir(), 'class-')),
     env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', IYUN_DATA_DIR: data };
   delete env.CLASSROOMS_ENABLED;
@@ -38,6 +50,12 @@ async function start(flag) {
     } catch {}
     await new Promise((r) => setTimeout(r, 200));
   }
+  // say so plainly if the server never came up, instead of letting the checks run against nothing
+  const up = await fetch(base + '/api/status').then(
+    (r) => r.ok,
+    () => false
+  );
+  if (!up) throw new Error('the test server did not start on port ' + port);
   return { srv, base, data };
 }
 const browser = await chromium.launch();
