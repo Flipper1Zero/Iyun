@@ -1,6 +1,6 @@
 # What a person has to read or decide before it is relied on
 
-Written 2026-12-09. Everything below is built, tested by machine and merged, but some wording or content was written by the assistant and has not been read by a teacher, a Hebrew editor or a lawyer. "Auto-tested" is not "human reviewed". Nothing here is live unless STATUS.md says so.
+Written 2026-12-09. Everything below is built, tested by machine, merged and (since the third deploy on 2026-12-09) live, but some wording or content was written by the assistant and has not been read by a teacher, a Hebrew editor or a lawyer. "Auto-tested" is not "human reviewed". The owner has decided that the lawyer review can happen after the deploy; the flags below stay off until it has.
 
 ## A teacher or the Hebrew editor
 
