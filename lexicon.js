@@ -81,8 +81,40 @@
       if (!i) return null;
       return find(key).then(function (hit) {
         if (hit) return { key: key, entries: hit, guessed: false };
-        // no exact entry: try dropping 1-2 leading prefix letters, then a plural/ending too. every one of these is a
-        // guess and the card says so. forms are in keyNorm shape (final letters already folded)
+        // no exact entry: guess. lexicon-roots.js lists the spellings a prefix, an ending, a verb's future letter and so on could hide,
+        // best first, and up to three that are real headwords are shown, marked as guesses. a lookup fetches at most six letter files
+        // it does not have yet, so a tap on a strange word does not download the whole dictionary
+        if (window.IYUN_LEXROOTS) {
+          var list = window.IYUN_LEXROOTS.candidates(key),
+            fresh = {},
+            freshCount = 0,
+            matches = [];
+          return list
+            .reduce(function (p, k) {
+              return p.then(function () {
+                if (matches.length >= 3) return;
+                var f = k[0].codePointAt(0).toString(16);
+                if (!shards[f] && !fresh[f]) {
+                  if (freshCount >= 6) return;
+                  fresh[f] = true;
+                  freshCount++;
+                }
+                return find(k).then(function (h) {
+                  if (h) matches.push({ key: k, entries: h });
+                });
+              });
+            }, Promise.resolve())
+            .then(function () {
+              return matches.length
+                ? {
+                    key: matches[0].key,
+                    entries: matches[0].entries,
+                    guessed: true,
+                    matches: matches,
+                  }
+                : null;
+            });
+        }
         var bases = [];
         if (key.length > 2 && PREFIX.indexOf(key[0]) >= 0) bases.push(key.slice(1));
         if (key.length > 3 && PREFIX.indexOf(key[0]) >= 0 && PREFIX.indexOf(key[1]) >= 0)
@@ -172,10 +204,21 @@
         var g = document.createElement('p');
         g.className = 'lex-note';
         g.textContent =
-          'No exact entry. Showing the closest match after dropping a prefix or ending, which may not be the right word.';
+          r.matches && r.matches.length > 1
+            ? 'No exact entry. These are the closest matches, worked out from the spelling (a prefix or ending dropped, or the root of a verb). They may not be the right word.'
+            : 'No exact entry. Showing the closest match after dropping a prefix or ending, or from the root of a verb, which may not be the right word.';
         c.appendChild(g);
       }
-      r.entries.slice(0, 5).forEach(function (e) {
+      // guesses: the first two entries of each of up to three matches, otherwise the first five
+      var shown = [];
+      if (r.matches && r.matches.length > 1)
+        r.matches.forEach(function (m) {
+          m.entries.slice(0, 2).forEach(function (e) {
+            shown.push(e);
+          });
+        });
+      else shown = r.entries.slice(0, 5);
+      shown.forEach(function (e) {
         var h = document.createElement('div');
         h.className = 'lex-head';
         h.lang = 'he';
