@@ -46,6 +46,7 @@ const PAGES = [
   ['notes', '/notes.html'],
   ['about', '/about.html'],
   ['glossary', '/glossary.html'],
+  ['verb practice', '/verbs.html'],
   ['letters', '/letters.html'],
   ['compare', '/compare.html'],
   ['chavruta', '/chavruta.html'],

@@ -94,6 +94,8 @@ jobs:
         run: npm run test:glossary
       - name: Grammar tags of the Hebrew Bible are read correctly
         run: npm run test:oshb
+      - name: Verb stems practice
+        run: npm run test:verbs
       - name: Smoke tests
         run: npm run smoke
       - name: Learning progress (resume, checklist, sync between devices)

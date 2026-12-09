@@ -72,6 +72,12 @@ const pages = {
       'A starter list of the words and phrases that come back on almost every page of the Gemara, with short meanings.' +
       UNOFFICIAL,
   },
+  'verbs.html': {
+    title: 'Verb stems practice · Iyun',
+    desc:
+      'Practice the seven Hebrew verb stems on real verses of the Hebrew Bible, with the answers from open grammar data.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

@@ -56,6 +56,7 @@ const PAGES = [
   'about.html',
   'letters.html',
   'glossary.html',
+  'verbs.html',
   'privacy.html',
   'terms.html',
 ];

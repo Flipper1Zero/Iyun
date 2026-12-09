@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Verb stems practice · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Practice the seven Hebrew verb stems on real verses of the Hebrew Bible, with the answers from open grammar data. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/verbs.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Verb stems practice · Iyun"><meta property="og:description" content="Practice the seven Hebrew verb stems on real verses of the Hebrew Bible, with the answers from open grammar data. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/verbs.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Verb stems practice · Iyun"><meta name="twitter:description" content="Practice the seven Hebrew verb stems on real verses of the Hebrew Bible, with the answers from open grammar data. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="cosmos.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="page-head">
+      <a class="brand" href="index.html">Iyun</a>
+      <nav aria-label="Site">
+        <a href="index.html" data-i18n="nav.library">Library</a
+        ><a href="gemara.html" data-i18n="nav.daf">Daf</a
+        ><a href="daf-yomi.html" data-i18n="nav.dafyomi">Daf Yomi</a
+        ><a href="notes.html" data-i18n="nav.notes">Notes</a
+        ><a href="chavruta.html" data-i18n="nav.chavruta">Chavruta</a
+        ><a href="about.html" data-i18n="nav.about">About</a
+        ><button
+          class="lang-toggle"
+          data-lang-toggle
+          type="button"
+          aria-label="Switch interface language"
+        >
+          עב
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="page-main">
+      <h1>Verb stems practice</h1>
+      <p>
+        Hebrew verbs come in seven main stems (<em>binyanim</em>). Each question shows a verse from
+        the Hebrew Bible with one verb marked. Pick its stem. The answers come from the grammar tags
+        of the Open Scriptures Hebrew Bible, which are careful but not perfect, so check anything
+        surprising with your teacher.
+      </p>
+      <p>
+        <label for="drill-book">Book</label>
+        <select id="drill-book"></select>
+      </p>
+      <div id="drill" aria-live="polite">
+        <p id="drill-status" role="status">Choose a book to begin.</p>
+      </div>
+      <p class="small muted">
+        Grammar tags: Original work of the
+        <a href="https://github.com/openscriptures/morphhb" rel="noopener"
+          >Open Scriptures Hebrew Bible</a
+        >
+        (CC BY 4.0). Your score is kept only while this page is open. See also
+        <a href="glossary.html">Common words in the Gemara</a>.
+      </p>
+    </main>
+    <footer class="page-foot">
+      Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources. ·
+      <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> ·
+      <a href="terms.html">Terms</a> · <a href="review.html">Review</a>
+    </footer>
+    <script src="oshb-morph.js"></script>
+    <script src="oshb-align.js"></script>
+    <script src="verb-drill.js"></script>
+    <script src="verb-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>
