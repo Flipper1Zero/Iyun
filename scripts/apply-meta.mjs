@@ -60,6 +60,12 @@ const pages = {
     desc: 'A shared source sheet.' + UNOFFICIAL,
     noindex: true,
   },
+  'letters.html': {
+    title: 'Hebrew letters in Rashi script · Iyun',
+    desc:
+      'Every Hebrew letter in print and in Rashi script side by side, with a line to practice on.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

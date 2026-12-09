@@ -383,6 +383,52 @@ try {
       await ctx.close();
     }
   }
+  // the Rashi script page: 27 letters (22 and 5 final forms) in print and in Rashi script, each in its own font, and a line to practice on
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/letters.html');
+    await page.waitForTimeout(1200);
+    const r = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const rows = [...document.querySelectorAll('.letter-table tbody tr')];
+      const print = document.querySelector('.heb-print'),
+        rashi = document.querySelector('.letter-table .heb-rashi');
+      return {
+        rows: rows.length,
+        sameLetters: rows.every(
+          (t) =>
+            t.querySelector('.heb-print').textContent === t.querySelector('.heb-rashi').textContent
+        ),
+        printFont: getComputedStyle(print).fontFamily,
+        rashiFont: getComputedStyle(rashi).fontFamily,
+        rashiLoaded: document.fonts.check('30px "Noto Rashi Hebrew"', 'א'),
+        printLoaded: document.fonts.check('30px "Frank Ruhl Libre"', 'א'),
+        sideways: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    ok(
+      'the Rashi script page lists 27 letters, the same letter in print and in Rashi script, in two different open fonts that load',
+      r.rows === 27 &&
+        r.sameLetters &&
+        /Frank Ruhl Libre/.test(r.printFont) &&
+        /Noto Rashi Hebrew/.test(r.rashiFont) &&
+        r.rashiLoaded &&
+        r.printLoaded,
+      JSON.stringify(r)
+    );
+    ok('and does not scroll sideways on a phone', r.sideways <= 0, String(r.sideways));
+    const hiddenBefore = !(await page.isVisible('details p.heb-print'));
+    await page.click('details summary');
+    ok(
+      'the practice line can be checked in print',
+      hiddenBefore && (await page.isVisible('details p.heb-print'))
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
