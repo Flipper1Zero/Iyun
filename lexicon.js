@@ -176,8 +176,10 @@
   function show(wordEl) {
     clearTimeout(noneTimer);
     var text = wordEl && wordEl.textContent;
+    // the starter glossary (glossary.js) has a one-line meaning for the words that come back on every page, shown above the dictionary entry
+    var gl = window.IYUN_GLOSSARY && window.IYUN_GLOSSARY.find(text);
     return lookup(text).then(function (r) {
-      if (r && r.failed) {
+      if (r && r.failed && !gl) {
         showNone(
           navigator.onLine === false
             ? 'You are offline and the dictionary is not saved on this device yet. Open it once while online and it will work offline.'
@@ -186,7 +188,7 @@
         );
         return;
       }
-      if (!r) {
+      if (!r && !gl) {
         // say so instead of staying silent, a tap that does nothing reads as broken (only once the dictionary is loaded)
         if (info) showNone(text);
         return;
@@ -200,6 +202,22 @@
       close.textContent = '✕';
       close.addEventListener('click', closeCard);
       c.appendChild(close);
+      if (gl) {
+        var g = document.createElement('p');
+        g.className = 'lex-gloss';
+        g.textContent = 'In short: ' + gl.en + '.';
+        var more = document.createElement('a');
+        more.href = 'glossary.html';
+        more.className = 'lex-gloss-more';
+        more.textContent = ' More common words';
+        g.appendChild(more);
+        c.appendChild(g);
+      }
+      // only the short meaning: there is no dictionary entry (or the dictionary did not load) for this word
+      if (!r || r.failed) {
+        c.hidden = false;
+        return;
+      }
       if (r.guessed) {
         var g = document.createElement('p');
         g.className = 'lex-note';
