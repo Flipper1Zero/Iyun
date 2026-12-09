@@ -1,0 +1,42 @@
+# What a person has to read or decide before it is relied on
+
+Written 2026-12-09. Everything below is built, tested by machine and merged, but some wording or content was written by the assistant and has not been read by a teacher, a Hebrew editor or a lawyer. "Auto-tested" is not "human reviewed". Nothing here is live unless STATUS.md says so.
+
+## A teacher or the Hebrew editor
+
+| What                                                                                   | Where                                                                            | What to check                                                                                                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Starter glossary of 35 common Gemara words and phrases                                 | `glossary.js`, shown on `glossary.html` and as "In short" on the dictionary card | Every Hebrew or Aramaic form, how it is said, and the first meaning. It is deliberately short. A wrong line here is shown to a learner above the dictionary entry       |
+| Verb stem hints                                                                        | `verb-page.js`, `HINTS`                                                          | Seven one-line descriptions ("often causative" and so on), and the page text of `verbs.html`                                                                            |
+| Wording of the grammar card for Tanakh words                                           | `oshb-card.js`, `oshb-morph.js`                                                  | That "verb, qal, perfect, third person, masculine, singular" and the other phrases (for example "imperfect with and (wayyiqtol)") read the way a teacher would say them |
+| Hebrew interface wording (compare page, right-to-left bar, calendar and zmanim labels) | `i18n.js`, `compare.js`                                                          | Drafted by the assistant                                                                                                                                                |
+| Note templates for a chavruta and for a shiur                                          | `notes.js`, `TEMPLATES`                                                          | Whether the prompts are the ones a teacher would give                                                                                                                   |
+| Markup of dapim                                                                        | `annotations/`, PR #1                                                            | Human sign-off is still 0 of 5,349 dapim; the site says "draft" and "AI-checked" and never "human-reviewed" until a person signs                                        |
+
+## A lawyer (before any flag is turned on)
+
+| What                                                    | Flag                      | Notes                                                                     |
+| ------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------- |
+| Ask the author of a sheet a question, class-only sheets | `SHEET_QUESTIONS_ENABLED` | Off on the live Worker. See `docs/CLASSROOMS.md`, `docs/POLICY-DRAFTS.md` |
+| Co-teachers and class roster                            | `CO_TEACHERS_ENABLED`     | Off                                                                       |
+| Grades                                                  | `GRADES_ENABLED`          | Off, no migration applied live yet (`0010_grades.sql`)                    |
+| Closed classrooms with minors                           | `CLASSROOMS_ENABLED`      | On live; the policy texts are drafts, not legal advice                    |
+
+## The owner
+
+| Decision or action                                       | Why it waits                                                                                                      |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Go-ahead to deploy PRs #94 to #105                       | A deploy needs an active Cloudflare token and the owner's say-so; see the "Merged, not deployed" row in STATUS.md |
+| Revoke the Cloudflare token that was shared in chat      | Revoking is the owner's to do                                                                                     |
+| Worker `ADMIN_KEY`                                       | Unknown from here whether it is set                                                                               |
+| Permission request to Dicta for an Aramaic word list     | Only the owner can ask; nothing has been sent                                                                     |
+| A student trial of the daf reader and the practice pages | Nobody has used them on a real device; "Human verified" is still empty                                            |
+
+## Measured, with the limits
+
+| Claim                                          | Measured                                                                          | Limit                                                                                    |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Dictionary finds the root of a conjugated verb | 63% and 88% on a small sample                                                     | Not a gold set; needs human labels                                                       |
+| Zmanim                                         | Within about 2 minutes of published times for 4 cities                            | Not checked for every latitude; says "estimate" on the page                              |
+| Grammar card matches the tapped word           | 22,082 of 23,206 verses (95.2%), 94.3% of words, against the library's own Hebrew | The rest show no grammar by design; the tags are the project's, not checked by this site |
+| Verb practice                                  | 25,953 verbs from verses that line up word for word                               | Answers are the tags' stems; a wrong tag gives a wrong answer                            |
