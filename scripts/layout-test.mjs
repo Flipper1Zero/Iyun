@@ -604,6 +604,31 @@ try {
     );
     await ctx.close();
   }
+  // the glossary page: four groups, every entry in a table with its Hebrew, how it is said and its meaning
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/glossary.html');
+    await page.waitForTimeout(1000);
+    const r = await page.evaluate(() => ({
+      groups: document.querySelectorAll('#glossary h2').length,
+      rows: document.querySelectorAll('#glossary tbody tr').length,
+      expected: window.IYUN_GLOSSARY.ENTRIES.length,
+      rowHeaders: [...document.querySelectorAll('#glossary tbody th[scope=row]')].every(
+        (t) => t.lang === 'he' && t.dir === 'rtl'
+      ),
+      sideways: document.documentElement.scrollWidth - innerWidth,
+    }));
+    ok(
+      'the glossary page shows four groups and every entry, each Hebrew cell marked as Hebrew, and does not scroll sideways on a phone',
+      r.groups === 4 && r.rows === r.expected && r.rows >= 30 && r.rowHeaders && r.sideways <= 0,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });

@@ -373,6 +373,45 @@ try {
       shardFetches <= 6,
       String(shardFetches)
     );
+    // the starter glossary: a one-line meaning above the entry, and a card of its own when the dictionary has nothing for the word
+    const glossKey = await page.evaluate(() => window.IYUN_LEX.keyNorm('מאי'));
+    await page.evaluate((k) => {
+      window.__fixKey = k;
+    }, glossKey);
+    await page.evaluate(() => window.IYUN_LEX.show({ textContent: 'מאי' }));
+    await page.waitForSelector('.lex-card .lex-gloss', { timeout: 8000 });
+    const both = await page.$eval('.lex-card', (c) => ({
+      gloss: c.querySelector('.lex-gloss').textContent,
+      order: [...c.children].map((x) => x.className.split(' ')[0]),
+      def: !!c.querySelector('.lex-def'),
+    }));
+    ok(
+      'a common word shows its short meaning above the dictionary entry',
+      /In short: what\?/.test(both.gloss) &&
+        both.def &&
+        both.order.indexOf('lex-gloss') < both.order.indexOf('lex-head'),
+      JSON.stringify(both)
+    );
+    ok(
+      'with a link to the glossary page',
+      (await page.getAttribute('.lex-gloss-more', 'href')) === 'glossary.html'
+    );
+    await page.evaluate(() => {
+      window.__fixKey = 'zzzz';
+    });
+    await page.evaluate(() => window.IYUN_LEX.show({ textContent: 'ליכא' }));
+    await page.waitForTimeout(600);
+    const only = await page.$eval('.lex-card', (c) => ({
+      hidden: c.hidden,
+      gloss: !!c.querySelector('.lex-gloss'),
+      def: !!c.querySelector('.lex-def'),
+      none: /No dictionary entry/.test(c.innerText),
+    }));
+    ok(
+      'a common word with no dictionary entry still gets a card with its short meaning, not a "no entry" message',
+      !only.hidden && only.gloss && !only.def && !only.none,
+      JSON.stringify(only)
+    );
     ok('no script errors with a dictionary', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

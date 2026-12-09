@@ -66,6 +66,12 @@ const pages = {
       'Every Hebrew letter in print and in Rashi script side by side, with a line to practice on.' +
       UNOFFICIAL,
   },
+  'glossary.html': {
+    title: 'Common words in the Gemara · Iyun',
+    desc:
+      'A starter list of the words and phrases that come back on almost every page of the Gemara, with short meanings.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

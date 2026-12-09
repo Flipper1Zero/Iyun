@@ -55,6 +55,7 @@ const PAGES = [
   'chavruta.html',
   'about.html',
   'letters.html',
+  'glossary.html',
   'privacy.html',
   'terms.html',
 ];
