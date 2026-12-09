@@ -40,6 +40,20 @@
     }
     return di === dataWords.length ? out : null;
   }
+  // the data words behind one tap. rawIndex counts the pieces of the verse as the reader splits it on spaces, section markers included,
+  // so it is turned into a count of real words first. null when the tapped piece is not a word or the verse does not line up
+  function at(verseText, dataWords, rawIndex) {
+    var raw = String(verseText).split(/\s+/).filter(Boolean);
+    if (rawIndex < 0 || rawIndex >= raw.length) return null;
+    function isWord(t) {
+      return !!letters(t.replace(/\{[^}]*\}/g, ' '));
+    }
+    if (!isWord(raw[rawIndex])) return null;
+    var n = 0;
+    for (var i = 0; i < rawIndex; i++) if (isWord(raw[i])) n++;
+    var groups = align(verseText, dataWords);
+    return groups ? groups[n] || null : null;
+  }
   // the library's book titles (Sefaria's) and the names of the data files
   var BOOKS = {
     Genesis: 'Gen',
@@ -82,7 +96,7 @@
     'I Chronicles': '1Chr',
     'II Chronicles': '2Chr',
   };
-  var api = { align: align, tokens: tokens, letters: letters, BOOKS: BOOKS };
+  var api = { align: align, at: at, tokens: tokens, letters: letters, BOOKS: BOOKS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_OSHB_ALIGN = api;
 })(typeof window !== 'undefined' ? window : globalThis);

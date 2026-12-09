@@ -274,7 +274,13 @@
   // book reader: words are .word inside the Hebrew box of a row (the daf reader calls show() itself)
   document.addEventListener('click', function (e) {
     var w = e.target && e.target.closest ? e.target.closest('.bk-he .word') : null;
-    if (w) show(w);
+    if (!w) return;
+    var shown = show(w);
+    // Hebrew Bible words also get a grammar part (oshb-card.js) once the dictionary part is in place
+    if (window.IYUN_OSHB_CARD)
+      shown.then(function () {
+        return window.IYUN_OSHB_CARD.fill(card || ensureCard(), w);
+      });
   });
   window.IYUN_LEX = { lookup: lookup, show: show, keyNorm: keyNorm, close: closeCard };
 })();
