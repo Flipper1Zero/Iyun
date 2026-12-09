@@ -21,6 +21,16 @@
   font-size: 13px;
   opacity: 0.8;
 }
+/* the times of day: the time in a column of its own and the name beside it, whatever the length of the name (long names used to wrap under the time, short ones sat beside it) */
+#dyZmanimList li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  align-items: baseline;
+  text-align: left;
+}
+#dyZmanimList .dy-date {
+  min-width: 0;
+}
 .dy-done {
   font-size: 12px;
   border: 1px solid currentColor;

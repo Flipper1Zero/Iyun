@@ -627,6 +627,51 @@ try {
       r.groups === 4 && r.rows === r.expected && r.rows >= 30 && r.rowHeaders && r.sideways <= 0,
       JSON.stringify(r)
     );
+    // the table sits in a box that clips what does not fit, so the page itself never scrolls: look at every cell instead (the meaning column was cut off on a phone)
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      const cut = await page.evaluate(() => {
+        let n = 0;
+        for (const wrap of document.querySelectorAll('.table-wrap')) {
+          const box = wrap.getBoundingClientRect();
+          for (const c of wrap.querySelectorAll('th,td'))
+            if (c.getBoundingClientRect().right > box.right + 1) n++;
+        }
+        return n;
+      });
+      ok('no cell of the glossary is cut off at ' + width + ' px', cut === 0, String(cut));
+    }
+    await ctx.close();
+  }
+  // the Hebrew size slider of the book reader changes the Hebrew (it did nothing once: the family styles size the Hebrew in rem)
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=1');
+    await page.waitForSelector('.bk-he .word');
+    const size = () => page.$eval('.bk-he .word', (e) => parseFloat(getComputedStyle(e).fontSize));
+    const normal = await size();
+    const set = (v) =>
+      page.$eval(
+        '#size',
+        (e, v) => {
+          e.value = v;
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+        },
+        v
+      );
+    await set(48);
+    const big = await size();
+    await set(22);
+    const small = await size();
+    ok(
+      'the Hebrew size slider makes the Hebrew bigger and smaller, and the default looks as before',
+      Math.abs(normal - 20) < 1 && big > normal * 1.5 && small < normal * 0.9,
+      JSON.stringify({ normal, big, small })
+    );
     await ctx.close();
   }
   // the jump box names the tractate being read, and a search box shows one close button, not two

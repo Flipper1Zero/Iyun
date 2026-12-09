@@ -1,5 +1,6 @@
 /* compare.html: two reader pages side by side, each one is the normal reader page in a frame */
 .compare-page {
+  font-family: 'Open Sans', Arial, sans-serif;
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -34,6 +35,7 @@
 }
 .compare-actions button,
 .compare-actions a {
+  font-family: inherit;
   border: 1px solid var(--line, #0004);
   background: transparent;
   color: inherit;

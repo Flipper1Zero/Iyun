@@ -217,11 +217,12 @@ body[data-theme='night'][data-format] #bookTitle::after {
   color: #d9bf6a;
 }
 
-/* Per family looks, based on how the main printed editions set each kind of text (see family in book-layout.js) */
+/* Per family looks, based on how the main printed editions set each kind of text (see family in book-layout.js).
+   The Hebrew size slider sets --he-scale (its value over 28, the default), because these sizes are in rem and the box the slider sizes does not reach them. */
 
 /* tanakh: artscroll style, hebrew big on the right w/ english facing it, verse nums in hebrew letters */
 body[data-family='tanakh'] .bk-he {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--he-scale, 1));
   line-height: 1.9;
 }
 body[data-family='tanakh'] .bk-row {
@@ -245,7 +246,7 @@ body[data-family='mishnah'] .bk-row .verse-num::before {
   font-weight: 400;
 }
 body[data-family='mishnah'] .bk-he {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--he-scale, 1));
   line-height: 1.85;
 }
 body[data-family='mishnah'] .bk-comm {
@@ -265,7 +266,7 @@ body[data-family='tosefta'] .bk-row .verse-num {
 
 /* halakhah: tight dense hebrew like vilna, rema (הגה) set smaller + indented from the mechaber */
 body[data-family='halakhah'] .bk-he {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--he-scale, 1));
   line-height: 1.9;
 }
 body[data-family='halakhah'] .bk-row {
@@ -290,7 +291,7 @@ body[data-family='halakhah'] .word.rema-gloss {
 
 /* midrash: wider spacing since the paragraphs run long (no lemma styling, the data doesnt mark where a lemma ends) */
 body[data-family='midrash'] .bk-he {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--he-scale, 1));
   line-height: 1.95;
   text-align: justify;
 }
@@ -309,7 +310,7 @@ body[data-family='thought'] .bk-en {
   grid-column: 1;
 }
 body[data-family='thought'] .bk-he {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--he-scale, 1));
   line-height: 2;
   text-align: justify;
 }
@@ -324,7 +325,7 @@ body[data-family='thought'] .bk-en {
 
 /* liturgy: centered like a siddur, roomier lines for nikud, english facing */
 body[data-family='liturgy'] .bk-he {
-  font-size: 1.35rem;
+  font-size: calc(1.35rem * var(--he-scale, 1));
   line-height: 2.1;
   text-align: center;
 }
@@ -346,7 +347,7 @@ body[data-family='responsa'] .bk-row .verse-num {
   display: none;
 }
 body[data-family='responsa'] .bk-he {
-  font-size: 1.15rem;
+  font-size: calc(1.15rem * var(--he-scale, 1));
   line-height: 1.9;
   text-align: justify;
 }
@@ -356,6 +357,6 @@ body[data-family='responsa'] .bk-he {
   body[data-family='mishnah'] .bk-he,
   body[data-family='halakhah'] .bk-he,
   body[data-family='midrash'] .bk-he {
-    font-size: 1.1rem;
+    font-size: calc(1.1rem * var(--he-scale, 1));
   }
 }
