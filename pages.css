@@ -320,3 +320,38 @@ body.page {
     font-size: 0.8em;
   }
 }
+
+/* the Rashi script page: print and Rashi letters side by side */
+.table-wrap {
+  overflow-x: auto;
+}
+.letter-table {
+  border-collapse: collapse;
+  min-width: 320px;
+}
+.letter-table th,
+.letter-table td {
+  padding: 6px 18px;
+  border-bottom: 1px solid var(--chrome-edge, #2a3263);
+  text-align: center;
+}
+.letter-table th[scope='row'] {
+  text-align: left;
+  font-weight: 500;
+}
+.letter-table tbody + tbody {
+  border-top: 2px solid var(--chrome-edge, #2a3263);
+}
+.heb-print {
+  font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  font-size: 30px;
+}
+.heb-rashi {
+  font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  font-size: 30px;
+}
+.heb-line {
+  font-size: 34px;
+  line-height: 1.6;
+  margin: 8px 0;
+}

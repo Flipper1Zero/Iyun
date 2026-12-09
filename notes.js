@@ -239,6 +239,7 @@
       bookmarks: { book: read('iyun.book.bookmarks', []), daf: read('iyun.daf.bm', []) },
       sheetDraft: read(SHEET_DRAFT_KEY, []),
       phraseNotes: read(PNOTES_KEY, {}),
+      words: window.IYUN_WORDS ? window.IYUN_WORDS.list() : [],
     };
   }
   $('exportJson').addEventListener('click', function () {

@@ -2,13 +2,13 @@
 // site enables classrooms, a student sees a read-only class with no composer, the teacher keeps controls
 // run: node scripts/classroom-test.mjs   (needs the built library + playwright)
 import fs from 'node:fs';
-import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -19,17 +19,6 @@ function ok(name, condition, detail = '') {
   if (!condition) failed++;
   console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
 }
-// a free port from the operating system. two servers started one after the other must never share a port: with a random pick from a short
-// range the second one occasionally failed to start and the test then talked to the first (the off server) while it expected the on one
-const freePort = () =>
-  new Promise((resolve, reject) => {
-    const s = net.createServer();
-    s.on('error', reject);
-    s.listen(0, '127.0.0.1', () => {
-      const p = s.address().port;
-      s.close(() => resolve(p));
-    });
-  });
 async function start(flag) {
   const port = await freePort(),
     data = fs.mkdtempSync(path.join(os.tmpdir(), 'class-')),

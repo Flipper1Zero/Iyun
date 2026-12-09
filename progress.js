@@ -49,7 +49,35 @@
         if (/^\d{1,3}[ab]$/.test(amud) && at) r[side][amud] = at;
       });
     });
+    // days on which an amud was gone over again (chazarah): { '2a': ['2026-12-01', '2026-12-09'] }. only present when there is one
+    if (isObject(v.reviews)) {
+      var days = {},
+        count = 0;
+      Object.keys(v.reviews).forEach(function (amud) {
+        if (!/^\d{1,3}[ab]$/.test(amud) || !Array.isArray(v.reviews[amud]) || count >= 400) return;
+        var list = cleanDays(v.reviews[amud]);
+        if (list.length) {
+          days[amud] = list;
+          count++;
+        }
+      });
+      if (count) r.reviews = days;
+    }
     return r;
+  }
+  // review days: valid yyyy-mm-dd, no repeats, oldest first, the newest 12 kept
+  var REVIEWS_KEPT = 12;
+  function cleanDays(list) {
+    var seen = {},
+      out = [];
+    list.forEach(function (d) {
+      if (typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && !seen[d]) {
+        seen[d] = true;
+        out.push(d);
+      }
+    });
+    out.sort();
+    return out.slice(-REVIEWS_KEPT);
   }
   function cleanLast(v, now) {
     if (!isObject(v) || !/^\d{1,3}[ab]$/.test(v.daf) || !cleanTitle(v.title)) return null;
@@ -81,6 +109,17 @@
         if (on > off) out.learned[amud] = on;
         else out.cleared[amud] = off;
       });
+    // review days from two devices are joined, so a review made on either one is kept
+    var rv = {};
+    [x, y].forEach(function (r) {
+      Object.keys(r.reviews || {}).forEach(function (amud) {
+        rv[amud] = (rv[amud] || []).concat(r.reviews[amud]);
+      });
+    });
+    Object.keys(rv).forEach(function (amud) {
+      var list = cleanDays(rv[amud]);
+      if (list.length) (out.reviews = out.reviews || {})[amud] = list;
+    });
     return out;
   }
   // the resume spot is simpler: newer one wins
@@ -359,6 +398,43 @@
         write(keyFor(title), r);
         changed(title);
         return r;
+      },
+      // the days an amud was gone over again, oldest first
+      reviewedDays: function (title, amud) {
+        var rv = store.get(title).reviews;
+        return rv && rv[amud] ? rv[amud].slice() : [];
+      },
+      // marks today as a day this amud was reviewed, or takes it back. returns true when it is now marked
+      toggleReviewedToday: function (title, amud) {
+        if (!/^\d{1,3}[ab]$/.test(amud)) return false;
+        var r = store.get(title),
+          today = dayOf(now()),
+          list = ((r.reviews || {})[amud] || []).slice(),
+          i = list.indexOf(today);
+        if (i >= 0) list.splice(i, 1);
+        else list.push(today);
+        r.reviews = r.reviews || {};
+        if (list.length) r.reviews[amud] = cleanDays(list);
+        else delete r.reviews[amud];
+        if (!Object.keys(r.reviews).length) delete r.reviews;
+        write(keyFor(title), r);
+        changed(title);
+        return i < 0;
+      },
+      // amudim learned at least `minDays` days ago and never gone over again, the oldest first (a quiet suggestion, not a debt)
+      dueForReview: function (minDays, limit) {
+        var cutoff = now() - (minDays || 7) * 864e5,
+          out = [];
+        store.tractates().forEach(function (r) {
+          Object.keys(r.learned).forEach(function (amud) {
+            if (r.learned[amud] <= cutoff && !((r.reviews || {})[amud] || []).length)
+              out.push({ title: r.title, amud: amud, learnedAt: r.learned[amud] });
+          });
+        });
+        out.sort(function (a, b) {
+          return a.learnedAt - b.learnedAt;
+        });
+        return out.slice(0, limit || 5);
       },
       toggle: function (title, amud) {
         return store.setLearned(title, amud, !store.isLearned(title, amud));

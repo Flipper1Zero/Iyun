@@ -403,6 +403,12 @@
           >
             Mark as learned
           </button>
+          <div id="reviewBlock" hidden>
+            <button class="nav-btn" id="reviewToggle" type="button" aria-pressed="false">
+              I went over this again today
+            </button>
+            <p class="hint" id="reviewInfo"></p>
+          </div>
           <label class="row switch-row"
             ><span>Mark an amud learned after a few minutes of reading</span
             ><input type="checkbox" id="autoLearn" checked
@@ -692,12 +698,14 @@
     <script src="offline-packs.js"></script>
     <script src="daf-live.js"></script>
     <script src="daf-loader.js"></script>
+    <script src="words.js"></script>
     <script src="lexicon-roots.js"></script>
     <script src="lexicon.js"></script>
     <script src="shiur-pointer.js"></script>
     <script src="phrase-notes.js"></script>
     <script src="reader-panes.js"></script>
     <script src="review-chip.js"></script>
+    <script src="reader-keep-place.js"></script>
     <script src="pwa.js"></script>
     <script src="share-daf.js"></script>
   </body>

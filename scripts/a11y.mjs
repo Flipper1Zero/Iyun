@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const require = createRequire(import.meta.url);
 // Playwright is not a regular dependency; fall back to the shared tools folder.
@@ -16,7 +17,7 @@ try {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
-const PORT = 8450 + Math.floor(Math.random() * 40),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'a11y-'));
 // Throwaway local server with an empty data dir so we never touch real data.
@@ -37,6 +38,7 @@ const pages = [
   '/book.html?name=Bereishit&category=Tanach&ref=1',
   '/gemara.html?tractate=Shabbat&daf=10a',
   '/about.html',
+  '/letters.html',
   '/compare.html?a=book.html%3Fname%3DBereishit%26category%3DTanach&b=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a',
   '/review.html',
   '/review.html?tractate=Berakhot&daf=2a',

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   shots = path.join(root, '.smoke');
 fs.mkdirSync(shots, { recursive: true });
@@ -23,7 +24,7 @@ if (!fs.existsSync(path.join(root, 'texts', 'names.json'))) {
   console.error('texts/ is missing. Run: npm run build:texts && npm run build:dapim');
   process.exit(1);
 }
-const PORT = 8190 + Math.floor(Math.random() * 50),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-'));
 // Random port and a throwaway data folder, so a run never collides with a dev server or real data.

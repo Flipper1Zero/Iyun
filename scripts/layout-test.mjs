@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 let chromium;
@@ -28,7 +29,7 @@ function ok(name, condition, detail = '') {
   if (!condition) failed++;
   console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
 }
-const PORT = 8340 + Math.floor(Math.random() * 50),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'layout-'));
 const srv = spawn(process.execPath, ['server.js'], {
@@ -329,6 +330,167 @@ try {
       await ctx.close();
     }
   }
+  // turning the phone sideways and back keeps the words being read on screen (the layout reflows, the page used to stay at the same offset)
+  {
+    for (const [name, url, sel] of [
+      ['daf reader', '/gemara.html?tractate=Berakhot&daf=3a', '.col-main .w'],
+      ['book reader', '/book.html?name=Bereishit&category=Tanach&ref=2', '.bk-he .word'],
+    ]) {
+      const ctx = await browser.newContext({
+        viewport: { width: 390, height: 800 },
+        isMobile: true,
+        hasTouch: true,
+        serviceWorkers: 'block',
+      });
+      const page = await ctx.newPage();
+      await page.goto(BASE + url);
+      await page.waitForTimeout(1800);
+      await page.evaluate(() =>
+        window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.3))
+      );
+      await page.waitForTimeout(600);
+      const probe = await page.evaluate((sel) => {
+        const w = [...document.querySelectorAll(sel)].find((x) => {
+          const r = x.getBoundingClientRect();
+          return r.width && r.top > 70 && r.top < 780;
+        });
+        if (!w) return null;
+        window.__probe = w.textContent;
+        window.__probeSel = sel;
+        return w.textContent;
+      }, sel);
+      const visible = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll(window.__probeSel)]
+            .filter((x) => x.textContent === window.__probe)
+            .some((x) => {
+              const r = x.getBoundingClientRect();
+              return r.height && r.top >= 0 && r.bottom <= innerHeight;
+            })
+        );
+      await page.setViewportSize({ width: 800, height: 390 });
+      await page.waitForTimeout(900);
+      const sideways = await visible();
+      await page.setViewportSize({ width: 390, height: 800 });
+      await page.waitForTimeout(900);
+      const upright = await visible();
+      ok(
+        name +
+          ' keeps the words you were reading on screen when the phone is turned sideways and back',
+        !!probe && sideways && upright,
+        JSON.stringify({ probe, sideways, upright })
+      );
+      await ctx.close();
+    }
+  }
+  // the Rashi script page: 27 letters (22 and 5 final forms) in print and in Rashi script, each in its own font, and a line to practice on
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/letters.html');
+    await page.waitForTimeout(1200);
+    const r = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const rows = [...document.querySelectorAll('.letter-table tbody tr')];
+      const print = document.querySelector('.heb-print'),
+        rashi = document.querySelector('.letter-table .heb-rashi');
+      return {
+        rows: rows.length,
+        sameLetters: rows.every(
+          (t) =>
+            t.querySelector('.heb-print').textContent === t.querySelector('.heb-rashi').textContent
+        ),
+        printFont: getComputedStyle(print).fontFamily,
+        rashiFont: getComputedStyle(rashi).fontFamily,
+        rashiLoaded: document.fonts.check('30px "Noto Rashi Hebrew"', 'א'),
+        printLoaded: document.fonts.check('30px "Frank Ruhl Libre"', 'א'),
+        sideways: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    ok(
+      'the Rashi script page lists 27 letters, the same letter in print and in Rashi script, in two different open fonts that load',
+      r.rows === 27 &&
+        r.sameLetters &&
+        /Frank Ruhl Libre/.test(r.printFont) &&
+        /Noto Rashi Hebrew/.test(r.rashiFont) &&
+        r.rashiLoaded &&
+        r.printLoaded,
+      JSON.stringify(r)
+    );
+    ok('and does not scroll sideways on a phone', r.sideways <= 0, String(r.sideways));
+    const hiddenBefore = !(await page.isVisible('details p.heb-print'));
+    await page.click('details summary');
+    ok(
+      'the practice line can be checked in print',
+      hiddenBefore && (await page.isVisible('details p.heb-print'))
+    );
+    await ctx.close();
+  }
+  // My words on the Notes page: the saved words are listed, can be removed one by one and downloaded as a CSV, and stay on this device
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+      acceptDownloads: true,
+    });
+    await ctx.addInitScript(() => {
+      try {
+        if (!localStorage.getItem('iyun.words.v1'))
+          localStorage.setItem(
+            'iyun.words.v1',
+            JSON.stringify([
+              { id: 'a1', form: 'ויאמרו', head: 'אמר', def: 'to say', at: Date.UTC(2026, 11, 1) },
+              { id: 'b2', form: '=1+1', head: 'בית', def: 'house', at: Date.UTC(2026, 11, 2) },
+            ])
+          );
+      } catch (e) {}
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/notes.html');
+    await page.waitForTimeout(800);
+    const rows = await page.$$eval('#wordList .card', (c) =>
+      c.map((x) => x.textContent.replace(/\s+/g, ' ').trim())
+    );
+    ok(
+      'My words lists the saved words, newest first, with how they were seen and their meaning',
+      rows.length === 2 &&
+        /בית/.test(rows[0]) &&
+        /house/.test(rows[0]) &&
+        /ויאמרו/.test(rows[1]) &&
+        /seen as/.test(rows[1]) &&
+        (await page.textContent('#wordCount')).trim() === '2 words',
+      JSON.stringify(rows)
+    );
+    ok(
+      'and says they stay in this browser and are not synced',
+      /not synced to your account/.test((await page.textContent('#words + p')).replace(/\s+/g, ' '))
+    );
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#wordsCsv')]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8');
+    ok(
+      'the CSV download has the header and a formula-safe cell',
+      dl.suggestedFilename() === 'my-words.csv' &&
+        csv.startsWith('\ufeff"Word as seen","Headword","Meaning","Saved"') &&
+        csv.includes('"\'=1+1"'),
+      csv.slice(0, 120)
+    );
+    await page.click('#wordList .card:first-child button');
+    ok(
+      'removing a word takes it off the list and out of storage',
+      (await page.$$eval('#wordList .card', (c) => c.length)) === 1 &&
+        (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.words.v1')).length)) === 1
+    );
+    await page.click('#wordList .card button');
+    ok(
+      'an empty list says how to save a word and hides the download',
+      !(await page.$eval('#wordEmpty', (e) => e.hidden)) &&
+        (await page.$eval('#wordsCsv', (e) => e.hidden))
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
@@ -457,16 +619,16 @@ try {
       'it asks the first question without the answer',
       (await page.isVisible('text=Q one')) && !(await page.isVisible('text=A one'))
     );
-    await page.click('text=Show answer');
+    await page.click('text="Show answer"');
     ok(
       'showing the answer offers I knew it and Again',
       (await page.isVisible('text=A one')) &&
-        (await page.isVisible('text=I knew it')) &&
-        (await page.isVisible('text=Again'))
+        (await page.isVisible('text="I knew it"')) &&
+        (await page.isVisible('text="Again"'))
     );
-    await page.click('text=I knew it');
-    await page.click('text=Show answer');
-    await page.click('text=Again');
+    await page.click('text="I knew it"');
+    await page.click('text="Show answer"');
+    await page.click('text="Again"');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')));
     const one = saved['berakhot-2a'][0],
       two = saved['shabbat-10a'][0];

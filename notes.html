@@ -109,6 +109,20 @@
         </div>
       </section>
 
+      <h2 id="words">My words <span id="wordCount" class="small muted"></span></h2>
+      <p class="small muted">
+        Words you saved from the dictionary card while reading. They stay in this browser: they are
+        not sent anywhere and not synced to your account.
+      </p>
+      <div id="wordList"></div>
+      <p id="wordEmpty" class="muted" hidden>
+        Nothing saved yet. Tap a word in the reader, then choose “Save to my words” on its
+        dictionary card.
+      </p>
+      <p>
+        <button class="btn secondary" id="wordsCsv" type="button" hidden>Download as CSV</button>
+      </p>
+
       <h2 id="sheet">Source sheet</h2>
       <p class="muted">
         Collect passages (select text in the reader, then choose <strong>Add to sheet</strong>) and
@@ -169,6 +183,8 @@
     <script src="progress.js"></script>
     <script src="cloud.js"></script>
     <script src="sheet-draft.js"></script>
+    <script src="words.js"></script>
+    <script src="notes-words.js"></script>
     <script src="notes.js"></script>
     <script src="pwa.js"></script>
   </body>

@@ -230,6 +230,22 @@
         c.appendChild(h);
         c.appendChild(d);
       });
+      // a beginner's notebook: save the word (kept in this browser only, see words.js and the My words list on the Notes page)
+      if (window.IYUN_WORDS && shown.length) {
+        var first = shown[0],
+          save = document.createElement('button');
+        save.type = 'button';
+        save.className = 'lex-save';
+        var saved = window.IYUN_WORDS.has(first.h, text);
+        save.textContent = saved ? 'In my words' : 'Save to my words';
+        save.disabled = saved;
+        save.addEventListener('click', function () {
+          var ok = window.IYUN_WORDS.add({ form: text, head: first.h, def: first.d });
+          save.textContent = ok ? 'Saved to my words' : 'Could not save';
+          save.disabled = ok;
+        });
+        c.appendChild(save);
+      }
       var credit = document.createElement('p');
       credit.className = 'lex-credit';
       credit.textContent = info.name + ' (' + info.license + ')';

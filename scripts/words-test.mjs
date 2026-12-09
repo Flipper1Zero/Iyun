@@ -1,0 +1,110 @@
+// checks words.js (the "My words" list): adding, duplicates, removing, the cap, junk in storage, and a CSV that is safe to open
+import { createRequire } from 'module';
+const W = createRequire(import.meta.url)('../words.js');
+let n = 0,
+  bad = 0;
+function ok(name, cond, detail = '') {
+  n++;
+  if (!cond) {
+    bad++;
+    console.log('FAIL', name, detail);
+  }
+}
+const mem = (init) => {
+  const m = init ? { ...init } : {};
+  return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => void (m[k] = String(v)), m };
+};
+const s = mem(),
+  st = W.store(s);
+ok('the list starts empty', st.list().length === 0);
+ok(
+  'a word is added and listed',
+  st.add({ form: 'ויאמרו', head: 'אמר', def: 'to say  \n  speak' }, 1000) === true &&
+    st.list().length === 1
+);
+const w = st.list()[0];
+ok(
+  'the saved word keeps what was tapped, the headword, a tidy meaning and the time',
+  w.form === 'ויאמרו' &&
+    w.head === 'אמר' &&
+    w.def === 'to say speak' &&
+    w.at === 1000 &&
+    typeof w.id === 'string'
+);
+ok(
+  'the same headword and form is not added twice',
+  st.add({ form: 'ויאמרו', head: 'אמר', def: 'x' }) === false && st.list().length === 1
+);
+ok(
+  'the same headword seen in another form is a new entry',
+  st.add({ form: 'יאמר', head: 'אמר', def: 'x' }) === true && st.list().length === 2
+);
+ok(
+  'has() tells whether it is saved',
+  st.has('אמר', 'יאמר') === true && st.has('אמר', 'אמרו') === false
+);
+ok(
+  'nothing without a headword is saved',
+  st.add({ form: 'x', head: '   ' }) === false && st.add(null) === false && st.list().length === 2
+);
+ok(
+  'long text is cut: headword and form to 80, meaning to 300',
+  (() => {
+    const t = W.store(mem());
+    t.add({ form: 'א'.repeat(200), head: 'ב'.repeat(200), def: 'ג'.repeat(900) });
+    const x = t.list()[0];
+    return x.form.length === 80 && x.head.length === 80 && x.def.length === 300;
+  })()
+);
+ok(
+  'a word is removed by its id, an unknown id changes nothing',
+  st.remove('nope') === false &&
+    st.list().length === 2 &&
+    st.remove(w.id) === true &&
+    st.list().length === 1
+);
+const big = W.store(mem());
+for (let i = 0; i < 520; i++) big.add({ form: 'f' + i, head: 'h' + i, def: '' }, i + 1);
+ok(
+  'only the newest 500 are kept',
+  big.list().length === 500 && big.list()[0].head === 'h20' && big.list()[499].head === 'h519'
+);
+ok(
+  'junk in storage is ignored, not trusted',
+  W.store(mem({ [W.KEY]: '{"not":"a list"}' })).list().length === 0 &&
+    W.store(mem({ [W.KEY]: 'not json' })).list().length === 0 &&
+    W.store(
+      mem({ [W.KEY]: JSON.stringify([{ id: 1 }, null, 'x', { id: 'a', head: 'ok', form: '' }]) })
+    ).list().length === 1
+);
+ok(
+  'a full or blocked storage does not throw and says it could not save',
+  (() => {
+    const blocked = W.store({
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('full');
+      },
+    });
+    return blocked.add({ form: 'a', head: 'b' }) === false;
+  })()
+);
+const out = W.csv([
+  { form: '=SUM(A1)', head: '+cmd', def: 'say "hi", ok', at: Date.UTC(2026, 11, 9) },
+  { form: 'א', head: 'ב', def: '@x', at: Date.UTC(2026, 0, 2) },
+]);
+ok(
+  'the CSV has a header, quotes every cell and doubles quotes',
+  out.split('\r\n')[0] === '"Word as seen","Headword","Meaning","Saved"' &&
+    out.includes('"say ""hi"", ok"')
+);
+ok(
+  'cells that start with = + - @ get a leading quote so a spreadsheet never runs them',
+  out.includes('"\'=SUM(A1)"') && out.includes('"\'+cmd"') && out.includes('"\'@x"')
+);
+ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2026-01-02"'));
+if (bad) {
+  console.log(bad + ' of ' + n + ' checks failed');
+  process.exit(1);
+}
+console.log('All ' + n + ' checks passed');

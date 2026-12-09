@@ -12,6 +12,7 @@ import { Readable } from 'node:stream';
 import { keyNorm, plainText, buildLexicon } from './build-lexicon.mjs';
 import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from './fetch-jastrow.mjs';
 
+import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 let chromium;
@@ -189,7 +190,7 @@ console.log('Sefaria dump reader (fixtures built here, nothing downloaded)');
 }
 
 console.log('Tap-a-word card');
-const PORT = 8450 + Math.floor(Math.random() * 40),
+const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'lexcard-'));
 const srv = spawn(process.execPath, ['server.js'], {
@@ -262,6 +263,23 @@ try {
       card
     );
     ok('the card credits the dictionary + license', /Fixture Dictionary \(Test only\)/.test(card));
+    // saving the word: kept in this browser only, once, and the card says when it is already saved
+    ok(
+      'the card offers to save the word',
+      (await page.textContent('.lex-save')) === 'Save to my words'
+    );
+    await page.click('.lex-save');
+    const savedWords = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('iyun.words.v1') || '[]')
+    );
+    ok(
+      'saving keeps the word, its headword and the start of its meaning, and the button says so',
+      savedWords.length === 1 &&
+        !!savedWords[0].head &&
+        /fixture meaning/.test(savedWords[0].def) &&
+        (await page.textContent('.lex-save')) === 'Saved to my words',
+      JSON.stringify(savedWords)
+    );
     ok(
       'html in a definition is shown as text, never run',
       (await page.evaluate(() => window.__xss)) === undefined && /<img/.test(card)
