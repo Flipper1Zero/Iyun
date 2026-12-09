@@ -2404,6 +2404,8 @@ body.is-highlighting .col-main .w {
 .xl-prov {
   font-size: 11px;
   font-weight: 600;
+  /* the pill sits inline in front of the English, so it needs air on both sides */
+  margin: 0 8px 0 4px;
   padding: 1px 7px;
   border: 1px solid var(--rule, #d8d0bd);
   border-radius: 999px;

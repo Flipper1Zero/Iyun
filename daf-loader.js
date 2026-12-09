@@ -87,15 +87,38 @@
         });
     });
   }
+  // the files below are fetched one after another in the order they must run, and each wait used to start only when the one before had finished,
+  // so a slow connection spent most of its time waiting in a line. Asking for them all at the start costs nothing: they still run in the same order
+  function warm(src) {
+    var l = document.createElement('link');
+    l.rel = 'preload';
+    l.as = 'script';
+    l.href = src;
+    document.head.appendChild(l);
+  }
   async function main() {
     window.IYUN_TRACTATE = 'Berakhot';
+    [
+      'annotation-data.js',
+      'argument-cues.js',
+      'gemara.js',
+      'reading-progress.js',
+      'study-tools.js',
+    ].forEach(warm);
+    // the data files that do not depend on each other are requested together
+    var pNames = json('texts/names.json').catch(function () {
+      return null; // without the built library only Berakhot is available
+    });
+    var pChecks = json('annotations/review-state.json').catch(function () {
+      return null; // no checks recorded
+    });
+    var pAnnotations = isBerakhot(want)
+      ? json('annotations/berakhot.json').catch(function () {
+          return null;
+        })
+      : null;
     await load('daf-data.js'); // palette, plus the full Berakhot data
-    var names = null;
-    try {
-      names = await json('texts/names.json');
-    } catch (e) {
-      /* without the built library only Berakhot is available */
-    }
+    var names = await pNames;
     // a link w/ another spelling (Berachos, Shabbos, Succah) opens the same daf, and the address bar says the real name
     var canon = want && window.IYUN_DAF_JUMP ? window.IYUN_DAF_JUMP.resolveTractate(want) : null;
     if (canon && canon !== want && (canon === 'Berakhot' || !names || !names.names[want])) {
@@ -108,6 +131,11 @@
       }
     }
     if (isBerakhot(want)) {
+      // another spelling (Berachos) is only known to be Berakhot after the name check above
+      if (!pAnnotations)
+        pAnnotations = json('annotations/berakhot.json').catch(function () {
+          return null;
+        });
       await fillBerakhotEnglish(names);
     } else {
       if (!names) {
@@ -127,6 +155,10 @@
         );
         return;
       }
+      // the annotations do not depend on the tractate text, so they are requested at the same time
+      pAnnotations = json('annotations/' + file + '.json').catch(function () {
+        return null; // most tractates have no annotated daf yet
+      });
       try {
         var doc = await json('texts/daf/' + file + '.json');
         window.IYUN_DAFS = doc.dapim;
@@ -159,30 +191,25 @@
     }
     await load('annotation-data.js');
     await load('argument-cues.js');
-    var annotationFile = isBerakhot(want) ? 'berakhot' : file;
-    try {
-      var annotations = await json('annotations/' + annotationFile + '.json');
-      if (annotations.schema === 1) {
-        window.IYUN_ANNOTATION_STATUS = {};
-        (window.IYUN_DAFS || []).forEach(function (daf) {
-          var record = annotations.dapim && annotations.dapim[daf.dafEn];
-          if (!record) return;
-          var check = window.IYUN_ANNOTATION.validate(daf, record);
-          if (check.errors.length) {
-            console.warn('Ignoring invalid annotation for ' + daf.id, check.errors);
-            return;
-          }
-          window.IYUN_DEFAULT_MARKS[daf.id] = record;
-          window.IYUN_ANNOTATION_STATUS[daf.id] = record.status;
-        });
-      }
-    } catch (e) {
-      /* most tractates have no annotated daf yet */
+    var annotations = pAnnotations ? await pAnnotations : null;
+    if (annotations && annotations.schema === 1) {
+      window.IYUN_ANNOTATION_STATUS = {};
+      (window.IYUN_DAFS || []).forEach(function (daf) {
+        var record = annotations.dapim && annotations.dapim[daf.dafEn];
+        if (!record) return;
+        var check = window.IYUN_ANNOTATION.validate(daf, record);
+        if (check.errors.length) {
+          console.warn('Ignoring invalid annotation for ' + daf.id, check.errors);
+          return;
+        }
+        window.IYUN_DEFAULT_MARKS[daf.id] = record;
+        window.IYUN_ANNOTATION_STATUS[daf.id] = record.status;
+      });
     }
     // ai checks that still apply (optional), so the reader can tell "ai checked" apart from "a person reviewed it"
     window.IYUN_AI_CHECK = {};
-    try {
-      var checks = await json('annotations/review-state.json');
+    var checks = await pChecks;
+    if (checks) {
       var mine = checks[window.IYUN_TRACTATE] || {};
       (window.IYUN_DAFS || []).forEach(function (daf) {
         if (
@@ -192,8 +219,6 @@
         )
           window.IYUN_AI_CHECK[daf.id] = mine[daf.dafEn];
       });
-    } catch (e) {
-      /* no checks recorded */
     }
     fillPicker(names, window.IYUN_TRACTATE);
     // the jump box suggests a daf of the tractate being read, not always Shabbat
