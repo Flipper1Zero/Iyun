@@ -72,6 +72,37 @@
     if (withDone && done(p)) li.appendChild(el('span', 'dy-done', 'learned'));
     return li;
   }
+  // dapim learned a while ago and not gone over again: a short, quiet list the learner can turn off (kept on this device like the other settings)
+  var REVIEW_KEY = 'iyun.review.suggest';
+  function renderReview() {
+    var box = $('dyReview');
+    if (!box || !progress) return;
+    var off = false;
+    try {
+      off = localStorage.getItem(REVIEW_KEY) === 'off';
+    } catch (e) {}
+    $('dyReviewShow').checked = !off;
+    var list = $('dyReviewList'),
+      due = off ? [] : progress.dueForReview(7, 5);
+    list.replaceChildren();
+    due.forEach(function (d) {
+      var li = el('li'),
+        a = el('a', null, d.title + ' ' + d.amud),
+        days = Math.floor((Date.now() - d.learnedAt) / 864e5);
+      a.href = progress.href(d.title, d.amud);
+      li.appendChild(a);
+      li.appendChild(
+        el(
+          'span',
+          'dy-hol small muted',
+          ' · learned ' + days + (days === 1 ? ' day' : ' days') + ' ago'
+        )
+      );
+      list.appendChild(li);
+    });
+    // the box stays when it is switched off, so the box to turn it back on is still there
+    box.hidden = !due.length && !off;
+  }
   var cal = null;
   function render() {
     var now = new Date(),
@@ -395,9 +426,19 @@
       $('dyStatus').textContent = calendarMissing();
     });
   window.addEventListener('iyun:progress', function () {
+    renderReview();
     if (cal) render();
   });
   window.addEventListener('storage', function () {
+    renderReview();
     if (cal) render();
   });
+  if ($('dyReviewShow'))
+    $('dyReviewShow').addEventListener('change', function () {
+      try {
+        localStorage.setItem(REVIEW_KEY, this.checked ? 'on' : 'off');
+      } catch (e) {}
+      renderReview();
+    });
+  renderReview();
 })();

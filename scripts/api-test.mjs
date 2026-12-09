@@ -1162,6 +1162,37 @@ try {
       JSON.stringify(r.json).slice(0, 160)
     );
   }
+  console.log('Review days sync');
+  {
+    const K = 'iyun.progress.berakhot';
+    await B.call('PUT', 'state', {
+      key: K,
+      value: {
+        title: 'Berakhot',
+        total: 64,
+        learned: { '2a': 5 },
+        cleared: {},
+        reviews: { '2a': ['2026-12-01'] },
+      },
+    });
+    const r = await B.call('PUT', 'state', {
+      key: K,
+      value: {
+        title: 'Berakhot',
+        total: 64,
+        learned: { '2a': 5 },
+        cleared: {},
+        reviews: { '2a': ['2026-12-05'], '3a': ['2026-12-02'] },
+      },
+    });
+    ok(
+      'review days saved from a second device are joined with the first, not replaced',
+      r.status === 200 &&
+        JSON.stringify(r.json.value?.reviews) ===
+          JSON.stringify({ '2a': ['2026-12-01', '2026-12-05'], '3a': ['2026-12-02'] }),
+      JSON.stringify(r.json).slice(0, 200)
+    );
+  }
   console.log('Bookmark sync');
   {
     const K = 'iyun.bm.state.v1';

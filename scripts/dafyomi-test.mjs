@@ -282,6 +282,54 @@ try {
         (await page.textContent('#dyListen')).replace(/\s+/g, ' ')
       )
     );
+    // worth a second look: dapim learned a week ago or more and not gone over again, a quiet list that can be switched off
+    await page.evaluate(() => {
+      const day = 864e5,
+        n = Date.now();
+      localStorage.setItem(
+        'iyun.progress.berakhot',
+        JSON.stringify({
+          title: 'Berakhot',
+          total: 64,
+          learned: { '3a': n - 10 * day, '4a': n - 3 * day, '5a': n - 20 * day },
+          cleared: {},
+          reviews: { '5a': ['2026-12-01'] },
+        })
+      );
+      window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
+    });
+    await page.waitForTimeout(300);
+    const dueRows = await page.$$eval('#dyReviewList li', (l) =>
+      l.map((x) => x.textContent.replace(/\s+/g, ' ').trim())
+    );
+    ok(
+      'the list shows only an amud learned a week or more ago and not gone over again, with how long ago',
+      dueRows.length === 1 && /^Berakhot 3a · learned 10 days ago$/.test(dueRows[0]),
+      JSON.stringify(dueRows)
+    );
+    ok(
+      'its link opens that amud in the reader',
+      /gemara\.html\?tractate=Berakhot&daf=3a/.test(
+        await page.getAttribute('#dyReviewList a', 'href')
+      )
+    );
+    ok(
+      'the note says it is a suggestion that only the learner sees',
+      /not a debt, and only you see it/.test(
+        (await page.textContent('#dyReview')).replace(/\s+/g, ' ')
+      )
+    );
+    await page.uncheck('#dyReviewShow');
+    ok(
+      'turning the list off empties it but keeps the box so it can be turned on again',
+      (await page.$$eval('#dyReviewList li', (l) => l.length)) === 0 &&
+        !(await page.$eval('#dyReview', (e) => e.hidden))
+    );
+    await page.check('#dyReviewShow');
+    ok(
+      'turning it on shows the list again',
+      (await page.$$eval('#dyReviewList li', (l) => l.length)) === 1
+    );
     const links = await page.$$eval('#dyCyclesList a', (as) =>
       as.map((a) => a.getAttribute('href'))
     );

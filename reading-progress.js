@@ -91,7 +91,31 @@
         : 'Mark this amud as learned';
     });
     if ($('autoLearn')) $('autoLearn').checked = autoOn();
+    renderReview(record, here);
     renderChecklist(record);
+  }
+  // going over an amud again (chazarah): shown once it is learned, a plain count and a button, nothing is owed
+  function renderReview(record, here) {
+    var block = $('reviewBlock');
+    if (!block) return;
+    block.hidden = !here;
+    if (!here) return;
+    var days = (record.reviews && record.reviews[current]) || [],
+      today = P.dayOf(Date.now()),
+      doneToday = days.indexOf(today) >= 0,
+      btn = $('reviewToggle');
+    btn.setAttribute('aria-pressed', doneToday ? 'true' : 'false');
+    btn.textContent = doneToday
+      ? '✓ Gone over today (tap to undo)'
+      : 'I went over ' + current + ' again today';
+    $('reviewInfo').textContent = days.length
+      ? 'Gone over again ' +
+        days.length +
+        (days.length === 1 ? ' time' : ' times') +
+        ', last on ' +
+        days[days.length - 1] +
+        '. Only you see this.'
+      : 'Not gone over again yet. Going back to a daf a few days later helps it stay. Only you see this.';
   }
   function toggleHere() {
     P.toggle(title, current);
@@ -135,6 +159,11 @@
   ['learnedBtn', 'qsLearned', 'learnedToggle'].forEach(function (id) {
     if ($(id)) $(id).addEventListener('click', toggleHere);
   });
+  if ($('reviewToggle'))
+    $('reviewToggle').addEventListener('click', function () {
+      P.toggleReviewedToday(title, current);
+      render();
+    });
   if ($('amudChecklist'))
     $('amudChecklist').addEventListener('click', function (e) {
       var b = e.target.closest('.amud-cell');

@@ -87,6 +87,91 @@ console.log('progress.js on its own');
   );
 }
 {
+  // going over an amud again (chazarah): days, one a day, joined from two devices, never more than twelve kept
+  const DAY = 864e5,
+    at = new Date(2026, 11, 20, 12).getTime();
+  const rv = P.cleanRecord({
+    title: 'Berakhot',
+    learned: { '2a': 1 },
+    reviews: {
+      '2a': ['2026-12-03', 'junk', '2026-12-01', '2026-12-03', 5, '2026-13-99x'],
+      '3a': 'no',
+      xx: ['2026-12-01'],
+      '4a': [],
+    },
+  });
+  ok(
+    'review days are cleaned: valid, no repeats, oldest first, bad amudim and empty lists dropped',
+    JSON.stringify(rv.reviews) === JSON.stringify({ '2a': ['2026-12-01', '2026-12-03'] }),
+    JSON.stringify(rv.reviews)
+  );
+  const many = Array.from({ length: 20 }, (_, i) => '2026-11-' + String(i + 1).padStart(2, '0'));
+  ok(
+    'only the newest twelve review days are kept',
+    P.cleanRecord({ title: 'T', reviews: { '2a': many } }).reviews['2a'].length === 12 &&
+      P.cleanRecord({ title: 'T', reviews: { '2a': many } }).reviews['2a'][11] === '2026-11-20'
+  );
+  ok(
+    'a record with no reviews has no reviews field, so old records keep their shape',
+    !('reviews' in P.cleanRecord({ title: 'T', learned: { '2a': 5 } }))
+  );
+  const merged = P.mergeStateValue(
+    'iyun.progress.berakhot',
+    {
+      title: 'Berakhot',
+      learned: { '2a': 5 },
+      reviews: { '2a': ['2026-12-01'], '3a': ['2026-12-02'] },
+    },
+    { title: 'Berakhot', learned: { '2a': 5 }, reviews: { '2a': ['2026-12-05'] } }
+  );
+  ok(
+    'review days from two devices are joined, so neither is lost',
+    JSON.stringify(merged.reviews) ===
+      JSON.stringify({ '2a': ['2026-12-01', '2026-12-05'], '3a': ['2026-12-02'] }),
+    JSON.stringify(merged.reviews)
+  );
+  let clk = at;
+  const st = P.makeStore(memoryStorage(), () => clk);
+  st.setTotal('Berakhot', 64);
+  ok('nothing has been gone over at the start', st.reviewedDays('Berakhot', '2a').length === 0);
+  ok(
+    'marking today as reviewed says it is on',
+    st.toggleReviewedToday('Berakhot', '2a') === true &&
+      st.reviewedDays('Berakhot', '2a').join() === '2026-12-20'
+  );
+  ok(
+    'marking it twice on one day takes it back',
+    st.toggleReviewedToday('Berakhot', '2a') === false &&
+      st.reviewedDays('Berakhot', '2a').length === 0 &&
+      !('reviews' in st.get('Berakhot'))
+  );
+  ok('a bad amud name is refused', st.toggleReviewedToday('Berakhot', 'zz') === false);
+  // what is worth a second look: learned a week or more ago and never reviewed, oldest first, at most the limit
+  clk = at - 20 * DAY;
+  st.setLearned('Berakhot', '2a', true);
+  clk = at - 10 * DAY;
+  st.setLearned('Berakhot', '3a', true);
+  clk = at - 3 * DAY;
+  st.setLearned('Berakhot', '4a', true);
+  clk = at - 12 * DAY;
+  st.setLearned('Shabbat', '5a', true);
+  clk = at;
+  const due = st.dueForReview(7, 5);
+  ok(
+    'a week or older and not reviewed is due, oldest first, a recent one is not',
+    due.map((d) => d.title + ' ' + d.amud).join() === 'Berakhot 2a,Shabbat 5a,Berakhot 3a',
+    due.map((d) => d.title + ' ' + d.amud).join()
+  );
+  st.toggleReviewedToday('Berakhot', '2a');
+  ok(
+    'an amud that has been gone over again is no longer due, and the limit applies',
+    st
+      .dueForReview(7, 5)
+      .map((d) => d.amud)
+      .join() === '5a,3a' && st.dueForReview(7, 1).length === 1
+  );
+}
+{
   let clock = 1000;
   const storage = memoryStorage(),
     store = P.makeStore(storage, () => clock);
@@ -417,6 +502,27 @@ try {
       'the checklist cell is pressed',
       (await page.getAttribute('#amudChecklist [data-amud="2a"]', 'aria-pressed')) === 'true'
     );
+    // going over an amud again
+    ok(
+      'the review button shows for an amud that is learned',
+      !(await page.$eval('#reviewBlock', (e) => e.hidden))
+    );
+    ok(
+      'and says nothing is owed',
+      /Not gone over again yet/.test(await page.textContent('#reviewInfo')) &&
+        /Only you see this/.test(await page.textContent('#reviewInfo'))
+    );
+    await page.click('#reviewToggle');
+    const reviewed = await stored(page, 'iyun.progress.shabbat');
+    ok(
+      'going over it again is saved as a day and counted',
+      reviewed?.reviews?.['10a']?.length === 1 &&
+        /Gone over again 1 time/.test(await page.textContent('#reviewInfo')) &&
+        (await page.getAttribute('#reviewToggle', 'aria-pressed')) === 'true',
+      JSON.stringify(reviewed?.reviews)
+    );
+    await page.click('#reviewToggle');
+    ok('tapping again takes it back', !(await stored(page, 'iyun.progress.shabbat'))?.reviews);
     ok(
       'the progress bar counts both',
       (await page.textContent('#progressText')).startsWith('2 of ')

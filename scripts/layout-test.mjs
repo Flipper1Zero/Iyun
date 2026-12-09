@@ -511,16 +511,16 @@ try {
       'it asks the first question without the answer',
       (await page.isVisible('text=Q one')) && !(await page.isVisible('text=A one'))
     );
-    await page.click('text=Show answer');
+    await page.click('text="Show answer"');
     ok(
       'showing the answer offers I knew it and Again',
       (await page.isVisible('text=A one')) &&
-        (await page.isVisible('text=I knew it')) &&
-        (await page.isVisible('text=Again'))
+        (await page.isVisible('text="I knew it"')) &&
+        (await page.isVisible('text="Again"'))
     );
-    await page.click('text=I knew it');
-    await page.click('text=Show answer');
-    await page.click('text=Again');
+    await page.click('text="I knew it"');
+    await page.click('text="Show answer"');
+    await page.click('text="Again"');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')));
     const one = saved['berakhot-2a'][0],
       two = saved['shabbat-10a'][0];
