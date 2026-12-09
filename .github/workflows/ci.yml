@@ -96,6 +96,8 @@ jobs:
         run: npm run test:oshb
       - name: Verb stems practice
         run: npm run test:verbs
+      - name: The daf reader does not wait for its files in a line
+        run: npm run test:dafload
       - name: Smoke tests
         run: npm run smoke
       - name: Learning progress (resume, checklist, sync between devices)
