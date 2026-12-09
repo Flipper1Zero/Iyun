@@ -1,6 +1,6 @@
 # What a person has to read or decide before it is relied on
 
-Written 2026-12-09. Everything below is built, tested by machine and merged, but some wording or content was written by the assistant and has not been read by a teacher, a Hebrew editor or a lawyer. "Auto-tested" is not "human reviewed". Nothing here is live unless STATUS.md says so.
+Written 2026-12-09. Everything below is built, tested by machine, merged and (since the third deploy on 2026-12-09) live, but some wording or content was written by the assistant and has not been read by a teacher, a Hebrew editor or a lawyer. "Auto-tested" is not "human reviewed". The owner has decided that the lawyer review can happen after the deploy; the flags below stay off until it has.
 
 ## A teacher or the Hebrew editor
 
@@ -24,13 +24,12 @@ Written 2026-12-09. Everything below is built, tested by machine and merged, but
 
 ## The owner
 
-| Decision or action                                       | Why it waits                                                                                                      |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Go-ahead to deploy PRs #94 to #105                       | A deploy needs an active Cloudflare token and the owner's say-so; see the "Merged, not deployed" row in STATUS.md |
-| Revoke the Cloudflare token that was shared in chat      | Revoking is the owner's to do                                                                                     |
-| Worker `ADMIN_KEY`                                       | Unknown from here whether it is set                                                                               |
-| Permission request to Dicta for an Aramaic word list     | Only the owner can ask; nothing has been sent                                                                     |
-| A student trial of the daf reader and the practice pages | Nobody has used them on a real device; "Human verified" is still empty                                            |
+| Decision or action                                       | Why it waits                                                           |
+| -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Revoke the Cloudflare token that was shared in chat      | Revoking is the owner's to do                                          |
+| Worker `ADMIN_KEY`                                       | Unknown from here whether it is set                                    |
+| Permission request to Dicta for an Aramaic word list     | Only the owner can ask; nothing has been sent                          |
+| A student trial of the daf reader and the practice pages | Nobody has used them on a real device; "Human verified" is still empty |
 
 ## Measured, with the limits
 
