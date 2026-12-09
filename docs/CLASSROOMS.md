@@ -51,6 +51,20 @@ Students see both kinds of teacher and themself, and never other students. Quest
 
 Not built: **grades** (any mark or score about a student is assessment data about minors and needs its own legal design first), per-teacher visibility rules, and ownership transfer. Co-teachers give another adult access to students' questions and shared progress, so this belongs on the lawyer's list with the rest of this document.
 
+## Grades (built, off unless the site sets `GRADES_ENABLED=1`)
+
+A grade is assessment data about a student, who may be a minor, so this is the most cautious feature in the classroom. What exists:
+
+- A teacher (owner or co-teacher) of a **closed classroom** records one grade (up to 20 characters, any text: `95`, `A-`, a check mark) and an optional comment (up to 300 characters) for one student on one assignment, from the "Grades" panel under the assignment. Recording one is refused (`403`) unless the site sets `GRADES_ENABLED=1` (`/api/status` reports `grades`); a student still sees the grades already given if the flag is turned off, and a teacher can still delete them.
+- **Who sees a grade:** the teachers of the class and that one student. Another student never does, and there is no class list for students. The assignment list shows a student their own grade only.
+- **No ranking, totals or averages** exist anywhere, in the API or the page, and none is planned.
+- **Deletion:** the grade goes when the student leaves or is removed, when the assignment or the class is deleted, and when either account is deleted. A teacher can remove one at any time (clear the box and save).
+- **The student's data export** (`/api/account/export`) lists their grades, so they can see exactly what is held.
+- The student is told through the existing event stream (`grade`) that something changed, with no grade in the event.
+- `migrations/0010_grades.sql` adds one table, `assignment_grades`, nothing else changes.
+
+What this does **not** do and why: it does not send grades anywhere (no email, no webhook), does not weight or compute a course grade, and does not record who graded when there are several teachers. Whether schools need more (a school-owned record, parental access, grade retention rules) is for the lawyer; this page and `docs/POLICY-DRAFTS.md` say what is held so the review has something concrete.
+
 ## Permissions
 
 - Teacher = the room owner. Student = any other member. There is no separate administrator role yet; site-wide moderation is the existing `ADMIN_KEY` routes (reports of public source sheets).

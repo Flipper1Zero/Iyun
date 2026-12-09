@@ -256,6 +256,7 @@ async function api(req, env) {
       classrooms: env.CLASSROOMS_ENABLED === '1',
       sheetQuestions: env.SHEET_QUESTIONS_ENABLED === '1',
       coTeachers: env.CO_TEACHERS_ENABLED === '1',
+      grades: env.GRADES_ENABLED === '1',
     });
   if (p === '/api/auth/me' && m === 'GET') return json(200, { user: await currentUser(env, req) });
   if (p === '/api/auth/signup' && m === 'POST') {
@@ -514,6 +515,9 @@ async function api(req, env) {
         messages: await all('SELECT room_id,ref,body,created_at FROM messages WHERE user_id=?'),
         sheetQuestions: await all(
           'SELECT sheet_id,body,created_at,reply,replied_at FROM sheet_questions WHERE user_id=?'
+        ),
+        grades: await all(
+          'SELECT assignment_id,room_id,grade,comment,graded_at FROM assignment_grades WHERE user_id=?'
         ),
         questions: await all(
           'SELECT room_id,ref,body,created_at,answered_at,reply FROM room_questions WHERE user_id=?'
@@ -804,11 +808,11 @@ async function api(req, env) {
   }
   // Shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress.
   const shiurMatch =
-    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status))?$/.exec(
+    /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status|grades)(?:\/([0-9a-f-]+))?)?$/.exec(
       p
     );
   if (shiurMatch) {
-    const [, rid, kind, itemId, action] = shiurMatch;
+    const [, rid, kind, itemId, action, target] = shiurMatch;
     if (!(await isMember(env, rid, u.id))) return fail(403, 'This group is private.');
     const owner = !!(await isTeacher(env, rid, u.id)),
       only = () => fail(403, 'Only a teacher of the group can do that.'),
@@ -941,7 +945,23 @@ async function api(req, env) {
             .all()
         ).results.map((x) => [x.assignment_id, x])
       );
-      return json(200, { assignments: rows.map((a) => ({ ...a, mine: mine[a.id] || null })) });
+      // a student sees their own grade on each assignment, nobody else's
+      const myGrades = Object.fromEntries(
+        (
+          await env.DB.prepare(
+            'SELECT assignment_id,grade,comment,graded_at FROM assignment_grades WHERE room_id=? AND user_id=?'
+          )
+            .bind(rid, u.id)
+            .all()
+        ).results.map((x) => [x.assignment_id, x])
+      );
+      return json(200, {
+        assignments: rows.map((a) => ({
+          ...a,
+          mine: mine[a.id] || null,
+          grade: myGrades[a.id] || null,
+        })),
+      });
     }
     if (kind === 'assignments' && !itemId && m === 'POST') {
       if (!owner) return only();
@@ -988,6 +1008,55 @@ async function api(req, env) {
         .bind(itemId, u.id, rid, opened, done)
         .run();
       return json(200, { ok: true, opened_at: opened, done_at: done });
+    }
+    // grades: a teacher of a closed classroom records one per student per assignment, the teachers see all of them, a student sees only their own
+    if (kind === 'assignments' && itemId && action === 'grades') {
+      if (
+        !(await env.DB.prepare('SELECT 1 AS x FROM assignments WHERE id=? AND room_id=?')
+          .bind(itemId, rid)
+          .first())
+      )
+        return fail(404, 'Assignment not found.');
+      if (m === 'GET') {
+        const rows = (
+          await env.DB.prepare(
+            'SELECT g.user_id AS userId,u.name,g.grade,g.comment,g.graded_at FROM assignment_grades g JOIN users u ON u.id=g.user_id WHERE g.assignment_id=? AND g.room_id=? ORDER BY u.name'
+          )
+            .bind(itemId, rid)
+            .all()
+        ).results;
+        return json(200, { grades: owner ? rows : rows.filter((g) => g.userId === u.id) });
+      }
+      if (!owner) return only();
+      if (env.GRADES_ENABLED !== '1' && m === 'PUT')
+        return fail(403, 'Grades are not switched on for this site.');
+      if (!classRoom) return fail(400, 'Grades are for closed classrooms.');
+      if (!target || !(await isMember(env, rid, target)) || (await isTeacher(env, rid, target)))
+        return fail(404, 'That student is not in this class.');
+      if (m === 'DELETE') {
+        await env.DB.prepare('DELETE FROM assignment_grades WHERE assignment_id=? AND user_id=?')
+          .bind(itemId, target)
+          .run();
+        return json(200, { ok: true });
+      }
+      if (m === 'PUT') {
+        const d = await body(req),
+          grade = String(d.grade || '')
+            .trim()
+            .slice(0, 20),
+          comment = String(d.comment || '')
+            .trim()
+            .slice(0, 300);
+        if (!grade) return fail(400, 'Write a grade, for example 95 or A-.');
+        await env.DB.prepare(
+          'INSERT INTO assignment_grades(assignment_id,user_id,room_id,grade,comment,graded_at) VALUES(?,?,?,?,?,?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET grade=excluded.grade,comment=excluded.comment,graded_at=excluded.graded_at'
+        )
+          .bind(itemId, target, rid, grade, comment, new Date().toISOString())
+          .run();
+        await emit(env, target, 'grade', { roomId: rid, assignmentId: itemId });
+        return json(200, { ok: true });
+      }
+      return fail(404, 'Not found.');
     }
     if (kind === 'assignments' && itemId && action === 'status' && m === 'GET') {
       if (!owner) return only();
@@ -1106,6 +1175,10 @@ async function api(req, env) {
         .run();
       // leaving also withdraws the shared progress
       await env.DB.prepare('DELETE FROM assignment_status WHERE room_id=? AND user_id=?')
+        .bind(rid, uid)
+        .run();
+      // a student who leaves, or is removed, takes their grades with them
+      await env.DB.prepare('DELETE FROM assignment_grades WHERE room_id=? AND user_id=?')
         .bind(rid, uid)
         .run();
       await emit(env, uid, 'roomgone', { roomId: rid });

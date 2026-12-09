@@ -24,9 +24,11 @@ async function start(flag) {
     env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', IYUN_DATA_DIR: data };
   delete env.CLASSROOMS_ENABLED;
   delete env.CO_TEACHERS_ENABLED;
+  delete env.GRADES_ENABLED;
   if (flag) {
     env.CLASSROOMS_ENABLED = '1';
     env.CO_TEACHERS_ENABLED = '1';
+    env.GRADES_ENABLED = '1';
   }
   const srv = spawn(process.execPath, ['server.js'], { cwd: root, env, stdio: 'ignore' });
   const base = 'http://127.0.0.1:' + port;
@@ -134,6 +136,43 @@ try {
       names.some((n) => /2 people in this class/.test(n)),
     names.join(' | ')
   );
+  // grades: the teacher grades a student in the panel under an assignment, and the student sees only their own
+  const cls = await T.page.evaluate(async () =>
+    (await window.IYUN_CLOUD.request('rooms')).rooms.find((r) => r.mode === 'class')
+  );
+  await T.page.evaluate(
+    (id) =>
+      window.IYUN_CLOUD.request('rooms/' + id + '/assignments', {
+        method: 'POST',
+        body: JSON.stringify({ ref: 'Berakhot.2a', note: 'Read it twice' }),
+      }),
+    cls.id
+  );
+  await T.page.reload();
+  await T.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
+  await T.page.waitForSelector('.sr-grades button', { timeout: 20000 });
+  await T.page.click('.sr-grades button');
+  await T.page.waitForSelector('.sr-grades input[aria-label^="Grade for"]', { timeout: 15000 });
+  ok(
+    'the teacher sees a grade box for the student',
+    (await T.page.$$eval('.sr-grades input[aria-label^="Grade for"]', (i) => i.length)) === 1
+  );
+  await T.page.fill('.sr-grades input[aria-label^="Grade for"]', '95');
+  await T.page.fill('.sr-grades input[aria-label^="Comment for"]', 'well read');
+  await T.page.click('.sr-grades .row button:has-text("Save")');
+  await T.page.waitForFunction(
+    () => /Saved the grade/.test(document.querySelector('.sr-grades').textContent),
+    null,
+    { timeout: 15000 }
+  );
+  await S.page.reload();
+  await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
+  await S.page.waitForSelector('[data-grade]', { timeout: 20000 });
+  ok(
+    'the student sees their own grade and comment on the assignment',
+    /Your grade: 95 · well read/.test(await S.page.textContent('[data-grade]'))
+  );
+  ok('and has no grading panel', (await S.page.$$eval('.sr-grades', (g) => g.length)) === 0);
   // the owner makes the student a co-teacher on the group page, and the student then gets the teacher's view
   await T.page
     .waitForFunction(

@@ -265,6 +265,92 @@
       .catch(function () {});
   }
 
+  // the teacher's grading panel for one assignment: every student in the class with a grade box and a comment box. Nobody but the teachers and
+  // that one student sees a grade, and there are no averages, ranks or totals anywhere
+  function gradesPanel(x) {
+    var box = el('div', 'sr-grades'),
+      list = el('div'),
+      msg = el('p', 'small muted'),
+      open = false;
+    box.hidden = false;
+    var toggle = btn('Grades', function () {
+      open = !open;
+      list.hidden = !open;
+      if (open) load();
+    });
+    list.hidden = true;
+    function load() {
+      Promise.all([
+        cloud.request('rooms/' + room.id + '/members'),
+        cloud.request(path('assignments/' + x.id + '/grades')),
+      ])
+        .then(function (res) {
+          var given = {};
+          res[1].grades.forEach(function (g) {
+            given[g.userId] = g;
+          });
+          list.replaceChildren(
+            el(
+              'p',
+              'small muted',
+              'Only you and the student can see their grade. It is deleted if they leave the class or the assignment is deleted.'
+            )
+          );
+          var students = res[0].members.filter(function (m) {
+            return m.role === 'member';
+          });
+          if (!students.length) list.appendChild(el('p', 'small muted', 'No students yet.'));
+          students.forEach(function (m) {
+            var row = el('div', 'row'),
+              g = given[m.id] || {},
+              grade = document.createElement('input'),
+              comment = document.createElement('input');
+            grade.type = comment.type = 'text';
+            grade.maxLength = 20;
+            comment.maxLength = 300;
+            grade.size = 6;
+            grade.value = g.grade || '';
+            comment.value = g.comment || '';
+            grade.setAttribute('aria-label', 'Grade for ' + m.name);
+            comment.setAttribute('aria-label', 'Comment for ' + m.name);
+            comment.placeholder = 'Comment (optional)';
+            row.appendChild(el('span', null, m.name));
+            row.appendChild(grade);
+            row.appendChild(comment);
+            row.appendChild(
+              btn('Save', function () {
+                var v = grade.value.trim();
+                (v
+                  ? cloud.request(path('assignments/' + x.id + '/grades/' + m.id), {
+                      method: 'PUT',
+                      body: JSON.stringify({ grade: v, comment: comment.value }),
+                    })
+                  : cloud.request(path('assignments/' + x.id + '/grades/' + m.id), {
+                      method: 'DELETE',
+                    })
+                )
+                  .then(function () {
+                    msg.textContent = v
+                      ? 'Saved the grade for ' + m.name + '.'
+                      : 'Removed the grade for ' + m.name + '.';
+                  })
+                  .catch(function (e) {
+                    msg.textContent = e.message;
+                  });
+              })
+            );
+            list.appendChild(row);
+          });
+          list.appendChild(msg);
+        })
+        .catch(function (e) {
+          msg.textContent = e.message;
+          list.appendChild(msg);
+        });
+    }
+    box.append(toggle, list);
+    return box;
+  }
   function loadAssignments() {
     var rid = room.id;
     cloud
@@ -332,7 +418,18 @@
               }),
               who
             );
+            // grades, where the site has them on: a grade and a short comment for each student, seen only by the teachers and that student
+            if (cloud.grades && room.mode === 'class') item.appendChild(gradesPanel(x));
           } else {
+            if (x.grade) {
+              var mark = el(
+                'div',
+                'sr-meta',
+                'Your grade: ' + x.grade.grade + (x.grade.comment ? ' · ' + x.grade.comment : '')
+              );
+              mark.setAttribute('data-grade', '');
+              item.appendChild(mark);
+            }
             var done = !!(x.mine && x.mine.done_at);
             item.appendChild(
               btn(

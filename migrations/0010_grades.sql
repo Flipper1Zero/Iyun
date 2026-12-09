@@ -1,0 +1,3 @@
+-- A teacher of a closed classroom can record a short grade and comment for a student on an assignment. Off unless the site turns it on (GRADES_ENABLED).
+-- Only that teacher side and that one student can see it. It goes when the student leaves the class, the assignment or class is deleted, or either account is deleted.
+CREATE TABLE IF NOT EXISTS assignment_grades(assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,grade TEXT NOT NULL,comment TEXT NOT NULL DEFAULT '',graded_at TEXT NOT NULL,PRIMARY KEY(assignment_id,user_id));
