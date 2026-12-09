@@ -439,6 +439,53 @@
   $('sheetTitle').addEventListener('input', function () {
     write(SHEET_TITLE_KEY, $('sheetTitle').value);
   });
+  // starting points for a sheet: a list of prompts to fill in, each as a text block. They are study prompts to write under, not content about
+  // any text, so the author fills in every answer
+  var TEMPLATES = {
+    hevruta: {
+      title: 'Hevruta worksheet',
+      blocks: [
+        'Before you read: Which passage are you learning? What do you already know about the topic?',
+        'First read: Read the Hebrew or Aramaic aloud together. Mark the words you do not know.',
+        'Translate: Put each sentence in your own words. Where are you not sure?',
+        'The question: What question is the text answering? Write it as one sentence.',
+        'The answer or the proof: What answer does the text give, and what source or reasoning does it use?',
+        'Challenge: What could someone object? Is there a better question?',
+        'Summary: In two sentences, what did you learn today?',
+        'For next time: Write one question you want to bring to your next session.',
+      ],
+    },
+    shiur: {
+      title: 'Shiur outline',
+      blocks: [
+        'Opening question: What question will draw the class in?',
+        'First source: Add the passage above, then write what you want students to notice.',
+        'Second source: Add the passage above, then write how it connects to the first.',
+        'Questions for discussion: Write two or three questions with more than one reasonable answer.',
+        'Summary: What should every student take away?',
+        'Check at the end: One short question to see whether it landed.',
+      ],
+    },
+  };
+  $('addTemplate').addEventListener('click', function () {
+    var t = TEMPLATES[$('sheetTemplate').value];
+    if (!t) {
+      toast('Choose a template first.');
+      return;
+    }
+    var blocks = readDraft();
+    if (blocks.length + t.blocks.length > 60) {
+      toast('The sheet has no room for this template. Remove some blocks first.');
+      return;
+    }
+    t.blocks.forEach(function (text) {
+      blocks.push({ type: 'note', text: text + '\n' });
+    });
+    write(SHEET_DRAFT_KEY, blocks);
+    if (!read(SHEET_TITLE_KEY, '')) write(SHEET_TITLE_KEY, t.title);
+    renderDraft();
+    toast('Added ' + t.blocks.length + ' prompts to your sheet.');
+  });
   $('addText').addEventListener('click', function () {
     var blocks = readDraft();
     blocks.push({ type: 'note', text: '' });

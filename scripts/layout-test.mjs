@@ -491,6 +491,51 @@ try {
     );
     await ctx.close();
   }
+  // sheet templates: a hevruta worksheet and a shiur outline add their prompts as text blocks, fill an empty title, and never overflow the sheet
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/notes.html');
+    await page.waitForTimeout(800);
+    await page.click('#addTemplate');
+    ok(
+      'adding without choosing a template says to choose one and adds nothing',
+      (await page.$$eval('#blocks textarea', (t) => t.length)) === 0 &&
+        /Choose a template first/.test(await page.textContent('#toast'))
+    );
+    await page.selectOption('#sheetTemplate', 'hevruta');
+    await page.click('#addTemplate');
+    const area = await page.$$eval('#blocks textarea', (t) => t.map((x) => x.value));
+    ok(
+      'the hevruta worksheet adds eight prompts as text blocks, from the first read to a question for next time',
+      area.length === 8 &&
+        /^Before you read:/.test(area[0]) &&
+        /^The question:/.test(area[3]) &&
+        /^For next time:/.test(area[7]),
+      JSON.stringify(area.map((a) => a.slice(0, 20)))
+    );
+    ok(
+      'and sets the title when it was empty',
+      (await page.inputValue('#sheetTitle')) === 'Hevruta worksheet'
+    );
+    await page.fill('#sheetTitle', 'My own title');
+    await page.selectOption('#sheetTemplate', 'shiur');
+    await page.click('#addTemplate');
+    ok(
+      'a second template is added after the first and keeps an existing title',
+      (await page.$$eval('#blocks textarea', (t) => t.length)) === 14 &&
+        (await page.inputValue('#sheetTitle')) === 'My own title'
+    );
+    ok(
+      'the prompts are saved in the draft so they survive a reload',
+      (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft')).length)) ===
+        14
+    );
+    await ctx.close();
+  }
   // the jump box names the tractate being read, and a search box shows one close button, not two
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
