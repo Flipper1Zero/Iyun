@@ -52,3 +52,24 @@ Frank Ruhl Libre and Noto Rashi Hebrew are reported as SIL OFL. Culmus fonts (Fr
 ## Offline on iOS
 
 WebKit can delete script-written storage (Cache Storage, IndexedDB, service worker registrations) after about seven days without use in Safari. Whether an installed home-screen app is exempt is disputed. The site already asks for persistent storage; the offline page should tell people they may need to download again.
+
+## Second pass: verified against the files themselves (2026-12-09)
+
+Two follow-up passes opened the actual files. Both are still model reports, so the numbers are worth one more look before anyone builds on them, but they are specific and checkable.
+
+### Commentaries on the Bavli in Sefaria's open export
+
+- The export is **not** under `raw.githubusercontent.com` (the text files are not in the Git repository). It is in the bucket `https://storage.googleapis.com/sefaria-export/`, and `books.json` in the repository gives each file's exact path. A merged file has no license field; the license is inside each individual version file.
+- For Berakhot the Hebrew of **Rashba, Ritva, Rosh, Rif, Rabbeinu Yonah, Chidushei Agadot (indexed under that name, commonly called the Maharsha), Penei Yehoshua, Ben Yehoyada, Chiddushei Ramban, Shita Mekubetzet, Petach Einayim, Rashash, Maadaney Yom Tov** is public domain (or CC0 for Ben Yehoyada). The English is mostly the Sefaria Community Translation (CC0) and covers only a small part of each.
+- **Meiri's** Hebrew (Wikisource) has the license "unknown" in the file, so the library leaves it out. So do Tosafot HaRosh, Haggahot Ya'avetz's sibling Tziyyun LeNefesh Chayyah and a few others. **Steinsaltz and Reshimot Shiurim** (Hebrew) are CC BY-NC. Ran, Maharam, Maharshal, Ein Mishpat, Tosafot Rid and Mesorat HaShas were not found for Berakhot.
+- Used for: the "More commentaries on this amud" list in the daf reader. It links to the books the library already has; it does not copy text.
+
+### Open Scriptures Hebrew Bible (morphhb): what is needed for a Tanakh grammar card
+
+- **License (read from the repository)**: `LICENSE.md` says the work is based on the Westminster Leningrad Codex, which is in the public domain, and that the lemma and morphology data are **CC BY 4.0**, with the required credit "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb". The README asks users not to apply NFC normalization.
+- **HebrewLexicon**: the project pages say CC BY 4.0, but the separate licenses of the Strong's and BDB components could not be confirmed. Read the repository's own files before using them.
+- **Format**: one OSIS XML file per book (`wlc/Gen.xml` and so on, 39 files, about 28.5 MB in all, Genesis 1.9 MB, 20,629 words). A word looks like `<w lemma="1254 a" morph="HVqp3ms" id="01Nvk">בָּרָ֣א</w>`; prefixes are joined with a slash (`<w lemma="b/7225" morph="HR/Ncfsa">בְּ/רֵאשִׁ֖ית</w>`). The text has vowels and cantillation.
+- **Tag scheme**: https://hb.openscriptures.org/HomeFiles/Morph.html. The first letter is the language (H or A), then the part of speech (N noun, V verb, A adjective, R preposition, C conjunction, T particle...), then type, stem, conjugation, person, gender, number, state. Example decodes that were checked against the file: `HVqp3ms` is Hebrew, verb, qal, perfect, third person masculine singular; `HVqw3ms` is wayyiqtol; `HVhw3ms` is hiphil wayyiqtol; `HNcmpa` is a common noun, masculine plural, absolute. The documentation's own example for הָ/אָרֶץ differs from the file (`HTd/Ncbsa` in the file), so decode from the file, not the page.
+- **Alignment with Sefaria's text**: the consonants of Genesis 1:1 are identical in both, and the words match, but OSHB keeps prefixes inside one word with a slash. Aligning verse by verse would have to compare the consonants rather than the word counts, because maqaf-joined words may be one word in one source and two in the other.
+- **Size to ship**: about 300,000 words; a compact JSON of lemma and morph per word per book would be roughly 4 to 5 MB for the whole Tanakh, loaded one book at a time.
+- **Not built.** It is the next-largest piece of work that the research supports (a tap-a-word grammar card for Tanakh), and needs a build step, a decoder for the tag scheme checked against the official table, the credit above on the About page and the card, and tests on the alignment.
