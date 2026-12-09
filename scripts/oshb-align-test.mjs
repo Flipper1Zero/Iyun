@@ -46,6 +46,25 @@ ok('an extra data word gives null', A.align('בראשית', ['בראשית|a|b',
 ok('a token ending inside a data word gives null', A.align('בר אשית', ['בראשית|a|b']) === null);
 ok('an empty verse and empty data line up', JSON.stringify(A.align('', [])) === '[]');
 ok('empty verse with data gives null', A.align('', ['בראשית|a|b']) === null);
+// the tap: the reader counts section markers and maqaf-joined words as pieces of the verse, the data does not
+const marked2 = ['בראשית|a|b', 'ברא|c|d'];
+ok(
+  "at: the word after a section marker is found by the reader's own count",
+  JSON.stringify(A.at('בראשית {פ} ברא', marked2, 2)) === JSON.stringify(['ברא|c|d'])
+);
+ok('at: a tap on the section marker gives nothing', A.at('בראשית {פ} ברא', marked2, 1) === null);
+ok(
+  'at: a maqaf pair is one tap covering two data words',
+  A.at('אל־יהוה דבר', ['אל|a|b', 'יהוה|c|d', 'דבר|e|f'], 0).length === 2
+);
+ok(
+  'at: an index outside the verse gives nothing',
+  A.at('בראשית', ['בראשית|a|b'], 3) === null && A.at('בראשית', ['בראשית|a|b'], -1) === null
+);
+ok(
+  'at: a verse that does not line up gives nothing',
+  A.at('בראשית ברא', ['בראשית|a|b'], 0) === null
+);
 // the book titles
 ok('39 books', Object.keys(A.BOOKS).length === 39);
 ok('file names are not repeated', new Set(Object.values(A.BOOKS)).size === 39);
