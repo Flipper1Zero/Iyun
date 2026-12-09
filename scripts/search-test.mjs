@@ -476,6 +476,19 @@ try {
     await page.click('#searchToggle');
     await page.fill('#searchInput', 'ברכות');
     await page.waitForSelector('#searchResults [role="group"] a strong');
+    // the books arrive after the first hit, so wait for the group to settle instead of reading it at the first link (a read that was too early failed once in CI)
+    await page
+      .waitForFunction(
+        () =>
+          [
+            ...document.querySelectorAll(
+              '#searchResults [role="group"][aria-label="Books"] a strong'
+            ),
+          ].filter((n) => /^Brachot/.test(n.textContent)).length >= 2,
+        null,
+        { timeout: 8000 }
+      )
+      .catch(() => {});
     const titles = await page.$$eval(
       '#searchResults [role="group"][aria-label="Books"] a strong',
       (ns) => ns.map((n) => n.textContent)
