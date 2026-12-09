@@ -92,6 +92,8 @@ jobs:
         run: npm run test:commentary-index
       - name: The starter glossary is well formed and matches words
         run: npm run test:glossary
+      - name: Grammar tags of the Hebrew Bible are read correctly
+        run: npm run test:oshb
       - name: Smoke tests
         run: npm run smoke
       - name: Learning progress (resume, checklist, sync between devices)
