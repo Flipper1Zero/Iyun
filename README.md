@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/iyun-logo-mark.png">
+    <img src="branding/iyun-logo-square.png" alt="Iyun: the Hebrew word עיון above an open book" width="160">
+  </picture>
+</p>
+
 # Iyun · עיון
 
 Iyun is a free, open-source Torah study site. It has Hebrew texts with openly licensed translations, classic commentary, the Vilna daf layout for all 37 Bavli tractates, notes, shared source sheets, and live chavruta study.
