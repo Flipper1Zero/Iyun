@@ -300,6 +300,23 @@ body.page {
     max-width: none !important;
     padding: 0 !important;
   }
+  @page {
+    margin: 16mm;
+  }
+  .page th,
+  .page td,
+  .page label,
+  .page strong,
+  .page .heb-print,
+  .page .heb-rashi,
+  .page .heb-line,
+  .page .notice {
+    color: #000 !important;
+  }
+  .page .notice {
+    background: none !important;
+    border: 1px solid #999 !important;
+  }
   .page a,
   .page h1,
   .page h2,

@@ -181,7 +181,8 @@ body[data-format] .attribution {
   .bk-row {
     grid-template-columns: 1fr;
     gap: 4px;
-    padding: 14px 4px;
+    /* the active section has a 3 px gold bar on its edge: with 4 px of padding the text touched it */
+    padding: 14px 10px;
   }
   .bk-he,
   .bk-en {

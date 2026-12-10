@@ -612,6 +612,17 @@
     }
     $('gate').hidden = true;
     $('app').hidden = false;
+    // who is signed in, and the way out (it used to be on the home page only)
+    var who = $('whoLine');
+    who.textContent = 'Signed in as ' + cloud.user.name + '. ';
+    var out = document.createElement('button');
+    out.type = 'button';
+    out.className = 'btn secondary';
+    out.textContent = 'Sign out';
+    out.addEventListener('click', function () {
+      cloud.signOut();
+    });
+    who.appendChild(out);
     // closed classrooms only show up where the site has turned them on
     $('classOpt').hidden = !cloud.classrooms;
     $('classCollectNote').hidden = !cloud.classrooms;

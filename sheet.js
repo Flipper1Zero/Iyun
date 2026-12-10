@@ -32,6 +32,11 @@
     home.href = 'index.html';
     var notes = el('a', '', 'Write a sheet of your own');
     notes.href = 'notes.html';
+    if (/sign in/i.test(msg)) {
+      var signin = el('a', 'btn', 'Sign in');
+      signin.href = 'index.html#signin';
+      back.append(signin, document.createTextNode(' '));
+    }
     back.append(home, document.createTextNode(' '), notes);
     $('status').replaceChildren(el('p', 'notice', msg), back);
   }
