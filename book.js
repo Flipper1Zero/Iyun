@@ -164,6 +164,7 @@
     setReference(displayName);
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
+    intro.dir = 'ltr'; // an English sentence: inside the right-to-left reader its colon landed at the wrong end
     intro.textContent = 'Choose a volume or commentary:';
     intro.style.fontSize = '20px';
     $('bookText').append(intro);

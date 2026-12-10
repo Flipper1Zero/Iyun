@@ -451,6 +451,54 @@ try {
     await ctx.close();
   }
 
+  console.log('Book reader on a phone');
+  {
+    const { page, ctx } = await open(
+      '/book.html?name=Rashi%20on%20Genesis&category=Commentaries&ref=1',
+      390,
+      844
+    );
+    const r = await page.evaluate(() => {
+      const row = document.querySelector('.bk-row.active') || document.querySelector('.bk-row');
+      const rb = row.getBoundingClientRect();
+      let right = 0;
+      const w = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!n.textContent.trim()) continue;
+        const rg = document.createRange();
+        rg.selectNodeContents(n);
+        for (const x of rg.getClientRects()) if (x.width > 1) right = Math.max(right, x.right);
+      }
+      return { gap: Math.round(rb.right - right) };
+    });
+    ok(
+      'text keeps clear of the gold bar on the edge of the active section',
+      r.gap >= 8,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open(
+      '/book.html?name=Mishneh%20Torah&category=Halakhah',
+      1000,
+      700
+    );
+    await page.waitForTimeout(800);
+    const dir = await page.evaluate(() => {
+      const p = [...document.querySelectorAll('#bookText p')].find((e) =>
+        /Choose a volume/.test(e.textContent)
+      );
+      return p ? getComputedStyle(p).direction : 'no heading';
+    });
+    ok(
+      'the heading of a page that lists volumes reads left to right (its colon was at the wrong end)',
+      dir === 'ltr',
+      dir
+    );
+    await ctx.close();
+  }
+
   console.log('Pages that sent you nowhere');
   {
     const { page, ctx } = await open('/gemara.html?tractate=Arakhin&daf=22a', 1200, 760);
