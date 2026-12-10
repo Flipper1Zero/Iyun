@@ -27,6 +27,44 @@ body.reading-mode .pane-tabs {
 body.reading-mode .daf {
   padding-top: 58px;
 }
+.pane-tablist {
+  display: flex;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pane-exit {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule, #d8d0bd);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft, #555);
+  font:
+    600 13px 'Open Sans',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pane-exit:hover {
+  color: var(--accent, #0b66c3);
+  border-color: var(--accent, #0b66c3);
+}
+.pane-exit:focus-visible {
+  outline: 2px solid var(--accent, #0b66c3);
+  outline-offset: 2px;
+}
+/* on a narrow phone only the cross, so the four tabs keep their room */
+@media (max-width: 480px) {
+  .pane-exit-t {
+    display: none;
+  }
+  .pane-exit {
+    padding: 0 12px;
+  }
+}
 .pane-tab {
   flex: 1 1 0;
   min-height: 44px; /* touch target */

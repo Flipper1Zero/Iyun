@@ -746,3 +746,45 @@ button {
   text-align: center;
   font-size: 13px;
 }
+/* a way to close the Control Center from inside it, as the daf reader has */
+.controls-close {
+  display: block;
+  margin: 0 0 12px auto;
+  padding: 6px 12px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+#sizeValue {
+  font-weight: 600;
+  color: var(--muted);
+}
+/* chapters: a little larger, and the one you are in is a solid mark you can find at a glance */
+#sectionsList.compact a {
+  font-size: 14px;
+}
+#sectionsList.compact a.current {
+  background: var(--accent);
+  color: #fff;
+}
+/* every button of the tool row centres its label, so the one with a wide symbol (⇄ Compare) is no higher than the rest */
+.reader-tools button,
+.reader-tools .tool-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+/* beside the docked Control Center, not on top of its text */
+@media (min-width: 1151px) {
+  body.controls-open .apps-fab {
+    right: calc(260px + 16px);
+  }
+}
+.reader-tools button,
+.reader-tools .tool-link {
+  gap: 4px; /* the symbol and the word were touching once the label was centred with flex */
+}

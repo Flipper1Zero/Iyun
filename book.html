@@ -38,7 +38,8 @@
         class="logo"
         id="readerMenuToggle"
         type="button"
-        title="Open book browser" aria-label="Open book browser"
+        title="Open book browser"
+        aria-label="Open book browser"
         aria-expanded="false"
       >
         <svg class="logo-mark" viewBox="0 0 28 24" aria-hidden="true">
@@ -240,8 +241,12 @@
         </article>
       </main>
       <aside class="controls" id="controls" aria-label="Control Center">
+        <button class="controls-close" id="controlsClose" type="button">Close</button>
         <h2>Control Center</h2>
-        <label>Hebrew size <input type="range" id="size" min="22" max="48" value="31" /></label>
+        <label
+          >Hebrew size <output id="sizeValue" for="size">28</output>
+          <input type="range" id="size" min="22" max="48" value="31"
+        /></label>
         <label><input type="checkbox" id="vowels" checked /> Nikud</label>
         <label><input type="checkbox" id="translation" checked /> Translation</label>
         <label
@@ -280,7 +285,9 @@
       <div id="phraseText" aria-live="polite"></div>
       <button id="phraseNext" aria-label="Next phrase">›</button>
     </div>
-    <button class="apps-fab" id="appsToggle" title="Apps" aria-label="Apps" aria-expanded="false">▦</button>
+    <button class="apps-fab" id="appsToggle" title="Apps" aria-label="Apps" aria-expanded="false">
+      ▦
+    </button>
     <div class="apps-drawer" id="appsDrawer" hidden>
       <header>
         <h2>Apps</h2>

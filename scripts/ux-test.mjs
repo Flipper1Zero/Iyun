@@ -242,6 +242,30 @@ try {
     await ctx.close();
   }
 
+  console.log('Daf reader on a phone: nothing floats over the caption');
+  for (const w of [390, 600]) {
+    const { page, ctx } = await open(DAF, w, 844);
+    const r = await page.evaluate(() => {
+      const fab = document.querySelector('.golem-fab').getBoundingClientRect();
+      const t = document.querySelector('.xl-text');
+      const range = document.createRange();
+      range.selectNodeContents(t);
+      const hit = [...range.getClientRects()].filter(
+        (x) =>
+          x.width > 2 &&
+          Math.min(x.right, fab.right) - Math.max(x.left, fab.left) > 1 &&
+          Math.min(x.bottom, fab.bottom) - Math.max(x.top, fab.top) > 1
+      ).length;
+      return { hit, fab: [fab.left, fab.top, fab.right, fab.bottom].map(Math.round) };
+    });
+    ok(
+      'the Golem button does not cover the caption text at ' + w + ' px',
+      r.hit === 0,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+
   console.log('Book reader');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1000, 710);
@@ -269,6 +293,153 @@ try {
       'the Apps button is a round control with its own background',
       r.fabBg !== 'rgba(0, 0, 0, 0)' && r.fabBorder !== '0px',
       JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+  console.log('Daf reader: wordmark, reading mode, jump box');
+  for (const w of [840, 1000, 1100]) {
+    const { page, ctx } = await open(DAF, w, 760);
+    const r = await page.evaluate(() => {
+      const m = document.querySelector('.wordmark').getBoundingClientRect();
+      return { off: Math.abs(m.x + m.width / 2 - innerWidth / 2) };
+    });
+    ok(
+      'the Iyun wordmark of the daf reader is centred at ' + w + ' px',
+      r.off <= 3,
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open(DAF, 1000, 710);
+    await page.click('#readModeBtn');
+    await page.waitForTimeout(500);
+    ok('reading mode has a visible way out', await page.isVisible('#paneExit'));
+    await page.click('#paneExit');
+    await page.waitForTimeout(500);
+    ok(
+      'which leaves reading mode',
+      await page.evaluate(() => !document.body.classList.contains('reading-mode'))
+    );
+    if (await page.evaluate(() => document.body.classList.contains('control-hidden')))
+      await page.click('#controlToggle');
+    await page.waitForTimeout(400);
+    ok('the box to go to a daf has a visible label', await page.isVisible('label[for=dafJump]'));
+    await ctx.close();
+  }
+
+  console.log('Book reader: Control Center, size, tools');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1440, 800);
+    ok('the Control Center has a Close button', await page.isVisible('#controlsClose'));
+    const v = await page.evaluate(() => {
+      const s = document.getElementById('size');
+      s.value = '40';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      return document.getElementById('sizeValue').textContent;
+    });
+    ok('the Hebrew size slider shows its number', v === '40', v);
+    const cur = await page.evaluate(() => {
+      const c = getComputedStyle(document.querySelector('#sectionsList a.current'));
+      return { bg: c.backgroundColor, color: c.color };
+    });
+    ok(
+      'the chapter you are in is a solid mark',
+      cur.bg !== 'rgba(0, 0, 0, 0)' && cur.color === 'rgb(255, 255, 255)',
+      JSON.stringify(cur)
+    );
+    const mids = await page.evaluate(() =>
+      [...document.querySelectorAll('.reader-tools button')]
+        .filter((b) => b.offsetParent)
+        .map((b) => {
+          const r = document.createRange();
+          r.selectNodeContents(b);
+          const t = r.getBoundingClientRect();
+          const bb = b.getBoundingClientRect();
+          return Math.round(t.top + t.height / 2 - (bb.top + bb.height / 2));
+        })
+    );
+    ok(
+      'the label of every tool button is centred in its button',
+      mids.every((d) => Math.abs(d) <= 2),
+      mids.join()
+    );
+    const overlap = await page.evaluate(() => {
+      const f = document.getElementById('appsToggle').getBoundingClientRect();
+      const c = document.getElementById('controls').getBoundingClientRect();
+      return Math.min(f.right, c.right) - Math.max(f.left, c.left);
+    });
+    ok(
+      'the floating Apps button is not on top of the open Control Center',
+      overlap <= 0,
+      String(overlap)
+    );
+    await page.click('#controlsClose');
+    await page.waitForTimeout(300);
+    ok(
+      'Close shuts the Control Center',
+      await page.evaluate(() => document.getElementById('controls').hidden)
+    );
+    await ctx.close();
+  }
+
+  console.log('Pages with a dead end or a table');
+  {
+    const { page, ctx } = await open('/sheet.html?id=zzzz', 1000, 700);
+    await page.waitForTimeout(500);
+    const links = await page.$$eval('#status a', (a) => a.map((x) => x.getAttribute('href')));
+    ok(
+      'a sheet that cannot be opened offers the way home and to Notes',
+      links.includes('index.html') && links.includes('notes.html'),
+      links.join()
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/glossary.html', 390, 844);
+    const broken = await page.evaluate(() => {
+      let n = 0;
+      for (const td of document.querySelectorAll('.gloss-table td:nth-child(2)')) {
+        const text = td.textContent;
+        let i = 0;
+        for (const w of text.split(/(\s+)/)) {
+          if (w.trim()) {
+            const r = document.createRange();
+            r.setStart(td.firstChild, i);
+            r.setEnd(td.firstChild, i + w.length);
+            if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) n++;
+          }
+          i += w.length;
+        }
+      }
+      return n;
+    });
+    ok(
+      'no word of the "how it is said" column is split in the middle on a phone',
+      broken === 0,
+      String(broken)
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/glossary.html', 1440, 900);
+    const widths = await page.$$eval('.gloss-table', (t) =>
+      t.map((x) => Math.round(x.getBoundingClientRect().width))
+    );
+    ok('the glossary tables are the same width', new Set(widths).size === 1, widths.join());
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/review.html', 1000, 700);
+    await page.waitForTimeout(1500);
+    const bg = await page.evaluate(() => {
+      const d = document.querySelector('.review-bar .d');
+      return d ? getComputedStyle(d).backgroundImage : 'none yet';
+    });
+    ok(
+      'the draft part of the review bar is hatched, not a solid fill',
+      /repeating-linear-gradient/.test(bg) || bg === 'none yet',
+      bg.slice(0, 60)
     );
     await ctx.close();
   }

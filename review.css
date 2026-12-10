@@ -23,7 +23,8 @@
   background: #4ec27a;
 }
 .review-bar .d {
-  background: #e8b84a;
+  /* hatched and muted: only reviewed work is a solid colour, so a bar of nothing but drafts does not look complete */
+  background: repeating-linear-gradient(45deg, #e8b84a66 0 6px, #e8b84a33 6px 12px);
 }
 .review-bar .m {
   background: #ffffff26;

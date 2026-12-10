@@ -2355,9 +2355,8 @@ body.is-highlighting .col-main .w {
   cursor: crosshair;
 }
 
-/* below 1100px the centred wordmark ran into the sign-in links and the search button (and into Find on a 360 px phone), so it takes the space between the
-   controls instead and never sits over them */
-@media (max-width: 1100px) {
+/* below 820 px even without the sign-in links there is not room to keep the wordmark exactly in the middle, so it takes the space between the controls and never sits over them */
+@media (max-width: 819px) {
   .topbar .wordmark {
     position: static;
     transform: none;
@@ -2367,6 +2366,20 @@ body.is-highlighting .col-main .w {
     text-align: center;
     white-space: nowrap;
     pointer-events: auto;
+  }
+}
+/* between 701 and 1100 px the sign-in links crowded the centred wordmark (it ran into them and into Search). They step aside there, as they already do on a phone (they are still on the home page), so the wordmark stays in the middle */
+@media (max-width: 1100px) {
+  .topbar .reader-account,
+  .topbar .reader-divider {
+    display: none;
+  }
+}
+
+/* on a phone the round Golem button floats at the left edge over the caption strip and covered the first letters of the caption, so the caption starts to the right of it */
+@media (max-width: 700px) {
+  .xlation .xl-text {
+    padding-left: 26px;
   }
 }
 
@@ -2484,4 +2497,10 @@ html {
 .more-comm a {
   color: inherit;
   text-decoration: underline;
+}
+/* a visible label, so the box with the grey example in it is not mistaken for a value that was already filled in */
+.jump-label {
+  display: block;
+  margin: 0 0 4px;
+  font-weight: 600;
 }

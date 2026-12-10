@@ -357,6 +357,10 @@ body.page {
   line-height: 1.6;
   margin: 8px 0;
 }
+/* the three tables of the page all take the full width, so their edges line up */
+.gloss-table {
+  width: 100%;
+}
 .gloss-table th.gloss-he {
   text-align: right;
   font-weight: 400;
@@ -384,7 +388,11 @@ body.page {
   .gloss-table td {
     font-size: 15px;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    /* a word breaks only when it cannot fit at all (anywhere let the columns shrink until "matni tin" split in the middle) */
+    overflow-wrap: break-word;
+  }
+  .gloss-table td:nth-child(2) {
+    min-width: 5.2em; /* the way it is said: the longest word fits whole */
   }
 }
 
