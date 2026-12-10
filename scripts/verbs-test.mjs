@@ -124,6 +124,50 @@ try {
       /^Right\./.test(fb) && /1 of 2 right/.test(fb),
       fb
     );
+    // the form of the verb, and a score kept between visits
+    await page.selectOption('#drill-mode', 'form');
+    await page.waitForSelector('.drill-choice:not([disabled])');
+    ok(
+      'the form question is asked as such',
+      /Which form/.test(await page.textContent('.drill-choices legend'))
+    );
+    const formChoices = await page.$$eval('.drill-choice', (x) => x.map((y) => y.textContent));
+    ok(
+      'with forms to choose from, not stems',
+      formChoices.includes('perfect') && !formChoices.includes('qal'),
+      formChoices.join()
+    );
+    await page.click('.drill-choice >> text="perfect"');
+    fb = await page.$eval('.drill-feedback', (f) => f.innerText);
+    ok(
+      'the right form is confirmed with a plain hint',
+      /^Right\./.test(fb) && /completed action/.test(fb),
+      fb
+    );
+    ok('the score is kept on this device', /On this device so far: 1 of 1/.test(fb), fb);
+    await page.reload();
+    await page.waitForSelector('.drill-choice');
+    await page.selectOption('#drill-mode', 'form');
+    await page.waitForSelector('.drill-choice:not([disabled])');
+    const wrongForm = (await page.$$eval('.drill-choice', (x) => x.map((y) => y.textContent))).find(
+      (c) => c !== 'perfect'
+    );
+    await page.click('.drill-choice >> text="' + wrongForm + '"');
+    fb = await page.$eval('.drill-feedback', (f) => f.innerText);
+    ok(
+      'it is still there after a reload and counts on',
+      /On this device so far: 1 of 2/.test(fb),
+      fb
+    );
+    await page.click('text=Reset my score');
+    ok(
+      'it can be reset',
+      /Score reset/.test(await page.$eval('.drill-feedback', (f) => f.innerText))
+    );
+    ok(
+      'and is then gone from the browser',
+      await page.evaluate(() => localStorage.getItem('iyun.verbs.score.v1') === null)
+    );
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

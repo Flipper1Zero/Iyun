@@ -16,7 +16,39 @@
     hophal: 'the passive of the hiphil',
     hithpael: 'often reflexive (“do it to oneself”)',
   };
-  var score = { right: 0, total: 0 };
+  var FORM_HINTS = {
+    perfect: 'a completed action, usually in the past (“he did”)',
+    imperfect: 'an action not completed: usually the future or something going on (“he will do”)',
+    wayyiqtol: 'the story-telling past (“and he did …”), the usual way a narrative moves on',
+    imperative: 'a command (“do!”)',
+    participle: 'the doing of an action, like “doing” or “the one who does”',
+    infinitive: 'the action as a noun: “to do” or “doing”',
+  };
+  var HINTS_BY = { stem: HINTS, form: FORM_HINTS };
+  var modeSel = document.getElementById('drill-mode');
+  var KEY = 'iyun.verbs.score.v1'; // kept in this browser only, and left out of the account sync (cloud.js)
+  var score = { right: 0, total: 0 }; // this visit
+  function saved() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY));
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function remember(key, right) {
+    try {
+      var v = saved();
+      var s = v[key] || { right: 0, total: 0 };
+      s.total++;
+      if (right) s.right++;
+      v[key] = s;
+      localStorage.setItem(KEY, JSON.stringify(v));
+      return s;
+    } catch (e) {
+      return null; // storage blocked: the visit's own score still shows
+    }
+  }
   var current = null; // { title, list }
   var loadToken = 0;
 
@@ -75,7 +107,13 @@
     return piece.replace(/<[^>]*>/g, '');
   }
   function ask() {
-    var q = D.pick(current.list);
+    var key = modeSel && modeSel.value === 'form' ? 'form' : 'stem';
+    var q = D.pick(current.list, null, key);
+    if (!q) {
+      status('This book has no verbs of that kind to ask about. Try another book.');
+      return;
+    }
+    var answer = q[key];
     var verseText = current.he[q.chapter - 1][q.verse - 1];
     var pieces = verseText.split(/\s+/).filter(Boolean);
     box.textContent = '';
@@ -97,12 +135,13 @@
     var fs = document.createElement('fieldset');
     fs.className = 'drill-choices';
     var lg = document.createElement('legend');
-    lg.textContent = 'Which stem is the marked verb?';
+    lg.textContent =
+      key === 'form' ? 'Which form is the marked verb?' : 'Which stem is the marked verb?';
     fs.appendChild(lg);
     var feedback = document.createElement('div');
     feedback.setAttribute('role', 'status');
     feedback.className = 'drill-feedback';
-    D.choices(q.stem).forEach(function (stem) {
+    D.choices(answer, null, key === 'form' ? D.FORMS : D.STEMS).forEach(function (stem) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn drill-choice';
@@ -110,22 +149,34 @@
       b.addEventListener('click', function () {
         fs.querySelectorAll('button').forEach(function (x) {
           x.disabled = true;
-          if (x.textContent === q.stem) x.classList.add('drill-right');
+          if (x.textContent === answer) x.classList.add('drill-right');
         });
         score.total++;
-        var right = stem === q.stem;
+        var right = stem === answer;
+        var all = remember(key, right);
         if (right) score.right++;
         else b.classList.add('drill-wrong');
         feedback.textContent = '';
         var p1 = document.createElement('p');
         p1.textContent =
-          (right ? 'Right. ' : 'Not quite. ') + 'It is ' + q.stem + ', ' + HINTS[q.stem] + '.';
+          (right ? 'Right. ' : 'Not quite. ') +
+          'It is ' +
+          answer +
+          ', ' +
+          HINTS_BY[key][answer] +
+          '.';
         var p2 = document.createElement('p');
         p2.className = 'small';
         p2.textContent = 'Full grammar: ' + q.text + '.';
         var p3 = document.createElement('p');
         p3.className = 'small muted';
-        p3.textContent = 'So far this visit: ' + score.right + ' of ' + score.total + ' right. ';
+        p3.textContent =
+          'This visit: ' +
+          score.right +
+          ' of ' +
+          score.total +
+          ' right.' +
+          (all ? ' On this device so far: ' + all.right + ' of ' + all.total + '. ' : ' ');
         var open = document.createElement('a');
         open.href =
           'book.html?name=' +
@@ -142,13 +193,29 @@
         next.id = 'drill-next';
         next.textContent = 'Next verb';
         next.addEventListener('click', ask);
-        feedback.append(p1, p2, p3, next);
+        var reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'btn secondary';
+        reset.textContent = 'Reset my score';
+        reset.addEventListener('click', function () {
+          try {
+            localStorage.removeItem(KEY);
+          } catch (e) {}
+          score = { right: 0, total: 0 };
+          p3.textContent = 'Score reset. ';
+          p3.appendChild(open);
+        });
+        feedback.append(p1, p2, p3, next, reset);
         next.focus();
       });
       fs.appendChild(b);
     });
     box.append(ref, verse, fs, feedback);
   }
+  if (modeSel)
+    modeSel.addEventListener('change', function () {
+      if (current) ask();
+    });
   sel.addEventListener('change', function () {
     load(sel.value);
   });

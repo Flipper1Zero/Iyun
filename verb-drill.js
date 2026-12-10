@@ -5,6 +5,19 @@
 (function (root) {
   'use strict';
   var STEMS = ['qal', 'niphal', 'piel', 'pual', 'hiphil', 'hophal', 'hithpael'];
+  // the form of the verb (the tense or mood): the six that a beginner meets most. The tag says more (cohortative, jussive, "and" with the perfect), those are left out
+  var FORMS = ['perfect', 'imperfect', 'wayyiqtol', 'imperative', 'participle', 'infinitive'];
+  function formOf(conj) {
+    conj = String(conj || '');
+    if (/wayyiqtol/.test(conj)) return 'wayyiqtol';
+    if (/weqatal/.test(conj)) return null;
+    if (/^perfect/.test(conj)) return 'perfect';
+    if (/^imperfect/.test(conj)) return 'imperfect';
+    if (/^imperative/.test(conj)) return 'imperative';
+    if (/participle/.test(conj)) return 'participle';
+    if (/^infinitive/.test(conj)) return 'infinitive';
+    return null;
+  }
   function morph() {
     return root.IYUN_OSHB_MORPH || require('./oshb-morph.js');
   }
@@ -34,16 +47,23 @@
           if (!d || d.lang !== 'Hebrew' || d.unknown.length || d.segments.length !== 1) return;
           var seg = d.segments[0];
           if (seg.pos !== 'V' || STEMS.indexOf(seg.stem) < 0) return;
-          out.push({ chapter: ci + 1, verse: vi + 1, raw: ri, stem: seg.stem, text: d.text });
+          out.push({
+            chapter: ci + 1,
+            verse: vi + 1,
+            raw: ri,
+            stem: seg.stem,
+            form: formOf(seg.conj),
+            text: d.text,
+          });
         });
       });
     });
     return out;
   }
   // four different stems, the right one among them, in an order that does not give the answer away
-  function choices(answer, rng) {
+  function choices(answer, rng, pool) {
     rng = rng || Math.random;
-    var others = STEMS.filter(function (s) {
+    var others = (pool || STEMS).filter(function (s) {
       return s !== answer;
     });
     var picked = [answer];
@@ -58,21 +78,31 @@
     return picked;
   }
   // most verbs are qal, so picking a verb at random would ask about qal two times in three: a stem is picked first, then a verb with that stem
-  function pick(list, rng) {
+  // key is 'stem' (the default) or 'form': the same idea for both, a value is picked first and then a verb that has it
+  function pick(list, rng, key) {
     rng = rng || Math.random;
-    var present = STEMS.filter(function (s) {
+    key = key || 'stem';
+    var values = key === 'form' ? FORMS : STEMS;
+    var present = values.filter(function (s) {
       return list.some(function (c) {
-        return c.stem === s;
+        return c[key] === s;
       });
     });
     if (!present.length) return null;
-    var stem = present[Math.floor(rng() * present.length)];
+    var value = present[Math.floor(rng() * present.length)];
     var pool = list.filter(function (c) {
-      return c.stem === stem;
+      return c[key] === value;
     });
     return pool[Math.floor(rng() * pool.length)];
   }
-  var api = { STEMS: STEMS, candidates: candidates, choices: choices, pick: pick };
+  var api = {
+    STEMS: STEMS,
+    FORMS: FORMS,
+    formOf: formOf,
+    candidates: candidates,
+    choices: choices,
+    pick: pick,
+  };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_VERB_DRILL = api;
 })(typeof window !== 'undefined' ? window : globalThis);

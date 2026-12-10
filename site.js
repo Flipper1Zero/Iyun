@@ -805,8 +805,12 @@
       ? 'Your notes and marks sync when you sign in on another device.'
       : 'Run this site with node server.js to use accounts and syncing.';
     $('accountStatus').textContent = '';
+    // the way to the other form from inside the dialog: a new visitor who tapped Sign in had no way to sign up from here
+    $('accountSwitch').textContent =
+      kind === 'signup' ? 'Already have an account? Sign in' : 'No account yet? Sign up';
     document.body.style.overflow = 'hidden';
   }
+  $('accountSwitch').onclick = () => openAccount(accountMode === 'signup' ? 'signin' : 'signup');
   function closeAccount() {
     $('accountDialog').hidden = true;
     document.body.style.overflow = '';

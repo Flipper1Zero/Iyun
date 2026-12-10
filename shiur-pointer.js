@@ -16,6 +16,14 @@
   function sync() {
     if (btn) btn.hidden = !leading();
   }
+  // the Point button lives in the markup toolbar, which starts folded away, so leading opens it
+  window.addEventListener('iyun:livemode', function () {
+    var sw = document.getElementById('showMarkbar');
+    if (cloud && cloud.liveMode() === 'lead' && sw && !sw.checked) {
+      sw.checked = true;
+      sw.dispatchEvent(new Event('change'));
+    }
+  });
   function clear() {
     Array.prototype.forEach.call(
       document.querySelectorAll('#colMain .w[data-pointer]'),

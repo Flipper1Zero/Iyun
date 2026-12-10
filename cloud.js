@@ -34,7 +34,8 @@
         k !== 'iyun.localProfile' &&
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
-        k !== 'iyun.words.v1'
+        k !== 'iyun.words.v1' &&
+        k !== 'iyun.verbs.score.v1'
       )
         result.push(k);
     }

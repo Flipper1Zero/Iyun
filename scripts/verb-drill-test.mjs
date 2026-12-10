@@ -105,5 +105,58 @@ ok(
 );
 ok('nothing to pick gives null', D.pick([]) === null);
 ok('seven stems', D.STEMS.length === 7);
+// the form of the verb
+ok('six forms', D.FORMS.length === 6);
+const fm = (c) => D.formOf(c);
+ok(
+  'the forms are read from the tag text',
+  fm('perfect') === 'perfect' &&
+    fm('imperfect') === 'imperfect' &&
+    fm('imperative') === 'imperative' &&
+    fm('active participle') === 'participle' &&
+    fm('passive participle') === 'participle' &&
+    fm('infinitive construct') === 'infinitive' &&
+    fm('infinitive absolute') === 'infinitive'
+);
+ok(
+  'wayyiqtol is not mistaken for the plain imperfect',
+  fm('imperfect with “and” (wayyiqtol)') === 'wayyiqtol'
+);
+ok(
+  'forms a beginner is not asked about give nothing',
+  fm('perfect with “and” (weqatal)') === null &&
+    fm('cohortative') === null &&
+    fm('jussive') === null &&
+    fm('') === null
+);
+ok(
+  'a candidate carries its form',
+  c.some((x) => x.verse === 2 && x.raw === 0 && x.form === 'wayyiqtol') &&
+    c.some((x) => x.verse === 1 && x.raw === 1 && x.form === 'perfect'),
+  c.map((x) => x.verse + ':' + x.raw + ':' + x.form).join(' ')
+);
+for (let i = 0; i < 30; i++) {
+  const ch = D.choices('imperfect', Math.random, D.FORMS);
+  ok(
+    'four different forms, the answer among them',
+    ch.length === 4 &&
+      new Set(ch).size === 4 &&
+      ch.includes('imperfect') &&
+      ch.every((f) => D.FORMS.includes(f)),
+    ch.join()
+  );
+}
+const formList = [];
+for (let i = 0; i < 90; i++)
+  formList.push({ stem: 'qal', form: 'perfect', chapter: 1, verse: 1, raw: i, text: 'x' });
+formList.push({ stem: 'qal', form: 'imperative', chapter: 1, verse: 1, raw: 0, text: 'x' });
+let imp = 0;
+for (let i = 0; i < 400; i++)
+  if (D.pick(formList, Math.random, 'form').form === 'imperative') imp++;
+ok('a rare form is asked about as often as a common one', imp > 120 && imp < 280, String(imp));
+ok(
+  'no verb with a known form gives null in form mode',
+  D.pick([{ stem: 'qal', form: null }], Math.random, 'form') === null
+);
 console.log(bad ? bad + ' of ' + n + ' checks FAILED' : 'All ' + n + ' checks passed');
 process.exit(bad ? 1 : 0);

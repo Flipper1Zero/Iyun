@@ -43,6 +43,23 @@ for (let i = 0; i < 50; i++) {
   await new Promise((r) => setTimeout(r, 200));
 }
 const browser = await chromium.launch();
+// the markup toolbar starts folded away now, and these checks use what is in it: start every browser context the way someone who turned it on is
+{
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (options) => {
+    const ctx = await newContext(options);
+    await ctx.addInitScript(() => {
+      try {
+        const k = 'iyun.daf.prefs.v4';
+        const o = JSON.parse(localStorage.getItem(k) || '{}');
+        o.markbarOpen = true;
+        localStorage.setItem(k, JSON.stringify(o));
+      } catch {}
+    });
+    return ctx;
+  };
+}
+
 const URL_ = BASE + '/gemara.html?tractate=Berakhot&daf=2a';
 const KEY = 'iyun.daf.pnotes.v1';
 try {

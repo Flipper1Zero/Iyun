@@ -171,7 +171,9 @@
             <label for="aName">Name</label><input id="aName" type="text" autocomplete="name" />
           </div>
           <label id="ageRow" class="small" hidden
-            ><input type="checkbox" id="aAge" /> I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</label
+            ><input type="checkbox" id="aAge" /> I am 13 or older, or my teacher set this up for me
+            with my school’s or a parent’s permission (see the
+            <a href="terms.html#groups">terms</a>).</label
           ><label for="aEmail">Email</label
           ><input id="aEmail" type="email" autocomplete="email" required />
           <label for="aPw">Password (8+ characters)</label
@@ -250,7 +252,9 @@
               <div class="row" role="radiogroup" aria-label="Live mode">
                 <label><input type="radio" name="mode" value="off" /> Off</label>
                 <label><input type="radio" name="mode" value="follow" /> Follow the group</label>
-                <label><input type="radio" name="mode" value="lead" /> Lead the group</label>
+                <label id="leadOpt"
+                  ><input type="radio" name="mode" value="lead" /> Lead the group</label
+                >
               </div>
               <div id="liveBanner" class="banner" hidden role="status" aria-live="polite"></div>
             </div>
