@@ -599,6 +599,10 @@
     document.querySelectorAll('[data-account-link]').forEach((a) => {
       if (cloud.user) a.textContent = cloud.user.name;
     });
+    // "Name | Sign up" made no sense: what is only for someone who is not signed in goes
+    document.querySelectorAll('[data-signed-out-only]').forEach((e) => {
+      e.style.display = cloud.user ? 'none' : '';
+    });
   }
   function resolveCloud() {
     labelAccountLinks();

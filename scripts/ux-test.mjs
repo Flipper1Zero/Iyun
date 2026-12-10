@@ -383,6 +383,92 @@ try {
     await ctx.close();
   }
 
+  console.log('Compare on a phone');
+  {
+    const { page, ctx } = await open(
+      '/compare.html?a=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a&b=book.html%3Fname%3DGenesis%26category%3DTanakh%26ref%3D1',
+      390,
+      844
+    );
+    await page.waitForTimeout(5000);
+    const frame = page
+      .frames()
+      .find((f) => /\/gemara\.html/.test(f.url()) && !/compare/.test(f.url()));
+    const hit = await frame.evaluate(() => {
+      const tab = document.querySelector('.pane-tab');
+      if (!tab) return 'no tabs';
+      const r = tab.getBoundingClientRect();
+      const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return e && e.closest('.pane-tab') ? 'tab' : (e && (e.className || e.tagName)).toString();
+    });
+    ok(
+      'the Gemara / Rashi / Tosafot tabs of the first pane are not covered by another bar',
+      hit === 'tab',
+      hit
+    );
+    await ctx.close();
+  }
+
+  console.log('Book reader remembers its choices');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1200, 800);
+    await page.selectOption('#theme', 'night');
+    await page.$eval('#size', (e) => {
+      e.value = '40';
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.reload();
+    await page.waitForSelector('.bk-he .word');
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(() => ({
+      theme: document.getElementById('theme').value,
+      body: document.body.dataset.theme,
+      size: document.getElementById('size').value,
+      shown: document.getElementById('sizeValue').textContent,
+    }));
+    ok(
+      'the theme chosen is still there after a reload',
+      r.theme === 'night' && r.body === 'night',
+      JSON.stringify(r)
+    );
+    ok('and so is the Hebrew size', r.size === '40' && r.shown === '40', JSON.stringify(r));
+    await ctx.close();
+  }
+
+  console.log('Printing');
+  {
+    const { page, ctx } = await open('/glossary.html', 900, 700);
+    await page.emulateMedia({ media: 'print' });
+    const c = await page.evaluate(() => ({
+      he: getComputedStyle(document.querySelector('.gloss-he')).color,
+      td: getComputedStyle(document.querySelector('.gloss-table td')).color,
+    }));
+    ok(
+      'the Hebrew headwords of the glossary print dark, not white on white',
+      c.he === 'rgb(0, 0, 0)' && c.td === 'rgb(0, 0, 0)',
+      JSON.stringify(c)
+    );
+    await ctx.close();
+  }
+
+  console.log('Pages that sent you nowhere');
+  {
+    const { page, ctx } = await open('/gemara.html?tractate=Arakhin&daf=22a', 1200, 760);
+    ok(
+      'the daf reader header marks its Sign up link as for signed-out visitors only',
+      await page.evaluate(() => document.querySelectorAll('[data-signed-out-only]').length >= 2)
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/chavruta.html', 1000, 700);
+    ok(
+      'the Chavruta page has a place for who is signed in',
+      await page.evaluate(() => !!document.getElementById('whoLine'))
+    );
+    await ctx.close();
+  }
+
   console.log('Pages with a dead end or a table');
   {
     const { page, ctx } = await open('/sheet.html?id=zzzz', 1000, 700);

@@ -37,3 +37,10 @@
 .is-embed .fab-apps {
   display: none !important;
 }
+/* a frame only 380 px high (compare on a phone, or stacked on a laptop) cannot hold the prev/next bar with its draft label (it sat on top of the tabs and hid them) and the caption strip as well as the text: they step aside there */
+@media (max-height: 520px) {
+  .is-embed .mobile-amud,
+  .is-embed .xlation {
+    display: none !important;
+  }
+}

@@ -49,9 +49,17 @@
       /* blocked or full, the choice just wont be remembered */
     }
   }
+  // write() stores JSON ("night" with its quotes), so a saved choice is read the same way; a value stored before that (plain night) is still used as it is
   function pref(k, fallback) {
     try {
-      return localStorage.getItem(k) || fallback;
+      const raw = localStorage.getItem(k);
+      if (raw === null || raw === '') return fallback;
+      try {
+        const v = JSON.parse(raw);
+        return v === null || v === '' ? fallback : v;
+      } catch {
+        return raw;
+      }
     } catch {
       return fallback;
     }

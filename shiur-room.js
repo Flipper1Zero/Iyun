@@ -105,12 +105,19 @@
         ),
         f4 = field('input', { type: 'date' }, 'Due date (optional)'),
         af = el('form', 'sr-form'),
-        ab = el('button', 'btn', 'Assign');
+        ab = el('button', 'btn', 'Assign'),
+        am = el('p', 'small');
       ab.type = 'submit';
-      af.append(f1, f2, f3, f4, ab);
+      am.setAttribute('role', 'status');
+      af.append(f1, f2, f3, f4, ab, am);
       af.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!f1.value.trim()) return;
+        // pressing Assign with nothing in the first box did nothing at all
+        if (!f1.value.trim()) {
+          am.textContent = 'Write the passage to start from first, for example Berakhot 2a.';
+          return;
+        }
+        am.textContent = '';
         cloud
           .request(path('assignments'), {
             method: 'POST',
