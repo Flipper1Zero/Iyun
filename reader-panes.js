@@ -37,8 +37,11 @@
     if (!grid || bar) return;
     bar = document.createElement('div');
     bar.className = 'pane-tabs';
-    bar.setAttribute('role', 'tablist');
-    bar.setAttribute('aria-label', 'Show one part of the page');
+    // the tabs sit in their own tablist so the button that leaves reading mode can sit beside them without being a child of it
+    var list = document.createElement('div');
+    list.className = 'pane-tablist';
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'Show one part of the page');
     PANES.forEach(function (p) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -65,8 +68,24 @@
           document.getElementById('paneTab-' + n).focus();
         }
       });
-      bar.appendChild(b);
+      list.appendChild(b);
     });
+    bar.appendChild(list);
+    // reading mode used to give no hint how to get back to the whole page: a button beside the tabs says so
+    var readBtn = document.getElementById('readModeBtn');
+    if (readBtn) {
+      var exit = document.createElement('button');
+      exit.type = 'button';
+      exit.className = 'pane-exit';
+      exit.id = 'paneExit';
+      exit.title = 'Leave reading mode and show the whole page again';
+      exit.setAttribute('aria-label', 'Leave reading mode');
+      exit.innerHTML = '<span aria-hidden="true">✕</span><span class="pane-exit-t"> Exit</span>';
+      exit.addEventListener('click', function () {
+        readBtn.click();
+      });
+      bar.appendChild(exit);
+    }
     grid.parentNode.insertBefore(bar, grid);
   }
   function visible() {

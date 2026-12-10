@@ -369,8 +369,14 @@
   $('phraseNext').onclick = () => goSegment(active + 1);
   // the family styles size the Hebrew in rem, so the slider also sets a scale they multiply by (28 is the default size)
   const applySize = () => {
+    $('sizeValue').textContent = $('size').value;
     $('bookText').style.fontSize = $('size').value + 'px';
     document.body.style.setProperty('--he-scale', String(Number($('size').value) / 28));
+  };
+  $('controlsClose').onclick = () => {
+    const t = $('settingsToggle');
+    if (!$('controls').hidden) t.click();
+    t.focus();
   };
   $('size').oninput = () => {
     write('iyun.book.size', $('size').value);
@@ -395,6 +401,8 @@
   if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
+    // the floating Apps button moves out from in front of the panel while it is open (see book.css)
+    document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
   $('settingsToggle').onclick = () => {
     $('controls').hidden = !$('controls').hidden;

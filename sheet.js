@@ -26,7 +26,14 @@
   }
   function fail(msg, title) {
     $('title').textContent = title || 'Sheet unavailable';
-    $('status').replaceChildren(el('p', 'notice', msg));
+    // a dead end needs a way out
+    var back = el('p', 'small');
+    var home = el('a', 'btn', 'Go to the home page');
+    home.href = 'index.html';
+    var notes = el('a', '', 'Write a sheet of your own');
+    notes.href = 'notes.html';
+    back.append(home, document.createTextNode(' '), notes);
+    $('status').replaceChildren(el('p', 'notice', msg), back);
   }
   if (!id || !/^[0-9a-f]{12,40}$/.test(id)) {
     fail('That link is not a valid sheet address.');
