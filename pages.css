@@ -251,15 +251,17 @@ body.page {
   .page-head .brand {
     font-size: 20px;
   }
-  .page-head nav {
-    gap: 11px;
-    font-size: 12px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .page-head {
+    flex-wrap: wrap;
   }
-  .page-head nav::-webkit-scrollbar {
-    display: none;
+  /* the strip used to scroll sideways with a hidden scrollbar, which cut the language button off the screen on a 390 px phone: it wraps instead */
+  .page-head nav {
+    gap: 6px 11px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .page-head nav a,
   .page-head nav button {

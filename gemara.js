@@ -1646,7 +1646,8 @@
     if (!prefs.controlHidden) R.controlToggle.click();
     var back = $('jumpBtn');
     if (back && back.offsetParent) back.focus();
-    else quickToggle.focus();
+    else if (quickToggle && quickToggle.offsetParent) quickToggle.focus();
+    else R.controlToggle.focus();
   }
   if ($('controlClose')) $('controlClose').addEventListener('click', closeControls);
   $('qsBookmark').addEventListener('click', function () {
@@ -2064,7 +2065,11 @@
     }
     if (e.key === 'Escape') {
       // phone: the full screen panel sits on top of everything so it goes first
-      if (window.innerWidth <= 900 && !prefs.controlHidden) {
+      // wide screen: the panel sits beside the text, so Escape closes it only when focus is inside it
+      if (
+        !prefs.controlHidden &&
+        (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
+      ) {
         closeControls();
         return;
       }

@@ -37,12 +37,8 @@ a {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(
-      ellipse 90% 55% at 48% 54%,
-      #4751ae70 0%,
-      #151771a8 37%,
-      transparent 78%
-    ),
+  background:
+    radial-gradient(ellipse 90% 55% at 48% 54%, #4751ae70 0%, #151771a8 37%, transparent 78%),
     radial-gradient(ellipse 85% 40% at 45% 54%, #a9baff65 0%, #3438976b 20%, transparent 70%),
     linear-gradient(140deg, #020a38 0%, #041567 36%, #070d45 68%, #02072f 100%);
   overflow: hidden;
@@ -52,7 +48,8 @@ a {
   inset: -20%;
   opacity: 0.85;
   filter: blur(32px);
-  background: radial-gradient(ellipse 14% 8% at 23% 58%, #d5e0ff9c, transparent 90%),
+  background:
+    radial-gradient(ellipse 14% 8% at 23% 58%, #d5e0ff9c, transparent 90%),
     radial-gradient(ellipse 25% 6% at 52% 53%, #bccbff95, transparent 94%),
     radial-gradient(ellipse 22% 10% at 71% 64%, #a1a7ff70, transparent 95%),
     radial-gradient(ellipse 30% 18% at 50% 51%, #2d3dad88, transparent 90%);
@@ -61,7 +58,8 @@ a {
 .stars {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(#ffffffaa 0.7px, transparent 1.2px),
+  background-image:
+    radial-gradient(#ffffffaa 0.7px, transparent 1.2px),
     radial-gradient(#b1c5ff82 0.65px, transparent 1.3px),
     radial-gradient(#ffffffff 1px, transparent 1.5px);
   background-size:
@@ -162,14 +160,15 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 70px 20px 20px;
+  /* clear of the row of shortcuts above (Weekly Parasha, Daf Yomi, Today's Daf), which ends about 100 px down: the hero starts at the very top of the page, behind the header */
+  padding: 122px 20px 20px;
   transform: translateY(-13px);
 }
 h1 {
   font-weight: 400;
   font-size: clamp(44px, 5.3vw, 76px);
   letter-spacing: -3.5px;
-  margin: 0 0 48px;
+  margin: 0 0 40px;
   text-align: center;
 }
 .hero-apps {
@@ -417,7 +416,8 @@ footer button {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(1px 1px at 20px 30px, #fffa, #0000),
+  background:
+    radial-gradient(1px 1px at 20px 30px, #fffa, #0000),
     radial-gradient(1px 1px at 140px 90px, #cfe0ff88, #0000),
     radial-gradient(1.2px 1.2px at 260px 210px, #fffb, #0000),
     radial-gradient(1px 1px at 90px 260px, #cfe0ff77, #0000),
@@ -894,6 +894,13 @@ html.cloud-off [data-cloud-only] {
 .resume-slot:empty {
   display: none;
 }
+/* the card and the recent row are stacked and centred together; the slot used to shrink to the wider recent row and leave the card at its left edge */
+.resume-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
 .resume-card,
 .resume-row {
   display: inline-flex;
@@ -908,7 +915,7 @@ html.cloud-off [data-cloud-only] {
   min-width: 220px;
 }
 .resume-card {
-  margin: -18px 0 42px;
+  margin: 4px 0 26px;
 }
 .resume-row {
   display: flex;
@@ -1115,7 +1122,7 @@ html.cloud-off [data-cloud-only] {
   justify-content: center;
   align-items: center;
   gap: 6px 10px;
-  margin: -26px 0 36px;
+  margin: 0 0 36px;
   font-size: 13px;
   color: #b9c2de;
 }

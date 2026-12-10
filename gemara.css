@@ -95,7 +95,7 @@ body {
   letter-spacing: 0.08em;
   font-size: 22px;
   color: var(--chrome-ink);
-  pointer-events: none;
+  text-decoration: none; /* it is the way back to the home page, so it has to be clickable */
 }
 .top-right {
   margin-inline-start: auto;
@@ -320,7 +320,8 @@ body {
   gap: 6px;
 }
 .daf-nav select {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0; /* a select will not shrink below its longest option without this, and the Next button was pushed out of the panel */
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--rule);
@@ -658,9 +659,19 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   bottom: 8px;
   display: grid;
   place-items: center;
-  background: transparent;
+  /* a round button with its own background, so it reads as a control and not as a stray symbol over the text */
+  width: 40px;
+  height: 40px;
+  background: var(--panel, #fff);
   color: var(--accent);
-  box-shadow: none;
+  border: 1px solid var(--rule, #d8d0bd);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+}
+/* beside the docked Control Center, not on top of it */
+@media (min-width: 901px) {
+  body:not(.control-hidden) .fab-apps {
+    right: calc(var(--control-w, 300px) + 16px);
+  }
 }
 
 /* Translation strip for the current phrase */
@@ -1404,9 +1415,11 @@ body.control-hidden .control {
   line-height: 1.5;
 }
 
-/* only needs its own close button when it covers the whole page (phones) */
+/* a way to close the panel from inside it: a small button at the top when it sits beside the text, full width when it covers the page (phones) */
 .ctl-close {
-  display: none;
+  display: block;
+  margin: 0 0 12px auto;
+  min-height: 32px;
 }
 
 /* Smaller screens */
@@ -2340,6 +2353,21 @@ body.is-marking .col-main .w {
 }
 body.is-highlighting .col-main .w {
   cursor: crosshair;
+}
+
+/* below 1100px the centred wordmark ran into the sign-in links and the search button (and into Find on a 360 px phone), so it takes the space between the
+   controls instead and never sits over them */
+@media (max-width: 1100px) {
+  .topbar .wordmark {
+    position: static;
+    transform: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
 }
 
 /* very narrow phones: no room for the wordmark next to the controls, the book browser button still goes home */
