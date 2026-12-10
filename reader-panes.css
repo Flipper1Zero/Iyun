@@ -16,6 +16,13 @@ body.reading-mode .pane-tabs {
   background: var(--chrome, var(--paper, #fff));
   border-bottom: 1px solid var(--rule, #d8d0bd);
 }
+/* the Control Center docks on the right above 900px: the bar stops at its edge and centres over the text, instead of running across the top of the panel */
+@media (min-width: 901px) {
+  body.reading-mode:not(.control-hidden) .pane-tabs {
+    right: var(--control-w, 300px);
+    padding-inline: max(12px, calc((100vw - var(--control-w, 300px) - 760px) / 2));
+  }
+}
 /* room for the fixed bar so the daf heading isn't under it */
 body.reading-mode .daf {
   padding-top: 58px;

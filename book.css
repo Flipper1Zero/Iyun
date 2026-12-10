@@ -344,10 +344,19 @@ button {
   right: 24px;
   bottom: 26px;
   z-index: 20;
-  color: #008be8;
-  background: none;
-  border: none;
-  font-size: 35px;
+  /* a round button with its own background, so it reads as a control and not as a stray symbol over the text */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+  font-size: 22px;
+  line-height: 1;
 }
 .apps-drawer,
 .tool-panel {
@@ -711,4 +720,29 @@ button {
   background: var(--panel);
   color: var(--ink);
   font-size: 14px;
+}
+
+/* on a phone the centred wordmark ran into the Find button (360 px), so there it takes the space between the controls and never sits over them */
+@media (max-width: 600px) {
+  .topbar .wordmark {
+    position: static;
+    transform: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+}
+/* short section names (chapter numbers, dapim) as a grid of small buttons, so fifty chapters are not a column to scroll */
+#sectionsList.compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 4px;
+}
+#sectionsList.compact a {
+  padding: 8px 0;
+  text-align: center;
+  font-size: 13px;
 }

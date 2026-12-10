@@ -270,7 +270,17 @@ try {
         encodeURIComponent(cat) +
         (ref ? '&ref=' + ref : '')
     );
-    await wait(1100);
+    // wait for the text instead of a fixed second: the first part of Arukh HaShulchan is a 20 MB file, which is not always in within 1.1 s (one run failed on that)
+    await p
+      .waitForFunction(
+        () => {
+          const t = document.getElementById('bookText').textContent;
+          return t && !/^\s*Loading text/.test(t);
+        },
+        null,
+        { timeout: 20000 }
+      )
+      .catch(() => {});
     const body = (await p.textContent('#bookText')).replace(/\s+/g, ' ');
     ok('book: ' + n, body.length > 40 && !/could not be loaded/.test(body), body.slice(0, 60));
   }

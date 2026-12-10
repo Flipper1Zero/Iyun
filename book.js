@@ -84,6 +84,10 @@
       if (o.id === section) a.setAttribute('aria-current', 'location');
       root.append(a);
     });
+    root.classList.toggle(
+      'compact',
+      outline.every((o) => String(o.id).length <= 4)
+    );
   }
   const lib = window.IYUN_LIB;
 
