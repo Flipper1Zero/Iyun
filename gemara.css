@@ -83,8 +83,10 @@ body {
 }
 .logo-mark {
   width: 28px;
-  height: 24px;
+  height: 28px;
   display: block;
+  border-radius: 7px;
+  object-fit: contain;
 }
 .wordmark {
   position: absolute;
@@ -2503,4 +2505,22 @@ html {
   display: block;
   margin: 0 0 4px;
   font-weight: 600;
+}
+/* with the markup toolbar folded away its height is not reserved: the strip drops to the bottom and the page needs no room for it */
+body.mb-collapsed:not(.mb-expanded) {
+  --mb-h: 0px;
+}
+body.mb-collapsed .markbar {
+  display: none;
+}
+/* on a phone the floating Apps button sat on top of the reading text: half faded until it is touched or focused */
+@media (max-width: 700px) {
+  .fab-apps {
+    opacity: 0.6;
+  }
+  .fab-apps:hover,
+  .fab-apps:focus-visible,
+  .fab-apps[aria-expanded='true'] {
+    opacity: 1;
+  }
 }

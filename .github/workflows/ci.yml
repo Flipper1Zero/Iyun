@@ -98,6 +98,8 @@ jobs:
         run: npm run test:verbs
       - name: Top bars, home page, Control Center and book reader layout
         run: npm run test:ux
+      - name: Keyboard-only use and offline
+        run: npm run test:access
       - name: No page uses an id twice
         run: npm run test:ids
       - name: The daf reader does not wait for its files in a line

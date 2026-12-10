@@ -335,6 +335,7 @@
     var p = $('commentPanel');
     if (!p) return;
     p.hidden = false;
+    document.body.classList.add('comment-open'); // the text moves over so the panel does not sit on it (book.css)
     $('commentToggle').setAttribute('aria-expanded', 'true');
     renderComments();
   }
@@ -342,6 +343,7 @@
     var p = $('commentPanel');
     if (!p) return;
     p.hidden = true;
+    document.body.classList.remove('comment-open');
     if ($('commentToggle')) $('commentToggle').setAttribute('aria-expanded', 'false');
   }
   if ($('commentToggle')) {

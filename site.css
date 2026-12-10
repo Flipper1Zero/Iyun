@@ -695,6 +695,16 @@ footer button {
   .separator {
     display: none;
   }
+  /* Sign in (or your name) stays on a phone: there was no way to sign in from the header. Sign up is one tap away in the same dialog */
+  .header-actions .account-links #signIn {
+    display: inline-block;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
   .hero-center {
     transform: none;
   }
@@ -758,6 +768,12 @@ footer button {
 }
 .menu-toggle {
   transform: none;
+}
+.menu-logo {
+  width: 28px;
+  height: 28px;
+  display: block;
+  border-radius: 7px;
 }
 .menu-lines {
   width: 24px;

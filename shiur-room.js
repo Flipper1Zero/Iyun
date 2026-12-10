@@ -321,6 +321,9 @@
             grade.setAttribute('aria-label', 'Grade for ' + m.name);
             comment.setAttribute('aria-label', 'Comment for ' + m.name);
             comment.placeholder = 'Comment (optional)';
+            grade.placeholder = 'Grade'; // the box had a label for a screen reader only: nothing on screen said what to type
+            var rowMsg = el('span', 'small muted');
+            rowMsg.setAttribute('role', 'status');
             row.appendChild(el('span', null, m.name));
             row.appendChild(grade);
             row.appendChild(comment);
@@ -337,15 +340,19 @@
                     })
                 )
                   .then(function () {
+                    // said beside the row that was saved, not only under the whole list
+                    rowMsg.textContent = v ? 'Saved' : 'Removed';
                     msg.textContent = v
                       ? 'Saved the grade for ' + m.name + '.'
                       : 'Removed the grade for ' + m.name + '.';
                   })
                   .catch(function (e) {
+                    rowMsg.textContent = 'Not saved';
                     msg.textContent = e.message;
                   });
               })
             );
+            row.appendChild(rowMsg);
             list.appendChild(row);
           });
           list.appendChild(msg);

@@ -170,6 +170,25 @@ try {
     await ctx.close();
   }
 
+  {
+    const { page, ctx } = await open('/', 390, 844);
+    ok('Sign in is in the header of the home page on a phone', await page.isVisible('#signIn'));
+    await page.click('#signIn');
+    await page.waitForSelector('#accountDialog:not([hidden])');
+    ok(
+      'the sign in dialog offers the way to sign up',
+      /Sign up/.test(await page.textContent('#accountSwitch'))
+    );
+    await page.click('#accountSwitch');
+    ok(
+      'which switches the form to Sign up',
+      (await page.textContent('#accountTitle')) === 'Sign up'
+    );
+    await page.click('#accountSwitch');
+    ok('and back to Sign in', (await page.textContent('#accountTitle')) === 'Sign in');
+    await ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
@@ -383,6 +402,34 @@ try {
     await ctx.close();
   }
 
+  console.log('The markup toolbar starts folded away and can be opened');
+  for (const [w, h] of [
+    [1280, 720],
+    [390, 844],
+  ]) {
+    const { page, ctx } = await open(DAF, w, h);
+    ok(
+      'the markup toolbar starts folded away at ' + w + ' px',
+      !(await page.isVisible('#markbar'))
+    );
+    ok('while the phrase translation strip stays', await page.isVisible('#xlation'));
+    await page.evaluate(() => {
+      const c = document.getElementById('showMarkbar');
+      c.checked = true;
+      c.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await page.waitForTimeout(300);
+    ok('the Control Center switch opens it at ' + w + ' px', await page.isVisible('#markbar'));
+    await page.click('#mbClose');
+    await page.waitForTimeout(300);
+    ok(
+      'its own close button folds it and the switch follows',
+      !(await page.isVisible('#markbar')) &&
+        !(await page.evaluate(() => document.getElementById('showMarkbar').checked))
+    );
+    await ctx.close();
+  }
+
   console.log('Compare on a phone');
   {
     const { page, ctx } = await open(
@@ -405,6 +452,38 @@ try {
       'the Gemara / Rashi / Tosafot tabs of the first pane are not covered by another bar',
       hit === 'tab',
       hit
+    );
+    await ctx.close();
+  }
+
+  console.log('Commentary panel on a wide screen');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1440, 800);
+    await page.click('#commentToggle');
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(() => {
+      const panel = document.getElementById('commentPanel').getBoundingClientRect();
+      let right = 0;
+      for (const w of document.querySelectorAll('.bk-he .word, .bk-en'))
+        right = Math.max(right, w.getBoundingClientRect().right);
+      const f = document.getElementById('appsToggle').getBoundingClientRect();
+      return {
+        panelLeft: Math.round(panel.left),
+        textRight: Math.round(right),
+        fabRight: Math.round(f.right),
+      };
+    });
+    ok(
+      'the text is not under the open Commentary panel',
+      r.textRight <= r.panelLeft + 1,
+      JSON.stringify(r)
+    );
+    ok('and neither is the floating Apps button', r.fabRight <= r.panelLeft, JSON.stringify(r));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    ok(
+      'closing the panel gives the text its room back',
+      await page.evaluate(() => !document.body.classList.contains('comment-open'))
     );
     await ctx.close();
   }
@@ -495,6 +574,16 @@ try {
       'the heading of a page that lists volumes reads left to right (its colon was at the wrong end)',
       dir === 'ltr',
       dir
+    );
+    await ctx.close();
+  }
+
+  console.log('Class page: one text, a hidden option');
+  {
+    const { page, ctx } = await open('/chavruta.html', 1000, 700);
+    ok(
+      'the Lead the group option has a handle for hiding it from students',
+      await page.evaluate(() => !!document.getElementById('leadOpt'))
     );
     await ctx.close();
   }

@@ -39,7 +39,8 @@
       controlHidden: true,
       mode: 'single',
       activeCat: null,
-      barOpen: true,
+      barOpen: true, // the phrase translation strip
+      markbarOpen: false, // the markup toolbar: it starts folded away, the round A button opens it
       xi: 0,
       searchScope: 'here', // 'here' = open tractate, 'all' = every tractate
     },
@@ -166,6 +167,7 @@
     navNext: $('navNext'),
     showRashi: $('showRashi'),
     showTosafot: $('showTosafot'),
+    showMarkbar: $('showMarkbar'),
     showMargins: $('showMargins'),
     nikud: $('nikud'),
     punct: $('punct'),
@@ -756,7 +758,7 @@
     applyMode();
   });
   R.mbClose.addEventListener('click', function () {
-    toggleBar(false);
+    toggleMarkbar(false);
   });
   var mbMore = document.getElementById('mbMore');
   if (mbMore)
@@ -766,7 +768,7 @@
       mbMore.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
   R.fabAnnotate.addEventListener('click', function () {
-    toggleBar(!prefs.barOpen);
+    toggleMarkbar(!prefs.markbarOpen);
   });
   function dafHasTranslation() {
     if (D.translations && D.translations.length) return true;
@@ -777,13 +779,23 @@
     };
     return (D.rashi && D.rashi.some(has)) || (D.tosafot && D.tosafot.some(has));
   }
-  function toggleBar(open) {
-    prefs.barOpen = open;
+  // the markup toolbar and the translation strip used to open and close together, and both started open: on a short screen they covered a third of the text.
+  // now the strip stays (it is the phrase translation) and only the toolbar starts folded away
+  function toggleMarkbar(open) {
+    prefs.markbarOpen = open;
     savePrefs();
-    R.markbar.style.display = open ? '' : 'none';
-    R.xlation.style.display = open && dafHasTranslation() ? '' : 'none';
-    R.fabAnnotate.setAttribute('aria-pressed', open ? 'true' : 'false');
+    applyBars();
   }
+  function applyBars() {
+    R.markbar.style.display = ''; // shown or folded by the mb-collapsed class on the body (it starts folded, so there is no flash of the open toolbar)
+    R.xlation.style.display = prefs.barOpen && dafHasTranslation() ? '' : 'none';
+    R.fabAnnotate.setAttribute('aria-pressed', prefs.markbarOpen ? 'true' : 'false');
+    document.body.classList.toggle('mb-collapsed', !prefs.markbarOpen);
+    R.showMarkbar.checked = prefs.markbarOpen; // the toolbar's own close button and this switch stay in step
+  }
+  R.showMarkbar.addEventListener('change', function () {
+    toggleMarkbar(R.showMarkbar.checked);
+  });
 
   // Work out which run of tokens each translation segment covers, so the
   // matching Gemara phrase can be highlighted when its segment is shown.
@@ -1287,7 +1299,7 @@
       wordIdx = 0;
       renderWordView(false);
     }
-    toggleBar(prefs.barOpen);
+    applyBars();
     updateNav();
     syncUrl();
     placeAmudBar();

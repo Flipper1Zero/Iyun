@@ -232,7 +232,7 @@ try {
     window.IYUN_CLOUD.setLiveMode('follow');
   }, room.id);
   await B.page.waitForTimeout(800);
-  if (!(await A.page.isVisible('#pnPoint'))) await A.page.click('#fabAnnotate');
+  await A.page.waitForSelector('#pnPoint', { state: 'visible', timeout: 5000 }).catch(() => {}); // leading opens the folded markup toolbar
   ok(
     'only a leading owner sees the point button',
     (await A.page.isVisible('#pnPoint')) && !(await B.page.isVisible('#pnPoint'))

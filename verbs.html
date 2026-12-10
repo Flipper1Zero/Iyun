@@ -50,12 +50,18 @@
     <main id="main" class="page-main">
       <h1>Verb stems practice</h1>
       <p>
-        Hebrew verbs come in seven main stems (<em>binyanim</em>). Each question shows a verse from
-        the Hebrew Bible with one verb marked. Pick its stem. The answers come from the grammar tags
+        Hebrew verbs come in seven main stems (<em>binyanim</em>), and each one appears in forms such
+        as the perfect, the imperfect and the wayyiqtol. Each question shows a verse from the Hebrew
+        Bible with one verb marked. Pick its stem, or its form: you choose above. The answers come from the grammar tags
         of the Open Scriptures Hebrew Bible, which are careful but not perfect, so check anything
         surprising with your teacher.
       </p>
       <p>
+        <label for="drill-mode">Practise</label>
+        <select id="drill-mode">
+          <option value="stem">The stem (qal, niphal, piel …)</option>
+          <option value="form">The form (perfect, imperfect, wayyiqtol …)</option>
+        </select>
         <label for="drill-book">Book</label>
         <select id="drill-book"></select>
       </p>
@@ -67,7 +73,7 @@
         <a href="https://github.com/openscriptures/morphhb" rel="noopener"
           >Open Scriptures Hebrew Bible</a
         >
-        (CC BY 4.0). Your score is kept only while this page is open. See also
+        (CC BY 4.0). Your score is kept in this browser only: it is not sent anywhere and is not synced to an account. See also
         <a href="glossary.html">Common words in the Gemara</a>.
       </p>
     </main>

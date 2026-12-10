@@ -220,6 +220,8 @@
     var closed = current && current.mode === 'class',
       student = closed && current.role !== 'owner' && current.role !== 'coteacher';
     $('classNote').hidden = !closed;
+    // only the teacher leads: a student in a closed class is not offered "Lead the group"
+    $('leadOpt').hidden = !!student;
     $('classNote').textContent = closed
       ? student
         ? 'Closed classroom. Only the teacher posts here, and you see only the teacher and yourself. Ask a question below and only the teacher sees it.'
@@ -280,7 +282,14 @@
       current.role !== 'coteacher' &&
       current.count
     )
-      box.appendChild(el('span', 'muted', current.count + ' people in this class'));
+      box.appendChild(
+        el(
+          'span',
+          'muted',
+          current.count +
+            ' people in this class. You see only the teacher and yourself: other students are not shown to each other.'
+        )
+      );
   }
   // Owner-only control that makes a member a co-teacher, or a plain member again
   function roleButton(m) {
