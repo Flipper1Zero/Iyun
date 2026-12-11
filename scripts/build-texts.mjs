@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { tidyEnglish } from './tidy-en.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -103,15 +104,17 @@ function entities(s) {
 // Turns a Sefaria HTML string into plain text: footnotes dropped, tags stripped, whitespace collapsed.
 function clean(s) {
   if (typeof s !== 'string') return '';
-  return entities(
-    s
-      .replace(/<i class="footnote[^"]*">[\s\S]*?<\/i>/g, '')
-      .replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '')
-      .replace(/<br\s*\/?>/g, ' ')
-      .replace(/<[^>]+>/g, '')
-  )
-    .replace(/\s+/g, ' ')
-    .trim();
+  return tidyEnglish(
+    entities(
+      s
+        .replace(/<i class="footnote[^"]*">[\s\S]*?<\/i>/g, '')
+        .replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '')
+        .replace(/<br\s*\/?>/g, ' ')
+        .replace(/<[^>]+>/g, '')
+    )
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 // Cleans every string in a nested text structure, keeping its shape.
 function cleanAll(v) {
