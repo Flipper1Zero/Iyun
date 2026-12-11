@@ -465,3 +465,17 @@ body.page {
   @media (max-width:640px) { .page-main { padding-top:30px; } .page .card { padding:16px; } .page-head { padding-inline:14px; } }
   @media (prefers-reduced-motion:reduce) { .page .btn { transition:none; } .page .btn:hover { transform:none; } }
 }
+
+@media screen {
+  /* Old page colors used fixed white text; make them follow the selected appearance. */
+  .page-main :is(p,li) { color:var(--pg-ink); }
+  .page-main :is(.small,.muted) { color:var(--pg-muted); }
+  .page-main :is(th,.notice strong) { color:var(--pg-ink); }
+  .page .notice { background:var(--pg-card); border-color:var(--pg-line); }
+  .page a.btn.secondary { color:var(--pg-ink); }
+  .page-head nav a:hover { color:var(--pg-ink); }
+  .page-main code { background:var(--pg-card); }
+  .page-main textarea { resize:vertical; max-width:100%; }
+  .page-main .row > .grow { min-width:0; }
+  .page-main :is(h2,h3) { scroll-margin-top:120px; }
+}
