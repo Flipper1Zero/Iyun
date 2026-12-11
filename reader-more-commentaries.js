@@ -7,8 +7,7 @@
   var box = document.getElementById('moreComm'),
     list = document.getElementById('moreCommList');
   if (!box || !list) return;
-  var title = window.IYUN_TRACTATE || 'Berakhot',
-    loading = null;
+  var loading = null;
   function load() {
     if (!loading)
       loading = fetch('texts/commentary-index.json').then(
@@ -23,6 +22,8 @@
   }
   function render(amud) {
     if (!/^\d{1,3}[ab]$/.test(amud || '')) return;
+    // read when the daf arrives: this script runs before daf-loader.js has said which tractate it is, and it used to keep the first answer (Berakhot) for every tractate
+    var title = window.IYUN_TRACTATE || 'Berakhot';
     load().then(function (index) {
       var items = (index[title] || []).filter(function (c) {
         return (',' + c.a + ',').indexOf(',' + amud + ',') >= 0;
