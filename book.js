@@ -578,6 +578,7 @@
     },
 
     flowcharts(root) {
+      window.IYUN_PERSONAL_FLOW?.mount(root,{key:'iyun.workspace.flow.v1',ref:'book:'+sectionRef(),current:()=>active,text:i=>(segments[i]?.he||segments[i]?.en||'').slice(0,100),open:goSegment});
       paragraph(root, 'Follow this section line by line. Select a node to focus the text.');
       segments.forEach((seg, i) =>
         button(root, i + 1 + '. ' + seg.he.slice(0, 75), () => goSegment(i)).classList.add('study-line-node')
