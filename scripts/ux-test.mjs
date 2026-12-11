@@ -524,13 +524,13 @@ try {
       JSON.stringify(a.r)
     );
     ok(
-      'amud a has Rashi on the left (toward the binding) and Tosafot on the right',
-      a.r.rashiLeftOfTosafot && a.r.topRashiLeftOfTosafot,
+      'amud a has Rashi on the right (toward the binding) and Tosafot on the left',
+      !a.r.rashiLeftOfTosafot && !a.r.topRashiLeftOfTosafot,
       JSON.stringify(a.r)
     );
     ok(
-      'amud b has Rashi on the right and Tosafot on the left',
-      !b.r.rashiLeftOfTosafot && !b.r.topRashiLeftOfTosafot,
+      'amud b has Rashi on the left (toward the binding) and Tosafot on the right',
+      b.r.rashiLeftOfTosafot && b.r.topRashiLeftOfTosafot,
       JSON.stringify(b.r)
     );
     await a.page.click('#topRashi .cw');
