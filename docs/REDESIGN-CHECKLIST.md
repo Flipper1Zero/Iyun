@@ -103,7 +103,7 @@ wait in the keyboard-focus test.
   Page changes use each page's own short entrance animation; the cross-document view transition was removed because
   Chromium aborted it with an error when the old page was still animating.
 
-- Logo: the owner's new icon is the header mark, `icons/*`, favicon and `og-image`; `branding/` holds the square
+- Logo: the owner's new icon is in `icons/*`, the favicon and `og-image`, the header keeps the books mark; `branding/` holds the square
   icon, the transparent mark (README dark mode) and the GitHub social preview.
 - Review page: progress is public, checking a daf and the sign-off form need a signed-in account (UI gate; the
   sign-off is a downloaded file applied by the maintainers, nothing is sent to the server).
