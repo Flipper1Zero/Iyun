@@ -108,6 +108,8 @@ jobs:
         run: npm run test:notfound
       - name: Motion is quick, light and optional
         run: npm run test:motion
+      - name: The sheet editor writes, moves, undoes, saves and shares
+        run: npm run test:write
       - name: The daf prints one amud to a page
         run: npm run test:print
       - name: No page uses an id twice
