@@ -423,9 +423,10 @@
       audio.src = audioUrl || '';
     });
     var cues = read('iyun.daf.audio-cues.v1', {});
+    var timeline=window.IYUN_AUDIO_TIMELINE?.mount(content,audio,file,()=>cues[currentId()]||[]);
     // Lists this daf's cues, earliest first. Clicking one seeks the audio and the reader.
     function showCues() {
-      list.replaceChildren();
+      timeline?.refresh();list.replaceChildren();
       (cues[currentId()] || [])
         .sort(function (a, b) {
           return a.time - b.time;
@@ -786,15 +787,18 @@
     var label=node('p','study-answer-label','AI-assisted explanation · check against the original text');
     var answer = node('div', 'study-answer');answer.setAttribute('role','status');
     content.appendChild(label);content.appendChild(answer);
+    var conversation=window.IYUN_GOLEM_LOG?.mount(content);
     var ask=button(row(), 'Ask Golem', async function () {
       if(!input.value.trim())return;
       ask.disabled=true;
+      var question=input.value.trim();
       answer.textContent = 'Thinking…';
       try {
         answer.textContent = await cloud.askAI(
-          input.value,
+          question,
           (reader.daf().mishnah || '') + ' ' + (reader.daf().gemara || '')
         );
+        conversation?.add(question,answer.textContent);
       } catch (e) {
         answer.textContent = e.message;
       } finally { ask.disabled=false; }
