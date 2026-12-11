@@ -138,35 +138,25 @@ try {
     const r = await page.evaluate(() => {
       const c = document.querySelector('.resume-card').getBoundingClientRect();
       const row = document.querySelector('.recent-row').getBoundingClientRect();
-      const shortcuts = Math.max(
-        ...[...document.querySelectorAll('.hero-shortcuts a')].map(
-          (e) => e.getBoundingClientRect().bottom
-        )
-      );
+      const search = document.querySelector('#homeSearch').getBoundingClientRect();
+      const stack = document.querySelector('#homeStack').getBoundingClientRect();
       return {
-        off: Math.abs(c.x + c.width / 2 - innerWidth / 2),
-        rowOff: Math.abs(row.x + row.width / 2 - innerWidth / 2),
-        gap:
-          document.querySelector('.resume-card').getBoundingClientRect().top -
-          document.querySelector('.hero-note').getBoundingClientRect().bottom,
-        h1Top: document.querySelector('h1').getBoundingClientRect().top,
-        shortcuts,
-        chevron: document.querySelector('.hero-down').getBoundingClientRect().bottom,
-        vh: innerHeight,
+        cardAlign: Math.abs(c.left-search.left),
+        rowAlign: Math.abs(row.left-search.left),
+        gap:c.top-search.bottom,
+        fits: [c,row,stack].every(e=>e.left>=-1 && e.right<=innerWidth+1),
+        stackClear:c.right<=stack.left+1 || c.bottom<=stack.top+1,
       };
     });
-    ok(
-      'the Continue learning card is centred at ' + w + ' px',
-      r.off <= 2 && r.rowOff <= 2,
-      JSON.stringify(r)
-    );
-    ok('and sits below the subtitle, not on it, at ' + w + ' px', r.gap >= 8, JSON.stringify(r));
-    ok(
-      'the heading clears the shortcut buttons at ' + w + ' px',
-      r.h1Top >= r.shortcuts,
-      JSON.stringify(r)
-    );
-    ok('the scroll arrow is still on screen at ' + w + ' px', r.chevron <= r.vh, JSON.stringify(r));
+    ok('resume and recent align with search at '+w+' px', r.cardAlign<=2 && r.rowAlign<=2,JSON.stringify(r));
+    ok('resume clears search and book stack at '+w+' px', r.gap>=8 && r.fits && r.stackClear,JSON.stringify(r));
+    const initial=await page.locator('.iyun-preview[data-depth="0"]').innerText();
+    await page.locator('.iyun-preview[data-depth="0"] .iyun-stack-hit').click();
+    ok('book stack cycles at '+w+' px', initial !== await page.locator('.iyun-preview[data-depth="0"]').innerText());
+    await page.click('#homeSettingsOpen');
+    await page.selectOption('#homeTheme','night');
+    ok('theme preference applies', await page.locator('body').getAttribute('data-home-theme')==='night');
+    await page.click('#homeSettingsClose');
     await ctx.close();
   }
 
