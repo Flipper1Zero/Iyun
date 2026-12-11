@@ -1,6 +1,6 @@
 /* Iyun design system. The approved prototypes are the source of these rules, scoped under body.iy
    so pages that have not moved to the shared shell keep working. Tokens come first, components after. */
-/* ---- full-style0.css ---- */
+/* full-style0.css */
 body.iy{--bg:#f8f6f0;--paper:#fffdf8;--ink:#222b35;--muted:#626970;--line:#dedbd2;--accent:#175d98;--hero:#142b44;--hero-text:#f8f6ed;--gold:#c7ac77;--space:1;--motion:240ms;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color-scheme:light}
 body.iy *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -273,7 +273,7 @@ body.iy .stack-controls>button:hover{border-color:#c8deffaa}
 body.iy .stack-controls{margin-top:25px}
 }
 
-/* ---- full-style1.css ---- */
+/* full-style1.css */
 body.iy #workspace[hidden],
 body.iy #homePage[hidden]{display:none!important}
 body.iy #workspace{--ws-paper:var(--paper);min-height:calc(100vh - 170px);animation:appear var(--motion) ease-out}
@@ -361,7 +361,7 @@ body.iy .ws-btn,
 body.iy .ws-passage button{animation:none!important;transition:none!important}
 }
 
-/* ---- full-style2.css ---- */
+/* full-style2.css */
 /* Shared reader and secondary-page design, extending the approved homepage. */body.iy .mini-preview{display:block!important;background:none!important;min-height:146px!important;padding:12px 0!important;color:#263c52}
 body.iy .mini-preview p{color:inherit;font-family:'Times New Roman',serif;margin:3px 0;line-height:1.55}
 body.iy .mini-daf{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:8px;text-align:center}
@@ -441,7 +441,7 @@ body.iy .full-progress span{animation:none!important;transition:none!important}
 }
 
 
-/* ---- additions for real content ---- */
+/* additions for real content */
 body.iy .vnum { font: 11px var(--sans); color: #6a7f9d; margin-inline-end: 8px; vertical-align: .25em; }
 body.iy .mini-chumash p, body.iy .mini-rambam p { font-size: 16px; }
 body.iy .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -452,7 +452,7 @@ body.iy .book-stack, body.iy .stack-card, body.iy .mini-daf > * { min-width: 0; 
 body.iy .mini-preview { overflow-wrap: anywhere; }
 @media (max-width: 380px) { body.iy .hero h1 { font-size: 40px; letter-spacing: -1.2px; } body.iy .search button { padding: 12px 10px; } }
 
-/* ---- Hebrew interface: the page chrome runs right to left; the stack of sefarim keeps its own geometry ---- */
+/* Hebrew interface: the page chrome runs right to left; the stack of sefarim keeps its own geometry */
 html[dir=rtl] body.iy .book-stack { direction: ltr; }
 html[dir=rtl] body.iy .brand small { border-left: 0; padding-left: 0; border-right: 1px solid var(--line); padding-right: 12px; }
 html[dir=rtl] body.iy .nav { margin-left: 0; margin-right: 24px; }

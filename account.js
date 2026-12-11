@@ -5,7 +5,7 @@
     return document.getElementById(id);
   };
   var NAME_KEY = 'iyun-ui-user';
-  // the role is kept as JSON so it syncs like the other settings; an older plain value still reads
+  // the role is kept as json so it syncs like the other settings; an older plain value still reads
   function readRole() {
     try {
       var raw = localStorage.getItem('iyun.profile.role') || '';

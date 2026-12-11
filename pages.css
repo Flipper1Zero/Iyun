@@ -480,7 +480,7 @@ body.page {
   .page-main :is(h2,h3) { scroll-margin-top:120px; }
 }
 
-/* ---- the shared shell: static and tool pages use the same tokens as the home page ---- */
+/* the shared shell: static and tool pages use the same tokens as the home page */
 body.iy.page {
   --pg-bg: var(--bg); --pg-ink: var(--ink); --pg-muted: var(--muted);
   --pg-line: var(--line); --pg-card: var(--paper); --pg-accent: var(--accent);
@@ -505,7 +505,7 @@ body.iy.page .page-main th, body.iy.page .page-main td { border-color: var(--lin
 @media (max-width: 950px) { body.iy.page .page-main { width: calc(100% - 48px); } }
 @media (max-width: 680px) { body.iy.page .page-main { width: calc(100% - 36px); padding-top: 24px; } }
 
-/* ---- components on the shared shell: the same flat rows, thin rules and fields as the prototypes ---- */
+/* components on the shared shell: the same flat rows, thin rules and fields as the prototypes */
 body.iy.page .card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0; margin: 4px 0; }
 body.iy.page .card h3 { font-size: 14px; }
 body.iy.page .btn {
@@ -544,7 +544,7 @@ body.iy.page .study-workspace-nav a[aria-current]::after { content: ''; position
 /* links inside running text are underlined so they do not depend on colour alone */
 body.iy.page .page-main :is(p, li, td, .notice, .small, .muted) a:not(.btn):not([role=button]) { text-decoration: underline; text-underline-offset: 2px; }
 
-/* ---- spacing on the shared shell pages: the reset in iyun.css zeroed paragraph margins, so put real rhythm back ---- */
+/* spacing on the shared shell pages: the reset in iyun.css zeroed paragraph margins, so put real rhythm back */
 body.iy.page .page-main p { margin: 0 0 14px; }
 body.iy.page .page-main p:last-child { margin-bottom: 0; }
 body.iy.page .page-main ul, body.iy.page .page-main ol { margin: 0 0 16px; }
@@ -557,7 +557,7 @@ body.iy.page form.card { padding: 20px 0 8px; }
 body.iy.page form.card input, body.iy.page form.card select, body.iy.page form.card textarea { margin: 0 0 4px; }
 body.iy.page form.card label { margin-top: 16px; }
 body.iy.page form.card > p { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-/* "Install app" on the About page: its own line under the sentence, not squeezed against the full stop */
+/* "Install app" on the about page: its own line under the sentence, not squeezed against the full stop */
 body.iy.page #install + p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 /* details/summary used as a "show the answer" */
 body.iy.page .show-print { margin: 10px 0 20px; }
@@ -565,7 +565,7 @@ body.iy.page .show-print summary { cursor: pointer; padding: 8px 0; color: var(-
 body.iy.page .show-print p { margin-top: 6px; }
 body.iy.page .heb-line { display: block; margin: 14px 0 18px; text-align: right; }
 
-/* ---- the letter table ---- */
+/* the letter table */
 body.iy.page .table-wrap { margin: 18px 0 30px; max-width: 640px; }
 body.iy.page .gloss-table th, body.iy.page .gloss-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 @media (max-width: 560px) { body.iy.page .gloss-table th, body.iy.page .gloss-table td { padding: 8px 6px; } }
@@ -577,7 +577,7 @@ body.iy.page .letter-table tbody th { font-weight: 600; color: var(--ink); }
 body.iy.page .letter-table td { text-align: center; }
 body.iy.page .quiz-start { margin: 6px 0 4px; }
 
-/* ---- Test yourself ---- */
+/* test yourself */
 body.iy.page .letter-quiz { margin: 8px 0 30px; max-width: 980px; }
 body.iy.page .letter-quiz > .quiz-head p { max-width: 640px; }
 body.iy.page .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 18px 0 22px; }
@@ -597,7 +597,7 @@ body.iy.page .page-main p.heb-line.heb-print { font-size: 32px; }
 body.iy.page .changelog h2 { margin-top: 32px; }
 body.iy.page .changelog h3 { margin: 22px 0 8px; }
 
-/* ---- account page ---- */
+/* account page */
 body.iy.page .account-page { max-width: 720px; }
 body.iy.page .acct-card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 16px; margin: 0 0 18px; background: var(--paper); }
 body.iy.page .acct-card h2 { margin: 0 0 12px; font-size: 20px; }

@@ -1,5 +1,5 @@
-// the Rashi script page: "Test yourself" hides the table, shows the 22 Rashi letters in a fresh random order each time,
-// accepts a Hebrew letter or a spelling of the name, and says which answers were right
+// the rashi script page: "Test yourself" hides the table, shows the 22 rashi letters in a fresh random order each time,
+// accepts a hebrew letter or a spelling of the name, and says which answers were right
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -42,7 +42,7 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(BASE + '/letters.html');
-  // the answer key, read from the table before it is hidden: Hebrew letter -> name
+  // the answer key, read from the table before it is hidden: hebrew letter -> name
   const key = await page.$$eval('#letterTable tbody:first-of-type tr', (rows) => Object.fromEntries(rows.map((r) => [r.querySelector('.heb-print').textContent.trim(), r.querySelector('th').textContent.trim().toLowerCase()])));
   ok('the table has the 22 letters', Object.keys(key).length === 22);
   await page.click('#quizStart');
@@ -57,7 +57,7 @@ try {
     orders.push((await glyphs()).join(''));
   }
   ok('every round is in a new order', new Set(orders).size === 5, orders.length + ' rounds, ' + new Set(orders).size + ' different');
-  // answer: the first ten by name (with other spellings), the next six by Hebrew letter, one wrong, the rest left empty
+  // answer: the first ten by name (with other spellings), the next six by hebrew letter, one wrong, the rest left empty
   const letters = await glyphs();
   const alt = { bet: 'beis', chet: 'het', qof: 'kuf', tav: 'sav', samekh: 'samech', tsadi: 'tzadi' };
   const inputs = page.locator('.quiz-card input');

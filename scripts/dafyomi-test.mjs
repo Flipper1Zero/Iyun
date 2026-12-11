@@ -405,7 +405,7 @@ try {
     'the daily learning section links to the current daf',
     (await page.getAttribute('#todayDaf','href')).includes('.html') && (await page.textContent('#todayDaf')).includes('Daf Yomi')
   );
-  // the header is kept short (Library, Study tools, Notes); Daf Yomi is one click from the home page's daily learning
+  // the header is kept short (library, study tools, notes); daf yomi is one click from the home page's daily learning
   ok(
     'the header menu stays short and does not repeat the daily learning links',
     (await page.$$eval('.iy-head a[href="daf-yomi.html"], .iy-head a[href="chavruta.html"]', (a) => a.length)) === 0

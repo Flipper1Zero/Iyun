@@ -62,7 +62,7 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
-  // "Clear" hides what was opened before this moment from the Recent row, on this device only. the reading history
+  // "Clear" hides what was opened before this moment from the recent row, on this device only, the reading history
   // is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
   const CLEARED_KEY = 'iyun.recent.clearedAt';
   function clearedAt() {
@@ -81,7 +81,7 @@
       (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
       all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
-    // nothing recent: no row at all, so no "Recent" label and no Clear button
+    // nothing recent: no row at all, so no "Recent" label and no clear button
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
@@ -174,7 +174,7 @@
   function renderGroups() {
     const root = $('libraryBody');
     root.replaceChildren();
-    // one slim bar above the lists: the Bavli / Yerushalmi switch and, for the Bavli, where you left off
+    // one slim bar above the lists: the bavli / yerushalmi switch and, for the bavli, where you left off
     const bar = document.createElement('div');
     bar.className = 'library-bar';
     if (category.startsWith('Talmud')) bar.append(talmudSubtabs());
@@ -214,7 +214,7 @@
     return sub;
   }
   // the groups of a collection are packed into as many columns as fit the width, each group going under the shortest
-  // column so a small group (Taharot) fills a gap instead of sitting alone below. a long group splits into two inside its column
+  // column so a small group (taharot) fills a gap instead of sitting alone below, a long group splits into two inside its column
   function bookGroups() {
     const wrap = document.createElement('div');
     wrap.className = 'book-groups';
@@ -307,7 +307,7 @@
     if (!parasha?.ref) return;
     const m = /^(.*?)\s+(\d+)/.exec(parasha.ref);
     if (m) {
-      // straight to the text of the parasha: its first chapter in the Chumash
+      // straight to the text of the parasha: its first chapter in the chumash
       const hit = window.IYUN_BOOK_CITE && window.IYUN_BOOK_CITE.parseBookCite(m[1] + ' ' + m[2], catalog, window.IYUN_DAF_JUMP);
       if (hit) $('weeklyParasha').href = bookTarget(hit.name, hit.category, m[2], hit.group);
       $('weeklyParasha').title = 'Weekly Parasha: ' + (parasha.name || parasha.ref);

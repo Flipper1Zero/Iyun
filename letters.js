@@ -1,6 +1,6 @@
-// "Test yourself" on the Rashi script page: the table is hidden, the 22 Rashi letters are shown in a new random
-// order each time, and you type which letter each one is. a letter can be answered with its Hebrew letter or its name
-// in any common spelling (bet, beis, beit; chet, het; tav, sav ...). nothing is saved or sent anywhere
+// "Test yourself" on the rashi script page: the table is hidden, the 22 rashi letters are shown in a new random
+// order each time, and you type which letter each one is, a letter can be answered with its hebrew letter or its name
+// in any common spelling (bet, beis, beit; chet, het; tav, sav ...), nothing is saved or sent anywhere
 (function () {
   'use strict';
   var table = document.getElementById('letterTable');
@@ -8,7 +8,7 @@
   var start = document.getElementById('quizStart');
   if (!table || !quiz || !start) return;
 
-  // the 22 letters, read from the table itself so the two can never disagree: [Hebrew letter, name]
+  // the 22 letters, read from the table itself so the two can never disagree: [hebrew letter, name]
   var letters = Array.prototype.map.call(table.querySelectorAll('tbody:first-of-type tr'), function (tr) {
     return [tr.querySelector('.heb-print').textContent.trim(), tr.querySelector('th').textContent.trim()];
   });

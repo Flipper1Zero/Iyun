@@ -647,7 +647,7 @@ async function renameAccount(req, res, u) {
   db.prepare('UPDATE users SET name=? WHERE id=?').run(name, u.id);
   return send(res, 200, { user: { id: u.id, email: u.email, name } });
 }
-// changes the password after checking the current one. every other signed-in device is signed out
+// changes the password after checking the current one, every other signed-in device is signed out
 async function changePassword(req, res, u) {
   if (!limiter('auth:' + req.socket.remoteAddress)) return error(res, 429, 'Try again shortly.');
   const d = await body(req),
