@@ -17,21 +17,24 @@
       '<rect x="15" y="3" width="10" height="9" rx="1"/><rect x="3" y="28" width="10" height="9" rx="1"/><rect x="15" y="28" width="10" height="9" rx="1"/><rect x="27" y="28" width="10" height="9" rx="1"/><path d="M20 12v9M8 28v-7h24v7M20 21v7"/>',
     media: '<rect x="2" y="5" width="36" height="30" rx="4"/><path d="m16 12 13 8-13 8z"/>',
     live: '<circle cx="20" cy="20" r="16"/><path d="m22 8-9 14h8l-3 10 11-16h-9z"/>',
+    notes: '<path d="M10 5h21v30l-10.5-7L10 35z"/>',
     networks:
       '<circle cx="20" cy="20" r="5"/><circle cx="20" cy="4" r="2"/><circle cx="20" cy="36" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="36" cy="20" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="32" cy="8" r="2"/><circle cx="8" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><path d="M20 6v9m0 10v9M6 20h9m10 0h9M9 9l8 8m6 6 8 8M31 9l-8 8m-6 6-8 8"/>',
   };
   const appInfo = [
     ['markup', 'Markup', 'Explore semantic structure and mark text'],
-    ['sync', 'Sync', 'Link audio to a passage'],
-    ['punctuate', 'Punctuate', 'Add your punctuation'],
+    ['sync', 'Audio sync', 'Link audio to a passage'],
+    ['punctuate', 'Punctuation', 'Add your punctuation'],
     ['chavruta', 'Chavruta', 'Keep discussion beside the text'],
     ['flowcharts', 'Flowcharts', 'Follow the argument visually'],
     ['media', 'Media', 'Attach a media link to a passage'],
     ['live', 'Live', 'Follow a group member through a text'],
-    ['networks', 'Networks', 'Create private study groups'],
+    ['networks', 'Chaburahs', 'Private learning groups'],
+    ['notes', 'Notes', 'Keep your learning notes'],
   ];
   // Chavruta, Live and Networks all live on the chavruta page; the rest are tools inside the daf reader.
   function appHref(id) {
+    if (id === 'notes') return 'notes.html';
     return id === 'chavruta' || id === 'live' || id === 'networks'
       ? 'chavruta.html'
       : 'gemara.html?daf=2a&tool=' + id;
@@ -271,6 +274,19 @@
     const today = new Date();
     linkTodaysDaf(cal, today);
     linkWeeklyParasha(cal, today);
+    const index = Math.round((Date.parse(localIsoDate(today)) - Date.parse(cal.start)) / 864e5);
+    const mishnahRef = cal.mishnah?.[index];
+    const dafRef = cal.daf?.[index];
+    if (mishnahRef) {
+      $('homeMishnahRef').textContent = mishnahRef;
+      const match = /^Mishnah (.+?) (\d+):/.exec(mishnahRef);
+      if (match) $('homeMishnah').href = bookTarget('Mishnah ' + match[1], 'Mishnah', match[2]);
+    }
+    if (dafRef) $('homeDafRef').textContent = dafRef;
+    const shabbat = new Date(today);
+    shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
+    const parasha = cal.parasha?.[localIsoDate(shabbat)];
+    if (parasha?.name || parasha?.ref) $('homeParashaRef').textContent = parasha.name || parasha.ref;
   })().catch(() => {});
   // Builds the book detail panel. The caller fills in the edition, sections and note once the lookup returns.
   function bookDetailPanel(book) {
@@ -900,4 +916,133 @@
   if (location.hash === '#signin') openAccount('signin');
   if (location.hash === '#signup') openAccount('signup');
   if (location.hash === '#search') openSearch();
+
+  // Home actions share the real library and search rather than a separate sample catalog.
+  $('homeSearch').onclick = openSearch;
+  $('homeBrowse').onclick = () => openLibrary();
+  $('homeRambam').onclick = () => {
+    $('searchInput').value = 'Mishneh Torah';
+    openSearch();
+  };
+  const bookColors = ['#376daf','#a16056','#367b73','#7669a7','#9d783d','#426ba2','#8b576e','#658452'];
+  const categoryLetters = { Tanach:'ת', Mishnah:'מ', Talmud:'ת', Halacha:'ה', Halakhah:'ה', Midrash:'מ', Chassidus:'ח', Kabbalah:'ק', Mussar:'מ' };
+  const homeCats = Object.keys(catalog).filter(cat => cat !== 'Talmud Yerushalmi');
+  function renderHomeCategories() {
+    const I = window.IYUN_I18N;
+    $('homeCategories').replaceChildren(...homeCats.map((cat, index) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const spine = document.createElement('span');
+      spine.className = 'iyun-spine';
+      spine.lang = 'he';
+      spine.style.setProperty('--spine', bookColors[index % bookColors.length]);
+      spine.textContent = categoryLetters[cat] || 'ס';
+      const label = document.createElement('span');
+      label.textContent = I && I.lang() === 'he' ? I.tab(cat) : cat === 'Tanach' ? 'Tanakh' : cat;
+      const arrow = document.createElement('span');
+      arrow.className = 'iyun-category-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '›';
+      b.append(spine, label, arrow);
+      b.onclick = () => { selected = null; openLibrary(cat); };
+      return b;
+    }));
+  }
+  renderHomeCategories();
+  window.addEventListener('iyun:lang', renderHomeCategories);
+
+  // Click or swipe the top book to cycle; its explicit link opens the reader.
+  const stack = $('homeStack'), cards = Array.from(stack.querySelectorAll('.iyun-preview'));
+  const names = ['Gemara', 'Chumash', 'Rambam'];
+  let active = 0, start = null, suppressClick = false, departing = null;
+  function rotateBooks(direction) {
+    const old = cards[active], focused = old.contains(document.activeElement);
+    if (departing) departing.cancel();
+    active = (active + direction + cards.length) % cards.length;
+    cards.forEach((card, index) => {
+      const depth = (index - active + cards.length) % cards.length;
+      card.dataset.depth = String(depth);
+      card.inert = depth !== 0;
+      card.setAttribute('aria-hidden', String(depth !== 0));
+    });
+    $('homeStackStatus').textContent = names[active] + ', ' + (active + 1) + ' of ' + cards.length;
+    if (document.body.dataset.homeMotion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches && old.animate) {
+      departing = old.animate([
+        {transform:'translate(0,0)', zIndex:4},
+        {transform:'translateX(' + (-direction * 55) + 'px) rotate(' + (-direction * 5) + 'deg)', opacity:.75, zIndex:4, offset:.45},
+        {opacity:1, zIndex:1}
+      ], {duration:380,easing:'cubic-bezier(.22,.75,.22,1)'});
+    }
+    if (focused) cards[active].querySelector('.iyun-stack-hit').focus({preventScroll:true});
+  }
+  stack.querySelectorAll('.iyun-stack-hit').forEach(b => b.onclick = () => rotateBooks(1));
+  stack.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); rotateBooks(e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  stack.addEventListener('pointerdown', e => {
+    suppressClick = false;
+    if (e.target.closest('.iyun-preview-foot') || e.button !== 0) return;
+    start = {x:e.clientX, y:e.clientY, id:e.pointerId};
+  });
+  stack.addEventListener('pointerup', e => {
+    if (!start || start.id !== e.pointerId) return;
+    const x = e.clientX-start.x, y = e.clientY-start.y; start = null;
+    if (Math.abs(x)>38 && Math.abs(x)>Math.abs(y)*1.25) { suppressClick = true; rotateBooks(x<0 ? 1 : -1); }
+  });
+  stack.addEventListener('pointercancel', () => { start = null; suppressClick = false; });
+  stack.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); suppressClick = false; }
+  }, true);
+
+  // These preferences are intentionally local to the homepage. Reader settings stay independent.
+  const homeDefaults = {theme:'blue', accent:'blue', density:'comfortable', motion:true, order:['daily','library','tools','reference'], hidden:[]};
+  const homeLabels = {daily:'Daily learning', library:'Sefarim', tools:'Study tools', reference:'Reference'};
+  let homePrefs = {...homeDefaults};
+  try {
+    const saved = JSON.parse(localStorage.getItem('iyun-home-design-v1') || '{}');
+    if (['blue','night','light','sepia'].includes(saved.theme)) homePrefs.theme = saved.theme;
+    if (['blue','green','gold','purple'].includes(saved.accent)) homePrefs.accent = saved.accent;
+    if (['comfortable','compact'].includes(saved.density)) homePrefs.density = saved.density;
+    if (typeof saved.motion === 'boolean') homePrefs.motion = saved.motion;
+    if (Array.isArray(saved.order)) homePrefs.order = [...new Set([...saved.order.filter(k => Object.hasOwn(homeLabels,k)),...homeDefaults.order])];
+    if (Array.isArray(saved.hidden)) homePrefs.hidden = saved.hidden.filter(k => Object.hasOwn(homeLabels,k));
+  } catch {}
+  function applyHomePrefs() {
+    document.body.dataset.homeTheme = homePrefs.theme;
+    document.body.dataset.homeAccent = homePrefs.accent;
+    document.body.dataset.homeDensity = homePrefs.density;
+    document.body.dataset.homeMotion = homePrefs.motion ? 'on' : 'off';
+    $('homeTheme').value = homePrefs.theme;
+    $('homeAccent').value = homePrefs.accent;
+    $('homeDensity').value = homePrefs.density;
+    $('homeMotion').checked = homePrefs.motion;
+    homePrefs.order.forEach(k => {
+      const el = document.querySelector('[data-home-section="'+k+'"]');
+      $('homeSections').append(el);
+      el.hidden = homePrefs.hidden.includes(k);
+    });
+    $('homeSectionPrefs').replaceChildren(...homePrefs.order.map((key,i) => {
+      const row = document.createElement('div'), label = document.createElement('label'), check = document.createElement('input');
+      row.className = 'iyun-pref-row';
+      check.type = 'checkbox'; check.checked = !homePrefs.hidden.includes(key);
+      label.append(check,document.createTextNode(' '+homeLabels[key]));
+      check.onchange = () => { homePrefs.hidden = check.checked ? homePrefs.hidden.filter(k => k!==key) : [...homePrefs.hidden,key]; applyHomePrefs(); };
+      row.append(label);
+      [-1,1].forEach(dir => {
+        const b = document.createElement('button'); b.type='button'; b.textContent = dir<0 ? '↑' : '↓';
+        b.setAttribute('aria-label','Move '+homeLabels[key]+(dir<0 ? ' up' : ' down'));
+        b.disabled = i+dir<0 || i+dir>=homePrefs.order.length;
+        b.onclick = () => { const j=i+dir; [homePrefs.order[i],homePrefs.order[j]]=[homePrefs.order[j],homePrefs.order[i]]; applyHomePrefs(); };
+        row.append(b);
+      });
+      return row;
+    }));
+    try { localStorage.setItem('iyun-home-design-v1',JSON.stringify(homePrefs)); } catch {}
+  }
+  $('homeCustomize').onclick = () => $('homeSettings').showModal();
+  $('homeSettingsClose').onclick = () => $('homeSettings').close();
+  ['Theme','Accent','Density'].forEach(k => $('home'+k).onchange = e => { homePrefs[k.toLowerCase()] = e.target.value; applyHomePrefs(); });
+  $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
+  $('homeReset').onclick = () => { homePrefs = {...homeDefaults,order:[...homeDefaults.order],hidden:[]}; applyHomePrefs(); };
+  applyHomePrefs();
 })();
