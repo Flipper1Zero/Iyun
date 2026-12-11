@@ -843,3 +843,13 @@ button {
   .topbar :is(a,button),.tool-panel button { transition:color .18s ease,background .18s ease,border-color .18s ease; }
   @media (prefers-reduced-motion:reduce) { .topbar :is(a,button),.tool-panel button { transition:none; } }
 }
+
+@media screen {
+  body:not([data-theme=night]):not([data-theme=sepia]) { --page:#e5edf9; --panel:#f5f8fd; --ink:#23364e; --muted:#4c6079; --line:#b9c9df; }
+  .book-page { border-radius:8px; }
+  .book-nav { padding-block:8px; }
+  .reader-tools :is(button,.tool-link) { border-radius:6px; padding:8px 12px; min-height:36px; }
+  .controls h2,.sections h2 { font-family:'Frank Ruhl Libre',serif; font-size:21px; font-weight:400; }
+  .book-page h1 { font-weight:400; }
+  .apps-drawer #appsList button { min-height:44px; border-bottom:1px solid var(--line); }
+}
