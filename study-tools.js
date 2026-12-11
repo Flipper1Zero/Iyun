@@ -245,7 +245,7 @@
   }
 
   function renderMarkup() {
-    paragraph('Choose how to display the reviewed argument ranges, or highlight your own words.'); 
+    paragraph('Choose how to display the available argument ranges, or highlight your own words.'); 
     var heading=node('h3',null,'Argument display');content.appendChild(heading);
     var modes=row();modes.classList.add('study-mark-choices');
     ['All','Single','Multiple'].forEach(function(label){
