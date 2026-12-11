@@ -2603,3 +2603,18 @@ body.mb-collapsed .markbar {
 .top-ico.done {
   color: #0a6b2d;
 }
+
+
+/* Keep the Vilna page and its independent theme controls. Only restyle the chrome. */
+@media screen {
+  :root:not([data-theme='sepia']):not([data-theme='night']) { --bg:#e9f0fa; --page:#fff; --panel:#f8fbff; --rule:#d6e1ef; --panel-edge:#d6e1ef; --chrome:#112442; --chrome-ink:#eef4ff; --chrome-edge:#314969; --shadow:rgba(25,51,85,.12); }
+  :root[data-theme='night'] { --bg:#112442; --page:#172f4f; --ink:#eef4ff; --ink-soft:#b3c4db; --accent:#8ac4f7; --panel:#1a3559; --rule:#314969; --panel-edge:#314969; --chrome:#112442; --chrome-ink:#eef4ff; --chrome-edge:#314969; }
+  :root:not([data-theme='sepia']) .topbar .top-ico,
+  :root:not([data-theme='sepia']) .topbar .icon-btn,
+  :root:not([data-theme='sepia']) .topbar a,
+  :root:not([data-theme='sepia']) .topbar button { color:var(--chrome-ink); }
+  :root:not([data-theme='sepia']) .topbar .icon-btn { border-color:#597397; }
+  .topbar .wordmark { letter-spacing:.025em; }
+  .topbar :is(a,button),.rail-chev,.tool-panel button { transition:background .18s ease,border-color .18s ease,color .18s ease; }
+  @media (prefers-reduced-motion:reduce) { .topbar :is(a,button),.rail-chev,.tool-panel button { transition:none; } }
+}
