@@ -491,6 +491,64 @@ try {
     await c.ctx.close();
   }
 
+  console.log('The daf as a printed page: commentary across the top, sides by amud');
+  {
+    const side = async (daf) => {
+      const { page, ctx } = await open('/gemara.html?tractate=Berakhot&daf=' + daf, 1440, 1000);
+      await page.waitForSelector('#colMain .w');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(800);
+      const r = await page.evaluate(() => {
+        const x = (id) => document.getElementById(id).getBoundingClientRect();
+        const top = document.getElementById('dafTop');
+        return {
+          topShown: !top.hidden && top.offsetHeight > 0,
+          topRashiWords: document.querySelectorAll('#topRashi .cw').length,
+          topTosafotWords: document.querySelectorAll('#topTosafot .cw').length,
+          topBottom: x('dafTop').bottom,
+          gemaraTop: x('colMain').top,
+          rashiLeftOfTosafot: x('colRashi').left < x('colTosafot').left,
+          topRashiLeftOfTosafot: x('topRashi').left < x('topTosafot').left,
+        };
+      });
+      return { page, ctx, r };
+    };
+    const a = await side('3a'),
+      b = await side('3b');
+    ok(
+      'the first lines of Rashi and Tosafot run across the top, above the Gemara',
+      a.r.topShown &&
+        a.r.topRashiWords > 10 &&
+        a.r.topTosafotWords > 10 &&
+        a.r.gemaraTop >= a.r.topBottom - 1,
+      JSON.stringify(a.r)
+    );
+    ok(
+      'amud a has Rashi on the left (toward the binding) and Tosafot on the right',
+      a.r.rashiLeftOfTosafot && a.r.topRashiLeftOfTosafot,
+      JSON.stringify(a.r)
+    );
+    ok(
+      'amud b has Rashi on the right and Tosafot on the left',
+      !b.r.rashiLeftOfTosafot && !b.r.topRashiLeftOfTosafot,
+      JSON.stringify(b.r)
+    );
+    await a.page.click('#topRashi .cw');
+    ok(
+      'a word in the top lines opens its commentary like one in the columns',
+      (await a.page.$$eval('#topRashi .cw.xl-active', (w) => w.length)) > 0
+    );
+    await a.ctx.close();
+    await b.ctx.close();
+    const ph = await open('/gemara.html?tractate=Berakhot&daf=3a', 390, 844);
+    await ph.page.waitForSelector('#colMain .w');
+    ok(
+      'on a phone there is no band across the top',
+      await ph.page.$eval('#dafTop', (e) => e.hidden || e.offsetHeight === 0)
+    );
+    await ph.ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
