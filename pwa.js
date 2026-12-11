@@ -78,6 +78,18 @@
   });
 })();
 
+/* Derive accessible light or dark foregrounds from a user-selected base hue. */
+window.IYUN_PALETTE_THEME={make(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex))return null;
+  const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16));
+  const luminance=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const mix=(c,d,t)=>c.map((v,i)=>Math.round(v*(1-t)+d[i]*t));
+  // Normalize to a dark or light surface band, ensuring the foreground remains readable.
+  const dark=luminance(rgb)<.35,base=mix(rgb,dark?[0,0,0]:[255,255,255],dark?.55:.65);
+  const white=[255,255,255],black=[0,0,0],fg=dark?white:black;
+  const css=c=>'rgb('+c.join(',')+')';
+  return {bg:css(base),panel:css(mix(base,fg,.08)),hero:css(mix(base,fg,.13)),ink:css(fg),muted:css(mix(base,fg,.78)),line:css(mix(base,fg,.30)),accent:css(dark?[170,215,255]:[10,65,122])};
+}};
 /* Site appearance is device-local; text themes in readers remain independent. */
 (function () {
   'use strict';
@@ -103,6 +115,10 @@
     root.dataset.uiAccent = get('accent');
     root.dataset.uiDensity = get('density');
     root.dataset.uiMotion = prefs.motion === false ? 'off' : 'on';
+    root.dataset.uiPanelMotion=prefs.panelMotion===false?'off':'on';
+    const colors=window.IYUN_PALETTE_THEME.make(prefs.customSurface||'');
+    root.toggleAttribute('data-ui-custom-theme',!!colors);
+    ['bg','panel','hero','ink','muted','line','accent'].forEach(k=>{if(colors)root.style.setProperty('--workspace-theme-'+k,colors[k]);else root.style.removeProperty('--workspace-theme-'+k);});
     if(typeof prefs.customAccent==='string' && /^#[0-9a-f]{6}$/i.test(prefs.customAccent))root.style.setProperty('--workspace-custom-accent',prefs.customAccent);else root.style.removeProperty('--workspace-custom-accent');
     Object.keys(choices).forEach(name => { if (fields[name]) fields[name].value = get(name); });
     if (fields.motion) fields.motion.checked = prefs.motion !== false;
@@ -319,3 +335,5 @@
     return {add(q,a){const item=document.createElement('article'),question=document.createElement('strong'),answer=document.createElement('p');question.textContent=q;answer.textContent=a;item.append(question,answer);log.append(item);while(log.children.length>12)log.firstChild.remove();}};
   }};
 })();
+
+window.dispatchEvent(new Event('iyun:theme-ready'));
