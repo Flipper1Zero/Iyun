@@ -660,6 +660,82 @@ try {
     }
   }
 
+  console.log('The Torah as a Mikraot Gedolot page');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 1440, 1000);
+    await page.waitForSelector('.mg-block .bk-comm.tg');
+    await page.waitForSelector('.mg-rashi .bk-comm');
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(() => {
+      const b = document.querySelector('.mg-block'),
+        he = b.querySelector('.bk-he').getBoundingClientRect(),
+        tg = b.querySelector('.bk-comm.tg').getBoundingClientRect(),
+        rashi = b.querySelector('.mg-rashi').getBoundingClientRect();
+      return {
+        verseRightOfTargum: he.left > tg.left,
+        rashiUnder: rashi.top >= Math.max(he.bottom, tg.bottom) - 2,
+        rashiCols: getComputedStyle(b.querySelector('.mg-rashi')).columnCount,
+        rashiFont: getComputedStyle(b.querySelector('.mg-rashi')).fontFamily,
+        letters: b.querySelectorAll('.verse-num').length,
+        caption: (b.querySelector('.mg-cap') || {}).textContent,
+        bold: b.querySelectorAll('.mg-rashi b').length,
+        verses: document.querySelectorAll('.mg-block .verse').length,
+        enBeside:
+          !!document.querySelector('.bk-row .bk-en') &&
+          getComputedStyle(document.querySelector('.bk-en')).display !== 'none',
+      };
+    });
+    ok(
+      'the verses are on the right with the Targum beside them and Rashi underneath',
+      r.verseRightOfTargum && r.rashiUnder,
+      JSON.stringify(r)
+    );
+    ok(
+      'Rashi is in two columns, in Rashi script, with the opening words in bold',
+      r.rashiCols === '2' && /Rashi/.test(r.rashiFont) && r.bold > 0,
+      JSON.stringify(r)
+    );
+    ok(
+      'the Targum has its caption (Onkelos) and the verses have their Hebrew letters',
+      r.caption === 'אונקלוס' && r.letters >= 5,
+      JSON.stringify(r)
+    );
+    ok(
+      'all 31 verses of Genesis 1 are on the page in blocks, not one row each',
+      r.verses === 31 && (await page.$$eval('.mg-block', (a) => a.length)) >= 3,
+      JSON.stringify(r)
+    );
+    ok(
+      'the English is not set beside the Hebrew any more (it is in the bar at the bottom)',
+      !r.enBeside && (await page.isVisible('.translation-strip'))
+    );
+    await page.click('.mg-block .bk-he .word >> nth=3');
+    ok(
+      'tapping a word marks its verse and puts its English in the bar',
+      (await page.$$eval('.word.selected', (a) => a.length)) > 0 &&
+        /[A-Za-z]{4}/.test(await page.textContent('#phraseText'))
+    );
+    await ctx.close();
+    const ph = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 390, 844);
+    await ph.page.waitForSelector('.mg-block .bk-comm.tg');
+    ok(
+      'on a phone the Targum comes under the verses and Rashi under the Targum, in one column',
+      await ph.page.evaluate(() => {
+        const b = document.querySelector('.mg-block'),
+          he = b.querySelector('.bk-he').getBoundingClientRect(),
+          tg = b.querySelector('.bk-comm.tg').getBoundingClientRect(),
+          ra = b.querySelector('.mg-rashi').getBoundingClientRect();
+        return (
+          Math.abs(he.left - tg.left) < 20 &&
+          tg.top >= he.bottom - 2 &&
+          ra.top >= tg.bottom - 2 &&
+          document.documentElement.scrollWidth <= innerWidth + 1
+        );
+      })
+    );
+    await ph.ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
