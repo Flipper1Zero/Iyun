@@ -866,6 +866,25 @@ try {
     await ctx.close();
   }
 
+  console.log('Search button: closes on a second press, sits beside Apps');
+  {
+    const { page, ctx } = await open(DAF, 1280, 800);
+    await page.waitForTimeout(600);
+    await page.click('#golemFab');
+    const open1 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
+    const pressed = await page.getAttribute('#golemFab', 'aria-pressed');
+    await page.click('#golemFab');
+    const open2 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
+    const box = await page.evaluate(() => {
+      const a = document.querySelector('.golem-fab').getBoundingClientRect();
+      const b = document.querySelector('.fab-apps').getBoundingClientRect();
+      return { left: a.left, apps: b.left, right: a.right, bottom: a.bottom, apBottom: b.bottom };
+    });
+    ok('the search button opens the panel and a second press closes it', open1 && pressed === 'true' && !open2, JSON.stringify({ open1, pressed, open2 }));
+    ok('the search button sits beside the Apps button, not at the left edge', box.left > 400 && box.right <= box.apps, JSON.stringify(box));
+    await ctx.close();
+  }
+
   console.log('Daf reader on a phone: nothing floats over the caption');
   for (const w of [390, 600]) {
     const { page, ctx } = await open(DAF, w, 844);

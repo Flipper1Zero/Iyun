@@ -12,7 +12,7 @@
     return document.getElementById(id);
   };
   var apps = [
-    ['golem', 'Golem', 'Search this daf for a word or phrase', '#13bf78', '✦'],
+    ['golem', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
     ['punctuate', 'Punctuate', 'Add your own punctuation to the text', '#ff5d15', '،'],
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
@@ -125,6 +125,7 @@
     }
     panel.hidden = true;
     currentTool = null;
+    if ($('golemFab')) $('golemFab').setAttribute('aria-pressed', 'false');
     window.IYUN_PUNCTUATE_CHAR = undefined;
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
@@ -155,6 +156,7 @@
   function openTool(id) {
     closeDrawer();
     currentTool = id;
+    if ($('golemFab')) $('golemFab').setAttribute('aria-pressed', id === 'golem' ? 'true' : 'false');
     var app = apps.filter(function (item) {
       return item[0] === id;
     })[0];
@@ -185,7 +187,9 @@
   }
   window.IYUN_OPEN_TOOL = openTool;
   $('golemFab')?.addEventListener('click', function () {
-    openTool('golem');
+    // a second press closes the search again
+    if (currentTool === 'golem' && !panel.hidden) closeTool(false);
+    else openTool('golem');
   });
   // ?tool=<id> lets the home page and book browser open a specific tool directly.
   var requestedTool = new URLSearchParams(window.location.search).get('tool');
@@ -750,16 +754,16 @@
           );
           return;
         }
-        mountAskGolem(input);
+        mountAsk(input);
       });
   }
 
-  // Adds the "Ask Golem" button. The question sent to the server includes the
+  // Adds the "Ask" button. The question sent to the server includes the
   // daf's mishnah and gemara text as context.
-  function mountAskGolem(input) {
+  function mountAsk(input) {
     var answer = node('div', 'tool-list');
     content.appendChild(answer);
-    button(row(), 'Ask Golem', async function () {
+    button(row(), 'Ask', async function () {
       answer.textContent = 'Thinking…';
       try {
         answer.textContent = await cloud.askAI(

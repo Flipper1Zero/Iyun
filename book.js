@@ -468,7 +468,7 @@
     ['media', 'Media', '▶'],
     ['live', 'Live', '●'],
     ['networks', 'Networks', '◎'],
-    ['golem', 'Golem', '✦'],
+    ['golem', 'Search', '⌕'],
   ];
   apps.forEach(([id, label, icon]) => {
     const b = document.createElement('button');
