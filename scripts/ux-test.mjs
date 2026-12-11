@@ -491,6 +491,34 @@ try {
     await c.ctx.close();
   }
 
+  console.log('The library button');
+  {
+    for (const [url, sel] of [
+      ['/', '#menuToggle'],
+      [DAF, '#libToggle, button[aria-label="Open book browser"]'],
+      ['/book.html?name=Genesis&category=Tanakh&ref=1', 'button[aria-label="Open book browser"]'],
+    ]) {
+      const { page, ctx } = await open(url, 1280, 800);
+      const r = await page.evaluate((s) => {
+        const b = document.querySelector(s);
+        return b
+          ? {
+              svg: !!b.querySelector('svg.logo-mark line'),
+              img: !!b.querySelector('img'),
+              lines: b.querySelectorAll('svg.logo-mark line').length,
+            }
+          : null;
+      }, sel);
+      ok(
+        url.split('?')[0] +
+          ': the library button shows the books mark (three spines and a leaning book), not the logo picture',
+        !!r && r.svg && !r.img && r.lines === 4,
+        JSON.stringify(r)
+      );
+      await ctx.close();
+    }
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
