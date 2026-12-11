@@ -52,6 +52,8 @@
       'app.live': 'לייב',
       'app.networks': 'חבורות',
       'app.notes': 'הערות',
+      'home.resume': 'המשך לימוד',
+      'home.recent': 'נפתח לאחרונה',
       'home.daily': 'לימוד יומי',
       'home.sefarim': 'ספרים',
       'home.tools': 'כלי לימוד',
