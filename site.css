@@ -1311,3 +1311,34 @@ body.iyun-redesign[data-home-motion='off'] { --home-time:0ms; }
   .iyun-redesign .header-actions .chrome-button { min-width:30px; padding:4px; }
   .iyun-redesign #weeklyParasha { display:block; }
 }
+
+/* Resume learning belongs immediately below search, not in another hero. */
+.iyun-redesign .resume-slot:not(:empty) {
+  align-items:stretch; gap:14px; max-width:560px;
+  margin:calc(22px * var(--home-space)) 0 0;
+}
+.iyun-redesign .resume-card {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; gap:6px 16px; text-align:start;
+  min-width:0; margin:0; padding:16px 18px;
+  border:1px solid var(--home-line); border-radius:8px;
+  background:var(--home-panel); color:var(--home-ink);
+  transition:background var(--home-time),border-color var(--home-time),transform var(--home-time);
+}
+.iyun-redesign .resume-card:hover,.iyun-redesign .resume-card:focus-visible {
+  color:var(--home-ink); background:var(--home-bg); border-color:var(--home-accent);
+}
+.iyun-redesign .resume-card .resume-kicker { grid-column:1/-1; color:var(--home-muted); letter-spacing:.08em; }
+.iyun-redesign .resume-card strong { font:500 25px/1.25 'Frank Ruhl Libre',Georgia,serif; overflow-wrap:anywhere; }
+.iyun-redesign .resume-card::after { content:'↗'; grid-column:2; grid-row:2; font-size:20px; color:var(--home-accent); }
+.iyun-redesign .resume-card .progress-mini { grid-column:1/-1; max-width:none; height:5px; margin:6px 0 0; background:var(--home-line); }
+.iyun-redesign .resume-card .progress-mini>span { background:var(--home-accent); }
+.iyun-redesign .resume-card small { grid-column:1/-1; color:var(--home-muted); font-size:12px; }
+.iyun-redesign .recent-row { justify-content:flex-start; margin:0; gap:7px 12px; color:var(--home-muted); font-size:12px; }
+.iyun-redesign .recent-row a { color:var(--home-ink); border:0; border-bottom:1px solid var(--home-line); border-radius:0; padding:5px 0; min-height:24px; }
+.iyun-redesign .recent-row a:hover,.iyun-redesign .recent-row a:focus-visible { color:var(--home-accent); background:none; border-color:var(--home-accent); }
+@media (max-width:650px) {
+  .iyun-redesign .resume-card { padding:14px; }
+  .iyun-redesign .resume-card strong { font-size:23px; }
+  .iyun-redesign .recent-row { gap:6px 12px; }
+}
