@@ -2694,3 +2694,11 @@ body.iy .brand .brand-logo {
     height: 30px;
   }
 }
+
+/* a long account name is cut with an ellipsis instead of pushing the page wider than the screen */
+body.iy .actions .signin {
+  max-width: clamp(6rem, 30vw, 15rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

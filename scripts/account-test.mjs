@@ -102,6 +102,31 @@ try {
   await page.click('#acctPwForm button');
   await page.waitForFunction(() => document.getElementById('acctPwMsg').textContent === 'Password changed.');
   ok('the password changes with the right one', true);
+  // a very long name on a phone is cut short in the header, and the menu opens and stays open there
+  await page.goto(BASE + '/account.html');
+  await page.waitForSelector('#acctSignedIn:not([hidden])');
+  await page.fill('#acctName', 'Rabbi Yehoshua ben Chananya of Peki’in the Teacher');
+  await page.click('#acctNameForm button');
+  await page.waitForFunction(() => document.getElementById('acctNameMsg').textContent === 'Saved.');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(BASE + '/');
+  await page.waitForTimeout(1200);
+  ok(
+    'a long name does not push the page wider than a phone',
+    await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)
+  );
+  await page.click('#signIn');
+  await page.waitForTimeout(500);
+  ok('the account menu stays open after a tap on a phone', (await page.locator('#iyAccountMenu').count()) === 1);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(BASE + '/');
+  await page.waitForTimeout(1200);
+  const narrow = await page.evaluate(() => {
+    const a = document.querySelector('[data-iy-mobile-signin]');
+    return { text: a.textContent, href: a.getAttribute('href'), shown: a.offsetParent !== null };
+  });
+  ok('on the narrowest phones the link row offers the Account page', narrow.text === 'Account' && narrow.href === 'account.html' && narrow.shown, JSON.stringify(narrow));
+  await page.setViewportSize({ width: 1100, height: 800 });
   await page.evaluate(() => localStorage.setItem('iyun-ui-user', 'Someone Else'));
   const ctx2 = await browser.newContext({ serviceWorkers: 'block' });
   const p2 = await ctx2.newPage();
