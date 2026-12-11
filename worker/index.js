@@ -48,11 +48,11 @@ function same(a, b) {
 // reads and parses the json body, bodies over about 256 kb are rejected
 async function body(req) {
   const text = await req.text();
-  if (text.length > 256000) throw Object.assign(Error('Request too large'), { status: 413 });
+  if (text.length > 256000) throw Object.assign(Error('Request too large.'), { status: 413 });
   try {
     return JSON.parse(text || '{}');
   } catch {
-    throw Object.assign(Error('Invalid JSON'), { status: 400 });
+    throw Object.assign(Error('Invalid JSON.'), { status: 400 });
   }
 }
 // returns one cookie value from the cookie header, or null
@@ -1435,12 +1435,12 @@ const NOT_FOUND_PAGE =
 // serves files from R2, plus the json index and lookups under /texts/
 async function serveStatic(req, env) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
-    return new Response('Method not allowed', { status: 405 });
+    return new Response('Method not allowed.', { status: 405 });
   let key;
   try {
     key = decodeURIComponent(new URL(req.url).pathname.slice(1));
   } catch {
-    return new Response('Bad request', { status: 400 });
+    return new Response('Bad request.', { status: 400 });
   }
   // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });

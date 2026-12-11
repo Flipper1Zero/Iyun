@@ -112,7 +112,7 @@
   if ($('citeBtn'))
     $('citeBtn').addEventListener('click', function () {
       copy(citeText(), 'Copied: ' + citeLabel());
-      flash($('citeBtn'), 'Copied ✓');
+      flash($('citeBtn'), 'Copied');
     });
   if ($('shareBtn'))
     $('shareBtn').addEventListener('click', function () {

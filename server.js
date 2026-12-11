@@ -157,13 +157,13 @@ async function body(req) {
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > 256000) throw Object.assign(Error('Request too large'), { status: 413 });
+    if (size > 256000) throw Object.assign(Error('Request too large.'), { status: 413 });
     chunks.push(chunk);
   }
   try {
     return JSON.parse(Buffer.concat(chunks).toString() || '{}');
   } catch {
-    throw Object.assign(Error('Invalid JSON'), { status: 400 });
+    throw Object.assign(Error('Invalid JSON.'), { status: 400 });
   }
 }
 // session tokens are stored only as SHA-256 hashes, so a copy of the database cannot be used to sign in
