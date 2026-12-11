@@ -64,17 +64,18 @@
   // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
   function resumeLink(className) {
-    const last = progress && progress.last();
+    const last = latestVisit();
     if (!last) return null;
     const a = document.createElement('a');
     a.className = className;
-    a.href = progress.href(last.title, last.daf);
+    a.href = progress.visitHref(last);
     const kicker = document.createElement('span');
     kicker.className = 'resume-kicker';
-    kicker.textContent = 'Continue learning';
+    kicker.textContent = window.IYUN_I18N?.t('home.resume','Continue learning') || 'Continue learning';
     const strong = document.createElement('strong');
-    strong.textContent = last.title + ' ' + last.daf;
+    strong.textContent = last.title + ' ' + last.ref;
     a.append(kicker, strong);
+    if (last.kind !== 'daf') return a;
     const sum = progress.summary(last.title);
     // Show real progress, including zero learned, once the reader knows the total.
     if (sum.total > 0) {
@@ -96,32 +97,47 @@
     }
     return a;
   }
-  // the last few dapim opened on this device, under the continue card
+  // Combine older Gemara history (including synced resume) with new sefer visits.
+  function latestVisit() {
+    if (!progress) return null;
+    const local = progress.history()[0];
+    const last = progress.last();
+    const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
+    return local && (!synced || local.at >= synced.at) ? local : synced;
+  }
   function recentRow(skip) {
-    const list = ((progress && progress.recent && progress.recent()) || []).filter(
-      (r) => !(skip && r.title === skip.title && r.daf === skip.daf)
+    if (!progress) return null;
+    const old = progress.recent().map(r=>({kind:'daf',title:r.title,ref:r.daf,at:0}));
+    const list = [...progress.history(),...old].filter((r,i,all) =>
+      (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
+      all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
     row.setAttribute('aria-label', 'Recently opened');
     const label = document.createElement('span');
-    label.textContent = 'Recent';
+    label.textContent = window.IYUN_I18N?.t('home.recent','Recent') || 'Recent';
     row.append(label);
     list.slice(0, 5).forEach((r) => {
       const a = document.createElement('a');
-      a.href = progress.href(r.title, r.daf);
-      a.textContent = r.title + ' ' + r.daf;
+      a.href = progress.visitHref(r);
+      a.textContent = r.title + ' ' + r.ref;
       row.append(a);
     });
     return row;
   }
   function renderResume() {
     const link = resumeLink('resume-card');
-    const recents = recentRow(progress && progress.last && progress.last());
+    const recents = recentRow(latestVisit());
     $('resumeSlot').replaceChildren(...(link ? [link] : []), ...(recents ? [recents] : []));
   }
   renderResume();
+  window.addEventListener('iyun:history', renderResume);
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === 'iyun.reading-history.v1' || e.key === 'iyun.recent.v1' || e.key.startsWith('iyun.progress.')) renderResume();
+  });
+  window.addEventListener('iyun:lang', renderResume);
   window.addEventListener('iyun:progress', () => {
     renderResume();
     if (!$('library').hidden && !selected) renderGroups();
