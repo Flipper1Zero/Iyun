@@ -1361,7 +1361,8 @@ async function publishLive(req, res, u) {
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
   // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
-  if (!limiter('ai:' + u.id, 20, 3600e3)) return error(res, 429, 'Slow down.');
+  if (!limiter('ai:' + u.id, 20, 3600e3))
+    return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
   const d = await body(req),
     question = String(d.question || '')
       .trim()

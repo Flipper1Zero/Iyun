@@ -1298,7 +1298,8 @@ async function api(req, env) {
   if (p === '/api/ai' && m === 'POST') {
     if (!env.OPENAI_API_KEY) return fail(503, 'AI is not configured on this server.');
     // every answer is billed to the site's key, so each signed-in user gets a small hourly allowance
-    if (await limited(env, req, 'ai', 20, 3600e3, u.id)) return fail(429, 'Slow down.');
+    if (await limited(env, req, 'ai', 20, 3600e3, u.id))
+      return fail(429, 'You have asked a lot of questions this hour. Try again in a little while.');
     const d = await body(req),
       question = String(d.question || '')
         .trim()
