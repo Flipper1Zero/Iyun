@@ -3,16 +3,16 @@
   "tractate": "Berakhot",
   "dapim": {
     "2b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ca22290c",
       "ranges": [
         {
-          "cat": "question",
+          "cat": "attack",
           "start": "g0",
           "end": "g7",
-          "en": "Perhaps the verse means sunrise the next morning, and that the person then becomes pure?"
+          "en": "The verse could instead mean sunrise the next morning and the person's purification."
         },
         {
           "cat": "answer",
@@ -189,10 +189,10 @@
           "en": "The poor person’s time is therefore later."
         },
         {
-          "cat": "statement",
+          "cat": "attack",
           "start": "g349",
           "end": "g360",
-          "en": "The master cited Rabbi Yehuda’s objection: priests immerse while it is still day."
+          "en": "Rabbi Yehuda objects that priests immerse while it is still day, before Rabbi Meir’s proposed Shema time."
         },
         {
           "cat": "question",
@@ -215,7 +215,7 @@
       ]
     },
     "3a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "eedbee86",
@@ -337,12 +337,12 @@
         {
           "cat": "statement",
           "start": "g224",
-          "end": "g266",
+          "end": "g264",
           "en": "A baraita begins Rabbi Yosei’s account: he entered a ruin to pray, Elijah waited, and they exchanged greetings."
         },
         {
           "cat": "question",
-          "start": "g267",
+          "start": "g265",
           "end": "g272",
           "en": "Elijah asks why Rabbi Yosei entered the ruin."
         },
@@ -415,7 +415,7 @@
       ]
     },
     "3b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "b15596cc",
@@ -673,13 +673,13 @@
           "en": "Even Moses did not appear to know the precise time."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g332",
           "end": "g333",
-          "en": "Moses said “about midnight.”"
+          "en": "What does Moses mean by saying “about midnight”?"
         },
         {
-          "cat": "question",
+          "cat": "attack",
           "start": "g334",
           "end": "g345",
           "en": "Could God have said “about midnight”? Surely there is no uncertainty before God."
@@ -715,7 +715,7 @@
           "en": "At dawn Israel’s sages came to David."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g411",
           "end": "g418",
           "en": "They told the king that the people needed a livelihood."
@@ -759,7 +759,7 @@
       ]
     },
     "4a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "5234cf32",
@@ -849,7 +849,7 @@
           "en": "Rav Ashi offers another reading: Moses compared tomorrow’s midnight with the present midnight."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g137",
           "end": "g145",
           "en": "A psalm has David call himself pious."
@@ -1279,7 +1279,7 @@
       ]
     },
     "5a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "491e7749",
@@ -1497,8 +1497,14 @@
         {
           "cat": "question",
           "start": "g474",
-          "end": "g487",
+          "end": "g478",
           "en": "Does this apply even when the sufferer does not accept it willingly?"
+        },
+        {
+          "cat": "proof",
+          "start": "g479",
+          "end": "g487",
+          "en": "Isaiah compares the sufferer's acceptance to offering a guilt offering."
         },
         {
           "cat": "answer",
@@ -1659,7 +1665,7 @@
       ]
     },
     "5b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "622b7168",
@@ -1875,7 +1881,7 @@
           "en": "Four hundred jars of Rav Huna’s wine sour, and the sages visit him."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g330",
           "end": "g334",
           "en": "They urge him to examine his conduct."
@@ -1893,10 +1899,10 @@
           "en": "They answer by asking whether God acts unjustly."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g349",
           "end": "g357",
-          "en": "Rav Huna asks them to state what they have heard against him."
+          "en": "Rav Huna asks anyone with a complaint to say what they heard."
         },
         {
           "cat": "attack",
@@ -2003,12 +2009,12 @@
         {
           "cat": "proof",
           "start": "g558",
-          "end": "g568",
+          "end": "g567",
           "en": "The verse in Job about tearing one’s soul is cited."
         },
         {
           "cat": "statement",
-          "start": "g569",
+          "start": "g568",
           "end": "g574",
           "en": "The teaching adds that leaving causes the Divine Presence to depart."
         },
@@ -2027,7 +2033,7 @@
       ]
     },
     "6a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "0f6bc813",
@@ -2273,8 +2279,14 @@
           "en": "Does God take pride in Israel’s praise?"
         },
         {
-          "cat": "proof",
+          "cat": "answer",
           "start": "g437",
+          "end": "g437",
+          "en": "Yes, God praises Israel."
+        },
+        {
+          "cat": "proof",
+          "start": "g438",
           "end": "g449",
           "en": "Verses in Deuteronomy speak of Israel and God declaring one another special."
         },
@@ -2721,13 +2733,13 @@
       ]
     },
     "7a": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ee21b4f9",
       "ranges": [
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g0",
           "end": "g7",
           "en": "R. Yoḥanan asks how we know that the Holy One prays."
@@ -2775,7 +2787,7 @@
           "en": "God nods, teaching that even an ordinary person’s blessing should not be slighted."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g116",
           "end": "g127",
           "en": "R. Yoḥanan asks how we know not to appease a person while that person is angry."
@@ -2801,20 +2813,32 @@
         {
           "cat": "answer",
           "start": "g156",
-          "end": "g157",
+          "end": "g156",
           "en": "The answer is yes."
         },
         {
           "cat": "proof",
-          "start": "g158",
+          "start": "g157",
           "end": "g164",
-          "en": "The verse says that God expresses indignation every day."
+          "en": "A teaching cites the verse that says God expresses indignation every day."
         },
         {
           "cat": "question",
           "start": "g165",
+          "end": "g166",
+          "en": "How long does that anger last?"
+        },
+        {
+          "cat": "answer",
+          "start": "g167",
+          "end": "g167",
+          "en": "A moment."
+        },
+        {
+          "cat": "question",
+          "start": "g168",
           "end": "g169",
-          "en": "How long does that anger last, and what is a moment?"
+          "en": "How long is a moment?"
         },
         {
           "cat": "answer",
@@ -2873,12 +2897,24 @@
         {
           "cat": "question",
           "start": "g294",
-          "end": "g299",
-          "en": "How long is the moment of God’s anger?"
+          "end": "g295",
+          "en": "How long does God’s anger last?"
         },
         {
           "cat": "answer",
-          "start": "g300",
+          "start": "g296",
+          "end": "g296",
+          "en": "A moment."
+        },
+        {
+          "cat": "question",
+          "start": "g297",
+          "end": "g298",
+          "en": "How long is a moment?"
+        },
+        {
+          "cat": "answer",
+          "start": "g299",
           "end": "g305",
           "en": "R. Avin says it lasts only as long as saying the word “moment.”"
         },
@@ -3143,7 +3179,7 @@
       ]
     },
     "7b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "17e1bdfe",
@@ -3185,7 +3221,7 @@
           "en": "It means for Abraham’s sake, because Abraham first called God Lord."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g69",
           "end": "g81",
           "en": "R. Yoḥanan asks why one should not appease someone in a moment of anger."
@@ -3209,10 +3245,10 @@
           "en": "Leah says, “This time I shall thank the Lord.”"
         },
         {
-          "cat": "question",
+          "cat": "answer",
           "start": "g118",
           "end": "g128",
-          "en": "R. Elazar interprets Reuben’s name as Leah saying, “See the difference between my son and my father-in-law’s son.”"
+          "en": "Rabbi Elazar explains Reuben’s name through Leah’s comparison of Reuben with Esau."
         },
         {
           "cat": "proof",
@@ -3485,7 +3521,7 @@
           "en": "Rav Naḥman says he is unable to come."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g703",
           "end": "g707",
           "en": "R. Yitzḥak suggests gathering ten people to pray with him."
@@ -3497,7 +3533,7 @@
           "en": "Rav Naḥman says that is burdensome."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g713",
           "end": "g723",
           "en": "R. Yitzḥak then suggests asking the prayer leader to notify him when the congregation prays."
@@ -3517,7 +3553,7 @@
       ]
     },
     "8a": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "f03fdc27",
@@ -3559,10 +3595,10 @@
           "en": "He also cites a psalm linking redemption in peace with the many who were with the speaker."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g59",
           "end": "g71",
-          "en": "R. Natan teaches that God does not reject the prayer of a group."
+          "en": "Rabbi Natan asks how we know God does not reject a group’s prayer."
         },
         {
           "cat": "proof",
@@ -3649,7 +3685,7 @@
           "en": "He means entering a distance equal to two doorways before prayer."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g259",
           "end": "g269",
           "en": "The discussion quotes the verse about the godly praying at a “time of finding.”"
@@ -3733,8 +3769,14 @@
           "en": "R. Yoḥanan interprets “time of finding” as finding burial."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g395",
+          "end": "g398",
+          "en": "Rabbi Ḥanina asks which verse connects finding with burial."
+        },
+        {
+          "cat": "proof",
+          "start": "g399",
           "end": "g408",
           "en": "Job speaks of people rejoicing when they find a grave."
         },
@@ -3763,10 +3805,10 @@
           "en": "Rava asks Rafram bar Pappa to share Rav Ḥisda’s teachings about synagogues."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g459",
           "end": "g476",
-          "en": "Rav Ḥisda cites the psalm saying God loves the gates of Zion more than Jacob’s dwellings."
+          "en": "Rav Ḥisda asks what the psalm means when it says God loves Zion’s gates more than Jacob’s dwellings."
         },
         {
           "cat": "answer",
@@ -3891,7 +3933,7 @@
       ]
     },
     "8b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "d49677a6",
@@ -3987,10 +4029,10 @@
           "en": "Rava also warns against sitting on an Aramean woman’s bed or walking behind a synagogue while people pray."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g146",
           "end": "g150",
-          "en": "The discussion asks what the warning about the bed means."
+          "en": "The warning against sitting on an Aramean woman's bed is repeated for explanation."
         },
         {
           "cat": "answer",
@@ -4145,7 +4187,7 @@
       ]
     },
     "9a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "2a12e6c8",
@@ -4271,10 +4313,22 @@
           "en": "R. Akiva objects that the verse about eating in haste already marks the deadline."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g255",
+          "end": "g264",
+          "en": "Why specify night? Could the offering be eaten by day like other holy offerings?"
+        },
+        {
+          "cat": "proof",
+          "start": "g265",
+          "end": "g267",
+          "en": "The verse specifies night."
+        },
+        {
+          "cat": "answer",
+          "start": "g268",
           "end": "g272",
-          "en": "The phrase “at night” instead teaches that the offering cannot be eaten by day."
+          "en": "It may be eaten at night, not by day."
         },
         {
           "cat": "question",
@@ -4357,8 +4411,14 @@
         {
           "cat": "question",
           "start": "g458",
-          "end": "g463",
+          "end": "g460",
           "en": "What, then, is the point of dispute?"
+        },
+        {
+          "cat": "answer",
+          "start": "g461",
+          "end": "g463",
+          "en": "They dispute the time of the haste."
         },
         {
           "cat": "answer",
@@ -4385,7 +4445,7 @@
           "en": "Redemption began during the preceding evening."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g508",
           "end": "g515",
           "en": "The next discussion quotes God’s command to speak to the people about borrowing valuables."
@@ -4405,7 +4465,7 @@
       ]
     },
     "9b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "6908ce62",
@@ -4435,10 +4495,10 @@
           "en": "R. Ammi says the Egyptians lent Israel valuables against someone’s will."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g62",
           "end": "g70",
-          "en": "Was it against the Egyptians’ will or the Israelites’ will?"
+          "en": "One reading says the Egyptians were unwilling; another says the Israelites were."
         },
         {
           "cat": "proof",
@@ -4597,10 +4657,16 @@
           "en": "A baraita confirms they finished at sunrise so redemption could be joined to prayer in daylight."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g323",
+          "end": "g326",
+          "en": "Rabbi Zeira asks which verse supports the timing of prayer at sunrise."
+        },
+        {
+          "cat": "proof",
+          "start": "g327",
           "end": "g336",
-          "en": "R. Zeira cites the verse about fearing God with the sun."
+          "en": "The psalm speaks of fearing God with the sun."
         },
         {
           "cat": "statement",
@@ -4737,7 +4803,7 @@
       ]
     },
     "10a": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "727689a6",
@@ -4889,14 +4955,14 @@
         {
           "cat": "question",
           "start": "g340",
-          "end": "g345",
+          "end": "g342",
           "en": "What benefit is meant by “all His benefits”?"
         },
         {
           "cat": "answer",
-          "start": "g346",
+          "start": "g343",
           "end": "g350",
-          "en": "R. Abbahu points to the placement of the breasts."
+          "en": "Rabbi Abbahu explains that the verse points to where breasts are placed on the body."
         },
         {
           "cat": "question",
@@ -5039,8 +5105,14 @@
         {
           "cat": "question",
           "start": "g662",
+          "end": "g675",
+          "en": "Rav Hamnuna asks how to understand the verse about wisdom and settling a matter."
+        },
+        {
+          "cat": "answer",
+          "start": "g676",
           "end": "g688",
-          "en": "Rav Hamnuna reads Ecclesiastes as asking who can make peace between two righteous people, Hezekiah and Isaiah."
+          "en": "God brings Hezekiah and Isaiah together to settle the matter between them."
         },
         {
           "cat": "statement",
@@ -5055,8 +5127,14 @@
           "en": "Isaiah expected Hezekiah to visit him, citing Joram’s visit to Elisha."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g723",
+          "end": "g725",
+          "en": "How did God settle the dispute?"
+        },
+        {
+          "cat": "answer",
+          "start": "g726",
           "end": "g736",
           "en": "God brought illness upon Hezekiah and instructed Isaiah to visit him."
         },
@@ -5067,10 +5145,16 @@
           "en": "Kings recounts Isaiah’s visit and his warning that Hezekiah will die."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g767",
+          "end": "g772",
+          "en": "What does Isaiah mean by saying that Hezekiah will die and not live?"
+        },
+        {
+          "cat": "answer",
+          "start": "g773",
           "end": "g780",
-          "en": "The warning is read as death in this world and loss of life in the world to come."
+          "en": "Hezekiah faces death in this world and loss of life in the world to come."
         },
         {
           "cat": "question",
@@ -5135,7 +5219,7 @@
       ]
     },
     "10b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "11dc3a00",
@@ -5273,7 +5357,7 @@
           "en": "R. Yehoshua ben Levi reads Hezekiah’s suffering as bitter even when peace was sent to him."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g335",
           "end": "g343",
           "en": "The Shunammite woman’s proposal for a small upper chamber is quoted."
@@ -5309,7 +5393,7 @@
           "en": "It was the finest of the rooms."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g384",
           "end": "g390",
           "en": "The verse lists a bed, table, chair, and lamp for Elisha."
@@ -5327,7 +5411,7 @@
           "en": "Samuel’s return home is read to mean his household provisions accompanied him everywhere."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g425",
           "end": "g439",
           "en": "The Shunammite woman calls Elisha a holy man of God."
@@ -5515,7 +5599,7 @@
       ]
     },
     "11a": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "7b82127f",
@@ -5593,8 +5677,14 @@
           "en": "If preoccupation suffices, someone whose ship sank should also be exempt."
         },
         {
-          "cat": "proof",
+          "cat": "attack",
           "start": "g124",
+          "end": "g127",
+          "en": "If that person were also exempt, why does the next teaching obligate a mourner?"
+        },
+        {
+          "cat": "proof",
+          "start": "g128",
           "end": "g153",
           "en": "Yet a mourner remains bound by commandments except tefillin, which are called an ornament."
         },
@@ -5629,10 +5719,10 @@
           "en": "R. Yishmael and R. Elazar ben Azarya change postures in opposite directions when Shema time arrives."
         },
         {
-          "cat": "question",
+          "cat": "attack",
           "start": "g222",
           "end": "g262",
-          "en": "R. Elazar asks why R. Yishmael sat upright exactly when he reclined, treating the change as a conspicuous protest."
+          "en": "R. Elazar challenges R. Yishmael's change of posture with a parable."
         },
         {
           "cat": "answer",
@@ -5647,10 +5737,10 @@
           "en": "What does his added concern about students mean?"
         },
         {
-          "cat": "statement",
+          "cat": "attack",
           "start": "g285",
           "end": "g296",
-          "en": "Beit Hillel do allow reading while reclining if one was reclining already."
+          "en": "One might object that Beit Hillel also allow reading Shema while reclining."
         },
         {
           "cat": "answer",
@@ -5731,7 +5821,7 @@
           "en": "Which blessings precede the morning Shema?"
         },
         {
-          "cat": "statement",
+          "cat": "answer",
           "start": "g469",
           "end": "g473",
           "en": "R. Yaakov begins to answer in R. Oshaya’s name; the answer continues on 11b."
@@ -5739,16 +5829,16 @@
       ]
     },
     "11b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "9314b2ec",
       "ranges": [
         {
-          "cat": "proof",
+          "cat": "answer",
           "start": "g0",
           "end": "g6",
-          "en": "The first morning blessing uses Isaiah’s wording, “forms light and creates darkness.”"
+          "en": "The first morning blessing is “Forms light and creates darkness.”"
         },
         {
           "cat": "question",
@@ -5939,7 +6029,7 @@
       ]
     },
     "12a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "67044089",
@@ -6113,10 +6203,16 @@
           "en": "The case is eating dates after starting as if for bread; even the bread conclusion could work."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g368",
+          "end": "g369",
+          "en": "Why would the bread formula work for dates?"
+        },
+        {
+          "cat": "answer",
+          "start": "g370",
           "end": "g373",
-          "en": "Dates are nourishing, explaining why the bread formula could apply."
+          "en": "Dates are nourishing."
         },
         {
           "cat": "statement",
@@ -6137,10 +6233,16 @@
           "en": "Rav says to bow at “Blessed” and rise at the divine name."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g419",
+          "end": "g423",
+          "en": "Shmuel asks for Rav's reason."
+        },
+        {
+          "cat": "proof",
+          "start": "g424",
           "end": "g430",
-          "en": "Shmuel cites the verse that God raises those who are bent down."
+          "en": "The verse says God raises those who are bent down."
         },
         {
           "cat": "attack",
@@ -6169,7 +6271,7 @@
       ]
     },
     "12b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "9e9bf80d",
@@ -6238,11 +6340,17 @@
           "cat": "question",
           "start": "g137",
           "end": "g153",
-          "en": "Might the proposed proof from Saul’s complaint apply only to a king?"
+          "en": "Why grieve for a scholar? Could Saul's complaint provide the source?"
+        },
+        {
+          "cat": "attack",
+          "start": "g154",
+          "end": "g156",
+          "en": "Saul was a king, so his case may be different."
         },
         {
           "cat": "proof",
-          "start": "g154",
+          "start": "g157",
           "end": "g165",
           "en": "A psalm about becoming ill while others suffered supplies another source."
         },
@@ -6301,10 +6409,16 @@
           "en": "The sages considered including the Balak passage in Shema."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g316",
+          "end": "g319",
+          "en": "Why was the Balak passage left out?"
+        },
+        {
+          "cat": "answer",
+          "start": "g320",
           "end": "g322",
-          "en": "They did not include it because its length would burden the congregation."
+          "en": "It would burden the congregation."
         },
         {
           "cat": "question",
@@ -6441,7 +6555,7 @@
       ]
     },
     "13a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "c15a0dfb",
@@ -6489,7 +6603,7 @@
           "en": "Likewise, later troubles can displace earlier ones in Israel’s account."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g98",
           "end": "g105",
           "en": "Chronicles says Abram is Abraham."
@@ -6501,7 +6615,7 @@
           "en": "His changed name expands his role from father of Aram to father of the world."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g116",
           "end": "g118",
           "en": "Sarai is likewise called Sarah."
@@ -6657,14 +6771,26 @@
           "en": "Rabbi requires Shema in its written language; the sages allow any language."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g386",
-          "end": "g392",
-          "en": "Rabbi reads “these words shall be” as requiring their original form."
+          "end": "g387",
+          "en": "What is Rabbi's reason?"
         },
         {
           "cat": "proof",
+          "start": "g388",
+          "end": "g392",
+          "en": "He reads “these words shall be” as requiring their original form."
+        },
+        {
+          "cat": "question",
           "start": "g393",
+          "end": "g395",
+          "en": "What is the sages' reason?"
+        },
+        {
+          "cat": "proof",
+          "start": "g396",
           "end": "g402",
           "en": "The sages read “Hear” as allowing a language the reciter understands."
         },
@@ -6749,8 +6875,14 @@
         {
           "cat": "question",
           "start": "g505",
-          "end": "g516",
+          "end": "g513",
           "en": "Does “upon your heart” require intention for the entire passage?"
+        },
+        {
+          "cat": "proof",
+          "start": "g514",
+          "end": "g516",
+          "en": "The phrase “these” limits that requirement."
         },
         {
           "cat": "answer",
@@ -6767,7 +6899,7 @@
       ]
     },
     "13b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "e44522fd",
@@ -6823,8 +6955,14 @@
         {
           "cat": "question",
           "start": "g98",
+          "end": "g102",
+          "en": "Why does R. Zutra require recitation in the later passage?"
+        },
+        {
+          "cat": "proof",
+          "start": "g103",
           "end": "g105",
-          "en": "Why does R. Zutra require recitation afterward?"
+          "en": "The later passage says to speak of the words."
         },
         {
           "cat": "attack",
@@ -6839,10 +6977,16 @@
           "en": "He means both recitation and intention first, but recitation alone afterward."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g123",
+          "end": "g129",
+          "en": "Why require both intention and recitation in the first passage?"
+        },
+        {
+          "cat": "proof",
+          "start": "g130",
           "end": "g134",
-          "en": "The first passage mentions both the heart and speaking."
+          "en": "It mentions both the heart and speaking."
         },
         {
           "cat": "attack",
@@ -6865,8 +7009,14 @@
         {
           "cat": "question",
           "start": "g174",
+          "end": "g178",
+          "en": "Why does R. Yoshiah require intention in the later passage?"
+        },
+        {
+          "cat": "proof",
+          "start": "g179",
           "end": "g182",
-          "en": "Why require intention afterward?"
+          "en": "The later passage says the words shall be upon your heart."
         },
         {
           "cat": "attack",
@@ -6881,10 +7031,16 @@
           "en": "R. Yoshiah means both recitation and intention first, but intention alone afterward."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g200",
+          "end": "g205",
+          "en": "Why require both recitation and intention in the first passage?"
+        },
+        {
+          "cat": "proof",
+          "start": "g206",
           "end": "g210",
-          "en": "The first passage mentions both the heart and speaking."
+          "en": "It mentions both the heart and speaking."
         },
         {
           "cat": "attack",
@@ -6941,10 +7097,16 @@
           "en": "Rav Yehuda says one stands through “upon your heart.”"
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g312",
+          "end": "g315",
+          "en": "Could the standing requirement apply only to the words “upon your heart”?"
+        },
+        {
+          "cat": "answer",
+          "start": "g316",
           "end": "g324",
-          "en": "This means from the opening through those words, but not necessarily beyond."
+          "en": "No. It applies from the opening until those words, but not necessarily beyond."
         },
         {
           "cat": "statement",
@@ -7057,8 +7219,14 @@
         {
           "cat": "question",
           "start": "g546",
+          "end": "g548",
+          "en": "On what grounds may one return a greeting?"
+        },
+        {
+          "cat": "attack",
+          "start": "g549",
           "end": "g556",
-          "en": "Why explicitly permit returning a greeting if initiating one out of respect is already allowed?"
+          "en": "If respect permits starting a greeting, replying needs no separate permission."
         },
         {
           "cat": "answer",
@@ -7067,10 +7235,22 @@
           "en": "The phrase may mean returning any person’s greeting."
         },
         {
-          "cat": "attack",
+          "cat": "statement",
           "start": "g565",
+          "end": "g571",
+          "en": "The later clause permits greeting from fear within a section and returning a greeting."
+        },
+        {
+          "cat": "question",
+          "start": "g572",
+          "end": "g574",
+          "en": "On what grounds may one reply within a section?"
+        },
+        {
+          "cat": "attack",
+          "start": "g575",
           "end": "g581",
-          "en": "The same problem arises for greetings within a section: why state a weaker permission to reply?"
+          "en": "Fear already permits starting a greeting, so permission to reply would be obvious."
         },
         {
           "cat": "attack",
@@ -7093,7 +7273,7 @@
       ]
     },
     "14a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "5c6e2ccc",
@@ -7192,7 +7372,7 @@
           "cat": "statement",
           "start": "g194",
           "end": "g204",
-          "en": "Rav likens greeting a neighbor before prayer to making that person an altar."
+          "en": "Rav likens greeting a neighbor before prayer to treating that person like an idolatrous altar."
         },
         {
           "cat": "proof",
@@ -7225,10 +7405,16 @@
           "en": "R. Yonah similarly warns against pursuing personal business before prayer."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g257",
+          "end": "g259",
+          "en": "Was he really comparing personal business before prayer to building an altar?"
+        },
+        {
+          "cat": "answer",
+          "start": "g260",
           "end": "g264",
-          "en": "When challenged on the altar comparison, he states the more precise rule as a prohibition."
+          "en": "He clarifies that he means the practice is forbidden."
         },
         {
           "cat": "proof",
@@ -7293,7 +7479,7 @@
       ]
     },
     "14b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "c2170fa1",
@@ -7428,7 +7614,7 @@
           "cat": "attack",
           "start": "g328",
           "end": "g345",
-          "en": "A baraita concerning a grave digger appears to place tefillin before Shema."
+          "en": "A baraita about a grave digger challenges Rav’s order; its reading sequence follows."
         },
         {
           "cat": "proof",
@@ -7517,7 +7703,7 @@
       ]
     },
     "15a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "40254bd4",
@@ -7609,8 +7795,14 @@
         {
           "cat": "question",
           "start": "g167",
+          "end": "g172",
+          "en": "Why does R. Yose require the reader to hear Shema?"
+        },
+        {
+          "cat": "proof",
+          "start": "g173",
           "end": "g174",
-          "en": "Why does R. Yose require audible Shema?"
+          "en": "He relies on the word “Hear.”"
         },
         {
           "cat": "answer",
@@ -7741,7 +7933,7 @@
       ]
     },
     "15b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "8be4d86c",
@@ -7918,7 +8110,7 @@
           "cat": "statement",
           "start": "g431",
           "end": "g440",
-          "en": "R. Oshaya interprets “write them” as including even the commands in the written Shema passages."
+          "en": "R. Oshaya reads “write them” as requiring even the commands to be written in the tefillin passages."
         },
         {
           "cat": "answer",
@@ -7977,7 +8169,7 @@
       ]
     },
     "16a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "1b1da5ee",
@@ -8169,10 +8361,16 @@
           "en": "“When you sit” and “when you walk” exclude commandment activity and the newly married virgin’s groom."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g419",
+          "end": "g420",
+          "en": "How does the verse support the bridegroom’s exemption?"
+        },
+        {
+          "cat": "answer",
+          "start": "g421",
           "end": "g432",
-          "en": "Rav Pappa explains that ordinary walking is a voluntary undertaking."
+          "en": "Rav Pappa reads “the way” as an ordinary, voluntary undertaking."
         },
         {
           "cat": "attack",
@@ -8189,7 +8387,7 @@
       ]
     },
     "16b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "6d21c325",
@@ -8371,12 +8569,12 @@
         {
           "cat": "question",
           "start": "g294",
-          "end": "g309",
+          "end": "g308",
           "en": "Could the reason be uncertainty about which son of Jacob is one’s ancestor?"
         },
         {
           "cat": "attack",
-          "start": "g310",
+          "start": "g309",
           "end": "g322",
           "en": "The same uncertainty would apply to descent from Rachel or Leah."
         },
@@ -8474,7 +8672,7 @@
           "cat": "statement",
           "start": "g624",
           "end": "g628",
-          "en": "He said this even while the authorities’ agents stood near him."
+          "en": "Rabbi said this even while eunuchs stood near him."
         },
         {
           "cat": "statement",
@@ -8757,7 +8955,7 @@
       ]
     },
     "17b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "442f4657",
@@ -8802,7 +9000,7 @@
           "cat": "answer",
           "start": "g71",
           "end": "g83",
-          "en": "The other says the world lives by the righteous, though they themselves scarcely benefit."
+          "en": "The other says the world is sustained by their merit, while they are not sustained even by their own merit."
         },
         {
           "cat": "proof",
@@ -8904,7 +9102,7 @@
           "cat": "statement",
           "start": "g303",
           "end": "g316",
-          "en": "A mourner with an unburied relative is exempt from Shema, prayer, phylacteries, and positive commandments."
+          "en": "A person with an unburied relative is exempt from Shema, prayer, tefillin, and the commandments named in the Torah."
         },
         {
           "cat": "statement",
@@ -9187,7 +9385,7 @@
       ]
     },
     "18b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "6f07ff48",
@@ -9262,7 +9460,7 @@
           "cat": "statement",
           "start": "g104",
           "end": "g115",
-          "en": "R. Ḥiyya’s sons forgot their learning and struggled to recall it."
+          "en": "R. Ḥiyya’s sons find their learning difficult to recall and struggle to remember it."
         },
         {
           "cat": "question",
@@ -9543,7 +9741,7 @@
       ]
     },
     "19a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "4aa8d5c1",
@@ -9822,7 +10020,7 @@
           "cat": "statement",
           "start": "g485",
           "end": "g503",
-          "en": "Otherwise they recite Shema and pray while the mourner remains silent and accepts judgment."
+          "en": "With the body elsewhere, the listeners read Shema and pray while the eulogist pauses and accepts divine judgment."
         },
         {
           "cat": "statement",
@@ -9869,7 +10067,7 @@
       ]
     },
     "19b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "df39245d",
@@ -9878,7 +10076,7 @@
           "cat": "statement",
           "start": "g0",
           "end": "g11",
-          "en": "A baraita exempts mourners who can see inward from the condolence row; others must read Shema."
+          "en": "A baraita exempts the condolence row facing inward from Shema; the row facing away must read."
         },
         {
           "cat": "defense",
@@ -9998,7 +10196,7 @@
           "cat": "attack",
           "start": "g260",
           "end": "g274",
-          "en": "A baraita cites “you may disregard” a lost object, apparently allowing honor to override return."
+          "en": "A baraita reads “you may disregard” as allowing exceptions to the duty to return a lost object."
         },
         {
           "cat": "proof",
@@ -10057,7 +10255,7 @@
       ]
     },
     "20a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "72bcdf4e",
@@ -10108,13 +10306,13 @@
           "cat": "proof",
           "start": "g58",
           "end": "g80",
-          "en": "Rav Yehuda struggled with a teaching in Uktzin and called it a difficult dispute of Rav and Shmuel."
+          "en": "Rav Yehuda called a teaching in Uktzin a dispute of Rav and Shmuel."
         },
         {
           "cat": "attack",
           "start": "g81",
           "end": "g86",
-          "en": "The later generation studied many versions of Uktzin."
+          "en": "The later generation studied Uktzin in thirteen academies."
         },
         {
           "cat": "proof",
@@ -10144,7 +10342,7 @@
           "cat": "statement",
           "start": "g150",
           "end": "g163",
-          "en": "He asks her name and makes a wordplay on Matun and the amount owed."
+          "en": "When she gives her name as Matun, he says that patience, metun, would have saved him four hundred zuz."
         },
         {
           "cat": "statement",
@@ -10221,7 +10419,7 @@
       ]
     },
     "20b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "5d2a373b",
@@ -10337,8 +10535,14 @@
         {
           "cat": "question",
           "start": "g168",
+          "end": "g170",
+          "en": "What practical difference follows from the level of women’s obligation?"
+        },
+        {
+          "cat": "answer",
+          "start": "g171",
           "end": "g174",
-          "en": "What practical difference follows?"
+          "en": "It determines whether a woman can discharge another person’s duty."
         },
         {
           "cat": "answer",
@@ -10481,7 +10685,7 @@
       ]
     },
     "21a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ce6dc55c",
@@ -10577,8 +10781,14 @@
           "en": "Rav Yehuda rules that doubtful Shema is not repeated, while doubtful Emet Veyatziv is."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g197",
+          "end": "g198",
+          "en": "Why does Rav Yehuda distinguish the two doubtful readings?"
+        },
+        {
+          "cat": "answer",
+          "start": "g199",
           "end": "g204",
           "en": "He treats Shema as rabbinic and Emet Veyatziv as a Torah duty."
         },
@@ -10669,7 +10879,7 @@
       ]
     },
     "21b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "74d0703a",
@@ -10819,10 +11029,10 @@
           "en": "The adjacent passage about rape shows which case he reads into that verse."
         },
         {
-          "cat": "question",
+          "cat": "answer",
           "start": "g396",
           "end": "g405",
-          "en": "Why then not derive the Torah-study restriction from the adjacent Sinai verses?"
+          "en": "R. Yehuda uses juxtaposition in Deuteronomy, but these adjacent verses support a different teaching."
         },
         {
           "cat": "answer",
@@ -10845,12 +11055,12 @@
         {
           "cat": "defense",
           "start": "g453",
-          "end": "g473",
+          "end": "g472",
           "en": "Perhaps his exemption applies only when another impurity already prevents full purification."
         },
         {
           "cat": "attack",
-          "start": "g474",
+          "start": "g473",
           "end": "g492",
           "en": "Perhaps he also exempts a person with seminal impurity alone, and the case merely highlights the sages’ stricter view."
         },
@@ -10875,7 +11085,7 @@
       ]
     },
     "22a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "4c09c502",
@@ -10884,7 +11094,7 @@
           "cat": "answer",
           "start": "g0",
           "end": "g10",
-          "en": "The previous argument concludes that one with seminal impurity alone still requires immersion."
+          "en": "The distinction leaves a menstruating woman who has intercourse exempt from this immersion, but requires it for seminal impurity alone."
         },
         {
           "cat": "defense",
@@ -11004,7 +11214,7 @@
           "cat": "statement",
           "start": "g326",
           "end": "g349",
-          "en": "Another baraita records views allowing Mishnah only, forbidding both forms, or permitting both."
+          "en": "Another baraita records one view permitting Mishnah but not Gemara and another forbidding both."
         },
         {
           "cat": "answer",
@@ -11117,12 +11327,12 @@
         {
           "cat": "question",
           "start": "g624",
-          "end": "g640",
+          "end": "g639",
           "en": "Rav Huna asks why the sages neglect immersion if heated baths are available."
         },
         {
           "cat": "attack",
-          "start": "g641",
+          "start": "g640",
           "end": "g647",
           "en": "Rav Ḥisda questions whether immersion in heated water is valid."
         },
@@ -11177,7 +11387,7 @@
       ]
     },
     "22b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "f7407e1c",
@@ -11324,7 +11534,7 @@
           "cat": "statement",
           "start": "g387",
           "end": "g405",
-          "en": "Foul or flax-soaking water cannot serve as covering without added water; one keeps four cubits from urine or feces."
+          "en": "Foul or soaking water cannot be used for Shema without fresh water; one keeps four cubits from those waters or excrement."
         },
         {
           "cat": "statement",
@@ -11336,7 +11546,7 @@
           "cat": "statement",
           "start": "g419",
           "end": "g431",
-          "en": "A Torah reader who recalls seminal impurity continues with less careful diction."
+          "en": "A Torah reader who recalls seminal impurity continues reading hurriedly rather than stopping."
         },
         {
           "cat": "defense",
@@ -11378,7 +11588,7 @@
           "cat": "answer",
           "start": "g487",
           "end": "g495",
-          "en": "Rava rules that the prayer is invalid."
+          "en": "Rava calls the prayer an abomination when the worshipper was responsible for its improper setting."
         },
         {
           "cat": "statement",
@@ -11407,7 +11617,7 @@
       ]
     },
     "23a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "0eac05e7",
@@ -11440,7 +11650,7 @@
           "cat": "statement",
           "start": "g57",
           "end": "g66",
-          "en": "A baraita says someone who needs to relieve himself must not pray; prayer in that state is improper."
+          "en": "A baraita says someone needing to relieve himself must not pray; prayer in that state is an abomination."
         },
         {
           "cat": "defense",
@@ -11655,7 +11865,7 @@
       ]
     },
     "23b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "daed897a",
@@ -11697,7 +11907,7 @@
           "en": "Perhaps it instead contrasts rules about uncovering one or two handbreadths."
         },
         {
-          "cat": "answer",
+          "cat": "defense",
           "start": "g139",
           "end": "g149",
           "en": "The proposed distinction is between relieving oneself and urinating."
@@ -11801,12 +12011,12 @@
         {
           "cat": "defense",
           "start": "g350",
-          "end": "g369",
+          "end": "g368",
           "en": "For Abaye, designation alone is enough to bar use for money."
         },
         {
           "cat": "question",
-          "start": "g370",
+          "start": "g369",
           "end": "g400",
           "en": "Rav Yosef asks whether phylacteries may be put under the head, since underfoot is disrespectful."
         },
@@ -11843,7 +12053,7 @@
       ]
     },
     "24a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "36521b59",
@@ -11888,7 +12098,7 @@
           "cat": "proof",
           "start": "g48",
           "end": "g82",
-          "en": "Rav Hamnuna finds Rava’s phylacteries beside his head on a night of marital relations, taught as practical law."
+          "en": "Rav Hamnuna finds Rava’s phylacteries set away from his head on a day of immersion, as a practical example."
         },
         {
           "cat": "question",
@@ -12014,7 +12224,7 @@
           "cat": "answer",
           "start": "g358",
           "end": "g361",
-          "en": "Rav Pappa dismisses that as excessive hairsplitting."
+          "en": "Rav Pappa replies, “Hair is hair.”"
         },
         {
           "cat": "statement",
@@ -12038,7 +12248,7 @@
           "cat": "proof",
           "start": "g397",
           "end": "g419",
-          "en": "Rav Ḥisda applies the rule to an exposed leg and cites two verses of Isaiah."
+          "en": "Rav Ḥisda calls an exposed calf nakedness for this rule and cites two verses of Isaiah."
         },
         {
           "cat": "proof",
@@ -12097,7 +12307,7 @@
       ]
     },
     "24b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "5c920d46",
@@ -12106,7 +12316,7 @@
           "cat": "statement",
           "start": "g0",
           "end": "g12",
-          "en": "The report of Rabbi’s prayer continues: he adjusts clothing but covers his mouth when yawning."
+          "en": "The account of Rabbi’s prayer continues: he adjusts his clothing and puts a hand on his chin when yawning."
         },
         {
           "cat": "attack",
@@ -12232,7 +12442,7 @@
           "cat": "answer",
           "start": "g328",
           "end": "g333",
-          "en": "Yes; it requires a barrier at the mouth rather than the heart."
+          "en": "The first tanna permits reading Shema even when the heart faces one’s nakedness."
         },
         {
           "cat": "statement",
@@ -12303,18 +12513,18 @@
         {
           "cat": "proof",
           "start": "g524",
-          "end": "g543",
+          "end": "g542",
           "en": "Another supports Rav Ḥisda: stop Shema on entering a filthy alley."
         },
         {
           "cat": "question",
-          "start": "g544",
-          "end": "g547",
+          "start": "g543",
+          "end": "g545",
           "en": "If one refuses to stop, what judgment follows?"
         },
         {
           "cat": "proof",
-          "start": "g548",
+          "start": "g546",
           "end": "g568",
           "en": "A verse in Ezekiel is cited against that conduct."
         },
@@ -12641,7 +12851,7 @@
       ]
     },
     "25b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "8233e6b2",
@@ -12824,7 +13034,7 @@
           "cat": "statement",
           "start": "g352",
           "end": "g385",
-          "en": "A Tosefta bars Shema facing even empty waste vessels and repeats the dispute over water added to urine."
+          "en": "A baraita bars Shema facing even empty waste vessels and repeats the dispute over water added to urine."
         },
         {
           "cat": "defense",
@@ -12914,7 +13124,7 @@
           "cat": "defense",
           "start": "g659",
           "end": "g676",
-          "en": "Abaye says ordinary storage vessels count as one covering even if many are nested."
+          "en": "Abaye says containers designated for the scroll or phylacteries count as one covering even when several are nested."
         },
         {
           "cat": "statement",
@@ -12925,7 +13135,7 @@
       ]
     },
     "26a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "dba56c67",
@@ -12934,7 +13144,7 @@
           "cat": "statement",
           "start": "g0",
           "end": "g4",
-          "en": "A chest atop the scroll is treated as one vessel inside another."
+          "en": "A cloak spread over a chest holding sacred books counts as a second covering."
         },
         {
           "cat": "statement",
@@ -13066,7 +13276,7 @@
           "cat": "attack",
           "start": "g302",
           "end": "g314",
-          "en": "A baraita about prayer at sunrise seems at odds with the later morning deadline."
+          "en": "A baraita places Shema at sunrise so redemption can lead directly into daytime prayer."
         },
         {
           "cat": "answer",
@@ -13295,7 +13505,7 @@
       ]
     },
     "27a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "5f4d4631",
@@ -13430,7 +13640,7 @@
           "cat": "answer",
           "start": "g391",
           "end": "g404",
-          "en": "With no decisive ruling, either consistent practice is valid."
+          "en": "With no decisive ruling between the views, a person may follow either one."
         },
         {
           "cat": "statement",
@@ -13695,7 +13905,7 @@
       ]
     },
     "28a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ca98d455",
@@ -13854,7 +14064,7 @@
           "cat": "statement",
           "start": "g466",
           "end": "g473",
-          "en": "R. Yoḥanan calls postponing Musaf until late in the day negligent."
+          "en": "R. Yoḥanan calls one who prays Musaf after the seventh hour negligent."
         },
         {
           "cat": "statement",
@@ -13931,7 +14141,7 @@
       ]
     },
     "28b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "e9e8565e",
@@ -14126,7 +14336,7 @@
           "cat": "statement",
           "start": "g621",
           "end": "g628",
-          "en": "Ulla measures a sufficient bow by sight of a coin opposite the heart."
+          "en": "Ulla describes a deep enough bow by a coin-sized fold opposite the heart."
         },
         {
           "cat": "defense",
@@ -14185,7 +14395,7 @@
       ]
     },
     "29a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "d2167052",
@@ -14338,7 +14548,7 @@
           "cat": "statement",
           "start": "g291",
           "end": "g296",
-          "en": "Abaye criticizes routine use of Havineinu."
+          "en": "Abaye criticizes anyone who prays Havineinu."
         },
         {
           "cat": "statement",
@@ -14416,7 +14626,7 @@
           "cat": "attack",
           "start": "g528",
           "end": "g553",
-          "en": "A Tosefta instead requires repetition after a missed rain request."
+          "en": "A baraita instead requires repetition after a missed rain request."
         },
         {
           "cat": "answer",
@@ -14439,7 +14649,7 @@
       ]
     },
     "29b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "bc370982",
@@ -14520,7 +14730,7 @@
           "cat": "attack",
           "start": "g223",
           "end": "g236",
-          "en": "In the West they criticized prayer at sunset lest the time slip away."
+          "en": "In the West they criticized prayer at dawn or dusk because the appointed time might slip away."
         },
         {
           "cat": "question",
@@ -14615,7 +14825,7 @@
       ]
     },
     "30a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "aa849746",
@@ -14642,17 +14852,23 @@
           "cat": "question",
           "start": "g26",
           "end": "g27",
-          "en": "How far a journey requires it?"
+          "en": "How long after setting out may one say it?"
         },
         {
           "cat": "answer",
           "start": "g28",
           "end": "g35",
-          "en": "At least a parasang."
+          "en": "Within the first parasang of the journey."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g36",
+          "end": "g38",
+          "en": "Must the traveler stand to say this prayer?"
+        },
+        {
+          "cat": "answer",
+          "start": "g39",
           "end": "g47",
           "en": "Rav Ḥisda requires standing; Rav Sheshet permits saying it while moving."
         },
@@ -14738,7 +14954,7 @@
           "cat": "statement",
           "start": "g279",
           "end": "g299",
-          "en": "Within or behind the Holy of Holies, one faces the Ark cover."
+          "en": "Within the Holy of Holies, one directs the heart toward the Ark cover; behind it, one imagines being in front."
         },
         {
           "cat": "statement",
@@ -14759,8 +14975,14 @@
           "en": "Shmuel’s father and Levi prayed early before travel, then recited Shema at its time."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g364",
+          "end": "g364",
+          "en": "Which earlier teaching fits their practice?"
+        },
+        {
+          "cat": "proof",
+          "start": "g365",
           "end": "g394",
           "en": "A baraita supports early performance of travel-day duties and later Shema."
         },
@@ -14789,10 +15011,28 @@
           "en": "Rav Ashi prayed seated with the congregation and later again standing at home."
         },
         {
-          "cat": "defense",
+          "cat": "question",
           "start": "g448",
+          "end": "g455",
+          "en": "Why not gather ten before the lecture, like Mareimar and Mar Zutra?"
+        },
+        {
+          "cat": "defense",
+          "start": "g456",
+          "end": "g460",
+          "en": "Rav Ashi says that would be burdensome."
+        },
+        {
+          "cat": "question",
+          "start": "g461",
+          "end": "g465",
+          "en": "Why not pray early, like Shmuel’s father and Levi?"
+        },
+        {
+          "cat": "defense",
+          "start": "g466",
           "end": "g475",
-          "en": "He declines the proposed alternatives as burdensome or unsupported by senior practice."
+          "en": "Rav Ashi has not seen senior sages follow that practice."
         },
         {
           "cat": "statement",
@@ -14827,7 +15067,7 @@
       ]
     },
     "30b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "a69427c6",
@@ -14881,10 +15121,10 @@
           "en": "R. Zeira asks why R. Ḥiyya prayed twice and rules out lack of initial concentration."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g152",
           "end": "g157",
-          "en": "He suggests that the New Moon addition was omitted."
+          "en": "R. Zeira asks whether the first prayer omitted the New Moon addition."
         },
         {
           "cat": "attack",
@@ -14953,8 +15193,14 @@
           "en": "The mishnah says prayer should not be interrupted even for a greeting or a snake on the heel."
         },
         {
-          "cat": "proof",
+          "cat": "question",
           "start": "g328",
+          "end": "g330",
+          "en": "What is the source for praying in a serious frame of mind?"
+        },
+        {
+          "cat": "proof",
+          "start": "g331",
           "end": "g341",
           "en": "Hannah’s bitter-hearted prayer is first offered as a source for solemn prayer."
         },
@@ -14995,8 +15241,14 @@
           "en": "The verse “Serve the Lord in fear and rejoice with trembling” supplies a further source."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g428",
+          "end": "g430",
+          "en": "How can one rejoice while trembling?"
+        },
+        {
+          "cat": "answer",
+          "start": "g431",
           "end": "g441",
           "en": "Rabba explains that joy should retain reverent trembling."
         },
@@ -15004,25 +15256,25 @@
           "cat": "attack",
           "start": "g442",
           "end": "g455",
-          "en": "Rabba cites the verse when Abaye appears too cheerful."
+          "en": "Abaye cites the verse when Rabbah appears too cheerful."
         },
         {
           "cat": "defense",
           "start": "g456",
           "end": "g459",
-          "en": "Abaye says wearing tefillin keeps his reverence in place."
+          "en": "Rabbah says he is wearing tefillin."
         },
         {
           "cat": "attack",
           "start": "g460",
           "end": "g481",
-          "en": "R. Zeira similarly challenges R. Yirmeya’s excessive cheer with a verse."
+          "en": "R. Yirmeya challenges R. Zeira’s excessive cheer with a verse."
         },
         {
           "cat": "defense",
           "start": "g482",
           "end": "g485",
-          "en": "R. Yirmeya likewise points to his tefillin."
+          "en": "R. Zeira likewise points to his tefillin."
         },
         {
           "cat": "statement",
@@ -15033,7 +15285,7 @@
       ]
     },
     "31a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "e8d4da41",
@@ -15117,16 +15369,28 @@
           "en": "A further teaching says parting with law helps one remember the companion."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g280",
-          "end": "g310",
-          "en": "Rav Kahana accompanies Rav Shimi and asks about an old saying on Babylonian palms."
+          "end": "g297",
+          "en": "Rav Kahana accompanies Rav Shimi to the Babylonian palm grove."
         },
         {
           "cat": "question",
+          "start": "g298",
+          "end": "g310",
+          "en": "Are the Babylonian palms really as old as Adam?"
+        },
+        {
+          "cat": "statement",
           "start": "g311",
+          "end": "g322",
+          "en": "The question reminds Rav Shimi of a teaching by R. Yosei b. R. Ḥanina."
+        },
+        {
+          "cat": "question",
+          "start": "g323",
           "end": "g343",
-          "en": "A verse about land no one crossed yet no one settled prompts a question about its redundant wording."
+          "en": "Why does the verse say no one settled a land that no one crossed?"
         },
         {
           "cat": "answer",
@@ -15239,7 +15503,7 @@
       ]
     },
     "31b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "7c7ea475",
@@ -15377,7 +15641,7 @@
           "en": "The Rabbis read it as a child who blends among others."
         },
         {
-          "cat": "defense",
+          "cat": "answer",
           "start": "g433",
           "end": "g453",
           "en": "Rav Dimi explains that Hannah asked for neither extreme in height, appearance, or intellect."
@@ -15389,14 +15653,20 @@
           "en": "Hannah’s standing beside Eli supports not sitting within four cubits of prayer."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g469",
           "end": "g489",
-          "en": "Why does “for this youth I prayed” follow the verse about slaughtering the offering?"
+          "en": "R. Elazar calls Samuel’s ruling before Eli a case of deciding law before one’s teacher."
+        },
+        {
+          "cat": "question",
+          "start": "g490",
+          "end": "g497",
+          "en": "Why would slaughtering the bull lead to bringing Samuel before Eli?"
         },
         {
           "cat": "answer",
-          "start": "g490",
+          "start": "g498",
           "end": "g523",
           "en": "Samuel had ruled before Eli that a non-priest may slaughter the offering."
         },
@@ -15431,8 +15701,14 @@
           "en": "A separate teaching says a Shabbat fast may avert a decree but violates Shabbat delight."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g687",
+          "end": "g688",
+          "en": "How does the person atone for denying Shabbat delight?"
+        },
+        {
+          "cat": "answer",
+          "start": "g689",
           "end": "g696",
           "en": "Its remedy is a further fast to atone for that violation."
         },
@@ -15457,7 +15733,7 @@
       ]
     },
     "32a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "06e9948f",
@@ -15580,7 +15856,7 @@
           "cat": "answer",
           "start": "g510",
           "end": "g530",
-          "en": "The unusual word vayḥal in Moses’ prayer invites several readings, first illness from exertion."
+          "en": "R. Elazar reads vayḥal as Moses praying until he wore God down."
         },
         {
           "cat": "answer",
@@ -15681,8 +15957,14 @@
         {
           "cat": "statement",
           "start": "g874",
-          "end": "g887",
+          "end": "g885",
           "en": "R. Simlai teaches that praise of God should precede personal requests."
+        },
+        {
+          "cat": "question",
+          "start": "g886",
+          "end": "g887",
+          "en": "What is the source for this order?"
         },
         {
           "cat": "proof",
@@ -15699,7 +15981,7 @@
       ]
     },
     "32b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ca57387e",
@@ -15755,8 +16037,20 @@
         {
           "cat": "attack",
           "start": "g198",
+          "end": "g223",
+          "en": "Another teaching warns that prolonged prayer with an expectation of reward brings heartache."
+        },
+        {
+          "cat": "question",
+          "start": "g224",
+          "end": "g225",
+          "en": "What is the remedy for that heartache?"
+        },
+        {
+          "cat": "answer",
+          "start": "g226",
           "end": "g249",
-          "en": "Another teaching warns that prolonged prayer with expectation can bring heartache; Torah is its remedy."
+          "en": "Study Torah, which the verses call a tree of life."
         },
         {
           "cat": "answer",
@@ -15843,8 +16137,20 @@
           "en": "“I will not forget” preserves Sinai; the paired verses are explained as calf and revelation."
         },
         {
-          "cat": "proof",
+          "cat": "statement",
           "start": "g531",
+          "end": "g536",
+          "en": "The mishnah says the early pious waited an hour before prayer."
+        },
+        {
+          "cat": "question",
+          "start": "g537",
+          "end": "g539",
+          "en": "What is the source for this practice?"
+        },
+        {
+          "cat": "proof",
+          "start": "g540",
           "end": "g550",
           "en": "A Psalm is read to support waiting before prayer."
         },
@@ -16165,7 +16471,7 @@
       ]
     },
     "33b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "cd3b23b7",
@@ -16185,8 +16491,20 @@
         {
           "cat": "statement",
           "start": "g27",
+          "end": "g44",
+          "en": "The mishnah’s view of R. Eliezer is recalled as R. Ḥiyya follows R. Zeira."
+        },
+        {
+          "cat": "question",
+          "start": "g45",
+          "end": "g60",
+          "en": "R. Ḥiyya asks whether R. Yoḥanan rules like R. Eliezer when a festival follows Shabbat."
+        },
+        {
+          "cat": "answer",
+          "start": "g61",
           "end": "g63",
-          "en": "R. Zeira asks whether R. Yoḥanan follows R. Eliezer for a festival after Shabbat."
+          "en": "R. Zeira says yes."
         },
         {
           "cat": "question",
@@ -16246,7 +16564,7 @@
           "cat": "statement",
           "start": "g248",
           "end": "g261",
-          "en": "The mishnah silences three problematic additions to communal prayer."
+          "en": "The mishnah silences three problematic additions to prayer."
         },
         {
           "cat": "answer",
@@ -16365,7 +16683,7 @@
       ]
     },
     "34a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "379c9f65",
@@ -16380,7 +16698,7 @@
           "cat": "answer",
           "start": "g5",
           "end": "g16",
-          "en": "One who failed to concentrate should be made to focus before repeating it."
+          "en": "One who failed to concentrate deserves a forceful rebuke until he focuses."
         },
         {
           "cat": "statement",
@@ -16565,7 +16883,7 @@
       ]
     },
     "34b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "2a1343b6",
@@ -16573,38 +16891,38 @@
         {
           "cat": "statement",
           "start": "g0",
-          "end": "g12",
-          "en": "A High Priest bows at the end of each blessing and a king at its beginning and end."
+          "end": "g14",
+          "en": "A High Priest bows at each blessing’s end; a king bows at its beginning and end."
         },
         {
           "cat": "attack",
-          "start": "g13",
+          "start": "g15",
           "end": "g34",
-          "en": "R. Yitzhak reports a different account: a High Priest bows at each beginning."
+          "en": "R. Yitzhak reports a different rule: a High Priest bows at each blessing’s beginning."
         },
         {
           "cat": "proof",
           "start": "g35",
-          "end": "g50",
-          "en": "A king stays bowed throughout, as Solomon rose only when his prayer ended."
+          "end": "g56",
+          "en": "A king stays bowed until the prayer ends, as Solomon did."
         },
         {
           "cat": "statement",
-          "start": "g51",
-          "end": "g66",
+          "start": "g57",
+          "end": "g70",
           "en": "Kidda is bowing face down, as Bathsheba did."
         },
         {
           "cat": "statement",
-          "start": "g67",
-          "end": "g76",
+          "start": "g71",
+          "end": "g77",
           "en": "Keria is kneeling, as Solomon did."
         },
         {
           "cat": "statement",
-          "start": "g77",
+          "start": "g78",
           "end": "g94",
-          "en": "Hishtahavaya means full prostration, as Jacob’s words to Joseph show."
+          "en": "Hishtaḥavaya is full prostration, as Jacob’s words to Joseph show."
         },
         {
           "cat": "statement",
@@ -16616,77 +16934,77 @@
           "cat": "attack",
           "start": "g107",
           "end": "g118",
-          "en": "Two baraitot disagree whether bowing at thanksgiving is praiseworthy."
+          "en": "Two baraitot disagree about whether bowing in thanksgiving is praiseworthy."
         },
         {
           "cat": "defense",
           "start": "g119",
           "end": "g124",
-          "en": "They distinguish its beginning from its end."
+          "en": "The answer distinguishes bowing at the beginning from bowing at the end."
         },
         {
           "cat": "attack",
           "start": "g125",
-          "end": "g130",
-          "en": "Rava nevertheless bowed at both points."
+          "end": "g129",
+          "en": "Rava bowed at both the beginning and end of thanksgiving."
         },
         {
           "cat": "question",
-          "start": "g131",
-          "end": "g134",
-          "en": "The Sages ask why he acts this way."
+          "start": "g130",
+          "end": "g137",
+          "en": "The Sages ask Rava why he bowed at both points."
         },
         {
           "cat": "answer",
-          "start": "g135",
-          "end": "g144",
-          "en": "He cites the example of Rav Nahman and Rav Sheshet."
+          "start": "g138",
+          "end": "g150",
+          "en": "Rava says he saw Rav Naḥman and Rav Sheshet do so."
         },
         {
           "cat": "attack",
-          "start": "g145",
-          "end": "g155",
-          "en": "A baraita still condemns bowing at thanksgiving."
+          "start": "g151",
+          "end": "g156",
+          "en": "A baraita still condemns bowing in thanksgiving."
         },
         {
           "cat": "defense",
-          "start": "g156",
-          "end": "g160",
-          "en": "That baraita refers to thanksgiving in Hallel."
+          "start": "g157",
+          "end": "g159",
+          "en": "That baraita concerns the thanksgiving in Hallel."
         },
         {
           "cat": "attack",
-          "start": "g161",
-          "end": "g170",
+          "start": "g160",
+          "end": "g168",
           "en": "Another baraita separately condemns bowing in thanksgiving and in Hallel."
         },
         {
           "cat": "defense",
-          "start": "g171",
-          "end": "g178",
-          "en": "Its first thanksgiving refers to Grace after Meals."
+          "start": "g169",
+          "end": "g174",
+          "en": "The first thanksgiving there means the one in Grace after Meals."
         },
         {
           "cat": "statement",
-          "start": "g179",
+          "start": "g175",
           "end": "g191",
-          "en": "The mishna calls an error in prayer a bad omen for the worshipper or leader’s congregation."
+          "en": "The mishnah calls an error in prayer a bad omen for the worshipper or the leader’s congregation."
         },
         {
           "cat": "statement",
           "start": "g192",
-          "end": "g203",
-          "en": "R. Hanina ben Dosa predicted whether sick people would live after praying."
+          "end": "g207",
+          "en": "R. Ḥanina ben Dosa predicted whether sick people would live after praying."
         },
         {
           "cat": "question",
-          "start": "g204",
-          "end": "g206",
-          "en": "They ask how he knows."
+          "start": "g208",
+          "end": "g212",
+          "en": "They ask how he knows the outcome."
         },
         {
           "cat": "answer",
-          "start": "g207",
+          "start": "g213",
           "end": "g228",
           "en": "Fluent prayer signals acceptance; disrupted prayer signals rejection."
         },
@@ -16879,7 +17197,7 @@
       ]
     },
     "35a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "4770e7dd",
@@ -16975,10 +17293,10 @@
           "en": "R. Hiyya and R. Shimon bar Rabbi differ whether the rule says planting or vineyard."
         },
         {
-          "cat": "question",
+          "cat": "defense",
           "start": "g124",
           "end": "g131",
-          "en": "How can the vineyard view leave a word for blessing?"
+          "en": "For the vineyard-only view, the argument works if a verbal analogy establishes the rule."
         },
         {
           "cat": "proof",
@@ -17121,8 +17439,14 @@
         {
           "cat": "question",
           "start": "g396",
+          "end": "g397",
+          "en": "What is the remedy for unblessed enjoyment?"
+        },
+        {
+          "cat": "answer",
+          "start": "g398",
           "end": "g400",
-          "en": "What remedy is offered? Go to a Sage."
+          "en": "Go to a sage."
         },
         {
           "cat": "attack",
@@ -17405,7 +17729,7 @@
       ]
     },
     "36a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "4f866c71",
@@ -17426,7 +17750,7 @@
           "cat": "question",
           "start": "g43",
           "end": "g43",
-          "en": "Why is a blessing necessary to state?"
+          "en": "Isn't the obligation to bless obvious?"
         },
         {
           "cat": "attack",
@@ -17623,7 +17947,7 @@
       ]
     },
     "36b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "4bfa5fff",
@@ -17632,131 +17956,125 @@
           "cat": "statement",
           "start": "g0",
           "end": "g4",
-          "en": "The rule for uncertain orla outside Israel concludes: buying is allowed if picking is unseen."
+          "en": "The rule for uncertain orla outside Israel allows buying if one does not watch the picking."
         },
         {
           "cat": "answer",
           "start": "g5",
-          "end": "g11",
-          "en": "R. Akiva’s leniency may be followed against R. Eliezer; Beit Shammai’s against Beit Hillel may not."
+          "end": "g15",
+          "en": "R. Akiva’s leniency can prevail over R. Eliezer’s, but Beit Shammai’s cannot prevail over Beit Hillel’s."
         },
         {
           "cat": "attack",
-          "start": "g12",
-          "end": "g35",
-          "en": "Caper buds may be orla as protection secondary to the fruit under the Torah’s wording."
+          "start": "g16",
+          "end": "g36",
+          "en": "Caper buds might still be orla because they protect the fruit."
         },
         {
           "cat": "defense",
-          "start": "g36",
-          "end": "g58",
-          "en": "Rava initially requires a protector to remain attached after harvest; the bud does not."
+          "start": "g37",
+          "end": "g54",
+          "en": "Rava first says a protector must remain on the fruit after harvest; the caper bud does not."
         },
         {
           "cat": "attack",
-          "start": "g59",
-          "end": "g83",
-          "en": "Abaye cites pomegranate blossom, excluded from food size yet included in orla."
+          "start": "g55",
+          "end": "g85",
+          "en": "Abaye cites pomegranate blossom, excluded from food size but included in orla."
         },
         {
           "cat": "defense",
-          "start": "g84",
-          "end": "g106",
-          "en": "Rava revises the rule: protection must remain when the fruit ripens; caper buds fall off."
+          "start": "g86",
+          "end": "g105",
+          "en": "Rava revises the rule: the protector must remain until the fruit ripens."
         },
         {
           "cat": "attack",
-          "start": "g107",
+          "start": "g106",
           "end": "g131",
-          "en": "Date coverings count as protection even when present only on immature fruit."
+          "en": "Date coverings count as protectors even though they exist only on immature fruit."
         },
         {
           "cat": "defense",
           "start": "g132",
-          "end": "g143",
-          "en": "Rav Nahman follows R. Yosei, who treats the grape bud as fruit."
+          "end": "g146",
+          "en": "Rav Naḥman follows R. Yosei, who calls the grape bud fruit."
         },
         {
           "cat": "attack",
-          "start": "g144",
-          "end": "g155",
-          "en": "The Rabbis disagree about grapes, but do they disagree for other trees?"
-        },
-        {
-          "cat": "proof",
-          "start": "g156",
-          "end": "g180",
-          "en": "The seventh-year cutting rules protect other trees once fruit begins to emerge."
+          "start": "g147",
+          "end": "g184",
+          "en": "Rav Shimi asks whether the Rabbis also dispute the early fruit stage of other trees, citing seventh-year cutting rules."
         },
         {
           "cat": "statement",
-          "start": "g181",
+          "start": "g185",
           "end": "g202",
-          "en": "Rav Asi explains the measure for an unripe grape as the size of a white bean."
+          "en": "Rav Asi clarifies that the unripe grape is compared in size to a white bean."
         },
         {
           "cat": "attack",
           "start": "g203",
-          "end": "g215",
-          "en": "The Rabbis exclude a grape bud but protect fruit of other trees from emergence."
+          "end": "g216",
+          "en": "The Rabbis exclude a grape bud but protect other trees once fruit emerges."
         },
         {
           "cat": "defense",
-          "start": "g216",
-          "end": "g239",
-          "en": "Rava finally defines protection by whether removing it kills the fruit; caper fruit survives."
+          "start": "g217",
+          "end": "g238",
+          "en": "Rava finally says a protector counts only if removing it kills the fruit; caper fruit survives."
         },
         {
           "cat": "proof",
-          "start": "g240",
-          "end": "g251",
-          "en": "Pomegranates wither when their blossom is removed; caper fruit remains."
+          "start": "g239",
+          "end": "g250",
+          "en": "Pomegranate fruit withers when its blossom is removed; caper fruit survives removal of its flower."
         },
         {
           "cat": "answer",
-          "start": "g252",
-          "end": "g276",
-          "en": "Mar bar Rav Ashi’s practice is adopted: eat caper buds outside Israel and bless as ground produce."
+          "start": "g251",
+          "end": "g282",
+          "en": "The ruling follows Mar bar Rav Ashi: caper buds are eaten outside Israel and receive the ground-produce blessing."
         },
         {
           "cat": "statement",
-          "start": "g277",
-          "end": "g289",
-          "en": "Rav Sheshet and Rava differ whether chewed peppers need a blessing."
+          "start": "g283",
+          "end": "g291",
+          "en": "Rav Sheshet and Rava differ over a blessing on chewed pepper."
         },
         {
           "cat": "proof",
-          "start": "g290",
-          "end": "g305",
-          "en": "Rava exempts chewed pepper or ginger from Yom Kippur liability."
+          "start": "g292",
+          "end": "g306",
+          "en": "Rava likewise exempts one who chews pepper or ginger on Yom Kippur."
         },
         {
           "cat": "attack",
-          "start": "g306",
-          "end": "g359",
-          "en": "A baraita treats pepper as edible fruit subject to orla and part of Israel’s abundance."
+          "start": "g307",
+          "end": "g360",
+          "en": "A baraita treats pepper as edible fruit subject to orla."
         },
         {
           "cat": "defense",
-          "start": "g360",
-          "end": "g367",
-          "en": "Fresh peppers are edible; dry ones are not treated as food here."
+          "start": "g361",
+          "end": "g366",
+          "en": "Fresh pepper is edible; dry pepper is not treated as food here."
         },
         {
           "cat": "attack",
-          "start": "g368",
-          "end": "g384",
-          "en": "The Sages cite edible Indian ginger blessed as ground produce against the Yom Kippur exemption."
+          "start": "g367",
+          "end": "g387",
+          "en": "The Sages challenge the ginger exemption with a blessing on edible Indian ginger."
         },
         {
           "cat": "defense",
-          "start": "g385",
-          "end": "g394",
+          "start": "g388",
+          "end": "g393",
           "en": "Fresh ginger differs from dry ginger."
         },
         {
           "cat": "statement",
-          "start": "g395",
+          "start": "g394",
           "end": "g407",
           "en": "Rav Yehuda and Rav Kahana dispute the blessing for a cooked grain dish."
         },
@@ -17767,33 +18085,39 @@
           "en": "For plain pounded grain all agree on the grain blessing; the dispute concerns a honey mixture."
         },
         {
-          "cat": "attack",
+          "cat": "statement",
           "start": "g420",
-          "end": "g432",
-          "en": "Rav Yehuda treats the honey as primary, while Rav Kahana treats grain as primary."
+          "end": "g426",
+          "en": "Rav Yehuda treats the honey as primary."
+        },
+        {
+          "cat": "statement",
+          "start": "g427",
+          "end": "g435",
+          "en": "Rav Kahana treats the grain as primary."
         },
         {
           "cat": "proof",
-          "start": "g433",
+          "start": "g436",
           "end": "g455",
-          "en": "Rav Yosef supports Rav Kahana from Rav and Shmuel: any dish containing the five grains gets their blessing."
+          "en": "Rav Yosef supports Rav Kahana: any dish containing one of the five grains receives the grain blessing."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g456",
-          "end": "g480",
-          "en": "Why do Rav and Shmuel separately say “contains grain” and “is grain”?"
+          "end": "g485",
+          "en": "Rav and Shmuel are quoted with separate formulas for a food containing grain and one made of grain."
         },
         {
           "cat": "answer",
-          "start": "g481",
+          "start": "g486",
           "end": "g500",
-          "en": "The second formula establishes grain’s blessing alone; the first extends it to mixtures."
+          "en": "Both formulas are needed: without the first, the rule might seem limited to grain eaten alone."
         }
       ]
     },
     "37a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "bda2fa2d",
@@ -17898,7 +18222,7 @@
           "cat": "attack",
           "start": "g347",
           "end": "g350",
-          "en": "Another baraita denies the special after-blessing."
+          "en": "Another baraita says rice gets no after-blessing at all."
         },
         {
           "cat": "defense",
@@ -17939,7 +18263,7 @@
       ]
     },
     "37b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "003266e3",
@@ -18065,14 +18389,20 @@
           "en": "Rava requires that the crumbs still look like bread."
         },
         {
-          "cat": "attack",
+          "cat": "statement",
           "start": "g304",
           "end": "g315",
           "en": "Authorities disagree whether terokanin requires separating hallah."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g316",
+          "end": "g317",
+          "en": "What is terokanin?"
+        },
+        {
+          "cat": "answer",
+          "start": "g318",
           "end": "g321",
           "en": "Abaye identifies terokanin as a ground-oven preparation."
         },
@@ -18083,8 +18413,14 @@
           "en": "Abaye says terita is exempt from hallah."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g328",
+          "end": "g329",
+          "en": "What is terita?"
+        },
+        {
+          "cat": "answer",
+          "start": "g330",
           "end": "g342",
           "en": "Terita is variously described as poured batter, Indian bread, or bread for kutah."
         },
@@ -18285,7 +18621,7 @@
       ]
     },
     "38b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "eac20e92",
@@ -18336,7 +18672,7 @@
           "cat": "defense",
           "start": "g90",
           "end": "g109",
-          "en": "Rav Hisda distinguishes vegetables improved by boiling from those diminished by it."
+          "en": "Rav Ḥisda says boiling changes each vegetable’s blessing from ground-fruit to general, or the reverse."
         },
         {
           "cat": "statement",
@@ -18449,7 +18785,7 @@
       ]
     },
     "39a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "984fb2e6",
@@ -18554,7 +18890,7 @@
           "cat": "question",
           "start": "g310",
           "end": "g323",
-          "en": "Is dill broth meant for flavor or merely to remove residue?"
+          "en": "Is dill broth meant for flavor or merely to remove a bad smell?"
         },
         {
           "cat": "proof",
@@ -18929,7 +19265,7 @@
       ]
     },
     "40b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "fd7e59b3",
@@ -19016,7 +19352,7 @@
           "cat": "defense",
           "start": "g219",
           "end": "g245",
-          "en": "Rav teaches that even a vernacular paraphrase of the formula can suffice afterward."
+          "en": "Rav teaches that even a vernacular paraphrase of the established wording can suffice."
         },
         {
           "cat": "statement",
@@ -19093,8 +19429,14 @@
         {
           "cat": "question",
           "start": "g452",
+          "end": "g455",
+          "en": "What are novelot?"
+        },
+        {
+          "cat": "answer",
+          "start": "g456",
           "end": "g467",
-          "en": "What are novelot? The amoraim differ between sun-burnt and wind-fallen dates."
+          "en": "The amoraim differ between sun-scorched and wind-fallen dates."
         },
         {
           "cat": "attack",
@@ -19549,7 +19891,7 @@
       ]
     },
     "42b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "33af1163",
@@ -19669,10 +20011,16 @@
           "en": "They may have planned in advance to eat together at a named place."
         },
         {
-          "cat": "question",
+          "cat": "statement",
           "start": "g382",
+          "end": "g399",
+          "en": "After Rav’s funeral, his students arrange a meal by the river."
+        },
+        {
+          "cat": "question",
+          "start": "g400",
           "end": "g423",
-          "en": "Rav’s students face the same doubt after arranging to eat at a river."
+          "en": "They cannot decide whether arranging the meal together counts like reclining."
         },
         {
           "cat": "statement",
@@ -19853,7 +20201,7 @@
       ]
     },
     "43b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "71f4ee3c",
@@ -20024,7 +20372,7 @@
           "cat": "statement",
           "start": "g506",
           "end": "g525",
-          "en": "Perfume in the market is restricted where it raises suspicion of sexual impropriety."
+          "en": "The concern about perfume in the market applies where men are suspected of sex with men."
         },
         {
           "cat": "statement",
@@ -20095,7 +20443,7 @@
       ]
     },
     "44a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "3736ad62",
@@ -20170,7 +20518,7 @@
           "cat": "statement",
           "start": "g223",
           "end": "g236",
-          "en": "R. Yohanan says the same of a meal without a cooked dish."
+          "en": "R. Yoḥanan says the same of a meal without something sharp to eat."
         },
         {
           "cat": "statement",
@@ -20253,8 +20601,14 @@
         {
           "cat": "proof",
           "start": "g440",
-          "end": "g454",
+          "end": "g452",
           "en": "Rav Dimi cites Rav’s New Moon formula as a precedent for naming two themes."
+        },
+        {
+          "cat": "question",
+          "start": "g453",
+          "end": "g454",
+          "en": "How should the fruit blessing conclude here?"
         },
         {
           "cat": "statement",
@@ -20283,7 +20637,7 @@
       ]
     },
     "44b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "df462f04",
@@ -20370,7 +20724,7 @@
           "cat": "statement",
           "start": "g166",
           "end": "g206",
-          "en": "A baraita lists the bodily effects of spleen, leeks, vegetables, small creatures, cabbage, beets, and turnips."
+          "en": "A baraita lists bodily effects of spleen, leeks, raw vegetables, immature animals, cabbage, beets, and turnips."
         },
         {
           "cat": "question",
@@ -21005,7 +21359,7 @@
       ]
     },
     "46b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ce2d8265",
@@ -21158,7 +21512,7 @@
           "cat": "statement",
           "start": "g342",
           "end": "g348",
-          "en": "A baraita begins a rule about when diners should not defer to rank."
+          "en": "A baraita says formal precedence is not observed on roads or bridges."
         }
       ]
     },
@@ -21885,7 +22239,7 @@
       ]
     },
     "49a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "92dd732a",
@@ -21900,13 +22254,13 @@
           "cat": "statement",
           "start": "g4",
           "end": "g22",
-          "en": "R. Abba requires thanksgiving in the land blessing and condemns omitting it."
+          "en": "R. Abba requires thanksgiving at the start and end of the land blessing; even an abbreviated version must retain one mention."
         },
         {
           "cat": "statement",
           "start": "g23",
           "end": "g36",
-          "en": "Ending the land or Jerusalem blessing with an unrelated formula shows ignorance."
+          "en": "These endings for the land and Jerusalem blessings are criticized here as improper."
         },
         {
           "cat": "statement",
@@ -21954,7 +22308,7 @@
           "cat": "attack",
           "start": "g147",
           "end": "g158",
-          "en": "Rav Hisda cites Rabbi’s ban on ending a blessing with two themes."
+          "en": "Rav Hisda challenges the double ending by citing Rabbi’s rule against closing a blessing with two themes."
         },
         {
           "cat": "statement",
@@ -21987,10 +22341,28 @@
           "en": "It means the land producing fruit."
         },
         {
-          "cat": "defense",
+          "cat": "attack",
           "start": "g182",
+          "end": "g184",
+          "en": "Levi cites the ending that names Israel and the festivals."
+        },
+        {
+          "cat": "defense",
+          "start": "g185",
+          "end": "g187",
+          "en": "Israel sanctifies the festivals, making the ending one connected theme."
+        },
+        {
+          "cat": "attack",
+          "start": "g188",
+          "end": "g191",
+          "en": "Levi cites the ending that names Israel and new moons."
+        },
+        {
+          "cat": "defense",
+          "start": "g192",
           "end": "g195",
-          "en": "Israel sanctifies the festivals and new moons, so each formula is one theme."
+          "en": "Israel sanctifies new moons, again linking the two parts."
         },
         {
           "cat": "attack",
@@ -22047,22 +22419,52 @@
           "en": "Rav Nahman always allows “builds Jerusalem,” linking its rebuilding to Israel’s ingathering."
         },
         {
-          "cat": "statement",
+          "cat": "question",
           "start": "g275",
-          "end": "g310",
-          "en": "Rav Hisda recalls Rav Sheshet objecting to his Grace at the Exilarch’s house."
+          "end": "g283",
+          "en": "R. Zeira invites Rav Hisda to teach."
         },
         {
           "cat": "answer",
+          "start": "g284",
+          "end": "g291",
+          "en": "Rav Hisda says he has not mastered Grace himself, so cannot teach it."
+        },
+        {
+          "cat": "question",
+          "start": "g292",
+          "end": "g295",
+          "en": "R. Zeira asks what happened."
+        },
+        {
+          "cat": "statement",
+          "start": "g296",
+          "end": "g310",
+          "en": "Rav Hisda recalls Rav Sheshet stretching his neck toward him at the Exilarch’s house."
+        },
+        {
+          "cat": "question",
           "start": "g311",
+          "end": "g311",
+          "en": "R. Zeira asks why Rav Sheshet reacted that way."
+        },
+        {
+          "cat": "answer",
+          "start": "g312",
           "end": "g319",
-          "en": "He had omitted covenant, Torah, and sovereignty."
+          "en": "Rav Hisda says he omitted covenant, Torah, and kingship."
+        },
+        {
+          "cat": "question",
+          "start": "g320",
+          "end": "g322",
+          "en": "R. Zeira asks why Rav Hisda omitted those themes."
         },
         {
           "cat": "defense",
-          "start": "g320",
+          "start": "g323",
           "end": "g349",
-          "en": "He relied on Rav, who said these themes are not required because they do not apply to every diner."
+          "en": "Rav Hisda cites Rav’s view that omission still fulfills Grace because those themes do not apply to women or slaves."
         },
         {
           "cat": "attack",
@@ -22110,13 +22512,37 @@
           "cat": "statement",
           "start": "g457",
           "end": "g488",
-          "en": "Rav Giddel gives an abridged Shabbat formula when Shabbat was omitted in Grace."
+          "en": "Rav Giddel gives an added Shabbat blessing when Shabbat was omitted from Grace."
+        },
+        {
+          "cat": "question",
+          "start": "g489",
+          "end": "g492",
+          "en": "Rav Huna asks who taught the Shabbat formula."
+        },
+        {
+          "cat": "answer",
+          "start": "g493",
+          "end": "g493",
+          "en": "Rav Giddel attributes it to Rav."
         },
         {
           "cat": "statement",
-          "start": "g489",
+          "start": "g494",
+          "end": "g515",
+          "en": "Rav Giddel gives a parallel added blessing when a festival was omitted."
+        },
+        {
+          "cat": "question",
+          "start": "g516",
+          "end": "g518",
+          "en": "Rav Huna asks who taught the festival formula."
+        },
+        {
+          "cat": "answer",
+          "start": "g519",
           "end": "g519",
-          "en": "He gives a parallel formula when a festival was omitted."
+          "en": "Rav Giddel again attributes it to Rav."
         },
         {
           "cat": "statement",
@@ -22128,12 +22554,12 @@
           "cat": "statement",
           "start": "g559",
           "end": "g569",
-          "en": "The next account begins with Rav Nahman’s omission of a special Grace formula."
+          "en": "Giddel bar Minyomi stands before Rav Nahman when Rav Nahman errs in Grace."
         }
       ]
     },
     "49b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "1cca0ffa",
@@ -22141,20 +22567,32 @@
         {
           "cat": "statement",
           "start": "g0",
+          "end": "g1",
+          "en": "Rav Nahman returns to the beginning of Grace."
+        },
+        {
+          "cat": "question",
+          "start": "g2",
+          "end": "g8",
+          "en": "Giddel asks why he did so."
+        },
+        {
+          "cat": "answer",
+          "start": "g9",
           "end": "g18",
-          "en": "Rav Nahman repeats Grace after omitting Shabbat, following Rav’s rule."
+          "en": "Rav Nahman cites Rav’s rule to restart after an error."
         },
         {
           "cat": "attack",
           "start": "g19",
-          "end": "g29",
-          "en": "Rav Huna gives a short replacement blessing for an omission."
+          "end": "g28",
+          "en": "Giddel challenges this with Rav Huna’s shorter added blessing."
         },
         {
           "cat": "defense",
-          "start": "g30",
+          "start": "g29",
           "end": "g53",
-          "en": "That replacement applies only before beginning the final blessing."
+          "en": "Rav Nahman answers that the shorter blessing works only before starting the final blessing."
         },
         {
           "cat": "statement",
@@ -22238,7 +22676,7 @@
           "cat": "statement",
           "start": "g299",
           "end": "g320",
-          "en": "The mishna gives different zimmun invitations for groups of three or ten."
+          "en": "The mishna distinguishes the leader’s invitation for three and ten diners, with or without the leader counted."
         },
         {
           "cat": "statement",
@@ -22268,7 +22706,7 @@
           "cat": "statement",
           "start": "g413",
           "end": "g419",
-          "en": "R. Yishmael specifies the synagogue response “bless the blessed Lord.”"
+          "en": "R. Yishmael specifies the synagogue invitation, “Bless the Lord who is blessed.”"
         },
         {
           "cat": "statement",
@@ -22291,7 +22729,7 @@
       ]
     },
     "50a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "6023ed19",
@@ -22468,7 +22906,7 @@
           "cat": "attack",
           "start": "g420",
           "end": "g433",
-          "en": "Rava chides him for disputing customary wording that accommodates both opinions."
+          "en": "Rava rebukes Rafram for taking up the dispute when common practice follows R. Yishmael."
         },
         {
           "cat": "statement",
@@ -22515,19 +22953,19 @@
         {
           "cat": "defense",
           "start": "g557",
-          "end": "g568",
-          "en": "Rav Hisda limits this to original groups of at least three."
+          "end": "g567",
+          "en": "Rav Hisda limits this to people who came from three groups of three."
         },
         {
           "cat": "statement",
-          "start": "g569",
+          "start": "g568",
           "end": "g569",
           "en": "Rava begins a further qualification on the next daf."
         }
       ]
     },
     "50b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "3286bb33",
@@ -22608,7 +23046,7 @@
           "cat": "answer",
           "start": "g159",
           "end": "g162",
-          "en": "It can be used in a medicinal drink."
+          "en": "Undiluted wine can be used in a drink made with caryota."
         },
         {
           "cat": "statement",
@@ -22617,10 +23055,16 @@
           "en": "A baraita forbids using bread in ways that may soil or disrespect it."
         },
         {
-          "cat": "attack",
+          "cat": "statement",
           "start": "g189",
+          "end": "g209",
+          "en": "Mar Zutra throws fruit toward Rav Ashi during their meal."
+        },
+        {
+          "cat": "attack",
+          "start": "g210",
           "end": "g220",
-          "en": "Rav Ashi challenges Mar Zutra for throwing fruit, citing a ban on throwing food."
+          "en": "Rav Ashi challenges him with a baraita against throwing food."
         },
         {
           "cat": "defense",
@@ -22673,7 +23117,7 @@
       ]
     },
     "51a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "ed4bf258",
@@ -22700,7 +23144,7 @@
           "cat": "answer",
           "start": "g40",
           "end": "g54",
-          "en": "Rav Hisda says a missed blessing should not be compounded by continuing unblessed."
+          "en": "Rav Hisda rejects a blessing after eating, comparing it to eating more garlic to remedy its smell."
         },
         {
           "cat": "proof",
@@ -22832,7 +23276,7 @@
           "cat": "statement",
           "start": "g479",
           "end": "g497",
-          "en": "Sages adorn the cup with students or other cups, with further qualifications."
+          "en": "Rav Yehuda surrounds the cup with students and Rav Hisda with small cups; the others qualify its wine and timing."
         },
         {
           "cat": "statement",
@@ -22861,7 +23305,7 @@
       ]
     },
     "51b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "17bc2c12",
@@ -22891,10 +23335,22 @@
           "en": "Sending the cup home conveys blessing to one’s wife."
         },
         {
-          "cat": "attack",
+          "cat": "statement",
           "start": "g40",
+          "end": "g55",
+          "en": "Ulla eats at Rav Nahman’s home and gives Rav Nahman the cup of Grace."
+        },
+        {
+          "cat": "statement",
+          "start": "g56",
+          "end": "g64",
+          "en": "Rav Nahman asks Ulla to send the cup to Yalta."
+        },
+        {
+          "cat": "defense",
+          "start": "g65",
           "end": "g95",
-          "en": "Ulla declines Rav Nahman’s request to send Yalta the cup, arguing that blessing flows through the man."
+          "en": "Ulla cites R. Yohanan’s reading that a woman’s blessing comes through the man’s blessing."
         },
         {
           "cat": "proof",
@@ -23038,12 +23494,12 @@
           "cat": "answer",
           "start": "g545",
           "end": "g554",
-          "en": "The teaching may predate that proclamation or have another role, continued on the next daf."
+          "en": "The ruling may have been taught before or after the Divine Voice; the latter case continues on the next daf."
         }
       ]
     },
     "52a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "050acf5a",
@@ -23172,7 +23628,7 @@
           "cat": "proof",
           "start": "g287",
           "end": "g317",
-          "en": "Beit Shammai wash before mixing wine, lest impure hand moisture contaminate the cup."
+          "en": "Beit Shammai wash first: liquid on the cup’s outside could become impure from unwashed hands and then defile the cup."
         },
         {
           "cat": "question",
@@ -23190,7 +23646,7 @@
           "cat": "proof",
           "start": "g333",
           "end": "g357",
-          "en": "Beit Hillel mix first to avoid moisture from the cup recontaminating washed hands."
+          "en": "Beit Hillel pour first: liquid on washed hands could become impure from the cup and then defile those hands."
         },
         {
           "cat": "question",
@@ -23219,7 +23675,7 @@
       ]
     },
     "52b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "1cd0eaed",
@@ -23228,7 +23684,7 @@
           "cat": "proof",
           "start": "g0",
           "end": "g8",
-          "en": "The vessel’s exterior alone may be impure while its interior and handles remain pure."
+          "en": "An impure exterior leaves the vessel’s interior and handles pure; impurity inside makes the whole vessel impure."
         },
         {
           "cat": "question",
@@ -23315,10 +23771,16 @@
           "en": "A second-degree table affects ordinary food only through liquids."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g156",
+          "end": "g157",
+          "en": "What divides the schools on use of a table with second-degree impurity?"
+        },
+        {
+          "cat": "answer",
+          "start": "g158",
           "end": "g167",
-          "en": "Beit Shammai avoid a second-degree table because priests might use it for teruma."
+          "en": "Beit Shammai avoid it lest it be used by people eating teruma."
         },
         {
           "cat": "answer",
@@ -23363,10 +23825,16 @@
           "en": "R. Yohanan permits discarding crumbs smaller than an olive-bulk."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g287",
+          "end": "g288",
+          "en": "What divides the schools on clearing the table before washing?"
+        },
+        {
+          "cat": "answer",
+          "start": "g289",
           "end": "g300",
-          "en": "The houses differ on whether an unlearned attendant may serve."
+          "en": "Beit Hillel bar an unlearned attendant; Beit Shammai permit one."
         },
         {
           "cat": "statement",
@@ -23420,7 +23888,7 @@
           "cat": "question",
           "start": "g486",
           "end": "g498",
-          "en": "Why are gentile spices excluded from the blessing, unlike the non-resting flame?"
+          "en": "The gentile’s flame has not rested; why are the spices excluded too?"
         },
         {
           "cat": "answer",
@@ -23679,7 +24147,7 @@
       ]
     },
     "53b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "de46d988",
@@ -23742,7 +24210,7 @@
           "cat": "answer",
           "start": "g129",
           "end": "g147",
-          "en": "The benefit must allow distinguishing similar coins or weights."
+          "en": "Actual benefit means enough light to distinguish coins or the markings on coins."
         },
         {
           "cat": "statement",
@@ -23832,7 +24300,7 @@
           "cat": "answer",
           "start": "g441",
           "end": "g458",
-          "en": "The rule concerns one who did not eat with the blessing group."
+          "en": "They allow amen without the full blessing when the listener did not eat with the group and need not discharge Grace."
         },
         {
           "cat": "statement",
@@ -23868,7 +24336,7 @@
           "cat": "answer",
           "start": "g533",
           "end": "g554",
-          "en": "Answer only when they recite to fulfill an obligation, not during mere practice."
+          "en": "Do not answer amen to children practicing blessings; answer when they recite the haftarah blessing."
         },
         {
           "cat": "statement",
@@ -24285,7 +24753,7 @@
       ]
     },
     "55a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "52c5ff6b",
@@ -24414,7 +24882,7 @@
           "cat": "statement",
           "start": "g619",
           "end": "g634",
-          "en": "Rav Hisda says any dream is preferable to a fast, and an uninterpreted dream resembles unread mail."
+          "en": "Rav Hisda says a dream without a fast has no force and likens an uninterpreted dream to unread mail."
         },
         {
           "cat": "statement",
@@ -24461,7 +24929,7 @@
       ]
     },
     "55b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "7fb5e9cd",
@@ -24506,7 +24974,7 @@
           "cat": "answer",
           "start": "g131",
           "end": "g138",
-          "en": "Others saw troubling dreams about David; he did not see them himself."
+          "en": "The righteous person does not see the troubling dream, but others dream it about him."
         },
         {
           "cat": "attack",
@@ -24620,7 +25088,7 @@
           "cat": "proof",
           "start": "g624",
           "end": "g643",
-          "en": "A verse warns against rejoicing at an enemy’s fall, supporting Rava’s hope that such joy would end his suffering."
+          "en": "Rava hopes an enemy’s joy will prompt God to turn wrath away, as the verse warns."
         },
         {
           "cat": "statement",
@@ -24721,7 +25189,7 @@
       ]
     },
     "56a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "7f38ed30",
@@ -24904,7 +25372,7 @@
           "cat": "answer",
           "start": "g370",
           "end": "g381",
-          "en": "He predicts Abaye’s business will rise but Rava’s wares will sell cheaply."
+          "en": "He predicts Abaye’s business will rise like a palm and Rava’s wares will be sweet as dates."
         },
         {
           "cat": "question",
@@ -25547,7 +26015,7 @@
       ]
     },
     "57a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "38adcfc8",
@@ -25718,7 +26186,7 @@
           "cat": "statement",
           "start": "g461",
           "end": "g475",
-          "en": "Roosters signify sons, while a hen signifies a fine garden and rejoicing."
+          "en": "Roosters signify sons; a hen signifies a fine upbringing of children and joy."
         },
         {
           "cat": "statement",
@@ -25790,7 +26258,7 @@
           "cat": "statement",
           "start": "g640",
           "end": "g664",
-          "en": "Another account distinguishes their positions by whether a drum hung in the marsh dream."
+          "en": "Another account distinguishes their positions by whether the dreamer had a drum with him."
         },
         {
           "cat": "proof",
@@ -25849,7 +26317,7 @@
       ]
     },
     "57b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "97918e9c",
@@ -25900,7 +26368,7 @@
           "cat": "statement",
           "start": "g122",
           "end": "g131",
-          "en": "Animals are generally auspicious in dreams except an elephant, monkey, or ape."
+          "en": "Animals are generally favorable in dreams except an elephant, a monkey, or a long-tailed ape."
         },
         {
           "cat": "attack",
@@ -25948,7 +26416,7 @@
           "cat": "statement",
           "start": "g188",
           "end": "g205",
-          "en": "Colors are favorable except tekhelet; birds are favorable except three named nocturnal birds."
+          "en": "Colors are favorable except tekhelet; the excluded flying creatures are the owl, horned owl, and bat."
         },
         {
           "cat": "statement",
@@ -25960,13 +26428,13 @@
           "cat": "statement",
           "start": "g212",
           "end": "g222",
-          "en": "Three foods enter the body without benefiting it: cherries, poor dates, and unripe dates."
+          "en": "Three foods enter the body without benefiting it: melilot, date berries, and unripe dates."
         },
         {
           "cat": "statement",
           "start": "g223",
           "end": "g234",
-          "en": "Washing, anointing, and bodily use benefit the body without entering it."
+          "en": "Washing, anointing, and bodily functions benefit the body without entering it."
         },
         {
           "cat": "statement",
@@ -26139,7 +26607,7 @@
       ]
     },
     "58a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "12d74c30",
@@ -26255,8 +26723,14 @@
         {
           "cat": "question",
           "start": "g445",
+          "end": "g451",
+          "en": "The skeptic asks how Rav Sheshet knew the king had arrived."
+        },
+        {
+          "cat": "answer",
+          "start": "g452",
           "end": "g458",
-          "en": "The skeptic asks how Rav Sheshet knew."
+          "en": "Rav Sheshet says earthly kingship resembles heavenly kingship."
         },
         {
           "cat": "proof",
@@ -26297,12 +26771,12 @@
         {
           "cat": "question",
           "start": "g595",
-          "end": "g600",
-          "en": "The officials ask why R. Sheila did not execute the man if the charge was proved."
+          "end": "g601",
+          "en": "The officials say the charge would make the man liable to death."
         },
         {
           "cat": "answer",
-          "start": "g601",
+          "start": "g602",
           "end": "g620",
           "en": "R. Sheila says Jews in exile lack authority to execute and leaves judgment to the court."
         },
@@ -26617,7 +27091,7 @@
       ]
     },
     "59a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "1c203eb6",
@@ -26728,7 +27202,7 @@
           "cat": "statement",
           "start": "g263",
           "end": "g274",
-          "en": "Rav Aha says strong lightning in a cloud breaks hailstones."
+          "en": "Rav Aha says a strong lightning flash strikes a cloud and shatters it into hailstones."
         },
         {
           "cat": "statement",
@@ -26767,16 +27241,34 @@
           "en": "Abaye says gales do not last two hours, linking this to a verse about trouble."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g340",
-          "end": "g346",
-          "en": "Longer seeming gales have brief breaks between gusts."
+          "end": "g343",
+          "en": "Why do gales sometimes seem to last longer?"
         },
         {
           "cat": "answer",
+          "start": "g344",
+          "end": "g346",
+          "en": "They pause briefly between gusts."
+        },
+        {
+          "cat": "statement",
           "start": "g347",
+          "end": "g354",
+          "en": "The mishna gives a blessing for lightning."
+        },
+        {
+          "cat": "question",
+          "start": "g355",
+          "end": "g356",
+          "en": "What does its word for lightning mean?"
+        },
+        {
+          "cat": "answer",
+          "start": "g357",
           "end": "g359",
-          "en": "Rava identifies the mishna’s lightning as a flash of light."
+          "en": "Rava identifies it as a flash."
         },
         {
           "cat": "statement",
@@ -26785,10 +27277,16 @@
           "en": "Rava lists certain lightning and cloud formations as ominous."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g383",
+          "end": "g385",
+          "en": "What follows from the warning about these cloud and lightning formations?"
+        },
+        {
+          "cat": "answer",
+          "start": "g386",
           "end": "g395",
-          "en": "Their significance is to prompt prayer, and the warning applies at night, not in the morning."
+          "en": "One should pray; the warning applies at night, while morning signs carry no force."
         },
         {
           "cat": "proof",
@@ -26883,7 +27381,7 @@
       ]
     },
     "59b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "dcb98ced",
@@ -26976,7 +27474,7 @@
           "cat": "answer",
           "start": "g225",
           "end": "g237",
-          "en": "Both cases involve seeing rain: the longer blessing is for a little, the mishna’s for much."
+          "en": "Both cases involve seeing rain: the mishna’s formula is for a little rain, the longer thanksgiving for much."
         },
         {
           "cat": "answer",
@@ -27047,7 +27545,7 @@
       ]
     },
     "60a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "bb3f3356",
@@ -27097,12 +27595,12 @@
         {
           "cat": "answer",
           "start": "g157",
-          "end": "g160",
+          "end": "g161",
           "en": "The strength of the lenient position is preferred."
         },
         {
           "cat": "answer",
-          "start": "g161",
+          "start": "g162",
           "end": "g185",
           "en": "A breached dam harms the land now, though later sediment may improve it, so one blesses for present harm."
         },
@@ -27453,7 +27951,7 @@
       ]
     },
     "61a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "db7d23af",
@@ -27642,7 +28140,7 @@
           "cat": "statement",
           "start": "g638",
           "end": "g658",
-          "en": "R. Yohanan ranks walking behind a lion, woman, idolatry, and a praying synagogue in increasing concern."
+          "en": "R. Yohanan ranks walking behind a lion, a woman, an idolater, and a praying synagogue in increasing concern."
         },
         {
           "cat": "defense",
@@ -27677,7 +28175,7 @@
       ]
     },
     "61b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "daa9b546",
@@ -27758,7 +28256,7 @@
           "cat": "answer",
           "start": "g234",
           "end": "g267",
-          "en": "R. Akiva tells of fish fleeing nets and a fox asking them to leave the river."
+          "en": "R. Akiva begins a parable: fish flee from nets, and a fox asks why."
         },
         {
           "cat": "statement",
@@ -27785,10 +28283,16 @@
           "en": "R. Akiva and Pappos are soon arrested and imprisoned together."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g347",
+          "end": "g352",
+          "en": "R. Akiva asks Pappos why he was arrested."
+        },
+        {
+          "cat": "answer",
+          "start": "g353",
           "end": "g368",
-          "en": "Pappos says R. Akiva was arrested for Torah while he himself was arrested for idle matters."
+          "en": "Pappos says R. Akiva was arrested for Torah, while he himself was arrested for idle matters."
         },
         {
           "cat": "statement",
@@ -27901,7 +28405,7 @@
       ]
     },
     "62a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "73b9647f",
@@ -28089,12 +28593,12 @@
         {
           "cat": "attack",
           "start": "g456",
-          "end": "g503",
+          "end": "g502",
           "en": "Rav’s advice and examples of Rava and R. Zeira challenge a literal same-place reading."
         },
         {
           "cat": "answer",
-          "start": "g504",
+          "start": "g503",
           "end": "g510",
           "en": "The rule means retaining daytime modesty at night."
         },
@@ -28117,15 +28621,21 @@
           "en": "Ben Azzai gives similar timing advice and warns against sitting before preparing the body."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g567",
+          "end": "g573",
+          "en": "What can someone do if he sat before feeling the need to relieve himself?"
+        },
+        {
+          "cat": "answer",
+          "start": "g574",
           "end": "g595",
-          "en": "For someone who reversed the order, the text gives an incantation against sorcery."
+          "en": "On rising, the text gives an incantation against sorcery."
         }
       ]
     },
     "62b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "86d3304a",
@@ -28176,7 +28686,7 @@
           "cat": "proof",
           "start": "g164",
           "end": "g195",
-          "en": "R. Elazar is pushed from a bathroom by a Roman, who is then killed by a snake; he cites Isaiah."
+          "en": "R. Elazar is pushed from a bathroom by a Persian, who is then killed by a snake; he cites Isaiah."
         },
         {
           "cat": "question",
@@ -28337,7 +28847,7 @@
       ]
     },
     "63a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "44e91753",
@@ -28430,7 +28940,7 @@
           "cat": "answer",
           "start": "g277",
           "end": "g294",
-          "en": "Bar Kappara urges teaching a clean, easy craft; Rav Hisda names gem cutting."
+          "en": "Bar Kappara urges teaching a clean, easy craft; Rav Hisda names needle stitching."
         },
         {
           "cat": "proof",
@@ -28508,7 +29018,7 @@
           "cat": "statement",
           "start": "g564",
           "end": "g586",
-          "en": "Hanina publicly praises their scholarship and priestly ancestry."
+          "en": "Hanina publicly praises their scholarship and their ancestors’ Temple service."
         },
         {
           "cat": "statement",
@@ -28561,7 +29071,7 @@
       ]
     },
     "63b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "b1e56e21",
@@ -28570,7 +29080,7 @@
           "cat": "statement",
           "start": "g0",
           "end": "g23",
-          "en": "The scholars warn exile communities that rejecting Israel’s calendar authority severs their religious unity."
+          "en": "The warning says that rejecting the Jerusalem calendar would amount to declaring no share in Israel’s God."
         },
         {
           "cat": "answer",
@@ -28690,7 +29200,7 @@
           "cat": "answer",
           "start": "g505",
           "end": "g517",
-          "en": "The cream of Torah comes to one who labors over it from youth."
+          "en": "The cream of Torah belongs to one who gives up even the milk once nursed from his mother for its sake."
         },
         {
           "cat": "answer",
@@ -28762,12 +29272,12 @@
           "cat": "answer",
           "start": "g778",
           "end": "g791",
-          "en": "Rav Yehuda bar Zevida identifies extraordinary births in his household, continued next daf."
+          "en": "Rav Yehuda bar Zevida says Oved-edom’s mother-in-law and eight daughters-in-law each bore six children in one pregnancy."
         }
       ]
     },
     "64a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "a81714c9",
@@ -28776,7 +29286,7 @@
           "cat": "proof",
           "start": "g0",
           "end": "g39",
-          "en": "Chronicles enumerates Oved-edom’s children and descendants and calls his large household a divine blessing."
+          "en": "Chronicles names Oved-edom’s eighth son and counts sixty-two sons and brothers, calling his household blessed by God."
         },
         {
           "cat": "statement",
@@ -28833,10 +29343,16 @@
           "en": "A verse describes a meal with Moses and the elders as eaten before God."
         },
         {
-          "cat": "answer",
+          "cat": "question",
           "start": "g182",
+          "end": "g189",
+          "en": "Did the elders eat before God, rather than before Moses?"
+        },
+        {
+          "cat": "answer",
+          "start": "g190",
           "end": "g203",
-          "en": "Eating with a Torah scholar is likened to enjoying the Divine Presence."
+          "en": "A meal shared with a Torah scholar is likened to enjoying the Divine Presence."
         },
         {
           "cat": "proof",
@@ -28872,7 +29388,7 @@
           "cat": "proof",
           "start": "g322",
           "end": "g348",
-          "en": "R. Elazar says Torah scholars increase peace, reading “children” as “builders.”"
+          "en": "R. Elazar quotes R. Hanina: Torah scholars increase peace, reading “your children” as “your builders.”"
         },
         {
           "cat": "proof",
@@ -28889,58 +29405,70 @@
       ]
     },
     "2a": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "c0f897f3",
       "ranges": [
         {
-          "cat": "statement",
           "start": "m0",
-          "end": "m15",
-          "en": "Opening position: the Shema may be read from the time priests enter to eat Terumah until the first watch, per R. Eliezer."
+          "end": "m3",
+          "cat": "question",
+          "en": "Asks when the evening Shema may be recited; the opening word appears in the chapter heading."
         },
         {
-          "cat": "statement",
+          "start": "m4",
+          "end": "m15",
+          "cat": "answer",
+          "en": "Rabbi Eliezer sets its time from when priests enter to eat terumah until the end of the first watch."
+        },
+        {
           "start": "m16",
           "end": "m19",
-          "en": "The Sages' rival position: the deadline is midnight."
+          "cat": "statement",
+          "en": "The Sages set midnight as the deadline."
         },
         {
-          "cat": "statement",
           "start": "m20",
           "end": "m26",
-          "en": "Rabban Gamaliel's position: the deadline is the rise of dawn."
-        },
-        {
           "cat": "statement",
+          "en": "Rabban Gamliel allows recitation until dawn."
+        },
+        {
           "start": "m27",
-          "end": "m34",
-          "en": "Anecdote: Gamaliel's sons come home late from a feast and report they missed the reading."
+          "end": "m37",
+          "cat": "statement",
+          "en": "His sons return from a feast and say they have not recited the Shema."
         },
         {
+          "start": "m38",
+          "end": "m47",
           "cat": "answer",
-          "start": "m35",
-          "end": "m58",
-          "en": "Gamaliel rules they must still read before dawn, and generalizes this to every case the Sages call midnight."
+          "en": "He tells them to recite it if dawn has not yet arrived."
         },
         {
-          "cat": "proof",
-          "start": "m59",
+          "start": "m48",
+          "end": "m63",
+          "cat": "statement",
+          "en": "A midnight deadline set by the Sages still permits fulfillment until dawn."
+        },
+        {
+          "start": "m64",
           "end": "m80",
-          "en": "Gamaliel supports his ruling with offerings whose burning or eating must finish by dawn."
+          "cat": "statement",
+          "en": "The burning of sacrificial portions and eating of one-day offerings also remain possible until dawn."
         },
         {
-          "cat": "question",
           "start": "m81",
-          "end": "m85",
-          "en": "If the law runs to dawn, why would the Sages say midnight at all?"
+          "end": "m86",
+          "cat": "question",
+          "en": "Asks why the Sages stated midnight as the deadline."
         },
         {
-          "cat": "answer",
-          "start": "m86",
+          "start": "m87",
           "end": "m91",
-          "en": "Midnight is set so that a person stays far from transgression."
+          "cat": "answer",
+          "en": "The earlier deadline keeps people away from transgression."
         },
         {
           "cat": "question",
@@ -28949,16 +29477,22 @@
           "en": "Asks where the Tanna's teaching stands, and why the evening Shema is taught before the morning one."
         },
         {
-          "cat": "proof",
           "start": "g14",
-          "end": "g23",
-          "en": "The Tanna's source is the verse about lying down and rising up."
+          "end": "g16",
+          "cat": "answer",
+          "en": "The tanna follows the order of the verse about reciting the Shema."
         },
         {
-          "cat": "answer",
-          "start": "g24",
+          "start": "g17",
+          "end": "g22",
+          "cat": "proof",
+          "en": "The verse lists lying down before rising up."
+        },
+        {
+          "start": "g23",
           "end": "g34",
-          "en": "So the Mishnah's time marker for the bedtime Shema is when priests enter to eat Terumah."
+          "cat": "answer",
+          "en": "He therefore opens with the time for the evening Shema, when priests enter to eat terumah."
         },
         {
           "cat": "answer",
@@ -29003,16 +29537,10 @@
           "en": "It is an incidental teaching: priests eat Terumah from the time the stars appear."
         },
         {
-          "cat": "question",
           "start": "g120",
-          "end": "g122",
-          "en": "Does this not teach something else, namely that a sin-offering does not block the meal?"
-        },
-        {
-          "cat": "answer",
-          "start": "g123",
           "end": "g125",
-          "en": "Yes, the atonement of the sin-offering does not block eating Terumah."
+          "cat": "answer",
+          "en": "The wording also teaches that an atonement offering does not delay a priest’s return to eating terumah."
         },
         {
           "cat": "proof",

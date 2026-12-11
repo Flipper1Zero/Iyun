@@ -9591,22 +9591,22 @@
       ]
     },
     "36b": {
-      "version": 1,
+      "version": 3,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "471edd79",
       "ranges": [
         {
-          "cat": "question",
           "start": "g0",
-          "end": "g10",
-          "en": "Is the verse not meant to exclude items rendered susceptible by regard for sanctity, rather than by liquids?"
+          "end": "g3",
+          "cat": "question",
+          "en": "Asks whether the verses exclude susceptibility created by regard for sanctity."
         },
         {
-          "cat": "answer",
-          "start": "g11",
+          "start": "g4",
           "end": "g49",
-          "en": "Both verses are needed: one teaches corpse impurity and one creeping-animal impurity, since each alone might suggest the other's stringency."
+          "cat": "answer",
+          "en": "The verses address corpse and creeping-animal impurity separately; each requires liquid susceptibility despite a different stringency."
         },
         {
           "cat": "attack",
@@ -9648,7 +9648,7 @@
           "cat": "answer",
           "start": "g138",
           "end": "g152",
-          "en": "Abaye: Resh Lakish's dilemma concerns whether to burn, which applies to rabbinic impurity; he is not asking about abeyance."
+          "en": "Abaye distinguishes rabbinic impurity, which remains in abeyance, from Torah-level impurity, for which burning is considered."
         },
         {
           "cat": "question",
@@ -9663,28 +9663,52 @@
           "en": "Objections from the verse on flesh touching impurity, and from Rabbi Yochanan's derivation that blood of sacrifices is not susceptible unless it mixes with liquids."
         },
         {
-          "cat": "attack",
           "start": "g209",
-          "end": "g236",
-          "en": "Rabbi Yosei bar Rabbi Chanina: household liquids are not enough, so the case must be sacred regard; the reply tries another reading and is rejected."
+          "end": "g223",
+          "cat": "attack",
+          "en": "Temple slaughterhouse liquids do not make food susceptible, undermining that proposed source."
         },
         {
-          "cat": "statement",
-          "start": "g237",
-          "end": "g259",
-          "en": "Shmuel, citing Rav Yehuda: a peace-offering cow was carried over a stream and slaughtered, so its flesh was susceptible through the liquid on it."
+          "start": "g224",
+          "end": "g227",
+          "cat": "defense",
+          "en": "Suggests that the ruling about slaughterhouse liquids might refer only to blood."
         },
         {
+          "start": "g228",
+          "end": "g230",
+          "cat": "attack",
+          "en": "Objects that the ruling speaks of liquids in the plural."
+        },
+        {
+          "start": "g231",
+          "end": "g235",
           "cat": "proof",
-          "start": "g260",
-          "end": "g270",
-          "en": "The verse's latter portion excludes wood and frankincense from impurity, showing that regard for sanctity renders them susceptible."
+          "en": "Infers that regard for sanctity must render the sacrificial flesh susceptible."
         },
         {
-          "cat": "answer",
+          "start": "g236",
+          "end": "g259",
+          "cat": "defense",
+          "en": "Offers Shmuel’s alternative: the animal retained moisture from a stream when slaughtered."
+        },
+        {
+          "start": "g260",
+          "end": "g265",
+          "cat": "proof",
+          "en": "The verse’s repeated “flesh” includes sacred wood and frankincense among items affected by impurity."
+        },
+        {
+          "start": "g266",
+          "end": "g270",
+          "cat": "question",
+          "en": "Asks how inedible wood and frankincense can be treated as food."
+        },
+        {
           "start": "g271",
           "end": "g283",
-          "en": "Conclusion: regard for sanctity renders consecrated items susceptible and makes them food, so the same applies to the dry flour."
+          "cat": "answer",
+          "en": "Regard for sanctity gives these items food status and makes them susceptible, as with the dry flour."
         }
       ]
     },
@@ -18573,7 +18597,7 @@
       ]
     },
     "66b": {
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "textHash": "9f2f3697",
@@ -18636,7 +18660,7 @@
           "cat": "answer",
           "start": "g148",
           "end": "g182",
-          "en": "It excludes creeping creatures in pits, ditches and caves, which may be drunk from and need not be avoided."
+          "en": "The verse includes aquatic creatures in pits, ditches, and caves among those permitted to be eaten with the water."
         },
         {
           "cat": "question",
