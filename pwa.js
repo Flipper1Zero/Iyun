@@ -81,7 +81,7 @@
 /* Site appearance is device-local; text themes in readers remain independent. */
 (function () {
   'use strict';
-  const key = 'iyun-home-design-v1';
+  const key = 'iyun.workspace.appearance.v1';
   const choices = {
     theme: ['blue','night','light','sepia'],
     accent: ['blue','green','gold','purple'],
@@ -89,7 +89,7 @@
   };
   function read() {
     try {
-      const p = JSON.parse(localStorage.getItem(key) || '{}');
+      const p = JSON.parse(localStorage.getItem(key) || localStorage.getItem('iyun-home-design-v1') || '{}');
       return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
     } catch { return {}; }
   }
@@ -103,13 +103,14 @@
     root.dataset.uiAccent = get('accent');
     root.dataset.uiDensity = get('density');
     root.dataset.uiMotion = prefs.motion === false ? 'off' : 'on';
+    if(typeof prefs.customAccent==='string' && /^#[0-9a-f]{6}$/i.test(prefs.customAccent))root.style.setProperty('--workspace-custom-accent',prefs.customAccent);else root.style.removeProperty('--workspace-custom-accent');
     Object.keys(choices).forEach(name => { if (fields[name]) fields[name].value = get(name); });
     if (fields.motion) fields.motion.checked = prefs.motion !== false;
   }
   function set(name, value) {
     // Preserve homepage section ordering and other preferences when saving a single control.
     prefs = {...read(), ...prefs, [name]:value};
-    try { localStorage.setItem(key,JSON.stringify(prefs)); } catch {}
+    try { localStorage.setItem(key,JSON.stringify(prefs)); localStorage.removeItem('iyun-home-design-v1'); } catch {}
     applyAppearance();
   }
   function node(tag, text) {
