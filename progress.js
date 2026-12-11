@@ -5,6 +5,7 @@
   'use strict';
   var PREFIX = 'iyun.progress.';
   var LAST_KEY = PREFIX + 'last';
+  var HISTORY_KEY = 'iyun.reading-history.v1';
 
   // "Bava Kamma" -> "bava-kamma", brachot + berakhot are the same tractate
   function slugFor(title) {
@@ -294,7 +295,7 @@
   }
   // true for the keys the servers merge with the saved copy instead of replacing it
   function isMergedKey(key) {
-    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY;
+    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
   }
 
   // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
@@ -302,6 +303,7 @@
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
+    if (key === HISTORY_KEY) return mergeHistory(saved,incoming,now);
     if (key === QUIZ_KEY) return mergeCards(saved, incoming);
     if (key === BM_KEY) return mergeBm(saved, incoming);
     if (key.indexOf(PREFIX) === 0) {
@@ -509,6 +511,16 @@
       return visitKey(r) !== visitKey(valid[0]);
     })).slice(0, 12);
   }
+  function mergeHistory(a,b,now) {
+    var all=cleanHistory(a).concat(cleanHistory(b)).map(function(r){
+      var clean={kind:r.kind,title:r.title,ref:r.ref,at:cleanTime(r.at,now)};
+      if(r.kind==='book'){clean.category=r.category;clean.group=r.group;clean.segment=r.segment;}
+      return clean;
+    });
+    all.sort(function(x,y){return y.at-x.at || (JSON.stringify(x)<JSON.stringify(y)?-1:JSON.stringify(x)>JSON.stringify(y)?1:0);});
+    var seen=new Set();
+    return all.filter(function(r){var k=visitKey(r);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,12);
+  }
   function visitHref(r) {
     if (!cleanHistory([r]).length) return '';
     var enc = encodeURIComponent;
@@ -574,7 +586,7 @@
     };
     // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
     var RECENT_KEY = 'iyun.recent.v1';
-    var HISTORY_KEY = 'iyun.reading-history.v1';
+    // Uses the account-scoped history key defined above.
     api.history = function () {
       try { return cleanHistory(JSON.parse(root.localStorage.getItem(HISTORY_KEY) || '[]')); }
       catch (e) { return []; }
