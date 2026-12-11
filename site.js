@@ -264,7 +264,7 @@
     if (!parasha?.ref) return;
     const m = /^(.*?)\s+(\d+)/.exec(parasha.ref);
     if (m) {
-      $('weeklyParasha').href = bookTarget(m[1], 'Tanach', m[2]);
+      $('weeklyParasha').href = 'daf-yomi.html#shnayimMikra';
       $('weeklyParasha').title = 'Weekly Parasha: ' + (parasha.name || parasha.ref);
     }
   }
@@ -924,10 +924,6 @@
   // Home actions share the real library and search rather than a separate sample catalog.
   $('homeSearch').onclick = openSearch;
   $('homeBrowse').onclick = () => openLibrary();
-  $('homeRambam').onclick = () => {
-    $('searchInput').value = 'Mishneh Torah';
-    openSearch();
-  };
   const bookColors = ['#376daf','#a16056','#367b73','#7669a7','#9d783d','#426ba2','#8b576e','#658452'];
   const categoryLetters = { Tanach:'ת', Mishnah:'מ', Talmud:'ת', Halacha:'ה', Halakhah:'ה', Midrash:'מ', Chassidus:'ח', Kabbalah:'ק', Mussar:'מ' };
   const homeCats = Object.keys(catalog).filter(cat => cat !== 'Talmud Yerushalmi');
@@ -1042,6 +1038,7 @@
       return row;
     }));
     try { localStorage.setItem('iyun-home-design-v1',JSON.stringify(homePrefs)); } catch {}
+    window.dispatchEvent(new Event('iyun:appearance'));
   }
   $('homeSettingsOpen').onclick = $('homeCustomize').onclick = () => $('homeSettings').showModal();
   $('homeSettingsClose').onclick = () => $('homeSettings').close();
