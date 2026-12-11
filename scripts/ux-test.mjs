@@ -179,6 +179,16 @@ try {
     await ctx.close();
   }
 
+  {
+    const {page,ctx}=await open('/about.html',390,844);
+    await page.locator('.workspace-appearance-link').click();
+    await page.locator('.workspace-appearance select').first().selectOption('sepia');
+    ok('shared appearance changes supporting page', await page.locator('html').getAttribute('data-appearance')==='sepia');
+    await page.goto(BASE+'/notes.html');
+    ok('shared appearance persists between pages', await page.locator('html').getAttribute('data-appearance')==='sepia');
+    await ctx.close();
+  }
+
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
