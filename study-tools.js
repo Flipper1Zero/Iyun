@@ -14,16 +14,16 @@
   var apps = [
     ['golem', 'Golem', 'Search this daf for a word or phrase', '#13bf78', '✦'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
-    ['punctuate', 'Punctuate', 'Add your own punctuation to the text', '#ff5d15', '،'],
+    ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
     ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
-    ['sync', 'Sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
+    ['sync', 'Audio sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
     ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
     ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
     ['chavruta', 'Chavruta', 'Private discussion draft', '#8646c7', '☷'],
     ['media', 'Media', 'Attach media links', '#5566c9', '▶'],
     ['live', 'Live', 'Follow between browser tabs', '#3d93ed', '●'],
-    ['networks', 'Networks', 'Local study groups', '#364d91', '◎'],
+    ['networks', 'Chaburahs', 'Local study groups', '#364d91', '◎'],
   ];
   // Line icons for the drawer. The descriptions above describe what each tool
   // does in this browser, since none of them needs the server to work.
@@ -155,6 +155,7 @@
   function openTool(id) {
     closeDrawer();
     currentTool = id;
+    panel.dataset.studyTool = id;
     var app = apps.filter(function (item) {
       return item[0] === id;
     })[0];
@@ -163,6 +164,7 @@
     $('toolClose').focus(); // move focus into the panel so keyboard users arent left behind it
     content.replaceChildren();
     var nav = row();
+    nav.classList.add('study-phrase-nav');
     // previous on the left and next on the right, each arrow pointing the way it goes (they were the other way round, with the words and arrows crossed)
     button(nav, '‹ Previous phrase', function () {
       reader.goSegment(currentSegment() - 1);
@@ -257,6 +259,7 @@
       'Choose a mark, then tap a word in the daf. Your punctuation is saved in this browser.'
     );
     var markBar = row();
+    markBar.classList.add('study-mark-choices');
     [
       ['Period', '.'],
       ['Comma', ','],
@@ -333,7 +336,10 @@
     var flow = node('div', 'argument-flow');
     content.appendChild(flow);
     var defaults = window.IYUN_DEFAULT_MARKS[currentId()];
-    if (!defaults || !defaults.ranges) return;
+    if (!defaults || !defaults.ranges || !defaults.ranges.length) {
+      flow.appendChild(node('p', 'study-empty', 'No argument ranges are available for this daf. You can mark the text yourself using Markup.'));
+      return;
+    }
     var cards = [];
     defaults.ranges.forEach(function (range, i) {
       var cat = window.IYUN_PALETTE.categories.filter(function (c) {
@@ -386,6 +392,7 @@
     var file = node('input');
     file.type = 'file';
     file.accept = 'audio/*';
+    file.setAttribute('aria-label', 'Choose audio recording');
     content.appendChild(file);
     var audio = node('audio');
     audio.controls = true;
@@ -670,6 +677,7 @@
     var items = read('iyun.daf.media.v1', []);
     var input = node('input');
     input.type = 'url';
+    input.setAttribute('aria-label', 'Media URL');
     input.placeholder = 'https://…';
     var attachBar = row();
     attachBar.appendChild(input);
