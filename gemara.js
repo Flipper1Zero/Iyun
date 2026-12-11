@@ -457,18 +457,18 @@
   // in reading mode the columns are stacked so DOM order is gemara, rashi, tosafot
   // matches the screen (and what a screen reader or Tab goes through)
   function layoutColumns() {
-    // the printed page puts Rashi toward the binding: on amud a (the right-hand page) that is the left, on amud b the right; Tosafot is on the outer side
+    // the printed page puts Rashi toward the binding: on amud a that is the right, on amud b the left; Tosafot is on the outer side
     // the grid runs right to left, so the first node is on the right
     var amudB = /b$/.test(D.dafEn || '');
     var order = isReadingMode()
       ? [R.colMain, R.colRashi, R.colTosafot, R.colEin, R.colMasoret]
       : amudB
-        ? [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret]
-        : [R.colEin, R.colTosafot, R.colMain, R.colRashi, R.colMasoret];
+        ? [R.colEin, R.colTosafot, R.colMain, R.colRashi, R.colMasoret]
+        : [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret];
     order.forEach(function (n) {
       R.grid.appendChild(n);
     });
-    (amudB ? [R.topRashi, R.topTosafot] : [R.topTosafot, R.topRashi]).forEach(function (n) {
+    (amudB ? [R.topTosafot, R.topRashi] : [R.topRashi, R.topTosafot]).forEach(function (n) {
       R.dafTop.appendChild(n);
     });
     R.colRashi.style.display = prefs.showRashi ? '' : 'none';
