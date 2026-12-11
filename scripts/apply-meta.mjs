@@ -44,6 +44,11 @@ const pages = {
       'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' +
       UNOFFICIAL,
   },
+  'write.html': {
+    title: 'Write a sheet · Iyun',
+    desc: 'Write a source sheet with blocks, headings, lists and quoted passages. Saved in your browser, shared by link, printable.',
+    noindex: true,
+  },
   'notes.html': {
     title: 'My notes · Iyun',
     desc: 'All the notes you have written while studying, searchable, exportable and shareable as a source sheet.',
