@@ -41,6 +41,11 @@
   }
   // assignments: [{ id, ref, ref_end, due_at }], statuses: { id: { shared: [{ name, opened_at, done_at }], members } }
   // only students who chose to share appear; the last lines say how many that is, so a missing name is not read as "did nothing"
+  // a stored time like 2026-12-10T14:03:22.123Z is written as 2026-12-10 14:03 UTC, which a spreadsheet reads as a time and a person can read; a plain date or anything else is left as it is
+  function when(v) {
+    if (!v || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)) return v || '';
+    return v.slice(0, 10) + ' ' + v.slice(11, 16) + ' UTC';
+  }
   function progressCsv(assignments, statuses) {
     var rows = [['Assignment', 'To', 'Due', 'Student', 'Status', 'Opened', 'Done']];
     (assignments || []).forEach(function (a) {
@@ -49,15 +54,18 @@
         rows.push([
           a.ref,
           a.ref_end || '',
-          a.due_at || '',
+          when(a.due_at),
           m.name,
           m.done_at ? 'done' : 'opened',
-          m.opened_at || '',
-          m.done_at || '',
+          when(m.opened_at),
+          when(m.done_at),
         ]);
       });
     });
     rows.push([]);
+    rows.push([
+      'Times are in UTC. When Opened and Done are the same, the student marked it done without opening it first.',
+    ]);
     (assignments || []).forEach(function (a) {
       var s = (statuses && statuses[a.id]) || { shared: [], members: 0 };
       rows.push([
