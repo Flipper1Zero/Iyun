@@ -317,6 +317,12 @@
     }
     return null;
   }
+  // True when a note with this key is already in this browser (its text may differ from the imported one).
+  function hasNote(key) {
+    var hash = key.indexOf('#');
+    if (hash > 0 && key.slice(0, hash) === DAF_NOTES_KEY) return !!read(DAF_NOTES_KEY, {})[key.slice(hash + 1)];
+    return BOOK_NOTE_KEY.test(key) && !!read(key, '');
+  }
   // Merges a parsed export into this browser. Returns how many notes were added and how many were merged.
   // Throws if the data is not an export from this site.
   function importExport(data) {
@@ -329,7 +335,9 @@
       var result = importNote(n);
       if (result === 'added') added++;
       else if (result === 'merged') merged++;
-      if(result && n.organization && typeof n.organization.folder==='string' && Array.isArray(n.organization.tags) && !organization()[n.key])storeMeta(n,n.organization.folder,n.organization.tags.filter(x=>typeof x==='string').join(','));
+      // The folder and tags come across whenever the note is here afterwards, including when the text was already identical
+      // and nothing needed adding (an export carried to a second device that has the same notes).
+      if((result||hasNote(n.key)) && n.organization && typeof n.organization.folder==='string' && Array.isArray(n.organization.tags) && !organization()[n.key])storeMeta(n,n.organization.folder,n.organization.tags.filter(x=>typeof x==='string').join(','));
     });
     // Only take the imported sheet draft if there is none here yet, so an import never replaces work in progress.
     if (Array.isArray(data.sheetDraft) && !readDraft().length)

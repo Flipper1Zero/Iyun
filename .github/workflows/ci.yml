@@ -148,6 +148,12 @@ jobs:
         run: npm run test:cite
       - name: Review scripts (AI checks never approve, sign off, reopen)
         run: npm run test:review
+      - name: Study tools (flowchart editor, audio sync, media links, conversation, workspace)
+        run: npm run test:tools
+      - name: Notes (folders, tags, search, export and import)
+        run: npm run test:notes
+      - name: Shnayim Mikra weekly portions match the Torah text
+        run: npm run test:shnayim
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
