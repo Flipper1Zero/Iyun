@@ -399,6 +399,20 @@ body {
   white-space: nowrap;
 }
 
+.daf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 29px;
+  direction: rtl;
+  margin-bottom: 8px;
+}
+.daf-top[hidden] {
+  display: none;
+}
+.dt-col {
+  direction: rtl;
+  min-width: 0;
+}
 .daf-grid {
   min-height: 60vh; /* room for the text while it loads, so what is below does not jump */
   position: relative;
@@ -596,7 +610,8 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 }
 
 /* Rashi and Tosafot: Rashi script, with the opening words (dibur hamatchil) in bold square script */
-.col-commentary {
+.col-commentary,
+.dt-col {
   font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
   font-size: 20px;
   line-height: 1.35;
@@ -604,11 +619,13 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   text-align-last: right;
   color: var(--ink);
 }
-.col-commentary .dh {
+.col-commentary .dh,
+.dt-col .dh {
   font-family: 'Frank Ruhl Libre', serif;
   font-weight: 700;
 }
-.col-commentary p {
+.col-commentary p,
+.dt-col p {
   margin: 0;
   text-indent: 0;
   display: inline;
@@ -1042,6 +1059,7 @@ body.quick-open .quick-toggle {
   display: none;
 }
 body.square-commentary .col-commentary,
+body.square-commentary .dt-col,
 body.square-commentary .daf-bottom {
   font-family: 'Frank Ruhl Libre', serif;
 }
@@ -2023,6 +2041,7 @@ body.reading-mode .col-main {
   text-align-last: right;
 }
 body.reading-mode .col-margin,
+body.reading-mode .daf-top,
 body.reading-mode .daf-bottom {
   display: none !important;
 }
