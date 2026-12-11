@@ -550,3 +550,17 @@ input[type='search']::-webkit-search-cancel-button {
   .study-action-row .study-remove { width:auto!important; }
   .tool-panel :is(#toolBody,#toolContent) input[type=search] { width:100%; }
 }
+
+@media screen {
+  .personal-flow { border-block:1px solid var(--rule,var(--line,#a9b8c8)); padding:14px 0; }
+  .personal-flow h3 { margin:0 0 8px; font-size:15px; }
+  .personal-flow-list { margin-top:16px; }
+  .personal-flow-node { padding:12px; border:1px solid var(--rule,var(--line,#a9b8c8)); border-inline-start:3px solid var(--accent); border-radius:6px; }
+  .personal-flow-node input { width:100%; box-sizing:border-box; }
+  .personal-flow-arrow { text-align:center; color:var(--accent); padding:6px; }
+  .study-highlight-choice { border-inline-start:5px solid var(--highlight-color) !important; }
+  .study-highlight-choice[data-highlight-color=yellow] { --highlight-color:#e6bd00; }
+  .study-highlight-choice[data-highlight-color=green] { --highlight-color:#4cbd4e; }
+  .study-highlight-choice[data-highlight-color=blue] { --highlight-color:#218aff; }
+  .study-highlight-choice[data-highlight-color=pink] { --highlight-color:#e989b7; }
+}
