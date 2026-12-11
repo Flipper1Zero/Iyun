@@ -126,3 +126,5 @@ html[data-ui-motion=off] .ws-btn, html[data-ui-motion=off] .pflow-node rect { tr
 .topbar #mobileAmudLabel, .topbar .top-daf-name { color: var(--chrome-ink, var(--ink)); }
 body:not([data-theme=sepia]) .topbar #topRefName { color: #eef4ff; }
 body[data-theme=sepia] .topbar #topRefName { color: var(--ink); }
+.tool-panel .sync-follow, #toolPanel .sync-follow { display: inline-flex; width: auto; align-items: center; gap: 8px; white-space: normal; margin: 0; }
+.tool-panel .sync-follow input, #toolPanel .sync-follow input { width: auto; margin: 0; }

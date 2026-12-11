@@ -77,7 +77,7 @@ button:focus:not(:focus-visible) {
     12px/1.6 'Open Sans',
     system-ui,
     sans-serif;
-  color: var(--muted, var(--ink-soft, #59658f));
+  color: color-mix(in srgb, var(--ink, #222) 82%, var(--bg, #fff));
 }
 .site-footer a {
   color: inherit;

@@ -252,6 +252,40 @@ try {
     await ctx.close();
   }
 
+  console.log('Book reader');
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
+    await page.waitForSelector('#appsToggle');
+    const open = async (id) => {
+      // the tool panel covers the Apps button while it is open, so a person closes it first
+      if (await page.locator('#toolPanel:not([hidden])').count()) await page.click('#toolClose');
+      await page.click('#appsToggle');
+      await page.locator('[data-workspace-tool=' + id + ']').click();
+    };
+    await open('flowcharts');
+    await page.locator('.personal-flow button:has-text("Add this passage")').click();
+    ok('the same flowchart editor works in the book reader', (await page.locator('.pflow-node').count()) === 1);
+    await open('media');
+    await page.fill('.media-tool input[aria-label="Link"]', 'https://example.org/shiur');
+    await page.click('.media-tool button:has-text("Attach link")');
+    ok('and the same media manager', (await page.locator('.media-list a').count()) === 1);
+    await page.click('.media-list button:has-text("Remove")');
+    ok('removing a link works there too', (await page.locator('.media-list a').count()) === 0);
+    await open('sync');
+    await page.setInputFiles('.audio-sync input[type=file]', wav());
+    await page.waitForFunction(() => document.querySelector('.audio-sync audio').duration > 1);
+    await page.click('.audio-sync button:has-text("Link this passage here")');
+    ok('and Audio Sync, with a cue', (await page.locator('.sync-cue').count()) === 1);
+    await open('markup');
+    ok('closing Audio Sync leaves no audio behind', (await page.locator('audio').count()) === 0);
+    ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
   console.log('Reader workspace');
   {
     const { ctx, page, errors } = await openDaf('markup');

@@ -1,0 +1,72 @@
+# Redesign checklist (branch `design/iyun-blue-workspace`, PR #139)
+
+What the redesign covers, what was checked, what was changed, and what is still open. Test results are
+from runs of the commands named here, not estimates. Nothing here is "Human verified" or "Production
+deployed".
+
+## The design source
+
+The two approved prototypes (`iyun-full-site.html`, `iyun-study-workspaces-v2.html`) are the visual
+specification. Their tokens and components are in `iyun.css` (scoped under `body.iy`). The prototype
+pages are previews with sample text; in production the same design carries the real texts and tools:
+
+| Prototype page | Production |
+| --- | --- |
+| Home (hero, stack, Daily learning, Sefarim, Study tools) | `index.html`, `home.js`, `home.css` (real library text, real calendar, real history) |
+| Header, footer, customize dialog | `shell.js` (every page) |
+| Sefarim page / Browse library | the library browser overlay on the home page (`#library`), restyled |
+| Gemara / Chumash / Rambam reader workspace | the real readers `gemara.html`, `book.html` (traditional layouts kept), tool panels restyled in `reader-iy.css` |
+| Markup, Flowcharts, Audio sync, Punctuation, Media | the tool panels inside both readers |
+| Notes, Chavruta, Chaburahs | `notes.html`, `chavruta.html` |
+| Daily learning pages | `daf-yomi.html` (Daf Yomi, other cycles, Shnayim Mikra, zmanim) |
+| About, Privacy, Terms, Review, Reference | the same pages, on the shared shell; `reference.html` is new |
+
+Where the production site differs from the prototype on purpose: the prototype's "Open Iyun" button is the
+account button; a language toggle stays in the header; the Chaburahs tile opens the group workspace; the
+Hebrew interface runs right to left.
+
+## What changed in this pass
+
+- Merged `main` (sheet block editor, book toolbar, Rashi on the binding side, Search rename) into the branch.
+- Homepage rebuilt to the prototype, with real previews (Berakhot 2a with Rashi and Tosafot, Bereishit with a
+  translation, Rambam Yesodei HaTorah) read from the library. Previews never open a reader, so they record no
+  history or progress.
+- One shared shell (`shell.js`): header, footer, mobile navigation, customize dialog, saved appearance
+  (theme, density, accent, custom accent, custom theme colour, motion, stack and panel animation, homepage
+  sections with reorder/hide). Reset all, and each custom colour switches off on its own.
+- `pwa.js` is back to the service worker only. The pieces that had been added to it are now `shell.js`,
+  `personal-flow.js`, `audio-sync.js`, `golem-log.js`, `media-manager.js`, `reader-workspace.js`.
+- Flowcharts: a visual editor (drag, pan, zoom, undo/redo, keyboard moves, link steps to passages, SVG and
+  outline export).
+- Audio Sync: waveform, speed, cue create/edit/move/remove, follow-the-text switch, cleanup on close.
+- Media: validated http(s) links only, no credentials in URLs, safe link attributes, per-passage filter.
+- Ask panel: saved conversations (this device only), follow-ups carry earlier turns, cancel, errors in words,
+  answers labelled as AI-assisted and separate from the source text.
+- Reader workspace: per-setting reset, pinned tool order, Alt+key shortcuts (one tool per key), import/export
+  with limits.
+- Notes: importing an export now brings folders and tags even when the note text was already present.
+- Shnayim Mikra: festival Shabbatot say so and offer the next regular portion.
+- Fixed in passing (found by the tests): local audio could not play under the Content-Security-Policy
+  (`media-src` added in `server.js` and `worker/index.js`); the translation strip, pane tabs and footers had
+  low contrast on the navy chrome; footer links ran off the screen with forced text spacing.
+- `site.css` (home only, old design) removed; `cosmos.css` stays for the readers.
+
+## Verified, and how
+
+| Area | Command | Result |
+| --- | --- | --- |
+| Study tools in both readers | `npm run test:tools` | see "Latest results" |
+| Notes metadata | `npm run test:notes` | see below |
+| Shnayim Mikra data | `npm run test:shnayim` | all 157 calendar weeks checked against the Torah text |
+| Everything else | the existing `test:*`, `smoke`, `verify`, `check:precache`, `meta:check` | see below |
+| Visual review | `node scripts/design-shots.mjs` | 18 pages at 320, 375, 390, 768, 1024, 1440, 1920 px |
+
+## Known gaps
+
+- The Sefarim and Daily-learning "workspace" pages of the prototype are not separate pages: the library is the
+  overlay and the daily pages are `daf-yomi.html`. This is a deliberate mapping, not a missing feature.
+- Calendar names (parasha, Mishnah Yomi reference) are shown as the data gives them, in English, also in the
+  Hebrew interface.
+- Hebrew right-to-left applies to the pages on the shell; the readers keep their own layouts.
+- No real-device checks (iPhone Safari, Android Chrome, screen readers); see `docs/TESTING.md`.
+- Nothing was merged or deployed.
