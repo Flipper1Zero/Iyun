@@ -1245,3 +1245,31 @@ body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.
 body.iy.page .contact-card label { margin-top: 8px; font-size: 13px; color: var(--muted); }
 body.iy.page .contact-card .small { margin: 0; }
 body.iy.page .contact-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 0; }
+
+/* the delete box (account and privacy pages): the label, the password field and the red button each get their own space, b/c the page reset zeroes paragraph margins and the button sat on the field */
+body.iy.page #deleteBox {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+body.iy.page #deleteBox > * {
+  margin: 0;
+}
+body.iy.page #deleteBox h3 {
+  margin-top: 8px;
+}
+body.iy.page #deleteBox label {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+body.iy.page #deleteBox input {
+  width: min(360px, 100%);
+}
+body.iy.page #deleteBox p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
