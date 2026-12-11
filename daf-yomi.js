@@ -405,6 +405,7 @@
   });
   if (!lib || !progress) {
     $('dyStatus').textContent = 'This page needs the site scripts to load.';
+    $('dyStatus').removeAttribute('data-loading');
     return;
   }
   function calendarMissing() {
@@ -424,6 +425,10 @@
     })
     .catch(function () {
       $('dyStatus').textContent = calendarMissing();
+    })
+    .then(function () {
+      // whatever happened, the room kept for the Today card while the calendar loads is given up
+      $('dyStatus').removeAttribute('data-loading');
     });
   window.addEventListener('iyun:progress', function () {
     renderReview();

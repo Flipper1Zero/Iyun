@@ -21,6 +21,15 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Daf reader · Iyun"><meta name="twitter:description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes. Free and open-source.">
   <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
   <!--meta:end-->
+    <!-- the daf fonts start downloading now, not when the text is first drawn (they arrived after it on a slow phone and the whole page shifted when they did) -->
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/noto-rashi-hebrew-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="gemara.css" />
     <link rel="stylesheet" href="cosmos.css" />

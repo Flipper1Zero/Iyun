@@ -117,7 +117,10 @@
           return null;
         })
       : null;
-    await load('daf-data.js'); // palette, plus the full Berakhot data
+    // Berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
+    var hasBerakhot = isBerakhot(want);
+    if (hasBerakhot) await load('daf-data.js');
+    else await load('daf-palette.js');
     var names = await pNames;
     // a link w/ another spelling (Berachos, Shabbos, Succah) opens the same daf, and the address bar says the real name
     var canon = want && window.IYUN_DAF_JUMP ? window.IYUN_DAF_JUMP.resolveTractate(want) : null;
@@ -131,7 +134,8 @@
       }
     }
     if (isBerakhot(want)) {
-      // another spelling (Berachos) is only known to be Berakhot after the name check above
+      // another spelling (Berachos) is only known to be Berakhot after the name check above, and then its data file is still to load
+      if (!hasBerakhot) await load('daf-data.js');
       if (!pAnnotations)
         pAnnotations = json('annotations/berakhot.json').catch(function () {
           return null;
