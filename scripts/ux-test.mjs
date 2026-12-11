@@ -437,6 +437,34 @@ try {
     await g.ctx.close();
   }
 
+  console.log('Section breaks and phrase buttons');
+  {
+    const b = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 1280, 800);
+    await b.page.waitForSelector('.word');
+    const r = await b.page.evaluate(() => ({
+      braces: /[{}]/.test(document.querySelector('.reading-area').innerText),
+      marks: document.querySelectorAll('.section-mark').length,
+    }));
+    ok(
+      'Genesis 1 shows its section breaks as small marks, not as {פ}',
+      !r.braces && r.marks > 0,
+      JSON.stringify(r)
+    );
+    await b.ctx.close();
+    const g = await open(DAF, 1280, 800);
+    await g.page.click('#appsToggle');
+    await g.page.click('#appsList .app-item');
+    const labels = await g.page.$$eval('#toolContent button', (a) =>
+      a.slice(0, 2).map((x) => x.textContent.trim())
+    );
+    ok(
+      'the phrase buttons in a tool panel read Previous on the left and Next on the right',
+      labels[0] === '‹ Previous phrase' && labels[1] === 'Next phrase ›',
+      JSON.stringify(labels)
+    );
+    await g.ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
