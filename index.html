@@ -339,6 +339,8 @@
               aria-describedby="accountPasswordErr"
               required
               minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label
+          ><label class="small age-row show-pw"
+            ><input type="checkbox" id="accountShowPw" /><span>Show password</span></label
           ><label id="accountAgeRow" class="small age-row" hidden
             ><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span
               >I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span
@@ -347,6 +349,10 @@
         </form>
         <p id="accountStatus" role="status"></p>
         <p class="small"><button type="button" id="accountSwitch" class="text-button"></button></p>
+        <p class="small muted">
+          By continuing you agree to the <a href="terms.html">terms</a> and have read the
+          <a href="privacy.html">privacy notice</a>.
+        </p>
       </div>
     </div>
     <script src="catalog.js"></script>
