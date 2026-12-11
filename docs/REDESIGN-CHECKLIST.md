@@ -100,7 +100,7 @@ wait in the keyboard-focus test.
   Bavli/Yerushalmi + resume bar; search select arrow and idle hint fixed; header/close button hover and press
   animation; account menu fixed under the button; new `account.html` (name, role, password, export, delete) with
   `PATCH /api/account` and `POST /api/account/password` in both `server.js` and the Worker.
-  Page transitions are a plain fade of the main content; the cross-document view transition was removed because
+  Page changes use each page's own short entrance animation; the cross-document view transition was removed because
   Chromium aborted it with an error when the old page was still animating.
 
 ## Known gaps

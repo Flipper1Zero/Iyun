@@ -586,10 +586,6 @@ body.iy .full-rows span > small { display: block; margin-top: 2px; }
   body.iy [data-reveal-group] > :nth-child(6) { --i: 5; } body.iy [data-reveal-group] > :nth-child(7) { --i: 6; }
   body.iy [data-reveal-group] > :nth-child(n+8) { --i: 7; }
   body.iy .daily-grid { --step: 70ms; }
-
-  /* moving between pages: the bar stays still and the page under it eases in (a plain animation: cross-document
-     view transitions were dropped, they aborted with an error whenever the old page was still animating) */
-  html[data-ui-motion=on] body.iy > main { animation: iy-fade .26s ease-out; }
 }
 
 /* the settings dialog is a panel on the side */
