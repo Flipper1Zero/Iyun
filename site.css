@@ -1373,3 +1373,7 @@ body.iyun-redesign[data-home-motion='off'] { --home-time:0ms; }
 .iyun-search-scope { display:flex; align-items:center; gap:10px; padding:10px 4px; font-size:12px; color:var(--home-muted); }
 .iyun-search-scope select { font:inherit; color:var(--home-ink); background:var(--home-bg); border:1px solid var(--home-line); padding:6px; border-radius:5px; }
 @media(max-width:600px) { .iyun-redesign .book-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; } }
+
+.iyun-preview :is(.iyun-daf,.iyun-chumash,.iyun-rambam){min-height:145px;max-height:200px;overflow:hidden;position:relative;mask-image:linear-gradient(#000 85%,transparent)}
+.iyun-daf-columns aside p{font-size:11px;line-height:1.4;margin-top:5px}
+.iyun-daf-columns>p{font-size:16px}
