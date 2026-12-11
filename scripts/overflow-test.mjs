@@ -55,6 +55,7 @@ const PAGES = [
   'sheet.html',
   'chavruta.html',
   'about.html',
+  'contact.html',
   'letters.html',
   'glossary.html',
   'verbs.html',

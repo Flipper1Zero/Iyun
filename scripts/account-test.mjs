@@ -52,7 +52,7 @@ try {
   ok('Forgot password? is offered', await shown('#accountForgot'));
   ok('its note is hidden until asked', !(await shown('#accountForgotNote')));
   await page.click('#accountForgot');
-  ok('asking shows the note with a contact link', (await shown('#accountForgotNote')) && (await page.locator('#accountForgotNote a[href^="privacy.html"]').count()) === 1);
+  ok('asking shows the note with a contact link', (await shown('#accountForgotNote')) && (await page.locator('#accountForgotNote a[href="contact.html"]').count()) === 1);
   await page.click('#accountSwitch');
   ok('sign up shows name, role and the age statement', (await shown('#accountName')) && (await shown('#accountRoleRow')) && (await shown('#accountAge')));
   ok('sign up has no Forgot password?', !(await shown('#accountForgot')));
@@ -111,6 +111,20 @@ try {
   await p2.waitForTimeout(1500);
   ok('a remembered name with no real session goes back to Sign in', (await p2.textContent('#signIn')) === 'Sign in', await p2.textContent('#signIn'));
   await ctx2.close();
+  // the contact page sends a message with its kind and refuses one that is too short
+  await page.goto(BASE + '/contact.html');
+  await page.waitForSelector('#contactForm');
+  const kinds = await page.$$eval('#contactKind option', (o) => o.map((x) => x.value));
+  ok('the contact page offers the kinds of message', kinds.join() === 'question,bug,suggestion,account,safety,parent-school,other', kinds.join());
+  await page.fill('#contactMsg', 'short');
+  await page.click('#contactSend');
+  ok('a message that is too short is refused in words', /few words/.test(await page.textContent('#contactStatus')));
+  await page.selectOption('#contactKind', 'bug');
+  await page.fill('#contactMsg', 'The audio waveform does not show on one file.');
+  const sent = page.waitForResponse((r) => r.url().endsWith('/api/contact') && r.request().method() === 'POST');
+  await page.click('#contactSend');
+  ok('a message is sent and thanked', (await sent).ok() && /Sent/.test(await page.textContent('#contactStatus')));
+  ok('the footer links to the contact page on every page', (await page.locator('.foot a[href="contact.html"]').count()) === 1);
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {

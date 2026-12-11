@@ -299,6 +299,7 @@
       '<a href="terms.html" data-i18n="footer.terms">Terms</a>' +
       '<a href="review.html" data-i18n="footer.review">Review</a>' +
       '<a href="reference.html" data-i18n="footer.reference">Reference</a>' +
+      '<a href="contact.html" data-i18n="footer.contact">Contact</a>' +
       '<a href="changelog.html" data-i18n="footer.changelog">Changelog</a>' +
       '<a href="#appearance" data-iy-appearance data-i18n="footer.appearance">Appearance</a>' +
       '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +

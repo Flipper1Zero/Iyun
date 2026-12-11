@@ -1237,3 +1237,11 @@ body.iy.page .acct-form {
 body.iy.page .acct-form .small {
   margin: 0;
 }
+
+/* the contact page: the form sits in a card like the other forms, the button and its status share a line */
+body.iy.page .contact-page { max-width: 720px; }
+body.iy.page .contact-card { display: grid; gap: 8px; justify-items: start; padding: 20px; }
+body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.page .contact-card input { width: 100%; max-width: 520px; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+body.iy.page .contact-card label { margin-top: 8px; font-size: 13px; color: var(--muted); }
+body.iy.page .contact-card .small { margin: 0; }
+body.iy.page .contact-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 0; }

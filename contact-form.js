@@ -1,4 +1,4 @@
-// the private contact form on the privacy page (safety reports, parent or school requests). posts to /api/contact
+// the contact form on contact.html and privacy.html, messages go to /api/contact where only the admin key can read them
 (function () {
   var form = document.getElementById('contactForm');
   if (!form) return;

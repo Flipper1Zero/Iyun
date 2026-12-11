@@ -396,7 +396,7 @@ async function api(req, env) {
     if (await limited(env, req, 'contact', 5, 3600e3, who))
       return fail(429, 'Too many messages. Try again later.');
     const d = await body(req),
-      kind = ['safety', 'parent-school', 'other'].includes(d.kind) ? d.kind : 'other',
+      kind = ['question', 'bug', 'suggestion', 'account', 'safety', 'parent-school', 'other'].includes(d.kind) ? d.kind : 'other',
       text = String(d.message || '')
         .trim()
         .slice(0, 3000),

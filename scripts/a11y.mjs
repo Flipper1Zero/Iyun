@@ -38,6 +38,7 @@ const pages = [
   '/book.html?name=Bereishit&category=Tanach&ref=1',
   '/gemara.html?tractate=Shabbat&daf=10a',
   '/about.html',
+  '/contact.html',
   '/letters.html',
   '/glossary.html',
   '/verbs.html',

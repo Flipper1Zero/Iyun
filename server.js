@@ -553,7 +553,7 @@ async function reportSheet(req, res, id) {
 }
 
 // Private contact form: a safety report or a parent or school request. No sign-in needed. Only the admin key reads it.
-const CONTACT_KINDS = ['safety', 'parent-school', 'other'];
+const CONTACT_KINDS = ['question', 'bug', 'suggestion', 'account', 'safety', 'parent-school', 'other'];
 async function sendContact(req, res) {
   const who = 'ip:' + sha(String(req.socket.remoteAddress || '')).slice(0, 16);
   if (!limiter('contact:' + who, 5, 3600e3))
