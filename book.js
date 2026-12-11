@@ -217,6 +217,16 @@
       if (!segments.length) segments = en.map((x) => ({ he: '', en: x }));
       active = 0;
       picked = false;
+      // a text with no English cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
+      const box = $('translation');
+      if (box) {
+        if (box.dataset.want === undefined) box.dataset.want = box.checked ? '1' : '';
+        box.disabled = !openEnglish;
+        box.checked = openEnglish && box.dataset.want === '1';
+        box.title = openEnglish ? '' : 'There is no English translation of this text';
+        box.parentElement.classList.toggle('is-off', !openEnglish);
+        box.dispatchEvent(new Event('change'));
+      }
       render();
       renderPhrase();
       $('sourceInfo').textContent = sourceSummary();
@@ -404,6 +414,10 @@
   $('size').value = pref('iyun.book.size', 28);
   applySize();
   $('vowels').onchange = render;
+  $('translation').addEventListener('change', (e) => {
+    // only a person's own tick or untick is remembered, not the box being switched off for a text without English
+    if (e.isTrusted) $('translation').dataset.want = $('translation').checked ? '1' : '';
+  });
   $('translation').onchange = renderPhrase;
   $('theme').onchange = () => {
     document.body.dataset.theme = $('theme').value;

@@ -170,6 +170,31 @@ try {
     await ctx.close();
   }
 
+  console.log('Sign in dialog: focus, show password, terms');
+  {
+    const { page, ctx } = await open('/', 1100, 800);
+    await page.focus('#signIn');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('#accountDialog:not([hidden])');
+    ok('opening the dialog puts the focus in Email', await page.evaluate(() => document.activeElement.id === 'accountEmail'));
+    await page.fill('#accountPassword', 'a-long-enough-password');
+    await page.check('#accountShowPw');
+    ok('Show password reveals it', (await page.getAttribute('#accountPassword', 'type')) === 'text');
+    await page.uncheck('#accountShowPw');
+    ok('and hides it again', (await page.getAttribute('#accountPassword', 'type')) === 'password');
+    ok(
+      'the dialog links the terms and the privacy notice',
+      await page.evaluate(() => {
+        const a = [...document.querySelectorAll('#accountDialog a')].map((x) => x.getAttribute('href'));
+        return a.includes('terms.html') && a.includes('privacy.html');
+      })
+    );
+    await page.click('#accountSwitch');
+    await page.keyboard.press('Escape');
+    ok('closing the dialog returns the focus to the button that opened it', await page.evaluate(() => document.activeElement.id === 'signIn'));
+    await ctx.close();
+  }
+
   {
     const { page, ctx } = await open('/', 390, 844);
     ok('Sign in is in the header of the home page on a phone', await page.isVisible('#signIn'));
@@ -961,6 +986,27 @@ try {
       draft.length === 1 && draft[0].type === 'passage' && /1:1/.test(draft[0].ref) && draft[0].he.length > 3,
       JSON.stringify(draft).slice(0, 160)
     );
+    await ctx.close();
+  }
+
+  console.log('Book reader: the Translation box and texts with no English');
+  {
+    const { page, ctx } = await open('/book.html?name=Rashba%20on%20Bava%20Batra&category=Talmud&ref=2a', 1100, 800);
+    await page.waitForSelector('#bookText .word');
+    await page.waitForTimeout(500);
+    const off = await page.evaluate(() => {
+      const t = document.getElementById('translation');
+      return { checked: t.checked, disabled: t.disabled, title: t.title };
+    });
+    ok('a text with no English has its Translation box off and disabled, with the reason', !off.checked && off.disabled && /no English/i.test(off.title), JSON.stringify(off));
+    await page.goto(page.url().replace(/name=[^&]*&category=Talmud/, 'name=Bereishit&category=Tanach').replace('ref=2a', 'ref=1'));
+    await page.waitForSelector('#bookText .word');
+    await page.waitForTimeout(500);
+    const on = await page.evaluate(() => {
+      const t = document.getElementById('translation');
+      return { checked: t.checked, disabled: t.disabled };
+    });
+    ok('a text with English has it on and usable', on.checked && !on.disabled, JSON.stringify(on));
     await ctx.close();
   }
 
