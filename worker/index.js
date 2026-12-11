@@ -1407,8 +1407,18 @@ const SECURITY = {
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 };
 // Friendly 404 page for browsers. Inline, so serving it needs no R2 read.
+// the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
 const NOT_FOUND_PAGE =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Torah study</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050a31;color:#e8ecff;font:16px/1.6 "Open Sans",system-ui,sans-serif;text-align:center;padding:24px}a{color:#8fc4ff}h1{font-weight:400;font-size:2rem;margin:0 0 .5rem}</style></head><body><main><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/about.html">About</a></p></main></body></html>';
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Iyun</title>' +
+  '<style>body{margin:0;min-height:100vh;background:#050a31;color:#e8ecff;font:16px/1.6 "Open Sans",system-ui,sans-serif}a{color:#8fc4ff}' +
+  'header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 22px;border-bottom:1px solid #ffffff22}' +
+  '.brand{font:700 20px/1 "Frank Ruhl Libre",Georgia,serif;letter-spacing:.06em;color:#fff;text-decoration:none}' +
+  'nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}nav a{color:#dbe4ff;text-decoration:none}nav a:hover,nav a:focus-visible{text-decoration:underline}' +
+  'main{max-width:620px;margin:0 auto;padding:64px 22px;text-align:center}h1{font-weight:400;font-size:2rem;margin:0 0 .5rem}' +
+  '.btn{display:inline-block;margin:10px 0 4px;padding:11px 22px;border-radius:6px;background:#087fe0;color:#fff;text-decoration:none;font-weight:600}</style></head><body>' +
+  '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/gemara.html">Daf</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a><a href="/about.html">About</a></nav></header>' +
+  '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
+  '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main></body></html>';
 // Serves files from R2, plus the JSON index and lookups under /texts/.
 async function serveStatic(req, env) {
   if (req.method !== 'GET' && req.method !== 'HEAD')

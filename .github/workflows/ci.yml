@@ -104,6 +104,8 @@ jobs:
         run: npm run test:upload-stale
       - name: English text clean-up
         run: npm run test:tidy-en
+      - name: The not-found page has the site bar and search
+        run: npm run test:notfound
       - name: No page uses an id twice
         run: npm run test:ids
       - name: The daf reader does not wait for its files in a line
