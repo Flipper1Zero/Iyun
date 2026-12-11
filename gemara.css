@@ -2439,7 +2439,11 @@ body.is-highlighting .col-main .w {
 }
 
 /* printing a daf: just the page itself, scaled to fit the paper width (the toolbars and floating buttons are screen only) */
+/* Printing the daf: one clean amud on each page (daf-print.js fits it to the paper and can add the other side behind it) */
 @media print {
+  @page {
+    margin: 10mm;
+  }
   .markbar,
   .xlation,
   .page-rail,
@@ -2448,23 +2452,69 @@ body.is-highlighting .col-main .w {
   .rc-dialog,
   .pn-card,
   .lex-card,
+  .sheet-menu,
   .control,
   #controlCenter,
   .golem-fab,
   .fab-apps,
+  .apps-fab,
   .quick-toggle,
   .quick,
   #mobilePrev,
   #mobileNext,
   .pane-tabs,
-  .mobile-amud {
+  .mobile-amud,
+  .site-footer,
+  .topbar,
+  .top,
+  header,
+  #toast,
+  .toast,
+  .daf-top[hidden] {
     display: none !important;
   }
-  .daf {
-    zoom: 0.64 !important;
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
   }
-  .reader {
+  .reader,
+  .reader-main,
+  main {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+  }
+  .daf {
+    zoom: var(--print-zoom, 0.64) !important;
+    width: 1080px !important;
+    margin: 0 auto !important;
+    background: #fff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* the second side starts a new page */
+  .daf.print-other {
+    break-before: page;
+    page-break-before: always;
+  }
+  /* no colours: the text is black, and no markup, highlights, search marks or active phrase are drawn */
+  .daf * {
+    color: #000 !important;
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #000 !important;
+    text-decoration: none !important;
+    outline: none !important;
+  }
+  .daf-grid {
+    min-height: 0 !important;
   }
 }
 
