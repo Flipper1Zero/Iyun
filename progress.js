@@ -485,7 +485,41 @@
     return store;
   }
 
+  // Reading history covers every sefer. Store only references, never text or notes.
+  function cleanHistory(value) {
+    if (!Array.isArray(value)) return [];
+    return value.filter(function (r) {
+      return r && (r.kind === 'daf' || r.kind === 'book') &&
+        typeof r.title === 'string' && r.title.length > 0 && r.title.length <= 300 &&
+        typeof r.ref === 'string' && r.ref.length > 0 && r.ref.length <= 300 &&
+        Number.isFinite(r.at) && r.at >= 0 &&
+        (r.kind === 'daf' ? /^\d{1,3}[ab]$/.test(r.ref) :
+          typeof r.category === 'string' && r.category.length <= 100 &&
+          typeof r.group === 'string' && r.group.length <= 100 &&
+          Number.isSafeInteger(r.segment) && r.segment >= 0);
+    }).slice(0, 12);
+  }
+  function visitKey(r) {
+    return JSON.stringify([r.kind,r.title,r.ref,r.category || '',r.group || '']);
+  }
+  function addVisit(history, visit) {
+    var valid = cleanHistory([visit]);
+    if (!valid.length) return cleanHistory(history);
+    return [valid[0]].concat(cleanHistory(history).filter(function(r) {
+      return visitKey(r) !== visitKey(valid[0]);
+    })).slice(0, 12);
+  }
+  function visitHref(r) {
+    if (!cleanHistory([r]).length) return '';
+    var enc = encodeURIComponent;
+    if (r.kind === 'daf') return 'gemara.html?tractate='+enc(r.title)+'&daf='+enc(r.ref);
+    return 'book.html?name='+enc(r.title)+'&category='+enc(r.category)+'&group='+enc(r.group)+'&ref='+enc(r.ref)+(r.segment ? '&seg='+r.segment : '');
+  }
   var api = {
+    cleanHistory: cleanHistory,
+    visitKey: visitKey,
+    addVisit: addVisit,
+    visitHref: visitHref,
     PREFIX: PREFIX,
     LAST_KEY: LAST_KEY,
     slugFor: slugFor,
@@ -540,6 +574,19 @@
     };
     // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
     var RECENT_KEY = 'iyun.recent.v1';
+    var HISTORY_KEY = 'iyun.reading-history.v1';
+    api.history = function () {
+      try { return cleanHistory(JSON.parse(root.localStorage.getItem(HISTORY_KEY) || '[]')); }
+      catch (e) { return []; }
+    };
+    api.recordVisit = function (visit) {
+      // Opening a comparison iframe must not replace the user's resume point.
+      if (root.top && root.top !== root) return;
+      try {
+        root.localStorage.setItem(HISTORY_KEY, JSON.stringify(addVisit(api.history(),visit)));
+        root.dispatchEvent(new Event('iyun:history'));
+      } catch (e) {}
+    };
     api.recent = function () {
       try {
         var v = JSON.parse(root.localStorage.getItem(RECENT_KEY) || '[]');
@@ -556,6 +603,7 @@
     };
     api.pushRecent = function (title, daf) {
       if (!title || !/^\d+[ab]$/.test(daf || '')) return;
+      api.recordVisit({kind:'daf',title:title,ref:daf,at:Date.now()});
       var list = api.recent().filter(function (r) {
         return !(r.title === title && r.daf === daf);
       });
