@@ -170,6 +170,31 @@ try {
     await ctx.close();
   }
 
+  console.log('Sign in dialog: focus, show password, terms');
+  {
+    const { page, ctx } = await open('/', 1100, 800);
+    await page.focus('#signIn');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('#accountDialog:not([hidden])');
+    ok('opening the dialog puts the focus in Email', await page.evaluate(() => document.activeElement.id === 'accountEmail'));
+    await page.fill('#accountPassword', 'a-long-enough-password');
+    await page.check('#accountShowPw');
+    ok('Show password reveals it', (await page.getAttribute('#accountPassword', 'type')) === 'text');
+    await page.uncheck('#accountShowPw');
+    ok('and hides it again', (await page.getAttribute('#accountPassword', 'type')) === 'password');
+    ok(
+      'the dialog links the terms and the privacy notice',
+      await page.evaluate(() => {
+        const a = [...document.querySelectorAll('#accountDialog a')].map((x) => x.getAttribute('href'));
+        return a.includes('terms.html') && a.includes('privacy.html');
+      })
+    );
+    await page.click('#accountSwitch');
+    await page.keyboard.press('Escape');
+    ok('closing the dialog returns the focus to the button that opened it', await page.evaluate(() => document.activeElement.id === 'signIn'));
+    await ctx.close();
+  }
+
   {
     const { page, ctx } = await open('/', 390, 844);
     ok('Sign in is in the header of the home page on a phone', await page.isVisible('#signIn'));
