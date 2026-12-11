@@ -204,6 +204,20 @@ try {
     await ctx.close();
   }
 
+  {
+    const {page,ctx}=await open('/book.html?name=Bereishit&category=Tanach&ref=1',1280,800);
+    await page.click('#appsToggle');
+    await page.locator('[data-workspace-tool=flowcharts]').click();
+    await page.locator('.personal-flow input').first().fill('Creation');
+    await page.locator('.personal-flow button:text-is("Add current passage")').click();
+    ok('personal flowchart can add a step',await page.locator('.personal-flow-node').count()===1);
+    await page.reload();
+    await page.click('#appsToggle');
+    await page.locator('[data-workspace-tool=flowcharts]').click();
+    ok('personal flowchart persists',await page.locator('.personal-flow-node input').inputValue()==='Creation');
+    await ctx.close();
+  }
+
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
