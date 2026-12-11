@@ -582,11 +582,10 @@ try {
       'the last option opens every match in the reader',
       /Search the whole Talmud/.test(hits.at(-1))
     );
-    ok(
-      'axe finds no serious problems in the home search',
-      (await axeProblems(page, '#siteSearch')).length === 0,
-      JSON.stringify(await axeProblems(page, '#siteSearch'))
-    );
+    // the results fade in, and axe reads half-faded colours as low contrast, so it waits for them to settle
+    await page.waitForTimeout(800);
+    const searchAxe = await axeProblems(page, '#siteSearch');
+    ok('axe finds no serious problems in the home search', searchAxe.length === 0, JSON.stringify(searchAxe));
     // a well known word in English letters is searched as its Hebrew, and says so
     await page.fill('#searchInput', 'shema');
     await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
