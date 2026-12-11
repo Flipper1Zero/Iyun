@@ -1,0 +1,136 @@
+// printing the daf reader: one clean amud per page, nothing but the daf, no colours; the other side behind it when asked
+// run: node scripts/print-test.mjs
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { freePort } from './free-port.mjs';
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
+}
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+let failed = 0;
+function ok(name, cond, detail = '') {
+  console.log((cond ? '  ✓ ' : '  ✗ ') + name + (cond || !detail ? '' : '  → ' + detail));
+  if (!cond) failed++;
+}
+const PORT = await freePort(),
+  BASE = 'http://127.0.0.1:' + PORT;
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: {
+    ...process.env,
+    PORT: String(PORT),
+    HOST: '127.0.0.1',
+    IYUN_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'print-')),
+  },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+// the page count is the Count in the PDF's page tree
+const pages = (pdf) => {
+  const m = pdf.toString('latin1').match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/);
+  return m ? Number(m[1]) : -1;
+};
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    serviceWorkers: 'block',
+  });
+  const page = await ctx.newPage();
+  const open = async (daf) => {
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + daf);
+    await page.waitForFunction(
+      () => window.IYUN_DAFS && document.querySelectorAll('#colMain .w').length > 20,
+      null,
+      { timeout: 30000 }
+    );
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+  };
+  for (const [daf, fmt] of [
+    ['3a', 'Letter'],
+    ['45b', 'Letter'],
+    ['45b', 'A4'],
+    ['64a', 'A4'],
+  ]) {
+    await open(daf);
+    await page.evaluate(() => window.IYUN_PRINT.prepare());
+    const pdf = await page.pdf({ format: fmt, printBackground: true });
+    ok(
+      'Berakhot ' + daf + ' prints on one ' + fmt + ' page',
+      pages(pdf) === 1,
+      pages(pdf) + ' pages'
+    );
+  }
+  await open('3a');
+  await page.emulateMedia({ media: 'print' });
+  const r = await page.evaluate(() => {
+    const vis = (s) =>
+      [...document.querySelectorAll(s)].some(
+        (e) => getComputedStyle(e).display !== 'none' && e.offsetParent !== null
+      );
+    const w = document.querySelector('#colMain .w');
+    return {
+      controls: vis('#controlCenter'),
+      strip: vis('#xlation'),
+      footer: vis('.site-footer'),
+      markbar: vis('.markbar'),
+      colour: getComputedStyle(w).color,
+      bg: getComputedStyle(w).backgroundColor,
+    };
+  });
+  ok(
+    'only the daf is printed: no controls, strip, footer or markup bar',
+    !r.controls && !r.strip && !r.footer && !r.markbar,
+    JSON.stringify(r)
+  );
+  ok(
+    'the text is black on white, no colours',
+    r.colour === 'rgb(0, 0, 0)' && /rgba\(0, 0, 0, 0\)|transparent/.test(r.bg),
+    JSON.stringify(r)
+  );
+  await page.emulateMedia({ media: null });
+  ok(
+    'the Control Center has both Print buttons',
+    (await page.$$eval('#printAmud, #printBoth', (a) => a.length)) === 2
+  );
+  await open('3a');
+  await page.evaluate(() => window.IYUN_PRINT.loadOther());
+  const both = await page.evaluate(() => ({
+    copy: document.querySelectorAll('.daf.print-other').length,
+    words: document.querySelectorAll('.daf.print-other .w').length,
+    dupIds:
+      new Set([...document.querySelectorAll('[id]')].map((e) => e.id)).size !==
+      document.querySelectorAll('[id]').length,
+  }));
+  ok(
+    'Print both sides brings in the other side of the daf (3b) behind this one, without repeating any id',
+    both.copy === 1 && both.words > 20 && !both.dupIds,
+    JSON.stringify(both)
+  );
+  await page.evaluate(() => window.IYUN_PRINT.prepare());
+  const pdf2 = await page.pdf({ format: 'Letter', printBackground: true });
+  ok(
+    'and the two sides print on two pages, one amud each',
+    pages(pdf2) === 2,
+    pages(pdf2) + ' pages'
+  );
+  await ctx.close();
+} finally {
+  await browser.close();
+  srv.kill();
+}
+console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
+process.exit(failed ? 1 : 0);
