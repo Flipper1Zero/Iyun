@@ -185,7 +185,9 @@
       const resume = resumeLink('resume-row');
       if (resume) root.append(resume);
     }
-    root.append(bookGroups());
+    const filter=document.createElement('input');filter.type='search';filter.className='library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');
+    const groups=bookGroups();root.append(filter,groups);
+    filter.addEventListener('input',()=>{const q=normalize(filter.value);groups.querySelectorAll('.book-group').forEach(g=>{g.querySelectorAll('.book-button').forEach(b=>{b.hidden=!!q&&!normalize(b.textContent).includes(q);});g.hidden=![...g.querySelectorAll('.book-button')].some(b=>!b.hidden);});});
     // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
     if (!window.IYUN_LIB.names)
       window.IYUN_LIB.load()
@@ -486,6 +488,7 @@
     $('searchInput').value = '';
   }
   $('searchClose').onclick = closeSearch;
+  $('homeSearchScope').addEventListener('change',renderSearch);
   $('siteSearch').addEventListener('click', (e) => {
     if (e.target === $('siteSearch')) closeSearch();
   });
@@ -656,10 +659,11 @@
       resultsList?.reset();
       return;
     }
-    const hits = findBooks(raw);
+    const scope = $('homeSearchScope').value;
+    const hits = scope==='talmud' ? [] : findBooks(raw);
     // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf. This is the Bavli (daf numbering), so it says so,
     // and the other Brachot books still show under Books
-    const jump = citeJump(raw);
+    const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
       hits.length || jump ? '' : 'No book matches. Try another spelling, or search the text below.';
@@ -671,6 +675,7 @@
       hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1)));
       root.append(books);
     }
+    if(scope==='books'){resultsList?.reset();return;}
     const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
     const talmud = resultGroup('Talmud');
     if (hebrew) {
@@ -1052,6 +1057,7 @@
     $('homeMotion').checked = homePrefs.motion;
     homePrefs.order.forEach(k => {
       const el = document.querySelector('[data-home-section="'+k+'"]');
+      if(!el)return;
       $('homeSections').append(el);
       el.hidden = homePrefs.hidden.includes(k);
     });
