@@ -263,7 +263,7 @@
       version: 1,
       exported: new Date().toISOString(),
       notes: collectNotes().map(function (n) {
-        return { kind: n.kind, label: n.label, key: n.key, text: n.text };
+        return { kind: n.kind, label: n.label, key: n.key, text: n.text, organization:metadata(n) };
       }),
       bookmarks: { book: read('iyun.book.bookmarks', []), daf: read('iyun.daf.bm', []) },
       sheetDraft: read(SHEET_DRAFT_KEY, []),
@@ -329,6 +329,7 @@
       var result = importNote(n);
       if (result === 'added') added++;
       else if (result === 'merged') merged++;
+      if(result && n.organization && typeof n.organization.folder==='string' && Array.isArray(n.organization.tags) && !organization()[n.key])storeMeta(n,n.organization.folder,n.organization.tags.filter(x=>typeof x==='string').join(','));
     });
     // Only take the imported sheet draft if there is none here yet, so an import never replaces work in progress.
     if (Array.isArray(data.sheetDraft) && !readDraft().length)
