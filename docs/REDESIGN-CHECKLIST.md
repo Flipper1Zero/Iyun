@@ -61,6 +61,23 @@ Hebrew interface runs right to left.
 | Everything else | the existing `test:*`, `smoke`, `verify`, `check:precache`, `meta:check` | see below |
 | Visual review | `node scripts/design-shots.mjs` | 18 pages at 320, 375, 390, 768, 1024, 1440, 1920 px |
 
+## Latest results (final run, clean tree snapshot)
+
+All 51 scripts below passed (exit code 0) on the last full run; none was skipped or relaxed.
+
+- Library build from the Sefaria export, `verify` (every catalog title opens), `verify:annotations` (5,349 dapim), `meta:check`,
+  `check:precache` (120 entries), `build:site` (117 site files, 8,231 text files).
+- `smoke` 106/106, `test:ux` 139/139, `test:a11y` (axe, serious/critical) none, `test:wcag` 52/52, `test:themes` 12/12,
+  `test:overflow` 69/69 (every page at 320, 390 and 768 px), `test:layout`, `test:access`, `test:print`, `test:motion`.
+- `test:tools` 52/52, `test:notes` 8/8, `test:shnayim` 8/8 (157 calendar weeks), `test:classroom` 19/19, `test:shiur` 35/35.
+- `node scripts/design-shots.mjs`: 18 pages x 7 widths (320, 375, 390, 768, 1024, 1440, 1920) with no sideways scroll,
+  script error or failed request. Screenshots of the main pages at 1440 and 390 px are in `docs/redesign/`.
+
+Existing tests that were changed, and why (the behaviour changed on purpose, no assertion was weakened):
+home element ids, the shared header replacing the old per-page headers, the group page's Discussion / Members & Live /
+Shiur tabs (the tests now open the tab first), the home reading-history list, the settings dialog, a smooth-scroll
+wait in the keyboard-focus test.
+
 ## Known gaps
 
 - The Sefarim and Daily-learning "workspace" pages of the prototype are not separate pages: the library is the
