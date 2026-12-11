@@ -138,8 +138,8 @@ try {
     const r = await page.evaluate(() => {
       const c = document.querySelector('.resume-card').getBoundingClientRect();
       const row = document.querySelector('.recent-row').getBoundingClientRect();
-      const search = document.querySelector('#homeSearch').getBoundingClientRect();
-      const stack = document.querySelector('#homeStack').getBoundingClientRect();
+      const search = document.querySelector('#heroSearch').getBoundingClientRect();
+      const stack = document.querySelector('#bookStack').getBoundingClientRect();
       return {
         cardAlign: Math.abs(c.left-search.left),
         rowAlign: Math.abs(row.left-search.left),
@@ -150,13 +150,13 @@ try {
     });
     ok('resume and recent align with search at '+w+' px', r.cardAlign<=2 && r.rowAlign<=2,JSON.stringify(r));
     ok('resume clears search and book stack at '+w+' px', r.gap>=8 && r.fits && r.stackClear,JSON.stringify(r));
-    const initial=await page.locator('.iyun-preview[data-depth="0"]').innerText();
-    await page.locator('.iyun-preview[data-depth="0"] .iyun-stack-hit').click();
-    ok('book stack cycles at '+w+' px', initial !== await page.locator('.iyun-preview[data-depth="0"]').innerText());
-    await page.click('#homeSettingsOpen');
-    await page.selectOption('#homeTheme','night');
-    ok('theme preference applies', await page.locator('body').getAttribute('data-home-theme')==='night');
-    await page.click('#homeSettingsClose');
+    const initial=await page.locator('.stack-card[data-depth="0"]').innerText();
+    await page.locator('.stack-card[data-depth="0"] .stack-hit').click();
+    ok('book stack cycles at '+w+' px', initial !== await page.locator('.stack-card[data-depth="0"]').innerText());
+    await page.click('#iySettings');
+    await page.selectOption('#setTheme','night');
+    ok('theme preference applies', await page.locator('body').getAttribute('data-theme')==='night');
+    await page.keyboard.press('Escape');
     await ctx.close();
   }
 
@@ -181,8 +181,8 @@ try {
 
   {
     const {page,ctx}=await open('/about.html',390,844);
-    await page.locator('.workspace-appearance-link').click();
-    await page.locator('.workspace-appearance select').first().selectOption('sepia');
+    await page.click('#iySettings');
+    await page.selectOption('#setTheme','sepia');
     ok('shared appearance changes supporting page', await page.locator('html').getAttribute('data-appearance')==='sepia');
     await page.goto(BASE+'/notes.html');
     ok('shared appearance persists between pages', await page.locator('html').getAttribute('data-appearance')==='sepia');
@@ -191,13 +191,13 @@ try {
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#homeSettingsOpen');
-    await page.check('#homeCustomAccentEnabled');
-    ok('custom accent is enabled',await page.locator('body').getAttribute('data-custom-accent')!==null);
-    await page.locator('[data-section-key=library]').dragTo(page.locator('[data-section-key=daily]'));
-    ok('homepage drag reorders sections',await page.locator('#homeSections>section').first().getAttribute('data-home-section')==='library');
-    await page.click('#homeSettingsClose');
-    await page.click('#homeSearch');
+    await page.click('#iySettings');
+    await page.check('#setAccentOn');
+    ok('custom accent is enabled',await page.locator('html').getAttribute('data-ui-custom-accent')!==null);
+    await page.click('button[aria-label="Move Sefarim up"]');
+    ok('the arrows reorder the homepage sections',await page.locator('#sections>section').first().getAttribute('data-section')==='library');
+    await page.keyboard.press('Escape');
+    await page.click('#heroSearch button');
     await page.selectOption('#homeSearchScope','books');
     await page.fill('#searchInput','Genesis');
     ok('books scope omits the Talmud results group',await page.locator('#searchResults [aria-label=Talmud]').count()===0);
@@ -209,21 +209,21 @@ try {
     await page.click('#appsToggle');
     await page.locator('[data-workspace-tool=flowcharts]').click();
     await page.locator('.personal-flow input').first().fill('Creation');
-    await page.locator('.personal-flow button:text-is("Add current passage")').click();
-    ok('personal flowchart can add a step',await page.locator('.personal-flow-node').count()===1);
+    await page.locator('.personal-flow button:text-is("Add this passage")').click();
+    ok('personal flowchart can add a step',await page.locator('.pflow-node').count()===1);
     await page.reload();
     await page.click('#appsToggle');
     await page.locator('[data-workspace-tool=flowcharts]').click();
-    ok('personal flowchart persists',await page.locator('.personal-flow-node input').inputValue()==='Creation');
+    ok('personal flowchart persists',await page.locator('.pflow-node text').first().innerText()==='Creation');
     await ctx.close();
   }
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#homeSettingsOpen');
-    await page.check('#homeSurfaceEnabled');
-    ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--home-bg')));
-    await page.uncheck('#homeStackMotion');
+    await page.click('#iySettings');
+    await page.check('#setSurfaceOn');
+    ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--bg')));
+    await page.uncheck('#setStackMotion');
     ok('stack animation preference saved',await page.evaluate(()=>JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1')).stackMotion===false));
     await ctx.close();
   }
@@ -244,7 +244,8 @@ try {
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
-    await page.click('#signUp');
+    await page.click('#signIn');
+    await page.click('#accountSwitch');
     await page.waitForSelector('#accountDialog:not([hidden])');
     ok(
       'the form turns the browser bubbles off',

@@ -166,7 +166,7 @@ body.iy .book-spine{width:30px;height:43px}
 body.iy .category strong{font-size:13px}
 body.iy .category small{font-size:14px}
 body.iy .about{flex-direction:column;align-items:flex-start;gap:10px}
-body.iy .mobile-nav{display:flex;overflow:auto;gap:24px;padding:0 0 12px;color:var(--muted);font-size:12px}
+body.iy .mobile-nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0 0 12px;color:var(--muted);font-size:12px}
 body.iy .mobile-nav a{white-space:nowrap}
 body.iy .hero-visual:before{display:none}
 }
@@ -205,7 +205,7 @@ body.iy .book-spine:before{background:#ffffff88}
 body.iy .tool{padding:17px 0}
 body.iy .tool-grid{gap:18px 26px}
 body.iy .foot{padding-top:26px}
-body.iy .preview-note{opacity:.9}
+body.iy .preview-note{opacity:1}
 body.iy .daily-item:hover{background:var(--paper)}
 body.iy[data-theme=blue] .signin{background:#1c385d;border-color:#3c5578}
 body.iy[data-theme=blue] .hero .suggest{color:#c4d8f5}
@@ -446,3 +446,28 @@ body.iy .vnum { font: 11px var(--sans); color: #6a7f9d; margin-inline-end: 8px; 
 body.iy .mini-chumash p, body.iy .mini-rambam p { font-size: 16px; }
 body.iy .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 body.iy .daily-item .arrow { pointer-events: none; }
+/* the hero's two columns may shrink below their content on a narrow phone instead of pushing past the screen */
+body.iy .hero .shell > * { min-width: 0; }
+body.iy .book-stack, body.iy .stack-card, body.iy .mini-daf > * { min-width: 0; }
+body.iy .mini-preview { overflow-wrap: anywhere; }
+@media (max-width: 380px) { body.iy .hero h1 { font-size: 40px; letter-spacing: -1.2px; } body.iy .search button { padding: 12px 10px; } }
+
+/* ---- Hebrew interface: the page chrome runs right to left; the stack of sefarim keeps its own geometry ---- */
+html[dir=rtl] body.iy .book-stack { direction: ltr; }
+html[dir=rtl] body.iy .brand small { border-left: 0; padding-left: 0; border-right: 1px solid var(--line); padding-right: 12px; }
+html[dir=rtl] body.iy .nav { margin-left: 0; margin-right: 24px; }
+html[dir=rtl] body.iy .actions { margin-left: 0; margin-right: auto; }
+html[dir=rtl] body.iy .daily-item { border-right: 0; border-left: 1px solid var(--line); }
+html[dir=rtl] body.iy .daily-item:first-child { padding-left: 24px; padding-right: 0; }
+html[dir=rtl] body.iy .daily-item:last-child { border: 0; }
+html[dir=rtl] body.iy .arrow { right: auto; left: 17px; transform: scaleX(-1); }
+html[dir=rtl] body.iy a:hover .arrow { transform: scaleX(-1) translateX(4px); }
+html[dir=rtl] body.iy .category, html[dir=rtl] body.iy .tool, html[dir=rtl] body.iy .full-rows a, html[dir=rtl] body.iy .full-rows button { text-align: right; }
+html[dir=rtl] body.iy .category svg { transform: scaleX(-1); }
+html[dir=rtl] body.iy .hero-visual:before { right: auto; left: -36px; }
+html[dir=rtl] body.iy .preview-note { text-align: left; }
+html[dir=rtl] body.iy .search input { text-align: right; }
+html[dir=rtl] body.iy .pref, html[dir=rtl] body.iy .modal { text-align: right; }
+html[dir=rtl] body.iy .library-body, html[dir=rtl] body.iy .book-group h2 { text-align: right; }
+@media (max-width: 680px) { html[dir=rtl] body.iy .daily-item, html[dir=rtl] body.iy .daily-item:first-child { border-left: 0; padding-left: 0; } }
+body.iy .foot nav { flex-wrap: wrap; row-gap: 6px; }

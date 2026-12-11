@@ -487,7 +487,7 @@ body.iy.page {
   background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); min-height: 100vh;
 }
 html:has(body.iy.page) { background: var(--bg, #112442); }
-body.iy.page a { color: var(--accent); }
+body.iy.page a:not([class]) { color: var(--accent); }
 body.iy.page .iy-head a, body.iy.page .foot a, body.iy.page .brand { color: inherit; }
 body.iy.page .iy-head .nav a { color: var(--muted); }
 body.iy.page .iy-head .nav a:hover, body.iy.page .iy-head .nav a[aria-current=page] { color: var(--accent); }
@@ -504,3 +504,42 @@ body.iy.page .page-main code { background: var(--paper); border: 1px solid var(-
 body.iy.page .page-main th, body.iy.page .page-main td { border-color: var(--line); }
 @media (max-width: 950px) { body.iy.page .page-main { width: calc(100% - 48px); } }
 @media (max-width: 680px) { body.iy.page .page-main { width: calc(100% - 36px); padding-top: 24px; } }
+
+/* ---- components on the shared shell: the same flat rows, thin rules and fields as the prototypes ---- */
+body.iy.page .card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0; margin: 4px 0; }
+body.iy.page .card h3 { font-size: 14px; }
+body.iy.page .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; background: #2873b5; color: #fff; border: 1px solid #2873b5;
+  border-radius: 6px; padding: 8px 14px; font: 13px var(--sans); transition: background var(--motion), transform var(--motion);
+}
+body.iy.page .btn:hover:not(:disabled) { transform: translateY(-1px); }
+body.iy.page .btn.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+body.iy.page .btn.secondary:hover:not(:disabled) { background: var(--paper); }
+body.iy.page a.btn { color: #fff; }
+body.iy.page a.btn.secondary { color: var(--ink); }
+body.iy.page .btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+body.iy.page input[type=text], body.iy.page input[type=search], body.iy.page input[type=password], body.iy.page input[type=email], body.iy.page input[type=url],
+body.iy.page textarea, body.iy.page select {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 11px 12px; font: inherit; font-size: 14px;
+}
+body.iy.page input:focus-visible, body.iy.page textarea:focus-visible, body.iy.page select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body.iy.page label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 12px 0 5px; }
+body.iy.page .he-text { font-family: 'Times New Roman', serif; }
+/* the chaburah workspace: groups on one side, the conversation beside them */
+body.iy.page .chav { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 2fr); gap: 34px; align-items: start; width: calc(100% - 96px); max-width: 1240px; margin: 0 auto; padding: 34px 0 60px; }
+body.iy.page .chav > aside h2, body.iy.page .chav h2 { font: normal 25px/1.2 var(--serif); }
+body.iy.page .chav #room > .row { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+body.iy.page .chav #log { border: 1px solid var(--line); border-radius: 9px; background: var(--paper); padding: 8px 16px; min-height: 220px; max-height: 52vh; overflow: auto; margin: 10px 0; }
+body.iy.page .room-workspace-nav { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin: 14px 0; }
+body.iy.page .room-workspace-nav button { padding: 12px 0; color: var(--muted); border-bottom: 2px solid transparent; font-size: 13px; }
+body.iy.page .room-workspace-nav button[aria-pressed=true] { color: var(--ink); font-weight: 650; border-color: var(--accent); }
+@media (max-width: 950px) { body.iy.page .chav { grid-template-columns: 1fr; width: calc(100% - 48px); } }
+@media (max-width: 680px) { body.iy.page .chav { width: calc(100% - 36px); padding-top: 24px; } }
+@media print { .iy-head, .mobile-nav, .foot, .preview-note { display: none !important; } }
+/* the in-page section links (Notes, My words, Source sheet ...) use the prototype's tab row */
+body.iy.page .study-workspace-nav { display: flex; gap: 6px 22px; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); margin: 20px 0 28px; padding: 0; scrollbar-width: thin; }
+body.iy.page .study-workspace-nav a { padding: 14px 0; white-space: nowrap; color: var(--muted); font-size: 13px; position: relative; text-decoration: none; }
+body.iy.page .study-workspace-nav a:hover, body.iy.page .study-workspace-nav a[aria-current] { color: var(--ink); }
+body.iy.page .study-workspace-nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); }
+/* links inside running text are underlined so they do not depend on colour alone */
+body.iy.page .page-main :is(p, li, td, .notice, .small, .muted) a:not(.btn):not([role=button]) { text-decoration: underline; text-underline-offset: 2px; }

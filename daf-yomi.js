@@ -468,10 +468,12 @@
     return m ? {book:m[1], first:+m[2], start:+m[3], last:+(m[4]||m[2]), end:+m[5]} : null;
   }
   function fail(msg) { $('shnayimStatus').textContent = msg; $('shnayimWorkspace').hidden = true; }
-  async function load() {
+  // A Shabbat that is also a festival has the festival's reading in the calendar rather than a weekly portion.
+  const FESTIVAL = /(Pesach|Sukkot|Shavuot|Rosh Hashana|Yom Kippur|Shmini Atzeret|Simchat|Chol haMoed|Purim|Chanukah)/;
+  async function load(weekOverride) {
     if (!lib) return fail('The text library is unavailable.');
     const date = new Date(); date.setDate(date.getDate()+((6-date.getDay()+7)%7));
-    const week = new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const week = weekOverride || new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
     const cal = await lib.calendar(), parasha = cal?.parasha?.[week], range = parse(parasha?.ref);
     if (!range || range.last<range.first || range.last-range.first>20) return fail('The weekly parasha range is unavailable in the calendar.');
     const torah = await lib.book(range.book);
@@ -497,6 +499,16 @@
       all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:''}))});
     }
     $('shnayimStatus').textContent=(parasha.name||range.book)+' · '+parasha.ref;
+    let note=$('shnayimNote');
+    if(!note){note=el('p',null,'small');note.id='shnayimNote';$('shnayimStatus').after(note);}
+    note.replaceChildren();
+    if(FESTIVAL.test(parasha.name||'')){
+      const nextKey=Object.keys(cal.parasha).sort().find(k=>k>week&&!FESTIVAL.test(cal.parasha[k].name||''));
+      note.append(document.createTextNode('This Shabbat is a festival, so the calendar gives the festival’s Torah reading. '));
+      if(nextKey){const b=el('button','Read the next weekly portion, '+cal.parasha[nextKey].name,'text-button');b.type='button';b.onclick=()=>{$('shnayimWorkspace').hidden=true;load(nextKey).catch(()=>fail('The weekly text could not be loaded.'));};note.append(b);}
+    }else if(weekOverride){
+      const b=el('button','Back to this week','text-button');b.type='button';b.onclick=()=>{$('shnayimWorkspace').hidden=true;load().catch(()=>fail('The weekly text could not be loaded.'));};note.append(b);
+    }
     $('shnayimSources').textContent='Sources: '+range.book+' and '+(targum?'Onkelos '+range.book:'Onkelos unavailable')+'. See library editions for licensing.';
     const select=$('shnayimChapter');
     select.replaceChildren(...all.map(c=>{const o=el('option','Chapter '+c.chapter);o.value=c.chapter;return o;}));

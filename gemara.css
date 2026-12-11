@@ -2674,3 +2674,10 @@ body .golem-fab[aria-pressed='true'] {
     right: calc(min(420px, 100vw - 30px) + 24px);
   }
 }
+
+/* The translation strip sits on the chrome colour, so its text follows the chrome's ink rather than the page's. */
+.xlation {
+  color: var(--chrome-ink);
+  --ink: var(--chrome-ink);
+  --ink-soft: color-mix(in srgb, var(--chrome-ink) 80%, var(--chrome));
+}

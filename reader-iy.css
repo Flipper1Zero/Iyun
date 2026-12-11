@@ -96,3 +96,33 @@ textarea.ws-field { min-height: 84px; resize: vertical; }
 
 @media (prefers-reduced-motion: reduce) { .ws-btn, .pflow-node rect { transition: none; } .ws-btn:hover:not(:disabled) { transform: none; } }
 html[data-ui-motion=off] .ws-btn, html[data-ui-motion=off] .pflow-node rect { transition: none; }
+
+/* ---- reader chrome ---- */
+/* the buttons in the top bar had a white button face from the days of a white bar */
+.topbar .top-ico, .topbar #controlToggle { background: transparent; border: 0; }
+.topbar .wordmark { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.5px; font-size: 24px; }
+
+/* the Apps drawer: flat rows with one line icon in the accent colour */
+.apps-drawer .app-item, .apps-drawer #appsList > button {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; text-align: start;
+  background: transparent; border: 0; border-bottom: 1px solid var(--t-line); color: var(--t-ink); border-radius: 0; min-height: 56px;
+}
+.apps-drawer .app-item:hover, .apps-drawer #appsList > button:hover { background: var(--t-panel); }
+.apps-drawer .app-icon { background: none !important; width: 26px; height: 26px; flex: none; color: var(--t-accent); display: inline-grid; place-items: center; border-radius: 0; }
+.apps-drawer .app-icon svg { width: 24px; height: 24px; stroke: currentColor; }
+.apps-drawer .app-icon svg [fill]:not([fill=none]) { fill: currentColor; }
+.apps-drawer .app-icon svg [stroke]:not([stroke=none]) { stroke: currentColor; }
+.apps-drawer .app-icon svg [fill='#13bf78'] { fill: var(--t-bg); }
+.apps-drawer .app-copy strong { display: block; font-size: 14px; font-weight: 650; }
+.apps-drawer .app-copy small { display: block; font-size: 12px; color: var(--t-muted); }
+.apps-drawer #appsList > button > span:first-child { color: var(--t-accent); width: 22px; text-align: center; }
+
+/* ---- colours that have to read on the chrome (navy) ---- */
+.pane-tabs { background: var(--chrome, #112442); }
+.pane-tab, .pane-exit { color: var(--chrome-ink, #eef4ff); border-color: var(--chrome-edge, #314969); }
+.pane-tab[aria-selected=true] { color: var(--chrome-ink, #eef4ff); background: color-mix(in srgb, var(--chrome-ink, #eef4ff) 16%, var(--chrome, #112442)); border-color: color-mix(in srgb, var(--chrome-ink, #eef4ff) 60%, transparent); }
+.xl-prov, .xl-prov-draft { color: var(--chrome-ink, #eef4ff); border-color: color-mix(in srgb, var(--chrome-ink, #eef4ff) 55%, transparent); }
+
+.topbar #mobileAmudLabel, .topbar .top-daf-name { color: var(--chrome-ink, var(--ink)); }
+body:not([data-theme=sepia]) .topbar #topRefName { color: #eef4ff; }
+body[data-theme=sepia] .topbar #topRefName { color: var(--ink); }

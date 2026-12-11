@@ -118,8 +118,15 @@ try {
   const room = (await (await A.api.post(BASE + '/api/rooms', { data: { name: 'Shiur' } })).json())
     .room;
   await B.api.post(BASE + '/api/rooms/join', { data: { code: room.code } });
+  // the group page keeps the shiur behind its own tab
+  const shiurTab = async (page) => {
+    await page.waitForSelector('[data-room-view="shiur"]', { timeout: 15000 });
+    await page.click('[data-room-view="shiur"]');
+  };
   await A.page.goto(BASE + '/chavruta.html');
   await B.page.goto(BASE + '/chavruta.html');
+  await shiurTab(A.page);
+  await shiurTab(B.page);
   await A.page.waitForSelector('#shiurPanel .sr-card', { timeout: 15000 });
   await B.page.waitForSelector('#shiurPanel .sr-card', { timeout: 15000 });
   console.log('Group page');
@@ -225,12 +232,16 @@ try {
   const C = await user('latecomer', true);
   await C.api.post(BASE + '/api/rooms/join', { data: { code: room.code } });
   await C.page.goto(BASE + '/chavruta.html');
+  // the live banner is under "Members & Live", the folded questions under the shiur tab
+  await C.page.waitForSelector('[data-room-view="members"]', { timeout: 15000 });
+  await C.page.click('[data-room-view="members"]');
   await C.page.waitForSelector('#liveBanner:not([hidden])', { timeout: 10000 });
   ok(
     'a late joiner is shown where the teacher is',
     /Berakhot\.2a/.test(await C.page.textContent('#liveBanner')) &&
       (await C.page.$('#liveBanner a')) !== null
   );
+  await shiurTab(C.page);
   await C.page.waitForSelector('#shiurPanel details.sr-tools', { timeout: 8000 });
   ok(
     'a plain group member sees the questions and assignments folded away',

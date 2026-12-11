@@ -280,7 +280,7 @@ try {
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => ({
         ow: document.documentElement.scrollWidth - innerWidth,
-        dir: getComputedStyle(document.querySelector('.page-head, .site-header')).direction,
+        dir: getComputedStyle(document.querySelector('.iy-head, .page-head, .site-header')).direction,
       }));
       ok(
         'Hebrew header is right to left with no overflow at 320 px on ' + url,
@@ -779,7 +779,8 @@ try {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const page = await ctx.newPage();
     await page.goto(BASE + '/index.html');
-    await page.click('#signUp');
+    await page.click('#signIn');
+    await page.click('#accountSwitch');
     ok(
       'the home sign-up form shows a required age statement',
       await page.evaluate(

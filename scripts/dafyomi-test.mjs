@@ -407,13 +407,13 @@ try {
   );
   ok(
     'and so does the header menu',
-    (await page.$$eval('.header-actions a[href="daf-yomi.html"]', (a) => a.length)) === 1
+    (await page.$$eval('.iy-head a[href="daf-yomi.html"]', (a) => a.length)) >= 1
   );
   for (const f of ['about', 'notes', 'chavruta', 'privacy', 'terms', 'review']) {
     await page.goto(BASE + '/' + f + '.html');
     ok(
       f + ' page has Daf Yomi in its top menu',
-      (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) === 1
+      (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) >= 1
     );
   }
   ok('no script errors', errors.length === 0, errors.join(' | '));

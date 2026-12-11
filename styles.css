@@ -323,7 +323,8 @@ body.control-hidden .control {
 .palette-picker button[aria-pressed='true'] {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 650;
 }
 .palette-sub {
   margin: 10px 2px 0;

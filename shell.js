@@ -141,6 +141,13 @@
     window.dispatchEvent(new Event('iyun:appearance'));
   }
 
+  // The Hebrew interface runs right to left on the pages that use the shell. Readers keep their own layout.
+  function setDirection() {
+    if (CHROMELESS) return;
+    var he = document.documentElement.lang === 'he';
+    document.documentElement.dir = he ? 'rtl' : 'ltr';
+  }
+  window.addEventListener('iyun:lang', setDirection);
   var CUSTOM_VARS = ['bg', 'paper', 'hero', 'ink', 'muted', 'line'];
   function apply() {
     var root = document.documentElement,
@@ -156,6 +163,7 @@
     }
     // The same choices on <html>, for the reader stylesheets that style the page around the text.
     root.dataset.appearance = prefs.theme === 'sepia' ? 'sepia' : prefs.theme;
+    setDirection();
     root.dataset.uiAccent = prefs.accent;
     root.dataset.uiDensity = prefs.density;
     root.dataset.uiMotion = prefs.motion ? 'on' : 'off';
@@ -252,7 +260,7 @@
       '<button class="iconbutton" id="iySettings" type="button" aria-label="Customize the site" title="Customize the site">' +
       ICON('settings') +
       '</button>' +
-      '<button class="iconbutton iy-lang" id="iyLang" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
+      '<button class="iconbutton iy-lang" id="languageToggle" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
       '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
       '</div></div>' +
       '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
@@ -302,7 +310,7 @@
         else location.href = 'index.html#search';
       };
       window.addEventListener('iyun:lang', function () {
-        var b = $('iyLang');
+        var b = $("languageToggle");
         if (b) b.textContent = document.documentElement.lang === 'he' ? 'EN' : 'עב';
       });
     }

@@ -70,6 +70,25 @@ try {
     const stops = [];
     for (let i = 0; i < 45; i++) {
       await page.keyboard.press('Tab');
+      // the site scrolls smoothly (unless motion is reduced), so let the scroll finish before looking at where the focus ended up
+      await page.evaluate(
+        () =>
+          new Promise((done) => {
+            let y = scrollY,
+              still = 0;
+            const t = setInterval(() => {
+              if (scrollY === y) {
+                if (++still >= 3) {
+                  clearInterval(t);
+                  done();
+                }
+              } else {
+                y = scrollY;
+                still = 0;
+              }
+            }, 60);
+          })
+      );
       const s = await page.evaluate(() => {
         const e = document.activeElement;
         if (!e || e === document.body) return null;

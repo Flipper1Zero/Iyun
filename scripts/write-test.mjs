@@ -133,7 +133,7 @@ try {
   console.log('Print view');
   await page.emulateMedia({ media: 'print' });
   const hidden = await page.evaluate(() =>
-    ['.wr-bar', '.page-head', '.wr-handle'].every((s) => getComputedStyle(document.querySelector(s)).display === 'none')
+    ['.wr-bar', '.iy-head', '.wr-handle'].every((s) => getComputedStyle(document.querySelector(s)).display === 'none')
   );
   ok('printing hides the toolbar, the site bar and the handles', hidden);
   ok('no script errors', errs.length === 0, errs.join(' | '));
