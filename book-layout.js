@@ -146,6 +146,27 @@
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
           if (!lines.length) return;
+          var box = comment(spec.cls, spec.label, lines, spec.lead);
+          if (row.mgBlock) {
+            // on the Mikraot Gedolot page the verse letter comes before each verse's text, the Targum sits beside its verse and Rashi goes in the block's two columns
+            var letter = el('span', 'mg-letter', heNum(i + 1));
+            letter.setAttribute('aria-hidden', 'true');
+            box.insertBefore(letter, box.querySelector('p'));
+            if (spec.cls === 'rashi') {
+              row.mgBlock.rashi.hidden = false;
+              box.dataset.segment = String(i);
+              row.mgBlock.rashi.appendChild(box);
+            } else {
+              box.style.gridRow = row.querySelector('.bk-he').style.gridRow;
+              row.mgBlock.el.appendChild(box);
+              if (!row.mgBlock.cap) {
+                row.mgBlock.cap = el('div', 'mg-cap', spec.label);
+                row.mgBlock.cap.lang = 'he';
+                row.mgBlock.el.appendChild(row.mgBlock.cap);
+              }
+            }
+            return;
+          }
           row
             .querySelector('.bk-extra')
             .appendChild(comment(spec.cls, spec.label, lines, spec.lead));
@@ -171,6 +192,7 @@
     document.body.dataset.family = familyOf(rec);
     renderHeading(rec);
     var rows = buildRows(verses, fmt);
+    if (fmt === 'chumash' && document.body.dataset.family === 'tanakh') pageRows(rows);
     markRema(rows);
     markActiveRow();
     addCommentaries(rows, fmt, myGen);
@@ -222,6 +244,42 @@
     });
   }
 
+  // The Torah, Prophets and Writings are set as a Mikraot Gedolot page: a block of verses (to the next section break, at most eight)
+  // in large type with the Targum beside it, and Rashi in two columns across the whole width under them
+  // the rows from buildRows stay (notes, find and Live use their words); each block is a grid with the verses in one column, the Targum in the other and Rashi underneath
+  var BLOCK_MAX = 8;
+  function pageRows(rows) {
+    var hasTargum = !!pickTargum(B.canonical),
+      blocks = [],
+      cur = null;
+    rows.forEach(function (row, i) {
+      if (!cur) {
+        cur = {
+          el: el('div', 'mg-block' + (hasTargum ? ' has-tg' : '')),
+          rows: [],
+          rashi: el('div', 'mg-rashi'),
+        };
+        cur.rashi.lang = 'he';
+        cur.rashi.dir = 'rtl';
+        cur.rashi.hidden = true;
+        blocks.push(cur);
+      }
+      row.querySelector('.bk-he').style.gridRow = String(cur.rows.length + 2);
+      cur.rows.push(row);
+      cur.el.appendChild(row);
+      row.mgBlock = cur;
+      // a block ends after a section break (the source marks them {פ} and {ס}, shown as small marks) or at eight verses
+      var ends =
+        row.querySelector('.bk-he .section-mark:last-child') ||
+        /\{[פס]\}\s*$/.test((B.segments[i] && B.segments[i].he) || '');
+      if (cur.rows.length >= BLOCK_MAX || ends) cur = null;
+    });
+    root.replaceChildren();
+    blocks.forEach(function (b) {
+      b.el.appendChild(b.rashi);
+      root.appendChild(b.el);
+    });
+  }
   // Adds the Targum (Tanakh only) and the main commentary under the rows. Both need the
   // outline item's chapter index (item.i) to find the matching chapter in the commentary file.
   function addCommentaries(rows, fmt, myGen) {
@@ -231,7 +289,18 @@
     if (!item || item.i == null) return;
     var tg = fmt === 'chumash' ? pickTargum(B.canonical) : null,
       cm = pickCommentary(fmt, B.canonical);
-    if (tg) addCommentary(rows, item, { title: tg, cls: 'tg', label: 'תרגום', lead: false }, myGen);
+    if (tg)
+      addCommentary(
+        rows,
+        item,
+        {
+          title: tg,
+          cls: 'tg',
+          label: /^Onkelos/.test(tg) ? 'אונקלוס' : 'תרגום יונתן',
+          lead: false,
+        },
+        myGen
+      );
     if (cm) {
       var name = commentator(cm);
       addCommentary(
