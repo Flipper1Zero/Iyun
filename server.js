@@ -639,7 +639,7 @@ async function moderateSheet(req, res, id) {
   return send(res, 200, { ok: true });
 }
 
-// Changes the display name.
+// changes the display name
 async function renameAccount(req, res, u) {
   const d = await body(req),
     name = String(d.name || '').trim();
@@ -647,7 +647,7 @@ async function renameAccount(req, res, u) {
   db.prepare('UPDATE users SET name=? WHERE id=?').run(name, u.id);
   return send(res, 200, { user: { id: u.id, email: u.email, name } });
 }
-// Changes the password after checking the current one. Every other signed-in device is signed out.
+// changes the password after checking the current one. every other signed-in device is signed out
 async function changePassword(req, res, u) {
   if (!limiter('auth:' + req.socket.remoteAddress)) return error(res, 429, 'Try again shortly.');
   const d = await body(req),

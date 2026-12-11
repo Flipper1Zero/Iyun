@@ -7,7 +7,7 @@
   // learning progress from progress.js
   // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
-  // The bar fills from empty to the real percentage the first time it is drawn on a page; later redraws just show it.
+  // the bar fills from empty to the real percentage the first time it is drawn on a page; later redraws just show it
   let barsAnimated = false;
   function fillTo(span, pct) {
     const target = pct + '%';
@@ -62,8 +62,8 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
-  // "Clear" hides what was opened before this moment from the Recent row, on this device only. The reading history
-  // is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out.
+  // "Clear" hides what was opened before this moment from the Recent row, on this device only. the reading history
+  // is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
   const CLEARED_KEY = 'iyun.recent.clearedAt';
   function clearedAt() {
     try {
@@ -114,7 +114,7 @@
     const recents = recentRow(latestVisit());
     $('resumeSlot').replaceChildren(...(link ? [link] : []), ...(recents ? [recents] : []));
   }
-  // Several events fire as the page loads; drawing once after they settle lets the progress bar fill a single time.
+  // several events fire as the page loads; drawing once after they settle lets the progress bar fill a single time
   let resumeTimer = null;
   function scheduleResume() {
     clearTimeout(resumeTimer);
@@ -213,8 +213,8 @@
     });
     return sub;
   }
-  // The groups of a collection are packed into as many columns as fit the width, each group going under the shortest
-  // column so a small group (Taharot) fills a gap instead of sitting alone below. A long group splits into two inside its column.
+  // the groups of a collection are packed into as many columns as fit the width, each group going under the shortest
+  // column so a small group (Taharot) fills a gap instead of sitting alone below. a long group splits into two inside its column
   function bookGroups() {
     const wrap = document.createElement('div');
     wrap.className = 'book-groups';
@@ -493,7 +493,7 @@
   };
   window.IYUN_OPEN_SEARCH = (q, origin) => openSearch(q, origin);
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
-  // The card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere.
+  // the card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere
   function openSearch(q, origin) {
     $('siteSearch').hidden = false;
     if (typeof q === 'string') $('searchInput').value = q;

@@ -536,7 +536,7 @@ async function api(req, env) {
     await env.DB.prepare('UPDATE users SET name=? WHERE id=?').bind(name, u.id).run();
     return json(200, { user: { id: u.id, email: u.email, name } });
   }
-  // Changes the password after checking the current one. Every other signed-in device is signed out.
+  // changes the password after checking the current one. every other signed-in device is signed out
   if (p === '/api/account/password' && m === 'POST') {
     if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
     const d = await body(req),

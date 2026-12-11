@@ -101,7 +101,7 @@
     return lib.section(rec, item);
   }
   const maybe = (p) => p.catch(() => null);
-  // Splits text at a word near the given length, so one commentary can run down a column and continue under the Gemara.
+  // splits text at a word near the given length, so one commentary can run down a column and continue under the Gemara
   const splitAt = (s, n) => {
     s = strip(s);
     if (s.length <= n) return [s, ''];
@@ -110,8 +110,8 @@
   };
   const textOf = (sec, from, to) => (sec ? sec.he.slice(from, to).map(strip).filter(Boolean).join(' ') : '');
   const previews = {
-    // The daf as printed: the Gemara in the middle, Rashi on the binding side (right on amud a) and Tosafot outside,
-    // both of them carrying on under the Gemara in two columns.
+    // the daf as printed: the Gemara in the middle, Rashi on the binding side (right on amud a) and Tosafot outside,
+    // both of them carrying on under the Gemara in two columns
     async gemara(host) {
       const [main, rashi, tos] = await Promise.all([
         sectionOf('Berakhot', '2a'),
@@ -131,7 +131,7 @@
       put('ras1', r1);
       put('ras2', clip(r2 || textOf(rashi, 4, 8), 300));
     },
-    // A Chumash page: the Hebrew with its verse numbers on the right, the translation facing it.
+    // a Chumash page: the Hebrew with its verse numbers on the right, the translation facing it
     async chumash(host) {
       const [he, rashi] = await Promise.all([sectionOf('Genesis', '1'), maybe(sectionOf('Rashi on Genesis', '1'))]);
       if (!he.he.length) throw new Error('no text');
@@ -169,7 +169,7 @@
         }
       } else host.classList.remove('no-en');
     },
-    // A page of the Mishneh Torah: the work, the book, the chapter, then the halachot with their letters.
+    // a page of the Mishneh Torah: the work, the book, the chapter, then the halachot with their letters
     async rambam(host) {
       const data = await sectionOf('Mishneh Torah, Foundations of the Torah', '1');
       if (!data.he.length) throw new Error('no text');
@@ -305,9 +305,9 @@
   else setTimeout(later, 1500);
 
   // ---- sections arrive once as they scroll into view ----
-  // The stylesheet only hides these when motion is on and this script is running, and everything is shown
-  // again after a moment even if the observer never fires, so nothing can stay hidden. Whole groups are marked
-  // (not the items), so a grid that is drawn again later, for example after a language change, still arrives.
+  // the stylesheet only hides these when motion is on and this script is running, and everything is shown
+  // again after a moment even if the observer never fires, so nothing can stay hidden. whole groups are marked
+  // (not the items), so a grid that is drawn again later, for example after a language change, still arrives
   (function reveal() {
     if (!window.IYUN_SHELL || !window.IYUN_SHELL.motionAllowed() || !('IntersectionObserver' in window)) return;
     const targets = [];

@@ -248,8 +248,8 @@
       return '<a href="' + n[0] + '" data-i18n="' + n[1] + '">' + n[2] + '</a>';
     }).join('');
   }
-  // The name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment.
-  // It is only a label: the page still asks the account service and corrects it if the person is no longer signed in.
+  // the name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment
+  // it is only a label: the page still asks the account service and corrects it if the person is no longer signed in
   var NAME_KEY = 'iyun-ui-user';
   function rememberedName() {
     try {

@@ -1,4 +1,4 @@
-// The account page: who you are, your role, name and password, and links to your data.
+// the account page: who you are, your role, name and password, and links to your data
 (function () {
   var C = window.IYUN_CLOUD;
   var $ = function (id) {

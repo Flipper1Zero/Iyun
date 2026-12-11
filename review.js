@@ -64,7 +64,7 @@
       return r.json();
     });
   }
-  // Looking at the progress is open to everyone; checking a daf and signing it off needs an account.
+  // looking at the progress is open to everyone; checking a daf and signing it off needs an account
   var signedIn = new Promise(function (resolve) {
     var C = window.IYUN_CLOUD;
     if (!C || !C.ready) return resolve(null);
