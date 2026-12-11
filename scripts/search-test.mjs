@@ -256,8 +256,10 @@ if (fs.existsSync(path.join(realDir, 'manifest.json'))) {
   const m = JSON.parse(fs.readFileSync(path.join(realDir, 'manifest.json'), 'utf8'));
   ok('it covers all 37 tractates', m.tractates.length === 37, m.tractates.length);
   ok(
-    'Berakhot comes first and Tamid last, in the order of names.json',
-    m.tractates[0].title === 'Berakhot' && m.tractates[36].title === 'Tamid',
+    'Berakhot comes first and Niddah last with Tamid just before it, the printed order of the Bavli',
+    m.tractates[0].title === 'Berakhot' &&
+      m.tractates[36].title === 'Niddah' &&
+      m.tractates[35].title === 'Tamid',
     m.tractates.at(-1).title
   );
   ok(
