@@ -23,8 +23,7 @@
   padding-top: 8px;
 }
 
-/* the book reader's three-column grid (sections, text, controls) is still in force above 1150 px even though the sections and controls are hidden here,
-   so the text landed in the 190 px column and was about 24 px wide when the frame was wide (compare stacked top and bottom, or a very wide screen) */
+/* the book reader's three-column grid (sections, text, controls) is still in force above 1150 px even though the sections and controls are hidden here, so the text landed in the 190 px column and was about 24 px wide when the frame was wide (compare stacked top and bottom, or a very wide screen) */
 .is-embed .book-shell {
   display: block;
   min-height: 0;

@@ -1,5 +1,5 @@
-/* Styles for the static pages (about, privacy, terms) and the small tool pages (notes, sheet, chavruta). */
-/* Colors, on the same night sky as the home page */
+/* styles for the static pages (about, privacy, terms) and the small tool pages (notes, sheet, chavruta) */
+/* colors, on the same night sky as the home page */
 :root {
   --pg-bg: #050a31;
   --pg-ink: #e6ebff;
@@ -25,7 +25,7 @@ body.page {
   color: var(--pg-accent);
 }
 
-/* Page header and nav */
+/* page header and nav */
 .page-head {
   display: flex;
   align-items: center;
@@ -75,7 +75,7 @@ body.page {
   display: none !important;
 }
 
-/* Main content: headings, notices, tables */
+/* main content: headings, notices, tables */
 .page-main {
   max-width: 820px;
   margin: 0 auto;
@@ -156,7 +156,7 @@ body.page {
   color: var(--pg-muted);
 }
 
-/* Page footer */
+/* page footer */
 .page-foot {
   text-align: center;
   padding: 26px 16px 60px;
@@ -168,7 +168,7 @@ body.page {
   color: inherit;
 }
 
-/* Cards and buttons */
+/* cards and buttons */
 .card {
   background: #0b1450cc;
   border: 1px solid var(--pg-line);
@@ -216,7 +216,7 @@ body.page {
   cursor: not-allowed;
 }
 
-/* Form fields and rows */
+/* form fields and rows */
 .page input[type='text'], .page input[type='search'], .page input[type='password'], .page input[type='email'], .page textarea, .page select {
   width: 100%;
   box-sizing: border-box;
@@ -262,7 +262,7 @@ body.page {
   text-align: right;
 }
 
-/* Phone layout */
+/* phone layout */
 @media (max-width: 640px) {
   .page-head {
     padding: 10px 14px;
@@ -292,7 +292,7 @@ body.page {
   }
 }
 
-/* Printing the info pages, source sheets and the group page: black on white, no navigation, no buttons or forms */
+/* printing the info pages, source sheets and the group page: black on white, no navigation, no buttons or forms */
 @media print {
   html, body, .page {
     background: #fff !important;
@@ -330,7 +330,7 @@ body.page {
   }
 }
 
-/* the Rashi script page: print and Rashi letters side by side */
+/* the rashi script page: print and rashi letters side by side */
 .table-wrap {
   overflow-x: auto;
 }
@@ -386,7 +386,7 @@ body.page {
   text-align: left;
 }
 
-/* on a phone the three columns have to fit the screen, or the meaning, which is the point of the page, is cut off: tighter cells, and the Hebrew and the meaning may wrap */
+/* on a phone the three columns have to fit the screen, or the meaning, which is the point of the page, is cut off: tighter cells, and the hebrew and the meaning may wrap */
 @media (max-width: 560px) {
   .gloss-table {
     width: 100%;

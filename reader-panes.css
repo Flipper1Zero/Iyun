@@ -1,4 +1,4 @@
-/* tab bar for reading mode, see reader-panes.js. it only exists in reading mode (phones + narrow windows) */
+/* tab bar for reading mode, see reader-panes.js, it only exists in reading mode (phones + narrow windows) */
 .pane-tabs {
   display: none;
 }
@@ -16,7 +16,7 @@ body.reading-mode .pane-tabs {
   background: var(--chrome, var(--paper, #fff));
   border-bottom: 1px solid var(--rule, #d8d0bd);
 }
-/* the Control Center docks on the right above 900px: the bar stops at its edge and centres over the text, instead of running across the top of the panel */
+/* the control center docks on the right above 900px: the bar stops at its edge and centres over the text, instead of running across the top of the panel */
 @media (min-width: 901px) {
   body.reading-mode:not(.control-hidden) .pane-tabs {
     right: var(--control-w, 300px);

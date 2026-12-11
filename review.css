@@ -1,4 +1,4 @@
-/* Styles for review.html, the review page for daf translations. Builds on pages.css. */
+/* styles for review.html, the review page for daf translations, builds on pages.css */
 .review-main {
   max-width: 980px;
 }
@@ -6,7 +6,7 @@
   font-size: 18px;
   color: var(--pg-muted);
 }
-/* Toolbar at the top */
+/* toolbar at the top */
 .review-bar {
   display: flex;
   height: 16px;
@@ -29,7 +29,7 @@
 .review-bar .m {
   background: #ffffff26;
 }
-/* Status chips: reviewed, draft, missing */
+/* status chips: reviewed, draft, missing */
 .chip {
   display: inline-block;
   padding: 1px 9px;
@@ -50,7 +50,7 @@
   background: #ffffff14;
   color: var(--pg-muted);
 }
-/* List of items to review */
+/* list of items to review */
 .review-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -83,7 +83,7 @@
   height: 8px;
   margin: 6px 0 4px;
 }
-/* Daf picker */
+/* daf picker */
 .review-dapim {
   margin-top: 16px;
   padding: 14px;
@@ -115,7 +115,7 @@
 .review-dapim a.m {
   color: var(--pg-muted);
 }
-/* Review form */
+/* review form */
 .review-form {
   display: grid;
   gap: 12px;
@@ -141,7 +141,7 @@
   font: inherit;
 }
 
-/* AI checked states, kept apart from reviewed on purpose (only a person makes something reviewed) */
+/* ai checked states, kept apart from reviewed on purpose (only a person makes something reviewed) */
 .review-bar .a {
   background: #5aa9e6;
 }
@@ -175,7 +175,7 @@
 .review-queue a {
   margin-inline-end: 8px;
 }
-/* One daf under review */
+/* one daf under review */
 .dr-ranges {
   display: grid;
   gap: 10px;

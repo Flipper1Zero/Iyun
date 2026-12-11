@@ -1,4 +1,4 @@
-/* Styles for book.html when a book is shown in print format: paper page, Hebrew title, numbered rows with the English next to the Hebrew, commentary underneath. */
+/* styles for book.html when a book is shown in print format: paper page, hebrew title, numbered rows with the english next to the hebrew, commentary underneath */
 body[data-format] .translation-strip {
   display: none;
 }
@@ -17,7 +17,7 @@ body[data-format] .book-page {
   flex-direction: column;
   min-height: 72vh;
 }
-/* Paper color per theme */
+/* paper color per theme */
 body[data-theme='sepia'][data-format] .book-page {
   background: #f1e6cf;
   border-color: #d8c8a2;
@@ -27,7 +27,7 @@ body[data-theme='night'][data-format] .book-page {
   border-color: #2a2d34;
   color: #e6e3da;
 }
-/* Hebrew and English title block */
+/* hebrew and english title block */
 body[data-format] #bookTitle {
   margin: 0 0 6px;
   text-align: center;
@@ -62,7 +62,7 @@ body[data-format] #bookText {
   line-height: 1.7;
   text-align: right;
 }
-/* One numbered row: Hebrew on one side, English on the other */
+/* one numbered row: hebrew on one side, english on the other */
 .bk-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -116,7 +116,7 @@ body[data-theme='night'] .bk-row.active {
   color: #755f1c;
   vertical-align: 0.45em;
 }
-/* Commentary under the rows */
+/* commentary under the rows */
 .bk-extra {
   grid-column: 1/-1;
   direction: rtl;
@@ -170,7 +170,7 @@ body[data-format] .attribution {
   color: #5c5a4e;
   text-align: center;
 }
-/* Phone layout */
+/* phone layout */
 @media (max-width: 760px) {
   body[data-format] .reading-area {
     padding: 10px 8px 90px;
@@ -194,7 +194,7 @@ body[data-format] .attribution {
     padding-top: 6px;
   }
 }
-/* Printing */
+/* printing */
 @media print {
   body[data-format] .book-page {
     box-shadow: none;
@@ -218,8 +218,7 @@ body[data-theme='night'][data-format] #bookTitle::after {
   color: #d9bf6a;
 }
 
-/* Per family looks, based on how the main printed editions set each kind of text (see family in book-layout.js).
-   The Hebrew size slider sets --he-scale (its value over 28, the default), because these sizes are in rem and the box the slider sizes does not reach them. */
+/* per family looks, based on how the main printed editions set each kind of text (see family in book-layout.js), the hebrew size slider sets --he-scale (its value over 28, the default), b/c these sizes are in rem and the box the slider sizes does not reach them */
 
 /* tanakh: artscroll style, hebrew big on the right w/ english facing it, verse nums in hebrew letters */
 body[data-family='tanakh'] .bk-he {
@@ -362,8 +361,7 @@ body[data-family='responsa'] .bk-he {
   }
 }
 
-/* Torah, Prophets and Writings as a Mikraot Gedolot page (see pageRows in book-layout.js):
-   the verses large with their Hebrew letters in grey, the Targum beside them (Onkelos for the Torah), and Rashi in two justified columns across the width underneath, in Rashi script with the opening words in bold */
+/* torah, prophets and writings as a mikraot gedolot page (see pageRows in book-layout.js): the verses large with their hebrew letters in grey, the targum beside them (onkelos for the torah), and rashi in two justified columns across the width underneath, in rashi script with the opening words in bold */
 body[data-family='tanakh'][data-format='chumash'] .bk-row {
   display: contents;
 }
@@ -456,7 +454,7 @@ body[data-family='tanakh'][data-format='chumash'] .bk-extra {
   font-family: 'Frank Ruhl Libre', serif;
   font-weight: 700;
 }
-/* the tapped verse, in light blue, and its English in the bar at the bottom */
+/* the tapped verse, in light blue, and its english in the bar at the bottom */
 body[data-family='tanakh'][data-format='chumash'] .word.selected {
   background: #cfe6ff;
   border-radius: 3px;
@@ -481,7 +479,7 @@ body[data-family='tanakh'][data-format='chumash'] .translation-strip {
     column-count: 1;
     grid-row: auto;
   }
-  /* stacked: the verses, then the Targum with its caption, then Rashi */
+  /* stacked: the verses, then the targum with its caption, then rashi */
   .mg-cap {
     order: 1;
   }

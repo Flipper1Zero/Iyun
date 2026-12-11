@@ -1,5 +1,5 @@
-/* Styles for gemara.html, the daf reader (Talmud page with Rashi, Tosafot and translation). */
-/* Theme colors and sizes: day by default, sepia and night override them below. */
+/* styles for gemara.html, the daf reader (talmud page with rashi, tosafot and translation) */
+/* theme colors and sizes: day by default, sepia and night override them below */
 :root {
   --bg: #ffffff;
   --page: #ffffff;
@@ -62,7 +62,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Top bar: white with a centered wordmark */
+/* top bar: white with a centered wordmark */
 .topbar {
   display: flex;
   align-items: center;
@@ -146,7 +146,7 @@ body {
   color: var(--accent);
 }
 
-/* Page layout */
+/* page layout */
 .layout {
   display: flex;
   min-height: calc(100vh - 50px);
@@ -160,7 +160,7 @@ body {
   overflow-y: auto;
 }
 
-/* Page rail */
+/* page rail */
 .page-rail {
   position: absolute;
   top: 40px;
@@ -203,7 +203,7 @@ body {
   z-index: 26;
   inset-inline: 0;
   /* gemara.js sets --amud-bar-bottom from the strips real height so the bar never covers it */
-  /* the fallback is the height JS settles on once the strip has its text (176px), so the buttons do not jump up when the daf arrives on a slow phone */
+  /* the fallback is the height js settles on once the strip has its text (176px), so the buttons do not jump up when the daf arrives on a slow phone */
   bottom: var(--amud-bar-bottom, calc(176px + env(safe-area-inset-bottom, 0px)));
   justify-content: space-between;
   align-items: center;
@@ -319,7 +319,7 @@ body {
   outline-offset: -2px;
 }
 
-/* Daf navigator inside the control center */
+/* daf navigator inside the control center */
 .daf-nav {
   display: flex;
   align-items: center;
@@ -357,7 +357,7 @@ body {
   cursor: default;
 }
 
-/* The daf itself */
+/* the daf itself */
 .daf {
   flex: none;
   background: var(--page);
@@ -435,9 +435,9 @@ body.show-margins .col-margin {
   display: block;
 }
 
-/* JS sets the column order by appending nodes. The grid is RTL, so it flows right to left. */
+/* js sets the column order by appending nodes, the grid is rtl, so it flows right to left */
 
-/* Main column: the Gemara text */
+/* main column: the gemara text */
 .col-main {
   min-width: 0;
   font-family: 'Frank Ruhl Libre', serif;
@@ -459,7 +459,7 @@ body.show-margins .col-margin {
   font-weight: 900;
 }
 
-/* Commentary band across the bottom of the daf, like the Vilna page */
+/* commentary band across the bottom of the daf, like the vilna page */
 .daf-bottom {
   margin-top: 34px;
   padding-top: 2px;
@@ -492,7 +492,7 @@ body.show-margins .col-margin {
   opacity: 0.8;
 }
 
-/* Words the reader can mark */
+/* words the reader can mark */
 .w {
   cursor: pointer;
   border-radius: 4px;
@@ -554,7 +554,7 @@ body.mode-single .w[data-cat]:not([data-cat-active]),
 body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   text-decoration: none;
 }
-/* Highlight for the phrase currently read in the translation. It sits on top of any markup color. */
+/* highlight for the phrase currently read in the translation, it sits on top of any markup color */
 .w.xl-active,
 .cw.xl-active {
   background: color-mix(in srgb, #ffe94d 72%, transparent);
@@ -572,7 +572,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   background: color-mix(in srgb, #ffe94d 45%, #1a2038);
 }
 
-/* Ornament at the start of a perek */
+/* ornament at the start of a perek */
 .perek {
   display: flex;
   justify-content: center;
@@ -609,7 +609,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   border-radius: 3px;
 }
 
-/* Rashi and Tosafot: Rashi script, with the opening words (dibur hamatchil) in bold square script */
+/* rashi and tosafot: rashi script, with the opening words (dibur hamatchil) in bold square script */
 .col-commentary,
 .dt-col {
   font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
@@ -635,7 +635,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 }
 /* tosafot used to be nudged up 2px, which left its 1st line higher than rashi's (measured), so now all 3 start level */
 
-/* Side margins */
+/* side margins */
 .col-margin {
   font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
   font-size: 12.5px;
@@ -655,7 +655,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   white-space: nowrap;
 }
 
-/* Floating buttons */
+/* floating buttons */
 .fab-annotate,
 .fab-apps {
   position: fixed;
@@ -692,14 +692,14 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   border: 1px solid var(--rule, #d8d0bd);
   box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
 }
-/* beside the docked Control Center, not on top of it */
+/* beside the docked control center, not on top of it */
 @media (min-width: 901px) {
   body:not(.control-hidden) .fab-apps {
     right: calc(var(--control-w, 300px) + 16px);
   }
 }
 
-/* Translation strip for the current phrase */
+/* translation strip for the current phrase */
 .xlation {
   position: fixed;
   left: 0;
@@ -844,7 +844,7 @@ body.control-hidden .xlation {
   font-size: var(--translation-size, 16px);
 }
 
-/* Markup toolbar */
+/* markup toolbar */
 .markbar {
   position: fixed;
   left: 0;
@@ -1054,7 +1054,7 @@ body.quick-open .quick-toggle {
 .quick-settings[hidden],
 .apps-shade[hidden],
 .apps-drawer[hidden],
-/* Tool panel and apps drawer */
+/* tool panel and apps drawer */
 .tool-panel[hidden] {
   display: none;
 }
@@ -1351,7 +1351,7 @@ body.full-daf-view .perek {
   cursor: pointer;
 }
 
-/* Control center, hidden by default */
+/* control center, hidden by default */
 .control {
   width: var(--control-w);
   flex: none;
@@ -1448,7 +1448,7 @@ body.control-hidden .control {
   min-height: 32px;
 }
 
-/* Smaller screens */
+/* smaller screens */
 @media (max-width: 900px) {
   :root {
     --control-w: 100%;
@@ -1605,7 +1605,7 @@ body.control-hidden .control {
     align-items: center;
     justify-content: center;
   }
-  /* the gear (Control Center: theme, text size, offline) has to fit beside the other icons on a 320 px phone */
+  /* the gear (control center: theme, text size, offline) has to fit beside the other icons on a 320 px phone */
   .topbar #controlToggle {
     width: 28px;
     padding: 0;
@@ -1732,7 +1732,7 @@ body.control-hidden .control {
   }
 }
 
-/* Search */
+/* search */
 .search-overlay {
   position: fixed;
   inset: 0;
@@ -1892,7 +1892,7 @@ body.control-hidden .control {
   border-radius: 3px;
 }
 
-/* Bookmarks and notes */
+/* bookmarks and notes */
 .bm-list {
   display: flex;
   flex-direction: column;
@@ -2395,7 +2395,7 @@ body.is-highlighting .col-main .w {
     pointer-events: auto;
   }
 }
-/* between 701 and 1100 px the sign-in links crowded the centred wordmark (it ran into them and into Search). They step aside there, as they already do on a phone (they are still on the home page), so the wordmark stays in the middle */
+/* between 701 and 1100 px the sign-in links crowded the centred wordmark (it ran into them and into search), they step aside there, as they already do on a phone (they are still on the home page), so the wordmark stays in the middle */
 @media (max-width: 1100px) {
   .topbar .reader-account,
   .topbar .reader-divider {
@@ -2403,7 +2403,7 @@ body.is-highlighting .col-main .w {
   }
 }
 
-/* on a phone the round Golem button floats at the left edge over the caption strip and covered the first letters of the caption, so the caption starts to the right of it */
+/* on a phone the round golem button floats at the left edge over the caption strip and covered the first letters of the caption, so the caption starts to the right of it */
 @media (max-width: 700px) {
   .xlation .xl-text {
     padding-left: 26px;
@@ -2439,7 +2439,7 @@ body.is-highlighting .col-main .w {
 }
 
 /* printing a daf: just the page itself, scaled to fit the paper width (the toolbars and floating buttons are screen only) */
-/* Printing the daf: one clean amud on each page (daf-print.js fits it to the paper and can add the other side behind it) */
+/* printing the daf: one clean amud on each page (daf-print.js fits it to the paper and can add the other side behind it) */
 @media print {
   @page {
     margin: 10mm;
@@ -2518,11 +2518,11 @@ body.is-highlighting .col-main .w {
   }
 }
 
-/* where the English comes from, next to the phrase counter */
+/* where the english comes from, next to the phrase counter */
 .xl-prov {
   font-size: 11px;
   font-weight: 600;
-  /* the pill sits inline in front of the English, so it needs air on both sides */
+  /* the pill sits inline in front of the english, so it needs air on both sides */
   margin: 0 8px 0 4px;
   padding: 1px 7px;
   border: 1px solid var(--rule, #d8d0bd);
@@ -2538,8 +2538,7 @@ body.is-highlighting .col-main .w {
   border-style: dashed;
 }
 
-/* the translation strip and the markup bar float over the bottom of the page (about 70 + 88 + 66 pixels), so the footer links get room above
-   them and, on a phone, the floating Golem button sits above them too: a control that has keyboard focus must not be completely hidden behind a bar (WCAG 2.4.11) */
+/* the translation strip and the markup bar float over the bottom of the page (about 70 + 88 + 66 pixels), so the footer links get room above them and, on a phone, the floating golem button sits above them too: a control that has keyboard focus must not be completely hidden behind a bar (wcag 2.4.11) */
 body .site-footer {
   padding-bottom: calc(var(--mb-h, 88px) + 176px);
 }
@@ -2556,7 +2555,7 @@ html {
   }
 }
 
-/* the other commentaries on this amud, in the Commentaries block of the control center */
+/* the other commentaries on this amud, in the commentaries block of the control center */
 .ctl-sub {
   margin: 12px 0 4px;
   font-size: 13px;
@@ -2585,7 +2584,7 @@ body.mb-collapsed:not(.mb-expanded) {
 body.mb-collapsed .markbar {
   display: none;
 }
-/* on a phone the floating Apps button sat on top of the reading text: half faded until it is touched or focused */
+/* on a phone the floating apps button sat on top of the reading text: half faded until it is touched or focused */
 @media (max-width: 700px) {
   .fab-apps {
     opacity: 0.6;
@@ -2632,7 +2631,7 @@ body.mb-collapsed .markbar {
   .ctl-title { font:600 14px 'Open Sans',sans-serif; text-transform:none; letter-spacing:.02em; }
 }
 
-/* the search button sits beside the Apps button, in the same style, and no longer floats over the commentary at the left edge */
+/* the search button sits beside the apps button, in the same style, and no longer floats over the commentary at the left edge */
 body .golem-fab {
   left: auto;
   top: auto;
