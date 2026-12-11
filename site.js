@@ -1074,4 +1074,5 @@
   $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
   $('homeReset').onclick = () => { homePrefs = {...homeDefaults,order:[...homeDefaults.order],hidden:[]}; applyHomePrefs(); };
   applyHomePrefs();
+  if (location.hash === '#appearance') $('homeSettings').showModal();
 })();
