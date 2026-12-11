@@ -107,3 +107,7 @@
   font-size: 12px;
   margin-left: 6px;
 }
+/* room below the page while the dictionary card is open, so the word that was tapped can be scrolled clear of it */
+body.lex-open {
+  padding-bottom: 46vh;
+}

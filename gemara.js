@@ -2406,16 +2406,117 @@
       t.classList.remove('show');
     }, 2600);
   }
+  // what goes on the clipboard or into a share: the words asked for and always where they come from (the daf and a link), and the credit of the English when it is included
+  function quoteText(block, which) {
+    var parts = [];
+    if (which !== 'en') parts.push(block.he);
+    if (which !== 'he' && block.en) parts.push(block.en);
+    var tail = '— ' + block.ref + ' (' + new URL(block.url, location.href).href + ')';
+    if (which !== 'he' && block.en && block.license) tail += '\nEnglish: ' + block.license;
+    return parts.join('\n') + '\n' + tail;
+  }
+  function copyQuote(text, done) {
+    function fallback() {
+      var ta = el('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var okCopy = false;
+      try {
+        okCopy = document.execCommand('copy');
+      } catch (e) {
+        okCopy = false;
+      }
+      ta.remove();
+      showToast(okCopy ? done : 'Copy failed. Select the text and copy it by hand.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(done);
+      }, fallback);
+    else fallback();
+  }
+  // the selected gemara words take the first highlighter colour; if every one of them already has it, it comes off again
+  function highlightSelection() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return 0;
+    var range = sel.getRangeAt(0),
+      words = Array.prototype.filter.call(R.colMain.querySelectorAll('.w'), function (w) {
+        return range.intersectsNode(w);
+      });
+    if (!words.length) return 0;
+    var d = (allHl[D.id] = allHl[D.id] || {}),
+      color = HL_COLORS[0],
+      allOn = words.every(function (w) {
+        return d[w.dataset.key] === color;
+      });
+    words.forEach(function (w) {
+      if (allOn) {
+        delete d[w.dataset.key];
+        delete w.dataset.hl;
+      } else {
+        d[w.dataset.key] = color;
+        w.dataset.hl = color;
+      }
+    });
+    writeStored(LS_HL, allHl);
+    return allOn ? -words.length : words.length;
+  }
   // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires
+  // a small dark toolbar over the selection: copy it (Hebrew, English, both, each with where it is from), share it, add it to the sheet draft, highlight it
   function openSheetMenu(rect, block, focusMenu) {
     closeSheetMenu();
     sheetMenu = el('div', 'sheet-menu');
-    sheetMenu.setAttribute('role', 'menu');
-    var add = el('button', null, 'Add to sheet');
-    add.type = 'button';
-    add.setAttribute('role', 'menuitem');
-    add.addEventListener('click', function () {
-      closeSheetMenu();
+    sheetMenu.setAttribute('role', 'toolbar');
+    sheetMenu.setAttribute('aria-label', 'What to do with the selected text');
+    var buttons = [];
+    function tool(label, fn) {
+      var b = el('button', null, label);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        closeSheetMenu();
+        fn();
+      });
+      sheetMenu.appendChild(b);
+      buttons.push(b);
+      return b;
+    }
+    tool('Copy selection', function () {
+      copyQuote(quoteText(block, 'he'), 'Copied the Hebrew with its source');
+    });
+    // the English of the open edition, only where there is some for these words
+    if (block.en) {
+      tool('Copy translation', function () {
+        copyQuote(quoteText(block, 'en'), 'Copied the translation with its source');
+      });
+      tool('Copy both', function () {
+        copyQuote(
+          quoteText(block, 'both'),
+          'Copied the Hebrew and the translation with their source'
+        );
+      });
+    }
+    tool('Share', function () {
+      var data = {
+        title: block.ref,
+        text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref,
+        url: new URL(block.url, location.href).href,
+      };
+      if (navigator.share)
+        navigator.share(data).catch(function (err) {
+          // closing the sheet is not an error; anything else falls back to copying
+          if (!err || err.name !== 'AbortError')
+            copyQuote(quoteText(block, 'both'), 'Copied with its source');
+        });
+      else
+        copyQuote(
+          quoteText(block, 'both'),
+          'Copied with its source (this browser has no share sheet)'
+        );
+    });
+    tool('Add to sheet', function () {
       if (!block || !window.IYUN_SHEET_DRAFT) return;
       var result = window.IYUN_SHEET_DRAFT.addPassage(block);
       showToast(
@@ -2429,7 +2530,27 @@
       );
       window.getSelection().removeAllRanges();
     });
-    sheetMenu.appendChild(add);
+    tool('Highlight', function () {
+      var n = highlightSelection();
+      showToast(
+        n > 0 ? 'Highlighted' : n < 0 ? 'Highlight removed' : 'Select Gemara words to highlight'
+      );
+      window.getSelection().removeAllRanges();
+    });
+    // arrow keys move along the toolbar
+    sheetMenu.addEventListener('keydown', function (e) {
+      var i = buttons.indexOf(document.activeElement);
+      if (i < 0) return;
+      var step =
+        e.key === 'ArrowRight' || e.key === 'ArrowDown'
+          ? 1
+          : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+            ? -1
+            : 0;
+      if (!step) return;
+      e.preventDefault();
+      buttons[(i + step + buttons.length) % buttons.length].focus();
+    });
     document.body.appendChild(sheetMenu);
     // menu goes above the first selected line so it doesnt cover the selection, or under the last line if theres no room (header takes the top 58px)
     var menuH = sheetMenu.offsetHeight || 52,
@@ -2440,7 +2561,7 @@
     var left = rect.box.left + rect.box.width / 2 - menuW / 2;
     sheetMenu.style.left = Math.max(8, Math.min(window.innerWidth - menuW - 8, left)) + 'px';
     sheetMenu.style.top = Math.max(58, top) + 'px';
-    if (focusMenu) add.focus();
+    if (focusMenu) buttons[0].focus();
   }
   // whole box of the selection + its first and last line, used to place the menu
   function selectionRect() {

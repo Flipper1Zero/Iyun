@@ -491,6 +491,147 @@ try {
     await c.ctx.close();
   }
 
+  console.log('Selecting text on the daf');
+  {
+    const c = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      serviceWorkers: 'block',
+      permissions: ['clipboard-read', 'clipboard-write'],
+    });
+    await c.addInitScript(
+      'window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()};'
+    );
+    const page = await c.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page.waitForFunction(
+      () => window.IYUN_DAFS && document.querySelectorAll('#colMain .w').length > 20,
+      null,
+      { timeout: 30000 }
+    );
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    const select = async () =>
+      page.evaluate(() => {
+        const ws = [...document.querySelectorAll('#colMain .w')];
+        const r = document.createRange();
+        r.setStartBefore(ws[2]);
+        r.setEndAfter(ws[7]);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        document
+          .getElementById('colMain')
+          .dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+      });
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    const labels = await page.$$eval('.sheet-menu button', (a) =>
+      a.map((b) => b.textContent.trim())
+    );
+    ok(
+      'selecting words offers copy, share, sheet and highlight in one toolbar',
+      JSON.stringify(labels) ===
+        JSON.stringify([
+          'Copy selection',
+          'Copy translation',
+          'Copy both',
+          'Share',
+          'Add to sheet',
+          'Highlight',
+        ]),
+      JSON.stringify(labels)
+    );
+    ok(
+      'it is a labelled toolbar',
+      await page.$eval(
+        '.sheet-menu',
+        (e) => e.getAttribute('role') === 'toolbar' && !!e.getAttribute('aria-label')
+      )
+    );
+    ok(
+      'the first button has the focus and the arrow keys move along',
+      await page.evaluate(() => document.activeElement.textContent.trim() === 'Copy selection')
+    );
+    await page.keyboard.press('ArrowRight');
+    ok(
+      'the right arrow moves to the next button',
+      await page.evaluate(() => document.activeElement.textContent.trim() === 'Copy translation')
+    );
+    await page.click('text=Copy both');
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    ok(
+      'Copy both puts the Hebrew, the English and where they are from on the clipboard',
+      /[\u05d0-\u05ea]/.test(clip) &&
+        /[A-Za-z]{4}/.test(clip.split('— ')[0]) &&
+        /— .*2a.*gemara\.html\?tractate=Berakhot/.test(clip),
+      clip.slice(0, 200)
+    );
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    await page.click('text=Copy selection');
+    const heOnly = await page.evaluate(() => navigator.clipboard.readText());
+    ok(
+      'Copy selection gives the Hebrew and its source only',
+      !/[A-Za-z]{5}/.test(heOnly.split('— ')[0]) && /— /.test(heOnly),
+      heOnly.slice(0, 120)
+    );
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    await page.click('.sheet-menu >> text=Share');
+    const shared = await page.evaluate(() => window.__shared);
+    ok(
+      'Share hands the text and a link to the share sheet',
+      !!shared && /tractate=Berakhot/.test(shared.url) && /2a/.test(shared.title),
+      JSON.stringify(shared)
+    );
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    await page.click('.sheet-menu >> text=Highlight');
+    ok(
+      'Highlight colours the selected words',
+      (await page.$$eval('#colMain .w[data-hl]', (a) => a.length)) >= 6
+    );
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    await page.click('.sheet-menu >> text=Highlight');
+    ok(
+      'and a second Highlight on the same words takes it off',
+      (await page.$$eval('#colMain .w[data-hl]', (a) => a.length)) === 0
+    );
+    await c.close();
+  }
+
+  console.log('The dictionary card and the word it explains');
+  {
+    const { page, ctx } = await open(DAF, 1280, 800);
+    await page.waitForSelector('#colMain .w');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(async () => {
+      const ws = [...document.querySelectorAll('#colMain .w')];
+      const w = ws.find(
+        (x, i) => i > 60 && window.IYUN_GLOSSARY && window.IYUN_GLOSSARY.find(x.textContent)
+      );
+      if (!w) return { none: true };
+      w.scrollIntoView({ block: 'end' });
+      window.scrollBy(0, -20);
+      await window.IYUN_LEX.show(w);
+      await new Promise((res) => setTimeout(res, 500));
+      const card = document.querySelector('.lex-card');
+      return {
+        cardShown: !card.hidden,
+        wordBottom: w.getBoundingClientRect().bottom,
+        cardTop: card.getBoundingClientRect().top,
+      };
+    });
+    ok(
+      'a word at the bottom of the window is scrolled clear of the dictionary card that explains it',
+      r.none || (r.cardShown && r.wordBottom <= r.cardTop),
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+
   console.log('The library button');
   {
     for (const [url, sel] of [
