@@ -987,6 +987,29 @@
   // Click or swipe the top book to cycle; its explicit link opens the reader.
   const stack = $('homeStack'), cards = Array.from(stack.querySelectorAll('.iyun-preview'));
   const names = ['Gemara', 'Chumash', 'Rambam'];
+  // Read-only previews use actual library data and never instantiate a reader or record a visit.
+  async function populatePreview(index){
+    const lib=window.IYUN_LIB,card=cards[index];if(!lib||!card||card.dataset.previewLoaded)return;
+    card.dataset.previewLoaded='loading';
+    const specs=[{title:'Berakhot',ref:'2a',type:'daf'},{title:'Genesis',ref:'1',type:'chumash'},{title:'Mishneh Torah, Foundations of the Torah',ref:'1',type:'rambam'}],s=specs[index];
+    try{
+      const rec=await lib.book(s.title),item=rec.outline.find(o=>String(o.id)===s.ref);if(!item)throw Error('missing section');
+      const data=await lib.section(rec,item);if(!data.he.length)throw Error('missing text');
+      const block=card.querySelector('.iyun-daf,.iyun-chumash,.iyun-rambam');
+      const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;};
+      const quote=lines=>lines.slice(0,5).join(' ');
+      if(s.type==='daf'){
+        const columns=create('div',null,'iyun-daf-columns'),main=create('p',quote(data.he)); 
+        async function commentary(title,label){const side=create('aside');side.append(create('strong',label));try{const r=await lib.book(title),o=r.outline.find(x=>String(x.id)===s.ref);if(o){const d=await lib.section(r,o);side.append(create('p',d.he.slice(0,3).join(' ')));}}catch{}return side;}
+        const [rashi,tos]=await Promise.all([commentary('Rashi on Berakhot','רש״י'),commentary('Tosafot on Berakhot','תוספות')]);columns.append(rashi,main,tos);
+        block.replaceChildren(create('h3','ברכות · ב ע״א'),columns);
+      }else if(s.type==='chumash'){
+        const he=create('div'),en=create('div');he.lang='he';he.dir='rtl';he.append(create('h3','בראשית'),create('p',quote(data.he)));en.append(create('h3','Genesis 1'),create('p',data.en.length?quote(data.en):'Translation unavailable'));block.replaceChildren(he,en);
+      }else block.replaceChildren(create('h3','הלכות יסודי התורה'),create('p','פרק ראשון'),create('p',quote(data.he)));
+      card.dataset.previewLoaded='true';
+    }catch{delete card.dataset.previewLoaded;} // original excerpt remains available offline
+  }
+  populatePreview(0);
   let active = 0, start = null, suppressClick = false, departing = null;
   function rotateBooks(direction) {
     const old = cards[active], focused = old.contains(document.activeElement);
@@ -998,8 +1021,9 @@
       card.inert = depth !== 0;
       card.setAttribute('aria-hidden', String(depth !== 0));
     });
+    populatePreview(active);
     $('homeStackStatus').textContent = names[active] + ', ' + (active + 1) + ' of ' + cards.length;
-    if (document.body.dataset.homeMotion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches && old.animate) {
+    if (homePrefs.stackMotion !== false && document.body.dataset.homeMotion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches && old.animate) {
       departing = old.animate([
         {transform:'translate(0,0)', zIndex:4},
         {transform:'translateX(' + (-direction * 55) + 'px) rotate(' + (-direction * 5) + 'deg)', opacity:.75, zIndex:4, offset:.45},
@@ -1037,12 +1061,18 @@
     if (['blue','green','gold','purple'].includes(saved.accent)) homePrefs.accent = saved.accent;
     if (['comfortable','compact'].includes(saved.density)) homePrefs.density = saved.density;
     if (typeof saved.motion === 'boolean') homePrefs.motion = saved.motion;
+    if(typeof saved.stackMotion==='boolean')homePrefs.stackMotion=saved.stackMotion;
+    if(typeof saved.panelMotion==='boolean')homePrefs.panelMotion=saved.panelMotion;
+    if(typeof saved.customSurface==='string'&&/^#[0-9a-f]{6}$/i.test(saved.customSurface))homePrefs.customSurface=saved.customSurface;
     if (typeof saved.customAccent === 'string' && /^#[0-9a-f]{6}$/i.test(saved.customAccent)) homePrefs.customAccent=saved.customAccent;
     if (Array.isArray(saved.order)) homePrefs.order = [...new Set([...saved.order.filter(k => Object.hasOwn(homeLabels,k)),...homeDefaults.order])];
     if (Array.isArray(saved.hidden)) homePrefs.hidden = saved.hidden.filter(k => Object.hasOwn(homeLabels,k));
   } catch {}
   function applyHomePrefs() {
     document.body.dataset.homeTheme = homePrefs.theme;
+    $('homeSurfaceEnabled').checked=!!homePrefs.customSurface;$('homeSurface').value=homePrefs.customSurface||'#112442';
+    $('homeStackMotion').checked=homePrefs.stackMotion!==false;$('homePanelMotion').checked=homePrefs.panelMotion!==false;
+    if(homePrefs.customSurface){const palette=window.IYUN_PALETTE_THEME?.make(homePrefs.customSurface);if(palette)Object.entries(palette).forEach(([k,v])=>document.body.style.setProperty('--home-'+k,v));}else ['bg','panel','hero','ink','muted','line','accent'].forEach(k=>document.body.style.removeProperty('--home-'+k));
     document.body.dataset.homeAccent = homePrefs.accent;
     const custom=homePrefs.customAccent;
     $('homeCustomAccent').value=custom || '#8ac4f7';
@@ -1088,6 +1118,11 @@
   $('homeSettingsOpen').onclick = $('homeCustomize').onclick = () => $('homeSettings').showModal();
   $('homeSettingsClose').onclick = () => $('homeSettings').close();
   ['Theme','Accent','Density'].forEach(k => $('home'+k).onchange = e => { homePrefs[k.toLowerCase()] = e.target.value; applyHomePrefs(); });
+  $('homeSurface').oninput=e=>{homePrefs.customSurface=e.target.value;applyHomePrefs();};
+  $('homeSurfaceEnabled').onchange=e=>{if(e.target.checked)homePrefs.customSurface=$('homeSurface').value;else delete homePrefs.customSurface;applyHomePrefs();};
+  $('homeStackMotion').onchange=e=>{homePrefs.stackMotion=e.target.checked;applyHomePrefs();};
+  $('homePanelMotion').onchange=e=>{homePrefs.panelMotion=e.target.checked;applyHomePrefs();};
+  window.addEventListener('iyun:theme-ready',()=>{if(homePrefs.customSurface)applyHomePrefs();});
   $('homeCustomAccent').oninput=e=>{homePrefs.customAccent=e.target.value;applyHomePrefs();};
   $('homeCustomAccentEnabled').onchange=e=>{if(e.target.checked)homePrefs.customAccent=$('homeCustomAccent').value;else delete homePrefs.customAccent;applyHomePrefs();};
   $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
