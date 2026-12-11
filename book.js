@@ -5,7 +5,7 @@
   'use strict';
   // scrolling jumps instead of gliding when the reader asked for less motion
   function smoothScroll() {
-    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+    return document.documentElement.dataset.uiMotion === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
       ? 'auto'
       : 'smooth';
   }
@@ -226,6 +226,7 @@
       document.title = displayName + ' ' + section + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
+      recordBookVisit(seg > 0 && seg <= segments.length ? seg : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
     } catch (e) {
       showSectionError(e);
@@ -340,10 +341,14 @@
 
   // Makes line i the active one. Only the tab that moved sends the change to others (broadcast),
   // so a tab that is following does not echo it back.
+  function recordBookVisit(segment) {
+    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
+  }
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));
     picked = true;
+    if (broadcast) recordBookVisit(active + 1);
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
