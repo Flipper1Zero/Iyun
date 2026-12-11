@@ -187,7 +187,7 @@
     }
     const filter=document.createElement('input');filter.type='search';filter.className='library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');
     const groups=bookGroups();root.append(filter,groups);
-    filter.addEventListener('input',()=>{const q=normalize(filter.value);groups.querySelectorAll('.book-group').forEach(g=>{g.querySelectorAll('.book-button').forEach(b=>{b.hidden=!!q&&!normalize(b.textContent).includes(q);});g.hidden=![...g.querySelectorAll('.book-button')].some(b=>!b.hidden);});});
+    filter.addEventListener('input',()=>{const q=normalizeQuery(filter.value);groups.querySelectorAll('.book-group').forEach(g=>{g.querySelectorAll('.book-button').forEach(b=>{b.hidden=!!q&&!normalizeQuery(b.textContent).includes(q);});g.hidden=![...g.querySelectorAll('.book-button')].some(b=>!b.hidden);});});
     // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
     if (!window.IYUN_LIB.names)
       window.IYUN_LIB.load()
@@ -666,7 +666,7 @@
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
-      hits.length || jump ? '' : 'No book matches. Try another spelling, or search the text below.';
+      scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
       // several books can share a name (Brachot is a Mishnah, a Talmud, a Tosefta and a Yerushalmi), so say which one in the title
