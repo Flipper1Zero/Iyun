@@ -477,6 +477,7 @@
   ];
   apps.forEach(([id, label, icon]) => {
     const b = document.createElement('button');
+    b.dataset.workspaceTool=id;
     b.innerHTML = '<span>' + icon + '</span>' + label;
     b.onclick = () => openTool(id);
     $('appsList').append(b);
@@ -518,6 +519,7 @@
   function input(root, placeholder) {
     const e = node('input');
     e.placeholder = placeholder;
+    e.setAttribute('aria-label',placeholder);
     root.append(e);
     return e;
   }
@@ -567,12 +569,11 @@
 
     punctuate(root) {
       paragraph(root, 'Choose punctuation, then click a Hebrew word.');
-      PUNCTUATION_CHOICES.forEach(([label, mark]) =>
-        button(root, label, () => {
-          punct = mark;
-          armed = 'punctuate';
-        })
-      );
+      const choices=node('div');choices.className='study-mark-choices';root.append(choices);
+      PUNCTUATION_CHOICES.forEach(([label,mark])=>{
+        const b=button(choices,label+' '+(mark||''),()=>{punct=mark;armed='punctuate';choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+        b.setAttribute('aria-pressed','false');
+      });
       button(root, 'Done', closeTool);
     },
 
@@ -610,16 +611,15 @@
       cloud.ready.then(() => {
         // The panel may have been closed or switched while the account state loaded.
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        const answer = node('div');
-        root.append(answer);
-        button(root, 'Ask AI', async () => {
-          answer.textContent = 'Thinking…';
+        const label=node('p','AI-assisted explanation · check against the original text');label.className='study-answer-label';
+        const answer=node('div');answer.className='study-answer';answer.setAttribute('role','status');root.append(label,answer);
+        const ask=button(root,'Ask Golem',async()=>{if(!q.value.trim())return;ask.disabled=true;answer.textContent='Thinking…';
           try {
             const sectionText = segments.map((s) => s.he + ' ' + s.en).join(' ');
             answer.textContent = await cloud.askAI(q.value, sectionText.slice(0, 12000));
           } catch (e) {
             answer.textContent = e.message;
-          }
+          } finally { ask.disabled=false; }
         });
       });
     },
@@ -647,15 +647,15 @@
       root.append(list);
       const show = () => {
         list.replaceChildren();
-        cues.forEach((c) =>
-          button(list, c.time.toFixed(1) + 's · line ' + (c.segment + 1), () => {
-            audio.currentTime = c.time;
-            goSegment(c.segment);
-          })
-        );
+        cues.slice().sort((a,b)=>a.time-b.time).forEach(c=>{
+          const row=node('div');row.className='study-action-row';list.append(row);
+          button(row,c.time.toFixed(1)+'s · line '+(c.segment+1),()=>{if(audioUrl)audio.currentTime=c.time;goSegment(c.segment);});
+          button(row,'Remove',()=>{const i=cues.indexOf(c);if(i>=0)cues.splice(i,1);write(dataKey,cues);show();}).className='study-remove';
+        });
       };
       button(root, 'Link current line', () => {
-        if (!audio.src) return;
+        if (!audioUrl || !Number.isFinite(audio.currentTime)) return;
+        for(let i=cues.length-1;i>=0;i--)if(cues[i].segment===active)cues.splice(i,1);
         cues.push({ segment: active, time: audio.currentTime });
         write(dataKey, cues);
         show();
@@ -731,12 +731,10 @@
       const show = () => {
         list.replaceChildren();
         items.forEach((href) => {
-          const a = node('a', href);
-          a.href = href;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.style.display = 'block';
-          list.append(a);
+          if(typeof href!=='string'||!/^https?:\/\//i.test(href))return;
+          const row=node('div');row.className='study-action-row';
+          const a=node('a',href);a.href=href;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row);
+          button(row,'Remove',()=>{const i=items.indexOf(href);if(i>=0)items.splice(i,1);write(dataKey,items);show();}).className='study-remove';
         });
       };
       button(root, 'Add link', () => {
@@ -793,7 +791,10 @@
   };
 
   function openTool(id) {
+    if (!toolBuilders[id]) return;
+    closeTool();
     $('appsDrawer').hidden = true;
+    $('appsToggle').setAttribute('aria-expanded','false');
     tool = id;
     armed = '';
     $('toolPanel').hidden = false;
@@ -802,6 +803,7 @@
     const root = $('toolBody');
     root.replaceChildren();
     toolBuilders[id](root, key(id));
+    $('toolClose').focus();
   }
 
   // Other reader tabs on the same book share their position over this channel. Browsers
