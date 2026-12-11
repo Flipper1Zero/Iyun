@@ -778,8 +778,16 @@
   window.addEventListener('iyun:lang', relabel);
   relabel();
   let accountMode = 'signin';
+  let accountOpener = null;
+  $('accountShowPw').addEventListener('change', () => {
+    $('accountPassword').type = $('accountShowPw').checked ? 'text' : 'password';
+  });
   function openAccount(kind) {
+    // switching between Sign in and Sign up inside the dialog keeps the first opener, so focus goes back to it on close
+    if ($('accountDialog').hidden) accountOpener = document.activeElement;
     accountMode = kind;
+    $('accountShowPw').checked = false;
+    $('accountPassword').type = 'password';
     $('accountDialog').hidden = false;
     $('accountTitle').textContent = kind === 'signup' ? 'Sign up' : 'Sign in';
     $('accountSubmit').textContent = kind === 'signup' ? 'Create account' : 'Sign in';
@@ -800,11 +808,17 @@
     $('accountSwitch').textContent =
       kind === 'signup' ? 'Already have an account? Sign in' : 'No account yet? Sign up';
     document.body.style.overflow = 'hidden';
+    // the first field gets the focus: Name when signing up, Email when signing in
+    ($('accountName').parentElement.hidden ? $('accountEmail') : $('accountName')).focus();
   }
   $('accountSwitch').onclick = () => openAccount(accountMode === 'signup' ? 'signin' : 'signup');
   function closeAccount() {
+    const wasOpen = !$('accountDialog').hidden;
     $('accountDialog').hidden = true;
     document.body.style.overflow = '';
+    // focus goes back to the button that opened the dialog, so a keyboard user is not dropped at the top of the page
+    if (wasOpen && accountOpener && document.contains(accountOpener)) accountOpener.focus();
+    accountOpener = null;
   }
   // The header's button is part of the shared shell; on this page it opens the dialog instead of navigating.
   document.addEventListener('click', (e) => {
