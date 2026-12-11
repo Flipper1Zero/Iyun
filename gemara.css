@@ -205,7 +205,8 @@ body {
   z-index: 26;
   inset-inline: 0;
   /* gemara.js sets --amud-bar-bottom from the strips real height so the bar never covers it */
-  bottom: var(--amud-bar-bottom, calc(118px + env(safe-area-inset-bottom, 0px)));
+  /* the fallback is the height JS settles on once the strip has its text (176px), so the buttons do not jump up when the daf arrives on a slow phone */
+  bottom: var(--amud-bar-bottom, calc(176px + env(safe-area-inset-bottom, 0px)));
   justify-content: space-between;
   align-items: center;
   padding: 0 8px;
@@ -363,6 +364,7 @@ body {
   zoom: var(--daf-scale, 1);
 }
 .daf-head {
+  min-height: 35px; /* the height it has once filled in, so the text below does not jump down while the daf loads */
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: last baseline;
@@ -395,6 +397,7 @@ body {
 }
 
 .daf-grid {
+  min-height: 60vh; /* room for the text while it loads, so what is below does not jump */
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);

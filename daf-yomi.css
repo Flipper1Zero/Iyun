@@ -50,3 +50,14 @@
     content: none;
   }
 }
+/* while the calendar loads, room is kept where the Today card will be, so the cards below do not jump down when it appears */
+#dyStatus[data-loading]::after {
+  content: '';
+  display: block;
+  height: 300px;
+}
+@media (max-width: 600px) {
+  #dyStatus[data-loading]::after {
+    height: 409px;
+  }
+}
