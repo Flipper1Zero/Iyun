@@ -106,6 +106,8 @@ jobs:
         run: npm run test:tidy-en
       - name: The not-found page has the site bar and search
         run: npm run test:notfound
+      - name: Motion is quick, light and optional
+        run: npm run test:motion
       - name: No page uses an id twice
         run: npm run test:ids
       - name: The daf reader does not wait for its files in a line
