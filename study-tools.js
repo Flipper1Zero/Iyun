@@ -78,8 +78,9 @@
 
   // The drawer shows the first eight tools. The others open through ?tool=<id>
   // or window.IYUN_OPEN_TOOL, so they are left out of the drawer.
-  apps.slice(0, 8).forEach(function (app) {
+  apps.forEach(function (app) {
     var button = node('button', 'app-item');
+    button.dataset.workspaceTool=app[0];
     button.type = 'button';
     var icon = node('span', 'app-icon');
     icon.style.setProperty('--c', app[3]);
@@ -153,6 +154,8 @@
   });
   // Opens one tool in the panel. Every tool gets the same phrase buttons first.
   function openTool(id) {
+    if (!apps.some(a=>a[0]===id)) return;
+    closeTool();
     closeDrawer();
     currentTool = id;
     panel.dataset.studyTool = id;
@@ -274,12 +277,14 @@
           x.classList.remove('active');
         });
         b.classList.add('active');
+        markBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
         // On narrow screens the panel covers the daf, so show a small badge instead.
         if (window.innerWidth <= 900) showMobilePunctuate();
       });
     });
     window.IYUN_PUNCTUATE_CHAR = '.';
     markBar.firstChild.classList.add('active');
+    markBar.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));
     paragraph('Tap a word in the center column; Close ends punctuation mode.');
   }
   // Small badge shown on phones while marking words. "Change" reopens the panel.
@@ -412,14 +417,13 @@
           return a.time - b.time;
         })
         .forEach(function (cue) {
-          button(list, cue.time.toFixed(1) + 's · ' + snippet(cue.segment), function () {
-            audio.currentTime = cue.time;
-            reader.goSegment(cue.segment);
-          });
+          var cueRow=node('div','study-action-row');list.appendChild(cueRow);
+          button(cueRow,cue.time.toFixed(1)+'s · '+snippet(cue.segment),function(){if(audioUrl)audio.currentTime=cue.time;reader.goSegment(cue.segment);});
+          var remove=button(cueRow,'Remove',function(){var id=currentId();cues[id]=(cues[id]||[]).filter(c=>c!==cue);write('iyun.daf.audio-cues.v1',cues);showCues();});remove.className='study-remove';
         });
     }
     button(row(), 'Link current phrase', function () {
-      if (!audio.src) {
+      if (!audioUrl || !Number.isFinite(audio.currentTime)) {
         status.textContent = 'Choose an audio file first.';
         return;
       }
@@ -705,11 +709,11 @@
           return item.daf === currentId();
         })
         .forEach(function (item) {
-          var link = node('a', null, item.url);
-          link.href = item.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          list.appendChild(link);
+          if(!item || typeof item.url!=='string' || !/^https?:\/\//i.test(item.url))return;
+          var itemRow=node('div','study-action-row'),link=node('a',null,item.url);
+          link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+          itemRow.appendChild(link);list.appendChild(itemRow);
+          var remove=button(itemRow,'Remove',function(){items=items.filter(x=>x!==item);write('iyun.daf.media.v1',items);show();});remove.className='study-remove';
         });
     }
     show();
@@ -765,9 +769,12 @@
   // Adds the "Ask Golem" button. The question sent to the server includes the
   // daf's mishnah and gemara text as context.
   function mountAskGolem(input) {
-    var answer = node('div', 'tool-list');
-    content.appendChild(answer);
-    button(row(), 'Ask Golem', async function () {
+    var label=node('p','study-answer-label','AI-assisted explanation · check against the original text');
+    var answer = node('div', 'study-answer');answer.setAttribute('role','status');
+    content.appendChild(label);content.appendChild(answer);
+    var ask=button(row(), 'Ask Golem', async function () {
+      if(!input.value.trim())return;
+      ask.disabled=true;
       answer.textContent = 'Thinking…';
       try {
         answer.textContent = await cloud.askAI(
@@ -776,7 +783,7 @@
         );
       } catch (e) {
         answer.textContent = e.message;
-      }
+      } finally { ask.disabled=false; }
     });
   }
 
