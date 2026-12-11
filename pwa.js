@@ -77,3 +77,19 @@
     toast('Back online.');
   });
 })();
+
+/* Apply home appearance preferences to supporting pages without changing reader text themes. */
+(function () {
+  function applyAppearance() {
+    let prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem('iyun-home-design-v1') || '{}') || {}; } catch {}
+    const root = document.documentElement;
+    root.dataset.appearance = ['blue','night','light','sepia'].includes(prefs.theme) ? prefs.theme : 'blue';
+    root.dataset.uiAccent = ['blue','green','gold','purple'].includes(prefs.accent) ? prefs.accent : 'blue';
+    root.dataset.uiDensity = prefs.density === 'compact' ? 'compact' : 'comfortable';
+    root.dataset.uiMotion = prefs.motion === false ? 'off' : 'on';
+  }
+  applyAppearance();
+  window.addEventListener('iyun:appearance', applyAppearance);
+  window.addEventListener('storage', function(e) { if(e.key === 'iyun-home-design-v1' || e.key === null) applyAppearance(); });
+})();
