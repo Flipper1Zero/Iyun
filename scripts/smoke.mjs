@@ -414,7 +414,7 @@ try {
   ok(
     'toggle switches to Hebrew',
     (await p.evaluate(() => document.documentElement.lang)) === 'he' &&
-      /פרשת השבוע/.test(await p.textContent('#weeklyParasha'))
+      /שניים מקרא/.test(await p.textContent('#weeklyParasha'))
   );
   await p.screenshot({ path: path.join(shots, 'home-hebrew.png') });
   await p.click('#languageToggle');
