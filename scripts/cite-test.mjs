@@ -247,7 +247,11 @@ try {
   ok('a phrase that does not exist says so', /no phrase 99/.test(await page.textContent('#toast')));
 
   console.log('recently opened');
-  await page.evaluate(() => localStorage.removeItem('iyun.recent.v1')); // earlier checks opened other dapim
+  // earlier checks opened other dapim, in the old list and in the reading history that the home page now reads
+  await page.evaluate(() => {
+    localStorage.removeItem('iyun.recent.v1');
+    localStorage.removeItem('iyun.reading-history.v1');
+  });
   for (const d of ['2a', '46a', '47b']) {
     await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + d);
     await page.waitForSelector('#colMain .w');

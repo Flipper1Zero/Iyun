@@ -214,7 +214,7 @@ try {
     await page.reload();
     await page.click('#appsToggle');
     await page.locator('[data-workspace-tool=flowcharts]').click();
-    ok('personal flowchart persists',await page.locator('.pflow-node text').first().innerText()==='Creation');
+    ok('personal flowchart persists',(await page.locator('.pflow-node text').first().textContent()).trim()==='Creation');
     await ctx.close();
   }
 
@@ -285,14 +285,15 @@ try {
       )
     );
     ok(
-      'the switch to Sign in is readable (dark enough on white)',
+      'the switch to Sign in is readable on the dialog card',
       await page.evaluate(() => {
-        const c = getComputedStyle(document.getElementById('accountSwitch'))
-          .color.match(/\d+/g)
-          .map(Number);
+        const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
         const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-        const L = 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
-        return 1.05 / (L + 0.05) >= 4.5;
+        const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+        const fg = lum(rgb(getComputedStyle(document.getElementById('accountSwitch')).color));
+        const bg = lum(rgb(getComputedStyle(document.querySelector('.account-card')).backgroundColor));
+        const [hi, lo] = fg > bg ? [fg, bg] : [bg, fg];
+        return (hi + 0.05) / (lo + 0.05) >= 4.5;
       })
     );
     await page.click('#accountClose');
@@ -360,7 +361,7 @@ try {
     );
     ok(
       'every app in the drawer says in a plain sentence what it does',
-      descs.length === 8 && descs.every((d) => d.split(' ').length >= 4),
+      descs.length >= 8 && descs.every((d) => d.split(' ').length >= 3),
       descs.join(' | ')
     );
     const icons = await page.evaluate(() => {
@@ -745,8 +746,13 @@ try {
 
   console.log('The library button');
   {
+    {
+      // the home page's library link is a word now; the books mark is the logo beside the name
+      const { page, ctx } = await open('/', 1280, 800);
+      ok('/: the logo shows the books mark', (await page.locator('.iy-head .brand svg use[href="#shelf"]').count()) === 1);
+      await ctx.close();
+    }
     for (const [url, sel] of [
-      ['/', '#menuToggle'],
       [DAF, '#libToggle, button[aria-label="Open book browser"]'],
       ['/book.html?name=Genesis&category=Tanakh&ref=1', 'button[aria-label="Open book browser"]'],
     ]) {

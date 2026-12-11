@@ -134,6 +134,8 @@ try {
     await S.page.$eval('#composer', (e) => e.hidden || getComputedStyle(e).display === 'none')
   );
   ok('and no rename or invite-code controls', await S.page.$eval('#rotateBtn', (e) => e.hidden));
+  // the member list is under the group page's "Members & Live" tab
+  await S.page.click('[data-room-view="members"]');
   await S.page.waitForSelector('#members span', { timeout: 5000 });
   const names = await S.page.$$eval('#members > span', (els) => els.map((e) => e.textContent));
   ok(
@@ -157,6 +159,7 @@ try {
   );
   await T.page.reload();
   await T.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
+  await T.page.click('[data-room-view="shiur"]'); // assignments and grades are under the shiur tab
   await T.page.waitForSelector('.sr-grades button', { timeout: 20000 });
   await T.page.click('.sr-grades button');
   await T.page.waitForSelector('.sr-grades input[aria-label^="Grade for"]', { timeout: 15000 });
@@ -174,6 +177,7 @@ try {
   );
   await S.page.reload();
   await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
+  await S.page.click('[data-room-view="shiur"]');
   await S.page.waitForSelector('[data-grade]', { timeout: 20000 });
   ok(
     'the student sees their own grade and comment on the assignment',
@@ -181,6 +185,7 @@ try {
   );
   ok('and has no grading panel', (await S.page.$$eval('.sr-grades', (g) => g.length)) === 0);
   // the owner makes the student a co-teacher on the group page, and the student then gets the teacher's view
+  await T.page.click('[data-room-view="members"]');
   await T.page
     .waitForFunction(
       () =>
