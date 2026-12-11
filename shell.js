@@ -32,6 +32,8 @@
     hidden: ['about'],
   };
   var HEX = /^#[0-9a-f]{6}$/i;
+  // lets the stylesheet hide things that are about to animate in only when this script is running to reveal them
+  document.documentElement.classList.add('iy-js');
   // Reader pages load this file with data-chrome="none": they get the saved choices on <html> only,
   // because their own text themes live on <body>.
   var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
@@ -156,6 +158,14 @@
     var dark = prefs.theme === 'blue' || prefs.theme === 'night';
     if (!CHROMELESS) {
       body.classList.add('iy');
+      // a theme change fades every colour for a moment (not on first load)
+      if (body.dataset.theme && body.dataset.theme !== prefs.theme && window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed()) {
+        body.classList.add('iy-theming');
+        clearTimeout(body._theming);
+        body._theming = setTimeout(function () {
+          body.classList.remove('iy-theming');
+        }, 520);
+      }
       body.dataset.theme = prefs.theme;
       body.dataset.density = prefs.density;
       body.dataset.motion = prefs.motion ? 'on' : 'off';
@@ -201,9 +211,7 @@
   // ---- header and footer ----------------------------------------------------------------------
   var NAV = [
     ['index.html#library', 'nav.library', 'Library'],
-    ['daf-yomi.html', 'nav.dafyomi', 'Daf Yomi'],
     ['index.html#tools', 'nav.tools', 'Study tools'],
-    ['chavruta.html', 'nav.chavruta', 'Chavruta'],
     ['notes.html', 'nav.notes', 'Notes'],
   ];
   var ICON = function (name) {
@@ -227,6 +235,8 @@
     '<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
     '<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
     '<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
+    '<symbol id="quote" viewBox="0 0 24 24"><path d="M5 8h5v5c0 3-1.5 5-4.5 6M14 8h5v5c0 3-1.5 5-4.5 6"/></symbol>' +
+    '<symbol id="group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="19.5" cy="10.5" r="2.2"/><path d="M6.5 20v-2a5.5 5.5 0 0 1 11 0v2M1.5 18.5V17a3.5 3.5 0 0 1 3.2-3.5M22.5 18.5V17a3.5 3.5 0 0 0-3.2-3.5"/></symbol>' +
     '<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
     '</defs></svg>';
 
@@ -234,6 +244,24 @@
     return NAV.map(function (n) {
       return '<a href="' + n[0] + '" data-i18n="' + n[1] + '">' + n[2] + '</a>';
     }).join('');
+  }
+  // The name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment.
+  // It is only a label: the page still asks the account service and corrects it if the person is no longer signed in.
+  var NAME_KEY = 'iyun-ui-user';
+  function rememberedName() {
+    try {
+      return (localStorage.getItem(NAME_KEY) || '').slice(0, 60);
+    } catch (e) {
+      return '';
+    }
+  }
+  function signInHTML() {
+    var name = rememberedName();
+    if (!name) return '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>';
+    var safe = name.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+    return '<a class="signin" id="signIn" href="#account">' + safe + '</a>';
   }
   function headerHTML(currentPath) {
     var here = (currentPath || '').replace(/^\//, '') || 'index.html';
@@ -257,15 +285,15 @@
       '<button class="iconbutton" id="iyTheme" type="button" aria-label="Switch between night and light theme">' +
       ICON('sun') +
       '</button>' +
-      '<button class="iconbutton" id="iySettings" type="button" aria-label="Customize the site" title="Customize the site">' +
-      ICON('settings') +
-      '</button>' +
       '<button class="iconbutton iy-lang" id="languageToggle" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
-      '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
+      signInHTML() +
       '</div></div>' +
       '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
       navLinks() +
-      '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a></nav>'
+      (rememberedName()
+        ? '<a href="#signout" data-iy-mobile-signin>Sign out</a>'
+        : '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a>') +
+      '</nav>'
     );
   }
   function footerHTML() {
@@ -277,6 +305,8 @@
       '<a href="terms.html" data-i18n="footer.terms">Terms</a>' +
       '<a href="review.html" data-i18n="footer.review">Review</a>' +
       '<a href="reference.html" data-i18n="footer.reference">Reference</a>' +
+      '<a href="changelog.html" data-i18n="footer.changelog">Changelog</a>' +
+      '<a href="#appearance" data-iy-appearance data-i18n="footer.appearance">Appearance</a>' +
       '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +
       '</nav></footer>' +
       '<div class="shell preview-note" data-i18n="footer.disclaimer">Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources.</div>'
@@ -303,7 +333,6 @@
         prefs.theme = prefs.theme === 'blue' || prefs.theme === 'night' ? 'light' : 'blue';
         save();
       };
-      $('iySettings').onclick = openSettings;
       $('searchToggle').onclick = function () {
         // The home page has the real search; everywhere else sends you there with it open.
         if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH();
@@ -321,6 +350,12 @@
         wrap.innerHTML = footerHTML();
         while (wrap.firstChild) slot.parentNode.insertBefore(wrap.firstChild, slot);
         slot.remove();
+        var ap = document.querySelector('[data-iy-appearance]');
+        if (ap)
+          ap.addEventListener('click', function (e) {
+            e.preventDefault();
+            openSettings();
+          });
       }
       if (window.IYUN_I18N) window.IYUN_I18N.apply();
     };
@@ -334,7 +369,29 @@
     if (!cloud || !cloud.ready) return;
     cloud.ready.then(function (c) {
       var btn = $('signIn');
-      if (!btn || !c || !c.user) return;
+      if (!btn) return;
+      if (!c || !c.user) {
+        var mm = document.querySelector('[data-iy-mobile-signin]');
+        if (mm && !mm.hasAttribute('data-i18n')) {
+          mm.setAttribute('data-i18n', 'nav.signin');
+          mm.textContent = 'Sign in';
+          mm.setAttribute('href', 'index.html#signin');
+        }
+        // not signed in after all (signed out elsewhere, or the session ended): forget the remembered name
+        try {
+          localStorage.removeItem(NAME_KEY);
+        } catch (e) {}
+        if (!btn.hasAttribute('data-i18n')) {
+          btn.setAttribute('data-i18n', 'nav.signin');
+          btn.textContent = 'Sign in';
+          btn.setAttribute('href', 'index.html#signin');
+          if (window.IYUN_I18N) window.IYUN_I18N.apply();
+        }
+        return;
+      }
+      try {
+        localStorage.setItem(NAME_KEY, c.user.name || 'Account');
+      } catch (e) {}
       btn.removeAttribute('data-i18n');
       btn.textContent = c.user.name || 'Account';
       btn.href = '#account';

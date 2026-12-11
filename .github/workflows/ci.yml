@@ -154,6 +154,10 @@ jobs:
         run: npm run test:notes
       - name: Shnayim Mikra weekly portions match the Torah text
         run: npm run test:shnayim
+      - name: Rashi script page (Test yourself)
+        run: npm run test:letters
+      - name: Account dialog
+        run: npm run test:account
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

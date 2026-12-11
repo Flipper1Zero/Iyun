@@ -7,6 +7,19 @@
   // learning progress from progress.js
   // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
+  // The bar fills from empty to the real percentage the first time it is drawn on a page; later redraws just show it.
+  let barsAnimated = false;
+  function fillTo(span, pct) {
+    const target = pct + '%';
+    if (barsAnimated || !window.IYUN_SHELL || !window.IYUN_SHELL.motionAllowed()) {
+      span.style.width = target;
+      return;
+    }
+    barsAnimated = true;
+    span.style.width = '0%';
+    span.style.transition = 'width .95s cubic-bezier(.2,.75,.2,1) .5s';
+    requestAnimationFrame(() => requestAnimationFrame(() => (span.style.width = target)));
+  }
   function resumeLink(className) {
     const last = latestVisit();
     if (!last) return null;
@@ -33,7 +46,7 @@
       const description = sum.learned + ' of ' + sum.total + ' amudim learned';
       bar.setAttribute('aria-valuetext', description);
       const fill = document.createElement('span');
-      fill.style.width = (sum.learned / sum.total * 100) + '%';
+      fillTo(fill, sum.learned / sum.total * 100);
       bar.append(fill);
       const small = document.createElement('small');
       small.textContent = description;
@@ -49,13 +62,26 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
+  // "Clear" hides what was opened before this moment from the Recent row, on this device only. The reading history
+  // is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out.
+  const CLEARED_KEY = 'iyun.recent.clearedAt';
+  function clearedAt() {
+    try {
+      return Number(localStorage.getItem(CLEARED_KEY)) || 0;
+    } catch {
+      return 0;
+    }
+  }
   function recentRow(skip) {
     if (!progress) return null;
+    const cutoff = clearedAt();
     const old = progress.recent().map(r=>({kind:'daf',title:r.title,ref:r.daf,at:0}));
     const list = [...progress.history(),...old].filter((r,i,all) =>
+      (!cutoff || r.at > cutoff) &&
       (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
       all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
+    // nothing recent: no row at all, so no "Recent" label and no Clear button
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
@@ -63,12 +89,24 @@
     const label = document.createElement('span');
     label.textContent = window.IYUN_I18N?.t('home.recent','Recent') || 'Recent';
     row.append(label);
-    list.slice(0, 5).forEach((r) => {
+    list.slice(0, 3).forEach((r) => {
       const a = document.createElement('a');
       a.href = progress.visitHref(r);
       a.textContent = r.title + ' ' + r.ref;
       row.append(a);
     });
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'recent-clear';
+    clear.textContent = window.IYUN_I18N?.t('home.clear','Clear') || 'Clear';
+    clear.setAttribute('aria-label', 'Clear the recently opened list');
+    clear.onclick = () => {
+      try {
+        localStorage.setItem(CLEARED_KEY, String(Date.now()));
+      } catch {}
+      renderResume();
+    };
+    row.append(clear);
     return row;
   }
   function renderResume() {
@@ -76,14 +114,20 @@
     const recents = recentRow(latestVisit());
     $('resumeSlot').replaceChildren(...(link ? [link] : []), ...(recents ? [recents] : []));
   }
-  renderResume();
-  window.addEventListener('iyun:history', renderResume);
+  // Several events fire as the page loads; drawing once after they settle lets the progress bar fill a single time.
+  let resumeTimer = null;
+  function scheduleResume() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(renderResume, 120);
+  }
+  scheduleResume();
+  window.addEventListener('iyun:history', scheduleResume);
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === 'iyun.reading-history.v1' || e.key === 'iyun.recent.v1' || e.key.startsWith('iyun.progress.')) renderResume();
+    if (!e.key || e.key === 'iyun.reading-history.v1' || e.key === 'iyun.recent.v1' || e.key.startsWith('iyun.progress.')) scheduleResume();
   });
-  window.addEventListener('iyun:lang', renderResume);
+  window.addEventListener('iyun:lang', scheduleResume);
   window.addEventListener('iyun:progress', () => {
-    renderResume();
+    scheduleResume();
     if (!$('library').hidden && !selected) renderGroups();
   });
   // The library overlay shows one category at a time; `selected` is the open book, if any.
@@ -419,13 +463,34 @@
     closeLibrary();
     openSearch();
   };
-  window.IYUN_OPEN_SEARCH = (q) => openSearch(q);
+  window.IYUN_OPEN_SEARCH = (q, origin) => openSearch(q, origin);
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
-  function openSearch(q) {
+  // The card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere.
+  function openSearch(q, origin) {
     $('siteSearch').hidden = false;
     if (typeof q === 'string') $('searchInput').value = q;
-    $('searchInput').focus();
     renderSearch();
+    const card = $('siteSearch').querySelector('.search-card');
+    card.classList.remove('from-origin');
+    if (origin && origin.getBoundingClientRect && window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed() && card.animate) {
+      const a = origin.getBoundingClientRect(),
+        b = card.getBoundingClientRect();
+      if (a.width > 0 && b.width > 0) {
+        card.classList.add('from-origin');
+        card.style.transformOrigin = 'top left';
+        card
+          .animate(
+            [
+              { transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ',' + Math.max(0.2, a.height / b.height) + ')', opacity: 0.55 },
+              { transform: 'none', opacity: 1 },
+            ],
+            { duration: 380, easing: 'cubic-bezier(.2,.75,.2,1)' }
+          )
+;
+        // the class stays until the next time the search opens, so the plain pop animation does not start again
+      }
+    }
+    $('searchInput').focus();
   }
   function closeSearch() {
     $('siteSearch').hidden = true;
@@ -796,9 +861,12 @@
     $('accountAgeRow').hidden = kind !== 'signup';
     $('accountAge').required = kind === 'signup';
     $('accountPassword').autocomplete = kind === 'signup' ? 'new-password' : 'current-password';
-    $('accountIntro').textContent = window.IYUN_CLOUD?.available
-      ? 'Your notes and marks sync when you sign in on another device.'
-      : 'Run this site with node server.js to use accounts and syncing.';
+    $('accountIntro').textContent = 'Your notes and marks sync when you sign in on another device.';
+    $('accountRoleRow').hidden = kind !== 'signup';
+    $('accountForgot').hidden = kind === 'signup';
+    $('accountForgotNote').hidden = true;
+    // a link that opened this dialog (#signin) should not stay in the address, or a reload would open it again
+    if (/^#sign(in|up)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     $('accountStatus').textContent = '';
     ['accountNameErr', 'accountEmailErr', 'accountPasswordErr', 'accountAgeErr'].forEach((id) => {
       $(id).hidden = true;
@@ -812,6 +880,9 @@
     ($('accountName').parentElement.hidden ? $('accountEmail') : $('accountName')).focus();
   }
   $('accountSwitch').onclick = () => openAccount(accountMode === 'signup' ? 'signin' : 'signup');
+  $('accountForgot').onclick = () => {
+    $('accountForgotNote').hidden = !$('accountForgotNote').hidden;
+  };
   function closeAccount() {
     const wasOpen = !$('accountDialog').hidden;
     $('accountDialog').hidden = true;
@@ -876,8 +947,10 @@
       return;
     }
     const cloud = window.IYUN_CLOUD;
+    // the account service answers a moment after the page opens; wait for it rather than turning the person away
+    if (cloud?.ready) await cloud.ready.catch(() => {});
     if (!cloud?.available) {
-      $('accountStatus').textContent = 'Start this site with node server.js, then try again.';
+      $('accountStatus').textContent = 'Accounts are not available right now. Please try again in a moment.';
       return;
     }
     const email = $('accountEmail').value.trim(),
@@ -888,8 +961,18 @@
       await (accountMode === 'signup'
         ? cloud.signUp(name, email, password, $('accountAge').checked)
         : cloud.signIn(email, password));
+      if (accountMode === 'signup') {
+        // the choice is kept with the rest of the account's settings, so it follows the person to other devices
+        const role = (document.querySelector('input[name=accountRole]:checked') || {}).value;
+        try {
+          if (role) localStorage.setItem('iyun.profile.role', role);
+        } catch {}
+      }
       $('accountStatus').textContent = 'Signed in. Your study data is syncing.';
-      setTimeout(() => location.reload(), 500);
+      // leave the dialog and the address clean, then reload so the page shows the account
+      closeAccount();
+      history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => location.reload(), 300);
     } catch (err) {
       $('accountStatus').textContent = err.message;
     } finally {

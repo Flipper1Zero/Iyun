@@ -139,3 +139,40 @@ body.iy .library-body input[type=search], body.iy .library-body input[type=text]
 }
 /* the browser's own clear button inside search boxes is hidden: each box has its own way to clear or close */
 body.iy input[type='search']::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+body.iy .recent-clear { color: #c4d8f5; font-size: 12px; padding: 0 0 1px; border-bottom: 1px solid #8192a5; background: none; }
+body.iy .recent-clear:hover, body.iy .recent-clear:focus-visible { color: #fff; }
+
+/* ---- light and warm-paper themes: the hero is light too (it used to stay navy under a light bar) ---- */
+body.iy:is([data-theme=light], [data-theme=sepia]) {
+  --hero: #dce8f6; --hero-text: #14283f; --hero-soft: #3b5069; --hero-line: #9db4cf;
+}
+body.iy[data-theme=sepia] { --hero: #efe5cf; --hero-text: #2b2417; --hero-soft: #5d5340; --hero-line: #cdbd98; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero { background-image: none; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero-visual:before { color: #14283f0d; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero p,
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero .kicker { color: var(--hero-soft); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .hero .search { border: 1px solid var(--hero-line); box-shadow: 0 4px 16px #14283f18; background: #fff; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card { background: #ffffffb0; border-color: var(--hero-line); color: var(--hero-text); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card:hover,
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card:focus-visible { background: #fff; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card .resume-kicker,
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card small,
+body.iy:is([data-theme=light], [data-theme=sepia]) .resume-card::after,
+body.iy:is([data-theme=light], [data-theme=sepia]) .recent-row { color: var(--hero-soft); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .recent-row a,
+body.iy:is([data-theme=light], [data-theme=sepia]) .recent-clear { border-bottom-color: var(--hero-line); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .recent-row a:hover,
+body.iy:is([data-theme=light], [data-theme=sepia]) .recent-clear { color: var(--hero-text); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .progress-mini { background: #14283f22; }
+body.iy:is([data-theme=light], [data-theme=sepia]) .progress-mini > span { background: var(--accent); }
+body.iy:is([data-theme=light], [data-theme=sepia]) .book-stack .stack-card[data-depth="0"] { box-shadow: 0 10px 28px #14283f30; }
+
+/* hidden means hidden, also for the elements the design styles as grids and flex rows */
+body.iy [hidden] { display: none !important; }
+body.iy .account-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+body.iy .account-links { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+body.iy .account-card .role-row { border: 0; padding: 0; margin: 4px 0 2px; display: grid; gap: 8px; }
+body.iy .account-card .role-row legend { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 6px; }
+body.iy .account-card .role-row label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400; color: var(--ink); }
+body.iy .account-card .role-row input { width: auto; margin: 0; }
+body.iy #accountForgotNote { margin-top: 2px; }

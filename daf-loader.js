@@ -143,7 +143,7 @@
       await fillBerakhotEnglish(names);
     } else {
       if (!names) {
-        fail('This tractate needs the built text library. Run: npm run build');
+        fail('This tractate’s text could not be loaded. Please try again in a moment.');
         return;
       }
       var hit = names.names[want],

@@ -23,7 +23,7 @@
   const snapshots = new Map();
 
   // Saved on this device but never uploaded: AI conversations can be long and are private to the person who asked.
-  const DEVICE_ONLY = ['iyun.golem.v1'];
+  const DEVICE_ONLY = ['iyun.golem.v1', 'iyun.recent.clearedAt'];
   // Every synced localStorage key. The local profile and the owner marker stay on this device.
   function keys() {
     const result = [];
@@ -431,7 +431,7 @@
       root.append(
         node(
           'p',
-          'Shared groups need the optional sync server (node server.js). Local groups above work without it.'
+          'Shared groups are not available right now. Local groups above work without them.'
         )
       );
       return;
@@ -513,7 +513,7 @@
       root.append(
         node(
           'p',
-          'Shared discussion needs the optional sync server (node server.js). Your private draft above is saved in this browser.'
+          'Shared discussion is not available right now. Your private draft above is saved in this browser.'
         )
       );
       return;

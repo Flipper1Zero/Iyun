@@ -614,7 +614,7 @@
   cloud.ready.then(function (status) {
     if (!status.available) {
       showGate(
-        'Groups, live messages and presence need the sync server, which is not available here. Run it with “node server.js”, or use the deployed site.',
+        'Groups, live messages and presence are not available right now. Reading, notes and the study tools still work.',
         false
       );
       return;
@@ -644,7 +644,12 @@
     });
     who.appendChild(out);
     // closed classrooms only show up where the site has turned them on
-    $('classOpt').hidden = !cloud.classrooms;
+    // a student does not create classrooms; someone who has not said, or a rebbe, sees the option
+    var role = '';
+    try {
+      role = localStorage.getItem('iyun.profile.role') || '';
+    } catch (e) {}
+    $('classOpt').hidden = !cloud.classrooms || role === 'student';
     $('classCollectNote').hidden = !cloud.classrooms;
     var startup = loadRooms();
     // Join only after the room list has loaded. Then drop ?join= so a reload does not join again.

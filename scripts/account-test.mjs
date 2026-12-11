@@ -1,0 +1,95 @@
+// the account dialog: sign in and sign up show only their own fields, sign up asks for a role, "Forgot password?" explains,
+// terms and privacy are linked, nothing talks about self-hosting, and after signing up the dialog closes, stays closed on reload,
+// and the header shows the name at once
+import { spawn } from 'child_process';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { freePort } from './free-port.mjs';
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
+}
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = await freePort(),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'account-'));
+const srv = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data }, stdio: 'ignore' });
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+let total = 0,
+  failed = 0;
+function ok(name, cond, detail = '') {
+  total++;
+  if (cond) console.log('  ✓ ' + name);
+  else {
+    failed++;
+    console.log('  ✗ ' + name + (detail ? ' :: ' + detail : ''));
+  }
+}
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1100, height: 800 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const shown = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null && !e.closest('[hidden]'); }, sel);
+  await page.goto(BASE + '/#signin');
+  await page.waitForSelector('#accountDialog:not([hidden])');
+  ok('#signin opens the dialog', true);
+  ok('sign in shows email and password only', !(await shown('#accountName')) && (await shown('#accountEmail')) && (await shown('#accountPassword')) && !(await shown('#accountAge')) && !(await shown('#accountRoleRow')));
+  ok('the address bar no longer holds #signin', (await page.evaluate(() => location.hash)) === '');
+  const text = await page.innerText('#accountDialog');
+  ok('no talk of running a server', !/node server|self-host|run this site/i.test(text));
+  ok('terms and privacy are linked', (await page.locator('#accountDialog a[href^="terms.html"]').count()) > 0 && (await page.locator('#accountDialog a[href^="privacy.html"]').count()) > 0);
+  ok('Forgot password? is offered', await shown('#accountForgot'));
+  ok('its note is hidden until asked', !(await shown('#accountForgotNote')));
+  await page.click('#accountForgot');
+  ok('asking shows the note with a contact link', (await shown('#accountForgotNote')) && (await page.locator('#accountForgotNote a[href^="privacy.html"]').count()) === 1);
+  await page.click('#accountSwitch');
+  ok('sign up shows name, role and the age statement', (await shown('#accountName')) && (await shown('#accountRoleRow')) && (await shown('#accountAge')));
+  ok('sign up has no Forgot password?', !(await shown('#accountForgot')));
+  const roles = await page.locator('input[name=accountRole]').evaluateAll((l) => l.map((i) => i.value + (i.checked ? '*' : '')));
+  ok('role choices: student, rebbe, learner (default)', roles.join() === 'student,rebbe,learner*', roles.join());
+  await page.fill('#accountName', 'Test Person');
+  await page.fill('#accountEmail', 'tester@example.com');
+  await page.fill('#accountPassword', 'correct horse battery');
+  await page.check('input[name=accountRole][value=rebbe]');
+  await page.check('#accountAge');
+  await page.click('#accountSubmit');
+  await page.waitForFunction(() => localStorage.getItem('iyun-ui-user'), null, { timeout: 8000 });
+  await page.waitForTimeout(800);
+  ok('the dialog closes after signing up', !(await shown('#accountDialog')));
+  ok('the role is remembered', (await page.evaluate(() => localStorage.getItem('iyun.profile.role'))) === 'rebbe');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const first = await page.evaluate(() => document.querySelector('#signIn')?.textContent);
+  ok('after a reload the header shows the name at once', first === 'Test Person', String(first));
+  await page.waitForTimeout(1500);
+  ok('and the dialog stays closed', !(await shown('#accountDialog')));
+  ok('the name is still there once the account answers', (await page.textContent('#signIn')) === 'Test Person');
+  await page.evaluate(() => localStorage.setItem('iyun-ui-user', 'Someone Else'));
+  const ctx2 = await browser.newContext({ serviceWorkers: 'block' });
+  const p2 = await ctx2.newPage();
+  await p2.goto(BASE + '/');
+  await p2.evaluate(() => localStorage.setItem('iyun-ui-user', 'Ghost'));
+  await p2.reload();
+  await p2.waitForTimeout(1500);
+  ok('a remembered name with no real session goes back to Sign in', (await p2.textContent('#signIn')) === 'Sign in', await p2.textContent('#signIn'));
+  await ctx2.close();
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} finally {
+  await browser.close();
+  srv.kill();
+}
+console.log(`\n${total - failed}/${total} checks passed${failed ? ', ' + failed + ' FAILED' : ''}`);
+process.exit(failed ? 1 : 0);

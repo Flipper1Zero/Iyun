@@ -492,3 +492,93 @@ body.iy .full-rows span > small { display: block; margin-top: 2px; }
   body.iy .mobile-nav { display: flex; }
   body.iy [data-iy-mobile-signin] { display: none; }
 }
+
+/* =====================================================================================================
+   Motion. Calm and short: things respond when you touch them and settle quickly. Nothing loops, floats,
+   glows or delays reading. Everything below is off when the person's system asks for reduced motion
+   or when "Motion effects" is switched off in the site settings (html[data-ui-motion=off]).
+   ===================================================================================================== */
+@keyframes iy-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iy-fade-out { to { opacity: 0; } }
+@keyframes iy-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes iy-pop { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes iy-slide { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+@keyframes iy-slide-rtl { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the home page arrives in order: title, search, what you were reading, then the stack of sefarim */
+  html[data-ui-motion=on] body.iy .hero h1 { animation: iy-rise .62s cubic-bezier(.2,.75,.2,1) backwards; }
+  html[data-ui-motion=on] body.iy .hero .search { animation: iy-rise .62s cubic-bezier(.2,.75,.2,1) .09s backwards; }
+  html[data-ui-motion=on] body.iy .hero .resume-slot { animation: iy-rise .62s cubic-bezier(.2,.75,.2,1) .18s backwards; }
+  html[data-ui-motion=on] body.iy .hero-visual { animation: iy-rise .7s cubic-bezier(.2,.75,.2,1) .14s backwards; }
+
+  /* the sefer stack: a spring, the front book slides out and tucks in behind the others */
+  html[data-ui-motion=on] body.iy .book-stack .stack-card { transition: transform 520ms cubic-bezier(.2,.75,.2,1.15), background 280ms, box-shadow 280ms; }
+  html[data-ui-motion=on] body.iy .book-stack .stack-card[data-depth="0"]:active { transform: scale(.985); transition-duration: 120ms; }
+
+  /* sefarim: a book lifts out of the shelf, tilts a little, and presses back in when clicked */
+  html[data-ui-motion=on] body.iy .book-spine { transition: transform .45s cubic-bezier(.2,.8,.2,1.25), box-shadow .3s; }
+  html[data-ui-motion=on] body.iy .category:hover { transform: none; }
+  html[data-ui-motion=on] body.iy .category:hover .book-spine,
+  html[data-ui-motion=on] body.iy .category:focus-visible .book-spine {
+    transform: translateY(-7px) rotate(-3deg);
+    box-shadow: inset 4px 0 #0002, inset -3px 0 #ffffff25, 0 12px 14px #0004;
+  }
+  html[data-ui-motion=on] body.iy .category:active .book-spine { transform: translateY(-3px) scale(.96); transition-duration: .12s; }
+
+  /* daily learning: the background fills in from the side and the arrow leans forward */
+  html[data-ui-motion=on] body.iy .daily-item {
+    background-image: linear-gradient(var(--paper), var(--paper));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0 100%;
+    transition: background-size .38s cubic-bezier(.2,.75,.2,1);
+  }
+  html[data-ui-motion=on] body.iy .daily-item:hover, html[data-ui-motion=on] body.iy .daily-item:focus-visible { background-color: transparent; background-size: 100% 100%; }
+  html[dir=rtl][data-ui-motion=on] body.iy .daily-item { background-position: right center; }
+  html[data-ui-motion=on] body.iy .arrow { transition: transform .45s cubic-bezier(.2,.8,.2,1.25); }
+  html[data-ui-motion=on] body.iy a:hover .arrow, html[data-ui-motion=on] body.iy a:focus-visible .arrow { transform: translateX(7px); }
+  html[dir=rtl][data-ui-motion=on] body.iy a:hover .arrow, html[dir=rtl][data-ui-motion=on] body.iy a:focus-visible .arrow { transform: scaleX(-1) translateX(7px); }
+
+  /* study tools: the icon answers a hover and a press */
+  html[data-ui-motion=on] body.iy .tool svg { transition: transform .45s cubic-bezier(.2,.8,.2,1.25); }
+  html[data-ui-motion=on] body.iy .tool:hover svg, html[data-ui-motion=on] body.iy .tool:focus-visible svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+  html[data-ui-motion=on] body.iy .tool:active svg { transform: scale(.86); transition-duration: .1s; }
+
+  /* overlays open with a short fade and rise */
+  html[data-ui-motion=on] body.iy .site-search:not([hidden]), html[data-ui-motion=on] body.iy .account-dialog:not([hidden]), html[data-ui-motion=on] body.iy .library:not([hidden]) { animation: iy-fade .24s ease-out; }
+  html[data-ui-motion=on] body.iy .site-search:not([hidden]) .search-card:not(.from-origin), html[data-ui-motion=on] body.iy .account-dialog:not([hidden]) .account-card { animation: iy-pop .34s cubic-bezier(.2,.75,.2,1); }
+  html[data-ui-motion=on] body.iy .library:not([hidden]) .library-body { animation: iy-rise .4s cubic-bezier(.2,.75,.2,1) .04s backwards; }
+
+  /* the settings panel slides in from the side; changing the theme fades every colour instead of snapping */
+  html[data-ui-motion=on] body.iy #settingsDialog[open] { animation: iy-slide .4s cubic-bezier(.2,.75,.2,1); }
+  html[dir=rtl][data-ui-motion=on] body.iy #settingsDialog[open] { animation-name: iy-slide-rtl; }
+  html[data-ui-motion=on] body.iy.iy-theming, html[data-ui-motion=on] body.iy.iy-theming *, html[data-ui-motion=on] body.iy.iy-theming *::before {
+    transition: background-color .38s ease, color .38s ease, border-color .38s ease, fill .38s ease, stroke .38s ease, box-shadow .38s ease !important;
+  }
+
+  /* sections arrive once, as they scroll into view (the script marks them; without it nothing is hidden) */
+  html.iy-js[data-ui-motion=on] body.iy [data-reveal],
+  html.iy-js[data-ui-motion=on] body.iy [data-reveal-group] > * { opacity: 0; transform: translateY(18px); }
+  html.iy-js[data-ui-motion=on] body.iy [data-reveal].is-in,
+  html.iy-js[data-ui-motion=on] body.iy [data-reveal-group].is-in > * {
+    opacity: 1; transform: none;
+    transition: opacity .6s ease-out calc(var(--i, 0) * var(--step, 45ms)), transform .72s cubic-bezier(.2,.75,.2,1) calc(var(--i, 0) * var(--step, 45ms));
+  }
+  body.iy [data-reveal-group] > :nth-child(2) { --i: 1; } body.iy [data-reveal-group] > :nth-child(3) { --i: 2; }
+  body.iy [data-reveal-group] > :nth-child(4) { --i: 3; } body.iy [data-reveal-group] > :nth-child(5) { --i: 4; }
+  body.iy [data-reveal-group] > :nth-child(6) { --i: 5; } body.iy [data-reveal-group] > :nth-child(7) { --i: 6; }
+  body.iy [data-reveal-group] > :nth-child(n+8) { --i: 7; }
+  body.iy .daily-grid { --step: 70ms; }
+
+  /* moving between pages: the bar stays still while the page behind it fades */
+  @view-transition { navigation: auto; }
+  body.iy .iy-head { view-transition-name: iy-head; }
+  ::view-transition-old(root) { animation: iy-fade-out .14s ease-in both; }
+  ::view-transition-new(root) { animation: iy-fade .24s ease-out both; }
+  html[data-ui-motion=off]::view-transition-group(*), html[data-ui-motion=off]::view-transition-old(*), html[data-ui-motion=off]::view-transition-new(*) { animation: none !important; }
+}
+
+/* the settings dialog is a panel on the side */
+body.iy #settingsDialog { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; max-width: min(430px, 100%); border-radius: 14px 0 0 14px; }
+html[dir=rtl] body.iy #settingsDialog { margin: 0 auto 0 0; border-radius: 0 14px 14px 0; }

@@ -543,3 +543,56 @@ body.iy.page .study-workspace-nav a:hover, body.iy.page .study-workspace-nav a[a
 body.iy.page .study-workspace-nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); }
 /* links inside running text are underlined so they do not depend on colour alone */
 body.iy.page .page-main :is(p, li, td, .notice, .small, .muted) a:not(.btn):not([role=button]) { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- spacing on the shared shell pages: the reset in iyun.css zeroed paragraph margins, so put real rhythm back ---- */
+body.iy.page .page-main p { margin: 0 0 14px; }
+body.iy.page .page-main p:last-child { margin-bottom: 0; }
+body.iy.page .page-main ul, body.iy.page .page-main ol { margin: 0 0 16px; }
+body.iy.page .page-main li { margin: 4px 0; }
+body.iy.page .page-main h2 + p, body.iy.page .page-main h2 + ul, body.iy.page .page-main h2 + .table-wrap { margin-top: 0; }
+body.iy.page .page-main > p .btn:not(:first-child), body.iy.page .page-main p > .btn:not(:first-child) { margin-inline-start: 14px; }
+body.iy.page .page-main > p:has(> .btn:only-child), body.iy.page .page-actions { margin: 18px 0 20px; }
+/* a form card: the fields breathe, and the button sits clear of the last field */
+body.iy.page form.card { padding: 20px 0 8px; }
+body.iy.page form.card input, body.iy.page form.card select, body.iy.page form.card textarea { margin: 0 0 4px; }
+body.iy.page form.card label { margin-top: 16px; }
+body.iy.page form.card > p { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+/* "Install app" on the About page: its own line under the sentence, not squeezed against the full stop */
+body.iy.page #install + p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+/* details/summary used as a "show the answer" */
+body.iy.page .show-print { margin: 10px 0 20px; }
+body.iy.page .show-print summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-weight: 600; }
+body.iy.page .show-print p { margin-top: 6px; }
+body.iy.page .heb-line { display: block; margin: 14px 0 18px; text-align: right; }
+
+/* ---- the letter table ---- */
+body.iy.page .table-wrap { margin: 18px 0 30px; max-width: 640px; }
+body.iy.page .gloss-table th, body.iy.page .gloss-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+@media (max-width: 560px) { body.iy.page .gloss-table th, body.iy.page .gloss-table td { padding: 8px 6px; } }
+body.iy.page .letter-table { width: 100%; border-collapse: collapse; }
+body.iy.page .letter-table:not(.gloss-table) th, body.iy.page .letter-table:not(.gloss-table) td { padding: 12px 14px; vertical-align: middle; border-bottom: 1px solid var(--line); }
+body.iy.page .letter-table thead th { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); text-align: center; font-weight: 650; }
+body.iy.page .letter-table thead th:first-child, body.iy.page .letter-table tbody th { text-align: start; }
+body.iy.page .letter-table tbody th { font-weight: 600; color: var(--ink); }
+body.iy.page .letter-table td { text-align: center; }
+body.iy.page .quiz-start { margin: 6px 0 4px; }
+
+/* ---- Test yourself ---- */
+body.iy.page .letter-quiz { margin: 8px 0 30px; max-width: 980px; }
+body.iy.page .letter-quiz > .quiz-head p { max-width: 640px; }
+body.iy.page .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 18px 0 22px; }
+body.iy.page .quiz-card { border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px 14px; text-align: center; background: var(--paper); transition: border-color var(--motion); }
+body.iy.page .quiz-glyph { font-size: 58px; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+body.iy.page .quiz-card input { width: 100%; text-align: center; margin: 0; padding: 10px; }
+body.iy.page .quiz-result { min-height: 1.4em; margin-top: 10px; font-size: 13px; color: var(--muted); }
+body.iy.page .quiz-card.is-right { border-color: #2f9e6b; }
+body.iy.page .quiz-card.is-wrong { border-color: #c4475a; }
+body.iy.page .quiz-card.is-right .quiz-result { color: var(--ink); }
+body.iy.page .quiz-card.is-wrong .quiz-result { color: var(--ink); }
+body.iy.page .quiz-bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
+body.iy.page .quiz-score { font-size: 15px; color: var(--ink); min-height: 1.5em; }
+@media (max-width: 520px) { body.iy.page .quiz-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } body.iy.page .quiz-glyph { font-size: 48px; } }
+body.iy.page .page-main p.heb-line { font-size: 36px; line-height: 1.7; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 26px; margin: 16px 0 12px; max-width: 840px; }
+body.iy.page .page-main p.heb-line.heb-print { font-size: 32px; }
+body.iy.page .changelog h2 { margin-top: 32px; }
+body.iy.page .changelog h3 { margin: 22px 0 8px; }

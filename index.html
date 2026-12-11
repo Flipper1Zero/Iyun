@@ -77,7 +77,7 @@
       </section>
       <div class="shell" id="sections">
         <section class="section" data-section="daily" id="daily">
-          <div class="section-head"><h2 data-i18n="home.daily">Daily learning</h2><button class="textlink" id="customizeLink" type="button"><span data-i18n="home.customize">Customize homepage</span> <span>↗</span></button></div>
+          <div class="section-head"><h2 data-i18n="home.daily">Daily learning</h2></div>
           <div class="daily-grid">
             <a class="daily-item" id="homeMishnah" href="daf-yomi.html#dyCycles"><div class="meta"><svg><use href="#bookmark" /></svg><span data-i18n="home.mishnahkicker">Mishnah</span></div><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><p id="homeMishnahRef">Daily Mishnah</p><svg class="arrow"><use href="#arrow" /></svg></a>
             <a class="daily-item" id="todayDaf" href="daf-yomi.html"><div class="meta"><svg><use href="#calendar" /></svg><span data-i18n="home.gemarakicker">Gemara</span></div><h3 data-i18n="nav.dafyomi">Daf Yomi</h3><p id="homeDafRef">Daily daf</p><svg class="arrow"><use href="#arrow" /></svg></a>
@@ -129,11 +129,18 @@
           <label>Email<input id="accountEmail" name="email" type="email" autocomplete="email" aria-describedby="accountEmailErr" required /><span class="field-error" id="accountEmailErr" hidden></span></label>
           <label>Password<input id="accountPassword" name="password" type="password" autocomplete="current-password" aria-describedby="accountPasswordErr" required minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label>
           <label class="small age-row show-pw"><input type="checkbox" id="accountShowPw" /><span>Show password</span></label>
+          <fieldset id="accountRoleRow" class="role-row" hidden>
+            <legend>I am a</legend>
+            <label><input type="radio" name="accountRole" value="student" /> Student <span lang="he">(תלמיד)</span></label>
+            <label><input type="radio" name="accountRole" value="rebbe" /> Rebbe or teacher <span lang="he">(רב)</span></label>
+            <label><input type="radio" name="accountRole" value="learner" checked /> Independent learner</label>
+          </fieldset>
           <label id="accountAgeRow" class="small age-row" hidden><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span>I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span><span class="field-error" id="accountAgeErr" hidden></span></label>
           <button type="submit" id="accountSubmit">Continue</button>
         </form>
         <p id="accountStatus" role="status"></p>
-        <p class="small"><button type="button" id="accountSwitch" class="text-button"></button></p>
+        <p class="small account-links"><button type="button" id="accountSwitch" class="text-button"></button><button type="button" id="accountForgot" class="text-button">Forgot password?</button></p>
+        <p id="accountForgotNote" class="small" hidden>Resetting a password by email is not available yet. <a href="privacy.html#contact">Send us a message</a> with the email address you signed up with.</p>
         <p class="small muted">
           By continuing you agree to the <a href="terms.html">terms</a> and have read the
           <a href="privacy.html">privacy notice</a>.

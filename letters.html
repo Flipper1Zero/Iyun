@@ -64,6 +64,9 @@
         Tip: cover the first two columns, try to name each Rashi letter, then uncover them to check.
         The final forms are listed after the alphabet.
       </p>
+      <p class="quiz-start"><button class="btn" id="quizStart" type="button">Test yourself</button></p>
+      <section id="letterQuiz" class="letter-quiz" aria-label="Test yourself" hidden></section>
+      <div id="letterTable">
       <div class="table-wrap">
         <table class="letter-table">
           <caption class="visually-hidden">
@@ -217,6 +220,7 @@
           </tbody>
         </table>
       </div>
+      </div>
 
       <h2 id="practice">Try reading a line</h2>
       <p>
@@ -224,11 +228,11 @@
         Read it, then check it.
       </p>
       <p class="heb-rashi heb-line" lang="he" dir="rtl">מאימתי קורין את שמע בערבין</p>
-      <details>
+      <details class="show-print">
         <summary>Show it in print</summary>
         <p class="heb-print heb-line" lang="he" dir="rtl">מאימתי קורין את שמע בערבין</p>
       </details>
-      <p>
+      <p class="page-actions">
         <a class="btn" href="gemara.html?tractate=Berakhot&amp;daf=2a">Open Berakhot 2a</a>
       </p>
       <p class="small muted">
@@ -237,6 +241,7 @@
       </p>
     </main>
     <div data-iy-footer></div>
+    <script src="letters.js"></script>
     <script src="i18n.js"></script>
     <script src="pwa.js"></script>
   </body>

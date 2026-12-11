@@ -633,7 +633,7 @@
   // Returns the message to show when the draft cannot be published yet, or '' when it can.
   function publishProblem(title, blocks) {
     if (!cloud || !cloud.available)
-      return 'Publishing needs the server, which is not available here.';
+      return 'Publishing is not available right now. Please try again in a moment.';
     if (!cloud.user) return 'Sign in from the home page to publish a sheet.';
     if (!title) return 'Give the sheet a title.';
     if (!blocks.length) return 'The draft is empty.';
@@ -704,7 +704,7 @@
           el(
             'p',
             'muted small',
-            'Sheets need the server, which is not running here. You can still collect notes and passages.'
+            'Sheets are not available right now. You can still collect notes and passages.'
           )
         );
         return;

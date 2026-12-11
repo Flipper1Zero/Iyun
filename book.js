@@ -605,7 +605,7 @@
     golem(root) {
       paragraph(
         root,
-        'Find a word in the loaded section. Ask AI when an API key is configured on the server.'
+        'Find a word in the loaded section. Asking an AI question is available when you are signed in and the site has it turned on.'
       );
       const q = input(root, 'Search Hebrew or English');
       const results = node('div');

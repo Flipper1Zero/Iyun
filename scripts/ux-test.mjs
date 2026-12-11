@@ -153,7 +153,7 @@ try {
     const initial=await page.locator('.stack-card[data-depth="0"]').innerText();
     await page.locator('.stack-card[data-depth="0"] .stack-hit').click();
     ok('book stack cycles at '+w+' px', initial !== await page.locator('.stack-card[data-depth="0"]').innerText());
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.selectOption('#setTheme','night');
     ok('theme preference applies', await page.locator('body').getAttribute('data-theme')==='night');
     await page.keyboard.press('Escape');
@@ -185,6 +185,25 @@ try {
     await ctx.close();
   }
 
+  console.log('Recent row');
+  {
+    const { page, ctx } = await open('/', 1280, 800, true);
+    ok('recent shows only the latest three', (await page.locator('.recent-row a').count()) === 3);
+    ok('with a Clear button beside them', (await page.locator('.recent-row button.recent-clear').count()) === 1);
+    ok('and the header has no customize button', (await page.locator('#iySettings').count()) === 0 && (await page.locator('#customizeLink').count()) === 0);
+    await page.click('.recent-clear');
+    ok('Clear removes the whole row: no Recent label, no links, no Clear button', (await page.locator('.recent-row').count()) === 0 && (await page.locator('.recent-clear').count()) === 0);
+    await page.reload();
+    await page.waitForTimeout(800);
+    ok('it stays cleared after a reload', (await page.locator('.recent-row').count()) === 0);
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/', 1280, 800);
+    ok('with nothing recent there is no Recent label and no Clear button', (await page.locator('.recent-row').count()) === 0 && (await page.locator('.recent-clear').count()) === 0);
+    await ctx.close();
+  }
+
   {
     const { page, ctx } = await open('/', 390, 844);
     ok('Sign in is in the header of the home page on a phone', await page.isVisible('#signIn'));
@@ -206,7 +225,7 @@ try {
 
   {
     const {page,ctx}=await open('/about.html',390,844);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.selectOption('#setTheme','sepia');
     ok('shared appearance changes supporting page', await page.locator('html').getAttribute('data-appearance')==='sepia');
     await page.goto(BASE+'/notes.html');
@@ -216,7 +235,7 @@ try {
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.check('#setAccentOn');
     ok('custom accent is enabled',await page.locator('html').getAttribute('data-ui-custom-accent')!==null);
     await page.click('button[aria-label="Move Sefarim up"]');
@@ -245,7 +264,7 @@ try {
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.check('#setSurfaceOn');
     ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--bg')));
     await page.uncheck('#setStackMotion');

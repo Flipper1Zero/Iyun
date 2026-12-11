@@ -405,15 +405,16 @@ try {
     'the daily learning section links to the current daf',
     (await page.getAttribute('#todayDaf','href')).includes('.html') && (await page.textContent('#todayDaf')).includes('Daf Yomi')
   );
+  // the header is kept short (Library, Study tools, Notes); Daf Yomi is one click from the home page's daily learning
   ok(
-    'and so does the header menu',
-    (await page.$$eval('.iy-head a[href="daf-yomi.html"]', (a) => a.length)) >= 1
+    'the header menu stays short and does not repeat the daily learning links',
+    (await page.$$eval('.iy-head a[href="daf-yomi.html"], .iy-head a[href="chavruta.html"]', (a) => a.length)) === 0
   );
   for (const f of ['about', 'notes', 'chavruta', 'privacy', 'terms', 'review']) {
     await page.goto(BASE + '/' + f + '.html');
     ok(
-      f + ' page has Daf Yomi in its top menu',
-      (await page.$$eval('header a[href="daf-yomi.html"]', (a) => a.length)) >= 1
+      f + ' page has the site header with the Library link',
+      (await page.$$eval('header a[href="index.html#library"]', (a) => a.length)) >= 1
     );
   }
   ok('no script errors', errors.length === 0, errors.join(' | '));

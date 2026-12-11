@@ -47,10 +47,10 @@
     ['flowcharts', 'Flowcharts', 'Follow the argument', 'flow', 'gemara.html?daf=2a&tool=flowcharts'],
     ['sync', 'Audio sync', 'Learn with a recording', 'audio', 'gemara.html?daf=2a&tool=sync'],
     ['chavruta', 'Chavruta', 'Learn with a partner', 'users', 'chavruta.html'],
-    ['punctuate', 'Punctuation', 'Mark your own reading', 'pen', 'gemara.html?daf=2a&tool=punctuate'],
+    ['punctuate', 'Punctuation', 'Mark your own reading', 'quote', 'gemara.html?daf=2a&tool=punctuate'],
     ['notes', 'Notes', 'Keep your insights', 'bookmark', 'notes.html'],
     ['media', 'Media', 'Attach media to a text', 'sheet', 'gemara.html?daf=2a&tool=media'],
-    ['networks', 'Chaburahs', 'Private learning groups', 'users', 'chavruta.html#chaburahs'],
+    ['networks', 'Chaburahs', 'Private learning groups', 'group', 'chavruta.html#chaburahs'],
   ];
   function renderTools() {
     const he = I18N() && I18N().lang() === 'he';
@@ -72,12 +72,10 @@
     renderCategories();
   });
 
-  $('customizeLink').onclick = () => window.IYUN_SHELL && window.IYUN_SHELL.openSettings();
-
   // ---- hero search opens the real search with what was typed ----
   $('heroSearch').onsubmit = (e) => {
     e.preventDefault();
-    if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH($('heroInput').value.trim());
+    if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH($('heroInput').value.trim(), $('heroSearch'));
   };
 
   // ---- previews from the library ----
@@ -208,14 +206,14 @@
         [
           { transform: 'translate(0,0)', zIndex: 4, opacity: 1 },
           {
-            transform: 'translate(' + (dir > 0 ? -72 : 72) + 'px,-9px) rotate(' + (dir > 0 ? -7 : 7) + 'deg) scale(.96)',
+            transform: 'translate(' + (dir > 0 ? -68 : 68) + 'px,-9px) rotate(' + (dir > 0 ? -7 : 7) + 'deg) scale(.96)',
             zIndex: 4,
             opacity: 0.65,
             offset: 0.42,
           },
           { transform: 'translate(' + x + 'px,' + y + 'px) scale(.986)', zIndex: depth === 1 ? 2 : 1, opacity: 1 },
         ],
-        { duration: 440, easing: 'cubic-bezier(.22,.75,.22,1)' }
+        { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1.15)' }
       );
       animation.onfinish = () => previous.classList.remove('departing');
     }
@@ -269,4 +267,38 @@
   };
   if (window.requestIdleCallback) window.requestIdleCallback(later, { timeout: 4000 });
   else setTimeout(later, 1500);
+
+  // ---- sections arrive once as they scroll into view ----
+  // The stylesheet only hides these when motion is on and this script is running, and everything is shown
+  // again after a moment even if the observer never fires, so nothing can stay hidden. Whole groups are marked
+  // (not the items), so a grid that is drawn again later, for example after a language change, still arrives.
+  (function reveal() {
+    if (!window.IYUN_SHELL || !window.IYUN_SHELL.motionAllowed() || !('IntersectionObserver' in window)) return;
+    const targets = [];
+    document.querySelectorAll('#sections > .section, #sections > .about').forEach((sec) => {
+      sec.querySelectorAll('.section-head').forEach((n) => (n.setAttribute('data-reveal', ''), targets.push(n)));
+      sec.querySelectorAll('.daily-grid, .library-grid, .tool-grid').forEach((n) => (n.setAttribute('data-reveal-group', ''), targets.push(n)));
+    });
+    document.querySelectorAll('#sections > .about > *').forEach((n) => (n.setAttribute('data-reveal', ''), targets.push(n)));
+    const show = (node) => {
+      node.classList.add('is-in');
+      // once it has arrived, hand the elements back to their normal hover styles
+      setTimeout(() => {
+        node.removeAttribute('data-reveal');
+        node.removeAttribute('data-reveal-group');
+        node.classList.remove('is-in');
+      }, 1800);
+    };
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          show(e.target);
+        }),
+      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
+    );
+    targets.forEach((n) => io.observe(n));
+    setTimeout(() => targets.forEach((n) => (n.hasAttribute('data-reveal') || n.hasAttribute('data-reveal-group')) && !n.classList.contains('is-in') && show(n)), 6000);
+  })();
 })();

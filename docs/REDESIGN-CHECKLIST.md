@@ -78,6 +78,23 @@ home element ids, the shared header replacing the old per-page headers, the grou
 Shiur tabs (the tests now open the tab first), the home reading-history list, the settings dialog, a smooth-scroll
 wait in the keyboard-focus test.
 
+## Follow-up round (after the first deploy)
+
+- Home: removed "Customize homepage" and the header settings button; Recent shows the latest 3 with a Clear
+  button, both hidden when empty; light and warm-paper themes get a light hero; header is Library, Study tools,
+  Notes.
+- Motion (all off under `prefers-reduced-motion` and the Appearance motion switch): staggered load, spring stack,
+  spine lift, Daily-learning wipe + arrow, one-time progress fill, Search FLIP expansion, tool-icon hover/press,
+  settings side panel, live theme transition, one-time scroll reveals, view-transition between pages.
+- Rashi page: "Test yourself" quiz with a new random order each time (`letters.js`, `scripts/letters-test.mjs`).
+- `changelog.html` added and linked from the footer.
+- Study-tool icons made distinct.
+- Account dialog: student / rebbe / learner choice, "Forgot password?" note, terms and privacy links, no
+  self-hosting wording anywhere, dialog closes after sign-in, remembered name in the header.
+  Limits: password reset by email needs mail infrastructure and is not built (the note points to the contact
+  form); the role is stored on the device/account settings and only hides the classroom-creation option in the
+  UI, it is not enforced by the server.
+
 ## Known gaps
 
 - The Sefarim and Daily-learning "workspace" pages of the prototype are not separate pages: the library is the
@@ -86,4 +103,4 @@ wait in the keyboard-focus test.
   Hebrew interface.
 - Hebrew right-to-left applies to the pages on the shell; the readers keep their own layouts.
 - No real-device checks (iPhone Safari, Android Chrome, screen readers); see `docs/TESTING.md`.
-- Nothing was merged or deployed.
+- The follow-up round is not merged or deployed until approved.

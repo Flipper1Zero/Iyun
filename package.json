@@ -82,7 +82,9 @@
     "deploy": "npm run build && wrangler deploy && npm run upload",
     "test:tools": "node scripts/tools-test.mjs",
     "test:notes": "node scripts/notes-test.mjs",
-    "test:shnayim": "node scripts/shnayim-test.mjs"
+    "test:shnayim": "node scripts/shnayim-test.mjs",
+    "test:letters": "node scripts/letters-test.mjs",
+    "test:account": "node scripts/account-test.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",
