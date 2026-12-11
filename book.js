@@ -614,10 +614,11 @@
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
         const label=node('p','AI-assisted explanation · check against the original text');label.className='study-answer-label';
         const answer=node('div');answer.className='study-answer';answer.setAttribute('role','status');root.append(label,answer);
-        const ask=button(root,'Ask Golem',async()=>{if(!q.value.trim())return;ask.disabled=true;answer.textContent='Thinking…';
+        const conversation=window.IYUN_GOLEM_LOG?.mount(root);
+        const ask=button(root,'Ask Golem',async()=>{const question=q.value.trim();if(!question)return;ask.disabled=true;answer.textContent='Thinking…';
           try {
             const sectionText = segments.map((s) => s.he + ' ' + s.en).join(' ');
-            answer.textContent = await cloud.askAI(q.value, sectionText.slice(0, 12000));
+            answer.textContent = await cloud.askAI(question, sectionText.slice(0, 12000));conversation?.add(question,answer.textContent);
           } catch (e) {
             answer.textContent = e.message;
           } finally { ask.disabled=false; }
@@ -646,8 +647,9 @@
       const cues = read(dataKey, []),
         list = node('div');
       root.append(list);
+      const timeline=window.IYUN_AUDIO_TIMELINE?.mount(root,audio,fileInput,()=>cues);
       const show = () => {
-        list.replaceChildren();
+        timeline?.refresh();list.replaceChildren();
         cues.slice().sort((a,b)=>a.time-b.time).forEach(c=>{
           const row=node('div');row.className='study-action-row';list.append(row);
           button(row,c.time.toFixed(1)+'s · line '+(c.segment+1),()=>{if(audioUrl)audio.currentTime=c.time;goSegment(c.segment);});
