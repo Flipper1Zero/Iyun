@@ -989,6 +989,27 @@ try {
     await ctx.close();
   }
 
+  console.log('Book reader: the Translation box and texts with no English');
+  {
+    const { page, ctx } = await open('/book.html?name=Rashba%20on%20Bava%20Batra&category=Talmud&ref=2a', 1100, 800);
+    await page.waitForSelector('#bookText .word');
+    await page.waitForTimeout(500);
+    const off = await page.evaluate(() => {
+      const t = document.getElementById('translation');
+      return { checked: t.checked, disabled: t.disabled, title: t.title };
+    });
+    ok('a text with no English has its Translation box off and disabled, with the reason', !off.checked && off.disabled && /no English/i.test(off.title), JSON.stringify(off));
+    await page.goto(page.url().replace(/name=[^&]*&category=Talmud/, 'name=Bereishit&category=Tanach').replace('ref=2a', 'ref=1'));
+    await page.waitForSelector('#bookText .word');
+    await page.waitForTimeout(500);
+    const on = await page.evaluate(() => {
+      const t = document.getElementById('translation');
+      return { checked: t.checked, disabled: t.disabled };
+    });
+    ok('a text with English has it on and usable', on.checked && !on.disabled, JSON.stringify(on));
+    await ctx.close();
+  }
+
   console.log('Book reader');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1000, 710);
