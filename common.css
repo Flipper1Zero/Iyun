@@ -461,3 +461,16 @@ input[type='search']::-webkit-search-cancel-button {
   .tool-panel[data-study-tool] .tool-list a { overflow-wrap:anywhere; }
   @media (max-width:800px) { .study-chavruta .chav { gap:18px; } }
 }
+
+@media screen {
+  .workspace-appearance-link { white-space:nowrap; }
+  .study-notes .study-workspace-nav a { padding:6px 0; }
+  .study-notes .study-workspace-nav a:hover { text-decoration:underline; }
+  html:is([data-appearance='light'],[data-appearance='sepia']) .review-dapim { background:var(--pg-card); }
+  html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.reviewed,.review-dapim a.r) { color:#1d6039; }
+  html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.draft,.review-dapim a.d) { color:#754b13; }
+  .page .page-head .workspace-appearance-link { color:var(--pg-accent); }
+  .page .dy-list li { border-color:var(--pg-line); }
+  .page #shnayimWorkspace .row { margin-block:16px; }
+  .page #shnayimProgress { padding:10px 0; border-bottom:1px solid var(--pg-line); }
+}
