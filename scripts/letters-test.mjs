@@ -1,5 +1,4 @@
-// the rashi script page: "Test yourself" hides the table, shows the 22 rashi letters in a fresh random order each time,
-// accepts a hebrew letter or a spelling of the name, and says which answers were right
+// the rashi quiz hides the table, shows the 22 letters in a fresh random order each time, accepts a hebrew letter or a spelling of the name and says which answers were right
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

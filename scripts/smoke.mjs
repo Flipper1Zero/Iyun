@@ -687,7 +687,7 @@ try {
   );
   await pa.screenshot({ path: path.join(shots, 'chavruta.png') });
   // Live follow: A leads in the reader, B follows
-  // the Live choice sits under the "Members & Live" tab of the group page
+  // the live choice sits under the "Members & Live" tab of the group page
   await pa.click('[data-room-view="members"]');
   await pb.click('[data-room-view="members"]');
   await pa.check('input[name=mode][value=lead]');

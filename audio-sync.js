@@ -1,12 +1,4 @@
-// Audio Sync: play a recording from your own device and tie moments in it to passages of the text.
-// The file is read in this browser only (an object URL plus a local waveform); nothing is uploaded.
-// Cue times (not the audio) are saved, so the same recording has to be chosen again after a reload.
-//
-// IYUN_AUDIO_SYNC.mount(root, { get(), set(cues), current(), text(i), goTo(i) })
-//   get / set  read and save this text's cues: [{ segment, time }]
-//   current    () => index of the passage the reader is on
-//   text       (i) => the words of passage i
-//   goTo       (i) => move the reader to passage i
+// plays a recording from the person's own device and ties moments in it to passages, the file never leaves the browser (object url and a local waveform) and only the cue times are saved, so the same recording has to be picked again after a reload; mount(root, { get, set, current, text, goTo }) where get/set read and save this text's cues as [{ segment, time }], current is the index of the passage the reader is on, text(i) its words and goTo(i) moves the reader
 (function () {
   'use strict';
   var MAX_DECODE_BYTES = 40 * 1024 * 1024; // decoding a long recording holds all of it in memory
@@ -139,7 +131,6 @@
       var list = el('div', 'sync-cues');
       section.append(fileLabel, audio, waveBox, seek, controls, preview, linkRow, status, cueTitle, list);
 
-      // ---- loading ----
       file.addEventListener('change', function () {
         if (url) URL.revokeObjectURL(url);
         url = null;
@@ -199,7 +190,6 @@
         }
       }
 
-      // ---- drawing ----
       function cssVar(name, fallback) {
         return getComputedStyle(section).getPropertyValue(name).trim() || fallback;
       }
@@ -227,7 +217,7 @@
           seek.disabled = true;
         }
       }
-      // Click or drag on the waveform to seek.
+      // click or drag on the waveform to seek
       var scrubbing = false;
       function scrubTo(e) {
         var d = audio.duration;
@@ -256,7 +246,7 @@
           return a.time - b.time;
         });
         var d = audio.duration;
-        // markers on the waveform: each is a button, and Left/Right nudges it
+        // markers on the waveform: each is a button, and left/right nudges it
         markers.replaceChildren();
         if (Number.isFinite(d) && d > 0)
           sorted.forEach(function (c) {
@@ -353,7 +343,6 @@
         showCues();
       }
 
-      // ---- follow ----
       audio.addEventListener('timeupdate', function () {
         draw();
         if (!follow.checked || audio.paused) return;
@@ -380,7 +369,7 @@
       }
       refreshPreview();
 
-      // ---- cleanup: free the file and stop playing when the tool is closed or switched ----
+      // cleanup: free the file and stop playing when the tool is closed or switched
       function destroy() {
         if (destroyed) return;
         destroyed = true;

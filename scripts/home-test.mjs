@@ -1,5 +1,4 @@
-// the home page: the daily-learning cards open the text itself, each card has its own icon, the three featured pages look like
-// a daf, a chumash and a rambam, and the library has no filter box and fits the screen
+// the daily cards open the text, every icon is its own, the featured pages look like a daf, a chumash page and a rambam page, and the library has no filter box and fits the screen
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

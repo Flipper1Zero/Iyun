@@ -448,7 +448,7 @@
   renderReview();
 })();
 
-/* Weekly Torah and Onkelos from the local library. Reading checks are private to this browser. */
+/* weekly torah and onkelos from the local library, reading checks are private to this browser */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -468,7 +468,7 @@
     return m ? {book:m[1], first:+m[2], start:+m[3], last:+(m[4]||m[2]), end:+m[5]} : null;
   }
   function fail(msg) { $('shnayimStatus').textContent = msg; $('shnayimWorkspace').hidden = true; }
-  // A Shabbat that is also a festival has the festival's reading in the calendar rather than a weekly portion.
+  // a shabbat that is also a festival has the festival's reading in the calendar rather than a weekly portion
   const FESTIVAL = /(Pesach|Sukkot|Shavuot|Rosh Hashana|Yom Kippur|Shmini Atzeret|Simchat|Chol haMoed|Purim|Chanukah)/;
   async function load(weekOverride) {
     if (!lib) return fail('The text library is unavailable.');
@@ -494,7 +494,7 @@
       const ov=o ? chapter(targum,o) : [];
       const from=ch===range.first?range.start:1,to=ch===range.last?range.end:tv.length;
       if(from<1||to<from||to>tv.length||tv.slice(from-1,to).some(v=>!v.trim()))throw Error('Incomplete Torah range');
-      // Do not guess at the alignment of incomplete commentary chapters.
+      // do not guess at the alignment of incomplete commentary chapters
       const aligned=ov.length===tv.length;
       all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:''}))});
     }

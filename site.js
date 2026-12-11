@@ -1,5 +1,4 @@
-// Home page script: the library browser, site search, resume strip, today's learning and the
-// sign in / sign up dialog. The stack of featured sefarim and the section tiles are in home.js.
+// home page script: the library browser, site search, resume strip, today's learning and the sign in / sign up dialog, the stack of featured sefarim and the section tiles are in home.js
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -34,7 +33,7 @@
     a.append(kicker, strong);
     if (last.kind !== 'daf') return a;
     const sum = progress.summary(last.title);
-    // Show real progress, including zero learned, once the reader knows the total.
+    // show real progress, including zero learned, once the reader knows the total
     if (sum.total > 0) {
       const bar = document.createElement('span');
       bar.className = 'progress-mini';
@@ -54,7 +53,7 @@
     }
     return a;
   }
-  // Combine older Gemara history (including synced resume) with new sefer visits.
+  // combine older gemara history (including synced resume) with new sefer visits
   function latestVisit() {
     if (!progress) return null;
     const local = progress.history()[0];
@@ -62,8 +61,7 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
-  // "Clear" hides what was opened before this moment from the recent row, on this device only, the reading history
-  // is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
+  // "Clear" hides what was opened before this moment from the recent row, on this device only, the reading history is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
   const CLEARED_KEY = 'iyun.recent.clearedAt';
   function clearedAt() {
     try {
@@ -213,8 +211,7 @@
     });
     return sub;
   }
-  // the groups of a collection are packed into as many columns as fit the width, each group going under the shortest
-  // column so a small group (taharot) fills a gap instead of sitting alone below, a long group splits into two inside its column
+  // the groups of a collection are packed into as many columns as fit the width, each group going under the shortest column so a small group (taharot) fills a gap instead of sitting alone below, a long group splits into two inside its column
   function bookGroups() {
     const wrap = document.createElement('div');
     wrap.className = 'book-groups';
@@ -918,7 +915,7 @@
     if (wasOpen && accountOpener && document.contains(accountOpener)) accountOpener.focus();
     accountOpener = null;
   }
-  // The header's button is part of the shared shell; on this page it opens the dialog instead of navigating.
+  // the header's button is part of the shared shell; on this page it opens the dialog instead of navigating
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href="index.html#signin"], a[href="index.html#library"]');
     if (!a) return;
@@ -1006,7 +1003,7 @@
       $('accountSubmit').disabled = false;
     }
   });
-  // The shared header links here with a hash; on this page that opens the matching panel.
+  // the shared header links here with a hash; on this page that opens the matching panel
   window.addEventListener('hashchange', () => {
     if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
     if (location.hash === '#search') openSearch();

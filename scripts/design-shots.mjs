@@ -1,6 +1,4 @@
-// Takes a screenshot of every main page at the widths people actually use, and reports sideways scrolling,
-// script errors and failed requests on the way. Used for the visual review of the design.
-//   node scripts/design-shots.mjs [outDir] [--widths=320,390,1440] [--pages=home,about]
+// screenshots every main page at the widths people use and reports sideways scrolling, script errors and failed requests, usage: node scripts/design-shots.mjs [outDir] [--widths=320,390,1440] [--pages=home,about]
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

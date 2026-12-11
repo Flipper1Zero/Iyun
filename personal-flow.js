@@ -1,13 +1,4 @@
-// Personal flowchart: a visual editor for tracing an argument through a text. Steps are boxes you can
-// drag, connect, rename and link to a passage. It is your own sketch, stored in this browser, and it
-// is kept apart from the reviewed Shakla v'Tarya markup (which it never reads or changes).
-//
-// IYUN_PERSONAL_FLOW.mount(root, { key, ref, current(), text(i), open(i) })
-//   key      localStorage key holding { [ref]: [steps] } (older saves have no x/y and are laid out on load)
-//   ref      which text the chart belongs to, e.g. "daf:Berakhot:2a"
-//   current  () => index of the passage the reader is on
-//   text     (i) => the words of passage i, for the preview
-//   open     (i) => move the reader to passage i
+// a personal flowchart is the person's own sketch of an argument (boxes to drag, connect, rename and link to a passage), kept in this browser and apart from the reviewed shakla v'tarya markup, which it never reads or changes; mount(root, { key, ref, current, text, open }) where key is the localStorage key holding { [ref]: [steps] }, older saves without x/y are laid out on load
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -37,7 +28,7 @@
     return n;
   }
 
-  // Saved data is untrusted: it may be old, hand-edited or imported. Keep only what is well formed.
+  // saved data is untrusted: it may be old, hand-edited or imported, keep only what is well formed
   function clean(list) {
     if (!Array.isArray(list)) return [];
     var seen = {};
@@ -82,7 +73,7 @@
     return nodes;
   }
 
-  // Place steps that have no position yet: children under their parent, leaves left to right.
+  // place steps that have no position yet: children under their parent, leaves left to right
   function layout(nodes) {
     var need = nodes.some(function (n) {
       return n.x == null || n.y == null;
@@ -165,7 +156,7 @@
       var snapshot = function () {
         return JSON.stringify(nodes);
       };
-      // Call before every change so Undo can come back to this state.
+      // call before every change so undo can come back to this state
       function remember() {
         undoStack.push(snapshot());
         if (undoStack.length > 100) undoStack.shift();
@@ -204,7 +195,6 @@
         return ids;
       }
 
-      // ---- toolbar ----
       section.append(el('h3', null, 'My flowchart'));
       section.append(
         el('p', null, 'Draw how the argument moves. Boxes are your own sketch; they are not reviewed markup.')
@@ -272,7 +262,6 @@
       input.setAttribute('aria-label', 'Name for the next step');
       section.append(input);
 
-      // ---- canvas ----
       var canvas = svg('svg', { class: 'pflow-canvas', role: 'img', tabindex: '0' });
       canvas.setAttribute('aria-label', 'Flowchart canvas. Drag boxes to move them. Arrow keys move the selected box.');
       var defs = svg('defs');
@@ -318,7 +307,7 @@
         view.y = minY - (rect.height / k - (maxY - minY)) / 2;
         applyView();
       }
-      // wheel zoom needs Ctrl (or a pinch) so the page can still scroll past the chart
+      // wheel zoom needs ctrl (or a pinch) so the page can still scroll past the chart
       canvas.addEventListener(
         'wheel',
         function (e) {
@@ -390,7 +379,7 @@
         }
       });
 
-      // ---- inspector: the way to edit a selected step without dragging ----
+      // inspector: the way to edit a selected step without dragging
       var inspector = el('div', 'pflow-inspector');
       var label = el('input', 'ws-field');
       label.type = 'text';
@@ -430,7 +419,7 @@
       l2.append(parentSel);
       inspector.append(l1, l2, preview, actions);
       section.append(inspector, status);
-      // Typing renames the box where it stands; nothing is redrawn, so focus and a drag in progress are not disturbed.
+      // typing renames the box where it stands; nothing is redrawn, so focus and a drag in progress are not disturbed
       var labelBefore = null;
       function renderLabel(n) {
         var g = nodeLayer.querySelector('[data-node="' + n.id + '"]');
@@ -499,7 +488,6 @@
         }
       }
 
-      // ---- drawing ----
       function drawGraph() {
         // a redraw replaces every box; keep the keyboard on the one that had it
         var focused = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.node;
@@ -591,7 +579,6 @@
         }
       }
 
-      // ---- export ----
       function download(name, type, text) {
         var url = URL.createObjectURL(new Blob([text], { type: type }));
         var a = el('a');

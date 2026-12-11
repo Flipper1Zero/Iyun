@@ -1,7 +1,4 @@
-// Shared page shell: the header, footer and the appearance settings every page uses, plus the
-// saved appearance preferences themselves. Loaded first in <body> so the header is in place before
-// the rest of the page is parsed. Reader text themes (sepia, night...) stay separate; this only
-// controls the site around the text.
+// the header, footer and appearance settings every page shares, loaded first in <body> so the header is there before the rest of the page is parsed; reader text themes (sepia, night) stay separate and this only styles the site around the text
 (function () {
   'use strict';
   var KEY = 'iyun.workspace.appearance.v1';
@@ -34,8 +31,7 @@
   var HEX = /^#[0-9a-f]{6}$/i;
   // lets the stylesheet hide things that are about to animate in only when this script is running to reveal them
   document.documentElement.classList.add('iy-js');
-  // Reader pages load this file with data-chrome="none": they get the saved choices on <html> only,
-  // because their own text themes live on <body>.
+  // reader pages load this file with data-chrome="none": they get the saved choices on <html> only, b/c their own text themes live on <body>
   var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
 
   function $(id) {
@@ -48,9 +44,7 @@
     return n;
   }
 
-  // ---- derived colours for a custom base colour --------------------------------------------
-  // Turns one chosen colour into a full set (page, panel, hero, text, muted, line, accent) whose
-  // text always reads on its background. Used by the "custom theme" setting.
+  // turns one chosen colour into a full set (page, panel, hero, text, muted, line, accent) whose text always reads on its background, used by the "custom theme" setting
   function paletteMake(hex) {
     if (!HEX.test(hex || '')) return null;
     var rgb = hex
@@ -77,7 +71,7 @@
     function css(c) {
       return 'rgb(' + c.join(',') + ')';
     }
-    // Pull the colour into a dark or a light band first, so a mid-tone pick still gets readable text.
+    // pull the colour into a dark or a light band first, so a mid-tone pick still gets readable text
     var dark = lum(rgb) < 0.35;
     var base = mix(rgb, dark ? [0, 0, 0] : [255, 255, 255], dark ? 0.64 : 0.75);
     var fg = dark ? [255, 255, 255] : [0, 0, 0];
@@ -93,7 +87,6 @@
   }
   window.IYUN_PALETTE_THEME = { make: paletteMake };
 
-  // ---- saved preferences ---------------------------------------------------------------------
   function readRaw() {
     try {
       var p = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || '{}');
@@ -117,7 +110,7 @@
       var known = saved.order.filter(function (k) {
         return Object.prototype.hasOwnProperty.call(HOME_SECTIONS, k);
       });
-      // Sections added later still show up for people who saved an older order.
+      // sections added later still show up for people who saved an older order
       p.order = known.concat(
         DEFAULTS.order.filter(function (k) {
           return known.indexOf(k) < 0;
@@ -143,7 +136,7 @@
     window.dispatchEvent(new Event('iyun:appearance'));
   }
 
-  // The Hebrew interface runs right to left on the pages that use the shell. Readers keep their own layout.
+  // the hebrew interface runs right to left on the pages that use the shell, readers keep their own layout
   function setDirection() {
     if (CHROMELESS) return;
     var he = document.documentElement.lang === 'he';
@@ -171,7 +164,7 @@
       body.dataset.motion = prefs.motion ? 'on' : 'off';
       body.dataset.stackMotion = prefs.stackMotion ? 'on' : 'off';
     }
-    // The same choices on <html>, for the reader stylesheets that style the page around the text.
+    // the same choices on <html>, for the reader stylesheets that style the page around the text
     root.dataset.appearance = prefs.theme === 'sepia' ? 'sepia' : prefs.theme;
     setDirection();
     root.dataset.uiAccent = prefs.accent;
@@ -208,7 +201,6 @@
     placeSections();
   }
 
-  // ---- header and footer ----------------------------------------------------------------------
   var NAV = [
     ['index.html#library', 'nav.library', 'Library'],
     ['index.html#tools', 'nav.tools', 'Study tools'],
@@ -248,8 +240,7 @@
       return '<a href="' + n[0] + '" data-i18n="' + n[1] + '">' + n[2] + '</a>';
     }).join('');
   }
-  // the name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment
-  // it is only a label: the page still asks the account service and corrects it if the person is no longer signed in
+  // the name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment it is only a label: the page still asks the account service and corrects it if the person is no longer signed in
   var NAME_KEY = 'iyun-ui-user';
   function rememberedName() {
     try {
@@ -337,7 +328,7 @@
         save();
       };
       $('searchToggle').onclick = function () {
-        // The home page has the real search; everywhere else sends you there with it open.
+        // the home page has the real search; everywhere else sends you there with it open
         if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH();
         else location.href = 'index.html#search';
       };
@@ -366,7 +357,6 @@
     else onReady();
   }
 
-  // ---- account button -------------------------------------------------------------------------
   function bindAccount() {
     var cloud = window.IYUN_CLOUD;
     if (!cloud || !cloud.ready) return;
@@ -477,7 +467,6 @@
     account.focus({ preventScroll: true });
   }
 
-  // ---- settings dialog ------------------------------------------------------------------------
   var dialog = null;
   function field(label, control, cls) {
     var l = el('label', cls || 'pref');
@@ -750,7 +739,7 @@
 
   mountChrome();
   apply();
-  // The account button needs cloud.js, which loads after this file.
+  // the account button needs cloud.js, which loads after this file
   window.addEventListener('DOMContentLoaded', function () {
     apply(); // the page's own sections exist by now
     bindAccount();
@@ -761,7 +750,7 @@
       apply();
     }
   });
-  // Another script (the reader workspace, a synced device) changed the saved choices.
+  // another script (the reader workspace, a synced device) changed the saved choices
   window.addEventListener('iyun:appearance-saved', function () {
     prefs = clean(readRaw());
     apply();

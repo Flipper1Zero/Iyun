@@ -510,7 +510,7 @@
     armed = '';
     $('toolPanel').hidden = true;
     Array.from($('toolBody').querySelectorAll('*')).forEach((item) => item._cleanup?.());
-    // the tool panel is emptied on the next open, which also stops Audio Sync and frees its file
+    // the tool panel is emptied on the next open, which also stops audio sync and frees its file
     $('toolBody').replaceChildren();
   }
   function node(tag, text) {
@@ -623,7 +623,7 @@
       cloud.ready.then(() => {
         // The panel may have been closed or switched while the account state loaded.
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        // The conversation (history, follow-ups, cancel) is in golem-log.js.
+        // the conversation (history, follow-ups, cancel) is in golem-log.js
         window.IYUN_GOLEM.mount(root, {
           cloud,
           ref: 'book:' + sectionRef(),
@@ -634,7 +634,7 @@
     },
 
     sync(root, dataKey) {
-      // The recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues.
+      // the recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues
       window.IYUN_AUDIO_SYNC.mount(root, {
         get: () => read(dataKey, []),
         set: (list) => write(dataKey, list),
@@ -697,7 +697,7 @@
     },
 
     media(root, dataKey) {
-      // Older saves are plain URL strings; they are read as links not tied to a line.
+      // older saves are plain url strings; they are read as links not tied to a line
       const items = () => read(dataKey, []).map((x) => (typeof x === 'string' ? { url: x, title: '', segment: null } : x));
       window.IYUN_MEDIA.mount(root, {
         get: items,

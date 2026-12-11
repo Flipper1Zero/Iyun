@@ -1,6 +1,4 @@
-// the account dialog: sign in and sign up show only their own fields, sign up asks for a role, "Forgot password?" explains,
-// terms and privacy are linked, nothing talks about self-hosting, and after signing up the dialog closes, stays closed on reload,
-// and the header shows the name at once
+// the account dialog and page: each form shows only its own fields, sign up asks for a role, the dialog closes after signing up and stays closed on reload, the name shows at once, and the account page changes the name and password
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

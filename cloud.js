@@ -22,7 +22,7 @@
   // so only changed keys are sent.
   const snapshots = new Map();
 
-  // Saved on this device but never uploaded: AI conversations can be long and are private to the person who asked.
+  // saved on this device but never uploaded: ai conversations can be long and are private to the person who asked
   const DEVICE_ONLY = ['iyun.golem.v1', 'iyun.recent.clearedAt'];
   // Every synced localStorage key. The local profile and the owner marker stay on this device.
   function keys() {
@@ -585,7 +585,7 @@
     root._cleanup = () => window.removeEventListener('iyun:cloudmessage', listener);
   };
   // Asks the server's AI helper about a passage. Rejects with the server's error message on failure.
-  // options.signal lets the caller cancel a question that is taking too long.
+  // options.signal lets the caller cancel a question that is taking too long
   cloud.askAI = async function (question, passage, options = {}) {
     await cloud.ready;
     const data = await request('ai', {

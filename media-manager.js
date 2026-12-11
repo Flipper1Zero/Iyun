@@ -1,9 +1,4 @@
-// Media: attach web links (a shiur, a video, an article) to a passage and keep them organised.
-// Links open in a new tab; nothing from another site is loaded into the page, so adding a link
-// does not tell that site who is reading. Only http(s) addresses without a password are accepted.
-//
-// IYUN_MEDIA.mount(root, { get(), set(items), current(), label(i), goTo(i) })
-//   get / set  this text's attachments: [{ id, title, url, segment }]
+// media links open in a new tab and nothing from the other site is loaded into the page, b/c loading it would tell that site who is reading, only http(s) addresses without a password are accepted; mount(root, { get, set, current, label, goTo }) where get/set read and save this text's attachments as [{ id, title, url, segment }]
 (function () {
   'use strict';
   function el(tag, cls, text) {
@@ -15,7 +10,7 @@
   function uid() {
     return window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
   }
-  // Returns a clean URL object, or an Error saying what is wrong in words a person can act on.
+  // returns a clean url object, or an error saying what is wrong in words a person can act on
   function check(raw) {
     var text = String(raw || '').trim();
     if (!text) return new Error('Paste a link first.');
@@ -77,7 +72,7 @@
       var list = el('div', 'media-list');
       section.append(where, l1, l2, add, status, el('h3', null, 'Attachments'), filterRow, list);
 
-      // Attachments are read fresh from storage each time, so two reads give equal but not identical objects.
+      // attachments are read fresh from storage each time, so two reads give equal but not identical objects
       function same(a, b) {
         return a.url === b.url && a.segment === b.segment && (a.title || '') === (b.title || '');
       }

@@ -1,9 +1,4 @@
-// Shnayim Mikra: the weekly Torah portion the page offers has to be the right words. This reads the built calendar and the built
-// Torah and Onkelos texts (no browser) and checks that
-//   - every week's reference is a real range of verses in the Torah text
-//   - the weeks follow one another with no verse skipped or repeated (so a combined parasha covers both of its parts)
-//   - the year turns over at the end of Devarim into Bereishit
-//   - Onkelos is only paired with the Torah verse by verse where the two texts have the same number of verses
+// the weekly portion the page offers has to be the right words, so this reads the built calendar and the built torah and onkelos texts without a browser and checks that every reference is a real verse range, weeks follow each other with no verse skipped or repeated, the year turns over from devarim to bereishit, and onkelos is only paired verse by verse where both texts have the same verse count
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,8 +38,7 @@ const parse = (ref) => {
   const m = /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)-(?:([0-9]+):)?(\d+)$/.exec(ref || '');
   return m ? { book: m[1], first: +m[2], start: +m[3], last: +(m[4] || m[2]), end: +m[5] } : null;
 };
-// A Shabbat that is also a festival has the festival's Torah reading in the calendar, not a weekly portion.
-// Those are checked for being real verses, but are left out of the "one after another" check.
+// a shabbat that is also a festival has the festival's torah reading in the calendar, not a weekly portion, those are checked for being real verses, but are left out of the "one after another" check
 const FESTIVAL = /(Pesach|Sukkot|Shavuot|Rosh Hashana|Yom Kippur|Shmini Atzeret|Simchat|Chol haMoed|Purim|Chanukah)/;
 const allWeeks = Object.keys(cal.parasha).sort();
 const weeks = allWeeks.filter((w) => !FESTIVAL.test(cal.parasha[w].name || ''));
@@ -68,7 +62,7 @@ for (const w of weeks) {
   if (prev) {
     // what should come straight after the previous week's last verse
     const after = prev.end < counts[prev.book][prev.last - 1] ? { book: prev.book, ch: prev.last, v: prev.end + 1 } : prev.last < counts[prev.book].length ? { book: prev.book, ch: prev.last + 1, v: 1 } : BOOKS[BOOKS.indexOf(prev.book) + 1] ? { book: BOOKS[BOOKS.indexOf(prev.book) + 1], ch: 1, v: 1 } : { book: 'Genesis', ch: 1, v: 1 };
-    // Vezot Haberakhah is read on Simchat Torah (a weekday), so the Shabbat portions go from Ha'Azinu straight to Bereshit
+    // vezot haberakhah is read on simchat torah (a weekday), so the shabbat portions go from ha'azinu straight to bereshit
     const simchatTorah = prev.book === 'Deuteronomy' && prev.first === 32 && r.book === 'Genesis' && r.first === 1 && r.start === 1;
     if (simchatTorah) wraps++;
     else if (after.book !== r.book || after.ch !== r.first || after.v !== r.start) gaps.push(prev.ref + ' -> ' + p.ref + ' (' + w + ')');

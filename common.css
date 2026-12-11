@@ -417,7 +417,7 @@ input[type='search']::-webkit-search-cancel-button {
   display: none;
 }
 
-/* Shared workspace appearance. Reader text themes remain independently configurable. */
+/* shared workspace appearance, reader text themes remain independently configurable */
 @media screen {
   html[data-appearance='night'] body.page { --pg-bg:#0b162a; --pg-card:#12233d; --pg-line:#2a405f; }
   html[data-appearance='light'] body.page { --pg-bg:#f3f6fc; --pg-card:#fff; --pg-ink:#172a40; --pg-muted:#465c76; --pg-line:#cbd9e8; --pg-accent:#175d98; color-scheme:light; }
@@ -475,7 +475,7 @@ input[type='search']::-webkit-search-cancel-button {
   .page #shnayimProgress { padding:10px 0; border-bottom:1px solid var(--pg-line); }
 }
 
-/* Shared settings use the actual current palette, and never cover a printed sheet. */
+/* shared settings use the actual current palette, and never cover a printed sheet */
 @media screen {
   .workspace-appearance {
     box-sizing:border-box; width:min(460px,calc(100% - 24px)); max-height:85dvh;

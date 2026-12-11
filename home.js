@@ -1,6 +1,4 @@
-// Home page: the category and tool grids, the hero search, and the stack of featured sefarim.
-// The stack previews read the real library text. They never open a reader, so nothing they do
-// counts as a visit or as learning progress.
+// the home page's tool grid, categories, hero search and stack of featured sefarim, the stack previews read real library text and never open a reader, b/c opening one would count as a visit and move the learning progress
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -8,8 +6,7 @@
   const catalog = window.IYUN_CATALOG || {};
   const I18N = () => window.IYUN_I18N;
 
-  // ---- sefarim: the eight headline categories; the rest are one click away in the browser ----
-  // [catalog key, English label, Hebrew label, spine letter, spine colour]
+  // sefarim: the eight headline categories; the rest are one click away in the browser, each is [catalog key, english label, hebrew label, spine letter, spine colour]
   const CATS = [
     ['Tanach', 'Tanakh', 'תנ״ך', 'ת', '#376daf'],
     ['Mishnah', 'Mishnah', 'משנה', 'מ', '#a16056'],
@@ -41,7 +38,7 @@
   renderCategories();
   $('browseAll').onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY();
 
-  // ---- study tools: each opens the tool on the reader; Chavruta, Notes and Chaburahs have pages ----
+  // study tools: each opens the tool on the reader; chavruta, notes and chaburahs have pages
   const TOOLS = [
     ['markup', 'Markup', 'Understand the structure', 'pen', 'gemara.html?daf=2a&tool=markup'],
     ['flowcharts', 'Flowcharts', 'Follow the argument', 'flow', 'gemara.html?daf=2a&tool=flowcharts'],
@@ -72,13 +69,12 @@
     renderCategories();
   });
 
-  // ---- hero search opens the real search with what was typed ----
+  // hero search opens the real search with what was typed
   $('heroSearch').onsubmit = (e) => {
     e.preventDefault();
     if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH($('heroInput').value.trim(), $('heroSearch'));
   };
 
-  // ---- previews from the library ----
   const strip = (s) =>
     String(s || '')
       .replace(/<[^>]*>/g, '')
@@ -110,8 +106,7 @@
   };
   const textOf = (sec, from, to) => (sec ? sec.he.slice(from, to).map(strip).filter(Boolean).join(' ') : '');
   const previews = {
-    // the daf as printed: the gemara in the middle, rashi on the binding side (right on amud a) and tosafot outside,
-    // both of them carrying on under the gemara in two columns
+    // the daf as printed: the gemara in the middle, rashi on the binding side (right on amud a) and tosafot outside, both of them carrying on under the gemara in two columns
     async gemara(host) {
       const [main, rashi, tos] = await Promise.all([
         sectionOf('Berakhot', '2a'),
@@ -198,12 +193,12 @@
       host.classList.add('is-ready');
     } catch (e) {
       host.classList.add('is-ready'); // the opening text already in the page is shown instead
-      // The excerpt already in the page stays; it is the same opening text.
+      // the excerpt already in the page stays; it is the same opening text
       loaded.delete(index);
     }
   }
 
-  // ---- the stack: click or swipe the front card to bring the next sefer forward ----
+  // the stack: click or swipe the front card to bring the next sefer forward
   const stack = $('bookStack');
   const cards = [...stack.querySelectorAll('.stack-card')];
   const names = ['Berakhot', 'Bereishit', 'Mishneh Torah'];
@@ -280,7 +275,7 @@
     start = null;
     suppress = false;
   });
-  // A swipe ends in a click on the card; swallow it so the swipe does not also turn the page.
+  // a swipe ends in a click on the card; swallow it so the swipe does not also turn the page
   stack.addEventListener(
     'click',
     (e) => {
@@ -296,7 +291,7 @@
   fill(0);
   // if the library is slow or missing, the opening text already on the page is shown anyway
   setTimeout(() => stack.querySelectorAll('[data-preview]').forEach((h) => h.classList.add('is-ready')), 2500);
-  // Load the others quietly once the page is idle, so the first turn already shows real text.
+  // load the others quietly once the page is idle, so the first turn already shows real text
   const later = () => {
     fill(1);
     fill(2);
@@ -304,10 +299,7 @@
   if (window.requestIdleCallback) window.requestIdleCallback(later, { timeout: 4000 });
   else setTimeout(later, 1500);
 
-  // ---- sections arrive once as they scroll into view ----
-  // the stylesheet only hides these when motion is on and this script is running, and everything is shown
-  // again after a moment even if the observer never fires, so nothing can stay hidden, whole groups are marked
-  // (not the items), so a grid that is drawn again later, for example after a language change, still arrives
+  // the stylesheet only hides these when motion is on and this script is running, and everything is shown again after a moment even if the observer never fires so nothing can stay hidden; whole groups are marked and not their items, b/c a grid that is drawn again later (after a language change for example) must still arrive
   (function reveal() {
     if (!window.IYUN_SHELL || !window.IYUN_SHELL.motionAllowed() || !('IntersectionObserver' in window)) return;
     const targets = [];

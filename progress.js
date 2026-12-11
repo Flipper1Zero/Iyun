@@ -487,7 +487,7 @@
     return store;
   }
 
-  // Reading history covers every sefer. Store only references, never text or notes.
+  // reading history covers every sefer, store only references, never text or notes
   function cleanHistory(value) {
     if (!Array.isArray(value)) return [];
     return value.filter(function (r) {
@@ -586,13 +586,13 @@
     };
     // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
     var RECENT_KEY = 'iyun.recent.v1';
-    // Uses the account-scoped history key defined above.
+    // uses the account-scoped history key defined above
     api.history = function () {
       try { return cleanHistory(JSON.parse(root.localStorage.getItem(HISTORY_KEY) || '[]')); }
       catch (e) { return []; }
     };
     api.recordVisit = function (visit) {
-      // Opening a comparison iframe must not replace the user's resume point.
+      // opening a comparison iframe must not replace the user's resume point
       if (root.top && root.top !== root) return;
       try {
         root.localStorage.setItem(HISTORY_KEY, JSON.stringify(addVisit(api.history(),visit)));

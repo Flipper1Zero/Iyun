@@ -108,8 +108,7 @@
     $('appsToggle').setAttribute('aria-expanded', 'false');
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
-  // Runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader
-  // stops treating taps as marks. Audio Sync releases its own file when its panel is emptied.
+  // runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader stops treating taps as marks, audio sync releases its own file when its panel is emptied
   function closeTool(returnFocus) {
     var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
@@ -347,7 +346,7 @@
   // One card per argument range in the daf's preset markup. Selecting a card
   // moves the reader to that range.
   function renderFlowcharts() {
-    // Your own chart comes first; the marked argument moves from the Shakla v'Tarya markup sit below it.
+    // your own chart comes first; the marked argument moves from the shakla v'tarya markup sit below it
     window.IYUN_PERSONAL_FLOW.mount(content, {
       key: 'iyun.workspace.flow.v1',
       ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
@@ -412,7 +411,7 @@
     content.appendChild(area);
   }
 
-  // The recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues.
+  // the recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues
   function renderSync() {
     window.IYUN_AUDIO_SYNC.mount(content, {
       get: function () {
@@ -645,7 +644,7 @@
 
   // Only http and https links are accepted, so a link cannot run a script
   // when it is clicked.
-  // Links are managed in media-manager.js; each is stored with the daf it belongs to.
+  // links are managed in media-manager.js; each is stored with the daf it belongs to
   function renderMedia() {
     var KEY = 'iyun.daf.media.v1';
     window.IYUN_MEDIA.mount(content, {
@@ -724,8 +723,7 @@
       });
   }
 
-  // The conversation itself (history, follow-ups, cancel) is in golem-log.js. The question sent to the
-  // server is grounded in this daf's mishnah and gemara text.
+  // the conversation itself (history, follow-ups, cancel) is in golem-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
   function mountAsk() {
     window.IYUN_GOLEM.mount(content, {
       cloud: cloud,
