@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="pages.css" />
     <link rel="stylesheet" href="review.css" />
   </head>
-  <body class="iy page" data-theme="blue">
+  <body class="iy page" data-theme="blue" data-reviewer="out">
     <a class="skip-link" href="#main">Skip to content</a>
     <script src="shell.js"></script>
     <main id="main" class="page-main review-main">
@@ -63,16 +63,23 @@
             explanation are right. Correct anything wrong in the reader’s markup tools.
           </li>
           <li>
-            When you are satisfied, fill in the form below to download a sign-off file, and send it
-            to the maintainers (open a pull request that runs
-            <code>npm run annotations:signoff -- your-file.json</code>, or attach the file to an
-            issue).
+            When you are satisfied, sign in, fill in the form to download a sign-off file, and send
+            it to the maintainers (attach it to an issue or a pull request on the project page).
           </li>
         </ol>
         <p class="small">
           <strong>Only sign off a daf you actually checked.</strong> A sign-off records your name
           and the date next to that daf in the public data.
         </p>
+      </section>
+
+      <section id="reviewGate" class="review-gate" aria-labelledby="gate-h">
+        <h2 id="gate-h">Sign in to review</h2>
+        <p>
+          Anyone can see the progress below. Checking a daf and signing it off needs an account, so
+          that every sign-off is tied to a person.
+        </p>
+        <p><a class="btn" href="index.html#signin">Sign in</a></p>
       </section>
 
       <section aria-labelledby="queue-h">
@@ -86,7 +93,7 @@
         <button class="btn" id="queueMore" type="button" hidden>Show more</button>
       </section>
 
-      <section id="dafReview" aria-labelledby="dr-h" hidden>
+      <section id="dafReview" aria-labelledby="dr-h" data-needs-signin hidden>
         <h2 id="dr-h">Review <span id="drName"></span></h2>
         <p id="drStatus" class="small" role="status"></p>
         <p class="small">
@@ -125,7 +132,7 @@
         <div id="dafList" class="review-dapim" hidden></div>
       </section>
 
-      <section aria-labelledby="so-h">
+      <section aria-labelledby="so-h" data-needs-signin>
         <h2 id="so-h">Create a sign-off</h2>
         <form id="signoff" class="review-form">
           <label>Tractate <input id="soTractate" required placeholder="e.g. Yoma" /></label>
@@ -144,6 +151,8 @@
     </main>
     <div data-iy-footer></div>
     <script src="i18n.js"></script>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
     <script src="pwa.js"></script>
     <script src="review.js"></script>
   </body>

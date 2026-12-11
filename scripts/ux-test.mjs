@@ -793,7 +793,7 @@ try {
     {
       // the home page's library link is a word now; the books mark is the logo beside the name
       const { page, ctx } = await open('/', 1280, 800);
-      ok('/: the logo shows the books mark', (await page.locator('.iy-head .brand svg use[href="#shelf"]').count()) === 1);
+      ok('/: the logo is the Iyun icon', (await page.locator('.iy-head .brand img.brand-logo[src="icons/icon-192.png"]').count()) === 1);
       await ctx.close();
     }
     for (const [url, sel] of [

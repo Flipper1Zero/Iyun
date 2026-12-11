@@ -65,6 +65,8 @@ const homeSearch = async (p) => {
   await p.keyboard.press('Control+k');
   await p.keyboard.type('רבי עקיבא');
   await p.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
+  // the card fades and rises when it opens; axe must not sample colours halfway through that
+  await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
 };
 const views = [
   ...pages.map((u) => ({ u, width: 1280 })),

@@ -276,7 +276,7 @@
     return (
       '<div class="shell top">' +
       '<a class="brand" href="index.html" aria-label="Iyun home">' +
-      ICON('shelf') +
+      '<img class="brand-logo" src="icons/icon-192.png" width="34" height="34" alt="" />' +
       'Iyun <small lang="he">עיון</small></a>' +
       '<nav class="nav" aria-label="Main">' +
       links +

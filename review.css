@@ -248,3 +248,10 @@
   font-size: 12px;
   color: var(--pg-muted);
 }
+
+/* checking a daf needs an account: until someone is signed in only the progress shows */
+body[data-reviewer='out'] [data-needs-signin],
+body[data-reviewer='out'] .review-dapim .rv { display: none !important; }
+body[data-reviewer='in'] .review-gate { display: none; }
+.review-gate { border: 1px solid var(--pg-line, #314969); border-radius: 10px; padding: 14px 20px 6px; margin: 22px 0; }
+.review-gate h2 { margin-top: 4px; }

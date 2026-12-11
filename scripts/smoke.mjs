@@ -180,6 +180,26 @@ try {
           'gemara.html?tractate=Shabbat'
         )
     );
+    // checking a daf is for signed-in people: signed out there is a notice and no form
+    ok(
+      'signed out, the review page asks for a sign-in and hides the sign-off form',
+      (await q.isVisible('#reviewGate')) && !(await q.isVisible('#signoff'))
+    );
+    ok('a review link to a daf does not open it when signed out', await (async () => {
+      await q.goto(BASE + '/review.html?tractate=Berakhot&daf=2a');
+      await wait(1200);
+      return !(await q.isVisible('#dafReview'));
+    })());
+    await signup(q, 'reviewer');
+    await q.goto(BASE + '/review.html');
+    await wait(1500);
+    ok(
+      'signed in, the notice is gone and the sign-off form shows',
+      !(await q.isVisible('#reviewGate')) && (await q.isVisible('#signoff'))
+    );
+    ok('the name field is filled in from the account', (await q.inputValue('#soName')) === 'reviewer');
+    await q.click('#tractates button:has-text("Shabbat")');
+    await wait(300);
     await q.fill('#soDaf', '10a');
     await q.fill('#soName', 'Test Reviewer');
     await q.check('#soConfirm');

@@ -64,6 +64,25 @@
       return r.json();
     });
   }
+  // Looking at the progress is open to everyone; checking a daf and signing it off needs an account.
+  var signedIn = new Promise(function (resolve) {
+    var C = window.IYUN_CLOUD;
+    if (!C || !C.ready) return resolve(null);
+    C.ready.then(function (c) {
+      resolve(c && c.available && c.user ? c.user : null);
+    }, function () {
+      resolve(null);
+    });
+  });
+  signedIn.then(function (user) {
+    document.body.dataset.reviewer = user ? 'in' : 'out';
+    $('reviewGate').hidden = !!user;
+    if (user) {
+      ['soName', 'drName2'].forEach(function (id) {
+        if ($(id) && !$(id).value) $(id).value = user.name || '';
+      });
+    }
+  });
   Promise.all([
     fetchJson('annotations/index.json'),
     fetchJson('annotations/review-state.json').catch(function () {
@@ -76,7 +95,10 @@
       showOverall(index.total);
       showQueue();
       showTractates(index.tractates);
-      openFromUrl();
+      // checking a daf is for signed-in people only
+      signedIn.then(function (user) {
+        if (user) openFromUrl();
+      });
     })
     .catch(function () {
       $('overallText').textContent =
@@ -312,7 +334,7 @@
         rec.reviewer +
         ' on ' +
         rec.reviewedAt +
-        '. Anyone can reopen it if a mistake turns up (npm run annotations:revoke).';
+        '. Anyone can reopen it if a mistake turns up (tell the maintainers).';
     else if (ai)
       s.textContent =
         'Draft. ' +
@@ -447,7 +469,7 @@
     $('drMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers, they apply it with npm run annotations:signoff. The daf stays a draft until they do.';
+      '. Send it to the maintainers, they apply it from there. The daf stays a draft until they do.';
   });
   $('drIssues').addEventListener('click', function () {
     var issues = [];
@@ -468,7 +490,7 @@
     $('drMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers, they record it with npm run annotations:record.';
+      '. Send it to the maintainers, they record it from there.';
   });
 
   $('signoff').addEventListener('submit', function (e) {
@@ -495,7 +517,7 @@
     $('soMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers; they apply it with npm run annotations:signoff.';
+      '. Send it to the maintainers; they apply it from there.';
   });
   function downloadJson(filename, data) {
     var blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
