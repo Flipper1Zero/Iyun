@@ -108,6 +108,8 @@ jobs:
         run: npm run test:notfound
       - name: Motion is quick, light and optional
         run: npm run test:motion
+      - name: The daf prints one amud to a page
+        run: npm run test:print
       - name: No page uses an id twice
         run: npm run test:ids
       - name: The daf reader does not wait for its files in a line
