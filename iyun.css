@@ -485,3 +485,10 @@ body.iy .foot nav { flex-wrap: wrap; row-gap: 6px; }
 /* printing has nothing to animate (and a colour that is still fading would print as the wrong colour) */
 @media print { body.iy, body.iy * { transition: none !important; animation: none !important; } }
 body.iy .full-rows span > small { display: block; margin-top: 2px; }
+
+/* Tablet widths: the five links do not always fit beside the buttons (it depends on the font), so below 860 px they sit in the row under the bar */
+@media (min-width: 681px) and (max-width: 860px) {
+  body.iy .nav { display: none; }
+  body.iy .mobile-nav { display: flex; }
+  body.iy [data-iy-mobile-signin] { display: none; }
+}
