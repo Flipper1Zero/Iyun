@@ -154,3 +154,58 @@
   window.addEventListener('iyun:appearance',()=>{prefs=read();applyAppearance();});
   window.addEventListener('storage',e=>{if(e.key===key||e.key===null){prefs=read();applyAppearance();}});
 })();
+
+/* Reader workspace: presentation preferences only, independent of source text and annotations. */
+(function () {
+  'use strict';
+  const panel=document.getElementById('controlCenter')||document.getElementById('controls');
+  const apps=document.getElementById('appsList');
+  if(!panel||!apps)return;
+  const key='iyun.workspace.reader.v1';
+  const toolIds=['markup','flowcharts','sync','punctuate','writer','golem','touchquiz','collections','media','chavruta','live','networks'];
+  const labels={markup:'Markup',flowcharts:'Flowcharts',sync:'Audio sync',punctuate:'Punctuation',writer:'Writer',golem:'Golem',touchquiz:'TouchQuiz',collections:'Collections',media:'Media',chavruta:'Chavruta',live:'Live',networks:'Chaburahs'};
+  const defaults={width:340,reading:'standard',leading:'normal',side:'right',translation:'parallel',pins:[],layouts:[]};
+  function clean(value) {
+    value=value&&typeof value==='object'?value:{};
+    const w=Number(value.width);
+    return {width:Number.isFinite(w)?Math.min(560,Math.max(280,w)):340,
+      reading:['narrow','standard','wide'].includes(value.reading)?value.reading:'standard',
+      leading:['normal','relaxed','compact'].includes(value.leading)?value.leading:'normal',
+      side:value.side==='left'?'left':'right',
+      translation:value.translation==='stacked'?'stacked':'parallel',
+      pins:Array.isArray(value.pins)?[...new Set(value.pins.filter(x=>toolIds.includes(x)))].slice(0,4):[]};
+  }
+  let raw={};try{raw=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+  let prefs=clean(raw);
+  let layouts=Array.isArray(raw.layouts)?raw.layouts.filter(x=>x&&typeof x.name==='string'&&x.name.length<=40).slice(0,8).map(x=>({name:x.name,settings:clean(x.settings)})):[];
+  const root=document.documentElement;
+  const section=document.createElement('section');section.className='reader-workspace-settings ctl-block';
+  const title=document.createElement('h2');title.className='ctl-title';title.textContent='Workspace';section.append(title);
+  const fields={};
+  function label(name,control){const l=document.createElement('label');l.textContent=name;l.append(control);section.append(l);}
+  function select(name,labelText,options){const el=document.createElement('select');for(const [value,text] of options){const o=document.createElement('option');o.value=value;o.textContent=text;el.append(o);}fields[name]=el;el.onchange=()=>{prefs[name]=el.value;apply(true);};label(labelText,el);}
+  const range=document.createElement('input');range.type='range';range.min=280;range.max=560;range.step=10;fields.width=range;
+  range.oninput=()=>{prefs.width=Number(range.value);apply(true);};label('Tool panel width',range);
+  select('side','Tool panel side',[['right','Right'],['left','Left']]);
+  select('reading','Reading width',[['narrow','Narrow'],['standard','Standard'],['wide','Wide']]);
+  select('leading','Line spacing',[['compact','Compact'],['normal','Normal'],['relaxed','Relaxed']]);
+  if(document.getElementById('bookText'))select('translation','Translation layout',[['parallel','Side by side'],['stacked','Below text']]);
+  const pinHeading=document.createElement('h3');pinHeading.textContent='Pinned tools (up to 4)';section.append(pinHeading);
+  const pinList=document.createElement('div');pinList.className='workspace-pin-options';section.append(pinList);
+  const checks={};toolIds.forEach(id=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.onchange=()=>{prefs.pins=c.checked?[...prefs.pins,id].slice(0,4):prefs.pins.filter(x=>x!==id);apply(true);};l.append(c,document.createTextNode(labels[id]));pinList.append(l);checks[id]=c;});
+  const heading=document.createElement('h3');heading.textContent='Saved workspaces';section.append(heading);
+  const list=document.createElement('select');list.setAttribute('aria-label','Saved workspace');section.append(list);
+  const name=document.createElement('input');name.type='text';name.maxLength=40;name.placeholder='Layout name';name.setAttribute('aria-label','Layout name');section.append(name);
+  function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;section.append(b);return b;}
+  const status=document.createElement('p');status.setAttribute('role','status');
+  function showLayouts(){const current=list.value;list.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Choose a layout';list.append(blank);layouts.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;list.append(o);});list.value=current;}
+  button('Save layout',()=>{const n=name.value.trim();if(!n)return;layouts=layouts.filter(x=>x.name!==n);if(layouts.length>=8){status.textContent='Remove a layout first (maximum 8).';return;}layouts.push({name:n,settings:clean(prefs)});showLayouts();list.value=n;apply(true);status.textContent='Layout saved.';});
+  button('Load layout',()=>{const x=layouts.find(x=>x.name===list.value);if(x){prefs=clean(x.settings);apply(true);status.textContent='Layout loaded.';}});
+  button('Delete layout',()=>{if(list.value){layouts=layouts.filter(x=>x.name!==list.value);showLayouts();apply(true);}});
+  button('Reset workspace',()=>{prefs=clean(defaults);apply(true);});section.append(status);
+  panel.append(section);
+  const pinned=document.createElement('nav');pinned.className='workspace-pinned';pinned.setAttribute('aria-label','Pinned study tools');apps.before(pinned);
+  function renderPins(){pinned.replaceChildren();pinned.hidden=!prefs.pins.length;prefs.pins.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=labels[id];b.onclick=()=>{const launch=apps.querySelector('[data-workspace-tool="'+id+'"]');if(launch)launch.click();};pinned.append(b);});}
+  function apply(save){root.style.setProperty('--workspace-tool-width',prefs.width+'px');root.dataset.workspaceSide=prefs.side;root.dataset.workspaceReading=prefs.reading;root.dataset.workspaceLeading=prefs.leading;root.dataset.workspaceTranslation=prefs.translation;Object.entries(fields).forEach(([k,e])=>e.value=prefs[k]);Object.entries(checks).forEach(([id,c])=>{c.checked=prefs.pins.includes(id);c.disabled=prefs.pins.length>=4&&!c.checked;});renderPins();if(save)try{localStorage.setItem(key,JSON.stringify({...prefs,layouts}));}catch{}}
+  showLayouts();apply(false);
+})();
