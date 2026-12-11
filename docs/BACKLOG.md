@@ -180,3 +180,4 @@ Still not built, with the real reason:
 ### Always on (Me)
 
 Keep STATUS.md current after each merged round; keep CI green; no AI-checked work labeled human-reviewed; no new paid services; nothing shipped to the public repo that should not be there.
+- **Rashi swapped to the binding side (2026-12-11)**: on the daf reader Rashi now sits on the right on amud a and the left on amud b (Tosafot on the outer side), in the columns and in the top lines; the owner asked for the swap. Still worked out from how a Hebrew book is bound, not checked against a printed Shas, so a teacher should confirm. Service worker `v120`.
