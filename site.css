@@ -663,6 +663,34 @@ footer button {
 .account-card #accountStatus {
   font-size: 12px;
 }
+/* inline problems under a field, instead of the browser's own bubble */
+.account-card .field-error {
+  color: #b3261e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.account-card input[aria-invalid='true'] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 1px #b3261e;
+}
+/* the tick box sits beside its sentence, and the link inside it no longer breaks the sentence into pieces */
+.account-card .age-row {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 10px;
+}
+.account-card .age-row .field-error {
+  grid-column: 2;
+}
+.account-card .age-row input {
+  margin: 3px 0 0;
+}
+/* the switch between signing in and signing up was nearly invisible, pale blue on white */
+.account-card .text-button {
+  color: #0b5cad;
+  font-size: 14px;
+  text-decoration: underline;
+}
 /* Tablet and smaller */
 @media (max-width: 900px) {
   .hero-apps {
@@ -881,24 +909,25 @@ html.cloud-off [data-cloud-only] {
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
   gap: 8px;
 }
-/* Site search is a focused full-page view, like the reader search. */
+/* Site search is a card over the dimmed page, so it reads as something opened on top of where you were. */
 .site-search {
-  background: #fff;
+  background: #020620c7;
   color: #26303e;
   align-items: flex-start;
-  padding: 15vh 20px 20px;
+  padding: 10vh 20px 20px;
 }
 .site-search .search-card {
-  box-shadow: none;
-  border-radius: 0;
+  box-shadow: 0 25px 80px #0009;
+  border-radius: 12px;
+  overflow: hidden;
   width: min(900px, 100%);
 }
 .site-search .search-top {
   border-bottom: 1px solid #cbd3dd;
 }
 .site-search .search-top input {
-  font-size: 26px;
-  text-align: center;
+  font-size: 22px;
+  text-align: left;
 }
 .site-search .site-search-results {
   max-height: 65vh;

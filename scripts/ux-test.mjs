@@ -189,6 +189,93 @@ try {
     await ctx.close();
   }
 
+  console.log('Sign-up form, search card, Cite and Share');
+  {
+    const { page, ctx } = await open('/', 1280, 800);
+    await page.click('#signUp');
+    await page.waitForSelector('#accountDialog:not([hidden])');
+    ok(
+      'the form turns the browser bubbles off',
+      await page.$eval('#accountForm', (f) => f.noValidate)
+    );
+    await page.fill('#accountEmail', 'not-an-email');
+    await page.click('#accountSubmit');
+    const bad = await page.evaluate(() =>
+      ['accountNameErr', 'accountEmailErr', 'accountPasswordErr', 'accountAgeErr'].map((id) => {
+        const e = document.getElementById(id);
+        return !e.hidden && e.textContent.length > 3;
+      })
+    );
+    ok('every problem is written under its own field', bad.every(Boolean), JSON.stringify(bad));
+    ok(
+      'the first problem gets the focus and is marked invalid',
+      await page.evaluate(
+        () =>
+          document.activeElement.id === 'accountName' &&
+          document.activeElement.getAttribute('aria-invalid') === 'true'
+      )
+    );
+    await page.fill('#accountName', 'Test Person');
+    await page.fill('#accountEmail', 'test.person@example.test');
+    await page.fill('#accountPassword', 'a-long-enough-password');
+    await page.check('#accountAge');
+    await page.evaluate(() => {
+      window.IYUN_CLOUD = Object.assign(window.IYUN_CLOUD || {}, { available: false });
+    });
+    await page.click('#accountSubmit');
+    ok(
+      'once the form is filled in the messages are gone',
+      await page.evaluate(() =>
+        ['accountNameErr', 'accountEmailErr', 'accountPasswordErr', 'accountAgeErr'].every(
+          (id) => document.getElementById(id).hidden
+        )
+      )
+    );
+    ok(
+      'the switch to Sign in is readable (dark enough on white)',
+      await page.evaluate(() => {
+        const c = getComputedStyle(document.getElementById('accountSwitch'))
+          .color.match(/\d+/g)
+          .map(Number);
+        const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        const L = 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+        return 1.05 / (L + 0.05) >= 4.5;
+      })
+    );
+    await page.click('#accountClose');
+    await page.click('#searchToggle');
+    const card = await page.evaluate(() => {
+      const wrap = document.getElementById('siteSearch'),
+        c = wrap.querySelector('.search-card'),
+        cs = getComputedStyle(wrap),
+        r = c.getBoundingClientRect();
+      return {
+        bg: cs.backgroundColor,
+        radius: parseFloat(getComputedStyle(c).borderTopLeftRadius),
+        w: r.width,
+        vw: innerWidth,
+      };
+    });
+    ok(
+      'search is a card over a dimmed page, not a blank white page',
+      /rgba/.test(card.bg) && card.radius >= 8 && card.w < card.vw - 100,
+      JSON.stringify(card)
+    );
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 1280, 800);
+    await page.waitForSelector('#citeBtn');
+    await page.click('#citeBtn');
+    ok(
+      'Cite says "Copied" on the button itself for a moment',
+      /Copied/.test(await page.textContent('#citeBtn'))
+    );
+    await page.waitForTimeout(2300);
+    ok('and goes back to Cite', /^\s*.?\s*Cite\s*$/.test(await page.textContent('#citeBtn')));
+    await ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);

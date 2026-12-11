@@ -97,9 +97,24 @@
       }, fallback);
     else fallback();
   }
+  // the button itself says what happened for two seconds, so the answer is where the eyes already are (the toast sits at the bottom of the screen)
+  function flash(btn, text) {
+    var label = btn.querySelector('[data-i18n]') || btn.lastElementChild;
+    if (!label) return;
+    if (!btn._was) btn._was = label.textContent;
+    label.textContent = text;
+    btn.classList.add('done');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      label.textContent = btn._was;
+      btn._was = null;
+      btn.classList.remove('done');
+    }, 2000);
+  }
   if ($('citeBtn'))
     $('citeBtn').addEventListener('click', function () {
       copy(citeText(), 'Copied: ' + citeLabel());
+      flash($('citeBtn'), 'Copied ✓');
     });
   if ($('shareBtn'))
     $('shareBtn').addEventListener('click', function () {
@@ -114,7 +129,10 @@
         navigator.share(data).catch(function () {
           /* user cancelled */
         });
-      else copy(verseUrl(), 'Link copied');
+      else {
+        copy(verseUrl(), 'Link copied');
+        flash($('shareBtn'), 'Link copied ✓');
+      }
     });
   if ($('printBtn'))
     $('printBtn').addEventListener('click', function () {

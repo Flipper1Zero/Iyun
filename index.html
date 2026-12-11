@@ -313,25 +313,29 @@
         <button id="accountClose" aria-label="Close">×</button>
         <h2 id="accountTitle">Sign in</h2>
         <p id="accountIntro">Save study activity across devices.</p>
-        <form id="accountForm">
-          <label>Name<input id="accountName" name="name" autocomplete="name" /></label
+        <form id="accountForm" novalidate>
+          <label>Name<input id="accountName" name="name" autocomplete="name" aria-describedby="accountNameErr" /><span class="field-error" id="accountNameErr" hidden></span></label
           ><label
             >Email<input
               id="accountEmail"
               name="email"
               type="email"
               autocomplete="email"
-              required /></label
+              aria-describedby="accountEmailErr"
+              required /><span class="field-error" id="accountEmailErr" hidden></span></label
           ><label
             >Password<input
               id="accountPassword"
               name="password"
               type="password"
               autocomplete="current-password"
+              aria-describedby="accountPasswordErr"
               required
-              minlength="8" /></label
-          ><label id="accountAgeRow" class="small" hidden
-            ><input type="checkbox" id="accountAge" /> I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</label
+              minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label
+          ><label id="accountAgeRow" class="small age-row" hidden
+            ><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span
+              >I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span
+            ><span class="field-error" id="accountAgeErr" hidden></span></label
           ><button type="submit" id="accountSubmit">Continue</button>
         </form>
         <p id="accountStatus" role="status"></p>

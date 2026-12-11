@@ -805,6 +805,10 @@
       ? 'Your notes and marks sync when you sign in on another device.'
       : 'Run this site with node server.js to use accounts and syncing.';
     $('accountStatus').textContent = '';
+    ['accountNameErr', 'accountEmailErr', 'accountPasswordErr', 'accountAgeErr'].forEach((id) => {
+      $(id).hidden = true;
+      $(id).textContent = '';
+    });
     // the way to the other form from inside the dialog: a new visitor who tapped Sign in had no way to sign up from here
     $('accountSwitch').textContent =
       kind === 'signup' ? 'Already have an account? Sign in' : 'No account yet? Sign up';
@@ -823,6 +827,47 @@
   });
   $('accountForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    // the browser's own bubbles are off (novalidate): each problem is written under its field and the first one gets the focus
+    const fields = [
+      [
+        'accountName',
+        'accountNameErr',
+        accountMode === 'signup' && !$('accountName').value.trim(),
+        'Enter your name.',
+      ],
+      [
+        'accountEmail',
+        'accountEmailErr',
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('accountEmail').value.trim()),
+        'Enter an email address like name@example.com.',
+      ],
+      [
+        'accountPassword',
+        'accountPasswordErr',
+        accountMode === 'signup'
+          ? $('accountPassword').value.length < 8
+          : !$('accountPassword').value,
+        accountMode === 'signup' ? 'Use at least 8 characters.' : 'Enter your password.',
+      ],
+      [
+        'accountAge',
+        'accountAgeErr',
+        accountMode === 'signup' && !$('accountAge').checked,
+        'Tick the box to confirm.',
+      ],
+    ];
+    let firstBad = null;
+    fields.forEach(([id, errId, bad, msg]) => {
+      $(errId).hidden = !bad;
+      $(errId).textContent = bad ? msg : '';
+      $(id).setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !firstBad) firstBad = $(id);
+    });
+    if (firstBad) {
+      $('accountStatus').textContent = '';
+      firstBad.focus();
+      return;
+    }
     const cloud = window.IYUN_CLOUD;
     if (!cloud?.available) {
       $('accountStatus').textContent = 'Start this site with node server.js, then try again.';
