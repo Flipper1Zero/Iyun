@@ -1356,3 +1356,11 @@ body.iyun-redesign[data-home-motion='off'] { --home-time:0ms; }
 .iyun-redesign .site-search-results a:hover,.iyun-redesign .book-button:hover,.iyun-redesign .detail-grid a:hover { background:var(--home-panel); }
 .iyun-redesign .book-button,.iyun-redesign .detail-grid :is(a,button) { color:var(--home-ink); border-color:var(--home-line); background:transparent; border-radius:6px; }
 .iyun-redesign :is(.library-tabs,.library-subtabs) button.active { color:var(--home-accent); border-color:var(--home-accent); }
+
+/* Custom accent is decorative; the preset remains the accessible text/link color. */
+.iyun-redesign[data-custom-accent] .iyun-spine { box-shadow:inset 4px 0 #0002,inset -3px 0 var(--home-custom-accent); }
+.iyun-redesign[data-custom-accent] .resume-card .progress-mini>span { background:var(--home-custom-accent); }
+.iyun-redesign[data-custom-accent] .iyun-search { border-inline-start:4px solid var(--home-custom-accent); }
+.iyun-pref-row[draggable] { cursor:grab; }
+.iyun-pref-row[draggable]:active { cursor:grabbing; }
+.iyun-home-settings input[type=color] { min-width:42px; min-height:32px; padding:2px; }
