@@ -346,8 +346,10 @@ try {
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1500);
   ok(
-    'Torah page is laid out like a printed chumash with Hebrew, English and Rashi/Targum',
-    (await p.isVisible('.bk-row .bk-en')) &&
+    'Torah page is laid out like a printed Mikraot Gedolot: the verses with the Targum beside them, Rashi under them, the English in the bar at the bottom',
+    (await p.isVisible('.mg-block .bk-he')) &&
+      (await p.isVisible('.mg-rashi')) &&
+      (await p.isVisible('.translation-strip')) &&
       (await p.getAttribute('body', 'data-format')) === 'chumash'
   );
   await wait(1200);

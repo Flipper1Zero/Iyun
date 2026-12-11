@@ -361,3 +361,134 @@ body[data-family='responsa'] .bk-he {
     font-size: calc(1.1rem * var(--he-scale, 1));
   }
 }
+
+/* Torah, Prophets and Writings as a Mikraot Gedolot page (see pageRows in book-layout.js):
+   the verses large with their Hebrew letters in grey, the Targum beside them (Onkelos for the Torah), and Rashi in two justified columns across the width underneath, in Rashi script with the opening words in bold */
+body[data-family='tanakh'][data-format='chumash'] .bk-row {
+  display: contents;
+}
+body[data-family='tanakh'][data-format='chumash'] .bk-en,
+body[data-family='tanakh'][data-format='chumash'] .bk-extra {
+  display: none;
+}
+.mg-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 30px;
+  direction: rtl;
+  margin: 0 0 30px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #0000001a;
+}
+.mg-block.has-tg {
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+}
+.mg-block .bk-he {
+  grid-column: 1;
+  min-width: 0;
+  direction: rtl;
+  font-size: calc(1.75rem * var(--he-scale, 1));
+  line-height: 1.9;
+  padding-bottom: 0.2em;
+}
+.mg-block .bk-he .verse-num,
+.mg-letter {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 0.62em;
+  font-weight: 400;
+  color: #6b685d;
+  margin-inline: 0 0.45em;
+  min-width: 0;
+}
+.mg-cap {
+  grid-row: 1;
+  grid-column: 2;
+  text-align: center;
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding-bottom: 4px;
+}
+.mg-block .bk-comm.tg {
+  grid-column: 2;
+  min-width: 0;
+  align-self: start;
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: calc(1.02rem * var(--he-scale, 1));
+  line-height: 1.75;
+  text-align: justify;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.mg-block .bk-comm .bk-label {
+  display: none;
+}
+.mg-block .bk-comm.tg p {
+  display: inline;
+  margin: 0;
+}
+.mg-rashi {
+  grid-column: 1 / -1;
+  grid-row: 30;
+  column-count: 2;
+  column-gap: 30px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #0000001a;
+  font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  font-size: calc(1.02rem * var(--he-scale, 1));
+  line-height: 1.6;
+  text-align: justify;
+}
+.mg-rashi[hidden] {
+  display: none;
+}
+.mg-rashi .bk-comm {
+  display: contents;
+}
+.mg-rashi p {
+  display: inline;
+  margin: 0;
+}
+.mg-rashi b {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 700;
+}
+/* the tapped verse, in light blue, and its English in the bar at the bottom */
+body[data-family='tanakh'][data-format='chumash'] .word.selected {
+  background: #cfe6ff;
+  border-radius: 3px;
+}
+body[data-theme='night'][data-family='tanakh'][data-format='chumash'] .word.selected {
+  background: #1f3b5e;
+}
+body[data-family='tanakh'][data-format='chumash'] .translation-strip {
+  display: flex;
+}
+@media (max-width: 700px) {
+  .mg-block.has-tg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mg-block .bk-he,
+  .mg-block .bk-comm.tg,
+  .mg-cap {
+    grid-column: 1;
+    grid-row: auto !important;
+  }
+  .mg-rashi {
+    column-count: 1;
+    grid-row: auto;
+  }
+  /* stacked: the verses, then the Targum with its caption, then Rashi */
+  .mg-cap {
+    order: 1;
+  }
+  .mg-block .bk-comm.tg {
+    order: 2;
+  }
+  .mg-rashi {
+    order: 3;
+  }
+}

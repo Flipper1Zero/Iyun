@@ -345,9 +345,13 @@ try {
       const page = await ctx.newPage();
       await page.goto(BASE + url);
       await page.waitForTimeout(1800);
-      await page.evaluate(() =>
-        window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.3))
-      );
+      await page.evaluate((sel) => {
+        // the Torah is set as pages of verses with Rashi under each block: scroll to some verses rather than to a place that may be inside Rashi
+        const ws = [...document.querySelectorAll(sel)];
+        if (sel.includes('bk-he') && ws.length)
+          ws[Math.floor(ws.length * 0.3)].scrollIntoView({ block: 'center' });
+        else window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.3));
+      }, sel);
       await page.waitForTimeout(600);
       const probe = await page.evaluate((sel) => {
         const w = [...document.querySelectorAll(sel)].find((x) => {
