@@ -84,6 +84,33 @@ async function user(name, keepToolsFolded = false) {
         '0 of 3 students chose to share'
       )
   );
+  const csv = SH.progressCsv(
+    [{ id: 'a', ref: 'Berakhot 2a', due_at: '2026-12-20T09:00:00.000Z' }],
+    {
+      a: {
+        shared: [
+          {
+            name: 'Ann',
+            opened_at: '2026-12-10T14:03:22.123Z',
+            done_at: '2026-12-10T14:09:01.000Z',
+          },
+        ],
+        members: 1,
+      },
+    }
+  );
+  ok(
+    'times are written as readable UTC times, not raw ISO strings',
+    csv.includes('2026-12-10 14:03 UTC') &&
+      csv.includes('2026-12-10 14:09 UTC') &&
+      csv.includes('2026-12-20 09:00 UTC') &&
+      !csv.includes('T14:03'),
+    csv.split('\r\n')[1]
+  );
+  ok(
+    'the file says the times are UTC and what equal Opened and Done mean',
+    /Times are in UTC.*same/.test(csv)
+  );
 }
 try {
   const A = await user('teacher'),
