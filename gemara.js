@@ -154,6 +154,9 @@
     colTosafot: $('colTosafot'),
     colEin: $('colEin'),
     dafBottom: $('dafBottom'),
+    dafTop: $('dafTop'),
+    topRashi: $('topRashi'),
+    topTosafot: $('topTosafot'),
     railPrev: $('railPrev'),
     railNext: $('railNext'),
     railDaf: $('railDaf'),
@@ -355,6 +358,14 @@
     });
     return nodes;
   }
+  // height of the commentary band across the top: a few lines of the commentary size (the page wraps the commentary around the Gemara, which starts below it)
+  var TOP_LINES = 5;
+  function topBandHeight() {
+    var cs = window.getComputedStyle(R.colRashi),
+      lh = parseFloat(cs.lineHeight);
+    if (!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize) || 20) * 1.35;
+    return Math.round(lh * TOP_LINES) + 2;
+  }
   // Add nodes to a column until it reaches maxH and hand back whatever didn't fit.
   function fillColumn(colEl, nodes, maxH) {
     colEl.innerHTML = '';
@@ -391,11 +402,18 @@
     var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
       tOver = [];
-    var rNodes = buildWordNodes(D.rashi, 'rashi');
+    var rNodes = buildWordNodes(D.rashi, 'rashi'),
+      tNodes = buildWordNodes(D.tosafot, 'tosafot');
+    // the first lines of each commentary go in a band across the top, above the Gemara, and the rest continues beside it: the printed daf wraps the commentary around the Gemara
+    var topH = isReadingMode() ? 0 : topBandHeight();
+    R.dafTop.hidden = !topH || !(prefs.showRashi || prefs.showTosafot);
+    R.topRashi.innerHTML = '';
+    R.topTosafot.innerHTML = '';
+    if (topH && prefs.showRashi) rNodes = fillColumn(R.topRashi, rNodes, topH);
+    if (topH && prefs.showTosafot) tNodes = fillColumn(R.topTosafot, tNodes, topH);
     if (prefs.showRashi) rOver = fillColumn(R.colRashi, rNodes, maxH);
     else R.colRashi.innerHTML = '';
-    if (prefs.showTosafot)
-      tOver = fillColumn(R.colTosafot, buildWordNodes(D.tosafot, 'tosafot'), maxH);
+    if (prefs.showTosafot) tOver = fillColumn(R.colTosafot, tNodes, maxH);
     else R.colTosafot.innerHTML = '';
     renderBand(rOver, tOver);
     renderMargins();
@@ -439,11 +457,19 @@
   // in reading mode the columns are stacked so DOM order is gemara, rashi, tosafot
   // matches the screen (and what a screen reader or Tab goes through)
   function layoutColumns() {
+    // the printed page puts Rashi toward the binding: on amud a (the right-hand page) that is the left, on amud b the right; Tosafot is on the outer side
+    // the grid runs right to left, so the first node is on the right
+    var amudB = /b$/.test(D.dafEn || '');
     var order = isReadingMode()
       ? [R.colMain, R.colRashi, R.colTosafot, R.colEin, R.colMasoret]
-      : [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret];
+      : amudB
+        ? [R.colEin, R.colRashi, R.colMain, R.colTosafot, R.colMasoret]
+        : [R.colEin, R.colTosafot, R.colMain, R.colRashi, R.colMasoret];
     order.forEach(function (n) {
       R.grid.appendChild(n);
+    });
+    (amudB ? [R.topRashi, R.topTosafot] : [R.topTosafot, R.topRashi]).forEach(function (n) {
+      R.dafTop.appendChild(n);
     });
     R.colRashi.style.display = prefs.showRashi ? '' : 'none';
     R.colTosafot.style.display = prefs.showTosafot ? '' : 'none';
@@ -807,12 +833,14 @@
     });
   }
   function clearXlHighlight() {
-    [R.colMain, R.colRashi, R.colTosafot, R.dafBottom].forEach(function (col) {
-      if (col)
-        Array.prototype.forEach.call(col.querySelectorAll('.xl-active'), function (w) {
-          w.classList.remove('xl-active');
-        });
-    });
+    [R.colMain, R.colRashi, R.colTosafot, R.dafBottom, R.topRashi, R.topTosafot].forEach(
+      function (col) {
+        if (col)
+          Array.prototype.forEach.call(col.querySelectorAll('.xl-active'), function (w) {
+            w.classList.remove('xl-active');
+          });
+      }
+    );
   }
   function renderStrip(label, he, en, countText, noTransMsg, categories, credit, kind) {
     R.xlText.innerHTML = '';
@@ -1108,7 +1136,7 @@
     clearXlHighlight();
     var sel = '[data-src="' + src + '"][data-ci="' + ci + '"]';
     var first = null;
-    [R.colRashi, R.colTosafot, R.dafBottom].forEach(function (col) {
+    [R.colRashi, R.colTosafot, R.dafBottom, R.topRashi, R.topTosafot].forEach(function (col) {
       if (!col) return;
       Array.prototype.forEach.call(col.querySelectorAll(sel), function (w) {
         w.classList.add('xl-active');
@@ -1178,6 +1206,8 @@
   if (R.colRashi) R.colRashi.addEventListener('click', commentaryClick);
   if (R.colTosafot) R.colTosafot.addEventListener('click', commentaryClick);
   if (R.dafBottom) R.dafBottom.addEventListener('click', commentaryClick);
+  if (R.topRashi) R.topRashi.addEventListener('click', commentaryClick);
+  if (R.topTosafot) R.topTosafot.addEventListener('click', commentaryClick);
   R.xlPrev.addEventListener('click', function () {
     stepStrip(-1);
   });
@@ -1345,6 +1375,8 @@
     R.colMain.style.fontSize = main + 'px';
     R.colRashi.style.fontSize = comm + 'px';
     R.colTosafot.style.fontSize = comm + 'px';
+    R.topRashi.style.fontSize = comm + 'px';
+    R.topTosafot.style.fontSize = comm + 'px';
   }
   function setReadingMode(on) {
     prefs.readingMode = on ? 'on' : 'off';
@@ -1945,21 +1977,23 @@
       return x.length >= 2;
     });
     var first = null;
-    [R.colMain, R.colRashi, R.colTosafot, R.dafBottom].forEach(function (col) {
-      if (!col) return;
-      Array.prototype.forEach.call(col.querySelectorAll('.w, .cw'), function (w) {
-        var t = normHeb(w.textContent);
-        if (
-          t &&
-          qw.some(function (x) {
-            return t.indexOf(x) >= 0;
-          })
-        ) {
-          w.classList.add('search-hit');
-          if (!first) first = w;
-        }
-      });
-    });
+    [R.colMain, R.colRashi, R.colTosafot, R.dafBottom, R.topRashi, R.topTosafot].forEach(
+      function (col) {
+        if (!col) return;
+        Array.prototype.forEach.call(col.querySelectorAll('.w, .cw'), function (w) {
+          var t = normHeb(w.textContent);
+          if (
+            t &&
+            qw.some(function (x) {
+              return t.indexOf(x) >= 0;
+            })
+          ) {
+            w.classList.add('search-hit');
+            if (!first) first = w;
+          }
+        });
+      }
+    );
     if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
 
