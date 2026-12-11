@@ -75,11 +75,23 @@
     const strong = document.createElement('strong');
     strong.textContent = last.title + ' ' + last.daf;
     a.append(kicker, strong);
-    const bar = progress.miniBar(last.title);
-    if (bar) {
-      const sum = progress.summary(last.title);
+    const sum = progress.summary(last.title);
+    // Show real progress, including zero learned, once the reader knows the total.
+    if (sum.total > 0) {
+      const bar = document.createElement('span');
+      bar.className = 'progress-mini';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-label', last.title + ' progress');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', String(sum.total));
+      bar.setAttribute('aria-valuenow', String(sum.learned));
+      const description = sum.learned + ' of ' + sum.total + ' amudim learned';
+      bar.setAttribute('aria-valuetext', description);
+      const fill = document.createElement('span');
+      fill.style.width = (sum.learned / sum.total * 100) + '%';
+      bar.append(fill);
       const small = document.createElement('small');
-      small.textContent = sum.learned + ' of ' + sum.total + ' amudim learned';
+      small.textContent = description;
       a.append(bar, small);
     }
     return a;
