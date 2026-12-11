@@ -209,3 +209,41 @@
   function apply(save){root.style.setProperty('--workspace-tool-width',prefs.width+'px');root.dataset.workspaceSide=prefs.side;root.dataset.workspaceReading=prefs.reading;root.dataset.workspaceLeading=prefs.leading;root.dataset.workspaceTranslation=prefs.translation;Object.entries(fields).forEach(([k,e])=>e.value=prefs[k]);Object.entries(checks).forEach(([id,c])=>{c.checked=prefs.pins.includes(id);c.disabled=prefs.pins.length>=4&&!c.checked;});renderPins();if(save)try{localStorage.setItem(key,JSON.stringify({...prefs,layouts}));}catch{}}
   showLayouts();apply(false);
 })();
+
+/* Personal flowcharts are the learner's own work, never published or promoted to reviewed markup. */
+(function(){
+  'use strict';
+  function cleanNodes(v){
+    return Array.isArray(v)?v.filter(x=>x&&Number.isSafeInteger(x.segment)&&x.segment>=0&&typeof x.label==='string').slice(0,40).map(x=>({segment:x.segment,label:x.label.slice(0,160)})):[];
+  }
+  window.IYUN_PERSONAL_FLOW={mount:function(root,opts){
+    const section=document.createElement('section');section.className='personal-flow';root.append(section);
+    function el(tag,txt){const n=document.createElement(tag);if(txt)n.textContent=txt;return n;}
+    function read(){try{const x=JSON.parse(localStorage.getItem(opts.key)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}}
+    let nodes=cleanNodes(read()[opts.ref]);
+    function persist(){try{const data=read();Object.defineProperty(data,opts.ref,{value:nodes,enumerable:true,writable:true,configurable:true});localStorage.setItem(opts.key,JSON.stringify(data));status.textContent='Saved.';}catch{status.textContent='Could not save on this device.';}}
+    section.append(el('h3','My flowchart'),el('p','Personal notes and connections. Separate from reviewed annotations.'));
+    const label=el('input');label.type='text';label.maxLength=160;label.placeholder='Name this step';label.setAttribute('aria-label','Flowchart step name');
+    const status=el('p');status.setAttribute('role','status');
+    const list=el('div');list.className='personal-flow-list';
+    function button(parent,txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;parent.append(b);return b;}
+    section.append(label);
+    button(section,'Add current passage',()=>{if(nodes.length>=40){status.textContent='Maximum 40 steps per flowchart.';return;}const i=opts.current();if(!Number.isSafeInteger(i)||i<0||!opts.text(i))return;nodes.push({segment:i,label:label.value.trim()||'Passage '+(i+1)});label.value='';persist();draw();});
+    section.append(list,status);
+    function draw(){
+      list.replaceChildren();
+      if(!nodes.length)list.append(el('p','No personal steps yet.'));
+      nodes.forEach((n,i)=>{
+        const card=el('article');card.className='personal-flow-node';
+        const title=el('input');title.type='text';title.maxLength=160;title.value=n.label;title.setAttribute('aria-label','Step '+(i+1)+' title');title.onchange=()=>{n.label=title.value.trim()||'Passage '+(n.segment+1);persist();};
+        card.append(title);
+        const quote=el('p',opts.text(n.segment));quote.dir='auto';card.append(quote);
+        const actions=el('div');actions.className='study-action-row';
+        button(actions,'Open passage',()=>opts.open(n.segment));
+        [-1,1].forEach(d=>{const b=button(actions,d<0?'↑':'↓',()=>{const j=i+d;if(j<0||j>=nodes.length)return;[nodes[i],nodes[j]]=[nodes[j],nodes[i]];persist();draw();});b.disabled=i+d<0||i+d>=nodes.length;b.setAttribute('aria-label','Move step '+(d<0?'up':'down'));});
+        button(actions,'Remove',()=>{nodes.splice(i,1);persist();draw();});card.append(actions);list.append(card);
+        if(i<nodes.length-1){const arrow=el('div','↓');arrow.className='personal-flow-arrow';arrow.setAttribute('aria-hidden','true');list.append(arrow);}
+      });
+    }draw();
+  }};
+})();
