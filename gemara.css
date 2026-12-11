@@ -2586,3 +2586,10 @@ body .golem-fab[aria-pressed='true'] {
     opacity: 1;
   }
 }
+/* while its panel is open the search button moves to the panel's left edge, above it, so a second press can close it */
+@media (min-width: 901px) {
+  body .golem-fab[aria-pressed='true'] {
+    z-index: 60;
+    right: calc(min(420px, 100vw - 30px) + 24px);
+  }
+}
