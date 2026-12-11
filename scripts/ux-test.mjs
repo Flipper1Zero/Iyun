@@ -463,6 +463,30 @@ try {
       JSON.stringify(labels)
     );
     await g.ctx.close();
+  console.log('Landmarks and heading order');
+  {
+    const g = await open(DAF, 390, 844);
+    ok(
+      'the floating amud buttons are a labelled navigation region',
+      await g.page.$eval('#mobileAmud', (e) => e.getAttribute('role') === 'navigation')
+    );
+    ok(
+      'and the translation strip is a labelled region',
+      await g.page.$eval(
+        '#xlation',
+        (e) => e.getAttribute('role') === 'region' && !!e.getAttribute('aria-label')
+      )
+    );
+    await g.ctx.close();
+    const c = await open('/chavruta.html', 1280, 800);
+    const levels = await c.page.$$eval('h1, h2, h3, h4', (a) =>
+      a
+        .filter((h) => h.offsetParent !== null || h.closest('[hidden]') === null)
+        .map((h) => Number(h.tagName[1]))
+    );
+    const skipped = levels.some((l, i) => i > 0 && l - levels[i - 1] > 1);
+    ok('the Chavruta page never skips a heading level', !skipped, levels.join(','));
+    await c.ctx.close();
   }
 
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
