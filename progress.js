@@ -5,6 +5,7 @@
   'use strict';
   var PREFIX = 'iyun.progress.';
   var LAST_KEY = PREFIX + 'last';
+  var HISTORY_KEY = 'iyun.reading-history.v1';
 
   // "Bava Kamma" -> "bava-kamma", brachot + berakhot are the same tractate
   function slugFor(title) {
@@ -294,7 +295,7 @@
   }
   // true for the keys the servers merge with the saved copy instead of replacing it
   function isMergedKey(key) {
-    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY;
+    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
   }
 
   // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
@@ -302,6 +303,7 @@
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
+    if (key === HISTORY_KEY) return mergeHistory(saved,incoming,now);
     if (key === QUIZ_KEY) return mergeCards(saved, incoming);
     if (key === BM_KEY) return mergeBm(saved, incoming);
     if (key.indexOf(PREFIX) === 0) {
@@ -485,7 +487,51 @@
     return store;
   }
 
+  // Reading history covers every sefer. Store only references, never text or notes.
+  function cleanHistory(value) {
+    if (!Array.isArray(value)) return [];
+    return value.filter(function (r) {
+      return r && (r.kind === 'daf' || r.kind === 'book') &&
+        typeof r.title === 'string' && r.title.length > 0 && r.title.length <= 300 &&
+        typeof r.ref === 'string' && r.ref.length > 0 && r.ref.length <= 300 &&
+        Number.isFinite(r.at) && r.at >= 0 &&
+        (r.kind === 'daf' ? /^\d{1,3}[ab]$/.test(r.ref) :
+          typeof r.category === 'string' && r.category.length <= 100 &&
+          typeof r.group === 'string' && r.group.length <= 100 &&
+          Number.isSafeInteger(r.segment) && r.segment >= 0);
+    }).slice(0, 12);
+  }
+  function visitKey(r) {
+    return JSON.stringify([r.kind,r.title,r.ref,r.category || '',r.group || '']);
+  }
+  function addVisit(history, visit) {
+    var valid = cleanHistory([visit]);
+    if (!valid.length) return cleanHistory(history);
+    return [valid[0]].concat(cleanHistory(history).filter(function(r) {
+      return visitKey(r) !== visitKey(valid[0]);
+    })).slice(0, 12);
+  }
+  function mergeHistory(a,b,now) {
+    var all=cleanHistory(a).concat(cleanHistory(b)).map(function(r){
+      var clean={kind:r.kind,title:r.title,ref:r.ref,at:cleanTime(r.at,now)};
+      if(r.kind==='book'){clean.category=r.category;clean.group=r.group;clean.segment=r.segment;}
+      return clean;
+    });
+    all.sort(function(x,y){return y.at-x.at || (JSON.stringify(x)<JSON.stringify(y)?-1:JSON.stringify(x)>JSON.stringify(y)?1:0);});
+    var seen=new Set();
+    return all.filter(function(r){var k=visitKey(r);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,12);
+  }
+  function visitHref(r) {
+    if (!cleanHistory([r]).length) return '';
+    var enc = encodeURIComponent;
+    if (r.kind === 'daf') return 'gemara.html?tractate='+enc(r.title)+'&daf='+enc(r.ref);
+    return 'book.html?name='+enc(r.title)+'&category='+enc(r.category)+'&group='+enc(r.group)+'&ref='+enc(r.ref)+(r.segment ? '&seg='+r.segment : '');
+  }
   var api = {
+    cleanHistory: cleanHistory,
+    visitKey: visitKey,
+    addVisit: addVisit,
+    visitHref: visitHref,
     PREFIX: PREFIX,
     LAST_KEY: LAST_KEY,
     slugFor: slugFor,
@@ -540,6 +586,19 @@
     };
     // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
     var RECENT_KEY = 'iyun.recent.v1';
+    // Uses the account-scoped history key defined above.
+    api.history = function () {
+      try { return cleanHistory(JSON.parse(root.localStorage.getItem(HISTORY_KEY) || '[]')); }
+      catch (e) { return []; }
+    };
+    api.recordVisit = function (visit) {
+      // Opening a comparison iframe must not replace the user's resume point.
+      if (root.top && root.top !== root) return;
+      try {
+        root.localStorage.setItem(HISTORY_KEY, JSON.stringify(addVisit(api.history(),visit)));
+        root.dispatchEvent(new Event('iyun:history'));
+      } catch (e) {}
+    };
     api.recent = function () {
       try {
         var v = JSON.parse(root.localStorage.getItem(RECENT_KEY) || '[]');
@@ -556,6 +615,7 @@
     };
     api.pushRecent = function (title, daf) {
       if (!title || !/^\d+[ab]$/.test(daf || '')) return;
+      api.recordVisit({kind:'daf',title:title,ref:daf,at:Date.now()});
       var list = api.recent().filter(function (r) {
         return !(r.title === title && r.daf === daf);
       });

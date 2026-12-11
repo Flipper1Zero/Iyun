@@ -5,7 +5,7 @@
   'use strict';
   // scrolling jumps instead of gliding when the reader asked for less motion
   function smoothScroll() {
-    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+    return document.documentElement.dataset.uiMotion === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
       ? 'auto'
       : 'smooth';
   }
@@ -26,8 +26,7 @@
     words = [],
     tool = '',
     armed = '',
-    punct = '',
-    audioUrl = null;
+    punct = '';
   const NOT_IN_LIBRARY =
     'This title is in the catalog menu but is not in the open text library, so this site cannot show it.';
 
@@ -236,6 +235,7 @@
       document.title = displayName + ' ' + section + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
+      recordBookVisit(seg > 0 && seg <= segments.length ? seg : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
     } catch (e) {
       showSectionError(e);
@@ -350,10 +350,14 @@
 
   // Makes line i the active one. Only the tab that moved sends the change to others (broadcast),
   // so a tab that is following does not echo it back.
+  function recordBookVisit(segment) {
+    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
+  }
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));
     picked = true;
+    if (broadcast) recordBookVisit(active + 1);
     words.forEach((w) => w.classList.toggle('selected', Number(w.dataset.segment) === active));
     renderPhrase();
     window.dispatchEvent(new CustomEvent('iyun:book-segment', { detail: { index: active } }));
@@ -472,20 +476,21 @@
 
   const apps = [
     ['markup', 'Markup', 'A'],
-    ['punctuate', 'Punctuate', '׳'],
+    ['punctuate', 'Punctuation', '׳'],
     ['flowcharts', 'Flowcharts', '◇'],
-    ['sync', 'Sync', '▷'],
+    ['sync', 'Audio sync', '▷'],
     ['writer', 'Writer', '✎'],
     ['touchquiz', 'TouchQuiz', '?'],
     ['collections', 'Collections', '▤'],
     ['chavruta', 'Chavruta', '☷'],
     ['media', 'Media', '▶'],
     ['live', 'Live', '●'],
-    ['networks', 'Networks', '◎'],
+    ['networks', 'Chaburahs', '◎'],
     ['golem', 'Search', '⌕'],
   ];
   apps.forEach(([id, label, icon]) => {
     const b = document.createElement('button');
+    b.dataset.workspaceTool=id;
     b.innerHTML = '<span>' + icon + '</span>' + label;
     b.onclick = () => openTool(id);
     $('appsList').append(b);
@@ -505,10 +510,8 @@
     armed = '';
     $('toolPanel').hidden = true;
     Array.from($('toolBody').querySelectorAll('*')).forEach((item) => item._cleanup?.());
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      audioUrl = null;
-    }
+    // the tool panel is emptied on the next open, which also stops Audio Sync and frees its file
+    $('toolBody').replaceChildren();
   }
   function node(tag, text) {
     const n = document.createElement(tag);
@@ -527,6 +530,7 @@
   function input(root, placeholder) {
     const e = node('input');
     e.placeholder = placeholder;
+    e.setAttribute('aria-label',placeholder);
     root.append(e);
     return e;
   }
@@ -576,19 +580,19 @@
 
     punctuate(root) {
       paragraph(root, 'Choose punctuation, then click a Hebrew word.');
-      PUNCTUATION_CHOICES.forEach(([label, mark]) =>
-        button(root, label, () => {
-          punct = mark;
-          armed = 'punctuate';
-        })
-      );
+      const choices=node('div');choices.className='study-mark-choices';root.append(choices);
+      PUNCTUATION_CHOICES.forEach(([label,mark])=>{
+        const b=button(choices,label+' '+(mark||''),()=>{punct=mark;armed='punctuate';choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+        b.setAttribute('aria-pressed','false');
+      });
       button(root, 'Done', closeTool);
     },
 
     flowcharts(root) {
+      window.IYUN_PERSONAL_FLOW?.mount(root,{key:'iyun.workspace.flow.v1',ref:'book:'+sectionRef(),current:()=>active,text:i=>(segments[i]?.he||segments[i]?.en||'').slice(0,100),open:goSegment});
       paragraph(root, 'Follow this section line by line. Select a node to focus the text.');
       segments.forEach((seg, i) =>
-        button(root, i + 1 + '. ' + seg.he.slice(0, 75), () => goSegment(i))
+        button(root, i + 1 + '. ' + seg.he.slice(0, 75), () => goSegment(i)).classList.add('study-line-node')
       );
     },
 
@@ -619,63 +623,25 @@
       cloud.ready.then(() => {
         // The panel may have been closed or switched while the account state loaded.
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        const answer = node('div');
-        root.append(answer);
-        button(root, 'Ask AI', async () => {
-          answer.textContent = 'Thinking…';
-          try {
-            const sectionText = segments.map((s) => s.he + ' ' + s.en).join(' ');
-            answer.textContent = await cloud.askAI(q.value, sectionText.slice(0, 12000));
-          } catch (e) {
-            answer.textContent = e.message;
-          }
+        // The conversation (history, follow-ups, cancel) is in golem-log.js.
+        window.IYUN_GOLEM.mount(root, {
+          cloud,
+          ref: 'book:' + sectionRef(),
+          label: sectionRef(),
+          passage: () => segments.map((s) => s.he + ' ' + s.en).join(' '),
         });
       });
     },
 
     sync(root, dataKey) {
-      paragraph(
-        root,
-        'Choose a local audio recording. Cue times stay in this browser; select the file again after a reload.'
-      );
-      const fileInput = node('input');
-      fileInput.type = 'file';
-      fileInput.accept = 'audio/*';
-      root.append(fileInput);
-      const audio = node('audio');
-      audio.controls = true;
-      root.append(audio);
-      fileInput.onchange = () => {
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-        audioUrl = fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : null;
-        audio.src = audioUrl || '';
-      };
-      const cues = read(dataKey, []),
-        list = node('div');
-      root.append(list);
-      const show = () => {
-        list.replaceChildren();
-        cues.forEach((c) =>
-          button(list, c.time.toFixed(1) + 's · line ' + (c.segment + 1), () => {
-            audio.currentTime = c.time;
-            goSegment(c.segment);
-          })
-        );
-      };
-      button(root, 'Link current line', () => {
-        if (!audio.src) return;
-        cues.push({ segment: active, time: audio.currentTime });
-        write(dataKey, cues);
-        show();
+      // The recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues.
+      window.IYUN_AUDIO_SYNC.mount(root, {
+        get: () => read(dataKey, []),
+        set: (list) => write(dataKey, list),
+        current: () => active,
+        text: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
+        goTo: goSegment,
       });
-      // While the audio plays, follow the latest cue that has already passed.
-      audio.ontimeupdate = () => {
-        const latestCue = cues
-          .filter((c) => c.time <= audio.currentTime)
-          .sort((a, b) => b.time - a.time)[0];
-        if (latestCue && latestCue.segment !== active) goSegment(latestCue.segment);
-      };
-      show();
     },
 
     live(root) {
@@ -731,36 +697,15 @@
     },
 
     media(root, dataKey) {
-      paragraph(root, 'Attach a media URL to this section.');
-      const items = read(dataKey, []),
-        urlInput = input(root, 'https://…'),
-        list = node('div');
-      root.append(list);
-      const show = () => {
-        list.replaceChildren();
-        items.forEach((href) => {
-          const a = node('a', href);
-          a.href = href;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.style.display = 'block';
-          list.append(a);
-        });
-      };
-      button(root, 'Add link', () => {
-        try {
-          const url = new URL(urlInput.value);
-          // Only web links: a javascript: or file: URL must not end up as a clickable link.
-          if (!/^https?:$/.test(url.protocol)) return;
-          items.push(url.href);
-          write(dataKey, items);
-          urlInput.value = '';
-          show();
-        } catch {
-          // not a valid URL, leave the field as typed
-        }
+      // Older saves are plain URL strings; they are read as links not tied to a line.
+      const items = () => read(dataKey, []).map((x) => (typeof x === 'string' ? { url: x, title: '', segment: null } : x));
+      window.IYUN_MEDIA.mount(root, {
+        get: items,
+        set: (list) => write(dataKey, list),
+        current: () => active,
+        label: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
+        goTo: goSegment,
       });
-      show();
     },
 
     chavruta(root, dataKey) {
@@ -801,14 +746,19 @@
   };
 
   function openTool(id) {
+    if (!toolBuilders[id]) return;
+    closeTool();
     $('appsDrawer').hidden = true;
+    $('appsToggle').setAttribute('aria-expanded','false');
     tool = id;
     armed = '';
     $('toolPanel').hidden = false;
+    $('toolPanel').dataset.studyTool = id;
     $('toolTitle').textContent = apps.find((x) => x[0] === id)[1];
     const root = $('toolBody');
     root.replaceChildren();
     toolBuilders[id](root, key(id));
+    $('toolClose').focus();
   }
 
   // Other reader tabs on the same book share their position over this channel. Browsers

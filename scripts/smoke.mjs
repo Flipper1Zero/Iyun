@@ -414,7 +414,7 @@ try {
   ok(
     'toggle switches to Hebrew',
     (await p.evaluate(() => document.documentElement.lang)) === 'he' &&
-      /פרשת השבוע/.test(await p.textContent('#weeklyParasha'))
+      /שניים מקרא/.test(await p.textContent('#weeklyParasha'))
   );
   await p.screenshot({ path: path.join(shots, 'home-hebrew.png') });
   await p.click('#languageToggle');
@@ -667,6 +667,9 @@ try {
   );
   await pa.screenshot({ path: path.join(shots, 'chavruta.png') });
   // Live follow: A leads in the reader, B follows
+  // the Live choice sits under the "Members & Live" tab of the group page
+  await pa.click('[data-room-view="members"]');
+  await pb.click('[data-room-view="members"]');
   await pa.check('input[name=mode][value=lead]');
   await pb.check('input[name=mode][value=follow]');
   await pa.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');

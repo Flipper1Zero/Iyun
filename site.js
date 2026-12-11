@@ -1,111 +1,87 @@
-// Home page script: app tiles, the library overlay, site search,
-// the Daf Yomi and weekly parasha links, and the sign in / sign up dialog.
+// Home page script: the library browser, site search, resume strip, today's learning and the
+// sign in / sign up dialog. The stack of featured sefarim and the section tiles are in home.js.
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
   const catalog = window.IYUN_CATALOG || {};
-  // Inline SVG paths for the app tiles, drawn in a 40x40 box.
-  const icons = {
-    markup:
-      '<circle cx="20" cy="20" r="16"/><path d="M13 28V18a2 2 0 014 0V9a2 2 0 014 0v8a2 2 0 014 0v1a2 2 0 014 0v8c0 5-4 8-9 8h-2c-4 0-7-2-9-6l-2-4a2 2 0 013-3l3 3"/>',
-    sync: '<path d="M33 14A14 14 0 008 17m2-9-2 9 9-2M7 26a14 14 0 0025-4m-2 10 2-10-9 2"/><path d="m17 15 9 5-9 5z"/>',
-    punctuate:
-      '<path d="M20 7c-6 0-9 4-9 10s4 9 9 9c2 0 4-.5 6-2-2 7-7 10-13 11 12 0 20-10 20-19 0-6-5-9-13-9z"/>',
-    chavruta:
-      '<circle cx="15" cy="15" r="7"/><circle cx="29" cy="16" r="6"/><path d="M2 35c1-8 6-12 13-12s12 4 13 12M26 24c6 0 11 4 12 11"/>',
-    flowcharts:
-      '<rect x="15" y="3" width="10" height="9" rx="1"/><rect x="3" y="28" width="10" height="9" rx="1"/><rect x="15" y="28" width="10" height="9" rx="1"/><rect x="27" y="28" width="10" height="9" rx="1"/><path d="M20 12v9M8 28v-7h24v7M20 21v7"/>',
-    media: '<rect x="2" y="5" width="36" height="30" rx="4"/><path d="m16 12 13 8-13 8z"/>',
-    live: '<circle cx="20" cy="20" r="16"/><path d="m22 8-9 14h8l-3 10 11-16h-9z"/>',
-    networks:
-      '<circle cx="20" cy="20" r="5"/><circle cx="20" cy="4" r="2"/><circle cx="20" cy="36" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="36" cy="20" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="32" cy="8" r="2"/><circle cx="8" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><path d="M20 6v9m0 10v9M6 20h9m10 0h9M9 9l8 8m6 6 8 8M31 9l-8 8m-6 6-8 8"/>',
-  };
-  const appInfo = [
-    ['markup', 'Markup', 'Explore semantic structure and mark text'],
-    ['sync', 'Sync', 'Link audio to a passage'],
-    ['punctuate', 'Punctuate', 'Add your punctuation'],
-    ['chavruta', 'Chavruta', 'Keep discussion beside the text'],
-    ['flowcharts', 'Flowcharts', 'Follow the argument visually'],
-    ['media', 'Media', 'Attach a media link to a passage'],
-    ['live', 'Live', 'Follow a group member through a text'],
-    ['networks', 'Networks', 'Create private study groups'],
-  ];
-  // Chavruta, Live and Networks all live on the chavruta page; the rest are tools inside the daf reader.
-  function appHref(id) {
-    return id === 'chavruta' || id === 'live' || id === 'networks'
-      ? 'chavruta.html'
-      : 'gemara.html?daf=2a&tool=' + id;
-  }
-  appInfo.forEach(([id, name, description]) => {
-    const svg = '<svg viewBox="0 0 40 40" aria-hidden="true">' + icons[id] + '</svg>';
-    const hero = document.createElement('a');
-    hero.className = 'hero-app';
-    hero.href = appHref(id);
-    hero.innerHTML = svg + '<span>' + name + '</span>';
-    $('heroApps').append(hero);
-    const card = document.createElement('a');
-    card.className = 'app-card';
-    card.href = appHref(id);
-    card.innerHTML =
-      '<span class="app-card-icon">' +
-      svg +
-      '</span><strong>' +
-      name +
-      '</strong><small>' +
-      description +
-      '</small>';
-    $('appCards').append(card);
-  });
   // learning progress from progress.js
   // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
   function resumeLink(className) {
-    const last = progress && progress.last();
+    const last = latestVisit();
     if (!last) return null;
     const a = document.createElement('a');
     a.className = className;
-    a.href = progress.href(last.title, last.daf);
+    a.href = progress.visitHref(last);
     const kicker = document.createElement('span');
     kicker.className = 'resume-kicker';
-    kicker.textContent = 'Continue learning';
+    kicker.textContent = window.IYUN_I18N?.t('home.resume','Continue learning') || 'Continue learning';
     const strong = document.createElement('strong');
-    strong.textContent = last.title + ' ' + last.daf;
+    strong.textContent = last.title + ' ' + last.ref;
     a.append(kicker, strong);
-    const bar = progress.miniBar(last.title);
-    if (bar) {
-      const sum = progress.summary(last.title);
+    if (last.kind !== 'daf') return a;
+    const sum = progress.summary(last.title);
+    // Show real progress, including zero learned, once the reader knows the total.
+    if (sum.total > 0) {
+      const bar = document.createElement('span');
+      bar.className = 'progress-mini';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-label', last.title + ' progress');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', String(sum.total));
+      bar.setAttribute('aria-valuenow', String(sum.learned));
+      const description = sum.learned + ' of ' + sum.total + ' amudim learned';
+      bar.setAttribute('aria-valuetext', description);
+      const fill = document.createElement('span');
+      fill.style.width = (sum.learned / sum.total * 100) + '%';
+      bar.append(fill);
       const small = document.createElement('small');
-      small.textContent = sum.learned + ' of ' + sum.total + ' amudim learned';
+      small.textContent = description;
       a.append(bar, small);
     }
     return a;
   }
-  // the last few dapim opened on this device, under the continue card
+  // Combine older Gemara history (including synced resume) with new sefer visits.
+  function latestVisit() {
+    if (!progress) return null;
+    const local = progress.history()[0];
+    const last = progress.last();
+    const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
+    return local && (!synced || local.at >= synced.at) ? local : synced;
+  }
   function recentRow(skip) {
-    const list = ((progress && progress.recent && progress.recent()) || []).filter(
-      (r) => !(skip && r.title === skip.title && r.daf === skip.daf)
+    if (!progress) return null;
+    const old = progress.recent().map(r=>({kind:'daf',title:r.title,ref:r.daf,at:0}));
+    const list = [...progress.history(),...old].filter((r,i,all) =>
+      (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
+      all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
     row.setAttribute('aria-label', 'Recently opened');
     const label = document.createElement('span');
-    label.textContent = 'Recent';
+    label.textContent = window.IYUN_I18N?.t('home.recent','Recent') || 'Recent';
     row.append(label);
     list.slice(0, 5).forEach((r) => {
       const a = document.createElement('a');
-      a.href = progress.href(r.title, r.daf);
-      a.textContent = r.title + ' ' + r.daf;
+      a.href = progress.visitHref(r);
+      a.textContent = r.title + ' ' + r.ref;
       row.append(a);
     });
     return row;
   }
   function renderResume() {
     const link = resumeLink('resume-card');
-    const recents = recentRow(progress && progress.last && progress.last());
+    const recents = recentRow(latestVisit());
     $('resumeSlot').replaceChildren(...(link ? [link] : []), ...(recents ? [recents] : []));
   }
   renderResume();
+  window.addEventListener('iyun:history', renderResume);
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === 'iyun.reading-history.v1' || e.key === 'iyun.recent.v1' || e.key.startsWith('iyun.progress.')) renderResume();
+  });
+  window.addEventListener('iyun:lang', renderResume);
   window.addEventListener('iyun:progress', () => {
     renderResume();
     if (!$('library').hidden && !selected) renderGroups();
@@ -118,14 +94,13 @@
   function openLibrary(cat) {
     category = cat || category;
     $('library').hidden = false;
-    $('menuToggle').setAttribute('aria-expanded', 'true');
     renderTabs();
     renderGroups();
     document.body.style.overflow = 'hidden';
   }
   function closeLibrary() {
+    if (/^#library/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     $('library').hidden = true;
-    $('menuToggle').setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
   function renderTabs() {
@@ -153,7 +128,9 @@
       const resume = resumeLink('resume-row');
       if (resume) root.append(resume);
     }
-    root.append(bookGroups());
+    const filter=document.createElement('input');filter.type='search';filter.className='library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');
+    const groups=bookGroups();root.append(filter,groups);
+    filter.addEventListener('input',()=>{const q=normalizeQuery(filter.value);groups.querySelectorAll('.book-group').forEach(g=>{g.querySelectorAll('.book-button').forEach(b=>{b.hidden=!!q&&!normalizeQuery(b.textContent).includes(q);});g.hidden=![...g.querySelectorAll('.book-button')].some(b=>!b.hidden);});});
     // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
     if (!window.IYUN_LIB.names)
       window.IYUN_LIB.load()
@@ -260,7 +237,7 @@
     if (!parasha?.ref) return;
     const m = /^(.*?)\s+(\d+)/.exec(parasha.ref);
     if (m) {
-      $('weeklyParasha').href = bookTarget(m[1], 'Tanach', m[2]);
+      $('weeklyParasha').href = 'daf-yomi.html#shnayimMikra';
       $('weeklyParasha').title = 'Weekly Parasha: ' + (parasha.name || parasha.ref);
     }
   }
@@ -271,6 +248,22 @@
     const today = new Date();
     linkTodaysDaf(cal, today);
     linkWeeklyParasha(cal, today);
+    const index = Math.round((Date.parse(localIsoDate(today)) - Date.parse(cal.start)) / 864e5);
+    const mishnahRef = cal.mishnah?.[index];
+    const dafRef = cal.daf?.[index];
+    if (mishnahRef) {
+      $('homeMishnahRef').textContent = mishnahRef;
+      const match = /^Mishnah (.+?) (\d+):/.exec(mishnahRef);
+      if (match && window.IYUN_BOOK_CITE) {
+        const hit = window.IYUN_BOOK_CITE.parseBookCite('Mishnah ' + match[1] + ' ' + match[2], catalog, window.IYUN_DAF_JUMP);
+        if (hit) $('homeMishnah').href = bookTarget(hit.name, hit.category, match[2], hit.group);
+      }
+    }
+    if (dafRef) $('homeDafRef').textContent = dafRef;
+    const shabbat = new Date(today);
+    shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
+    const parasha = cal.parasha?.[localIsoDate(shabbat)];
+    if (parasha?.name || parasha?.ref) $('homeParashaRef').textContent = parasha.name || parasha.ref;
   })().catch(() => {});
   // Builds the book detail panel. The caller fills in the edition, sections and note once the lookup returns.
   function bookDetailPanel(book) {
@@ -421,15 +414,16 @@
       panel.note.textContent = 'Could not load sections. Check the library build.';
     }
   }
-  $('menuToggle').onclick = () => openLibrary();
   $('menuClose').onclick = closeLibrary;
   $('librarySearch').onclick = () => {
     closeLibrary();
     openSearch();
   };
-  $('searchToggle').onclick = openSearch;
-  function openSearch() {
+  window.IYUN_OPEN_SEARCH = (q) => openSearch(q);
+  window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
+  function openSearch(q) {
     $('siteSearch').hidden = false;
+    if (typeof q === 'string') $('searchInput').value = q;
     $('searchInput').focus();
     renderSearch();
   }
@@ -438,6 +432,7 @@
     $('searchInput').value = '';
   }
   $('searchClose').onclick = closeSearch;
+  $('homeSearchScope').addEventListener('change',renderSearch);
   $('siteSearch').addEventListener('click', (e) => {
     if (e.target === $('siteSearch')) closeSearch();
   });
@@ -608,13 +603,14 @@
       resultsList?.reset();
       return;
     }
-    const hits = findBooks(raw);
+    const scope = $('homeSearchScope').value;
+    const hits = scope==='talmud' ? [] : findBooks(raw);
     // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf. This is the Bavli (daf numbering), so it says so,
     // and the other Brachot books still show under Books
-    const jump = citeJump(raw);
+    const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
-      hits.length || jump ? '' : 'No book matches. Try another spelling, or search the text below.';
+      scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
       // several books can share a name (Brachot is a Mishnah, a Talmud, a Tosefta and a Yerushalmi), so say which one in the title
@@ -623,6 +619,7 @@
       hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1)));
       root.append(books);
     }
+    if(scope==='books'){resultsList?.reset();return;}
     const hebrew = /[\u05D0-\u05EA].*[\u05D0-\u05EA]/.test(raw);
     const talmud = resultGroup('Talmud');
     if (hebrew) {
@@ -773,16 +770,6 @@
     const I = window.IYUN_I18N;
     if (!I) return;
     const he = I.lang() === 'he';
-    $('heroApps')
-      .querySelectorAll('span')
-      .forEach((s, i) => {
-        s.textContent = he ? I.t('app.' + appInfo[i][0], appInfo[i][1]) : appInfo[i][1];
-      });
-    $('appCards')
-      .querySelectorAll('strong')
-      .forEach((s, i) => {
-        s.textContent = he ? I.t('app.' + appInfo[i][0], appInfo[i][1]) : appInfo[i][1];
-      });
     if (!$('library').hidden) {
       renderTabs();
       if (!selected) renderGroups();
@@ -833,8 +820,14 @@
     if (wasOpen && accountOpener && document.contains(accountOpener)) accountOpener.focus();
     accountOpener = null;
   }
-  ['signIn', 'footerSignIn'].forEach((id) => ($(id).onclick = () => openAccount('signin')));
-  ['signUp', 'footerSignUp'].forEach((id) => ($(id).onclick = () => openAccount('signup')));
+  // The header's button is part of the shared shell; on this page it opens the dialog instead of navigating.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="index.html#signin"], a[href="index.html#library"]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.getAttribute('href').endsWith('#library')) openLibrary();
+    else openAccount('signin');
+  });
   $('accountClose').onclick = closeAccount;
   $('accountDialog').addEventListener('click', (e) => {
     if (e.target === $('accountDialog')) closeAccount();
@@ -903,15 +896,15 @@
       $('accountSubmit').disabled = false;
     }
   });
-  window.IYUN_CLOUD?.ready.then((cloud) => {
-    if (!cloud.user) return;
-    ['signIn', 'footerSignIn'].forEach((id) => ($(id).textContent = cloud.user.name));
-    ['signUp', 'footerSignUp'].forEach((id) => {
-      $(id).textContent = 'Sign out';
-      $(id).onclick = () => cloud.signOut();
-    });
+  // The shared header links here with a hash; on this page that opens the matching panel.
+  window.addEventListener('hashchange', () => {
+    if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
+    if (location.hash === '#search') openSearch();
+    if (location.hash === '#signin') openAccount('signin');
   });
   if (location.hash === '#signin') openAccount('signin');
   if (location.hash === '#signup') openAccount('signup');
   if (location.hash === '#search') openSearch();
+  if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
+
 })();

@@ -1,0 +1,272 @@
+// Home page: the category and tool grids, the hero search, and the stack of featured sefarim.
+// The stack previews read the real library text. They never open a reader, so nothing they do
+// counts as a visit or as learning progress.
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const icon = (n) => '<svg aria-hidden="true"><use href="#' + n + '"/></svg>';
+  const catalog = window.IYUN_CATALOG || {};
+  const I18N = () => window.IYUN_I18N;
+
+  // ---- sefarim: the eight headline categories; the rest are one click away in the browser ----
+  // [catalog key, English label, Hebrew label, spine letter, spine colour]
+  const CATS = [
+    ['Tanach', 'Tanakh', 'תנ״ך', 'ת', '#376daf'],
+    ['Mishnah', 'Mishnah', 'משנה', 'מ', '#a16056'],
+    ['Talmud', 'Talmud', 'תלמוד', 'ת', '#367b73'],
+    ['Halacha', 'Halacha', 'הלכה', 'ה', '#7669a7'],
+    ['Midrash', 'Midrash', 'מדרש', 'מ', '#9d783d'],
+    ['Chasidut', 'Chassidus', 'חסידות', 'ח', '#426ba2'],
+    ['Kabbalah', 'Kabbalah', 'קבלה', 'ק', '#8b576e'],
+    ['Musar', 'Mussar', 'מוסר', 'מ', '#658452'],
+  ];
+  function renderCategories() {
+    $('categoryGrid').replaceChildren(
+      ...CATS.filter((c) => catalog[c[0]]).map(([key, en, he, letter, color]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'category';
+        b.innerHTML =
+          '<span class="book-spine" lang="he"></span><span><strong></strong><small lang="he"></small></span>' +
+          icon('chev');
+        b.querySelector('.book-spine').style.setProperty('--book-color', color);
+        b.querySelector('.book-spine').textContent = letter;
+        b.querySelector('strong').textContent = en;
+        b.querySelector('small').textContent = he;
+        b.onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY(key);
+        return b;
+      })
+    );
+  }
+  renderCategories();
+  $('browseAll').onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY();
+
+  // ---- study tools: each opens the tool on the reader; Chavruta, Notes and Chaburahs have pages ----
+  const TOOLS = [
+    ['markup', 'Markup', 'Understand the structure', 'pen', 'gemara.html?daf=2a&tool=markup'],
+    ['flowcharts', 'Flowcharts', 'Follow the argument', 'flow', 'gemara.html?daf=2a&tool=flowcharts'],
+    ['sync', 'Audio sync', 'Learn with a recording', 'audio', 'gemara.html?daf=2a&tool=sync'],
+    ['chavruta', 'Chavruta', 'Learn with a partner', 'users', 'chavruta.html'],
+    ['punctuate', 'Punctuation', 'Mark your own reading', 'pen', 'gemara.html?daf=2a&tool=punctuate'],
+    ['notes', 'Notes', 'Keep your insights', 'bookmark', 'notes.html'],
+    ['media', 'Media', 'Attach media to a text', 'sheet', 'gemara.html?daf=2a&tool=media'],
+    ['networks', 'Chaburahs', 'Private learning groups', 'users', 'chavruta.html#chaburahs'],
+  ];
+  function renderTools() {
+    const he = I18N() && I18N().lang() === 'he';
+    $('toolGrid').replaceChildren(
+      ...TOOLS.map(([id, name, note, ic, href]) => {
+        const a = document.createElement('a');
+        a.className = 'tool';
+        a.href = href;
+        a.innerHTML = icon(ic) + '<span><strong></strong><p></p></span>';
+        a.querySelector('strong').textContent = he ? I18N().t('app.' + id, name) : name;
+        a.querySelector('p').textContent = he ? I18N().t('tool.' + id, note) : note;
+        return a;
+      })
+    );
+  }
+  renderTools();
+  window.addEventListener('iyun:lang', () => {
+    renderTools();
+    renderCategories();
+  });
+
+  $('customizeLink').onclick = () => window.IYUN_SHELL && window.IYUN_SHELL.openSettings();
+
+  // ---- hero search opens the real search with what was typed ----
+  $('heroSearch').onsubmit = (e) => {
+    e.preventDefault();
+    if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH($('heroInput').value.trim());
+  };
+
+  // ---- previews from the library ----
+  const strip = (s) =>
+    String(s || '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&[a-z]+;/g, ' ')
+      .replace(/[֑-ׇ]/g, '') // the readers hide vowels and cantillation by default
+      .replace(/\s+/g, ' ')
+      .trim();
+  const clip = (s, n) => {
+    s = strip(s);
+    if (s.length <= n) return s;
+    const cut = s.slice(0, n);
+    return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  };
+  const VERSE = 'אבגדהוזחטיכלמנסעפצקרשת';
+  async function sectionOf(title, id) {
+    const lib = window.IYUN_LIB;
+    const rec = await lib.book(title);
+    const item = (rec.outline || []).find((o) => String(o.id) === String(id));
+    if (!item) throw new Error('missing section ' + title + ' ' + id);
+    return lib.section(rec, item);
+  }
+  const maybe = (p) => p.catch(() => null);
+  const previews = {
+    // Same arrangement as the daf: Tosafot outside, the Gemara in the middle, Rashi on the binding side (right on amud a).
+    async gemara(host) {
+      const [main, rashi, tos] = await Promise.all([
+        sectionOf('Berakhot', '2a'),
+        maybe(sectionOf('Rashi on Berakhot', '2a')),
+        maybe(sectionOf('Tosafot on Berakhot', '2a')),
+      ]);
+      if (!main.he.length) throw new Error('no text');
+      const sides = host.querySelectorAll('.mini-side p');
+      host.querySelector('.mini-main p').textContent = clip(main.he.slice(0, 2).join(' '), 150);
+      if (tos && tos.he.length) sides[0].textContent = clip(tos.he[0], 80);
+      if (rashi && rashi.he.length) sides[1].textContent = clip(rashi.he[0], 40);
+    },
+    async chumash(host) {
+      const [he, rashi] = await Promise.all([sectionOf('Genesis', '1'), maybe(sectionOf('Rashi on Genesis', '1'))]);
+      if (!he.he.length) throw new Error('no text');
+      host.replaceChildren();
+      const title = document.createElement('h3');
+      title.textContent = 'בראשית';
+      host.append(title);
+      he.he.slice(0, 2).forEach((v, i) => {
+        const p = document.createElement('p');
+        const n = document.createElement('span');
+        n.className = 'vnum';
+        n.textContent = VERSE[i];
+        p.append(n, clip(v, 70));
+        host.append(p);
+      });
+      const note = document.createElement('div');
+      note.className = 'mini-comment';
+      const en = he.en[0] && strip(he.en[0]);
+      const label = document.createElement('b');
+      if (en) {
+        label.textContent = 'Translation 1:1';
+        note.append(label, ' ', Object.assign(document.createElement('span'), { dir: 'ltr', textContent: clip(en, 110) }));
+        host.append(note);
+      } else if (rashi && rashi.he.length) {
+        label.textContent = 'רש״י';
+        note.append(label, ' ', clip(rashi.he[0], 90));
+        host.append(note);
+      }
+    },
+    async rambam(host) {
+      const data = await sectionOf('Mishneh Torah, Foundations of the Torah', '1');
+      if (!data.he.length) throw new Error('no text');
+      const p = host.querySelector('p');
+      p.replaceChildren();
+      const n = document.createElement('span');
+      n.className = 'vnum';
+      n.textContent = 'א';
+      p.append(n, clip(data.he[0], 140));
+    },
+  };
+  const loaded = new Set();
+  async function fill(index) {
+    const card = document.querySelector('.stack-card[data-card="' + index + '"]');
+    const host = card && card.querySelector('[data-preview]');
+    if (!host || loaded.has(index) || !window.IYUN_LIB) return;
+    loaded.add(index);
+    try {
+      await previews[host.dataset.preview](host);
+    } catch (e) {
+      // The excerpt already in the page stays; it is the same opening text.
+      loaded.delete(index);
+    }
+  }
+
+  // ---- the stack: click or swipe the front card to bring the next sefer forward ----
+  const stack = $('bookStack');
+  const cards = [...stack.querySelectorAll('.stack-card')];
+  const names = ['Berakhot', 'Bereishit', 'Mishneh Torah'];
+  let active = 0,
+    start = null,
+    suppress = false,
+    animation = null;
+  function render(next, dir) {
+    next = (next + cards.length) % cards.length;
+    if (next === active) return;
+    const previous = cards[active],
+      focused = previous.contains(document.activeElement);
+    if (animation) {
+      animation.cancel();
+      animation = null;
+      cards.forEach((c) => c.classList.remove('departing'));
+    }
+    const motion = window.IYUN_SHELL ? window.IYUN_SHELL.motionAllowed('stack') : true;
+    active = next;
+    cards.forEach((card, i) => {
+      const depth = (i - active + cards.length) % cards.length;
+      card.dataset.depth = depth;
+      card.inert = depth !== 0;
+      card.setAttribute('aria-hidden', String(depth !== 0));
+    });
+    fill(active);
+    $('stackStatus').textContent = active + 1 + ' of ' + cards.length + ': ' + names[active];
+    if (motion && previous.animate) {
+      previous.classList.add('departing');
+      const depth = Number(previous.dataset.depth),
+        x = depth === 1 ? 8 : 15,
+        y = depth === 1 ? 10 : 17;
+      animation = previous.animate(
+        [
+          { transform: 'translate(0,0)', zIndex: 4, opacity: 1 },
+          {
+            transform: 'translate(' + (dir > 0 ? -72 : 72) + 'px,-9px) rotate(' + (dir > 0 ? -7 : 7) + 'deg) scale(.96)',
+            zIndex: 4,
+            opacity: 0.65,
+            offset: 0.42,
+          },
+          { transform: 'translate(' + x + 'px,' + y + 'px) scale(.986)', zIndex: depth === 1 ? 2 : 1, opacity: 1 },
+        ],
+        { duration: 440, easing: 'cubic-bezier(.22,.75,.22,1)' }
+      );
+      animation.onfinish = () => previous.classList.remove('departing');
+    }
+    if (focused) cards[active].querySelector('.stack-hit').focus({ preventScroll: true });
+  }
+  const step = (dir) => render(active + dir, dir);
+  stack.querySelectorAll('.stack-hit').forEach((b) => b.addEventListener('click', () => step(1)));
+  stack.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  stack.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a') || e.button !== 0) return;
+    suppress = false;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  stack.addEventListener('pointerup', (e) => {
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x,
+      dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      suppress = true;
+      step(dx < 0 ? 1 : -1);
+    }
+  });
+  stack.addEventListener('pointercancel', () => {
+    start = null;
+    suppress = false;
+  });
+  // A swipe ends in a click on the card; swallow it so the swipe does not also turn the page.
+  stack.addEventListener(
+    'click',
+    (e) => {
+      if (suppress) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        suppress = false;
+      }
+    },
+    true
+  );
+
+  fill(0);
+  // Load the others quietly once the page is idle, so the first turn already shows real text.
+  const later = () => {
+    fill(1);
+    fill(2);
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(later, { timeout: 4000 });
+  else setTimeout(later, 1500);
+})();

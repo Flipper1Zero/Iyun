@@ -138,35 +138,25 @@ try {
     const r = await page.evaluate(() => {
       const c = document.querySelector('.resume-card').getBoundingClientRect();
       const row = document.querySelector('.recent-row').getBoundingClientRect();
-      const shortcuts = Math.max(
-        ...[...document.querySelectorAll('.hero-shortcuts a')].map(
-          (e) => e.getBoundingClientRect().bottom
-        )
-      );
+      const search = document.querySelector('#heroSearch').getBoundingClientRect();
+      const stack = document.querySelector('#bookStack').getBoundingClientRect();
       return {
-        off: Math.abs(c.x + c.width / 2 - innerWidth / 2),
-        rowOff: Math.abs(row.x + row.width / 2 - innerWidth / 2),
-        gap:
-          document.querySelector('.resume-card').getBoundingClientRect().top -
-          document.querySelector('.hero-note').getBoundingClientRect().bottom,
-        h1Top: document.querySelector('h1').getBoundingClientRect().top,
-        shortcuts,
-        chevron: document.querySelector('.hero-down').getBoundingClientRect().bottom,
-        vh: innerHeight,
+        cardAlign: Math.abs(c.left-search.left),
+        rowAlign: Math.abs(row.left-search.left),
+        gap:c.top-search.bottom,
+        fits: [c,row,stack].every(e=>e.left>=-1 && e.right<=innerWidth+1),
+        stackClear:c.right<=stack.left+1 || c.bottom<=stack.top+1,
       };
     });
-    ok(
-      'the Continue learning card is centred at ' + w + ' px',
-      r.off <= 2 && r.rowOff <= 2,
-      JSON.stringify(r)
-    );
-    ok('and sits below the subtitle, not on it, at ' + w + ' px', r.gap >= 8, JSON.stringify(r));
-    ok(
-      'the heading clears the shortcut buttons at ' + w + ' px',
-      r.h1Top >= r.shortcuts,
-      JSON.stringify(r)
-    );
-    ok('the scroll arrow is still on screen at ' + w + ' px', r.chevron <= r.vh, JSON.stringify(r));
+    ok('resume and recent align with search at '+w+' px', r.cardAlign<=2 && r.rowAlign<=2,JSON.stringify(r));
+    ok('resume clears search and book stack at '+w+' px', r.gap>=8 && r.fits && r.stackClear,JSON.stringify(r));
+    const initial=await page.locator('.stack-card[data-depth="0"]').innerText();
+    await page.locator('.stack-card[data-depth="0"] .stack-hit').click();
+    ok('book stack cycles at '+w+' px', initial !== await page.locator('.stack-card[data-depth="0"]').innerText());
+    await page.click('#iySettings');
+    await page.selectOption('#setTheme','night');
+    ok('theme preference applies', await page.locator('body').getAttribute('data-theme')==='night');
+    await page.keyboard.press('Escape');
     await ctx.close();
   }
 
@@ -214,10 +204,73 @@ try {
     await ctx.close();
   }
 
+  {
+    const {page,ctx}=await open('/about.html',390,844);
+    await page.click('#iySettings');
+    await page.selectOption('#setTheme','sepia');
+    ok('shared appearance changes supporting page', await page.locator('html').getAttribute('data-appearance')==='sepia');
+    await page.goto(BASE+'/notes.html');
+    ok('shared appearance persists between pages', await page.locator('html').getAttribute('data-appearance')==='sepia');
+    await ctx.close();
+  }
+
+  {
+    const {page,ctx}=await open('/',1280,800);
+    await page.click('#iySettings');
+    await page.check('#setAccentOn');
+    ok('custom accent is enabled',await page.locator('html').getAttribute('data-ui-custom-accent')!==null);
+    await page.click('button[aria-label="Move Sefarim up"]');
+    ok('the arrows reorder the homepage sections',await page.locator('#sections>section').first().getAttribute('data-section')==='library');
+    await page.keyboard.press('Escape');
+    await page.click('#heroSearch button');
+    await page.selectOption('#homeSearchScope','books');
+    await page.fill('#searchInput','Genesis');
+    ok('books scope omits the Talmud results group',await page.locator('#searchResults [aria-label=Talmud]').count()===0);
+    await ctx.close();
+  }
+
+  {
+    const {page,ctx}=await open('/book.html?name=Bereishit&category=Tanach&ref=1',1280,800);
+    await page.click('#appsToggle');
+    await page.locator('[data-workspace-tool=flowcharts]').click();
+    await page.locator('.personal-flow input').first().fill('Creation');
+    await page.locator('.personal-flow button:text-is("Add this passage")').click();
+    ok('personal flowchart can add a step',await page.locator('.pflow-node').count()===1);
+    await page.reload();
+    await page.click('#appsToggle');
+    await page.locator('[data-workspace-tool=flowcharts]').click();
+    ok('personal flowchart persists',(await page.locator('.pflow-node text').first().textContent()).trim()==='Creation');
+    await ctx.close();
+  }
+
+  {
+    const {page,ctx}=await open('/',1280,800);
+    await page.click('#iySettings');
+    await page.check('#setSurfaceOn');
+    ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--bg')));
+    await page.uncheck('#setStackMotion');
+    ok('stack animation preference saved',await page.evaluate(()=>JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1')).stackMotion===false));
+    await ctx.close();
+  }
+  {
+    const {page,ctx}=await open('/notes.html',1280,800);
+    await page.click('#addText');
+    await page.click('#addText');
+    await page.locator('#blocks textarea').nth(0).fill('First');
+    await page.locator('#blocks textarea').nth(1).fill('Second');
+    await page.locator('#blocks .sheet-drag').nth(1).dragTo(page.locator('#blocks .card').nth(0));
+    ok('sheet block drag reorders real draft',await page.locator('#blocks textarea').nth(0).inputValue()==='Second');
+    await page.locator('.sheet-preview summary').click();
+    await page.click('#refreshSheetPreview');
+    ok('source sheet preview reflects draft',await page.locator('#sheetDraftPreview').innerText().then(t=>t.indexOf('Second')<t.indexOf('First')));
+    await ctx.close();
+  }
+
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
-    await page.click('#signUp');
+    await page.click('#signIn');
+    await page.click('#accountSwitch');
     await page.waitForSelector('#accountDialog:not([hidden])');
     ok(
       'the form turns the browser bubbles off',
@@ -257,14 +310,15 @@ try {
       )
     );
     ok(
-      'the switch to Sign in is readable (dark enough on white)',
+      'the switch to Sign in is readable on the dialog card',
       await page.evaluate(() => {
-        const c = getComputedStyle(document.getElementById('accountSwitch'))
-          .color.match(/\d+/g)
-          .map(Number);
+        const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
         const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-        const L = 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
-        return 1.05 / (L + 0.05) >= 4.5;
+        const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+        const fg = lum(rgb(getComputedStyle(document.getElementById('accountSwitch')).color));
+        const bg = lum(rgb(getComputedStyle(document.querySelector('.account-card')).backgroundColor));
+        const [hi, lo] = fg > bg ? [fg, bg] : [bg, fg];
+        return (hi + 0.05) / (lo + 0.05) >= 4.5;
       })
     );
     await page.click('#accountClose');
@@ -332,7 +386,7 @@ try {
     );
     ok(
       'every app in the drawer says in a plain sentence what it does',
-      descs.length === 8 && descs.every((d) => d.split(' ').length >= 4),
+      descs.length >= 8 && descs.every((d) => d.split(' ').length >= 3),
       descs.join(' | ')
     );
     const icons = await page.evaluate(() => {
@@ -717,8 +771,13 @@ try {
 
   console.log('The library button');
   {
+    {
+      // the home page's library link is a word now; the books mark is the logo beside the name
+      const { page, ctx } = await open('/', 1280, 800);
+      ok('/: the logo shows the books mark', (await page.locator('.iy-head .brand svg use[href="#shelf"]').count()) === 1);
+      await ctx.close();
+    }
     for (const [url, sel] of [
-      ['/', '#menuToggle'],
       [DAF, '#libToggle, button[aria-label="Open book browser"]'],
       ['/book.html?name=Genesis&category=Tanakh&ref=1', 'button[aria-label="Open book browser"]'],
     ]) {

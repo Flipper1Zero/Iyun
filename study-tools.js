@@ -14,16 +14,16 @@
   var apps = [
     ['golem', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
-    ['punctuate', 'Punctuate', 'Add your own punctuation to the text', '#ff5d15', '،'],
+    ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
     ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
-    ['sync', 'Sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
+    ['sync', 'Audio sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
     ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
     ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
     ['chavruta', 'Chavruta', 'Private discussion draft', '#8646c7', '☷'],
     ['media', 'Media', 'Attach media links', '#5566c9', '▶'],
     ['live', 'Live', 'Follow between browser tabs', '#3d93ed', '●'],
-    ['networks', 'Networks', 'Local study groups', '#364d91', '◎'],
+    ['networks', 'Chaburahs', 'Local study groups', '#364d91', '◎'],
   ];
   // Line icons for the drawer. The descriptions above describe what each tool
   // does in this browser, since none of them needs the server to work.
@@ -78,8 +78,9 @@
 
   // The drawer shows the first eight tools. The others open through ?tool=<id>
   // or window.IYUN_OPEN_TOOL, so they are left out of the drawer.
-  apps.slice(0, 8).forEach(function (app) {
+  apps.forEach(function (app) {
     var button = node('button', 'app-item');
+    button.dataset.workspaceTool=app[0];
     button.type = 'button';
     var icon = node('span', 'app-icon');
     icon.style.setProperty('--c', app[3]);
@@ -107,18 +108,13 @@
     $('appsToggle').setAttribute('aria-expanded', 'false');
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
-  // Runs cleanup hooks that tools attach to their elements, releases the
-  // audio file URL, and resets punctuation mode so the reader stops
-  // treating taps as marks.
+  // Runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader
+  // stops treating taps as marks. Audio Sync releases its own file when its panel is emptied.
   function closeTool(returnFocus) {
     var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
       if (item._cleanup) item._cleanup();
     });
-    if (currentTool === 'sync' && audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      audioUrl = null;
-    }
     if (punctuateBadge) {
       punctuateBadge.remove();
       punctuateBadge = null;
@@ -154,8 +150,11 @@
   });
   // Opens one tool in the panel. Every tool gets the same phrase buttons first.
   function openTool(id) {
+    if (!apps.some(a=>a[0]===id)) return;
+    closeTool();
     closeDrawer();
     currentTool = id;
+    panel.dataset.studyTool = id;
     if ($('golemFab')) $('golemFab').setAttribute('aria-pressed', id === 'golem' ? 'true' : 'false');
     var app = apps.filter(function (item) {
       return item[0] === id;
@@ -165,6 +164,7 @@
     $('toolClose').focus(); // move focus into the panel so keyboard users arent left behind it
     content.replaceChildren();
     var nav = row();
+    nav.classList.add('study-phrase-nav');
     // previous on the left and next on the right, each arrow pointing the way it goes (they were the other way round, with the words and arrows crossed)
     button(nav, '‹ Previous phrase', function () {
       reader.goSegment(currentSegment() - 1);
@@ -244,9 +244,22 @@
   }
 
   function renderMarkup() {
-    paragraph(
-      'Where a daf has preset argument ranges, the outlined category identifies the selected range. All shows every range; Single shows one; Multiple keeps the ranges you select while studying.'
-    );
+    paragraph('Choose how to display the available argument ranges, or highlight your own words.'); 
+    var heading=node('h3',null,'Argument display');content.appendChild(heading);
+    var modes=row();modes.classList.add('study-mark-choices');
+    ['All','Single','Multiple'].forEach(function(label){
+      var original=$('mbModes')?.querySelector('[data-mode="'+label.toLowerCase()+'"]');
+      if(!original)return;
+      var b=button(modes,label,function(){original.click();modes.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+      b.setAttribute('aria-pressed',String(original.classList.contains('active')));
+    });
+    var highlightHeading=node('h3',null,'Personal highlights');content.appendChild(highlightHeading);
+    var highlights=row();highlights.classList.add('study-mark-choices');
+    ['yellow','green','blue','pink'].forEach(function(color){
+      var original=$('hlBar')?.querySelector('[data-hl="'+color+'"]');if(!original)return;
+      var b=button(highlights,color[0].toUpperCase()+color.slice(1),function(){closeTool();if(document.body.classList.contains('mb-collapsed'))$('fabAnnotate').click();original.click();});
+      b.classList.add('study-highlight-choice');b.dataset.highlightColor=color;
+    });
     button(row(), 'Show markup bar', function () {
       if (getComputedStyle($('markbar')).display === 'none') $('fabAnnotate').click();
       closeTool();
@@ -261,6 +274,7 @@
       'Choose a mark, then tap a word in the daf. Your punctuation is saved in this browser.'
     );
     var markBar = row();
+    markBar.classList.add('study-mark-choices');
     [
       ['Period', '.'],
       ['Comma', ','],
@@ -275,12 +289,14 @@
           x.classList.remove('active');
         });
         b.classList.add('active');
+        markBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
         // On narrow screens the panel covers the daf, so show a small badge instead.
         if (window.innerWidth <= 900) showMobilePunctuate();
       });
     });
     window.IYUN_PUNCTUATE_CHAR = '.';
     markBar.firstChild.classList.add('active');
+    markBar.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));
     paragraph('Tap a word in the center column; Close ends punctuation mode.');
   }
   // Small badge shown on phones while marking words. "Change" reopens the panel.
@@ -331,13 +347,29 @@
   // One card per argument range in the daf's preset markup. Selecting a card
   // moves the reader to that range.
   function renderFlowcharts() {
-    paragraph(
-      'Follow the marked moves of the argument on this daf. Select a node to focus its words on the daf.'
+    // Your own chart comes first; the marked argument moves from the Shakla v'Tarya markup sit below it.
+    window.IYUN_PERSONAL_FLOW.mount(content, {
+      key: 'iyun.workspace.flow.v1',
+      ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
+      current: currentSegment,
+      text: snippet,
+      open: function (i) {
+        reader.goSegment(i);
+      },
+    });
+    var preset = node('details', 'flow-preset');
+    preset.appendChild(node('summary', null, 'Marked moves of the argument on this daf (draft markup)'));
+    preset.appendChild(
+      node('p', null, 'These come from the site’s Shakla v’Tarya markup, not from you. Select a step to focus its words on the daf.')
     );
     var flow = node('div', 'argument-flow');
-    content.appendChild(flow);
+    preset.appendChild(flow);
+    content.appendChild(preset);
     var defaults = window.IYUN_DEFAULT_MARKS[currentId()];
-    if (!defaults || !defaults.ranges) return;
+    if (!defaults || !defaults.ranges || !defaults.ranges.length) {
+      flow.appendChild(node('p', 'study-empty', 'No argument ranges are available for this daf. You can mark the text yourself using Markup.'));
+      return;
+    }
     var cards = [];
     defaults.ranges.forEach(function (range, i) {
       var cat = window.IYUN_PALETTE.categories.filter(function (c) {
@@ -380,81 +412,25 @@
     content.appendChild(area);
   }
 
-  var audioUrl = null;
-  // Lets a reader link phrases to times in an audio file. Only the times are
-  // saved, so the audio file has to be chosen again after a reload.
+  // The recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues.
   function renderSync() {
-    paragraph(
-      'Choose an audio recording, then link the current phrase to a playback time. This browser saves cue times; reselect the audio file after reloading.'
-    );
-    var file = node('input');
-    file.type = 'file';
-    file.accept = 'audio/*';
-    content.appendChild(file);
-    var audio = node('audio');
-    audio.controls = true;
-    audio.style.width = '100%';
-    content.appendChild(audio);
-    file.addEventListener('change', function () {
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      audioUrl = file.files[0] ? URL.createObjectURL(file.files[0]) : null;
-      audio.src = audioUrl || '';
-    });
-    var cues = read('iyun.daf.audio-cues.v1', {});
-    // Lists this daf's cues, earliest first. Clicking one seeks the audio and the reader.
-    function showCues() {
-      list.replaceChildren();
-      (cues[currentId()] || [])
-        .sort(function (a, b) {
-          return a.time - b.time;
-        })
-        .forEach(function (cue) {
-          button(list, cue.time.toFixed(1) + 's · ' + snippet(cue.segment), function () {
-            audio.currentTime = cue.time;
-            reader.goSegment(cue.segment);
-          });
-        });
-    }
-    button(row(), 'Link current phrase', function () {
-      if (!audio.src) {
-        status.textContent = 'Choose an audio file first.';
-        return;
-      }
-      var id = currentId();
-      if (!cues[id]) cues[id] = [];
-      // A phrase has one cue, so linking it again replaces the old time.
-      cues[id] = cues[id].filter(function (cue) {
-        return cue.segment !== currentSegment();
-      });
-      cues[id].push({ segment: currentSegment(), time: audio.currentTime });
-      write('iyun.daf.audio-cues.v1', cues);
-      status.textContent = 'Phrase linked.';
-      showCues();
-    });
-    var status = node('p');
-    content.appendChild(status);
-    var list = node('div', 'tool-list');
-    content.appendChild(list);
-    showCues();
-    // While the audio plays, move the reader to the latest cue that has started.
-    // lastCue avoids moving again while the same phrase is still active.
-    var lastCue = -1;
-    audio.addEventListener('timeupdate', function () {
-      var active = (cues[currentId()] || [])
-        .filter(function (cue) {
-          return cue.time <= audio.currentTime;
-        })
-        .sort(function (a, b) {
-          return b.time - a.time;
-        })[0];
-      if (active && active.segment !== lastCue) {
-        lastCue = active.segment;
-        reader.goSegment(active.segment);
-      }
+    window.IYUN_AUDIO_SYNC.mount(content, {
+      get: function () {
+        return read('iyun.daf.audio-cues.v1', {})[currentId()] || [];
+      },
+      set: function (list) {
+        var all = read('iyun.daf.audio-cues.v1', {});
+        all[currentId()] = list;
+        write('iyun.daf.audio-cues.v1', all);
+      },
+      current: currentSegment,
+      text: snippet,
+      goTo: function (i) {
+        reader.goSegment(i);
+      },
     });
   }
 
-  // Study cards are kept per daf. Each card remembers the phrase it was made on.
   function renderQuiz() {
     paragraph('Create a question about the current passage and reveal its answer while studying.');
     var cards = read('iyun.daf.quiz.v1', {}),
@@ -669,46 +645,36 @@
 
   // Only http and https links are accepted, so a link cannot run a script
   // when it is clicked.
+  // Links are managed in media-manager.js; each is stored with the daf it belongs to.
   function renderMedia() {
-    paragraph('Attach a public media URL to the current passage. Links are saved in this browser.');
-    var items = read('iyun.daf.media.v1', []);
-    var input = node('input');
-    input.type = 'url';
-    input.placeholder = 'https://…';
-    var attachBar = row();
-    attachBar.appendChild(input);
-    var status = node('p');
-    button(attachBar, 'Attach', function () {
-      try {
-        var url = new URL(input.value);
-        if (!/^https?:$/.test(url.protocol)) throw new Error('Use an HTTP or HTTPS URL.');
-        items.push({ daf: currentId(), segment: currentSegment(), url: url.href });
-        write('iyun.daf.media.v1', items);
-        input.value = '';
-        status.textContent = '';
-        show();
-      } catch (e) {
-        status.textContent = 'Enter a valid web URL.';
-      }
-    });
-    content.appendChild(status);
-    var list = node('div', 'tool-list');
-    content.appendChild(list);
-    function show() {
-      list.replaceChildren();
-      items
-        .filter(function (item) {
-          return item.daf === currentId();
-        })
-        .forEach(function (item) {
-          var link = node('a', null, item.url);
-          link.href = item.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          list.appendChild(link);
+    var KEY = 'iyun.daf.media.v1';
+    window.IYUN_MEDIA.mount(content, {
+      get: function () {
+        return read(KEY, []).filter(function (x) {
+          return x && x.daf === currentId();
         });
-    }
-    show();
+      },
+      set: function (mine) {
+        var others = read(KEY, []).filter(function (x) {
+          return !x || x.daf !== currentId();
+        });
+        write(
+          KEY,
+          others.concat(
+            mine.map(function (x) {
+              return Object.assign({}, x, { daf: currentId() });
+            })
+          )
+        );
+      },
+      current: currentSegment,
+      label: function (i) {
+        return snippet(i);
+      },
+      goTo: function (i) {
+        reader.goSegment(i);
+      },
+    });
   }
 
   // Search for passages on this daf. The AI question is added later, once
@@ -754,25 +720,20 @@
           );
           return;
         }
-        mountAsk(input);
+        mountAsk();
       });
   }
 
-  // Adds the "Ask" button. The question sent to the server includes the
-  // daf's mishnah and gemara text as context.
-  function mountAsk(input) {
-    var answer = node('div', 'tool-list');
-    content.appendChild(answer);
-    button(row(), 'Ask', async function () {
-      answer.textContent = 'Thinking…';
-      try {
-        answer.textContent = await cloud.askAI(
-          input.value,
-          (reader.daf().mishnah || '') + ' ' + (reader.daf().gemara || '')
-        );
-      } catch (e) {
-        answer.textContent = e.message;
-      }
+  // The conversation itself (history, follow-ups, cancel) is in golem-log.js. The question sent to the
+  // server is grounded in this daf's mishnah and gemara text.
+  function mountAsk() {
+    window.IYUN_GOLEM.mount(content, {
+      cloud: cloud,
+      ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
+      label: String(window.IYUN_TRACTATE || 'Berakhot') + ' ' + currentId(),
+      passage: function () {
+        return (reader.daf().mishnah || '') + ' ' + (reader.daf().gemara || '');
+      },
     });
   }
 

@@ -41,3 +41,7 @@ body[data-theme='night'] {
 .library::before {
   display: none;
 }
+
+
+/* Night mode remains immersive without the previous galaxy texture. */
+:root[data-theme='night'] body,body[data-theme='night'] { background:#112442; }

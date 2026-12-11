@@ -22,6 +22,8 @@
   // so only changed keys are sent.
   const snapshots = new Map();
 
+  // Saved on this device but never uploaded: AI conversations can be long and are private to the person who asked.
+  const DEVICE_ONLY = ['iyun.golem.v1'];
   // Every synced localStorage key. The local profile and the owner marker stay on this device.
   function keys() {
     const result = [];
@@ -35,7 +37,8 @@
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
         k !== 'iyun.words.v1' &&
-        k !== 'iyun.verbs.score.v1'
+        k !== 'iyun.verbs.score.v1' &&
+        !DEVICE_ONLY.includes(k)
       )
         result.push(k);
     }
@@ -45,7 +48,8 @@
   // person's synced keys are removed before anything is pulled down.
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
-    if (previous && previous !== user.id) keys().forEach((k) => localStorage.removeItem(k));
+    // device-only keys belong to the previous person too, so they go with the synced ones
+    if (previous && previous !== user.id) keys().concat(DEVICE_ONLY).forEach((k) => localStorage.removeItem(k));
     localStorage.setItem('iyun.cloud.owner', user.id);
   }
   // Calls the sync server and resolves with the parsed JSON. Rejects with the server's error message.
@@ -66,7 +70,7 @@
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync
   // and changes never need a reload b/c the pages read progress straight from storage
   function isProgressKey(k) {
-    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1';
+    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1';
   }
   // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from
   // before the record existed are in it, and after one so another device's removals and additions show up
@@ -581,11 +585,13 @@
     root._cleanup = () => window.removeEventListener('iyun:cloudmessage', listener);
   };
   // Asks the server's AI helper about a passage. Rejects with the server's error message on failure.
-  cloud.askAI = async function (question, passage) {
+  // options.signal lets the caller cancel a question that is taking too long.
+  cloud.askAI = async function (question, passage, options = {}) {
     await cloud.ready;
     const data = await request('ai', {
       method: 'POST',
       body: JSON.stringify({ question, passage }),
+      signal: options.signal,
     });
     return data.answer;
   };

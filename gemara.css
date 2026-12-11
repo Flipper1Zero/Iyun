@@ -2601,6 +2601,37 @@ body.mb-collapsed .markbar {
   color: #0a6b2d;
 }
 
+
+/* Keep the Vilna page and its independent theme controls. Only restyle the chrome. */
+@media screen {
+  :root:not([data-theme='sepia']):not([data-theme='night']) { --bg:#e9f0fa; --page:#fff; --panel:#f8fbff; --rule:#d6e1ef; --panel-edge:#d6e1ef; --chrome:#112442; --chrome-ink:#eef4ff; --chrome-edge:#314969; --shadow:rgba(25,51,85,.12); }
+  :root[data-theme='night'] { --bg:#112442; --page:#172f4f; --ink:#eef4ff; --ink-soft:#b3c4db; --accent:#8ac4f7; --panel:#1a3559; --rule:#314969; --panel-edge:#314969; --chrome:#112442; --chrome-ink:#eef4ff; --chrome-edge:#314969; }
+  :root:not([data-theme='sepia']) .topbar .top-ico,
+  :root:not([data-theme='sepia']) .topbar .icon-btn,
+  :root:not([data-theme='sepia']) .topbar a,
+  :root:not([data-theme='sepia']) .topbar button { color:var(--chrome-ink); }
+  :root:not([data-theme='sepia']) .topbar .icon-btn { border-color:#597397; }
+  .topbar .wordmark { letter-spacing:.025em; }
+  .topbar :is(a,button),.rail-chev,.tool-panel button { transition:background .18s ease,border-color .18s ease,color .18s ease; }
+  @media (prefers-reduced-motion:reduce) { .topbar :is(a,button),.rail-chev,.tool-panel button { transition:none; } }
+}
+
+/* Blue workspace framing; the traditional text geometry and markup stay unchanged. */
+@media screen {
+  :root:not([data-theme=sepia]):not([data-theme=night]) { --page:#e5edf9; --panel:#f5f8fd; --ink:#23364e; --ink-soft:#4c6079; --rule:#b9c9df; }
+  :root[data-theme=night] .daf { border:1px solid #314969; }
+  .daf { border-radius:6px; }
+  .app-item { min-height:65px; padding:10px 15px; gap:13px; }
+  .app-icon { width:38px; height:38px; border-radius:7px; background:var(--chrome); }
+  .app-icon svg { width:25px; height:25px; }
+  .argument-heading { color:var(--ink); }
+  .argument-node { border-radius:6px; }
+  .pane-tabs { background:var(--chrome); }
+  .pane-tab,.pane-exit { color:var(--chrome-ink); border-color:var(--chrome-edge); }
+  .pane-tab[aria-selected=true] { color:var(--chrome-ink); background:#376088; border-color:#8ac4f7; }
+  .ctl-title { font:600 14px 'Open Sans',sans-serif; text-transform:none; letter-spacing:.02em; }
+}
+
 /* the search button sits beside the Apps button, in the same style, and no longer floats over the commentary at the left edge */
 body .golem-fab {
   left: auto;
@@ -2642,4 +2673,11 @@ body .golem-fab[aria-pressed='true'] {
     z-index: 60;
     right: calc(min(420px, 100vw - 30px) + 24px);
   }
+}
+
+/* The translation strip sits on the chrome colour, so its text follows the chrome's ink rather than the page's. */
+.xlation {
+  color: var(--chrome-ink);
+  --ink: var(--chrome-ink);
+  --ink-soft: color-mix(in srgb, var(--chrome-ink) 80%, var(--chrome));
 }

@@ -107,7 +107,10 @@
   function paintRooms() {
     var box = $('rooms');
     box.replaceChildren();
-    rooms.forEach(function (r) {
+    var q=$('roomSearch').value.trim().toLowerCase(),kind=$('roomKind').value;
+    var visible=rooms.filter(r=>(!q||r.name.toLowerCase().includes(q))&&(kind==='all'||(r.mode==='class'?'class':'open')===kind));
+    if(!visible.length)box.append(el('p','muted small','No matching groups.'));
+    visible.forEach(function (r) {
       var b = el('button', 'room-item');
       b.type = 'button';
       b.setAttribute('aria-current', String(!!current && current.id === r.id));
@@ -133,6 +136,14 @@
       box.appendChild(b);
     });
   }
+  $('roomSearch').oninput=$('roomKind').onchange=paintRooms;
+  document.querySelectorAll('[data-room-view]').forEach(b=>b.onclick=()=>{
+    var view=b.dataset.roomView;
+    $('roomDiscussionView').hidden=view!=='discussion';
+    $('roomMemberView').hidden=view!=='members';
+    $('roomShiurView').hidden=view!=='shiur';
+    document.querySelectorAll('[data-room-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  });
   $('createBtn').addEventListener('click', function () {
     var n = $('newName').value.trim();
     if (!n) return;

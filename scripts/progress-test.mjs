@@ -385,6 +385,29 @@ console.log('progress.js on its own');
   );
 }
 
+
+{
+  const a = {kind:'book',title:'Bereishit',category:'Tanach',group:'Torah',ref:'1',segment:3,at:1};
+  const b = {kind:'daf',title:'Berakhot',ref:'2a',at:2};
+  let history = P.addVisit(P.addVisit([],a),b);
+  history = P.addVisit(history,{...a,segment:5,at:3});
+  ok('history deduplicates a sefer section and keeps the newest line', history.length===2 && history[0].segment===5);
+  ok('book resume links preserve category, group, chapter and line', P.visitHref(history[0])==='book.html?name=Bereishit&category=Tanach&group=Torah&ref=1&seg=5');
+  ok('daf resume links retain the existing reader route', P.visitHref(b)==='gemara.html?tractate=Berakhot&daf=2a');
+  ok('invalid and unsafe history data is discarded', P.cleanHistory([null,{...a,segment:-1},{...b,ref:'javascript:alert(1)'},a]).length===1);
+  ok('history has a bounded size', Array.from({length:20},(_,i)=>({...a,ref:String(i+1)})).reduce(P.addVisit,[]).length===12);
+}
+
+{
+  const a={kind:'daf',title:'Berakhot',ref:'2a',at:100};
+  const b={kind:'book',title:'Bereishit',ref:'1',category:'Tanach',group:'',segment:1,at:200};
+  const key='iyun.reading-history.v1';
+  const merged=P.mergeStateValue(key,[a],[b],300);
+  ok('history sync keeps both sefarim',merged.length===2 && merged[0].kind==='book');
+  ok('history merge is independent of arrival order',JSON.stringify(merged)===JSON.stringify(P.mergeStateValue(key,[b],[a],300)));
+  ok('history uses server merge protection',P.isMergedKey(key));
+}
+
 // the browser part needs the built library + playwright, like the smoke test
 let chromium;
 try {
@@ -595,6 +618,12 @@ try {
       'the count updates right away',
       (await page.textContent('.detail-progress-text')).startsWith('3 of ')
     );
+    await page.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1&seg=3');
+    await page.waitForFunction(() => window.IYUN_PROGRESS?.history()[0]?.kind === 'book');
+    await page.goto(BASE + '/index.html');
+    const bookResume = await page.getAttribute('#resumeSlot .resume-card','href');
+    ok('Continue learning resumes a Chumash verse', bookResume && bookResume.includes('name=Bereishit') && bookResume.includes('seg=3'));
+    ok('previous Gemara remains in recent history', (await page.textContent('.recent-row')).includes('Shabbat 10b'));
     await context.close();
   }
 

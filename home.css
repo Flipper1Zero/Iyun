@@ -1,0 +1,141 @@
+/* The home page's own pieces that the shared design system does not cover: the resume strip, the
+   library browser, the search card and the account dialog. They use the same tokens as iyun.css. */
+
+/* ---- resume (Continue learning) ---- */
+body.iy .resume-slot:empty { display: none; }
+body.iy .resume-slot { margin-top: 22px; max-width: 520px; display: grid; gap: 10px; }
+body.iy .resume-card {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center;
+  padding: 14px 16px; border: 1px solid #c8deff40; border-radius: 6px; background: #ffffff0d;
+  color: var(--hero-text); transition: background var(--motion), transform var(--motion);
+}
+body.iy .resume-card:hover, body.iy .resume-card:focus-visible { background: #ffffff1c; transform: translateY(-2px); }
+body.iy .resume-card .resume-kicker { grid-column: 1 / -1; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #c4d8f5; }
+body.iy .resume-card strong { font: normal 22px/1.3 var(--serif); }
+body.iy .resume-card::after { content: '↗'; color: #c4d8f5; grid-row: 2; grid-column: 2; }
+body.iy .resume-card small { grid-column: 1 / -1; color: #c4d8f5; font-size: 12px; }
+body.iy .progress-mini { grid-column: 1 / -1; display: block; height: 4px; margin: 8px 0 2px; border-radius: 2px; background: #ffffff26; overflow: hidden; }
+body.iy .progress-mini > span { display: block; height: 100%; background: #8ac4f7; }
+body.iy .recent-row { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #c4d8f5; }
+body.iy .recent-row a { border-bottom: 1px solid #8192a5; padding-bottom: 1px; }
+body.iy .recent-row a:hover, body.iy .recent-row a:focus-visible { color: #fff; }
+
+/* ---- overlays: library, search, account ---- */
+body.iy .library, body.iy .site-search, body.iy .account-dialog { position: fixed; inset: 0; z-index: 40; color: var(--ink); }
+body.iy .library { overflow: auto; background: var(--bg); }
+body.iy .library[hidden], body.iy .site-search[hidden], body.iy .account-dialog[hidden] { display: none; }
+body.iy .library-head {
+  position: sticky; top: 0; z-index: 2; height: 62px; display: flex; align-items: center; gap: 6px;
+  padding: 0 max(18px, calc((100vw - 1240px) / 2)); background: var(--bg); border-bottom: 1px solid var(--line);
+}
+body.iy .library-head .iconbutton { font-size: 24px; line-height: 1; }
+body.iy .library-tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: thin; flex: 1; height: 100%; align-items: stretch; margin-inline-start: 12px; }
+body.iy .library-tabs button { flex-shrink: 0; padding: 0; color: var(--muted); font-size: 13px; font-weight: 550; border-bottom: 2px solid transparent; }
+body.iy .library-tabs button:hover { color: var(--ink); }
+body.iy .library-tabs button.active { color: var(--ink); border-color: var(--accent); }
+body.iy .library-body { max-width: 1240px; width: calc(100% - 48px); margin: 0 auto; padding: 34px 0 60px; min-height: calc(100vh - 62px); }
+body.iy .library-subtabs { display: flex; gap: 10px; margin-bottom: 22px; }
+body.iy .library-subtabs button { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; font-size: 13px; }
+body.iy .library-subtabs button.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+body.iy .book-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 28px; align-items: start; }
+body.iy .book-group { min-width: 0; }
+body.iy .book-group h2 { font: normal 22px var(--serif); margin: 22px 0 8px; }
+body.iy .book-button {
+  display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px;
+  text-align: start; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px;
+  transition: color var(--motion), transform var(--motion);
+}
+body.iy .book-button:hover, body.iy .book-button:focus-visible { color: var(--accent); transform: translateX(2px); }
+body.iy .book-button.unavailable { color: var(--muted); }
+body.iy .book-button .na { font-size: 11px; color: var(--muted); }
+body.iy .book-button .progress-mini { width: 48px; margin: 0; flex: none; background: var(--line); }
+body.iy .book-button .progress-mini > span { background: var(--accent); }
+body.iy .book-detail { max-width: 880px; }
+body.iy .detail-back { color: var(--accent); font-size: 13px; margin-bottom: 18px; }
+body.iy .book-detail h2 { font: normal 34px/1.15 var(--serif); letter-spacing: -.6px; }
+body.iy .book-detail .edition, body.iy .detail-note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+body.iy .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin: 22px 0 8px; }
+body.iy .detail-grid a, body.iy .detail-grid button {
+  display: block; text-align: center; padding: 10px 4px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px;
+  transition: background var(--motion), border-color var(--motion);
+}
+body.iy .detail-grid a:hover, body.iy .detail-grid button:hover { background: var(--paper); border-color: var(--accent); }
+body.iy .detail-grid .learned { border-color: var(--accent); background: var(--paper); }
+body.iy .detail-grid .learned::after { content: ' ✓'; color: var(--accent); }
+body.iy .detail-section h3 { font-size: 14px; margin: 26px 0 4px; }
+body.iy .detail-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 24px 0 4px; font-size: 13px; color: var(--muted); }
+body.iy .detail-progress .progress-mini { width: 180px; margin: 0; background: var(--line); }
+body.iy .detail-progress .progress-mini > span { background: var(--accent); }
+body.iy .detail-checklist, body.iy .detail-resume, body.iy .pack-button {
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; min-height: 40px;
+}
+body.iy .detail-checklist:hover, body.iy .detail-resume:hover, body.iy .pack-button:hover:not(:disabled) { background: var(--paper); }
+body.iy .detail-checklist[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+body.iy .pack-control { margin: 22px 0 0; font-size: 13px; color: var(--muted); max-width: 520px; }
+body.iy .pack-bar { height: 4px; margin: 6px 0 10px; border-radius: 2px; background: var(--line); overflow: hidden; }
+body.iy .pack-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+body.iy .resume-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+body.iy .resume-row .resume-kicker { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+body.iy .resume-row strong { font: normal 20px var(--serif); }
+body.iy .resume-row small { color: var(--muted); }
+body.iy .resume-row .progress-mini { width: 140px; margin: 0; background: var(--line); }
+body.iy .resume-row .progress-mini > span { background: var(--accent); }
+
+body.iy .site-search, body.iy .account-dialog { display: grid; place-items: start center; padding: 9vh 14px 14px; background: #0c182766; backdrop-filter: blur(3px); overflow: auto; }
+body.iy[data-theme=blue] .site-search, body.iy[data-theme=blue] .account-dialog { background: #07142ba8; }
+body.iy .search-card, body.iy .account-card {
+  width: min(620px, 100%); background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 12px; padding: 22px 24px 20px; box-shadow: 0 18px 80px #0004; position: relative;
+}
+body.iy .search-top { display: flex; gap: 8px; align-items: center; }
+body.iy .search-top input, body.iy .account-card input:not([type=checkbox]) {
+  width: 100%; padding: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-width: 0;
+}
+body.iy .search-top button, body.iy .account-card > button { width: 40px; height: 40px; flex: none; font-size: 22px; border-radius: 8px; }
+body.iy .search-top button:hover, body.iy .account-card > button:hover { background: var(--line); }
+body.iy .account-card > button { position: absolute; top: 12px; inset-inline-end: 12px; }
+body.iy .iyun-search-scope { display: flex; gap: 10px; align-items: center; margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+body.iy .iyun-search-scope select { background: var(--bg); border: 1px solid var(--line); padding: 5px 8px; border-radius: 6px; }
+body.iy .site-search-hint { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+body.iy .site-search-hint:empty { display: none; }
+body.iy .site-search-results { margin-top: 10px; max-height: 56vh; overflow: auto; }
+body.iy .site-search-results a { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 13px 2px; }
+body.iy .site-search-results a:hover, body.iy .site-search-results a.active { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); padding-inline-start: 10px; }
+body.iy .site-search-results small { display: block; color: var(--muted); }
+body.iy .site-search-results p { color: var(--muted); margin: 14px 0; }
+body.iy .site-search-group { padding: 12px 2px 4px; font-size: 11px; font-weight: 650; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+body.iy .site-search-wait { padding: 6px 2px !important; color: var(--muted); }
+body.iy .site-search-results a.talmud-hit { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 12px; }
+body.iy .talmud-snip { font: 16px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.iy .talmud-snip mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+body.iy .account-card h2 { font: normal 28px var(--serif); margin-bottom: 8px; }
+body.iy .account-card p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+body.iy .account-card form { display: grid; gap: 12px; }
+body.iy .account-card label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+body.iy .account-card form button[type=submit] { background: #2873b5; color: #fff; border-radius: 6px; padding: 12px; font-weight: 600; }
+body.iy .account-card form button[type=submit]:disabled { opacity: .6; }
+body.iy .account-card .field-error { color: #d0475c; font-weight: 400; }
+body.iy[data-theme=blue] .account-card .field-error, body.iy[data-theme=night] .account-card .field-error { color: #ffadb0; }
+body.iy .account-card input[aria-invalid=true] { border-color: #d0475c; }
+body.iy .account-card .age-row { display: flex; gap: 9px; align-items: flex-start; font-weight: 400; }
+body.iy .account-card .age-row .field-error { flex-basis: 100%; }
+body.iy .account-card .text-button { color: var(--accent); text-decoration: underline; padding: 8px 0; }
+body.iy .account-card #accountStatus { min-height: 20px; margin: 12px 0 0; }
+
+/* ---- shared small pieces used by every page that has the shell ---- */
+body.iy .iy-menu { position: absolute; z-index: 20; display: grid; min-width: 170px; margin-top: 8px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px #0004; }
+body.iy .iy-menu a, body.iy .iy-menu button { text-align: start; padding: 10px 12px; border-radius: 5px; }
+body.iy .iy-menu a:hover, body.iy .iy-menu button:hover, body.iy .iy-menu :focus-visible { background: var(--line); }
+body.iy .iy-lang { font-size: 13px; font-weight: 650; }
+body.iy .pref .pref-inline { display: inline-flex; gap: 10px; align-items: center; }
+body.iy .pref input[type=color] { width: 40px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: none; }
+body.iy .pref-status { margin: 10px 0 0 !important; min-height: 18px; }
+body.iy .nav a[aria-current=page] { color: var(--ink); }
+body.iy .mobile-nav { padding-top: 2px; }
+html[data-ui-motion=off] body.iy *, html[data-ui-motion=off] body.iy *::before { transition: none !important; }
+body.iy .library-body input[type=search], body.iy .library-body input[type=text], body.iy .library-body input:not([type]) {
+  width: min(360px, 100%); padding: 11px 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px;
+}
+/* the browser's own clear button inside search boxes is hidden: each box has its own way to clear or close */
+body.iy input[type='search']::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }

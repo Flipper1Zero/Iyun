@@ -166,6 +166,30 @@
   var notes = [],
     selected = {};
 
+  var ORGANIZE_KEY='iyun.notes.organize.v1';
+  function organization(){
+    var v=read(ORGANIZE_KEY,{});
+    return v && typeof v==='object' && !Array.isArray(v) ? v : {};
+  }
+  function metadata(note){
+    var v=organization()[note.key];
+    return {folder:typeof v?.folder==='string'?v.folder:'',tags:Array.isArray(v?.tags)?v.tags.filter(t=>typeof t==='string'):[]};
+  }
+  function storeMeta(note,folder,tags){
+    var data=organization();
+    Object.defineProperty(data,note.key,{value:{folder:folder.trim().slice(0,60),tags:[...new Set(tags.split(',').map(t=>t.trim().slice(0,40)).filter(Boolean))].slice(0,12)},writable:true,enumerable:true,configurable:true});
+    write(ORGANIZE_KEY,data);
+  }
+  function updateNoteFilters(){
+    var folder=$('noteFolder'),tag=$('noteTag'),fv=folder.value,tv=tag.value;
+    function options(select,values,label,value){
+      select.replaceChildren();var all=el('option',null,label);all.value='';select.append(all);
+      [...new Set(values)].filter(Boolean).sort().forEach(v=>{var o=el('option',null,v);o.value=v;select.append(o);});
+      if([...select.options].some(o=>o.value===value))select.value=value;
+    }
+    options(folder,notes.map(n=>metadata(n).folder),'All folders',fv);
+    options(tag,notes.flatMap(n=>metadata(n).tags),'All tags',tv);
+  }
   function noteCard(note) {
     var card = el('div', 'card'),
       head = el('div', 'row');
@@ -185,7 +209,8 @@
     del.addEventListener('click', function () {
       if (confirm('Delete this note?')) {
         removeNote(note);
-        renderNotes();
+        var data=organization();delete data[note.key];write(ORGANIZE_KEY,data);
+        delete selected[note.key];renderNotes();
       }
     });
     head.append(pick, title, del);
@@ -198,7 +223,10 @@
     area.addEventListener('input', function () {
       saveNote(note, area.value);
     });
-    card.append(head, area);
+    var meta=metadata(note), details=el('details','note-organization'), summary=el('summary',null,[meta.folder,...meta.tags].filter(Boolean).join(' · ')||'Organize note');
+    var folder=el('input'),tags=el('input');folder.value=meta.folder;folder.maxLength=60;folder.placeholder='Folder';folder.setAttribute('aria-label','Folder for '+note.label);tags.value=meta.tags.join(', ');tags.maxLength=500;tags.placeholder='Tags separated by commas';tags.setAttribute('aria-label','Tags for '+note.label);
+    var save=el('button','btn secondary','Save organization');save.type='button';save.onclick=function(){storeMeta(note,folder.value,tags.value);renderNotes();};details.append(summary,folder,tags,save);
+    card.append(head, area, details);
     return card;
   }
   // The search is a plain case-insensitive match on the label or the text.
@@ -213,12 +241,12 @@
     notes = collectNotes();
     var query = $('q').value.trim().toLowerCase(),
       list = $('list');
-    list.replaceChildren();
+    list.replaceChildren();updateNoteFilters();
     var shown = notes.filter(function (n) {
-      return matchesQuery(n, query);
+      var m=metadata(n);return matchesQuery(n,query)&&(!$('noteFolder').value||m.folder===$('noteFolder').value)&&(!$('noteTag').value||m.tags.includes($('noteTag').value));
     });
     $('count').textContent = notes.length
-      ? (query ? shown.length + ' of ' : '') + plural(notes.length, 'note')
+      ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
     $('empty').hidden = notes.length > 0;
     shown.forEach(function (n) {
@@ -226,6 +254,7 @@
     });
   }
   $('q').addEventListener('input', renderNotes);
+  $('noteFolder').onchange=$('noteTag').onchange=renderNotes;
 
   // The JSON export carries a marker so that import only accepts files this site wrote.
   function snapshot() {
@@ -234,7 +263,7 @@
       version: 1,
       exported: new Date().toISOString(),
       notes: collectNotes().map(function (n) {
-        return { kind: n.kind, label: n.label, key: n.key, text: n.text };
+        return { kind: n.kind, label: n.label, key: n.key, text: n.text, organization:metadata(n) };
       }),
       bookmarks: { book: read('iyun.book.bookmarks', []), daf: read('iyun.daf.bm', []) },
       sheetDraft: read(SHEET_DRAFT_KEY, []),
@@ -288,6 +317,12 @@
     }
     return null;
   }
+  // True when a note with this key is already in this browser (its text may differ from the imported one).
+  function hasNote(key) {
+    var hash = key.indexOf('#');
+    if (hash > 0 && key.slice(0, hash) === DAF_NOTES_KEY) return !!read(DAF_NOTES_KEY, {})[key.slice(hash + 1)];
+    return BOOK_NOTE_KEY.test(key) && !!read(key, '');
+  }
   // Merges a parsed export into this browser. Returns how many notes were added and how many were merged.
   // Throws if the data is not an export from this site.
   function importExport(data) {
@@ -300,6 +335,9 @@
       var result = importNote(n);
       if (result === 'added') added++;
       else if (result === 'merged') merged++;
+      // The folder and tags come across whenever the note is here afterwards, including when the text was already identical
+      // and nothing needed adding (an export carried to a second device that has the same notes).
+      if((result||hasNote(n.key)) && n.organization && typeof n.organization.folder==='string' && Array.isArray(n.organization.tags) && !organization()[n.key])storeMeta(n,n.organization.folder,n.organization.tags.filter(x=>typeof x==='string').join(','));
     });
     // Only take the imported sheet draft if there is none here yet, so an import never replaces work in progress.
     if (Array.isArray(data.sheetDraft) && !readDraft().length)
@@ -402,7 +440,11 @@
     var block = blocks[index],
       card = el('div', 'card'),
       row = el('div', 'row');
-    row.append(el('strong', 'grow', block.type === 'passage' ? block.ref : 'Text'));
+    var drag=el('button','sheet-drag','↕');drag.type='button';drag.draggable=true;drag.setAttribute('aria-label','Drag block '+(index+1)+' to reorder; arrow buttons also available');
+    drag.ondragstart=e=>{e.dataTransfer.setData('application/x-iyun-sheet-index',String(index));e.dataTransfer.effectAllowed='move';};
+    card.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-iyun-sheet-index'))e.preventDefault();};
+    card.ondrop=e=>{if(!e.dataTransfer.types.includes('application/x-iyun-sheet-index'))return;e.preventDefault();var raw=e.dataTransfer.getData('application/x-iyun-sheet-index'),from=Number(raw);if(!raw||!Number.isInteger(from)||from<0||from>=blocks.length||from===index)return;blocks.splice(index,0,blocks.splice(from,1)[0]);write(SHEET_DRAFT_KEY,blocks);renderDraft();};
+    row.append(drag,el('strong', 'grow', block.type === 'passage' ? block.ref : 'Text'));
     row.appendChild(moveButton(blocks, index, -1));
     row.appendChild(moveButton(blocks, index, 1));
     var remove = el('button', 'btn secondary', '✕');
@@ -422,7 +464,7 @@
   function renderDraft() {
     var box = $('blocks'),
       blocks = readDraft();
-    box.replaceChildren();
+    box.replaceChildren();$('sheetDraftPreview').replaceChildren();
     $('sheetTitle').value = read(SHEET_TITLE_KEY, '');
     if (!blocks.length)
       box.appendChild(
@@ -434,8 +476,10 @@
       );
     blocks.forEach(function (b, i) {
       box.appendChild(draftBlockCard(blocks, i));
+      var preview=$('sheetDraftPreview');if(i===0)preview.replaceChildren();var article=el('article','sheet-preview-block');if(b.type==='passage')appendPassage(article,b);else article.append(el('p',null,b.text||''));preview.append(article);
     });
   }
+  $('refreshSheetPreview').onclick=renderDraft;
   $('sheetTitle').addEventListener('input', function () {
     write(SHEET_TITLE_KEY, $('sheetTitle').value);
   });

@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
   <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
-    <link rel="stylesheet" href="cosmos.css" />
-    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="iyun.css" />
+        <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="pages.css" />
     <link rel="stylesheet" href="shiur-room.css" />
     <style>
@@ -137,27 +137,9 @@
       }
     </style>
   </head>
-  <body class="page">
+  <body class="iy page study-chavruta" data-theme="blue">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="page-head">
-      <a class="brand" href="index.html">Iyun</a>
-      <nav aria-label="Site">
-        <a href="index.html" data-i18n="nav.library">Library</a
-        ><a href="gemara.html" data-i18n="nav.daf">Daf</a
-        ><a href="daf-yomi.html" data-i18n="nav.dafyomi">Daf Yomi</a
-        ><a href="notes.html" data-i18n="nav.notes">Notes</a
-        ><a href="chavruta.html" aria-current="page" data-i18n="nav.chavruta">Chavruta</a
-        ><a href="about.html" data-i18n="nav.about">About</a
-        ><button
-          class="lang-toggle"
-          data-lang-toggle
-          type="button"
-          aria-label="Switch interface language"
-        >
-          עב
-        </button>
-      </nav>
-    </header>
+    <script src="shell.js"></script>
     <main id="main">
       <div id="gate" class="page-main" hidden>
         <h1 data-i18n="chav.title">Chavruta</h1>
@@ -187,7 +169,7 @@
       </div>
       <div id="app" class="chav" hidden>
         <aside aria-label="Groups">
-          <h2 style="margin-top: 0" data-i18n="chav.title">Chavruta</h2>
+          <h2 id="chaburahs" style="margin-top: 0" data-i18n="chav.groups">Chaburahs</h2>
           <p class="small muted" id="whoLine"></p>
           <div class="card">
             <label for="newName">Create a group</label>
@@ -222,7 +204,7 @@
             </p>
             <p id="sideMsg" class="small" role="status"></p>
           </div>
-          <div id="rooms"></div>
+          <label for="roomSearch">Find a chaburah</label><input id="roomSearch" type="search" placeholder="Search groups"><label for="roomKind">Show <select id="roomKind"><option value="all">All groups</option><option value="open">Chaburahs</option><option value="class">Classrooms</option></select></label><div id="rooms"></div>
         </aside>
         <section aria-label="Conversation">
           <div id="empty" class="card">
@@ -242,7 +224,7 @@
             </div>
             <p class="small muted" id="inviteCode"></p>
             <p class="small muted" id="classNote" hidden></p>
-            <div class="members" id="members" aria-label="Members"></div>
+            <nav class="study-workspace-nav room-workspace-nav" aria-label="Group workspace"><button type="button" data-room-view="discussion" aria-pressed="true">Discussion</button><button type="button" data-room-view="members" aria-pressed="false">Members &amp; Live</button><button type="button" data-room-view="shiur" aria-pressed="false">Shiur &amp; assignments</button></nav><div id="roomMemberView" hidden><h3>Members</h3><div class="members" id="members" aria-label="Members"></div>
             <div class="card">
               <h3 style="margin-top: 0">Live</h3>
               <p class="small muted">
@@ -258,7 +240,7 @@
               </div>
               <div id="liveBanner" class="banner" hidden role="status" aria-live="polite"></div>
             </div>
-            <div id="shiurPanel"></div>
+            </div><div id="roomShiurView" hidden><div id="shiurPanel"></div></div><div id="roomDiscussionView">
             <label for="filterRef" class="muted">Show messages about</label>
             <input
               id="filterRef"
@@ -287,16 +269,12 @@
               ></textarea>
               <button class="btn" type="submit" data-i18n="chav.send">Send</button>
             </form>
-            <p id="roomMsg" class="small" role="status"></p>
+            </div><p id="roomMsg" class="small" role="status"></p>
           </div>
         </section>
       </div>
     </main>
-    <footer class="page-foot">
-      Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources. ·
-      <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> ·
-      <a href="terms.html">Terms</a> · <a href="review.html">Review</a>
-    </footer>
+    <div data-iy-footer></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="library.js"></script>
     <script src="i18n.js"></script>

@@ -444,3 +444,102 @@ body.page {
 .drill-wrong {
   outline: 3px solid #b3261e;
 }
+
+
+/* Iyun workspace surfaces: keep content and form semantics intact. */
+@media screen {
+  :root { --pg-bg:#112442; --pg-ink:#eef4ff; --pg-muted:#b3c4db; --pg-line:#314969; --pg-card:#1a3559; --pg-accent:#8ac4f7; }
+  body.page { background:var(--pg-bg); color-scheme:dark; }
+  .page-head { background:var(--pg-bg); border-color:var(--pg-line); backdrop-filter:none; padding-inline:clamp(14px,4vw,56px); min-height:62px; }
+  .page-head .brand { font-size:26px; letter-spacing:.02em; }
+  .page-main { padding-top:48px; }
+  .page-main h1,.page-main h2 { font-family:'Frank Ruhl Libre',Georgia,serif; font-weight:400; }
+  .page-main h1 { font-size:clamp(32px,5vw,48px); }
+  .page-main h2 { font-size:27px; }
+  .page .card { background:var(--pg-card); border-color:var(--pg-line); border-radius:8px; padding:20px; }
+  .page .btn.secondary { border-color:var(--pg-line); color:var(--pg-ink); }
+  .page :is(input[type='text'],input[type='search'],input[type='email'],input[type='password'],textarea,select) { background:var(--pg-bg); border-color:#526c8a; color:var(--pg-ink); border-radius:6px; }
+  .page .btn { transition:background .18s ease,transform .18s ease,border-color .18s ease; }
+  .page .btn:not(:disabled):hover { transform:translateY(-1px); }
+  .page .btn.secondary:not(:disabled):hover { background:var(--pg-card); border-color:var(--pg-accent); }
+  @media (max-width:640px) { .page-main { padding-top:30px; } .page .card { padding:16px; } .page-head { padding-inline:14px; } }
+  @media (prefers-reduced-motion:reduce) { .page .btn { transition:none; } .page .btn:hover { transform:none; } }
+}
+
+@media screen {
+  /* Old page colors used fixed white text; make them follow the selected appearance. */
+  .page-main :is(p,li) { color:var(--pg-ink); }
+  .page-main :is(.small,.muted) { color:var(--pg-muted); }
+  .page-main :is(th,.notice strong) { color:var(--pg-ink); }
+  .page .notice { background:var(--pg-card); border-color:var(--pg-line); }
+  .page a.btn.secondary { color:var(--pg-ink); }
+  .page-head nav a:hover { color:var(--pg-ink); }
+  .page-main code { background:var(--pg-card); }
+  .page-main textarea { resize:vertical; max-width:100%; }
+  .page-main .row > .grow { min-width:0; }
+  .page-main :is(h2,h3) { scroll-margin-top:120px; }
+}
+
+/* ---- the shared shell: static and tool pages use the same tokens as the home page ---- */
+body.iy.page {
+  --pg-bg: var(--bg); --pg-ink: var(--ink); --pg-muted: var(--muted);
+  --pg-line: var(--line); --pg-card: var(--paper); --pg-accent: var(--accent);
+  background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); min-height: 100vh;
+}
+html:has(body.iy.page) { background: var(--bg, #112442); }
+body.iy.page a:not([class]) { color: var(--accent); }
+body.iy.page .iy-head a, body.iy.page .foot a, body.iy.page .brand { color: inherit; }
+body.iy.page .iy-head .nav a { color: var(--muted); }
+body.iy.page .iy-head .nav a:hover, body.iy.page .iy-head .nav a[aria-current=page] { color: var(--accent); }
+body.iy.page .page-main { max-width: 1240px; width: calc(100% - 96px); margin: 0 auto; padding: 34px 0 60px; }
+body.iy.page .page-main > * { max-width: 840px; }
+body.iy.page .page-main > .wide, body.iy.page .page-main > .full { max-width: none; }
+body.iy.page .page-main h1 { font: normal clamp(34px, 4vw, 46px)/1.15 var(--serif); letter-spacing: -1px; margin: 0 0 14px; }
+body.iy.page .page-main h2 { font: normal 25px/1.25 var(--serif); margin: 36px 0 12px; }
+body.iy.page .page-main h3 { font-size: 14px; font-weight: 650; margin: 24px 0 10px; }
+body.iy.page .page-main p, body.iy.page .page-main li { color: var(--muted); font-size: 14px; }
+body.iy.page .page-main strong, body.iy.page .page-main th { color: var(--ink); }
+body.iy.page .notice { border: 0; border-inline-start: 3px solid var(--accent); background: transparent; border-radius: 0; padding: 4px 18px; }
+body.iy.page .page-main code { background: var(--paper); border: 1px solid var(--line); }
+body.iy.page .page-main th, body.iy.page .page-main td { border-color: var(--line); }
+@media (max-width: 950px) { body.iy.page .page-main { width: calc(100% - 48px); } }
+@media (max-width: 680px) { body.iy.page .page-main { width: calc(100% - 36px); padding-top: 24px; } }
+
+/* ---- components on the shared shell: the same flat rows, thin rules and fields as the prototypes ---- */
+body.iy.page .card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0; margin: 4px 0; }
+body.iy.page .card h3 { font-size: 14px; }
+body.iy.page .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; background: #2873b5; color: #fff; border: 1px solid #2873b5;
+  border-radius: 6px; padding: 8px 14px; font: 13px var(--sans); transition: background var(--motion), transform var(--motion);
+}
+body.iy.page .btn:hover:not(:disabled) { transform: translateY(-1px); }
+body.iy.page .btn.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+body.iy.page .btn.secondary:hover:not(:disabled) { background: var(--paper); }
+body.iy.page a.btn { color: #fff; }
+body.iy.page a.btn.secondary { color: var(--ink); }
+body.iy.page .btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+body.iy.page input[type=text], body.iy.page input[type=search], body.iy.page input[type=password], body.iy.page input[type=email], body.iy.page input[type=url],
+body.iy.page textarea, body.iy.page select {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 11px 12px; font: inherit; font-size: 14px;
+}
+body.iy.page input:focus-visible, body.iy.page textarea:focus-visible, body.iy.page select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body.iy.page label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 12px 0 5px; }
+body.iy.page .he-text { font-family: 'Times New Roman', serif; }
+/* the chaburah workspace: groups on one side, the conversation beside them */
+body.iy.page .chav { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 2fr); gap: 34px; align-items: start; width: calc(100% - 96px); max-width: 1240px; margin: 0 auto; padding: 34px 0 60px; }
+body.iy.page .chav > aside h2, body.iy.page .chav h2 { font: normal 25px/1.2 var(--serif); }
+body.iy.page .chav #room > .row { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+body.iy.page .chav #log { border: 1px solid var(--line); border-radius: 9px; background: var(--paper); padding: 8px 16px; min-height: 220px; max-height: 52vh; overflow: auto; margin: 10px 0; }
+body.iy.page .room-workspace-nav { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin: 14px 0; }
+body.iy.page .room-workspace-nav button { padding: 12px 0; color: var(--muted); border-bottom: 2px solid transparent; font-size: 13px; }
+body.iy.page .room-workspace-nav button[aria-pressed=true] { color: var(--ink); font-weight: 650; border-color: var(--accent); }
+@media (max-width: 950px) { body.iy.page .chav { grid-template-columns: 1fr; width: calc(100% - 48px); } }
+@media (max-width: 680px) { body.iy.page .chav { width: calc(100% - 36px); padding-top: 24px; } }
+@media print { .iy-head, .mobile-nav, .foot, .preview-note { display: none !important; } }
+/* the in-page section links (Notes, My words, Source sheet ...) use the prototype's tab row */
+body.iy.page .study-workspace-nav { display: flex; gap: 6px 22px; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); margin: 20px 0 28px; padding: 0; scrollbar-width: thin; }
+body.iy.page .study-workspace-nav a { padding: 14px 0; white-space: nowrap; color: var(--muted); font-size: 13px; position: relative; text-decoration: none; }
+body.iy.page .study-workspace-nav a:hover, body.iy.page .study-workspace-nav a[aria-current] { color: var(--ink); }
+body.iy.page .study-workspace-nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); }
+/* links inside running text are underlined so they do not depend on colour alone */
+body.iy.page .page-main :is(p, li, td, .notice, .small, .muted) a:not(.btn):not([role=button]) { text-decoration: underline; text-underline-offset: 2px; }

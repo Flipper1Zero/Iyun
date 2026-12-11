@@ -35,19 +35,23 @@ let fail = 0,
   pass = 0;
 const browser = await chromium.launch();
 try {
-  for (const theme of ['night', 'sepia']) {
+  for (const theme of ['night', 'sepia', 'light']) {
     for (const u of pages) {
       // the test injects axe as an inline script, so it needs the page's content-security-policy out of the way (the app itself is checked by every other test)
       const ctx = await browser.newContext({
         bypassCSP: true,
         viewport: { width: 390, height: 800 },
       });
+      await ctx.addInitScript(t => {
+        localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify({theme:t}));
+      },theme);
       const p = await ctx.newPage();
       await p.goto(BASE + u);
       await p.waitForTimeout(1800);
       await p.evaluate((t) => {
-        document.documentElement.setAttribute('data-theme', t);
-        document.body.dataset.theme = t;
+        const readerTheme = t === 'light' ? 'day' : t;
+        document.documentElement.setAttribute('data-theme', readerTheme);
+        document.body.dataset.theme = readerTheme;
       }, theme);
       await p.addScriptTag({ content: axeSrc });
       const bad = await p.evaluate(async () => {
