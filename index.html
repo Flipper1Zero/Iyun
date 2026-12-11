@@ -10,7 +10,7 @@
       content="Read Tanakh, Mishnah, Talmud, Midrash and halacha in Hebrew with openly licensed translations, commentary and the traditional Vilna daf layout. Notes, study groups and source sheets. Free and open-source."
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="theme-color" content="#050a31" />
+    <meta name="theme-color" content="#112442" />
     <link rel="canonical" href="https://orbitdodge.com/" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
@@ -45,234 +45,114 @@
     />
     <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
-    <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="cosmos.css" />
-    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="home.css" />
   </head>
-  <body class="iyun-redesign" data-home-theme="blue">
-    <a class="skip-link" href="#discover">Skip to content</a>
-    
-    <header class="site-header">
-      <button
-        class="chrome-button menu-toggle"
-        id="menuToggle"
-        title="Open book browser"
-        aria-label="Open book browser"
-        aria-expanded="false"
-      >
-        <svg class="logo-mark" viewBox="0 0 28 24" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="3" y1="4" x2="3" y2="20" />
-            <line x1="9" y1="4" x2="9" y2="20" />
-            <line x1="15" y1="4" x2="15" y2="20" />
-            <line x1="20" y1="4" x2="26" y2="20" />
-          </g>
-        </svg>
-      </button>
-      <a class="brand" href="index.html">Iyun</a>
-      <nav class="header-actions" aria-label="Account and search">
-        <a class="text-button" href="daf-yomi.html" data-i18n="nav.dafyomi">Daf Yomi</a
-        ><span class="separator">|</span
-        ><a class="text-button" href="notes.html" data-i18n="nav.notes">Notes</a
-        ><span class="separator" data-cloud-only>|</span>
-        <span class="account-links" data-cloud-only
-          ><button id="signIn" class="text-button" data-i18n="nav.signin">Sign in</button
-          ><span class="separator">|</span
-          ><button id="signUp" class="text-button" data-i18n="nav.signup">Sign up</button></span
-        >
-        <button class="chrome-button" id="homeSettingsOpen" type="button" title="Customize homepage" aria-label="Customize homepage">⚙</button>
-        <button
-          class="chrome-button search-toggle"
-          id="searchToggle"
-          title="Search"
-          aria-label="Search"
-        >
-          ⌕
-        </button>
-        <button
-          class="chrome-button"
-          id="languageToggle"
-          data-lang-toggle
-          title="עברית / English"
-          aria-label="Switch interface language"
-        >
-          עב
-        </button>
-      </nav>
-    </header>
-        <main class="iyun-home">
-      <section class="iyun-hero" id="welcome">
-        <div class="iyun-hero-inner">
-          <div class="iyun-hero-copy">
-            <h1>Iyun <span lang="he" dir="rtl">עיון</span></h1>
-            <button class="iyun-search" id="homeSearch" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-              <span data-i18n="home.search">Search books and the Talmud</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+  <body class="iy" data-theme="blue">
+    <script src="shell.js"></script>
+    <main id="homePage">
+      <section class="hero">
+        <div class="shell">
+          <div>
+            <h1 data-i18n="home.title">Open a sefer.</h1>
+            <form class="search" id="heroSearch" role="search">
+              <svg aria-hidden="true"><use href="#search" /></svg>
+              <input id="heroInput" type="search" autocomplete="off" aria-label="Find a sefer, daf or pasuk" placeholder="Find a sefer, daf or pasuk" data-i18n-ph="home.find" />
+              <button type="submit" data-i18n="home.searchbtn">Search</button>
+            </form>
             <div class="resume-slot" id="resumeSlot"></div>
-            <div class="hero-apps" id="heroApps" hidden></div>
           </div>
-          <div class="iyun-stack" id="homeStack" aria-label="Featured sefarim">
-            <article class="iyun-preview" data-depth="0">
-              <div class="iyun-preview-head"><span>Gemara</span><span>Berakhot · 2a</span></div>
-              <div class="iyun-daf" lang="he" dir="rtl">
-                <h3>ברכות · מאימתי</h3>
-                <div class="iyun-daf-columns">
-                  <aside>רש״י</aside>
-                  <p><strong>מאימתי</strong> קורין את שמע בערבין משעה שהכהנים נכנסים לאכול בתרומתן</p>
-                  <aside>תוספות</aside>
-                </div>
-              </div>
-              <div class="iyun-preview-foot"><span>Berakhot 2a</span><a href="gemara.html?daf=2a">Open daf ↗</a></div>
-              <button class="iyun-stack-hit" type="button" aria-label="Show next sefer"></button>
-            </article>
-            <article class="iyun-preview" data-depth="1" inert aria-hidden="true">
-              <div class="iyun-preview-head"><span>Chumash</span><span>Bereishit · 1:1</span></div>
-              <div class="iyun-chumash">
-                <div lang="he" dir="rtl"><h3>בראשית</h3><p>בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ</p></div>
-                <div><h3>Genesis 1:1</h3><p>In the beginning, God created the heavens and the earth.</p></div>
-              </div>
-              <div class="iyun-preview-foot"><span>Bereishit 1:1</span><a href="book.html?name=Bereishit&amp;category=Tanach">Open sefer ↗</a></div>
-              <button class="iyun-stack-hit" type="button" aria-label="Show next sefer"></button>
-            </article>
-            <article class="iyun-preview" data-depth="2" inert aria-hidden="true">
-              <div class="iyun-preview-head"><span>Rambam</span><span>Mishneh Torah</span></div>
-              <div class="iyun-rambam" lang="he" dir="rtl"><h3>הלכות יסודי התורה</h3><p>פרק ראשון</p><p>יסוד היסודות ועמוד החכמות לידע שיש שם מצוי ראשון, והוא ממציא כל נמצא.</p></div>
-              <div class="iyun-preview-foot"><span>Yesodei HaTorah 1:1</span><a href="book.html?name=Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah&amp;category=Halacha&amp;group=Popular&amp;ref=1">Open sefer ↗</a></div>
-              <button class="iyun-stack-hit" type="button" aria-label="Show next sefer"></button>
-            </article>
-            <span id="homeStackStatus" class="visually-hidden" aria-live="polite">Gemara, 1 of 3</span>
+          <div class="hero-visual">
+            <div class="book-stack" id="bookStack" role="region" aria-label="Featured sefarim">
+              <article class="book stack-card" data-card="0" data-depth="0">
+                <div class="book-label"><span data-i18n="home.gemara">Gemara</span><span>Berakhot · 2a</span></div>
+                <div class="book-body mini-preview"><div class="mini-daf" data-preview="gemara">
+                  <div class="mini-side" dir="rtl" lang="he"><b>תוספות</b><p></p></div>
+                  <div class="mini-main" dir="rtl" lang="he"><b>מאימתי</b><p>מאימתי קורין את שמע בערבין משעה שהכהנים נכנסים לאכול בתרומתן עד סוף האשמורה הראשונה</p></div>
+                  <div class="mini-side" dir="rtl" lang="he"><b>רש״י</b><p></p></div>
+                </div></div>
+                <div class="book-foot"><span>Berakhot 2a</span><a class="open-sefer" href="gemara.html?daf=2a" data-i18n="home.opendaf">Open daf ↗</a></div>
+                <button class="stack-hit" type="button" aria-label="Show next sefer after Berakhot"></button>
+              </article>
+              <article class="book stack-card" data-card="1" data-depth="1" inert aria-hidden="true">
+                <div class="book-label"><span data-i18n="home.chumash">Chumash</span><span>Bereishit · 1:1</span></div>
+                <div class="book-body mini-preview"><div class="mini-chumash" data-preview="chumash" dir="rtl" lang="he">
+                  <h3>בראשית</h3>
+                  <p><span class="vnum">א</span>בראשית ברא אלהים את השמים ואת הארץ</p>
+                </div></div>
+                <div class="book-foot"><span>Bereishit 1:1</span><a class="open-sefer" href="book.html?name=Genesis&amp;category=Tanach&amp;ref=1" data-i18n="home.openchumash">Open Chumash ↗</a></div>
+                <button class="stack-hit" type="button" aria-label="Show next sefer after Bereishit"></button>
+              </article>
+              <article class="book stack-card" data-card="2" data-depth="2" inert aria-hidden="true">
+                <div class="book-label"><span data-i18n="home.rambam">Rambam</span><span>Yesodei HaTorah · 1:1</span></div>
+                <div class="book-body mini-preview"><div class="mini-rambam" data-preview="rambam" dir="rtl" lang="he">
+                  <h3>הלכות יסודי התורה</h3>
+                  <small>פרק ראשון</small>
+                  <p><span class="vnum">א</span>יסוד היסודות ועמוד החכמות לידע שיש שם מצוי ראשון והוא ממציא כל נמצא</p>
+                </div></div>
+                <div class="book-foot"><span>Yesodei HaTorah 1:1</span><a class="open-sefer" href="book.html?name=Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah&amp;category=Halacha&amp;group=Popular&amp;ref=1" data-i18n="home.opensefer">Open sefer ↗</a></div>
+                <button class="stack-hit" type="button" aria-label="Show next sefer after Mishneh Torah"></button>
+              </article>
+            </div>
+            <span class="sr-only" id="stackStatus" aria-live="polite">1 of 3: Berakhot</span>
           </div>
         </div>
       </section>
-      <div class="iyun-home-body" id="homeSections">
-        <section class="iyun-home-section" data-home-section="daily" id="daily">
-          <div class="iyun-section-head"><h2 data-i18n="home.daily">Daily learning</h2><button id="homeCustomize" type="button">Customize homepage ↗</button></div>
-          <div class="iyun-daily">
-            <a id="homeMishnah" href="daf-yomi.html#dyCycles"><small>Mishnah</small><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><span id="homeMishnahRef">Daily Mishnah</span><b aria-hidden="true">↗</b></a>
-            <a id="todayDaf" href="daf-yomi.html"><small>Gemara</small><h3 data-i18n="nav.dafyomi">Daf Yomi</h3><span id="homeDafRef">Today's daf</span><b aria-hidden="true">↗</b></a>
-            <a id="weeklyParasha" href="daf-yomi.html#shnayimMikra"><small>Torah</small><h3 data-i18n="home.shnayim">Shnayim Mikra</h3><span id="homeParashaRef">Weekly parasha</span><b aria-hidden="true">↗</b></a>
+      <div class="shell" id="sections">
+        <section class="section" data-section="daily" id="daily">
+          <div class="section-head"><h2 data-i18n="home.daily">Daily learning</h2><button class="textlink" id="customizeLink" type="button"><span data-i18n="home.customize">Customize homepage</span> <span>↗</span></button></div>
+          <div class="daily-grid">
+            <a class="daily-item" id="homeMishnah" href="daf-yomi.html#dyCycles"><div class="meta"><svg><use href="#bookmark" /></svg><span data-i18n="home.mishnahkicker">Mishnah</span></div><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><p id="homeMishnahRef">Daily Mishnah</p><svg class="arrow"><use href="#arrow" /></svg></a>
+            <a class="daily-item" id="todayDaf" href="daf-yomi.html"><div class="meta"><svg><use href="#calendar" /></svg><span data-i18n="home.gemarakicker">Gemara</span></div><h3 data-i18n="nav.dafyomi">Daf Yomi</h3><p id="homeDafRef">Daily daf</p><svg class="arrow"><use href="#arrow" /></svg></a>
+            <a class="daily-item" id="weeklyParasha" href="daf-yomi.html#shnayimMikra"><div class="meta"><svg><use href="#book" /></svg><span data-i18n="home.torahkicker">Torah</span></div><h3 data-i18n="home.shnayim">Shnayim Mikra</h3><p id="homeParashaRef">Weekly parsha</p><svg class="arrow"><use href="#arrow" /></svg></a>
           </div>
         </section>
-        <section class="iyun-home-section" data-home-section="library" id="discover">
-          <div class="iyun-section-head"><h2 data-i18n="home.sefarim">Sefarim</h2><button id="homeBrowse" type="button">Browse all ↗</button></div>
-          <div class="iyun-categories" id="homeCategories"></div>
+        <section class="section" data-section="library" id="sefarim">
+          <div class="section-head"><h2 data-i18n="home.sefarim">Sefarim</h2><button class="textlink" id="browseAll" type="button"><span data-i18n="home.browse">Browse library</span> <span>↗</span></button></div>
+          <div class="library-grid" id="categoryGrid"></div>
         </section>
-        <section class="iyun-home-section apps-section" data-home-section="tools" id="all-apps">
-          <div class="iyun-section-head"><h2 data-i18n="home.tools">Study tools</h2><a href="gemara.html">Open the reader ↗</a></div>
-          <div class="app-cards" id="appCards"></div>
+        <section class="section" data-section="tools" id="tools">
+          <div class="section-head"><h2 data-i18n="home.tools">Study tools</h2><a class="textlink" href="gemara.html"><span data-i18n="home.openreader">Open the reader</span> ↗</a></div>
+          <div class="tool-grid" id="toolGrid"></div>
         </section>
-        <section class="iyun-home-section" data-home-section="reference" id="homeReference">
-          <div class="iyun-section-head"><h2 data-i18n="home.reference">Reference</h2></div>
-          <div class="iyun-reference"><a href="letters.html">Rashi script ↗</a><a href="glossary.html">Gemara glossary ↗</a><a href="verbs.html">Hebrew verbs ↗</a><a href="compare.html">Compare texts ↗</a><a href="notes.html#sheet">Source sheets ↗</a></div>
+        <section class="about" data-section="about">
+          <div><h3 data-i18n="home.about">About Iyun</h3><p data-i18n="home.aboutline">Torah texts, commentary and learning tools.</p></div>
+          <a href="about.html"><span data-i18n="footer.about">About</span> ↗</a>
         </section>
       </div>
     </main>
-    <dialog id="homeSettings" class="iyun-home-settings">
-      <div class="iyun-section-head"><h2>Customize homepage</h2><button type="button" id="homeSettingsClose" aria-label="Close settings">×</button></div>
-      <label>Appearance <select id="homeTheme"><option value="blue">Blue</option><option value="night">Night</option><option value="light">Light</option><option value="sepia">Sepia</option></select></label>
-      <label>Accent <select id="homeAccent"><option value="blue">Blue</option><option value="green">Green</option><option value="gold">Gold</option><option value="purple">Purple</option></select></label>
-      <label>Custom accent <input id="homeCustomAccentEnabled" type="checkbox" aria-label="Use custom accent"><input id="homeCustomAccent" type="color" value="#8ac4f7" aria-label="Custom accent color"></label>
-      <label>Custom theme <input id="homeSurfaceEnabled" type="checkbox" aria-label="Use custom theme"><input id="homeSurface" type="color" value="#112442" aria-label="Theme base color"></label>
-      <label>Density <select id="homeDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
-      <label>Animations <input type="checkbox" id="homeMotion" checked /></label>
-      <label>Book stack animation <input id="homeStackMotion" type="checkbox" checked></label><label>Reader panel animations <input id="homePanelMotion" type="checkbox" checked></label>
-      <h3>Sections</h3><p>Drag to reorder, or use the arrow buttons.</p><div id="homeSectionPrefs"></div>
-      <button id="homeReset" type="button">Reset to defaults</button>
-    </dialog>
-    <footer class="home-footer">
-      <a href="index.html">Iyun</a
-      ><span data-i18n="footer.disclaimer"
-        >Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open
-        sources.</span
-      >
-      <div class="footer-links">
-        <a href="about.html" data-i18n="footer.about">About</a> ·
-        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a> ·
-        <a href="terms.html" data-i18n="footer.terms">Terms</a><a href="review.html">Review</a
-        ><span data-cloud-only>
-          · <button id="footerSignIn" data-i18n="nav.signin">Sign in</button> ·
-          <button id="footerSignUp" data-i18n="nav.signup">Sign up</button></span
-        >
-      </div>
-    </footer>
+    <div data-iy-footer></div>
 
-    <div
-      class="library"
-      id="library"
-      hidden
-      aria-label="Book browser"
-      role="dialog"
-      aria-modal="true"
-    >
+    <div class="library" id="library" hidden aria-label="Book browser" role="dialog" aria-modal="true">
       <header class="library-head">
-        <button class="chrome-button" id="menuClose" aria-label="Close book browser">×</button
-        ><button class="chrome-button" id="librarySearch" aria-label="Search books">⌕</button>
+        <button class="iconbutton" id="menuClose" type="button" aria-label="Close book browser">×</button>
+        <button class="iconbutton" id="librarySearch" type="button" aria-label="Search books"><svg aria-hidden="true"><use href="#search" /></svg></button>
         <nav class="library-tabs" id="libraryTabs" aria-label="Library categories"></nav>
       </header>
       <div class="library-body" id="libraryBody"></div>
     </div>
-    <div
-      class="site-search"
-      id="siteSearch"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="Search"
-    >
+    <div class="site-search" id="siteSearch" hidden role="dialog" aria-modal="true" aria-label="Search">
       <div class="search-card">
         <div class="search-top">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search books, or Hebrew text across the Talmud…"
-            data-i18n-ph="home.search"
-            aria-label="Search books and the Talmud"
-            autocomplete="off"
-          /><button id="searchClose" aria-label="Close search">×</button>
+          <input id="searchInput" type="search" placeholder="Search books, or Hebrew text across the Talmud…" data-i18n-ph="home.search" aria-label="Search books and the Talmud" autocomplete="off" />
+          <button id="searchClose" type="button" aria-label="Close search">×</button>
         </div>
         <label class="iyun-search-scope">Search in <select id="homeSearchScope"><option value="all">All results</option><option value="books">Sefarim and references</option><option value="talmud">Talmud text</option></select></label>
         <p id="searchHint" class="site-search-hint" role="status"></p>
         <div id="searchResults" class="site-search-results"></div>
       </div>
     </div>
-    <div
-      class="account-dialog"
-      id="accountDialog"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="Account"
-    >
+    <div class="account-dialog" id="accountDialog" hidden role="dialog" aria-modal="true" aria-label="Account">
       <div class="account-card">
-        <button id="accountClose" aria-label="Close">×</button>
+        <button id="accountClose" type="button" aria-label="Close">×</button>
         <h2 id="accountTitle">Sign in</h2>
         <p id="accountIntro">Save study activity across devices.</p>
         <form id="accountForm" novalidate>
-          <label>Name<input id="accountName" name="name" autocomplete="name" aria-describedby="accountNameErr" /><span class="field-error" id="accountNameErr" hidden></span></label
-          ><label
-            >Email<input
-              id="accountEmail"
-              name="email"
-              type="email"
-              autocomplete="email"
-              aria-describedby="accountEmailErr"
-              required /><span class="field-error" id="accountEmailErr" hidden></span></label
-          ><label
-            >Password<input
-              id="accountPassword"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              aria-describedby="accountPasswordErr"
-              required
-              minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label
-          ><label id="accountAgeRow" class="small age-row" hidden
-            ><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span
-              >I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span
-            ><span class="field-error" id="accountAgeErr" hidden></span></label
-          ><button type="submit" id="accountSubmit">Continue</button>
+          <label>Name<input id="accountName" name="name" autocomplete="name" aria-describedby="accountNameErr" /><span class="field-error" id="accountNameErr" hidden></span></label>
+          <label>Email<input id="accountEmail" name="email" type="email" autocomplete="email" aria-describedby="accountEmailErr" required /><span class="field-error" id="accountEmailErr" hidden></span></label>
+          <label>Password<input id="accountPassword" name="password" type="password" autocomplete="current-password" aria-describedby="accountPasswordErr" required minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label>
+          <label id="accountAgeRow" class="small age-row" hidden><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span>I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span><span class="field-error" id="accountAgeErr" hidden></span></label>
+          <button type="submit" id="accountSubmit">Continue</button>
         </form>
         <p id="accountStatus" role="status"></p>
         <p class="small"><button type="button" id="accountSwitch" class="text-button"></button></p>
@@ -290,6 +170,7 @@
     <script src="search-list.js"></script>
     <script src="offline-packs.js"></script>
     <script src="site.js"></script>
+    <script src="home.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

@@ -1,65 +1,9 @@
-// Home page script: app tiles, the library overlay, site search,
-// the Daf Yomi and weekly parasha links, and the sign in / sign up dialog.
+// Home page script: the library browser, site search, resume strip, today's learning and the
+// sign in / sign up dialog. The stack of featured sefarim and the section tiles are in home.js.
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
   const catalog = window.IYUN_CATALOG || {};
-  // Inline SVG paths for the app tiles, drawn in a 40x40 box.
-  const icons = {
-    markup:
-      '<circle cx="20" cy="20" r="16"/><path d="M13 28V18a2 2 0 014 0V9a2 2 0 014 0v8a2 2 0 014 0v1a2 2 0 014 0v8c0 5-4 8-9 8h-2c-4 0-7-2-9-6l-2-4a2 2 0 013-3l3 3"/>',
-    sync: '<path d="M33 14A14 14 0 008 17m2-9-2 9 9-2M7 26a14 14 0 0025-4m-2 10 2-10-9 2"/><path d="m17 15 9 5-9 5z"/>',
-    punctuate:
-      '<path d="M20 7c-6 0-9 4-9 10s4 9 9 9c2 0 4-.5 6-2-2 7-7 10-13 11 12 0 20-10 20-19 0-6-5-9-13-9z"/>',
-    chavruta:
-      '<circle cx="15" cy="15" r="7"/><circle cx="29" cy="16" r="6"/><path d="M2 35c1-8 6-12 13-12s12 4 13 12M26 24c6 0 11 4 12 11"/>',
-    flowcharts:
-      '<rect x="15" y="3" width="10" height="9" rx="1"/><rect x="3" y="28" width="10" height="9" rx="1"/><rect x="15" y="28" width="10" height="9" rx="1"/><rect x="27" y="28" width="10" height="9" rx="1"/><path d="M20 12v9M8 28v-7h24v7M20 21v7"/>',
-    media: '<rect x="2" y="5" width="36" height="30" rx="4"/><path d="m16 12 13 8-13 8z"/>',
-    live: '<circle cx="20" cy="20" r="16"/><path d="m22 8-9 14h8l-3 10 11-16h-9z"/>',
-    notes: '<path d="M10 5h21v30l-10.5-7L10 35z"/>',
-    networks:
-      '<circle cx="20" cy="20" r="5"/><circle cx="20" cy="4" r="2"/><circle cx="20" cy="36" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="36" cy="20" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="32" cy="8" r="2"/><circle cx="8" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><path d="M20 6v9m0 10v9M6 20h9m10 0h9M9 9l8 8m6 6 8 8M31 9l-8 8m-6 6-8 8"/>',
-  };
-  const appInfo = [
-    ['markup', 'Markup', 'Explore semantic structure and mark text'],
-    ['sync', 'Audio sync', 'Link audio to a passage'],
-    ['punctuate', 'Punctuation', 'Add your punctuation'],
-    ['chavruta', 'Chavruta', 'Keep discussion beside the text'],
-    ['flowcharts', 'Flowcharts', 'Follow the argument visually'],
-    ['media', 'Media', 'Attach a media link to a passage'],
-    ['live', 'Live', 'Follow a group member through a text'],
-    ['networks', 'Chaburahs', 'Private learning groups'],
-    ['notes', 'Notes', 'Keep your learning notes'],
-  ];
-  // Chavruta, Live and Networks all live on the chavruta page; the rest are tools inside the daf reader.
-  function appHref(id) {
-    if (id === 'notes') return 'notes.html';
-    return id === 'chavruta' || id === 'live' || id === 'networks'
-      ? 'chavruta.html'
-      : 'gemara.html?daf=2a&tool=' + id;
-  }
-  appInfo.forEach(([id, name, description]) => {
-    const svg = '<svg viewBox="0 0 40 40" aria-hidden="true">' + icons[id] + '</svg>';
-    const hero = document.createElement('a');
-    hero.className = 'hero-app';
-    hero.href = appHref(id);
-    hero.innerHTML = svg + '<span>' + name + '</span>';
-    $('heroApps').append(hero);
-    const card = document.createElement('a');
-    card.className = 'app-card';
-    card.id = id === 'networks' ? 'groups' : id;
-    card.href = appHref(id);
-    card.innerHTML =
-      '<span class="app-card-icon">' +
-      svg +
-      '</span><strong>' +
-      name +
-      '</strong><small>' +
-      description +
-      '</small>';
-    $('appCards').append(card);
-  });
   // learning progress from progress.js
   // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
@@ -150,14 +94,12 @@
   function openLibrary(cat) {
     category = cat || category;
     $('library').hidden = false;
-    $('menuToggle').setAttribute('aria-expanded', 'true');
     renderTabs();
     renderGroups();
     document.body.style.overflow = 'hidden';
   }
   function closeLibrary() {
     $('library').hidden = true;
-    $('menuToggle').setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
   function renderTabs() {
@@ -471,15 +413,16 @@
       panel.note.textContent = 'Could not load sections. Check the library build.';
     }
   }
-  $('menuToggle').onclick = () => openLibrary();
   $('menuClose').onclick = closeLibrary;
   $('librarySearch').onclick = () => {
     closeLibrary();
     openSearch();
   };
-  $('searchToggle').onclick = openSearch;
-  function openSearch() {
+  window.IYUN_OPEN_SEARCH = (q) => openSearch(q);
+  window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
+  function openSearch(q) {
     $('siteSearch').hidden = false;
+    if (typeof q === 'string') $('searchInput').value = q;
     $('searchInput').focus();
     renderSearch();
   }
@@ -826,16 +769,6 @@
     const I = window.IYUN_I18N;
     if (!I) return;
     const he = I.lang() === 'he';
-    $('heroApps')
-      .querySelectorAll('span')
-      .forEach((s, i) => {
-        s.textContent = he ? I.t('app.' + appInfo[i][0], appInfo[i][1]) : appInfo[i][1];
-      });
-    $('appCards')
-      .querySelectorAll('strong')
-      .forEach((s, i) => {
-        s.textContent = he ? I.t('app.' + appInfo[i][0], appInfo[i][1]) : appInfo[i][1];
-      });
     if (!$('library').hidden) {
       renderTabs();
       if (!selected) renderGroups();
@@ -872,8 +805,13 @@
     $('accountDialog').hidden = true;
     document.body.style.overflow = '';
   }
-  ['signIn', 'footerSignIn'].forEach((id) => ($(id).onclick = () => openAccount('signin')));
-  ['signUp', 'footerSignUp'].forEach((id) => ($(id).onclick = () => openAccount('signup')));
+  // The header's button is part of the shared shell; on this page it opens the dialog instead of navigating.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href="index.html#signin"]');
+    if (!link) return;
+    e.preventDefault();
+    openAccount('signin');
+  });
   $('accountClose').onclick = closeAccount;
   $('accountDialog').addEventListener('click', (e) => {
     if (e.target === $('accountDialog')) closeAccount();
@@ -942,191 +880,9 @@
       $('accountSubmit').disabled = false;
     }
   });
-  window.IYUN_CLOUD?.ready.then((cloud) => {
-    if (!cloud.user) return;
-    ['signIn', 'footerSignIn'].forEach((id) => ($(id).textContent = cloud.user.name));
-    ['signUp', 'footerSignUp'].forEach((id) => {
-      $(id).textContent = 'Sign out';
-      $(id).onclick = () => cloud.signOut();
-    });
-  });
   if (location.hash === '#signin') openAccount('signin');
   if (location.hash === '#signup') openAccount('signup');
   if (location.hash === '#search') openSearch();
+  if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
 
-  // Home actions share the real library and search rather than a separate sample catalog.
-  $('homeSearch').onclick = openSearch;
-  $('homeBrowse').onclick = () => openLibrary();
-  const bookColors = ['#376daf','#a16056','#367b73','#7669a7','#9d783d','#426ba2','#8b576e','#658452'];
-  const categoryLetters = { Tanach:'ת', Mishnah:'מ', Talmud:'ת', Halacha:'ה', Halakhah:'ה', Midrash:'מ', Chassidus:'ח', Kabbalah:'ק', Mussar:'מ' };
-  const homeCats = Object.keys(catalog).filter(cat => cat !== 'Talmud Yerushalmi');
-  function renderHomeCategories() {
-    const I = window.IYUN_I18N;
-    $('homeCategories').replaceChildren(...homeCats.map((cat, index) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      const spine = document.createElement('span');
-      spine.className = 'iyun-spine';
-      spine.lang = 'he';
-      spine.style.setProperty('--spine', bookColors[index % bookColors.length]);
-      spine.textContent = categoryLetters[cat] || 'ס';
-      const label = document.createElement('span');
-      label.textContent = I && I.lang() === 'he' ? I.tab(cat) : cat === 'Tanach' ? 'Tanakh' : cat;
-      const arrow = document.createElement('span');
-      arrow.className = 'iyun-category-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '›';
-      b.append(spine, label, arrow);
-      b.onclick = () => { selected = null; openLibrary(cat); };
-      return b;
-    }));
-  }
-  renderHomeCategories();
-  window.addEventListener('iyun:lang', renderHomeCategories);
-
-  // Click or swipe the top book to cycle; its explicit link opens the reader.
-  const stack = $('homeStack'), cards = Array.from(stack.querySelectorAll('.iyun-preview'));
-  const names = ['Gemara', 'Chumash', 'Rambam'];
-  // Read-only previews use actual library data and never instantiate a reader or record a visit.
-  async function populatePreview(index){
-    const lib=window.IYUN_LIB,card=cards[index];if(!lib||!card||card.dataset.previewLoaded)return;
-    card.dataset.previewLoaded='loading';
-    const specs=[{title:'Berakhot',ref:'2a',type:'daf'},{title:'Genesis',ref:'1',type:'chumash'},{title:'Mishneh Torah, Foundations of the Torah',ref:'1',type:'rambam'}],s=specs[index];
-    try{
-      const rec=await lib.book(s.title),item=rec.outline.find(o=>String(o.id)===s.ref);if(!item)throw Error('missing section');
-      const data=await lib.section(rec,item);if(!data.he.length)throw Error('missing text');
-      const block=card.querySelector('.iyun-daf,.iyun-chumash,.iyun-rambam');
-      const create=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;};
-      const quote=lines=>lines.slice(0,5).join(' ');
-      if(s.type==='daf'){
-        const columns=create('div',null,'iyun-daf-columns'),main=create('p',quote(data.he)); 
-        async function commentary(title,label){const side=create('aside');side.append(create('strong',label));try{const r=await lib.book(title),o=r.outline.find(x=>String(x.id)===s.ref);if(o){const d=await lib.section(r,o);side.append(create('p',d.he.slice(0,3).join(' ')));}}catch{}return side;}
-        const [rashi,tos]=await Promise.all([commentary('Rashi on Berakhot','רש״י'),commentary('Tosafot on Berakhot','תוספות')]);columns.append(rashi,main,tos);
-        block.replaceChildren(create('h3','ברכות · ב ע״א'),columns);
-      }else if(s.type==='chumash'){
-        const he=create('div'),en=create('div');he.lang='he';he.dir='rtl';he.append(create('h3','בראשית'),create('p',quote(data.he)));en.append(create('h3','Genesis 1'),create('p',data.en.length?quote(data.en):'Translation unavailable'));block.replaceChildren(he,en);
-      }else block.replaceChildren(create('h3','הלכות יסודי התורה'),create('p','פרק ראשון'),create('p',quote(data.he)));
-      card.dataset.previewLoaded='true';
-    }catch{delete card.dataset.previewLoaded;} // original excerpt remains available offline
-  }
-  populatePreview(0);
-  let active = 0, start = null, suppressClick = false, departing = null;
-  function rotateBooks(direction) {
-    const old = cards[active], focused = old.contains(document.activeElement);
-    if (departing) departing.cancel();
-    active = (active + direction + cards.length) % cards.length;
-    cards.forEach((card, index) => {
-      const depth = (index - active + cards.length) % cards.length;
-      card.dataset.depth = String(depth);
-      card.inert = depth !== 0;
-      card.setAttribute('aria-hidden', String(depth !== 0));
-    });
-    populatePreview(active);
-    $('homeStackStatus').textContent = names[active] + ', ' + (active + 1) + ' of ' + cards.length;
-    if (homePrefs.stackMotion !== false && document.body.dataset.homeMotion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches && old.animate) {
-      departing = old.animate([
-        {transform:'translate(0,0)', zIndex:4},
-        {transform:'translateX(' + (-direction * 55) + 'px) rotate(' + (-direction * 5) + 'deg)', opacity:.75, zIndex:4, offset:.45},
-        {opacity:1, zIndex:1}
-      ], {duration:380,easing:'cubic-bezier(.22,.75,.22,1)'});
-    }
-    if (focused) cards[active].querySelector('.iyun-stack-hit').focus({preventScroll:true});
-  }
-  stack.querySelectorAll('.iyun-stack-hit').forEach(b => b.onclick = () => rotateBooks(1));
-  stack.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); rotateBooks(e.key === 'ArrowRight' ? 1 : -1); }
-  });
-  stack.addEventListener('pointerdown', e => {
-    suppressClick = false;
-    if (e.target.closest('.iyun-preview-foot') || e.button !== 0) return;
-    start = {x:e.clientX, y:e.clientY, id:e.pointerId};
-  });
-  stack.addEventListener('pointerup', e => {
-    if (!start || start.id !== e.pointerId) return;
-    const x = e.clientX-start.x, y = e.clientY-start.y; start = null;
-    if (Math.abs(x)>38 && Math.abs(x)>Math.abs(y)*1.25) { suppressClick = true; rotateBooks(x<0 ? 1 : -1); }
-  });
-  stack.addEventListener('pointercancel', () => { start = null; suppressClick = false; });
-  stack.addEventListener('click', e => {
-    if (suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); suppressClick = false; }
-  }, true);
-
-  // These preferences are intentionally local to the homepage. Reader settings stay independent.
-  const homeDefaults = {theme:'blue', accent:'blue', density:'comfortable', motion:true, order:['daily','library','tools','reference'], hidden:[]};
-  const homeLabels = {daily:'Daily learning', library:'Sefarim', tools:'Study tools', reference:'Reference'};
-  let homePrefs = {...homeDefaults};
-  try {
-    const saved = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || localStorage.getItem('iyun-home-design-v1') || '{}') || {};
-    if (['blue','night','light','sepia'].includes(saved.theme)) homePrefs.theme = saved.theme;
-    if (['blue','green','gold','purple'].includes(saved.accent)) homePrefs.accent = saved.accent;
-    if (['comfortable','compact'].includes(saved.density)) homePrefs.density = saved.density;
-    if (typeof saved.motion === 'boolean') homePrefs.motion = saved.motion;
-    if(typeof saved.stackMotion==='boolean')homePrefs.stackMotion=saved.stackMotion;
-    if(typeof saved.panelMotion==='boolean')homePrefs.panelMotion=saved.panelMotion;
-    if(typeof saved.customSurface==='string'&&/^#[0-9a-f]{6}$/i.test(saved.customSurface))homePrefs.customSurface=saved.customSurface;
-    if (typeof saved.customAccent === 'string' && /^#[0-9a-f]{6}$/i.test(saved.customAccent)) homePrefs.customAccent=saved.customAccent;
-    if (Array.isArray(saved.order)) homePrefs.order = [...new Set([...saved.order.filter(k => Object.hasOwn(homeLabels,k)),...homeDefaults.order])];
-    if (Array.isArray(saved.hidden)) homePrefs.hidden = saved.hidden.filter(k => Object.hasOwn(homeLabels,k));
-  } catch {}
-  function applyHomePrefs() {
-    document.body.dataset.homeTheme = homePrefs.theme;
-    $('homeSurfaceEnabled').checked=!!homePrefs.customSurface;$('homeSurface').value=homePrefs.customSurface||'#112442';
-    $('homeStackMotion').checked=homePrefs.stackMotion!==false;$('homePanelMotion').checked=homePrefs.panelMotion!==false;
-    if(homePrefs.customSurface){const palette=window.IYUN_PALETTE_THEME?.make(homePrefs.customSurface);if(palette)Object.entries(palette).forEach(([k,v])=>document.body.style.setProperty('--home-'+k,v));}else ['bg','panel','hero','ink','muted','line','accent'].forEach(k=>document.body.style.removeProperty('--home-'+k));
-    document.body.dataset.homeAccent = homePrefs.accent;
-    const custom=homePrefs.customAccent;
-    $('homeCustomAccent').value=custom || '#8ac4f7';
-    $('homeCustomAccentEnabled').checked=!!custom;
-    if(custom) document.body.style.setProperty('--home-custom-accent',custom); else document.body.style.removeProperty('--home-custom-accent');
-    document.body.toggleAttribute('data-custom-accent',!!custom);
-    document.body.dataset.homeDensity = homePrefs.density;
-    document.body.dataset.homeMotion = homePrefs.motion ? 'on' : 'off';
-    $('homeTheme').value = homePrefs.theme;
-    $('homeAccent').value = homePrefs.accent;
-    $('homeDensity').value = homePrefs.density;
-    $('homeMotion').checked = homePrefs.motion;
-    homePrefs.order.forEach(k => {
-      const el = document.querySelector('[data-home-section="'+k+'"]');
-      if(!el)return;
-      $('homeSections').append(el);
-      el.hidden = homePrefs.hidden.includes(k);
-    });
-    $('homeSectionPrefs').replaceChildren(...homePrefs.order.map((key,i) => {
-      const row = document.createElement('div'), label = document.createElement('label'), check = document.createElement('input');
-      row.className = 'iyun-pref-row';
-      row.draggable = true;
-      row.dataset.sectionKey = key;
-      row.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain',key); e.dataTransfer.effectAllowed='move'; });
-      row.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect='move'; });
-      row.addEventListener('drop', e => { e.preventDefault(); const from=e.dataTransfer.getData('text/plain'); if (!homePrefs.order.includes(from)||from===key) return; homePrefs.order.splice(homePrefs.order.indexOf(from),1); homePrefs.order.splice(homePrefs.order.indexOf(key),0,from); applyHomePrefs(); });
-      check.type = 'checkbox'; check.checked = !homePrefs.hidden.includes(key);
-      label.append(check,document.createTextNode(' '+homeLabels[key]));
-      check.onchange = () => { homePrefs.hidden = check.checked ? homePrefs.hidden.filter(k => k!==key) : [...homePrefs.hidden,key]; applyHomePrefs(); };
-      row.append(label);
-      [-1,1].forEach(dir => {
-        const b = document.createElement('button'); b.type='button'; b.textContent = dir<0 ? '↑' : '↓';
-        b.setAttribute('aria-label','Move '+homeLabels[key]+(dir<0 ? ' up' : ' down'));
-        b.disabled = i+dir<0 || i+dir>=homePrefs.order.length;
-        b.onclick = () => { const j=i+dir; [homePrefs.order[i],homePrefs.order[j]]=[homePrefs.order[j],homePrefs.order[i]]; applyHomePrefs(); };
-        row.append(b);
-      });
-      return row;
-    }));
-    try { localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify(homePrefs)); localStorage.removeItem('iyun-home-design-v1'); } catch {}
-    window.dispatchEvent(new Event('iyun:appearance'));
-  }
-  $('homeSettingsOpen').onclick = $('homeCustomize').onclick = () => $('homeSettings').showModal();
-  $('homeSettingsClose').onclick = () => $('homeSettings').close();
-  ['Theme','Accent','Density'].forEach(k => $('home'+k).onchange = e => { homePrefs[k.toLowerCase()] = e.target.value; applyHomePrefs(); });
-  $('homeSurface').oninput=e=>{homePrefs.customSurface=e.target.value;applyHomePrefs();};
-  $('homeSurfaceEnabled').onchange=e=>{if(e.target.checked)homePrefs.customSurface=$('homeSurface').value;else delete homePrefs.customSurface;applyHomePrefs();};
-  $('homeStackMotion').onchange=e=>{homePrefs.stackMotion=e.target.checked;applyHomePrefs();};
-  $('homePanelMotion').onchange=e=>{homePrefs.panelMotion=e.target.checked;applyHomePrefs();};
-  window.addEventListener('iyun:theme-ready',()=>{if(homePrefs.customSurface)applyHomePrefs();});
-  $('homeCustomAccent').oninput=e=>{homePrefs.customAccent=e.target.value;applyHomePrefs();};
-  $('homeCustomAccentEnabled').onchange=e=>{if(e.target.checked)homePrefs.customAccent=$('homeCustomAccent').value;else delete homePrefs.customAccent;applyHomePrefs();};
-  $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
-  $('homeReset').onclick = () => { homePrefs = {...homeDefaults,order:[...homeDefaults.order],hidden:[]}; applyHomePrefs(); };
-  applyHomePrefs();
-  if (location.hash === '#appearance') $('homeSettings').showModal();
 })();

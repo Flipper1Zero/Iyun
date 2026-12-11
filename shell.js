@@ -1,0 +1,668 @@
+// Shared page shell: the header, footer and the appearance settings every page uses, plus the
+// saved appearance preferences themselves. Loaded first in <body> so the header is in place before
+// the rest of the page is parsed. Reader text themes (sepia, night...) stay separate; this only
+// controls the site around the text.
+(function () {
+  'use strict';
+  var KEY = 'iyun.workspace.appearance.v1';
+  var OLD_KEY = 'iyun-home-design-v1';
+  var THEMES = ['blue', 'sepia', 'light', 'night'];
+  var ACCENTS = ['blue', 'green', 'ochre', 'purple'];
+  // [colour on a light page, colour on a dark page]
+  var ACCENT_COLORS = {
+    blue: ['#175d98', '#8ac4f7'],
+    green: ['#367565', '#90d1bd'],
+    ochre: ['#995d26', '#ebc28e'],
+    purple: ['#765b9b', '#cfb8f0'],
+  };
+  var HOME_SECTIONS = {
+    daily: 'Daily learning',
+    library: 'Sefarim',
+    tools: 'Study tools',
+    about: 'About Iyun',
+  };
+  var DEFAULTS = {
+    theme: 'blue',
+    accent: 'blue',
+    density: 'comfortable',
+    motion: true,
+    stackMotion: true,
+    panelMotion: true,
+    order: ['daily', 'library', 'tools', 'about'],
+    hidden: ['about'],
+  };
+  var HEX = /^#[0-9a-f]{6}$/i;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ---- derived colours for a custom base colour --------------------------------------------
+  // Turns one chosen colour into a full set (page, panel, hero, text, muted, line, accent) whose
+  // text always reads on its background. Used by the "custom theme" setting.
+  function paletteMake(hex) {
+    if (!HEX.test(hex || '')) return null;
+    var rgb = hex
+      .slice(1)
+      .match(/../g)
+      .map(function (x) {
+        return parseInt(x, 16);
+      });
+    function lum(c) {
+      return c
+        .map(function (v) {
+          v /= 255;
+          return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        })
+        .reduce(function (s, v, i) {
+          return s + v * [0.2126, 0.7152, 0.0722][i];
+        }, 0);
+    }
+    function mix(c, d, t) {
+      return c.map(function (v, i) {
+        return Math.round(v * (1 - t) + d[i] * t);
+      });
+    }
+    function css(c) {
+      return 'rgb(' + c.join(',') + ')';
+    }
+    // Pull the colour into a dark or a light band first, so a mid-tone pick still gets readable text.
+    var dark = lum(rgb) < 0.35;
+    var base = mix(rgb, dark ? [0, 0, 0] : [255, 255, 255], dark ? 0.64 : 0.75);
+    var fg = dark ? [255, 255, 255] : [0, 0, 0];
+    return {
+      bg: css(base),
+      panel: css(mix(base, fg, 0.08)),
+      hero: css(mix(base, fg, 0.13)),
+      ink: css(fg),
+      muted: css(mix(base, fg, 0.86)),
+      line: css(mix(base, fg, 0.3)),
+      accent: css(dark ? [200, 232, 255] : [5, 42, 85]),
+    };
+  }
+  window.IYUN_PALETTE_THEME = { make: paletteMake };
+
+  // ---- saved preferences ---------------------------------------------------------------------
+  function readRaw() {
+    try {
+      var p = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || '{}');
+      return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function clean(saved) {
+    var p = JSON.parse(JSON.stringify(DEFAULTS));
+    if (saved.theme === 'sepia' || THEMES.indexOf(saved.theme) >= 0) p.theme = saved.theme;
+    if (saved.accent === 'gold') saved.accent = 'ochre'; // the old name for the same colour
+    if (ACCENTS.indexOf(saved.accent) >= 0) p.accent = saved.accent;
+    if (saved.density === 'compact') p.density = 'compact';
+    ['motion', 'stackMotion', 'panelMotion'].forEach(function (k) {
+      if (typeof saved[k] === 'boolean') p[k] = saved[k];
+    });
+    if (HEX.test(saved.customSurface || '')) p.customSurface = saved.customSurface;
+    if (HEX.test(saved.customAccent || '')) p.customAccent = saved.customAccent;
+    if (Array.isArray(saved.order)) {
+      var known = saved.order.filter(function (k) {
+        return Object.prototype.hasOwnProperty.call(HOME_SECTIONS, k);
+      });
+      // Sections added later still show up for people who saved an older order.
+      p.order = known.concat(
+        DEFAULTS.order.filter(function (k) {
+          return known.indexOf(k) < 0;
+        })
+      );
+    }
+    if (Array.isArray(saved.hidden))
+      p.hidden = saved.hidden.filter(function (k) {
+        return Object.prototype.hasOwnProperty.call(HOME_SECTIONS, k);
+      });
+    else if (Array.isArray(saved.order)) p.hidden = []; // an older save without "about" hidden
+    return p;
+  }
+  var prefs = clean(readRaw());
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(prefs));
+      localStorage.removeItem(OLD_KEY);
+    } catch (e) {
+      /* private mode: the choice lasts for this page only */
+    }
+    apply();
+    window.dispatchEvent(new Event('iyun:appearance'));
+  }
+
+  var CUSTOM_VARS = ['bg', 'paper', 'hero', 'ink', 'muted', 'line'];
+  function apply() {
+    var root = document.documentElement,
+      body = document.body;
+    if (!body) return;
+    body.classList.add('iy');
+    var dark = prefs.theme === 'blue' || prefs.theme === 'night';
+    body.dataset.theme = prefs.theme;
+    body.dataset.density = prefs.density;
+    body.dataset.motion = prefs.motion ? 'on' : 'off';
+    body.dataset.stackMotion = prefs.stackMotion ? 'on' : 'off';
+    // The same choices on <html>, for the reader stylesheets that style the page around the text.
+    root.dataset.appearance = prefs.theme === 'sepia' ? 'sepia' : prefs.theme;
+    root.dataset.uiAccent = prefs.accent;
+    root.dataset.uiDensity = prefs.density;
+    root.dataset.uiMotion = prefs.motion ? 'on' : 'off';
+    root.dataset.uiPanelMotion = prefs.panelMotion ? 'on' : 'off';
+    var colors = paletteMake(prefs.customSurface);
+    root.toggleAttribute('data-ui-custom-theme', !!colors);
+    var map = {
+      bg: 'bg',
+      paper: 'panel',
+      hero: 'hero',
+      ink: 'ink',
+      muted: 'muted',
+      line: 'line',
+    };
+    CUSTOM_VARS.forEach(function (name) {
+      if (colors) {
+        body.style.setProperty('--' + name, colors[map[name]]);
+        root.style.setProperty('--workspace-theme-' + (name === 'paper' ? 'panel' : name), colors[map[name]]);
+      } else {
+        body.style.removeProperty('--' + name);
+        root.style.removeProperty('--workspace-theme-' + (name === 'paper' ? 'panel' : name));
+      }
+    });
+    var accent =
+      prefs.customAccent || (colors && colors.accent) || ACCENT_COLORS[prefs.accent][dark || colors ? 1 : 0];
+    body.style.setProperty('--accent', accent);
+    root.style.setProperty('--workspace-custom-accent', accent);
+    if (prefs.customAccent) root.dataset.uiCustomAccent = '';
+    else delete root.dataset.uiCustomAccent;
+    syncSettings();
+    placeSections();
+  }
+
+  // ---- header and footer ----------------------------------------------------------------------
+  var NAV = [
+    ['index.html#library', 'nav.library', 'Library'],
+    ['daf-yomi.html', 'nav.dafyomi', 'Daf Yomi'],
+    ['index.html#tools', 'nav.tools', 'Study tools'],
+    ['chavruta.html', 'nav.chavruta', 'Chavruta'],
+    ['notes.html', 'nav.notes', 'Notes'],
+  ];
+  var ICON = function (name) {
+    return '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+  };
+  var SPRITE =
+    '<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
+    '<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
+    '<symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
+    '<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
+    '<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
+    '<symbol id="book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
+    '<symbol id="calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
+    '<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
+    '<symbol id="pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
+    '<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
+    '<symbol id="flow" viewBox="0 0 24 24"><rect height="5" width="6" x="9" y="2"/><rect height="5" width="6" x="2" y="17"/><rect height="5" width="6" x="16" y="17"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>' +
+    '<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>' +
+    '<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
+    '<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
+    '<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
+    '<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
+    '<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
+    '</defs></svg>';
+
+  function navLinks() {
+    return NAV.map(function (n) {
+      return '<a href="' + n[0] + '" data-i18n="' + n[1] + '">' + n[2] + '</a>';
+    }).join('');
+  }
+  function headerHTML(currentPath) {
+    var here = (currentPath || '').replace(/^\//, '') || 'index.html';
+    var links = NAV.map(function (n) {
+      var cur = n[0].split('#')[0] === here && n[0].indexOf('#') < 0 ? ' aria-current="page"' : '';
+      return '<a href="' + n[0] + '" data-i18n="' + n[1] + '"' + cur + '>' + n[2] + '</a>';
+    }).join('');
+    return (
+      '<div class="shell top">' +
+      '<a class="brand" href="index.html" aria-label="Iyun home">' +
+      ICON('shelf') +
+      'Iyun <small lang="he">עיון</small></a>' +
+      '<nav class="nav" aria-label="Main">' +
+      links +
+      '</nav>' +
+      '<div class="actions">' +
+      '<button class="iconbutton" id="iySearch" type="button" aria-label="Search" data-i18n-title="nav.search" title="Search">' +
+      ICON('search') +
+      '</button>' +
+      '<button class="iconbutton" id="iyTheme" type="button" aria-label="Switch between night and light theme">' +
+      ICON('sun') +
+      '</button>' +
+      '<button class="iconbutton" id="iySettings" type="button" aria-label="Customize the site" title="Customize the site">' +
+      ICON('settings') +
+      '</button>' +
+      '<button class="iconbutton iy-lang" id="iyLang" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
+      '<a class="signin" id="iySignIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
+      '</div></div>' +
+      '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
+      navLinks() +
+      '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a></nav>'
+    );
+  }
+  function footerHTML() {
+    return (
+      '<footer class="shell foot"><span>Iyun · <span lang="he">עיון</span></span>' +
+      '<nav aria-label="Footer">' +
+      '<a href="about.html" data-i18n="footer.about">About</a>' +
+      '<a href="privacy.html" data-i18n="footer.privacy">Privacy</a>' +
+      '<a href="terms.html" data-i18n="footer.terms">Terms</a>' +
+      '<a href="review.html" data-i18n="footer.review">Review</a>' +
+      '<a href="reference.html" data-i18n="footer.reference">Reference</a>' +
+      '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +
+      '</nav></footer>' +
+      '<div class="shell preview-note" data-i18n="footer.disclaimer">Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources.</div>'
+    );
+  }
+
+  function mountChrome() {
+    var script = document.currentScript;
+    if (!document.body.querySelector('svg#iySprite')) {
+      var holder = el('div');
+      holder.innerHTML = SPRITE;
+      var sprite = holder.firstChild;
+      sprite.id = 'iySprite';
+      document.body.insertBefore(sprite, document.body.firstChild);
+    }
+    var chromeless = script && script.dataset.chrome === 'none';
+    if (!chromeless) {
+      var head = el('header', 'iy-head');
+      head.id = 'iyHead';
+      head.innerHTML = headerHTML(location.pathname.split('/').pop());
+      if (script && script.parentNode) script.parentNode.insertBefore(head, script);
+      else document.body.insertBefore(head, document.body.firstChild);
+      $('iyTheme').onclick = function () {
+        prefs.theme = prefs.theme === 'blue' || prefs.theme === 'night' ? 'light' : 'blue';
+        save();
+      };
+      $('iySettings').onclick = openSettings;
+      $('iySearch').onclick = function () {
+        // The home page has the real search; everywhere else sends you there with it open.
+        if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH();
+        else location.href = 'index.html#search';
+      };
+      window.addEventListener('iyun:lang', function () {
+        var b = $('iyLang');
+        if (b) b.textContent = document.documentElement.lang === 'he' ? 'EN' : 'עב';
+      });
+    }
+    var onReady = function () {
+      var slot = document.querySelector('[data-iy-footer]');
+      if (slot) {
+        var wrap = el('div');
+        wrap.innerHTML = footerHTML();
+        while (wrap.firstChild) slot.parentNode.insertBefore(wrap.firstChild, slot);
+        slot.remove();
+      }
+      if (window.IYUN_I18N) window.IYUN_I18N.apply();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
+    else onReady();
+  }
+
+  // ---- account button -------------------------------------------------------------------------
+  function bindAccount() {
+    var cloud = window.IYUN_CLOUD;
+    if (!cloud || !cloud.ready) return;
+    cloud.ready.then(function (c) {
+      var btn = $('iySignIn');
+      if (!btn || !c || !c.user) return;
+      btn.removeAttribute('data-i18n');
+      btn.textContent = c.user.name || 'Account';
+      btn.href = '#account';
+      btn.onclick = function (e) {
+        e.preventDefault();
+        toggleAccountMenu(btn, c);
+      };
+      var m = document.querySelector('[data-iy-mobile-signin]');
+      if (m) {
+        m.removeAttribute('data-i18n');
+        m.textContent = 'Sign out';
+        m.href = '#signout';
+        m.onclick = function (e) {
+          e.preventDefault();
+          c.signOut();
+        };
+      }
+    });
+  }
+  function toggleAccountMenu(anchor, cloud) {
+    var old = $('iyAccountMenu');
+    if (old) {
+      old.remove();
+      return;
+    }
+    var menu = el('div', 'iy-menu');
+    menu.id = 'iyAccountMenu';
+    menu.setAttribute('role', 'menu');
+    var out = el('button', null, 'Sign out');
+    out.type = 'button';
+    out.setAttribute('role', 'menuitem');
+    out.onclick = function () {
+      cloud.signOut();
+    };
+    var notes = el('a', null, 'My notes');
+    notes.href = 'notes.html';
+    notes.setAttribute('role', 'menuitem');
+    menu.append(notes, out);
+    anchor.after(menu);
+    function away(e) {
+      if (!menu.contains(e.target) && e.target !== anchor) {
+        menu.remove();
+        document.removeEventListener('click', away, true);
+      }
+    }
+    document.addEventListener('click', away, true);
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        menu.remove();
+        anchor.focus();
+      }
+    });
+    out.focus({ preventScroll: true });
+  }
+
+  // ---- settings dialog ------------------------------------------------------------------------
+  var dialog = null;
+  function field(label, control, cls) {
+    var l = el('label', cls || 'pref');
+    l.append(document.createTextNode(label), control);
+    return l;
+  }
+  function select(id, options) {
+    var s = el('select');
+    s.id = id;
+    options.forEach(function (o) {
+      var op = el('option', null, o[1]);
+      op.value = o[0];
+      s.append(op);
+    });
+    return s;
+  }
+  function checkbox(id) {
+    var c = el('input');
+    c.type = 'checkbox';
+    c.id = id;
+    return c;
+  }
+  function colorRow(label, enabledId, colorId, aria) {
+    var wrap = el('div', 'pref');
+    var l = el('span', null, label);
+    var box = el('span', 'pref-inline');
+    var on = checkbox(enabledId);
+    on.setAttribute('aria-label', 'Use ' + aria);
+    var c = el('input');
+    c.type = 'color';
+    c.id = colorId;
+    c.setAttribute('aria-label', aria);
+    box.append(on, c);
+    wrap.append(l, box);
+    return wrap;
+  }
+  function buildSettings() {
+    dialog = el('dialog', 'modal');
+    dialog.id = 'settingsDialog';
+    dialog.setAttribute('aria-labelledby', 'settingsTitle');
+    var head = el('div', 'modal-head');
+    var h = el('h2', null, 'Customize the site');
+    h.id = 'settingsTitle';
+    var close = el('button', 'iconbutton');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close settings');
+    close.innerHTML = ICON('close');
+    close.onclick = function () {
+      dialog.close();
+    };
+    head.append(h, close);
+    var intro = el('p', null, 'These preferences apply immediately and are saved on this device. Reading text size, fonts and commentary layout are set inside each reader.');
+    dialog.append(head, intro);
+    dialog.append(
+      field(
+        'Appearance',
+        select('setTheme', [
+          ['blue', 'Blue'],
+          ['sepia', 'Warm paper'],
+          ['light', 'Light'],
+          ['night', 'Night'],
+        ])
+      ),
+      field(
+        'Page density',
+        select('setDensity', [
+          ['comfortable', 'Comfortable'],
+          ['compact', 'Compact'],
+        ])
+      )
+    );
+    var sw = el('div', 'pref');
+    sw.append(el('span', null, 'Accent color'));
+    var swatches = el('div', 'swatches');
+    swatches.id = 'swatches';
+    [
+      ['blue', 'Blue', '#175d98'],
+      ['green', 'Green', '#367565'],
+      ['ochre', 'Ochre', '#995d26'],
+      ['purple', 'Purple', '#765b9b'],
+    ].forEach(function (a) {
+      var b = el('button');
+      b.type = 'button';
+      b.dataset.accent = a[0];
+      b.setAttribute('aria-label', a[1]);
+      b.style.background = a[2];
+      swatches.append(b);
+    });
+    sw.append(swatches);
+    dialog.append(sw);
+    dialog.append(
+      colorRow('Custom accent', 'setAccentOn', 'setAccent', 'custom accent colour'),
+      colorRow('Custom theme', 'setSurfaceOn', 'setSurface', 'theme base colour'),
+      field('Motion effects', checkbox('setMotion')),
+      field('Book stack animation', checkbox('setStackMotion')),
+      field('Reader panel animations', checkbox('setPanelMotion'))
+    );
+    var sections = el('div');
+    sections.id = 'sectionsBlock';
+    var sh = el('h3', null, 'Homepage sections');
+    sh.style.cssText = 'margin-top:20px;font-size:15px';
+    var sp = el('div');
+    sp.id = 'sectionPrefs';
+    sections.append(sh, sp);
+    dialog.append(sections);
+    var reset = el('button', 'reset', 'Reset to defaults');
+    reset.type = 'button';
+    reset.id = 'setReset';
+    dialog.append(reset);
+    var note = el('p', 'pref-status');
+    note.setAttribute('role', 'status');
+    note.id = 'setStatus';
+    dialog.append(note);
+    document.body.append(dialog);
+
+    $('setTheme').onchange = function (e) {
+      prefs.theme = e.target.value;
+      save();
+    };
+    $('setDensity').onchange = function (e) {
+      prefs.density = e.target.value;
+      save();
+    };
+    swatches.onclick = function (e) {
+      var a = e.target.dataset && e.target.dataset.accent;
+      if (a) {
+        prefs.accent = a;
+        delete prefs.customAccent;
+        save();
+      }
+    };
+    $('setAccent').oninput = function (e) {
+      prefs.customAccent = e.target.value;
+      save();
+    };
+    $('setAccentOn').onchange = function (e) {
+      if (e.target.checked) prefs.customAccent = $('setAccent').value;
+      else delete prefs.customAccent;
+      save();
+    };
+    $('setSurface').oninput = function (e) {
+      prefs.customSurface = e.target.value;
+      save();
+    };
+    $('setSurfaceOn').onchange = function (e) {
+      if (e.target.checked) prefs.customSurface = $('setSurface').value;
+      else delete prefs.customSurface;
+      save();
+    };
+    [
+      ['setMotion', 'motion'],
+      ['setStackMotion', 'stackMotion'],
+      ['setPanelMotion', 'panelMotion'],
+    ].forEach(function (p) {
+      $(p[0]).onchange = function (e) {
+        prefs[p[1]] = e.target.checked;
+        save();
+      };
+    });
+    reset.onclick = function () {
+      prefs = clean({});
+      save();
+      $('setStatus').textContent = 'Appearance reset to the defaults.';
+    };
+    dialog.addEventListener('click', function (e) {
+      if (e.target !== dialog) return;
+      var r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      var s = $('setStatus');
+      if (s) s.textContent = '';
+    });
+  }
+  function syncSettings() {
+    if (!dialog) return;
+    $('setTheme').value = prefs.theme;
+    $('setDensity').value = prefs.density;
+    $('swatches')
+      .querySelectorAll('button')
+      .forEach(function (b) {
+        b.setAttribute('aria-pressed', String(!prefs.customAccent && b.dataset.accent === prefs.accent));
+      });
+    $('setAccentOn').checked = !!prefs.customAccent;
+    $('setAccent').value = prefs.customAccent || '#8ac4f7';
+    $('setSurfaceOn').checked = !!prefs.customSurface;
+    $('setSurface').value = prefs.customSurface || '#112442';
+    $('setMotion').checked = prefs.motion;
+    $('setStackMotion').checked = prefs.stackMotion;
+    $('setPanelMotion').checked = prefs.panelMotion;
+    var hasSections = !!document.querySelector('[data-section]');
+    $('sectionsBlock').hidden = !hasSections;
+    if (hasSections) renderSectionPrefs();
+  }
+  function renderSectionPrefs() {
+    var box = $('sectionPrefs');
+    box.replaceChildren();
+    prefs.order.forEach(function (key, i) {
+      if (!document.querySelector('[data-section="' + key + '"]')) return;
+      var row = el('div', 'pref');
+      var label = el('label');
+      var c = el('input');
+      c.type = 'checkbox';
+      c.checked = prefs.hidden.indexOf(key) < 0;
+      c.onchange = function () {
+        prefs.hidden = c.checked
+          ? prefs.hidden.filter(function (k) {
+              return k !== key;
+            })
+          : prefs.hidden.concat(key);
+        save();
+      };
+      label.append(c, document.createTextNode(' ' + HOME_SECTIONS[key]));
+      var moves = el('div');
+      [-1, 1].forEach(function (dir) {
+        var b = el('button', null, dir < 0 ? '↑' : '↓');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Move ' + HOME_SECTIONS[key] + (dir < 0 ? ' up' : ' down'));
+        b.disabled = i + dir < 0 || i + dir >= prefs.order.length;
+        b.onclick = function () {
+          var j = i + dir,
+            t = prefs.order[i];
+          prefs.order[i] = prefs.order[j];
+          prefs.order[j] = t;
+          save();
+        };
+        moves.append(b, document.createTextNode(' '));
+      });
+      row.append(label, moves);
+      box.append(row);
+    });
+  }
+  function placeSections() {
+    var host = document.getElementById('sections');
+    if (!host) return;
+    prefs.order.forEach(function (k) {
+      var s = host.querySelector('[data-section="' + k + '"]');
+      if (!s) return;
+      host.append(s);
+      s.classList.toggle('hidden', prefs.hidden.indexOf(k) >= 0);
+    });
+  }
+  function openSettings() {
+    if (!dialog) {
+      buildSettings();
+      syncSettings();
+    }
+    dialog.showModal();
+  }
+
+  window.IYUN_SHELL = {
+    prefs: function () {
+      return JSON.parse(JSON.stringify(prefs));
+    },
+    set: function (patch) {
+      Object.keys(patch).forEach(function (k) {
+        if (patch[k] === undefined) delete prefs[k];
+        else prefs[k] = patch[k];
+      });
+      prefs = clean(prefs);
+      save();
+    },
+    openSettings: openSettings,
+    motionAllowed: function (which) {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      return prefs.motion && (which === 'stack' ? prefs.stackMotion : true);
+    },
+  };
+
+  mountChrome();
+  apply();
+  // The account button needs cloud.js, which loads after this file.
+  window.addEventListener('DOMContentLoaded', function () {
+    apply(); // the page's own sections exist by now
+    bindAccount();
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === null) {
+      prefs = clean(readRaw());
+      apply();
+    }
+  });
+  // Another script (the reader workspace, a synced device) changed the saved choices.
+  window.addEventListener('iyun:appearance-saved', function () {
+    prefs = clean(readRaw());
+    apply();
+  });
+  if (location.hash === '#appearance') openSettings();
+})();
