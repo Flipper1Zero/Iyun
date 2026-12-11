@@ -362,3 +362,12 @@ body:not(.control-hidden) .page-rail {
     display: none;
   }
 }
+
+
+/* Consistent library overlay from every reader. */
+.reader-library { background:#112442; color:#eef4ff; }
+.reader-library::before { display:none; }
+.reader-library-head { background:#1a3559; border-color:#314969; }
+.reader-library-tabs button { transition:color .18s ease,border-color .18s ease; }
+.reader-library-tabs button.active { border-color:#8ac4f7; color:#eef4ff; }
+@media (prefers-reduced-motion:reduce) { .reader-library-tabs button { transition:none; } }
