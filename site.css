@@ -1300,3 +1300,14 @@ body.iyun-redesign[data-home-motion='off'] { --home-time:0ms; }
   .iyun-redesign .header-actions .account-links { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { body.iyun-redesign { --home-time:0ms; } }
+
+/* Account access remains available on mobile; use a compact header rather than hiding sign in. */
+@media(max-width:650px) {
+  .iyun-redesign .header-actions .account-links:not([hidden]) { display:inline-flex; gap:3px; }
+  .iyun-redesign .header-actions .account-links #signUp { display:none; }
+  .iyun-redesign .header-actions .account-links .separator { display:none; }
+  .iyun-redesign .header-actions .account-links #signIn { font-size:11px; padding:4px; white-space:nowrap; }
+  .iyun-redesign .site-header { gap:4px; padding-inline:8px; }
+  .iyun-redesign .header-actions .chrome-button { min-width:30px; padding:4px; }
+  .iyun-redesign #weeklyParasha { display:block; }
+}
