@@ -143,6 +143,134 @@ button:focus:not(:focus-visible) {
   border-radius: 6px;
   padding: 8px 16px;
 }
+/* Motion: quick and light (0.15 to 0.25 s), only opacity and transform so nothing moves the page around, and only for people who have not asked for less motion.
+   Nothing here touches the text of a daf or a book, so reading and scrolling are as fast as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes iyun-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes iyun-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes iyun-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes iyun-pop-centred {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes iyun-slide {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes iyun-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  /* a page comes in with a short fade and rise */
+  .page-main,
+  .hero {
+    animation: iyun-rise 0.24s ease-out both;
+  }
+  .book-page {
+    animation: iyun-fade 0.2s ease-out both;
+  }
+  /* panels, menus and cards open instead of appearing */
+  .apps-drawer:not([hidden]),
+  .tool-panel:not([hidden]),
+  .comment-panel:not([hidden]) {
+    animation: iyun-slide 0.2s ease-out both;
+  }
+  .sheet-menu {
+    animation: iyun-pop 0.16s ease-out both;
+  }
+  /* the dictionary card is centred with a transform of its own, so its animation keeps that */
+  .lex-card:not([hidden]) {
+    animation: iyun-pop-centred 0.18s ease-out both;
+  }
+  .account-dialog:not([hidden]),
+  .site-search:not([hidden]),
+  .help-dialog:not([hidden]) {
+    animation: iyun-fade 0.18s ease-out both;
+  }
+  .account-dialog:not([hidden]) .account-card,
+  .site-search:not([hidden]) .search-card,
+  .help-dialog:not([hidden]) .help-card {
+    animation: iyun-pop 0.2s ease-out both;
+  }
+  /* while text is on its way */
+  .loading-note {
+    animation: iyun-pulse 1.4s ease-in-out infinite;
+  }
+  /* buttons and cards answer a hover and a press */
+  .btn,
+  .nav-btn,
+  .top-ico,
+  .app-card,
+  .hero-app,
+  .resume-card,
+  .sheet-menu button {
+    transition:
+      transform 0.14s ease,
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .btn:active,
+  .nav-btn:active:not(:disabled),
+  .top-ico:active,
+  .app-card:active,
+  .sheet-menu button:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .btn:hover,
+    .app-card:hover,
+    .resume-card:hover {
+      transform: translateY(-1px);
+    }
+    .btn:active,
+    .app-card:active {
+      transform: scale(0.98);
+    }
+  }
+}
 /* Respect reduced-motion settings */
 @media (prefers-reduced-motion: reduce) {
   * {
