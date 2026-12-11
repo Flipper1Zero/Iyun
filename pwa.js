@@ -245,7 +245,7 @@ window.IYUN_PALETTE_THEME={make(hex){
 /* Personal flowcharts are separate from reviewed annotations. */
 (function(){
   'use strict';
-  const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+  const uid=()=>window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
   function cleanNodes(v){
     if(!Array.isArray(v))return [];
     const seen=new Set();
@@ -306,13 +306,13 @@ window.IYUN_PALETTE_THEME={make(hex){
     const status=document.createElement('p');status.className='small';status.textContent='Select an audio file to see its waveform.';
     wrap.append(canvas,seek,marks,status);audio.after(wrap);
     let peaks=[],generation=0,ctx=null,closed=false;
-    function draw(){
+    function draw(updateMarkers=true){
       if(closed)return;
       const c=canvas.getContext('2d');if(!c)return;c.clearRect(0,0,640,80);c.fillStyle='#739bc5';
       peaks.forEach((v,i)=>{const h=Math.max(2,v*76);c.fillRect(i*4,40-h/2,2,h);});
       const duration=audio.duration;if(Number.isFinite(duration)&&duration>0){c.fillStyle='#2269b3';c.fillRect(audio.currentTime/duration*640,0,2,80);}
       seek.disabled=!(Number.isFinite(duration)&&duration>0);seek.max=seek.disabled?0:duration;seek.value=audio.currentTime||0;
-      marks.replaceChildren();if(seek.disabled)return;
+      if(updateMarkers===false)return;marks.replaceChildren();if(seek.disabled)return;
       (getCues()||[]).filter(x=>Number.isFinite(x.time)&&x.time>=0&&x.time<=duration).slice(0,200).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent='•';b.style.left=(x.time/duration*100)+'%';b.setAttribute('aria-label','Seek to '+x.time.toFixed(1)+' seconds');b.onclick=()=>{audio.currentTime=x.time;};marks.append(b);});
     }
     async function decode(){const ticket=++generation;peaks=[];draw();const f=file.files[0];if(!f)return;
@@ -321,7 +321,7 @@ window.IYUN_PALETTE_THEME={make(hex){
       let local;try{local=new AudioContext();ctx=local;const data=await local.decodeAudioData(await f.arrayBuffer());if(closed||ticket!==generation)return;const channel=data.getChannelData(0),n=Math.max(1,Math.floor(channel.length/160));peaks=Array.from({length:160},(_,i)=>{let max=0;const end=Math.min(channel.length,(i+1)*n);for(let j=i*n;j<end;j+=Math.max(1,Math.floor(n/200)))max=Math.max(max,Math.abs(channel[j]));return max;});status.textContent='Waveform · local audio';draw();}catch{if(!closed&&ticket===generation)status.textContent='Waveform unavailable; playback still works.';}finally{if(local&&local.state!=='closed')local.close().catch(()=>{});if(ctx===local)ctx=null;}
     }
     seek.oninput=()=>{if(!seek.disabled)audio.currentTime=Number(seek.value);};
-    file.addEventListener('change',decode);audio.addEventListener('loadedmetadata',draw);audio.addEventListener('timeupdate',()=>{if(!seek.disabled)seek.value=audio.currentTime;const c=canvas.getContext('2d');if(c)draw();});
+    file.addEventListener('change',decode);audio.addEventListener('loadedmetadata',()=>draw());audio.addEventListener('timeupdate',()=>draw(false));
     wrap._cleanup=()=>{closed=true;generation++;if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});audio.pause();};
     return {refresh:draw};
   }};
