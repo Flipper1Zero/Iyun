@@ -341,6 +341,75 @@ try {
     await ctx.close();
   }
 
+  console.log('Share on the daf reader');
+  {
+    const shareStub = async (browser, stub) => {
+      const c = await browser.newContext({
+        viewport: { width: 1280, height: 800 },
+        serviceWorkers: 'block',
+      });
+      await c.addInitScript(stub);
+      const p = await c.newPage();
+      await p.goto(BASE + DAF);
+      await p.waitForFunction(() => window.IYUN_DAF_NOW && window.IYUN_DAF_NOW(), null, {
+        timeout: 30000,
+      });
+      return { c, p };
+    };
+    let r = await shareStub(
+      browser,
+      'window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()};'
+    );
+    await r.p.click('#shareDaf');
+    await r.p.waitForTimeout(300);
+    const got = await r.p.evaluate(() => window.__shared);
+    ok(
+      'where the browser has a share sheet the share button opens it with the daf link',
+      !!got &&
+        /tractate=Arakhin/.test(got.url) &&
+        /daf=22a/.test(got.url) &&
+        /Arakhin 22a/.test(got.title),
+      JSON.stringify(got)
+    );
+    ok('and the button says it was shared', /Shared/.test(await r.p.textContent('#qsShare')));
+    await r.c.close();
+    r = await shareStub(
+      browser,
+      "navigator.share=function(){var e=new Error('closed');e.name='AbortError';return Promise.reject(e)};window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
+    );
+    await r.p.click('#shareDaf');
+    await r.p.waitForTimeout(300);
+    ok(
+      'closing the share sheet copies nothing and shows no message',
+      (await r.p.evaluate(() => window.__copied)) === null &&
+        !(await r.p.evaluate(() => document.getElementById('toast').classList.contains('show')))
+    );
+    await r.c.close();
+    r = await shareStub(
+      browser,
+      "navigator.share=function(){return Promise.reject(new Error('not allowed'))};window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
+    );
+    await r.p.click('#shareDaf');
+    await r.p.waitForTimeout(300);
+    ok(
+      'a share sheet that fails falls back to copying the link',
+      /tractate=Arakhin/.test((await r.p.evaluate(() => window.__copied)) || '')
+    );
+    await r.c.close();
+    r = await shareStub(
+      browser,
+      "Object.defineProperty(navigator,'share',{value:undefined});window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}}});"
+    );
+    await r.p.click('#shareDaf');
+    await r.p.waitForTimeout(300);
+    ok(
+      'with no share sheet the link is copied and the button says so',
+      /daf=22a/.test((await r.p.evaluate(() => window.__copied)) || '') &&
+        /Link copied/.test(await r.p.textContent('#qsShare'))
+    );
+    await r.c.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);
