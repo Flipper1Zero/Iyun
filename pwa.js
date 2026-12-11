@@ -85,10 +85,10 @@ window.IYUN_PALETTE_THEME={make(hex){
   const luminance=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
   const mix=(c,d,t)=>c.map((v,i)=>Math.round(v*(1-t)+d[i]*t));
   // Normalize to a dark or light surface band, ensuring the foreground remains readable.
-  const dark=luminance(rgb)<.35,base=mix(rgb,dark?[0,0,0]:[255,255,255],dark?.55:.65);
+  const dark=luminance(rgb)<.35,base=mix(rgb,dark?[0,0,0]:[255,255,255],dark?.64:.75);
   const white=[255,255,255],black=[0,0,0],fg=dark?white:black;
   const css=c=>'rgb('+c.join(',')+')';
-  return {bg:css(base),panel:css(mix(base,fg,.08)),hero:css(mix(base,fg,.13)),ink:css(fg),muted:css(mix(base,fg,.78)),line:css(mix(base,fg,.30)),accent:css(dark?[170,215,255]:[10,65,122])};
+  return {bg:css(base),panel:css(mix(base,fg,.08)),hero:css(mix(base,fg,.13)),ink:css(fg),muted:css(mix(base,fg,.86)),line:css(mix(base,fg,.30)),accent:css(dark?[200,232,255]:[5,42,85])};
 }};
 /* Site appearance is device-local; text themes in readers remain independent. */
 (function () {
