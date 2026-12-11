@@ -1,13 +1,11 @@
-// no page may use the same id twice: a duplicated block (it happened once with a whole card on the Daf Yomi page after a merge) leaves a second,
-// dead copy that the scripts never fill, because they find the first one by its id
+// no page may use the same id twice: a duplicated block (it happened once with a whole card on the daf yomi page after a merge) leaves a second, dead copy that the scripts never fill, b/c they find the first one by its id
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let total = 0,
   failed = 0;
-// the icon sprite shell.js puts at the top of every page counts too, b/c getElementById finds the first match and a symbol named
-// bookmark or sheet once shadowed the real button and heading of the same name
+// the icon sprite shell.js puts at the top of every page counts too, b/c getElementById finds the first match and a symbol named bookmark or sheet once shadowed the real button and heading of the same name
 const sprite = [...fs.readFileSync(path.join(root, 'shell.js'), 'utf8').matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
 for (const f of fs.readdirSync(root).filter((f) => f.endsWith('.html'))) {
   const html = fs

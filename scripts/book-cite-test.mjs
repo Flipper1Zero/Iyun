@@ -1,5 +1,4 @@
-// the typed chapter/verse cites for non-daf books (Genesis 1:3, תהילים כג, Mishnah Brachot 2) resolve to the right book + numbering
-// run: node scripts/book-cite-test.mjs
+// the typed chapter/verse cites for non-daf books (genesis 1:3, תהילים כג, mishnah brachot 2) resolve to the right book + numbering run: node scripts/book-cite-test.mjs
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

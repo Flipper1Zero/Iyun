@@ -1,9 +1,8 @@
-// Builds the tap-a-word dictionary from a dictionary dump you supply. It never invents entries and never
-// downloads anything on its own (see docs/DICTIONARY.md for where the data can come from + the license check).
+// builds the tap-a-word dictionary from a dictionary dump you supply, it never invents entries and never downloads anything on its own (see docs/DICTIONARY.md for where the data can come from + the license check)
 //
-// input: JSON Lines, one entry per line:
+// input: json lines, one entry per line:
 //   {"headword":"מילתא","definition":"word, matter ...","lexicon":"Jastrow Dictionary","license":"Public Domain"}
-// run:   node scripts/build-lexicon.mjs path/to/entries.jsonl            (writes texts/lexicon/ + patches texts/names.json)
+// run: node scripts/build-lexicon.mjs path/to/entries.jsonl (writes texts/lexicon/ + patches texts/names.json)
 //        node scripts/build-lexicon.mjs path/to/entries.jsonl --out dir  (writes only into dir, names.json untouched)
 // no input file -> prints what's missing + exits 0 (the site just has no dictionary until a dump is supplied)
 import fs from 'node:fs';

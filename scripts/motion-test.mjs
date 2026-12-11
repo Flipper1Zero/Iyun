@@ -1,4 +1,4 @@
-// the motion in common.css stays quick, light and optional. run: node scripts/motion-test.mjs (the browser part needs the server and Playwright)
+// the motion in common.css stays quick, light and optional, run: node scripts/motion-test.mjs (the browser part needs the server and playwright)
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';

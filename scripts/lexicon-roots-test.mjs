@@ -1,5 +1,4 @@
-// checks lexicon-roots.js: the spellings it offers for conjugated verbs include the root, and it never offers nonsense
-// these are plain spelling rules (no dictionary data), the real dictionary is only used by the card, see scripts/lexicon-test.mjs
+// checks lexicon-roots.js: the spellings it offers for conjugated verbs include the root, and it never offers nonsense these are plain spelling rules (no dictionary data), the real dictionary is only used by the card, see scripts/lexicon-test.mjs
 import { createRequire } from 'module';
 const R = createRequire(import.meta.url)('../lexicon-roots.js');
 // the same folding lexicon.js does before a lookup: no niqqud, final letters become the regular ones

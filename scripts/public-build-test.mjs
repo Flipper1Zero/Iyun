@@ -1,4 +1,4 @@
-// the public build must not ship draft (not human-reviewed) annotations. run: node scripts/public-build-test.mjs
+// the public build must not ship draft (not human-reviewed) annotations, run: node scripts/public-build-test.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';

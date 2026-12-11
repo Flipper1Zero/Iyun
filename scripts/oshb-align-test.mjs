@@ -10,7 +10,7 @@ function ok(name, cond, detail = '') {
     console.log('FAIL', name, detail);
   }
 }
-// Genesis 1:1 as the reader shows it (the first letter is wrapped in a tag in the source text) and as the data has it
+// genesis 1:1 as the reader shows it (the first letter is wrapped in a tag in the source text) and as the data has it
 const verse = '<big>בְּ</big>רֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃';
 const data = [
   'בראשית|b/7225|HR/Ncfsa',
@@ -33,7 +33,7 @@ ok(
   'a maqaf joins two data words into one token',
   joined && joined.length === 2 && joined[0].length === 2 && joined[1].length === 1
 );
-// a word spelled as two in the data and as one in the text still lines up, because the letters are compared joined
+// a word spelled as two in the data and as one in the text still lines up, b/c the letters are compared joined
 const split = A.align('וַיֵּ֣לֶךְ מִבֵּיתאֵל', ['וילך|1980|HVqw3ms', 'מבית|c|HR', 'אל|410|HNp']);
 ok('one token may cover several data words', split && split.length === 2 && split[1].length === 2);
 // section markers are not words

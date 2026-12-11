@@ -1,6 +1,4 @@
-// Reports how many of the English argument cues (the lines that open a question,
-// answer, objection and so on) can be matched to words in the Hebrew text.
-// Run: npm run annotations:cues [-- --tractate=Shabbat]
+// reports how many of the english argument cues (the lines that open a question, answer, objection and so on) can be matched to words in the hebrew text, run: npm run annotations:cues [-- --tractate=Shabbat]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -51,7 +49,7 @@ for (const [tractate, slug] of Object.entries(names.dafs || {})) {
       const role = cues.classify(segment.en);
       if (!role) return;
       counts.openingCues++;
-      // Below 0.8 the match is a guess, so don't count it.
+      // below 0.8 the match is a guess, so don't count it
       if (!aligned[i].range || aligned[i].score < 0.8) return;
       found++;
       counts.alignedCues++;
@@ -61,7 +59,7 @@ for (const [tractate, slug] of Object.entries(names.dafs || {})) {
     if (found) counts.pagesWithCues++;
   }
 }
-// Berakhot lives in the hand-built daf-data.js, so it only gets the Hebrew marker count.
+// berakhot lives in the hand-built daf-data.js, so it only gets the hebrew marker count
 if (!args.tractate || args.tractate === 'Berakhot') {
   const built = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), built);

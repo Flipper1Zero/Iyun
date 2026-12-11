@@ -1,5 +1,4 @@
-// tests offline tractates: offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline + opens it through the service worker
-// run: node scripts/packs-test.mjs
+// tests offline tractates: offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline + opens it through the service worker run: node scripts/packs-test.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -288,7 +287,7 @@ for (let i = 0; i < 50; i++) {
 }
 const browser = await chromium.launch();
 const errors = [];
-// serious + critical WCAG A and AA problems inside one part of the page
+// serious + critical wcag a and aa problems inside one part of the page
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 async function axeProblems(page, selector) {
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSrc });

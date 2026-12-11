@@ -1,4 +1,4 @@
-// the sheet block editor: typing, the slash menu, moving blocks, undo, autosave, file and link round trips. run: node scripts/write-test.mjs
+// the sheet block editor: typing, the slash menu, moving blocks, undo, autosave, file and link round trips, run: node scripts/write-test.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

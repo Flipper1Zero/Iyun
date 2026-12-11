@@ -1,6 +1,4 @@
-// layout problems that only show at some screen sizes, found by looking at the pages the way a person does: nothing in a top bar sits on top of
-// anything else or runs off the screen, the home page is centred, the reading-mode tabs stop at the Control Center, the Control Center can be closed,
-// and the book reader's chapter list and floating button look like controls
+// layout problems that only show at some screen sizes, found by looking at the pages the way a person does: nothing in a top bar sits on top of anything else or runs off the screen, the home page is centred, the reading-mode tabs stop at the control center, the control center can be closed, and the book reader's chapter list and floating button look like controls
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

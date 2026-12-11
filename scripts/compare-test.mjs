@@ -1,6 +1,4 @@
-// tests the compare page (two readers side by side): both panes load in embed mode, each moves on its own,
-// the picker, swap, the layout on a phone, the entry buttons, + that only our own reader addresses can be framed
-// run: node scripts/compare-test.mjs   (needs the built library + playwright, like the smoke test)
+// tests the compare page (two readers side by side): both panes load in embed mode, each moves on its own, the picker, swap, the layout on a phone, the entry buttons, + that only our own reader addresses can be framed run: node scripts/compare-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -263,7 +261,7 @@ try {
       da
     );
     await d.ctx.close();
-    // a daf on the left offers the same tractate in the Mishnah and the Yerushalmi on the right
+    // a daf on the left offers the same tractate in the mishnah and the yerushalmi on the right
     const sg = await open(
       '/compare.html?a=' + encodeURIComponent('gemara.html?tractate=Berakhot&daf=46a')
     );

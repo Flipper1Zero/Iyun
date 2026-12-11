@@ -1,5 +1,4 @@
-// every main page at 320, 390 and 768 px wide: no sideways page scroll, no script or console errors, no 4xx/5xx
-// run: node scripts/overflow-test.mjs   (needs the built library + playwright)
+// every main page at 320, 390 and 768 px wide: no sideways page scroll, no script or console errors, no 4xx/5xx run: node scripts/overflow-test.mjs (needs the built library + playwright)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -101,8 +100,7 @@ try {
     }
     await ctx.close();
   }
-  // printing a daf: only the page itself, no toolbars or floating buttons, and it fits the paper width
-  // (also at 794 px, a real A4 page, where the phone layout kicks in and its prev and next arrows used to print over the text)
+  // printing a daf: only the page itself, no toolbars or floating buttons, and it fits the paper width (also at 794 px, a real A4 page, where the phone layout kicks in and its prev and next arrows used to print over the text)
   for (const printWidth of [1000, 794]) {
     const ctx = await browser.newContext({
       viewport: { width: printWidth, height: 800 },

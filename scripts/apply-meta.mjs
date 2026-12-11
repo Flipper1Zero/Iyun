@@ -1,7 +1,4 @@
-// Writes the shared <head> metadata (description, canonical, icons, manifest, Open Graph, Twitter) into every page
-// between <!--meta:start--> and <!--meta:end-->. Safe to re-run. `--check` exits 1 if any page is out of date.
-// Run: node scripts/apply-meta.mjs [--check]
-// SITE_URL (default https://orbitdodge.com) is used for the absolute URLs that social previews need.
+// writes the shared <head> metadata (description, canonical, icons, manifest, open graph, twitter) into every page between <!--meta:start--> and <!--meta:end-->, safe to re-run, `--check` exits 1 if any page is out of date, run: node scripts/apply-meta.mjs [--check] SITE_URL (default https://orbitdodge.com) is used for the absolute urls that social previews need
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -159,7 +156,7 @@ for (const [file, p] of Object.entries(pages)) {
     process.exitCode = 1;
     continue;
   }
-  // Compare ignoring whitespace, so a code formatter can reflow the block without making it look stale.
+  // compare ignoring whitespace, so a code formatter can reflow the block without making it look stale
   const squash = (text) => text.replace(/\s+/g, '').replace(/\/>/g, '>');
   const current = src.match(/<!--meta:start-->[\s\S]*?<!--meta:end-->/)[0];
   const wanted = block(file, p);

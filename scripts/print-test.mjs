@@ -1,5 +1,4 @@
-// printing the daf reader: one clean amud per page, nothing but the daf, no colours; the other side behind it when asked
-// run: node scripts/print-test.mjs
+// printing the daf reader: one clean amud per page, nothing but the daf, no colours; the other side behind it when asked run: node scripts/print-test.mjs
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -37,7 +36,7 @@ for (let i = 0; i < 50; i++) {
   } catch {}
   await new Promise((r) => setTimeout(r, 200));
 }
-// the page count is the Count in the PDF's page tree
+// the page count is the count in the pdf's page tree
 const pages = (pdf) => {
   const m = pdf.toString('latin1').match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/);
   return m ? Number(m[1]) : -1;

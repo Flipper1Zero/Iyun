@@ -1,6 +1,4 @@
-// Runs axe-core against the main pages in headless Chromium and exits 1 if any
-// serious or critical WCAG A/AA problem turns up.
-// Run: node scripts/a11y.mjs [--all]   (--all also lists the moderate and minor ones)
+// runs axe-core against the main pages in headless chromium and exits 1 if any serious or critical wcag A/AA problem turns up, run: node scripts/a11y.mjs [--all] (--all also lists the moderate and minor ones)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -9,7 +7,7 @@ import path from 'node:path';
 import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const require = createRequire(import.meta.url);
-// Playwright is not a regular dependency; fall back to the shared tools folder.
+// playwright is not a regular dependency; fall back to the shared tools folder
 let chromium;
 try {
   ({ chromium } = require('playwright'));
@@ -20,13 +18,13 @@ const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.
 const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'a11y-'));
-// Throwaway local server with an empty data dir so we never touch real data.
+// throwaway local server with an empty data dir so we never touch real data
 const srv = spawn(process.execPath, ['server.js'], {
   cwd: root,
   env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
   stdio: 'ignore',
 });
-// Wait up to ~10s for the server to answer.
+// wait up to ~10s for the server to answer
 for (let i = 0; i < 50; i++) {
   try {
     if ((await fetch(BASE + '/api/status')).ok) break;
@@ -103,7 +101,7 @@ for (const view of views) {
   const p = await ctx.newPage();
   const u = view.u;
   await p.goto(BASE + u);
-  // Give the page time to render its text before axe looks at it.
+  // give the page time to render its text before axe looks at it
   await p.waitForTimeout(1800);
   if (view.wait) await p.waitForSelector(view.wait, { timeout: 15000 });
   if (view.setup) await view.setup(p);

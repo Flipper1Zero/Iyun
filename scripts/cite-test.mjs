@@ -1,6 +1,4 @@
-// the citation flow a student uses to reach an assigned daf: home search resolves "Berachos 46a" in every spelling, the link opens that daf,
-// reload keeps it, Back/Forward walk between dapim, a daf or section that does not exist says so, and other texts keep their own numbering
-// run: node scripts/cite-test.mjs   (needs the built library + playwright, like the smoke test)
+// the citation flow a student uses to reach an assigned daf: home search resolves "Berachos 46a" in every spelling, the link opens that daf, reload keeps it, Back/Forward walk between dapim, a daf or section that does not exist says so, and other texts keep their own numbering run: node scripts/cite-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

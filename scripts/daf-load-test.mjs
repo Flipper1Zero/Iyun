@@ -1,6 +1,4 @@
-// the daf reader must not wait for its files one after another. Every request is held back 400 ms, like a slow connection, and the text has to
-// show up in well under what ten requests in a row would take (they took 5 to 6 seconds). Also: an alternate spelling of the tractate still gets
-// its annotations, because the loader starts that request before it knows the spelling means Berakhot.
+// the daf reader must not wait for its files one after another, every request is held back 400 ms, like a slow connection, and the text has to show up in well under what ten requests in a row would take (they took 5 to 6 seconds), also: an alternate spelling of the tractate still gets its annotations, b/c the loader starts that request before it knows the spelling means berakhot
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

@@ -1,5 +1,4 @@
-// checks when the translation strip bolds a literal part (en-typography.js)
-// only splits on a clear marker, plain text is the answer whenever its not clear
+// checks when the translation strip bolds a literal part (en-typography.js) only splits on a clear marker, plain text is the answer whenever its not clear
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
@@ -43,7 +42,7 @@ split(
   'commentary',
   ''
 );
-// gemara translations only split on an ALL CAPS opening, never on the MISHNA or GEMARA label
+// gemara translations only split on an all caps opening, never on the mishna or gemara label
 split('The poor person stands outside - in the public domain', 'gemara', '');
 split('AND THE SAGES SAY - until midnight.', 'gemara', 'AND THE SAGES SAY');
 split('MISHNA - The acts of carrying out', 'gemara', '');

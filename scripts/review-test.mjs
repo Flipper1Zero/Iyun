@@ -1,5 +1,4 @@
-// Tests the review scripts on a temp copy of the annotations (the real ones are never touched).
-// Run: node scripts/review-test.mjs
+// tests the review scripts on a temp copy of the annotations (the real ones are never touched), run: node scripts/review-test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,7 +35,7 @@ const events = () => read('review-ledger.json').events;
 
 assert.equal(rec().status, 'draft');
 
-// an ai check goes in the ledger and does NOT make the daf reviewed
+// an ai check goes in the ledger and does not make the daf reviewed
 run('review-record.mjs', {
   kind: 'ai-check',
   tractate: 'Berakhot',
@@ -143,7 +142,7 @@ assert.ok(
   'the old sign off stays in the ledger'
 );
 
-// the Hebrew was never touched, only status fields moved
+// the hebrew was never touched, only status fields moved
 const original = JSON.parse(fs.readFileSync(path.join(root, 'annotations/berakhot.json'), 'utf8'))
   .dapim['2a'];
 assert.equal(rec().textHash, original.textHash);

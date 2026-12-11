@@ -1,5 +1,4 @@
-// checks the reading-mode tab bar (gemara / rashi / tosafot / all) in a phone-sized browser
-// run: node scripts/panes-test.mjs [--base=http://localhost:8000]   (needs the built library + playwright)
+// checks the reading-mode tab bar (gemara / rashi / tosafot / all) in a phone-sized browser run: node scripts/panes-test.mjs [--base=http://localhost:8000] (needs the built library + playwright)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { freePort } from './free-port.mjs';

@@ -1,6 +1,4 @@
-// checks which print layout (family) each kind of book gets, and the stuff in them that was checked
-// against the real data (rema glosses in shulchan arukh, responsa title, tosefta labels)
-// run: node scripts/layout-test.mjs   (needs the built library + playwright, like the smoke test)
+// checks which print layout (family) each kind of book gets, and the stuff in them that was checked against the real data (rema glosses in shulchan arukh, responsa title, tosefta labels) run: node scripts/layout-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -55,7 +53,7 @@ async function open(name, category) {
   return { page, ctx, errors };
 }
 try {
-  // which family each kind of book gets. commentaries stay plain b/c their rows are comments, not verses
+  // which family each kind of book gets, commentaries stay plain b/c their rows are comments, not verses
   const families = [
     ['Genesis', 'Tanakh', 'tanakh'],
     ['Rashi on Genesis', 'Tanakh', 'plain'],
@@ -108,7 +106,7 @@ try {
     );
     await ctx.close();
   }
-  // the Hebrew text itself must be the same w/ or w/o the layout (words untouched, just classes)
+  // the hebrew text itself must be the same w/ or w/o the layout (words untouched, just classes)
   {
     const { page, ctx } = await open('Shulchan Arukh, Orach Chayim', 'Halakhah');
     const shown = await page.evaluate(() =>
@@ -261,7 +259,7 @@ try {
     ok('and clears the message', (await page.inputValue('#contactMsg')) === '');
     await ctx.close();
   }
-  // Hebrew interface: the header of the info pages reads right to left and nothing overflows
+  // hebrew interface: the header of the info pages reads right to left and nothing overflows
   {
     const ctx = await browser.newContext({
       serviceWorkers: 'block',
@@ -290,7 +288,7 @@ try {
     }
     await ctx.close();
   }
-  // the two readers read right to left in the Hebrew interface (top bar, quick settings, control center) with no overflow, at phone and desktop width
+  // the two readers read right to left in the hebrew interface (top bar, quick settings, control center) with no overflow, at phone and desktop width
   {
     for (const [vw, vh] of [
       [390, 800],
@@ -346,7 +344,7 @@ try {
       await page.goto(BASE + url);
       await page.waitForTimeout(1800);
       await page.evaluate((sel) => {
-        // the Torah is set as pages of verses with Rashi under each block: scroll to some verses rather than to a place that may be inside Rashi
+        // the torah is set as pages of verses with rashi under each block: scroll to some verses rather than to a place that may be inside rashi
         const ws = [...document.querySelectorAll(sel)];
         if (sel.includes('bk-he') && ws.length)
           ws[Math.floor(ws.length * 0.3)].scrollIntoView({ block: 'center' });
@@ -387,7 +385,7 @@ try {
       await ctx.close();
     }
   }
-  // the Rashi script page: 27 letters (22 and 5 final forms) in print and in Rashi script, each in its own font, and a line to practice on
+  // the rashi script page: 27 letters (22 and 5 final forms) in print and in rashi script, each in its own font, and a line to practice on
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -433,7 +431,7 @@ try {
     );
     await ctx.close();
   }
-  // My words on the Notes page: the saved words are listed, can be removed one by one and downloaded as a CSV, and stay on this device
+  // my words on the notes page: the saved words are listed, can be removed one by one and downloaded as a csv, and stay on this device
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -608,7 +606,7 @@ try {
     );
     await ctx.close();
   }
-  // the list is for the tractate being read: it used to take the tractate from the page's first moment (Berakhot) for every tractate
+  // the list is for the tractate being read: it used to take the tractate from the page's first moment (berakhot) for every tractate
   {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 800 },
@@ -635,7 +633,7 @@ try {
     );
     await ctx.close();
   }
-  // the glossary page: four groups, every entry in a table with its Hebrew, how it is said and its meaning
+  // the glossary page: four groups, every entry in a table with its hebrew, how it is said and its meaning
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -674,7 +672,7 @@ try {
     }
     await ctx.close();
   }
-  // the Hebrew size slider of the book reader changes the Hebrew (it did nothing once: the family styles size the Hebrew in rem)
+  // the hebrew size slider of the book reader changes the hebrew (it did nothing once: the family styles size the hebrew in rem)
   {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 800 },
@@ -737,7 +735,7 @@ try {
     ok('the browser clear button inside search boxes is hidden by a rule', hidden);
     await ctx.close();
   }
-  // the Control Center (theme, text size, offline save) can be reached from the header on a phone
+  // the control center (theme, text size, offline save) can be reached from the header on a phone
   for (const w of [320, 390]) {
     const ctx = await browser.newContext({
       serviceWorkers: 'block',

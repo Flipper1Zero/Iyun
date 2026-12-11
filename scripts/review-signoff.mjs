@@ -1,9 +1,4 @@
-// Marks a drafted daf as reviewed, recording who reviewed it and when.
-// Run: node scripts/review-signoff.mjs signoff.json
-// where the file looks like {"tractate":"Yoma","daf":"77a","reviewer":"Name","reviewedAt":"2026-11-24"}
-// It refuses if the daf isn't a draft, the reviewer name is missing, or the text no longer
-// matches the draft. A sign-off means a person really checked the ranges and explanations,
-// so only run it for your own review.
+// marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json where the file looks like {"tractate":"Yoma","daf":"77a","reviewer":"Name","reviewedAt":"2026-11-24"} it refuses if the daf isn't a draft, the reviewer name is missing, or the text no longer matches the draft, a sign-off means a person really checked the ranges and explanations, so only run it for your own review
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -18,7 +13,7 @@ if (reviewer.length < 2) throw Error('A reviewer name is required.');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('reviewedAt must be YYYY-MM-DD.');
 const api = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
-// Berakhot's text is hand-built; every other tractate comes from the generated files.
+// berakhot's text is hand-built; every other tractate comes from the generated files
 let dapim, slug;
 if (signoff.tractate === 'Berakhot') {
   const handBuilt = { window: {} };
@@ -43,7 +38,7 @@ record.status = 'reviewed';
 record.reviewer = reviewer;
 record.reviewedAt = date;
 record.version = (record.version || 1) + 1;
-// Validate after the status change so a stale text hash is caught before we write.
+// validate after the status change so a stale text hash is caught before we write
 const check = api.IYUN_ANNOTATION.validate(text, record);
 if (check.errors.length) throw Error('Cannot sign off: ' + check.errors.join('; '));
 fs.writeFileSync(annotationFile + '.tmp', JSON.stringify(data, null, 2) + '\n');

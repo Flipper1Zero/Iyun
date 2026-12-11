@@ -1,7 +1,4 @@
-// Shared bits for the review scripts (ai-check, signoff, revoke, index).
-// The ledger is an append only list of review events kept next to the annotations. Nothing
-// in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and
-// only for a named person.
+// shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -17,7 +14,7 @@ export function loadApi() {
   return api;
 }
 
-// the Hebrew text of a tractate + the annotation file name for it (berakhot is hand built, rest generated)
+// the hebrew text of a tractate + the annotation file name for it (berakhot is hand built, rest generated)
 export function loadTractate(tractate) {
   if (tractate === 'Berakhot') {
     const handBuilt = { window: {} };
@@ -53,8 +50,7 @@ export function appendEvent(event) {
   writeJson(ledgerFile, ledger);
 }
 
-// the latest ai-check for a daf that still applies to the annotation as it is now (same
-// version + text hash). a newer edit makes an older check stale on purpose, so it has to be redone
+// the latest ai-check for a daf that still applies to the annotation as it is now (same version + text hash), a newer edit makes an older check stale on purpose, so it has to be redone
 export function currentAiCheck(ledger, tractate, daf, version, textHash) {
   const list = ledger.events.filter(
     (e) =>

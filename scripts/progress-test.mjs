@@ -1,5 +1,4 @@
-// tests learning progress: progress.js on its own, then the reader, home page + library in a browser, and last 2 devices syncing through the node server
-// run: node scripts/progress-test.mjs
+// tests learning progress: progress.js on its own, then the reader, home page + library in a browser, and last 2 devices syncing through the node server run: node scripts/progress-test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -551,7 +550,7 @@ try {
       (await page.textContent('#progressText')).startsWith('2 of ')
     );
 
-    // the Control Center is already open from above
+    // the control center is already open from above
     await page.uncheck('#autoLearn', { force: true });
     await page.evaluate(() => document.activeElement.blur());
     await page.keyboard.press(']');
@@ -690,8 +689,7 @@ try {
       'that sync does not reload the page',
       await one.page.evaluate(() => window.stillHere === true)
     );
-    // a mark made while an upload is still on its way must not get lost when the answer comes back
-    // the PUT for 8a is held for a moment and 8b gets marked in that gap
+    // a mark made while an upload is still on its way must not get lost when the answer comes back the put for 8a is held for a moment and 8b gets marked in that gap
     let release;
     const held = new Promise((r) => (release = r));
     await one.page.route('**/api/state', async (route) => {

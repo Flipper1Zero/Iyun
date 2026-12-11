@@ -1,4 +1,4 @@
-// checks words.js (the "My words" list): adding, duplicates, removing, the cap, junk in storage, and a CSV that is safe to open
+// checks words.js (the "My words" list): adding, duplicates, removing, the cap, junk in storage, and a csv that is safe to open
 import { createRequire } from 'module';
 const W = createRequire(import.meta.url)('../words.js');
 let n = 0,

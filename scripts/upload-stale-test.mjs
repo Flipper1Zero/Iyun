@@ -1,5 +1,4 @@
-// the deploy upload removes annotation files that the public build leaves out (drafts shipped by an older build), and nothing else
-// uses a stand-in for the site's upload route and temporary folders; run: node scripts/upload-stale-test.mjs
+// the deploy upload removes annotation files that the public build leaves out (drafts shipped by an older build), and nothing else uses a stand-in for the site's upload route and temporary folders; run: node scripts/upload-stale-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';

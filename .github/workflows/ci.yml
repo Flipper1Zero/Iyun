@@ -1,7 +1,6 @@
 name: CI
 
-# Builds the text library from the open dataset, checks every catalog title opens (or is
-# marked unavailable), then runs the API, accessibility and browser smoke tests.
+# builds the text library from the open dataset, checks every catalog title opens (or is marked unavailable), then runs the api, accessibility and browser smoke tests
 on:
   pull_request:
   push:
@@ -31,14 +30,14 @@ jobs:
           restore-keys: |
             library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-
             library-
-      # Cheap early failure for a typo, before the slow library build.
+      # cheap early failure for a typo, before the slow library build
       - name: Syntax check
         run: |
           for f in worker/index.js server.js *.js scripts/*.mjs; do node --check "$f"; done
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
-      # Saved even on failure so a retry doesn't re-download everything.
+      # saved even on failure so a retry doesnt re-download everything
       - name: Save downloaded source files (even if a later step fails)
         if: always()
         uses: actions/cache/save@v4
@@ -63,7 +62,7 @@ jobs:
         run: npm run test:sheet-draft
       - name: Translation strip typography tests
         run: npm run test:typography
-      # Playwright isn't in package.json, so it is installed only here.
+      # playwright isnt in package.json, so it is installed only here
       - name: Install browser for smoke tests
         run: |
           npm install --no-save playwright

@@ -1,5 +1,4 @@
-// browser test for shiur rooms + assignments: questions, assignments with opt-in progress, recap, late joiner, teacher pointer on the daf
-// run: node scripts/shiur-test.mjs   (needs the built library + playwright; API rules are in api-test.mjs)
+// browser test for shiur rooms + assignments: questions, assignments with opt-in progress, recap, late joiner, teacher pointer on the daf run: node scripts/shiur-test.mjs (needs the built library + playwright; api rules are in api-test.mjs)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -67,7 +66,7 @@ async function user(name, keepToolsFolded = false) {
   page.on('dialog', (d) => d.accept());
   return { ctx, page, api: ctx.request };
 }
-// the CSV builder on its own
+// the csv builder on its own
 {
   const SH = require('../shiur.js');
   ok('a CSV cell with a comma or quote is quoted', SH.csvCell('A "B", C') === '"A ""B"", C"');
@@ -156,7 +155,7 @@ try {
   await A.page.click('text=See who shared');
   await A.page.waitForSelector('text=student (done)', { timeout: 5000 });
   ok('after the student opts in, the owner sees their name', true);
-  // the owner can download the shared progress as a CSV file
+  // the owner can download the shared progress as a csv file
   const [csvDownload] = await Promise.all([
     A.page.waitForEvent('download'),
     A.page.click('text=Download progress (CSV)'),

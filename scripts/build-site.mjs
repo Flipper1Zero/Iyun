@@ -1,5 +1,4 @@
-// Assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident.
-// Files are hard-linked when possible, so it's fast and uses no extra disk. Run: node scripts/build-site.mjs
+// assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
@@ -36,9 +35,7 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
-// Public build policy: draft (not yet human-reviewed) annotations are not shipped. Per-daf records whose status is
-// 'draft' are dropped from each tractate file, and files with nothing left are skipped. The small metadata files
-// (index, review-state, review-priority) carry counts only and stay. Set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds).
+// public build policy: draft (not yet human-reviewed) annotations are not shipped, per-daf records whose status is 'draft' are dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 let withheld = 0;
 function putAnnotations() {

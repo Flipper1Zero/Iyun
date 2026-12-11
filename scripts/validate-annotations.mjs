@@ -1,6 +1,4 @@
-// Checks every file in annotations/ against the text the reader actually shows,
-// so a ranges file can't drift out of sync with the words. CI runs this too.
-// Run: node scripts/validate-annotations.mjs   (or npm run verify:annotations)
+// checks every file in annotations/ against the text the reader actually shows, so a ranges file can't drift out of sync with the words, ci runs this too, run: node scripts/validate-annotations.mjs (or npm run verify:annotations)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -9,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const api = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
-// Berakhot's text is hand-built in daf-data.js; every other tractate is generated under texts/.
+// berakhot's text is hand-built in daf-data.js; every other tractate is generated under texts/
 const handBuilt = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
 const namesFile = path.join(root, 'texts/names.json');

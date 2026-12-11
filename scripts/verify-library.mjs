@@ -1,6 +1,4 @@
-// Sanity check to run after a build. Verifies the built library against the menu: every catalog title must open to real text,
-// open to a collection whose volumes all resolve, or be explicitly marked unavailable. No menu entry should lead to a missing file.
-// Usage: node scripts/verify-library.mjs [--base=https://orbitdodge.com]   (with --base it also HEAD-checks every file on that host)
+// sanity check to run after a build, verifies the built library against the menu: every catalog title must open to real text, open to a collection whose volumes all resolve, or be explicitly marked unavailable, no menu entry should lead to a missing file, usage: node scripts/verify-library.mjs [--base=https://orbitdodge.com] (with --base it also head-checks every file on that host)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -165,7 +163,7 @@ for (const [t, f] of Object.entries(namesIndex.books)) {
     }
 }
 if (big.length) bad('files over 24 MiB: ' + big.join(', '));
-// daf reader data: every Bavli tractate in the menu must have it (Shekalim is the Yerushalmi text and opens in the book reader)
+// daf reader data: every bavli tractate in the menu must have it (shekalim is the yerushalmi text and opens in the book reader)
 let dafs = 0;
 for (const [t, f] of Object.entries(namesIndex.dafs || {})) {
   dafs++;
@@ -204,7 +202,7 @@ console.log(
     commentedBooks: Object.keys(namesIndex.commentaries || {}).length,
   })
 );
-// optional: HEAD every file on a deployed host
+// optional: head every file on a deployed host
 if (args.base) {
   const urls = [
     '/',

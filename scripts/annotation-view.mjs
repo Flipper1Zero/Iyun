@@ -1,6 +1,4 @@
-// Plain-text view of the next unannotated dapim: Hebrew words with their keys, then
-// the English lines with the Hebrew span each one seems to cover.
-// Run: node scripts/annotation-view.mjs --tractate=Yoma [--next=1]
+// plain-text view of the next unannotated dapim: hebrew words with their keys, then the english lines with the hebrew span each one seems to cover, run: node scripts/annotation-view.mjs --tractate=Yoma [--next=1]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

@@ -1,7 +1,4 @@
-// checks sw.js's precache list against the pages: every file in the list has to exist, and every css/js file a
-// precached page loads w/ <script src>/<link href> has to be in the list too (else that page opens blank offline
-// on a first visit). files that are loaded later by code, not by a tag, are fine and don't show up here
-// run: node scripts/precache-check.mjs
+// checks sw.js's precache list against the pages: every file in the list has to exist, and every css/js file a precached page loads w/ <script src>/<link href> has to be in the list too (else that page opens blank offline on a first visit), files that are loaded later by code, not by a tag, are fine and don't show up here run: node scripts/precache-check.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -40,9 +37,7 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
     if (!set.has(u.replace(/^\//, ''))) fail(page + ' loads ' + u + ' but it is not precached');
   }
 }
-// sw.js has to be bumped (VERSION) whenever a precached file changes, or returning visitors keep the old copy and can end up with old and new files mixed
-// (it was forgotten once, for six changes in a row). scripts/sw-version.json holds the version and a hash of every precached file it was written for:
-// a changed file without a new VERSION fails here. after bumping VERSION run: node scripts/precache-check.mjs --write
+// sw.js has to be bumped (version) whenever a precached file changes, or returning visitors keep the old copy and can end up with old and new files mixed (it was forgotten once, for six changes in a row), scripts/sw-version.json holds the version and a hash of every precached file it was written for: a changed file without a new version fails here, after bumping version run: node scripts/precache-check.mjs --write
 {
   const h = crypto.createHash('sha256');
   for (const f of [...list].sort()) {

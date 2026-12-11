@@ -1,6 +1,4 @@
-// checks the markup status badge: states + wording (an AI check is never shown as a person's review), the dialog, and that
-// the old per-tap "Draft markup" line is gone from the translation strip
-// run: node scripts/status-chip-test.mjs [--base=http://localhost:8000]
+// checks the markup status badge: states + wording (an ai check is never shown as a person's review), the dialog, and that the old per-tap "Draft markup" line is gone from the translation strip run: node scripts/status-chip-test.mjs [--base=http://localhost:8000]
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { freePort } from './free-port.mjs';
@@ -260,7 +258,7 @@ try {
     return c.width > 0 && r.right <= c.left;
   });
   ok('the page rail does not sit on top of the open control panel', railClear);
-  // the strip says where the English comes from: a preset (draft) line is labeled a draft translation, Hebrew mode says Hebrew text
+  // the strip says where the english comes from: a preset (draft) line is labeled a draft translation, hebrew mode says hebrew text
   const prov = await dp.evaluate(() =>
     [...document.querySelectorAll('#xlText .xl-meta .xl-prov')].map((x) => x.textContent)
   );

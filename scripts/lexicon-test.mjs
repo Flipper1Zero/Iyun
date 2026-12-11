@@ -1,6 +1,4 @@
-// tests the dictionary plumbing: the builder (never invents/keeps junk entries, needs a license) and the tap-a-word card.
-// the entries below are TEST FIXTURES made up for this test only, they're never written into the real library
-// run: node scripts/lexicon-test.mjs   (needs the built library + playwright, like the smoke test)
+// tests the dictionary plumbing: the builder (never invents/keeps junk entries, needs a license) and the tap-a-word card, the entries below are test fixtures made up for this test only, they're never written into the real library run: node scripts/lexicon-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -94,7 +92,7 @@ console.log('Builder');
 
 console.log('Sefaria dump reader (fixtures built here, nothing downloaded)');
 {
-  // tiny BSON + tar writers so the real reader code is exercised without the 2.7 GB dump
+  // tiny bson + tar writers so the real reader code is exercised without the 2.7 gb dump
   const cstr = (s) => Buffer.concat([Buffer.from(s, 'utf8'), Buffer.from([0])]);
   const elem = (t, k, body) => Buffer.concat([Buffer.from([t]), cstr(k), body]);
   const str = (k, s) => {
@@ -461,7 +459,7 @@ try {
     ok('no script errors after a failed dictionary load', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
-  // 3) the book reader: same card on tapping a Hebrew word in a row
+  // 3) the book reader: same card on tapping a hebrew word in a row
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const page = await ctx.newPage();
@@ -490,7 +488,7 @@ try {
     );
     await ctx.close();
   }
-  // 4) the grammar part of the card for a Hebrew Bible word (data for Genesis 1:1 only, as a fixture shaped like texts/oshb/Gen.json)
+  // 4) the grammar part of the card for a hebrew bible word (data for genesis 1:1 only, as a fixture shaped like texts/oshb/Gen.json)
   for (const mode of ['data', 'missing', 'misaligned']) {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const page = await ctx.newPage();

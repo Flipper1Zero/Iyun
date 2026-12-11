@@ -1,5 +1,4 @@
-// tests the Daf Yomi page: today's daf from the built calendar, learned state shared with the reader, streak, last-14-days, coming week
-// run: node scripts/dafyomi-test.mjs   (needs the built library + playwright, like the smoke test)
+// tests the daf yomi page: today's daf from the built calendar, learned state shared with the reader, streak, last-14-days, coming week run: node scripts/dafyomi-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -154,7 +153,7 @@ try {
     (await page.$$('#dyBehindList li')).length === 0 &&
       (await page.$eval('#dyCatchUp', (e) => e.hidden))
   );
-  // the other daily cycles from Sefaria's calendar: today and three more days, each opening its chapter in the reader
+  // the other daily cycles from sefaria's calendar: today and three more days, each opening its chapter in the reader
   if (cal.mishnah) {
     ok(
       'the other daily cycles section is shown',
@@ -338,7 +337,7 @@ try {
       links.slice(0, 3).join(' | ')
     );
   }
-  // the siyum: days until Niddah 73a, from the built calendar
+  // the siyum: days until niddah 73a, from the built calendar
   const endIdx = cal.daf.findIndex((d) => /^Niddah 73a?$/.test(d));
   const left = endIdx - idx;
   ok(
@@ -399,7 +398,7 @@ try {
   await page.reload();
   await page.waitForSelector('#shnayimWorkspace:not([hidden])', {timeout:15000});
   ok('weekly reading progress persists', await firstReading.isChecked());
-  // Daf Yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
+  // daf yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
   await page.goto(BASE + '/index.html');
   ok(
     'the daily learning section links to the current daf',

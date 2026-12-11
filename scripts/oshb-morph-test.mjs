@@ -1,4 +1,4 @@
-// checks oshb-morph.js against the examples in the Open Scriptures table of morphology codes, and that unknown letters are reported
+// checks oshb-morph.js against the examples in the open scriptures table of morphology codes, and that unknown letters are reported
 import { createRequire } from 'module';
 const M = createRequire(import.meta.url)('../oshb-morph.js');
 let n = 0,
@@ -11,7 +11,7 @@ function ok(name, cond, detail = '') {
   }
 }
 const say = (t) => (M.decode(t) || {}).text;
-// the project's own example verse, Genesis 1:1
+// the project's own example verse, genesis 1:1
 ok(
   'preposition prefix and a feminine noun',
   say('HR/Ncfsa') === 'preposition + noun, feminine, singular, absolute',
@@ -53,7 +53,7 @@ ok(
   say('HVqixfs') === 'verb, qal, imperfect, feminine, singular',
   say('HVqixfs')
 );
-// the same stem letter means a different stem in Aramaic
+// the same stem letter means a different stem in aramaic
 ok('Aramaic peal', M.decode('AVqp3ms').lang === 'Aramaic' && /^verb, peal/.test(say('AVqp3ms')));
 ok('Hebrew language', M.decode('HNp').lang === 'Hebrew');
 // other parts of speech
