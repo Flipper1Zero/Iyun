@@ -263,24 +263,11 @@ try {
       (await page.$$eval('#dyZmanimList li', (l) => l.length)) === 0 &&
         (await page.evaluate(() => localStorage.getItem('iyun.zmanim.place'))) === null
     );
-    const listen = await page.$eval('#dyListen a', (a) => ({
-      href: a.href,
-      target: a.target,
-      rel: a.rel,
-    }));
     ok(
-      'the audio link goes to an outside site, opens in a new tab and sends no referrer',
-      listen.href === 'https://www.dafyomi.org/' &&
-        listen.target === '_blank' &&
-        /noopener/.test(listen.rel) &&
-        /noreferrer/.test(listen.rel),
-      JSON.stringify(listen)
-    );
-    ok(
-      'the audio note says the site is outside and has its own terms',
-      /outside website with its own terms/.test(
-        (await page.textContent('#dyListen')).replace(/\s+/g, ' ')
-      )
+      'the page offers no audio and links to no audio site',
+      (await page.$('#dyListen')) === null &&
+        !/audio/i.test(await page.evaluate(() => document.querySelector('main').innerText)) &&
+        (await page.$$eval('a[href*="dafyomi.org"]', (a) => a.length)) === 0
     );
     // worth a second look: dapim learned a week ago or more and not gone over again, a quiet list that can be switched off
     await page.evaluate(() => {
