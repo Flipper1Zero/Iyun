@@ -1,0 +1,34 @@
+// the page for an address that does not exist has the site's top bar and a way to search. run: node scripts/notfound-test.mjs
+import worker from '../worker/index.js';
+let failed = 0;
+function ok(name, cond, detail = '') {
+  console.log((cond ? '  ✓ ' : '  ✗ ') + name + (cond || !detail ? '' : '  → ' + detail));
+  if (!cond) failed++;
+}
+const env = {
+  SITE: { get: async () => null, head: async () => null, list: async () => ({ objects: [] }) },
+  DB: {},
+};
+const r = await worker.fetch(
+  new Request('https://x.test/no-such-page', { headers: { accept: 'text/html' } }),
+  env
+);
+const html = await r.text();
+ok(
+  'it answers 404 with a page',
+  r.status === 404 && /text\/html/.test(r.headers.get('content-type'))
+);
+ok(
+  'the page has the site name and the main pages in a labelled nav',
+  /<header>.*class="brand".*<nav aria-label="Site">.*Library.*Daf Yomi.*Notes.*Chavruta/s.test(html)
+);
+ok('it links to the search', /href="\/#search"/.test(html));
+ok('and the way home', /href="\/">Home</.test(html));
+ok('it uses no script (the site policy allows none inline)', !/<script/i.test(html));
+const t = await worker.fetch(new Request('https://x.test/missing.png'), env);
+ok(
+  'a missing file that is not a page stays plain text',
+  t.status === 404 && /text\/plain/.test(t.headers.get('content-type'))
+);
+console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
+process.exit(failed ? 1 : 0);
