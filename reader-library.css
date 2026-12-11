@@ -371,3 +371,11 @@ body:not(.control-hidden) .page-rail {
 .reader-library-tabs button { transition:color .18s ease,border-color .18s ease; }
 .reader-library-tabs button.active { border-color:#8ac4f7; color:#eef4ff; }
 @media (prefers-reduced-motion:reduce) { .reader-library-tabs button { transition:none; } }
+
+.reader-library-filter { display:block; width:min(100%,440px); margin:0 auto 26px; padding:12px; background:#1a3559; color:#eef4ff; border:1px solid #597397; border-radius:6px; font:inherit; }
+.reader-library-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:22px 28px; align-items:start; }
+.reader-library-group { min-width:0; max-width:none; }
+.reader-library-group h2 { text-align:start; letter-spacing:.06em; margin:0 0 12px; }
+.reader-library-group button { text-align:start; border:0; border-bottom:1px solid #314969; border-radius:0; background:transparent; margin:0; min-height:44px; padding:10px 4px; }
+.reader-library-group[hidden],.reader-library-group button[hidden] { display:none!important; }
+@media(max-width:600px) { .reader-library-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; } }
