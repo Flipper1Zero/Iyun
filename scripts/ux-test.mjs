@@ -189,6 +189,21 @@ try {
     await ctx.close();
   }
 
+  {
+    const {page,ctx}=await open('/',1280,800);
+    await page.click('#homeSettingsOpen');
+    await page.check('#homeCustomAccentEnabled');
+    ok('custom accent is enabled',await page.locator('body').getAttribute('data-custom-accent')!==null);
+    await page.locator('[data-section-key=library]').dragTo(page.locator('[data-section-key=daily]'));
+    ok('homepage drag reorders sections',await page.locator('#homeSections>section').first().getAttribute('data-home-section')==='library');
+    await page.click('#homeSettingsClose');
+    await page.click('#homeSearch');
+    await page.selectOption('#homeSearchScope','books');
+    await page.fill('#searchInput','Genesis');
+    ok('books scope omits the Talmud results group',await page.locator('#searchResults [aria-label=Talmud]').count()===0);
+    await ctx.close();
+  }
+
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
