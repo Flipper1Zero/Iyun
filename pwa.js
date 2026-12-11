@@ -78,27 +78,78 @@
   });
 })();
 
-/* Apply home appearance preferences to supporting pages without changing reader text themes. */
+/* Site appearance is device-local; text themes in readers remain independent. */
 (function () {
+  'use strict';
+  const key = 'iyun-home-design-v1';
+  const choices = {
+    theme: ['blue','night','light','sepia'],
+    accent: ['blue','green','gold','purple'],
+    density: ['comfortable','compact']
+  };
+  function read() {
+    try {
+      const p = JSON.parse(localStorage.getItem(key) || '{}');
+      return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
+    } catch { return {}; }
+  }
+  let prefs = read();
+  let dialog = null;
+  const fields = {};
+  function get(name) { return choices[name].includes(prefs[name]) ? prefs[name] : choices[name][0]; }
   function applyAppearance() {
-    let prefs = {};
-    try { prefs = JSON.parse(localStorage.getItem('iyun-home-design-v1') || '{}') || {}; } catch {}
     const root = document.documentElement;
-    root.dataset.appearance = ['blue','night','light','sepia'].includes(prefs.theme) ? prefs.theme : 'blue';
-    root.dataset.uiAccent = ['blue','green','gold','purple'].includes(prefs.accent) ? prefs.accent : 'blue';
-    root.dataset.uiDensity = prefs.density === 'compact' ? 'compact' : 'comfortable';
+    root.dataset.appearance = get('theme');
+    root.dataset.uiAccent = get('accent');
+    root.dataset.uiDensity = get('density');
     root.dataset.uiMotion = prefs.motion === false ? 'off' : 'on';
+    Object.keys(choices).forEach(name => { if (fields[name]) fields[name].value = get(name); });
+    if (fields.motion) fields.motion.checked = prefs.motion !== false;
+  }
+  function set(name, value) {
+    // Preserve homepage section ordering and other preferences when saving a single control.
+    prefs = {...read(), ...prefs, [name]:value};
+    try { localStorage.setItem(key,JSON.stringify(prefs)); } catch {}
+    applyAppearance();
+  }
+  function node(tag, text) {
+    const e = document.createElement(tag);
+    if (text) e.textContent = text;
+    return e;
+  }
+  function openAppearance() {
+    if (!dialog) {
+      dialog = node('dialog');
+      dialog.className = 'workspace-appearance';
+      dialog.setAttribute('aria-labelledby','workspaceAppearanceTitle');
+      const head = node('div');
+      head.className = 'workspace-appearance-head';
+      const title = node('h2','Appearance'); title.id='workspaceAppearanceTitle';
+      const close=node('button','Close');close.type='button';close.onclick=()=>dialog.close();
+      head.append(title,close);dialog.append(head);
+      [['theme','Theme'],['accent','Accent color'],['density','Spacing']].forEach(([name,label])=>{
+        const row=node('label',label),sel=node('select');
+        for(const value of choices[name]){const o=node('option',value[0].toUpperCase()+value.slice(1));o.value=value;sel.append(o);}
+        fields[name]=sel;sel.onchange=()=>set(name,sel.value);row.append(sel);dialog.append(row);
+      });
+      const motion=node('label','Animations'),check=node('input');check.type='checkbox';fields.motion=check;
+      check.onchange=()=>set('motion',check.checked);motion.append(check);dialog.append(motion);
+      const note=node('p','Reading font, text size and commentary layout are adjusted in the reader.');
+      const home=node('a','Customize homepage sections');home.href='index.html#appearance';
+      dialog.append(note,home);document.body.append(dialog);
+    }
+    applyAppearance();dialog.showModal();
   }
   applyAppearance();
-  // Shared pages link back to the appearance panel; reader-specific controls remain intact.
   const footer = document.querySelector('.page-foot, .site-footer');
   if (footer && !document.body.classList.contains('iyun-redesign')) {
-    const link = document.createElement('a');
-    link.href = 'index.html#appearance';
-    link.textContent = document.documentElement.lang === 'he' ? 'עיצוב' : 'Appearance';
-    link.className = 'workspace-appearance-link';
-    footer.append(document.createTextNode(' · '), link);
+    const link = node('a',document.documentElement.lang==='he'?'עיצוב':'Appearance');
+    link.href='index.html#appearance';link.className='workspace-appearance-link';
+    if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal)
+      link.addEventListener('click', e=>{e.preventDefault();openAppearance();});
+    footer.append(document.createTextNode(' · '),link);
+    window.addEventListener('iyun:lang',()=>{link.textContent=document.documentElement.lang==='he'?'עיצוב':'Appearance';});
   }
-  window.addEventListener('iyun:appearance', applyAppearance);
-  window.addEventListener('storage', function(e) { if(e.key === 'iyun-home-design-v1' || e.key === null) applyAppearance(); });
+  window.addEventListener('iyun:appearance',()=>{prefs=read();applyAppearance();});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null){prefs=read();applyAppearance();}});
 })();
