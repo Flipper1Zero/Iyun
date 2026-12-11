@@ -133,3 +133,12 @@ html[data-ui-lang='he'] .compare-bar,
 html[data-ui-lang='he'] .compare-pick {
   direction: rtl;
 }
+
+
+@media screen {
+  .compare-bar { background:#112442; color:#eef4ff; border-color:#314969; }
+  .compare-actions :is(button,a) { border-color:#597397; border-radius:6px; transition:background .18s ease; }
+  .compare-actions :is(button,a):hover { background:#1a3559; }
+  .compare-pane { border-color:#314969; }
+  @media (prefers-reduced-motion:reduce) { .compare-actions :is(button,a) { transition:none; } }
+}
