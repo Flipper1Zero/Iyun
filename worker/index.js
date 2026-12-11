@@ -1312,6 +1312,8 @@ async function api(req, env) {
   // Optional AI answer about a passage. Off unless OPENAI_API_KEY is set.
   if (p === '/api/ai' && m === 'POST') {
     if (!env.OPENAI_API_KEY) return fail(503, 'AI is not configured on this server.');
+    // every answer is billed to the site's key, so each signed-in user gets a small hourly allowance
+    if (await limited(env, req, 'ai', 20, 3600e3, u.id)) return fail(429, 'Slow down.');
     const d = await body(req),
       question = String(d.question || '')
         .trim()

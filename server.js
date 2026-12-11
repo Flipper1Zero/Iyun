@@ -354,9 +354,13 @@ function announcePresence(userId, online) {
 }
 // Admin routes need ADMIN_KEY to be set and sent as a bearer token. Without a key they
 // answer 404, so they do not reveal that they exist.
-const adminOk = (req) =>
-  !!process.env.ADMIN_KEY &&
-  (req.headers.authorization || '') === 'Bearer ' + process.env.ADMIN_KEY;
+// compares sha256 digests with timingSafeEqual, b/c a plain === leaks how many leading characters matched
+const adminOk = (req) => {
+  if (!process.env.ADMIN_KEY) return false;
+  const want = crypto.createHash('sha256').update('Bearer ' + process.env.ADMIN_KEY).digest(),
+    got = crypto.createHash('sha256').update(req.headers.authorization || '').digest();
+  return crypto.timingSafeEqual(want, got);
+};
 
 // Routes everything under /api/. Public routes come first. The rest need a signed-in user.
 async function api(req, res, url) {
@@ -423,7 +427,7 @@ async function api(req, res, url) {
   if (messagesPath && method === 'POST') return postMessage(req, res, u, messagesPath[1]);
   if (pathname === '/api/events' && method === 'GET') return openEventStream(req, res, u);
   if (pathname === '/api/live' && method === 'POST') return publishLive(req, res, u);
-  if (pathname === '/api/ai' && method === 'POST') return askAi(req, res);
+  if (pathname === '/api/ai' && method === 'POST') return askAi(req, res, u);
   return error(res, 404, 'API route not found.');
 }
 
@@ -1373,8 +1377,10 @@ async function publishLive(req, res, u) {
 }
 
 // Answers a question about a passage with OpenAI. Needs OPENAI_API_KEY on the server.
-async function askAi(req, res) {
+async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
+  // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
+  if (!limiter('ai:' + u.id, 20, 3600e3)) return error(res, 429, 'Slow down.');
   const d = await body(req),
     question = String(d.question || '')
       .trim()
