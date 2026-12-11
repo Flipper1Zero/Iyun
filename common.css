@@ -416,3 +416,48 @@ input[type='search']::-webkit-search-cancel-button {
   appearance: none;
   display: none;
 }
+
+/* Shared workspace appearance. Reader text themes remain independently configurable. */
+@media screen {
+  html[data-appearance='night'] body.page { --pg-bg:#0b162a; --pg-card:#12233d; --pg-line:#2a405f; }
+  html[data-appearance='light'] body.page { --pg-bg:#f3f6fc; --pg-card:#fff; --pg-ink:#172a40; --pg-muted:#465c76; --pg-line:#cbd9e8; --pg-accent:#175d98; color-scheme:light; }
+  html[data-appearance='sepia'] body.page { --pg-bg:#f6eedf; --pg-card:#fffbf2; --pg-ink:#30291e; --pg-muted:#65553d; --pg-line:#d8c9b1; --pg-accent:#175d98; color-scheme:light; }
+  html[data-appearance] body.page .page-head .brand { color:var(--pg-ink); }
+  html[data-appearance] body.page .page-head nav a[aria-current='page'] { color:var(--pg-ink); }
+  html[data-ui-accent='green'] body.page { --pg-accent:#8bd0bb; }
+  html[data-ui-accent='gold'] body.page { --pg-accent:#e8c47f; }
+  html[data-ui-accent='purple'] body.page { --pg-accent:#cfb8f0; }
+  html:is([data-appearance='light'],[data-appearance='sepia'])[data-ui-accent='green'] body.page { --pg-accent:#286657; }
+  html:is([data-appearance='light'],[data-appearance='sepia'])[data-ui-accent='gold'] body.page { --pg-accent:#87501e; }
+  html:is([data-appearance='light'],[data-appearance='sepia'])[data-ui-accent='purple'] body.page { --pg-accent:#69428d; }
+  html[data-ui-density='compact'] .page-main { padding-block-start:26px; }
+  html[data-ui-density='compact'] .page .card { padding:12px; }
+  html[data-ui-motion='off'] *,html[data-ui-motion='off'] *::before,html[data-ui-motion='off'] *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .study-workspace-nav { display:flex; flex-wrap:wrap; gap:12px 24px; border-block:1px solid var(--pg-line); margin:28px 0; padding:14px 0; }
+  .study-notes :is(#notesH,#words,#sheet,#publishedSheets), #shnayimMikra { scroll-margin-top:120px; }
+  .study-chavruta .chav { max-width:1240px; gap:30px; }
+  .study-chavruta .room-item { background:var(--pg-card); color:var(--pg-ink); border-radius:6px; }
+  .study-chavruta .room-item[aria-current='true'] { border-color:var(--pg-accent); background:var(--pg-card); }
+  .study-chavruta #log { background:var(--pg-bg); border-radius:8px; }
+  .study-chavruta .msg .bubble { background:var(--pg-card); color:var(--pg-ink); }
+  .study-chavruta .msg.mine .bubble { background:#175d98; color:white; }
+  .study-chavruta .msg .ref { color:var(--pg-accent); }
+  .shnayim-verse { padding:18px 0; border-bottom:1px solid var(--pg-line); }
+  .shnayim-verse h3 { font-size:14px; color:var(--pg-muted); }
+  .shnayim-reading { padding:14px 0; }
+  .shnayim-reading label { display:flex; align-items:center; gap:8px; }
+  .shnayim-reading input { accent-color:var(--pg-accent); width:18px; height:18px; }
+  .shnayim-reading p { margin:8px 0; }
+  .shnayim-reading:has(input:checked) { border-inline-start:3px solid var(--pg-accent); padding-inline-start:12px; }
+  .study-phrase-nav { display:grid; grid-template-columns:1fr 1fr; padding-bottom:14px; border-bottom:1px solid var(--rule); }
+  .study-mark-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tool-panel[data-study-tool] :is(#toolContent,#toolBody) { display:flex; flex-direction:column; gap:12px; overflow-wrap:anywhere; }
+  .tool-panel[data-study-tool] :is(#toolContent,#toolBody)>p { margin:0 0 4px; }
+  .tool-panel[data-study-tool] :is(#toolContent,#toolBody) textarea { min-height:140px; border-radius:6px; }
+  .tool-panel[data-study-tool='sync'] input[type='file'] { max-width:100%; padding:16px 8px; border:1px dashed var(--accent); }
+  .tool-panel[data-study-tool='sync'] audio { min-height:45px; max-width:100%; }
+  .tool-panel[data-study-tool='flowcharts'] .study-line-node { text-align:start; direction:rtl; border-inline-start:3px solid var(--accent); margin:0 0 5px; }
+  .tool-panel[data-study-tool='flowcharts'] .argument-flow { margin:0; }
+  .tool-panel[data-study-tool] .tool-list a { overflow-wrap:anywhere; }
+  @media (max-width:800px) { .study-chavruta .chav { gap:18px; } }
+}
