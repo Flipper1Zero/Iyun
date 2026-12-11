@@ -102,6 +102,8 @@ jobs:
         run: npm run test:access
       - name: The deploy removes draft annotation files from the site
         run: npm run test:upload-stale
+      - name: English text clean-up
+        run: npm run test:tidy-en
       - name: The not-found page has the site bar and search
         run: npm run test:notfound
       - name: No page uses an id twice

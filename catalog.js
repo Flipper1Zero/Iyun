@@ -209,7 +209,8 @@ window.IYUN_CATALOG = {
         "Arakhin",
         "Temurah",
         "Keretot",
-        "Me'ilah"
+        "Me'ilah",
+        "Tamid"
       ]
     },
     {
