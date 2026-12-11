@@ -159,7 +159,9 @@ try {
       (await fetch(BASE + '/texts/daf/')).status === 200
   );
   {
-    const q = await c1.newPage();
+    // its own context, b/c signing in makes every later page in the same context reload once to show the account's data, which races the next goto
+    const cReview = await ctx();
+    const q = await cReview.newPage();
     await q.goto(BASE + '/review.html');
     await wait(1200);
     ok(
@@ -212,6 +214,7 @@ try {
       /signoff-Shabbat-10a\.json/.test(dl.suggestedFilename())
     );
     await q.close();
+    await cReview.close();
   }
   {
     const q = await c1.newPage();
