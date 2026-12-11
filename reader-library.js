@@ -265,7 +265,8 @@
       });
       wrap.append(col);
     });
-    body.append(wrap);
+    const filter=document.createElement('input');filter.type='search';filter.className='reader-library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');body.append(filter,wrap);
+    filter.addEventListener('input',()=>{const q=filter.value.toLowerCase().trim();wrap.querySelectorAll('.reader-library-group').forEach(g=>{g.querySelectorAll('button').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);});g.hidden=![...g.querySelectorAll('button')].some(b=>!b.hidden);});});
   }
   async function showBook(book, group) {
     const current = ++version;
