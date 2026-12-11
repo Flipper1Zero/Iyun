@@ -90,6 +90,15 @@
     root.dataset.uiMotion = prefs.motion === false ? 'off' : 'on';
   }
   applyAppearance();
+  // Shared pages link back to the appearance panel; reader-specific controls remain intact.
+  const footer = document.querySelector('.page-foot, .site-footer');
+  if (footer && !document.body.classList.contains('iyun-redesign')) {
+    const link = document.createElement('a');
+    link.href = 'index.html#appearance';
+    link.textContent = document.documentElement.lang === 'he' ? 'עיצוב' : 'Appearance';
+    link.className = 'workspace-appearance-link';
+    footer.append(document.createTextNode(' · '), link);
+  }
   window.addEventListener('iyun:appearance', applyAppearance);
   window.addEventListener('storage', function(e) { if(e.key === 'iyun-home-design-v1' || e.key === null) applyAppearance(); });
 })();
