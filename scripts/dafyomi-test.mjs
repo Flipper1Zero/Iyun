@@ -391,11 +391,19 @@ try {
     'a missing time makes no file',
     (await page.evaluate(() => window.IYUN_DAFYOMI.makeIcs('', 'http://x/'))) === null
   );
+  await page.waitForSelector('#shnayimWorkspace:not([hidden])', {timeout:15000});
+  ok('Shnayim Mikra uses the weekly calendar range', (await page.textContent('#shnayimStatus')).includes(cal.parasha['2026-03-14'].ref));
+  ok('the weekly text has a double reading and Onkelos', (await page.locator('.shnayim-verse').first().locator('input[type=checkbox]').count())===3);
+  const firstReading=page.locator('.shnayim-verse').first().locator('input[type=checkbox]').first();
+  await firstReading.check();
+  await page.reload();
+  await page.waitForSelector('#shnayimWorkspace:not([hidden])', {timeout:15000});
+  ok('weekly reading progress persists', await firstReading.isChecked());
   // Daf Yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
   await page.goto(BASE + '/index.html');
   ok(
-    'the home hero links to the Daf Yomi page',
-    (await page.$$eval('.hero-shortcuts a[href="daf-yomi.html"]', (a) => a.length)) === 1
+    'the daily learning section links to the current daf',
+    (await page.getAttribute('#todayDaf','href')).includes('.html') && (await page.textContent('#todayDaf')).includes('Daf Yomi')
   );
   ok(
     'and so does the header menu',
