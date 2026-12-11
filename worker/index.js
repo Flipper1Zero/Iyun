@@ -557,9 +557,12 @@ async function api(req, env) {
     const owned = (
       await env.DB.prepare('SELECT id FROM rooms WHERE owner_id=?').bind(u.id).all()
     ).results.map((x) => x.id);
-    const mates = [];
-    for (const rid of owned)
-      for (const x of await roomUsers(env, rid)) if (x !== u.id) mates.push([x, rid]);
+    // lookups run in parallel b/c one query per owned room in turn adds a round trip each for a teacher with many rooms
+    const memberLists = await Promise.all(owned.map((rid) => roomUsers(env, rid))),
+      mates = [];
+    owned.forEach((rid, i) => {
+      for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
+    });
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     await env.DB.batch([
       env.DB.prepare('DELETE FROM messages WHERE user_id=?').bind(u.id),

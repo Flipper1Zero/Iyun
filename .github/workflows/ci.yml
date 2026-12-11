@@ -1,6 +1,8 @@
 name: CI
 
-# builds the text library from the open dataset, checks every catalog title opens (or is marked unavailable), then runs the api, accessibility and browser smoke tests
+# builds the text library from the open dataset once, then runs the checks in parallel jobs
+# the built library is packed into one artifact that every test job unpacks, so no job rebuilds it
+# the job named build is the one required check: it passes only when every job above it passed
 on:
   pull_request:
   push:
@@ -12,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  library:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -37,7 +39,7 @@ jobs:
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
-      # saved even on failure so a retry doesnt re-download everything
+      # saved even on failure so a retry doesn't re-download everything
       - name: Save downloaded source files (even if a later step fails)
         if: always()
         uses: actions/cache/save@v4
@@ -48,29 +50,50 @@ jobs:
         run: npm run verify
       - name: Verify Shakla v'Tarya annotations
         run: npm run verify:annotations
+      - name: Assemble the deployable site
+        run: npm run build:site
+      # the index files are rewritten by the build and are tracked in git, so they travel with the library
+      - name: Pack the built library for the test jobs
+        run: tar -cf "$RUNNER_TEMP/library.tar" texts dist annotations/index.json annotations/review-state.json scripts/name-resolution.json
+      - name: Upload the built library
+        uses: actions/upload-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  # tests that need the built library but no browser
+  unit:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Service worker precache covers every page's scripts and styles
         run: npm run check:precache
       - name: Page metadata is in sync
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
         run: npm run test:api
-      - name: Assemble the deployable site
-        run: npm run build:site
       - name: Daf jump parser tests
         run: npm run test:jump
       - name: Source sheet draft tests
         run: npm run test:sheet-draft
       - name: Translation strip typography tests
         run: npm run test:typography
-      # playwright isnt in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
-        run: npm run test:overflow
-      - name: Pages still work when browser storage is blocked, full or corrupt
-        run: npm run test:storage
       - name: The public build ships no draft annotations
         run: npm run test:public-build
       - name: Nach Yomi and Amud Yomi match their published schedules
@@ -81,10 +104,6 @@ jobs:
         run: npm run test:zmanim
       - name: Verb forms are matched to their roots by spelling rules
         run: npm run test:lexicon-roots
-      - name: Accessibility (axe-core, serious and critical issues fail)
-        run: npm run test:a11y
-      - name: Text spacing and focus not obscured (WCAG 1.4.12 and 2.4.11)
-        run: npm run test:wcag
       - name: The saved-words list keeps, dedupes and exports safely
         run: npm run test:words
       - name: The commentary index lists the right commentaries and amudim
@@ -93,38 +112,238 @@ jobs:
         run: npm run test:glossary
       - name: Grammar tags of the Hebrew Bible are read correctly
         run: npm run test:oshb
-      - name: Verb stems practice
-        run: npm run test:verbs
-      - name: Top bars, home page, Control Center and book reader layout
-        run: npm run test:ux
-      - name: Keyboard-only use and offline
-        run: npm run test:access
-      - name: The deploy removes draft annotation files from the site
-        run: npm run test:upload-stale
       - name: English text clean-up
         run: npm run test:tidy-en
       - name: The not-found page has the site bar and search
         run: npm run test:notfound
-      - name: Motion is quick, light and optional
-        run: npm run test:motion
-      - name: The sheet editor writes, moves, undoes, saves and shares
-        run: npm run test:write
-      - name: The daf prints one amud to a page
-        run: npm run test:print
       - name: No page uses an id twice
         run: npm run test:ids
-      - name: The daf reader does not wait for its files in a line
-        run: npm run test:dafload
+      - name: The deploy removes draft annotation files from the site
+        run: npm run test:upload-stale
+      - name: Review scripts (AI checks never approve, sign off, reopen)
+        run: npm run test:review
+      - name: Shnayim Mikra weekly portions match the Torah text
+        run: npm run test:shnayim
+
+  # browser shards, each one installs chromium (cached) and runs its share of the browser tests
+  browser-1:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+      - name: Cache the Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # playwright isn't in package.json, so it is installed only here
+      - name: Install browser for smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Top bars, home page, Control Center and book reader layout
+        run: npm run test:ux
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-1
+          path: .smoke/
+          if-no-files-found: ignore
+
+  browser-2:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+      - name: Cache the Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # playwright isn't in package.json, so it is installed only here
+      - name: Install browser for smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
       - name: Smoke tests
         run: npm run smoke
+      - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
+        run: npm run test:overflow
       - name: Learning progress (resume, checklist, sync between devices)
         run: npm run test:progress
       - name: Search across every tractate, from the keyboard
         run: npm run test:search
       - name: Offline tractates
         run: npm run test:packs
+      - name: Notes (folders, tags, search, export and import)
+        run: npm run test:notes
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-2
+          path: .smoke/
+          if-no-files-found: ignore
+
+  browser-3:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+      - name: Cache the Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # playwright isn't in package.json, so it is installed only here
+      - name: Install browser for smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Accessibility (axe-core, serious and critical issues fail)
+        run: npm run test:a11y
+      - name: Text spacing and focus not obscured (WCAG 1.4.12 and 2.4.11)
+        run: npm run test:wcag
+      - name: Reading-mode tabs (Gemara, Rashi, Tosafot, All)
+        run: npm run test:panes
+      - name: Markup status badge (draft, AI-checked, reviewed by a person)
+        run: npm run test:chip
+      - name: Night and sepia theme contrast
+        run: npm run test:themes
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-3
+          path: .smoke/
+          if-no-files-found: ignore
+
+  browser-4:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+      - name: Cache the Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # playwright isn't in package.json, so it is installed only here
+      - name: Install browser for smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Pages still work when browser storage is blocked, full or corrupt
+        run: npm run test:storage
+      - name: Keyboard-only use and offline
+        run: npm run test:access
+      - name: Citation search and daf navigation (Berachos 46a in every spelling, Back/Forward)
+        run: npm run test:cite
+      - name: Rashi script page (Test yourself)
+        run: npm run test:letters
+      - name: Account dialog and page, contact page
+        run: npm run test:account
+      - name: Home page (daily cards, featured pages, library)
+        run: npm run test:home
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-4
+          path: .smoke/
+          if-no-files-found: ignore
+
+  browser-5:
+    needs: library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download the built library
+        uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Unpack the built library
+        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+      - name: Cache the Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # playwright isn't in package.json, so it is installed only here
+      - name: Install browser for smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
       - name: Print layouts per kind of text (rema, responsa, tosefta)
         run: npm run test:layout
+      - name: The daf prints one amud to a page
+        run: npm run test:print
+      - name: The daf reader does not wait for its files in a line
+        run: npm run test:dafload
+      - name: The sheet editor writes, moves, undoes, saves and shares
+        run: npm run test:write
+      - name: Motion is quick, light and optional
+        run: npm run test:motion
       - name: Compare page (two texts side by side)
         run: npm run test:compare
       - name: Dictionary builder + tap-a-word card (fixtures only)
@@ -137,32 +356,29 @@ jobs:
         run: npm run test:classroom
       - name: Phrase notes (pick, save, re-anchor, detach, export, import)
         run: npm run test:pnotes
-      - name: Reading-mode tabs (Gemara, Rashi, Tosafot, All)
-        run: npm run test:panes
-      - name: Markup status badge (draft, AI-checked, reviewed by a person)
-        run: npm run test:chip
-      - name: Night and sepia theme contrast
-        run: npm run test:themes
-      - name: Citation search and daf navigation (Berachos 46a in every spelling, Back/Forward)
-        run: npm run test:cite
-      - name: Review scripts (AI checks never approve, sign off, reopen)
-        run: npm run test:review
+      - name: Verb stems practice
+        run: npm run test:verbs
       - name: Study tools (flowchart editor, audio sync, media links, conversation, workspace)
         run: npm run test:tools
-      - name: Notes (folders, tags, search, export and import)
-        run: npm run test:notes
-      - name: Shnayim Mikra weekly portions match the Torah text
-        run: npm run test:shnayim
-      - name: Rashi script page (Test yourself)
-        run: npm run test:letters
-      - name: Account dialog
-        run: npm run test:account
-      - name: Home page (daily cards, featured pages, library)
-        run: npm run test:home
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-screenshots
+          name: smoke-screenshots-5
           path: .smoke/
           if-no-files-found: ignore
+
+  # the one required check, its name stays build so branch protection keeps working
+  build:
+    name: build
+    if: always()
+    needs: [library, unit, browser-1, browser-2, browser-3, browser-4, browser-5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        run: |
+          for r in "${{ needs.library.result }}" "${{ needs.unit.result }}" "${{ needs.browser-1.result }}" "${{ needs.browser-2.result }}" "${{ needs.browser-3.result }}" "${{ needs.browser-4.result }}" "${{ needs.browser-5.result }}"; do
+            if [ "$r" != success ]; then echo "A CI job ended with: $r"; exit 1; fi
+          done
+          echo "All CI jobs passed."
