@@ -797,11 +797,12 @@ footer button {
 .menu-toggle {
   transform: none;
 }
-.menu-logo {
+/* the books mark (three spines and a leaning book) on the library button; the button itself is turned a quarter for the old bars icon, so the mark is turned back */
+.menu-toggle .logo-mark {
   width: 28px;
-  height: 28px;
+  height: 24px;
   display: block;
-  border-radius: 7px;
+  transform: rotate(-90deg);
 }
 .menu-lines {
   width: 24px;
