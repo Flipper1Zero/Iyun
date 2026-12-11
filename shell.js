@@ -255,7 +255,7 @@
     var safe = name.replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
-    return '<a class="signin" id="signIn" href="#account">' + safe + '</a>';
+    return '<a class="signin" id="signIn" href="#account" title="' + safe + '">' + safe + '</a>';
   }
   function headerHTML(currentPath) {
     var here = (currentPath || '').replace(/^\//, '') || 'index.html';
@@ -285,7 +285,7 @@
       '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
       navLinks() +
       (rememberedName()
-        ? '<a href="#signout" data-iy-mobile-signin>Sign out</a>'
+        ? '<a href="account.html" data-iy-mobile-signin>Account</a>'
         : '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a>') +
       '</nav>'
     );
@@ -388,6 +388,7 @@
       } catch (e) {}
       btn.removeAttribute('data-i18n');
       btn.textContent = c.user.name || 'Account';
+      btn.title = c.user.name || '';
       btn.href = '#account';
       btn.onclick = function (e) {
         e.preventDefault();
@@ -395,13 +396,11 @@
       };
       var m = document.querySelector('[data-iy-mobile-signin]');
       if (m) {
+        // on a very narrow phone the name button is hidden, so this link is the way to the account page (it has Sign out on it)
         m.removeAttribute('data-i18n');
-        m.textContent = 'Sign out';
-        m.href = '#signout';
-        m.onclick = function (e) {
-          e.preventDefault();
-          c.signOut();
-        };
+        m.textContent = 'Account';
+        m.href = 'account.html';
+        m.onclick = null;
       }
     });
   }
@@ -430,6 +429,7 @@
         });
       return n;
     }
+    var onMove = null;
     var account = item('a', 'Account and settings', 'account.html');
     var notes = item('a', 'My notes', 'notes.html');
     var groups = item('a', 'Chaburahs', 'chavruta.html#chaburahs');
@@ -450,15 +450,22 @@
     function close() {
       menu.remove();
       document.removeEventListener('click', away, true);
-      window.removeEventListener('resize', close);
-      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', onMove);
+      window.removeEventListener('scroll', onMove, true);
     }
     function away(e) {
       if (!menu.contains(e.target) && !anchor.contains(e.target)) close();
     }
+    // a phone fires a small scroll and resize when a menu opens or its address bar moves, which used to close the menu at once, so only a real scroll or a width change closes it
+    var startY = window.scrollY,
+      startW = window.innerWidth;
+    onMove = function (e) {
+      if (e && e.target && e.target.nodeType === 1 && menu.contains(e.target)) return;
+      if (Math.abs(window.scrollY - startY) > 24 || window.innerWidth !== startW) close();
+    };
     document.addEventListener('click', away, true);
-    window.addEventListener('resize', close);
-    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', onMove);
+    window.addEventListener('scroll', onMove, true);
     menu.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         close();
