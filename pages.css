@@ -596,3 +596,25 @@ body.iy.page .page-main p.heb-line { font-size: 36px; line-height: 1.7; color: v
 body.iy.page .page-main p.heb-line.heb-print { font-size: 32px; }
 body.iy.page .changelog h2 { margin-top: 32px; }
 body.iy.page .changelog h3 { margin: 22px 0 8px; }
+
+/* ---- account page ---- */
+body.iy.page .account-page { max-width: 720px; }
+body.iy.page .acct-card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 16px; margin: 0 0 18px; background: var(--paper); }
+body.iy.page .acct-card h2 { margin: 0 0 12px; font-size: 20px; }
+body.iy.page .acct-card h3 { margin: 18px 0 8px; font-size: 16px; }
+body.iy.page .acct-form { display: grid; gap: 12px; justify-items: start; }
+body.iy.page .acct-form label { display: grid; gap: 6px; width: min(360px, 100%); font-size: 13px; color: var(--muted); }
+body.iy.page .acct-form input, body.iy.page .acct-card #deletePw { width: min(360px, 100%); padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+body.iy.page .acct-line { display: flex; gap: 12px; align-items: baseline; margin: 0; font-size: 14px; }
+body.iy.page .acct-line span { color: var(--muted); font-size: 13px; width: 48px; }
+body.iy.page .acct-card .role-row { margin: 18px 0 0; border: 0; padding: 0; display: grid; gap: 8px; }
+body.iy.page .acct-card .role-row legend { font-size: 13px; color: var(--muted); padding: 0; margin-bottom: 6px; }
+body.iy.page .acct-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+body.iy.page .acct-links a, body.iy.page .acct-links button { display: inline-block; padding: 8px 0; color: var(--accent); }
+body.iy.page .acct-more { margin-inline-start: 14px; }
+body.iy.page .acct-card .small.is-bad, body.iy.page .acct-form .small.is-bad { color: #f0a2ad; }
+body.iy.page .acct-form .small { min-height: 1.2em; }
+body.iy.page .acct-card .role-row label { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ink); font-weight: 400; }
+body.iy.page .acct-card .role-row input { width: 16px; height: 16px; margin: 0; }
+body.iy.page .acct-form { gap: 10px; }
+body.iy.page .acct-form .small { margin: 0; }

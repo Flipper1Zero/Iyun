@@ -101,8 +101,17 @@
     return lib.section(rec, item);
   }
   const maybe = (p) => p.catch(() => null);
+  // Splits text at a word near the given length, so one commentary can run down a column and continue under the Gemara.
+  const splitAt = (s, n) => {
+    s = strip(s);
+    if (s.length <= n) return [s, ''];
+    const cut = s.lastIndexOf(' ', n);
+    return [s.slice(0, cut), s.slice(cut + 1)];
+  };
+  const textOf = (sec, from, to) => (sec ? sec.he.slice(from, to).map(strip).filter(Boolean).join(' ') : '');
   const previews = {
-    // Same arrangement as the daf: Tosafot outside, the Gemara in the middle, Rashi on the binding side (right on amud a).
+    // The daf as printed: the Gemara in the middle, Rashi on the binding side (right on amud a) and Tosafot outside,
+    // both of them carrying on under the Gemara in two columns.
     async gemara(host) {
       const [main, rashi, tos] = await Promise.all([
         sectionOf('Berakhot', '2a'),
@@ -110,49 +119,72 @@
         maybe(sectionOf('Tosafot on Berakhot', '2a')),
       ]);
       if (!main.he.length) throw new Error('no text');
-      const sides = host.querySelectorAll('.mini-side p');
-      host.querySelector('.mini-main p').textContent = clip(main.he.slice(0, 2).join(' '), 150);
-      if (tos && tos.he.length) sides[0].textContent = clip(tos.he[0], 80);
-      if (rashi && rashi.he.length) sides[1].textContent = clip(rashi.he[0], 40);
+      const put = (part, text) => {
+        const p = host.querySelector('[data-part="' + part + '"] p');
+        if (p && text) p.textContent = text;
+      };
+      host.querySelector('.daf-gem p').textContent = clip(textOf(main, 0, 3), 280);
+      const [t1, t2] = splitAt(textOf(tos, 0, 3), 330);
+      const [r1, r2] = splitAt(textOf(rashi, 0, 4), 290);
+      put('tos1', t1);
+      put('tos2', clip(t2 || textOf(tos, 3, 5), 300));
+      put('ras1', r1);
+      put('ras2', clip(r2 || textOf(rashi, 4, 8), 300));
     },
+    // A Chumash page: the Hebrew with its verse numbers on the right, the translation facing it.
     async chumash(host) {
       const [he, rashi] = await Promise.all([sectionOf('Genesis', '1'), maybe(sectionOf('Rashi on Genesis', '1'))]);
       if (!he.he.length) throw new Error('no text');
-      host.replaceChildren();
-      const title = document.createElement('h3');
-      title.textContent = 'בראשית';
-      host.append(title);
-      he.he.slice(0, 2).forEach((v, i) => {
+      const heCol = host.querySelector('.chumash-he'),
+        enCol = host.querySelector('.chumash-en');
+      heCol.replaceChildren();
+      enCol.replaceChildren();
+      const count = Math.min(3, he.he.length);
+      for (let i = 0; i < count; i++) {
         const p = document.createElement('p');
         const n = document.createElement('span');
         n.className = 'vnum';
         n.textContent = VERSE[i];
-        p.append(n, clip(v, 70));
-        host.append(p);
-      });
-      const note = document.createElement('div');
-      note.className = 'mini-comment';
-      const en = he.en[0] && strip(he.en[0]);
-      const label = document.createElement('b');
-      if (en) {
-        label.textContent = 'Translation 1:1';
-        note.append(label, ' ', Object.assign(document.createElement('span'), { dir: 'ltr', textContent: clip(en, 110) }));
-        host.append(note);
-      } else if (rashi && rashi.he.length) {
-        label.textContent = 'רש״י';
-        note.append(label, ' ', clip(rashi.he[0], 90));
-        host.append(note);
+        p.append(n, clip(he.he[i], 80));
+        heCol.append(p);
+        const en = he.en[i] && strip(he.en[i]);
+        if (en) {
+          const q = document.createElement('p');
+          const m = document.createElement('span');
+          m.className = 'vnum';
+          m.textContent = String(i + 1);
+          q.append(m, clip(en, 96));
+          enCol.append(q);
+        }
       }
+      if (!enCol.childNodes.length) {
+        host.classList.add('no-en');
+        if (rashi && rashi.he.length) {
+          const note = document.createElement('p');
+          note.className = 'chumash-rashi';
+          const b = document.createElement('b');
+          b.textContent = 'רש״י ';
+          note.append(b, clip(rashi.he[0], 120));
+          heCol.append(note);
+        }
+      } else host.classList.remove('no-en');
     },
+    // A page of the Mishneh Torah: the work, the book, the chapter, then the halachot with their letters.
     async rambam(host) {
       const data = await sectionOf('Mishneh Torah, Foundations of the Torah', '1');
       if (!data.he.length) throw new Error('no text');
-      const p = host.querySelector('p');
-      p.replaceChildren();
-      const n = document.createElement('span');
-      n.className = 'vnum';
-      n.textContent = 'א';
-      p.append(n, clip(data.he[0], 140));
+      const list = host.querySelector('.rambam-list');
+      list.replaceChildren();
+      data.he.slice(0, 3).forEach((t, i) => {
+        const li = document.createElement('li');
+        const n = document.createElement('span');
+        n.className = 'vnum';
+        n.textContent = VERSE[i];
+        const p = document.createElement('p');
+        p.textContent = clip(t, i === 0 ? 150 : 110);
+        li.append(n, p);
+        list.append(li);
+      });
     },
   };
   const loaded = new Set();
@@ -163,7 +195,9 @@
     loaded.add(index);
     try {
       await previews[host.dataset.preview](host);
+      host.classList.add('is-ready');
     } catch (e) {
+      host.classList.add('is-ready'); // the opening text already in the page is shown instead
       // The excerpt already in the page stays; it is the same opening text.
       loaded.delete(index);
     }
@@ -260,6 +294,8 @@
   );
 
   fill(0);
+  // if the library is slow or missing, the opening text already on the page is shown anyway
+  setTimeout(() => stack.querySelectorAll('[data-preview]').forEach((h) => h.classList.add('is-ready')), 2500);
   // Load the others quietly once the page is idle, so the first turn already shows real text.
   const later = () => {
     fill(1);

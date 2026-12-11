@@ -158,6 +158,8 @@ jobs:
         run: npm run test:letters
       - name: Account dialog
         run: npm run test:account
+      - name: Home page (daily cards, featured pages, library)
+        run: npm run test:home
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

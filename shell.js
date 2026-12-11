@@ -226,6 +226,9 @@
     '<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
     '<symbol id="book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
     '<symbol id="calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
+    '<symbol id="daf" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M5.5 7v10M18.5 7v10"/></symbol>' +
+    '<symbol id="torah" viewBox="0 0 24 24"><rect x="2" y="4" width="3" height="16" rx="1.5"/><rect x="19" y="4" width="3" height="16" rx="1.5"/><path d="M5 6h14v12H5M9 10h6M9 14h6"/></symbol>' +
+    '<symbol id="mishnah" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/></symbol>' +
     '<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
     '<symbol id="pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
     '<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
@@ -420,31 +423,58 @@
     var menu = el('div', 'iy-menu');
     menu.id = 'iyAccountMenu';
     menu.setAttribute('role', 'menu');
-    var out = el('button', null, 'Sign out');
-    out.type = 'button';
-    out.setAttribute('role', 'menuitem');
-    out.onclick = function () {
+    var who = el('div', 'iy-menu-who');
+    who.append(el('strong', null, (cloud.user && cloud.user.name) || 'Account'));
+    if (cloud.user && cloud.user.email) who.append(el('small', null, cloud.user.email));
+    function item(tag, label, href, onclick) {
+      var n = el(tag, null, label);
+      n.setAttribute('role', 'menuitem');
+      if (tag === 'a') n.href = href;
+      else n.type = 'button';
+      if (onclick)
+        n.addEventListener('click', function (e) {
+          e.preventDefault();
+          close();
+          onclick();
+        });
+      return n;
+    }
+    var account = item('a', 'Account and settings', 'account.html');
+    var notes = item('a', 'My notes', 'notes.html');
+    var groups = item('a', 'Chaburahs', 'chavruta.html#chaburahs');
+    var look = item('button', 'Appearance', null, openSettings);
+    var out = item('button', 'Sign out', null, function () {
       cloud.signOut();
-    };
-    var notes = el('a', null, 'My notes');
-    notes.href = 'notes.html';
-    notes.setAttribute('role', 'menuitem');
-    menu.append(notes, out);
-    anchor.after(menu);
+    });
+    out.classList.add('iy-menu-out');
+    menu.append(who, account, notes, groups, look, out);
+    document.body.append(menu);
+    // fixed under the button, its edge lined up with the button's, and kept on screen
+    var r = anchor.getBoundingClientRect(),
+      rtl = document.documentElement.dir === 'rtl';
+    menu.style.top = Math.round(r.bottom + 8) + 'px';
+    var w = menu.offsetWidth;
+    var left = rtl ? r.left : r.right - w;
+    menu.style.left = Math.max(8, Math.min(left, window.innerWidth - w - 8)) + 'px';
+    function close() {
+      menu.remove();
+      document.removeEventListener('click', away, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', close, true);
+    }
     function away(e) {
-      if (!menu.contains(e.target) && e.target !== anchor) {
-        menu.remove();
-        document.removeEventListener('click', away, true);
-      }
+      if (!menu.contains(e.target) && !anchor.contains(e.target)) close();
     }
     document.addEventListener('click', away, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', close, true);
     menu.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        menu.remove();
+        close();
         anchor.focus();
       }
     });
-    out.focus({ preventScroll: true });
+    account.focus({ preventScroll: true });
   }
 
   // ---- settings dialog ------------------------------------------------------------------------

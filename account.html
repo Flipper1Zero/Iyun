@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your account · Iyun</title>
+    <meta name="description" content="Manage your Iyun account: name, role, password and your data." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#112442" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main account-page">
+      <h1>Your account</h1>
+      <div id="acctSignedOut" hidden>
+        <p>Sign in to manage your account, sync your notes and marks, and join groups.</p>
+        <p><a class="btn" href="index.html#signin">Sign in</a></p>
+      </div>
+      <div id="acctSignedIn" hidden>
+        <section class="acct-card" aria-labelledby="acct-profile">
+          <h2 id="acct-profile">Profile</h2>
+          <form id="acctNameForm" class="acct-form" novalidate>
+            <label>Name<input id="acctName" autocomplete="name" maxlength="80" /></label>
+            <p class="acct-line"><span>Email</span><strong id="acctEmail"></strong></p>
+            <button class="btn secondary" type="submit">Save name</button>
+            <span id="acctNameMsg" class="small" role="status"></span>
+          </form>
+          <fieldset class="role-row" id="acctRoleRow">
+            <legend>I am a</legend>
+            <label><input type="radio" name="acctRole" value="student" /> Student <span lang="he">(תלמיד)</span></label>
+            <label><input type="radio" name="acctRole" value="rebbe" /> Rebbe or teacher <span lang="he">(רב)</span></label>
+            <label><input type="radio" name="acctRole" value="learner" /> Independent learner</label>
+          </fieldset>
+          <p class="small" id="acctRoleMsg" role="status"></p>
+        </section>
+        <section class="acct-card" aria-labelledby="acct-learning">
+          <h2 id="acct-learning">Your learning</h2>
+          <ul class="acct-links">
+            <li><a href="notes.html">My notes</a></li>
+            <li><a href="chavruta.html#chaburahs">Chaburahs and classrooms</a></li>
+            <li><button type="button" class="text-button" id="acctAppearance">Appearance</button></li>
+          </ul>
+        </section>
+        <section class="acct-card" aria-labelledby="acct-password">
+          <h2 id="acct-password">Password</h2>
+          <form id="acctPwForm" class="acct-form" novalidate>
+            <label>Current password<input id="acctPwOld" type="password" autocomplete="current-password" /></label>
+            <label>New password<input id="acctPwNew" type="password" autocomplete="new-password" minlength="8" /></label>
+            <button class="btn secondary" type="submit">Change password</button>
+            <span id="acctPwMsg" class="small" role="status"></span>
+          </form>
+          <p class="small">Changing it signs you out on your other devices.</p>
+        </section>
+        <section class="acct-card" aria-labelledby="acct-data">
+          <h2 id="acct-data">Your data</h2>
+          <p class="small">Everything the site holds about you, as one file. It does not include your password.</p>
+          <p><a class="btn secondary" href="/api/account/export" download>Download my data</a>
+            <a class="acct-more" href="privacy.html">Privacy notice</a></p>
+          <div id="deleteBox" hidden>
+            <h3>Delete my account</h3>
+            <p class="small" id="deleteWho"></p>
+            <label for="deletePw">Confirm with your password</label>
+            <input id="deletePw" type="password" autocomplete="current-password" />
+            <p><button class="btn danger" id="deleteBtn" type="button">Delete my account and data</button>
+              <span id="deleteMsg" role="status" class="small"></span></p>
+          </div>
+          <p class="small" id="deleteHint" hidden></p>
+        </section>
+        <p><button class="btn secondary" id="acctSignOut" type="button">Sign out</button></p>
+      </div>
+    </main>
+    <div data-iy-footer></div>
+    <script src="i18n.js"></script>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="privacy-delete.js"></script>
+    <script src="account.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

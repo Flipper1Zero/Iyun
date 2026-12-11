@@ -3,9 +3,12 @@
   if (!C) return;
   C.ready.then(function (c) {
     if (!c.available || !c.user) return;
-    document.getElementById('exportBox').hidden = false;
-    document.getElementById('deleteBox').hidden = false;
-    document.getElementById('deleteHint').hidden = true;
+    ['exportBox', 'deleteBox'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) e.hidden = false;
+    });
+    var hint = document.getElementById('deleteHint');
+    if (hint) hint.hidden = true;
     document.getElementById('deleteWho').textContent = 'Signed in as ' + c.user.name + '.';
     document.getElementById('deleteBtn').addEventListener('click', function () {
       var msg = document.getElementById('deleteMsg'),

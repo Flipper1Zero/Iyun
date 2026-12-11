@@ -529,6 +529,35 @@ async function api(req, env) {
       { 'content-disposition': 'attachment; filename="iyun-my-data.json"' }
     );
   }
+  if (p === '/api/account' && m === 'PATCH') {
+    const d = await body(req),
+      name = String(d.name || '').trim();
+    if (name.length < 1 || name.length > 80) return fail(400, 'Enter a name of up to 80 characters.');
+    await env.DB.prepare('UPDATE users SET name=? WHERE id=?').bind(name, u.id).run();
+    return json(200, { user: { id: u.id, email: u.email, name } });
+  }
+  // Changes the password after checking the current one. Every other signed-in device is signed out.
+  if (p === '/api/account/password' && m === 'POST') {
+    if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
+    const d = await body(req),
+      next = String(d.newPassword || ''),
+      row = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
+    if (!row || !same(await hashPw(String(d.password || ''), row.salt), row.hash))
+      return fail(401, 'Your current password is incorrect.');
+    if (next.length < 8 || next.length > 200)
+      return fail(400, 'The new password needs at least eight characters.');
+    const salt = rand(24),
+      hash = await hashPw(next, salt),
+      keep = cookie(req, COOKIE);
+    await env.DB.batch([
+      env.DB.prepare('UPDATE users SET salt=?,hash=? WHERE id=?').bind(salt, hash, u.id),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').bind(
+        u.id,
+        keep ? await sha(keep) : ''
+      ),
+    ]);
+    return json(200, { ok: true });
+  }
   if (p === '/api/account' && m === 'DELETE') {
     if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
     const d = await body(req),

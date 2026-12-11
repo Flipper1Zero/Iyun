@@ -164,17 +164,26 @@
       $('libraryTabs').append(b);
     });
   }
+  let groupsWidth = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(groupsWidth);
+    groupsWidth = setTimeout(() => {
+      if (!$('library').hidden && !selected) renderGroups();
+    }, 160);
+  });
   function renderGroups() {
     const root = $('libraryBody');
     root.replaceChildren();
-    if (category.startsWith('Talmud')) root.append(talmudSubtabs());
+    // one slim bar above the lists: the Bavli / Yerushalmi switch and, for the Bavli, where you left off
+    const bar = document.createElement('div');
+    bar.className = 'library-bar';
+    if (category.startsWith('Talmud')) bar.append(talmudSubtabs());
     if (category === 'Talmud') {
       const resume = resumeLink('resume-row');
-      if (resume) root.append(resume);
+      if (resume) bar.append(resume);
     }
-    const filter=document.createElement('input');filter.type='search';filter.className='library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');
-    const groups=bookGroups();root.append(filter,groups);
-    filter.addEventListener('input',()=>{const q=normalizeQuery(filter.value);groups.querySelectorAll('.book-group').forEach(g=>{g.querySelectorAll('.book-button').forEach(b=>{b.hidden=!!q&&!normalizeQuery(b.textContent).includes(q);});g.hidden=![...g.querySelectorAll('.book-button')].some(b=>!b.hidden);});});
+    if (bar.childNodes.length) root.append(bar);
+    root.append(bookGroups());
     // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
     if (!window.IYUN_LIB.names)
       window.IYUN_LIB.load()
@@ -204,18 +213,35 @@
     });
     return sub;
   }
+  // The groups of a collection are packed into as many columns as fit the width, each group going under the shortest
+  // column so a small group (Taharot) fills a gap instead of sitting alone below. A long group splits into two inside its column.
   function bookGroups() {
     const wrap = document.createElement('div');
     wrap.className = 'book-groups';
-    (catalog[category] || []).forEach((group) => {
+    const groups = catalog[category] || [];
+    const width = Math.min(1240, Math.max(280, window.innerWidth - 48));
+    const count = Math.max(1, Math.min(groups.length, Math.floor((width + 24) / 200)));
+    wrap.style.setProperty('--cols', count);
+    const cols = Array.from({ length: count }, () => {
+      const c = document.createElement('div');
+      c.className = 'book-col';
+      c.size = 0;
+      return c;
+    });
+    groups.forEach((group) => {
       const col = document.createElement('div');
       col.className = 'book-group';
       const h = document.createElement('h2');
       h.textContent = group.group;
-      col.append(h);
-      group.books.forEach((book) => col.append(bookButton(book, group.group)));
-      wrap.append(col);
+      const list = document.createElement('div');
+      list.className = 'book-list' + (group.books.length > 12 && width / count >= 340 ? ' multi' : '');
+      group.books.forEach((book) => list.append(bookButton(book, group.group)));
+      col.append(h, list);
+      const target = cols.reduce((m, c) => (c.size < m.size ? c : m), cols[0]);
+      target.append(col);
+      target.size += 2 + (list.classList.contains('multi') ? Math.ceil(group.books.length / 2) : group.books.length);
     });
+    wrap.append(...cols);
     return wrap;
   }
   function bookButton(book, groupName) {
@@ -281,7 +307,9 @@
     if (!parasha?.ref) return;
     const m = /^(.*?)\s+(\d+)/.exec(parasha.ref);
     if (m) {
-      $('weeklyParasha').href = 'daf-yomi.html#shnayimMikra';
+      // straight to the text of the parasha: its first chapter in the Chumash
+      const hit = window.IYUN_BOOK_CITE && window.IYUN_BOOK_CITE.parseBookCite(m[1] + ' ' + m[2], catalog, window.IYUN_DAF_JUMP);
+      if (hit) $('weeklyParasha').href = bookTarget(hit.name, hit.category, m[2], hit.group);
       $('weeklyParasha').title = 'Weekly Parasha: ' + (parasha.name || parasha.ref);
     }
   }
@@ -663,8 +691,7 @@
     // Starts the MiniSearch load in the background. Results fall back to substring matching until it is ready.
     loadSearchIndex();
     if (!raw) {
-      $('searchHint').textContent =
-        'Search the book library by English or Hebrew name, or type Hebrew to search the text of every tractate.';
+      $('searchHint').textContent = '';
       resultsList?.reset();
       return;
     }
@@ -965,7 +992,7 @@
         // the choice is kept with the rest of the account's settings, so it follows the person to other devices
         const role = (document.querySelector('input[name=accountRole]:checked') || {}).value;
         try {
-          if (role) localStorage.setItem('iyun.profile.role', role);
+          if (role) localStorage.setItem('iyun.profile.role', JSON.stringify(role));
         } catch {}
       }
       $('accountStatus').textContent = 'Signed in. Your study data is syncing.';

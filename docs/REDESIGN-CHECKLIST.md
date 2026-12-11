@@ -95,6 +95,14 @@ wait in the keyboard-focus test.
   form); the role is stored on the device/account settings and only hides the classroom-creation option in the
   UI, it is not enforced by the server.
 
+- Second follow-up: daily-learning icons unique, Shnayim Mikra opens the text; featured cards drawn as a real daf,
+  Chumash and Rambam page (text fades in after load); library packed into columns with no filter box and a slim
+  Bavli/Yerushalmi + resume bar; search select arrow and idle hint fixed; header/close button hover and press
+  animation; account menu fixed under the button; new `account.html` (name, role, password, export, delete) with
+  `PATCH /api/account` and `POST /api/account/password` in both `server.js` and the Worker.
+  Page transitions are a plain fade of the main content; the cross-document view transition was removed because
+  Chromium aborted it with an error when the old page was still animating.
+
 ## Known gaps
 
 - The Sefarim and Daily-learning "workspace" pages of the prototype are not separate pages: the library is the

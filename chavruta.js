@@ -647,7 +647,12 @@
     // a student does not create classrooms; someone who has not said, or a rebbe, sees the option
     var role = '';
     try {
-      role = localStorage.getItem('iyun.profile.role') || '';
+      var raw = localStorage.getItem('iyun.profile.role') || '';
+      try {
+        role = String(JSON.parse(raw) || '');
+      } catch (e) {
+        role = raw;
+      }
     } catch (e) {}
     $('classOpt').hidden = !cloud.classrooms || role === 'student';
     $('classCollectNote').hidden = !cloud.classrooms;

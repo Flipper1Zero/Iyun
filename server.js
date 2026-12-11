@@ -391,6 +391,8 @@ async function api(req, res, url) {
   const u = requireUser(req, res);
   if (!u) return;
   if (pathname === '/api/account' && method === 'DELETE') return deleteAccount(req, res, u);
+  if (pathname === '/api/account' && method === 'PATCH') return renameAccount(req, res, u);
+  if (pathname === '/api/account/password' && method === 'POST') return changePassword(req, res, u);
   if (pathname === '/api/account/export' && method === 'GET') return exportAccount(res, u);
   if (pathname === '/api/sheets' && method === 'GET') return listMySheets(res, u);
   if (pathname === '/api/sheets' && method === 'POST') return createSheet(req, res, u);
@@ -637,6 +639,33 @@ async function moderateSheet(req, res, id) {
   return send(res, 200, { ok: true });
 }
 
+// Changes the display name.
+async function renameAccount(req, res, u) {
+  const d = await body(req),
+    name = String(d.name || '').trim();
+  if (name.length < 1 || name.length > 80) return error(res, 400, 'Enter a name of up to 80 characters.');
+  db.prepare('UPDATE users SET name=? WHERE id=?').run(name, u.id);
+  return send(res, 200, { user: { id: u.id, email: u.email, name } });
+}
+// Changes the password after checking the current one. Every other signed-in device is signed out.
+async function changePassword(req, res, u) {
+  if (!limiter('auth:' + req.socket.remoteAddress)) return error(res, 429, 'Try again shortly.');
+  const d = await body(req),
+    next = String(d.newPassword || ''),
+    row = db.prepare('SELECT * FROM users WHERE id=?').get(u.id),
+    actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
+  if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
+    return error(res, 401, 'Your current password is incorrect.');
+  if (next.length < 8 || next.length > 200) return error(res, 400, 'The new password needs at least eight characters.');
+  const salt = crypto.randomBytes(24).toString('hex'),
+    hash = (await scrypt(next, salt, 64)).toString('hex'),
+    keep = cookie(req).iyun_session;
+  inTransaction(() => {
+    db.prepare('UPDATE users SET salt=?,hash=? WHERE id=?').run(salt, hash, u.id);
+    db.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').run(u.id, keep ? sha(keep) : '');
+  });
+  return send(res, 200, { ok: true });
+}
 async function deleteAccount(req, res, u) {
   if (!limiter('auth:' + req.socket.remoteAddress)) return error(res, 429, 'Try again shortly.');
   const d = await body(req),

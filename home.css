@@ -33,16 +33,26 @@ body.iy .library-tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-wi
 body.iy .library-tabs button { flex-shrink: 0; padding: 0; color: var(--muted); font-size: 13px; font-weight: 550; border-bottom: 2px solid transparent; }
 body.iy .library-tabs button:hover { color: var(--ink); }
 body.iy .library-tabs button.active { color: var(--ink); border-color: var(--accent); }
-body.iy .library-body { max-width: 1240px; width: calc(100% - 48px); margin: 0 auto; padding: 34px 0 60px; min-height: calc(100vh - 62px); }
-body.iy .library-subtabs { display: flex; gap: 10px; margin-bottom: 22px; }
-body.iy .library-subtabs button { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; font-size: 13px; }
-body.iy .library-subtabs button.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-body.iy .book-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 28px; align-items: start; }
+body.iy .library-body { max-width: 1240px; width: calc(100% - 48px); margin: 0 auto; padding: 22px 0 48px; min-height: calc(100vh - 62px); }
+body.iy .library-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+body.iy .library-subtabs { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 7px; }
+body.iy .library-subtabs button { border: 0; border-radius: 5px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--muted); transition: background var(--motion), color var(--motion); }
+body.iy .library-subtabs button:hover { color: var(--ink); }
+body.iy .library-subtabs button.active { background: var(--line); color: var(--ink); }
+body.iy .library-bar .resume-row { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; font-size: 12px; gap: 2px 12px; }
+body.iy .library-bar .resume-row .resume-kicker { font-size: 10px; letter-spacing: 1.2px; }
+body.iy .library-bar .resume-row strong { font-size: 15px; }
+body.iy .library-bar .resume-row .progress-mini { width: 90px; }
+body.iy .library-bar .resume-row small { font-size: 12px; }
+body.iy .book-groups { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+body.iy .book-col { min-width: 0; }
+body.iy .book-list.multi { column-width: 170px; column-gap: 28px; }
+body.iy .book-list.multi .book-button { break-inside: avoid; }
 body.iy .book-group { min-width: 0; }
-body.iy .book-group h2 { font: normal 22px var(--serif); margin: 22px 0 8px; }
+body.iy .book-group h2 { font: normal 20px var(--serif); margin: 4px 0 4px; padding-top: 12px; }
 body.iy .book-button {
-  display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px;
-  text-align: start; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px;
+  display: flex; width: 100%; min-height: 34px; align-items: center; justify-content: space-between; gap: 8px;
+  text-align: start; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: 13.5px;
   transition: color var(--motion), transform var(--motion);
 }
 body.iy .book-button:hover, body.iy .book-button:focus-visible { color: var(--accent); transform: translateX(2px); }
@@ -124,7 +134,7 @@ body.iy .account-card .text-button { color: var(--accent); text-decoration: unde
 body.iy .account-card #accountStatus { min-height: 20px; margin: 12px 0 0; }
 
 /* ---- shared small pieces used by every page that has the shell ---- */
-body.iy .iy-menu { position: absolute; z-index: 20; display: grid; min-width: 170px; margin-top: 8px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px #0004; }
+body.iy .iy-menu { position: fixed; z-index: 60; display: grid; min-width: 230px; max-width: calc(100vw - 16px); padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px #0004; }
 body.iy .iy-menu a, body.iy .iy-menu button { text-align: start; padding: 10px 12px; border-radius: 5px; }
 body.iy .iy-menu a:hover, body.iy .iy-menu button:hover, body.iy .iy-menu :focus-visible { background: var(--line); }
 body.iy .iy-lang { font-size: 13px; font-weight: 650; }
@@ -176,3 +186,60 @@ body.iy .account-card .role-row legend { font-size: 12px; font-weight: 600; colo
 body.iy .account-card .role-row label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400; color: var(--ink); }
 body.iy .account-card .role-row input { width: auto; margin: 0; }
 body.iy #accountForgotNote { margin-top: 2px; }
+
+/* ---- the featured pages: each sefer looks like a page of its own ---- */
+body.iy .book-stack .book-body.mini-preview { display: block !important; min-height: 0 !important; padding: 10px 0 6px !important; }
+/* the real text arrives a moment after the page, so it fades in instead of switching */
+html.iy-js body.iy .book-stack [data-preview] { opacity: 0; }
+html.iy-js body.iy .book-stack [data-preview].is-ready { opacity: 1; transition: opacity .55s ease .1s; }
+html[data-ui-motion=off] body.iy .book-stack [data-preview].is-ready { transition: none; }
+@media (prefers-reduced-motion: reduce) { body.iy .book-stack [data-preview].is-ready { transition: none; } }
+body.iy .book-stack [data-preview] p { margin: 0; }
+body.iy .daf-page, body.iy .chumash-page, body.iy .rambam-page { color: #1b2c43; font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; }
+body.iy .book-stack .vnum { font: 600 10px var(--sans); color: #5c7498; margin-inline-end: 5px; vertical-align: .2em; }
+body.iy .book-stack .clamp, body.iy .daf-page p, body.iy .rambam-list p, body.iy .chumash-page p { overflow-wrap: break-word; }
+
+/* daf: Tosafot outside, Gemara in the middle, Rashi on the binding side; both carry on under the Gemara */
+body.iy .daf-run { display: flex; justify-content: space-between; font: 600 11px/1 'Frank Ruhl Libre', serif; color: #3d5577; padding: 0 2px 6px; margin-bottom: 7px; border-bottom: 1px solid #8da7c870; }
+body.iy .daf-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 8px; text-align: justify; hyphens: auto; }
+body.iy .daf-tos { grid-column: 1 / 3; grid-row: 1; }
+body.iy .daf-gem { grid-column: 3 / 5; grid-row: 1; border-inline: 1px solid #8da7c85c; padding-inline: 6px; margin-inline: -4px; }
+body.iy .daf-ras { grid-column: 5 / 7; grid-row: 1; }
+body.iy .daf-tos.daf-low { grid-column: 1 / 4; grid-row: 2; margin-top: 7px; padding-top: 6px; border-top: 1px solid #8da7c85c; }
+body.iy .daf-ras.daf-low { grid-column: 4 / 7; grid-row: 2; margin-top: 7px; padding-top: 6px; border-top: 1px solid #8da7c85c; }
+body.iy .daf-gem p { font: 500 12.5px/15px 'Frank Ruhl Libre', serif; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; color: #14253b; }
+body.iy .daf-tos p, body.iy .daf-ras p { font: 8.7px/11.2px 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; color: #26405f; }
+body.iy .daf-tos:not(.daf-low) p, body.iy .daf-ras:not(.daf-low) p { -webkit-line-clamp: 11; }
+body.iy .daf-low p { -webkit-line-clamp: 6; }
+
+/* Chumash: the Hebrew on the right with its verse numbers, the translation facing it */
+body.iy .chumash-head { text-align: center; padding-bottom: 7px; margin-bottom: 9px; border-bottom: 1px solid #8da7c870; }
+body.iy .chumash-head h3 { margin: 0; font: 700 22px/1.1 'Frank Ruhl Libre', serif; color: #14253b; }
+body.iy .chumash-head small { font: 600 10px var(--sans); letter-spacing: 1.2px; color: #4d627d; }
+body.iy .chumash-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+body.iy .chumash-page.no-en .chumash-cols { grid-template-columns: 1fr; }
+body.iy .chumash-page.no-en .chumash-en { display: none; }
+body.iy .chumash-he { text-align: right; border-inline-start: 1px solid #8da7c85c; padding-inline-start: 12px; }
+body.iy .chumash-he p { font: 500 17px/1.55 'Frank Ruhl Libre', serif; margin-bottom: 5px; }
+body.iy .chumash-en { font: 12px/1.5 'Open Sans', 'Times New Roman', serif; color: #2c3f58; }
+body.iy .chumash-en p { margin-bottom: 7px; font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; font-size: 13px; line-height: 1.5; }
+body.iy .chumash-rashi { font: 11px/1.4 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif; color: #2c4767; border-top: 1px solid #8da7c85c; padding-top: 5px; margin-top: 6px; }
+
+/* Mishneh Torah: work and book, the chapter, then the halachot with their letters */
+body.iy .rambam-head { text-align: center; padding-bottom: 9px; border-bottom: 3px double #8da7c8a0; margin-bottom: 10px; }
+body.iy .rambam-head small { display: block; font: 600 9.5px var(--sans); letter-spacing: 1px; color: #4d627d; }
+body.iy .rambam-head h3 { margin: 3px 0 2px; font: 700 21px/1.15 'Frank Ruhl Libre', serif; color: #14253b; }
+body.iy .rambam-rule { font: 500 13px 'Frank Ruhl Libre', serif; color: #3d5577; }
+body.iy .rambam-list { list-style: none; margin: 0; padding: 0; text-align: justify; }
+body.iy .rambam-list li { margin-bottom: 7px; }
+body.iy .rambam-list p { display: inline; font: 500 15.5px/1.55 'Frank Ruhl Libre', serif; }
+body.iy .rambam-list li:first-child p::first-line { font-weight: 600; }
+
+body.iy .iy-menu-who { display: grid; gap: 2px; padding: 10px 12px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+body.iy .iy-menu-who strong { font-weight: 650; overflow-wrap: anywhere; }
+body.iy .iy-menu-who small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+body.iy .iy-menu .iy-menu-out { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 5px 5px; color: var(--muted); }
+body.iy .iy-menu .iy-menu-out:hover { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ui-motion=on] body.iy .iy-menu { animation: iy-pop .2s cubic-bezier(.2,.75,.2,1); transform-origin: top right; }
+}

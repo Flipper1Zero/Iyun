@@ -541,6 +541,22 @@ body.iy .full-rows span > small { display: block; margin-top: 2px; }
   html[dir=rtl][data-ui-motion=on] body.iy a:hover .arrow, html[dir=rtl][data-ui-motion=on] body.iy a:focus-visible .arrow { transform: scaleX(-1) translateX(7px); }
 
   /* study tools: the icon answers a hover and a press */
+  /* header buttons answer a hover and a press: the sun turns, the lens leans in, the language mark and sign-in lift */
+  html[data-ui-motion=on] body.iy .iconbutton { transition: background var(--motion), transform .18s cubic-bezier(.2,.8,.2,1); }
+  html[data-ui-motion=on] body.iy .iconbutton svg { transition: transform .5s cubic-bezier(.2,.8,.2,1.25); }
+  html[data-ui-motion=on] body.iy #iyTheme:hover svg { transform: rotate(90deg) scale(1.08); }
+  html[data-ui-motion=on] body.iy #searchToggle:hover svg { transform: scale(1.14) rotate(-8deg); }
+  html[data-ui-motion=on] body.iy .iconbutton:hover { transform: translateY(-1px); }
+  html[data-ui-motion=on] body.iy .iconbutton:active { transform: scale(.9); transition-duration: .08s; }
+  html[data-ui-motion=on] body.iy .iconbutton:active svg { transform: scale(.82) rotate(0deg); transition-duration: .08s; }
+  html[data-ui-motion=on] body.iy #iyTheme:active svg { transform: rotate(180deg) scale(.82); }
+  /* close buttons turn a quarter on hover and shrink when pressed */
+  html[data-ui-motion=on] body.iy #menuClose, html[data-ui-motion=on] body.iy #accountClose, html[data-ui-motion=on] body.iy .search-top > button { transition: background var(--motion), transform .3s cubic-bezier(.2,.8,.2,1.25); }
+  html[data-ui-motion=on] body.iy #menuClose:hover, html[data-ui-motion=on] body.iy #accountClose:hover, html[data-ui-motion=on] body.iy .search-top > button:hover { transform: rotate(90deg); }
+  html[data-ui-motion=on] body.iy #menuClose:active, html[data-ui-motion=on] body.iy #accountClose:active, html[data-ui-motion=on] body.iy .search-top > button:active { transform: rotate(90deg) scale(.82); transition-duration: .08s; }
+  html[data-ui-motion=on] body.iy .actions .signin { transition: background var(--motion), transform .18s cubic-bezier(.2,.8,.2,1), border-color var(--motion); }
+  html[data-ui-motion=on] body.iy .actions .signin:hover { transform: translateY(-1px); }
+  html[data-ui-motion=on] body.iy .actions .signin:active { transform: scale(.96); transition-duration: .08s; }
   html[data-ui-motion=on] body.iy .tool svg { transition: transform .45s cubic-bezier(.2,.8,.2,1.25); }
   html[data-ui-motion=on] body.iy .tool:hover svg, html[data-ui-motion=on] body.iy .tool:focus-visible svg { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
   html[data-ui-motion=on] body.iy .tool:active svg { transform: scale(.86); transition-duration: .1s; }
@@ -571,14 +587,18 @@ body.iy .full-rows span > small { display: block; margin-top: 2px; }
   body.iy [data-reveal-group] > :nth-child(n+8) { --i: 7; }
   body.iy .daily-grid { --step: 70ms; }
 
-  /* moving between pages: the bar stays still while the page behind it fades */
-  @view-transition { navigation: auto; }
-  body.iy .iy-head { view-transition-name: iy-head; }
-  ::view-transition-old(root) { animation: iy-fade-out .14s ease-in both; }
-  ::view-transition-new(root) { animation: iy-fade .24s ease-out both; }
-  html[data-ui-motion=off]::view-transition-group(*), html[data-ui-motion=off]::view-transition-old(*), html[data-ui-motion=off]::view-transition-new(*) { animation: none !important; }
+  /* moving between pages: the bar stays still and the page under it eases in (a plain animation: cross-document
+     view transitions were dropped, they aborted with an error whenever the old page was still animating) */
+  html[data-ui-motion=on] body.iy > main { animation: iy-fade .26s ease-out; }
 }
 
 /* the settings dialog is a panel on the side */
 body.iy #settingsDialog { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; max-width: min(430px, 100%); border-radius: 14px 0 0 14px; }
 html[dir=rtl] body.iy #settingsDialog { margin: 0 auto 0 0; border-radius: 0 14px 14px 0; }
+
+/* selects: one arrow of our own, inside the box, instead of the system's detached one */
+body.iy select { -webkit-appearance: none; appearance: none; padding-inline-end: 30px !important; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fb4d0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 11px 7px; }
+html[dir=rtl] body.iy select { background-position: left 10px center; }
+body.iy:is([data-theme=light], [data-theme=sepia]) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23566b88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
