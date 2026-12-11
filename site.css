@@ -1342,3 +1342,17 @@ body.iyun-redesign[data-home-motion='off'] { --home-time:0ms; }
   .iyun-redesign .resume-card strong { font-size:23px; }
   .iyun-redesign .recent-row { gap:6px 12px; }
 }
+
+/* Keep the real search, library and account dialogs in the same visual system. */
+.iyun-redesign :is(.search-card,.account-card) { background:var(--home-panel); color:var(--home-ink); border-color:var(--home-line); }
+.iyun-redesign .account-card :is(p,label,.text-button) { color:var(--home-muted); }
+.iyun-redesign .account-card input:not([type='checkbox']) { background:var(--home-bg); color:var(--home-ink); border-color:var(--home-line); }
+.iyun-redesign .account-card #accountStatus { color:var(--home-ink); }
+.iyun-redesign .account-card .field-error { color:#ffadb0; }
+.iyun-redesign:is([data-home-theme='light'],[data-home-theme='sepia']) .account-card .field-error { color:#992b27; }
+.iyun-redesign :is(.search-top input,.search-top button,.account-card>button,.library-head .chrome-button,.library-tabs button,.library-subtabs button,.detail-back) { color:var(--home-ink); }
+.iyun-redesign .site-search-hint,.iyun-redesign .site-search-results small,.iyun-redesign .book-detail :is(.edition,.detail-note,.detail-flourish),.iyun-redesign .book-group h2 { color:var(--home-muted); }
+.iyun-redesign .site-search-results a { color:var(--home-ink); border-color:var(--home-line); }
+.iyun-redesign .site-search-results a:hover,.iyun-redesign .book-button:hover,.iyun-redesign .detail-grid a:hover { background:var(--home-panel); }
+.iyun-redesign .book-button,.iyun-redesign .detail-grid :is(a,button) { color:var(--home-ink); border-color:var(--home-line); background:transparent; border-radius:6px; }
+.iyun-redesign :is(.library-tabs,.library-subtabs) button.active { color:var(--home-accent); border-color:var(--home-accent); }
