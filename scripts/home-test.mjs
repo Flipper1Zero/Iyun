@@ -45,6 +45,18 @@ try {
   const daily = await page.$$eval('.daily-item', (l) => l.map((a) => ({ href: a.getAttribute('href'), icon: a.querySelector('.meta use').getAttribute('href') })));
   ok('the daily cards go straight to the text', daily.length === 3 && daily.every((d) => /^(book|gemara)\.html\?/.test(d.href)), JSON.stringify(daily));
   ok('each daily card has its own icon', new Set(daily.map((d) => d.icon)).size === 3, JSON.stringify(daily.map((d) => d.icon)));
+  const spines = await page.$$eval('.category .book-spine', (l) => l.map((s) => s.style.getPropertyValue('--book-color').trim()));
+  const hue = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    if (!d) return 0;
+    const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return (h * 60 + 360) % 360;
+  };
+  const hues = spines.map(hue);
+  let closest = 360;
+  for (let i = 0; i < hues.length; i++) for (let j = i + 1; j < hues.length; j++) closest = Math.min(closest, Math.abs(hues[i] - hues[j]) > 180 ? 360 - Math.abs(hues[i] - hues[j]) : Math.abs(hues[i] - hues[j]));
+  ok('the eight sefarim spines are different colours, no two within 20 degrees of hue', spines.length === 8 && new Set(spines).size === 8 && closest >= 20, spines.join() + ' closest ' + Math.round(closest));
   const tools = await page.$$eval('.tool use', (l) => l.map((u) => u.getAttribute('href')));
   ok('every study tool has its own icon', tools.length === 8 && new Set(tools).size === 8, tools.join());
   ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);
