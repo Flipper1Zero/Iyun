@@ -444,3 +444,24 @@ body.page {
 .drill-wrong {
   outline: 3px solid #b3261e;
 }
+
+
+/* Iyun workspace surfaces: keep content and form semantics intact. */
+@media screen {
+  :root { --pg-bg:#112442; --pg-ink:#eef4ff; --pg-muted:#b3c4db; --pg-line:#314969; --pg-card:#1a3559; --pg-accent:#8ac4f7; }
+  body.page { background:var(--pg-bg); color-scheme:dark; }
+  .page-head { background:var(--pg-bg); border-color:var(--pg-line); backdrop-filter:none; padding-inline:clamp(14px,4vw,56px); min-height:62px; }
+  .page-head .brand { font-size:26px; letter-spacing:.02em; }
+  .page-main { padding-top:48px; }
+  .page-main h1,.page-main h2 { font-family:'Frank Ruhl Libre',Georgia,serif; font-weight:400; }
+  .page-main h1 { font-size:clamp(32px,5vw,48px); }
+  .page-main h2 { font-size:27px; }
+  .page .card { background:var(--pg-card); border-color:var(--pg-line); border-radius:8px; padding:20px; }
+  .page .btn.secondary { border-color:var(--pg-line); color:var(--pg-ink); }
+  .page :is(input[type='text'],input[type='search'],input[type='email'],input[type='password'],textarea,select) { background:var(--pg-bg); border-color:#526c8a; color:var(--pg-ink); border-radius:6px; }
+  .page .btn { transition:background .18s ease,transform .18s ease,border-color .18s ease; }
+  .page .btn:not(:disabled):hover { transform:translateY(-1px); }
+  .page .btn.secondary:not(:disabled):hover { background:var(--pg-card); border-color:var(--pg-accent); }
+  @media (max-width:640px) { .page-main { padding-top:30px; } .page .card { padding:16px; } .page-head { padding-inline:14px; } }
+  @media (prefers-reduced-motion:reduce) { .page .btn { transition:none; } .page .btn:hover { transform:none; } }
+}
