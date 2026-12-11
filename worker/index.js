@@ -1512,6 +1512,12 @@ async function upload(req, env) {
     });
     return json(200, { ok: true });
   }
+  if (req.method === 'DELETE') {
+    // only annotation files can be removed this way: the deploy uses it to take down drafts an older build had shipped
+    if (!key.startsWith('annotations/')) return fail(400, 'Only annotation files can be removed.');
+    await env.SITE.delete(key);
+    return json(200, { ok: true });
+  }
   return fail(405, 'Method not allowed.');
 }
 // Entry point. API calls, the upload hook and static files are routed from here.
