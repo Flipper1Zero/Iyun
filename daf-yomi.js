@@ -481,11 +481,17 @@
     for (let ch=range.first; ch<=range.last; ch++) {
       const t=torah.outline.find(o=>String(o.id)===String(ch));
       if (!t) throw Error('Missing Torah chapter');
-      const tv=(await lib.section(torah,t)).he;
+      const chapter = (rec, item) => {
+        if (!item || !Number.isSafeInteger(item.i) || item.pk) return [];
+        const rows = Array.isArray(rec.he) ? rec.he : rec.he?.[''];
+        const verses = rows?.[item.i];
+        return Array.isArray(verses) && verses.every(v=>typeof v==='string') ? verses : [];
+      };
+      const tv=chapter(torah,t);
       const o=targum?.outline?.find(x=>String(x.id)===String(ch));
-      const ov=o ? (await lib.section(targum,o)).he : [];
+      const ov=o ? chapter(targum,o) : [];
       const from=ch===range.first?range.start:1,to=ch===range.last?range.end:tv.length;
-      if(from<1||to<from||to>tv.length)throw Error('Incomplete Torah range');
+      if(from<1||to<from||to>tv.length||tv.slice(from-1,to).some(v=>!v.trim()))throw Error('Incomplete Torah range');
       // Do not guess at the alignment of incomplete commentary chapters.
       const aligned=ov.length===tv.length;
       all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:''}))});
