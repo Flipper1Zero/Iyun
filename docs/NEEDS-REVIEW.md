@@ -39,3 +39,7 @@ Written 2026-12-09. Everything below is built, tested by machine, merged and (si
 | Zmanim                                         | Within about 2 minutes of published times for 4 cities                            | Not checked for every latitude; says "estimate" on the page                              |
 | Grammar card matches the tapped word           | 22,082 of 23,206 verses (95.2%), 94.3% of words, against the library's own Hebrew | The rest show no grammar by design; the tags are the project's, not checked by this site |
 | Verb practice                                  | 25,953 verbs from verses that line up word for word                               | Answers are the tags' stems; a wrong tag gives a wrong answer                            |
+
+## Licenses of every text in the library (owner decision)
+
+`docs/LICENSES.md` (made by `node scripts/license-report.mjs --write`) lists the license each edition states: of 2071 records, 342 Hebrew and 136 English editions are CC-BY-NC (non-commercial), 162 Hebrew editions say `unknown` and 16 say nothing, and the rest are public domain, CC0, CC-BY or CC-BY-SA. Nothing was hidden or changed. Whether a non-commercial or unstated edition may stay on a public site is for the owner (and a lawyer) to decide; the site already shows the stated license next to each quoted passage.
