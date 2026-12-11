@@ -100,7 +100,7 @@ ok(
     Z.clock(sample, 'UTC', 'up') === '10:31' &&
     Z.clock(sample, 'UTC', 'nearest') === '10:30'
 );
-// only the candle lighting row is for Fridays, and every row says which opinion it uses
+// only the candle lighting row is for fridays, and every row says which opinion it uses
 ok(
   'only candle lighting is marked for Fridays',
   Z.LIST.filter((r) => r.onlyFriday)
@@ -127,8 +127,7 @@ for (const p of Z.PLACES) {
     good && june.sunrise && june.sunset && dec.sunrise && dec.sunset,
     JSON.stringify(p)
   );
-  // the printed local time of sunrise falls in the morning of that day and sunset in the afternoon or evening (the window is wide because
-  // a place can keep daylight time all year, as British Columbia does)
+  // the printed local time of sunrise falls in the morning of that day and sunset in the afternoon or evening (the window is wide b/c a place can keep daylight time all year, as british columbia does)
   const rise = Z.clock(dec.sunrise, p.tz, 'nearest'),
     set = Z.clock(dec.sunset, p.tz, 'nearest');
   ok(

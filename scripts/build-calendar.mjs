@@ -1,9 +1,8 @@
-// Builds texts/calendar.json (Daf Yomi per day, weekly parasha per Saturday) from the open Sefaria calendar API.
-// Build-time only; the site reads the static file. Usage: node scripts/build-calendar.mjs [startYear] [endYear]
+// builds texts/calendar.json (daf yomi per day, weekly parasha per saturday) from the open sefaria calendar api, build-time only; the site reads the static file, usage: node scripts/build-calendar.mjs [startYear] [endYear]
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// --snapshot: use the committed calendar (scripts/calendar-snapshot.json) instead of ~1,100 live requests that Sefaria rate-limits from CI.
+// --snapshot: use the committed calendar (scripts/calendar-snapshot.json) instead of ~1,100 live requests that sefaria rate-limits from ci
 if (process.argv.includes('--snapshot')) {
   fs.mkdirSync(path.join(root, 'texts'), { recursive: true });
   fs.copyFileSync(
@@ -13,7 +12,7 @@ if (process.argv.includes('--snapshot')) {
   console.log('calendar: copied committed snapshot');
   process.exit(0);
 }
-// Default window: this year and the next two (the source only publishes Daf Yomi ~18 months ahead and the parasha ~2 years ahead).
+// default window: this year and the next two (the source only publishes daf yomi ~18 months ahead and the parasha ~2 years ahead)
 const nowY = new Date().getUTCFullYear(),
   y0 = Number(process.argv[2] || nowY),
   y1 = Number(process.argv[3] || nowY + 2);
@@ -26,7 +25,7 @@ for (
   days.push(new Date(d));
 const iso = (d) => d.toISOString().slice(0, 10),
   daf = new Array(days.length).fill(''),
-  // the other daily cycles Sefaria's calendar publishes, one reference per day (empty when the source has none)
+  // the other daily cycles sefaria's calendar publishes, one reference per day (empty when the source has none)
   CYCLES = { mishnah: 'Daily Mishnah', yerushalmi: 'Yerushalmi Yomi', tanakh: 'Tanakh Yomi' },
   cycles = Object.fromEntries(Object.keys(CYCLES).map((k) => [k, new Array(days.length).fill('')])),
   parasha = {};

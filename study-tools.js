@@ -1,9 +1,4 @@
-/*
- * Study tools for the daf reader: the drawer of tools and the panel that
- * opens beside the text. Most tools save to this browser's localStorage.
- * Sign-in, AI answers, shared discussion and cross-device following are
- * handled by cloud.js when it is loaded, and are skipped when it is not.
- */
+/* * study tools for the daf reader: the drawer of tools and the panel that * opens beside the text, most tools save to this browser's localStorage, * sign-in, ai answers, shared discussion and cross-device following are * handled by cloud.js when it is loaded, and are skipped when it is not */
 (function () {
   'use strict';
   var reader = window.IYUN_READER;
@@ -25,8 +20,7 @@
     ['live', 'Live', 'Follow between browser tabs', '#3d93ed', '●'],
     ['networks', 'Chaburahs', 'Local study groups', '#364d91', '◎'],
   ];
-  // Line icons for the drawer. The descriptions above describe what each tool
-  // does in this browser, since none of them needs the server to work.
+  // line icons for the drawer, the descriptions above describe what each tool does in this browser, since none of them needs the server to work
   var appIcons = {
     golem:
       '<rect x="5" y="8" width="30" height="23" rx="11" fill="white"/><circle cx="14" cy="19" r="3" fill="#13bf78"/><circle cx="26" cy="19" r="3" fill="#13bf78"/><path d="M14 31l6 5 6-5" fill="white"/>',
@@ -49,8 +43,7 @@
   var content = $('toolContent');
   var currentTool = null;
   var punctuateBadge = null;
-  // Storage can be blocked (private windows, disabled site data) or full.
-  // The tools still work for the session when that happens, so errors are ignored.
+  // storage can be blocked (private windows, disabled site data) or full, the tools still work for the session when that happens, so errors are ignored
   function read(key, fallback) {
     try {
       return JSON.parse(localStorage.getItem(key)) || fallback;
@@ -62,7 +55,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {
-      // Nothing to do: the in-memory value is still shown.
+      // nothing to do: the in-memory value is still shown
     }
   }
   function node(tag, cls, text) {
@@ -71,13 +64,12 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  // gemara.js reads IYUN_PUNCTUATION to draw the marks on each word.
+  // gemara.js reads IYUN_PUNCTUATION to draw the marks on each word
   var punctuation = read('iyun.daf.punctuation.v1', {});
   window.IYUN_PUNCTUATION = punctuation;
   reader.refresh();
 
-  // The drawer shows the first eight tools. The others open through ?tool=<id>
-  // or window.IYUN_OPEN_TOOL, so they are left out of the drawer.
+  // the drawer shows the first eight tools, the others open through ?tool=<id> or window.IYUN_OPEN_TOOL, so they are left out of the drawer
   apps.forEach(function (app) {
     var button = node('button', 'app-item');
     button.dataset.workspaceTool=app[0];
@@ -108,8 +100,7 @@
     $('appsToggle').setAttribute('aria-expanded', 'false');
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
-  // Runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader
-  // stops treating taps as marks. Audio Sync releases its own file when its panel is emptied.
+  // runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader stops treating taps as marks, audio sync releases its own file when its panel is emptied
   function closeTool(returnFocus) {
     var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
@@ -148,7 +139,7 @@
       closeTool(true);
     }
   });
-  // Opens one tool in the panel. Every tool gets the same phrase buttons first.
+  // opens one tool in the panel, every tool gets the same phrase buttons first
   function openTool(id) {
     if (!apps.some(a=>a[0]===id)) return;
     closeTool();
@@ -191,7 +182,7 @@
     if (currentTool === 'golem' && !panel.hidden) closeTool(false);
     else openTool('golem');
   });
-  // ?tool=<id> lets the home page and book browser open a specific tool directly.
+  // ?tool=<id> lets the home page and book browser open a specific tool directly
   var requestedTool = new URLSearchParams(window.location.search).get('tool');
   if (
     requestedTool &&
@@ -221,8 +212,7 @@
   function currentId() {
     return reader.daf().id;
   }
-  // Link a follower can open to land on the same daf:
-  // gemara.html?tractate=Shabbat&daf=2a
+  // link a follower can open to land on the same daf: gemara.html?tractate=Shabbat&daf=2a
   function dafLiveUrl() {
     var d = reader.daf(),
       name = d.masechetEn === 'Berachot' ? 'Berakhot' : d.masechetEn;
@@ -230,8 +220,7 @@
       'gemara.html?tractate=' + encodeURIComponent(name) + '&daf=' + encodeURIComponent(d.dafEn)
     );
   }
-  // Readable daf name used as the key for shared discussion and Live,
-  // for example "Shabbat 15b".
+  // readable daf name used as the key for shared discussion and live, for example "Shabbat 15b"
   function dafRef(id) {
     return window.IYUN_DAF_LABEL ? window.IYUN_DAF_LABEL(id) : 'Berakhot ' + id;
   }
@@ -266,8 +255,7 @@
     });
   }
 
-  // Punctuation mode: the reader turns taps into marks, see the
-  // iyun:punctuate handler below.
+  // punctuation mode: the reader turns taps into marks, see the iyun:punctuate handler below
   function renderPunctuate() {
     reader.disarm();
     paragraph(
@@ -290,7 +278,7 @@
         });
         b.classList.add('active');
         markBar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-        // On narrow screens the panel covers the daf, so show a small badge instead.
+        // on narrow screens the panel covers the daf, so show a small badge instead
         if (window.innerWidth <= 900) showMobilePunctuate();
       });
     });
@@ -299,7 +287,7 @@
     markBar.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));
     paragraph('Tap a word in the center column; Close ends punctuation mode.');
   }
-  // Small badge shown on phones while marking words. "Change" reopens the panel.
+  // small badge shown on phones while marking words, "Change" reopens the panel
   function showMobilePunctuate() {
     panel.hidden = true;
     if (!punctuateBadge) {
@@ -322,15 +310,14 @@
     var id = currentId(),
       key = event.detail.key;
     if (!punctuation[id]) punctuation[id] = {};
-    // An empty mark means "Remove", which deletes the saved mark for this word.
+    // an empty mark means "Remove", which deletes the saved mark for this word
     if (window.IYUN_PUNCTUATE_CHAR) punctuation[id][key] = window.IYUN_PUNCTUATE_CHAR;
     else delete punctuation[id][key];
     write('iyun.daf.punctuation.v1', punctuation);
     reader.refresh();
   });
 
-  // Hebrew words shown on a flowchart card: from the range start, up to six
-  // words or the range end, whichever comes first. The cap keeps cards short.
+  // hebrew words shown on a flowchart card: from the range start, up to six words or the range end, whichever comes first, the cap keeps cards short
   function rangeWords(range) {
     var prefix = range.start.charAt(0),
       from = +range.start.slice(1);
@@ -344,10 +331,9 @@
     return words;
   }
 
-  // One card per argument range in the daf's preset markup. Selecting a card
-  // moves the reader to that range.
+  // one card per argument range in the daf's preset markup, selecting a card moves the reader to that range
   function renderFlowcharts() {
-    // Your own chart comes first; the marked argument moves from the Shakla v'Tarya markup sit below it.
+    // your own chart comes first; the marked argument moves from the shakla v'tarya markup sit below it
     window.IYUN_PERSONAL_FLOW.mount(content, {
       key: 'iyun.workspace.flow.v1',
       ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
@@ -394,7 +380,7 @@
     });
   }
 
-  // The panel edits the same notes box as the reader, so both stay in sync.
+  // the panel edits the same notes box as the reader, so both stay in sync
   function renderWriter() {
     paragraph('A private draft for this daf, saved in this browser.');
     var notes = read('iyun.daf.notes', {});
@@ -406,13 +392,13 @@
       notes[currentId()] = area.value;
       write('iyun.daf.notes', notes);
       $('notes').value = area.value;
-      // Fire a real input event so listeners on the reader's notes box run too.
+      // fire a real input event so listeners on the reader's notes box run too
       $('notes').dispatchEvent(new Event('input', { bubbles: true }));
     });
     content.appendChild(area);
   }
 
-  // The recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues.
+  // the recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues
   function renderSync() {
     window.IYUN_AUDIO_SYNC.mount(content, {
       get: function () {
@@ -470,8 +456,7 @@
     renderCardReview(cards);
   }
 
-  // Review every card from every daf in one go, with simple spaced repetition: a card you knew comes back after
-  // 1, 2, 4, 8, then 16 days, a card you missed comes back today. Each card keeps its own box and due date.
+  // review every card from every daf in one go, with simple spaced repetition: a card you knew comes back after 1, 2, 4, 8, then 16 days, a card you missed comes back today, each card keeps its own box and due date
   var GAPS = [1, 2, 4, 8, 16];
   function todayIso() {
     var d = new Date(),
@@ -612,7 +597,7 @@
     show();
   }
 
-  // Private notes per phrase. The shared part comes from cloud.js and is only mounted when it loads.
+  // private notes per phrase, the shared part comes from cloud.js and is only mounted when it loads
   function renderChavruta() {
     paragraph('Keep a private draft here, or use a shared group discussion when signed in.');
     var threads = read('iyun.daf.threads.v1', {});
@@ -643,9 +628,7 @@
     if (cloud) cloud.mountDiscussion(shared, dafRef(currentId()) + ':' + currentSegment());
   }
 
-  // Only http and https links are accepted, so a link cannot run a script
-  // when it is clicked.
-  // Links are managed in media-manager.js; each is stored with the daf it belongs to.
+  // only http and https links are accepted, so a link cannot run a script when it is clicked, links are managed in media-manager.js; each is stored with the daf it belongs to
   function renderMedia() {
     var KEY = 'iyun.daf.media.v1';
     window.IYUN_MEDIA.mount(content, {
@@ -677,8 +660,7 @@
     });
   }
 
-  // Search for passages on this daf. The AI question is added later, once
-  // cloud.js reports whether this user can ask it.
+  // search for passages on this daf, the ai question is added later, once cloud.js reports whether this user can ask it
   function renderGolem() {
     paragraph(
       'Search this daf for a word or phrase. Asking an AI question is available only where the site has it turned on.'
@@ -689,7 +671,7 @@
     content.appendChild(input);
     var list = node('div', 'tool-list');
     content.appendChild(list);
-    // Nothing is searched until two characters are typed.
+    // nothing is searched until two characters are typed
     input.addEventListener('input', function () {
       list.replaceChildren();
       var query = input.value.trim().toLocaleLowerCase();
@@ -724,8 +706,7 @@
       });
   }
 
-  // The conversation itself (history, follow-ups, cancel) is in golem-log.js. The question sent to the
-  // server is grounded in this daf's mishnah and gemara text.
+  // the conversation itself (history, follow-ups, cancel) is in golem-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
   function mountAsk() {
     window.IYUN_GOLEM.mount(content, {
       cloud: cloud,
@@ -737,8 +718,7 @@
     });
   }
 
-  // Live follows another tab in the same browser through BroadcastChannel.
-  // A signed-in host also posts changes to the server, so other devices can follow.
+  // live follows another tab in the same browser through BroadcastChannel, a signed-in host also posts changes to the server, so other devices can follow
   var liveChannel =
     typeof BroadcastChannel === 'function' ? new BroadcastChannel('iyun.live') : null;
   var liveRole = 'off';
@@ -747,7 +727,7 @@
       if (liveRole !== 'follow' || !event.data || event.data.daf !== currentId()) return;
       if (event.data.segment !== currentSegment()) reader.goSegment(event.data.segment);
     });
-  // Passage changes that arrive from the server while following.
+  // passage changes that arrive from the server while following
   window.addEventListener('iyun:cloudlive', function (event) {
     if (
       liveRole === 'follow' &&
@@ -756,8 +736,7 @@
     )
       reader.goSegment(event.detail.segment);
   });
-  // Only a host sends changes. The server call is best effort, so a failed
-  // request is ignored and the tab-to-tab copy still works.
+  // only a host sends changes, the server call is best effort, so a failed request is ignored and the tab-to-tab copy still works
   window.addEventListener('iyun:segmentchange', function (event) {
     if (liveRole === 'host' && liveChannel) liveChannel.postMessage(event.detail);
     if (liveRole === 'host' && cloud && cloud.user)
@@ -795,7 +774,7 @@
     if (!liveChannel) paragraph('This browser does not support BroadcastChannel.');
   }
 
-  // Local groups of passages. Each group is a list of phrase indexes.
+  // local groups of passages, each group is a list of phrase indexes
   function renderNetworks() {
     paragraph('Organize local passages here, or create a shared group with an invite code below.');
     var groups = read('iyun.daf.networks.v1', {});

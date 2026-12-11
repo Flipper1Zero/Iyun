@@ -1,9 +1,4 @@
-// Builds texts/daf/<slug>.json: data for the Vilna-style daf reader (Gemara, Rashi, Tosafot and
-// matching English) for every Bavli tractate, and records the files in texts/names.json.
-// Run `npm run build:texts` first, since this reuses its Rashi, Tosafot and English book files.
-// Gemara Hebrew: "Wikisource Talmud Bavli" (Vilna text, CC-BY-SA) from the open Sefaria-Export dataset.
-// Rashi/Tosafot: "Vilna Edition" (public domain). English: the version build-texts picked.
-// Usage: node scripts/build-dapim.mjs [--only=Shabbat,Eruvin]
+// builds texts/daf/<slug>.json: data for the vilna-style daf reader (gemara, rashi, tosafot and matching english) for every bavli tractate, and records the files in texts/names.json, run `npm run build:texts` first, since this reuses its rashi, tosafot and english book files, gemara hebrew: "Wikisource Talmud Bavli" (vilna text, cc-by-sa) from the open sefaria-export dataset, Rashi/Tosafot: "Vilna Edition" (public domain), english: the version build-texts picked, usage: node scripts/build-dapim.mjs [--only=Shabbat,Eruvin]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -20,8 +15,7 @@ const cacheDir = path.join(root, '.cache'),
 fs.mkdirSync(outDir, { recursive: true });
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// Same download cache as build-texts.mjs, so a Gemara file fetched there is not downloaded twice.
-// Returns null on a 404.
+// same download cache as build-texts.mjs, so a gemara file fetched there is not downloaded twice, returns null on a 404
 async function fetchCached(url) {
   const key = path.join(cacheDir, crypto.createHash('sha1').update(url).digest('hex'));
   if (fs.existsSync(key)) return JSON.parse(fs.readFileSync(key, 'utf8'));
@@ -39,14 +33,14 @@ async function fetchCached(url) {
     }
   }
 }
-// build-texts.mjs already downloaded the dataset index into the cache; read it from there.
+// build-texts.mjs already downloaded the dataset index into the cache; read it from there
 const INDEX_URL = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json';
 const indexRaw = fs.readFileSync(
   path.join(cacheDir, crypto.createHash('sha1').update(INDEX_URL).digest('hex')),
   'utf8'
 );
 const books = JSON.parse(indexRaw).books;
-// Must match slug() in build-texts.mjs, since it names the files that script wrote.
+// must match slug() in build-texts.mjs, since it names the files that script wrote
 const slug = (t) =>
   t
     .toLowerCase()
@@ -54,12 +48,12 @@ const slug = (t) =>
     .replace(/^-|-$/g, '') +
   '-' +
   crypto.createHash('sha1').update(t).digest('hex').slice(0, 6);
-// A book file written by build-texts.mjs, or null if that title was not built.
+// a book file written by build-texts.mjs, or null if that title was not built
 const readBook = (t) =>
   names.books[t]
     ? JSON.parse(fs.readFileSync(path.join(root, 'texts', 'b', names.books[t] + '.json'), 'utf8'))
     : null;
-// Letter values for gematria, largest first.
+// letter values for gematria, largest first
 const GEMATRIA_LETTERS = [
   ['ת', 400],
   ['ש', 300],
@@ -84,7 +78,7 @@ const GEMATRIA_LETTERS = [
   ['ב', 2],
   ['א', 1],
 ];
-// Hebrew numeral for n, with 15 and 16 written as טו and טז (not the divine-name spellings).
+// hebrew numeral for n, with 15 and 16 written as טו and טז (not the divine-name spellings)
 function gematria(n) {
   let s = '';
   for (const [l, v] of GEMATRIA_LETTERS)
@@ -94,7 +88,7 @@ function gematria(n) {
     }
   return s.replace('יה', 'טו').replace('יו', 'טז');
 }
-// Ordinal words for chapter names ("פרק ראשון"). Past 30 chapters falls back to a gematria number.
+// ordinal words for chapter names ("פרק ראשון"), past 30 chapters falls back to a gematria number
 const ORDINALS = [
   '',
   'ראשון',
@@ -143,8 +137,7 @@ const clean = (s) =>
   entities(String(s || '').replace(/<[^>]+>/g, ''))
     .replace(/\s+/g, ' ')
     .trim();
-// Splits "opening words - comment" into { dh, text }. The text keeps its leading dash
-// (the Berakhot data does the same) so the reader can show it right after the bold opening words.
+// splits "opening words - comment" into { dh, text }, the text keeps its leading dash (the berakhot data does the same) so the reader can show it right after the bold opening words
 function splitComment(s) {
   s = String(s || '').trim();
   if (!s) return null;
@@ -169,8 +162,7 @@ for (const g of catalog.Talmud)
     tractates.set(t, n);
   }
 tractates.set('Tamid', 'Tamid'); // not in the menu; referenced by the Daf Yomi calendar
-// Big bold text in the Wikisource Gemara marks section labels (מתני׳ / גמ׳ / הדרן) as well as a
-// chapter's opening word. Returns that opening word, or null when the segment has none.
+// big bold text in the wikisource gemara marks section labels (מתני׳ / גמ׳ / הדרן) as well as a chapter's opening word, returns that opening word, or null when the segment has none
 function chapterOpening(raw) {
   for (const m of raw.matchAll(/<big>\s*<strong>([^<]+)<\/strong>\s*<\/big>/g)) {
     const w = clean(m[1]);
@@ -179,8 +171,7 @@ function chapterOpening(raw) {
   }
   return null;
 }
-// Sorts one daf's segments into Mishnah and Gemara text. Only the Mishnah at the very top of a
-// daf, before any Gemara, is kept apart; a later "מתני׳" inside the Gemara stays with it.
+// sorts one daf's segments into mishnah and gemara text, only the mishnah at the very top of a daf, before any gemara, is kept apart; a later "מתני׳" inside the gemara stays with it
 function splitMishnahAndGemara(segs) {
   let opening = '',
     mish = [],
@@ -210,8 +201,7 @@ function splitMishnahAndGemara(segs) {
   }
   return { opening, mish, gm };
 }
-// Rashi and Tosafot are [daf][gemara line][comment]. Flattens one daf in order, and attaches the
-// English at the same position when there is some.
+// rashi and tosafot are [daf][gemara line][comment], flattens one daf in order, and attaches the english at the same position when there is some
 function dafComments(hebrew, english, dafIndex, englishVersion) {
   const lines = hebrew?.[dafIndex] || [],
     englishLines = english?.[dafIndex] || [],
@@ -237,8 +227,7 @@ function dafComments(hebrew, english, dafIndex, englishVersion) {
   });
   return result;
 }
-// English strip under the page: each line of the English Gemara, with its Hebrew so the reader
-// can find the matching words on the page.
+// english strip under the page: each line of the english gemara, with its hebrew so the reader can find the matching words on the page
 function dafTranslations(hebrew, english, dafIndex, englishVersion) {
   const heLines = hebrew?.[dafIndex],
     enLines = english?.[dafIndex],
@@ -281,12 +270,12 @@ for (const [title, menuName] of tractates) {
   const main = readBook(title),
     rashiBook = readBook('Rashi on ' + title),
     tosBook = readBook('Tosafot on ' + title);
-  // The printed page uses Rashbam where Rashi's commentary ends (Pesachim 99b on, Bava Batra 29a on).
+  // the printed page uses rashbam where rashi's commentary ends (pesachim 99b on, bava batra 29a on)
   const rashbamBook = readBook('Rashbam on ' + title);
   const dapim = [];
   let perek = 0,
     running = heName;
-  // Sefaria's Talmud arrays start at 1a, but this text's first two slots are the title page.
+  // sefaria's talmud arrays start at 1a, but this text's first two slots are the title page
   for (let i = 2; i < gemaraText.length; i++) {
     const segs = (gemaraText[i] || []).filter((s) => clean(s));
     if (!segs.length) continue;

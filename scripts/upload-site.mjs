@@ -1,6 +1,4 @@
-// Uploads dist/ to the site's R2 bucket through the Worker's authenticated /__upload route.
-// Text files are gzip-compressed (served with Content-Encoding: gzip); unchanged files are skipped.
-// Usage: SITE_URL=https://<worker-host> UPLOAD_KEY=<secret> node scripts/upload-site.mjs
+// uploads dist/ to the site's R2 bucket through the worker's authenticated /__upload route, text files are gzip-compressed (served with content-encoding: gzip); unchanged files are skipped, usage: SITE_URL=https://<worker-host> UPLOAD_KEY=<secret> node scripts/upload-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -98,9 +96,7 @@ if (failed.length) {
   console.error(failed.slice(0, 10));
   process.exit(1);
 }
-// the public build leaves out annotation files that hold only drafts, but an upload never removes what an earlier deploy put there,
-// so a draft file shipped before that rule stayed on the site. every annotation file in the repo that is not in this build is removed from the site now
-// (only keys under annotations/, and the Worker refuses to delete anything else)
+// the public build leaves out annotation files that hold only drafts, but an upload never removes what an earlier deploy put there, so a draft file shipped before that rule stayed on the site, every annotation file in the repo that is not in this build is removed from the site now (only keys under annotations/, and the worker refuses to delete anything else)
 const stale = fs
   .readdirSync(annotationsSrc)
   .filter((f) => f.endsWith('.json') && !fs.existsSync(path.join(dist, 'annotations', f)));

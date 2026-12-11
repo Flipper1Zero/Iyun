@@ -1,5 +1,4 @@
-// Public study sheet viewer, served at /s/<id>. Builds the page with textContent only,
-// and links passages only to this site's own readers.
+// public study sheet viewer, served at /s/<id>, builds the page with textContent only, and links passages only to this site's own readers
 (function () {
   'use strict';
   var $ = function (id) {
@@ -11,7 +10,7 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  // The id comes from the /s/<id> path, or from ?id= when the page is opened directly.
+  // the id comes from the /s/<id> path, or from ?id= when the page is opened directly
   var match = /\/s\/([0-9a-f]{12,40})/.exec(location.pathname),
     id = match ? match[1] : new URLSearchParams(location.search).get('id');
   var toastTimer;
@@ -46,7 +45,7 @@
   }
   fetch('/api/sheets/' + id, { credentials: 'same-origin' })
     .then(function (r) {
-      // An error response may not be JSON, so a failed parse is treated as an empty body.
+      // an error response may not be json, so a failed parse is treated as an empty body
       return r
         .json()
         .catch(function () {
@@ -58,7 +57,7 @@
     })
     .then(function (res) {
       if (!res.ok) {
-        // A 410 response gets its own page title, "Sheet hidden".
+        // a 410 response gets its own page title, "Sheet hidden"
         fail(
           res.data.error ||
             (res.status === 404
@@ -107,7 +106,7 @@
     if (sheet.mine) $('deleteBtn').hidden = false;
     if (sheet.allowQuestions) setupQuestions(sheet);
   }
-  // Questions from signed-in readers: the author sees all of them and can answer, a reader sees only their own thread.
+  // questions from signed-in readers: the author sees all of them and can answer, a reader sees only their own thread
   function setupQuestions(sheet) {
     var box = $('askBox'),
       list = $('askList'),
@@ -216,7 +215,7 @@
     if (b.type === 'passage') {
       appendPassage(card, b);
     } else {
-      // Paragraphs are split on blank lines. pre-wrap keeps single line breaks inside them.
+      // paragraphs are split on blank lines, pre-wrap keeps single line breaks inside them
       b.text.split(/\n{2,}/).forEach(function (para) {
         var p = el('p', null, para);
         p.style.whiteSpace = 'pre-wrap';
@@ -227,7 +226,7 @@
   }
   function appendPassage(card, b) {
     var head = el('h3');
-    // Only this site's readers are linked. A sheet cannot send visitors to other sites through its url field.
+    // only this site's readers are linked, a sheet cannot send visitors to other sites through its url field
     if (b.url && /^(book|gemara)\.html\?/.test(b.url)) {
       var a = el('a', null, b.ref);
       a.href = b.url;
@@ -244,7 +243,7 @@
     if (b.license) card.appendChild(el('p', 'small muted', b.license));
   }
 
-  // Where the clipboard API is missing or refused, the link is shown in the toast so it can be copied by hand.
+  // where the clipboard api is missing or refused, the link is shown in the toast so it can be copied by hand
   $('copyLink').addEventListener('click', function () {
     var u = location.origin + '/s/' + id;
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(

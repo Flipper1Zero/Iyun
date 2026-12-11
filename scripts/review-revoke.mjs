@@ -1,8 +1,4 @@
-// Puts a reviewed daf back to draft when a mistake turns up later, and keeps the history in the ledger.
-// Run: node scripts/review-revoke.mjs revoke.json
-// {"tractate":"Yoma","daf":"77a","actor":"Name","reason":"why the review was wrong"}
-// The old reviewer + date are kept in the ledger (the sign-off event stays there too), the daf just
-// goes back to draft so the reader shows it as unreviewed until someone checks it again
+// puts a reviewed daf back to draft when a mistake turns up later, and keeps the history in the ledger, run: node scripts/review-revoke.mjs revoke.json {"tractate":"Yoma","daf":"77a","actor":"Name","reason":"why the review was wrong"} the old reviewer + date are kept in the ledger (the sign-off event stays there too), the daf just goes back to draft so the reader shows it as unreviewed until someone checks it again
 import { annDir, loadTractate, readAnnotations, writeJson, appendEvent } from './review-lib.mjs';
 import fs from 'node:fs';
 

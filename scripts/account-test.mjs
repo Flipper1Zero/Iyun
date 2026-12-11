@@ -1,0 +1,135 @@
+// the account dialog and page: each form shows only its own fields, sign up asks for a role, the dialog closes after signing up and stays closed on reload, the name shows at once, and the account page changes the name and password
+import { spawn } from 'child_process';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { freePort } from './free-port.mjs';
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
+}
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = await freePort(),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'account-'));
+const srv = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data }, stdio: 'ignore' });
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+let total = 0,
+  failed = 0;
+function ok(name, cond, detail = '') {
+  total++;
+  if (cond) console.log('  ✓ ' + name);
+  else {
+    failed++;
+    console.log('  ✗ ' + name + (detail ? ' :: ' + detail : ''));
+  }
+}
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1100, height: 800 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => { errors.push(e.message); console.log('    [pageerror at step ' + total + '] ' + e.message); });
+  const shown = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null && !e.closest('[hidden]'); }, sel);
+  await page.goto(BASE + '/#signin');
+  await page.waitForSelector('#accountDialog:not([hidden])');
+  ok('#signin opens the dialog', true);
+  ok('sign in shows email and password only', !(await shown('#accountName')) && (await shown('#accountEmail')) && (await shown('#accountPassword')) && !(await shown('#accountAge')) && !(await shown('#accountRoleRow')));
+  ok('the address bar no longer holds #signin', (await page.evaluate(() => location.hash)) === '');
+  const text = await page.innerText('#accountDialog');
+  ok('no talk of running a server', !/node server|self-host|run this site/i.test(text));
+  ok('terms and privacy are linked', (await page.locator('#accountDialog a[href^="terms.html"]').count()) > 0 && (await page.locator('#accountDialog a[href^="privacy.html"]').count()) > 0);
+  ok('Forgot password? is offered', await shown('#accountForgot'));
+  ok('its note is hidden until asked', !(await shown('#accountForgotNote')));
+  await page.click('#accountForgot');
+  ok('asking shows the note with a contact link', (await shown('#accountForgotNote')) && (await page.locator('#accountForgotNote a[href="contact.html"]').count()) === 1);
+  await page.click('#accountSwitch');
+  ok('sign up shows name, role and the age statement', (await shown('#accountName')) && (await shown('#accountRoleRow')) && (await shown('#accountAge')));
+  ok('sign up has no Forgot password?', !(await shown('#accountForgot')));
+  const roles = await page.locator('input[name=accountRole]').evaluateAll((l) => l.map((i) => i.value + (i.checked ? '*' : '')));
+  ok('role choices: student, rebbe, learner (default)', roles.join() === 'student,rebbe,learner*', roles.join());
+  await page.fill('#accountName', 'Test Person');
+  await page.fill('#accountEmail', 'tester@example.com');
+  await page.fill('#accountPassword', 'correct horse battery');
+  await page.check('input[name=accountRole][value=rebbe]');
+  await page.check('#accountAge');
+  await page.click('#accountSubmit');
+  await page.waitForFunction(() => localStorage.getItem('iyun-ui-user'), null, { timeout: 8000 });
+  await page.waitForTimeout(800);
+  ok('the dialog closes after signing up', !(await shown('#accountDialog')));
+  ok('the role is remembered', (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.profile.role')))) === 'rebbe');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const first = await page.evaluate(() => document.querySelector('#signIn')?.textContent);
+  ok('after a reload the header shows the name at once', first === 'Test Person', String(first));
+  await page.waitForTimeout(1500);
+  ok('and the dialog stays closed', !(await shown('#accountDialog')));
+  ok('the name is still there once the account answers', (await page.textContent('#signIn')) === 'Test Person');
+  // the menu under the name sits on screen, under the button, with the account page first
+  await page.click('#signIn');
+  await page.waitForTimeout(500);
+  const menu = await page.evaluate(() => {
+    const m = document.getElementById('iyAccountMenu'), b = document.getElementById('signIn');
+    if (!m) return null;
+    const r = m.getBoundingClientRect(), a = b.getBoundingClientRect();
+    return { inside: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, under: r.top >= a.bottom, links: [...m.querySelectorAll('[role=menuitem]')].map((x) => x.textContent), email: m.textContent.includes('tester@example.com') };
+  });
+  ok('the account menu opens under the button and stays on screen', !!menu && menu.inside && menu.under, JSON.stringify(menu));
+  ok('it lists Account and settings, My notes, Chaburahs, Appearance, Sign out', menu && menu.links.join('|') === 'Account and settings|My notes|Chaburahs|Appearance|Sign out', JSON.stringify(menu));
+  ok('it shows who is signed in', menu && menu.email);
+  await page.click('#iyAccountMenu a[href="account.html"]');
+  await page.waitForSelector('#acctSignedIn:not([hidden])');
+  ok('the account page shows the email and the chosen role', (await page.textContent('#acctEmail')) === 'tester@example.com' && (await page.isChecked('input[name=acctRole][value=rebbe]')));
+  await page.fill('#acctName', 'Tester Two');
+  await page.click('#acctNameForm button');
+  await page.waitForFunction(() => document.getElementById('acctNameMsg').textContent === 'Saved.');
+  ok('a new name is saved and shown in the header', (await page.textContent('#signIn')) === 'Tester Two');
+  await page.fill('#acctPwOld', 'not the password');
+  await page.fill('#acctPwNew', 'another long one');
+  await page.click('#acctPwForm button');
+  await page.waitForFunction(() => /incorrect/.test(document.getElementById('acctPwMsg').textContent));
+  ok('a wrong current password is refused', true);
+  await page.fill('#acctPwOld', 'correct horse battery');
+  await page.click('#acctPwForm button');
+  await page.waitForFunction(() => document.getElementById('acctPwMsg').textContent === 'Password changed.');
+  ok('the password changes with the right one', true);
+  await page.evaluate(() => localStorage.setItem('iyun-ui-user', 'Someone Else'));
+  const ctx2 = await browser.newContext({ serviceWorkers: 'block' });
+  const p2 = await ctx2.newPage();
+  await p2.goto(BASE + '/');
+  await p2.evaluate(() => localStorage.setItem('iyun-ui-user', 'Ghost'));
+  await p2.reload();
+  await p2.waitForTimeout(1500);
+  ok('a remembered name with no real session goes back to Sign in', (await p2.textContent('#signIn')) === 'Sign in', await p2.textContent('#signIn'));
+  await ctx2.close();
+  // the contact page sends a message with its kind and refuses one that is too short
+  await page.goto(BASE + '/contact.html');
+  await page.waitForSelector('#contactForm');
+  const kinds = await page.$$eval('#contactKind option', (o) => o.map((x) => x.value));
+  ok('the contact page offers the kinds of message', kinds.join() === 'question,bug,suggestion,account,safety,parent-school,other', kinds.join());
+  await page.fill('#contactMsg', 'short');
+  await page.click('#contactSend');
+  ok('a message that is too short is refused in words', /few words/.test(await page.textContent('#contactStatus')));
+  await page.selectOption('#contactKind', 'bug');
+  await page.fill('#contactMsg', 'The audio waveform does not show on one file.');
+  const sent = page.waitForResponse((r) => r.url().endsWith('/api/contact') && r.request().method() === 'POST');
+  await page.click('#contactSend');
+  ok('a message is sent and thanked', (await sent).ok() && /Sent/.test(await page.textContent('#contactStatus')));
+  ok('the footer links to the contact page on every page', (await page.locator('.foot a[href="contact.html"]').count()) === 1);
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} finally {
+  await browser.close();
+  srv.kill();
+}
+console.log(`\n${total - failed}/${total} checks passed${failed ? ', ' + failed + ' FAILED' : ''}`);
+process.exit(failed ? 1 : 0);

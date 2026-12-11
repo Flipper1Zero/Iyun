@@ -1,10 +1,4 @@
-// Builds the site's local text library from the open Sefaria-Export dataset.
-// Output: texts/names.json (menu name -> book lookup) and texts/b/<slug>.json (one file per book).
-// Usage: node scripts/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names]
-// Hebrew comes from Sefaria's merged version when there is one, else the first usable Hebrew version.
-// Its license is recorded and shown to readers.
-// English is only taken from versions with a reusable license (public domain, CC0, CC-BY, CC-BY-SA,
-// or a non-commercial one, which is flagged).
+// builds the site's local text library from the open sefaria-export dataset, output: texts/names.json (menu name -> book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names] hebrew comes from sefaria's merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -25,10 +19,9 @@ const BUCKET = 'https://storage.googleapis.com/sefaria-export',
 fs.mkdirSync(cacheDir, { recursive: true });
 fs.mkdirSync(path.join(outDir, 'b'), { recursive: true });
 const OPEN = /^(Public Domain|PD|CC0|CC-BY|CC-BY-SA)$/i;
-// Non-commercial licenses are accepted too, since this is a non-commercial study site.
-// They are shown to readers and the version is flagged nc:true.
+// non-commercial licenses are accepted too, since this is a non-commercial study site, they are shown to readers and the version is flagged nc:true
 const NC = /^(CC-BY-NC|CC-BY-NC-SA)$/i;
-// Number of non-empty strings anywhere in a nested text structure.
+// number of non-empty strings anywhere in a nested text structure
 const countSegments = (v) =>
   typeof v === 'string'
     ? v
@@ -40,9 +33,7 @@ const countSegments = (v) =>
         ? Object.values(v).reduce((n, x) => n + countSegments(x), 0)
         : 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// Downloads a URL once and keeps the body in .cache, so reruns and CI retries cost nothing.
-// With `range` only the start of the file is fetched (enough to read a version's license).
-// Returns null on a 404.
+// downloads a url once and keeps the body in .cache, so reruns and ci retries cost nothing, with `range` only the start of the file is fetched (enough to read a version's license), returns null on a 404
 async function fetchCached(url, { range, json = true } = {}) {
   const key = path.join(
     cacheDir,
@@ -69,7 +60,7 @@ async function fetchCached(url, { range, json = true } = {}) {
     }
   }
 }
-// A ranged download is cut off mid-JSON, so pull the few metadata fields out with regexes instead of JSON.parse.
+// a ranged download is cut off mid-json, so pull the few metadata fields out with regexes instead of JSON.parse
 function parseLoose(body, partial) {
   if (!partial) return JSON.parse(body);
   const m = {};
@@ -101,7 +92,7 @@ function entities(s) {
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
-// Turns a Sefaria HTML string into plain text: footnotes dropped, tags stripped, whitespace collapsed.
+// turns a sefaria html string into plain text: footnotes dropped, tags stripped, whitespace collapsed
 function clean(s) {
   if (typeof s !== 'string') return '';
   return tidyEnglish(
@@ -116,7 +107,7 @@ function clean(s) {
       .trim()
   );
 }
-// Cleans every string in a nested text structure, keeping its shape.
+// cleans every string in a nested text structure, keeping its shape
 function cleanAll(v) {
   if (typeof v === 'string') return clean(v);
   if (Array.isArray(v)) return v.map(cleanAll);
@@ -127,7 +118,7 @@ function cleanAll(v) {
   }
   return '';
 }
-// File name for a book: readable prefix plus a short hash so similar titles can't collide.
+// file name for a book: readable prefix plus a short hash so similar titles can't collide
 const slug = (t) =>
   t
     .toLowerCase()
@@ -135,8 +126,7 @@ const slug = (t) =>
     .replace(/^-|-$/g, '') +
   '-' +
   crypto.createHash('sha1').update(t).digest('hex').slice(0, 6);
-// Runs fn over items with limited parallelism. A failing item becomes { error } in its slot
-// instead of aborting the others.
+// runs fn over items with limited parallelism, a failing item becomes { error } in its slot instead of aborting the others
 async function pool(items, fn) {
   let next = 0,
     done = 0;
@@ -164,9 +154,9 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog-directories.js'), 'u
 const CAT = win.IYUN_CATALOG,
   DIR = win.IYUN_DIRECTORIES || {};
 const ALIAS = { Tzefaniah: 'Zephaniah' };
-// Key used for a menu entry in names.json's `unavailable` map and in catalog-directories.js.
+// key used for a menu entry in names.json's `unavailable` map and in catalog-directories.js
 const menuKey = (cat, group, name) => cat + '|' + group + '|' + name;
-// The name Sefaria's name API knows a menu entry by.
+// the name sefaria's name api knows a menu entry by
 const queryFor = (cat, name) =>
   ALIAS[name] ||
   (cat === 'Mishnah'
@@ -182,7 +172,7 @@ for (const [cat, groups] of Object.entries(CAT)) {
   for (const g of groups)
     for (const name of g.books) todo.push({ cat, group: g.group, name, q: queryFor(cat, name) });
 }
-// Volumes listed under a directory entry are books too, resolved with the same category rule.
+// volumes listed under a directory entry are books too, resolved with the same category rule
 const extra = [];
 for (const t of [...todo]) {
   const d = DIR[menuKey(t.cat, t.group, t.name)];
@@ -197,8 +187,7 @@ for (const t of [...todo, ...extra]) {
   queries.push(t);
 }
 console.log('catalog entries', todo.length, 'queries', queries.length);
-// Name lookups go through a committed lock file so a build never depends on how Sefaria's live API behaves that day
-// (rate limits there used to silently drop titles). Missing entries are fetched; any failure stops the build.
+// name lookups go through a committed lock file so a build never depends on how sefaria's live api behaves that day (rate limits there used to silently drop titles), missing entries are fetched; any failure stops the build
 const lockFile = path.join(root, 'scripts', 'name-resolution.json'),
   refresh = process.argv.includes('--refresh-names');
 const lock =
@@ -250,7 +239,7 @@ for (const b of booksIndex.books) {
   byTitle.get(b.title)[b.language === 'Hebrew' ? 'he' : 'en'].push(b);
 }
 const allTitles = [...byTitle.keys()].sort();
-// Menu names whose dataset title is spelled differently (only unambiguous matches).
+// menu names whose dataset title is spelled differently (only unambiguous matches)
 const OVERRIDE = {
   'Melechet Shlomo': { prefix: 'Melekhet Shelomoh on Mishnah ' },
   "Vilna Gaon's students' letter to the Lost Tribes of Israel": {
@@ -258,7 +247,7 @@ const OVERRIDE = {
   },
   'Iggeret Rav Shereira Gaon': { title: 'Epistle of Rav Sherira Gaon' },
 };
-// The name lookup is ambiguous or misspelled for these; each target was checked to exist with the right category.
+// the name lookup is ambiguous or misspelled for these; each target was checked to exist with the right category
 const FIX = {
   Nechemiah: 'Nehemiah',
   "Mishnah Ma'aserot": 'Mishnah Maasrot',
@@ -309,10 +298,10 @@ const wanted = new Set(
 );
 for (const x of Object.values(names)) if (x.children) for (const c of x.children) wanted.add(c);
 wanted.add('Tamid'); // referenced by the Daf Yomi calendar
-// The printed Torah reader places Targum Onkelos beside the base text and Rashi.
+// the printed torah reader places targum onkelos beside the base text and rashi
 for (const book of ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'])
   if (byTitle.has('Onkelos ' + book)) wanted.add('Onkelos ' + book);
-// Every Bavli tractate also needs its Rashi and Tosafot for the Vilna daf layout.
+// every bavli tractate also needs its rashi and tosafot for the vilna daf layout
 for (const t of [...wanted]) {
   const c = byTitle.get(t)?.he[0]?.categories || byTitle.get(t)?.en[0]?.categories || [];
   if (c[0] === 'Talmud' && c[1] === 'Bavli' && c.length === 3) {
@@ -321,7 +310,7 @@ for (const t of [...wanted]) {
     wanted.add('Rashbam on ' + t);
   }
 }
-// Classic commentators for the in-reader commentary panel: "<commentator> on <base>" for every built Tanakh and Mishnah base text.
+// classic commentators for the in-reader commentary panel: "<commentator> on <base>" for every built tanakh and mishnah base text
 const COMMENTATORS = [
   'Rashi',
   'Ramban',
@@ -360,16 +349,16 @@ const PREF = [
   'The Holy Scriptures A New Translation JPS 1917',
   'Tanakh The Holy Scriptures, published by JPS',
 ];
-// Version titles ending in a bracketed language code (e.g. "[fr]") are translations into other languages.
+// version titles ending in a bracketed language code (e.g "[fr]") are translations into other languages
 const hasLanguageTag = (v) => /\[[a-z]{2,3}\]\s*$/i.test(v.versionTitle);
-// License and source of a version, read from just the head of its file.
+// license and source of a version, read from just the head of its file
 async function fetchVersionMeta(entry) {
   return (await fetchCached(entry.json_url, { range: 'bytes=0-6000' })) || {};
 }
 
-// Daf label for an index into a Talmud array: 0 -> 1a, 1 -> 1b, 2 -> 2a ...
+// daf label for an index into a talmud array: 0 -> 1a, 1 -> 1b, 2 -> 2a
 const dafLabel = (i) => Math.floor(i / 2) + 1 + (i % 2 ? 'b' : 'a');
-// True if the nested structure holds at least one non-empty string.
+// true if the nested structure holds at least one non-empty string
 function nonEmpty(v) {
   return typeof v === 'string'
     ? v.length > 0
@@ -379,8 +368,7 @@ function nonEmpty(v) {
         ? Object.values(v).some(nonEmpty)
         : false;
 }
-// Section outline: [{id, i?, pk?, all?}]. id = label shown and linked; i = index into the list;
-// pk = key path into a dict-structured book (including its default '' nodes); all = the whole flat text.
+// section outline: [{id, i?, pk?, all?}], id = label shown and linked; i = index into the list; pk = key path into a dict-structured book (including its default '' nodes); all = the whole flat text
 function outlineOf(he, en, talmud) {
   const root = he ?? en,
     o = [];
@@ -416,7 +404,7 @@ function outlineOf(he, en, talmud) {
   })(he, en, [], []);
   return o;
 }
-// Hebrew side of a book: Sefaria's merged version when there is one, else the first usable version.
+// hebrew side of a book: sefaria's merged version when there is one, else the first usable version
 async function loadHebrew(entry, rec) {
   const merged = entry.he.find((x) => x.versionTitle === 'merged'),
     candidates = entry.he.filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x));
@@ -425,7 +413,7 @@ async function loadHebrew(entry, rec) {
     if (j) {
       rec.he = cleanAll(j.text);
       rec.heTitle = j.heTitle || '';
-      // A merged text names the version each part came from; the license lives on that version.
+      // a merged text names the version each part came from; the license lives on that version
       const src = j.versions?.[0]?.[0];
       const srcEntry = entry.he.find((x) => x.versionTitle === src);
       const m = srcEntry ? await fetchVersionMeta(srcEntry) : {};
@@ -442,9 +430,7 @@ async function loadHebrew(entry, rec) {
     rec.heV = { title: j.versionTitle, license: j.license || '', source: j.versionSource || '' };
   }
 }
-// English side: of the versions with an allowed license, the one covering most of the Hebrew.
-// Open licenses get a small bonus, so they win when coverage is close.
-// Returns null when no usable version has any text.
+// english side: of the versions with an allowed license, the one covering most of the hebrew, open licenses get a small bonus, so they win when coverage is close, returns null when no usable version has any text
 async function pickEnglish(entry, hebrew) {
   const candidates = entry.en
     .filter((x) => x.versionTitle !== 'merged' && !hasLanguageTag(x))
@@ -488,8 +474,7 @@ async function pickEnglish(entry, hebrew) {
   }
   return best && best.n ? best : null;
 }
-// A few books (dict-structured ones) are too big for one file under the CDN limit.
-// Their text moves into texts/b/<slug>.pN.json parts and the main file keeps only the index.
+// a few books (dict-structured ones) are too big for one file under the cdn limit, their text moves into texts/b/<slug>.pN.json parts and the main file keeps only the index
 function splitIntoParts(rec, title) {
   const keys = Object.keys(rec.he),
     groups = [];
@@ -578,7 +563,7 @@ results.forEach((r, i) => {
     if (!r.en) noEn++;
   }
 });
-// Status of every menu entry (and collection volume), so the UI and scripts/verify-library.mjs never have to guess.
+// status of every menu entry (and collection volume), so the ui and scripts/verify-library.mjs never have to guess
 const unavailable = {};
 for (const t of queries) {
   const key = menuKey(t.cat, t.group, t.name),
@@ -589,13 +574,13 @@ for (const t of queries) {
   else if (h.title && !built[h.title]) reason = 'no-text-in-dataset';
   if (reason) unavailable[key] = reason;
 }
-// Commentators available for each base text ("Rashi on Genesis" -> Genesis), for the reader's commentary panel.
+// commentators available for each base text ("Rashi on Genesis" -> genesis), for the reader's commentary panel
 const commentaries = {};
 for (const t of Object.keys(built)) {
   const m = /^(.+?) on (.+)$/.exec(t);
   if (m && built[m[2]]) (commentaries[m[2]] = commentaries[m[2]] || []).push(t);
 }
-// Readable aliases: "genesis" -> the hashed file name, so the site can link to texts/b/genesis.json.
+// readable aliases: "genesis" -> the hashed file name, so the site can link to texts/b/genesis.json
 const aliases = {};
 for (const f of Object.values(built)) {
   const a = f.replace(/-[0-9a-f]{6}$/, '');

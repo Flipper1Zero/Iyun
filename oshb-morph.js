@@ -1,7 +1,4 @@
-// Reads the morphology tags of the Open Scriptures Hebrew Bible (https://github.com/openscriptures/morphhb, tags CC BY 4.0) and says them in plain English.
-// The code letters are the ones in the project's own table (https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html). Only the first segment of a tag
-// carries the language letter; prefixes are joined with a slash, for example HR/Ncfsa is Hebrew, a preposition prefix, then a feminine singular noun.
-// In node this file exports the functions for the tests (scripts/oshb-morph-test.mjs).
+// reads the morphology tags of the open scriptures hebrew bible (https://github.com/openscriptures/morphhb, tags cc by 4.0) and says them in plain english, the code letters are the ones in the project's own table (https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html), only the first segment of a tag carries the language letter; prefixes are joined with a slash, for example HR/Ncfsa is hebrew, a preposition prefix, then a feminine singular noun, in node this file exports the functions for the tests (scripts/oshb-morph-test.mjs)
 (function (root) {
   'use strict';
   var HEBREW_STEMS = {

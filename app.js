@@ -1,5 +1,4 @@
-/* Markup page (markup.html). Lets readers color-code words with a palette and view
-   the structure of the text in a few ways. Uses window.IYUN_BOOK and window.IYUN_PALETTES. */
+/* markup page (markup.html), lets readers color-code words with a palette and view the structure of the text in a few ways, uses window.IYUN_BOOK and window.IYUN_PALETTES */
 
 (function () {
   'use strict';
@@ -11,7 +10,7 @@
   var LS_MARKS = 'iyun.marks.v1'; // { paletteId: { wordKey: catId } }
   var LS_PREFS = 'iyun.prefs.v1';
 
-  // Everything the page shows is derived from this object.
+  // everything the page shows is derived from this object
   var state = {
     paletteId: palettes[0].id,
     activeCat: null,
@@ -31,7 +30,7 @@
     ),
   };
 
-  // Saved data can be missing, corrupt, or blocked by the browser. In every case use the fallback.
+  // saved data can be missing, corrupt, or blocked by the browser, in every case use the fallback
   function load(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
@@ -40,7 +39,7 @@
       return fallback;
     }
   }
-  // A failed save is ignored. The marks stay on screen for this visit.
+  // a failed save is ignored, the marks stay on screen for this visit
   function save(key, val) {
     try {
       localStorage.setItem(key, JSON.stringify(val));
@@ -69,7 +68,7 @@
     return e;
   }
 
-  // Element lookups, collected once at startup.
+  // element lookups, collected once at startup
   var $ = function (id) {
     return document.getElementById(id);
   };
@@ -93,7 +92,7 @@
     controlToggle: $('controlToggle'),
   };
 
-  // Builds one verse: its number, then each word with its Hebrew, gloss and saved color.
+  // builds one verse: its number, then each word with its hebrew, gloss and saved color
   function renderVerse(verse, marks) {
     var vSpan = el('span', 'verse');
     var num = el('span', 'verse-num' + (state.prefs.verseNums ? '' : ' hidden'), verse.n + '.');
@@ -122,7 +121,7 @@
     return vSpan;
   }
 
-  // Rebuilds the heading and the verse text from the current book and marks.
+  // rebuilds the heading and the verse text from the current book and marks
   function renderText() {
     if (refs.bookTitle) refs.bookTitle.textContent = book.title;
     refs.pageHeading.innerHTML = '';
@@ -139,7 +138,7 @@
     });
   }
 
-  // Palette picker: one button per palette. Picking one clears the armed color and the eraser.
+  // palette picker: one button per palette, picking one clears the armed color and the eraser
   function renderPalettePicker() {
     refs.palettePicker.innerHTML = '';
     palettes.forEach(function (p) {
@@ -159,7 +158,7 @@
     refs.paletteSub.textContent = palette().sub;
   }
 
-  // Color swatches, with a count of how many words use each color.
+  // color swatches, with a count of how many words use each color
   function renderSwatches() {
     refs.swatches.innerHTML = '';
     var marks = marksForPalette();
@@ -188,7 +187,7 @@
     refs.eraser.setAttribute('aria-pressed', state.eraser ? 'true' : 'false');
   }
 
-  // Structure map: a bar per color showing its share of all marked words.
+  // structure map: a bar per color showing its share of all marked words
   function renderMap() {
     var marks = marksForPalette();
     var counts = {};
@@ -224,7 +223,7 @@
     });
   }
 
-  // Clicking a word applies the armed color or the eraser. Clicking it again with the same color removes it.
+  // clicking a word applies the armed color or the eraser, clicking it again with the same color removes it
   function applyToWord(w) {
     var key = w.dataset.key;
     var marks = marksForPalette();
@@ -246,7 +245,7 @@
     } else {
       return; // no color or eraser selected
     }
-    // Briefly flash the word so the reader can see which one changed.
+    // briefly flash the word so the reader can see which one changed
     w.classList.add('flash');
     setTimeout(function () {
       w.classList.remove('flash');
@@ -261,7 +260,7 @@
     if (w) applyToWord(w);
   });
 
-  // View modes switch a body class; CSS decides how each one looks.
+  // view modes switch a body class; css decides how each one looks
   function setViz(mode) {
     state.viz = mode;
     document.body.classList.remove('viz-highlight', 'viz-underline', 'viz-color', 'viz-map');
@@ -282,7 +281,7 @@
     });
   });
 
-  // Preferences: each control saves its value as soon as it changes.
+  // preferences: each control saves its value as soon as it changes
   function applyPrefs() {
     document.documentElement.setAttribute('data-theme', state.prefs.theme);
     document.body.classList.toggle('show-translation', state.prefs.translation);
@@ -341,7 +340,7 @@
     save(LS_PREFS, state.prefs);
   });
 
-  // Keyboard: 1-6 pick a color, 0 is the eraser. Typing in a field is left alone.
+  // keyboard: 1-6 pick a color, 0 is the eraser, typing in a field is left alone
   document.addEventListener('keydown', function (e) {
     if (/input|select|textarea/i.test(e.target.tagName || '')) return;
     if (e.key === '0') {
@@ -358,7 +357,7 @@
     }
   });
 
-  // Startup: apply saved preferences, then draw every panel.
+  // startup: apply saved preferences, then draw every panel
   if (state.prefs.viz) state.viz = state.prefs.viz;
   applyPrefs();
   renderPalettePicker();

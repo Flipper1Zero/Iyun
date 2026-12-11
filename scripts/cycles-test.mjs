@@ -1,5 +1,4 @@
-// tests learning-cycles.js (Nach Yomi and Amud Yomi): the documented examples of the schedules it copies, both cycle edges, and totals
-// run: node scripts/cycles-test.mjs
+// tests learning-cycles.js (nach yomi and amud yomi): the documented examples of the schedules it copies, both cycle edges, and totals run: node scripts/cycles-test.mjs
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +16,7 @@ const j = (x) => JSON.stringify(x);
 
 console.log('Nach Yomi');
 ok('the cycle has 742 chapters', C.TOTAL_CHAPTERS === 742, String(C.TOTAL_CHAPTERS));
-// the schedule's own documented example: 8 April 2024 is I Samuel 23
+// the schedule's own documented example: 8 april 2024 is i samuel 23
 ok(
   '8 April 2024 is I Samuel 23',
   j(C.nachYomi(2024, 3, 8)) === j({ book: 'I Samuel', chapter: 23 }),
@@ -53,7 +52,7 @@ ok(
   String(C.TOTAL_AMUDIM)
 );
 const a = C.amudYomi(2024, 3, 8);
-// the schedule's own documented example: 8 April 2024 is Shabbat 27a
+// the schedule's own documented example: 8 april 2024 is shabbat 27a
 ok(
   '8 April 2024 is Shabbat 27a',
   a && a.tractate === 'Shabbat' && a.daf === 27 && a.side === 'a',

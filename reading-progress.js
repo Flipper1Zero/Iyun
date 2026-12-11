@@ -1,5 +1,4 @@
-// learning progress inside the daf reader, saves where the reader is + marks an amud learned by hand or after a few min of active reading
-// (tab showing + a scroll, tap or key in the last minute), progress itself is kept by progress.js
+// learning progress inside the daf reader, saves where the reader is + marks an amud learned by hand or after a few min of active reading (tab showing + a scroll, tap or key in the last minute), progress itself is kept by progress.js
 (function () {
   'use strict';
   var P = window.IYUN_PROGRESS,
@@ -78,7 +77,7 @@
     if (toggle) {
       toggle.setAttribute('aria-pressed', here ? 'true' : 'false');
       toggle.textContent = here
-        ? '✓ ' + current + ' is learned'
+        ? current + ' is learned'
         : 'Mark ' + current + ' as learned';
     }
     ['learnedBtn', 'qsLearned'].forEach(function (id) {
@@ -106,7 +105,7 @@
       btn = $('reviewToggle');
     btn.setAttribute('aria-pressed', doneToday ? 'true' : 'false');
     btn.textContent = doneToday
-      ? '✓ Gone over today (tap to undo)'
+      ? 'Gone over today (tap to undo)'
       : 'I went over ' + current + ' again today';
     $('reviewInfo').textContent = days.length
       ? 'Gone over again ' +

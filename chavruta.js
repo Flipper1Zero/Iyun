@@ -1,7 +1,4 @@
-// Chavruta page: private study groups with invite links, live messages over
-// server-sent events, member presence, and the Live follow/lead controls.
-// It relies on the sync client (window.IYUN_CLOUD) and the sync server. When the
-// server is down, the page shows a notice instead of the app.
+// chavruta page: private study groups with invite links, live messages over server-sent events, member presence, and the live follow/lead controls, it relies on the sync client (window.IYUN_CLOUD) and the sync server, when the server is down, the page shows a notice instead of the app
 (function () {
   'use strict';
   var cloud = window.IYUN_CLOUD,
@@ -14,7 +11,7 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  // A new toast replaces the old one and restarts the hide timer.
+  // a new toast replaces the old one and restarts the hide timer
   var toastTimer;
   function toast(msg) {
     var t = $('toast');
@@ -28,15 +25,14 @@
   var rooms = [],
     current = null,
     members = [],
-    // Ids of messages already drawn in the open room. The history load and the
-    // live stream can both deliver the same message, so this keeps it to one copy.
+    // ids of messages already drawn in the open room, the history load and the live stream can both deliver the same message, so this keeps it to one copy
     seen = {},
     unread = {},
     lastLive = null,
     baseTitle = document.title;
   if (!cloud) return;
 
-  // Sign-in gate. It covers the app until the user can use it.
+  // sign-in gate, it covers the app until the user can use it
   function showGate(message, withForm) {
     $('gate').hidden = false;
     $('app').hidden = true;
@@ -51,7 +47,7 @@
     $('aAge').required = signup;
     $('aSubmit').textContent = signup ? 'Create account' : 'Sign in';
     $('aSwitch').textContent = signup ? 'I already have an account' : 'Create an account';
-    // Password managers use this hint to decide whether to offer a saved or a new password.
+    // password managers use this hint to decide whether to offer a saved or a new password
     $('aPw').autocomplete = signup ? 'new-password' : 'current-password';
   }
   $('aSwitch').addEventListener('click', function () {
@@ -72,7 +68,7 @@
         )
       : cloud.signIn($('aEmail').value.trim(), $('aPw').value);
     p.then(function () {
-      // Reload so the whole page starts over as a signed-in user.
+      // reload so the whole page starts over as a signed-in user
       location.reload();
     }).catch(function (err) {
       msg.textContent = err.message;
@@ -80,9 +76,7 @@
     });
   });
 
-  // Rooms (the group list in the side panel)
-  // Fetches the list and opens one room. Preference order: the room asked for,
-  // the room open before, the room remembered for this tab, the room used for Live.
+  // rooms (the group list in the side panel) fetches the list and opens one room, preference order: the room asked for, the room open before, the room remembered for this tab, the room used for live
   function loadRooms(selectId) {
     return cloud.request('rooms').then(function (r) {
       rooms = r.rooms;
@@ -195,7 +189,7 @@
       });
   });
 
-  // One open room
+  // one open room
   function select(id) {
     current = rooms.filter(function (r) {
       return r.id === id;
@@ -204,10 +198,10 @@
     try {
       sessionStorage.setItem('iyun.chav.room', id);
     } catch (e) {
-      // Storage can be blocked (private windows). The remembered room is only a convenience.
+      // storage can be blocked (private windows), the remembered room is only a convenience
     }
     unread[id] = 0;
-    // Message ids are only unique within a room, so forget the ones from the last room.
+    // message ids are only unique within a room, so forget the ones from the last room
     seen = {};
     paintRooms();
     $('empty').hidden = true;
@@ -240,14 +234,14 @@
       : '';
     $('composer').hidden = !!student;
   }
-  // A failed member refresh is not worth an error message. The next refresh retries.
+  // a failed member refresh is not worth an error message, the next refresh retries
   function loadMembers() {
     if (!current) return;
     var rid = current.id;
     cloud
       .request('rooms/' + rid + '/members')
       .then(function (r) {
-        // The user may have switched rooms while the request was in flight.
+        // the user may have switched rooms while the request was in flight
         if (!current || current.id !== rid) return;
         members = r.members;
         // a student's list is only the teacher + themself in a closed classroom, so say how many are in the class
@@ -302,7 +296,7 @@
         )
       );
   }
-  // Owner-only control that makes a member a co-teacher, or a plain member again
+  // owner-only control that makes a member a co-teacher, or a plain member again
   function roleButton(m) {
     var b = el(
       'button',
@@ -341,7 +335,7 @@
     });
     return b;
   }
-  // Owner-only control that removes a member after a confirmation.
+  // owner-only control that removes a member after a confirmation
   function removeMemberButton(m) {
     var rm = el('button', null, '✕');
     rm.type = 'button';
@@ -362,10 +356,7 @@
     return rm;
   }
 
-  // Messages
-  // Draws one message, skipping ones already shown and ones outside the reference filter.
-  // The log only scrolls itself when the reader is already near the bottom,
-  // so reading older messages is not interrupted.
+  // messages draws one message, skipping ones already shown and ones outside the reference filter, the log only scrolls itself when the reader is already near the bottom, so reading older messages is not interrupted
   function addMessage(m, stick) {
     if (seen[m.id]) return;
     seen[m.id] = true;
@@ -376,7 +367,7 @@
     log.appendChild(buildMessage(m));
     if (stick || near) log.scrollTop = log.scrollHeight;
   }
-  // Message text is added as a text node, never as HTML, so a message cannot inject markup.
+  // message text is added as a text node, never as html, so a message cannot inject markup
   function buildMessage(m) {
     var mine = cloud.user && (m.userId ? m.userId === cloud.user.id : m.name === cloud.user.name);
     var box = el('div', 'msg' + (mine ? ' mine' : '')),
@@ -393,7 +384,7 @@
     box.append(who, bubble);
     return box;
   }
-  // Rebuilds the log from the server. The reference filter is applied in addMessage.
+  // rebuilds the log from the server, the reference filter is applied in addMessage
   function loadMessages() {
     if (!current) return;
     var rid = current.id;
@@ -427,7 +418,7 @@
       })
       .then(function (r) {
         $('msgInput').value = '';
-        // The live stream may already have delivered this message. Draw it only if it is missing.
+        // the live stream may already have delivered this message, draw it only if it is missing
         if (!seen[r.message.id]) {
           var empty = $('log').querySelector('p.muted');
           if (empty) empty.remove();
@@ -438,8 +429,7 @@
         $('roomMsg').textContent = err.message;
       });
   });
-  // Enter sends and Shift+Enter starts a new line. The isComposing check keeps
-  // IME input (for example Japanese or Chinese) from sending a half-finished word.
+  // enter sends and shift+enter starts a new line, the isComposing check keeps ime input (for example japanese or chinese) from sending a half-finished word
   $('msgInput').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -447,11 +437,10 @@
     }
   });
 
-  // Room actions
+  // room actions
   $('inviteBtn').addEventListener('click', function () {
     var link = location.origin + '/chavruta.html?join=' + encodeURIComponent(current.code);
-    // Clipboard access is not always allowed (it needs a secure page and permission),
-    // so when the copy fails the link itself is shown instead.
+    // clipboard access is not always allowed (it needs a secure page and permission), so when the copy fails the link itself is shown instead
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(
       function () {
         toast('Invite link copied');
@@ -476,7 +465,7 @@
           toast(e.message);
         });
   });
-  // Owners delete the whole group. Other members only leave it.
+  // owners delete the whole group, other members only leave it
   $('leaveBtn').addEventListener('click', function () {
     var owner = current.role === 'owner';
     if (
@@ -502,7 +491,7 @@
     });
   });
 
-  // Live
+  // live
   function paintMode() {
     document.querySelectorAll('input[name=mode]').forEach(function (r) {
       r.checked = r.value === cloud.liveMode();
@@ -513,7 +502,7 @@
     if (mode === 'follow') return 'Following: open a reader and you will move with the group.';
     return 'Leading: your place is shared when you move in a reader.';
   }
-  // Live is tied to the room that is open when the mode is picked.
+  // live is tied to the room that is open when the mode is picked
   document.querySelectorAll('input[name=mode]').forEach(function (r) {
     r.addEventListener('change', function () {
       if (r.checked) {
@@ -523,7 +512,7 @@
       }
     });
   });
-  // Shows the most recent Live position that another member sent.
+  // shows the most recent live position that another member sent
   function paintBanner() {
     var b = $('liveBanner');
     if (!lastLive) {
@@ -534,7 +523,7 @@
     b.replaceChildren();
     b.appendChild(el('strong', null, lastLive.from || 'A member'));
     b.appendChild(document.createTextNode(' is at ' + lastLive.ref + '. '));
-    // Only reader pages can be opened from here. Any other URL stays plain text.
+    // only reader pages can be opened from here, any other url stays plain text
     if (lastLive.url && /^(book|gemara)\.html\?/.test(lastLive.url)) {
       var link = el('a', null, 'Open and follow →');
       link.href = lastLive.url;
@@ -543,7 +532,7 @@
   }
   window.addEventListener('iyun:cloudlive', function (e) {
     var detail = e.detail;
-    // Skip our own Live moves. We already know where we are.
+    // skip our own live moves, we already know where we are
     if (
       current &&
       detail.roomId === current.id &&
@@ -554,7 +543,7 @@
     }
   });
 
-  // Real-time events
+  // real-time events
   window.addEventListener('iyun:cloudmessage', function (e) {
     var d = e.detail;
     if (!d || !d.message) return;
@@ -562,13 +551,13 @@
       var empty = $('log').querySelector('p.muted');
       if (empty) empty.remove();
       addMessage(d.message, false);
-      // In a background tab the title shows the unread count, so the user sees it on return.
+      // in a background tab the title shows the unread count, so the user sees it on return
       if (document.hidden) {
         unread[d.roomId] = (unread[d.roomId] || 0) + 1;
         document.title = '(' + unread[d.roomId] + ') ' + baseTitle;
       }
     } else {
-      // Messages for other rooms only add a badge to the room list.
+      // messages for other rooms only add a badge to the room list
       unread[d.roomId] = (unread[d.roomId] || 0) + 1;
       paintRooms();
     }
@@ -579,11 +568,11 @@
     });
     if (current) paintMembers();
   });
-  // The room we were in is gone, so the list has to be reloaded.
+  // the room we were in is gone, so the list has to be reloaded
   window.addEventListener('iyun:roomgone', function () {
     loadRooms();
   });
-  // Someone joined or left a group we share: refresh the member list and the counts.
+  // someone joined or left a group we share: refresh the member list and the counts
   window.addEventListener('iyun:roomchange', function (e) {
     if (current && e.detail.roomId === current.id) loadMembers();
     cloud
@@ -594,7 +583,7 @@
       })
       .catch(function () {});
   });
-  // Coming back to the tab means the user has seen the open room, so clear its unread state.
+  // coming back to the tab means the user has seen the open room, so clear its unread state
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) {
       document.title = baseTitle;
@@ -605,16 +594,16 @@
       }
     }
   });
-  // Polls the member list while the tab is visible, in case a presence event was missed.
+  // polls the member list while the tab is visible, in case a presence event was missed
   setInterval(function () {
     if (!document.hidden) loadMembers();
   }, 45000);
 
-  // Start: pick the right gate, or open the app
+  // start: pick the right gate, or open the app
   cloud.ready.then(function (status) {
     if (!status.available) {
       showGate(
-        'Groups, live messages and presence need the sync server, which is not available here. Run it with “node server.js”, or use the deployed site.',
+        'Groups, live messages and presence are not available right now. Reading, notes and the study tools still work.',
         false
       );
       return;
@@ -643,11 +632,20 @@
       cloud.signOut();
     });
     who.appendChild(out);
-    // closed classrooms only show up where the site has turned them on
-    $('classOpt').hidden = !cloud.classrooms;
+    // closed classrooms only show up where the site has turned them on a student does not create classrooms; someone who has not said, or a rebbe, sees the option
+    var role = '';
+    try {
+      var raw = localStorage.getItem('iyun.profile.role') || '';
+      try {
+        role = String(JSON.parse(raw) || '');
+      } catch (e) {
+        role = raw;
+      }
+    } catch (e) {}
+    $('classOpt').hidden = !cloud.classrooms || role === 'student';
     $('classCollectNote').hidden = !cloud.classrooms;
     var startup = loadRooms();
-    // Join only after the room list has loaded. Then drop ?join= so a reload does not join again.
+    // join only after the room list has loaded, then drop ?join= so a reload does not join again
     if (invite)
       startup = startup
         .then(function () {

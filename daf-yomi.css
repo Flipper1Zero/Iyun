@@ -1,4 +1,4 @@
-/* Daf Yomi page */
+/* daf yomi page */
 .dy-name {
   font-size: 1.6em;
   margin: 4px 0 12px;
@@ -50,7 +50,7 @@
     content: none;
   }
 }
-/* while the calendar loads, room is kept where the Today card will be, so the cards below do not jump down when it appears */
+/* while the calendar loads, room is kept where the today card will be, so the cards below do not jump down when it appears */
 #dyStatus[data-loading]::after {
   content: '';
   display: block;

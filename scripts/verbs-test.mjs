@@ -1,4 +1,4 @@
-// browser checks for the verb stems practice page. The grammar data is a fixture with the one verb of Genesis 1:1, so the answer is known.
+// browser checks for the verb stems practice page, the grammar data is a fixture with the one verb of genesis 1:1, so the answer is known
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

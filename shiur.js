@@ -1,5 +1,4 @@
-// input checks for shiur rooms + teacher tools, shared by server.js and worker/index.js so both accept the same things
-// each clean* returns { value } or { error }, nothing here touches a database
+// input checks for shiur rooms + teacher tools, shared by server.js and worker/index.js so both accept the same things each clean* returns { value } or { error }, nothing here touches a database
 (function () {
   'use strict';
   var MAX_MEMBERS = 500; // one shiur, bigger than this needs a different design (see docs/proposals/shiur-rooms.md)
@@ -33,15 +32,13 @@
       value: { ref: ref, ref_end: str(d.ref_end, 160), note: str(d.note, 500), due_at: due },
     };
   }
-  // one CSV cell: quoted when it needs to be, and a leading = + - @ is defused so a spreadsheet never runs a student's name as a formula
+  // one csv cell: quoted when it needs to be, and a leading = + - @ is defused so a spreadsheet never runs a student's name as a formula
   function csvCell(v) {
     var s = v == null ? '' : String(v);
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
-  // assignments: [{ id, ref, ref_end, due_at }], statuses: { id: { shared: [{ name, opened_at, done_at }], members } }
-  // only students who chose to share appear; the last lines say how many that is, so a missing name is not read as "did nothing"
-  // a stored time like 2026-12-10T14:03:22.123Z is written as 2026-12-10 14:03 UTC, which a spreadsheet reads as a time and a person can read; a plain date or anything else is left as it is
+  // assignments: [{ id, ref, ref_end, due_at }], statuses: { id: { shared: [{ name, opened_at, done_at }], members } } only students who chose to share appear; the last lines say how many that is, so a missing name is not read as "did nothing" a stored time like 2026-12-10T14:03:22.123Z is written as 2026-12-10 14:03 utc, which a spreadsheet reads as a time and a person can read; a plain date or anything else is left as it is
   function when(v) {
     if (!v || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)) return v || '';
     return v.slice(0, 10) + ' ' + v.slice(11, 16) + ' UTC';

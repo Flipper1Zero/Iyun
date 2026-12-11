@@ -1,4 +1,4 @@
-// the motion in common.css stays quick, light and optional. run: node scripts/motion-test.mjs (the browser part needs the server and Playwright)
+// the motion in common.css stays quick, light and optional, run: node scripts/motion-test.mjs (the browser part needs the server and playwright)
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -19,8 +19,8 @@ function ok(name, cond, detail = '') {
   if (!cond) failed++;
 }
 const css = fs.readFileSync(path.join(root, 'common.css'), 'utf8');
-const start = css.indexOf('/* Motion:'),
-  end = css.indexOf('/* Respect reduced-motion settings */');
+const start = css.indexOf('/* motion:'),
+  end = css.indexOf('/* respect reduced-motion settings */');
 ok('there is a motion block, ahead of the reduced-motion switch-off', start >= 0 && end > start);
 const block = css.slice(start, end);
 ok(

@@ -1,17 +1,11 @@
-// Records a review that is NOT an approval: either an AI check of a draft daf or a human's list of problems.
-// Run: node scripts/review-record.mjs check.json
-// {
+// records a review that is not an approval: either an ai check of a draft daf or a human's list of problems, run: node scripts/review-record.mjs check.json {
 //   "kind": "ai-check" | "human-issues",
 //   "tractate": "Yoma", "daf": "77a",
 //   "actor": "ChatGPT" (the tool for ai-check, the person's name for human-issues),
 //   "verdict": "agrees" | "issues",
 //   "issues": [{ "range": 3, "problem": "role" | "boundary" | "explanation", "note": "...", "proposedCat": "attack", "proposedEn": "..." }],
 //   "note": "anything else"
-// }
-// This only writes to the ledger. It never changes a daf's status and never touches the
-// text, so an AI check can't make anything count as reviewed (only review-signoff.mjs can
-// and that needs a named person). A check is tied to the version + text hash it was done on,
-// so editing the draft afterwards makes it stale.
+// } this only writes to the ledger, it never changes a daf's status and never touches the text, so an ai check can't make anything count as reviewed (only review-signoff.mjs can and that needs a named person), a check is tied to the version + text hash it was done on, so editing the draft afterwards makes it stale
 import { loadApi, loadTractate, readAnnotations, appendEvent } from './review-lib.mjs';
 
 const file = process.argv[2];
@@ -39,7 +33,7 @@ if (record.status !== 'draft')
   );
 const text = dapim.find((d) => d.dafEn === input.daf);
 if (!text) throw Error('Unknown daf ' + input.daf);
-// refuse if the draft no longer matches the Hebrew, a check of the wrong text is worse than none
+// refuse if the draft no longer matches the hebrew, a check of the wrong text is worse than none
 if (record.textHash !== api.IYUN_ANNOTATION.textHash(text))
   throw Error('The draft does not match the current Hebrew text.');
 issues.forEach((issue, i) => {

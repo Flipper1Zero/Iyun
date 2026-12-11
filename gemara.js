@@ -1,7 +1,4 @@
-/* The daf reader (gemara.html). Lays the page out like the Vilna edition, with
-   the Gemara in the middle and Rashi and Tosafot on the sides. A palette lets
-   readers mark words, and a strip under the page shows the translation one
-   phrase at a time. Daf data comes from daf-loader.js. */
+/* the daf reader (gemara.html), lays the page out like the vilna edition, with the gemara in the middle and rashi and tosafot on the sides, a palette lets readers mark words, and a strip under the page shows the translation one phrase at a time, daf data comes from daf-loader.js */
 
 (function () {
   'use strict';
@@ -18,7 +15,7 @@
   var LS_PREF = 'iyun.daf.prefs.v4';
   var LS_MARK = 'iyun.daf.marks.v4';
 
-  // Reader preferences, merged over whatever was saved last time.
+  // reader preferences, merged over whatever was saved last time
   var prefs = Object.assign(
     {
       curDaf: '2a',
@@ -77,7 +74,7 @@
       );
     }, 400);
   }
-  // Other tractates use ids like "shabbat-59b49f:2a". Berakhot just uses "2a".
+  // other tractates use ids like "shabbat-59b49f:2a", berakhot just uses "2a"
   function dafLabel(id) {
     var i = id.indexOf(':');
     if (i < 0) return 'Berakhot ' + id;
@@ -106,7 +103,7 @@
       return null;
     }
   }
-  // Storage can throw (private mode, quota), and the reader works fine without it.
+  // storage can throw (private mode, quota), and the reader works fine without it
   function writeStored(k, v) {
     try {
       localStorage.setItem(k, JSON.stringify(v));
@@ -115,8 +112,7 @@
   function savePrefs() {
     writeStored(LS_PREF, prefs);
   }
-  // reading mode = gemara at a readable size w/ rashi + tosafot under it, instead of shrinking the whole folio to fit
-  // on by default on narrow screens
+  // reading mode = gemara at a readable size w/ rashi + tosafot under it, instead of shrinking the whole folio to fit on by default on narrow screens
   function isReadingMode() {
     if (prefs.readingMode === 'on') return true;
     if (prefs.readingMode === 'off') return false;
@@ -335,7 +331,7 @@
     if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
   }
 
-  // Commentary is split into one span per word so it can wrap around the columns.
+  // commentary is split into one span per word so it can wrap around the columns
   function buildWordNodes(items, src) {
     var nodes = [];
     items.forEach(function (it, ci) {
@@ -358,7 +354,7 @@
     });
     return nodes;
   }
-  // height of the commentary band across the top: a few lines of the commentary size (the page wraps the commentary around the Gemara, which starts below it)
+  // height of the commentary band across the top: a few lines of the commentary size (the page wraps the commentary around the gemara, which starts below it)
   var TOP_LINES = 5;
   function topBandHeight() {
     var cs = window.getComputedStyle(R.colRashi),
@@ -366,7 +362,7 @@
     if (!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize) || 20) * 1.35;
     return Math.round(lh * TOP_LINES) + 2;
   }
-  // Add nodes to a column until it reaches maxH and hand back whatever didn't fit.
+  // add nodes to a column until it reaches maxH and hand back whatever didn't fit
   function fillColumn(colEl, nodes, maxH) {
     colEl.innerHTML = '';
     for (var i = 0; i < nodes.length; i++) colEl.appendChild(nodes[i]);
@@ -377,8 +373,7 @@
     }
     return over;
   }
-  // Like the printed Vilna page, Rashi and Tosafot that run longer than the
-  // Gemara continue in a full-width band at the bottom.
+  // like the printed vilna page, rashi and tosafot that run longer than the gemara continue in a full-width band at the bottom
   function renderBand(rOver, tOver) {
     if (!R.dafBottom) return;
     R.dafBottom.innerHTML = '';
@@ -404,7 +399,7 @@
       tOver = [];
     var rNodes = buildWordNodes(D.rashi, 'rashi'),
       tNodes = buildWordNodes(D.tosafot, 'tosafot');
-    // the first lines of each commentary go in a band across the top, above the Gemara, and the rest continues beside it: the printed daf wraps the commentary around the Gemara
+    // the first lines of each commentary go in a band across the top, above the gemara, and the rest continues beside it: the printed daf wraps the commentary around the gemara
     var topH = isReadingMode() ? 0 : topBandHeight();
     R.dafTop.hidden = !topH || !(prefs.showRashi || prefs.showTosafot);
     R.topRashi.innerHTML = '';
@@ -446,19 +441,15 @@
     });
   }
 
-  // no tractate has ein mishpat or masoret data yet, so the switch stays hidden until a daf in the open tractate has some
-  // (the drawing code stays for then)
+  // no tractate has ein mishpat or masoret data yet, so the switch stays hidden until a daf in the open tractate has some (the drawing code stays for then)
   var marginsAvailable = DAFS.some(function (d) {
     return (d.einMishpat && d.einMishpat.length) || (d.masoret && d.masoret.length);
   });
   if ($('showMarginsRow')) $('showMarginsRow').hidden = !marginsAvailable;
 
-  // Rashi sits on the inner side, Tosafot on the outer side.
-  // in reading mode the columns are stacked so DOM order is gemara, rashi, tosafot
-  // matches the screen (and what a screen reader or Tab goes through)
+  // rashi sits on the inner side, tosafot on the outer side, in reading mode the columns are stacked so dom order is gemara, rashi, tosafot matches the screen (and what a screen reader or tab goes through)
   function layoutColumns() {
-    // the printed page puts Rashi toward the binding: on amud a that is the right, on amud b the left; Tosafot is on the outer side
-    // the grid runs right to left, so the first node is on the right
+    // the printed page puts rashi toward the binding: on amud a that is the right, on amud b the left; tosafot is on the outer side the grid runs right to left, so the first node is on the right
     var amudB = /b$/.test(D.dafEn || '');
     var order = isReadingMode()
       ? [R.colMain, R.colRashi, R.colTosafot, R.colEin, R.colMasoret]
@@ -528,8 +519,7 @@
     savePrefs();
     renderCats();
   }
-  // while a chip is armed word taps mark words instead of showing the translation (easy to miss)
-  // so a pill near the top says whats being marked + has a stop button
+  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill near the top says whats being marked + has a stop button
   function updateMarkingPill() {
     var pill = $('markingPill'),
       cat = prefs.activeCat && catById(prefs.activeCat);
@@ -617,8 +607,7 @@
       renderXlation(false);
     } else applyMode();
   }
-  // Joins neighbouring words with the same mark (and the same preset range) into
-  // ranges. Words without a mark are collected so the export can refuse to go ahead.
+  // joins neighbouring words with the same mark (and the same preset range) into ranges, words without a mark are collected so the export can refuse to go ahead
   function marksToRanges() {
     var ranges = [],
       previous = null,
@@ -655,7 +644,7 @@
       URL.revokeObjectURL(url);
     }, 1000);
   }
-  // Downloads the reader's own marking as a draft annotation file for review.
+  // downloads the reader's own marking as a draft annotation file for review
   function exportMarkup() {
     var collected = marksToRanges(),
       ranges = collected.ranges,
@@ -706,7 +695,7 @@
   }
   var exportButton = $('exportMarkup');
   if (exportButton) exportButton.addEventListener('click', exportMarkup);
-  // Index of the translation segment whose Gemara words include token idx, or -1.
+  // index of the translation segment whose gemara words include token idx, or -1
   function translationIndexAt(idx) {
     for (var s = 0; s < D.translations.length; s++) {
       var r = D.translations[s]._range;
@@ -805,8 +794,7 @@
     };
     return (D.rashi && D.rashi.some(has)) || (D.tosafot && D.tosafot.some(has));
   }
-  // the markup toolbar and the translation strip used to open and close together, and both started open: on a short screen they covered a third of the text.
-  // now the strip stays (it is the phrase translation) and only the toolbar starts folded away
+  // the markup toolbar and the translation strip used to open and close together, and both started open: on a short screen they covered a third of the text, now the strip stays (it is the phrase translation) and only the toolbar starts folded away
   function toggleMarkbar(open) {
     prefs.markbarOpen = open;
     savePrefs();
@@ -823,8 +811,7 @@
     toggleMarkbar(R.showMarkbar.checked);
   });
 
-  // Work out which run of tokens each translation segment covers, so the
-  // matching Gemara phrase can be highlighted when its segment is shown.
+  // work out which run of tokens each translation segment covers, so the matching gemara phrase can be highlighted when its segment is shown
   function mapSegments() {
     var aligned = window.IYUN_ARGUMENT_CUES.align(tokens, D.translations || []);
     (D.translations || []).forEach(function (seg, i) {
@@ -880,8 +867,7 @@
     }
     R.xlText.scrollTop = 0;
   }
-  // says where the English under the strip comes from, so a draft line is never mistaken for a reviewed one:
-  // the preset markup's own wording follows that daf's review status, the open translation names its edition
+  // says where the english under the strip comes from, so a draft line is never mistaken for a reviewed one: the preset markup's own wording follows that daf's review status, the open translation names its edition
   function addProvenance(en, rangeId, credit) {
     var meta = R.xlText.querySelector('.xl-meta');
     if (!meta) return;
@@ -961,7 +947,7 @@
     }
     if (first && scroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
-  // Tracks what the strip shows, so the arrow buttons step through the right list.
+  // tracks what the strip shows, so the arrow buttons step through the right list
   var curView = { type: 'gemara', idx: 0 };
   var focusedWord = null;
   var wordIdx = 0;
@@ -1061,8 +1047,7 @@
       t._range &&
       window.IYUN_ARGUMENT_CUES &&
       window.IYUN_ARGUMENT_CUES.classify(t.en);
-    // the text shown is the tapped range's own translation when there is one, so label it by that range (not by
-    // whichever translation segment happens to be selected, that read RASHI over a gemara phrase)
+    // the text shown is the tapped range's own translation when there is one, so label it by that range (not by whichever translation segment happens to be selected, that read rashi over a gemara phrase)
     var rangeDef = activeDefaults && activeRangeId !== null && activeDefaults.ranges[activeRangeId];
     var stripLabel =
       rangeText && rangeDef ? (rangeDef.start.charAt(0) === 'm' ? 'MISHNAH' : 'GEMARA') : t.label;
@@ -1121,7 +1106,7 @@
       if (scroll) w.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     }
   }
-  // Show the translation for a Rashi or Tosafot comment and highlight it.
+  // show the translation for a rashi or tosafot comment and highlight it
   function showComment(src, ci, scroll) {
     focusedWord = null;
     R.xlPrev.disabled = false;
@@ -1157,7 +1142,7 @@
     if (first && scroll !== false)
       first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
-  // Move to the previous or next item in whatever the strip is showing.
+  // move to the previous or next item in whatever the strip is showing
   function stepStrip(dir) {
     focusedWord = null;
     if (curView.type === 'rashi' || curView.type === 'tosafot') {
@@ -1234,7 +1219,7 @@
       if (b) b.disabled = last;
     });
   }
-  // The note under the markup bar says how much of this daf has a preset.
+  // the note under the markup bar says how much of this daf has a preset
   function updateAnnotationHint(status) {
     var hint = $('annotationHint');
     if (!hint) return;
@@ -1265,11 +1250,9 @@
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
   }
-  // keeps the address bar on the amud were showing (reload used to land on the old one)
-  // the first load rewrites the entry, every step after that adds one, so Back returns to the amud you came from
+  // keeps the address bar on the amud were showing (reload used to land on the old one) the first load rewrites the entry, every step after that adds one, so back returns to the amud you came from
   var urlMode = 'replace';
-  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it
-  // the number is the one in the strip's "3 / 14" counter
+  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it the number is the one in the strip's "3 / 14" counter
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);
@@ -1289,7 +1272,7 @@
     if (urlMode === 'push') history.pushState(null, '', u);
     else history.replaceState(null, '', u);
   }
-  // Back / Forward land on the amud in the address bar
+  // back / forward land on the amud in the address bar
   window.addEventListener('popstate', function () {
     var want = new URLSearchParams(window.location.search).get('daf');
     if (!want) return;
@@ -1338,8 +1321,7 @@
     updateBookmarkBtn();
     R.reader = R.reader || document.querySelector('.reader');
     if (R.reader) R.reader.scrollTop = 0;
-    // on a phone (and in reading mode) the whole window scrolls, not .reader, so a new amud
-    // has to go back to the top there too or it opens halfway down
+    // on a phone (and in reading mode) the whole window scrolls, not .reader, so a new amud has to go back to the top there too or it opens halfway down
     var page = document.scrollingElement || document.documentElement;
     if (isReadingMode() || page.scrollTop) window.scrollTo(0, 0);
     // reading-progress.js listens for this to save the resume spot + time the amud
@@ -1363,8 +1345,7 @@
     document.body.classList.toggle('full-daf-view', prefs.dafView === 'full');
     R.xlText.style.setProperty('--translation-size', prefs.translationSize + 'px');
   }
-  // the folio is scaled down to fit, so its sizes are printed page sizes
-  // reading mode isnt scaled, thats why it uses a bit less + never goes under 18px/16px
+  // the folio is scaled down to fit, so its sizes are printed page sizes reading mode isnt scaled, thats why it uses a bit less + never goes under 18px/16px
   function applyTextSizes() {
     var reading = isReadingMode();
     document.body.classList.toggle('reading-mode', reading);
@@ -1388,7 +1369,7 @@
     placeAmudBar();
   }
 
-  // Small settings panel, same as the bottom tray on the public reader.
+  // small settings panel, same as the bottom tray on the public reader
   var quick = $('quickSettings'),
     quickToggle = $('quickToggle');
   function updateQuickSettings() {
@@ -1565,8 +1546,7 @@
     if (text) R.dafJump.setAttribute('aria-invalid', 'true');
     else R.dafJump.removeAttribute('aria-invalid');
   }
-  // a daf in the open tractate loads in place, any other tractate is a new page load
-  // b/c DAFS only holds the tractate thats open (why "Berakhot 2a" used to open Shabbat 2a)
+  // a daf in the open tractate loads in place, any other tractate is a new page load b/c dafs only holds the tractate thats open (why "Berakhot 2a" used to open shabbat 2a)
   function runDafJump() {
     if (!R.dafJump || !window.IYUN_DAF_JUMP) return;
     var parsed = window.IYUN_DAF_JUMP.parseDafJump(R.dafJump.value, {
@@ -1716,8 +1696,7 @@
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
-  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used)
-  // results are a listbox that works w/ arrows + enter (search-list.js)
+  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used) results are a listbox that works w/ arrows + enter (search-list.js)
   var searchList = $('searchList'),
     searchStatus = $('searchStatus'),
     scopeAll = prefs.searchScope === 'all',
@@ -1867,7 +1846,7 @@
       .then(function (result) {
         if (run !== searchRun) return;
         allResult = result;
-        // an English-letter query that is a known word was searched as Hebrew; mark and link with the Hebrew
+        // an english-letter query that is a known word was searched as hebrew; mark and link with the hebrew
         allAsked = result.asked || '';
         return showMoreAll(result.query || raw, run, true);
       })
@@ -2110,8 +2089,7 @@
       return;
     }
     if (e.key === 'Escape') {
-      // phone: the full screen panel sits on top of everything so it goes first
-      // wide screen: the panel sits beside the text, so Escape closes it only when focus is inside it
+      // phone: the full screen panel sits on top of everything so it goes first wide screen: the panel sits beside the text, so escape closes it only when focus is inside it
       if (
         !prefs.controlHidden &&
         (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
@@ -2193,8 +2171,7 @@
     sEl.input.value = requestedSearch;
     runSearch();
   } else if (requestedFind) {
-    // link from a search result: open the daf w/ the phrase already highlighted
-    // page gets drawn again once the fonts load so the highlight goes on again after that
+    // link from a search result: open the daf w/ the phrase already highlighted page gets drawn again once the fonts load so the highlight goes on again after that
     var applyFind = function () {
       applySearchHits(normHeb(requestedFind));
     };
@@ -2263,8 +2240,7 @@
     renderDaf();
   });
 
-  // phone: the amud buttons float just above whatever bottom bar is showing
-  // the strip grows + shrinks w/ each phrase so this watches its real size instead of a fixed offset
+  // phone: the amud buttons float just above whatever bottom bar is showing the strip grows + shrinks w/ each phrase so this watches its real size instead of a fixed offset
   function placeAmudBar() {
     var bar = $('mobileAmud');
     if (!bar || getComputedStyle(bar).display === 'none') return;
@@ -2287,9 +2263,7 @@
   window.addEventListener('resize', placeAmudBar);
   placeAmudBar();
 
-  // swipe left or right to change the amud
-  // a 2nd finger = pinch zoom, so tracking stops right away and that can never flip the page
-  // slow drags (ppl reading or scrolling) dont count either
+  // swipe left or right to change the amud a 2nd finger = pinch zoom, so tracking stops right away and that can never flip the page slow drags (ppl reading or scrolling) dont count either
   (function () {
     var SWIPE_MIN = 72,
       SWIPE_MAX_MS = 600;
@@ -2402,8 +2376,7 @@
       }
     });
     if (!heParts.length) return null;
-    // a segment can run a whole paragraph, if only part of it is selected
-    // keep the start of its english instead of pasting all of it under a few words
+    // a segment can run a whole paragraph, if only part of it is selected keep the start of its english instead of pasting all of it under a few words
     var si = 0;
     enParts = enParts.map(function (part) {
       if (part !== null) return part;
@@ -2440,7 +2413,7 @@
       t.classList.remove('show');
     }, 2600);
   }
-  // what goes on the clipboard or into a share: the words asked for and always where they come from (the daf and a link), and the credit of the English when it is included
+  // what goes on the clipboard or into a share: the words asked for and always where they come from (the daf and a link), and the credit of the english when it is included
   function quoteText(block, which) {
     var parts = [];
     if (which !== 'en') parts.push(block.he);
@@ -2498,8 +2471,7 @@
     writeStored(LS_HL, allHl);
     return allOn ? -words.length : words.length;
   }
-  // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires
-  // a small dark toolbar over the selection: copy it (Hebrew, English, both, each with where it is from), share it, add it to the sheet draft, highlight it
+  // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires a small dark toolbar over the selection: copy it (hebrew, english, both, each with where it is from), share it, add it to the sheet draft, highlight it
   function openSheetMenu(rect, block, focusMenu) {
     closeSheetMenu();
     sheetMenu = el('div', 'sheet-menu');
@@ -2520,7 +2492,7 @@
     tool('Copy selection', function () {
       copyQuote(quoteText(block, 'he'), 'Copied the Hebrew with its source');
     });
-    // the English of the open edition, only where there is some for these words
+    // the english of the open edition, only where there is some for these words
     if (block.en) {
       tool('Copy translation', function () {
         copyQuote(quoteText(block, 'en'), 'Copied the translation with its source');
@@ -2632,8 +2604,7 @@
       offerSheet(true);
     }, 10);
   });
-  // touch screens select w/ a long press + drag handles, which never fire mouseup on the grid
-  // so the menu also opens once the selection stops changing
+  // touch screens select w/ a long press + drag handles, which never fire mouseup on the grid so the menu also opens once the selection stops changing
   document.addEventListener('selectionchange', function () {
     clearTimeout(selTimer);
     if (mouseDown) return;

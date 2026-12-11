@@ -1,5 +1,4 @@
-// writes texts/packs.json, the list of files offline-packs.js saves for each tractate (w/ sizes so the page can show the download size first)
-// run after build:dapim: node scripts/build-pack-list.mjs
+// writes texts/packs.json, the list of files offline-packs.js saves for each tractate (w/ sizes so the page can show the download size first) run after build:dapim: node scripts/build-pack-list.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,8 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const size = (rel) => fs.statSync(path.join(root, rel)).size;
 const entry = (rel) => ({ url: rel, bytes: size(rel) });
 
-// the scripts + styles gemara.html links, plus the ones daf-loader.js loads itself + the fonts the reader uses
-// if gemara.html gains a file its picked up here w/o a change
+// the scripts + styles gemara.html links, plus the ones daf-loader.js loads itself + the fonts the reader uses if gemara.html gains a file its picked up here w/o a change
 export function readerFiles(rootDir = root) {
   const html = fs.readFileSync(path.join(rootDir, 'gemara.html'), 'utf8');
   const linked = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g)].map((m) => m[1]);

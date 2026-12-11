@@ -1,17 +1,12 @@
-// Guesses at the dictionary root of a conjugated Hebrew or Aramaic verb, for the tap-a-word card (lexicon.js). It only produces candidate
-// spellings, in order of how few changes they need. lexicon.js looks each one up in the dictionary and shows one only when it is a real
-// headword, marked as a guess, and only when nothing else matched, so a wrong candidate can never replace a correct answer.
-// Keys are in the shape lexicon.js uses: no niqqud and the final letters folded (ך ם ן ף ץ become כ מ נ פ צ). In node this file exports
-// candidates() for the tests (scripts/lexicon-roots-test.mjs).
+// guesses at the dictionary root of a conjugated hebrew or aramaic verb, for the tap-a-word card (lexicon.js), it only produces candidate spellings, in order of how few changes they need, lexicon.js looks each one up in the dictionary and shows one only when it is a real headword, marked as a guess, and only when nothing else matched, so a wrong candidate can never replace a correct answer, keys are in the shape lexicon.js uses: no niqqud and the final letters folded (ך ם ן ף ץ become כ מ נ פ צ), in node this file exports candidates() for the tests (scripts/lexicon-roots-test.mjs)
 (function (root) {
   'use strict';
 
   // letters that attach in front of a word: and, the, that/of, in, to, from, as, that
   var PREFIX = 'והדבלמכש';
-  // the letters that start an imperfect (future) verb, in Hebrew (י ת נ א) and Aramaic (י ת נ ל)
+  // the letters that start an imperfect (future) verb, in hebrew (י ת נ א) and aramaic (י ת נ ל)
   var FUTURE = 'יתנאל';
-  // verb endings, folded: ti, tem, ten, nu, t, they/plural o, h, in/im (plural participles), ot, on
-  // (and the Aramaic plural and emphatic endings ta and a)
+  // verb endings, folded: ti, tem, ten, nu, t, they/plural o, h, in/im (plural participles), ot, on (and the aramaic plural and emphatic endings ta and a)
   var ENDINGS = ['תי', 'תמ', 'תנ', 'נו', 'תא', 'ת', 'ו', 'ה', 'ינ', 'ימ', 'ות', 'ונ', 'א'];
 
   // spellings a base (a word with its prefix and ending taken off) can stand for, each with the number of changes it took
@@ -69,9 +64,7 @@
         var w = v[0],
           n = v[1];
         expand(w, n, out);
-        // the stem letters in front of a root: future (yaktiv), nifal (niktav), hifil (hiktiv), hitpael (hitlamed), participle (melamed)
-        // (a letter in front of a root is a little less likely than an ending after it, so it costs a bit more: yishvu is yashav with u, not shvu)
-        // (a three-letter word is only cut again when an ending already came off it: yaktivu loses u, then the future letter)
+        // the stem letters in front of a root: future (yaktiv), nifal (niktav), hifil (hiktiv), hitpael (hitlamed), participle (melamed) (a letter in front of a root is a little less likely than an ending after it, so it costs a bit more: yishvu is yashav with u, not shvu) (a three-letter word is only cut again when an ending already came off it: yaktivu loses u, then the future letter)
         if ((w.length >= 4 || (w.length >= 3 && n >= 1)) && FUTURE.indexOf(w[0]) >= 0) {
           expand(w.slice(1), n + 1.5, out);
           // yodea, yoshev, tosif: a vav after the future letter
@@ -86,8 +79,7 @@
       list = [];
     out
       .map(function (c, i) {
-        // fewer changes first, roots of three letters before others, then the order they were made in
-        // two-letter spellings are mostly stray words, so they come last
+        // fewer changes first, roots of three letters before others, then the order they were made in two-letter spellings are mostly stray words, so they come last
         return {
           k: c[0],
           score: c[1] * 10 + (c[0].length === 2 ? 14 : Math.abs(c[0].length - 3) * 3),

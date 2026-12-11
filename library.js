@@ -1,4 +1,4 @@
-// Local text library: reads the static JSON built by scripts/build-texts.mjs. No network services are called.
+// local text library: reads the static json built by scripts/build-texts.mjs, no network services are called
 (function () {
   'use strict';
   const lib = { store: null, books: new Map(), parts: new Map() };
@@ -35,13 +35,13 @@
       }))
     );
   };
-  // Why a menu entry cannot be opened ('' when it can): "not-in-dataset", "no-volumes-in-dataset", "no-text-in-dataset".
+  // why a menu entry cannot be opened ('' when it can): "not-in-dataset", "no-volumes-in-dataset", "no-text-in-dataset"
   lib.unavailable = function (category, group, name) {
     return lib.names && lib.names.unavailable
       ? lib.names.unavailable[category + '|' + group + '|' + name] || ''
       : '';
   };
-  // Commentators built for a base text, e.g. "Genesis" -> ["Rashi on Genesis", "Ramban on Genesis", ...].
+  // commentators built for a base text, e.g "Genesis" -> ["Rashi on Genesis", "Ramban on Genesis", ...]
   lib.commentaries = function (title) {
     return lib.names && lib.names.commentaries ? lib.names.commentaries[title] || [] : [];
   };
@@ -100,7 +100,7 @@
     const l = !v.license || /^unknown$/i.test(v.license) ? 'license not stated' : v.license;
     return v.title + ' (' + l + ')';
   };
-  // Daily calendar (built from open data): Daf Yomi by date, weekly parasha by Saturday.
+  // daily calendar (built from open data): daf yomi by date, weekly parasha by saturday
   lib.calendar = async function () {
     try {
       return await json('texts/calendar.json');

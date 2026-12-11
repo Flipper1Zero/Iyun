@@ -1,8 +1,6 @@
-// two WCAG 2.2 AA checks that axe cannot run on its own:
-//  1.4.12 text spacing: with the spacing a reader may force (line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em)
+// two wcag 2.2 aa checks that axe cannot run on its own: 1.4.12 text spacing: with the spacing a reader may force (line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em)
 //         nothing may be cut off and nothing may start scrolling sideways
-//  2.4.11 focus not obscured: a control that has keyboard focus is not completely hidden behind a sticky bar
-// run: node scripts/wcag-test.mjs
+// 2.4.11 focus not obscured: a control that has keyboard focus is not completely hidden behind a sticky bar run: node scripts/wcag-test.mjs
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';

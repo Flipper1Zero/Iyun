@@ -1,6 +1,4 @@
-// turns the Open Scriptures Hebrew Bible files (one OSIS XML file per book, tags CC BY 4.0, see about.html) into small json files for the grammar card:
-// texts/oshb/<Book>.json = { "<chapter>:<verse>": [ "consonants|lemma|morph", ... ] } with the words in reading order
-// run: node scripts/build-oshb.mjs <folder with the wlc xml files>    (the xml is downloaded by hand and never committed)
+// turns the open scriptures hebrew bible files (one osis xml file per book, tags cc by 4.0, see about.html) into small json files for the grammar card: texts/oshb/<Book>.json = { "<chapter>:<verse>": [ "consonants|lemma|morph", ... ] } with the words in reading order run: node scripts/build-oshb.mjs <folder with the wlc xml files> (the xml is downloaded by hand and never committed)
 import fs from 'fs';
 import path from 'path';
 

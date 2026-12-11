@@ -1,13 +1,10 @@
-// Hebrew / English interface for the site chrome: navigation, buttons and labels.
-// Book texts keep their own languages and are not translated here.
-// Mark elements with data-i18n="key" (text), data-i18n-ph (placeholder) or data-i18n-title (title and aria-label).
-// The English in the HTML is the fallback. Any element with data-lang-toggle switches the language.
+// hebrew / english interface for the site chrome: navigation, buttons and labels, book texts keep their own languages and are not translated here, mark elements with data-i18n="key" (text), data-i18n-ph (placeholder) or data-i18n-title (title and aria-label), the english in the html is the fallback, any element with data-lang-toggle switches the language
 (function () {
   'use strict';
   var DICT = {
     en: {},
     he: {
-      // compare page (wording drafted by the assistant at the owner's request; not yet reviewed by a Hebrew editor)
+      // compare page (wording drafted by the assistant at the owner's request; not yet reviewed by a hebrew editor)
       'compare.skip': 'דילוג לטקסטים',
       'compare.title': 'השוואת טקסטים',
       'compare.options': 'אפשרויות השוואה',
@@ -119,7 +116,7 @@
     },
   };
   var KEY = 'iyun.ui.lang';
-  // Reading storage can throw in private windows or when site data is blocked. Treat that as no saved choice.
+  // reading storage can throw in private windows or when site data is blocked, treat that as no saved choice
   function stored() {
     try {
       return localStorage.getItem(KEY);
@@ -127,7 +124,7 @@
       return null;
     }
   }
-  // Without a saved choice, follow the browser's language.
+  // without a saved choice, follow the browser's language
   function current() {
     var s = stored();
     if (s === 'he' || s === 'en') return s;
@@ -155,7 +152,7 @@
   function t(key, fallback) {
     return (DICT[lang] && DICT[lang][key]) || fallback || DICT.en[key] || key;
   }
-  // Keeps the original (English) text the first time an element is seen, so switching back to English restores it.
+  // keeps the original (english) text the first time an element is seen, so switching back to english restores it
   function remember(node, attr, value) {
     var k = 'i18nOrig' + attr;
     if (node.dataset[k] === undefined) node.dataset[k] = value;
@@ -217,7 +214,7 @@
       return lang === 'he' ? TABS[name] || name : name;
     },
   };
-  // The script can be loaded after the DOM is ready, in which case there is nothing to wait for.
+  // the script can be loaded after the dom is ready, in which case there is nothing to wait for
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
 })();

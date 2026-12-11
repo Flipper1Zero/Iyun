@@ -1,5 +1,4 @@
-// downloads the 39 Open Scriptures Hebrew Bible book files (data only, tags CC BY 4.0) into .oshb-src/ for scripts/build-oshb.mjs
-// the files are only ever read as text and picked apart with patterns; nothing in them is run
+// downloads the 39 open scriptures hebrew bible book files (data only, tags cc by 4.0) into .oshb-src/ for scripts/build-oshb.mjs the files are only ever read as text and picked apart with patterns; nothing in them is run
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
@@ -25,7 +24,7 @@ for (const f of Object.values(BOOKS)) {
   fs.writeFileSync(file, xml);
   words += (xml.match(/<w /g) || []).length;
 }
-// the Hebrew Bible has about 306,785 words in this data; far fewer means a file changed shape or went missing
+// the hebrew bible has about 306,785 words in this data; far fewer means a file changed shape or went missing
 if (words < 300000) {
   console.error('Only', words, 'words found, expected about 306,785. Not building the grammar data.');
   process.exit(1);

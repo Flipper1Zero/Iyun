@@ -1,6 +1,4 @@
-// Reader extras for book.html: the commentary panel, find in text, cite and share a verse,
-// print, keyboard shortcuts and the source-sheet draft.
-// Reads book.js through window.IYUN_BOOK and the library index. Adds no network calls of its own.
+// reader extras for book.html: the commentary panel, find in text, cite and share a verse, print, keyboard shortcuts and the source-sheet draft, reads book.js through window.IYUN_BOOK and the library index, adds no network calls of its own
 (function () {
   'use strict';
   var B = window.IYUN_BOOK,
@@ -16,14 +14,14 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  // Search ignores vowel points, cantillation, quote marks and case, so typing plain letters still matches.
+  // search ignores vowel points, cantillation, quote marks and case, so typing plain letters still matches
   function norm(s) {
     return (s || '')
       .replace(NIKUD, '')
       .replace(/[׳״"']/g, '')
       .toLowerCase();
   }
-  // Commentary text can arrive as nested arrays. Flatten it to a list of non-empty strings.
+  // commentary text can arrive as nested arrays, flatten it to a list of non-empty strings
   function flat(v, out) {
     out = out || [];
     if (typeof v === 'string') {
@@ -35,7 +33,7 @@
     return out;
   }
 
-  // Toast: a polite live region that announces short messages.
+  // toast: a polite live region that announces short messages
   var toastTimer = null;
   function toast(msg) {
     var t = $('toast');
@@ -48,7 +46,7 @@
     }, 2200);
   }
 
-  // Cite and share: copy a reference with the verse text, or hand the link to the Web Share API.
+  // cite and share: copy a reference with the verse text, or hand the link to the web share api
   function citeLabel() {
     var seg = B.active + 1,
       complex = B.outline.some(function (o) {
@@ -74,7 +72,7 @@
     parts.push(verseUrl());
     return parts.join('\n');
   }
-  // Uses the async clipboard API when it exists. execCommand covers older browsers and insecure contexts.
+  // uses the async clipboard api when it exists, execCommand covers older browsers and insecure contexts
   function copy(text, okMsg) {
     function fallback() {
       var ta = el('textarea');
@@ -114,7 +112,7 @@
   if ($('citeBtn'))
     $('citeBtn').addEventListener('click', function () {
       copy(citeText(), 'Copied: ' + citeLabel());
-      flash($('citeBtn'), 'Copied ✓');
+      flash($('citeBtn'), 'Copied');
     });
   if ($('shareBtn'))
     $('shareBtn').addEventListener('click', function () {
@@ -131,7 +129,7 @@
         });
       else {
         copy(verseUrl(), 'Link copied');
-        flash($('shareBtn'), 'Link copied ✓');
+        flash($('shareBtn'), 'Link copied');
       }
     });
   if ($('printBtn'))
@@ -139,7 +137,7 @@
       window.print();
     });
 
-  // Find in text: marks matching lines and words, then steps through the matching lines.
+  // find in text: marks matching lines and words, then steps through the matching lines
   var found = [],
     foundPos = -1;
   function clearFind() {
@@ -213,12 +211,12 @@
     });
     $('findClose').addEventListener('click', closeFind);
   }
-  // Re-run the search after the section changes, but only while the find bar is open.
+  // re-run the search after the section changes, but only while the find bar is open
   window.addEventListener('iyun:book-loaded', function () {
     if ($('findBar') && !$('findBar').hidden) runFind();
   });
 
-  // Commentary panel. The commentator the reader picked is remembered in this browser.
+  // commentary panel, the commentator the reader picked is remembered in this browser
   var chosen = null;
   try {
     chosen = localStorage.getItem('iyun.book.commentator');
@@ -246,7 +244,7 @@
     var i = PRIORITY.indexOf(commentatorName(t));
     return i < 0 ? 99 : i;
   }
-  // Some commentaries keep their chapters under the default node ("") next to an Introduction; use that array.
+  // some commentaries keep their chapters under the default node ("") next to an introduction; use that array
   function chapters(node) {
     return Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null;
   }
@@ -274,7 +272,7 @@
     if (keep) sel.value = keep;
     if (!list.length) closeComments();
   }
-  // Hebrew paragraphs show their English beside them. Where there is no Hebrew, English is listed alone.
+  // hebrew paragraphs show their english beside them, where there is no hebrew, english is listed alone
   function appendCommentItems(body, he, en) {
     he.forEach(function (h, k) {
       var box = el('div', 'comment-item'),
@@ -292,7 +290,7 @@
         body.appendChild(box);
       });
   }
-  // Credit line for the Hebrew and English editions. The non-commercial note is shown for NC licenses.
+  // credit line for the hebrew and english editions, the non-commercial note is shown for nc licenses
   function creditText(rec) {
     return (
       'Hebrew: ' +
@@ -385,7 +383,7 @@
   });
   window.addEventListener('iyun:book-segment', renderComments);
 
-  // Keyboard help dialog and single-key shortcuts.
+  // keyboard help dialog and single-key shortcuts
   function toggleHelp(open) {
     var h = $('helpDialog');
     if (!h) return;
@@ -401,9 +399,9 @@
       toggleHelp(false);
     });
   document.addEventListener('keydown', function (e) {
-    // Leave browser and OS shortcuts alone.
+    // leave browser and os shortcuts alone
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    // Typing in a field must not trigger these keys.
+    // typing in a field must not trigger these keys
     var t = e.target && e.target.tagName;
     if (/input|textarea|select/i.test(t || '')) return;
     if (e.key === '/') {
@@ -424,8 +422,7 @@
       if ($('findBar') && !$('findBar').hidden) closeFind();
     }
   });
-  // Sheet draft: the Sheet button appends the selected line to a list in localStorage.
-  // notes.html reads that list and publishes it as a sheet.
+  // sheet draft: the sheet button appends the selected line to a list in localStorage, notes.html reads that list and publishes it as a sheet
   if ($('sheetBtn'))
     $('sheetBtn').addEventListener('click', function () {
       var s = B.picked ? B.segments[B.active] : null;
@@ -460,7 +457,7 @@
       else toast('Could not save the draft (storage is full or blocked).');
     });
 
-  // Live chip cycles off, follow, lead. It needs a signed-in account and a group picked on the Chavruta page.
+  // live chip cycles off, follow, lead, it needs a signed-in account and a group picked on the chavruta page
   var chip = $('liveChip');
   function paintChip() {
     var c = window.IYUN_CLOUD;
@@ -490,7 +487,7 @@
     });
   }
 
-  // Sections drawer for small screens. Picking a section closes it.
+  // sections drawer for small screens, picking a section closes it
   if ($('sectionsToggle')) {
     $('sectionsToggle').addEventListener('click', function () {
       var open = $('sectionsPane').classList.toggle('open');

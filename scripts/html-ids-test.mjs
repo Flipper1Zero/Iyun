@@ -1,11 +1,12 @@
-// no page may use the same id twice: a duplicated block (it happened once with a whole card on the Daf Yomi page after a merge) leaves a second,
-// dead copy that the scripts never fill, because they find the first one by its id
+// no page may use the same id twice: a duplicated block (it happened once with a whole card on the daf yomi page after a merge) leaves a second, dead copy that the scripts never fill, b/c they find the first one by its id
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let total = 0,
   failed = 0;
+// the icon sprite shell.js puts at the top of every page counts too, b/c getElementById finds the first match and a symbol named bookmark or sheet once shadowed the real button and heading of the same name
+const sprite = [...fs.readFileSync(path.join(root, 'shell.js'), 'utf8').matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
 for (const f of fs.readdirSync(root).filter((f) => f.endsWith('.html'))) {
   const html = fs
     .readFileSync(path.join(root, f), 'utf8')
@@ -13,6 +14,7 @@ for (const f of fs.readdirSync(root).filter((f) => f.endsWith('.html'))) {
     .replace(/<script[\s\S]*?<\/script>/g, '');
   const seen = new Map();
   for (const m of html.matchAll(/\sid="([^"]+)"/g)) seen.set(m[1], (seen.get(m[1]) || 0) + 1);
+  for (const id of sprite) if (seen.has(id)) seen.set(id, seen.get(id) + 1);
   const dup = [...seen].filter(([, n]) => n > 1).map(([id, n]) => id + ' x' + n);
   total++;
   if (dup.length) {

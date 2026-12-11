@@ -1,4 +1,4 @@
-// the page for an address that does not exist has the site's top bar and a way to search. run: node scripts/notfound-test.mjs
+// the page for an address that does not exist has the site's top bar and a way to search, run: node scripts/notfound-test.mjs
 import worker from '../worker/index.js';
 let failed = 0;
 function ok(name, cond, detail = '') {

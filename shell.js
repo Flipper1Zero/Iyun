@@ -1,7 +1,4 @@
-// Shared page shell: the header, footer and the appearance settings every page uses, plus the
-// saved appearance preferences themselves. Loaded first in <body> so the header is in place before
-// the rest of the page is parsed. Reader text themes (sepia, night...) stay separate; this only
-// controls the site around the text.
+// the header, footer and appearance settings every page shares, loaded first in <body> so the header is there before the rest of the page is parsed; reader text themes (sepia, night) stay separate and this only styles the site around the text
 (function () {
   'use strict';
   var KEY = 'iyun.workspace.appearance.v1';
@@ -32,8 +29,9 @@
     hidden: ['about'],
   };
   var HEX = /^#[0-9a-f]{6}$/i;
-  // Reader pages load this file with data-chrome="none": they get the saved choices on <html> only,
-  // because their own text themes live on <body>.
+  // lets the stylesheet hide things that are about to animate in only when this script is running to reveal them
+  document.documentElement.classList.add('iy-js');
+  // reader pages load this file with data-chrome="none": they get the saved choices on <html> only, b/c their own text themes live on <body>
   var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
 
   function $(id) {
@@ -46,9 +44,7 @@
     return n;
   }
 
-  // ---- derived colours for a custom base colour --------------------------------------------
-  // Turns one chosen colour into a full set (page, panel, hero, text, muted, line, accent) whose
-  // text always reads on its background. Used by the "custom theme" setting.
+  // turns one chosen colour into a full set (page, panel, hero, text, muted, line, accent) whose text always reads on its background, used by the "custom theme" setting
   function paletteMake(hex) {
     if (!HEX.test(hex || '')) return null;
     var rgb = hex
@@ -75,7 +71,7 @@
     function css(c) {
       return 'rgb(' + c.join(',') + ')';
     }
-    // Pull the colour into a dark or a light band first, so a mid-tone pick still gets readable text.
+    // pull the colour into a dark or a light band first, so a mid-tone pick still gets readable text
     var dark = lum(rgb) < 0.35;
     var base = mix(rgb, dark ? [0, 0, 0] : [255, 255, 255], dark ? 0.64 : 0.75);
     var fg = dark ? [255, 255, 255] : [0, 0, 0];
@@ -91,7 +87,6 @@
   }
   window.IYUN_PALETTE_THEME = { make: paletteMake };
 
-  // ---- saved preferences ---------------------------------------------------------------------
   function readRaw() {
     try {
       var p = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || '{}');
@@ -115,7 +110,7 @@
       var known = saved.order.filter(function (k) {
         return Object.prototype.hasOwnProperty.call(HOME_SECTIONS, k);
       });
-      // Sections added later still show up for people who saved an older order.
+      // sections added later still show up for people who saved an older order
       p.order = known.concat(
         DEFAULTS.order.filter(function (k) {
           return known.indexOf(k) < 0;
@@ -141,7 +136,7 @@
     window.dispatchEvent(new Event('iyun:appearance'));
   }
 
-  // The Hebrew interface runs right to left on the pages that use the shell. Readers keep their own layout.
+  // the hebrew interface runs right to left on the pages that use the shell, readers keep their own layout
   function setDirection() {
     if (CHROMELESS) return;
     var he = document.documentElement.lang === 'he';
@@ -156,12 +151,20 @@
     var dark = prefs.theme === 'blue' || prefs.theme === 'night';
     if (!CHROMELESS) {
       body.classList.add('iy');
+      // a theme change fades every colour for a moment (not on first load)
+      if (body.dataset.theme && body.dataset.theme !== prefs.theme && window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed()) {
+        body.classList.add('iy-theming');
+        clearTimeout(body._theming);
+        body._theming = setTimeout(function () {
+          body.classList.remove('iy-theming');
+        }, 520);
+      }
       body.dataset.theme = prefs.theme;
       body.dataset.density = prefs.density;
       body.dataset.motion = prefs.motion ? 'on' : 'off';
       body.dataset.stackMotion = prefs.stackMotion ? 'on' : 'off';
     }
-    // The same choices on <html>, for the reader stylesheets that style the page around the text.
+    // the same choices on <html>, for the reader stylesheets that style the page around the text
     root.dataset.appearance = prefs.theme === 'sepia' ? 'sepia' : prefs.theme;
     setDirection();
     root.dataset.uiAccent = prefs.accent;
@@ -198,42 +201,61 @@
     placeSections();
   }
 
-  // ---- header and footer ----------------------------------------------------------------------
   var NAV = [
     ['index.html#library', 'nav.library', 'Library'],
-    ['daf-yomi.html', 'nav.dafyomi', 'Daf Yomi'],
     ['index.html#tools', 'nav.tools', 'Study tools'],
-    ['chavruta.html', 'nav.chavruta', 'Chavruta'],
     ['notes.html', 'nav.notes', 'Notes'],
   ];
   var ICON = function (name) {
-    return '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+    return '<svg aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
   };
   var SPRITE =
     '<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
-    '<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
-    '<symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
-    '<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
-    '<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
-    '<symbol id="book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
-    '<symbol id="calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
-    '<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
-    '<symbol id="pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
-    '<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
-    '<symbol id="flow" viewBox="0 0 24 24"><rect height="5" width="6" x="9" y="2"/><rect height="5" width="6" x="2" y="17"/><rect height="5" width="6" x="16" y="17"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>' +
-    '<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>' +
-    '<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
-    '<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
-    '<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
-    '<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
-    '<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
+    '<symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
+    '<symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
+    '<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
+    '<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
+    '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
+    '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
+    '<symbol id="icon-calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
+    '<symbol id="icon-daf" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M5.5 7v10M18.5 7v10"/></symbol>' +
+    '<symbol id="icon-torah" viewBox="0 0 24 24"><rect x="2" y="4" width="3" height="16" rx="1.5"/><rect x="19" y="4" width="3" height="16" rx="1.5"/><path d="M5 6h14v12H5M9 10h6M9 14h6"/></symbol>' +
+    '<symbol id="icon-mishnah" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/></symbol>' +
+    '<symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
+    '<symbol id="icon-pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
+    '<symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
+    '<symbol id="icon-flow" viewBox="0 0 24 24"><rect height="5" width="6" x="9" y="2"/><rect height="5" width="6" x="2" y="17"/><rect height="5" width="6" x="16" y="17"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>' +
+    '<symbol id="icon-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>' +
+    '<symbol id="icon-sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
+    '<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
+    '<symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
+    '<symbol id="icon-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
+    '<symbol id="icon-quote" viewBox="0 0 24 24"><path d="M5 8h5v5c0 3-1.5 5-4.5 6M14 8h5v5c0 3-1.5 5-4.5 6"/></symbol>' +
+    '<symbol id="icon-group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="19.5" cy="10.5" r="2.2"/><path d="M6.5 20v-2a5.5 5.5 0 0 1 11 0v2M1.5 18.5V17a3.5 3.5 0 0 1 3.2-3.5M22.5 18.5V17a3.5 3.5 0 0 0-3.2-3.5"/></symbol>' +
+    '<symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
     '</defs></svg>';
 
   function navLinks() {
     return NAV.map(function (n) {
       return '<a href="' + n[0] + '" data-i18n="' + n[1] + '">' + n[2] + '</a>';
     }).join('');
+  }
+  // the name of whoever signed in last on this device, so a reload shows it at once instead of "Sign in" for a moment it is only a label: the page still asks the account service and corrects it if the person is no longer signed in
+  var NAME_KEY = 'iyun-ui-user';
+  function rememberedName() {
+    try {
+      return (localStorage.getItem(NAME_KEY) || '').slice(0, 60);
+    } catch (e) {
+      return '';
+    }
+  }
+  function signInHTML() {
+    var name = rememberedName();
+    if (!name) return '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>';
+    var safe = name.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+    return '<a class="signin" id="signIn" href="#account">' + safe + '</a>';
   }
   function headerHTML(currentPath) {
     var here = (currentPath || '').replace(/^\//, '') || 'index.html';
@@ -245,7 +267,7 @@
     return (
       '<div class="shell top">' +
       '<a class="brand" href="index.html" aria-label="Iyun home">' +
-      ICON('shelf') +
+      '<img class="brand-logo" src="icons/icon-192.png" width="34" height="34" alt="" />' +
       'Iyun <small lang="he">עיון</small></a>' +
       '<nav class="nav" aria-label="Main">' +
       links +
@@ -257,15 +279,15 @@
       '<button class="iconbutton" id="iyTheme" type="button" aria-label="Switch between night and light theme">' +
       ICON('sun') +
       '</button>' +
-      '<button class="iconbutton" id="iySettings" type="button" aria-label="Customize the site" title="Customize the site">' +
-      ICON('settings') +
-      '</button>' +
       '<button class="iconbutton iy-lang" id="languageToggle" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
-      '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
+      signInHTML() +
       '</div></div>' +
       '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
       navLinks() +
-      '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a></nav>'
+      (rememberedName()
+        ? '<a href="#signout" data-iy-mobile-signin>Sign out</a>'
+        : '<a href="index.html#signin" data-iy-mobile-signin data-i18n="nav.signin">Sign in</a>') +
+      '</nav>'
     );
   }
   function footerHTML() {
@@ -277,6 +299,9 @@
       '<a href="terms.html" data-i18n="footer.terms">Terms</a>' +
       '<a href="review.html" data-i18n="footer.review">Review</a>' +
       '<a href="reference.html" data-i18n="footer.reference">Reference</a>' +
+      '<a href="contact.html" data-i18n="footer.contact">Contact</a>' +
+      '<a href="changelog.html" data-i18n="footer.changelog">Changelog</a>' +
+      '<a href="#appearance" data-iy-appearance data-i18n="footer.appearance">Appearance</a>' +
       '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +
       '</nav></footer>' +
       '<div class="shell preview-note" data-i18n="footer.disclaimer">Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources.</div>'
@@ -303,9 +328,8 @@
         prefs.theme = prefs.theme === 'blue' || prefs.theme === 'night' ? 'light' : 'blue';
         save();
       };
-      $('iySettings').onclick = openSettings;
       $('searchToggle').onclick = function () {
-        // The home page has the real search; everywhere else sends you there with it open.
+        // the home page has the real search; everywhere else sends you there with it open
         if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH();
         else location.href = 'index.html#search';
       };
@@ -321,6 +345,12 @@
         wrap.innerHTML = footerHTML();
         while (wrap.firstChild) slot.parentNode.insertBefore(wrap.firstChild, slot);
         slot.remove();
+        var ap = document.querySelector('[data-iy-appearance]');
+        if (ap)
+          ap.addEventListener('click', function (e) {
+            e.preventDefault();
+            openSettings();
+          });
       }
       if (window.IYUN_I18N) window.IYUN_I18N.apply();
     };
@@ -328,13 +358,34 @@
     else onReady();
   }
 
-  // ---- account button -------------------------------------------------------------------------
   function bindAccount() {
     var cloud = window.IYUN_CLOUD;
     if (!cloud || !cloud.ready) return;
     cloud.ready.then(function (c) {
       var btn = $('signIn');
-      if (!btn || !c || !c.user) return;
+      if (!btn) return;
+      if (!c || !c.user) {
+        var mm = document.querySelector('[data-iy-mobile-signin]');
+        if (mm && !mm.hasAttribute('data-i18n')) {
+          mm.setAttribute('data-i18n', 'nav.signin');
+          mm.textContent = 'Sign in';
+          mm.setAttribute('href', 'index.html#signin');
+        }
+        // not signed in after all (signed out elsewhere, or the session ended): forget the remembered name
+        try {
+          localStorage.removeItem(NAME_KEY);
+        } catch (e) {}
+        if (!btn.hasAttribute('data-i18n')) {
+          btn.setAttribute('data-i18n', 'nav.signin');
+          btn.textContent = 'Sign in';
+          btn.setAttribute('href', 'index.html#signin');
+          if (window.IYUN_I18N) window.IYUN_I18N.apply();
+        }
+        return;
+      }
+      try {
+        localStorage.setItem(NAME_KEY, c.user.name || 'Account');
+      } catch (e) {}
       btn.removeAttribute('data-i18n');
       btn.textContent = c.user.name || 'Account';
       btn.href = '#account';
@@ -363,34 +414,60 @@
     var menu = el('div', 'iy-menu');
     menu.id = 'iyAccountMenu';
     menu.setAttribute('role', 'menu');
-    var out = el('button', null, 'Sign out');
-    out.type = 'button';
-    out.setAttribute('role', 'menuitem');
-    out.onclick = function () {
+    var who = el('div', 'iy-menu-who');
+    who.append(el('strong', null, (cloud.user && cloud.user.name) || 'Account'));
+    if (cloud.user && cloud.user.email) who.append(el('small', null, cloud.user.email));
+    function item(tag, label, href, onclick) {
+      var n = el(tag, null, label);
+      n.setAttribute('role', 'menuitem');
+      if (tag === 'a') n.href = href;
+      else n.type = 'button';
+      if (onclick)
+        n.addEventListener('click', function (e) {
+          e.preventDefault();
+          close();
+          onclick();
+        });
+      return n;
+    }
+    var account = item('a', 'Account and settings', 'account.html');
+    var notes = item('a', 'My notes', 'notes.html');
+    var groups = item('a', 'Chaburahs', 'chavruta.html#chaburahs');
+    var look = item('button', 'Appearance', null, openSettings);
+    var out = item('button', 'Sign out', null, function () {
       cloud.signOut();
-    };
-    var notes = el('a', null, 'My notes');
-    notes.href = 'notes.html';
-    notes.setAttribute('role', 'menuitem');
-    menu.append(notes, out);
-    anchor.after(menu);
+    });
+    out.classList.add('iy-menu-out');
+    menu.append(who, account, notes, groups, look, out);
+    document.body.append(menu);
+    // fixed under the button, its edge lined up with the button's, and kept on screen
+    var r = anchor.getBoundingClientRect(),
+      rtl = document.documentElement.dir === 'rtl';
+    menu.style.top = Math.round(r.bottom + 8) + 'px';
+    var w = menu.offsetWidth;
+    var left = rtl ? r.left : r.right - w;
+    menu.style.left = Math.max(8, Math.min(left, window.innerWidth - w - 8)) + 'px';
+    function close() {
+      menu.remove();
+      document.removeEventListener('click', away, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', close, true);
+    }
     function away(e) {
-      if (!menu.contains(e.target) && e.target !== anchor) {
-        menu.remove();
-        document.removeEventListener('click', away, true);
-      }
+      if (!menu.contains(e.target) && !anchor.contains(e.target)) close();
     }
     document.addEventListener('click', away, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', close, true);
     menu.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        menu.remove();
+        close();
         anchor.focus();
       }
     });
-    out.focus({ preventScroll: true });
+    account.focus({ preventScroll: true });
   }
 
-  // ---- settings dialog ------------------------------------------------------------------------
   var dialog = null;
   function field(label, control, cls) {
     var l = el('label', cls || 'pref');
@@ -663,7 +740,7 @@
 
   mountChrome();
   apply();
-  // The account button needs cloud.js, which loads after this file.
+  // the account button needs cloud.js, which loads after this file
   window.addEventListener('DOMContentLoaded', function () {
     apply(); // the page's own sections exist by now
     bindAccount();
@@ -674,7 +751,7 @@
       apply();
     }
   });
-  // Another script (the reader workspace, a synced device) changed the saved choices.
+  // another script (the reader workspace, a synced device) changed the saved choices
   window.addEventListener('iyun:appearance-saved', function () {
     prefs = clean(readRaw());
     apply();

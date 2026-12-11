@@ -1,13 +1,10 @@
-// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/
-// only the parts a search needs get fetched, the first time someone searches
-// in node it exports the same helpers for the build + the tests
+// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/ only the parts a search needs get fetched, the first time someone searches in node it exports the same helpers for the build + the tests
 (function (root) {
   'use strict';
   var PREFIX_LETTERS = 'ושהבכלמד';
   var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
 
-  // drops vowels, cantillation, quote marks + punctuation so only hebrew letters + single spaces are left
-  // index and search both go through this so they always agree
+  // drops vowels, cantillation, quote marks + punctuation so only hebrew letters + single spaces are left index and search both go through this so they always agree
   function normalize(text) {
     return String(text || '')
       .replace(/[\u0591-\u05C7]/g, function (c) {
@@ -37,8 +34,7 @@
     }
     return key;
   }
-  // a posting is one number: the amuds place in the whole bavli x 4, plus the source (0 gemara, 1 rashi, 2 tosafot)
-  // lists are sorted + saved as the gaps between numbers (keeps the files small)
+  // a posting is one number: the amuds place in the whole bavli x 4, plus the source (0 gemara, 1 rashi, 2 tosafot) lists are sorted + saved as the gaps between numbers (keeps the files small)
   function encodePostings(sorted) {
     var out = [],
       prev = 0;
@@ -103,9 +99,7 @@
     }
     return h % buckets;
   }
-  // where the phrase starts in the text, or -1
-  // phrase has to end at the end of a word, and can only start inside a word when whats before it is one of the front letters the index takes off
-  // same rule the index uses so every match is also an index candidate
+  // where the phrase starts in the text, or -1 phrase has to end at the end of a word, and can only start inside a word when whats before it is one of the front letters the index takes off same rule the index uses so every match is also an index candidate
   function findPhrase(text, phrase) {
     var at = text.indexOf(phrase);
     while (at >= 0) {
@@ -124,8 +118,7 @@
     return -1;
   }
 
-  // Common names and terms written in English letters -> the Hebrew word to search for. The Talmud text is Hebrew, so an English
-  // query finds nothing unless it is one of these well known words (a short list of plain dictionary equivalents, nothing translated).
+  // common names and terms written in english letters -> the hebrew word to search for, the talmud text is hebrew, so an english query finds nothing unless it is one of these well known words (a short list of plain dictionary equivalents, nothing translated)
   var GLOSSARY = [
     [['shema', 'shma'], 'שמע'],
     [['kriat shema', 'krias shema', 'keriat shema'], 'קריאת שמע'],
@@ -178,7 +171,7 @@
     [['hillel'], 'הלל'],
     [['shammai', 'shamai'], 'שמאי'],
   ];
-  // "Sh'ma" / "shema" -> "שמע", only for a query with no Hebrew letters in it; null when the word is not in the list
+  // "Sh'ma" / "shema" -> "שמע", only for a query with no hebrew letters in it; null when the word is not in the list
   function transliterate(q) {
     if (!q || /[֐-׿]/.test(q)) return null;
     var key = String(q)
@@ -193,8 +186,7 @@
     return null;
   }
 
-  // English: the same index design for the English translations (Gemara, Rashi, Tosafot). Words are lowercased letters and digits,
-  // there are no prefix forms, and a phrase must match whole words. Very common words are left out of a query unless it is only those.
+  // english: the same index design for the english translations (gemara, rashi, tosafot), words are lowercased letters and digits, there are no prefix forms, and a phrase must match whole words, very common words are left out of a query unless it is only those
   var STOP = {};
   'the of and a an to in is it that this for on as be by or are was with not he his from at but they if what which who one said'
     .split(' ')
@@ -245,8 +237,7 @@
     }
     return -1;
   }
-  // English queries match when every word is in the passage, in any order; a query in "quotes" must match as an exact phrase.
-  // Returns where the first query word stands (and its length) or null when some word is missing.
+  // english queries match when every word is in the passage, in any order; a query in "quotes" must match as an exact phrase, returns where the first query word stands (and its length) or null when some word is missing
   function findAllWordsEn(text, words) {
     var first = null;
     for (var i = 0; i < words.length; i++) {
@@ -256,7 +247,7 @@
     }
     return first;
   }
-  // everything a language needs, so one search engine serves Hebrew and English
+  // everything a language needs, so one search engine serves hebrew and english
   var LANGS = {
     he: {
       normalize: normalize,
@@ -358,8 +349,7 @@
         return decodePostings(shard[word]);
       });
     }
-    // places where 2 words stand next to each other
-    // build only lists pairs of common words (both in at least m.pairMin places) b/c rare words already narrow a search
+    // places where 2 words stand next to each other build only lists pairs of common words (both in at least m.pairMin places) b/c rare words already narrow a search
     function postingsForPair(left, right, m) {
       var key = left + ' ' + right;
       return load(m.dir + 'p/' + pairBucket(key, m.pairBuckets) + '.json').then(function (bucket) {
@@ -378,11 +368,9 @@
       var t = m.tractates[lo];
       return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start] };
     }
-    // finds the places that have every query word + every pair of neighbouring common words
-    // resolves w/ a result whose more() checks the exact phrase against the text
-    // an English-letter query that is a known word is searched as its Hebrew; the result says what was actually searched
+    // finds the places that have every query word + every pair of neighbouring common words resolves w/ a result whose more() checks the exact phrase against the text an english-letter query that is a known word is searched as its hebrew; the result says what was actually searched
     function search(q) {
-      // an English-letter query that is a known word searches the Hebrew index; the English engine never maps
+      // an english-letter query that is a known word searches the hebrew index; the english engine never maps
       var he = L === LANGS.he ? transliterate(q) : null;
       return searchHebrew(he || q).then(function (result) {
         result.query = he || q;
@@ -394,7 +382,7 @@
       var phrase = L.normalize(q),
         all = L.wordsOf(q),
         words = L.queryWords(q),
-        // Hebrew is always an exact phrase; English is any order unless the query is in "quotes"
+        // hebrew is always an exact phrase; english is any order unless the query is in "quotes"
         exact = L === LANGS.he || /^\s*["\u201c].+["\u201d]\s*$/.test(q);
       if (!words.length) return Promise.resolve(emptyResult());
       return manifest().then(function (m) {
@@ -440,8 +428,7 @@
         m.dir + 't/' + (posting & 3) + '/' + Math.floor((posting >> 2) / m.chunkSize) + '.json'
       );
     }
-    // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel()
-    // opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
+    // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel() opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
     function resultFor(m, phrase, places, anyOrder) {
       var next = 0,
         cancelled = false,
@@ -514,7 +501,7 @@
       if (!instance) instance = createSearch();
       return instance.search(q);
     }
-    // English letters that are not a known Hebrew-spelling word: search the English translations
+    // english letters that are not a known hebrew-spelling word: search the english translations
     if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
     return englishInstance.search(q);
   };
@@ -525,7 +512,7 @@
       encodeURIComponent(hit.tractate) +
       '&daf=' +
       encodeURIComponent(hit.daf) +
-      // the reader marks Hebrew phrases; an English hit just opens the daf
+      // the reader marks hebrew phrases; an english hit just opens the daf
       (hit.lang === 'en' ? '' : '&find=' + encodeURIComponent(q))
     );
   };

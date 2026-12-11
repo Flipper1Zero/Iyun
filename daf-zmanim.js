@@ -1,5 +1,4 @@
-// the "Times today" panel on the Daf Yomi page: pick a place (or give coordinates), see the day's halachic times from zmanim.js
-// the place is kept in this browser only (iyun.zmanim.place), cloud.js leaves that key out of the sync
+// the "Times today" panel on the daf yomi page: pick a place (or give coordinates), see the day's halachic times from zmanim.js the place is kept in this browser only (iyun.zmanim.place), cloud.js leaves that key out of the sync
 (function () {
   'use strict';
   var Z = window.IYUN_ZMANIM;

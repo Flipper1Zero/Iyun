@@ -1,6 +1,4 @@
-// Client for the optional sync server (server.js). It signs the user in, keeps this browser's iyun.* storage
-// in step with the account, relays live events, and builds the group and discussion panels.
-// On a static host every call fails quietly and the site runs on its own, locally. Exposed as window.IYUN_CLOUD.
+// client for the optional sync server (server.js), it signs the user in, keeps this browser's iyun.* storage in step with the account, relays live events, and builds the group and discussion panels, on a static host every call fails quietly and the site runs on its own, locally, exposed as window.IYUN_CLOUD
 (function () {
   'use strict';
   const cloud = {
@@ -14,17 +12,16 @@
     events: null,
     ready: null,
   };
-  // How often a signed-in page pushes its changes and pulls everyone else's.
+  // how often a signed-in page pushes its changes and pulls everyone else's
   const SYNC_INTERVAL_MS = 8000;
-  // Set once the server has answered (or not) this session, so other pages can skip the probe.
+  // set once the server has answered (or not) this session, so other pages can skip the probe
   const PROBE_KEY = 'iyun.cloud.probe';
-  // The raw localStorage text we last saw on the server for each key. push() compares against it,
-  // so only changed keys are sent.
+  // the raw localStorage text we last saw on the server for each key, push() compares against it, so only changed keys are sent
   const snapshots = new Map();
 
-  // Saved on this device but never uploaded: AI conversations can be long and are private to the person who asked.
-  const DEVICE_ONLY = ['iyun.golem.v1'];
-  // Every synced localStorage key. The local profile and the owner marker stay on this device.
+  // saved on this device but never uploaded: ai conversations can be long and are private to the person who asked
+  const DEVICE_ONLY = ['iyun.golem.v1', 'iyun.recent.clearedAt'];
+  // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
     const result = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -44,16 +41,14 @@
     }
     return result;
   }
-  // A browser holds one account's data at a time. If a different account signs in, the previous
-  // person's synced keys are removed before anything is pulled down.
+  // a browser holds one account's data at a time, if a different account signs in, the previous person's synced keys are removed before anything is pulled down
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
     // device-only keys belong to the previous person too, so they go with the synced ones
     if (previous && previous !== user.id) keys().concat(DEVICE_ONLY).forEach((k) => localStorage.removeItem(k));
     localStorage.setItem('iyun.cloud.owner', user.id);
   }
-  // Calls the sync server and resolves with the parsed JSON. Rejects with the server's error message.
-  // An empty or non-JSON body counts as an empty object.
+  // calls the sync server and resolves with the parsed json, rejects with the server's error message, an empty or non-json body counts as an empty object
   async function request(route, options = {}) {
     const r = await fetch('/api/' + route, {
       credentials: 'same-origin',
@@ -67,19 +62,16 @@
     if (!r.ok) throw Error(data.error || 'Request failed.');
     return data;
   }
-  // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync
-  // and changes never need a reload b/c the pages read progress straight from storage
+  // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
   function isProgressKey(k) {
     return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1';
   }
-  // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from
-  // before the record existed are in it, and after one so another device's removals and additions show up
+  // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from before the record existed are in it, and after one so another device's removals and additions show up
   function reconcileBookmarks() {
     const P = window.IYUN_PROGRESS;
     return !!(P && P.reconcileBookmarks && P.reconcileBookmarks(localStorage));
   }
-  // uploads one key (values that arent json go up as plain strings)
-  // for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
+  // uploads one key (values that arent json go up as plain strings) for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
   async function putState(key, raw) {
     let value;
     try {
@@ -95,7 +87,7 @@
     snapshots.set(key, raw);
     return value;
   }
-  // Sends every key whose local value differs from the last snapshot.
+  // sends every key whose local value differs from the last snapshot
   async function push() {
     if (!cloud.user) return;
     reconcileBookmarks();
@@ -104,7 +96,7 @@
       if (snapshots.get(k) !== raw) await putState(k, raw);
     }
   }
-  // Writes one server value into localStorage. Returns true when the local copy changed.
+  // writes one server value into localStorage, returns true when the local copy changed
   function adoptRemote(key, value) {
     const raw = JSON.stringify(value);
     const changed = localStorage.getItem(key) !== raw;
@@ -112,8 +104,7 @@
     snapshots.set(key, raw);
     return changed;
   }
-  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out
-  // the snapshot stays at the servers value so a mark it hasnt seen yet goes up on the next push
+  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out the snapshot stays at the servers value so a mark it hasnt seen yet goes up on the next push
   function adoptProgress(key, value) {
     const P = window.IYUN_PROGRESS;
     let local = null;
@@ -127,8 +118,7 @@
     snapshots.set(key, JSON.stringify(value));
     return changed;
   }
-  // Downloads the account's state. With reload set, the page reloads when something changed so the
-  // open page shows the new data.
+  // downloads the account's state, with reload set, the page reloads when something changed so the open page shows the new data
   async function pull(reload) {
     if (!cloud.user) return;
     const { items } = await request('state');
@@ -143,8 +133,7 @@
     if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     if (reload && changed) location.reload();
   }
-  // The first sync after sign-in uploads keys the server has never seen, then the server wins for the
-  // rest. After that, every few seconds we push our changes and pull anyone else's.
+  // the first sync after sign-in uploads keys the server has never seen, then the server wins for the rest, after that, every few seconds we push our changes and pull anyone else's
   async function sync(initial) {
     if (!cloud.user) return;
     if (initial) await firstSync();
@@ -168,18 +157,17 @@
     }
     if (reconcileBookmarks()) changed = true;
     window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
-    // Reload once so the page picks up the pulled data. The flag in sessionStorage stops a reload loop.
+    // reload once so the page picks up the pulled data, the flag in sessionStorage stops a reload loop
     if (changed && sessionStorage.getItem('iyun.cloud.reloaded') !== '1') {
       sessionStorage.setItem('iyun.cloud.reloaded', '1');
       location.reload();
     } else sessionStorage.removeItem('iyun.cloud.reloaded');
   }
-  // Opens the event stream and re-dispatches server events as window events, so page scripts can listen
-  // without knowing about the connection.
+  // opens the event stream and re-dispatches server events as window events, so page scripts can listen without knowing about the connection
   function connectEvents() {
     if (cloud.events) cloud.events.close();
     cloud.events = new EventSource('/api/events');
-    // `inspect` can return false to drop an event.
+    // `inspect` can return false to drop an event
     function relay(serverEvent, windowEvent, inspect) {
       cloud.events.addEventListener(serverEvent, (e) => {
         try {
@@ -189,7 +177,7 @@
         } catch {}
       });
     }
-    // Live updates for a group this tab does not follow are ignored.
+    // live updates for a group this tab does not follow are ignored
     relay('live', 'iyun:cloudlive', (d) => !(d.roomId && d.roomId !== cloud.liveRoom()));
     relay('presence', 'iyun:cloudpresence');
     relay('roomchange', 'iyun:roomchange');
@@ -203,8 +191,7 @@
     relay('assignment', 'iyun:cloudassignment');
   }
   cloud.request = request;
-  // pushes this browsers changes + pulls the accounts
-  // a sync thats still running gets reused so a slow request never has 2 pushes of the same key in flight
+  // pushes this browsers changes + pulls the accounts a sync thats still running gets reused so a slow request never has 2 pushes of the same key in flight
   let syncing = null;
   cloud.sync = function () {
     syncing ||= sync(false).finally(() => {
@@ -212,7 +199,7 @@
     });
     return syncing;
   };
-  // The group this tab uses for Live. It is kept per tab in sessionStorage, so tabs can differ.
+  // the group this tab uses for live, it is kept per tab in sessionStorage, so tabs can differ
   cloud.liveRoom = function () {
     try {
       return sessionStorage.getItem('iyun.liveRoom') || '';
@@ -226,8 +213,7 @@
       else sessionStorage.removeItem('iyun.liveRoom');
     } catch {}
   };
-  // Per-tab Live mode: 'off', 'follow' (move when the leader moves) or 'lead' (share my place with the
-  // selected group).
+  // per-tab live mode: 'off', 'follow' (move when the leader moves) or 'lead' (share my place with the selected group)
   cloud.liveMode = function () {
     try {
       return sessionStorage.getItem('iyun.liveMode') || 'off';
@@ -242,12 +228,12 @@
     } catch {}
     window.dispatchEvent(new CustomEvent('iyun:livemode', { detail: { mode } }));
   };
-  // The Live endpoint: the group's own route when this tab has a group, otherwise the global one.
+  // the live endpoint: the group's own route when this tab has a group, otherwise the global one
   cloud.liveRoute = function () {
     const id = cloud.liveRoom();
     return id ? 'rooms/' + id + '/live' : 'live';
   };
-  // Shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events.
+  // shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events
   async function startSession(user) {
     cloud.user = user;
     prepareOwner(user);
@@ -269,8 +255,7 @@
     });
     return startSession(data.user);
   };
-  // Pushes any unsaved changes, ends the session, then clears this browser's synced data so the next
-  // person starts clean. Reloads so the page forgets the old data.
+  // pushes any unsaved changes, ends the session, then clears this browser's synced data so the next person starts clean, reloads so the page forgets the old data
   cloud.signOut = async function () {
     await push();
     await request('auth/signout', { method: 'POST', body: '{}' });
@@ -282,7 +267,7 @@
     location.reload();
   };
 
-  // Small DOM helpers for the panels below. Text always goes in with textContent.
+  // small dom helpers for the panels below, text always goes in with textContent
   function node(tag, text) {
     const el = document.createElement(tag);
     if (text != null) el.textContent = text;
@@ -295,7 +280,7 @@
     root.append(el);
     return el;
   }
-  // "member" or "members", with the group's role and invite code.
+  // "member" or "members", with the group's role and invite code
   function roomSummary(room) {
     return (
       (room.role === 'coteacher' ? 'co-teacher' : room.role) +
@@ -307,7 +292,7 @@
       room.code
     );
   }
-  // Opens or closes the member list of a group. Owners get a Remove button beside every other member.
+  // opens or closes the member list of a group, owners get a remove button beside every other member
   async function toggleMembers(room, members, ui) {
     members.hidden = !members.hidden;
     if (members.hidden) return;
@@ -350,14 +335,14 @@
           );
         members.append(row);
       });
-      // the roster: names, roles and join dates as a CSV file (no email addresses), for teachers of a closed classroom
+      // the roster: names, roles and join dates as a csv file (no email addresses), for teachers of a closed classroom
       if (teacher && m.mode === 'class')
         button(members, 'Download roster (CSV)', () => downloadRoster(room, m.members));
     } catch (e) {
       ui.status.textContent = e.message;
     }
   }
-  // a CSV the teacher can open in a spreadsheet. Cells that start with = + - or @ get a leading quote so a spreadsheet never runs them as a formula
+  // a csv the teacher can open in a spreadsheet, cells that start with = + - or @ get a leading quote so a spreadsheet never runs them as a formula
   function downloadRoster(room, list) {
     const cell = (v) => {
       let t = String(v == null ? '' : v);
@@ -391,8 +376,7 @@
         'Renamed.'
       );
   }
-  // One row of the group list. `live` is the group this tab uses for Live. `ui` gives access to act, show and
-  // the status line of the panel.
+  // one row of the group list, `live` is the group this tab uses for live, `ui` gives access to act, show and the status line of the panel
   function roomItem(room, live, ui) {
     const item = node('div');
     item.style.cssText = 'border-top:1px solid #ddd;padding:10px 0';
@@ -422,7 +406,7 @@
     item.append(members);
     return item;
   }
-  // Group management panel: create, join, rename, remove members, pick the group to use for Live.
+  // group management panel: create, join, rename, remove members, pick the group to use for live
   cloud.mountNetworks = async function (root) {
     await cloud.ready;
     if (!root.isConnected) return;
@@ -431,7 +415,7 @@
       root.append(
         node(
           'p',
-          'Shared groups need the optional sync server (node server.js). Local groups above work without it.'
+          'Shared groups are not available right now. Local groups above work without them.'
         )
       );
       return;
@@ -455,7 +439,7 @@
     const status = node('p'),
       list = node('div');
     root.append(status, list);
-    // Runs one change. On success shows msg and redraws the list. On failure shows the error instead.
+    // runs one change, on success shows msg and redraws the list, on failure shows the error instead
     async function act(fn, msg) {
       try {
         await fn();
@@ -496,15 +480,14 @@
           inviteCode.value = '';
         }, 'Joined group.');
     });
-    // Redraw when a group this user belongs to goes away.
+    // redraw when a group this user belongs to goes away
     const gone = () => {
       if (root.isConnected) show();
     };
     window.addEventListener('iyun:roomgone', gone);
     show();
   };
-  // Per-passage discussion thread for one group, refreshed when a message arrives. Messages are
-  // fetched per group and filtered to this passage (ref) on the client.
+  // per-passage discussion thread for one group, refreshed when a message arrives, messages are fetched per group and filtered to this passage (ref) on the client
   cloud.mountDiscussion = async function (root, ref) {
     await cloud.ready;
     if (!root.isConnected) return;
@@ -513,7 +496,7 @@
       root.append(
         node(
           'p',
-          'Shared discussion needs the optional sync server (node server.js). Your private draft above is saved in this browser.'
+          'Shared discussion is not available right now. Your private draft above is saved in this browser.'
         )
       );
       return;
@@ -575,8 +558,7 @@
         status.textContent = e.message;
       }
     });
-    // Refresh when a message arrives for the group and passage shown. The cleanup hook is called by
-    // study-tools.js and book.js when the panel is torn down.
+    // refresh when a message arrives for the group and passage shown, the cleanup hook is called by study-tools.js and book.js when the panel is torn down
     const listener = (e) => {
       if (e.detail.roomId === select.value && e.detail.message.ref === ref && root.isConnected)
         show();
@@ -584,8 +566,7 @@
     window.addEventListener('iyun:cloudmessage', listener);
     root._cleanup = () => window.removeEventListener('iyun:cloudmessage', listener);
   };
-  // Asks the server's AI helper about a passage. Rejects with the server's error message on failure.
-  // options.signal lets the caller cancel a question that is taking too long.
+  // asks the server's ai helper about a passage, rejects with the server's error message on failure, options.signal lets the caller cancel a question that is taking too long
   cloud.askAI = async function (question, passage, options = {}) {
     await cloud.ready;
     const data = await request('ai', {
@@ -595,13 +576,13 @@
     });
     return data.answer;
   };
-  // Toggles the cloud-on and cloud-off classes on the root element.
+  // toggles the cloud-on and cloud-off classes on the root element
   function markCloudState(on) {
     const root = document.documentElement;
     root.classList.toggle('cloud-off', !on);
     root.classList.toggle('cloud-on', on);
   }
-  // Puts the signed-in name into every account link on the page.
+  // puts the signed-in name into every account link on the page
   function labelAccountLinks() {
     document.querySelectorAll('[data-account-link]').forEach((a) => {
       if (cloud.user) a.textContent = cloud.user.name;
@@ -615,14 +596,14 @@
     labelAccountLinks();
     return cloud;
   }
-  // Resolves to the cloud object once we know whether a server and a signed-in user exist.
+  // resolves to the cloud object once we know whether a server and a signed-in user exist
   cloud.ready = (async () => {
-    // Ask the backend once per session. On a static host, remember that so other pages skip the failing request.
+    // ask the backend once per session, on a static host, remember that so other pages skip the failing request
     let cached = null;
     try {
       cached = sessionStorage.getItem(PROBE_KEY);
     } catch {}
-    // Opened from disk there is no server to ask.
+    // opened from disk there is no server to ask
     if (location.protocol === 'file:' || cached === 'off') {
       markCloudState(false);
       return resolveCloud();

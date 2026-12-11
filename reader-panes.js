@@ -1,6 +1,4 @@
-// reading mode (phones + narrow windows) stacks gemara, rashi and tosafot into one very long page. this adds a tab bar so
-// you can look at one at a time, w/ each tab remembering its own scroll spot, and an "All" tab for the old stacked page.
-// only touches classes/attributes on body + a tab bar it makes itself, never the text, see reader-panes.css
+// reading mode (phones + narrow windows) stacks gemara, rashi and tosafot into one very long page, this adds a tab bar so you can look at one at a time, w/ each tab remembering its own scroll spot, and an "All" tab for the old stacked page, only touches classes/attributes on body + a tab bar it makes itself, never the text, see reader-panes.css
 (function () {
   'use strict';
   var KEY = 'iyun.reader.pane';
@@ -93,7 +91,7 @@
       return p.id;
     });
   }
-  // the saved tab is kept even while its text hasn't loaded yet, it only falls back to Gemara for display
+  // the saved tab is kept even while its text hasn't loaded yet, it only falls back to gemara for display
   function effective(vis) {
     return vis.indexOf(cur) < 0 ? 'gemara' : cur;
   }
@@ -121,7 +119,7 @@
     }
     refresh();
     var y = scroll[id] || 0;
-    // the page is a different height now, restore after layout. a tab never seen before starts at the top of its text
+    // the page is a different height now, restore after layout, a tab never seen before starts at the top of its text
     requestAnimationFrame(function () {
       window.scrollTo(0, y);
     });

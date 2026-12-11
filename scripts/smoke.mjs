@@ -1,8 +1,4 @@
-// End-to-end smoke test. It starts server.js against a temporary data folder, drives
-// Chromium through the main user flows, saves screenshots to .smoke/ and exits 1 if
-// anything fails. It needs the built text library first (npm run build:texts && npm run build:dapim)
-// and Playwright w/ its Chromium (npm install, then npx playwright install chromium).
-// Run: node scripts/smoke.mjs
+// end-to-end smoke test, it starts server.js against a temporary data folder, drives chromium through the main user flows, saves screenshots to .smoke/ and exits 1 if anything fails, it needs the built text library first (npm run build:texts && npm run build:dapim) and playwright w/ its chromium (npm install, then npx playwright install chromium), run: node scripts/smoke.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +8,7 @@ import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   shots = path.join(root, '.smoke');
 fs.mkdirSync(shots, { recursive: true });
-// playwright isnt in package.json (CI installs it on its own) so if its missing this fails w/ install instructions instead of a stack trace
+// playwright isnt in package.json (ci installs it on its own) so if its missing this fails w/ install instructions instead of a stack trace
 let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
@@ -27,7 +23,7 @@ if (!fs.existsSync(path.join(root, 'texts', 'names.json'))) {
 const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-'));
-// Random port and a throwaway data folder, so a run never collides with a dev server or real data.
+// random port and a throwaway data folder, so a run never collides with a dev server or real data
 const srv = spawn(process.execPath, ['server.js'], {
   cwd: root,
   env: {
@@ -40,7 +36,7 @@ const srv = spawn(process.execPath, ['server.js'], {
   },
   stdio: 'ignore',
 });
-// Wait up to ~10s for the server to answer.
+// wait up to ~10s for the server to answer
 for (let i = 0; i < 50; i++) {
   try {
     if ((await fetch(BASE + '/api/status')).ok) break;
@@ -57,7 +53,7 @@ const ok = (name, cond, detail = '') => {
 const browser = await chromium.launch(),
   errors = [],
   externals = new Set();
-// Every browser context reports script errors and any request to a host other than ours.
+// every browser context reports script errors and any request to a host other than ours
 async function ctx(opts = {}) {
   const c = await browser.newContext({ viewport: { width: 1300, height: 900 }, ...opts });
   c.on('page', (p) => {
@@ -70,7 +66,7 @@ async function ctx(opts = {}) {
   return c;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-// Emails get a random suffix so repeated runs never hit "already registered".
+// emails get a random suffix so repeated runs never hit "already registered"
 async function signup(page, name) {
   return page.evaluate(async (n) => {
     try {
@@ -87,8 +83,7 @@ async function signup(page, name) {
   }, name);
 }
 try {
-  // Protects against a broken page, a stray script error, or a page quietly pulling in
-  // a third-party host (this is a privacy promise), plus the static files and review page.
+  // protects against a broken page, a stray script error, or a page quietly pulling in a third-party host (this is a privacy promise), plus the static files and review page
   console.log('Pages load, no script errors, no third-party hosts');
   const c1 = await ctx();
   let p = await c1.newPage();
@@ -159,7 +154,9 @@ try {
       (await fetch(BASE + '/texts/daf/')).status === 200
   );
   {
-    const q = await c1.newPage();
+    // its own context, b/c signing in makes every later page in the same context reload once to show the account's data, which races the next goto
+    const cReview = await ctx();
+    const q = await cReview.newPage();
     await q.goto(BASE + '/review.html');
     await wait(1200);
     ok(
@@ -180,6 +177,26 @@ try {
           'gemara.html?tractate=Shabbat'
         )
     );
+    // checking a daf is for signed-in people: signed out there is a notice and no form
+    ok(
+      'signed out, the review page asks for a sign-in and hides the sign-off form',
+      (await q.isVisible('#reviewGate')) && !(await q.isVisible('#signoff'))
+    );
+    ok('a review link to a daf does not open it when signed out', await (async () => {
+      await q.goto(BASE + '/review.html?tractate=Berakhot&daf=2a');
+      await wait(1200);
+      return !(await q.isVisible('#dafReview'));
+    })());
+    await signup(q, 'reviewer');
+    await q.goto(BASE + '/review.html');
+    await wait(1500);
+    ok(
+      'signed in, the notice is gone and the sign-off form shows',
+      !(await q.isVisible('#reviewGate')) && (await q.isVisible('#signoff'))
+    );
+    ok('the name field is filled in from the account', (await q.inputValue('#soName')) === 'reviewer');
+    await q.click('#tractates button:has-text("Shabbat")');
+    await wait(300);
     await q.fill('#soDaf', '10a');
     await q.fill('#soName', 'Test Reviewer');
     await q.check('#soConfirm');
@@ -192,6 +209,7 @@ try {
       /signoff-Shabbat-10a\.json/.test(dl.suggestedFilename())
     );
     await q.close();
+    await cReview.close();
   }
   {
     const q = await c1.newPage();
@@ -212,8 +230,7 @@ try {
     await q.close();
   }
 
-  // The home page library: category tabs, search, and titles the dataset lacks being
-  // labelled instead of leading to an error page.
+  // the home page library: category tabs, search, and titles the dataset lacks being labelled instead of leading to an error page
   console.log('Library menu');
   await p.goto(BASE + '/');
   await wait(500);
@@ -226,7 +243,7 @@ try {
     await wait(120);
     unavailableCount += await p.$$eval('.book-button.unavailable', (x) => x.length);
   }
-  // Yerushalmi lives under the Talmud toggle
+  // yerushalmi lives under the talmud toggle
   await p.click('#libraryTabs button:has-text("Talmud")');
   await p.click('.library-subtabs button:has-text("Yerushalmi")');
   await wait(150);
@@ -246,7 +263,7 @@ try {
   );
   await p.screenshot({ path: path.join(shots, 'library-unavailable.png') });
 
-  // Regression list of titles that once failed to load. Each must show real text.
+  // regression list of titles that once failed to load, each must show real text
   console.log('Titles that used to fail now open');
   const titles = [
     ['Bereishit', 'Tanach', '1'],
@@ -270,7 +287,7 @@ try {
         encodeURIComponent(cat) +
         (ref ? '&ref=' + ref : '')
     );
-    // wait for the text instead of a fixed second: the first part of Arukh HaShulchan is a 20 MB file, which is not always in within 1.1 s (one run failed on that)
+    // wait for the text instead of a fixed second: the first part of arukh HaShulchan is a 20 mb file, which is not always in within 1.1 s (one run failed on that)
     await p
       .waitForFunction(
         () => {
@@ -341,7 +358,7 @@ try {
     await oc.close();
   }
 
-  // The book reader's own features: Targum, commentary, library button, shortcuts.
+  // the book reader's own features: targum, commentary, library button, shortcuts
   console.log('Book reader tools');
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1500);
@@ -405,7 +422,7 @@ try {
   );
   await p.screenshot({ path: path.join(shots, 'book-reader.png') });
 
-  // Language switching has to change the page language and survive switching back.
+  // language switching has to change the page language and survive switching back
   console.log('Hebrew / English interface');
   await p.goto(BASE + '/');
   await wait(500);
@@ -421,7 +438,7 @@ try {
   await wait(200);
   ok('and back to English', (await p.evaluate(() => document.documentElement.lang)) === 'en');
 
-  // Personal notes: saved in the browser, listed on the notes page, searchable.
+  // personal notes: saved in the browser, listed on the notes page, searchable
   console.log('Notes');
   await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1300);
@@ -446,8 +463,7 @@ try {
   );
   await p.screenshot({ path: path.join(shots, 'notes.png') });
 
-  // Sign-up, publishing a sheet, reporting it until it is hidden, and deleting it.
-  // This is the path that protects readers from abusive content.
+  // sign-up, publishing a sheet, reporting it until it is hidden, and deleting it, this is the path that protects readers from abusive content
   console.log('Accounts, sheets, moderation');
   const A = await ctx(),
     pa = await A.newPage();
@@ -581,7 +597,7 @@ try {
     });
     void r;
   }
-  // Reports from one IP count once; reach the threshold with three signed-in reporters
+  // reports from one ip count once; reach the threshold with three signed-in reporters
   for (const n of ['r1', 'r2', 'r3']) {
     const cx = await ctx(),
       pp = await cx.newPage();
@@ -628,8 +644,7 @@ try {
   await wait(900);
   ok('deleted sheet is gone', (await fetch(BASE + '/api/sheets/' + sid)).status === 404);
 
-  // Study groups with two people: invite link, messages, who is online, and one person
-  // leading while the other follows. Also covers deleting an account.
+  // study groups with two people: invite link, messages, who is online, and one person leading while the other follows, also covers deleting an account
   console.log('Chavruta: live messages, presence, Live follow');
   const B = await ctx(),
     pb = await B.newPage();
@@ -666,8 +681,7 @@ try {
     (await pa.textContent('#log')).slice(0, 80)
   );
   await pa.screenshot({ path: path.join(shots, 'chavruta.png') });
-  // Live follow: A leads in the reader, B follows
-  // the Live choice sits under the "Members & Live" tab of the group page
+  // live follow: a leads in the reader, b follows the live choice sits under the "Members & Live" tab of the group page
   await pa.click('[data-room-view="members"]');
   await pb.click('[data-room-view="members"]');
   await pa.check('input[name=mode][value=lead]');
@@ -689,11 +703,10 @@ try {
   );
   await pa.goto(BASE + '/privacy.html');
   await wait(800);
-  // People must be able to delete their own account from the page.
+  // people must be able to delete their own account from the page
   ok('delete-account box shows when signed in', await pa.isVisible('#deleteBox'));
 
-  // Installable app basics: the service worker registers, and a book opened once
-  // can be read again with no network.
+  // installable app basics: the service worker registers, and a book opened once can be read again with no network
   console.log('PWA and offline');
   const P = await ctx();
   const pw = await P.newPage();
@@ -718,7 +731,7 @@ try {
   await pw.screenshot({ path: path.join(shots, 'offline-book.png') });
   await P.setOffline(false);
 
-  // Phone-sized screen: nothing should scroll sideways, and the sections drawer opens.
+  // phone-sized screen: nothing should scroll sideways, and the sections drawer opens
   console.log('Mobile');
   const M = await ctx({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const pm = await M.newPage();

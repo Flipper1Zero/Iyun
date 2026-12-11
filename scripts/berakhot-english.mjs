@@ -1,5 +1,4 @@
-// Helper for the review scripts, not run directly. Berakhot's hand-built daf data can lack English, so this fills it
-// from the public-domain text in the built library, the same way the browser does.
+// helper for the review scripts, not run directly, berakhot's hand-built daf data can lack english, so this fills it from the public-domain text in the built library, the same way the browser does
 import fs from 'node:fs';
 import path from 'node:path';
 

@@ -1,4 +1,4 @@
-// lists the license of the Hebrew and the English of every book in the built library, and which titles carry a license that needs an owner decision. run: node scripts/license-report.mjs [--write]  (--write puts it in docs/LICENSES.md)
+// lists the license of the hebrew and the english of every book in the built library, and which titles carry a license that needs an owner decision, run: node scripts/license-report.mjs [--write] (--write puts it in docs/LICENSES.md)
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

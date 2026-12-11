@@ -1,6 +1,4 @@
-// Runs axe's color-contrast rule on the main pages in the night and sepia themes (a11y.mjs only covers the day theme).
-// Starts its own server on a random port w/ a throwaway data dir. Exits 1 on any contrast failure.
-// Run: node scripts/theme-contrast-test.mjs
+// runs axe's color-contrast rule on the main pages in the night and sepia themes (a11y.mjs only covers the day theme), starts its own server on a random port w/ a throwaway data dir, exits 1 on any contrast failure, run: node scripts/theme-contrast-test.mjs
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';

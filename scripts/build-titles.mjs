@@ -1,5 +1,4 @@
-// Writes texts/titles.json: { "<menu name>": "<Hebrew title without vowels>" } so the home search can find books by Hebrew name.
-// Only the title fields of each built book are read. Run it after `npm run build:texts`: node scripts/build-titles.mjs
+// writes texts/titles.json: { "<menu name>": "<Hebrew title without vowels>" } so the home search can find books by hebrew name, only the title fields of each built book are read, run it after `npm run build:texts`: node scripts/build-titles.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),

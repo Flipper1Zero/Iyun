@@ -1,5 +1,4 @@
-// pages keep working when browser storage is blocked (reading localStorage throws), full (setItem throws) or holds junk
-// run: node scripts/storage-test.mjs   (needs the built library + playwright)
+// pages keep working when browser storage is blocked (reading localStorage throws), full (setItem throws) or holds junk run: node scripts/storage-test.mjs (needs the built library + playwright)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

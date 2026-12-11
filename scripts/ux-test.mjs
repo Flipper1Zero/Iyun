@@ -1,6 +1,4 @@
-// layout problems that only show at some screen sizes, found by looking at the pages the way a person does: nothing in a top bar sits on top of
-// anything else or runs off the screen, the home page is centred, the reading-mode tabs stop at the Control Center, the Control Center can be closed,
-// and the book reader's chapter list and floating button look like controls
+// layout problems that only show at some screen sizes, found by looking at the pages the way a person does: nothing in a top bar sits on top of anything else or runs off the screen, the home page is centred, the reading-mode tabs stop at the control center, the control center can be closed, and the book reader's chapter list and floating button look like controls
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -153,7 +151,7 @@ try {
     const initial=await page.locator('.stack-card[data-depth="0"]').innerText();
     await page.locator('.stack-card[data-depth="0"] .stack-hit').click();
     ok('book stack cycles at '+w+' px', initial !== await page.locator('.stack-card[data-depth="0"]').innerText());
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.selectOption('#setTheme','night');
     ok('theme preference applies', await page.locator('body').getAttribute('data-theme')==='night');
     await page.keyboard.press('Escape');
@@ -185,6 +183,25 @@ try {
     await ctx.close();
   }
 
+  console.log('Recent row');
+  {
+    const { page, ctx } = await open('/', 1280, 800, true);
+    ok('recent shows only the latest three', (await page.locator('.recent-row a').count()) === 3);
+    ok('with a Clear button beside them', (await page.locator('.recent-row button.recent-clear').count()) === 1);
+    ok('and the header has no customize button', (await page.locator('#iySettings').count()) === 0 && (await page.locator('#customizeLink').count()) === 0);
+    await page.click('.recent-clear');
+    ok('Clear removes the whole row: no Recent label, no links, no Clear button', (await page.locator('.recent-row').count()) === 0 && (await page.locator('.recent-clear').count()) === 0);
+    await page.reload();
+    await page.waitForTimeout(800);
+    ok('it stays cleared after a reload', (await page.locator('.recent-row').count()) === 0);
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/', 1280, 800);
+    ok('with nothing recent there is no Recent label and no Clear button', (await page.locator('.recent-row').count()) === 0 && (await page.locator('.recent-clear').count()) === 0);
+    await ctx.close();
+  }
+
   {
     const { page, ctx } = await open('/', 390, 844);
     ok('Sign in is in the header of the home page on a phone', await page.isVisible('#signIn'));
@@ -206,7 +223,7 @@ try {
 
   {
     const {page,ctx}=await open('/about.html',390,844);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.selectOption('#setTheme','sepia');
     ok('shared appearance changes supporting page', await page.locator('html').getAttribute('data-appearance')==='sepia');
     await page.goto(BASE+'/notes.html');
@@ -216,7 +233,7 @@ try {
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.check('#setAccentOn');
     ok('custom accent is enabled',await page.locator('html').getAttribute('data-ui-custom-accent')!==null);
     await page.click('button[aria-label="Move Sefarim up"]');
@@ -245,7 +262,7 @@ try {
 
   {
     const {page,ctx}=await open('/',1280,800);
-    await page.click('#iySettings');
+    await page.evaluate(() => window.IYUN_SHELL.openSettings());
     await page.check('#setSurfaceOn');
     ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--bg')));
     await page.uncheck('#setStackMotion');
@@ -774,7 +791,7 @@ try {
     {
       // the home page's library link is a word now; the books mark is the logo beside the name
       const { page, ctx } = await open('/', 1280, 800);
-      ok('/: the logo shows the books mark', (await page.locator('.iy-head .brand svg use[href="#shelf"]').count()) === 1);
+      ok('/: the logo is the Iyun icon', (await page.locator('.iy-head .brand img.brand-logo[src="icons/icon-192.png"]').count()) === 1);
       await ctx.close();
     }
     for (const [url, sel] of [

@@ -1,6 +1,4 @@
-// makes a search box + its results work from the keyboard
-// box becomes a combobox + the results a listbox, so arrows move through the hits and enter opens one while focus stays in the box
-// exposed as window.IYUN_SEARCH_LIST
+// makes a search box + its results work from the keyboard box becomes a combobox + the results a listbox, so arrows move through the hits and enter opens one while focus stays in the box exposed as window.IYUN_SEARCH_LIST
 (function () {
   'use strict';
   var count = 0;

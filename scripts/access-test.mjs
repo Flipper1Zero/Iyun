@@ -1,6 +1,4 @@
-// two ways of using the site that a mouse-and-wifi test never tries: only the keyboard, and no connection
-// keyboard: Tab goes through the page, never gets stuck, every stop shows where it is, and the skip link jumps over the header
-// offline: a page opened once with the service worker running opens again with the network off
+// two ways of using the site that a mouse-and-wifi test never tries: only the keyboard, and no connection keyboard: tab goes through the page, never gets stuck, every stop shows where it is, and the skip link jumps over the header offline: a page opened once with the service worker running opens again with the network off
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

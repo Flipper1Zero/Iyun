@@ -1,8 +1,4 @@
-// Takes a short drafted daf, builds a full annotation record from it and imports it
-// through import-annotation.mjs, which does the validation. The record is always saved
-// as a draft; a person has to review it before it counts.
-// Input: {"tractate":"Yoma","daf":"77a","ranges":[["g0","g39","statement","short English explanation"], ...]}
-// Run: node scripts/annotation-submit.mjs file.json
+// takes a short drafted daf, builds a full annotation record from it and imports it through import-annotation.mjs, which does the validation, the record is always saved as a draft; a person has to review it before it counts, input: {"tractate":"Yoma","daf":"77a","ranges":[["g0","g39","statement","short English explanation"], ...]} run: node scripts/annotation-submit.mjs file.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,8 +7,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const inputFile = process.argv[2];
 if (!inputFile) throw Error('Pass the drafted JSON file.');
 const input = JSON.parse(fs.readFileSync(inputFile, 'utf8'));
-// The batch script already computes the text hash and word keys for every daf, so reuse it
-// rather than duplicate that logic here.
+// the batch script already computes the text hash and word keys for every daf, so reuse it rather than duplicate that logic here
 const batchData = JSON.parse(
   execFileSync(
     process.execPath,
@@ -42,7 +37,7 @@ const record = {
     en: String(en || '').slice(0, 240),
   })),
 };
-// The importer reads a file, so hand it a temp one and delete it afterwards.
+// the importer reads a file, so hand it a temp one and delete it afterwards
 const tmp = path.join(os.tmpdir(), 'annotation-submit-' + process.pid + '.json');
 fs.writeFileSync(
   tmp,

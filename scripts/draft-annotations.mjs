@@ -1,14 +1,8 @@
-// Drafts Shakla v'Tarya annotations with a language model, one chunk of a daf at a time.
-// It can be stopped and restarted: dapim that already have a candidate are skipped.
-// Credentials: OPENAI_API_KEY, or --provider=cloudflare with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
-// Add --preview to see how each daf would be split without calling anything.
-// Examples:
+// drafts shakla v'tarya annotations with a language model, one chunk of a daf at a time, it can be stopped and restarted: dapim that already have a candidate are skipped, credentials: OPENAI_API_KEY, or --provider=cloudflare with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, add --preview to see how each daf would be split without calling anything, examples:
 //   node scripts/draft-annotations.mjs --tractate=Berakhot --daf=3a
 //   node scripts/draft-annotations.mjs --tractate=Berakhot --all --limit=10
 //   node scripts/draft-annotations.mjs --all --limit=10
-// Results go to .cache/annotation-candidates and nowhere else. A person has to read them and
-// import them with import-annotation.mjs. Covering every word only proves the format is right,
-// not that the labels are.
+// results go to .cache/annotation-candidates and nowhere else, a person has to read them and import them with import-annotation.mjs, covering every word only proves the format is right, not that the labels are
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -54,7 +48,7 @@ const allowed = new Set(['statement', 'proof', 'attack', 'defense', 'question', 
 const tractates = args.tractate ? [args.tractate] : ['Berakhot', ...Object.keys(names.dafs || {})];
 let completed = 0;
 
-// Same word list the reader numbers, minus the perek's opening word, which is shown separately.
+// same word list the reader numbers, minus the perek's opening word, which is shown separately
 function wordsFor(daf) {
   let mishnahWords = (daf.mishnah || '').trim().split(/\s+/).filter(Boolean);
   const first = (daf.perekFirstWord || '').replace(/[֑-ׇ]/g, '');
@@ -67,9 +61,7 @@ function wordsFor(daf) {
   const gemaraWords = (daf.gemara || '').trim().split(/\s+/).filter(Boolean);
   return mishnahWords.concat(gemaraWords);
 }
-// Split the daf into pieces of roughly 60 to 115 words to keep each prompt small. Prefer to cut
-// where an English line ends so a thought isn't split in half.
-// Mishnah and gemara are chunked separately.
+// split the daf into pieces of roughly 60 to 115 words to keep each prompt small, prefer to cut where an english line ends so a thought isn't split in half, mishnah and gemara are chunked separately
 function chunks(keys, segmentEnds) {
   const result = [];
   for (const prefix of ['m', 'g']) {
@@ -85,8 +77,7 @@ function chunks(keys, segmentEnds) {
       section.push([start, end]);
       start = end + 1;
     }
-    // A very short last piece gives the model too little to work with, so fold it into the
-    // piece before it when the merged piece is still a reasonable size.
+    // a very short last piece gives the model too little to work with, so fold it into the piece before it when the merged piece is still a reasonable size
     if (
       section.length > 1 &&
       section.at(-1)[1] - section.at(-1)[0] < 30 &&
@@ -99,8 +90,7 @@ function chunks(keys, segmentEnds) {
   }
   return result;
 }
-// Build the prompts for a daf. Each one carries the target words, 35 words of Hebrew on
-// either side for context, and the English lines that line up well with the target.
+// build the prompts for a daf, each one carries the target words, 35 words of hebrew on either side for context, and the english lines that line up well with the target
 function prepare(daf) {
   const keys = api.IYUN_ANNOTATION.tokenKeys(daf),
     words = wordsFor(daf);
@@ -112,7 +102,7 @@ function prepare(daf) {
   );
   const good = aligned
     .map((item, index) => ({ ...item, index }))
-    // Weak alignments would feed the model the wrong English, so leave them out.
+    // weak alignments would feed the model the wrong english, so leave them out
     .filter((item) => item.range && item.score >= 0.75);
   const segmentEnds = good.map((item) => item.range[1]);
   const parts = chunks(keys, segmentEnds).map(([start, end]) => {
@@ -131,7 +121,7 @@ function prepare(daf) {
   });
   return { keys, parts };
 }
-// Send one prompt to the chosen provider and return the parsed JSON.
+// send one prompt to the chosen provider and return the parsed json
 async function ask(prompt) {
   if (provider === 'cloudflare') {
     const response = await fetch(
@@ -154,7 +144,7 @@ async function ask(prompt) {
           response_format: { type: 'json_object' },
           max_tokens: 2400,
           temperature: 0,
-          // These models ramble if left to "think", and we only want the JSON.
+          // these models ramble if left to "think", and we only want the json
           ...(model.includes('glm-') || model.includes('nemotron-')
             ? { chat_template_kwargs: { enable_thinking: false } }
             : {}),
@@ -171,7 +161,7 @@ async function ask(prompt) {
       body.result?.choices?.[0]?.message?.content ||
       body.result?.choices?.[0]?.text;
     if (typeof result === 'object') return result;
-    // Some models wrap the JSON in a code fence anyway.
+    // some models wrap the json in a code fence anyway
     return JSON.parse(String(result || '').replace(/^```(?:json)?\s*|\s*```$/g, ''));
   }
   const response = await fetch('https://api.openai.com/v1/responses', {
@@ -202,8 +192,7 @@ async function ask(prompt) {
       .join('');
   return JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ''));
 }
-// Reject any answer that skips words, overlaps, or uses an unknown role. The model is
-// asked for a clean partition, but it doesn't always deliver one.
+// reject any answer that skips words, overlaps, or uses an unknown role, the model is asked for a clean partition, but it doesn't always deliver one
 function checkPart(part, start, end) {
   const ranges = part?.ranges;
   if (!Array.isArray(ranges) || !ranges.length) throw Error('No ranges returned');
@@ -227,7 +216,7 @@ async function draft(daf) {
   const { keys, parts } = prepare(daf),
     ranges = [];
   for (const { start, end, prompt } of parts) {
-    // Retry a few times; a bad partition is usually fixed by asking again.
+    // retry a few times; a bad partition is usually fixed by asking again
     let part, lastError;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
@@ -250,7 +239,7 @@ async function draft(daf) {
       }))
     );
   }
-  // Always written as a draft. Only a person's sign-off can make it reviewed.
+  // always written as a draft, only a person's sign-off can make it reviewed
   const record = {
     version: 1,
     status: 'draft',
@@ -267,7 +256,7 @@ async function draft(daf) {
   return record;
 }
 
-// Skip anything already published or already drafted, unless --force.
+// skip anything already published or already drafted, unless --force
 for (const tractate of tractates) {
   const slug = tractate === 'Berakhot' ? 'berakhot' : names.dafs?.[tractate];
   if (!slug) throw Error('Unknown or unbuilt tractate: ' + tractate);

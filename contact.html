@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · Iyun</title>
+    <meta name="description" content="Write to the people who run Iyun: a question, a mistake in a text, a bug, an idea or help with your account." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#112442" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main contact-page">
+      <h1>Contact</h1>
+      <p>
+        Write to the people who run Iyun: a question, a mistake in a text, a bug, an idea, or help with
+        your account. Your message goes to the site operator only. It is not shown to anyone else.
+      </p>
+      <form class="card contact-card" id="contactForm">
+        <label for="contactKind">What is this about?</label>
+        <select id="contactKind">
+          <option value="question">A question</option>
+          <option value="bug">Something is broken</option>
+          <option value="suggestion">An idea or suggestion</option>
+          <option value="account">Help with my account</option>
+          <option value="safety">A safety report</option>
+          <option value="parent-school">A parent or school request (review or deletion)</option>
+          <option value="other">Something else</option>
+        </select>
+        <label for="contactMsg">Message</label>
+        <textarea id="contactMsg" rows="6" maxlength="3000" required></textarea>
+        <label for="contactReply">How can we reach you? (optional)</label>
+        <input id="contactReply" type="text" maxlength="200" autocomplete="off" />
+        <p class="small">
+          Add an email address if you would like a reply. Without one we cannot answer you. Please do
+          not send a password.
+        </p>
+        <p class="contact-actions">
+          <button class="btn" id="contactSend" type="submit">Send message</button>
+          <span id="contactStatus" role="status" class="small"></span>
+        </p>
+      </form>
+      <p class="small">
+        For anything about your data, see the <a href="privacy.html">privacy notice</a>. A mistake in a
+        text can also be reported as an issue on the
+        <a href="https://github.com/Flipper1Zero/Iyun/issues" rel="noopener">project page</a>.
+      </p>
+    </main>
+    <div data-iy-footer></div>
+    <script src="i18n.js"></script>
+    <script src="contact-form.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

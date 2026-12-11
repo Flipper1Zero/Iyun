@@ -1,6 +1,4 @@
-// "My words": words saved from the dictionary card, kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js)
-// a beginner's notebook of the words that keep coming back. Each item is the form that was tapped, its headword and the start of the
-// definition, so the list still reads without the dictionary being loaded. In node this file exports the functions for the tests.
+// "My words": words saved from the dictionary card, kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js) a beginner's notebook of the words that keep coming back, each item is the form that was tapped, its headword and the start of the definition, so the list still reads without the dictionary being loaded, in node this file exports the functions for the tests
 (function (root) {
   'use strict';
   var KEY = 'iyun.words.v1',
@@ -88,7 +86,7 @@
       },
     };
   }
-  // a CSV a spreadsheet can open: a leading quote on cells that start with = + - or @ so nothing runs as a formula
+  // a csv a spreadsheet can open: a leading quote on cells that start with = + - or @ so nothing runs as a formula
   function csv(items) {
     var cell = function (v) {
       var t = String(v == null ? '' : v);

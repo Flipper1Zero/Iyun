@@ -1,5 +1,5 @@
-/* Library panel and a few top bar tweaks for the readers (book.html and gemara.html). */
-/* The full-screen library panel that opens from the reader menu */
+/* library panel and a few top bar tweaks for the readers (book.html and gemara.html) */
+/* the full-screen library panel that opens from the reader menu */
 .reader-library[hidden] {
   display: none !important;
 }
@@ -217,7 +217,7 @@
     font-size: 11px;
   }
 }
-/* On the daf page the top bar matches the compact public reader. Secondary actions stay in the bottom tray. */
+/* on the daf page the top bar matches the compact public reader, secondary actions stay in the bottom tray */
 .topbar .reader-account,
 .topbar .reader-divider {
   font:
@@ -242,7 +242,7 @@
   background: none;
   cursor: pointer;
 }
-/* Floating buttons */
+/* floating buttons */
 .golem-fab {
   position: fixed;
   z-index: 25;
@@ -261,7 +261,7 @@
 .fab-annotate {
   display: none !important;
 }
-/* Page rail and search overlay */
+/* page rail and search overlay */
 .page-rail {
   position: fixed !important;
   top: 45% !important;
@@ -299,7 +299,7 @@ body:not(.control-hidden) .page-rail {
 .search-results {
   max-height: 65vh !important;
 }
-/* Phone layout */
+/* phone layout */
 @media (max-width: 700px) {
   .topbar .reader-account,
   .topbar .reader-divider {
@@ -364,7 +364,7 @@ body:not(.control-hidden) .page-rail {
 }
 
 
-/* Consistent library overlay from every reader. */
+/* consistent library overlay from every reader */
 .reader-library { background:#112442; color:#eef4ff; }
 .reader-library::before { display:none; }
 .reader-library-head { background:#1a3559; border-color:#314969; }

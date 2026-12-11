@@ -1,6 +1,4 @@
-// reads a typed cite for the non-daf books: "Genesis 1:3", "בראשית א:ג", "Psalms 23", "Mishnah Brachot 2", "ירושלמי ברכות א"
-// gives back the book + chapter (+ verse) so search can link straight to book.html?...&ref=<chapter>&seg=<verse>
-// uses the same numbering the book itself uses, nothing is converted (a mishnah chapter is not a daf)
+// reads a typed cite for the non-daf books: "Genesis 1:3", "בראשית א:ג", "Psalms 23", "Mishnah Brachot 2", "ירושלמי ברכות א" gives back the book + chapter (+ verse) so search can link straight to book.html?...&ref=<chapter>&seg=<verse> uses the same numbering the book itself uses, nothing is converted (a mishnah chapter is not a daf)
 (function (root) {
   'use strict';
   // [catalog name, hebrew name, other english spellings]
@@ -170,7 +168,7 @@
       })[0];
       if (direct) return direct;
     }
-    // bavli tractates: "Berachos", "ברכות" -> Berakhot, then whichever catalog name resolves to it
+    // bavli tractates: "Berachos", "ברכות" -> berakhot, then whichever catalog name resolves to it
     var canon = jump && jump.resolveTractate(typed);
     if (canon)
       return (
@@ -191,7 +189,7 @@
     return hit ? hit.group : '';
   }
 
-  // null when it is not a cite we understand. { name, category, group, ref, seg } otherwise
+  // null when it is not a cite we understand, { name, category, group, ref, seg } otherwise
   function parseBookCite(input, catalog, jump) {
     var raw = String(input || '')
       .trim()
@@ -221,7 +219,7 @@
       var typedName = words.slice(0, k).join(' ');
       for (var i = 0; i < cats.length; i++) {
         var name = lookupName(typedName, cats[i], catalog, jump);
-        // mishnah and yerushalmi chapters stop well before 40 (Kelim has 30), so "ברכות מו" is a daf, not a chapter
+        // mishnah and yerushalmi chapters stop well before 40 (kelim has 30), so "ברכות מו" is a daf, not a chapter
         if (name && cats[i] !== 'Tanach' && ch > 40) continue;
         if (name)
           return {

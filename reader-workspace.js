@@ -1,7 +1,4 @@
-// Reader workspace: how the tool panel and the reading area are arranged. Only presentation is
-// stored here (panel width and side, reading width, line spacing, which tools are pinned, their
-// keyboard shortcuts, saved layouts); the text and every annotation are untouched.
-// Everything is kept inside limits that keep the reader usable, whatever is typed or imported.
+// only presentation is stored here (panel width and side, reading width, line spacing, pinned tools with their shortcuts, saved layouts), never the text or an annotation, and every value is clamped to a range that keeps the reader usable whatever is typed or imported
 (function () {
   'use strict';
   var panel = document.getElementById('controlCenter') || document.getElementById('controls');
@@ -90,7 +87,7 @@
   status.setAttribute('role', 'status');
   var fields = {};
 
-  // A setting row: label, the control, and a small button that puts just this one back to its default.
+  // a setting row: label, the control, and a small button that puts just this one back to its default
   function row(name, labelText, control) {
     var l = el('label', 'ws-setting', labelText);
     l.append(control);
@@ -135,7 +132,7 @@
   select('leading', 'Line spacing', [['compact', 'Compact'], ['normal', 'Normal'], ['relaxed', 'Relaxed']]);
   if (isBook) select('translation', 'Translation layout', [['parallel', 'Side by side'], ['stacked', 'Below the text']]);
 
-  // ---- pinned tools: shown above the tool list, in this order, each with an optional Alt+key ----
+  // pinned tools: shown above the tool list, in this order, each with an optional alt+key
   section.append(el('h3', null, 'Pinned tools (up to ' + MAX_PINS + ')'));
   var pinBox = el('div', 'workspace-pin-options');
   var checks = {};
@@ -201,7 +198,6 @@
     });
   }
 
-  // ---- saved layouts ----
   section.append(el('h3', null, 'Saved workspaces'));
   var list = el('select');
   list.setAttribute('aria-label', 'Saved workspace');
@@ -299,7 +295,7 @@
   section.append(status);
   panel.append(section);
 
-  // ---- pinned tool bar above the tool list ----
+  // pinned tool bar above the tool list
   var pinned = el('nav', 'workspace-pinned');
   pinned.setAttribute('aria-label', 'Pinned study tools');
   apps.before(pinned);
@@ -319,7 +315,7 @@
       pinned.append(b);
     });
   }
-  // Alt+<key> opens the tool. Ignored while typing in a field, and never steals the browser's own Alt+ combos with Ctrl/Meta.
+  // alt+<key> opens the tool, ignored while typing in a field, and never steals the browser's own alt+ combos with ctrl/meta
   document.addEventListener('keydown', function (e) {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
     var t = e.target;
@@ -356,7 +352,7 @@
     }
   }
 
-  // ---- drag or key the divider to resize the tool panel ----
+  // drag or key the divider to resize the tool panel
   var toolPanel = document.getElementById('toolPanel');
   if (toolPanel) {
     var grip = el('button', 'workspace-resize');

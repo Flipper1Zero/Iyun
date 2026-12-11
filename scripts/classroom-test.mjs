@@ -1,6 +1,4 @@
-// browser test for closed classrooms (the rules themselves are in api-test.mjs): the create option only shows when the
-// site enables classrooms, a student sees a read-only class with no composer, the teacher keeps controls
-// run: node scripts/classroom-test.mjs   (needs the built library + playwright)
+// browser test for closed classrooms (the rules themselves are in api-test.mjs): the create option only shows when the site enables classrooms, a student sees a read-only class with no composer, the teacher keeps controls run: node scripts/classroom-test.mjs (needs the built library + playwright)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

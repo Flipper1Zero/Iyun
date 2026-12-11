@@ -33,7 +33,7 @@
           <div>
             <h1 data-i18n="home.title">Open a sefer.</h1>
             <form class="search" id="heroSearch" role="search">
-              <svg aria-hidden="true"><use href="#search" /></svg>
+              <svg aria-hidden="true"><use href="#icon-search" /></svg>
               <input id="heroInput" type="search" autocomplete="off" aria-label="Find a sefer, daf or pasuk" placeholder="Find a sefer, daf or pasuk" data-i18n-ph="home.find" />
               <button type="submit" data-i18n="home.searchbtn">Search</button>
             </form>
@@ -43,29 +43,36 @@
             <div class="book-stack" id="bookStack" role="region" aria-label="Featured sefarim">
               <article class="book stack-card" data-card="0" data-depth="0">
                 <div class="book-label"><span data-i18n="home.gemara">Gemara</span><span>Berakhot · 2a</span></div>
-                <div class="book-body mini-preview"><div class="mini-daf" data-preview="gemara">
-                  <div class="mini-side" dir="rtl" lang="he"><b>תוספות</b><p></p></div>
-                  <div class="mini-main" dir="rtl" lang="he"><b>מאימתי</b><p>מאימתי קורין את שמע בערבין משעה שהכהנים נכנסים לאכול בתרומתן עד סוף האשמורה הראשונה</p></div>
-                  <div class="mini-side" dir="rtl" lang="he"><b>רש״י</b><p></p></div>
+                <div class="book-body mini-preview"><div class="daf-page" data-preview="gemara" lang="he" dir="rtl">
+                  <div class="daf-run"><span>ברכות</span><span>דף ב.</span></div>
+                  <div class="daf-grid">
+                    <div class="daf-tos" data-part="tos1"><p>גמרא מאימתי קורין את שמע בערבין. תנא היכי קתני לה ואנן הכי קא מקשינן</p></div>
+                    <div class="daf-gem"><p>מאימתי קורין את שמע בערבין משעה שהכהנים נכנסים לאכול בתרומתן עד סוף האשמורה הראשונה דברי רבי אליעזר</p></div>
+                    <div class="daf-ras" data-part="ras1"><p>מאימתי. באיזה זמן קורין את שמע של ערבית</p></div>
+                    <div class="daf-tos daf-low" data-part="tos2"><p></p></div>
+                    <div class="daf-ras daf-low" data-part="ras2"><p></p></div>
+                  </div>
                 </div></div>
                 <div class="book-foot"><span>Berakhot 2a</span><a class="open-sefer" href="gemara.html?daf=2a" data-i18n="home.opendaf">Open daf ↗</a></div>
                 <button class="stack-hit" type="button" aria-label="Show next sefer after Berakhot"></button>
               </article>
               <article class="book stack-card" data-card="1" data-depth="1" inert aria-hidden="true">
                 <div class="book-label"><span data-i18n="home.chumash">Chumash</span><span>Bereishit · 1:1</span></div>
-                <div class="book-body mini-preview"><div class="mini-chumash" data-preview="chumash" dir="rtl" lang="he">
-                  <h3>בראשית</h3>
-                  <p><span class="vnum">א</span>בראשית ברא אלהים את השמים ואת הארץ</p>
+                <div class="book-body mini-preview"><div class="chumash-page" data-preview="chumash">
+                  <div class="chumash-head" lang="he" dir="rtl"><h3>בראשית</h3><small>פרק א</small></div>
+                  <div class="chumash-cols">
+                    <div class="chumash-en" lang="en" dir="ltr"></div>
+                    <div class="chumash-he" lang="he" dir="rtl"><p><span class="vnum">א</span>בראשית ברא אלהים את השמים ואת הארץ</p></div>
+                  </div>
                 </div></div>
                 <div class="book-foot"><span>Bereishit 1:1</span><a class="open-sefer" href="book.html?name=Genesis&amp;category=Tanach&amp;ref=1" data-i18n="home.openchumash">Open Chumash ↗</a></div>
                 <button class="stack-hit" type="button" aria-label="Show next sefer after Bereishit"></button>
               </article>
               <article class="book stack-card" data-card="2" data-depth="2" inert aria-hidden="true">
                 <div class="book-label"><span data-i18n="home.rambam">Rambam</span><span>Yesodei HaTorah · 1:1</span></div>
-                <div class="book-body mini-preview"><div class="mini-rambam" data-preview="rambam" dir="rtl" lang="he">
-                  <h3>הלכות יסודי התורה</h3>
-                  <small>פרק ראשון</small>
-                  <p><span class="vnum">א</span>יסוד היסודות ועמוד החכמות לידע שיש שם מצוי ראשון והוא ממציא כל נמצא</p>
+                <div class="book-body mini-preview"><div class="rambam-page" data-preview="rambam" lang="he" dir="rtl">
+                  <div class="rambam-head"><small>משנה תורה · ספר המדע</small><h3>הלכות יסודי התורה</h3><span class="rambam-rule">פרק ראשון</span></div>
+                  <ol class="rambam-list"><li><span class="vnum">א</span><p>יסוד היסודות ועמוד החכמות לידע שיש שם מצוי ראשון והוא ממציא כל נמצא</p></li></ol>
                 </div></div>
                 <div class="book-foot"><span>Yesodei HaTorah 1:1</span><a class="open-sefer" href="book.html?name=Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah&amp;category=Halacha&amp;group=Popular&amp;ref=1" data-i18n="home.opensefer">Open sefer ↗</a></div>
                 <button class="stack-hit" type="button" aria-label="Show next sefer after Mishneh Torah"></button>
@@ -77,11 +84,11 @@
       </section>
       <div class="shell" id="sections">
         <section class="section" data-section="daily" id="daily">
-          <div class="section-head"><h2 data-i18n="home.daily">Daily learning</h2><button class="textlink" id="customizeLink" type="button"><span data-i18n="home.customize">Customize homepage</span> <span>↗</span></button></div>
+          <div class="section-head"><h2 data-i18n="home.daily">Daily learning</h2></div>
           <div class="daily-grid">
-            <a class="daily-item" id="homeMishnah" href="daf-yomi.html#dyCycles"><div class="meta"><svg><use href="#bookmark" /></svg><span data-i18n="home.mishnahkicker">Mishnah</span></div><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><p id="homeMishnahRef">Daily Mishnah</p><svg class="arrow"><use href="#arrow" /></svg></a>
-            <a class="daily-item" id="todayDaf" href="daf-yomi.html"><div class="meta"><svg><use href="#calendar" /></svg><span data-i18n="home.gemarakicker">Gemara</span></div><h3 data-i18n="nav.dafyomi">Daf Yomi</h3><p id="homeDafRef">Daily daf</p><svg class="arrow"><use href="#arrow" /></svg></a>
-            <a class="daily-item" id="weeklyParasha" href="daf-yomi.html#shnayimMikra"><div class="meta"><svg><use href="#book" /></svg><span data-i18n="home.torahkicker">Torah</span></div><h3 data-i18n="home.shnayim">Shnayim Mikra</h3><p id="homeParashaRef">Weekly parsha</p><svg class="arrow"><use href="#arrow" /></svg></a>
+            <a class="daily-item" id="homeMishnah" href="book.html?name=Berakhot&amp;category=Mishnah"><div class="meta"><svg><use href="#icon-mishnah" /></svg><span data-i18n="home.mishnahkicker">Mishnah</span></div><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><p id="homeMishnahRef">Daily Mishnah</p><svg class="arrow"><use href="#icon-arrow" /></svg></a>
+            <a class="daily-item" id="todayDaf" href="daf-yomi.html"><div class="meta"><svg><use href="#icon-daf" /></svg><span data-i18n="home.gemarakicker">Gemara</span></div><h3 data-i18n="nav.dafyomi">Daf Yomi</h3><p id="homeDafRef">Daily daf</p><svg class="arrow"><use href="#icon-arrow" /></svg></a>
+            <a class="daily-item" id="weeklyParasha" href="book.html?name=Bereishit&amp;category=Tanach&amp;group=Torah"><div class="meta"><svg><use href="#icon-torah" /></svg><span data-i18n="home.torahkicker">Torah</span></div><h3 data-i18n="home.shnayim">Shnayim Mikra</h3><p id="homeParashaRef">Weekly parsha</p><svg class="arrow"><use href="#icon-arrow" /></svg></a>
           </div>
         </section>
         <section class="section" data-section="library" id="sefarim">
@@ -103,7 +110,7 @@
     <div class="library" id="library" hidden aria-label="Book browser" role="dialog" aria-modal="true">
       <header class="library-head">
         <button class="iconbutton" id="menuClose" type="button" aria-label="Close book browser">×</button>
-        <button class="iconbutton" id="librarySearch" type="button" aria-label="Search books"><svg aria-hidden="true"><use href="#search" /></svg></button>
+        <button class="iconbutton" id="librarySearch" type="button" aria-label="Search books"><svg aria-hidden="true"><use href="#icon-search" /></svg></button>
         <nav class="library-tabs" id="libraryTabs" aria-label="Library categories"></nav>
       </header>
       <div class="library-body" id="libraryBody"></div>
@@ -129,11 +136,18 @@
           <label>Email<input id="accountEmail" name="email" type="email" autocomplete="email" aria-describedby="accountEmailErr" required /><span class="field-error" id="accountEmailErr" hidden></span></label>
           <label>Password<input id="accountPassword" name="password" type="password" autocomplete="current-password" aria-describedby="accountPasswordErr" required minlength="8" /><span class="field-error" id="accountPasswordErr" hidden></span></label>
           <label class="small age-row show-pw"><input type="checkbox" id="accountShowPw" /><span>Show password</span></label>
+          <fieldset id="accountRoleRow" class="role-row" hidden>
+            <legend>I am a</legend>
+            <label><input type="radio" name="accountRole" value="student" /> Student <span lang="he">(תלמיד)</span></label>
+            <label><input type="radio" name="accountRole" value="rebbe" /> Rebbe or teacher <span lang="he">(רב)</span></label>
+            <label><input type="radio" name="accountRole" value="learner" checked /> Independent learner</label>
+          </fieldset>
           <label id="accountAgeRow" class="small age-row" hidden><input type="checkbox" id="accountAge" aria-describedby="accountAgeErr" /><span>I am 13 or older, or my teacher set this up for me with my school’s or a parent’s permission (see the <a href="terms.html#groups">terms</a>).</span><span class="field-error" id="accountAgeErr" hidden></span></label>
           <button type="submit" id="accountSubmit">Continue</button>
         </form>
         <p id="accountStatus" role="status"></p>
-        <p class="small"><button type="button" id="accountSwitch" class="text-button"></button></p>
+        <p class="small account-links"><button type="button" id="accountSwitch" class="text-button"></button><button type="button" id="accountForgot" class="text-button">Forgot password?</button></p>
+        <p id="accountForgotNote" class="small" hidden>Resetting a password by email is not available yet. <a href="contact.html">Send us a message</a> with the email address you signed up with.</p>
         <p class="small muted">
           By continuing you agree to the <a href="terms.html">terms</a> and have read the
           <a href="privacy.html">privacy notice</a>.

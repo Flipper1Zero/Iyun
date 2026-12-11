@@ -1,6 +1,4 @@
-// Shows how many dapim are missing, drafted or reviewed. With --daf it prints that
-// daf's words with their keys, for hand annotation.
-// Run: node scripts/annotation-worklist.mjs [--tractate=Berakhot] [--daf=2b] [--list=1]
+// shows how many dapim are missing, drafted or reviewed, with --daf it prints that daf's words with their keys, for hand annotation, run: node scripts/annotation-worklist.mjs [--tractate=Berakhot] [--daf=2b] [--list=1]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -39,8 +37,7 @@ for (const tractate of tractates) {
     : {};
   for (const daf of dapim) {
     if (args.daf && daf.dafEn !== args.daf) continue;
-    // Must split words exactly as annotation-batch-data.mjs does, or the keys shown here
-    // would not match the ones the reader uses.
+    // must split words exactly as annotation-batch-data.mjs does, or the keys shown here would not match the ones the reader uses
     const tokens = [];
     const keys = api.IYUN_ANNOTATION.tokenKeys(daf);
     let mishnah = (daf.mishnah || '').trim().split(/\s+/).filter(Boolean);

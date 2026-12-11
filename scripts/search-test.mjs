@@ -1,5 +1,4 @@
-// tests the search across every tractate: the helpers in daf-search.js, the index build on a small made up library, the built index, + both search boxes driven from the keyboard
-// run: node scripts/search-test.mjs
+// tests the search across every tractate: the helpers in daf-search.js, the index build on a small made up library, the built index, + both search boxes driven from the keyboard run: node scripts/search-test.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -109,7 +108,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'search-index-'));
 writeIndex(index, dir);
 const small = fromDisk(dir);
 {
-  // the English index: translations, English Rashi and English Tosafot, matched in any order unless quoted
+  // the english index: translations, english rashi and english tosafot, matched in any order unless quoted
   const enFixture = [
     {
       title: 'Alpha',
@@ -353,7 +352,7 @@ for (let i = 0; i < 50; i++) {
 }
 const browser = await chromium.launch();
 const errors = [];
-// serious + critical WCAG A and AA problems inside one part of the page
+// serious + critical wcag a and aa problems inside one part of the page
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 async function axeProblems(page, selector) {
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSrc });
@@ -478,7 +477,7 @@ try {
     await page.click('#searchToggle');
     await page.fill('#searchInput', 'ברכות');
     await page.waitForSelector('#searchResults [role="group"] a strong');
-    // the books arrive after the first hit, so wait for the group to settle instead of reading it at the first link (a read that was too early failed once in CI)
+    // the books arrive after the first hit, so wait for the group to settle instead of reading it at the first link (a read that was too early failed once in ci)
     await page
       .waitForFunction(
         () =>
@@ -586,7 +585,7 @@ try {
     await page.waitForTimeout(800);
     const searchAxe = await axeProblems(page, '#siteSearch');
     ok('axe finds no serious problems in the home search', searchAxe.length === 0, JSON.stringify(searchAxe));
-    // a well known word in English letters is searched as its Hebrew, and says so
+    // a well known word in english letters is searched as its hebrew, and says so
     await page.fill('#searchInput', 'shema');
     await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
     const note = await page.$$eval('#searchResults .site-search-wait', (ns) =>
@@ -599,7 +598,7 @@ try {
     );
     await page.fill('#searchInput', 'מאימתי קורין');
     await page.waitForSelector('#searchResults a.talmud-hit');
-    // anything else in English letters searches the English translations, and says so
+    // anything else in english letters searches the english translations, and says so
     await page.fill('#searchInput', 'recite evening');
     await page.waitForSelector('#searchResults a.talmud-hit', { timeout: 20000 });
     const enHits = await page.$$eval('#searchResults a.talmud-hit', (ns) =>

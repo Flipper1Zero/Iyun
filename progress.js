@@ -1,6 +1,4 @@
-// learning progress: where the reader stopped, + which amudim of each tractate are learned
-// lives in localStorage under iyun.progress.*, one key per tractate, so cloud.js syncs it
-// the servers require this file too so both merge progress the same way
+// learning progress: where the reader stopped, + which amudim of each tractate are learned lives in localStorage under iyun.progress.*, one key per tractate, so cloud.js syncs it the servers require this file too so both merge progress the same way
 (function (root) {
   'use strict';
   var PREFIX = 'iyun.progress.';
@@ -36,8 +34,7 @@
   function cleanTitle(t) {
     return typeof t === 'string' ? t.slice(0, TITLE_MAX) : '';
   }
-  // puts a stored value into the shape the rest of this file expects + drops anything else
-  // so a hand edited or half written value cant break the page or grow the saved copy
+  // puts a stored value into the shape the rest of this file expects + drops anything else so a hand edited or half written value cant break the page or grow the saved copy
   function cleanRecord(v, title, now) {
     var r = emptyRecord(cleanTitle(title));
     if (!isObject(v)) return r;
@@ -50,7 +47,7 @@
         if (/^\d{1,3}[ab]$/.test(amud) && at) r[side][amud] = at;
       });
     });
-    // days on which an amud was gone over again (chazarah): { '2a': ['2026-12-01', '2026-12-09'] }. only present when there is one
+    // days on which an amud was gone over again (chazarah): { '2a': ['2026-12-01', '2026-12-09'] }, only present when there is one
     if (isObject(v.reviews)) {
       var days = {},
         count = 0;
@@ -85,8 +82,7 @@
     return { title: cleanTitle(v.title), daf: v.daf, at: cleanTime(v.at, now) };
   }
 
-  // joins 2 copies of one tractates record, for every amud the newest action wins (marking it learned OR clearing it)
-  // thats why clearing gets saved w/ a time too instead of just deleting the mark, servers use the same rule when 2 devices save at once
+  // joins 2 copies of one tractates record, for every amud the newest action wins (marking it learned or clearing it) thats why clearing gets saved w/ a time too instead of just deleting the mark, servers use the same rule when 2 devices save at once
   function mergeRecords(a, b, now) {
     var x = cleanRecord(a, '', now),
       y = cleanRecord(b, '', now),
@@ -132,8 +128,7 @@
     return b.at >= a.at ? b : a;
   }
 
-  // study cards: { dafId: [{ segment, question, answer, box?, due? }] }. Two devices' cards are joined (a card is the same card
-  // when question and answer match), and when both have it the one reviewed further (higher box, then later due) wins
+  // study cards: { dafId: [{ segment, question, answer, box?, due? }] }, two devices' cards are joined (a card is the same card when question and answer match), and when both have it the one reviewed further (higher box, then later due) wins
   var QUIZ_KEY = 'iyun.daf.quiz.v1';
   function cleanCards(v) {
     var out = {},
@@ -194,10 +189,7 @@
       });
     return out;
   }
-  // bookmarks. The lists the readers show stay plain arrays (iyun.daf.bm for dapim, iyun.book.bookmarks for book sections), and next to
-  // them goes one record of the last thing done to each bookmark: { 'daf:2a': [time, 1], 'book:Genesis.1': [time, 0] } where 1 means
-  // added and 0 means removed. Two devices' records are merged item by item (the later action wins), and the lists are rebuilt from the
-  // record after every sync, so a removal on one device sticks and an add on another is not lost
+  // bookmarks, the lists the readers show stay plain arrays (iyun.daf.bm for dapim, iyun.book.bookmarks for book sections), and next to them goes one record of the last thing done to each bookmark: { 'daf:2a': [time, 1], 'book:Genesis.1': [time, 0] } where 1 means added and 0 means removed, two devices' records are merged item by item (the later action wins), and the lists are rebuilt from the record after every sync, so a removal on one device sticks and an add on another is not lost
   var BM_KEY = 'iyun.bm.state.v1',
     BM_LISTS = { daf: 'iyun.daf.bm', book: 'iyun.book.bookmarks' };
   function cleanBm(v) {
@@ -253,8 +245,7 @@
     rec[kind + ':' + id] = [now || Date.now(), on ? 1 : 0];
     storage.setItem(BM_KEY, JSON.stringify(rec));
   }
-  // rebuilds both lists from the record (bookmarks that are in a list but not in the record yet count as added long ago). Returns true
-  // when a list changed, so a page that is open can reload
+  // rebuilds both lists from the record (bookmarks that are in a list but not in the record yet count as added long ago), returns true when a list changed, so a page that is open can reload
   function reconcileBookmarks(storage) {
     var rec = cleanBm(readJson(storage, BM_KEY, {})),
       changed = false;
@@ -298,8 +289,7 @@
     return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
   }
 
-  // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there
-  // progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
+  // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
@@ -334,8 +324,7 @@
     };
   }
 
-  // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global)
-  // the local calendar date (yyyy-mm-dd) of a timestamp
+  // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global) the local calendar date (yyyy-mm-dd) of a timestamp
   function dayOf(ms) {
     var d = new Date(ms),
       m = d.getMonth() + 1,
@@ -406,7 +395,7 @@
         var rv = store.get(title).reviews;
         return rv && rv[amud] ? rv[amud].slice() : [];
       },
-      // marks today as a day this amud was reviewed, or takes it back. returns true when it is now marked
+      // marks today as a day this amud was reviewed, or takes it back, returns true when it is now marked
       toggleReviewedToday: function (title, amud) {
         if (!/^\d{1,3}[ab]$/.test(amud)) return false;
         var r = store.get(title),
@@ -487,7 +476,7 @@
     return store;
   }
 
-  // Reading history covers every sefer. Store only references, never text or notes.
+  // reading history covers every sefer, store only references, never text or notes
   function cleanHistory(value) {
     if (!Array.isArray(value)) return [];
     return value.filter(function (r) {
@@ -577,22 +566,21 @@
         (daf ? '&daf=' + encodeURIComponent(daf) : '')
       );
     };
-    // library menus use catalog names like "Hullin" or "Brachot" but the reader saves progress under the librarys own title ("Chullin", "Berakhot")
-    // so look that up when the names are loaded
+    // library menus use catalog names like "Hullin" or "Brachot" but the reader saves progress under the librarys own title ("Chullin", "Berakhot") so look that up when the names are loaded
     api.titleFor = function (name) {
       var names = root.IYUN_LIB && root.IYUN_LIB.names && root.IYUN_LIB.names.names,
         hit = names && names[name];
       return (hit && !hit.missing && hit.title) || name;
     };
-    // the last few dapim opened, newest first. kept on this device only (not synced), at most 6, no repeats
+    // the last few dapim opened, newest first, kept on this device only (not synced), at most 6, no repeats
     var RECENT_KEY = 'iyun.recent.v1';
-    // Uses the account-scoped history key defined above.
+    // uses the account-scoped history key defined above
     api.history = function () {
       try { return cleanHistory(JSON.parse(root.localStorage.getItem(HISTORY_KEY) || '[]')); }
       catch (e) { return []; }
     };
     api.recordVisit = function (visit) {
-      // Opening a comparison iframe must not replace the user's resume point.
+      // opening a comparison iframe must not replace the user's resume point
       if (root.top && root.top !== root) return;
       try {
         root.localStorage.setItem(HISTORY_KEY, JSON.stringify(addVisit(api.history(),visit)));

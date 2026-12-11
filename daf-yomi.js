@@ -1,6 +1,4 @@
-// Daf Yomi page: today's daf from the built calendar (texts/calendar.json), the coming week, and which of the last 14 dafim
-// are learned (both sides), using the same progress store as the reader (iyun.progress.*), so nothing new is saved
-// a daf counts as learned only when side a AND side b are marked, so it never reports more than the reader does
+// daf yomi page: today's daf from the built calendar (texts/calendar.json), the coming week, and which of the last 14 dafim are learned (both sides), using the same progress store as the reader (iyun.progress.*), so nothing new is saved a daf counts as learned only when side a and side b are marked, so it never reports more than the reader does
 (function () {
   'use strict';
   var $ = function (id) {
@@ -27,7 +25,7 @@
   function parse(ref) {
     var m = /^(.*?)\s+(\d{1,3})(a?)$/.exec(ref || '');
     if (!m || /^Mishnah /.test(ref)) return null;
-    // the very last daf of Shas, Niddah 73a, has only one side
+    // the very last daf of shas, niddah 73a, has only one side
     return {
       name: m[1],
       num: m[2],
@@ -45,7 +43,7 @@
       (p.onlyA || progress.isLearned(p.title, p.num + 'b'))
     );
   }
-  // the Hebrew date and any holiday, fast, Rosh Chodesh or Omer count for a day, or '' when the calendar script is not there
+  // the hebrew date and any holiday, fast, rosh chodesh or omer count for a day, or '' when the calendar script is not there
   function jewishLine(d, withDate) {
     var C = window.IYUN_CALENDAR;
     if (!C) return '';
@@ -121,7 +119,7 @@
     var learned = done(today),
       mark = $('dyMark');
     mark.setAttribute('aria-pressed', String(learned));
-    mark.textContent = learned ? '✓ Learned (tap to clear)' : 'Mark both sides learned';
+    mark.textContent = learned ? 'Learned (tap to clear)' : 'Mark both sides learned';
     mark.onclick = function () {
       var on = !done(today);
       progress.setLearned(today.title, today.num + 'a', on);
@@ -190,8 +188,7 @@
         (missed === 1 ? 'is' : 'are') +
         ' waiting for you, whenever you are ready. Opening a daf and marking both sides learned counts it.'
       : 'You are caught up for the last ' + seen + ' days.';
-    // the other daily cycles Sefaria's calendar has: Mishnah Yomi, Yerushalmi Yomi, Tanakh Yomi. Each day's reading opens its
-    // chapter in the reader (a reading can run across chapters; the link goes to the first)
+    // the other daily cycles sefaria's calendar has: mishnah yomi, yerushalmi yomi, tanakh yomi, each day's reading opens its chapter in the reader (a reading can run across chapters; the link goes to the first)
     var CYCLES = [
       ['mishnah', 'Mishnah Yomi', /^Mishnah (.+?) (\d+):/, 'Mishnah '],
       ['yerushalmi', 'Yerushalmi Yomi', /^Jerusalem Talmud (.+?) (\d+):/, 'Yerushalmi '],
@@ -214,12 +211,11 @@
         encodeURIComponent(hit.category) +
         '&group=' +
         encodeURIComponent(hit.group) +
-        // the Yerushalmi is divided by folio (2a, 2b ...), not by the chapter number the calendar gives, and no mapping from
-        // one to the other exists here, so it opens at the start of the tractate
+        // the yerushalmi is divided by folio (2a, 2b ...), not by the chapter number the calendar gives, and no mapping from one to the other exists here, so it opens at the start of the tractate
         (hit.category === 'Talmud Yerushalmi' ? '' : '&ref=' + m[2])
       );
     }
-    // Nach Yomi and Amud Yomi are arithmetic (learning-cycles.js), so they are worked out for any day, not read from the calendar
+    // nach yomi and amud yomi are arithmetic (learning-cycles.js), so they are worked out for any day, not read from the calendar
     function bookUrl(name, chapter) {
       var BC = window.IYUN_BOOK_CITE,
         hit =
@@ -309,7 +305,7 @@
       cycleBox.appendChild(ul);
     });
     $('dyCycles').hidden = !anyCycle;
-    // the siyum: the next day the calendar reaches the last daf of Shas (Niddah 73), and how many amudim this device has marked
+    // the siyum: the next day the calendar reaches the last daf of shas (niddah 73), and how many amudim this device has marked
     var end = -1;
     for (var e = idx; e < cal.daf.length; e++)
       if (/^Niddah 73a?$/.test(cal.daf[e])) {
@@ -427,7 +423,7 @@
       $('dyStatus').textContent = calendarMissing();
     })
     .then(function () {
-      // whatever happened, the room kept for the Today card while the calendar loads is given up
+      // whatever happened, the room kept for the today card while the calendar loads is given up
       $('dyStatus').removeAttribute('data-loading');
     });
   window.addEventListener('iyun:progress', function () {
@@ -448,7 +444,7 @@
   renderReview();
 })();
 
-/* Weekly Torah and Onkelos from the local library. Reading checks are private to this browser. */
+/* weekly torah and onkelos from the local library, reading checks are private to this browser */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -468,7 +464,7 @@
     return m ? {book:m[1], first:+m[2], start:+m[3], last:+(m[4]||m[2]), end:+m[5]} : null;
   }
   function fail(msg) { $('shnayimStatus').textContent = msg; $('shnayimWorkspace').hidden = true; }
-  // A Shabbat that is also a festival has the festival's reading in the calendar rather than a weekly portion.
+  // a shabbat that is also a festival has the festival's reading in the calendar rather than a weekly portion
   const FESTIVAL = /(Pesach|Sukkot|Shavuot|Rosh Hashana|Yom Kippur|Shmini Atzeret|Simchat|Chol haMoed|Purim|Chanukah)/;
   async function load(weekOverride) {
     if (!lib) return fail('The text library is unavailable.');
@@ -494,7 +490,7 @@
       const ov=o ? chapter(targum,o) : [];
       const from=ch===range.first?range.start:1,to=ch===range.last?range.end:tv.length;
       if(from<1||to<from||to>tv.length||tv.slice(from-1,to).some(v=>!v.trim()))throw Error('Incomplete Torah range');
-      // Do not guess at the alignment of incomplete commentary chapters.
+      // do not guess at the alignment of incomplete commentary chapters
       const aligned=ov.length===tv.length;
       all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:''}))});
     }

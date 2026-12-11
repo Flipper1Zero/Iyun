@@ -1,14 +1,4 @@
-// Ask panel for the reader: a conversation about the passage you are studying.
-// Questions go through the same server route as before (cloud.askAI), with the same sign-in,
-// rate limit and size limits. Earlier turns of the conversation travel inside the passage field so a
-// follow-up knows what came before; the total still fits the server's 12,000 character cap.
-// Conversations are saved in this browser only. An answer is always labelled as an AI explanation and
-// the text it was asked about is shown separately, so the two are never mixed up.
-//
-// IYUN_GOLEM.mount(root, { ref, label, passage(), goTo?(i), cloud })
-//   ref      what the conversation is about, e.g. "daf:Berakhot:2a" (conversations are listed per ref)
-//   label    how to show that ref to a person, e.g. "Berakhot 2a"
-//   passage  () => the text to ground answers in
+// the ask panel keeps a conversation about the passage being studied, questions use the existing cloud.askAI route with its sign-in and rate limit, and earlier turns travel inside the passage field so a follow-up knows what came before while the total stays under the server's 12,000 character cap; conversations stay in this browser and an answer is always labelled as ai output and shown apart from the text it was about; mount(root, { ref, label, passage, goTo, cloud })
 (function () {
   'use strict';
   var KEY = 'iyun.golem.v1';
@@ -151,7 +141,7 @@
         counter.textContent = MAX_QUESTION - field.value.length + ' characters left';
       });
       field.dispatchEvent(new Event('input'));
-      // Ctrl/Cmd+Enter sends from the keyboard
+      // ctrl/cmd+enter sends from the keyboard
       field.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
@@ -209,7 +199,7 @@
           status.textContent = 'There is no text on the page to ask about yet.';
           return;
         }
-        // Earlier turns go first-class into the grounding text; the passage is clipped to leave them room.
+        // earlier turns go first-class into the grounding text; the passage is clipped to leave them room
         var history = current
           ? current.turns.slice(-HISTORY_TURNS).map(function (t) {
               return 'Earlier question: ' + t.q + '\nEarlier answer: ' + t.a.slice(0, 600);

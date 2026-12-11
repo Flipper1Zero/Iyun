@@ -1,22 +1,9 @@
-// Two daily cycles that are plain arithmetic, so they need no calendar file: Nach Yomi (one chapter of Nevi'im or Ketuvim a day)
-// and Amud Yomi (one amud of the Bavli a day, the Dirshu cycle). The start dates, the order and the counts below are facts about
-// those cycles, taken from the BSD-2-Clause @hebcal/learning package (Copyright (c) hebcal), which publishes the same schedules.
-// Checked against its own documented examples in scripts/cycles-test.mjs. In node this file exports the functions for the tests.
+// two daily cycles that are plain arithmetic, so they need no calendar file: nach yomi (one chapter of nevi'im or ketuvim a day) and amud yomi (one amud of the bavli a day, the dirshu cycle), the start dates, the order and the counts below are facts about those cycles, taken from the BSD-2-Clause @hebcal/learning package (copyright (c) hebcal), which publishes the same schedules, checked against its own documented examples in scripts/cycles-test.mjs, in node this file exports the functions for the tests
 //
-// BSD 2-Clause License, Copyright (c) 2026, hebcal (https://github.com/hebcal/hebcal-learning). Redistribution and use in source and
-// binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source
-// code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in binary form
-// must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other
-// materials provided with the distribution. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
-// OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-// PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
-// DAMAGE.
+// bsd 2-Clause license, copyright (c) 2026, hebcal (https://github.com/hebcal/hebcal-learning), redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1, redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer, 2, redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution, this software is provided by the copyright holders and contributors "AS IS" and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed, in no event shall the copyright holder or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage
 (function (root) {
   'use strict';
-  // Nach Yomi: began 1 November 2007, 742 chapters in this order, then starts again. No skipped days.
+  // nach yomi: began 1 november 2007, 742 chapters in this order, then starts again, no skipped days
   var NACH = [
     ['Joshua', 24],
     ['Judges', 21],
@@ -54,8 +41,7 @@
     ['II Chronicles', 36],
   ];
   var NACH_START = Date.UTC(2007, 10, 1);
-  // Amud Yomi (Dirshu): began 16 October 2023, one amud a day through Shas as printed (5,406 amudim, starting each tractate at 2a),
-  // then starts again at Berachot 2a.
+  // amud yomi (dirshu): began 16 october 2023, one amud a day through shas as printed (5,406 amudim, starting each tractate at 2a), then starts again at berachot 2a
   var SHAS = [
     ['Berachot', 125],
     ['Shabbat', 312],
@@ -120,7 +106,7 @@
   function daysSince(start, y, m, d) {
     return Math.round((Date.UTC(y, m, d) - start) / 864e5);
   }
-  // m is the month 0-11, as in Date
+  // m is the month 0-11, as in date
   function nachYomi(y, m, d) {
     var n = daysSince(NACH_START, y, m, d);
     if (n < 0) return null;
@@ -143,7 +129,7 @@
           cycleName: name,
           daf: 2 + Math.floor(n / 2),
           side: n % 2 ? 'b' : 'a',
-          // Shekalim, Kinnim and Midot are in the cycle but not among the Bavli tractates this site has
+          // shekalim, kinnim and midot are in the cycle but not among the bavli tractates this site has
           onSite: ['Shekalim', 'Kinnim', 'Midot'].indexOf(name) < 0,
         };
       }

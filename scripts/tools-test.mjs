@@ -1,6 +1,4 @@
-// the study tools in the daf reader, driven the way a person uses them: the flowchart editor (add, drag, keyboard, undo, export, reload),
-// Audio Sync (a real recording from disk, cues made, moved and removed, nothing left playing after the tool closes), Media links (unsafe
-// addresses refused), the question-and-answer conversation (history, follow-ups, cancel) and the reader workspace (pins, shortcuts, layouts)
+// drives the study tools in the daf reader the way a person does: flowchart editor, audio sync with a real recording from disk, media links (unsafe addresses refused), the conversation panel and the reader workspace
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -40,7 +38,7 @@ function ok(name, cond, detail = '') {
     console.log('  ✗ ' + name + (detail ? ' :: ' + detail : ''));
   }
 }
-// a two second 440 Hz tone as a WAV file, written to disk so the file chooser has a real recording
+// a two second 440 hz tone as a wav file, written to disk so the file chooser has a real recording
 function wav(seconds = 2) {
   const rate = 8000,
     n = rate * seconds,
@@ -261,7 +259,7 @@ try {
     await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
     await page.waitForSelector('#appsToggle');
     const open = async (id) => {
-      // the tool panel covers the Apps button while it is open, so a person closes it first
+      // the tool panel covers the apps button while it is open, so a person closes it first
       if (await page.locator('#toolPanel:not([hidden])').count()) await page.click('#toolClose');
       await page.click('#appsToggle');
       await page.locator('[data-workspace-tool=' + id + ']').click();

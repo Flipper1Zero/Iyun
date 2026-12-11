@@ -1,5 +1,4 @@
-// tests phrase notes on the daf: pick a range, save, list, edit, delete, survive a reload, detach when words are gone, export + import
-// run: node scripts/pnotes-test.mjs   (needs the built library + playwright, like the smoke test)
+// tests phrase notes on the daf: pick a range, save, list, edit, delete, survive a reload, detach when words are gone, export + import run: node scripts/pnotes-test.mjs (needs the built library + playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

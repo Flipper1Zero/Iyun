@@ -1,9 +1,9 @@
-/* Small pieces shared by every page: focus and skip-link helpers, toast, footer, language toggle and the help dialog. */
-/* Hide anything that needs the optional server when it is not running. */
+/* small pieces shared by every page: focus and skip-link helpers, toast, footer, language toggle and the help dialog */
+/* hide anything that needs the optional server when it is not running */
 html.cloud-off [data-cloud-only] {
   display: none !important;
 }
-/* Accessibility helpers */
+/* accessibility helpers */
 .skip-link {
   position: absolute;
   left: 8px;
@@ -41,7 +41,7 @@ html.cloud-off [data-cloud-only] {
 button:focus:not(:focus-visible) {
   outline: none;
 }
-/* Toast messages */
+/* toast messages */
 .toast {
   position: fixed;
   left: 50%;
@@ -69,7 +69,7 @@ button:focus:not(:focus-visible) {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-/* Footer and language toggle */
+/* footer and language toggle */
 .site-footer {
   padding: 18px 16px 96px;
   text-align: center;
@@ -91,7 +91,7 @@ button:focus:not(:focus-visible) {
   line-height: 1.4;
   background: none;
 }
-/* Help dialog */
+/* help dialog */
 .help-dialog {
   position: fixed;
   inset: 0;
@@ -143,8 +143,7 @@ button:focus:not(:focus-visible) {
   border-radius: 6px;
   padding: 8px 16px;
 }
-/* Motion: quick and light (0.15 to 0.25 s), only opacity and transform so nothing moves the page around, and only for people who have not asked for less motion.
-   Nothing here touches the text of a daf or a book, so reading and scrolling are as fast as before. */
+/* motion: quick and light (0.15 to 0.25 s), only opacity and transform so nothing moves the page around, and only for people who have not asked for less motion, nothing here touches the text of a daf or a book, so reading and scrolling are as fast as before */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes iyun-rise {
     from {
@@ -271,7 +270,7 @@ button:focus:not(:focus-visible) {
     }
   }
 }
-/* Respect reduced-motion settings */
+/* respect reduced-motion settings */
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
@@ -279,7 +278,7 @@ button:focus:not(:focus-visible) {
     animation: none !important;
   }
 }
-/* Printing */
+/* printing */
 @media print {
   .topbar,
   .sections,
@@ -395,16 +394,14 @@ button:focus:not(:focus-visible) {
     outline-color: Highlight;
   }
 }
-/* Hebrew interface: the page header (brand, menu, language button) reads right to left. The page text itself is not
-   translated and keeps its own direction. */
+/* hebrew interface: the page header (brand, menu, language button) reads right to left, the page text itself is not translated and keeps its own direction */
 html[data-ui-lang='he'] .page-head,
 html[data-ui-lang='he'] .site-header,
 html[data-ui-lang='he'] .page-foot,
 html[data-ui-lang='he'] .home-footer {
   direction: rtl;
 }
-/* Hebrew interface in the two readers: the top bar, the quick settings and the control center read right to left too. The daf and book
-   text keep their own direction, set on the text itself. */
+/* hebrew interface in the two readers: the top bar, the quick settings and the control center read right to left too, the daf and book text keep their own direction, set on the text itself */
 html[data-ui-lang='he'] .topbar,
 html[data-ui-lang='he'] .quick-settings,
 html[data-ui-lang='he'] .controls {
@@ -417,7 +414,7 @@ input[type='search']::-webkit-search-cancel-button {
   display: none;
 }
 
-/* Shared workspace appearance. Reader text themes remain independently configurable. */
+/* shared workspace appearance, reader text themes remain independently configurable */
 @media screen {
   html[data-appearance='night'] body.page { --pg-bg:#0b162a; --pg-card:#12233d; --pg-line:#2a405f; }
   html[data-appearance='light'] body.page { --pg-bg:#f3f6fc; --pg-card:#fff; --pg-ink:#172a40; --pg-muted:#465c76; --pg-line:#cbd9e8; --pg-accent:#175d98; color-scheme:light; }
@@ -475,7 +472,7 @@ input[type='search']::-webkit-search-cancel-button {
   .page #shnayimProgress { padding:10px 0; border-bottom:1px solid var(--pg-line); }
 }
 
-/* Shared settings use the actual current palette, and never cover a printed sheet. */
+/* shared settings use the actual current palette, and never cover a printed sheet */
 @media screen {
   .workspace-appearance {
     box-sizing:border-box; width:min(460px,calc(100% - 24px)); max-height:85dvh;

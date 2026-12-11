@@ -1,4 +1,4 @@
-// block editor for source sheets: blocks, slash menu, drag and Alt+arrows, undo and redo, autosave in this browser, share by link, save and open a file
+// block editor for source sheets: blocks, slash menu, drag and alt+arrows, undo and redo, autosave in this browser, share by link, save and open a file
 (function () {
   'use strict';
   var KEY = 'iyun.write.doc';

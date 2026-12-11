@@ -1,6 +1,4 @@
-// Reader page for one book (book.html). Loads a section from the local library,
-// renders its words and lines, and runs the side tools (markup, punctuation, sync,
-// notes and the rest). book-layout.js adds the printed-page layout on top of this.
+// reader page for one book (book.html), loads a section from the local library, renders its words and lines, and runs the side tools (markup, punctuation, sync, notes and the rest), book-layout.js adds the printed-page layout on top of this
 (function () {
   'use strict';
   // scrolling jumps instead of gliding when the reader asked for less motion
@@ -30,10 +28,10 @@
   const NOT_IN_LIBRARY =
     'This title is in the catalog menu but is not in the open text library, so this site cannot show it.';
 
-  // Storage is per book and per section, so notes and marks do not mix between passages.
+  // storage is per book and per section, so notes and marks do not mix between passages
   const key = (suffix) => 'iyun.book.' + canonical + '.' + section + '.' + suffix;
 
-  // Storage can be blocked or hold bad JSON. In either case use the fallback instead of failing.
+  // storage can be blocked or hold bad json, in either case use the fallback instead of failing
   function read(k, fallback) {
     try {
       return JSON.parse(localStorage.getItem(k)) ?? fallback;
@@ -48,7 +46,7 @@
       /* blocked or full, the choice just wont be remembered */
     }
   }
-  // write() stores JSON ("night" with its quotes), so a saved choice is read the same way; a value stored before that (plain night) is still used as it is
+  // write() stores json ("night" with its quotes), so a saved choice is read the same way; a value stored before that (plain night) is still used as it is
   function pref(k, fallback) {
     try {
       const raw = localStorage.getItem(k);
@@ -64,7 +62,7 @@
     }
   }
 
-  // Reference used for bookmarks and live sync, e.g. "Genesis.1" or "Berakhot, 2a".
+  // reference used for bookmarks and live sync, e.g "Genesis.1" or "Berakhot, 2a"
   function sectionRef() {
     return canonical + (section ? (complex ? ', ' : '.') + section : '');
   }
@@ -98,7 +96,7 @@
   }
   const lib = window.IYUN_LIB;
 
-  // Titles listed under a catalog collection. The directory, when present, wins over the library's children.
+  // titles listed under a catalog collection, the directory, when present, wins over the library's children
   function collectionTitles(info) {
     return (
       window.IYUN_DIRECTORIES?.[category + '|' + group + '|' + displayName] || info.children || []
@@ -157,7 +155,7 @@
     }
   }
 
-  // A catalog entry that groups several books or volumes: show them as links to each one.
+  // a catalog entry that groups several books or volumes: show them as links to each one
   function showCollection(info) {
     $('bookTitle').textContent = displayName;
     setReference(displayName);
@@ -216,7 +214,7 @@
       if (!segments.length) segments = en.map((x) => ({ he: '', en: x }));
       active = 0;
       picked = false;
-      // a text with no English cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
+      // a text with no english cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
       const box = $('translation');
       if (box) {
         if (box.dataset.want === undefined) box.dataset.want = box.checked ? '1' : '';
@@ -242,7 +240,7 @@
     }
   }
 
-  // The source line under the text: the licence of each language and how many lines have English.
+  // the source line under the text: the licence of each language and how many lines have english
   function sourceSummary() {
     const hebrewPart = 'Hebrew: ' + lib.licenseText(rec.heV, 'not available for this title') + '. ';
     const englishPart = rec.enV
@@ -281,8 +279,7 @@
     renderPhrase();
   }
 
-  // One span per word, with the verse number in front. Marks and punctuation are stored
-  // per word under "segment:word" keys, so they are read here and applied to each word.
+  // one span per word, with the verse number in front, marks and punctuation are stored per word under "segment:word" keys, so they are read here and applied to each word
   function render() {
     const root = $('bookText');
     root.replaceChildren();
@@ -300,7 +297,7 @@
       row.append(num);
       const tokenList = seg.he.split(/\s+/).filter(Boolean);
       tokenList.forEach((token, wi) => {
-        // Sefaria writes the open and closed section breaks of the Torah as {פ} and {ס}: shown as a small mark, not as a word with braces (it is not a word to click or look up)
+        // sefaria writes the open and closed section breaks of the torah as {פ} and {ס}: shown as a small mark, not as a word with braces (it is not a word to click or look up)
         const brk = /^\{([פס])\}$/.exec(token);
         if (brk) {
           const m = document.createElement('span');
@@ -314,7 +311,7 @@
         w.className = 'word';
         w.dataset.segment = si;
         w.dataset.word = wi;
-        // Nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on.
+        // nikud (vowel signs and cantillation) is hidden unless the vowels checkbox is on
         const raw = vowels ? token : token.replace(/[\u0591-\u05c7]/g, '');
         w.textContent = raw + (punctuation[si + ':' + wi] || '');
         if (marks[si + ':' + wi]) w.dataset.mark = marks[si + ':' + wi];
@@ -327,7 +324,7 @@
     root.style.fontSize = $('size').value + 'px';
   }
 
-  // With a tool armed, a click edits that word. Otherwise the click just moves to its line.
+  // with a tool armed, a click edits that word, otherwise the click just moves to its line
   function onWordClick(si, wi, marks, punctuation) {
     const k = si + ':' + wi;
     if (armed === 'markup') {
@@ -348,8 +345,7 @@
     goSegment(si);
   }
 
-  // Makes line i the active one. Only the tab that moved sends the change to others (broadcast),
-  // so a tab that is following does not echo it back.
+  // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function recordBookVisit(segment) {
     window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
   }
@@ -373,7 +369,7 @@
         })
         .catch(() => {});
   }
-  // Link to the current line, used when the server relays a live position to other devices.
+  // link to the current line, used when the server relays a live position to other devices
   function liveUrl() {
     const u = new URLSearchParams();
     u.set('name', displayName);
@@ -382,8 +378,7 @@
     u.set('seg', String(active + 1));
     return 'book.html?' + u.toString();
   }
-  // The phrase bar shows the active line, in English when the translation box is ticked and
-  // the line has English.
+  // the phrase bar shows the active line, in english when the translation box is ticked and the line has english
   function renderPhrase() {
     const s = segments[active];
     $('phraseText').textContent = !s ? '' : $('translation').checked && s.en ? s.en : s.he;
@@ -400,7 +395,7 @@
   $('next').onclick = () => shiftSection(1);
   $('phrasePrev').onclick = () => goSegment(active - 1);
   $('phraseNext').onclick = () => goSegment(active + 1);
-  // the family styles size the Hebrew in rem, so the slider also sets a scale they multiply by (28 is the default size)
+  // the family styles size the hebrew in rem, so the slider also sets a scale they multiply by (28 is the default size)
   const applySize = () => {
     $('sizeValue').textContent = $('size').value;
     $('bookText').style.fontSize = $('size').value + 'px';
@@ -419,7 +414,7 @@
   applySize();
   $('vowels').onchange = render;
   $('translation').addEventListener('change', (e) => {
-    // only a person's own tick or untick is remembered, not the box being switched off for a text without English
+    // only a person's own tick or untick is remembered, not the box being switched off for a text without english
     if (e.isTrusted) $('translation').dataset.want = $('translation').checked ? '1' : '';
   });
   $('translation').onchange = renderPhrase;
@@ -433,12 +428,11 @@
     $('controls').hidden = !$('controls').hidden;
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
-  // under 1150px the control center floats over the text, so it starts closed there
-  // (reader sees the text + the + Sheet button first)
+  // under 1150px the control center floats over the text, so it starts closed there (reader sees the text + the + sheet button first)
   if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
-    // the floating Apps button moves out from in front of the panel while it is open (see book.css)
+    // the floating apps button moves out from in front of the panel while it is open (see book.css)
     document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
   $('settingsToggle').onclick = () => {
@@ -457,7 +451,7 @@
   $('findTop').onclick = () => $('findToggle').click();
   $('notes').oninput = () => write(key('notes'), $('notes').value);
 
-  // Bookmarks are one list for all books, keyed by section reference.
+  // bookmarks are one list for all books, keyed by section reference
   $('bookmark').onclick = () => {
     const list = read('iyun.book.bookmarks', []),
       id = sectionRef(),
@@ -504,13 +498,13 @@
   };
   $('toolClose').onclick = closeTool;
 
-  // Closing a tool runs the cleanup hooks it attached to its elements and releases its audio.
+  // closing a tool runs the cleanup hooks it attached to its elements and releases its audio
   function closeTool() {
     tool = '';
     armed = '';
     $('toolPanel').hidden = true;
     Array.from($('toolBody').querySelectorAll('*')).forEach((item) => item._cleanup?.());
-    // the tool panel is emptied on the next open, which also stops Audio Sync and frees its file
+    // the tool panel is emptied on the next open, which also stops audio sync and frees its file
     $('toolBody').replaceChildren();
   }
   function node(tag, text) {
@@ -559,7 +553,7 @@
     ['Remove', ''],
   ];
 
-  // Each tool fills the panel body. dataKey is where that tool keeps its saved data for this section.
+  // each tool fills the panel body, dataKey is where that tool keeps its saved data for this section
   const toolBuilders = {
     markup(root) {
       paragraph(
@@ -605,7 +599,7 @@
     golem(root) {
       paragraph(
         root,
-        'Find a word in the loaded section. Ask AI when an API key is configured on the server.'
+        'Find a word in the loaded section. Asking an AI question is available when you are signed in and the site has it turned on.'
       );
       const q = input(root, 'Search Hebrew or English');
       const results = node('div');
@@ -621,9 +615,9 @@
       };
       if (!cloud) return;
       cloud.ready.then(() => {
-        // The panel may have been closed or switched while the account state loaded.
+        // the panel may have been closed or switched while the account state loaded
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        // The conversation (history, follow-ups, cancel) is in golem-log.js.
+        // the conversation (history, follow-ups, cancel) is in golem-log.js
         window.IYUN_GOLEM.mount(root, {
           cloud,
           ref: 'book:' + sectionRef(),
@@ -634,7 +628,7 @@
     },
 
     sync(root, dataKey) {
-      // The recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues.
+      // the recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues
       window.IYUN_AUDIO_SYNC.mount(root, {
         get: () => read(dataKey, []),
         set: (list) => write(dataKey, list),
@@ -659,7 +653,7 @@
         answer = input(root, 'Answer'),
         list = node('div');
       root.append(list);
-      // Clicking a card flips it between question and answer.
+      // clicking a card flips it between question and answer
       const show = () => {
         list.replaceChildren();
         cards.forEach((c) =>
@@ -697,7 +691,7 @@
     },
 
     media(root, dataKey) {
-      // Older saves are plain URL strings; they are read as links not tied to a line.
+      // older saves are plain url strings; they are read as links not tied to a line
       const items = () => read(dataKey, []).map((x) => (typeof x === 'string' ? { url: x, title: '', segment: null } : x));
       window.IYUN_MEDIA.mount(root, {
         get: items,
@@ -761,8 +755,7 @@
     $('toolClose').focus();
   }
 
-  // Other reader tabs on the same book share their position over this channel. Browsers
-  // without BroadcastChannel simply do not sync between tabs.
+  // other reader tabs on the same book share their position over this channel, browsers without BroadcastChannel simply do not sync between tabs
   let channel = null;
   try {
     channel = new BroadcastChannel('iyun.book.live');
@@ -772,7 +765,7 @@
     };
   } catch {}
 
-  // Following: move with the leader; if they are in another section or book, go there.
+  // following: move with the leader; if they are in another section or book, go there
   window.addEventListener('iyun:cloudlive', (e) => {
     if (!cloud || cloud.liveMode() !== 'follow') return;
     const d = e.detail;
@@ -781,7 +774,7 @@
     } else if (d.url) location.href = d.url;
   });
 
-  // Keys are ignored while typing in a field, and while Ctrl, Alt or Cmd is held.
+  // keys are ignored while typing in a field, and while ctrl, alt or cmd is held
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (/input|textarea|select/i.test(e.target.tagName)) {
@@ -795,8 +788,7 @@
     if (e.key === 'Escape') closeTool();
   });
 
-  // Read-only view for reader-extras.js (commentary, find, cite and share), so that file
-  // does not need access to this closure.
+  // read-only view for reader-extras.js (commentary, find, cite and share), so that file does not need access to this closure
   window.IYUN_BOOK = {
     get rec() {
       return rec;

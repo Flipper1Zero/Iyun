@@ -1,6 +1,4 @@
-// builds the index for searching every tractate at once (daf-search.js) into texts/search/
-// reads berakhot from daf-data.js + the rest from texts/daf/ so run it after build:dapim
-// run: node scripts/build-search-index.mjs
+// builds the index for searching every tractate at once (daf-search.js) into texts/search/ reads berakhot from daf-data.js + the rest from texts/daf/ so run it after build:dapim run: node scripts/build-search-index.mjs
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,7 +34,7 @@ export function loadTractates(rootDir = root) {
 // text of one amud for each source: gemara w/ its mishnah, then all of rashi, then all of tosafot
 function sourcesOf(daf, lang = 'he') {
   if (lang === 'en') {
-    // the English translations: the strip under the page (Gemara, with its mishnah), then English Rashi, then English Tosafot
+    // the english translations: the strip under the page (gemara, with its mishnah), then english rashi, then english tosafot
     const en = (list) => (list || []).map((c) => c.en || '').join(' ');
     return [
       S.normalizeEn(en(daf.translations)),
@@ -53,7 +51,7 @@ function sourcesOf(daf, lang = 'he') {
 }
 
 export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lang = 'he' } = {}) {
-  // English has no prefix letters and its common words are far more common, so it has no word pairs: a phrase is checked against the text
+  // english has no prefix letters and its common words are far more common, so it has no word pairs: a phrase is checked against the text
   if (pairMin === undefined) pairMin = lang === 'en' ? 0 : PAIR_MIN;
   const L = S.LANGS[lang];
   const manifest = {
@@ -100,8 +98,7 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
     if (!shards.has(key)) shards.set(key, {});
     shards.get(key)[word] = S.encodePostings([...set].sort((a, b) => a - b));
   }
-  // left word of a pair can carry front letters like the first word of a search, right word is listed as written
-  // postings come in order b/c texts are in order
+  // left word of a pair can carry front letters like the first word of a search, right word is listed as written postings come in order b/c texts are in order
   const common = (w) => pairMin > 0 && words.has(w) && words.get(w).size >= pairMin;
   const pairs = new Map();
   for (const [posting, text] of texts) {
@@ -127,8 +124,7 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
   return { manifest, shards, chunks, pairFiles };
 }
 
-// everything but the manifest goes in a folder named after a hash of its contents + the manifest names that folder
-// a deploy then never mixes an old manifest w/ new files b/c the old folder stays where it was until its cleaned up
+// everything but the manifest goes in a folder named after a hash of its contents + the manifest names that folder a deploy then never mixes an old manifest w/ new files b/c the old folder stays where it was until its cleaned up
 export function writeIndex(index, dir = out) {
   const files = [];
   for (const [key, shard] of index.shards)
@@ -160,7 +156,7 @@ export function writeIndex(index, dir = out) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const started = Date.now();
   const tractates = loadTractates();
-  // the English index (translations) goes next to the Hebrew one
+  // the english index (translations) goes next to the hebrew one
   const en = buildIndex(tractates, { lang: 'en' });
   const enBytes = writeIndex(en, path.join(root, 'texts', 'search-en'));
   console.log(

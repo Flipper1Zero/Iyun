@@ -1,9 +1,6 @@
-// makes the JSONL for scripts/build-lexicon.mjs from Sefaria's public database dump (the Jastrow dictionary entries in it)
-// run:  node scripts/fetch-jastrow.mjs [--out entries.jsonl] [--bson lexicon_entry.bson]
+// makes the jsonl for scripts/build-lexicon.mjs from sefaria's public database dump (the jastrow dictionary entries in it) run: node scripts/fetch-jastrow.mjs [--out entries.jsonl] [--bson lexicon_entry.bson]
 //       node scripts/build-lexicon.mjs entries.jsonl
-// it downloads the ~2.7 GB dump stream (nothing is saved except the one collection it needs) unless --bson points at a copy
-// the license is read from Sefaria's own record of the Jastrow version, if that record has none the script stops, nothing is assumed
-// no dependencies: a small gunzip + tar reader + BSON reader live below
+// it downloads the ~2.7 gb dump stream (nothing is saved except the one collection it needs) unless --bson points at a copy the license is read from sefaria's own record of the jastrow version, if that record has none the script stops, nothing is assumed no dependencies: a small gunzip + tar reader + bson reader live below
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +11,7 @@ const WANT = 'dump/sefaria/lexicon_entry.bson';
 const VERSIONS = 'https://www.sefaria.org/api/texts/versions/Jastrow';
 const LEXICON = 'Jastrow Dictionary';
 
-// minimal BSON reader, only the types that show up in these collections, anything else throws so it can't misread quietly
+// minimal bson reader, only the types that show up in these collections, anything else throws so it can't misread quietly
 export function decodeBson(buf, start = 0) {
   const len = buf.readInt32LE(start);
   return { doc: readDoc(buf, start, false), next: start + len };
@@ -85,8 +82,7 @@ function readDoc(buf, start, asArray) {
   return out;
 }
 
-// a Jastrow entry is: morphology + senses[], a sense has a definition, an optional number and grammar, and may hold more senses
-// this flattens it to plain-ish text (the builder strips the html tags)
+// a jastrow entry is: morphology + senses[], a sense has a definition, an optional number and grammar, and may hold more senses this flattens it to plain-ish text (the builder strips the html tags)
 export function definitionText(content) {
   const lines = [];
   if (content && content.morphology) lines.push(String(content.morphology));
@@ -106,7 +102,7 @@ export function definitionText(content) {
   return lines.join('\n');
 }
 
-// every Jastrow entry in the bson as { headword, definition } (alternative headwords get their own line so a tapped word finds them)
+// every jastrow entry in the bson as { headword, definition } (alternative headwords get their own line so a tapped word finds them)
 export function entriesFromBson(buf, lexiconName = LEXICON) {
   const out = [],
     alts = []; // alternative spellings go after every main headword so a main entry is always listed first
@@ -182,7 +178,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2),
     arg = (n) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : null);
   const out = path.resolve(arg('--out') || 'jastrow-entries.jsonl');
-  // 1) the license, from Sefaria's record of this version. Nothing is assumed.
+  // 1) the license, from sefaria's record of this version, nothing is assumed
   const vr = await fetch(VERSIONS);
   if (!vr.ok) throw new Error('Could not read the Jastrow version record (' + vr.status + ').');
   const versions = await vr.json();

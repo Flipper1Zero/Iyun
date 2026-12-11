@@ -1,5 +1,4 @@
-// the notes page as a notebook: notes are listed from the readers, can be filed in a folder and tagged, searched and filtered,
-// exported, and brought back on another device with their folder and tags intact (also when the text is already there)
+// the notes page as a notebook: filing in folders, tags, search, export, and import on a second device with folders and tags intact even when the text is already there
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

@@ -1,6 +1,4 @@
-// Writes annotations/index.json (review progress per tractate and per daf + the review queue) and
-// annotations/review-state.json (the AI checks that still apply), for review.html. Needs the built library.
-// Run: node scripts/build-annotation-index.mjs
+// writes annotations/index.json (review progress per tractate and per daf + the review queue) and annotations/review-state.json (the ai checks that still apply), for review.html, needs the built library, run: node scripts/build-annotation-index.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -23,8 +21,7 @@ function annotationOf(tractate, daf) {
     versions[slug] = JSON.parse(fs.readFileSync(path.join(annDir, slug + '.json'))).dapim;
   return versions[slug][daf];
 }
-// one letter per daf in the compact list:
-// r(eviewed by a person), d(raft), a(i checked, agrees, still waiting on a person), i(ai checked, flagged problems), m(issing)
+// one letter per daf in the compact list: r(eviewed by a person), d(raft), a(i checked, agrees, still waiting on a person), i(ai checked, flagged problems), m(issing)
 const state = {};
 function codeOf(row) {
   if (row.status !== 'draft') return row.status === 'reviewed' ? 'r' : 'm';

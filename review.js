@@ -1,8 +1,4 @@
-// Review progress for the Shakla v'Tarya drafts + the review queue + checking one daf.
-// Reads annotations/index.json (scripts/build-annotation-index.mjs makes it) and shows a bar per tractate with its dapim.
-// States: reviewed = a named person signed it off, a = AI checked and agrees (still needs a person),
-// i = AI flagged problems, d = plain draft, m = not drafted. Nothing on this page marks a daf reviewed, it only
-// downloads files that the maintainers apply with scripts, same as before.
+// review progress for the shakla v'tarya drafts + the review queue + checking one daf, reads annotations/index.json (scripts/build-annotation-index.mjs makes it) and shows a bar per tractate with its dapim, states: reviewed = a named person signed it off, a = ai checked and agrees (still needs a person), i = ai flagged problems, d = plain draft, m = not drafted, nothing on this page marks a daf reviewed, it only downloads files that the maintainers apply with scripts, same as before
 (function () {
   'use strict';
   var $ = function (id) {
@@ -26,7 +22,7 @@
   var index = null,
     state = {}; // state = the AI checks that still apply, from annotations/review-state.json
 
-  // Draws a stacked bar. Decorative bars are hidden from assistive tech, because the text next to them gives the numbers.
+  // draws a stacked bar, decorative bars are hidden from assistive tech, b/c the text next to them gives the numbers
   function bar(parts, decor) {
     var total =
       parts.reduce(function (n, p) {
@@ -54,7 +50,7 @@
       ['m', o.missing],
     ];
   }
-  // Shares under 1% get one decimal place, so a small but non-zero share does not show as 0%.
+  // shares under 1% get one decimal place, so a small but non-zero share does not show as 0%
   function pct(n, t) {
     return t ? ((n / t) * 100).toFixed(n / t < 0.01 && n ? 1 : 0) + '%' : '0%';
   }
@@ -64,6 +60,25 @@
       return r.json();
     });
   }
+  // looking at the progress is open to everyone; checking a daf and signing it off needs an account
+  var signedIn = new Promise(function (resolve) {
+    var C = window.IYUN_CLOUD;
+    if (!C || !C.ready) return resolve(null);
+    C.ready.then(function (c) {
+      resolve(c && c.available && c.user ? c.user : null);
+    }, function () {
+      resolve(null);
+    });
+  });
+  signedIn.then(function (user) {
+    document.body.dataset.reviewer = user ? 'in' : 'out';
+    $('reviewGate').hidden = !!user;
+    if (user) {
+      ['soName', 'drName2'].forEach(function (id) {
+        if ($(id) && !$(id).value) $(id).value = user.name || '';
+      });
+    }
+  });
   Promise.all([
     fetchJson('annotations/index.json'),
     fetchJson('annotations/review-state.json').catch(function () {
@@ -76,7 +91,10 @@
       showOverall(index.total);
       showQueue();
       showTractates(index.tractates);
-      openFromUrl();
+      // checking a daf is for signed-in people only
+      signedIn.then(function (user) {
+        if (user) openFromUrl();
+      });
     })
     .catch(function () {
       $('overallText').textContent =
@@ -119,7 +137,7 @@
       ' amudim (sides of a page) in the Bavli.';
   }
 
-  // The queue: the first queueSize entries, then a button for the rest.
+  // the queue: the first queueSize entries, then a button for the rest
   var shown = 0;
   function showQueue() {
     var q = index.queue || [],
@@ -178,7 +196,7 @@
       list.append(b);
     });
   }
-  // Lists the dapim of one tractate and preselects it in the sign-off form.
+  // lists the dapim of one tractate and preselects it in the sign-off form
   function showDapim(t) {
     var box = $('dafList');
     box.hidden = false;
@@ -195,7 +213,7 @@
     $('soTractate').value = t.name;
     box.scrollIntoView({ block: 'nearest' });
   }
-  // An entry looks like "2a:r", where the letter after the colon is the review status.
+  // an entry looks like "2a:r", where the letter after the colon is the review status
   function dafLink(tractate, entry) {
     var parts = entry.split(':'),
       a = document.createElement('a');
@@ -216,7 +234,7 @@
     return a;
   }
 
-  // ---- checking one daf ----
+  // checking one daf
   var cur = null; // { tractate, daf, record, words:[{key,word}], ranges: [...], marks: [] }
 
   function openFromUrl() {
@@ -236,8 +254,7 @@
       document.body.appendChild(s);
     });
   }
-  // The daf's Hebrew straight from the library files (never changed here), words split the same way
-  // scripts/annotation-worklist.mjs does so the keys match the ones in the annotation.
+  // the daf's hebrew straight from the library files (never changed here), words split the same way scripts/annotation-worklist.mjs does so the keys match the ones in the annotation
   function wordsOf(daf) {
     var keys = window.IYUN_ANNOTATION.tokenKeys(daf),
       strip = /[֑-ׇ]/g;
@@ -282,7 +299,7 @@
         })[0];
         var record = res[2].dapim && res[2].dapim[dafName];
         if (!daf || !record) throw Error('No draft for this daf.');
-        // a draft for other Hebrew than what the library has now can't be checked, same rule as the reader
+        // a draft for other hebrew than what the library has now can't be checked, same rule as the reader
         var check = window.IYUN_ANNOTATION.validate(daf, record);
         if (check.errors.length)
           throw Error('The draft does not match the Hebrew: ' + check.errors[0]);
@@ -312,7 +329,7 @@
         rec.reviewer +
         ' on ' +
         rec.reviewedAt +
-        '. Anyone can reopen it if a mistake turns up (npm run annotations:revoke).';
+        '. Anyone can reopen it if a mistake turns up (tell the maintainers).';
     else if (ai)
       s.textContent =
         'Draft. ' +
@@ -419,7 +436,7 @@
     row.append(radio('Correct', 'ok'), radio('Problem', 'bad'), sel, note);
     return row;
   }
-  // The sign-off needs every range marked correct + a name + the confirm box. The problem report needs at least one problem.
+  // the sign-off needs every range marked correct + a name + the confirm box, the problem report needs at least one problem
   function updateButtons() {
     if (!cur) return;
     var done = cur.record.status !== 'reviewed';
@@ -447,7 +464,7 @@
     $('drMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers, they apply it with npm run annotations:signoff. The daf stays a draft until they do.';
+      '. Send it to the maintainers, they apply it from there. The daf stays a draft until they do.';
   });
   $('drIssues').addEventListener('click', function () {
     var issues = [];
@@ -468,7 +485,7 @@
     $('drMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers, they record it with npm run annotations:record.';
+      '. Send it to the maintainers, they record it from there.';
   });
 
   $('signoff').addEventListener('submit', function (e) {
@@ -479,7 +496,7 @@
       reviewer: $('soName').value.trim(),
       reviewedAt: new Date().toISOString().slice(0, 10),
     };
-    // The daf must look like "2a" and the reviewer name must be at least two characters.
+    // the daf must look like "2a" and the reviewer name must be at least two characters
     if (
       !so.tractate ||
       !/^\d+[ab]$/.test(so.daf) ||
@@ -489,13 +506,13 @@
       $('soMsg').textContent = 'Please complete every field and confirm your review.';
       return;
     }
-    // The sign-off is downloaded, not sent, because maintainers apply it with a script.
+    // the sign-off is downloaded, not sent, b/c maintainers apply it with a script
     var filename = 'signoff-' + so.tractate.replace(/\s+/g, '_') + '-' + so.daf + '.json';
     downloadJson(filename, so);
     $('soMsg').textContent =
       'Downloaded ' +
       filename +
-      '. Send it to the maintainers; they apply it with npm run annotations:signoff.';
+      '. Send it to the maintainers; they apply it from there.';
   });
   function downloadJson(filename, data) {
     var blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
