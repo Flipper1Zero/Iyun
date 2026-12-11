@@ -79,7 +79,8 @@
     "start": "node server.js",
     "dev:worker": "wrangler dev",
     "upload": "node scripts/upload-site.mjs",
-    "deploy": "npm run build && wrangler deploy && npm run upload"
+    "deploy": "npm run build && wrangler deploy && npm run upload",
+    "test:tools": "node scripts/tools-test.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

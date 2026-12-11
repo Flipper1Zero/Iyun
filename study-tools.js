@@ -108,18 +108,13 @@
     $('appsToggle').setAttribute('aria-expanded', 'false');
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
-  // Runs cleanup hooks that tools attach to their elements, releases the
-  // audio file URL, and resets punctuation mode so the reader stops
-  // treating taps as marks.
+  // Runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader
+  // stops treating taps as marks. Audio Sync releases its own file when its panel is emptied.
   function closeTool(returnFocus) {
     var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
       if (item._cleanup) item._cleanup();
     });
-    if (currentTool === 'sync' && audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      audioUrl = null;
-    }
     if (punctuateBadge) {
       punctuateBadge.remove();
       punctuateBadge = null;
@@ -352,13 +347,25 @@
   // One card per argument range in the daf's preset markup. Selecting a card
   // moves the reader to that range.
   function renderFlowcharts() {
-    paragraph(
-      'Follow the marked moves of the argument on this daf. Select a node to focus its words on the daf.'
+    // Your own chart comes first; the marked argument moves from the Shakla v'Tarya markup sit below it.
+    window.IYUN_PERSONAL_FLOW.mount(content, {
+      key: 'iyun.workspace.flow.v1',
+      ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
+      current: currentSegment,
+      text: snippet,
+      open: function (i) {
+        reader.goSegment(i);
+      },
+    });
+    var preset = node('details', 'flow-preset');
+    preset.appendChild(node('summary', null, 'Marked moves of the argument on this daf (draft markup)'));
+    preset.appendChild(
+      node('p', null, 'These come from the site’s Shakla v’Tarya markup, not from you. Select a step to focus its words on the daf.')
     );
     var flow = node('div', 'argument-flow');
-    content.appendChild(flow);
+    preset.appendChild(flow);
+    content.appendChild(preset);
     var defaults = window.IYUN_DEFAULT_MARKS[currentId()];
-    window.IYUN_PERSONAL_FLOW?.mount(content,{key:'iyun.workspace.flow.v1',ref:'daf:'+String(window.IYUN_TRACTATE||'Berakhot')+':'+currentId(),current:currentSegment,text:snippet,open:i=>reader.goSegment(i)});
     if (!defaults || !defaults.ranges || !defaults.ranges.length) {
       flow.appendChild(node('p', 'study-empty', 'No argument ranges are available for this daf. You can mark the text yourself using Markup.'));
       return;
@@ -405,82 +412,25 @@
     content.appendChild(area);
   }
 
-  var audioUrl = null;
-  // Lets a reader link phrases to times in an audio file. Only the times are
-  // saved, so the audio file has to be chosen again after a reload.
+  // The recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues.
   function renderSync() {
-    paragraph(
-      'Choose an audio recording, then link the current phrase to a playback time. This browser saves cue times; reselect the audio file after reloading.'
-    );
-    var file = node('input');
-    file.type = 'file';
-    file.accept = 'audio/*';
-    file.setAttribute('aria-label', 'Choose audio recording');
-    content.appendChild(file);
-    var audio = node('audio');
-    audio.controls = true;
-    audio.style.width = '100%';
-    content.appendChild(audio);
-    file.addEventListener('change', function () {
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      audioUrl = file.files[0] ? URL.createObjectURL(file.files[0]) : null;
-      audio.src = audioUrl || '';
-    });
-    var cues = read('iyun.daf.audio-cues.v1', {});
-    var timeline=window.IYUN_AUDIO_TIMELINE?.mount(content,audio,file,()=>cues[currentId()]||[]);
-    // Lists this daf's cues, earliest first. Clicking one seeks the audio and the reader.
-    function showCues() {
-      timeline?.refresh();list.replaceChildren();
-      (cues[currentId()] || [])
-        .sort(function (a, b) {
-          return a.time - b.time;
-        })
-        .forEach(function (cue) {
-          var cueRow=node('div','study-action-row');list.appendChild(cueRow);
-          button(cueRow,cue.time.toFixed(1)+'s · '+snippet(cue.segment),function(){if(audioUrl)audio.currentTime=cue.time;reader.goSegment(cue.segment);});
-          var remove=button(cueRow,'Remove',function(){var id=currentId();cues[id]=(cues[id]||[]).filter(c=>c!==cue);write('iyun.daf.audio-cues.v1',cues);showCues();});remove.className='study-remove';
-        });
-    }
-    button(row(), 'Link current phrase', function () {
-      if (!audioUrl || !Number.isFinite(audio.currentTime)) {
-        status.textContent = 'Choose an audio file first.';
-        return;
-      }
-      var id = currentId();
-      if (!cues[id]) cues[id] = [];
-      // A phrase has one cue, so linking it again replaces the old time.
-      cues[id] = cues[id].filter(function (cue) {
-        return cue.segment !== currentSegment();
-      });
-      cues[id].push({ segment: currentSegment(), time: audio.currentTime });
-      write('iyun.daf.audio-cues.v1', cues);
-      status.textContent = 'Phrase linked.';
-      showCues();
-    });
-    var status = node('p');
-    content.appendChild(status);
-    var list = node('div', 'tool-list');
-    content.appendChild(list);
-    showCues();
-    // While the audio plays, move the reader to the latest cue that has started.
-    // lastCue avoids moving again while the same phrase is still active.
-    var lastCue = -1;
-    audio.addEventListener('timeupdate', function () {
-      var active = (cues[currentId()] || [])
-        .filter(function (cue) {
-          return cue.time <= audio.currentTime;
-        })
-        .sort(function (a, b) {
-          return b.time - a.time;
-        })[0];
-      if (active && active.segment !== lastCue) {
-        lastCue = active.segment;
-        reader.goSegment(active.segment);
-      }
+    window.IYUN_AUDIO_SYNC.mount(content, {
+      get: function () {
+        return read('iyun.daf.audio-cues.v1', {})[currentId()] || [];
+      },
+      set: function (list) {
+        var all = read('iyun.daf.audio-cues.v1', {});
+        all[currentId()] = list;
+        write('iyun.daf.audio-cues.v1', all);
+      },
+      current: currentSegment,
+      text: snippet,
+      goTo: function (i) {
+        reader.goSegment(i);
+      },
     });
   }
 
-  // Study cards are kept per daf. Each card remembers the phrase it was made on.
   function renderQuiz() {
     paragraph('Create a question about the current passage and reveal its answer while studying.');
     var cards = read('iyun.daf.quiz.v1', {}),
@@ -695,47 +645,36 @@
 
   // Only http and https links are accepted, so a link cannot run a script
   // when it is clicked.
+  // Links are managed in media-manager.js; each is stored with the daf it belongs to.
   function renderMedia() {
-    paragraph('Attach a public media URL to the current passage. Links are saved in this browser.');
-    var items = read('iyun.daf.media.v1', []);
-    var input = node('input');
-    input.type = 'url';
-    input.setAttribute('aria-label', 'Media URL');
-    input.placeholder = 'https://…';
-    var attachBar = row();
-    attachBar.appendChild(input);
-    var status = node('p');
-    button(attachBar, 'Attach', function () {
-      try {
-        var url = new URL(input.value);
-        if (!/^https?:$/.test(url.protocol)) throw new Error('Use an HTTP or HTTPS URL.');
-        items.push({ daf: currentId(), segment: currentSegment(), url: url.href });
-        write('iyun.daf.media.v1', items);
-        input.value = '';
-        status.textContent = '';
-        show();
-      } catch (e) {
-        status.textContent = 'Enter a valid web URL.';
-      }
-    });
-    content.appendChild(status);
-    var list = node('div', 'tool-list');
-    content.appendChild(list);
-    function show() {
-      list.replaceChildren();
-      items
-        .filter(function (item) {
-          return item.daf === currentId();
-        })
-        .forEach(function (item) {
-          if(!item || typeof item.url!=='string' || !/^https?:\/\//i.test(item.url))return;
-          var itemRow=node('div','study-action-row'),link=node('a',null,item.url);
-          link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
-          itemRow.appendChild(link);list.appendChild(itemRow);
-          var remove=button(itemRow,'Remove',function(){items=items.filter(x=>x!==item);write('iyun.daf.media.v1',items);show();});remove.className='study-remove';
+    var KEY = 'iyun.daf.media.v1';
+    window.IYUN_MEDIA.mount(content, {
+      get: function () {
+        return read(KEY, []).filter(function (x) {
+          return x && x.daf === currentId();
         });
-    }
-    show();
+      },
+      set: function (mine) {
+        var others = read(KEY, []).filter(function (x) {
+          return !x || x.daf !== currentId();
+        });
+        write(
+          KEY,
+          others.concat(
+            mine.map(function (x) {
+              return Object.assign({}, x, { daf: currentId() });
+            })
+          )
+        );
+      },
+      current: currentSegment,
+      label: function (i) {
+        return snippet(i);
+      },
+      goTo: function (i) {
+        reader.goSegment(i);
+      },
+    });
   }
 
   // Search for passages on this daf. The AI question is added later, once
@@ -781,31 +720,20 @@
           );
           return;
         }
-        mountAsk(input);
+        mountAsk();
       });
   }
 
-  // Adds the "Ask" button. The question sent to the server includes the
-  // daf's mishnah and gemara text as context.
-  function mountAsk(input) {
-    var label=node('p','study-answer-label','AI-assisted explanation · check against the original text');
-    var answer = node('div', 'study-answer');answer.setAttribute('role','status');
-    content.appendChild(label);content.appendChild(answer);
-    var conversation=window.IYUN_GOLEM_LOG?.mount(content);
-    var ask=button(row(), 'Ask', async function () {
-      if(!input.value.trim())return;
-      ask.disabled=true;
-      var question=input.value.trim();
-      answer.textContent = 'Thinking…';
-      try {
-        answer.textContent = await cloud.askAI(
-          question,
-          (reader.daf().mishnah || '') + ' ' + (reader.daf().gemara || '')
-        );
-        conversation?.add(question,answer.textContent);
-      } catch (e) {
-        answer.textContent = e.message;
-      } finally { ask.disabled=false; }
+  // The conversation itself (history, follow-ups, cancel) is in golem-log.js. The question sent to the
+  // server is grounded in this daf's mishnah and gemara text.
+  function mountAsk() {
+    window.IYUN_GOLEM.mount(content, {
+      cloud: cloud,
+      ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
+      label: String(window.IYUN_TRACTATE || 'Berakhot') + ' ' + currentId(),
+      passage: function () {
+        return (reader.daf().mishnah || '') + ' ' + (reader.daf().gemara || '');
+      },
     });
   }
 

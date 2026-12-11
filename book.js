@@ -26,8 +26,7 @@
     words = [],
     tool = '',
     armed = '',
-    punct = '',
-    audioUrl = null;
+    punct = '';
   const NOT_IN_LIBRARY =
     'This title is in the catalog menu but is not in the open text library, so this site cannot show it.';
 
@@ -497,10 +496,8 @@
     armed = '';
     $('toolPanel').hidden = true;
     Array.from($('toolBody').querySelectorAll('*')).forEach((item) => item._cleanup?.());
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      audioUrl = null;
-    }
+    // the tool panel is emptied on the next open, which also stops Audio Sync and frees its file
+    $('toolBody').replaceChildren();
   }
   function node(tag, text) {
     const n = document.createElement(tag);
@@ -612,65 +609,25 @@
       cloud.ready.then(() => {
         // The panel may have been closed or switched while the account state loaded.
         if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        const label=node('p','AI-assisted explanation · check against the original text');label.className='study-answer-label';
-        const answer=node('div');answer.className='study-answer';answer.setAttribute('role','status');root.append(label,answer);
-        const conversation=window.IYUN_GOLEM_LOG?.mount(root);
-        const ask=button(root,'Ask Golem',async()=>{const question=q.value.trim();if(!question)return;ask.disabled=true;answer.textContent='Thinking…';
-          try {
-            const sectionText = segments.map((s) => s.he + ' ' + s.en).join(' ');
-            answer.textContent = await cloud.askAI(question, sectionText.slice(0, 12000));conversation?.add(question,answer.textContent);
-          } catch (e) {
-            answer.textContent = e.message;
-          } finally { ask.disabled=false; }
+        // The conversation (history, follow-ups, cancel) is in golem-log.js.
+        window.IYUN_GOLEM.mount(root, {
+          cloud,
+          ref: 'book:' + sectionRef(),
+          label: sectionRef(),
+          passage: () => segments.map((s) => s.he + ' ' + s.en).join(' '),
         });
       });
     },
 
     sync(root, dataKey) {
-      paragraph(
-        root,
-        'Choose a local audio recording. Cue times stay in this browser; select the file again after a reload.'
-      );
-      const fileInput = node('input');
-      fileInput.type = 'file';
-      fileInput.accept = 'audio/*';
-      fileInput.setAttribute('aria-label', 'Choose audio recording');
-      root.append(fileInput);
-      const audio = node('audio');
-      audio.controls = true;
-      root.append(audio);
-      fileInput.onchange = () => {
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-        audioUrl = fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : null;
-        audio.src = audioUrl || '';
-      };
-      const cues = read(dataKey, []),
-        list = node('div');
-      root.append(list);
-      const timeline=window.IYUN_AUDIO_TIMELINE?.mount(root,audio,fileInput,()=>cues);
-      const show = () => {
-        timeline?.refresh();list.replaceChildren();
-        cues.slice().sort((a,b)=>a.time-b.time).forEach(c=>{
-          const row=node('div');row.className='study-action-row';list.append(row);
-          button(row,c.time.toFixed(1)+'s · line '+(c.segment+1),()=>{if(audioUrl)audio.currentTime=c.time;goSegment(c.segment);});
-          button(row,'Remove',()=>{const i=cues.indexOf(c);if(i>=0)cues.splice(i,1);write(dataKey,cues);show();}).className='study-remove';
-        });
-      };
-      button(root, 'Link current line', () => {
-        if (!audioUrl || !Number.isFinite(audio.currentTime)) return;
-        for(let i=cues.length-1;i>=0;i--)if(cues[i].segment===active)cues.splice(i,1);
-        cues.push({ segment: active, time: audio.currentTime });
-        write(dataKey, cues);
-        show();
+      // The recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues.
+      window.IYUN_AUDIO_SYNC.mount(root, {
+        get: () => read(dataKey, []),
+        set: (list) => write(dataKey, list),
+        current: () => active,
+        text: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
+        goTo: goSegment,
       });
-      // While the audio plays, follow the latest cue that has already passed.
-      audio.ontimeupdate = () => {
-        const latestCue = cues
-          .filter((c) => c.time <= audio.currentTime)
-          .sort((a, b) => b.time - a.time)[0];
-        if (latestCue && latestCue.segment !== active) goSegment(latestCue.segment);
-      };
-      show();
     },
 
     live(root) {
@@ -726,34 +683,15 @@
     },
 
     media(root, dataKey) {
-      paragraph(root, 'Attach a media URL to this section.');
-      const items = read(dataKey, []),
-        urlInput = input(root, 'https://…'),
-        list = node('div');
-      root.append(list);
-      const show = () => {
-        list.replaceChildren();
-        items.forEach((href) => {
-          if(typeof href!=='string'||!/^https?:\/\//i.test(href))return;
-          const row=node('div');row.className='study-action-row';
-          const a=node('a',href);a.href=href;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row);
-          button(row,'Remove',()=>{const i=items.indexOf(href);if(i>=0)items.splice(i,1);write(dataKey,items);show();}).className='study-remove';
-        });
-      };
-      button(root, 'Add link', () => {
-        try {
-          const url = new URL(urlInput.value);
-          // Only web links: a javascript: or file: URL must not end up as a clickable link.
-          if (!/^https?:$/.test(url.protocol)) return;
-          items.push(url.href);
-          write(dataKey, items);
-          urlInput.value = '';
-          show();
-        } catch {
-          // not a valid URL, leave the field as typed
-        }
+      // Older saves are plain URL strings; they are read as links not tied to a line.
+      const items = () => read(dataKey, []).map((x) => (typeof x === 'string' ? { url: x, title: '', segment: null } : x));
+      window.IYUN_MEDIA.mount(root, {
+        get: items,
+        set: (list) => write(dataKey, list),
+        current: () => active,
+        label: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
+        goTo: goSegment,
       });
-      show();
     },
 
     chavruta(root, dataKey) {

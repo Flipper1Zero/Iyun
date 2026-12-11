@@ -32,6 +32,9 @@
     hidden: ['about'],
   };
   var HEX = /^#[0-9a-f]{6}$/i;
+  // Reader pages load this file with data-chrome="none": they get the saved choices on <html> only,
+  // because their own text themes live on <body>.
+  var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
 
   function $(id) {
     return document.getElementById(id);
@@ -143,12 +146,14 @@
     var root = document.documentElement,
       body = document.body;
     if (!body) return;
-    body.classList.add('iy');
     var dark = prefs.theme === 'blue' || prefs.theme === 'night';
-    body.dataset.theme = prefs.theme;
-    body.dataset.density = prefs.density;
-    body.dataset.motion = prefs.motion ? 'on' : 'off';
-    body.dataset.stackMotion = prefs.stackMotion ? 'on' : 'off';
+    if (!CHROMELESS) {
+      body.classList.add('iy');
+      body.dataset.theme = prefs.theme;
+      body.dataset.density = prefs.density;
+      body.dataset.motion = prefs.motion ? 'on' : 'off';
+      body.dataset.stackMotion = prefs.stackMotion ? 'on' : 'off';
+    }
     // The same choices on <html>, for the reader stylesheets that style the page around the text.
     root.dataset.appearance = prefs.theme === 'sepia' ? 'sepia' : prefs.theme;
     root.dataset.uiAccent = prefs.accent;
@@ -166,6 +171,7 @@
       line: 'line',
     };
     CUSTOM_VARS.forEach(function (name) {
+      if (CHROMELESS) return;
       if (colors) {
         body.style.setProperty('--' + name, colors[map[name]]);
         root.style.setProperty('--workspace-theme-' + (name === 'paper' ? 'panel' : name), colors[map[name]]);
@@ -176,7 +182,7 @@
     });
     var accent =
       prefs.customAccent || (colors && colors.accent) || ACCENT_COLORS[prefs.accent][dark || colors ? 1 : 0];
-    body.style.setProperty('--accent', accent);
+    if (!CHROMELESS) body.style.setProperty('--accent', accent);
     root.style.setProperty('--workspace-custom-accent', accent);
     if (prefs.customAccent) root.dataset.uiCustomAccent = '';
     else delete root.dataset.uiCustomAccent;
