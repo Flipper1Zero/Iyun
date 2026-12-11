@@ -830,3 +830,16 @@ button {
   vertical-align: 0.15em;
   user-select: none;
 }
+
+
+/* Shared Iyun reader design; preserve book layouts, controls and text colors. */
+@media screen {
+  :root { --bg:#e9f0fa; --page:#fff; --ink:#24272c; --muted:#59616d; --line:#d6e1ef; --panel:#f8fbff; }
+  body[data-theme='night'] { --bg:#112442; --page:#172f4f; --ink:#eef4ff; --muted:#b3c4db; --line:#314969; --panel:#1a3559; --accent:#8ac4f7; }
+  body:not([data-theme='sepia']) .topbar { background:#112442; color:#eef4ff; border-color:#314969; }
+  body:not([data-theme='sepia']) .topbar :is(a,button) { color:#eef4ff; }
+  body:not([data-theme='sepia']) .topbar :is(.top-daf,.icon-btn) { border-color:#597397; }
+  .topbar .wordmark { letter-spacing:.025em; }
+  .topbar :is(a,button),.tool-panel button { transition:color .18s ease,background .18s ease,border-color .18s ease; }
+  @media (prefers-reduced-motion:reduce) { .topbar :is(a,button),.tool-panel button { transition:none; } }
+}
