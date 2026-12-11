@@ -48,6 +48,7 @@
     $('heroApps').append(hero);
     const card = document.createElement('a');
     card.className = 'app-card';
+    card.id = id === 'networks' ? 'groups' : id;
     card.href = appHref(id);
     card.innerHTML =
       '<span class="app-card-icon">' +
@@ -280,7 +281,10 @@
     if (mishnahRef) {
       $('homeMishnahRef').textContent = mishnahRef;
       const match = /^Mishnah (.+?) (\d+):/.exec(mishnahRef);
-      if (match) $('homeMishnah').href = bookTarget('Mishnah ' + match[1], 'Mishnah', match[2]);
+      if (match && window.IYUN_BOOK_CITE) {
+        const hit = window.IYUN_BOOK_CITE.parseBookCite('Mishnah ' + match[1] + ' ' + match[2], catalog, window.IYUN_DAF_JUMP);
+        if (hit) $('homeMishnah').href = bookTarget(hit.name, hit.category, match[2], hit.group);
+      }
     }
     if (dafRef) $('homeDafRef').textContent = dafRef;
     const shabbat = new Date(today);
@@ -1039,7 +1043,7 @@
     }));
     try { localStorage.setItem('iyun-home-design-v1',JSON.stringify(homePrefs)); } catch {}
   }
-  $('homeCustomize').onclick = () => $('homeSettings').showModal();
+  $('homeSettingsOpen').onclick = $('homeCustomize').onclick = () => $('homeSettings').showModal();
   $('homeSettingsClose').onclick = () => $('homeSettings').close();
   ['Theme','Accent','Density'].forEach(k => $('home'+k).onchange = e => { homePrefs[k.toLowerCase()] = e.target.value; applyHomePrefs(); });
   $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
