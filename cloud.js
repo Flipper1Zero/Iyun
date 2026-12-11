@@ -66,7 +66,7 @@
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync
   // and changes never need a reload b/c the pages read progress straight from storage
   function isProgressKey(k) {
-    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1';
+    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1';
   }
   // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from
   // before the record existed are in it, and after one so another device's removals and additions show up
