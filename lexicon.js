@@ -1,6 +1,4 @@
-// Tap-a-word dictionary card. Only does anything when the build produced texts/lexicon/ (names.json then has a
-// "lexicon" entry), otherwise it stays out of the way + shows nothing. Entries are only ever shown as supplied,
-// w/ the dictionary's name + license credited on the card, and a lookup that needs a prefix guess says so.
+// tap-a-word dictionary card, only does anything when the build produced texts/lexicon/ (names.json then has a "lexicon" entry), otherwise it stays out of the way + shows nothing, entries are only ever shown as supplied, w/ the dictionary's name + license credited on the card, and a lookup that needs a prefix guess says so
 (function () {
   'use strict';
   var info = null,
@@ -39,8 +37,7 @@
   function shard(letter) {
     var f = letter.codePointAt(0).toString(16);
     if (!shards[f]) {
-      // a 404 just means no headword starts with that letter. anything else (offline, server error) is a failed request,
-      // which is not the same as "no entry", so it is flagged and not remembered (the next tap tries again)
+      // a 404 just means no headword starts with that letter, anything else (offline, server error) is a failed request, which is not the same as "no entry", so it is flagged and not remembered (the next tap tries again)
       shards[f] = fetch('texts/lexicon/' + f + '.json').then(
         function (r) {
           if (r.ok) return r.json();
@@ -64,13 +61,13 @@
       return map[key] || null;
     });
   }
-  // exact headword first. then drop 1-2 leading prefix letters (ו ה ד ב ל מ כ ש), marked as a guess
+  // exact headword first, then drop 1-2 leading prefix letters (ו ה ד ב ל מ כ ש), marked as a guess
   var PREFIX = 'והדבלמכש';
   var SUFFIX = ['ימ', 'ות', 'ינ', 'תא', 'א', 'ה'];
   function lookup(word) {
     shardFailed = false;
     return lookupWord(word).then(function (r) {
-      // nothing found because the file did not load is not the same as nothing found
+      // nothing found b/c the file did not load is not the same as nothing found
       return !r && shardFailed ? { failed: true } : r;
     });
   }
@@ -81,9 +78,7 @@
       if (!i) return null;
       return find(key).then(function (hit) {
         if (hit) return { key: key, entries: hit, guessed: false };
-        // no exact entry: guess. lexicon-roots.js lists the spellings a prefix, an ending, a verb's future letter and so on could hide,
-        // best first, and up to three that are real headwords are shown, marked as guesses. a lookup fetches at most six letter files
-        // it does not have yet, so a tap on a strange word does not download the whole dictionary
+        // no exact entry: guess, lexicon-roots.js lists the spellings a prefix, an ending, a verb's future letter and so on could hide, best first, and up to three that are real headwords are shown, marked as guesses, a lookup fetches at most six letter files it does not have yet, so a tap on a strange word does not download the whole dictionary
         if (window.IYUN_LEXROOTS) {
           var list = window.IYUN_LEXROOTS.candidates(key),
             fresh = {},
@@ -262,7 +257,7 @@
         c.appendChild(h);
         c.appendChild(d);
       });
-      // a beginner's notebook: save the word (kept in this browser only, see words.js and the My words list on the Notes page)
+      // a beginner's notebook: save the word (kept in this browser only, see words.js and the my words list on the notes page)
       if (window.IYUN_WORDS && shown.length) {
         var first = shown[0],
           save = document.createElement('button');
@@ -286,12 +281,12 @@
       revealWord(wordEl);
     });
   }
-  // book reader: words are .word inside the Hebrew box of a row (the daf reader calls show() itself)
+  // book reader: words are .word inside the hebrew box of a row (the daf reader calls show() itself)
   document.addEventListener('click', function (e) {
     var w = e.target && e.target.closest ? e.target.closest('.bk-he .word') : null;
     if (!w) return;
     var shown = show(w);
-    // Hebrew Bible words also get a grammar part (oshb-card.js) once the dictionary part is in place
+    // hebrew bible words also get a grammar part (oshb-card.js) once the dictionary part is in place
     if (window.IYUN_OSHB_CARD)
       shown.then(function () {
         return window.IYUN_OSHB_CARD.fill(card || ensureCard(), w);

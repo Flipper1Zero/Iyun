@@ -1,7 +1,4 @@
-// phrase notes on the daf: pick a range of words (tap the first, then the last), write a note, find it again later
-// stored client side under iyun.daf.pnotes.v1 = { dafId: [note] } so cloud.js syncs it w/ everything else, no server change
-// note = { id, dafId, start, end, quote, text, created, updated }, see docs/proposals/phrase-notes.md
-// user text only ever goes in w/ textContent / .value, never innerHTML
+// phrase notes on the daf: pick a range of words (tap the first, then the last), write a note, find it again later stored client side under iyun.daf.pnotes.v1 = { dafId: [note] } so cloud.js syncs it w/ everything else, no server change note = { id, dafId, start, end, quote, text, created, updated }, see docs/proposals/phrase-notes.md user text only ever goes in w/ textContent / .value, never innerHTML
 (function () {
   'use strict';
   var KEY = 'iyun.daf.pnotes.v1',

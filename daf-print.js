@@ -1,10 +1,9 @@
-// printing the daf reader: one clean amud on each page, with the page chrome, colours and buttons left out
-// the print rules are in gemara.css; this file fits the daf to the paper (the page is a fixed 1080 px wide and some dapim are much longer than others) and can add the other side of the daf behind the first
+// printing the daf reader: one clean amud on each page, with the page chrome, colours and buttons left out the print rules are in gemara.css; this file fits the daf to the paper (the page is a fixed 1080 px wide and some dapim are much longer than others) and can add the other side of the daf behind the first
 (function () {
   'use strict';
   var dafEl = document.getElementById('daf');
   if (!dafEl) return;
-  // the printable area, a little under Letter and A4 with a 10 mm margin, in CSS pixels
+  // the printable area, a little under letter and A4 with a 10 mm margin, in css pixels
   var AREA_W = 7.1 * 96,
     AREA_H = 9.5 * 96;
   var other = null,

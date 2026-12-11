@@ -1,6 +1,4 @@
-// Loads the daf data for the requested tractate, then starts the reader (gemara.js).
-// Berakhot ships with the hand-built data in daf-data.js. Every other Bavli
-// tractate is read from texts/daf/<id>.json.
+// loads the daf data for the requested tractate, then starts the reader (gemara.js), berakhot ships with the hand-built data in daf-data.js, every other bavli tractate is read from texts/daf/<id>.json
 (function () {
   'use strict';
   var params = new URLSearchParams(window.location.search),
@@ -87,8 +85,7 @@
         });
     });
   }
-  // the files below are fetched one after another in the order they must run, and each wait used to start only when the one before had finished,
-  // so a slow connection spent most of its time waiting in a line. Asking for them all at the start costs nothing: they still run in the same order
+  // the files below are fetched one after another in the order they must run, and each wait used to start only when the one before had finished, so a slow connection spent most of its time waiting in a line, asking for them all at the start costs nothing: they still run in the same order
   function warm(src) {
     var l = document.createElement('link');
     l.rel = 'preload';
@@ -117,12 +114,12 @@
           return null;
         })
       : null;
-    // Berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
+    // berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
     var hasBerakhot = isBerakhot(want);
     if (hasBerakhot) await load('daf-data.js');
     else await load('daf-palette.js');
     var names = await pNames;
-    // a link w/ another spelling (Berachos, Shabbos, Succah) opens the same daf, and the address bar says the real name
+    // a link w/ another spelling (berachos, shabbos, succah) opens the same daf, and the address bar says the real name
     var canon = want && window.IYUN_DAF_JUMP ? window.IYUN_DAF_JUMP.resolveTractate(want) : null;
     if (canon && canon !== want && (canon === 'Berakhot' || !names || !names.names[want])) {
       want = canon;
@@ -134,7 +131,7 @@
       }
     }
     if (isBerakhot(want)) {
-      // another spelling (Berachos) is only known to be Berakhot after the name check above, and then its data file is still to load
+      // another spelling (berachos) is only known to be berakhot after the name check above, and then its data file is still to load
       if (!hasBerakhot) await load('daf-data.js');
       if (!pAnnotations)
         pAnnotations = json('annotations/berakhot.json').catch(function () {
@@ -150,7 +147,7 @@
         title = (hit && hit.title) || want,
         file = names.dafs && names.dafs[title];
       if (!file) {
-        // no Vilna daf data (for example Shekalim, which the Bavli lacks): use the plain reader
+        // no vilna daf data (for example shekalim, which the bavli lacks): use the plain reader
         window.location.replace(
           'book.html?name=' +
             encodeURIComponent(want) +
@@ -225,7 +222,7 @@
       });
     }
     fillPicker(names, window.IYUN_TRACTATE);
-    // the jump box suggests a daf of the tractate being read, not always Shabbat
+    // the jump box suggests a daf of the tractate being read, not always shabbat
     var jumpBox = document.getElementById('dafJump');
     if (jumpBox && window.IYUN_TRACTATE) jumpBox.placeholder = window.IYUN_TRACTATE + ' 10a';
     // the save for offline control in the control center (offline-packs.js)

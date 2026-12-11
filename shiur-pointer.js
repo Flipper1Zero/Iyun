@@ -1,5 +1,4 @@
-// shiur pointer on the daf: the teacher (lead mode) picks a phrase and the students who follow see it light up for a few seconds
-// nothing is saved anywhere, the server just relays it (and rate limits it)
+// shiur pointer on the daf: the teacher (lead mode) picks a phrase and the students who follow see it light up for a few seconds nothing is saved anywhere, the server just relays it (and rate limits it)
 (function () {
   'use strict';
   var cloud = window.IYUN_CLOUD,
@@ -16,7 +15,7 @@
   function sync() {
     if (btn) btn.hidden = !leading();
   }
-  // the Point button lives in the markup toolbar, which starts folded away, so leading opens it
+  // the point button lives in the markup toolbar, which starts folded away, so leading opens it
   window.addEventListener('iyun:livemode', function () {
     var sw = document.getElementById('showMarkbar');
     if (cloud && cloud.liveMode() === 'lead' && sw && !sw.checked) {

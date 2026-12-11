@@ -1,4 +1,4 @@
-// the "My words" list on the Notes page: the words saved from the dictionary card, each with a Remove button, and a CSV download
+// the "My words" list on the notes page: the words saved from the dictionary card, each with a remove button, and a csv download
 (function () {
   'use strict';
   var W = window.IYUN_WORDS;

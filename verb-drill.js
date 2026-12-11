@@ -1,11 +1,8 @@
-// Practice for the seven verb stems (binyanim) on real verses of the Hebrew Bible. A question is a verb the reader would see in a verse, and the
-// answer is the stem in the Open Scriptures Hebrew Bible tag (CC BY 4.0) for that word. Only verbs that are a single data word (no prefix or ending
-// to untangle) and sit in a verse that lines up word for word with the library's text are used, so the word asked about is certain.
-// In node this file exports the functions for the tests (scripts/verb-drill-test.mjs).
+// practice for the seven verb stems (binyanim) on real verses of the hebrew bible, a question is a verb the reader would see in a verse, and the answer is the stem in the open scriptures hebrew bible tag (cc by 4.0) for that word, only verbs that are a single data word (no prefix or ending to untangle) and sit in a verse that lines up word for word with the library's text are used, so the word asked about is certain, in node this file exports the functions for the tests (scripts/verb-drill-test.mjs)
 (function (root) {
   'use strict';
   var STEMS = ['qal', 'niphal', 'piel', 'pual', 'hiphil', 'hophal', 'hithpael'];
-  // the form of the verb (the tense or mood): the six that a beginner meets most. The tag says more (cohortative, jussive, "and" with the perfect), those are left out
+  // the form of the verb (the tense or mood): the six that a beginner meets most, the tag says more (cohortative, jussive, "and" with the perfect), those are left out
   var FORMS = ['perfect', 'imperfect', 'wayyiqtol', 'imperative', 'participle', 'infinitive'];
   function formOf(conj) {
     conj = String(conj || '');
@@ -24,8 +21,7 @@
   function aligner() {
     return root.IYUN_OSHB_ALIGN || require('./oshb-align.js');
   }
-  // heChapters: the library's Hebrew as chapters of verses; oshbBook: { "chapter:verse": ["consonants|lemma|tag", ...] }
-  // returns every verb that can be asked about: { chapter, verse, raw (index among the pieces split on spaces), stem, text }
+  // heChapters: the library's hebrew as chapters of verses; oshbBook: { "chapter:verse": ["consonants|lemma|tag", ...] } returns every verb that can be asked about: { chapter, verse, raw (index among the pieces split on spaces), stem, text }
   function candidates(heChapters, oshbBook) {
     var A = aligner(),
       M = morph(),
@@ -77,8 +73,7 @@
     }
     return picked;
   }
-  // most verbs are qal, so picking a verb at random would ask about qal two times in three: a stem is picked first, then a verb with that stem
-  // key is 'stem' (the default) or 'form': the same idea for both, a value is picked first and then a verb that has it
+  // most verbs are qal, so picking a verb at random would ask about qal two times in three: a stem is picked first, then a verb with that stem key is 'stem' (the default) or 'form': the same idea for both, a value is picked first and then a verb that has it
   function pick(list, rng, key) {
     rng = rng || Math.random;
     key = key || 'stem';

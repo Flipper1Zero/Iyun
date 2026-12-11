@@ -1,4 +1,4 @@
-// a small dark toolbar over text selected in the book reader: copy it (Hebrew, translation, both, each with its source), share it, add it to the sheet draft
+// a small dark toolbar over text selected in the book reader: copy it (hebrew, translation, both, each with its source), share it, add it to the sheet draft
 (function () {
   'use strict';
   var B = window.IYUN_BOOK,
@@ -211,7 +211,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') close();
   });
-  // Ctrl/Cmd + Shift + Q opens the bar from the keyboard for a keyboard selection (Shift + arrows)
+  // ctrl/cmd + shift + q opens the bar from the keyboard for a keyboard selection (shift + arrows)
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'q') {
       e.preventDefault();

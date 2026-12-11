@@ -1,5 +1,4 @@
-// Live follow on the daf reader: one person leads, the others follow, through the server (same group + modes as the book reader's
-// Live chip, so it needs an account and a group picked on the Chavruta page). The chip cycles off -> follow -> lead.
+// live follow on the daf reader: one person leads, the others follow, through the server (same group + modes as the book reader's live chip, so it needs an account and a group picked on the chavruta page), the chip cycles off -> follow -> lead
 (function () {
   'use strict';
   var cloud = window.IYUN_CLOUD,
@@ -35,7 +34,7 @@
     chip.classList.toggle('live-on', mode !== 'off');
   }
   var timer = null;
-  // while leading, say where I am (the daf and the phrase); a short pause so flicking through phrases sends only the last one
+  // while leading, say where i am (the daf and the phrase); a short pause so flicking through phrases sends only the last one
   function announce() {
     if (cloud.liveMode() !== 'lead' || !cloud.user || !reader()) return;
     clearTimeout(timer);

@@ -48,7 +48,7 @@
     var list = ALIASES[key(entry[1])] || [key(entry[1])];
     return list.indexOf(a) >= 0;
   }
-  // a fair shuffle (Fisher-Yates) from the browser's random numbers, so every round is a new order
+  // a fair shuffle (fisher-yates) from the browser's random numbers, so every round is a new order
   function shuffled(list) {
     var a = list.slice();
     for (var i = a.length - 1; i > 0; i--) {

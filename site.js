@@ -3,8 +3,7 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const catalog = window.IYUN_CATALOG || {};
-  // learning progress from progress.js
-  // home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
+  // learning progress from progress.js home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
   // the bar fills from empty to the real percentage the first time it is drawn on a page; later redraws just show it
   let barsAnimated = false;
@@ -128,10 +127,10 @@
     scheduleResume();
     if (!$('library').hidden && !selected) renderGroups();
   });
-  // The library overlay shows one category at a time; `selected` is the open book, if any.
+  // the library overlay shows one category at a time; `selected` is the open book, if any
   let category = 'Tanach',
     selected = null;
-  // Yerushalmi is reached through the Talmud tab's Bavli/Yerushalmi switch, not its own tab.
+  // yerushalmi is reached through the talmud tab's Bavli/Yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
   function openLibrary(cat) {
     category = cat || category;
@@ -182,7 +181,7 @@
     }
     if (bar.childNodes.length) root.append(bar);
     root.append(bookGroups());
-    // Book names load lazily. Redraw once they arrive so titles that are not in the open library get marked.
+    // book names load lazily, redraw once they arrive so titles that are not in the open library get marked
     if (!window.IYUN_LIB.names)
       window.IYUN_LIB.load()
         .then(() => {
@@ -190,7 +189,7 @@
         })
         .catch(() => {});
   }
-  // The Talmud tab has a Bavli / Yerushalmi switch in place of its own tab.
+  // the talmud tab has a bavli / yerushalmi switch in place of its own tab
   function talmudSubtabs() {
     const sub = document.createElement('div');
     sub.className = 'library-subtabs';
@@ -245,7 +244,7 @@
     const b = document.createElement('button');
     b.className = 'book-button';
     b.textContent = book;
-    // Titles in the public menu that the open dataset does not contain are marked, so they are not dead links.
+    // titles in the public menu that the open dataset does not contain are marked, so they are not dead links
     if (window.IYUN_LIB.unavailable(category, groupName, book)) {
       b.classList.add('unavailable');
       b.title = 'Not in the open text library';
@@ -278,7 +277,7 @@
       (group ? '&group=' + encodeURIComponent(group) : '')
     );
   }
-  // Dates are compared as local calendar days, not UTC, so the daf changes at local midnight.
+  // dates are compared as local calendar days, not utc, so the daf changes at local midnight
   function localIsoDate(d) {
     return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   }
@@ -297,7 +296,7 @@
     }
   }
   function linkWeeklyParasha(cal, today) {
-    // The parasha is keyed by the Shabbat that ends the current week.
+    // the parasha is keyed by the shabbat that ends the current week
     const shabbat = new Date(today);
     shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
     const parasha = cal.parasha[localIsoDate(shabbat)];
@@ -311,7 +310,7 @@
     }
   }
   (async () => {
-    // Weekly Parasha and Today's Daf come from a static calendar built from open data (texts/calendar.json).
+    // weekly parasha and today's daf come from a static calendar built from open data (texts/calendar.json)
     const cal = await window.IYUN_LIB.calendar();
     if (!cal) return;
     const today = new Date();
@@ -334,7 +333,7 @@
     const parasha = cal.parasha?.[localIsoDate(shabbat)];
     if (parasha?.name || parasha?.ref) $('homeParashaRef').textContent = parasha.name || parasha.ref;
   })().catch(() => {});
-  // Builds the book detail panel. The caller fills in the edition, sections and note once the lookup returns.
+  // builds the book detail panel, the caller fills in the edition, sections and note once the lookup returns
   function bookDetailPanel(book) {
     const detail = document.createElement('div');
     detail.className = 'book-detail';
@@ -358,8 +357,7 @@
     detail.append(back, edition, flourish, title, flourish.cloneNode(true), sections, note);
     return { detail, edition, sections, note };
   }
-  // One heading and its grid of links. A directory entry links to whole books, otherwise to sections of this book.
-  // in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
+  // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
   function sectionBlock(part, book, group, directory, checklist) {
     const block = document.createElement('section');
     block.className = 'detail-section';
@@ -453,7 +451,7 @@
     root.append(panel.detail);
     try {
       const result = await window.IYUN_NAV.detail(book, category, group);
-      // The user may have chosen another book or category while this one was loading.
+      // the user may have chosen another book or category while this one was loading
       if (selected !== book) return;
       panel.edition.textContent = result.edition;
       if (result.unavailable) {
@@ -532,8 +530,7 @@
       g.books.forEach((name) => entries.push({ cat, name, group: g.group }))
     )
   );
-  // Search uses MiniSearch (MIT, vendor/minisearch.js) for prefix and typo-tolerant matching over English names, Hebrew names (vowels
-  // and cantillation ignored), categories and groups. It loads on first use; until then (or if it fails) a plain substring match runs.
+  // search uses MiniSearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
   let searchIndex = null,
     searchLoading = null;
   function normalizeQuery(t) {
@@ -578,7 +575,7 @@
   }
   function findBooks(q) {
     if (searchIndex) {
-      // typo tolerance only for longer words: on a 3-4 letter Hebrew word one wrong letter is a different word (גמרא vs גמא)
+      // typo tolerance only for longer words: on a 3-4 letter hebrew word one wrong letter is a different word (גמרא vs גמא)
       const opt = { prefix: true, fuzzy: q.length >= 6 ? 0.2 : 0, boost: { name: 3, he: 3 } };
       let r = searchIndex.search(q, { ...opt, combineWith: 'AND' });
       if (!r.length) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
@@ -589,8 +586,7 @@
       .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
-  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader
-  // search-list.js handles arrows + enter
+  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader search-list.js handles arrows + enter
   const resultsList = window.IYUN_SEARCH_LIST
     ? window.IYUN_SEARCH_LIST.attach($('searchInput'), $('searchResults'), {
         label: 'Search results',
@@ -685,7 +681,7 @@
     talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
     talmudResult = null;
     root.replaceChildren();
-    // Starts the MiniSearch load in the background. Results fall back to substring matching until it is ready.
+    // starts the MiniSearch load in the background, results fall back to substring matching until it is ready
     loadSearchIndex();
     if (!raw) {
       $('searchHint').textContent = '';
@@ -694,15 +690,14 @@
     }
     const scope = $('homeSearchScope').value;
     const hits = scope==='talmud' ? [] : findBooks(raw);
-    // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf. This is the Bavli (daf numbering), so it says so,
-    // and the other Brachot books still show under Books
+    // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
       scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
-      // several books can share a name (Brachot is a Mishnah, a Talmud, a Tosefta and a Yerushalmi), so say which one in the title
+      // several books can share a name (brachot is a mishnah, a talmud, a tosefta and a yerushalmi), so say which one in the title
       const seen = {};
       hits.forEach((x) => (seen[x.name] = (seen[x.name] || 0) + 1));
       hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1)));
@@ -718,13 +713,11 @@
       talmud.append(waiting);
       searchTalmud(raw, run, talmud, waiting);
     } else if (raw.length >= 3 && /^[\x20-\x7e]+$/.test(raw)) {
-      // English letters: a well known word ("shema", "Rabbi Akiva") is searched as its Hebrew, anything else in the English
-      // translations. A query that names a book ("Genesis") is left to the book list unless it has several words
+      // english letters: a well known word ("shema", "Rabbi Akiva") is searched as its hebrew, anything else in the english translations, a query that names a book ("Genesis") is left to the book list unless it has several words
       loadDafSearch()
         .then((S) => {
           if (run !== searchRun) return;
-          // a known Hebrew-spelling word is always searched; other English is searched in the translations unless it names a
-          // book (one word with a book match) such as "Genesis"
+          // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "Genesis"
           if (hits.length && !S.transliterate(raw) && !/\s/.test(raw.trim())) return;
           const waiting = document.createElement('p');
           waiting.className = 'site-search-wait';
@@ -762,7 +755,7 @@
       const result = await S.search(raw);
       if (run !== searchRun) return;
       talmudResult = result;
-      // an English-letter query that is a known word was searched as Hebrew; link and mark with the Hebrew
+      // an english-letter query that is a known word was searched as hebrew; link and mark with the hebrew
       if (result.asked) {
         const note = document.createElement('p');
         note.className = 'site-search-wait';
@@ -854,7 +847,7 @@
       openSearch();
     }
   });
-  // Interface language (Hebrew/English) is handled by i18n.js; refresh the labels this script builds when it changes.
+  // interface language (Hebrew/English) is handled by i18n.js; refresh the labels this script builds when it changes
   function relabel() {
     const I = window.IYUN_I18N;
     if (!I) return;
@@ -872,7 +865,7 @@
     $('accountPassword').type = $('accountShowPw').checked ? 'text' : 'password';
   });
   function openAccount(kind) {
-    // switching between Sign in and Sign up inside the dialog keeps the first opener, so focus goes back to it on close
+    // switching between sign in and sign up inside the dialog keeps the first opener, so focus goes back to it on close
     if ($('accountDialog').hidden) accountOpener = document.activeElement;
     accountMode = kind;
     $('accountShowPw').checked = false;
@@ -896,11 +889,11 @@
       $(id).hidden = true;
       $(id).textContent = '';
     });
-    // the way to the other form from inside the dialog: a new visitor who tapped Sign in had no way to sign up from here
+    // the way to the other form from inside the dialog: a new visitor who tapped sign in had no way to sign up from here
     $('accountSwitch').textContent =
       kind === 'signup' ? 'Already have an account? Sign in' : 'No account yet? Sign up';
     document.body.style.overflow = 'hidden';
-    // the first field gets the focus: Name when signing up, Email when signing in
+    // the first field gets the focus: name when signing up, email when signing in
     ($('accountName').parentElement.hidden ? $('accountEmail') : $('accountName')).focus();
   }
   $('accountSwitch').onclick = () => openAccount(accountMode === 'signup' ? 'signin' : 'signup');

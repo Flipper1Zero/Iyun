@@ -1,6 +1,4 @@
-// keeps your place in the daf and book readers when the window changes shape (a phone turned sideways and back, a window resized)
-// the layout reflows when that happens and the page used to stay at the same scroll offset, so the words being read ended up off screen
-// it remembers the first word below the top bar while you scroll, and after a resize scrolls so that word is back where it was
+// keeps your place in the daf and book readers when the window changes shape (a phone turned sideways and back, a window resized) the layout reflows when that happens and the page used to stay at the same scroll offset, so the words being read ended up off screen it remembers the first word below the top bar while you scroll, and after a resize scrolls so that word is back where it was
 (function () {
   'use strict';
   var WORDS = '.col-main .w, .bk-he .word',

@@ -1,7 +1,4 @@
-// Compare page: two normal reader pages (book.html / gemara.html) side by side in frames.
-// Each pane keeps its own place + its own book picker + prev/next, b/c it IS the regular reader page
-// (embed.js tells it that its framed so it can hide the extras). This page only holds the two addresses,
-// the swap + layout buttons, and a small picker for the second text.
+// compare page: two normal reader pages (book.html / gemara.html) side by side in frames, each pane keeps its own place + its own book picker + prev/next, b/c it is the regular reader page (embed.js tells it that its framed so it can hide the extras), this page only holds the two addresses, the swap + layout buttons, and a small picker for the second text
 (function () {
   'use strict';
   var $ = function (id) {
@@ -76,7 +73,7 @@
     syncUrl();
   });
 
-  // interface strings: Hebrew when the reader chose it (i18n.js), English otherwise
+  // interface strings: hebrew when the reader chose it (i18n.js), english otherwise
   function T(key, en) {
     return window.IYUN_I18N ? window.IYUN_I18N.t(key, en) : en;
   }
@@ -113,7 +110,7 @@
     applyLayout(false);
   }
 
-  // second text picker: any single book in the library or any Bavli tractate
+  // second text picker: any single book in the library or any bavli tractate
   var titles = null,
     tractates = {};
   window.IYUN_LIB.load()
@@ -167,8 +164,7 @@
     syncUrl();
   });
 
-  // when the left side is a daf, offer the same tractate in the Mishnah and the Yerushalmi. Only the tractate is matched (no
-  // chapter mapping exists for a daf), so these open at chapter 1.
+  // when the left side is a daf, offer the same tractate in the mishnah and the yerushalmi, only the tractate is matched (no chapter mapping exists for a daf), so these open at chapter 1
   function suggestParallels() {
     var m = /^gemara\.html\?(?:[^#]*&)?tractate=([^&#]+)/.exec(state.a || '');
     var BC = window.IYUN_BOOK_CITE,

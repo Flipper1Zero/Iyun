@@ -1,7 +1,4 @@
-// The "Grammar of this word" part of the dictionary card, for words of the Hebrew Bible in the book reader. It reads texts/oshb/<Book>.json
-// (built by scripts/build-oshb.mjs), finds the data words behind the word that was tapped (oshb-align.js) and says their tags in plain English
-// (oshb-morph.js). It describes the form of the word only, never what it means in this verse, and says nothing when the verse does not line up.
-// Tags: Open Scriptures Hebrew Bible, CC BY 4.0.
+// the "Grammar of this word" part of the dictionary card, for words of the hebrew bible in the book reader, it reads texts/oshb/<Book>.json (built by scripts/build-oshb.mjs), finds the data words behind the word that was tapped (oshb-align.js) and says their tags in plain english (oshb-morph.js), it describes the form of the word only, never what it means in this verse, and says nothing when the verse does not line up, tags: open scriptures hebrew bible, cc by 4.0
 (function () {
   'use strict';
   var books = {};
@@ -63,7 +60,7 @@
     box.appendChild(credit);
     return box;
   }
-  // wordEl is a .word of the book reader; card is the open dictionary card. Adds the grammar part when there is one.
+  // wordEl is a .word of the book reader; card is the open dictionary card, adds the grammar part when there is one
   function fill(card, wordEl) {
     var B = window.IYUN_BOOK,
       A = window.IYUN_OSHB_ALIGN;

@@ -1,7 +1,4 @@
-// Notes page. Lists every note kept in this browser (book notes, daf notes and writer drafts) with search,
-// edit, delete and export or import. It also holds the source-sheet draft, which can be published through
-// /api/sheets when the server is running.
-// User text is always written with textContent, never innerHTML, so a note cannot inject markup.
+// notes page, lists every note kept in this browser (book notes, daf notes and writer drafts) with search, edit, delete and export or import, it also holds the source-sheet draft, which can be published through /api/sheets when the server is running, user text is always written with textContent, never innerHTML, so a note cannot inject markup
 (function () {
   'use strict';
   // scrolling jumps instead of gliding when the reader asked for less motion
@@ -13,7 +10,7 @@
   var $ = function (id) {
     return document.getElementById(id);
   };
-  // Each book note has its own key. Daf notes share one object, keyed by daf id.
+  // each book note has its own key, daf notes share one object, keyed by daf id
   var BOOK_NOTE_KEY = /^iyun\.book\.(.+)\.([^.]+)\.(notes|writer)$/,
     DAF_NOTES_KEY = 'iyun.daf.notes',
     PNOTES_KEY = 'iyun.daf.pnotes.v1',
@@ -32,7 +29,7 @@
   function plural(n, word) {
     return n + ' ' + word + (n === 1 ? '' : 's');
   }
-  // A missing or corrupt value falls back to the given default.
+  // a missing or corrupt value falls back to the given default
   function read(key, fallback) {
     try {
       var v = JSON.parse(localStorage.getItem(key));
@@ -41,7 +38,7 @@
       return fallback;
     }
   }
-  // Returns false when the browser refuses the write, usually because storage is full.
+  // returns false when the browser refuses the write, usually b/c storage is full
   function write(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -67,14 +64,13 @@
     a.download = name;
     document.body.appendChild(a);
     a.click();
-    // Revoking straight away can cancel the download in some browsers.
+    // revoking straight away can cancel the download in some browsers
     setTimeout(function () {
       URL.revokeObjectURL(a.href);
       a.remove();
     }, 500);
   }
-  // Daf ids look like "2a" for Berakhot (the first tractate) or "shabbat-59b49f:3a" for the others.
-  // The six hex characters are an id suffix, so they are left out of the display name.
+  // daf ids look like "2a" for berakhot (the first tractate) or "shabbat-59b49f:3a" for the others, the six hex characters are an id suffix, so they are left out of the display name
   function dafLabel(id) {
     var colon = id.indexOf(':');
     if (colon < 0) return { name: 'Berakhot', daf: id };
@@ -90,7 +86,7 @@
     };
   }
 
-  // Book notes come from localStorage, one key per note. Blank notes are skipped.
+  // book notes come from localStorage, one key per note, blank notes are skipped
   function collectBookNotes() {
     var out = [];
     try {
@@ -118,7 +114,7 @@
     }
     return out;
   }
-  // Daf notes all live in one object, so each one becomes its own entry, marked with its dafId.
+  // daf notes all live in one object, so each one becomes its own entry, marked with its dafId
   function collectDafNotes() {
     var out = [],
       dafNotes = read(DAF_NOTES_KEY, {});
@@ -162,7 +158,7 @@
     } else localStorage.removeItem(note.key);
   }
 
-  // The loaded notes, and which of them are ticked for the sheet draft (keyed by note key).
+  // the loaded notes, and which of them are ticked for the sheet draft (keyed by note key)
   var notes = [],
     selected = {};
 
@@ -219,7 +215,7 @@
     area.rows = Math.min(10, Math.max(3, note.text.split('\n').length + 1));
     area.setAttribute('aria-label', 'Note for ' + note.label);
     area.style.marginTop = '8px';
-    // Saves on every keystroke, so closing the tab never loses text.
+    // saves on every keystroke, so closing the tab never loses text
     area.addEventListener('input', function () {
       saveNote(note, area.value);
     });
@@ -229,7 +225,7 @@
     card.append(head, area, details);
     return card;
   }
-  // The search is a plain case-insensitive match on the label or the text.
+  // the search is a plain case-insensitive match on the label or the text
   function matchesQuery(note, query) {
     return (
       !query ||
@@ -256,7 +252,7 @@
   $('q').addEventListener('input', renderNotes);
   $('noteFolder').onchange=$('noteTag').onchange=renderNotes;
 
-  // The JSON export carries a marker so that import only accepts files this site wrote.
+  // the json export carries a marker so that import only accepts files this site wrote
   function snapshot() {
     return {
       app: 'torah-study-notes',
@@ -285,8 +281,7 @@
     download('torah-study-notes.md', 'text/markdown', md);
   });
 
-  // Returns 'added' for a new note, 'merged' when it was appended to different existing text, or null when
-  // nothing changed. Existing text is never overwritten: imported text goes after a divider, so nothing is lost.
+  // returns 'added' for a new note, 'merged' when it was appended to different existing text, or null when nothing changed, existing text is never overwritten: imported text goes after a divider, so nothing is lost
   function importNote(n) {
     var hash = n.key.indexOf('#'),
       prefix = n.key.slice(0, hash > 0 ? hash : 0);
@@ -323,8 +318,7 @@
     if (hash > 0 && key.slice(0, hash) === DAF_NOTES_KEY) return !!read(DAF_NOTES_KEY, {})[key.slice(hash + 1)];
     return BOOK_NOTE_KEY.test(key) && !!read(key, '');
   }
-  // Merges a parsed export into this browser. Returns how many notes were added and how many were merged.
-  // Throws if the data is not an export from this site.
+  // merges a parsed export into this browser, returns how many notes were added and how many were merged, throws if the data is not an export from this site
   function importExport(data) {
     if (!data || data.app !== 'torah-study-notes' || !Array.isArray(data.notes))
       throw new Error('This is not a notes export from this site.');
@@ -338,7 +332,7 @@
       // the folder and tags come across whenever the note is here afterwards, including when the text was already identical and nothing needed adding (an export carried to a second device that has the same notes)
       if((result||hasNote(n.key)) && n.organization && typeof n.organization.folder==='string' && Array.isArray(n.organization.tags) && !organization()[n.key])storeMeta(n,n.organization.folder,n.organization.tags.filter(x=>typeof x==='string').join(','));
     });
-    // Only take the imported sheet draft if there is none here yet, so an import never replaces work in progress.
+    // only take the imported sheet draft if there is none here yet, so an import never replaces work in progress
     if (Array.isArray(data.sheetDraft) && !readDraft().length)
       write(SHEET_DRAFT_KEY, data.sheetDraft.slice(0, MAX_DRAFT_BLOCKS));
     // phrase notes merge by id (a note already here is kept as is), so an import never overwrites or duplicates
@@ -392,15 +386,15 @@
       .catch(function (e) {
         toast(e.message || 'Could not read that file.');
       });
-    // Clearing the value lets the same file be picked again later.
+    // clearing the value lets the same file be picked again later
     this.value = '';
   });
 
-  // The draft is a list of blocks (passages or free text) kept in localStorage until it is published.
+  // the draft is a list of blocks (passages or free text) kept in localStorage until it is published
   function readDraft() {
     return read(SHEET_DRAFT_KEY, []);
   }
-  // step is -1 to move a block up, or 1 to move it down.
+  // step is -1 to move a block up, or 1 to move it down
   function moveButton(blocks, index, step) {
     var btn = el('button', 'btn secondary', step < 0 ? '↑' : '↓');
     btn.type = 'button';
@@ -482,8 +476,7 @@
   $('sheetTitle').addEventListener('input', function () {
     write(SHEET_TITLE_KEY, $('sheetTitle').value);
   });
-  // starting points for a sheet: a list of prompts to fill in, each as a text block. They are study prompts to write under, not content about
-  // any text, so the author fills in every answer
+  // starting points for a sheet: a list of prompts to fill in, each as a text block, they are study prompts to write under, not content about any text, so the author fills in every answer
   var TEMPLATES = {
     hevruta: {
       title: 'Hevruta worksheet',
@@ -535,7 +528,7 @@
     write(SHEET_DRAFT_KEY, blocks);
     renderDraft();
   });
-  // Clearing also resets the title, since the title belongs to the draft.
+  // clearing also resets the title, since the title belongs to the draft
   $('clearDraft').addEventListener('click', function () {
     if (readDraft().length && !confirm('Clear the whole draft?')) return;
     write(SHEET_DRAFT_KEY, []);
@@ -562,7 +555,7 @@
     $('sheet').scrollIntoView({ behavior: smoothScroll() });
   });
 
-  // Published sheets are stored on the server, so this part needs the sync server and a signed-in account.
+  // published sheets are stored on the server, so this part needs the sync server and a signed-in account
   var cloud = window.IYUN_CLOUD;
   function publishedSheetCard(sheet) {
     var card = el('div', 'card'),
@@ -617,7 +610,7 @@
     copy.type = 'button';
     copy.style.marginLeft = '8px';
     copy.addEventListener('click', function () {
-      // Without clipboard access, show the link in the toast so it can be copied by hand.
+      // without clipboard access, show the link in the toast so it can be copied by hand
       (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(
         function () {
           toast('Link copied');
@@ -629,7 +622,7 @@
     });
     msg.appendChild(copy);
   }
-  // Returns the message to show when the draft cannot be published yet, or '' when it can.
+  // returns the message to show when the draft cannot be published yet, or '' when it can
   function publishProblem(title, blocks) {
     if (!cloud || !cloud.available)
       return 'Publishing is not available right now. Please try again in a moment.';
@@ -694,7 +687,7 @@
         msg.textContent = e.message;
       });
   });
-  // Without a server there is nothing to list, so say why instead of loading the list.
+  // without a server there is nothing to list, so say why instead of loading the list
   if (cloud)
     cloud.ready.then(function (c) {
       if (!c.available) {

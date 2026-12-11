@@ -1,6 +1,4 @@
-// Shared browser/Node validation for independently authored daf annotations.
-// Loaded by the reader in the browser and by the scripts under scripts/ through vm, so keep it
-// free of imports and DOM access beyond the window/globalThis check at the bottom.
+// shared browser/Node validation for independently authored daf annotations, loaded by the reader in the browser and by the scripts under scripts/ through vm, so keep it free of imports and dom access beyond the window/globalThis check at the bottom
 (function (root) {
   'use strict';
   var categories = ['statement', 'proof', 'attack', 'defense', 'question', 'answer'];
@@ -61,8 +59,7 @@
         if (!keys.includes(key)) errors.push('range ' + i + ': invalid exclusion ' + key);
       });
     });
-    // Drafts from a model can slip into splitting every stretch into the same width. Five
-    // equal-width ranges in a row look mechanical, so the draft is rejected for review.
+    // drafts from a model can slip into splitting every stretch into the same width, five equal-width ranges in a row look mechanical, so the draft is rejected for review
     if (annotation && annotation.generatedWith && annotation.ranges) {
       var repeated = 1,
         lastWidth = 0;

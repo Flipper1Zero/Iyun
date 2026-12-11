@@ -1,7 +1,4 @@
-// Holidays, fasts, Rosh Chodesh and the Omer count for any civil date, worked out in the browser from the built-in Hebrew calendar
-// (Intl, no calendar file and no network). The dates are for the diaspora (two days of yom tov), and a day runs from midnight, so
-// the evening that starts a holiday belongs to the day before. Fasts that fall on Shabbat are moved the way the halacha moves them.
-// In node this file exports the functions for the tests (scripts/calendar-test.mjs).
+// holidays, fasts, rosh chodesh and the omer count for any civil date, worked out in the browser from the built-in hebrew calendar (intl, no calendar file and no network), the dates are for the diaspora (two days of yom tov), and a day runs from midnight, so the evening that starts a holiday belongs to the day before, fasts that fall on shabbat are moved the way the halacha moves them, in node this file exports the functions for the tests (scripts/calendar-test.mjs)
 (function (root) {
   'use strict';
 
@@ -14,7 +11,7 @@
   var cache = {},
     cached = 0;
 
-  // y, m0 (0-11), d are the civil date. month is the English name, "Adar" in a plain year and "Adar I" or "Adar II" in a leap year
+  // y, m0 (0-11), d are the civil date, month is the english name, "Adar" in a plain year and "Adar I" or "Adar II" in a leap year
   function hebrewDate(y, m0, d) {
     var ms = Date.UTC(y, m0, d, 12);
     if (cache[ms]) return cache[ms];
@@ -39,7 +36,7 @@
     var s = shift(y, m0, d, n);
     return hebrewDate(s[0], s[1], s[2]);
   }
-  // the Omer is counted on the evening before, so "day N" here is the daytime that follows that count
+  // the omer is counted on the evening before, so "day N" here is the daytime that follows that count
   function omerDay(h) {
     if (h.month === 'Nisan' && h.day >= 16) return h.day - 15;
     if (h.month === 'Iyar') return 15 + h.day;
@@ -60,7 +57,7 @@
       if (n === 21) out.push('Hoshana Rabbah');
       if (n === 22) out.push('Shemini Atzeret');
       if (n === 23) out.push('Simchat Torah');
-      // Tzom Gedaliah is the 3rd, or the 4th when the 3rd is Shabbat
+      // tzom gedaliah is the 3rd, or the 4th when the 3rd is shabbat
       if ((n === 3 && h.weekday !== 6) || (n === 4 && h.weekday === 0))
         out.push('Fast of Gedaliah');
     }
@@ -71,10 +68,10 @@
       if (n === 10) out.push('Fast of the Tenth of Tevet');
     }
     if (m === 'Shevat' && n === 15) out.push('Tu BiShvat');
-    // Purim is in the last Adar: plain Adar in a regular year, Adar II in a leap year
+    // purim is in the last adar: plain adar in a regular year, adar ii in a leap year
     if (m === 'Adar II' || m === 'Adar') {
       if (n === 14) out.push('Purim');
-      // Taanit Esther is the 13th, or the Thursday before when the 13th is Shabbat
+      // taanit esther is the 13th, or the thursday before when the 13th is shabbat
       if ((n === 13 && h.weekday !== 6) || (n === 11 && h.weekday === 4))
         out.push('Fast of Esther');
     }
@@ -92,7 +89,7 @@
       out.push("Tisha B'Av");
     var o = omerDay(h);
     if (o) out.push('Day ' + o + ' of the Omer');
-    // Rosh Chodesh is the 1st of a month (not Tishri), and the 30th of a month that has thirty days
+    // rosh chodesh is the 1st of a month (not tishri), and the 30th of a month that has thirty days
     if (n === 1 && m !== 'Tishri') out.push('Rosh Chodesh ' + m);
     else if (n === 30) out.push('Rosh Chodesh (first of two days)');
     return out;

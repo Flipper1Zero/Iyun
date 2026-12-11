@@ -1,4 +1,4 @@
-// Shared book picker for the home page and both readers. Uses only the built local library.
+// shared book picker for the home page and both readers, uses only the built local library
 (function () {
   'use strict';
   const lib = window.IYUN_LIB,

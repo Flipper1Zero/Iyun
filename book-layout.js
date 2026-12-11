@@ -1,8 +1,4 @@
-// Printed-page layout for the general reader (book.html). Each row pairs a Hebrew verse,
-// mishnah, halakhah or paragraph with its English, and adds the commentary that the printed
-// edition sets beneath it (Targum and Rashi for Tanakh, Bartenura for Mishnah). Talmud has its
-// own page, gemara.html. The word and verse elements from book.js stay in place, because notes,
-// find, marks and Live depend on them.
+// printed-page layout for the general reader (book.html), each row pairs a hebrew verse, mishnah, halakhah or paragraph with its english, and adds the commentary that the printed edition sets beneath it (targum and rashi for tanakh, bartenura for mishnah), talmud has its own page, gemara.html, the word and verse elements from book.js stay in place, b/c notes, find, marks and live depend on them
 (function () {
   'use strict';
   var B = window.IYUN_BOOK,
@@ -12,7 +8,7 @@
       return document.getElementById(id);
     },
     root = $('bookText'),
-    // Incremented on every layout, so commentary that arrives late for an older layout is dropped.
+    // incremented on every layout, so commentary that arrives late for an older layout is dropped
     gen = 0;
 
   function el(tag, cls, text) {
@@ -31,12 +27,11 @@
       });
     return out;
   }
-  // Some commentaries keep their chapters under the default key ("") next to an Introduction.
+  // some commentaries keep their chapters under the default key ("") next to an introduction
   function chapters(node) {
     return Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null;
   }
-  // Hebrew letters for a number, as printed chapter and verse numbers. 15 and 16 are written
-  // as tet-vav and tet-zayin so that the spelling does not form a divine name.
+  // hebrew letters for a number, as printed chapter and verse numbers, 15 and 16 are written as tet-vav and tet-zayin so that the spelling does not form a divine name
   function heNum(n) {
     if (!(n > 0) || n > 999) return String(n);
     var h = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'],
@@ -49,7 +44,7 @@
     else s += t[Math.floor(r / 10)] + o[r % 10];
     return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
   }
-  // The layout follows the book's first category.
+  // the layout follows the book's first category
   function formatOf(rec) {
     var c = (rec.categories || [])[0] || '';
     if (c === 'Tanakh') return 'chumash';
@@ -57,10 +52,7 @@
     if (/^Halak/i.test(c)) return 'code';
     return 'prose';
   }
-  // Which printed style a book follows (artscroll-ish for chumash, vilna for halakhah etc), the
-  // format above only decides rows + commentary so this is just for how it looks.
-  // Checked against the real data: only base texts get a family, commentaries on them (Rishonim on Mishnah,
-  // Acharonim on Tanakh, Targum..) have rows that are comments not verses/mishnayot so they stay plain
+  // which printed style a book follows (artscroll-ish for chumash, vilna for halakhah etc), the format above only decides rows + commentary so this is just for how it looks, checked against the real data: only base texts get a family, commentaries on them (rishonim on mishnah, acharonim on tanakh, targum..) have rows that are comments not verses/mishnayot so they stay plain
   function familyOf(rec) {
     var cats = rec.categories || [],
       c = cats[0] || '';
@@ -80,14 +72,13 @@
     if (/^Responsa/i.test(c)) return 'responsa';
     return 'thought'; // chasidut, musar, jewish thought and anything else
   }
-  // Commentators in the order they are printed under Tanakh. Anything else ranks last.
+  // commentators in the order they are printed under tanakh, anything else ranks last
   var PRIORITY = ['Rashi', 'Bartenura', 'Ramban', 'Ibn Ezra', 'Sforno', 'Radak', 'Metzudat David'];
-  // "Rashi on Genesis" becomes "Rashi".
+  // "Rashi on Genesis" becomes "Rashi"
   function commentator(title) {
     return title.replace(/ on .*$/, '');
   }
-  // The one commentary set under each row: Bartenura for Mishnah, the best-ranked one for
-  // Tanakh, and none for the other formats.
+  // the one commentary set under each row: bartenura for mishnah, the best-ranked one for tanakh, and none for the other formats
   function pickCommentary(fmt, canonical) {
     var list = (lib.commentaries(canonical) || []).slice();
     if (fmt === 'mishnah')
@@ -106,15 +97,14 @@
     });
     return list[0] || null;
   }
-  // Onkelos for the Torah, Targum Jonathan for the Prophets. Returns null when neither is in the library.
+  // onkelos for the torah, targum jonathan for the prophets, returns null when neither is in the library
   function pickTargum(canonical) {
     var books = (lib.names && lib.names.books) || {},
       cand = ['Onkelos ' + canonical, 'Targum Jonathan on ' + canonical];
     for (var i = 0; i < cand.length; i++) if (books[cand[i]]) return cand[i];
     return null;
   }
-  // One commentary block. With boldLead, the text up to the first period or colon is bold,
-  // as the printed lead-in phrase is.
+  // one commentary block, with boldLead, the text up to the first period or colon is bold, as the printed lead-in phrase is
   function comment(cls, label, lines, boldLead) {
     var box = el('div', 'bk-comm ' + cls);
     var l = el('span', 'bk-label', label);
@@ -133,8 +123,7 @@
     });
     return box;
   }
-  // Loads one commentary for this section and adds it under each row that has text for it.
-  // Commentary is optional, so a failed load is ignored.
+  // loads one commentary for this section and adds it under each row that has text for it, commentary is optional, so a failed load is ignored
   function addCommentary(rows, item, spec, myGen) {
     if (!spec.title || item.i == null) return;
     lib.book(spec.title).then(
@@ -148,7 +137,7 @@
           if (!lines.length) return;
           var box = comment(spec.cls, spec.label, lines, spec.lead);
           if (row.mgBlock) {
-            // on the Mikraot Gedolot page the verse letter comes before each verse's text, the Targum sits beside its verse and Rashi goes in the block's two columns
+            // on the mikraot gedolot page the verse letter comes before each verse's text, the targum sits beside its verse and rashi goes in the block's two columns
             var letter = el('span', 'mg-letter', heNum(i + 1));
             letter.setAttribute('aria-hidden', 'true');
             box.insertBefore(letter, box.querySelector('p'));
@@ -179,8 +168,7 @@
     );
   }
 
-  // Lays out the section that book.js has just loaded. It runs again when book.js renders the
-  // words again (the nikud toggle), and does nothing until there are words to lay out.
+  // lays out the section that book.js has just loaded, it runs again when book.js renders the words again (the nikud toggle), and does nothing until there are words to lay out
   function layout() {
     var rec = B.rec;
     if (!rec || !B.segments.length) return;
@@ -198,7 +186,7 @@
     addCommentaries(rows, fmt, myGen);
   }
 
-  // Title line: the Hebrew name and chapter, as on a printed title page.
+  // title line: the hebrew name and chapter, as on a printed title page
   function renderHeading(rec) {
     var h1 = $('bookTitle'),
       numeric = /^\d+$/.test(B.section),
@@ -221,15 +209,14 @@
     h1.appendChild(el('span', 'bk-title-en', B.displayName + ' ' + B.section));
   }
 
-  // One row per verse: Hebrew on the right, English beside it, and an empty slot for the
-  // commentary. The verse element from book.js is moved into its row, not copied.
+  // one row per verse: hebrew on the right, english beside it, and an empty slot for the commentary, the verse element from book.js is moved into its row, not copied
   function buildRows(verses, fmt) {
     root.replaceChildren();
     return verses.map(function (v, i) {
       var row = el('div', 'bk-row');
       row.dataset.segment = i;
       var num = v.querySelector('.verse-num');
-      // Prose is numbered with Arabic numerals; the other formats use Hebrew letters.
+      // prose is numbered with arabic numerals; the other formats use hebrew letters
       if (num) num.textContent = fmt === 'prose' ? String(i + 1) : heNum(i + 1);
       var heBox = el('div', 'bk-he');
       heBox.appendChild(v);
@@ -244,9 +231,7 @@
     });
   }
 
-  // The Torah, Prophets and Writings are set as a Mikraot Gedolot page: a block of verses (to the next section break, at most eight)
-  // in large type with the Targum beside it, and Rashi in two columns across the whole width under them
-  // the rows from buildRows stay (notes, find and Live use their words); each block is a grid with the verses in one column, the Targum in the other and Rashi underneath
+  // the torah, prophets and writings are set as a mikraot gedolot page: a block of verses (to the next section break, at most eight) in large type with the targum beside it, and rashi in two columns across the whole width under them the rows from buildRows stay (notes, find and live use their words); each block is a grid with the verses in one column, the targum in the other and rashi underneath
   var BLOCK_MAX = 8;
   function pageRows(rows) {
     var hasTargum = !!pickTargum(B.canonical),
@@ -280,8 +265,7 @@
       root.appendChild(b.el);
     });
   }
-  // Adds the Targum (Tanakh only) and the main commentary under the rows. Both need the
-  // outline item's chapter index (item.i) to find the matching chapter in the commentary file.
+  // adds the targum (tanakh only) and the main commentary under the rows, both need the outline item's chapter index (item.i) to find the matching chapter in the commentary file
   function addCommentaries(rows, fmt, myGen) {
     var item = B.outline.filter(function (o) {
       return o.id === B.section;
@@ -312,10 +296,7 @@
     }
   }
 
-  // Shulchan Arukh has the Rema's glosses inline in the same seif after the Mechaber, each marked by
-  // the word הגה (checked on all 4 helkim: about 97% of those are right after a ":" or "."). Print sets them
-  // in smaller type starting on a new line, so that's what this does. Where a seif has 2+ glosses the data doesn't say where the
-  // Mechaber picks back up so there only the label + the new line are styled, the run itself stays normal
+  // shulchan arukh has the rema's glosses inline in the same seif after the mechaber, each marked by the word הגה (checked on all 4 helkim: about 97% of those are right after a ":" or "."), print sets them in smaller type starting on a new line, so that's what this does, where a seif has 2+ glosses the data doesn't say where the mechaber picks back up so there only the label + the new line are styled, the run itself stays normal
   function markRema(rows) {
     var cats = (B.rec && B.rec.categories) || [];
     if (document.body.dataset.family !== 'halakhah' || cats.join('/') !== 'Halakhah/Shulchan Arukh')
@@ -341,20 +322,20 @@
     });
   }
 
-  // Highlights the row for the line that book.js has selected.
+  // highlights the row for the line that book.js has selected
   function markActiveRow() {
     root.querySelectorAll('.bk-row').forEach(function (r) {
       r.classList.toggle('active', Number(r.dataset.segment) === B.active);
     });
   }
-  // Hides the English column when the translation box is unticked.
+  // hides the english column when the translation box is unticked
   function syncTranslation() {
     document.body.classList.toggle('bk-no-en', !$('translation').checked);
   }
 
   window.addEventListener('iyun:book-loaded', layout);
   window.addEventListener('iyun:book-segment', markActiveRow);
-  // book.js calls render() again when the nikud checkbox changes, which replaces the verses.
+  // book.js calls render() again when the nikud checkbox changes, which replaces the verses
   new MutationObserver(function () {
     if (root.querySelector(':scope > .verse')) layout();
   }).observe(root, { childList: true });

@@ -1,6 +1,4 @@
-// Sample text data for the markup demo page (markup.html).
-// Bereishit (Genesis) 1:1–5. Each word is a token so it can be individually marked.
-// `h` = pointed Hebrew (nikud shown/stripped via the Control Center), `en` = gloss.
+// sample text data for the markup demo page (markup.html), bereishit (genesis) 1:1–5, each word is a token so it can be individually marked, `h` = pointed hebrew (nikud shown/stripped via the control center), `en` = gloss
 
 window.IYUN_BOOK = {
   title: 'בְּרֵאשִׁית',
@@ -80,8 +78,7 @@ window.IYUN_BOOK = {
   ],
 };
 
-// Each palette is one way of marking up the text (a "lens"). Colors were picked
-// to stay readable in every theme.
+// each palette is one way of marking up the text (a "lens"), colors were picked to stay readable in every theme
 window.IYUN_PALETTES = [
   {
     id: 'dikduk',

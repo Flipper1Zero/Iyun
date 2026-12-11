@@ -1,12 +1,8 @@
-// Cloudflare Worker for the Iyun site, the hosted counterpart of server.js.
-// Data lives in D1, live events go through a Durable Object (Hub), and /api/* is the API.
-// Every other path is served from the R2 bucket bound as SITE.
-// Keep the API behaviour in step with server.js.
+// cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in D1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the R2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../progress.js';
 import shiur from '../shiur.js';
 const enc = new TextEncoder();
-// Small helpers: JSON responses, hex and base64url encoding, hashing and random tokens.
-// invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
+// small helpers: json responses, hex and base64url encoding, hashing and random tokens, invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
 const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
 const inviteCode = () =>
   [...crypto.getRandomValues(new Uint8Array(10))]
@@ -31,8 +27,7 @@ const b64url = (bytes) =>
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
-// Workers have no scrypt, so passwords are hashed with PBKDF2 here. server.js uses scrypt,
-// so a hash made by one server cannot be checked by the other.
+// workers have no scrypt, so passwords are hashed with PBKDF2 here, server.js uses scrypt, so a hash made by one server cannot be checked by the other
 async function hashPw(pw, saltHex) {
   const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
   return hex(
@@ -43,14 +38,14 @@ async function hashPw(pw, saltHex) {
     )
   );
 }
-// Compares strings in constant time, so a timing attack cannot reveal a secret.
+// compares strings in constant time, so a timing attack cannot reveal a secret
 function same(a, b) {
   if (a.length !== b.length) return false;
   let r = 0;
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
-// Reads and parses the JSON body. Bodies over about 256 KB are rejected.
+// reads and parses the json body, bodies over about 256 kb are rejected
 async function body(req) {
   const text = await req.text();
   if (text.length > 256000) throw Object.assign(Error('Request too large'), { status: 413 });
@@ -60,7 +55,7 @@ async function body(req) {
     throw Object.assign(Error('Invalid JSON'), { status: 400 });
   }
 }
-// Returns one cookie value from the Cookie header, or null.
+// returns one cookie value from the cookie header, or null
 function cookie(req, name) {
   for (const part of (req.headers.get('cookie') || '').split(';')) {
     const [k, ...v] = part.trim().split('=');
@@ -69,7 +64,7 @@ function cookie(req, name) {
   return null;
 }
 const COOKIE = 'iyun_session';
-// Returns the signed-in user for this request, or null.
+// returns the signed-in user for this request, or null
 async function currentUser(env, req) {
   const t = cookie(req, COOKIE);
   if (!t) return null;
@@ -81,8 +76,7 @@ async function currentUser(env, req) {
       .first()) || null
   );
 }
-// Creates a 30-day session and returns the sign-in response with the cookie set.
-// Only a hash of the token is stored, so a leaked database cannot be used to sign in.
+// creates a 30-day session and returns the sign-in response with the cookie set, only a hash of the token is stored, so a leaked database cannot be used to sign in
 async function startSession(env, u) {
   const token = b64url(crypto.getRandomValues(new Uint8Array(32))),
     expires = Date.now() + 30 * 86400e3;
@@ -98,15 +92,14 @@ async function startSession(env, u) {
     }
   );
 }
-// Rate limiter kept in D1. Returns true when the caller is over the limit.
-// Pass `who` to count by something other than the client IP.
+// rate limiter kept in D1, returns true when the caller is over the limit, pass `who` to count by something other than the client ip
 async function limited(env, req, scope, max = 12, windowMs = 60000, who) {
   const key = scope + ':' + (who || req.headers.get('cf-connecting-ip') || 'local'),
     now = Date.now();
   await env.DB.prepare('DELETE FROM attempts WHERE key=? AND ts<?')
     .bind(key, now - windowMs)
     .run();
-  // Occasionally delete old rows for every key, so the table does not grow without limit.
+  // occasionally delete old rows for every key, so the table does not grow without limit
   if (Math.random() < 0.02)
     await env.DB.prepare('DELETE FROM attempts WHERE ts<?')
       .bind(now - 3600000)
@@ -119,8 +112,7 @@ async function limited(env, req, scope, max = 12, windowMs = 60000, who) {
   return false;
 }
 const bad = (m) => Object.assign(Error(m), { status: 400 });
-// Sheets are stored as plain text because the client renders them with textContent.
-// Passage links are limited to our own book and gemara pages, so a sheet cannot send readers elsewhere.
+// sheets are stored as plain text b/c the client renders them with textContent, passage links are limited to our own book and gemara pages, so a sheet cannot send readers elsewhere
 function cleanSheet(d) {
   const title = String(d.title || '')
     .trim()
@@ -160,12 +152,12 @@ function cleanSheet(d) {
   if (serialized.length > 120000) throw bad('This sheet is too large.');
   return { title, json: serialized };
 }
-// Admin routes accept only the ADMIN_KEY secret, sent as a bearer token.
+// admin routes accept only the ADMIN_KEY secret, sent as a bearer token
 const adminOk = (env, req) =>
   !!env.ADMIN_KEY && same(req.headers.get('authorization') || '', 'Bearer ' + env.ADMIN_KEY);
-// Only our own book and gemara pages may be linked from shared content.
+// only our own book and gemara pages may be linked from shared content
 const safeUrl = (s) => (/^(book|gemara)\.html\?/.test(s) ? s : '');
-// True when at least one of the user's tabs has an open event stream.
+// true when at least one of the user's tabs has an open event stream
 async function isOnline(env, userId) {
   try {
     const r = await env.HUB.get(env.HUB.idFromName(userId)).fetch('https://hub/status');
@@ -174,14 +166,14 @@ async function isOnline(env, userId) {
     return false;
   }
 }
-// Pushes one event to every open tab of a user. Failures are ignored: a missed live update is acceptable.
+// pushes one event to every open tab of a user, failures are ignored: a missed live update is acceptable
 async function emit(env, userId, type, data) {
   const stub = env.HUB.get(env.HUB.idFromName(userId));
   await stub
     .fetch('https://hub/emit', { method: 'POST', body: JSON.stringify({ type, data }) })
     .catch(() => {});
 }
-// Room membership and ownership lookups.
+// room membership and ownership lookups
 const isMember = (env, rid, uid) =>
   env.DB.prepare('SELECT 1 AS x FROM room_members WHERE room_id=? AND user_id=?')
     .bind(rid, uid)
@@ -212,9 +204,7 @@ const roomUsers = async (env, rid) =>
     await env.DB.prepare('SELECT user_id FROM room_members WHERE room_id=?').bind(rid).all()
   ).results.map((x) => x.user_id);
 
-// Handles /api/* requests. Each route is matched by path and method, in the order below.
-// saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read
-// otherwise the merge runs again on the newer copy (node server doesnt need this, it reads + writes in one sync step)
+// handles /api/* requests, each route is matched by path and method, in the order below, saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read otherwise the merge runs again on the newer copy (node server doesnt need this, it reads + writes in one sync step)
 async function saveMerged(env, userId, key, incoming) {
   for (let attempt = 0; attempt < 30; attempt++) {
     const row = await env.DB.prepare(
@@ -298,7 +288,7 @@ async function api(req, env) {
         .toLowerCase(),
       password = String(d.password || '');
     const row = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(email).first();
-    // Hash even when the email is unknown, so response time does not reveal which accounts exist.
+    // hash even when the email is unknown, so response time does not reveal which accounts exist
     const actual = await hashPw(password, row?.salt || '00'.repeat(24)),
       expected = row?.hash || '00'.repeat(64);
     if (!row || !same(actual, expected)) return fail(401, 'Invalid email or password.');
@@ -316,7 +306,7 @@ async function api(req, env) {
       { 'set-cookie': COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure' }
     );
   }
-  // Sheets are public: anyone with the link can read one, and anyone can report one.
+  // sheets are public: anyone with the link can read one, and anyone can report one
   const sheetMatch = /^\/api\/sheets\/([0-9a-f]{12,40})(\/report)?$/.exec(p);
   if (sheetMatch && m === 'GET' && !sheetMatch[2]) {
     const row = await env.DB.prepare(
@@ -339,7 +329,7 @@ async function api(req, env) {
           ? 'This sheet is shared with a class you are not in.'
           : 'This sheet is shared with a class. Sign in to open it.'
       );
-    // Hidden sheets stay visible to their author and to the admin.
+    // hidden sheets stay visible to their author and to the admin
     if (row.hidden && !(me && me.id === row.user_id) && !adminOk(env, req))
       return fail(410, 'This sheet was hidden after reports and is waiting for review.');
     return json(200, {
@@ -358,7 +348,7 @@ async function api(req, env) {
     });
   }
   if (sheetMatch && sheetMatch[2] && m === 'POST') {
-    // Signed-out reporters are keyed by a hash of their IP, so one person can report a sheet only once.
+    // signed-out reporters are keyed by a hash of their ip, so one person can report a sheet only once
     const me = await currentUser(env, req),
       who = me
         ? 'u:' + me.id
@@ -382,15 +372,14 @@ async function api(req, env) {
       await env.DB.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?')
         .bind(row.id)
         .run();
-      // Three distinct reports hide the sheet until someone reviews it.
+      // three distinct reports hide the sheet until someone reviews it
       await env.DB.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3')
         .bind(row.id)
         .run();
     }
     return json(200, { ok: true });
   }
-  // Moderation needs the ADMIN_KEY secret. Without it these routes return 404, so they look absent.
-  // Private contact form: a safety report or a parent or school request. No sign-in needed. Only the admin key reads it.
+  // moderation needs the ADMIN_KEY secret, without it these routes return 404, so they look absent, private contact form: a safety report or a parent or school request, no sign-in needed, only the admin key reads it
   if (p === '/api/contact' && m === 'POST') {
     const who = 'ip:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 16);
     if (await limited(env, req, 'contact', 5, 3600e3, who))
@@ -493,10 +482,10 @@ async function api(req, env) {
     else return fail(400, 'Action must be hide, restore or delete.');
     return json(200, { ok: true });
   }
-  // Everything below needs a signed-in user.
+  // everything below needs a signed-in user
   const u = await currentUser(env, req);
   if (!u) return fail(401, 'Sign in to use this feature.');
-  // Everything the site holds about the signed-in user, as one JSON download. No password hash or salt.
+  // everything the site holds about the signed-in user, as one json download, no password hash or salt
   if (p === '/api/account/export' && m === 'GET') {
     const all = async (sql) => (await env.DB.prepare(sql).bind(u.id).all()).results,
       acct = await env.DB.prepare('SELECT email,name,created_at FROM users WHERE id=?')
@@ -564,15 +553,14 @@ async function api(req, env) {
       row = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
     if (!row || !same(await hashPw(String(d.password || ''), row.salt), row.hash))
       return fail(401, 'Password is incorrect.');
-    // Find the other members of rooms this user owns, so they can be told once the delete succeeds.
+    // find the other members of rooms this user owns, so they can be told once the delete succeeds
     const owned = (
       await env.DB.prepare('SELECT id FROM rooms WHERE owner_id=?').bind(u.id).all()
     ).results.map((x) => x.id);
     const mates = [];
     for (const rid of owned)
       for (const x of await roomUsers(env, rid)) if (x !== u.id) mates.push([x, rid]);
-    // Messages and owned rooms are not removed by a cascade from users, so delete them by hand.
-    // batch() runs the deletes in one transaction.
+    // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     await env.DB.batch([
       env.DB.prepare('DELETE FROM messages WHERE user_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
@@ -585,7 +573,7 @@ async function api(req, env) {
       { 'set-cookie': COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure' }
     );
   }
-  // Lists the signed-in user's own sheets, newest first.
+  // lists the signed-in user's own sheets, newest first
   if (p === '/api/sheets' && m === 'GET')
     return json(200, {
       sheets: (
@@ -626,8 +614,7 @@ async function api(req, env) {
       .run();
     return json(201, { id, url: '/s/' + id });
   }
-  // Questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too).
-  // The author sees every question on the sheet, a reader sees only their own and the replies to them.
+  // questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too), the author sees every question on the sheet, a reader sees only their own and the replies to them
   const sheetQ =
     /^\/api\/sheets\/([0-9a-f]{12,40})\/questions(?:\/([0-9a-f-]{36})(\/reply)?)?$/.exec(p);
   if (sheetQ) {
@@ -740,7 +727,7 @@ async function api(req, env) {
       ? json(200, { ok: true })
       : fail(404, 'No such sheet of yours.');
   }
-  // Per-user settings stored as key and value rows. Keys must be in the iyun. namespace.
+  // per-user settings stored as key and value rows, keys must be in the iyun, namespace
   if (p === '/api/state' && m === 'GET') {
     const rows = (
       await env.DB.prepare('SELECT key,value,updated_at FROM user_state WHERE user_id=?')
@@ -754,7 +741,7 @@ async function api(req, env) {
   if (p === '/api/state' && m === 'PUT') {
     const d = await body(req),
       key = String(d.key || '');
-    // Only keys in the iyun. namespace, and no control characters.
+    // only keys in the iyun, namespace, and no control characters
     if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
       return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
@@ -775,7 +762,7 @@ async function api(req, env) {
       .run();
     return json(200, { ok: true, updatedAt: now, value: merged });
   }
-  // Groups the signed-in user belongs to, with their role and member count.
+  // groups the signed-in user belongs to, with their role and member count
   if (p === '/api/rooms' && m === 'GET') {
     const rows = (
       await env.DB.prepare(
@@ -835,7 +822,7 @@ async function api(req, env) {
     );
     return json(200, { room: { id: room.id, name: room.name, code: room.code, mode: room.mode } });
   }
-  // Shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress.
+  // shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress
   const shiurMatch =
     /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status|grades)(?:\/([0-9a-f-]+))?)?$/.exec(
       p
@@ -907,9 +894,7 @@ async function api(req, env) {
     }
     if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
       if (!owner) return only();
-      // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
-      // calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the
-      // reply key out keeps whatever reply is there
+      // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
       const d = await body(req),
         hasReply = 'reply' in d,
         sent = String(d.reply || '')
@@ -1104,7 +1089,7 @@ async function api(req, env) {
     }
     return fail(404, 'Not found.');
   }
-  // Group routes: /api/rooms/:id, with optional /members, /live or /messages below it.
+  // group routes: /api/rooms/:id, with optional /members, /live or /messages below it
   const roomMatch =
     /^\/api\/rooms\/([0-9a-f-]+)(?:\/(members|live|messages|code)(?:\/([0-9a-f-]+)(?:\/(role))?)?)?$/.exec(
       p
@@ -1161,7 +1146,7 @@ async function api(req, env) {
         ),
       });
     }
-    // The owner can replace the invite code (stops a leaked code from adding anyone new). Members stay.
+    // the owner can replace the invite code (stops a leaked code from adding anyone new), members stay
     if (sub === 'code' && m === 'POST') {
       if (!(await isOwner(env, rid, u.id)))
         return fail(403, 'Only the group owner can change the invite code.');
@@ -1170,7 +1155,7 @@ async function api(req, env) {
       await env.DB.prepare('UPDATE rooms SET code=? WHERE id=?').bind(code, rid).run();
       return json(200, { ok: true, code });
     }
-    // The owner of a closed classroom can make a member a co-teacher, or a plain member again. Making one needs the site's CO_TEACHERS_ENABLED.
+    // the owner of a closed classroom can make a member a co-teacher, or a plain member again, making one needs the site's CO_TEACHERS_ENABLED
     if (sub === 'members' && uid && act === 'role' && m === 'POST') {
       if (!(await isOwner(env, rid, u.id)))
         return fail(403, 'Only the group owner can change roles.');
@@ -1216,7 +1201,7 @@ async function api(req, env) {
       );
       return json(200, { ok: true });
     }
-    // Tells every group member which passage the sender is reading.
+    // tells every group member which passage the sender is reading
     if (sub === 'live' && m === 'POST') {
       const d = await body(req),
         ref = String(d.ref || '').slice(0, 160),
@@ -1246,7 +1231,7 @@ async function api(req, env) {
       );
       return json(200, { ok: true });
     }
-    // Newest 100 messages, filtered by passage ref when one is given, returned oldest first.
+    // newest 100 messages, filtered by passage ref when one is given, returned oldest first
     if (sub === 'messages' && m === 'GET') {
       const ref = new URL(req.url).searchParams.get('ref'),
         rows = (
@@ -1299,7 +1284,7 @@ async function api(req, env) {
       signal: req.signal,
       headers: { 'x-user-id': u.id },
     });
-  // Sends a reading position to the user's own open tabs.
+  // sends a reading position to the user's own open tabs
   if (p === '/api/live' && m === 'POST') {
     const d = await body(req),
       ref = String(d.ref || '').slice(0, 160),
@@ -1309,7 +1294,7 @@ async function api(req, env) {
     await emit(env, u.id, 'live', { ref, segment });
     return json(200, { ok: true });
   }
-  // Optional AI answer about a passage. Off unless OPENAI_API_KEY is set.
+  // optional ai answer about a passage, off unless OPENAI_API_KEY is set
   if (p === '/api/ai' && m === 'POST') {
     if (!env.OPENAI_API_KEY) return fail(503, 'AI is not configured on this server.');
     // every answer is billed to the site's key, so each signed-in user gets a small hourly allowance
@@ -1349,8 +1334,7 @@ async function api(req, env) {
   }
   return fail(404, 'API route not found.');
 }
-// Static site: files live in the R2 bucket bound as SITE.
-// Content types for uploads, keyed by file extension.
+// static site: files live in the R2 bucket bound as site, content types for uploads, keyed by file extension
 const TYPES = {
   html: 'text/html; charset=utf-8',
   css: 'text/css; charset=utf-8',
@@ -1365,8 +1349,7 @@ const TYPES = {
   webmanifest: 'application/manifest+json',
   xml: 'application/xml; charset=utf-8',
 };
-// texts/names.json is the built library index. It is kept in memory for ten minutes per isolate.
-// If R2 has no copy, the last one loaded is kept and served.
+// texts/names.json is the built library index, it is kept in memory for ten minutes per isolate, if R2 has no copy, the last one loaded is kept and served
 let NAMES = null,
   NAMES_AT = 0;
 async function libraryIndex(env) {
@@ -1381,15 +1364,15 @@ async function libraryIndex(env) {
   NAMES_AT = Date.now();
   return NAMES;
 }
-// Drops the six-character content hash at the end of a file name.
+// drops the six-character content hash at the end of a file name
 const stripHash = (f) => f.replace(/-[0-9a-f]{6}$/, '');
-// Headers for the generated texts index. Public and cached briefly.
+// headers for the generated texts index, public and cached briefly
 const jsonHeaders = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'public, max-age=300',
   'access-control-allow-origin': '*',
 };
-// Directory URLs under /texts/ have no file behind them, so answer with a small JSON index instead of a 404.
+// directory urls under /texts/ have no file behind them, so answer with a small json index instead of a 404
 async function textsIndex(key, env) {
   const n = await libraryIndex(env);
   if (!n) return null;
@@ -1428,7 +1411,7 @@ async function textsIndex(key, env) {
     };
   return null;
 }
-// Security headers added to every static response.
+// security headers added to every static response
 const SECURITY = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -1437,8 +1420,7 @@ const SECURITY = {
   'content-security-policy':
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 };
-// Friendly 404 page for browsers. Inline, so serving it needs no R2 read.
-// the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
+// friendly 404 page for browsers, inline, so serving it needs no R2 read, the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
 const NOT_FOUND_PAGE =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Iyun</title>' +
   '<style>body{margin:0;min-height:100vh;background:#050a31;color:#e8ecff;font:16px/1.6 "Open Sans",system-ui,sans-serif}a{color:#8fc4ff}' +
@@ -1450,7 +1432,7 @@ const NOT_FOUND_PAGE =
   '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/gemara.html">Daf</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a><a href="/about.html">About</a></nav></header>' +
   '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
   '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main></body></html>';
-// Serves files from R2, plus the JSON index and lookups under /texts/.
+// serves files from R2, plus the json index and lookups under /texts/
 async function serveStatic(req, env) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405 });
@@ -1460,7 +1442,7 @@ async function serveStatic(req, env) {
   } catch {
     return new Response('Bad request', { status: 400 });
   }
-  // Keys starting with __ are reserved for internal routes like /__upload.
+  // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });
   if (key === 'texts/' || key === 'texts/b/' || key === 'texts/daf/' || key === 'texts') {
     const idx = await textsIndex(key === 'texts' ? 'texts/' : key, env);
@@ -1489,7 +1471,7 @@ async function serveStatic(req, env) {
     }
   }
   if (!obj) {
-    // Unknown texts paths get a JSON 404 that points at the index.
+    // unknown texts paths get a json 404 that points at the index
     if (key.startsWith('texts/'))
       return new Response(
         JSON.stringify({
@@ -1499,7 +1481,7 @@ async function serveStatic(req, env) {
         }),
         { status: 404, headers: { ...jsonHeaders, ...SECURITY, 'cache-control': 'no-store' } }
       );
-    // Browsers asking for a page get the HTML 404. Other requests get plain text.
+    // browsers asking for a page get the html 404, other requests get plain text
     const wantsHtml =
       /text\/html/.test(req.headers.get('accept') || '') || !/\.[a-z0-9]+$/i.test(key);
     return new Response(wantsHtml ? NOT_FOUND_PAGE : 'Not found', {
@@ -1517,13 +1499,13 @@ async function serveStatic(req, env) {
   headers.append('vary', 'accept-encoding');
   for (const [k, v] of Object.entries(SECURITY)) headers.set(k, v);
   if (!('body' in obj)) return new Response(null, { status: 304, headers });
-  // Files are uploaded already gzipped. encodeBody 'manual' stops Cloudflare from compressing them again.
+  // files are uploaded already gzipped, encodeBody 'manual' stops cloudflare from compressing them again
   return new Response(req.method === 'HEAD' ? null : obj.body, {
     headers,
     encodeBody: 'manual',
   });
 }
-// Used by scripts/upload-site.mjs to push the site into R2. Does nothing unless the UPLOAD_KEY secret is set.
+// used by scripts/upload-site.mjs to push the site into R2, does nothing unless the UPLOAD_KEY secret is set
 async function upload(req, env) {
   const auth = req.headers.get('authorization') || '';
   if (!env.UPLOAD_KEY || !same(auth, 'Bearer ' + env.UPLOAD_KEY))
@@ -1540,7 +1522,7 @@ async function upload(req, env) {
     const ext = key.split('.').pop().toLowerCase(),
       contentType = TYPES[ext] || 'application/octet-stream',
       contentEncoding = url.searchParams.get('enc') || undefined;
-    // sw.js must not be cached for long, or service worker updates stall.
+    // sw.js must not be cached for long, or service worker updates stall
     const cacheControl =
       key === 'sw.js'
         ? 'no-cache'
@@ -1561,7 +1543,7 @@ async function upload(req, env) {
   }
   return fail(405, 'Method not allowed.');
 }
-// Entry point. API calls, the upload hook and static files are routed from here.
+// entry point, api calls, the upload hook and static files are routed from here
 export default {
   async fetch(req, env) {
     const p = new URL(req.url).pathname;
@@ -1575,15 +1557,15 @@ export default {
     }
   },
 };
-// One Hub per user. It pushes server-sent events to all of that user's open tabs.
+// one hub per user, it pushes server-sent events to all of that user's open tabs
 export class Hub {
   constructor(state, env) {
-    // Open event streams for this user, one per tab.
+    // open event streams for this user, one per tab
     this.clients = new Set();
     this.env = env;
     this.uid = null;
   }
-  // Tell everyone who shares a group with this user that they came online or went offline.
+  // tell everyone who shares a group with this user that they came online or went offline
   async announce(online) {
     if (!this.uid) return;
     try {
@@ -1613,19 +1595,19 @@ export class Hub {
         )
       );
     } catch {
-      /* Presence is best effort, so a failure here must not break the request. */
+      /* presence is best effort, so a failure here must not break the request */
     }
   }
-  // Forgets a closed stream. When the last tab closes, the user is announced as offline.
+  // forgets a closed stream, when the last tab closes, the user is announced as offline
   drop(client) {
     clearInterval(client.ping);
     if (this.clients.delete(client) && this.clients.size === 0) this.announce(false);
   }
-  // Internal routes called by the Worker: /status, /subscribe (event stream) and /emit.
+  // internal routes called by the worker: /status, /subscribe (event stream) and /emit
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === '/status') {
-      // Ping every open stream now, so dead connections are noticed here and not at the next keep-alive.
+      // ping every open stream now, so dead connections are noticed here and not at the next keep-alive
       await Promise.all(
         [...this.clients].map((c) => c.w.write(enc.encode(': ping\n\n')).catch(() => this.drop(c)))
       );
@@ -1633,7 +1615,7 @@ export class Hub {
         headers: { 'content-type': 'application/json' },
       });
     }
-    // Opens a long-lived event stream for one tab.
+    // opens a long-lived event stream for one tab
     if (url.pathname === '/subscribe') {
       this.uid = req.headers.get('x-user-id') || this.uid;
       const { readable, writable } = new TransformStream(),
@@ -1642,7 +1624,7 @@ export class Hub {
         firstClient = this.clients.size === 0;
       this.clients.add(client);
       const send = (text) => w.write(enc.encode(text)).catch(() => this.drop(client));
-      // Keep-alive, so proxies do not close an idle stream.
+      // keep-alive, so proxies do not close an idle stream
       const ping = setInterval(() => send(': ping\n\n'), 25000);
       client.ping = ping;
       send(': connected\n\n');
@@ -1655,7 +1637,7 @@ export class Hub {
         headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache,no-transform' },
       });
     }
-    // Sends one event to every open stream of this user.
+    // sends one event to every open stream of this user
     if (url.pathname === '/emit') {
       const { type, data } = await req.json(),
         msg = 'event: ' + type + '\ndata: ' + JSON.stringify(data) + '\n\n';

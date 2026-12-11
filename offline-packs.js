@@ -1,6 +1,4 @@
-// offline tractates: a reader can save a whole tractate in the "iyun-packs" cache and sw.js reads it from there when theres no connection
-// texts/packs.json lists the files, the readers own files are shared by every saved tractate
-// exposed as window.IYUN_PACKS, and in node for the tests
+// offline tractates: a reader can save a whole tractate in the "iyun-packs" cache and sw.js reads it from there when theres no connection texts/packs.json lists the files, the readers own files are shared by every saved tractate exposed as window.IYUN_PACKS, and in node for the tests
 (function (root) {
   'use strict';
   var CACHE = 'iyun-packs';
@@ -32,8 +30,7 @@
     var base = env.base;
     var listPromise = null,
       queue = Promise.resolve();
-    // saving + removing run one at a time, across tabs too when the browser has web locks
-    // that way a removal or a failed download never deletes shared files another save is counting on
+    // saving + removing run one at a time, across tabs too when the browser has web locks that way a removal or a failed download never deletes shared files another save is counting on
     function exclusive(fn) {
       if (env.locks && env.locks.request)
         return env.locks.request('iyun-packs', function () {
@@ -179,8 +176,7 @@
         );
       });
     }
-    // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes
-    // if anything fails whatever this download added is removed again + the promise rejects
+    // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes if anything fails whatever this download added is removed again + the promise rejects
     function download(title, onProgress) {
       onProgress = onProgress || function () {};
       return exclusive(function () {

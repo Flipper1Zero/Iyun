@@ -1,6 +1,4 @@
-// questions, assignments + session recap for the open group (chavruta.html), the server side is in server.js / worker/index.js
-// teacher = the group owner. a student's progress on an assignment is only ever sent when they press the button (opt-in),
-// and the owner's list shows only those who did. everything typed is written w/ textContent, never innerHTML
+// questions, assignments + session recap for the open group (chavruta.html), the server side is in server.js / worker/index.js teacher = the group owner, a student's progress on an assignment is only ever sent when they press the button (opt-in), and the owner's list shows only those who did, everything typed is written w/ textContent, never innerHTML
 (function () {
   'use strict';
   var cloud = window.IYUN_CLOUD,
@@ -112,7 +110,7 @@
       af.append(f1, f2, f3, f4, ab, am);
       af.addEventListener('submit', function (e) {
         e.preventDefault();
-        // pressing Assign with nothing in the first box did nothing at all
+        // pressing assign with nothing in the first box did nothing at all
         if (!f1.value.trim()) {
           am.textContent = 'Write the passage to start from first, for example Berakhot 2a.';
           return;
@@ -138,8 +136,7 @@
       });
       a.appendChild(af);
     }
-    // a plain chavrusa group is not a class: the questions and assignments sit folded away for its members, and open
-    // for the group owner and in a closed classroom
+    // a plain chavrusa group is not a class: the questions and assignments sit folded away for its members, and open for the group owner and in a closed classroom
     var holder = panel;
     if (room.mode !== 'class' && !isOwner) {
       holder = el('details', 'sr-tools');
@@ -205,7 +202,7 @@
           item.append(head, el('div', null, x.body));
           if (x.reply) {
             var replyLine = el('div', 'sr-reply', 'Reply: ' + x.reply);
-            // a student sees a New marker on a reply they have not seen yet; it counts as seen once it has been on screen a few seconds
+            // a student sees a new marker on a reply they have not seen yet; it counts as seen once it has been on screen a few seconds
             if (!isOwner && !replySeen(x)) {
               replyLine.appendChild(el('span', 'sr-new', 'New'));
               setTimeout(function () {
@@ -272,8 +269,7 @@
       .catch(function () {});
   }
 
-  // the teacher's grading panel for one assignment: every student in the class with a grade box and a comment box. Nobody but the teachers and
-  // that one student sees a grade, and there are no averages, ranks or totals anywhere
+  // the teacher's grading panel for one assignment: every student in the class with a grade box and a comment box, nobody but the teachers and that one student sees a grade, and there are no averages, ranks or totals anywhere
   function gradesPanel(x) {
     var box = el('div', 'sr-grades'),
       list = el('div'),

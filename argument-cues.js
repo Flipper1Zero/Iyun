@@ -1,6 +1,4 @@
-// Conservative cues read from the opening words of a translated line. Loaded by the reader in
-// the browser and by scripts/ through vm. A cue describes the first move in that line; it is
-// not a word-level daf annotation.
+// conservative cues read from the opening words of a translated line, loaded by the reader in the browser and by scripts/ through vm, a cue describes the first move in that line; it is not a word-level daf annotation
 (function (root) {
   'use strict';
   var rules = [
@@ -57,7 +55,7 @@
           var target = onlyHebrew(word);
           if (!target) return;
           total++;
-          // Editions sometimes insert a verse reference mid-phrase, so skip up to a few tokens.
+          // editions sometimes insert a verse reference mid-phrase, so skip up to a few tokens
           for (var k = cursor; k < Math.min(tokens.length, cursor + 6); k++) {
             if (onlyHebrew(tokens[k].h) === target) {
               if (first < 0) first = k;
@@ -71,8 +69,7 @@
       return { range: first < 0 ? null : [first, last], score: total ? matched / total : 0 };
     });
   }
-  // Stock Talmudic phrases that work even when a line has no English translation.
-  // We mark only the phrase itself, not the argument that comes after it.
+  // stock talmudic phrases that work even when a line has no english translation, we mark only the phrase itself, not the argument that comes after it
   var hebrewFormulas = [
     { words: ['מיתיבי'], role: 'attack', meaning: 'An objection is raised' },
     { words: ['מתקיף', 'לה'], role: 'attack', meaning: 'A challenge is raised' },

@@ -1,5 +1,4 @@
-// the verb stems practice page (verbs.html): a verse with one verb marked, four stems to choose from, then the answer with the full grammar
-// logic is in verb-drill.js; the data is the library's Hebrew (texts/b) and the Open Scriptures grammar tags (texts/oshb)
+// the verb stems practice page (verbs.html): a verse with one verb marked, four stems to choose from, then the answer with the full grammar logic is in verb-drill.js; the data is the library's hebrew (texts/b) and the open scriptures grammar tags (texts/oshb)
 (function () {
   'use strict';
   var A = window.IYUN_OSHB_ALIGN,

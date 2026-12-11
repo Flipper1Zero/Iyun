@@ -1,5 +1,4 @@
-// learning progress inside the daf reader, saves where the reader is + marks an amud learned by hand or after a few min of active reading
-// (tab showing + a scroll, tap or key in the last minute), progress itself is kept by progress.js
+// learning progress inside the daf reader, saves where the reader is + marks an amud learned by hand or after a few min of active reading (tab showing + a scroll, tap or key in the last minute), progress itself is kept by progress.js
 (function () {
   'use strict';
   var P = window.IYUN_PROGRESS,

@@ -1,6 +1,4 @@
-// reads a typed daf like "Shabbat 10a", "Berachot 2b", "שבת י." or "בבא מציעא נט:" and works out the tractate + daf
-// in hebrew a period = amud a and a colon = amud b (thats how its usually written)
-// every bavli tractate w/ a vilna daf is listed below w/ its range, so a daf that doesnt exist gets a real message instead of a blank page
+// reads a typed daf like "Shabbat 10a", "Berachot 2b", "שבת י." or "בבא מציעא נט:" and works out the tractate + daf in hebrew a period = amud a and a colon = amud b (thats how its usually written) every bavli tractate w/ a vilna daf is listed below w/ its range, so a daf that doesnt exist gets a real message instead of a blank page
 (function (root) {
   'use strict';
   // [name the reader uses, hebrew name, first daf, last daf, other spellings + abbreviations]
@@ -56,8 +54,7 @@
     ['Niddah', 'נדה', '2a', '73a', ['Nidah', 'Nida', 'נידה']],
   ];
 
-  // latin names get compared w/o spaces, apostrophes or doubled letters, and kh is read as ch
-  // so "Bava Metzia", "bavametzia" and "Bava-Metzia" all match
+  // latin names get compared w/o spaces, apostrophes or doubled letters, and kh is read as ch so "Bava Metzia", "bavametzia" and "Bava-Metzia" all match
   function latinKey(s) {
     return String(s)
       .toLowerCase()
@@ -159,9 +156,7 @@
     return mark === 'b' || mark === 'ב' || mark === ':' ? 'b' : 'a';
   }
 
-  // null = not a cite we understand (or a tractate thats not in opts.tractates)
-  // otherwise { tractate, daf } and also an error msg if the daf is out of range
-  // a bare daf like "10a" uses opts.current, a tractate name on its own goes to its first daf
+  // null = not a cite we understand (or a tractate thats not in opts.tractates) otherwise { tractate, daf } and also an error msg if the daf is out of range a bare daf like "10a" uses opts.current, a tractate name on its own goes to its first daf
   function parseDafJump(input, opts) {
     opts = opts || {};
     var known = opts.tractates || [];
@@ -181,8 +176,7 @@
         daf = part;
       }
     }
-    // just a tractate name or abbreviation ("Shabbat", ב"ק) opens its first daf
-    // has to come before the bare daf check, b/c otherwise ב"ק reads as a daf number (102a)
+    // just a tractate name or abbreviation ("Shabbat", ב"ק) opens its first daf has to come before the bare daf check, b/c otherwise ב"ק reads as a daf number (102a)
     if (!tractate) {
       var only = resolveTractate(raw);
       if (only && INFO[only]) {

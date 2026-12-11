@@ -1,6 +1,4 @@
-// the argument palette and the empty default marks, which every tractate's reader needs
-// daf-data.js (Berakhot, 1.6 MB) defines the same two lines; every other tractate loads only this file, so a phone is not sent Berakhot to read Shabbat
-// scripts/daf-load-test.mjs fails when the two files disagree, so a change to the palette goes in both
+// the argument palette and the empty default marks, which every tractate's reader needs daf-data.js (berakhot, 1.6 mb) defines the same two lines; every other tractate loads only this file, so a phone is not sent berakhot to read shabbat scripts/daf-load-test.mjs fails when the two files disagree, so a change to the palette goes in both
 
 window.IYUN_PALETTE = {
  "name": "Shakla v'Tarya",
@@ -38,5 +36,5 @@ window.IYUN_PALETTE = {
  ]
 };
 
-// Other dapim get their default marks from annotations/*.json (see daf-loader.js).
+// other dapim get their default marks from annotations/*.json (see daf-loader.js)
 window.IYUN_DEFAULT_MARKS = {};

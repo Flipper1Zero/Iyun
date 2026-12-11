@@ -1,7 +1,4 @@
-// A starter glossary of the words and phrases that come back on almost every page of the Gemara, for beginners. Short plain glosses, not a
-// dictionary: what a word does depends on where it stands, so the page says to check with a teacher. Each entry: the Hebrew or Aramaic,
-// how it is said, and what it means. The dictionary card shows a one-line version above the Jastrow entry when the word tapped is one of these.
-// In node this file exports the functions for the tests (scripts/glossary-test.mjs).
+// a starter glossary of the words and phrases that come back on almost every page of the gemara, for beginners, short plain glosses, not a dictionary: what a word does depends on where it stands, so the page says to check with a teacher, each entry: the hebrew or aramaic, how it is said, and what it means, the dictionary card shows a one-line version above the jastrow entry when the word tapped is one of these, in node this file exports the functions for the tests (scripts/glossary-test.mjs)
 (function (root) {
   'use strict';
   var ENTRIES = [

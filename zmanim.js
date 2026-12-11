@@ -1,8 +1,4 @@
-// Halachic times (zmanim) for a place and a day, calculated in the browser from the position of the sun, with no network and no data file.
-// The position comes from the public-domain NOAA solar equations (the same ones as the NOAA solar calculator). Every time says which
-// opinion it uses, because customs differ: a "proportional hour" (shaah zmanit) is one twelfth of the day from sunrise to sunset (the Gra),
-// or from 72 minutes before sunrise to 72 minutes after sunset (the Magen Avraham). Times are for convenience and are not a ruling.
-// In node this file exports the functions for the tests (scripts/zmanim-test.mjs).
+// halachic times (zmanim) for a place and a day, calculated in the browser from the position of the sun, with no network and no data file, the position comes from the public-domain noaa solar equations (the same ones as the noaa solar calculator), every time says which opinion it uses, b/c customs differ: a "proportional hour" (shaah zmanit) is one twelfth of the day from sunrise to sunset (the gra), or from 72 minutes before sunrise to 72 minutes after sunset (the magen avraham), times are for convenience and are not a ruling, in node this file exports the functions for the tests (scripts/zmanim-test.mjs)
 (function (root) {
   'use strict';
 
@@ -10,7 +6,7 @@
     DEG = 180 / Math.PI;
 
   function julianDay(y, m0, d) {
-    // julian day number of 12:00 UTC on that civil date
+    // julian day number of 12:00 utc on that civil date
     var Y = y,
       M = m0 + 1;
     if (M <= 2) {
@@ -48,8 +44,7 @@
           1.25 * e * e * Math.sin(2 * m * RAD));
     return { decl: decl, eq: eq };
   }
-  // solar noon and the hour angle at which the sun is `zenith` degrees from straight up, in minutes after 00:00 UTC of the civil date
-  // (the date as it is at that place, so a result can be negative or past 1440 far from Greenwich). Null when the sun never gets there
+  // solar noon and the hour angle at which the sun is `zenith` degrees from straight up, in minutes after 00:00 utc of the civil date (the date as it is at that place, so a result can be negative or past 1440 far from greenwich), null when the sun never gets there
   function at(y, m0, d, lat, lon, zenith) {
     var jd = julianDay(y, m0, d) - lon / 360,
       s = sun(jd),
@@ -66,7 +61,7 @@
   function toDate(y, m0, d, minutes) {
     return new Date(Date.UTC(y, m0, d) + Math.round(minutes * 60000));
   }
-  // the rising (before: true) or setting time of the sun at that zenith angle, as a Date, or null
+  // the rising (before: true) or setting time of the sun at that zenith angle, as a date, or null
   function event(y, m0, d, lat, lon, zenith, rising) {
     var r = at(y, m0, d, lat, lon, zenith);
     if (r.hour === null) return null;
@@ -76,8 +71,7 @@
   // refraction and the size of the sun's disc put the top edge of the sun on the horizon at 90.833 degrees from straight up
   var HORIZON = 90.833;
 
-  // all the times for one civil date at a place. lat north and lon east are in degrees. Every value is a Date or null (the sun does not
-  // rise or set, or the angle is never reached, for instance in the far north in summer)
+  // all the times for one civil date at a place, lat north and lon east are in degrees, every value is a date or null (the sun does not rise or set, or the angle is never reached, for instance in the far north in summer)
   function zmanim(y, m0, d, lat, lon) {
     var sunrise = event(y, m0, d, lat, lon, HORIZON, true),
       sunset = event(y, m0, d, lat, lon, HORIZON, false),
@@ -107,8 +101,7 @@
     return out;
   }
 
-  // the list shown to people: key, label (which says the opinion), and how to round. A deadline (the last time to do something) is rounded
-  // down to the minute and a start rounded up, so nobody is told they have a minute they do not have
+  // the list shown to people: key, label (which says the opinion), and how to round, a deadline (the last time to do something) is rounded down to the minute and a start rounded up, so nobody is told they have a minute they do not have
   var LIST = [
     { key: 'alos', label: 'Dawn (alot hashachar), sun 16.1° below the horizon', round: 'up' },
     {
@@ -151,7 +144,7 @@
     },
     { key: 'tzeitRt', label: 'Nightfall, Rabbeinu Tam (72 minutes after sunset)', round: 'up' },
   ];
-  // a Date as hh:mm in a time zone (an IANA name such as Asia/Jerusalem), rounded the way the list says
+  // a date as hh:mm in a time zone (an iana name such as Asia/Jerusalem), rounded the way the list says
   function clock(date, tz, round) {
     var ms = date.getTime(),
       rounded =
@@ -168,7 +161,7 @@
     }).format(new Date(rounded));
   }
 
-  // places to pick from, so nobody has to look up coordinates (these are the centres of the cities, to two decimals, and their IANA time zones)
+  // places to pick from, so nobody has to look up coordinates (these are the centres of the cities, to two decimals, and their iana time zones)
   var PLACES = [
     ['Jerusalem', 31.77, 35.21, 'Asia/Jerusalem'],
     ['Tel Aviv', 32.08, 34.78, 'Asia/Jerusalem'],

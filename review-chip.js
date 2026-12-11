@@ -1,7 +1,4 @@
-// one steady badge for how far the shakla v'tarya markup on this daf has been checked, instead of repeating a warning on every
-// tap. states come only from data the build already has: IYUN_ANNOTATION_STATUS (draft | reviewed), IYUN_AI_CHECK (an ai check that
-// still applies to this draft) + the record's reviewer/reviewedAt. an ai check is never shown as a person's review.
-// all text goes in w/ textContent
+// one steady badge for how far the shakla v'tarya markup on this daf has been checked, instead of repeating a warning on every tap, states come only from data the build already has: IYUN_ANNOTATION_STATUS (draft | reviewed), IYUN_AI_CHECK (an ai check that still applies to this draft) + the record's reviewer/reviewedAt, an ai check is never shown as a person's review, all text goes in w/ textContent
 (function () {
   'use strict';
   var LADDER = [

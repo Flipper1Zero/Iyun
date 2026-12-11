@@ -1,9 +1,4 @@
-// Lines up the words of a verse as the reader shows them with the words of the Open Scriptures Hebrew Bible data (texts/oshb/<Book>.json).
-// The reader splits on spaces, so two words joined by a maqaf are one tap, while the data has them apart and keeps a prefix such as ב or ה
-// inside its word. Both sides are compared as bare consonants: a token is matched to the next data words whose letters, joined, are exactly the token.
-// When a verse does not line up word for word (the two sources disagree on a spelling or a verse number), nothing is returned for it,
-// so the card says nothing instead of showing the grammar of a different word.
-// In node this file exports the functions for the tests (scripts/oshb-align-test.mjs).
+// lines up the words of a verse as the reader shows them with the words of the open scriptures hebrew bible data (texts/oshb/<Book>.json), the reader splits on spaces, so two words joined by a maqaf are one tap, while the data has them apart and keeps a prefix such as ב or ה inside its word, both sides are compared as bare consonants: a token is matched to the next data words whose letters, joined, are exactly the token, when a verse does not line up word for word (the two sources disagree on a spelling or a verse number), nothing is returned for it, so the card says nothing instead of showing the grammar of a different word, in node this file exports the functions for the tests (scripts/oshb-align-test.mjs)
 (function (root) {
   'use strict';
   function letters(s) {
@@ -40,8 +35,7 @@
     }
     return di === dataWords.length ? out : null;
   }
-  // the data words behind one tap. rawIndex counts the pieces of the verse as the reader splits it on spaces, section markers included,
-  // so it is turned into a count of real words first. null when the tapped piece is not a word or the verse does not line up
+  // the data words behind one tap, rawIndex counts the pieces of the verse as the reader splits it on spaces, section markers included, so it is turned into a count of real words first, null when the tapped piece is not a word or the verse does not line up
   function at(verseText, dataWords, rawIndex) {
     var raw = String(verseText).split(/\s+/).filter(Boolean);
     if (rawIndex < 0 || rawIndex >= raw.length) return null;
@@ -54,7 +48,7 @@
     var groups = align(verseText, dataWords);
     return groups ? groups[n] || null : null;
   }
-  // the library's book titles (Sefaria's) and the names of the data files
+  // the library's book titles (sefaria's) and the names of the data files
   var BOOKS = {
     Genesis: 'Gen',
     Exodus: 'Exod',

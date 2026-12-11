@@ -1,7 +1,4 @@
-// Node server for Iyun. It mirrors the Cloudflare Worker API so the site can run on a
-// plain machine: it serves the static files and the /api routes, and keeps its data in
-// one SQLite file. Settings come from HOST, PORT, IYUN_DATA_DIR, ADMIN_KEY,
-// OPENAI_API_KEY and OPENAI_MODEL.
+// node server for iyun, it mirrors the cloudflare worker api so the site can run on a plain machine: it serves the static files and the /api routes, and keeps its data in one sqlite file, settings come from host, port, IYUN_DATA_DIR, ADMIN_KEY, OPENAI_API_KEY and OPENAI_MODEL
 'use strict';
 const http = require('node:http'),
   fs = require('node:fs'),
@@ -20,7 +17,7 @@ const storeDir = process.env.IYUN_DATA_DIR || path.join(root, 'data');
 fs.mkdirSync(storeDir, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(path.join(storeDir, 'iyun.sqlite'));
 db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
-// Every statement uses IF NOT EXISTS, so running them on each start is safe.
+// every statement uses if not exists, so running them on each start is safe
 [
   'CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,created_at TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL)',
@@ -104,7 +101,7 @@ const coTeachersEnabled = () => process.env.CO_TEACHERS_ENABLED === '1';
 // grades are assessment data about students, so recording one needs the site to opt in (existing grades stay visible to their student if it is turned off)
 const gradesEnabled = () => process.env.GRADES_ENABLED === '1';
 
-// Content types for the static files we serve.
+// content types for the static files we serve
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -121,11 +118,11 @@ const mime = {
 };
 const CLEAR_SESSION_COOKIE = 'iyun_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0';
 
-// Kept in memory: open event streams per user, and recent request times for rate limits.
+// kept in memory: open event streams per user, and recent request times for rate limits
 const events = new Map(),
   attempts = new Map();
 
-// Runs the work in one SQLite transaction. Any error rolls everything back and is rethrown.
+// runs the work in one sqlite transaction, any error rolls everything back and is rethrown
 function inTransaction(work) {
   db.exec('BEGIN');
   try {
@@ -154,8 +151,7 @@ function send(res, status, data, headers = {}) {
 function error(res, status, message) {
   send(res, status, { error: message });
 }
-// Reads the request body as JSON. An empty body counts as {}. Reading stops as soon as
-// the body passes 256 KB, so a large upload is refused early.
+// reads the request body as json, an empty body counts as {}, reading stops as soon as the body passes 256 kb, so a large upload is refused early
 async function body(req) {
   const chunks = [];
   let size = 0;
@@ -170,8 +166,7 @@ async function body(req) {
     throw Object.assign(Error('Invalid JSON'), { status: 400 });
   }
 }
-// Session tokens are stored only as SHA-256 hashes, so a copy of the database cannot be
-// used to sign in.
+// session tokens are stored only as SHA-256 hashes, so a copy of the database cannot be used to sign in
 function sha(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
@@ -183,7 +178,7 @@ function cookie(req) {
       .filter((x) => x.length === 2)
   );
 }
-// Returns the signed-in user for this request, or null. Expired sessions do not count.
+// returns the signed-in user for this request, or null, expired sessions do not count
 function user(req) {
   const token = cookie(req).iyun_session;
   if (!token) return null;
@@ -195,13 +190,13 @@ function user(req) {
       .get(sha(token), Date.now()) || null
   );
 }
-// Like user(), but sends a 401 when nobody is signed in.
+// like user(), but sends a 401 when nobody is signed in
 function requireUser(req, res) {
   const u = user(req);
   if (!u) error(res, 401, 'Sign in to use this feature.');
   return u;
 }
-// Starts a 30-day session and sets its cookie.
+// starts a 30-day session and sets its cookie
 function setSession(req, res, u) {
   const token = crypto.randomBytes(32).toString('base64url'),
     expires = Date.now() + 30 * 86400e3;
@@ -224,8 +219,7 @@ function setSession(req, res, u) {
     }
   );
 }
-// Sends an event to every open stream of one user. A stream that fails to write is
-// skipped here, and its close handler removes it.
+// sends an event to every open stream of one user, a stream that fails to write is skipped here, and its close handler removes it
 function emit(userId, type, data) {
   for (const res of events.get(userId) || []) {
     try {
@@ -236,7 +230,7 @@ function emit(userId, type, data) {
 function roomMember(roomId, userId) {
   return db.prepare('SELECT 1 FROM room_members WHERE room_id=? AND user_id=?').get(roomId, userId);
 }
-// The groups a user belongs to, with their role and member count.
+// the groups a user belongs to, with their role and member count
 function roomList(userId) {
   return db
     .prepare(
@@ -273,8 +267,7 @@ function roomUsers(roomId) {
     .all(roomId)
     .map((x) => x.user_id);
 }
-// Sliding-window rate limit. Each allowed hit is kept as a timestamp, and once `max`
-// hits fall inside the window, further hits are refused.
+// sliding-window rate limit, each allowed hit is kept as a timestamp, and once `max` hits fall inside the window, further hits are refused
 function limiter(key, max = 12, windowMs = 60000) {
   const now = Date.now(),
     recent = (attempts.get(key) || []).filter((t) => now - t < windowMs);
@@ -283,14 +276,13 @@ function limiter(key, max = 12, windowMs = 60000) {
   attempts.set(key, recent);
   return true;
 }
-// Builds a validation error. api() sends any error with a status as that HTTP status.
+// builds a validation error, api() sends any error with a status as that http status
 const bad = (message) => Object.assign(Error(message), { status: 400 });
-// Passage links may only point at our own book or gemara pages, so a shared sheet
-// cannot send readers to another site.
+// passage links may only point at our own book or gemara pages, so a shared sheet cannot send readers to another site
 function passageUrl(value) {
   return /^(book|gemara)\.html\?/.test(value) ? value : '';
 }
-// Sheets are stored as plain text, because the client renders them with textContent.
+// sheets are stored as plain text, b/c the client renders them with textContent
 function cleanNote(b) {
   const text = String(b.text || '')
     .trim()
@@ -331,15 +323,14 @@ function cleanSheet(d) {
   if (json.length > 120000) throw bad('This sheet is too large.');
   return { title, json };
 }
-// Checks the ref and segment of a passage position. Returns null when either is invalid.
+// checks the ref and segment of a passage position, returns null when either is invalid
 function passagePosition(d) {
   const ref = String(d.ref || '').slice(0, 160),
     segment = Number(d.segment);
   if (!ref || !Number.isInteger(segment) || segment < 0 || segment > 100000) return null;
   return { ref, segment };
 }
-// A user counts as online while they have at least one open event stream. When that
-// changes, everyone who shares a group with them is told.
+// a user counts as online while they have at least one open event stream, when that changes, everyone who shares a group with them is told
 const isOnline = (id) => (events.get(id)?.size || 0) > 0;
 function announcePresence(userId, online) {
   const groupmates = db
@@ -352,9 +343,7 @@ function announcePresence(userId, online) {
     if (row.mode !== 'class' || roomTeacher(row.rid, row.id) || roomTeacher(row.rid, userId))
       emit(row.id, 'presence', { userId, online });
 }
-// Admin routes need ADMIN_KEY to be set and sent as a bearer token. Without a key they
-// answer 404, so they do not reveal that they exist.
-// compares sha256 digests with timingSafeEqual, b/c a plain === leaks how many leading characters matched
+// admin routes need ADMIN_KEY to be set and sent as a bearer token, without a key they answer 404, so they do not reveal that they exist, compares sha256 digests with timingSafeEqual, b/c a plain === leaks how many leading characters matched
 const adminOk = (req) => {
   if (!process.env.ADMIN_KEY) return false;
   const want = crypto.createHash('sha256').update('Bearer ' + process.env.ADMIN_KEY).digest(),
@@ -362,7 +351,7 @@ const adminOk = (req) => {
   return crypto.timingSafeEqual(want, got);
 };
 
-// Routes everything under /api/. Public routes come first. The rest need a signed-in user.
+// routes everything under /api/, public routes come first, the rest need a signed-in user
 async function api(req, res, url) {
   const method = req.method,
     pathname = url.pathname;
@@ -380,7 +369,7 @@ async function api(req, res, url) {
   if (pathname === '/api/auth/signin' && method === 'POST') return signIn(req, res);
   if (pathname === '/api/auth/signout' && method === 'POST') return signOut(req, res);
 
-  // Shared sheets are public: anyone with the link can read one, and anyone can report one.
+  // shared sheets are public: anyone with the link can read one, and anyone can report one
   const sheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})(\/report)?$/.exec(pathname);
   if (sheetRoute && method === 'GET' && !sheetRoute[2]) return readSheet(req, res, sheetRoute[1]);
   if (sheetRoute && sheetRoute[2] && method === 'POST') return reportSheet(req, res, sheetRoute[1]);
@@ -474,8 +463,7 @@ async function signIn(req, res) {
       .toLowerCase(),
     password = String(d.password || '');
   const row = db.prepare('SELECT * FROM users WHERE email=?').get(email),
-    // An unknown email still runs scrypt, against a dummy salt, so response time does not
-    // reveal whether the account exists.
+    // an unknown email still runs scrypt, against a dummy salt, so response time does not reveal whether the account exists
     salt = row?.salt || '00000000000000000000000000000000',
     expected = row?.hash || '00'.repeat(64),
     actual = (await scrypt(password, salt, 64)).toString('hex');
@@ -490,7 +478,7 @@ function signOut(req, res) {
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 
-// Returns a shared sheet. Hidden sheets are visible only to their author and the admin.
+// returns a shared sheet, hidden sheets are visible only to their author and the admin
 function readSheet(req, res, id) {
   const row = db
     .prepare(
@@ -531,10 +519,10 @@ function readSheet(req, res, id) {
   });
 }
 
-// Anyone can report a sheet. Three distinct reporters hide it until an admin reviews it.
+// anyone can report a sheet, three distinct reporters hide it until an admin reviews it
 async function reportSheet(req, res, id) {
   const me = user(req),
-    // Signed-out reporters are keyed by a hashed IP, so one person can only report a sheet once.
+    // signed-out reporters are keyed by a hashed ip, so one person can only report a sheet once
     who = me ? 'u:' + me.id : 'ip:' + sha(String(req.socket.remoteAddress || '')).slice(0, 16);
   if (!limiter('report:' + who, 10, 3600e3))
     return error(res, 429, 'Too many reports. Try again later.');
@@ -556,7 +544,7 @@ async function reportSheet(req, res, id) {
   return send(res, 200, { ok: true });
 }
 
-// Private contact form: a safety report or a parent or school request. No sign-in needed. Only the admin key reads it.
+// private contact form: a safety report or a parent or school request, no sign-in needed, only the admin key reads it
 const CONTACT_KINDS = ['question', 'bug', 'suggestion', 'account', 'safety', 'parent-school', 'other'];
 async function sendContact(req, res) {
   const who = 'ip:' + sha(String(req.socket.remoteAddress || '')).slice(0, 16);
@@ -577,8 +565,7 @@ async function sendContact(req, res) {
   notifyContact(kind);
   return send(res, 200, { ok: true });
 }
-// An optional ping so someone notices a new private message: POSTs a short notice (the kind only, never the message text or the
-// reply address) to CONTACT_WEBHOOK_URL, which can be a Slack, Discord or ntfy address. Failures are ignored.
+// an optional ping so someone notices a new private message: posts a short notice (the kind only, never the message text or the reply address) to CONTACT_WEBHOOK_URL, which can be a slack, discord or ntfy address, failures are ignored
 function notifyContact(kind) {
   const url = process.env.CONTACT_WEBHOOK_URL;
   if (!url || !/^https?:\/\//.test(url)) return;
@@ -677,7 +664,7 @@ async function deleteAccount(req, res, u) {
     actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
   if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
     return error(res, 401, 'Password is incorrect.');
-  // Messages and owned groups do not cascade from the user row, so remove them by hand.
+  // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
     db.prepare('DELETE FROM messages WHERE user_id=?').run(u.id);
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
@@ -686,7 +673,7 @@ async function deleteAccount(req, res, u) {
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 
-// Everything the site holds about the signed-in user, as one JSON download. No password hash or salt.
+// everything the site holds about the signed-in user, as one json download, no password hash or salt
 function exportAccount(res, u) {
   const q = (sql) => db.prepare(sql).all(u.id),
     acct = db.prepare('SELECT email,name,created_at FROM users WHERE id=?').get(u.id);
@@ -755,8 +742,7 @@ async function createSheet(req, res, u) {
   return send(res, 201, { id, url: '/s/' + id });
 }
 
-// Questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too).
-// The author sees every question on the sheet, a reader sees only their own and the replies to them.
+// questions from signed-in readers to a sheet's author (off unless the site opts in, and per sheet the author opts in too), the author sees every question on the sheet, a reader sees only their own and the replies to them
 async function sheetQuestions(req, res, u, method, sheetId, qid, isReply) {
   if (!sheetQuestionsEnabled()) return error(res, 404, 'Questions on sheets are not switched on.');
   const sheet = db
@@ -862,7 +848,7 @@ function listState(res, u) {
 async function saveState(req, res, u) {
   const d = await body(req),
     key = String(d.key || '');
-  // Only keys in our own namespace, and no control characters.
+  // only keys in our own namespace, and no control characters
   if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
     return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
@@ -929,8 +915,7 @@ async function joinRoom(req, res, u) {
   });
 }
 
-// Group routes: rename or delete a group, list or remove members, and share a live
-// position. Returns false when no route matches, so api() can keep looking.
+// group routes: rename or delete a group, list or remove members, and share a live position, returns false when no route matches, so api() can keep looking
 async function roomRoute(req, res, u, method, match) {
   const [, rid, sub, uid] = match;
   if (!roomMember(rid, u.id)) {
@@ -995,7 +980,7 @@ function listMembers(res, u, rid) {
   });
 }
 
-// The owner can replace the invite code (stops a leaked code from adding anyone new). Members stay.
+// the owner can replace the invite code (stops a leaked code from adding anyone new), members stay
 function rotateCode(res, u, rid) {
   if (!roomOwner(rid, u.id))
     return error(res, 403, 'Only the group owner can change the invite code.');
@@ -1005,7 +990,7 @@ function rotateCode(res, u, rid) {
   return send(res, 200, { ok: true, code });
 }
 
-// The owner of a closed classroom can make a member a co-teacher, or a plain member again. Making one needs the site's CO_TEACHERS_ENABLED.
+// the owner of a closed classroom can make a member a co-teacher, or a plain member again, making one needs the site's CO_TEACHERS_ENABLED
 async function setMemberRole(req, res, u, rid, uid) {
   if (!roomOwner(rid, u.id)) return error(res, 403, 'Only the group owner can change roles.');
   if (roomMode(rid) !== 'class') return error(res, 400, 'Co-teachers are for closed classrooms.');
@@ -1023,7 +1008,7 @@ async function setMemberRole(req, res, u, rid, uid) {
   return send(res, 200, { ok: true, role });
 }
 
-// Members may leave on their own. The owner may remove anyone, but cannot leave.
+// members may leave on their own, the owner may remove anyone, but cannot leave
 function removeMember(res, u, rid, uid) {
   const owner = roomOwner(rid, u.id);
   if (uid !== u.id && !roomTeacher(rid, u.id))
@@ -1042,8 +1027,7 @@ function removeMember(res, u, rid, uid) {
   return send(res, 200, { ok: true });
 }
 
-// Shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments). Every one needs group membership,
-// the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner.
+// shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments), every one needs group membership, the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner
 async function shiurRoute(req, res, u, method, match) {
   const [, rid, kind, itemId, action, target] = match;
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
@@ -1102,9 +1086,7 @@ async function shiurRoute(req, res, u, method, match) {
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
-    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom
-    // calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the
-    // reply key out keeps whatever reply is there
+    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
     const d = await body(req),
       hasReply = 'reply' in d,
       sent = String(d.reply || '')
@@ -1257,7 +1239,7 @@ async function shiurRoute(req, res, u, method, match) {
   return error(res, 404, 'Not found.');
 }
 
-// Tells everyone in the group which passage a member is reading.
+// tells everyone in the group which passage a member is reading
 async function shareLive(req, res, u, rid) {
   const d = await body(req),
     position = passagePosition(d);
@@ -1342,8 +1324,7 @@ async function postMessage(req, res, u, roomId) {
   return send(res, 201, { message: item });
 }
 
-// Opens a server-sent event stream for this user. A ping every 25 seconds keeps proxies
-// from closing an idle connection.
+// opens a server-sent event stream for this user, a ping every 25 seconds keeps proxies from closing an idle connection
 function openEventStream(req, res, u) {
   res.writeHead(200, {
     'content-type': 'text/event-stream',
@@ -1367,7 +1348,7 @@ function openEventStream(req, res, u) {
   });
 }
 
-// Sends a passage position to the user's own streams, so other tabs can follow along.
+// sends a passage position to the user's own streams, so other tabs can follow along
 async function publishLive(req, res, u) {
   const d = await body(req),
     position = passagePosition(d);
@@ -1376,7 +1357,7 @@ async function publishLive(req, res, u) {
   return send(res, 200, { ok: true });
 }
 
-// Answers a question about a passage with OpenAI. Needs OPENAI_API_KEY on the server.
+// answers a question about a passage with OpenAI, needs OPENAI_API_KEY on the server
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
   // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
@@ -1408,7 +1389,7 @@ async function askAi(req, res, u) {
   return send(res, 200, { answer: answerText(out) || 'No answer returned.' });
 }
 
-// Pulls the text out of a Responses API reply.
+// pulls the text out of a responses api reply
 function answerText(out) {
   return (
     out.output_text ||
@@ -1420,7 +1401,7 @@ function answerText(out) {
   );
 }
 
-// Directory listings the deployed Worker also serves under /texts/.
+// directory listings the deployed worker also serves under /texts/
 const libraryPaths = new Set(['/texts/', '/texts/b/', '/texts/daf/']);
 function libraryListing(names, pathname) {
   if (pathname === '/texts/')
@@ -1464,7 +1445,7 @@ function sendLibraryListing(res, pathname) {
   return send(res, 200, listing);
 }
 
-// Never serve dotfiles, the database folder or our own source.
+// never serve dotfiles, the database folder or our own source
 function isBlockedPath(decoded) {
   return (
     decoded.includes('\0') ||
@@ -1473,7 +1454,7 @@ function isBlockedPath(decoded) {
     decoded === '/server.js'
   );
 }
-// Streams a file from disk. HEAD gets the headers only.
+// streams a file from disk, head gets the headers only
 function sendFile(req, res, file) {
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) return error(res, 404, 'Not found.');
@@ -1489,7 +1470,7 @@ function sendFile(req, res, file) {
         : { 'content-length': stat.size }),
       'cache-control': 'no-cache',
       'x-content-type-options': 'nosniff',
-      // same set the production worker sends (worker/index.js SECURITY)
+      // same set the production worker sends (worker/index.js security)
       'referrer-policy': 'strict-origin-when-cross-origin',
       'x-frame-options': 'SAMEORIGIN',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
@@ -1506,8 +1487,7 @@ function sendFile(req, res, file) {
 // inline scripts are not allowed (they live in .js files); inline styles are, since some pages set style attributes
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
-// Serves the site's files. Short URLs such as /about and /s/<id> are mapped to their
-// HTML pages first.
+// serves the site's files, short urls such as /about and /s/<id> are mapped to their html pages first
 function staticFile(req, res, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return error(res, 405, 'Method not allowed.');
   let decoded;
@@ -1524,7 +1504,7 @@ function staticFile(req, res, url) {
   else if (libraryPaths.has(decoded)) return sendLibraryListing(res, decoded);
   if (isBlockedPath(decoded)) return error(res, 404, 'Not found.');
   const file = path.resolve(root, '.' + decoded);
-  // Stop path traversal out of the project folder.
+  // stop path traversal out of the project folder
   if (!file.startsWith(root + path.sep)) return error(res, 404, 'Not found.');
   sendFile(req, res, file);
 }
