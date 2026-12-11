@@ -163,11 +163,12 @@
     $('toolClose').focus(); // move focus into the panel so keyboard users arent left behind it
     content.replaceChildren();
     var nav = row();
-    button(nav, '‹ Next phrase', function () {
-      reader.goSegment(currentSegment() + 1);
-    });
-    button(nav, 'Previous phrase ›', function () {
+    // previous on the left and next on the right, each arrow pointing the way it goes (they were the other way round, with the words and arrows crossed)
+    button(nav, '‹ Previous phrase', function () {
       reader.goSegment(currentSegment() - 1);
+    });
+    button(nav, 'Next phrase ›', function () {
+      reader.goSegment(currentSegment() + 1);
     });
     if (id === 'markup') renderMarkup();
     else if (id === 'punctuate') renderPunctuate();

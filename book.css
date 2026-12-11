@@ -824,3 +824,11 @@ button {
   color: #0a6b2d;
   border-color: #0a6b2d;
 }
+/* the open and closed section breaks of the Torah (פ and ס), small and quiet beside the text, as in a printed Chumash */
+.section-mark {
+  font-size: 0.55em;
+  color: var(--muted, #667);
+  margin-inline: 0.35em;
+  vertical-align: 0.15em;
+  user-select: none;
+}

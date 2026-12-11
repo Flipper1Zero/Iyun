@@ -290,6 +290,16 @@
       row.append(num);
       const tokenList = seg.he.split(/\s+/).filter(Boolean);
       tokenList.forEach((token, wi) => {
+        // Sefaria writes the open and closed section breaks of the Torah as {פ} and {ס}: shown as a small mark, not as a word with braces (it is not a word to click or look up)
+        const brk = /^\{([פס])\}$/.exec(token);
+        if (brk) {
+          const m = document.createElement('span');
+          m.className = 'section-mark';
+          m.setAttribute('aria-hidden', 'true');
+          m.textContent = brk[1];
+          row.append(m, document.createTextNode(' '));
+          return;
+        }
         const w = document.createElement('span');
         w.className = 'word';
         w.dataset.segment = si;
