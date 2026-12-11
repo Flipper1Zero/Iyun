@@ -588,3 +588,8 @@ input[type='search']::-webkit-search-cancel-button {
  .audio-timeline{padding:10px 0;min-width:0}.audio-timeline canvas{width:100%;height:54px;display:block;background:var(--page);border:1px solid var(--rule,var(--line));border-radius:6px}.audio-timeline input[type=range]{width:100%;max-width:none}.audio-timeline-cues{position:relative;height:20px;margin-inline:6px}.audio-timeline-cues button{position:absolute;transform:translateX(-50%);padding:0 3px!important;min-height:20px!important;width:auto!important;background:none;color:var(--accent);border:0}
  .golem-history article{border-block-end:1px solid var(--rule,var(--line));padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.golem-history article p{margin:6px 0}
 }
+
+@media screen{
+html[data-ui-custom-theme] body.page{--pg-bg:var(--workspace-theme-bg);--pg-card:var(--workspace-theme-panel);--pg-ink:var(--workspace-theme-ink);--pg-muted:var(--workspace-theme-muted);--pg-line:var(--workspace-theme-line);--pg-accent:var(--workspace-theme-accent)}
+html[data-ui-panel-motion=off] #toolPanel:not([hidden]){animation:none!important}
+}
