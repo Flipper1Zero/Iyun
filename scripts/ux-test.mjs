@@ -463,6 +463,8 @@ try {
       JSON.stringify(labels)
     );
     await g.ctx.close();
+  }
+
   console.log('Landmarks and heading order');
   {
     const g = await open(DAF, 390, 844);
