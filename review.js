@@ -116,7 +116,7 @@
       total.missing +
       ' not yet drafted, out of ' +
       all +
-      ' dapim in the Bavli.';
+      ' amudim (sides of a page) in the Bavli.';
   }
 
   // The queue: the first queueSize entries, then a button for the rest.
