@@ -119,7 +119,7 @@
     var learned = done(today),
       mark = $('dyMark');
     mark.setAttribute('aria-pressed', String(learned));
-    mark.textContent = learned ? '✓ Learned (tap to clear)' : 'Mark both sides learned';
+    mark.textContent = learned ? 'Learned (tap to clear)' : 'Mark both sides learned';
     mark.onclick = function () {
       var on = !done(today);
       progress.setLearned(today.title, today.num + 'a', on);

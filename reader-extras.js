@@ -129,7 +129,7 @@
         });
       else {
         copy(verseUrl(), 'Link copied');
-        flash($('shareBtn'), 'Link copied ✓');
+        flash($('shareBtn'), 'Link copied');
       }
     });
   if ($('printBtn'))

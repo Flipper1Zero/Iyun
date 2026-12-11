@@ -77,7 +77,7 @@
     if (toggle) {
       toggle.setAttribute('aria-pressed', here ? 'true' : 'false');
       toggle.textContent = here
-        ? '✓ ' + current + ' is learned'
+        ? current + ' is learned'
         : 'Mark ' + current + ' as learned';
     }
     ['learnedBtn', 'qsLearned'].forEach(function (id) {
@@ -105,7 +105,7 @@
       btn = $('reviewToggle');
     btn.setAttribute('aria-pressed', doneToday ? 'true' : 'false');
     btn.textContent = doneToday
-      ? '✓ Gone over today (tap to undo)'
+      ? 'Gone over today (tap to undo)'
       : 'I went over ' + current + ' again today';
     $('reviewInfo').textContent = days.length
       ? 'Gone over again ' +
