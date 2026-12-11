@@ -4,7 +4,7 @@
    A tractate saved with offline-packs.js lives in its own cache and is never trimmed.
    /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
    Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v125-design';
+var VERSION = 'v132-design';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -30,6 +30,9 @@ var PRECACHE = [
   'learning-cycles.js',
   'chavruta.html',
   'sheet.html',
+  'write.html',
+  'write.js',
+  'write.css',
   'about.html',
   'letters.html',
   'glossary.html',
@@ -92,6 +95,7 @@ var PRECACHE = [
   'embed.js',
   'book.js',
   'reader-extras.js',
+  'book-quote.js',
   'reader-keep-place.js',
   'reader-more-commentaries.js',
   'reader-library.js',

@@ -47,6 +47,7 @@ const pages = [
   '/privacy.html',
   '/terms.html',
   '/notes.html',
+  '/write.html',
   '/daf-yomi.html',
   '/chavruta.html',
   '/sheet.html',

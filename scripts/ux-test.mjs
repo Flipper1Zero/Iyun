@@ -576,13 +576,13 @@ try {
       JSON.stringify(a.r)
     );
     ok(
-      'amud a has Rashi on the left (toward the binding) and Tosafot on the right',
-      a.r.rashiLeftOfTosafot && a.r.topRashiLeftOfTosafot,
+      'amud a has Rashi on the right (toward the binding) and Tosafot on the left',
+      !a.r.rashiLeftOfTosafot && !a.r.topRashiLeftOfTosafot,
       JSON.stringify(a.r)
     );
     ok(
-      'amud b has Rashi on the right and Tosafot on the left',
-      !b.r.rashiLeftOfTosafot && !b.r.topRashiLeftOfTosafot,
+      'amud b has Rashi on the left (toward the binding) and Tosafot on the right',
+      b.r.rashiLeftOfTosafot && b.r.topRashiLeftOfTosafot,
       JSON.stringify(b.r)
     );
     await a.page.click('#topRashi .cw');
@@ -918,6 +918,25 @@ try {
     await ctx.close();
   }
 
+  console.log('Search button: closes on a second press, sits beside Apps');
+  {
+    const { page, ctx } = await open(DAF, 1280, 800);
+    await page.waitForTimeout(600);
+    await page.click('#golemFab');
+    const open1 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
+    const pressed = await page.getAttribute('#golemFab', 'aria-pressed');
+    await page.click('#golemFab');
+    const open2 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
+    const box = await page.evaluate(() => {
+      const a = document.querySelector('.golem-fab').getBoundingClientRect();
+      const b = document.querySelector('.fab-apps').getBoundingClientRect();
+      return { left: a.left, apps: b.left, right: a.right, bottom: a.bottom, apBottom: b.bottom };
+    });
+    ok('the search button opens the panel and a second press closes it', open1 && pressed === 'true' && !open2, JSON.stringify({ open1, pressed, open2 }));
+    ok('the search button sits beside the Apps button, not at the left edge', box.left > 400 && box.right <= box.apps, JSON.stringify(box));
+    await ctx.close();
+  }
+
   console.log('Daf reader on a phone: nothing floats over the caption');
   for (const w of [390, 600]) {
     const { page, ctx } = await open(DAF, w, 844);
@@ -938,6 +957,61 @@ try {
       'the Golem button does not cover the caption text at ' + w + ' px',
       r.hit === 0,
       JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+
+  console.log('Book reader: a toolbar over selected text');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 1100, 800);
+    await page.waitForSelector('#bookText .word');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#bookText .word')];
+      const r = document.createRange();
+      r.setStartBefore(ws[0]);
+      r.setEndAfter(ws[3]);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.getElementById('bookText').dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+    });
+    await page.waitForSelector('.quote-bar', { timeout: 5000 }).catch(() => {});
+    const labels = await page.$$eval('.quote-bar button', (a) => a.map((b) => b.textContent));
+    ok(
+      'selecting words in the book reader opens Copy selection, Share and Add to sheet',
+      labels.includes('Copy selection') && labels.includes('Share') && labels.includes('Add to sheet'),
+      labels.join(' | ')
+    );
+    await page.evaluate(() => {
+      window.__copied = '';
+      navigator.clipboard.writeText = (t) => ((window.__copied = t), Promise.resolve());
+    });
+    await page.click('.quote-bar >> text=Copy selection');
+    const copied = await page.evaluate(() => window.__copied);
+    ok(
+      'the copied Hebrew carries its source and a link',
+      /Genesis|Bereishit/.test(copied) && /book\.html\?/.test(copied) && /1:1/.test(copied),
+      copied.slice(-160)
+    );
+    await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#bookText .word')];
+      const r = document.createRange();
+      r.setStartBefore(ws[0]);
+      r.setEndAfter(ws[3]);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.getElementById('bookText').dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+    });
+    await page.waitForSelector('.quote-bar');
+    await page.click('.quote-bar >> text=Add to sheet');
+    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
+    ok(
+      'Add to sheet puts the selected words in the sheet draft',
+      draft.length === 1 && draft[0].type === 'passage' && /1:1/.test(draft[0].ref) && draft[0].he.length > 3,
+      JSON.stringify(draft).slice(0, 160)
     );
     await ctx.close();
   }

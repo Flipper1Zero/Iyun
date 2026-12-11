@@ -1,0 +1,181 @@
+/* a block editor for source sheets: plain blocks with a drag handle, a slash menu and a print view */
+.wr-main {
+  max-width: 780px;
+}
+.wr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.wr-bar .btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.wr-banner {
+  padding: 8px 12px;
+  border: 1px solid var(--rule, #8886);
+  border-radius: 10px;
+}
+.wr-title-label {
+  position: absolute;
+  left: -9999px;
+}
+.wr-title {
+  width: 100%;
+  font: 700 30px/1.25 'Frank Ruhl Libre', Georgia, serif;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule, #8886);
+  color: inherit;
+  padding: 6px 0 10px;
+  margin-bottom: 14px;
+}
+.wr-doc {
+  min-height: 320px;
+}
+.wr-block {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 2px 0;
+  border-radius: 6px;
+}
+.wr-block.drop-before {
+  box-shadow: 0 -2px 0 0 #4c8dff;
+}
+.wr-block.drop-after {
+  box-shadow: 0 2px 0 0 #4c8dff;
+}
+.wr-handle {
+  flex: none;
+  width: 22px;
+  min-height: 28px;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0;
+  cursor: grab;
+  font-size: 15px;
+  line-height: 28px;
+  padding: 0;
+}
+.wr-block:hover .wr-handle,
+.wr-handle:focus-visible,
+.wr-block:focus-within .wr-handle {
+  opacity: 0.55;
+}
+.wr-text {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 17px;
+  padding: 3px 4px;
+  border-radius: 6px;
+}
+.wr-text:focus {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.wr-text:empty::before {
+  content: attr(data-ph);
+  opacity: 0.45;
+}
+.wr-block[data-type='h1'] .wr-text {
+  font: 700 26px/1.3 'Frank Ruhl Libre', Georgia, serif;
+}
+.wr-block[data-type='h2'] .wr-text {
+  font: 700 20px/1.35 'Frank Ruhl Libre', Georgia, serif;
+}
+.wr-block[data-type='quote'] .wr-text {
+  border-inline-start: 3px solid #4c8dff;
+  padding-inline-start: 12px;
+  font-style: italic;
+}
+.wr-block[data-type='bullet'] .wr-text::before {
+  content: '• ';
+}
+.wr-block[data-type='divider'] hr {
+  flex: 1;
+  border: 0;
+  border-top: 1px solid var(--rule, #8886);
+  margin: 14px 0;
+}
+.wr-passage {
+  flex: 1;
+  border: 1px solid var(--rule, #8886);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.wr-passage .ref {
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.wr-passage .he {
+  font: 400 21px/1.7 'Frank Ruhl Libre', serif;
+  direction: rtl;
+  text-align: right;
+}
+.wr-passage .en {
+  font-size: 15px;
+}
+.wr-menu {
+  position: absolute;
+  z-index: 40;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--panel, #fff);
+  color: var(--ink, #111);
+  border: 1px solid var(--rule, #8886);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.wr-menu button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wr-menu button[aria-selected='true'],
+.wr-menu button:hover {
+  background: color-mix(in srgb, #4c8dff 22%, transparent);
+}
+@media print {
+  .page-head,
+  .page-foot,
+  .wr-bar,
+  .wr-banner,
+  .wr-help,
+  .wr-handle,
+  .wr-menu,
+  .skip-link,
+  .toast {
+    display: none !important;
+  }
+  body,
+  .page-main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .wr-title {
+    border-bottom: 1px solid #000;
+    color: #000;
+  }
+  .wr-text:empty {
+    display: none;
+  }
+  .wr-block {
+    break-inside: avoid;
+  }
+}
