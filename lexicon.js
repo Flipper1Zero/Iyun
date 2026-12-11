@@ -139,6 +139,19 @@
   }
   function closeCard() {
     if (card) card.hidden = true;
+    document.body.classList.remove('lex-open');
+  }
+  // the card sits at the bottom of the window; if the word that was tapped is under it, the page is scrolled so the word is just above the card (the page gets room below for that while the card is open)
+  function revealWord(wordEl) {
+    document.body.classList.add('lex-open');
+    if (!wordEl || !wordEl.getBoundingClientRect || !card) return;
+    var move = function () {
+      var top = card.getBoundingClientRect().top,
+        r = wordEl.getBoundingClientRect();
+      if (r.bottom > top - 12) window.scrollBy(0, r.bottom - top + 28);
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(move);
+    else move();
   }
   function ensureCard() {
     if (card) return card;
@@ -216,6 +229,7 @@
       // only the short meaning: there is no dictionary entry (or the dictionary did not load) for this word
       if (!r || r.failed) {
         c.hidden = false;
+        revealWord(wordEl);
         return;
       }
       if (r.guessed) {
@@ -269,6 +283,7 @@
       credit.textContent = info.name + ' (' + info.license + ')';
       c.appendChild(credit);
       c.hidden = false;
+      revealWord(wordEl);
     });
   }
   // book reader: words are .word inside the Hebrew box of a row (the daf reader calls show() itself)
