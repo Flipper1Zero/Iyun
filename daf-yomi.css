@@ -37,3 +37,16 @@
   border-radius: 10px;
   padding: 0 6px;
 }
+/* the holiday note beside a date: after a dot on a wide screen, on a line of its own under the daf on a phone (it used to start a new line with a stray dot) */
+.dy-list .dy-hol::before {
+  content: '· ';
+}
+@media (max-width: 600px) {
+  .dy-list .dy-hol {
+    flex: 1 1 100%;
+    margin-inline-start: calc(7em + 8px);
+  }
+  .dy-list .dy-hol::before {
+    content: none;
+  }
+}

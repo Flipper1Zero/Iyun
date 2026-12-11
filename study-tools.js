@@ -12,14 +12,14 @@
     return document.getElementById(id);
   };
   var apps = [
-    ['golem', 'Golem', 'Search this daf', '#13bf78', '✦'],
-    ['writer', 'Writer', 'Notes and sourcesheet draft', '#ffbd00', '✎'],
-    ['punctuate', 'Punctuate', 'Add punctuation to the text', '#ff5d15', '،'],
-    ['markup', 'Markup', 'Shakla v’Tarya categories', '#2685ee', 'A'],
-    ['flowcharts', 'Flowcharts', 'Visualize the argument', '#ffb824', '◇'],
-    ['sync', 'Sync', 'Link local audio to phrases', '#f72485', '▷'],
-    ['touchquiz', 'TouchQuiz', 'Make study cards', '#00acd6', '?'],
-    ['collections', 'Collections', 'Save passages', '#ef003b', '▤'],
+    ['golem', 'Golem', 'Search this daf for a word or phrase', '#13bf78', '✦'],
+    ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
+    ['punctuate', 'Punctuate', 'Add your own punctuation to the text', '#ff5d15', '،'],
+    ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
+    ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
+    ['sync', 'Sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
+    ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
+    ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
     ['chavruta', 'Chavruta', 'Private discussion draft', '#8646c7', '☷'],
     ['media', 'Media', 'Attach media links', '#5566c9', '▶'],
     ['live', 'Live', 'Follow between browser tabs', '#3d93ed', '●'],
