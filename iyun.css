@@ -2679,22 +2679,6 @@ body.iy:is([data-theme=light], [data-theme=sepia]) select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23566b88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* the logo: the app icon, a rounded navy square, before the wordmark */
-body.iy .brand .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  flex: none;
-  display: block;
-}
-
-@media (max-width: 680px) {
-  body.iy .brand .brand-logo {
-    width: 30px;
-    height: 30px;
-  }
-}
-
 /* a long account name is cut with an ellipsis instead of pushing the page wider than the screen */
 body.iy .actions .signin {
   max-width: clamp(6rem, 30vw, 15rem);
