@@ -574,3 +574,14 @@ body.control-hidden .control {
     gap: 2px;
   }
 }
+
+
+/* Markup editor uses the same workspace surfaces; annotation colors are unchanged. */
+@media screen {
+  :root:not([data-theme='sepia']):not([data-theme='night']) { --bg:#e9f0fa; --page:#fff; --page-edge:#d6e1ef; --panel:#f8fbff; --panel-edge:#d6e1ef; --rule:#d6e1ef; }
+  :root[data-theme='night'] { --bg:#112442; --page:#172f4f; --page-edge:#314969; --ink:#eef4ff; --ink-soft:#b3c4db; --accent:#8ac4f7; --accent-ink:#112442; --rule:#314969; --panel:#1a3559; --panel-edge:#314969; }
+  .topbar .wordmark { letter-spacing:.025em; }
+  :root:not([data-theme='sepia']) .topbar { background:#112442; color:#eef4ff; border-color:#314969; }
+  :root:not([data-theme='sepia']) .topbar :is(a,button,.wordmark) { color:#eef4ff; }
+  :root:not([data-theme='sepia']) .topbar .icon-btn { border-color:#597397; }
+}
