@@ -630,6 +630,8 @@ try {
       JSON.stringify(r)
     );
     await ctx.close();
+  }
+
   console.log('The library button');
   {
     for (const [url, sel] of [
