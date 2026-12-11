@@ -909,6 +909,61 @@ try {
     await ctx.close();
   }
 
+  console.log('Book reader: a toolbar over selected text');
+  {
+    const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=1', 1100, 800);
+    await page.waitForSelector('#bookText .word');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
+    await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#bookText .word')];
+      const r = document.createRange();
+      r.setStartBefore(ws[0]);
+      r.setEndAfter(ws[3]);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.getElementById('bookText').dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+    });
+    await page.waitForSelector('.quote-bar', { timeout: 5000 }).catch(() => {});
+    const labels = await page.$$eval('.quote-bar button', (a) => a.map((b) => b.textContent));
+    ok(
+      'selecting words in the book reader opens Copy selection, Share and Add to sheet',
+      labels.includes('Copy selection') && labels.includes('Share') && labels.includes('Add to sheet'),
+      labels.join(' | ')
+    );
+    await page.evaluate(() => {
+      window.__copied = '';
+      navigator.clipboard.writeText = (t) => ((window.__copied = t), Promise.resolve());
+    });
+    await page.click('.quote-bar >> text=Copy selection');
+    const copied = await page.evaluate(() => window.__copied);
+    ok(
+      'the copied Hebrew carries its source and a link',
+      /Genesis|Bereishit/.test(copied) && /book\.html\?/.test(copied) && /1:1/.test(copied),
+      copied.slice(-160)
+    );
+    await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#bookText .word')];
+      const r = document.createRange();
+      r.setStartBefore(ws[0]);
+      r.setEndAfter(ws[3]);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.getElementById('bookText').dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+    });
+    await page.waitForSelector('.quote-bar');
+    await page.click('.quote-bar >> text=Add to sheet');
+    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
+    ok(
+      'Add to sheet puts the selected words in the sheet draft',
+      draft.length === 1 && draft[0].type === 'passage' && /1:1/.test(draft[0].ref) && draft[0].he.length > 3,
+      JSON.stringify(draft).slice(0, 160)
+    );
+    await ctx.close();
+  }
+
   console.log('Book reader');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1000, 710);

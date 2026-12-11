@@ -92,6 +92,7 @@ var PRECACHE = [
   'embed.js',
   'book.js',
   'reader-extras.js',
+  'book-quote.js',
   'reader-keep-place.js',
   'reader-more-commentaries.js',
   'reader-library.js',
