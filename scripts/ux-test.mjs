@@ -218,6 +218,29 @@ try {
     await ctx.close();
   }
 
+  {
+    const {page,ctx}=await open('/',1280,800);
+    await page.click('#homeSettingsOpen');
+    await page.check('#homeSurfaceEnabled');
+    ok('custom palette applied',await page.locator('body').evaluate(b=>!!b.style.getPropertyValue('--home-bg')));
+    await page.uncheck('#homeStackMotion');
+    ok('stack animation preference saved',await page.evaluate(()=>JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1')).stackMotion===false));
+    await ctx.close();
+  }
+  {
+    const {page,ctx}=await open('/notes.html',1280,800);
+    await page.click('#addText');
+    await page.click('#addText');
+    await page.locator('#blocks textarea').nth(0).fill('First');
+    await page.locator('#blocks textarea').nth(1).fill('Second');
+    await page.locator('#blocks .sheet-drag').nth(1).dragTo(page.locator('#blocks .card').nth(0));
+    ok('sheet block drag reorders real draft',await page.locator('#blocks textarea').nth(0).inputValue()==='Second');
+    await page.locator('.sheet-preview summary').click();
+    await page.click('#refreshSheetPreview');
+    ok('source sheet preview reflects draft',await page.locator('#sheetDraftPreview').innerText().then(t=>t.indexOf('Second')<t.indexOf('First')));
+    await ctx.close();
+  }
+
   console.log('Sign-up form, search card, Cite and Share');
   {
     const { page, ctx } = await open('/', 1280, 800);
