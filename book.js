@@ -458,16 +458,16 @@
 
   const apps = [
     ['markup', 'Markup', 'A'],
-    ['punctuate', 'Punctuate', '׳'],
+    ['punctuate', 'Punctuation', '׳'],
     ['flowcharts', 'Flowcharts', '◇'],
-    ['sync', 'Sync', '▷'],
+    ['sync', 'Audio sync', '▷'],
     ['writer', 'Writer', '✎'],
     ['touchquiz', 'TouchQuiz', '?'],
     ['collections', 'Collections', '▤'],
     ['chavruta', 'Chavruta', '☷'],
     ['media', 'Media', '▶'],
     ['live', 'Live', '●'],
-    ['networks', 'Networks', '◎'],
+    ['networks', 'Chaburahs', '◎'],
     ['golem', 'Golem', '✦'],
   ];
   apps.forEach(([id, label, icon]) => {
@@ -574,7 +574,7 @@
     flowcharts(root) {
       paragraph(root, 'Follow this section line by line. Select a node to focus the text.');
       segments.forEach((seg, i) =>
-        button(root, i + 1 + '. ' + seg.he.slice(0, 75), () => goSegment(i))
+        button(root, i + 1 + '. ' + seg.he.slice(0, 75), () => goSegment(i)).classList.add('study-line-node')
       );
     },
 
@@ -627,6 +627,7 @@
       const fileInput = node('input');
       fileInput.type = 'file';
       fileInput.accept = 'audio/*';
+      fileInput.setAttribute('aria-label', 'Choose audio recording');
       root.append(fileInput);
       const audio = node('audio');
       audio.controls = true;
@@ -791,6 +792,7 @@
     tool = id;
     armed = '';
     $('toolPanel').hidden = false;
+    $('toolPanel').dataset.studyTool = id;
     $('toolTitle').textContent = apps.find((x) => x[0] === id)[1];
     const root = $('toolBody');
     root.replaceChildren();
