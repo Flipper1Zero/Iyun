@@ -2554,9 +2554,6 @@ html {
   html {
     scroll-padding-bottom: calc(var(--mb-h, 88px) + 250px);
   }
-  body .golem-fab {
-    bottom: calc(var(--mb-h, 88px) + 62px);
-  }
 }
 
 /* the other commentaries on this amud, in the Commentaries block of the control center */
@@ -2602,4 +2599,47 @@ body.mb-collapsed .markbar {
 /* the share icon turns green for a moment once the link is copied */
 .top-ico.done {
   color: #0a6b2d;
+}
+
+/* the search button sits beside the Apps button, in the same style, and no longer floats over the commentary at the left edge */
+body .golem-fab {
+  left: auto;
+  top: auto;
+  bottom: 8px;
+  right: calc(max(30px, calc((100vw - 1080px) / 2 + 10px)) + 48px);
+  width: 40px;
+  height: 40px;
+  background: var(--panel, #fff);
+  color: var(--accent);
+  border: 1px solid var(--rule, #d8d0bd);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+}
+body .golem-fab[aria-pressed='true'] {
+  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+@media (min-width: 901px) {
+  body:not(.control-hidden) .golem-fab {
+    right: calc(var(--control-w, 300px) + 64px);
+  }
+}
+@media (max-width: 900px) {
+  body .golem-fab {
+    right: 73px;
+    bottom: 6px;
+    width: 36px;
+    height: 36px;
+    opacity: 0.6;
+  }
+  body .golem-fab:hover,
+  body .golem-fab:focus-visible,
+  body .golem-fab[aria-pressed='true'] {
+    opacity: 1;
+  }
+}
+/* while its panel is open the search button moves to the panel's left edge, above it, so a second press can close it */
+@media (min-width: 901px) {
+  body .golem-fab[aria-pressed='true'] {
+    z-index: 60;
+    right: calc(min(420px, 100vw - 30px) + 24px);
+  }
 }
