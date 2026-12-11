@@ -479,3 +479,28 @@ body.page {
   .page-main .row > .grow { min-width:0; }
   .page-main :is(h2,h3) { scroll-margin-top:120px; }
 }
+
+/* ---- the shared shell: static and tool pages use the same tokens as the home page ---- */
+body.iy.page {
+  --pg-bg: var(--bg); --pg-ink: var(--ink); --pg-muted: var(--muted);
+  --pg-line: var(--line); --pg-card: var(--paper); --pg-accent: var(--accent);
+  background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); min-height: 100vh;
+}
+html:has(body.iy.page) { background: var(--bg, #112442); }
+body.iy.page a { color: var(--accent); }
+body.iy.page .iy-head a, body.iy.page .foot a, body.iy.page .brand { color: inherit; }
+body.iy.page .iy-head .nav a { color: var(--muted); }
+body.iy.page .iy-head .nav a:hover, body.iy.page .iy-head .nav a[aria-current=page] { color: var(--accent); }
+body.iy.page .page-main { max-width: 1240px; width: calc(100% - 96px); margin: 0 auto; padding: 34px 0 60px; }
+body.iy.page .page-main > * { max-width: 840px; }
+body.iy.page .page-main > .wide, body.iy.page .page-main > .full { max-width: none; }
+body.iy.page .page-main h1 { font: normal clamp(34px, 4vw, 46px)/1.15 var(--serif); letter-spacing: -1px; margin: 0 0 14px; }
+body.iy.page .page-main h2 { font: normal 25px/1.25 var(--serif); margin: 36px 0 12px; }
+body.iy.page .page-main h3 { font-size: 14px; font-weight: 650; margin: 24px 0 10px; }
+body.iy.page .page-main p, body.iy.page .page-main li { color: var(--muted); font-size: 14px; }
+body.iy.page .page-main strong, body.iy.page .page-main th { color: var(--ink); }
+body.iy.page .notice { border: 0; border-inline-start: 3px solid var(--accent); background: transparent; border-radius: 0; padding: 4px 18px; }
+body.iy.page .page-main code { background: var(--paper); border: 1px solid var(--line); }
+body.iy.page .page-main th, body.iy.page .page-main td { border-color: var(--line); }
+@media (max-width: 950px) { body.iy.page .page-main { width: calc(100% - 48px); } }
+@media (max-width: 680px) { body.iy.page .page-main { width: calc(100% - 36px); padding-top: 24px; } }

@@ -99,6 +99,7 @@
     document.body.style.overflow = 'hidden';
   }
   function closeLibrary() {
+    if (/^#library/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     $('library').hidden = true;
     document.body.style.overflow = '';
   }
@@ -807,10 +808,11 @@
   }
   // The header's button is part of the shared shell; on this page it opens the dialog instead of navigating.
   document.addEventListener('click', (e) => {
-    const link = e.target.closest && e.target.closest('a[href="index.html#signin"]');
-    if (!link) return;
+    const a = e.target.closest && e.target.closest('a[href="index.html#signin"], a[href="index.html#library"]');
+    if (!a) return;
     e.preventDefault();
-    openAccount('signin');
+    if (a.getAttribute('href').endsWith('#library')) openLibrary();
+    else openAccount('signin');
   });
   $('accountClose').onclick = closeAccount;
   $('accountDialog').addEventListener('click', (e) => {
@@ -879,6 +881,12 @@
     } finally {
       $('accountSubmit').disabled = false;
     }
+  });
+  // The shared header links here with a hash; on this page that opens the matching panel.
+  window.addEventListener('hashchange', () => {
+    if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
+    if (location.hash === '#search') openSearch();
+    if (location.hash === '#signin') openAccount('signin');
   });
   if (location.hash === '#signin') openAccount('signin');
   if (location.hash === '#signup') openAccount('signup');

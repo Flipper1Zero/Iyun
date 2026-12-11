@@ -225,7 +225,8 @@
     var here = (currentPath || '').replace(/^\//, '') || 'index.html';
     var links = NAV.map(function (n) {
       var cur = n[0].split('#')[0] === here && n[0].indexOf('#') < 0 ? ' aria-current="page"' : '';
-      return '<a href="' + n[0] + '" data-i18n="' + n[1] + '"' + cur + '>' + n[2] + '</a>';
+      var id = n[0] === 'index.html#library' ? ' id="menuToggle"' : '';
+      return '<a href="' + n[0] + '"' + id + ' data-i18n="' + n[1] + '"' + cur + '>' + n[2] + '</a>';
     }).join('');
     return (
       '<div class="shell top">' +
@@ -236,7 +237,7 @@
       links +
       '</nav>' +
       '<div class="actions">' +
-      '<button class="iconbutton" id="iySearch" type="button" aria-label="Search" data-i18n-title="nav.search" title="Search">' +
+      '<button class="iconbutton" id="searchToggle" type="button" aria-label="Search" data-i18n-title="nav.search" title="Search">' +
       ICON('search') +
       '</button>' +
       '<button class="iconbutton" id="iyTheme" type="button" aria-label="Switch between night and light theme">' +
@@ -246,7 +247,7 @@
       ICON('settings') +
       '</button>' +
       '<button class="iconbutton iy-lang" id="iyLang" type="button" data-lang-toggle aria-label="Switch language">עב</button>' +
-      '<a class="signin" id="iySignIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
+      '<a class="signin" id="signIn" href="index.html#signin" data-i18n="nav.signin">Sign in</a>' +
       '</div></div>' +
       '<nav class="shell mobile-nav" aria-label="Main (compact)">' +
       navLinks() +
@@ -289,7 +290,7 @@
         save();
       };
       $('iySettings').onclick = openSettings;
-      $('iySearch').onclick = function () {
+      $('searchToggle').onclick = function () {
         // The home page has the real search; everywhere else sends you there with it open.
         if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH();
         else location.href = 'index.html#search';
@@ -318,7 +319,7 @@
     var cloud = window.IYUN_CLOUD;
     if (!cloud || !cloud.ready) return;
     cloud.ready.then(function (c) {
-      var btn = $('iySignIn');
+      var btn = $('signIn');
       if (!btn || !c || !c.user) return;
       btn.removeAttribute('data-i18n');
       btn.textContent = c.user.name || 'Account';

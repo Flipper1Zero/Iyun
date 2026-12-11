@@ -37,28 +37,13 @@
     />
     <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
-    <link rel="stylesheet" href="cosmos.css" />
-    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="iyun.css" />
+        <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="pages.css" />
   </head>
-  <body class="page study-sheet">
+  <body class="iy page study-sheet" data-theme="blue">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="page-head">
-      <a class="brand" href="index.html">Iyun</a>
-      <nav aria-label="Site">
-        <a href="index.html" data-i18n="nav.library">Library</a
-        ><a href="notes.html" data-i18n="nav.notes">Notes</a
-        ><a href="about.html" data-i18n="nav.about">About</a
-        ><button
-          class="lang-toggle"
-          data-lang-toggle
-          type="button"
-          aria-label="Switch interface language"
-        >
-          עב
-        </button>
-      </nav>
-    </header>
+    <script src="shell.js"></script>
     <main id="main" class="page-main">
       <p class="small muted" id="kind">Source sheet</p>
       <h1 id="title">Loading…</h1>
@@ -101,11 +86,7 @@
         author’s. Quoted passages keep the licenses shown with them.
       </p>
     </main>
-    <footer class="page-foot">
-      Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources. ·
-      <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> ·
-      <a href="terms.html">Terms</a> · <a href="review.html">Review</a>
-    </footer>
+    <div data-iy-footer></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="i18n.js"></script>
     <script src="sheet.js"></script>
