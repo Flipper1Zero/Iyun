@@ -245,9 +245,22 @@
   }
 
   function renderMarkup() {
-    paragraph(
-      'Where a daf has preset argument ranges, the outlined category identifies the selected range. All shows every range; Single shows one; Multiple keeps the ranges you select while studying.'
-    );
+    paragraph('Choose how to display the reviewed argument ranges, or highlight your own words.'); 
+    var heading=node('h3',null,'Argument display');content.appendChild(heading);
+    var modes=row();modes.classList.add('study-mark-choices');
+    ['All','Single','Multiple'].forEach(function(label){
+      var original=$('mbModes')?.querySelector('[data-mode="'+label.toLowerCase()+'"]');
+      if(!original)return;
+      var b=button(modes,label,function(){original.click();modes.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+      b.setAttribute('aria-pressed',String(original.classList.contains('active')));
+    });
+    var highlightHeading=node('h3',null,'Personal highlights');content.appendChild(highlightHeading);
+    var highlights=row();highlights.classList.add('study-mark-choices');
+    ['yellow','green','blue','pink'].forEach(function(color){
+      var original=$('hlBar')?.querySelector('[data-hl="'+color+'"]');if(!original)return;
+      var b=button(highlights,color[0].toUpperCase()+color.slice(1),function(){closeTool();if(document.body.classList.contains('mb-collapsed'))$('fabAnnotate').click();original.click();});
+      b.classList.add('study-highlight-choice');b.dataset.highlightColor=color;
+    });
     button(row(), 'Show markup bar', function () {
       if (getComputedStyle($('markbar')).display === 'none') $('fabAnnotate').click();
       closeTool();
@@ -341,6 +354,7 @@
     var flow = node('div', 'argument-flow');
     content.appendChild(flow);
     var defaults = window.IYUN_DEFAULT_MARKS[currentId()];
+    window.IYUN_PERSONAL_FLOW?.mount(content,{key:'iyun.workspace.flow.v1',ref:'daf:'+String(window.IYUN_TRACTATE||'Berakhot')+':'+currentId(),current:currentSegment,text:snippet,open:i=>reader.goSegment(i)});
     if (!defaults || !defaults.ranges || !defaults.ranges.length) {
       flow.appendChild(node('p', 'study-empty', 'No argument ranges are available for this daf. You can mark the text yourself using Markup.'));
       return;
