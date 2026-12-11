@@ -43,7 +43,8 @@ function ok(name, cond, detail = '') {
 const LIMIT = 4200;
 const browser = await chromium.launch();
 try {
-  const counts = {};
+  const counts = {},
+    fetchedData = {};
   for (const [name, url] of [
     ['Berakhot', '/gemara.html?tractate=Berakhot&daf=2a'],
     ['Berachos (another spelling)', '/gemara.html?tractate=Berachos&daf=2a'],
@@ -53,6 +54,9 @@ try {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('request', (r) => {
+      if (/\/daf-data\.js/.test(r.url())) fetchedData[name] = true;
+    });
     await page.route('**/*', async (route) => {
       await new Promise((r) => setTimeout(r, 400));
       await route.continue();
@@ -77,7 +81,30 @@ try {
       () => Object.keys(window.IYUN_ANNOTATION_STATUS || {}).length
     );
     ok('no script errors on ' + name, errors.length === 0, errors.join(' | '));
+    ok(
+      name + ' has the argument palette',
+      await page.evaluate(() => !!(window.IYUN_PALETTE && window.IYUN_PALETTE.categories.length))
+    );
     await ctx.close();
+  }
+  ok(
+    'Berakhot (in either spelling) loads its own 1.6 MB data file and Shabbat does not',
+    !!fetchedData['Berakhot'] &&
+      !!fetchedData['Berachos (another spelling)'] &&
+      !fetchedData['Shabbat'],
+    JSON.stringify(fetchedData)
+  );
+  {
+    const vm = await import('node:vm');
+    const grab = (f) => {
+      const box = {};
+      vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), { window: box });
+      return JSON.stringify([box.IYUN_PALETTE, box.IYUN_DEFAULT_MARKS]);
+    };
+    ok(
+      'daf-palette.js and daf-data.js carry the same palette and default marks',
+      grab('daf-palette.js') === grab('daf-data.js')
+    );
   }
   ok(
     'the other spelling gets the same annotations as Berakhot',

@@ -410,6 +410,33 @@ try {
     await r.c.close();
   }
 
+  console.log('Page stability while loading');
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((l) => {
+        for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(BASE + '/daf-yomi.html');
+    await page.waitForSelector('#dyToday:not([hidden])');
+    await page.waitForTimeout(1200);
+    const cls = await page.evaluate(() => window.__cls);
+    ok('the Daf Yomi page does not jump while its calendar loads', cls < 0.1, cls.toFixed(3));
+    await ctx.close();
+    const g = await open(DAF, 390, 844);
+    const pre = await g.page.$$eval('link[rel=preload][as=font]', (a) => a.length);
+    ok('the daf reader asks for its Hebrew fonts up front', pre >= 4, String(pre));
+    await g.ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);

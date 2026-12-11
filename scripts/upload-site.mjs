@@ -6,7 +6,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
-  dist = path.join(root, 'dist');
+  dist = process.env.IYUN_DIST || path.join(root, 'dist'),
+  annotationsSrc = process.env.IYUN_ANNOTATIONS || path.join(root, 'annotations');
 const base = (process.env.SITE_URL || '').replace(/\/$/, ''),
   key = process.env.UPLOAD_KEY;
 if (!base || !key) {
@@ -97,3 +98,22 @@ if (failed.length) {
   console.error(failed.slice(0, 10));
   process.exit(1);
 }
+// the public build leaves out annotation files that hold only drafts, but an upload never removes what an earlier deploy put there,
+// so a draft file shipped before that rule stayed on the site. every annotation file in the repo that is not in this build is removed from the site now
+// (only keys under annotations/, and the Worker refuses to delete anything else)
+const stale = fs
+  .readdirSync(annotationsSrc)
+  .filter((f) => f.endsWith('.json') && !fs.existsSync(path.join(dist, 'annotations', f)));
+let removed = 0;
+for (const f of stale) {
+  const r = await fetch(base + '/__upload?key=' + encodeURIComponent('annotations/' + f), {
+    method: 'DELETE',
+    headers: auth,
+  });
+  if (!r.ok) {
+    console.error('could not remove annotations/' + f + ': HTTP ' + r.status);
+    process.exit(1);
+  }
+  removed++;
+}
+console.log('removed from the site (not in this build):', removed, 'annotation files');

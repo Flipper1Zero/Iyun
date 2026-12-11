@@ -100,6 +100,8 @@ jobs:
         run: npm run test:ux
       - name: Keyboard-only use and offline
         run: npm run test:access
+      - name: The deploy removes draft annotation files from the site
+        run: npm run test:upload-stale
       - name: No page uses an id twice
         run: npm run test:ids
       - name: The daf reader does not wait for its files in a line
