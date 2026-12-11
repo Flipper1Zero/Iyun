@@ -604,6 +604,33 @@ try {
     );
     await ctx.close();
   }
+  // the list is for the tractate being read: it used to take the tractate from the page's first moment (Berakhot) for every tractate
+  {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      serviceWorkers: 'block',
+    });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/gemara.html?tractate=Arakhin&daf=2a');
+    await page
+      .waitForFunction(() => document.querySelectorAll('#moreCommList a').length > 0, null, {
+        timeout: 15000,
+      })
+      .catch(() => {});
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll('#moreCommList a')].map((a) =>
+        decodeURIComponent(new URL(a.href).searchParams.get('name'))
+      )
+    );
+    ok(
+      'on Arakhin the other commentaries are Arakhin\u2019s, none of them Berakhot\u2019s',
+      names.length > 0 &&
+        names.every((n) => /on Arakhin$/.test(n)) &&
+        !names.some((n) => /Berakhot/.test(n)),
+      JSON.stringify(names)
+    );
+    await ctx.close();
+  }
   // the glossary page: four groups, every entry in a table with its Hebrew, how it is said and its meaning
   {
     const ctx = await browser.newContext({
