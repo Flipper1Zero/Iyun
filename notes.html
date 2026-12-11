@@ -99,6 +99,7 @@
             ><input id="importFile" type="file" accept="application/json,.json" hidden
           /></label>
         </div>
+        <div class="row note-filters"><label>Folder <select id="noteFolder"><option value="">All folders</option></select></label><label>Tag <select id="noteTag"><option value="">All tags</option></select></label></div>
         <p id="count" class="small" role="status" aria-live="polite"></p>
         <div id="list"></div>
         <p id="empty" class="muted" hidden data-i18n="notes.empty">
@@ -169,7 +170,7 @@
           </select>
           <button class="btn secondary" id="addTemplate" type="button">Add the template</button>
         </div>
-        <div id="blocks" style="margin-top: 12px"></div>
+        <p class="small muted">Drag blocks by their handles, or use the arrow buttons.</p><div id="blocks" style="margin-top: 12px"></div><details class="sheet-preview"><summary>Preview draft (refresh after editing)</summary><button id="refreshSheetPreview" class="btn secondary" type="button">Refresh preview</button><div id="sheetDraftPreview"></div></details>
         <div class="row" style="margin-top: 10px">
           <button class="btn secondary" id="addText" type="button">Add a text block</button>
           <button class="btn secondary" id="clearDraft" type="button">Clear draft</button>
