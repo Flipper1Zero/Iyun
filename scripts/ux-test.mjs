@@ -276,6 +276,71 @@ try {
     await ctx.close();
   }
 
+  console.log('Small text, Apps drawer, header icons, Daf Yomi on a phone');
+  {
+    const { page, ctx } = await open(DAF, 1280, 800);
+    if (await page.evaluate(() => document.body.classList.contains('control-hidden')))
+      await page.click('#controlToggle');
+    await page.waitForTimeout(500);
+    const tiny = await page.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('#controlCenter *').forEach((e) => {
+        if (e.children.length || !e.textContent.trim() || !e.offsetParent) return;
+        const fs = parseFloat(getComputedStyle(e).fontSize);
+        if (fs < 12) out.push(fs + ' ' + e.tagName + ' ' + e.textContent.trim().slice(0, 30));
+      });
+      return out;
+    });
+    ok(
+      'no text in the Control Center is smaller than 12 px',
+      tiny.length === 0,
+      tiny.slice(0, 3).join(' | ')
+    );
+    const hintSize = await page.$eval('#controlCenter .hint', (e) =>
+      parseFloat(getComputedStyle(e).fontSize)
+    );
+    ok('the helper lines are 13 px', hintSize >= 13, String(hintSize));
+    await page.click('#appsToggle');
+    await page.waitForTimeout(400);
+    const descs = await page.$$eval('#appsList .app-copy small', (a) =>
+      a.map((x) => x.textContent)
+    );
+    ok(
+      'every app in the drawer says in a plain sentence what it does',
+      descs.length === 8 && descs.every((d) => d.split(' ').length >= 4),
+      descs.join(' | ')
+    );
+    const icons = await page.evaluate(() => {
+      const d = (id) => document.querySelector('#' + id + ' path').getAttribute('d');
+      return d('compareBtn') !== d('readModeBtn');
+    });
+    ok('Compare and Reading mode no longer share the same kind of picture', icons);
+    const cmp = await page.$eval('#compareBtn path', (e) => e.getAttribute('d'));
+    ok('Compare is the swap arrows, not two page panels', /M4 8h14/.test(cmp), cmp);
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open('/daf-yomi.html', 390, 844);
+    await page.waitForSelector('#dyBehindList li');
+    const r = await page.evaluate(() => {
+      const hol = document.querySelector('#dyBehindList .dy-hol');
+      if (!hol) return { none: true };
+      const a = hol.parentElement.querySelector('a').getBoundingClientRect(),
+        h = hol.getBoundingClientRect();
+      return {
+        content: getComputedStyle(hol, '::before').content,
+        below: h.top >= a.bottom - 2,
+        aligned: Math.abs(h.left - a.left) < 14,
+      };
+    });
+    ok(
+      'a holiday note under a missed daf sits under it, with no stray dot',
+      r.none || (r.content === 'none' && r.below && r.aligned),
+      JSON.stringify(r)
+    );
+    await ctx.close();
+  }
+
   console.log('Daf reader with the Control Center open (a window about 1000 px wide)');
   {
     const { page, ctx, errors } = await open(DAF, 1000, 710);

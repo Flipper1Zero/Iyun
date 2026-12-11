@@ -68,7 +68,7 @@
     a.href = url(p, 'a');
     li.appendChild(a);
     var jl = jewishLine(date, false);
-    if (jl) li.appendChild(el('span', 'dy-hol small muted', ' · ' + jl));
+    if (jl) li.appendChild(el('span', 'dy-hol small muted', jl));
     if (withDone && done(p)) li.appendChild(el('span', 'dy-done', 'learned'));
     return li;
   }
