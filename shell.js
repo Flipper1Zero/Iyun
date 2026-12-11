@@ -207,32 +207,32 @@
     ['notes.html', 'nav.notes', 'Notes'],
   ];
   var ICON = function (name) {
-    return '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+    return '<svg aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
   };
   var SPRITE =
     '<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
-    '<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
-    '<symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
-    '<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
-    '<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
-    '<symbol id="book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
-    '<symbol id="calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
-    '<symbol id="daf" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M5.5 7v10M18.5 7v10"/></symbol>' +
-    '<symbol id="torah" viewBox="0 0 24 24"><rect x="2" y="4" width="3" height="16" rx="1.5"/><rect x="19" y="4" width="3" height="16" rx="1.5"/><path d="M5 6h14v12H5M9 10h6M9 14h6"/></symbol>' +
-    '<symbol id="mishnah" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/></symbol>' +
-    '<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
-    '<symbol id="pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
-    '<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
-    '<symbol id="flow" viewBox="0 0 24 24"><rect height="5" width="6" x="9" y="2"/><rect height="5" width="6" x="2" y="17"/><rect height="5" width="6" x="16" y="17"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>' +
-    '<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>' +
-    '<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
-    '<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
-    '<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
-    '<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
-    '<symbol id="quote" viewBox="0 0 24 24"><path d="M5 8h5v5c0 3-1.5 5-4.5 6M14 8h5v5c0 3-1.5 5-4.5 6"/></symbol>' +
-    '<symbol id="group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="19.5" cy="10.5" r="2.2"/><path d="M6.5 20v-2a5.5 5.5 0 0 1 11 0v2M1.5 18.5V17a3.5 3.5 0 0 1 3.2-3.5M22.5 18.5V17a3.5 3.5 0 0 0-3.2-3.5"/></symbol>' +
-    '<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
+    '<symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
+    '<symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
+    '<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
+    '<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
+    '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
+    '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
+    '<symbol id="icon-calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
+    '<symbol id="icon-daf" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M5.5 7v10M18.5 7v10"/></symbol>' +
+    '<symbol id="icon-torah" viewBox="0 0 24 24"><rect x="2" y="4" width="3" height="16" rx="1.5"/><rect x="19" y="4" width="3" height="16" rx="1.5"/><path d="M5 6h14v12H5M9 10h6M9 14h6"/></symbol>' +
+    '<symbol id="icon-mishnah" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/></symbol>' +
+    '<symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
+    '<symbol id="icon-pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
+    '<symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
+    '<symbol id="icon-flow" viewBox="0 0 24 24"><rect height="5" width="6" x="9" y="2"/><rect height="5" width="6" x="2" y="17"/><rect height="5" width="6" x="16" y="17"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>' +
+    '<symbol id="icon-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>' +
+    '<symbol id="icon-sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></symbol>' +
+    '<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
+    '<symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>' +
+    '<symbol id="icon-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M3.5 3.5a12 12 0 0 0 0 17m17 0a12 12 0 0 0 0-17"/></symbol>' +
+    '<symbol id="icon-quote" viewBox="0 0 24 24"><path d="M5 8h5v5c0 3-1.5 5-4.5 6M14 8h5v5c0 3-1.5 5-4.5 6"/></symbol>' +
+    '<symbol id="icon-group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10.5" r="2.2"/><circle cx="19.5" cy="10.5" r="2.2"/><path d="M6.5 20v-2a5.5 5.5 0 0 1 11 0v2M1.5 18.5V17a3.5 3.5 0 0 1 3.2-3.5M22.5 18.5V17a3.5 3.5 0 0 0-3.2-3.5"/></symbol>' +
+    '<symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>' +
     '</defs></svg>';
 
   function navLinks() {

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const icon = (n) => '<svg aria-hidden="true"><use href="#' + n + '"/></svg>';
+  const icon = (n) => '<svg aria-hidden="true"><use href="#icon-' + n + '"/></svg>';
   const catalog = window.IYUN_CATALOG || {};
   const I18N = () => window.IYUN_I18N;
 
