@@ -1027,17 +1027,23 @@
   const homeLabels = {daily:'Daily learning', library:'Sefarim', tools:'Study tools', reference:'Reference'};
   let homePrefs = {...homeDefaults};
   try {
-    const saved = JSON.parse(localStorage.getItem('iyun-home-design-v1') || '{}');
+    const saved = JSON.parse(localStorage.getItem('iyun.workspace.appearance.v1') || localStorage.getItem('iyun-home-design-v1') || '{}') || {};
     if (['blue','night','light','sepia'].includes(saved.theme)) homePrefs.theme = saved.theme;
     if (['blue','green','gold','purple'].includes(saved.accent)) homePrefs.accent = saved.accent;
     if (['comfortable','compact'].includes(saved.density)) homePrefs.density = saved.density;
     if (typeof saved.motion === 'boolean') homePrefs.motion = saved.motion;
+    if (typeof saved.customAccent === 'string' && /^#[0-9a-f]{6}$/i.test(saved.customAccent)) homePrefs.customAccent=saved.customAccent;
     if (Array.isArray(saved.order)) homePrefs.order = [...new Set([...saved.order.filter(k => Object.hasOwn(homeLabels,k)),...homeDefaults.order])];
     if (Array.isArray(saved.hidden)) homePrefs.hidden = saved.hidden.filter(k => Object.hasOwn(homeLabels,k));
   } catch {}
   function applyHomePrefs() {
     document.body.dataset.homeTheme = homePrefs.theme;
     document.body.dataset.homeAccent = homePrefs.accent;
+    const custom=homePrefs.customAccent;
+    $('homeCustomAccent').value=custom || '#8ac4f7';
+    $('homeCustomAccentEnabled').checked=!!custom;
+    if(custom) document.body.style.setProperty('--home-custom-accent',custom); else document.body.style.removeProperty('--home-custom-accent');
+    document.body.toggleAttribute('data-custom-accent',!!custom);
     document.body.dataset.homeDensity = homePrefs.density;
     document.body.dataset.homeMotion = homePrefs.motion ? 'on' : 'off';
     $('homeTheme').value = homePrefs.theme;
@@ -1052,6 +1058,11 @@
     $('homeSectionPrefs').replaceChildren(...homePrefs.order.map((key,i) => {
       const row = document.createElement('div'), label = document.createElement('label'), check = document.createElement('input');
       row.className = 'iyun-pref-row';
+      row.draggable = true;
+      row.dataset.sectionKey = key;
+      row.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain',key); e.dataTransfer.effectAllowed='move'; });
+      row.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect='move'; });
+      row.addEventListener('drop', e => { e.preventDefault(); const from=e.dataTransfer.getData('text/plain'); if (!homePrefs.order.includes(from)||from===key) return; homePrefs.order.splice(homePrefs.order.indexOf(from),1); homePrefs.order.splice(homePrefs.order.indexOf(key),0,from); applyHomePrefs(); });
       check.type = 'checkbox'; check.checked = !homePrefs.hidden.includes(key);
       label.append(check,document.createTextNode(' '+homeLabels[key]));
       check.onchange = () => { homePrefs.hidden = check.checked ? homePrefs.hidden.filter(k => k!==key) : [...homePrefs.hidden,key]; applyHomePrefs(); };
@@ -1065,12 +1076,14 @@
       });
       return row;
     }));
-    try { localStorage.setItem('iyun-home-design-v1',JSON.stringify(homePrefs)); } catch {}
+    try { localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify(homePrefs)); localStorage.removeItem('iyun-home-design-v1'); } catch {}
     window.dispatchEvent(new Event('iyun:appearance'));
   }
   $('homeSettingsOpen').onclick = $('homeCustomize').onclick = () => $('homeSettings').showModal();
   $('homeSettingsClose').onclick = () => $('homeSettings').close();
   ['Theme','Accent','Density'].forEach(k => $('home'+k).onchange = e => { homePrefs[k.toLowerCase()] = e.target.value; applyHomePrefs(); });
+  $('homeCustomAccent').oninput=e=>{homePrefs.customAccent=e.target.value;applyHomePrefs();};
+  $('homeCustomAccentEnabled').onchange=e=>{if(e.target.checked)homePrefs.customAccent=$('homeCustomAccent').value;else delete homePrefs.customAccent;applyHomePrefs();};
   $('homeMotion').onchange = e => { homePrefs.motion=e.target.checked; applyHomePrefs(); };
   $('homeReset').onclick = () => { homePrefs = {...homeDefaults,order:[...homeDefaults.order],hidden:[]}; applyHomePrefs(); };
   applyHomePrefs();
