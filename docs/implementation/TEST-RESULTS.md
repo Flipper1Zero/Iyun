@@ -22,3 +22,4 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 | 2026-12-13 | CI run for commit 20a1332 (PR #153) | all green | library, unit, browser-1..5, build; after the rights-gate `transition` default and moving the Chazarah page test to a browser job. Earlier runs on f84b2d2/fbbebc2/dbde304/4c0e427 failed for those two reasons (fixed) |
 
 Full library built locally 2026-12-13 (36 dafs, 2073 books): `test:packs` 51/51, `test:search` 79/79, `smoke` 110/110, `test:ux` 152/152, `test:layout` 84/84, `test:home` 30/30, `test:jump`, `test:cite`. The 37-tractate pack check failed earlier only because `build:dapim` had not been run (names.dafs empty, 1 tractate); confirmed by rebuilding. CI runs the full set on every push.
+

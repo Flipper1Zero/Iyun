@@ -63,6 +63,9 @@ const get = (o) => (k) => o[k];
 ok('defaults are 10 per user per hour and 200 per site per day', budget.limits(get({})).perUser === 10 && budget.limits(get({})).perDay === 200);
 ok('zero is honoured, not replaced by the default', budget.limits(get({ AI_USER_PER_HOUR: '0' })).perUser === 0 && budget.limits(get({ AI_SITE_PER_DAY: '0' })).perDay === 0);
 ok('junk, negative and empty fall back to the default', budget.limits(get({ AI_USER_PER_HOUR: 'abc' })).perUser === 10 && budget.limits(get({ AI_USER_PER_HOUR: '-5' })).perUser === 10 && budget.limits(get({ AI_SITE_PER_DAY: '' })).perDay === 200);
+ok('a money cap that is set but not a plain number turns the helper off', ['5usd', '$5', 'Infinity', '-1', '1e3'].every((v) => budget.limits(get({ AI_MONTHLY_USD_CAP: v })).capMicro === 0 && !budget.enabled(budget.limits(get({ AI_MONTHLY_USD_CAP: v })))));
+ok('a plain number is a cap, an unset or empty one is no cap', budget.limits(get({ AI_MONTHLY_USD_CAP: '25' })).capMicro === 25e6 && budget.limits(get({})).capMicro === null && budget.limits(get({ AI_MONTHLY_USD_CAP: ' ' })).capMicro === null);
+ok('a price of zero cannot switch the cap off', budget.limits(get({ AI_PRICE_IN_USD_PER_MTOK: '0', AI_PRICE_OUT_USD_PER_MTOK: '0' })).priceIn > 0 && budget.limits(get({ AI_PRICE_OUT_USD_PER_MTOK: '-1' })).priceOut > 0);
 for (const [name, e] of [['per-user 0', { AI_USER_PER_HOUR: '0' }], ['site 0', { AI_SITE_PER_DAY: '0' }], ['money cap 0', { AI_MONTHLY_USD_CAP: '0' }]]) {
   const e2 = { DB: fakeD1(), OPENAI_API_KEY: 'k', ...e }, before = upstream;
   const g = await ask('u', e2);

@@ -12,7 +12,7 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false } = {}) {
+function browser(store, { signoutFails = false, withServer = false } = {}) {
   const ls = {
     get length() { return Object.keys(store).length; },
     key: (i) => Object.keys(store)[i] ?? null,
@@ -26,7 +26,7 @@ function browser(store, { signoutFails = false } = {}) {
   const fetchStub = async (url, o = {}) => {
     const route = String(url).replace('/api/', '');
     const reply = (status, data) => ({ ok: status < 400, status, json: async () => data });
-    if (route === 'status') return reply(200, { ok: true });
+    if (route === 'status') return reply(200, { ok: true, server: withServer });
     if (route === 'auth/me') return reply(200, { user: me });
     if (route === 'auth/signout') return signoutFails ? reply(500, { error: 'down' }) : (me = null, reply(200, {}));
     if (route.startsWith('auth/signin')) return reply(200, { user: me });
@@ -155,6 +155,19 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   try { await c.signOut(); } catch { threw = true; }
   ok('sign-out with an interrupted save reports failure', threw && !b.reloaded());
   ok('and keeps notes, words and owner', st['iyun.daf.notes'] === '{"n":1}' && st['iyun.words.v1'] === '[1]' && st['iyun.cloud.owner'] === 'user-a');
+}
+// the session ended on its own (cookie expired): the next person on this browser must not find the account's data
+{
+  const st = { 'iyun.cloud.owner': 'user-a', 'iyun.daf.notes': '{"a":1}', 'iyun.chazarah.v1': '{"v":1}', 'iyun.words.v1': '[1]', 'iyun.golem.v1': '[{"q":"x"}]' };
+  const b2 = browser(st, { withServer: true });
+  await b2.cloud().ready;
+  ok('expired session: the next visitor does not see A synced notes, cards, words or Golem chats', st['iyun.daf.notes'] === undefined && st['iyun.chazarah.v1'] === undefined && st['iyun.words.v1'] === undefined && st['iyun.golem.v1'] === undefined);
+  ok('expired session: the owner marker is cleared', st['iyun.cloud.owner'] === undefined);
+  ok('expired session: nothing was destroyed, it is set aside for A', st['iyun.stash.user-a.iyun.daf.notes'] === '{"a":1}' && st['iyun.stash.user-a.iyun.golem.v1'] === '[{"q":"x"}]');
+  b2.setMe(A);
+  await b2.cloud().signIn('x', 'y');
+  ok('A signing in again finds the unsynced work again', st['iyun.daf.notes'] === '{"a":1}' && st['iyun.words.v1'] === '[1]' && st['iyun.chazarah.v1'] === '{"v":1}');
+  ok('and the set-aside copies are gone once restored', !Object.keys(st).some((k) => k.startsWith('iyun.stash.user-a.')));
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,27 @@
+// RDR-03 pilot: align a locally cloned Dicta vocalized tractate with our canonical text and write a report. Nothing from the vocalized edition is copied into the repository or the site (its license is CC BY-SA with the version unstated, see docs/implementation/LICENSING-RESEARCH.md); only counts and short gap excerpts of OUR text go in the report.
+//   node scripts/nikud-pilot.mjs Berakhot <path to Dicta .txt> [--out .cache/nikud-berakhot.json]
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { align, gaps, splitDicta } from './nikud-align-lib.mjs';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const [tractate, file] = process.argv.slice(2);
+if (!tractate || !file) { console.error('usage: node scripts/nikud-pilot.mjs <Tractate> <dicta.txt>'); process.exit(2); }
+const oi = process.argv.indexOf('--out'); const out = path.resolve(root, oi > 0 ? process.argv[oi + 1] : '.cache/nikud-' + tractate.toLowerCase() + '.json');
+function ours() {
+  if (tractate === 'Berakhot') { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), { window: w }); return w.IYUN_DAFS; }
+  const n = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8'));
+  return JSON.parse(fs.readFileSync(path.join(root, 'texts', 'daf', n.dafs[tractate] + '.json'), 'utf8')).dapim;
+}
+const theirs = splitDicta(fs.readFileSync(file, 'utf8'));
+const rows = []; let W = 0, M = 0, E = 0;
+for (const d of ours()) {
+  const id = d.dafEn || d.id; const v = theirs[id];
+  const text = [d.mishnah, d.gemara].filter(Boolean).join(' ');
+  if (v === undefined) { rows.push({ id, status: 'no vocalized text', words: text.split(/\s+/).length }); continue; }
+  const r = align(text, v);
+  W += r.words; M += r.matched; E += r.exact;
+  rows.push({ id, words: r.words, matched: r.matched, ratio: +r.ratio.toFixed(4), exact: r.exact, loose: r.loose, gaps: gaps(r, 4).slice(0, 5) });
+}
+const missing = Object.keys(theirs).filter((k) => !rows.some((r) => r.id === k));
+const rep = { tractate, generated: new Date().toISOString(), source: 'Dicta vocalized Bavli (local clone, not redistributed)', words: W, matched: M, ratio: +(M / W).toFixed(4), exact: E, amudim: rows.length, vocalizedOnly: missing, low: rows.filter((r) => r.ratio < 0.9).map((r) => r.id), rows };
+fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(rep, null, 1));
+console.log(tractate + ': ' + M + ' of ' + W + ' words matched (' + (100 * M / W).toFixed(2) + '%), exact spelling ' + E + ', amudim ' + rows.length + ', below 90%: ' + rep.low.length + ', vocalized-only amudim: ' + missing.length);

@@ -45,9 +45,24 @@
   function stashPrivate(owner) {
     LOCAL_PRIVATE.forEach((k) => {
       const v = localStorage.getItem(k);
-      if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
-      localStorage.removeItem(k);
+      try {
+        if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
+        localStorage.removeItem(k);
+      } catch {
+        // storage is full: leave this key where it is rather than lose it, the sign-out still goes through
+      }
     });
+  }
+  // the session ended without a sign-out (cookie expired, ended on the server): the signed-in account's synced keys and private keys are set aside the same way, so the next person on this browser starts clean and the same account finds its unsynced work again at its next sign-in
+  function stashAll(owner) {
+    keys().forEach((k) => {
+      const v = localStorage.getItem(k);
+      try {
+        if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
+        localStorage.removeItem(k);
+      } catch {}
+    });
+    stashPrivate(owner);
   }
   // joins what is already on this device (usually a guest's) with the account's own set-aside copy so neither is thrown away: lists are united without duplicates (words by id), plain objects are merged with the account's values winning, numbers keep the larger, anything else keeps the account's copy and the guest's goes to <key>.guest
   function mergePrivate(key, mine, guest) {
@@ -70,18 +85,35 @@
     return { value: mine, spill: guest };
   }
   function restorePrivate(owner) {
+    // synced keys set aside by stashAll: put back only where nothing is there, the account's own server copy is merged in by the sync that follows
+    const pre = STASH + owner + '.';
+    const all = [];
+    for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+    all.forEach((s) => {
+      if (!s || !s.startsWith(pre) || s.endsWith('.guest')) return;
+      const k = s.slice(pre.length);
+      if (LOCAL_PRIVATE.includes(k)) return;
+      try {
+        if (localStorage.getItem(k) == null) localStorage.setItem(k, localStorage.getItem(s));
+        localStorage.removeItem(s);
+      } catch {}
+    });
     LOCAL_PRIVATE.forEach((k) => {
       const s = STASH + owner + '.' + k,
         mine = localStorage.getItem(s);
       if (mine == null) return;
       const live = localStorage.getItem(k);
-      if (live == null || live === mine) localStorage.setItem(k, mine);
-      else {
-        const m = mergePrivate(k, mine, live);
-        localStorage.setItem(k, m.value);
-        if (m.spill != null) localStorage.setItem(s + '.guest', m.spill);
+      try {
+        if (live == null || live === mine) localStorage.setItem(k, mine);
+        else {
+          const m = mergePrivate(k, mine, live);
+          localStorage.setItem(k, m.value);
+          if (m.spill != null) localStorage.setItem(s + '.guest', m.spill);
+        }
+        localStorage.removeItem(s);
+      } catch {
+        // storage is full: the set-aside copy stays where it is and is tried again at the next sign-in
       }
-      localStorage.removeItem(s);
     });
   }
   function prepareOwner(user) {
@@ -118,7 +150,8 @@
   async function request(route, options = {}) {
     const r = await fetch('/api/' + route, {
       credentials: 'same-origin',
-      headers: { 'content-type': 'application/json', ...(options.headers || {}) },
+      // state requests say which account this tab believes it is, so a tab that was signed in as A cannot write A's data into B's account after B signed in from another tab (the server refuses a mismatch)
+      headers: { 'content-type': 'application/json', ...(route.startsWith('state') && cloud.user ? { 'x-iyun-owner': cloud.user.id } : {}), ...(options.headers || {}) },
       ...options,
     });
     let data = {};
@@ -692,6 +725,13 @@
       } catch {}
       const me = await request('auth/me');
       cloud.user = me.user;
+      if (!cloud.user) {
+        const gone = localStorage.getItem('iyun.cloud.owner');
+        if (gone) {
+          stashAll(gone);
+          localStorage.removeItem('iyun.cloud.owner');
+        }
+      }
       if (cloud.user) {
         prepareOwner(cloud.user);
         await sync(true);

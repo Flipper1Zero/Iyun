@@ -53,6 +53,8 @@ jobs:
       - name: Verify the library (fails the deploy if any title would 404)
         run: npm run verify
       - run: npm run build:site
+        env:
+          IYUN_PRODUCTION: '1'
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply orbitdodge-mercava --remote
       - name: Deploy the Worker

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { annotationPublishable, punctuationPublishable } from './publish-policy.mjs';
+import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
@@ -39,6 +40,12 @@ for (const f of fs.readdirSync(root))
   }
 // public build policy (scripts/publish-policy.mjs, a positive allowlist): only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
+if (includeDrafts && process.env.IYUN_PRODUCTION === '1') {
+  console.error('IYUN_INCLUDE_DRAFTS=1 is a preview setting and is refused in a production build.');
+  process.exit(1);
+}
+// the annotation files that are metadata, not per-daf records; anything else in annotations/ must hold a `dapim` object or the build stops (a renamed key must not ship unfiltered). The review ledger names reviewers and is never shipped.
+const ANNOTATION_META = new Set(['index.json', 'review-priority.json', 'review-state.json']);
 let withheld = 0;
 const ledgerFile = path.join(root, 'annotations', 'review-ledger.json'),
   ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { events: [] };
@@ -48,9 +55,19 @@ function putAnnotations() {
   let n = 0;
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
+    if (f === 'review-ledger.json') continue;
     const rel = path.join('annotations', f);
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-    if (includeDrafts || !data.dapim || typeof data.dapim !== 'object') {
+    if (ANNOTATION_META.has(f)) {
+      put(rel);
+      n++;
+      continue;
+    }
+    if (!data || !data.dapim || typeof data.dapim !== 'object' || Array.isArray(data.dapim)) {
+      console.error('annotations/' + f + ' has no `dapim` object and is not a known metadata file; the build stops rather than ship it unfiltered.');
+      process.exit(1);
+    }
+    if (includeDrafts) {
       put(rel);
       n++;
       continue;
@@ -160,6 +177,18 @@ const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   texts = putDir('texts'),
   annotations = putAnnotations(),
   punctuation = putPunctuation();
+// related-source shards ship only with an approved links source (scripts/links-source.json) and never from a local trial build
+{
+  const rel = path.join(dist, 'texts', 'related');
+  if (fs.existsSync(rel)) {
+    let trial = false;
+    try { trial = JSON.parse(fs.readFileSync(path.join(rel, '_source.json'), 'utf8')).trial !== false; } catch { trial = true; }
+    if (trial || !relatedApproval().ok || relatedApproval().trial) {
+      fs.rmSync(rel, { recursive: true, force: true });
+      console.log('related sources: not shipped (links source not approved or a local trial build)');
+    }
+  }
+}
 rights = applyRights();
 if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'transition') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');

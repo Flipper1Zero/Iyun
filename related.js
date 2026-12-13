@@ -47,6 +47,7 @@
   }
   // "Genesis 1:3-5" -> { book:'Genesis', sec:'1', seg:'3', addr:'1:3-5', sectionOnly:false }; "Berakhot 2a" -> sec '2a'; a book name alone has no address
   function parseRef(ref) {
+    ref = String(ref == null ? '' : ref).slice(0, 300);
     var m = /^(.*?)\s+(\d+[ab]?(?:[:.]\d+)*(?:-\d+[ab]?(?:[:.]\d+)*)?)$/.exec(String(ref || '').trim());
     if (!m) return { book: String(ref || '').trim(), sec: '', seg: '', addr: '', sectionOnly: true };
     var first = m[2].split('-')[0].split(/[:.]/);
@@ -59,7 +60,7 @@
     var head = (rows[0] || []).map(function (h) { return String(h).trim().toLowerCase(); });
     var a = head.indexOf('citation 1'), b = head.indexOf('citation 2'), t = head.findIndex(function (h) { return /^con+e?ction type$/.test(h) || h === 'connection type'; });
     if (a < 0 || b < 0) throw new Error('This links file has no "Citation 1" and "Citation 2" columns.');
-    var shards = {}, seen = {}, stats = { rows: 0, kept: 0, duplicates: 0, skipped: 0, unknownTypes: {} };
+    var shards = Object.create(null), seen = Object.create(null), stats = { rows: 0, kept: 0, duplicates: 0, skipped: 0, unknownTypes: {} };
     function put(own, other, type, dir) {
       var p = parseRef(own);
       if (!has(p.book)) return false;
@@ -67,7 +68,8 @@
       var key = own + '\u0001' + other + '\u0001' + label;
       if (seen[key]) { stats.duplicates++; return false; }
       seen[key] = 1;
-      var sh = (shards[p.book] = shards[p.book] || {});
+      if (p.book === '__proto__' || p.book === 'constructor' || p.book === 'prototype') return false;
+      var sh = (shards[p.book] = shards[p.book] || Object.create(null));
       (sh[p.sec || '_'] = sh[p.sec || '_'] || []).push({ r: own, o: other, t: label, d: dir });
       return true;
     }

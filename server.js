@@ -397,6 +397,8 @@ async function api(req, res, url) {
   if (sheetQ) return sheetQuestions(req, res, u, method, sheetQ[1], sheetQ[2], !!sheetQ[3]);
   const ownSheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (ownSheetRoute && method === 'DELETE') return deleteMySheet(res, u, ownSheetRoute[1]);
+  if (pathname === '/api/state' && u && req.headers['x-iyun-owner'] && req.headers['x-iyun-owner'] !== u.id)
+    return error(res, 409, 'This browser is signed in as a different account now. Reload the page.');
   if (pathname === '/api/state' && method === 'GET') return listState(res, u);
   if (pathname === '/api/state' && method === 'PUT') return saveState(req, res, u);
   if (pathname === '/api/rooms' && method === 'GET')

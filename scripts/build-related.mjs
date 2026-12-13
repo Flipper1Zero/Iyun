@@ -15,7 +15,7 @@ export function approval() {
 }
 export function build(files, names, opts = {}) {
   const slugs = names.books || {};
-  const has = (book) => !!slugs[book];
+  const has = (book) => Object.hasOwn(slugs, book);
   const out = {}; const total = { rows: 0, kept: 0, duplicates: 0, skipped: 0 };
   for (const f of files) {
     const { shards, stats } = R.buildEdges(R.parseCsv(fs.readFileSync(f, 'utf8')), { has });

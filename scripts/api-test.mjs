@@ -1155,6 +1155,14 @@ try {
       JSON.stringify(r.json).slice(0, 160)
     );
   }
+  console.log('Account header on state requests');
+  {
+    const hdr = { 'x-iyun-owner': 'someone-else' };
+    const r = await B.call('PUT', 'state', { key: 'iyun.test.owner', value: 1 }, hdr);
+    ok('a state write from a tab that thinks it is another account is refused', r.status === 409, JSON.stringify(r));
+    const g = await B.call('GET', 'state', undefined, hdr);
+    ok('and so is a read', g.status === 409);
+  }
   console.log('Chazarah sync');
   {
     const K = 'iyun.chazarah.v1';

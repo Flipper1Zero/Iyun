@@ -12,16 +12,24 @@
     var n = Number(v);
     return isFinite(n) && n >= 0 ? n : fallback;
   }
+  // a price of 0 would make every estimate 0 and switch the money cap off, so it is not accepted
+  function positive(v, fallback) {
+    var n = num(v, fallback);
+    return n > 0 ? n : fallback;
+  }
   // get(name) reads a setting (env var)
   function limits(get) {
-    var cap = num(get('AI_MONTHLY_USD_CAP'), null);
+    // a money cap that is set but not a plain non-negative number (5usd, $5, Infinity) must not silently mean "no cap": it turns the helper off until it is fixed
+    var rawCap = get('AI_MONTHLY_USD_CAP'),
+      capSet = !(rawCap === undefined || rawCap === null || String(rawCap).trim() === ''),
+      cap = !capSet ? null : /^\d+(\.\d+)?$/.test(String(rawCap).trim()) ? Number(rawCap) : 0;
     return {
       perUser: Math.floor(num(get('AI_USER_PER_HOUR'), DEFAULTS.perUser)),
       perDay: Math.floor(num(get('AI_SITE_PER_DAY'), DEFAULTS.perDay)),
       // null = no money cap configured (request limits still apply), 0 = AI off
       capMicro: cap === null ? null : Math.round(cap * 1e6),
-      priceIn: num(get('AI_PRICE_IN_USD_PER_MTOK'), DEFAULTS.priceIn),
-      priceOut: num(get('AI_PRICE_OUT_USD_PER_MTOK'), DEFAULTS.priceOut),
+      priceIn: positive(get('AI_PRICE_IN_USD_PER_MTOK'), DEFAULTS.priceIn),
+      priceOut: positive(get('AI_PRICE_OUT_USD_PER_MTOK'), DEFAULTS.priceOut),
     };
   }
   // any limit at 0 turns the helper off

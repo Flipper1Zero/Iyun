@@ -67,6 +67,9 @@ await scenario('limits: 3 per user per hour, 5 per site per day', { AI_USER_PER_
   const more = await Promise.all(others.flatMap((u) => [ask(u), ask(u)]));
   ok('site-wide daily limit of 5 holds across users (provider calls = 5)', providerCalls === 5, String(providerCalls));
   ok('refusals past the site limit are 503 with a plain message', more.filter((r) => r.status === 503 && /limit for today/.test(r.json.error || r.json.message || '')).length >= 1, JSON.stringify(more.map((r) => [r.status, r.json])));
+  const wrong = await fetch(base + '/api/state', { headers: { cookie: a.cookie, 'x-iyun-owner': 'someone-else' } });
+  ok('the Worker refuses state requests from a tab that believes it is another account (409)', wrong.status === 409, String(wrong.status));
+  ok('and serves them with no owner header', (await fetch(base + '/api/state', { headers: { cookie: a.cookie } })).status === 200);
   ok('/api/status still reports AI on while within limits config', (await (await fetch(base + '/api/status')).json()).ai === true);
 });
 await scenario('limit set to 0 turns AI off', { AI_USER_PER_HOUR: '0' }, async ({ user, ask, base }) => {

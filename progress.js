@@ -293,17 +293,21 @@
   function lastTouch(c) {
     return (c && c.sched && c.sched.last_review) || '';
   }
+  var CHZ_MAX_CARDS = 3000;
   function mergeChazarah(saved, incoming) {
-    var a = chzState(saved), b = chzState(incoming), out = { v: 1, cards: {}, log: [], migrated: {}, deleted: {} };
+    var a = chzState(saved), b = chzState(incoming), out = { v: 1, cards: Object.create(null), log: [], migrated: {}, deleted: Object.create(null) };
     [a.deleted, b.deleted].forEach(function (d) {
-      Object.keys(d).forEach(function (id) {
+      Object.keys(d).slice(0, 3000).forEach(function (id) {
+        if (id === '__proto__' || id.length > 80) return;
         if (!out.deleted[id] || String(d[id]) > out.deleted[id]) out.deleted[id] = String(d[id]);
       });
     });
     [a.cards, b.cards].forEach(function (cards) {
       Object.keys(cards).forEach(function (id) {
+        // ids are plain short strings; the object keys that reach Object.prototype are never ids
+        if (id === '__proto__' || id === 'constructor' || id === 'prototype' || id.length > 80 || Object.keys(out.cards).length >= CHZ_MAX_CARDS) return;
         var c = cards[id];
-        if (!c || typeof c !== 'object' || !c.sched || typeof c.front !== 'string') return;
+        if (!c || typeof c !== 'object' || !c.sched || typeof c.sched !== 'object' || typeof c.front !== 'string' || c.front.length > 600 || (c.back != null && String(c.back).length > 2100)) return;
         if (out.deleted[id] && out.deleted[id] >= String(c.created || '')) return;
         var have = out.cards[id];
         if (!have || lastTouch(c) > lastTouch(have) || (lastTouch(c) === lastTouch(have) && (c.sched.reps || 0) > (have.sched.reps || 0))) out.cards[id] = c;
@@ -325,6 +329,9 @@
         if (!out.migrated[k] || String(m[k]) < out.migrated[k]) out.migrated[k] = String(m[k]);
       });
     });
+    // plain objects out, so JSON and later lookups behave normally
+    out.cards = Object.assign({}, out.cards);
+    out.deleted = Object.assign({}, out.deleted);
     return out;
   }
   // true for the keys the servers merge with the saved copy instead of replacing it

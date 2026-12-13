@@ -39,7 +39,11 @@ ok('with a ledger: sign-off for another version does not count', !a(rec, ctx([ev
 ok('with a ledger: sign-off for another checksum does not count', !a(rec, ctx([ev('human-signoff', { checksum: 'x' })])));
 ok("with a ledger: another daf's sign-off does not count", !a(rec, ctx([ev('human-signoff', { daf: '78a' })])));
 ok('ai-check events are ignored', a(rec, ctx([ev('human-signoff'), ev('ai-check')])));
-ok('punctuation ships only on boolean true', p({ reviewed: true }));
-ok('punctuation "true" string does not ship', !p({ reviewed: 'true' }) && !p({ reviewed: 1 }) && !p({}) && !p(null));
+const pun = { tractate: 'Berakhot', sentences: [1, 2], reviewed: true, reviewer: 'R. Levi' };
+pun.reviewedChecksum = recordChecksum(pun);
+ok('punctuation ships only with reviewed true, a named reviewer and a matching checksum', p(pun));
+ok('punctuation: flipping the flag alone does not ship', !p({ reviewed: true }) && !p({ ...pun, reviewer: '' }) && !p({ ...pun, reviewedChecksum: 'x' }));
+ok('punctuation: changing the content after review invalidates it', !p({ ...pun, sentences: [1, 2, 3] }));
+ok('punctuation "true" string does not ship', !p({ ...pun, reviewed: 'true' }) && !p({ ...pun, reviewed: 1 }) && !p({}) && !p(null));
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

@@ -714,6 +714,8 @@ async function api(req, env) {
       : fail(404, 'No such sheet of yours.');
   }
   // per-user settings stored as key and value rows, keys must be in the iyun, namespace
+  if (p === '/api/state' && req.headers.get('x-iyun-owner') && req.headers.get('x-iyun-owner') !== u.id)
+    return fail(409, 'This browser is signed in as a different account now. Reload the page.');
   if (p === '/api/state' && m === 'GET') {
     const rows = (
       await env.DB.prepare('SELECT key,value,updated_at FROM user_state WHERE user_id=?')

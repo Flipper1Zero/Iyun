@@ -174,6 +174,10 @@ console.log('consolidation: book TouchQuiz cards, deletion, and merging two devi
   const gone = JSON.parse(JSON.stringify(b.load())); gone.deleted[ca.id] = new Date(2026, 11, 14).toISOString(); delete gone.cards[ca.id];
   ok('a deletion on one device wins over an older copy on the other', !P.mergeChazarah(a.load(), gone).cards[ca.id]);
   ok('garbage on either side does not crash the merge', P.mergeChazarah('x', { v: 1 }).v === 1 && P.mergeChazarah(null, a.load()).cards[ca.id]);
+  const evil = JSON.parse('{"v":1,"cards":{"__proto__":{"sched":{"reps":1},"front":"x"},"ok":{"id":"ok","front":"F","back":"B","created":"2026-01-01T00:00:00.000Z","sched":{"reps":1,"last_review":null}},"long":{"id":"long","front":"' + 'x'.repeat(700) + '","sched":{}}},"deleted":{"__proto__":"2030-01-01"},"log":[]}');
+  let merged = null, threw = false;
+  try { merged = P.mergeChazarah(a.load(), evil); } catch (e) { threw = true; }
+  ok('a hostile state (__proto__ keys, oversized fields) neither crashes nor pollutes the merge', !threw && Object.keys(merged.cards).includes('ok') && !Object.keys(merged.cards).includes('long') && !('x' in ({}).__proto__) && Object.getPrototypeOf(merged.cards) === Object.prototype);
   ok('the key is merged by the server, not replaced', P.isMergedKey('iyun.chazarah.v1'));
 }
 console.log('ownership');
