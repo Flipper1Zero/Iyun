@@ -1306,3 +1306,15 @@ body.iy.page .quiz-own {
   #ws-key { break-before: page; }
   #ws-key[hidden] { display: none !important; }
 }
+
+/* shiur builder page: the preview is what prints, the page around it is hidden */
+.ls-block { margin: 1em 0; }
+.ls-block textarea, .ls-block input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
+.ls-text { white-space: pre-wrap; }
+#ls-preview { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; }
+#ls-preview, #ls-preview * { color: #000; }
+@media print {
+  .lesson-page .page-main > :not(#ls-print-area) { display: none !important; }
+  .lesson-page #ls-preview-h { display: none; }
+  #ls-preview { border: 0; padding: 0; }
+}

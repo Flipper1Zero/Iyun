@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'lesson.html': {
+    title: 'Shiur builder · Iyun',
+    desc:
+      'Plan a shiur as an ordered list of sources, notes, questions and activities with times, and print a student copy that leaves out your notes and answers.' +
+      UNOFFICIAL,
+  },
   'worksheet.html': {
     title: 'Worksheets and tests · Iyun',
     desc:

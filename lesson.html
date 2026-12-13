@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shiur builder · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Plan a shiur as an ordered list of sources, notes, questions and activities with times, and print a student copy that leaves out your notes and answers. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/lesson.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Shiur builder · Iyun"><meta property="og:description" content="Plan a shiur as an ordered list of sources, notes, questions and activities with times, and print a student copy that leaves out your notes and answers. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/lesson.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shiur builder · Iyun"><meta name="twitter:description" content="Plan a shiur as an ordered list of sources, notes, questions and activities with times, and print a student copy that leaves out your notes and answers. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page lesson-page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Shiur builder</h1>
+      <p>
+        Plan a shiur as an ordered list of blocks: a source, a note for yourself, a question or an activity, each
+        with a time. The student copy leaves out your notes, your answers and the times. You write all of it, the
+        site writes nothing and copies no text from the library. Lessons stay on this device.
+      </p>
+      <p id="ls-summary" role="status"></p>
+      <ul id="ls-list"></ul>
+      <form id="ls-form">
+        <h2>Plan</h2>
+        <p>
+          <label for="ls-title">Title</label>
+          <input id="ls-title" maxlength="120" autocomplete="off" />
+        </p>
+        <div id="ls-blocks"></div>
+        <p>
+          <button type="button" class="btn secondary" data-add="source">Add a source</button>
+          <button type="button" class="btn secondary" data-add="note">Add a note for me</button>
+          <button type="button" class="btn secondary" data-add="question">Add a question</button>
+          <button type="button" class="btn secondary" data-add="activity">Add an activity</button>
+        </p>
+        <p id="ls-total" role="status"></p>
+        <div id="ls-problems" role="status"></div>
+        <p>
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn secondary" id="ls-new">Start a new one</button>
+          <button type="button" class="btn secondary" id="ls-copy-lesson">Make a copy to reuse</button>
+          <button type="button" class="btn secondary" id="ls-delete">Delete</button>
+        </p>
+        <fieldset>
+          <legend>View and print</legend>
+          <label><input type="radio" name="ls-view" id="ls-view-student" checked /> Student copy</label>
+          <label><input type="radio" name="ls-view" id="ls-view-teacher" /> Teacher view, with my notes, answers and times</label>
+          <p>
+            <button type="button" class="btn" id="ls-print">Print this view</button>
+            <button type="button" class="btn secondary" id="ls-copy">Copy this view as text</button>
+          </p>
+        </fieldset>
+        <p id="ls-msg" role="status"></p>
+      </form>
+      <section id="ls-print-area" aria-labelledby="ls-preview-h">
+        <h2 id="ls-preview-h">Preview</h2>
+        <div id="ls-preview"></div>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
+    <script src="ref-resolver.js"></script>
+    <script src="lesson.js"></script>
+    <script src="lesson-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>
