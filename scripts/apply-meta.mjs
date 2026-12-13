@@ -80,6 +80,12 @@ const pages = {
       'Practice the seven Hebrew verb stems on real verses of the Hebrew Bible, with the answers from open grammar data.' +
       UNOFFICIAL,
   },
+  'chazarah.html': {
+    title: 'Chazarah · Iyun',
+    desc:
+      'Spaced review of what you are learning: your own cards and saved words, scheduled so you see them again just before you forget.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

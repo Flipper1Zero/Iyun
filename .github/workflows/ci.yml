@@ -94,6 +94,8 @@ jobs:
         run: npm run test:ai-budget
       - name: AI limits on the real Worker (wrangler local D1)
         run: npm run test:worker-ai
+      - name: Chazarah engine (LRN-01)
+        run: npm run test:chazarah
       - name: Search normalization (RDR-04)
         run: npm run test:search-normalize
       - name: Reference resolver contract (FND-04)

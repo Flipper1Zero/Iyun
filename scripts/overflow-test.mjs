@@ -58,6 +58,7 @@ const PAGES = [
   'letters.html',
   'glossary.html',
   'verbs.html',
+  'chazarah.html',
   'privacy.html',
   'terms.html',
 ];

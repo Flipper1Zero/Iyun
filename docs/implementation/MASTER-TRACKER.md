@@ -13,7 +13,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | FND-01 | Private state isolation across accounts | P0 | none | `cloud.js` clears synced keys on account change/sign-out | **Partially verified** | Golem history, My Words, verb scores, `recent.clearedAt` are set aside per account and restored (merged, never discarded); account deletion removes that account's stash only; stale tabs refuse to push and reload on `storage` events; interrupted sign-out keeps data. Inventory: STATE-INVENTORY.md. `scripts/account-isolation-test.mjs` 26/26 (simulated browser). Files: `cloud.js`, `privacy-delete.js` | Not done: split device preferences from synced content (product call); real two-tab and real-device checks; storage-quota failure while stashing |
 | FND-02 | AI gateway: atomic limits, global budget, timeout, fail-closed | P0 | none | Racy check-then-insert limiter, no site/money budget, no timeout | **Partially verified** | Atomic reserve; per-user 10/h and site 200/day (configurable, 0 = off); separate monthly USD cap with worst-case reservation and settle (AI-BUDGET.md, migration 0011); 20 s timeout; fail closed. `npm run test:worker-ai` 16/16 on real Worker (wrangler local D1) with stub provider; `test:ai-budget` 25/25. Files: `worker/limits.js`, `worker/ai-budget.js`, `worker/index.js`, `server.js` | Real production D1 not exercised. Money cap unset by default until owner approves (recommend $25/month). Prices are assumptions to verify. Still to do: versioned gateway, source-scope validation, structured errors, provider adapter (AI-02) |
 | FND-03 | Annotation review allowlist, edition rights manifest | P0 | none | Denylist on `draft`; license report only | **Partially verified** | (1) Publication needs status reviewed + named reviewer + sign-off checksum matching the record + a matching human-signoff ledger event not later revoked (`publish-policy.mjs`; signoff writes `reviewedChecksum`, revoke deletes it): 27 tests. (2) Per-edition rights decisions (`rights-lib.mjs`, `build-rights-manifest.mjs`, `texts/rights-manifest.json`): unknown/none rights are withheld from dist with every pointer to them, unlicensed English stripped, NC allowed only under policy `allow-nc` (default, owner's current position), `IYUN_RIGHTS_POLICY=open` for strict; mixed merged Hebrew now records every source edition and license instead of the first. 28 unit tests; run on a 354-book Mishnah subset (1 Bartenura volume withheld: license unknown) | Full-library run and impact count pending (see TEST-RESULTS); Gemara `texts/daf` rights not yet in the manifest; derived pack list not yet filtered; overrides file `scripts/rights-overrides.json` needs owner-approved entries |
-| FND-04 | Stable reference resolver | P1 | none | `daf-jump.js`, `book-cite.js`, `scripts/name-resolution.json`, `cite-test`, `test:jump` (268 checks per docs) | Investigating | Need to map existing resolvers to spec (work IDs, exact/section/ambiguous/unavailable result contract, ranges, saved-ref label retention) | |
+| FND-04 | Stable reference resolver | P1 | none | `daf-jump.js`, `book-cite.js`, `scripts/name-resolution.json`, `cite-test`, `test:jump` (268 checks per docs) | Partially verified | `ref-resolver.js` (exact/section/ambiguous/unavailable), `test:ref-resolver` 20/20. Not yet wired into search/home UI; not precached |
 | FND-05 | Homepage / reading state | P1 | FND-01 | Blue redesign, Continue Learning, sefer stack, `home-test` | Existing, unverified vs spec | | Keyboard tour, reduced-motion, first-run guide to check |
 
 ## Reader
@@ -23,14 +23,14 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | RDR-01 | Responsive reader | P1 | | Vilna daf, phone single pane, panes/layout/overflow/print tests | Existing, unverified vs spec | Exact-line resume, edition memory to check |
 | RDR-02 | Markup / punctuation / flowcharts | P1 | FND-03 | `markup.html`, `argument-cues.js`, reviewed-only gating, suggested-punctuation switch (#152) | Existing, unverified vs spec | See Appendix I block below |
 | RDR-03 | Nikud / edition toggle (Dicta) | P1 | FND-03, rights | none | Not started | Needs CC BY-SA attribution plan and alignment (95.03% token match from plan, not re-run) |
-| RDR-04 | Source search (NFKC, punctuation, index version) | P1 | FND-04 | `daf-search.js`, `search-list.js`, MiniSearch shards, `search-test` | Investigating | First check NFKC/presentation-form/maqaf handling with a test |
+| RDR-04 | Source search (NFKC, punctuation, index version) | P1 | FND-04 | `daf-search.js`, `search-list.js`, MiniSearch shards, `search-test` | Partially verified | normalizer v2 (NFKC, maqaf/paseq, abbreviation quotes), index records `normalizer`, stale detection; `test:search-normalize` 32/32. Full index rebuild + built-index tests pending full library |
 | RDR-05 | Notes / collections / ink foundation | P1 | FND-01 | `notes.js`, `phrase-notes.js`, `sheet.js`, `write.js` | Existing, unverified vs spec | Unified access layer + versioned schema not present |
 
 ## Learning
 
 | ID | Pri | Deps | Existing | Status |
 |---|---|---|---|---|
-| LRN-01 Unified Chazarah (ts-fsrs adapter) | P1 | FND-01 | Gemara quiz boxes 1/2/4/8/16, book-reader card flip, `iyun.daf.quiz.v1`, glossary quiz | Not started (design in plan F5) |
+| LRN-01 Unified Chazarah (ts-fsrs adapter) | P1 | FND-01 | Gemara quiz boxes, `iyun.daf.quiz.v1` | Partially verified | `chazarah.js` (ts-fsrs 6.0.1 vendored + box fallback), `chazarah.html` linked from Reference; `test:chazarah` 46/46 + page test. Book-reader/quiz still use old stores (cards copied in once) |
 | LRN-02 Word Lab | P1 | FND-01, LRN-01 | `words.js` (My Words, device-local), lexicon shards, `lexicon-roots.js` | Existing, limited |
 | LRN-03 Dikduk / Aramaic / Rashi-script trainer | P2 | | `verb-drill.js`, OSHB morph, `letters.html` | Existing, limited (Tanach only) |
 | LRN-04 Progressive learning / Test Yourself | P2 | RDR-01 | none | Not started |
@@ -77,7 +77,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | MED-03 Recording / transcript | P3/P4 | none | Not started |
 | MED-04 Scan a Sefer | P3 | none | Not started |
 | MED-05 Personal sefarim / PDF | P3 | none | Not started |
-| MED-06 Offline packages | P1/P3 | `offline-packs.js`, `sw.js`, `packs-test`, `precache-check` | Existing, integrity (real checksums, repair) unverified |
+| MED-06 Offline packages | P1/P3 | `offline-packs.js`, `sw.js`, `packs-test`, `precache-check` | Partially verified | pack list v2 has bytes+sha256; download verifies; `verify`/`repair` API; integrity tests 12/12. No repair UI yet |
 
 ## AI
 

@@ -1,0 +1,198 @@
+// the Chazarah page (chazarah.html): review, add cards, practise saved words. The logic is in chazarah.js; this file only draws it. Everything is put on the page with textContent.
+(function () {
+  'use strict';
+  var C = window.IYUN_CHAZARAH;
+  if (!C) return;
+  var z;
+  try {
+    z = C.create({ storage: window.localStorage, FSRS: window.FSRS });
+  } catch (e) {
+    return;
+  }
+  function $(id) {
+    return document.getElementById(id);
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function failed(e) {
+    $('chz-summary').textContent = 'Could not save: ' + (e && e.message ? e.message : 'browser storage is full or blocked.');
+  }
+  var session = [],
+    index = 0,
+    shown = false;
+
+  function summary() {
+    var s = z.stats(),
+      bits = [s.due + ' due', s.new + ' new', s.reviewedToday + ' reviewed today'];
+    if (s.recall7d != null) bits.push('you recalled ' + Math.round(s.recall7d * 100) + '% of your answers this week');
+    if (!s.total) $('chz-summary').textContent = 'No cards yet. Add one below, or save words from the dictionary.';
+    else if (!s.due && !s.new) $('chz-summary').textContent = 'Nothing is due. ' + (s.next ? 'The next card comes back on ' + new Date(s.next).toLocaleDateString() + '.' : '');
+    else $('chz-summary').textContent = bits.join(' · ') + '.';
+  }
+  function drawCard() {
+    var box = $('chz-card');
+    if (index >= session.length) {
+      box.hidden = true;
+      $('chz-summary').textContent = session.length ? 'Done: ' + session.length + (session.length === 1 ? ' card' : ' cards') + ' reviewed.' : 'Nothing to review right now.';
+      lists();
+      return;
+    }
+    var c = session[index];
+    box.hidden = false;
+    shown = false;
+    $('chz-count').textContent = 'Card ' + (index + 1) + ' of ' + session.length;
+    $('chz-front').textContent = c.front;
+    $('chz-back').textContent = c.back;
+    $('chz-back').hidden = true;
+    $('chz-source').textContent = c.source && c.source.label ? 'From ' + c.source.label : '';
+    var actions = $('chz-actions');
+    actions.replaceChildren();
+    var show = el('button', 'btn', 'Show answer');
+    show.type = 'button';
+    show.onclick = reveal;
+    actions.append(show);
+    show.focus();
+  }
+  function reveal() {
+    if (shown || !session.length) return;
+    shown = true;
+    $('chz-back').hidden = false;
+    var actions = $('chz-actions');
+    actions.replaceChildren();
+    [['Again', 1], ['Hard', 2], ['Good', 3], ['Easy', 4]].forEach(function (r) {
+      var b = el('button', 'btn' + (r[1] === 1 ? ' secondary' : ''), r[0]);
+      b.type = 'button';
+      b.onclick = function () {
+        rate(r[1]);
+      };
+      actions.append(b, document.createTextNode(' '));
+    });
+    var undo = el('button', 'btn secondary', 'Undo last');
+    undo.type = 'button';
+    undo.onclick = undoLast;
+    actions.append(undo);
+  }
+  function rate(n) {
+    try {
+      z.review(session[index].id, n);
+    } catch (e) {
+      return failed(e);
+    }
+    index++;
+    drawCard();
+  }
+  function undoLast() {
+    try {
+      if (z.undo() && index > 0) index--;
+    } catch (e) {
+      return failed(e);
+    }
+    drawCard();
+    summary();
+  }
+  function start() {
+    session = z.queue({ limit: parseInt($('chz-length').value, 10) || 0 });
+    index = 0;
+    drawCard();
+  }
+  function lists() {
+    summary();
+    var cards = Object.values(z.load().cards),
+      ul = $('chz-cards');
+    ul.replaceChildren();
+    cards
+      .sort(function (a, b) {
+        return a.created < b.created ? 1 : -1;
+      })
+      .slice(0, 200)
+      .forEach(function (c) {
+        var li = el('li');
+        li.append(el('span', null, c.front + ' — ' + c.back + ' '));
+        var del = el('button', 'btn secondary', 'Delete');
+        del.type = 'button';
+        del.setAttribute('aria-label', 'Delete card: ' + c.front);
+        del.onclick = function () {
+          try {
+            z.remove(c.id);
+          } catch (e) {
+            return failed(e);
+          }
+          lists();
+        };
+        li.append(del);
+        ul.append(li);
+      });
+    if (!cards.length) ul.append(el('li', null, 'No cards yet.'));
+    words();
+  }
+  function words() {
+    var ul = $('chz-words'),
+      list = [];
+    ul.replaceChildren();
+    try {
+      list = (window.IYUN_WORDS && window.IYUN_WORDS.list()) || [];
+    } catch (e) {}
+    if (!list.length) return ul.append(el('li', null, 'No saved words yet. Tap a word in the reader, then choose Save.'));
+    list.forEach(function (w) {
+      var li = el('li');
+      var t = el('span', null, (w.form || w.head) + ' — ' + (w.def || 'no meaning saved') + ' ');
+      t.setAttribute('dir', 'auto');
+      li.append(t);
+      if (w.def) {
+        [['Practise', false], ['Practise both ways', true]].forEach(function (o) {
+          var b = el('button', 'btn secondary', o[0]);
+          b.type = 'button';
+          b.setAttribute('aria-label', o[0] + ': ' + (w.form || w.head));
+          b.onclick = function () {
+            try {
+              z.addWord(w, { reverse: o[1] });
+            } catch (e) {
+              return failed(e);
+            }
+            lists();
+          };
+          li.append(b, document.createTextNode(' '));
+        });
+      }
+      ul.append(li);
+    });
+  }
+  $('chz-start').onclick = start;
+  $('chz-save').onclick = function () {
+    var msg = $('chz-add-msg');
+    try {
+      var r = z.addManual($('chz-q').value, $('chz-a').value);
+      msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
+      if (r.added) {
+        $('chz-q').value = '';
+        $('chz-a').value = '';
+      }
+    } catch (e) {
+      msg.textContent = e.message;
+    }
+    lists();
+  };
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('chz-card').hidden) {
+      if ((e.key === 'u' || e.key === 'U') && index > 0) undoLast();
+      return;
+    }
+    if (e.key === ' ') {
+      e.preventDefault();
+      if (!shown) reveal();
+    } else if (shown && /^[1-4]$/.test(e.key)) rate(+e.key);
+    else if (e.key === 'u' || e.key === 'U') undoLast();
+  });
+  // cards made with TouchQuiz before are copied in once (the old list stays where it was)
+  try {
+    var rep = z.migrate();
+    if (rep.quiz) $('chz-summary').textContent = rep.quiz + ' cards from TouchQuiz were brought in.';
+  } catch (e) {}
+  lists();
+})();

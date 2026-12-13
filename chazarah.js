@@ -1,0 +1,260 @@
+// Chazarah: one review store for every card the learner made or saved (LRN-01). Pure logic, no DOM: storage and the clock are passed in, so it runs the same in the page and in node tests.
+//  - store `iyun.chazarah.v1`: { v:1, cards:{id:card}, log:[{id,at,rating,prev}], migrated:{...} }; it is an iyun.* key, so cloud.js syncs it with the account and clears it on sign-out (FND-01)
+//  - scheduling uses ts-fsrs (vendor/ts-fsrs.umd.js, global FSRS) through a small adapter. If the library is not loaded a plain 1/2/4/8/16-day box scheduler takes over, so review never depends on a script that failed to load
+//  - old data is COPIED in, never deleted: iyun.daf.quiz.v1 (manual cards with box/due) and iyun.words.v1 (My Words). Migration is idempotent (ids are derived from the content), so running it twice adds nothing
+//  - ratings drive the schedule only; nothing here is a grade
+(function (root) {
+  'use strict';
+  var KEY = 'iyun.chazarah.v1',
+    QUIZ_KEY = 'iyun.daf.quiz.v1',
+    WORDS_KEY = 'iyun.words.v1',
+    GAPS = [1, 2, 4, 8, 16],
+    LOG_MAX = 500,
+    RATINGS = { again: 1, hard: 2, good: 3, easy: 4 };
+
+  // ---- small helpers -------------------------------------------------------------------------------------------------
+  function hash(s) {
+    // djb2, enough to make a stable id from content (not security)
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function cardId(kind, source, front) {
+    return kind + '-' + hash([kind, source && source.ref, source && source.segment, front].join('\u0001'));
+  }
+  // end of the learner's local calendar day, built from the calendar so a 23 or 25 hour DST day is still one day
+  function endOfLocalDay(now) {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  }
+  function startOfLocalDay(now) {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+  }
+  function localMidnightOf(iso) {
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return p ? new Date(+p[1], +p[2] - 1, +p[3], 0, 0, 0, 0) : null;
+  }
+  function emptyState() {
+    return { v: 1, cards: {}, log: [], migrated: {} };
+  }
+
+  // ---- schedulers ----------------------------------------------------------------------------------------------------
+  // adapter contract: schedule(sched, rating(1..4), now:Date) -> new sched; sched = { due:ISO, state:0..3, reps, lapses, stability, difficulty, scheduled_days, last_review:ISO|null, box }
+  function fsrsScheduler(F) {
+    var f = F.fsrs({ enable_fuzz: false });
+    function toCard(s) {
+      return {
+        due: new Date(s.due),
+        stability: s.stability || 0,
+        difficulty: s.difficulty || 0,
+        scheduled_days: s.scheduled_days || 0,
+        reps: s.reps || 0,
+        lapses: s.lapses || 0,
+        learning_steps: s.learning_steps || 0,
+        state: s.state || 0,
+        last_review: s.last_review ? new Date(s.last_review) : undefined,
+      };
+    }
+    return {
+      name: 'fsrs',
+      schedule: function (s, rating, now) {
+        var c = f.next(toCard(s), now, rating).card;
+        return {
+          due: c.due.toISOString(),
+          state: c.state,
+          reps: c.reps,
+          lapses: c.lapses,
+          stability: c.stability,
+          difficulty: c.difficulty,
+          scheduled_days: c.scheduled_days,
+          learning_steps: c.learning_steps,
+          last_review: c.last_review ? c.last_review.toISOString() : now.toISOString(),
+          box: s.box || 0,
+        };
+      },
+    };
+  }
+  // the fallback: the box schedule the old TouchQuiz used (a known card returns after 1, 2, 4, 8, then 16 days, a missed one comes back today)
+  function boxScheduler() {
+    return {
+      name: 'box',
+      schedule: function (s, rating, now) {
+        var knew = rating >= 3,
+          box = knew ? Math.min((s.box || 0) + 1, GAPS.length) : 0,
+          day = startOfLocalDay(now),
+          due = knew ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + GAPS[box - 1], 0, 0, 0, 0) : now;
+        return {
+          due: due.toISOString(),
+          state: knew ? 2 : 3,
+          reps: (s.reps || 0) + 1,
+          lapses: (s.lapses || 0) + (knew ? 0 : 1),
+          stability: knew ? GAPS[box - 1] : 0,
+          difficulty: s.difficulty || 0,
+          scheduled_days: knew ? GAPS[box - 1] : 0,
+          learning_steps: 0,
+          last_review: now.toISOString(),
+          box: box,
+        };
+      },
+    };
+  }
+
+  // ---- the store -----------------------------------------------------------------------------------------------------
+  // env: { storage (localStorage-like), now: () => Date, FSRS (optional), newPerDay (default 10) }
+  function create(env) {
+    var storage = env.storage,
+      clock = env.now || function () { return new Date(); },
+      sched = env.FSRS && env.FSRS.fsrs ? fsrsScheduler(env.FSRS) : boxScheduler(),
+      newPerDay = env.newPerDay == null ? 10 : env.newPerDay;
+
+    function load() {
+      try {
+        var v = JSON.parse(storage.getItem(KEY));
+        if (v && v.v === 1 && v.cards && typeof v.cards === 'object') {
+          v.log = Array.isArray(v.log) ? v.log : [];
+          v.migrated = v.migrated || {};
+          return v;
+        }
+      } catch (e) {}
+      return emptyState();
+    }
+    function save(st) {
+      st.log = st.log.slice(-LOG_MAX);
+      storage.setItem(KEY, JSON.stringify(st)); // throws when storage is full or blocked: the caller shows it, nothing is half applied in memory
+      return st;
+    }
+    function fresh(now) {
+      return { due: now.toISOString(), state: 0, reps: 0, lapses: 0, stability: 0, difficulty: 0, scheduled_days: 0, learning_steps: 0, last_review: null, box: 0 };
+    }
+    function make(kind, front, back, source, now, extra) {
+      var c = { id: cardId(kind, source, front), kind: kind, front: String(front), back: String(back), source: source || {}, created: now.toISOString(), sched: fresh(now) };
+      for (var k in extra || {}) c[k] = extra[k];
+      return c;
+    }
+    // adds a card, returns { added:boolean, card }; the same content from the same source is the same card (so a repeat save changes nothing), the same word from a different source is a separate card
+    function add(card) {
+      var st = load();
+      if (st.cards[card.id]) return { added: false, card: st.cards[card.id] };
+      st.cards[card.id] = card;
+      save(st);
+      return { added: true, card: card };
+    }
+    function addManual(front, back, source) {
+      if (!String(front || '').trim() || !String(back || '').trim()) throw new Error('A card needs a question and an answer.');
+      return add(make('manual', String(front).trim(), String(back).trim(), source, clock()));
+    }
+    // a saved word becomes a forward card (word -> meaning), and a reverse card (meaning -> word) only when asked for
+    function addWord(w, opts) {
+      if (!w || !w.head) throw new Error('A word card needs a word.');
+      var meaning = w.gloss || w.def || w.meaning || w.note || '';
+      if (!meaning) throw new Error('This word has no meaning saved yet.');
+      var src = { ref: w.source || w.ref || '', segment: w.segment || '', label: w.sourceLabel || '' },
+        now = clock(),
+        out = [add(make('word', w.form || w.head, meaning, src, now, { lemma: w.head, wordId: w.id || '' }))];
+      if (opts && opts.reverse) out.push(add(make('word-reverse', meaning, w.form || w.head, src, now, { lemma: w.head, wordId: w.id || '' })));
+      return out;
+    }
+    function remove(id) {
+      var st = load();
+      if (!st.cards[id]) return false;
+      delete st.cards[id];
+      st.log = st.log.filter(function (e) { return e.id !== id; });
+      save(st);
+      return true;
+    }
+    // a card is due when its due time falls on or before the end of the learner's local day, so a card scheduled for "3 pm tomorrow" shows tomorrow, and DST days are still one day
+    function isDue(c, now) {
+      return c.sched.state !== 0 && new Date(c.sched.due) < endOfLocalDay(now);
+    }
+    function reviewedToday(st, now) {
+      var start = startOfLocalDay(now).getTime(), n = 0, news = 0;
+      st.log.forEach(function (e) {
+        if (new Date(e.at).getTime() >= start) {
+          n++;
+          if (e.prev && e.prev.state === 0) news++;
+        }
+      });
+      return { reviews: n, news: news };
+    }
+    // the queue for a session: due cards (oldest first), then new cards up to the daily allowance, optionally cut to `limit` cards
+    function queue(opts) {
+      opts = opts || {};
+      var now = clock(), st = load(), all = Object.keys(st.cards).map(function (k) { return st.cards[k]; });
+      var due = all.filter(function (c) { return isDue(c, now); }).sort(function (a, b) { return new Date(a.sched.due) - new Date(b.sched.due); });
+      var today = reviewedToday(st, now),
+        room = Math.max(0, (opts.newPerDay == null ? newPerDay : opts.newPerDay) - today.news);
+      var fresh_ = all.filter(function (c) { return c.sched.state === 0; }).sort(function (a, b) { return a.created < b.created ? -1 : 1; }).slice(0, room);
+      var q = due.concat(fresh_);
+      return opts.limit > 0 ? q.slice(0, opts.limit) : q;
+    }
+    function stats() {
+      var now = clock(), st = load(), cards = Object.keys(st.cards).map(function (k) { return st.cards[k]; });
+      var week = now.getTime() - 7 * 864e5, recent = st.log.filter(function (e) { return new Date(e.at).getTime() >= week; });
+      var kept = recent.filter(function (e) { return e.rating > 1; }).length;
+      var next = cards.filter(function (c) { return c.sched.state !== 0; }).map(function (c) { return c.sched.due; }).sort()[0] || null;
+      return {
+        total: cards.length,
+        due: cards.filter(function (c) { return isDue(c, now); }).length,
+        new: cards.filter(function (c) { return c.sched.state === 0; }).length,
+        reviewedToday: reviewedToday(st, now).reviews,
+        reviews7d: recent.length,
+        // share of reviews in the last 7 days that were not "Again": the learner's own recall rate, not a grade
+        recall7d: recent.length ? kept / recent.length : null,
+        next: next,
+        scheduler: sched.name,
+      };
+    }
+    // rate a card (1 again, 2 hard, 3 good, 4 easy); the previous schedule is logged so it can be undone
+    function review(id, rating) {
+      if (!(rating >= 1 && rating <= 4)) throw new Error('Rating must be 1 to 4.');
+      var now = clock(), st = load(), c = st.cards[id];
+      if (!c) throw new Error('No such card.');
+      var prev = JSON.parse(JSON.stringify(c.sched));
+      c.sched = sched.schedule(c.sched, rating, now);
+      st.log.push({ id: id, at: now.toISOString(), rating: rating, prev: prev });
+      save(st);
+      return c;
+    }
+    // undoes the most recent review (any card), restoring the exact previous schedule
+    function undo() {
+      var st = load(), e = st.log.pop();
+      if (!e) return null;
+      if (st.cards[e.id]) st.cards[e.id].sched = e.prev;
+      save(st);
+      return e.id;
+    }
+    // copies the old stores in. Old keys are left untouched (this is reversible), existing chazarah cards are never overwritten.
+    function migrate() {
+      var st = load(), now = clock(), report = { quiz: 0, words: 0, skipped: 0 };
+      var quiz = {};
+      try { quiz = JSON.parse(storage.getItem(QUIZ_KEY)) || {}; } catch (e) {}
+      Object.keys(quiz).forEach(function (daf) {
+        (Array.isArray(quiz[daf]) ? quiz[daf] : []).forEach(function (q) {
+          if (!q || !String(q.question || '').trim() || !String(q.answer || '').trim()) { report.skipped++; return; }
+          var c = make('manual', String(q.question).trim(), String(q.answer).trim(), { ref: daf, segment: q.segment == null ? '' : String(q.segment) }, now, { legacy: 'quiz' });
+          if (st.cards[c.id]) return;
+          // keep the old due date: box N with a due day becomes a Review card due at that local midnight
+          var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)), due = localMidnightOf(q.due);
+          if (box > 0 && due) {
+            c.sched = { due: due.toISOString(), state: 2, reps: box, lapses: 0, stability: GAPS[box - 1], difficulty: 5, scheduled_days: GAPS[box - 1], learning_steps: 0, last_review: new Date(due.getFullYear(), due.getMonth(), due.getDate() - GAPS[box - 1]).toISOString(), box: box };
+          } else if (due && q.due) {
+            // seen but missed (box 0 with a due date): due on that day, in relearning
+            c.sched = { due: due.toISOString(), state: 3, reps: 1, lapses: 1, stability: 0, difficulty: 5, scheduled_days: 0, learning_steps: 0, last_review: due.toISOString(), box: 0 };
+          }
+          st.cards[c.id] = c;
+          report.quiz++;
+        });
+      });
+      var words = [];
+      try { words = JSON.parse(storage.getItem(WORDS_KEY)) || []; } catch (e) {}
+      // a saved word is not turned into a card automatically (the learner chooses), migration only counts them
+      report.wordsAvailable = Array.isArray(words) ? words.length : 0;
+      st.migrated.quiz = now.toISOString();
+      save(st);
+      return report;
+    }
+    return { KEY: KEY, add: add, addManual: addManual, addWord: addWord, remove: remove, queue: queue, stats: stats, review: review, undo: undo, migrate: migrate, load: load, scheduler: sched.name };
+  }
+  var api = { KEY: KEY, RATINGS: RATINGS, create: create, boxScheduler: boxScheduler, fsrsScheduler: fsrsScheduler, endOfLocalDay: endOfLocalDay };
+  root.IYUN_CHAZARAH = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

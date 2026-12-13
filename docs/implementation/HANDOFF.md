@@ -9,12 +9,10 @@ Branch: `claude/dreamy-thompson-1031br`. Read this, then MASTER-TRACKER.md (find
 - Tracker docs created here. CI runs the three new tests.
 
 ## Next actionable (in order)
-1. Run the full existing suite on a library build (`npm run build` then `smoke`, `test:a11y`, etc.) and record in TEST-RESULTS.md (OPS-01 baseline). If the Sefaria download is blocked, say so in BLOCKERS.md.
-2. FND-01 remainder: write the key inventory (owner/retention/sync/deletion for every `iyun.*` key) and add multi-tab and interrupted-sync tests.
-3. FND-04: map `daf-jump.js`/`book-cite.js` to the resolver contract (exact/section/ambiguous/unavailable); add fixtures.
-4. RDR-04: test NFKC/maqaf/quote handling in search index builder.
-5. MED-06: audit offline pack checksums.
-6. LRN-01: Chazarah with ts-fsrs adapter and legacy box migration.
+1. Finish library build (cached, `--concurrency=2`), then `build-rights-manifest`, `license-report`, `build:site`; run smoke, a11y, overflow, test:search, test:packs full and record in TEST-RESULTS.md.
+2. Wire `ref-resolver.js` into search/home; add MED-06 repair UI; rebuild search index with normalizer v2.
+3. LRN-02 Word Lab -> Chazarah (`IYUN_WORDS`), RES-01 source connections (rights-cleared fixtures), RDR-03 nikud/punctuation pilots (never publish unreviewed).
+4. FND-01 device-prefs split + multi-tab; FND-02 versioned gateway; then LRN-03.. TCH, COL, MED, AI, OPS in dependency order.
 
 ## Needs owner
 See BLOCKERS.md: approve AI limits, deploy Worker (no migration), reviewers, licenses.

@@ -4,7 +4,7 @@ Candidates are listed in the Master Plan ch. 7 and App. D/F. Nothing below is ad
 
 | Candidate | Needed by | State |
 |---|---|---|
-| ts-fsrs (MIT) | LRN-01 | Not installed. Plan: pin exact version, wrap behind a scheduler adapter, migrate the 1/2/4/8/16 boxes without losing due dates |
+| ts-fsrs 6.0.1 (MIT) | LRN-01 | Adopted: vendored unmodified at `vendor/ts-fsrs.umd.js` behind the scheduler adapter in `chazarah.js`; box fallback if it fails to load |
 | Hebcal Learning (BSD-2) | LRN-10 | Not evaluated against existing `learning-cycles.js` snapshot |
 | Bekiut (MIT code; derived mapping data unverified) | RES-02 | Not started |
 | Dicta vocalized Bavli (CC BY-SA) | RDR-03 | Not started |

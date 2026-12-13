@@ -51,6 +51,7 @@ const store = {};
 store['iyun.words.v1'] = '[{"w":"אמר"}]';
 store['iyun.verbs.score.v1'] = '{"n":7}';
 store['iyun.daf.notes'] = '{"a":1}';
+store['iyun.chazarah.v1'] = '{"v":1,"cards":{"x":{}}}';
 const br = browser(store);
 const cloud = br.cloud();
 await cloud.ready;
@@ -62,6 +63,7 @@ ok('guest words are adopted by the first account', store['iyun.words.v1'] === '[
 await signInAs(B);
 ok('B does not see A words', store['iyun.words.v1'] === undefined);
 ok('B does not see A verb scores', store['iyun.verbs.score.v1'] === undefined);
+ok('B does not see A review cards (Chazarah)', store['iyun.chazarah.v1'] === undefined);
 ok('B does not see A synced notes', store['iyun.daf.notes'] === undefined);
 ok('A words are set aside, not destroyed', store['iyun.stash.user-a.iyun.words.v1'] === '[{"w":"אמר"}]');
 ok('stash keys are never synced', !JSON.stringify(Object.keys(store).filter((k) => k.startsWith('iyun.') && !k.startsWith('iyun.stash.') && k.includes('stash'))).includes('stash'));
