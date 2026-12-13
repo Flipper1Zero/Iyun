@@ -56,3 +56,37 @@
     transition: none;
   }
 }
+
+/* first sign-in welcome */
+.welcome {
+  max-width: min(560px, calc(100vw - 24px));
+  padding: 22px 24px;
+  background: var(--panel, #fff);
+  color: var(--ink, #14283f);
+  border: 1px solid var(--line, #d9d4c8);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.welcome::backdrop {
+  background: rgba(5, 10, 49, 0.55);
+}
+.welcome h2 {
+  margin: 0 0 8px;
+}
+.wl-set {
+  margin: 12px 0;
+  border: 1px solid var(--line, #d9d4c8);
+  border-radius: 8px;
+}
+.wl-row {
+  display: block;
+  padding: 4px 0;
+  min-height: 32px;
+}
+.wl-next {
+  right: 12px;
+  bottom: 12px;
+  max-width: 320px;
+}

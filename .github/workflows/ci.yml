@@ -116,6 +116,8 @@ jobs:
         run: npm run test:bechina
       - name: Monthly Tehillim (logic and limits)
         run: npm run test:tehillim
+      - name: Welcome record (per account, choices, chapters by length)
+        run: npm run test:welcome
       - name: Guided tour engine (order, skipping, pause, resume, completion)
         run: npm run test:tour
       - name: Learning journal (cleaning, tags, search, streak)
@@ -364,6 +366,8 @@ jobs:
         run: npm run test:bechina-ui
       - name: Monthly Tehillim page (in a browser at phone width)
         run: npm run test:tehillim-ui
+      - name: Welcome screen (shown once, skip, start the tour, next chapter)
+        run: npm run test:welcome-ui
       - name: Guided tour on the home page (steps, keyboard, pause, resume, exit)
         run: npm run test:tour-ui
       - name: Guided tour of the daf reader (every step, nothing marked, phone)

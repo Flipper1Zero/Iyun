@@ -32,7 +32,8 @@
     spot = null,
     card = null,
     resumeBtn = null,
-    raf = 0;
+    raf = 0,
+    finishing = null;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -100,7 +101,18 @@
   }
   function show(cur) {
     clear();
-    if (!cur) return;
+    if (!cur) {
+      // the engine returns nothing once the last step is done, the welcome page listens for this to offer the next chapter
+      var done = tour.state().completed;
+      if (finishing && done[finishing]) {
+        window.dispatchEvent(
+          new CustomEvent('iyun:tour-finished', { detail: { chapter: finishing } })
+        );
+      }
+      finishing = null;
+      return;
+    }
+    finishing = tour.state().chapter;
     var n = find(cur.step);
     n.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     spot = el('div', 'tour-spot');

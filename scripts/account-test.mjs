@@ -78,6 +78,9 @@ try {
   await page.waitForTimeout(1500);
   ok('and the dialog stays closed', !(await shown('#accountDialog')));
   ok('the name is still there once the account answers', (await page.textContent('#signIn')) === 'Test Person');
+  await page.waitForSelector('dialog.welcome[open]');
+  await page.keyboard.press('Escape');
+  ok('a first sign in on the home page shows the welcome, and Escape skips it', (await page.$('dialog.welcome')) === null);
   // the menu under the name sits on screen, under the button, with the account page first
   await page.click('#signIn');
   await page.waitForTimeout(500);
