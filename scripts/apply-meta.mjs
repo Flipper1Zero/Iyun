@@ -86,6 +86,12 @@ const pages = {
       'Spaced review of what you are learning: your own cards and saved words, scheduled so you see them again just before you forget.' +
       UNOFFICIAL,
   },
+  'wordlab.html': {
+    title: 'Word Lab · Iyun',
+    desc:
+      'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

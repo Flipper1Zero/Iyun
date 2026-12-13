@@ -136,7 +136,7 @@
     try {
       list = (window.IYUN_WORDS && window.IYUN_WORDS.list()) || [];
     } catch (e) {}
-    if (!list.length) return ul.append(el('li', null, 'No saved words yet. Tap a word in the reader, then choose Save.'));
+    if (!list.length) return ul.append(el('li', null, 'No saved words yet. Tap a word in the reader, then choose Save this meaning.'));
     list.forEach(function (w) {
       var li = el('li');
       var t = el('span', null, (w.form || w.head) + ' — ' + (w.def || 'no meaning saved') + ' ');
@@ -149,7 +149,7 @@
           b.setAttribute('aria-label', o[0] + ': ' + (w.form || w.head));
           b.onclick = function () {
             try {
-              z.addWord(w, { reverse: o[1] });
+              z.addWord({ head: w.head, form: w.form, id: w.id, gloss: w.gloss || w.def, ref: (w.source && w.source.url) || '', sourceLabel: (w.source && w.source.label) || '', segment: w.sense || '' }, { reverse: o[1] });
             } catch (e) {
               return failed(e);
             }

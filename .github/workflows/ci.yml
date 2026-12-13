@@ -320,6 +320,8 @@ jobs:
         run: npm run test:packs-ui
       - name: Related sources in the book reader
         run: npm run test:related-ui
+      - name: Word Lab page
+        run: npm run test:wordlab
       - name: Chazarah page (add, review, undo, phone width)
         run: npm run test:chazarah-page
       - name: Home page (daily cards, featured pages, library)

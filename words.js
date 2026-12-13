@@ -13,12 +13,42 @@
       typeof w.form === 'string'
     );
   }
+  // where the word was met: only a page address on this site and a short label, so a saved word can take the reader back
+  function cleanSource(src) {
+    if (!src || typeof src !== 'object') return null;
+    var url = String(src.url || '');
+    if (url && !/^[a-z0-9_.\-]+\.html(\?[^#\s]*)?(#[^\s]*)?$/i.test(url)) url = '';
+    var label = String(src.label || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    return url || label ? { url: url, label: label } : null;
+  }
+  // a short stable id for one dictionary meaning, so the same meaning saved twice is one word
+  function senseId(def) {
+    var h = 5381,
+      t = String(def || '');
+    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  // find words by what was typed (form, headword, either wording of the meaning, the note) and by filters: { q, exact: true|false, note: true|false }
+  function search(items, opts) {
+    opts = opts || {};
+    var q = String(opts.q || '').trim().toLowerCase();
+    return items.filter(function (w) {
+      if (opts.exact === true && w.exact === false) return false;
+      if (opts.exact === false && w.exact !== false) return false;
+      if (opts.note === true && !w.note) return false;
+      if (!q) return true;
+      return [w.form, w.head, w.def, w.gloss, w.note].some(function (v) {
+        return String(v || '').toLowerCase().indexOf(q) >= 0;
+      });
+    });
+  }
   function store(storage) {
     storage = storage || root.localStorage;
     function list() {
       try {
         var v = JSON.parse(storage.getItem(KEY));
-        return Array.isArray(v) ? v.filter(valid) : [];
+        // saved data is not trusted: the source address is checked again on every read, so an edited or old record can never put an outside link on the page
+        return Array.isArray(v) ? v.filter(valid).map(function (w) { if (w.source) w.source = cleanSource(w.source); return w; }) : [];
       } catch (e) {
         return [];
       }
@@ -50,10 +80,12 @@
             .trim()
             .slice(0, 300);
         if (!head) return false;
-        var items = list();
+        // the chosen meaning: the learner picks one dictionary entry, nothing is chosen for them; two meanings of the same spelling are two words
+        var sense = String((item && item.sense) || '').slice(0, 40),
+          items = list();
         if (
           items.some(function (w) {
-            return w.head === head && w.form === form;
+            return w.head === head && w.form === form && (w.sense || '') === sense;
           })
         )
           return false;
@@ -64,15 +96,32 @@
           head: head,
           def: def,
           at: at,
+          sense: sense,
+          exact: !(item && item.exact === false),
+          source: cleanSource(item && item.source),
+          note: String((item && item.note) || '').slice(0, 500),
         });
         var ok = write(items);
         if (ok) changed();
         return ok;
       },
-      has: function (head, form) {
+      has: function (head, form, sense) {
         return list().some(function (w) {
-          return w.head === String(head || '').trim() && w.form === String(form || '').trim();
+          return w.head === String(head || '').trim() && w.form === String(form || '').trim() && (sense == null || (w.sense || '') === String(sense));
         });
+      },
+      // the learner's own edits: a note and their own wording of the meaning. The dictionary text (def) is never changed, so it can always be shown beside theirs
+      update: function (id, patch) {
+        var items = list(),
+          hit = items.filter(function (w) {
+            return w.id === id;
+          })[0];
+        if (!hit || !patch) return false;
+        if ('note' in patch) hit.note = String(patch.note || '').slice(0, 500);
+        if ('gloss' in patch) hit.gloss = String(patch.gloss || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+        if (!write(items)) return false;
+        changed();
+        return true;
       },
       remove: function (id) {
         var items = list(),
@@ -93,7 +142,7 @@
       if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
       return '"' + t.replace(/"/g, '""') + '"';
     };
-    return ['Word as seen', 'Headword', 'Meaning', 'Saved']
+    return ['Word as seen', 'Headword', 'Dictionary meaning', 'My meaning', 'Note', 'Where I met it', 'Exact entry', 'Saved']
       .map(cell)
       .join(',')
       .concat(
@@ -101,13 +150,13 @@
           .map(function (w) {
             return (
               '\r\n' +
-              [w.form, w.head, w.def, new Date(w.at).toISOString().slice(0, 10)].map(cell).join(',')
+              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : 'exact', new Date(w.at).toISOString().slice(0, 10)].map(cell).join(',')
             );
           })
           .join('')
       );
   }
-  var api = { KEY: KEY, store: store, csv: csv };
+  var api = { KEY: KEY, store: store, csv: csv, search: search, senseId: senseId };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else {
     var shared;
@@ -127,7 +176,10 @@
       list: shared.list,
       add: shared.add,
       has: shared.has,
+      update: shared.update,
       remove: shared.remove,
+      search: search,
+      senseId: senseId,
       csv: csv,
       KEY: KEY,
     };

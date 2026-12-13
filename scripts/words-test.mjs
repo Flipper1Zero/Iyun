@@ -95,7 +95,7 @@ const out = W.csv([
 ]);
 ok(
   'the CSV has a header, quotes every cell and doubles quotes',
-  out.split('\r\n')[0] === '"Word as seen","Headword","Meaning","Saved"' &&
+  out.split('\r\n')[0] === '"Word as seen","Headword","Dictionary meaning","My meaning","Note","Where I met it","Exact entry","Saved"' &&
     out.includes('"say ""hi"", ok"')
 );
 ok(
@@ -103,6 +103,24 @@ ok(
   out.includes('"\'=SUM(A1)"') && out.includes('"\'+cmd"') && out.includes('"\'@x"')
 );
 ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2026-01-02"'));
+// Word Lab model: senses, source, notes, edits, search
+{
+  const st2 = W.store(mem());
+  ok('two meanings of the same spelling are two words', st2.add({ form: 'דין', head: 'דין', def: 'judgment', sense: W.senseId('judgment') }, 1) && st2.add({ form: 'דין', head: 'דין', def: 'a law case', sense: W.senseId('a law case') }, 2) && st2.list().length === 2);
+  ok('the same meaning saved twice is one word (repeat save)', st2.add({ form: 'דין', head: 'דין', def: 'judgment', sense: W.senseId('judgment') }, 3) === false && st2.list().length === 2);
+  ok('has() can ask about one meaning', st2.has('דין', 'דין', W.senseId('judgment')) && !st2.has('דין', 'דין', 'nope'));
+  ok('older words saved without a sense are still read and not duplicated', (() => { const m = mem({ [W.KEY]: JSON.stringify([{ id: 'a', form: 'x', head: 'y', def: 'z', at: 1 }]) }); const s3 = W.store(m); return s3.list().length === 1 && s3.add({ form: 'x', head: 'y', def: 'z' }, 2) === false; })());
+  const id = st2.list()[0].id;
+  ok('the source keeps only a page of this site and a short label', st2.add({ form: 'a', head: 'b', def: 'c', source: { url: 'gemara.html?tractate=Berakhot&daf=2a', label: 'Berakhot 2a' } }, 4) && st2.list().pop().source.url === 'gemara.html?tractate=Berakhot&daf=2a');
+  ok('an outside address in the source is dropped', st2.add({ form: 'a2', head: 'b2', def: 'c', source: { url: 'https://evil.example/x.html', label: 'L' } }, 5) && st2.list().pop().source.url === '');
+  ok('javascript: addresses are dropped too', st2.add({ form: 'a3', head: 'b3', def: 'c', source: { url: 'javascript:alert(1)', label: '' } }, 6) && st2.list().pop().source === null);
+  ok('the learner can add a note and their own wording', st2.update(id, { note: 'see Bava Kamma', gloss: 'a court case' }) && st2.list()[0].note === 'see Bava Kamma' && st2.list()[0].gloss === 'a court case');
+  ok('editing never changes the dictionary text', st2.list()[0].def === 'judgment' || st2.list()[0].def === 'a law case');
+  ok('updating a word that is gone says no', st2.update('missing', { note: 'x' }) === false);
+  ok('closest-match words are marked and can be filtered', st2.add({ form: 'ובדין', head: 'דין', def: 'maybe', sense: 'm', exact: false }, 7) && W.search(st2.list(), { exact: false }).length === 1);
+  ok('search finds by form, headword, either meaning and note', W.search(st2.list(), { q: 'court' }).length === 1 && W.search(st2.list(), { q: 'JUDGMENT' }).length === 1 && W.search(st2.list(), { q: 'bava' }).length === 1 && W.search(st2.list(), { q: 'דין' }).length >= 3);
+  ok('filter to words that have a note', W.search(st2.list(), { note: true }).length === 1);
+}
 if (bad) {
   console.log(bad + ' of ' + n + ' checks failed');
   process.exit(1);

@@ -245,6 +245,13 @@
           });
         });
       else shown = r.entries.slice(0, 5);
+      // each meaning has its own save button: when a word has more than one entry the learner chooses which one to keep, the first is never picked for them
+      if (shown.length > 1) {
+        var amb = document.createElement('p');
+        amb.className = 'lex-note';
+        amb.textContent = 'This spelling has more than one entry. Save the meaning that fits.';
+        c.appendChild(amb);
+      }
       shown.forEach(function (e) {
         var h = document.createElement('div');
         h.className = 'lex-head';
@@ -256,23 +263,32 @@
         d.textContent = e.d; // textContent: definitions are never treated as markup
         c.appendChild(h);
         c.appendChild(d);
+        // a beginner's notebook: kept in this browser only (words.js, the Word Lab page); the page it was met on is kept so the word can take the reader back
+        if (window.IYUN_WORDS) {
+          var save = document.createElement('button'),
+            sense = window.IYUN_WORDS.senseId(e.d);
+          save.type = 'button';
+          save.className = 'lex-save';
+          var saved = window.IYUN_WORDS.has(e.h, text, sense);
+          save.textContent = saved ? 'In my words' : shown.length > 1 ? 'Save this meaning' : 'Save to my words';
+          save.disabled = saved;
+          save.setAttribute('aria-label', (saved ? 'In my words: ' : 'Save this meaning of ') + e.h);
+          save.addEventListener('click', function () {
+            var page = (location.pathname.split('/').pop() || 'index.html') + location.search;
+            var ok = window.IYUN_WORDS.add({
+              form: text,
+              head: e.h,
+              def: e.d,
+              sense: sense,
+              exact: !r.guessed,
+              source: { url: page, label: document.title.replace(/\s*·.*$/, '') },
+            });
+            save.textContent = ok ? 'Saved to my words' : 'Could not save';
+            save.disabled = ok;
+          });
+          c.appendChild(save);
+        }
       });
-      // a beginner's notebook: save the word (kept in this browser only, see words.js and the my words list on the notes page)
-      if (window.IYUN_WORDS && shown.length) {
-        var first = shown[0],
-          save = document.createElement('button');
-        save.type = 'button';
-        save.className = 'lex-save';
-        var saved = window.IYUN_WORDS.has(first.h, text);
-        save.textContent = saved ? 'In my words' : 'Save to my words';
-        save.disabled = saved;
-        save.addEventListener('click', function () {
-          var ok = window.IYUN_WORDS.add({ form: text, head: first.h, def: first.d });
-          save.textContent = ok ? 'Saved to my words' : 'Could not save';
-          save.disabled = ok;
-        });
-        c.appendChild(save);
-      }
       var credit = document.createElement('p');
       credit.className = 'lex-credit';
       credit.textContent = info.name + ' (' + info.license + ')';
