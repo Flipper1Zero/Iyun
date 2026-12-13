@@ -5,9 +5,9 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 | Date | Command | Result | Notes |
 |---|---|---|---|
 | 2026-12-13 | `npm run test:isolation` | 14/14 pass | fixture: cloud.js in a vm with fake browser. Same test on pre-fix `cloud.js`: 7 fail |
-| 2026-12-13 | `npm run test:ai-budget` | 12/12 pass | real SQLite (`node:sqlite`) as D1 stand-in, 40 concurrent requests admit exactly the limit. Not real D1 |
+| 2026-12-13 | `npm run test:ai-budget` | 12/12 pass | SQLite stand-in for the limiter logic; superseded for the Worker by `test:worker-ai` (real Worker, local D1) below |
 | 2026-12-13 | `npm run test:publish-policy` | 14/14 pass | pure function |
-| 2026-12-13 | `npm run test:api` | 158/158 pass | regression after Worker/server edits (Node server only; Worker not run under wrangler) |
+| 2026-12-13 | `npm run test:api` | 158/158 pass | regression after Worker/server edits (Node server; the Worker itself is covered by `test:worker-ai`) |
 | 2026-12-13 | `npm run test:account` | 37/37 pass | Playwright, regression after `cloud.js` edit |
 | 2026-12-13 | `npm run build:site` | ok | "5349 draft dapim withheld", 3 annotation metadata files |
 
@@ -21,4 +21,4 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 | 2026-12-13 | `test:ref-resolver` / `test:search-normalize` / `test:chazarah` (engine + page, Playwright 375px) / packs integrity block / `test:isolation` | 20/20, 32/32, 46/46 + 12 page checks, 12/12, 27/27 | pure + browser; `overflow-test` and `a11y` fail only on steps needing the full text library (partial local `texts/`), not run clean yet |
 | 2026-12-13 | CI run for commit 20a1332 (PR #153) | all green | library, unit, browser-1..5, build; after the rights-gate `transition` default and moving the Chazarah page test to a browser job. Earlier runs on f84b2d2/fbbebc2/dbde304/4c0e427 failed for those two reasons (fixed) |
 
-Not run yet: full `npm run build` (needs Sefaria export), `smoke`, `test:a11y`, the other ~40 suites, wrangler dev.
+Full library built locally 2026-12-13 (36 dafs, 2073 books): `test:packs` 51/51, `test:search` 79/79, `smoke` 110/110, `test:ux` 152/152, `test:layout` 84/84, `test:home` 30/30, `test:jump`, `test:cite`. The 37-tractate pack check failed earlier only because `build:dapim` had not been run (names.dafs empty, 1 tractate); confirmed by rebuilding. CI runs the full set on every push.

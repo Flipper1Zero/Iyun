@@ -15,7 +15,7 @@ Branch: `claude/dreamy-thompson-1031br`. Read this, then MASTER-TRACKER.md (find
 4. FND-01 device-prefs split + multi-tab; FND-02 versioned gateway; then LRN-03.. TCH, COL, MED, AI, OPS in dependency order.
 
 ## Needs owner
-See BLOCKERS.md: approve AI limits, deploy Worker (no migration), reviewers, licenses.
+See BLOCKERS.md: approve AI limits, deploy Worker (apply additive migration 0011 first), reviewers, licenses.
 
 ## Known limits of the work so far
 Worker limiter is tested on SQLite, not D1. Nothing deployed. No human review of any Torah material.

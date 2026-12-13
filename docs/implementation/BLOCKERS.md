@@ -3,7 +3,7 @@
 | Item | Needed from | Blocks |
 |---|---|---|
 | Approve a monthly USD cap (recommend $25) and verify provider prices; set a provider-side spend limit too | Owner | Enforcing money cap in production; AI-02 onward |
-| Deploy Worker with new `worker/limits.js` (no migration needed; uses existing `attempts` table) | Owner (deploy authority) | Production effect of FND-02 |
+| Deploy Worker with new `worker/limits.js`/`ai-budget.js`. Needs additive migration `migrations/0011_ai_spend.sql` (creates `ai_spend`, no data change) applied to D1 first: `wrangler d1 migrations apply DB --remote` (owner-run; tested locally with `wrangler dev --local`) | Owner (deploy authority) | Production effect of FND-02 |
 | Educator/rebbe reviewers for Shakla V'Tarya and punctuation | Owner | Any publication of annotations/punctuation (RDR-02, LRN-05, App. I) |
 | License decisions: Dicta CC BY-SA attribution plan, Bekiut derived data, Sefaria links release (license discrepancy), model weights | Owner/legal | RDR-03, RES-01, RES-02, AI-07 |
 | Legal review of classroom/minor-data features | Lawyer | TCH-05, OPS-03, COL-03 |

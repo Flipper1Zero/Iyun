@@ -475,7 +475,7 @@ try {
     ok(
       'the CSV download has the header and a formula-safe cell',
       dl.suggestedFilename() === 'my-words.csv' &&
-        csv.startsWith('\ufeff"Word as seen","Headword","Meaning","Saved"') &&
+        csv.startsWith('\ufeff"Word as seen","Headword","Dictionary meaning","My meaning","Note","Where I met it","Exact entry","Saved"') &&
         csv.includes('"\'=1+1"'),
       csv.slice(0, 120)
     );
