@@ -12,16 +12,21 @@ function ours() {
   return JSON.parse(fs.readFileSync(path.join(root, 'texts', 'daf', n.dafs[tractate] + '.json'), 'utf8')).dapim;
 }
 const theirs = splitDicta(fs.readFileSync(file, 'utf8'));
-const rows = []; let W = 0, M = 0, E = 0;
+const rows = []; let W = 0, M = 0, E = 0, C = 0, A = 0, O = 0;
 for (const d of ours()) {
   const id = d.dafEn || d.id; const v = theirs[id];
-  const text = [d.mishnah, d.gemara].filter(Boolean).join(' ');
+  // verse citations in parentheses are the edition's own additions (Dicta omits them), they are taken out of the comparison and counted separately
+  const whole = [d.mishnah, d.gemara].filter(Boolean).join(' ');
+  const cites = (whole.match(/\([^)]*\)/g) || []).join(' ').split(/\s+/).filter(Boolean).length;
+  const text = whole.replace(/\([^)]*\)/g, ' ');
+  C += cites;
   if (v === undefined) { rows.push({ id, status: 'no vocalized text', words: text.split(/\s+/).length }); continue; }
   const r = align(text, v);
+  r.map.forEach((m, i) => { if (m === null) (/['"׳״’\u05F3\u05F4]/.test(r.canonical[i]) ? (A += 1) : (O += 1)); });
   W += r.words; M += r.matched; E += r.exact;
   rows.push({ id, words: r.words, matched: r.matched, ratio: +r.ratio.toFixed(4), exact: r.exact, loose: r.loose, gaps: gaps(r, 4).slice(0, 5) });
 }
 const missing = Object.keys(theirs).filter((k) => !rows.some((r) => r.id === k));
-const rep = { tractate, generated: new Date().toISOString(), source: 'Dicta vocalized Bavli (local clone, not redistributed)', words: W, matched: M, ratio: +(M / W).toFixed(4), exact: E, amudim: rows.length, vocalizedOnly: missing, low: rows.filter((r) => r.ratio < 0.9).map((r) => r.id), rows };
+const rep = { tractate, generated: new Date().toISOString(), source: 'Dicta vocalized Bavli (local clone, not redistributed)', words: W, citationWordsExcluded: C, matched: M, unmatchedAbbreviations: A, unmatchedOther: O, ratio: +(M / W).toFixed(4), exact: E, amudim: rows.length, vocalizedOnly: missing, low: rows.filter((r) => r.ratio < 0.9).map((r) => r.id), rows };
 fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(rep, null, 1));
 console.log(tractate + ': ' + M + ' of ' + W + ' words matched (' + (100 * M / W).toFixed(2) + '%), exact spelling ' + E + ', amudim ' + rows.length + ', below 90%: ' + rep.low.length + ', vocalized-only amudim: ' + missing.length);
