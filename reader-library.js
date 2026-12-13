@@ -193,7 +193,15 @@
     toggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('reader-library-open');
   }
+  // the section of the book being read, so the library opens where the reader already is (Chassidus book, Chassidus tab) and not on whatever was last looked at
+  function currentCategory() {
+    const fromUrl = new URLSearchParams(location.search).get('category');
+    if (fromUrl && catalog[fromUrl]) return fromUrl;
+    if (/gemara\.html$/.test(location.pathname)) return 'Talmud';
+    return 'Tanach';
+  }
   function open() {
+    category = currentCategory();
     overlay.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('reader-library-open');
