@@ -14,7 +14,6 @@
     var n = num(v, fallback);
     return n > 0 ? n : fallback;
   }
-  // get(name) reads a setting (env var)
   function limits(get) {
     // a money cap that is set but not a plain non-negative number (5usd, $5, Infinity) must not silently mean no cap, so it turns the helper off until it is fixed
     var rawCap = get('AI_MONTHLY_USD_CAP'),
@@ -45,7 +44,15 @@
   function monthKey(now) {
     return new Date(now === undefined ? Date.now() : now).toISOString().slice(0, 7);
   }
-  var api = { DEFAULTS: DEFAULTS, MAX_OUTPUT_TOKENS: MAX_OUTPUT_TOKENS, limits: limits, enabled: enabled, estimateMicro: estimateMicro, actualMicro: actualMicro, monthKey: monthKey };
+  var api = {
+    DEFAULTS: DEFAULTS,
+    MAX_OUTPUT_TOKENS: MAX_OUTPUT_TOKENS,
+    limits: limits,
+    enabled: enabled,
+    estimateMicro: estimateMicro,
+    actualMicro: actualMicro,
+    monthKey: monthKey,
+  };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else if (typeof globalThis !== 'undefined') globalThis.IYUN_AI_BUDGET = api;
 })();

@@ -27,16 +27,31 @@
     });
   }
   function wordArg(w) {
-    return { head: w.head, form: w.form, id: w.id, gloss: w.gloss || w.def, ref: (w.source && w.source.url) || '', sourceLabel: (w.source && w.source.label) || '', segment: w.sense || '' };
+    return {
+      head: w.head,
+      form: w.form,
+      id: w.id,
+      gloss: w.gloss || w.def,
+      ref: (w.source && w.source.url) || '',
+      sourceLabel: (w.source && w.source.label) || '',
+      segment: w.sense || '',
+    };
   }
   function draw() {
     var list = $('wl-list'),
       all = W.list().slice().reverse(),
       f = $('wl-f').value,
-      shown = W.search(all, { q: $('wl-q').value, exact: f === 'exact' ? true : f === 'guess' ? false : undefined, note: f === 'note' ? true : undefined });
+      shown = W.search(all, {
+        q: $('wl-q').value,
+        exact: f === 'exact' ? true : f === 'guess' ? false : undefined,
+        note: f === 'note' ? true : undefined,
+      });
     list.replaceChildren();
     $('wl-summary').textContent = all.length
-      ? shown.length + (shown.length === 1 ? ' word' : ' words') + (shown.length !== all.length ? ' of ' + all.length : '') + '.'
+      ? shown.length +
+        (shown.length === 1 ? ' word' : ' words') +
+        (shown.length !== all.length ? ' of ' + all.length : '') +
+        '.'
       : 'No saved words yet. Tap a word in the reader, then choose Save this meaning.';
     shown.forEach(function (w) {
       var li = el('li', 'card');
@@ -71,21 +86,47 @@
       var due = mine.filter(function (c) {
         return c.sched.state !== 0 && new Date(c.sched.due) < C.endOfLocalDay(new Date());
       }).length;
-      li.append(el('p', 'small', mine.length ? 'In Chazarah: ' + mine.length + (mine.length === 1 ? ' card' : ' cards') + (due ? ', ' + due + ' due' : '') + '.' : 'Not in Chazarah yet.'));
+      li.append(
+        el(
+          'p',
+          'small',
+          mine.length
+            ? 'In Chazarah: ' +
+                mine.length +
+                (mine.length === 1 ? ' card' : ' cards') +
+                (due ? ', ' + due + ' due' : '') +
+                '.'
+            : 'Not in Chazarah yet.'
+        )
+      );
       var row = el('p');
       if (z && !mine.length && (w.gloss || w.def)) {
-        row.append(btn('Practise', 'Make a card for ' + w.head, function () { make(w, false); }));
+        row.append(
+          btn('Practise', 'Make a card for ' + w.head, function () {
+            make(w, false);
+          })
+        );
         row.append(' ');
-        row.append(btn('Practise both ways', 'Make forward and reverse cards for ' + w.head, function () { make(w, true); }));
+        row.append(
+          btn('Practise both ways', 'Make forward and reverse cards for ' + w.head, function () {
+            make(w, true);
+          })
+        );
         row.append(' ');
       }
-      row.append(btn('Edit', 'Edit ' + w.head, function () { edit(li, w); }));
+      row.append(
+        btn('Edit', 'Edit ' + w.head, function () {
+          edit(li, w);
+        })
+      );
       row.append(' ');
-      row.append(btn('Remove', 'Remove ' + w.head + ' from my words', function () {
-        // a card made from the word stays in chazarah, removing a word never deletes the learner review history
-        W.remove(w.id);
-        draw();
-      }));
+      row.append(
+        btn('Remove', 'Remove ' + w.head + ' from my words', function () {
+          // a card made from the word stays in chazarah, removing a word never deletes the learner review history
+          W.remove(w.id);
+          draw();
+        })
+      );
       li.append(row);
       list.append(li);
     });
@@ -113,10 +154,17 @@
     n.value = w.note || '';
     n.setAttribute('aria-label', 'Note on ' + w.head);
     n.setAttribute('dir', 'auto');
-    box.append(el('p', 'small', 'Your own wording of the meaning (the dictionary text stays as it is):'), g, el('p', 'small', 'Note:'), n, btn('Save changes', 'Save changes to ' + w.head, function () {
-      if (!W.update(w.id, { gloss: g.value, note: n.value })) $('wl-summary').textContent = 'Could not save. The device storage may be full.';
-      draw();
-    }));
+    box.append(
+      el('p', 'small', 'Your own wording of the meaning (the dictionary text stays as it is):'),
+      g,
+      el('p', 'small', 'Note:'),
+      n,
+      btn('Save changes', 'Save changes to ' + w.head, function () {
+        if (!W.update(w.id, { gloss: g.value, note: n.value }))
+          $('wl-summary').textContent = 'Could not save. The device storage may be full.';
+        draw();
+      })
+    );
     li.append(box);
     g.focus();
   }
@@ -126,7 +174,9 @@
     ul.replaceChildren();
     if (!G || !z) return ul.append(el('li', null, 'The common words are not available right now.'));
     var have = {};
-    Object.values(z.load().cards).forEach(function (c) { if (c.source && c.source.ref === 'glossary') have[c.front] = 1; });
+    Object.values(z.load().cards).forEach(function (c) {
+      if (c.source && c.source.ref === 'glossary') have[c.front] = 1;
+    });
     G.ENTRIES.slice(0, 40).forEach(function (e) {
       var li = el('li');
       var he = el('span', 'he-text', e.he);
@@ -134,15 +184,22 @@
       he.dir = 'rtl';
       li.append(he, ' — ' + e.en + ' ');
       if (have[e.he]) li.append(el('small', 'muted', '(in Chazarah)'));
-      else li.append(btn('Practise', 'Make a card for ' + e.he, function () {
-        try {
-          z.addManual(e.he, e.en, { ref: 'glossary', segment: '', label: 'Common words in the Gemara' });
-        } catch (err) {
-          $('wl-summary').textContent = err.message;
-        }
-        common();
-        draw();
-      }));
+      else
+        li.append(
+          btn('Practise', 'Make a card for ' + e.he, function () {
+            try {
+              z.addManual(e.he, e.en, {
+                ref: 'glossary',
+                segment: '',
+                label: 'Common words in the Gemara',
+              });
+            } catch (err) {
+              $('wl-summary').textContent = err.message;
+            }
+            common();
+            draw();
+          })
+        );
       ul.append(li);
     });
   }
@@ -156,7 +213,9 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+    }, 2000);
   });
   window.addEventListener('iyun:words', draw);
   draw();

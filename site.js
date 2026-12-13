@@ -253,7 +253,7 @@
       b.setAttribute('aria-label', book + ' (not in the open text library)');
       const s = document.createElement('small');
       s.className = 'na';
-      s.textContent = 'not in open library';
+      s.textContent = 'Not in open library';
       b.append(s);
     }
     if (category === 'Talmud' && progress) {
@@ -397,7 +397,7 @@
     block.append(grid);
     return block;
   }
-  // summary line at the top of a tractate: a bar, a count, a resume link + the checklist switch
+  // summary line at the top of a tractate: a bar, a count, a resume link and the checklist switch
   function detailProgress(tractate, total, onChecklist) {
     progress.setTotal(tractate, total);
     const box = document.createElement('div');
@@ -469,7 +469,7 @@
         );
       drawSections(false);
       if (category === 'Talmud' && !result.directory && progress) {
-        // progress is saved under the librarys title, which needs the name list
+        // progress is saved under the library's title, which needs the name list
         await window.IYUN_LIB.load().catch(() => {});
         if (selected !== book) return;
         const tractate = progress.titleFor(book),
@@ -588,7 +588,7 @@
       .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
-  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader search-list.js handles arrows and enter
+  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader, search-list.js handles arrows and enter
   const resultsList = window.IYUN_SEARCH_LIST
     ? window.IYUN_SEARCH_LIST.attach($('searchInput'), $('searchResults'), {
         label: 'Search results',
@@ -634,7 +634,7 @@
       return kind + ' · ' + c.kind;
     };
     if (r.status === 'unavailable') {
-      // nothing typed that looks like a citation is not worth a message (it is an ordinary search word)
+      // text that does not look like a citation is an ordinary search word, so it gets no message
       const looksLikeCite = !!(J && J.parseDafJump(raw, {}));
       if (!looksLikeCite) return null;
       const msg = document.createElement('p');
@@ -715,7 +715,7 @@
     root.append(talmud);
     resultsList?.reset();
   }
-  // daf-search.js + its index only load once someone types hebrew here
+  // daf-search.js and its index only load once someone searches the text here, b/c a page that is only browsed never needs them
   let dafSearchLoading = null;
   function loadDafSearch() {
     if (window.IYUN_DAF_SEARCH) return Promise.resolve(window.IYUN_DAF_SEARCH);
@@ -806,7 +806,7 @@
     a.append(strong, small);
     return a;
   }
-  // every match opens in the daf readers search (set to all tractates) so its always offered last
+  // every match opens in the daf readers search (set to all tractates) so it is always offered last
   function gemaraSearchLink(raw) {
     const daf = document.createElement('a');
     daf.setAttribute('role', 'option');

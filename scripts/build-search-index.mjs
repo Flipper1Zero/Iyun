@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const S = createRequire(import.meta.url)(path.join(root, 'daf-search.js'));
 const out = path.join(root, 'texts', 'search');
 const CHUNK_SIZE = 8;
-// pairs of neighbouring words only get listed when both words are this common, rare words already narrow a search well + listing every pair would make the index several times bigger
+// pairs of neighbouring words only get listed when both words are this common, b/c rare words already narrow a search well and listing every pair would make the index several times bigger
 const PAIR_MIN = 1000;
 const PAIR_BUCKETS = 512;
 
@@ -31,7 +31,7 @@ export function loadTractates(rootDir = root) {
   return list;
 }
 
-// text of one amud for each source: gemara w/ its mishnah, then all of rashi, then all of tosafot
+// text of one amud for each source: gemara with its mishnah, then all of rashi, then all of tosafot
 function sourcesOf(daf, lang = 'he') {
   if (lang === 'en') {
     // the english translations, the strip under the page (gemara with its mishnah), then english rashi, then english tosafot
@@ -63,7 +63,7 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
     tractates: [],
     shards: [],
   };
-  const words = new Map(); // word -> Set of postings
+  const words = new Map();
   const chunks = [];
   const texts = []; // [posting, text] for the pair pass
   let place = 0;

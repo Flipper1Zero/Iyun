@@ -1,4 +1,4 @@
-// cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in D1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the R2 bucket bound as site, keep the api behaviour in step with server.js
+// cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in d1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the r2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
@@ -57,7 +57,6 @@ async function body(req) {
     throw Object.assign(Error('Invalid JSON.'), { status: 400 });
   }
 }
-// returns one cookie value from the cookie header, or null
 function cookie(req, name) {
   for (const part of (req.headers.get('cookie') || '').split(';')) {
     const [k, ...v] = part.trim().split('=');
@@ -66,7 +65,6 @@ function cookie(req, name) {
   return null;
 }
 const COOKIE = 'iyun_session';
-// returns the signed-in user for this request, or null
 async function currentUser(env, req) {
   const t = cookie(req, COOKIE);
   if (!t) return null;
@@ -156,7 +154,6 @@ async function emit(env, userId, type, data) {
     .fetch('https://hub/emit', { method: 'POST', body: JSON.stringify({ type, data }) })
     .catch(() => {});
 }
-// room membership and ownership lookups
 const isMember = (env, rid, uid) =>
   env.DB.prepare('SELECT 1 AS x FROM room_members WHERE room_id=? AND user_id=?')
     .bind(rid, uid)
@@ -171,7 +168,6 @@ const isTeacher = async (env, rid, uid) =>
   )
     .bind(rid, uid)
     .first());
-// the owner first, then the co-teachers
 const teacherIds = async (env, rid) => {
   const owner = (await env.DB.prepare('SELECT owner_id FROM rooms WHERE id=?').bind(rid).first())
       ?.owner_id,
@@ -187,7 +183,7 @@ const roomUsers = async (env, rid) =>
     await env.DB.prepare('SELECT user_id FROM room_members WHERE room_id=?').bind(rid).all()
   ).results.map((x) => x.user_id);
 
-// handles /api/* requests, each route is matched by path and method, in the order below, saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read otherwise the merge runs again on the newer copy (node server does not need this, it reads and writes in one sync step)
+// d1 requests from 2 saves can interleave, so the write only lands if updated_at is still what was read, otherwise the merge runs again on the newer copy (node server does not need this b/c it reads and writes in one sync step)
 async function saveMerged(env, userId, key, incoming) {
   for (let attempt = 0; attempt < 30; attempt++) {
     const row = await env.DB.prepare(
@@ -218,6 +214,7 @@ async function saveMerged(env, userId, key, incoming) {
   return { status: 503, error: 'Too many saves at once. Please try again.' };
 }
 
+// handles /api/* requests, each route is matched by path and method, in the order below
 async function api(req, env) {
   const url = new URL(req.url),
     p = url.pathname,
@@ -362,7 +359,7 @@ async function api(req, env) {
     }
     return json(200, { ok: true });
   }
-  // moderation needs the ADMIN_KEY secret, without it these routes return 404, so they look absent, private contact form: a safety report or a parent or school request, no sign-in needed, only the admin key reads it
+  // the contact form is private: a safety report or a parent or school request, no sign-in needed, and only the admin key reads it
   if (p === '/api/contact' && m === 'POST') {
     const who = 'ip:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 16);
     if (await limited(env, req, 'contact', 5, 3600e3, who))
@@ -408,6 +405,7 @@ async function api(req, env) {
     }
     return json(200, { ok: true });
   }
+  // admin routes return 404 without the ADMIN_KEY secret, so they look absent to everyone else
   if (p === '/api/admin/contact' && m === 'GET') {
     if (!adminOk(env, req)) return fail(404, 'API route not found.');
     return json(200, {
@@ -559,7 +557,6 @@ async function api(req, env) {
       { 'set-cookie': COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure' }
     );
   }
-  // lists the signed-in user's own sheets, newest first
   if (p === '/api/sheets' && m === 'GET')
     return json(200, {
       sheets: (
@@ -713,7 +710,7 @@ async function api(req, env) {
       ? json(200, { ok: true })
       : fail(404, 'No such sheet of yours.');
   }
-  // per-user settings stored as key and value rows, keys must be in the iyun, namespace
+  // a tab left open after a sign-in change would read or write another account, so the owner header is checked first b/c the state is per user
   if (p === '/api/state' && req.headers.get('x-iyun-owner') && req.headers.get('x-iyun-owner') !== u.id)
     return fail(409, 'This browser is signed in as a different account now. Reload the page.');
   if (p === '/api/state' && m === 'GET') {
@@ -733,7 +730,7 @@ async function api(req, env) {
     if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
       return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
-    // progress and study cards get merged w/ the saved copy (see progress.js), everything else is replaced
+    // progress and study cards get merged with the saved copy (see progress.js), everything else is replaced
     if (progress.isMergedKey(key)) {
       const saved = await saveMerged(env, u.id, key, d.value);
       if (saved.error) return fail(saved.status, saved.error);
@@ -750,7 +747,6 @@ async function api(req, env) {
       .run();
     return json(200, { ok: true, updatedAt: now, value: merged });
   }
-  // groups the signed-in user belongs to, with their role and member count
   if (p === '/api/rooms' && m === 'GET') {
     const rows = (
       await env.DB.prepare(
@@ -980,7 +976,7 @@ async function api(req, env) {
     }
     if (kind === 'assignments' && itemId && !action && m === 'DELETE') {
       if (!owner) return only();
-      // status rows go with it (D1 does not always enforce the cascade, so delete them by hand)
+      // status rows go with it (d1 does not always enforce the cascade, so delete them by hand)
       await env.DB.batch([
         env.DB.prepare('DELETE FROM assignment_status WHERE assignment_id=?').bind(itemId),
         env.DB.prepare('DELETE FROM assignments WHERE id=? AND room_id=?').bind(itemId, rid),
@@ -1328,7 +1324,7 @@ async function api(req, env) {
   }
   return fail(404, 'API route not found.');
 }
-// static site: files live in the R2 bucket bound as site, content types for uploads, keyed by file extension
+// static site: files live in the r2 bucket bound as site, content types for uploads, keyed by file extension
 const TYPES = {
   html: 'text/html; charset=utf-8',
   css: 'text/css; charset=utf-8',
@@ -1343,7 +1339,7 @@ const TYPES = {
   webmanifest: 'application/manifest+json',
   xml: 'application/xml; charset=utf-8',
 };
-// texts/names.json is the built library index, it is kept in memory for ten minutes per isolate, if R2 has no copy, the last one loaded is kept and served
+// texts/names.json is the built library index, it is kept in memory for ten minutes per isolate, if r2 has no copy, the last one loaded is kept and served
 let NAMES = null,
   NAMES_AT = 0;
 async function libraryIndex(env) {
@@ -1358,9 +1354,7 @@ async function libraryIndex(env) {
   NAMES_AT = Date.now();
   return NAMES;
 }
-// drops the six-character content hash at the end of a file name
 const stripHash = (f) => f.replace(/-[0-9a-f]{6}$/, '');
-// headers for the generated texts index, public and cached briefly
 const jsonHeaders = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'public, max-age=300',
@@ -1405,7 +1399,6 @@ async function textsIndex(key, env) {
     };
   return null;
 }
-// security headers added to every static response
 const SECURITY = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -1414,7 +1407,7 @@ const SECURITY = {
   'content-security-policy':
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 };
-// friendly 404 page for browsers, inline, so serving it needs no R2 read, the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
+// friendly 404 page for browsers, inline, so serving it needs no r2 read, the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
 const NOT_FOUND_PAGE =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Iyun</title>' +
   '<style>body{margin:0;min-height:100vh;background:#050a31;color:#e8ecff;font:16px/1.6 "Open Sans",system-ui,sans-serif}a{color:#8fc4ff}' +
@@ -1426,7 +1419,7 @@ const NOT_FOUND_PAGE =
   '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/gemara.html">Daf</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a><a href="/about.html">About</a></nav></header>' +
   '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
   '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main></body></html>';
-// serves files from R2, plus the json index and lookups under /texts/
+// serves files from r2, plus the json index and lookups under /texts/
 async function serveStatic(req, env) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
     return new Response('Method not allowed.', { status: 405 });
@@ -1499,7 +1492,7 @@ async function serveStatic(req, env) {
     encodeBody: 'manual',
   });
 }
-// used by scripts/upload-site.mjs to push the site into R2, does nothing unless the UPLOAD_KEY secret is set
+// used by scripts/upload-site.mjs to push the site into r2, does nothing unless the UPLOAD_KEY secret is set
 async function upload(req, env) {
   const auth = req.headers.get('authorization') || '';
   if (!env.UPLOAD_KEY || !same(auth, 'Bearer ' + env.UPLOAD_KEY))
@@ -1609,7 +1602,6 @@ export class Hub {
         headers: { 'content-type': 'application/json' },
       });
     }
-    // opens a long-lived event stream for one tab
     if (url.pathname === '/subscribe') {
       this.uid = req.headers.get('x-user-id') || this.uid;
       const { readable, writable } = new TransformStream(),
@@ -1631,7 +1623,6 @@ export class Hub {
         headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache,no-transform' },
       });
     }
-    // sends one event to every open stream of this user
     if (url.pathname === '/emit') {
       const { type, data } = await req.json(),
         msg = 'event: ' + type + '\ndata: ' + JSON.stringify(data) + '\n\n';

@@ -19,7 +19,11 @@ export function classify(license) {
 }
 // policy 'transition' is the build default until the owner clears or removes the editions whose license is unstated, so everything that shipped before keeps shipping but each such edition is flagged in the manifest, b/c no new unreviewed text may be added silently, 'allow-nc' is the default and the owners existing position for this non-commercial site (see docs/LICENSES.md), 'open' allows only open licenses and is the recommended setting if the site ever becomes commercial or redistributes data (see docs/implementation/LICENSING-RESEARCH.md)
 export function policyAllows(cls, policy) {
-  return cls === 'open' || (cls === 'nc' && policy !== 'open') || (cls === 'unknown' && policy === 'transition');
+  return (
+    cls === 'open' ||
+    (cls === 'nc' && policy !== 'open') ||
+    (cls === 'unknown' && policy === 'transition')
+  );
 }
 // an override is the owners or a named reviewers written clearance of one edition, { '<slug>': { he?: 'open', en?: 'open', reason, approvedBy, date } }, it only counts with a reason and a name
 export function loadOverrides(root) {
@@ -28,19 +32,33 @@ export function loadOverrides(root) {
   const all = JSON.parse(fs.readFileSync(f, 'utf8'));
   const ok = {};
   for (const [k, v] of Object.entries(all))
-    if (v && typeof v.reason === 'string' && v.reason.trim() && typeof v.approvedBy === 'string' && v.approvedBy.trim()) ok[k] = v;
+    if (
+      v &&
+      typeof v.reason === 'string' &&
+      v.reason.trim() &&
+      typeof v.approvedBy === 'string' &&
+      v.approvedBy.trim()
+    )
+      ok[k] = v;
   return ok;
 }
 // the identity of one edition text, its exact title plus a digest of the stored text, so a clearance given for one revision never covers a re-imported or edited one
 export function editionDigest(text) {
-  return crypto.createHash('sha256').update(JSON.stringify(text ?? null)).digest('hex');
+  return crypto
+    .createHash('sha256')
+    .update(JSON.stringify(text ?? null))
+    .digest('hex');
 }
 // an override side is { license: 'open'|'nc', edition: '<exact edition title>', sha256: '<editionDigest of the text>', source?: '<url>' }, a bare string (a slug-only clearance) never counts
 export function overrideApplies(override, v, text) {
   return !!(
-    override && typeof override === 'object' && /^(open|nc)$/.test(override.license) &&
-    typeof override.edition === 'string' && override.edition === (v?.title || '') &&
-    typeof override.sha256 === 'string' && override.sha256 === editionDigest(text) &&
+    override &&
+    typeof override === 'object' &&
+    /^(open|nc)$/.test(override.license) &&
+    typeof override.edition === 'string' &&
+    override.edition === (v?.title || '') &&
+    typeof override.sha256 === 'string' &&
+    override.sha256 === editionDigest(text) &&
     (override.source === undefined || override.source === (v?.source || ''))
   );
 }
@@ -87,7 +105,14 @@ export function decideDaf(rec, policy = 'allow-nc', override = {}) {
   for (const [name, text] of Object.entries(rec.sources || {})) {
     const ov = override[name];
     // a daf-layer clearance names the exact sentence it was given for and the digest of the file daf text
-    const cls = ov && typeof ov === 'object' && /^(open|nc)$/.test(ov.license) && ov.sentence === String(text) && ov.sha256 === editionDigest(rec.dapim) ? ov.license : classifySentence(text);
+    const cls =
+      ov &&
+      typeof ov === 'object' &&
+      /^(open|nc)$/.test(ov.license) &&
+      ov.sentence === String(text) &&
+      ov.sha256 === editionDigest(rec.dapim)
+        ? ov.license
+        : classifySentence(text);
     const allowed = policyAllows(cls, policy);
     layers[name] = { class: cls, allowed, text: String(text) };
     if (!allowed && name !== 'english' && action !== 'withhold') action = 'withhold';

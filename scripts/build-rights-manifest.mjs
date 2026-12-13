@@ -4,11 +4,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decideBook, decideDaf, loadOverrides } from './rights-lib.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY || 'transition', overrides = loadOverrides(root)) {
+export function buildManifest(
+  textsDir,
+  policy = process.env.IYUN_RIGHTS_POLICY || 'transition',
+  overrides = loadOverrides(root)
+) {
   const dir = path.join(textsDir, 'b'),
     books = {},
     counts = { ship: 0, 'strip-en': 0, withhold: 0 };
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+  for (const f of fs
+    .readdirSync(dir)
+    .filter((x) => x.endsWith('.json'))
+    .sort()) {
     let rec;
     try {
       rec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
@@ -20,7 +27,7 @@ export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY 
     counts[d.action]++;
     books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
   }
-  // gemara daf files, one decision per tractate
+  // the gemara dafs come from names.json b/c they are not in texts/b
   const dafs = {};
   try {
     const names = JSON.parse(fs.readFileSync(path.join(textsDir, 'names.json'), 'utf8'));
@@ -31,7 +38,7 @@ export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY 
       } catch {
         continue;
       }
-      const d = decideDaf(rec, policy, (overrides['daf:' + title] || {}));
+      const d = decideDaf(rec, policy, overrides['daf:' + title] || {});
       counts[d.action]++;
       dafs[title] = { file, action: d.action, layers: d.layers };
     }
@@ -45,6 +52,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   const m = buildManifest(texts);
-  fs.writeFileSync(path.join(texts, 'rights-manifest.json'), JSON.stringify({ generated: new Date().toISOString(), ...m }, null, 0) + '\n');
-  console.log('rights manifest (' + m.policy + '): ship ' + m.counts.ship + ', English stripped ' + m.counts['strip-en'] + ', withheld ' + m.counts.withhold);
+  fs.writeFileSync(
+    path.join(texts, 'rights-manifest.json'),
+    JSON.stringify({ generated: new Date().toISOString(), ...m }, null, 0) + '\n'
+  );
+  console.log(
+    'rights manifest (' +
+      m.policy +
+      '): ship ' +
+      m.counts.ship +
+      ', English stripped ' +
+      m.counts['strip-en'] +
+      ', withheld ' +
+      m.counts.withhold
+  );
 }

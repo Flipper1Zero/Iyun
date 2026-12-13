@@ -26,7 +26,7 @@ export function loadTractate(tractate) {
   if (!slug) throw Error('Unknown tractate: ' + tractate);
   const file = path.join(root, 'texts/daf', slug + '.json');
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // the edition a review is bound to, the sentence the daf file gives for its gemara layer
+  // the review is bound to this edition string b/c a changed source text makes the old review stale
   return { slug, dapim: doc.dapim, edition: String((doc.sources && doc.sources.gemara) || '') };
 }
 

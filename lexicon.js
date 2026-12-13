@@ -6,7 +6,7 @@
     shards = {},
     card = null;
 
-  // keep in step w/ keyNorm in scripts/build-lexicon.mjs
+  // keep in step with keyNorm in scripts/build-lexicon.mjs
   function keyNorm(s) {
     return String(s || '')
       .normalize('NFD')

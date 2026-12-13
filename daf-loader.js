@@ -103,7 +103,7 @@
       'chazarah.js',
       'study-tools.js',
     ].forEach(warm);
-    // the data files that do not depend on each other are requested together
+    // these fetches do not depend on each other, so they start together to save a round trip
     var pNames = json('texts/names.json').catch(function () {
       return null; // without the built library only berakhot is available
     });

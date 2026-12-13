@@ -69,7 +69,6 @@
   window.IYUN_PUNCTUATION = punctuation;
   reader.refresh();
 
-  // the drawer shows the first eight tools, the others open through ?tool=<id> or window.IYUN_OPEN_TOOL, so they are left out of the drawer
   apps.forEach(function (app) {
     var button = node('button', 'app-item');
     button.dataset.workspaceTool=app[0];

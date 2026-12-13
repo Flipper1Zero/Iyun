@@ -306,7 +306,7 @@
     var f = suggestData[suggestSlug(d)];
     return prefs.suggested && f && typeof f === 'object' && f.dafim && f.dafim[d.dafEn] ? f.dafim[d.dafEn] : null;
   }
-  // display layers (text-layers.js): device-only preferences, an alternate vocalized edition that only shows once a reviewer-signed, license-cleared layer shipped, and independent punctuation parts. None of it touches the canonical words, notes, dictionary choices or markup (all keyed by the word key).
+  // display layers (text-layers.js): device-only preferences, an alternate vocalized edition that only shows once a reviewer-signed, license-cleared layer shipped, and independent punctuation parts, b/c none of it may touch the canonical words, notes, dictionary choices or markup, which are all keyed by the word key
   var LAYERS = window.IYUN_LAYERS || null;
   var layerPrefs = LAYERS ? LAYERS.loadPrefs() : { nikud: false, commas: true, ends: true, quotes: true, abbreviations: false };
   var nikudIndex = null;
@@ -496,7 +496,7 @@
   }
   function renderDaf() {
     layoutColumns();
-    renderMain(); // the Gemara column sets the height
+    renderMain(); // the gemara column sets the height
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
     var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
@@ -1354,9 +1354,9 @@
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
   }
-  // keeps the address bar on the amud were showing (reload used to land on the old one) the first load rewrites the entry, every step after that adds one, so back returns to the amud you came from
+  // keeps the address bar on the amud we are showing (reload used to land on the old one), b/c the first load rewrites the entry and every step after that adds one, so back returns to the amud you came from
   var urlMode = 'replace';
-  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it the number is the one in the strip's "3 / 14" counter
+  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it, and the number is the one in the strip's "3 / 14" counter
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);
@@ -1692,7 +1692,7 @@
     }
     jumpMessage(parsed.tractate + ' ' + parsed.daf + ' is missing from this edition.');
   }
-  // opens the control center if its closed, then puts the cursor in the jump box
+  // opens the control center if it is closed, then puts the cursor in the jump box
   function openDafJump() {
     if (!R.dafJump) return;
     if (prefs.controlHidden) R.controlToggle.click();
@@ -1828,7 +1828,7 @@
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
-  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used) results are a listbox that works w/ arrows + enter (search-list.js)
+  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time it is used), and the results are a listbox that works w/ arrows + enter (search-list.js)
   var searchList = $('searchList'),
     searchStatus = $('searchStatus'),
     scopeAll = prefs.searchScope === 'all',
@@ -1901,7 +1901,7 @@
   function runSearch() {
     var raw = sEl.input.value.trim(),
       run = ++searchRun;
-    if (allResult) allResult.cancel(); // stop the old searchs file loop right away
+    if (allResult) allResult.cancel(); // stop the old search's file loop right away
     allResult = null;
     if (normHeb(raw).length < 2) return showSearchHint();
     if (scopeAll) return runSearchAll(raw, run);
@@ -2221,7 +2221,7 @@
       return;
     }
     if (e.key === 'Escape') {
-      // phone: the full screen panel sits on top of everything so it goes first wide screen: the panel sits beside the text, so escape closes it only when focus is inside it
+      // phone: the full screen panel sits on top of everything so it goes first, b/c on a wide screen the panel sits beside the text, so escape closes it only when focus is inside it
       if (
         !prefs.controlHidden &&
         (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
@@ -2303,7 +2303,7 @@
     sEl.input.value = requestedSearch;
     runSearch();
   } else if (requestedFind) {
-    // link from a search result: open the daf w/ the phrase already highlighted page gets drawn again once the fonts load so the highlight goes on again after that
+    // link from a search result: open the daf w/ the phrase already highlighted, and the page gets drawn again once the fonts load so the highlight goes on again after that
     var applyFind = function () {
       applySearchHits(normHeb(requestedFind));
     };
@@ -2372,7 +2372,7 @@
     renderDaf();
   });
 
-  // phone: the amud buttons float just above whatever bottom bar is showing the strip grows + shrinks w/ each phrase so this watches its real size instead of a fixed offset
+  // phone: the amud buttons float just above whatever bottom bar is showing, and the strip grows + shrinks w/ each phrase, so this watches its real size instead of a fixed offset
   function placeAmudBar() {
     var bar = $('mobileAmud');
     if (!bar || getComputedStyle(bar).display === 'none') return;
@@ -2395,7 +2395,7 @@
   window.addEventListener('resize', placeAmudBar);
   placeAmudBar();
 
-  // swipe left or right to change the amud a 2nd finger = pinch zoom, so tracking stops right away and that can never flip the page slow drags (ppl reading or scrolling) dont count either
+  // swipe left or right to change the amud, b/c a 2nd finger means pinch zoom, so tracking stops right away and that can never flip the page; slow drags (ppl reading or scrolling) dont count either
   (function () {
     var SWIPE_MIN = 72,
       SWIPE_MAX_MS = 600;
@@ -2603,7 +2603,7 @@
     writeStored(LS_HL, allHl);
     return allOn ? -words.length : words.length;
   }
-  // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires a small dark toolbar over the selection: copy it (hebrew, english, both, each with where it is from), share it, add it to the sheet draft, highlight it
+  // the passage gets read when the menu opens and not when a button is pressed, b/c on some phones tapping a menu button clears the selection before the click fires; the menu is a small dark toolbar over the selection that copies it (hebrew, english or both, each with where it is from), shares it, adds it to the sheet draft or highlights it
   function openSheetMenu(rect, block, focusMenu) {
     closeSheetMenu();
     sheetMenu = el('div', 'sheet-menu');

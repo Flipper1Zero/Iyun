@@ -157,7 +157,6 @@ try {
       !plainPage.headers.get('content-encoding') &&
       (await gzPage.text()) === (await plainPage.text())
   );
-  // sign-up, bad credentials and sessions
   console.log('Accounts');
   const A = new User('ann'),
     B = new User('ben'),
@@ -174,7 +173,6 @@ try {
   );
   ok('session works', (await A.call('GET', 'auth/me')).json.user?.name === 'ann');
 
-  // sheet validation, and the report-and-hide path for abusive sheets
   console.log('Sheets, reports, moderation');
   const emptySheet = await A.call('POST', 'sheets', { title: '', blocks: [] });
   ok('empty sheet is rejected', emptySheet.status === 400);
@@ -251,7 +249,6 @@ try {
       (await new User('anon5').call('GET', 'sheets/' + sid)).status === 404
   );
 
-  // study groups: permissions, who is online, and events pushed to members
   console.log('Groups, presence, live and room events');
   const room = (await A.call('POST', 'rooms', { name: 'Beit Test' })).json.room;
   ok('create group', !!room?.id);
@@ -456,7 +453,6 @@ try {
     'off-site live links are dropped',
     B.got('live', (d) => d.ref === 'x' && d.url === '')
   );
-  // shiur rooms and teacher tools, late-join state, pointer, questions, recap, assignments and opt-in progress
   console.log('Shiur rooms and assignments');
   const R = 'rooms/' + room.id + '/';
   const st = (await B.call('GET', R + 'state')).json;
@@ -672,7 +668,7 @@ try {
       (await B.call('DELETE', 'rooms/' + room.id)).status === 403
   );
 
-  // deleting an account needs the password and should take the user data with it, and closed classrooms are teacher-owned, protective by default, behind CLASSROOMS_ENABLED, off unless a site opts in
+  // closed classrooms are teacher-owned, protective by default, behind CLASSROOMS_ENABLED, off unless a site opts in
   console.log('Closed classrooms');
   const classStatus = (await new User('anon-st').call('GET', 'status')).json;
   if (!classStatus.classrooms) {
@@ -1242,6 +1238,7 @@ try {
       (await new User('anon7').call('GET', 'account/export')).status === 401
     );
   }
+  // deleting an account needs the password and should take the user data with it
   console.log('Account deletion');
   ok(
     'wrong password does not delete',

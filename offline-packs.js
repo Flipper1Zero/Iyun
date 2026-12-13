@@ -11,7 +11,7 @@
   function infoKey(title) {
     return INFO + encodeURIComponent(title) + '.json';
   }
-  // what saving a tractate involves: its own files + the shared files that arent saved yet
+  // what saving a tractate involves: its own files and the shared files that arent saved yet
   function planPack(list, title) {
     var t = list && list.tractates && list.tractates[title];
     if (!t) return null;
@@ -70,7 +70,7 @@
         return readInfo(cache, title);
       });
     }
-    // every saved packs info
+    // lists the saved tractates from their info entries in the cache, b/c the cache is the only record of what is saved
     function saved() {
       return open().then(function (cache) {
         return cache.keys().then(function (keys) {
@@ -137,7 +137,7 @@
         });
       });
     }
-    // pages fetch w/ this flag so the service worker passes the request through + doesnt keep a 2nd copy in its own caches
+    // pages fetch with this flag so the service worker passes the request through and doesnt keep a 2nd copy in its own caches
     function packUrl(url) {
       return url + (url.indexOf('?') < 0 ? '?' : '&') + 'offline-pack=1';
     }
@@ -162,7 +162,7 @@
           });
         });
     }
-    // a tractate file the reader opened before may also sit in the normal text cache, once its in the pack that copy just takes space (sw reads the pack first)
+    // a tractate file the reader opened before may also sit in the normal text cache, once it is in the pack that copy just takes space (sw reads the pack first)
     function dropOtherCopies(urls) {
       if (!env.caches.keys) return Promise.resolve();
       return env.caches.keys().then(function (names) {
@@ -415,7 +415,7 @@
     module.exports = api;
     return;
   }
-  // packs need the cache api + a service worker to read them back, w/o those theres nothing to offer
+  // packs need the cache api and a service worker to read them back, without those theres nothing to offer
   api.supported = !!(root.caches && root.navigator && 'serviceWorker' in root.navigator);
   if (api.supported) {
     var packs = makePacks({
@@ -430,7 +430,7 @@
     });
   }
 
-  // the control shown in the reader and on a tractates library page: the size, a save button, a progress bar while it downloads, and a remove button once its saved
+  // the control shown in the reader and on a tractates library page: the size, a save button, a progress bar while it downloads, and a remove button once it is saved
   api.control = function (title) {
     var doc = root.document,
       box = doc.createElement('div');

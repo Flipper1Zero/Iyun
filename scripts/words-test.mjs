@@ -103,7 +103,6 @@ ok(
   out.includes('"\'=SUM(A1)"') && out.includes('"\'+cmd"') && out.includes('"\'@x"')
 );
 ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2026-01-02"'));
-// word lab model: senses, source, notes, edits, search
 {
   const st2 = W.store(mem());
   ok('two meanings of the same spelling are two words', st2.add({ form: 'דין', head: 'דין', def: 'judgment', sense: W.senseId('judgment') }, 1) && st2.add({ form: 'דין', head: 'דין', def: 'a law case', sense: W.senseId('a law case') }, 2) && st2.list().length === 2);

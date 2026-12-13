@@ -375,7 +375,7 @@
     };
   }
 
-  // everything below needs a storage object, in the browser that is localStorage and the tests pass their own (why its a parameter and not a global) the local calendar date (yyyy-mm-dd) of a timestamp
+  // the local calendar date (yyyy-mm-dd) of a timestamp, used for streaks and review days
   function dayOf(ms) {
     var d = new Date(ms),
       m = d.getMonth() + 1,
@@ -401,6 +401,7 @@
     }
     return n;
   }
+  // everything in here needs a storage object, in the browser that is localStorage and the tests pass their own (why it is a parameter and not a global)
   function makeStore(storage, now) {
     now = now || Date.now;
     function read(key) {
@@ -428,7 +429,7 @@
       isLearned: function (title, amud) {
         return !!store.get(title).learned[amud];
       },
-      // marks or clears one amud, `how` is 'hand' or 'auto' and only matters for the last spot
+      // marks or clears one amud, the change is kept with its time so a merge can tell which action came last
       setLearned: function (title, amud, on) {
         if (!/^\d{1,3}[ab]$/.test(amud)) return store.get(title);
         var r = store.get(title),
@@ -664,7 +665,7 @@
         root.localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
       } catch (e) {}
     };
-    // thin progress bar for the library grids, or null when nothings learned yet
+    // thin progress bar for the library grids, or null when nothing is learned yet
     api.miniBar = function (title) {
       var sum = api.summary(title);
       if (!sum.learned) return null;

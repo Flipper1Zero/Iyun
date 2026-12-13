@@ -1,4 +1,4 @@
-// tests learning progress, progress.js on its own, then the reader, home page and library in a browser, and last 2 devices syncing through the node server, run: node scripts/progress-test.mjs
+// tests learning progress, progress.js on its own, then the reader, home page and library in a browser, and then 2 devices syncing through the node server, run: node scripts/progress-test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +19,7 @@ function ok(name, condition, detail = '') {
   console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
 }
 
-// a small localStorage so the store can be tested w/o a browser
+// a small localStorage so the store can be tested without a browser
 function memoryStorage() {
   const map = new Map();
   return {
@@ -691,7 +691,7 @@ try {
       'that sync does not reload the page',
       await one.page.evaluate(() => window.stillHere === true)
     );
-    // a mark made while an upload is still on its way must not get lost when the answer comes back the put for 8a is held for a moment and 8b gets marked in that gap
+    // a mark made while an upload is still on its way must not get lost when the answer comes back, b/c the put for 8a is held for a moment and 8b gets marked in that gap
     let release;
     const held = new Promise((r) => (release = r));
     await one.page.route('**/api/state', async (route) => {

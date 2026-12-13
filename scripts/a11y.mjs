@@ -24,7 +24,7 @@ const srv = spawn(process.execPath, ['server.js'], {
   env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
   stdio: 'ignore',
 });
-// wait up to about 10s for the server to answer
+// the server starts async, so poll for it instead of racing the first page load
 for (let i = 0; i < 50; i++) {
   try {
     if ((await fetch(BASE + '/api/status')).ok) break;
@@ -61,7 +61,7 @@ const phonePages = [
   '/compare.html?a=book.html%3Fname%3DBereishit%26category%3DTanach&b=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a',
   '/review.html',
 ];
-// same pages w/ search results open, at phone + desktop width, b/c a long result list scrolls and has to work from the keyboard too
+// same pages with search results open, at phone + desktop width, b/c a long result list scrolls and has to work from the keyboard too
 const homeSearch = async (p) => {
   await p.keyboard.press('Control+k');
   await p.keyboard.type('רבי עקיבא');

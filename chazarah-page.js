@@ -1,4 +1,4 @@
-// the chazarah page (chazarah.html): review, add cards, practice saved words, the logic is in chazarah.js and this file only draws it, everything is put on the page with textContent
+// the chazarah page (chazarah.html) only draws the review, add cards and practice saved words parts, the logic is in chazarah.js; everything goes onto the page with textContent b/c that keeps card text from being read as html
 (function () {
   'use strict';
   var C = window.IYUN_CHAZARAH;
@@ -19,7 +19,8 @@
     return n;
   }
   function failed(e) {
-    $('chz-summary').textContent = 'Could not save: ' + (e && e.message ? e.message : 'browser storage is full or blocked.');
+    $('chz-summary').textContent =
+      'Could not save: ' + (e && e.message ? e.message : 'browser storage is full or blocked.');
   }
   var session = [],
     index = 0,
@@ -28,16 +29,26 @@
   function summary() {
     var s = z.stats(),
       bits = [s.due + ' due', s.new + ' new', s.reviewedToday + ' reviewed today'];
-    if (s.recall7d != null) bits.push('you recalled ' + Math.round(s.recall7d * 100) + '% of your answers this week');
-    if (!s.total) $('chz-summary').textContent = 'No cards yet. Add one below, or save words from the dictionary.';
-    else if (!s.due && !s.new) $('chz-summary').textContent = 'Nothing is due. ' + (s.next ? 'The next card comes back on ' + new Date(s.next).toLocaleDateString() + '.' : '');
+    if (s.recall7d != null)
+      bits.push('you recalled ' + Math.round(s.recall7d * 100) + '% of your answers this week');
+    if (!s.total)
+      $('chz-summary').textContent =
+        'No cards yet. Add one below, or save words from the dictionary.';
+    else if (!s.due && !s.new)
+      $('chz-summary').textContent =
+        'Nothing is due. ' +
+        (s.next
+          ? 'The next card comes back on ' + new Date(s.next).toLocaleDateString() + '.'
+          : '');
     else $('chz-summary').textContent = bits.join(' · ') + '.';
   }
   function drawCard() {
     var box = $('chz-card');
     if (index >= session.length) {
       box.hidden = true;
-      $('chz-summary').textContent = session.length ? 'Done: ' + session.length + (session.length === 1 ? ' card' : ' cards') + ' reviewed.' : 'Nothing to review right now.';
+      $('chz-summary').textContent = session.length
+        ? 'Done: ' + session.length + (session.length === 1 ? ' card' : ' cards') + ' reviewed.'
+        : 'Nothing to review right now.';
       lists();
       return;
     }
@@ -63,7 +74,12 @@
     $('chz-back').hidden = false;
     var actions = $('chz-actions');
     actions.replaceChildren();
-    [['Again', 1], ['Hard', 2], ['Good', 3], ['Easy', 4]].forEach(function (r) {
+    [
+      ['Again', 1],
+      ['Hard', 2],
+      ['Good', 3],
+      ['Easy', 4],
+    ].forEach(function (r) {
       var b = el('button', 'btn' + (r[1] === 1 ? ' secondary' : ''), r[0]);
       b.type = 'button';
       b.onclick = function () {
@@ -136,20 +152,41 @@
     try {
       list = (window.IYUN_WORDS && window.IYUN_WORDS.list()) || [];
     } catch (e) {}
-    if (!list.length) return ul.append(el('li', null, 'No saved words yet. Tap a word in the reader, then choose Save this meaning.'));
+    if (!list.length)
+      return ul.append(
+        el(
+          'li',
+          null,
+          'No saved words yet. Tap a word in the reader, then choose Save this meaning.'
+        )
+      );
     list.forEach(function (w) {
       var li = el('li');
       var t = el('span', null, (w.form || w.head) + ' — ' + (w.def || 'no meaning saved') + ' ');
       t.setAttribute('dir', 'auto');
       li.append(t);
       if (w.def) {
-        [['Practise', false], ['Practise both ways', true]].forEach(function (o) {
+        [
+          ['Practise', false],
+          ['Practise both ways', true],
+        ].forEach(function (o) {
           var b = el('button', 'btn secondary', o[0]);
           b.type = 'button';
           b.setAttribute('aria-label', o[0] + ': ' + (w.form || w.head));
           b.onclick = function () {
             try {
-              z.addWord({ head: w.head, form: w.form, id: w.id, gloss: w.gloss || w.def, ref: (w.source && w.source.url) || '', sourceLabel: (w.source && w.source.label) || '', segment: w.sense || '' }, { reverse: o[1] });
+              z.addWord(
+                {
+                  head: w.head,
+                  form: w.form,
+                  id: w.id,
+                  gloss: w.gloss || w.def,
+                  ref: (w.source && w.source.url) || '',
+                  sourceLabel: (w.source && w.source.label) || '',
+                  segment: w.sense || '',
+                },
+                { reverse: o[1] }
+              );
             } catch (e) {
               return failed(e);
             }
@@ -192,7 +229,8 @@
   // cards made with touchquiz before are copied in once (the old list stays where it was)
   try {
     var rep = z.migrate();
-    if (rep.quiz) $('chz-summary').textContent = rep.quiz + ' cards from TouchQuiz were brought in.';
+    if (rep.quiz)
+      $('chz-summary').textContent = rep.quiz + ' cards from TouchQuiz were brought in.';
   } catch (e) {}
   lists();
 })();

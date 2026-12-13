@@ -27,8 +27,15 @@
           status.textContent = 'No related sources are recorded for this passage.';
           return;
         }
-        var total = groups.reduce(function (n, g) { return n + g.edges.length; }, 0);
-        status.textContent = total + (total === 1 ? ' related source' : ' related sources') + ' in ' + groups.length + (groups.length === 1 ? ' group.' : ' groups.');
+        var total = groups.reduce(function (n, g) {
+          return n + g.edges.length;
+        }, 0);
+        status.textContent =
+          total +
+          (total === 1 ? ' related source' : ' related sources') +
+          ' in ' +
+          groups.length +
+          (groups.length === 1 ? ' group.' : ' groups.');
         var all = el('option', null, 'All types');
         all.value = '';
         filter.append(all);
@@ -38,7 +45,13 @@
           filter.append(op);
         });
         host.append(filter, list);
-        host.append(el('p', 'small muted', 'Links come from the Sefaria links dataset and show where one text points to another. They are not reviewed by Iyun, and a link does not say the two passages agree.'));
+        host.append(
+          el(
+            'p',
+            'small muted',
+            'Links come from the Sefaria links dataset and show where one text points to another. They are not reviewed by Iyun, and a link does not say the two passages agree.'
+          )
+        );
         function draw() {
           list.replaceChildren();
           groups.forEach(function (g) {
@@ -69,7 +82,8 @@
         draw();
       },
       function () {
-        status.textContent = 'Related sources could not be loaded. If you are offline, they appear once you have opened this book with a connection.';
+        status.textContent =
+          'Related sources could not be loaded. If you are offline, they appear once you have opened this book with a connection.';
       }
     );
   }

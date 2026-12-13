@@ -104,7 +104,6 @@ const coTeachersEnabled = () => process.env.CO_TEACHERS_ENABLED === '1';
 // grades are assessment data about students, so recording one needs the site to opt in (existing grades stay visible to their student if it is turned off)
 const gradesEnabled = () => process.env.GRADES_ENABLED === '1';
 
-// content types for the static files we serve
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -635,7 +634,6 @@ async function moderateSheet(req, res, id) {
   return send(res, 200, { ok: true });
 }
 
-// changes the display name
 async function renameAccount(req, res, u) {
   const d = await body(req),
     name = String(d.name || '').trim();
@@ -857,7 +855,7 @@ async function saveState(req, res, u) {
   if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
     return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
-  // progress gets merged w/ the saved copy (see progress.js), everything else is replaced
+  // progress gets merged with the saved copy (see progress.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
     merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
     value = JSON.stringify(merged);
@@ -1032,7 +1030,7 @@ function removeMember(res, u, rid, uid) {
   return send(res, 200, { ok: true });
 }
 
-// shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments), every one needs group membership, the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner
+// shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments), every one needs group membership, the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need a teacher, the owner or a co-teacher
 async function shiurRoute(req, res, u, method, match) {
   const [, rid, kind, itemId, action, target] = match;
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
@@ -1138,7 +1136,7 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT id,ref,ref_end,note,due_at,created_at FROM assignments WHERE room_id=? ORDER BY created_at DESC LIMIT 100'
       )
       .all(rid);
-    // each student sees only their own status, the owner's list shows who chose to share (see the status route)
+    // each student sees only their own status, a teacher's list shows who chose to share (see the status route)
     const mineRows = db
       .prepare(
         'SELECT assignment_id,opened_at,done_at FROM assignment_status WHERE room_id=? AND user_id=?'
@@ -1227,7 +1225,7 @@ async function shiurRoute(req, res, u, method, match) {
     }
     return error(res, 404, 'Not found.');
   }
-  // the owner sees only students who chose to share, never anyone else
+  // a teacher sees only students who chose to share, never anyone else
   if (kind === 'assignments' && itemId && action === 'status' && method === 'GET') {
     if (!owner) return only();
     const rows = db
@@ -1235,7 +1233,7 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT u.name,s.opened_at,s.done_at FROM assignment_status s JOIN users u ON u.id=s.user_id WHERE s.assignment_id=? AND s.room_id=? ORDER BY u.name'
       )
       .all(itemId, rid);
-    // students only: the owner is a member of the room but is not one of the people being counted
+    // students only: the teachers are members of the room too, but they are not counted
     return send(res, 200, {
       shared: rows,
       members: Math.max(0, roomUsers(rid).length - teachers.length),
@@ -1250,7 +1248,7 @@ async function shareLive(req, res, u, rid) {
     position = passagePosition(d);
   if (!position) return error(res, 400, 'Invalid passage.');
   const link = passageUrl(String(d.url || '').slice(0, 400));
-  // only the owner's shares are logged, they are the shiur's "current passage" for late joiners and the recap
+  // only a teacher's shares are logged, they are the shiur's "current passage" for late joiners and the recap
   if (roomTeacher(rid, u.id)) {
     const last = db
       .prepare(

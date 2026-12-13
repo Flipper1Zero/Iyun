@@ -22,7 +22,15 @@
       ref: b.name + ' ' + b.ref + (b.seg ? ':' + b.seg : ''),
       complete: !!complete,
       url:
-        'book.html?name=' + enc(b.name) + '&category=' + enc(b.category) + '&group=' + enc(b.group || '') + '&ref=' + enc(b.ref) + (b.seg ? '&seg=' + enc(b.seg) : ''),
+        'book.html?name=' +
+        enc(b.name) +
+        '&category=' +
+        enc(b.category) +
+        '&group=' +
+        enc(b.group || '') +
+        '&ref=' +
+        enc(b.ref) +
+        (b.seg ? '&seg=' + enc(b.seg) : ''),
     };
   }
   function resolve(input, ctx) {
@@ -31,8 +39,20 @@
     var text = label.trim();
     var J = root.IYUN_DAF_JUMP,
       B = root.IYUN_BOOK_CITE;
-    if (!text) return { status: 'unavailable', label: label, candidates: [], message: 'Nothing to look up.' };
-    if (!J || !B) return { status: 'unavailable', label: label, candidates: [], message: 'The reference parsers are not loaded.' };
+    if (!text)
+      return {
+        status: 'unavailable',
+        label: label,
+        candidates: [],
+        message: 'Nothing to look up.',
+      };
+    if (!J || !B)
+      return {
+        status: 'unavailable',
+        label: label,
+        candidates: [],
+        message: 'The reference parsers are not loaded.',
+      };
     var d = J.parseDafJump(text, { tractates: ctx.tractates, current: ctx.current });
     var b = B.parseBookCite(text, ctx.catalog || root.IYUN_CATALOG, J);
     var out = [];
@@ -43,12 +63,25 @@
     }
     if (d) {
       // a typed tractate name alone (no daf) opens its first daf: that is a container, not a place the person named
-      var bare = !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || J.resolveTractate(text) === d.tractate;
+      var bare =
+        !/[\s\d]/.test(text.replace(/["'.״׳]/g, '')) || J.resolveTractate(text) === d.tractate;
       out.push(dafCandidate(d, bare));
     }
     if (b) out.push(bookCandidate(b));
-    if (!out.length) return { status: 'unavailable', label: label, candidates: [], message: 'No matching text in the library for "' + text + '".' };
-    if (out.length > 1) return { status: 'ambiguous', label: label, candidates: out, message: 'More than one text matches "' + text + '".' };
+    if (!out.length)
+      return {
+        status: 'unavailable',
+        label: label,
+        candidates: [],
+        message: 'No matching text in the library for "' + text + '".',
+      };
+    if (out.length > 1)
+      return {
+        status: 'ambiguous',
+        label: label,
+        candidates: out,
+        message: 'More than one text matches "' + text + '".',
+      };
     var c = out[0];
     var exact = c.kind === 'daf' || c.kind === 'verse' || (c.kind === 'chapter' && c.complete);
     return { status: exact ? 'exact' : 'section', label: label, candidates: out, message: '' };

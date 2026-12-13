@@ -21,3 +21,15 @@ See BLOCKERS.md: approve AI limits, deploy Worker (apply additive migration 0011
 
 ## Known limits of the work so far
 The Worker (limiter + budget) is tested against the real Worker code on local D1 via wrangler (`test:worker-ai`, in CI); only a live Cloudflare deploy is untested. Nothing deployed. No human review of any Torah material.
+
+## Possible issues noticed during the comment audit (model output, not yet reproduced)
+Six Haiku readers went through every changed file and noted these. None has been reproduced or fixed, check each before acting.
+- chazarah.js migrate(): a deleted legacy card may come back on every load, because the tombstone is compared with the migration time (one script run found it, not yet confirmed in a browser).
+- gemara.js: `D.translations` is read without a fallback in several places, a daf with the list stripped by the rights gate may throw there (the loader normalizes it, so check that every path goes through the loader).
+- scripts/build-search-index.mjs writeIndex(): comment and code disagree about when the old index folder is removed.
+- offline-packs.js: removing an offline copy has no error handler, the button can stay disabled after a failed removal.
+- cloud.js restorePrivate(): spill files ending in `.guest` are kept but never restored.
+- worker/index.js: a teacher can still delete a grade while GRADES_ENABLED is off (only PUT is gated), this only removes data so it may be intended.
+- server.js listMembers: the member count is taken before the closed-classroom filter.
+- several test checks cannot fail (`|| true`, always-true comparisons) in api-test, home-test, worker-ai-test, build-integrity-test.
+- study-tools.js: a passage added to a network is stored without its daf id.

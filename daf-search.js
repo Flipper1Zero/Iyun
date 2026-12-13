@@ -1,4 +1,4 @@
-// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/, only the parts a search needs get fetched, the first time someone searches in node it exports the same helpers for the build and the tests
+// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/, only the parts a search needs get fetched, and when loaded in node it exports the same helpers for the build and the tests
 (function (root) {
   'use strict';
   var PREFIX_LETTERS = 'ושהבכלמד';
@@ -22,7 +22,7 @@
     var n = normalize(text);
     return n ? n.split(' ') : [];
   }
-  // the forms a word is listed under: itself, and w/ up to 2 attached front letters taken off (as long as 2+ letters are left)
+  // the forms a word is listed under: itself, and the word with up to 2 attached front letters taken off (as long as 2+ letters are left)
   function variants(word) {
     var out = [word];
     for (var i = 0; i < 2 && word.length - i > 2 && PREFIX_LETTERS.indexOf(word[i]) >= 0; i++)
@@ -103,7 +103,7 @@
     }
     return h % buckets;
   }
-  // where the phrase starts in the text, or -1 phrase has to end at the end of a word, and can only start inside a word when what is before it is one of the front letters the index takes off, same rule the index uses so every match is also an index candidate
+  // where the phrase starts in the text, or -1; the phrase has to end at the end of a word, and can only start inside a word when what is before it is one of the front letters the index takes off, same rule the index uses so every match is also an index candidate
   function findPhrase(text, phrase) {
     var at = text.indexOf(phrase);
     while (at >= 0) {
@@ -332,7 +332,7 @@
       }
       return texts[name];
     }
-    // the manifest names the folder the rest of this builds files are in, so an old manifest + new files can never get mixed
+    // the manifest names the folder the rest of the index files are in, so an old manifest and new files can never get mixed
     function manifest() {
       if (!manifestPromise)
         manifestPromise = fetchJson(base + 'manifest.json').then(
@@ -357,7 +357,7 @@
         return decodePostings(shard[word]);
       });
     }
-    // places where 2 words stand next to each other build only lists pairs of common words (both in at least m.pairMin places) b/c rare words already narrow a search
+    // pair lists only exist for common words, both in at least m.pairMin places, b/c rare words already narrow a search
     function postingsForPair(left, right, m) {
       var key = left + ' ' + right;
       return load(m.dir + 'p/' + pairBucket(key, m.pairBuckets) + '.json').then(function (bucket) {
@@ -519,7 +519,7 @@
     if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
     return englishInstance.search(q);
   };
-  // link to the daf, w/ the phrase to highlight once it opens
+  // link to the daf, with the phrase to highlight once it opens
   shared.href = function (hit, q) {
     return (
       'gemara.html?tractate=' +

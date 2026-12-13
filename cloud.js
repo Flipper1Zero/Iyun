@@ -248,7 +248,7 @@
     snapshots.set(key, raw);
     return changed;
   }
-  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out, the snapshot stays at the servers value so a mark it has not seen yet goes up on the next push
+  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out, the snapshot stays at the server's value so a mark it has not seen yet goes up on the next push
   function adoptProgress(key, value) {
     const P = window.IYUN_PROGRESS;
     let local = null;
@@ -444,7 +444,7 @@
     root.append(el);
     return el;
   }
-  // "member" or "members", with the group's role and invite code
+  // coteacher is the stored role name, the page shows it as co-teacher
   function roomSummary(room) {
     return (
       (room.role === 'coteacher' ? 'co-teacher' : room.role) +

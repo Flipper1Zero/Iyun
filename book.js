@@ -124,7 +124,7 @@
         section = (outline.find((o) => o.id === '2a') || outline[0]).id;
       sectionList();
       await loadSection();
-      // a link to a section this book does not have used to open the first one w/o saying so
+      // a link to a section this book does not have used to open the first one without saying so
       if (missingRef) {
         const note = document.createElement('p');
         note.id = 'refNotice';
@@ -345,10 +345,10 @@
     goSegment(si);
   }
 
-  // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function recordBookVisit(segment) {
     window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
   }
+  // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));

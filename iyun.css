@@ -2567,7 +2567,6 @@ body.iy .full-rows span > small {
   html[dir=rtl][data-ui-motion=on] body.iy a:hover .arrow, html[dir=rtl][data-ui-motion=on] body.iy a:focus-visible .arrow {
     transform: scaleX(-1) translateX(7px);
   }
-  /* study tools: the icon answers a hover and a press */
   /* header buttons answer a hover and a press: the sun turns, the lens leans in, the language mark and sign-in lift */
   html[data-ui-motion=on] body.iy .iconbutton {
     transition: background var(--motion), transform .18s cubic-bezier(.2, .8, .2, 1);
@@ -2616,6 +2615,7 @@ body.iy .full-rows span > small {
     transform: scale(.96);
     transition-duration: .08s;
   }
+  /* study tools: the icon answers a hover and a press */
   html[data-ui-motion=on] body.iy .tool svg {
     transition: transform .45s cubic-bezier(.2, .8, .2, 1.25);
   }

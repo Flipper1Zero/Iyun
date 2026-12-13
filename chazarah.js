@@ -15,7 +15,11 @@
     return (h >>> 0).toString(36);
   }
   function cardId(kind, source, front) {
-    return kind + '-' + hash([kind, source && source.ref, source && source.segment, front].join('\u0001'));
+    return (
+      kind +
+      '-' +
+      hash([kind, source && source.ref, source && source.segment, front].join('\u0001'))
+    );
   }
   // end of the learner's local calendar day, built from the calendar so a 23 or 25 hour dst day is still one day
   function endOfLocalDay(now) {
@@ -75,7 +79,9 @@
         var knew = rating >= 3,
           box = knew ? Math.min((s.box || 0) + 1, GAPS.length) : 0,
           day = startOfLocalDay(now),
-          due = knew ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + GAPS[box - 1], 0, 0, 0, 0) : now;
+          due = knew
+            ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + GAPS[box - 1], 0, 0, 0, 0)
+            : now;
         return {
           due: due.toISOString(),
           state: knew ? 2 : 3,
@@ -95,7 +101,11 @@
   // env is { storage (localStorage-like), now: () => Date, FSRS (optional), newPerDay (default 10) }
   function create(env) {
     var storage = env.storage,
-      clock = env.now || function () { return new Date(); },
+      clock =
+        env.now ||
+        function () {
+          return new Date();
+        },
       sched = env.FSRS && env.FSRS.fsrs ? fsrsScheduler(env.FSRS) : boxScheduler(),
       newPerDay = env.newPerDay == null ? 10 : env.newPerDay;
 
@@ -117,10 +127,29 @@
       return st;
     }
     function fresh(now) {
-      return { due: now.toISOString(), state: 0, reps: 0, lapses: 0, stability: 0, difficulty: 0, scheduled_days: 0, learning_steps: 0, last_review: null, box: 0 };
+      return {
+        due: now.toISOString(),
+        state: 0,
+        reps: 0,
+        lapses: 0,
+        stability: 0,
+        difficulty: 0,
+        scheduled_days: 0,
+        learning_steps: 0,
+        last_review: null,
+        box: 0,
+      };
     }
     function make(kind, front, back, source, now, extra) {
-      var c = { id: cardId(kind, source, front), kind: kind, front: String(front), back: String(back), source: source || {}, created: now.toISOString(), sched: fresh(now) };
+      var c = {
+        id: cardId(kind, source, front),
+        kind: kind,
+        front: String(front),
+        back: String(back),
+        source: source || {},
+        created: now.toISOString(),
+        sched: fresh(now),
+      };
       for (var k in extra || {}) c[k] = extra[k];
       return c;
     }
@@ -133,7 +162,8 @@
       return { added: true, card: card };
     }
     function addManual(front, back, source) {
-      if (!String(front || '').trim() || !String(back || '').trim()) throw new Error('A card needs a question and an answer.');
+      if (!String(front || '').trim() || !String(back || '').trim())
+        throw new Error('A card needs a question and an answer.');
       return add(make('manual', String(front).trim(), String(back).trim(), source, clock()));
     }
     // a saved word becomes a forward card (word -> meaning), and a reverse card (meaning -> word) only when asked for
@@ -141,10 +171,26 @@
       if (!w || !w.head) throw new Error('A word card needs a word.');
       var meaning = w.gloss || w.def || w.meaning || w.note || '';
       if (!meaning) throw new Error('This word has no meaning saved yet.');
-      var src = { ref: w.source || w.ref || '', segment: w.segment || '', label: w.sourceLabel || '' },
+      var src = {
+          ref: w.source || w.ref || '',
+          segment: w.segment || '',
+          label: w.sourceLabel || '',
+        },
         now = clock(),
-        out = [add(make('word', w.form || w.head, meaning, src, now, { lemma: w.head, wordId: w.id || '' }))];
-      if (opts && opts.reverse) out.push(add(make('word-reverse', meaning, w.form || w.head, src, now, { lemma: w.head, wordId: w.id || '' })));
+        out = [
+          add(
+            make('word', w.form || w.head, meaning, src, now, { lemma: w.head, wordId: w.id || '' })
+          ),
+        ];
+      if (opts && opts.reverse)
+        out.push(
+          add(
+            make('word-reverse', meaning, w.form || w.head, src, now, {
+              lemma: w.head,
+              wordId: w.id || '',
+            })
+          )
+        );
       return out;
     }
     function remove(id) {
@@ -152,7 +198,9 @@
       if (!st.cards[id]) return false;
       delete st.cards[id];
       st.deleted[id] = clock().toISOString(); // remembered so another device does not bring the card back
-      st.log = st.log.filter(function (e) { return e.id !== id; });
+      st.log = st.log.filter(function (e) {
+        return e.id !== id;
+      });
       save(st);
       return true;
     }
@@ -161,7 +209,9 @@
       return c.sched.state !== 0 && new Date(c.sched.due) < endOfLocalDay(now);
     }
     function reviewedToday(st, now) {
-      var start = startOfLocalDay(now).getTime(), n = 0, news = 0;
+      var start = startOfLocalDay(now).getTime(),
+        n = 0,
+        news = 0;
       st.log.forEach(function (e) {
         if (new Date(e.at).getTime() >= start) {
           n++;
@@ -173,23 +223,61 @@
     // the queue for a session: due cards (oldest first), then new cards up to the daily allowance, optionally cut to `limit` cards
     function queue(opts) {
       opts = opts || {};
-      var now = clock(), st = load(), all = Object.keys(st.cards).map(function (k) { return st.cards[k]; });
-      var due = all.filter(function (c) { return isDue(c, now); }).sort(function (a, b) { return new Date(a.sched.due) - new Date(b.sched.due); });
+      var now = clock(),
+        st = load(),
+        all = Object.keys(st.cards).map(function (k) {
+          return st.cards[k];
+        });
+      var due = all
+        .filter(function (c) {
+          return isDue(c, now);
+        })
+        .sort(function (a, b) {
+          return new Date(a.sched.due) - new Date(b.sched.due);
+        });
       var today = reviewedToday(st, now),
         room = Math.max(0, (opts.newPerDay == null ? newPerDay : opts.newPerDay) - today.news);
-      var fresh_ = all.filter(function (c) { return c.sched.state === 0; }).sort(function (a, b) { return a.created < b.created ? -1 : 1; }).slice(0, room);
+      var fresh_ = all
+        .filter(function (c) {
+          return c.sched.state === 0;
+        })
+        .sort(function (a, b) {
+          return a.created < b.created ? -1 : 1;
+        })
+        .slice(0, room);
       var q = due.concat(fresh_);
       return opts.limit > 0 ? q.slice(0, opts.limit) : q;
     }
     function stats() {
-      var now = clock(), st = load(), cards = Object.keys(st.cards).map(function (k) { return st.cards[k]; });
-      var week = now.getTime() - 7 * 864e5, recent = st.log.filter(function (e) { return new Date(e.at).getTime() >= week; });
-      var kept = recent.filter(function (e) { return e.rating > 1; }).length;
-      var next = cards.filter(function (c) { return c.sched.state !== 0; }).map(function (c) { return c.sched.due; }).sort()[0] || null;
+      var now = clock(),
+        st = load(),
+        cards = Object.keys(st.cards).map(function (k) {
+          return st.cards[k];
+        });
+      var week = now.getTime() - 7 * 864e5,
+        recent = st.log.filter(function (e) {
+          return new Date(e.at).getTime() >= week;
+        });
+      var kept = recent.filter(function (e) {
+        return e.rating > 1;
+      }).length;
+      var next =
+        cards
+          .filter(function (c) {
+            return c.sched.state !== 0;
+          })
+          .map(function (c) {
+            return c.sched.due;
+          })
+          .sort()[0] || null;
       return {
         total: cards.length,
-        due: cards.filter(function (c) { return isDue(c, now); }).length,
-        new: cards.filter(function (c) { return c.sched.state === 0; }).length,
+        due: cards.filter(function (c) {
+          return isDue(c, now);
+        }).length,
+        new: cards.filter(function (c) {
+          return c.sched.state === 0;
+        }).length,
         reviewedToday: reviewedToday(st, now).reviews,
         reviews7d: recent.length,
         // share of reviews in the last 7 days that were not "again": the learner's own recall rate, not a grade
@@ -201,7 +289,9 @@
     // rate a card (1 again, 2 hard, 3 good, 4 easy); the previous schedule is logged so it can be undone
     function review(id, rating) {
       if (!(rating >= 1 && rating <= 4)) throw new Error('Rating must be 1 to 4.');
-      var now = clock(), st = load(), c = st.cards[id];
+      var now = clock(),
+        st = load(),
+        c = st.cards[id];
       if (!c) throw new Error('No such card.');
       var prev = JSON.parse(JSON.stringify(c.sched));
       c.sched = sched.schedule(c.sched, rating, now);
@@ -211,7 +301,8 @@
     }
     // undoes the most recent review (any card), restoring the exact previous schedule
     function undo() {
-      var st = load(), e = st.log.pop();
+      var st = load(),
+        e = st.log.pop();
       if (!e) return null;
       if (st.cards[e.id]) st.cards[e.id].sched = e.prev;
       save(st);
@@ -219,43 +310,102 @@
     }
     // copies the old stores in, old keys are left untouched (this is reversible), existing chazarah cards are never overwritten
     function migrate() {
-      var st = load(), now = clock(), report = { quiz: 0, words: 0, skipped: 0 };
+      var st = load(),
+        now = clock(),
+        report = { quiz: 0, words: 0, skipped: 0 };
       var quiz = {};
-      try { quiz = JSON.parse(storage.getItem(QUIZ_KEY)) || {}; } catch (e) {}
+      try {
+        quiz = JSON.parse(storage.getItem(QUIZ_KEY)) || {};
+      } catch (e) {}
       Object.keys(quiz).forEach(function (daf) {
         (Array.isArray(quiz[daf]) ? quiz[daf] : []).forEach(function (q) {
-          if (!q || !String(q.question || '').trim() || !String(q.answer || '').trim()) { report.skipped++; return; }
-          var c = make('manual', String(q.question).trim(), String(q.answer).trim(), { ref: daf, segment: q.segment == null ? '' : String(q.segment) }, now, { legacy: 'quiz' });
+          if (!q || !String(q.question || '').trim() || !String(q.answer || '').trim()) {
+            report.skipped++;
+            return;
+          }
+          var c = make(
+            'manual',
+            String(q.question).trim(),
+            String(q.answer).trim(),
+            { ref: daf, segment: q.segment == null ? '' : String(q.segment) },
+            now,
+            { legacy: 'quiz' }
+          );
           if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
           // keep the old due date: box N with a due day becomes a review card due at that local midnight
-          var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)), due = localMidnightOf(q.due);
+          var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)),
+            due = localMidnightOf(q.due);
           if (box > 0 && due) {
-            c.sched = { due: due.toISOString(), state: 2, reps: box, lapses: 0, stability: GAPS[box - 1], difficulty: 5, scheduled_days: GAPS[box - 1], learning_steps: 0, last_review: new Date(due.getFullYear(), due.getMonth(), due.getDate() - GAPS[box - 1]).toISOString(), box: box };
+            c.sched = {
+              due: due.toISOString(),
+              state: 2,
+              reps: box,
+              lapses: 0,
+              stability: GAPS[box - 1],
+              difficulty: 5,
+              scheduled_days: GAPS[box - 1],
+              learning_steps: 0,
+              last_review: new Date(
+                due.getFullYear(),
+                due.getMonth(),
+                due.getDate() - GAPS[box - 1]
+              ).toISOString(),
+              box: box,
+            };
           } else if (due && q.due) {
             // seen but missed (box 0 with a due date): due on that day, in relearning
-            c.sched = { due: due.toISOString(), state: 3, reps: 1, lapses: 1, stability: 0, difficulty: 5, scheduled_days: 0, learning_steps: 0, last_review: due.toISOString(), box: 0 };
+            c.sched = {
+              due: due.toISOString(),
+              state: 3,
+              reps: 1,
+              lapses: 1,
+              stability: 0,
+              difficulty: 5,
+              scheduled_days: 0,
+              learning_steps: 0,
+              last_review: due.toISOString(),
+              box: 0,
+            };
           }
           st.cards[c.id] = c;
           report.quiz++;
         });
       });
       // touchquiz cards made in the book reader: iyun.book.<book>.<section>.touchquiz = [{ q, a }]
-      var n = storage.length || 0, bookKeys = [];
-      for (var i = 0; i < n; i++) { var bk = storage.key(i); if (bk && /^iyun\.book\..+\.touchquiz$/.test(bk)) bookKeys.push(bk); }
+      var n = storage.length || 0,
+        bookKeys = [];
+      for (var i = 0; i < n; i++) {
+        var bk = storage.key(i);
+        if (bk && /^iyun\.book\..+\.touchquiz$/.test(bk)) bookKeys.push(bk);
+      }
       bookKeys.forEach(function (bk) {
         var arr = [];
-        try { arr = JSON.parse(storage.getItem(bk)) || []; } catch (e) {}
+        try {
+          arr = JSON.parse(storage.getItem(bk)) || [];
+        } catch (e) {}
         var ref = bk.replace(/^iyun\.book\./, '').replace(/\.touchquiz$/, '');
         (Array.isArray(arr) ? arr : []).forEach(function (q) {
-          if (!q || !String(q.q || '').trim() || !String(q.a || '').trim()) { report.skipped++; return; }
-          var c = make('manual', String(q.q).trim(), String(q.a).trim(), { ref: ref, segment: '' }, now, { legacy: 'book-touchquiz' });
+          if (!q || !String(q.q || '').trim() || !String(q.a || '').trim()) {
+            report.skipped++;
+            return;
+          }
+          var c = make(
+            'manual',
+            String(q.q).trim(),
+            String(q.a).trim(),
+            { ref: ref, segment: '' },
+            now,
+            { legacy: 'book-touchquiz' }
+          );
           if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
           st.cards[c.id] = c;
           report.book = (report.book || 0) + 1;
         });
       });
       var words = [];
-      try { words = JSON.parse(storage.getItem(WORDS_KEY)) || []; } catch (e) {}
+      try {
+        words = JSON.parse(storage.getItem(WORDS_KEY)) || [];
+      } catch (e) {}
       // a saved word is not turned into a card automatically (the learner chooses), migration only counts them
       report.wordsAvailable = Array.isArray(words) ? words.length : 0;
       st.migrated.quiz = st.migrated.quiz || now.toISOString();
@@ -263,9 +413,29 @@
       save(st);
       return report;
     }
-    return { KEY: KEY, add: add, addManual: addManual, addWord: addWord, remove: remove, queue: queue, stats: stats, review: review, undo: undo, migrate: migrate, load: load, scheduler: sched.name };
+    return {
+      KEY: KEY,
+      add: add,
+      addManual: addManual,
+      addWord: addWord,
+      remove: remove,
+      queue: queue,
+      stats: stats,
+      review: review,
+      undo: undo,
+      migrate: migrate,
+      load: load,
+      scheduler: sched.name,
+    };
   }
-  var api = { KEY: KEY, RATINGS: RATINGS, create: create, boxScheduler: boxScheduler, fsrsScheduler: fsrsScheduler, endOfLocalDay: endOfLocalDay };
+  var api = {
+    KEY: KEY,
+    RATINGS: RATINGS,
+    create: create,
+    boxScheduler: boxScheduler,
+    fsrsScheduler: fsrsScheduler,
+    endOfLocalDay: endOfLocalDay,
+  };
   // the one store the reader tools share in the browser (cards made in the reader, in the book reader and on the chazarah page are all in it); null outside a page
   var sharedZ = null;
   api.shared = function () {

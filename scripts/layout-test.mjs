@@ -90,7 +90,7 @@ try {
         bold: labels.length ? getComputedStyle(labels[0]).fontWeight : '',
         gloss: document.querySelectorAll('.rema-gloss').length,
         loneRows: document.querySelectorAll('.bk-row.rema').length,
-        // a gloss run only exists in rows w/ exactly one label
+        // a gloss run only exists in rows with exactly one label
         glossOnlyInLoneRows: [...document.querySelectorAll('.rema-gloss')].every((w) =>
           w.closest('.bk-row').classList.contains('rema')
         ),

@@ -47,7 +47,6 @@
   <body class="control-hidden mb-collapsed">
     <script src="shell.js" data-chrome="none"></script>
     <a class="skip-link" href="#dafGrid">Skip to the daf</a>
-    <!-- App chrome: white bar, centered wordmark -->
     <header class="topbar">
       <button
         class="logo"
@@ -226,7 +225,6 @@
       </div>
     </header>
 
-    <!-- Search overlay -->
     <div class="search-overlay" id="searchOverlay" hidden>
       <div class="search-box">
         <div class="search-top">
@@ -271,7 +269,6 @@
     <div class="layout">
       <main class="reader">
         <h1 class="visually-hidden">Gemara reader</h1>
-        <!-- page nav rail -->
         <div class="page-rail">
           <button class="rail-chev" id="railPrev" title="Previous amud" aria-label="Previous amud">
             ▲
@@ -289,7 +286,7 @@
             <span class="dh-side" id="headDaf" lang="he"></span>
           </div>
 
-          <!-- the first lines of Rashi and Tosafot run across the top of the page, above the Gemara, as on a printed daf -->
+          <!-- the first lines of rashi and tosafot run across the top of the page, above the gemara, as on a printed daf -->
           <div class="daf-top" id="dafTop" dir="rtl" lang="he" hidden>
             <div class="dt-col" id="topRashi" role="group" aria-label="Rashi, first lines"></div>
             <div class="dt-col" id="topTosafot" role="group" aria-label="Tosafot, first lines"></div>
@@ -335,7 +332,6 @@
           <div class="daf-bottom" id="dafBottom" dir="rtl" lang="he"></div>
         </div>
 
-        <!-- floating annotate button -->
         <button class="fab-annotate" id="fabAnnotate" title="Markup">A</button>
         <button class="golem-fab" id="golemFab" type="button" title="Search this daf" aria-label="Search this daf" aria-pressed="false">
           <svg
@@ -368,7 +364,7 @@
         </button>
       </main>
 
-      <!-- Control Center (hidden by default, opened with the gear) -->
+      <!-- hidden until the gear opens it -->
       <aside class="control" id="controlCenter" aria-label="Control Center">
         <button class="nav-btn ctl-close" id="controlClose" type="button">Close controls</button>
         <section class="ctl-block">
@@ -566,7 +562,6 @@
       <button type="button" id="mobileNext" aria-label="Next amud">›</button>
     </div>
 
-    <!-- Phrase translation strip -->
     <div class="xlation" id="xlation" role="region" aria-label="Translation of the phrase being read">
       <button class="xl-chev" id="xlPrev" title="Previous phrase" aria-label="Previous phrase">
         ‹
@@ -592,7 +587,6 @@
       <button type="button" id="markingStop">Stop</button>
     </div>
 
-    <!-- Markup toolbar (Shakla v'Tarya) -->
     <div class="markbar" id="markbar">
       <div class="mb-modes" id="mbModes" role="group" aria-label="Scope">
         <button data-mode="all" class="active">All</button>
@@ -670,7 +664,7 @@
       </div>
     </div>
 
-    <!-- The live reader's compact settings tray and app launcher. -->
+    <!-- the compact settings tray and app launcher sit outside the control center -->
     <button
       class="quick-toggle"
       id="quickToggle"
