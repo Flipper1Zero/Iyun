@@ -467,6 +467,7 @@
       if (busy) return;
       busy = true;
       check.disabled = true;
+      note.hidden = true;
       text.textContent = 'Checking ' + title + '…';
       api
         .verify(title)
