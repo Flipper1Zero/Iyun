@@ -607,13 +607,12 @@
     group.append(title);
     return group;
   }
-  // a typed daf citation -> { group } w/ a link to that daf, or a plain explanation when the daf does not exist
+  // a typed citation -> { group } of links, through the one reference resolver (ref-resolver.js): an exact or section match is one link, an ambiguous one lists every reading so nothing is guessed, an unavailable one says why
   function citeJump(raw) {
+    const R = window.IYUN_REF;
+    if (!R) return null;
+    const r = R.resolve(raw, { catalog });
     const J = window.IYUN_DAF_JUMP;
-    const r = J?.parseDafJump(raw, {});
-    // "Genesis 1:3", "Psalms 23", "Mishnah Brachot 2" go to that chapter (and verse) in the book itself
-    const bc = window.IYUN_BOOK_CITE?.parseBookCite(raw, catalog, J);
-    const info = r && J.tractates.find((t) => t.name === r.tractate);
     const group = resultGroup('Go to');
     const option = (href, text, sub) => {
       const a = document.createElement('a');
@@ -626,54 +625,36 @@
       a.append(strong, small);
       return a;
     };
-    const explicit = /^\s*(talmud\s+)?(mishn|yerushalmi|tanach|tanakh|משנה|ירושלמי|תנ)/i.test(raw);
-    const bcOption = () => {
-      const where = bc.name + ' ' + bc.ref + (bc.seg ? ':' + bc.seg : '');
-      const kind = bc.category === 'Talmud Yerushalmi' ? 'Yerushalmi' : bc.category;
-      group.append(
-        option(
-          'book.html?name=' +
-            encodeURIComponent(bc.name) +
-            '&category=' +
-            encodeURIComponent(bc.category) +
-            '&group=' +
-            encodeURIComponent(bc.group) +
-            '&ref=' +
-            encodeURIComponent(bc.ref) +
-            (bc.seg ? '&seg=' + encodeURIComponent(bc.seg) : ''),
-          where,
-          kind + (bc.seg ? ' · chapter ' + bc.ref + ', verse ' + bc.seg : ' · chapter ' + bc.ref)
-        )
-      );
-    };
-    if (!r) {
-      if (bc) bcOption();
-      return bc ? { group } : null;
-    }
-    const daf = (d, text) =>
-      option(
-        'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + encodeURIComponent(d),
-        text,
-        'Talmud Bavli' + (info ? ' · ' + info.he : '')
-      );
-    const nameOnly = !!J.resolveTractate(raw);
-    if (r.error) {
-      // a chapter cite like "Mishnah Brachot 2" is not a mistyped daf, so the daf error stays out of the way
-      if (bc) {
-        bcOption();
-        return { group };
+    const sub = (c) => {
+      if (c.work === 'Talmud Bavli') {
+        const info = J && J.tractates.find((t) => t.name === c.title);
+        return 'Talmud Bavli' + (info ? ' · ' + info.he : '') + (c.kind === 'tractate' ? ' · opens at the first daf' : '');
       }
+      const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
+      return kind + ' · ' + c.kind;
+    };
+    if (r.status === 'unavailable') {
+      // nothing typed that looks like a citation is not worth a message (it is an ordinary search word)
+      const looksLikeCite = !!(J && J.parseDafJump(raw, {}));
+      if (!looksLikeCite) return null;
       const msg = document.createElement('p');
       msg.className = 'site-search-wait';
       msg.setAttribute('role', 'status');
-      msg.textContent = 'Talmud Bavli: ' + r.error;
+      msg.textContent = 'Talmud Bavli: ' + r.message;
       group.append(msg);
-      if (info) group.append(daf(info.first, 'Open ' + r.tractate + ' ' + info.first + ' instead'));
-    } else {
-      group.append(
-        daf(r.daf, nameOnly ? r.tractate + ' · from ' + r.daf : r.tractate + ' ' + r.daf)
-      );
+      const t = J.parseDafJump(raw, {});
+      const info = t && J.tractates.find((x) => x.name === t.tractate);
+      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + info.name + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
+      return { group };
     }
+    if (r.status === 'ambiguous') {
+      const msg = document.createElement('p');
+      msg.className = 'site-search-wait';
+      msg.setAttribute('role', 'status');
+      msg.textContent = 'This could be more than one text. Choose one:';
+      group.append(msg);
+    }
+    r.candidates.forEach((c) => group.append(option(c.url, c.ref, sub(c))));
     return { group };
   }
   function renderSearch() {
