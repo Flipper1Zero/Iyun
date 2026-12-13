@@ -42,7 +42,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE + '/');
   await page.waitForFunction(() => document.querySelector('.stack-card [data-preview].is-ready'));
-  const daily = await page.$$eval('.daily-item', (l) => l.map((a) => ({ href: a.getAttribute('href'), icon: a.querySelector('.meta use').getAttribute('href') })));
+  const daily = await page.$$eval('.daily-item', (l) => l.map((a) => ({ href: a.getAttribute('href'), icon: a.querySelector('.meta use')?.getAttribute('href') || 'file:' + a.querySelector('.meta .meta-icon')?.dataset.icon })));
   ok('the daily cards go straight to the text', daily.length === 3 && daily.every((d) => /^(book|gemara)\.html\?/.test(d.href)), JSON.stringify(daily));
   ok('each daily card has its own icon', new Set(daily.map((d) => d.icon)).size === 3, JSON.stringify(daily.map((d) => d.icon)));
   const spines = await page.$$eval('.category .book-spine', (l) => l.map((s) => s.style.getPropertyValue('--book-color').trim()));
@@ -57,6 +57,12 @@ try {
   let closest = 360;
   for (let i = 0; i < hues.length; i++) for (let j = i + 1; j < hues.length; j++) closest = Math.min(closest, Math.abs(hues[i] - hues[j]) > 180 ? 360 - Math.abs(hues[i] - hues[j]) : Math.abs(hues[i] - hues[j]));
   ok('the eight sefarim spines are different colours, no two within 20 degrees of hue', spines.length === 8 && new Set(spines).size === 8 && closest >= 20, spines.join() + ' closest ' + Math.round(closest));
+  const maskLoaded = await page.evaluate(async () => {
+    const names = [...document.querySelectorAll('.meta-icon')].map((n) => getComputedStyle(n).getPropertyValue('--icon').trim());
+    const sizes = await Promise.all(names.map((u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = u.replace(/^url\(["']?|["']?\)$/g, ''); })));
+    return { names, sizes };
+  });
+  ok('the Mishnah and Gemara cards use the two drawn icons, and both files load', maskLoaded.names.length === 2 && maskLoaded.sizes.every((w) => w > 0), JSON.stringify(maskLoaded));
   const tools = await page.$$eval('.tool use', (l) => l.map((u) => u.getAttribute('href')));
   ok('every study tool has its own icon', tools.length === 8 && new Set(tools).size === 8, tools.join());
   ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);

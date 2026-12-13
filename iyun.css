@@ -443,6 +443,7 @@ body.iy .daily-item:hover {
 
 body.iy .daily-item .meta {
   display: flex;
+  min-height: 24px;
   gap: 9px;
   align-items: center;
   color: var(--muted);
@@ -453,6 +454,24 @@ body.iy .daily-item .meta svg {
   color: var(--accent);
   width: 17px;
   height: 17px;
+}
+
+/* the Mishnah and Gemara cards use the owner's own drawings, as a mask so they take the accent colour of every theme */
+body.iy .daily-item .meta .meta-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-color: var(--accent);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+body.iy .meta-icon[data-icon=mishnah] {
+  --icon: url(icons/mishnah.png);
+}
+
+body.iy .meta-icon[data-icon=gemara] {
+  --icon: url(icons/gemara.png);
 }
 
 body.iy .daily-item h3 {
