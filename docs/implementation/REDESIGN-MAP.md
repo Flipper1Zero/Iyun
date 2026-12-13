@@ -30,7 +30,7 @@ Maps the owner's consolidated feedback brief (sections A to L) to what is in the
 | H | Shiur audio sync | `audio-sync.js`, `shiur.js` exist, manual sync only | Cue contract and local player |
 | I | Chavruta and chaburahs | `chavruta.html`, `shiur-room.js` exist | Server side membership audit before anything new |
 | J | Connected workflows | Several pages added this session link to the shared reference resolver | Context actions |
-| K | Animated onboarding | Not started, nothing to reuse | Engine and registry first, modules as tools settle |
+| K | Animated onboarding | Engine built (`tour.js`: steps aimed at real elements by `data-tour`, back, next, skip step, pause, exit, resume after reload, version, missing targets skipped, progress kept per device), a card and spotlight (`tour-page.js`), a registry (`tour-steps.js`) and one chapter, the home page, opened from a footer link. Tested in `tour-test` and `tour-ui-test` at 375 px. Not built: first sign-in welcome and preferences, personal paths, animated demo actions with sandboxed data, the Gemara chapter and chapters for each tool, Quick, Personalized and Full lengths, per-account progress (it is per device now), Hebrew wording for the footer link (it shows in English until the Hebrew editor writes it) | Register chapters as tools settle, the Gemara chapter next |
 | L | Verification and docs | Local suites run per change, results in `TEST-RESULTS.md` | Keep going |
 
 ## Not to be done without the owner

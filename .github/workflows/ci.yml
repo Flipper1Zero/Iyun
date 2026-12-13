@@ -116,6 +116,8 @@ jobs:
         run: npm run test:bechina
       - name: Monthly Tehillim (logic and limits)
         run: npm run test:tehillim
+      - name: Guided tour engine (order, skipping, pause, resume, completion)
+        run: npm run test:tour
       - name: Learning journal (cleaning, tags, search, streak)
         run: npm run test:journal
       - name: Test yourself (choosing, marking, weak cards, limits)
@@ -362,6 +364,8 @@ jobs:
         run: npm run test:bechina-ui
       - name: Monthly Tehillim page (in a browser at phone width)
         run: npm run test:tehillim-ui
+      - name: Guided tour on the home page (steps, keyboard, pause, resume, exit)
+        run: npm run test:tour-ui
       - name: Learning journal page (write, tag, search, reload, delete)
         run: npm run test:journal-ui
       - name: Test yourself page (start, mark, result, review schedule untouched)

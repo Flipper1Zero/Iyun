@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="iyun.css" />
     <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="tour.css" />
   </head>
   <body class="iy" data-theme="blue">
     <script src="shell.js"></script>
@@ -32,7 +33,7 @@
         <div class="shell">
           <div>
             <h1 data-i18n="home.title">Open a sefer.</h1>
-            <form class="search" id="heroSearch" role="search">
+            <form class="search" id="heroSearch" data-tour="search" role="search">
               <svg aria-hidden="true"><use href="#icon-search" /></svg>
               <input id="heroInput" type="search" autocomplete="off" aria-label="Find a sefer, daf or pasuk" placeholder="Find a sefer, daf or pasuk" data-i18n-ph="home.find" />
               <button type="submit" data-i18n="home.searchbtn">Search</button>
@@ -83,7 +84,7 @@
         </div>
       </section>
       <div class="shell" id="sections">
-        <section class="section" data-section="daily" id="daily">
+        <section class="section" data-section="daily" id="daily" data-tour="daily">
           <div class="section-head"><h2 data-i18n="home.daily">Limud Yomi</h2></div>
           <div class="daily-grid">
             <a class="daily-item" id="homeMishnah" href="book.html?name=Berakhot&amp;category=Mishnah"><div class="meta"><span class="meta-icon" data-icon="mishnah" aria-hidden="true"></span><span data-i18n="home.mishnahkicker">Mishnah</span></div><h3 data-i18n="home.mishnah">Mishnah Yomi</h3><p id="homeMishnahRef">Daily Mishnah</p><svg class="arrow"><use href="#icon-arrow" /></svg></a>
@@ -91,11 +92,11 @@
             <a class="daily-item" id="weeklyParasha" href="book.html?name=Bereishit&amp;category=Tanach&amp;group=Torah"><div class="meta"><span class="meta-icon" data-icon="torah" aria-hidden="true"></span><span data-i18n="home.torahkicker">Torah</span></div><h3 data-i18n="home.shnayim">Shnayim Mikra</h3><p id="homeParashaRef">Weekly parsha</p><svg class="arrow"><use href="#icon-arrow" /></svg></a>
           </div>
         </section>
-        <section class="section" data-section="library" id="sefarim">
+        <section class="section" data-section="library" id="sefarim" data-tour="library">
           <div class="section-head"><h2 data-i18n="home.sefarim">Sefarim</h2><button class="textlink" id="browseAll" type="button"><span data-i18n="home.browse">Browse library</span> <span>↗</span></button></div>
           <div class="library-grid" id="categoryGrid"></div>
         </section>
-        <section class="section" data-section="tools" id="tools">
+        <section class="section" data-section="tools" id="tools" data-tour="tools">
           <div class="section-head"><h2 data-i18n="home.tools">Study tools</h2><a class="textlink" href="gemara.html"><span data-i18n="home.openreader">Open the reader</span> ↗</a></div>
           <div class="tool-grid" id="toolGrid"></div>
         </section>
@@ -168,6 +169,9 @@
     <script src="offline-packs.js"></script>
     <script src="site.js"></script>
     <script src="home.js"></script>
+    <script src="tour.js"></script>
+    <script src="tour-steps.js"></script>
+    <script src="tour-page.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

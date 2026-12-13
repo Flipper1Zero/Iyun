@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v202-reader-polish';
+var VERSION = 'v203-tour';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -66,6 +66,10 @@ var PRECACHE = [
   'tehillim.html',
   'tehillim.js',
   'tehillim-page.js',
+  'tour.js',
+  'tour-steps.js',
+  'tour-page.js',
+  'tour.css',
   'journal.html',
   'journal.js',
   'journal-page.js',
