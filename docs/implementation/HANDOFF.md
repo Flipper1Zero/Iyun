@@ -33,3 +33,9 @@ Six Haiku readers went through every changed file and noted these. None has been
 - server.js listMembers: the member count is taken before the closed-classroom filter.
 - several test checks cannot fail (`|| true`, always-true comparisons) in api-test, home-test, worker-ai-test, build-integrity-test.
 - study-tools.js: a passage added to a network is stored without its daf id.
+
+## Pages added after the reference checker
+
+- Learning journal (`journal.html`), Teaching board (`board.html`), Test preparation (`bechina.html`) and Monthly Tehillim (`tehillim.html`) are built, tested and in CI, see their tracker rows for what is not built.
+- The monthly Tehillim division in `tehillim.js` was written from memory of the common printed table, a person who knows it needs to confirm it before it is called verified.
+- Not started because they need a checked schedule source, a server, or AI spending that has not been approved: Rambam, Chitas and Tanya cycles, live following on the board, TCH-04 and TCH-05 beyond what exists, research tools RES-02 to RES-08, Golem improvements AI-02 to AI-07, Iyun Studio COL-02, media MED-01 to MED-05.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monthly Tehillim · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Today's reading of Tehillim by the usual monthly division, with any day of the Hebrew month. The division is waiting to be confirmed. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/tehillim.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Monthly Tehillim · Iyun"><meta property="og:description" content="Today's reading of Tehillim by the usual monthly division, with any day of the Hebrew month. The division is waiting to be confirmed. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/tehillim.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Monthly Tehillim · Iyun"><meta name="twitter:description" content="Today's reading of Tehillim by the usual monthly division, with any day of the Hebrew month. The division is waiting to be confirmed. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Monthly Tehillim</h1>
+      <p>
+        The book of Tehillim is divided over the days of the Hebrew month. This page shows today's reading by the
+        usual printed division, and lets you look at any other day. The division has not yet been confirmed by a
+        person who knows it, so check it against your own siddur.
+      </p>
+      <p id="th-today" role="status"></p>
+      <p><a id="th-open" class="btn" href="#">Open today's reading</a></p>
+      <p>
+        <label for="th-day">Day of the Hebrew month</label>
+        <select id="th-day"></select>
+      </p>
+      <p id="th-pick"></p>
+      <p><a id="th-pick-open" href="#">Open that reading</a></p>
+    </main>
+    <div data-iy-footer></div>
+    <script src="jewish-calendar.js"></script>
+    <script src="tehillim.js"></script>
+    <script src="tehillim-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

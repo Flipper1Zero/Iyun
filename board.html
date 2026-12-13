@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Teaching board · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="A blank board for drawing and short labels while you teach. It stays on your device and the site puts no library text on it. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/board.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Teaching board · Iyun"><meta property="og:description" content="A blank board for drawing and short labels while you teach. It stays on your device and the site puts no library text on it. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/board.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Teaching board · Iyun"><meta name="twitter:description" content="A blank board for drawing and short labels while you teach. It stays on your device and the site puts no library text on it. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Teaching board</h1>
+      <p>
+        A blank board for drawing and short labels while you teach. It stays on this device, nothing is sent
+        anywhere, and the site puts no text from the library on it.
+      </p>
+      <div class="bd-tools" role="group" aria-label="Board tools">
+        <label for="bd-tool">Tool</label>
+        <select id="bd-tool">
+          <option value="pen">Pen</option>
+          <option value="erase">Eraser</option>
+          <option value="label">Text label</option>
+        </select>
+        <label for="bd-color">Colour</label>
+        <select id="bd-color">
+          <option value="#ffffff">White</option>
+          <option value="#ffd166">Yellow</option>
+          <option value="#8ecae6">Blue</option>
+          <option value="#ef476f">Red</option>
+        </select>
+        <label for="bd-width">Thickness</label>
+        <select id="bd-width">
+          <option value="3">Thin</option>
+          <option value="6">Medium</option>
+          <option value="12">Thick</option>
+        </select>
+        <label for="bd-text">Label text</label>
+        <input id="bd-text" maxlength="120" autocomplete="off" />
+      </div>
+      <p>
+        <button type="button" class="btn secondary" id="bd-undo">Undo</button>
+        <button type="button" class="btn secondary" id="bd-clear">Clear the board</button>
+        <button type="button" class="btn secondary" id="bd-png">Save as picture</button>
+        <button type="button" class="btn secondary" id="bd-full">Full screen</button>
+      </p>
+      <p id="bd-msg" role="status"></p>
+      <div id="bd-wrap" class="bd-wrap">
+        <canvas id="bd-canvas" width="1280" height="720" role="img" aria-label="Teaching board drawing area"></canvas>
+      </div>
+      <p class="small">
+        With the label tool, type the text first, then click or tap where it should go. The keyboard shortcut
+        Ctrl+Z, or Cmd+Z, undoes the last stroke.
+      </p>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="board.js"></script>
+    <script src="board-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

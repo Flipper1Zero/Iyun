@@ -128,6 +128,24 @@ const pages = {
       'Write down a question, the answers you considered and your own idea, one part at a time. Your writing stays on your device.' +
       UNOFFICIAL,
   },
+  'board.html': {
+    title: 'Teaching board · Iyun',
+    desc:
+      'A blank board for drawing and short labels while you teach. It stays on your device and the site puts no library text on it.' +
+      UNOFFICIAL,
+  },
+  'bechina.html': {
+    title: 'Test preparation · Iyun',
+    desc:
+      'Name a test, its date and topics, mark how ready each feels, and see a plan that starts with the least ready topics. Your plan stays on your device.' +
+      UNOFFICIAL,
+  },
+  'tehillim.html': {
+    title: 'Monthly Tehillim · Iyun',
+    desc:
+      'Today\'s reading of Tehillim by the usual monthly division, with any day of the Hebrew month. The division is waiting to be confirmed.' +
+      UNOFFICIAL,
+  },
   'journal.html': {
     title: 'Learning journal · Iyun',
     desc:
