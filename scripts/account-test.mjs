@@ -58,6 +58,10 @@ try {
   ok('sign up has no Forgot password?', !(await shown('#accountForgot')));
   const roles = await page.locator('input[name=accountRole]').evaluateAll((l) => l.map((i) => i.value + (i.checked ? '*' : '')));
   ok('role choices: student, rebbe, learner (default)', roles.join() === 'student,rebbe,learner*', roles.join());
+  await page.evaluate(() => { document.getElementById('accountClose').click(); });
+  await page.evaluate(() => { location.hash = '#signup'; });
+  await page.waitForSelector('#accountDialog:not([hidden])');
+  ok('a #signup link opens the sign up form on a page that is already open', await shown('#accountName'));
   await page.fill('#accountName', 'Test Person');
   await page.fill('#accountEmail', 'tester@example.com');
   await page.fill('#accountPassword', 'correct horse battery');

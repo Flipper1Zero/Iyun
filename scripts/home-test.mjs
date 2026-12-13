@@ -119,6 +119,37 @@ try {
   await rp.click('#settingsDialog .modal-head .iconbutton');
   ok('with reduced motion asked for it closes at once', await rp.evaluate(() => !document.getElementById('settingsDialog').open));
   await reduced.close();
+  // the library starts at the first section on every plain press, and only a tile picks another one
+  await page.goto(BASE + '/');
+  await page.click('#browseAll');
+  await page.waitForSelector('#library:not([hidden])');
+  const activeTab = () => page.evaluate(() => document.querySelector('#libraryTabs button.active')?.textContent.trim());
+  await page.click('#libraryTabs button:has-text("Talmud")');
+  ok('the Talmud tab can be opened', (await activeTab()) === 'Talmud');
+  await page.click('#menuClose');
+  await page.click('.iy-head a[href="index.html#library"]');
+  await page.waitForSelector('#library:not([hidden])');
+  ok('pressing Library in the header starts at the first section, not the last one', (await activeTab()) === 'Tanach', await activeTab());
+  await page.click('#libraryTabs button:has-text("Halacha")');
+  await page.click('#menuClose');
+  await page.click('#browseAll');
+  ok('Browse library starts at the first section too', (await activeTab()) === 'Tanach', await activeTab());
+  await page.click('#menuClose');
+  await page.locator('.category', { hasText: 'Chassidus' }).click();
+  ok('a category tile opens its own section', (await activeTab()) === 'Chasidut' || (await activeTab()) === 'Chassidus', await activeTab());
+  await page.click('#menuClose');
+  // in a reader the library opens on the section of the book being read
+  await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
+  await page.waitForSelector('#readerMenuToggle');
+  await page.click('#readerMenuToggle');
+  await page.waitForSelector('.reader-library:not([hidden])');
+  const readerTab = () => page.evaluate(() => document.querySelector('.reader-library-tabs button.active')?.textContent.trim());
+  ok('in a Chassidus book the library opens on Chassidus', /Chasi?dut|Chassidus/.test(await readerTab()), await readerTab());
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await page.waitForSelector('#readerMenuToggle');
+  await page.click('#readerMenuToggle');
+  await page.waitForSelector('.reader-library:not([hidden])');
+  ok('in the Gemara reader the library opens on Talmud', (await readerTab()) === 'Talmud', await readerTab());
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {
