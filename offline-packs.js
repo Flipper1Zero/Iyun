@@ -457,7 +457,39 @@
     var note = doc.createElement('p');
     note.className = 'hint pack-note';
     note.hidden = true;
-    box.append(text, bar, button, note);
+    // checks the stored files against their checksums and downloads again only what is missing or damaged
+    var check = doc.createElement('button');
+    check.type = 'button';
+    check.className = 'pack-button secondary';
+    check.textContent = 'Check saved copy';
+    check.hidden = true;
+    check.addEventListener('click', function () {
+      if (busy) return;
+      busy = true;
+      check.disabled = true;
+      text.textContent = 'Checking ' + title + '…';
+      api
+        .verify(title)
+        .then(function (v) {
+          if (v.ok) return 'The saved copy of ' + title + ' is complete and unchanged.';
+          text.textContent = 'Repairing ' + (v.missing.length + v.corrupt.length) + ' file(s)…';
+          return api.repair(title).then(function (r) {
+            return r.ok ? 'Repaired ' + r.repaired.length + ' file(s). The saved copy is complete.' : 'Some files could not be repaired. Your connection may be down; the rest still works. Try again later.';
+          });
+        })
+        .catch(function (e) {
+          return 'Could not check the saved copy: ' + String((e && e.message) || 'error').replace(/[.!?]?$/, '.');
+        })
+        .then(function (msg) {
+          busy = false;
+          check.disabled = false;
+          return refresh().then(function () {
+            note.textContent = msg;
+            note.hidden = false;
+          });
+        });
+    });
+    box.append(text, bar, button, check, note);
     var busy = false;
 
     function showSaved(info) {
@@ -469,6 +501,7 @@
       button.textContent = 'Remove offline copy';
       button.dataset.action = 'remove';
       button.disabled = false;
+      check.hidden = false;
       bar.hidden = true;
       note.textContent =
         'A browser can clear saved files when the device runs low on space, and Safari on iPhone and iPad may clear them after about a week without use. If a copy goes missing, save it again.';
@@ -488,6 +521,7 @@
       button.textContent = 'Save for offline';
       button.dataset.action = 'save';
       button.disabled = false;
+      check.hidden = true;
       bar.hidden = true;
       note.hidden = true;
     }

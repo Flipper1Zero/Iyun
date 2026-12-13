@@ -19,5 +19,6 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 | 2026-12-13 | `npm run test:publish-policy` (after checksum/ledger) | 27/27 pass | |
 | 2026-12-13 | `npm run test:review` | pass | regression after signoff/revoke edits |
 | 2026-12-13 | `test:ref-resolver` / `test:search-normalize` / `test:chazarah` (engine + page, Playwright 375px) / packs integrity block / `test:isolation` | 20/20, 32/32, 46/46 + 12 page checks, 12/12, 27/27 | pure + browser; `overflow-test` and `a11y` fail only on steps needing the full text library (partial local `texts/`), not run clean yet |
+| 2026-12-13 | CI run for commit 20a1332 (PR #153) | all green | library, unit, browser-1..5, build; after the rights-gate `transition` default and moving the Chazarah page test to a browser job. Earlier runs on f84b2d2/fbbebc2/dbde304/4c0e427 failed for those two reasons (fixed) |
 
 Not run yet: full `npm run build` (needs Sefaria export), `smoke`, `test:a11y`, the other ~40 suites, wrangler dev.
