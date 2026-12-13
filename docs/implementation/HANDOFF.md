@@ -34,6 +34,8 @@ Six Haiku readers went through every changed file and noted these. None has been
 - several test checks cannot fail (`|| true`, always-true comparisons) in api-test, home-test, worker-ai-test, build-integrity-test.
 - study-tools.js: a passage added to a network is stored without its daf id.
 
+The full list of what is left is in `docs/implementation/TODO.md`.
+
 ## Pages added after the reference checker
 
 - Learning journal (`journal.html`), Teaching board (`board.html`), Test preparation (`bechina.html`) and Monthly Tehillim (`tehillim.html`) are built, tested and in CI, see their tracker rows for what is not built.
