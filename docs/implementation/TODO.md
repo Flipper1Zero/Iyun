@@ -22,6 +22,8 @@ What is left of the master plan, and what each item is waiting for. The tracker 
 
 ## Waiting for AI spending to be approved
 
+Decision from the owner: no API key is used for now, so AI stays off and nothing below is started.
+
 - Monthly cap (recommended 25 US dollars) and a check of provider prices.
 - Then: research tools RES-02 to RES-08, Golem improvements AI-02 to AI-07, drafts of cards, tests and shiurim (AI-04), per-IP AI limit.
 

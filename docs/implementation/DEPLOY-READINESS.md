@@ -9,7 +9,7 @@ A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It
 - You accept migration 0011 (adds the `ai_spend` table, no data is changed). The workflow applies it.
 - Rights policy stays `allow-nc` in the workflow. The 196 editions with no stated license stay withheld until each is cleared in `scripts/rights-overrides.json`.
 - No reviewer is registered, so no annotations, punctuation or nikud ship. That is correct for now.
-- AI stays off or capped: the monthly cap you approve, 10 requests per user per hour, 200 per site per day.
+- AI stays off: no provider key has been used, so no AI cap is needed for now. Set `AI_MONTHLY_USD_CAP` and check prices before any key is added.
 - The Tehillim division is unconfirmed, the page says so.
 
 ## After the run
