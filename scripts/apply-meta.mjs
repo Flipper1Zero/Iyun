@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'refcheck.html': {
+    title: 'Check a quotation · Iyun',
+    desc:
+      'Type where a quotation comes from and paste the words. The page checks whether they are in that daf word for word, only in part, or not at all. No model is used.' +
+      UNOFFICIAL,
+  },
   'present.html': {
     title: 'Present a shiur · Iyun',
     desc:

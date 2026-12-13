@@ -83,7 +83,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 
 | ID | Pri | Deps | Status |
 |---|---|---|---|
-| AI-01 Sources Only / Reference Checker | P2 | FND-04 | Not started (deterministic, no model) |
+| AI-01 Sources Only / Reference Checker | P2 | FND-04 | Reference Checker built; Sources Only search not built | `refcheck.html`: a typed place is resolved with the shared resolver (unclear, ambiguous and unavailable references are said plainly, nothing is guessed), the quoted words are compared word for word with that daf's Mishnah, Gemara, Rashi and Tosafot using the search normalizer (nikud and punctuation ignored), result exact, partial (run of words) or not found per part, other dapim holding the whole quote are listed, editions named, a fixed note that it compares words only and does not say the text supports the claim; no model, nothing leaves the device; `test:refcheck`, `test:refcheck-ui`. Not built: Yerushalmi and Tanach checks, other editions, semantic support, source excerpts listing |
 | AI-02 Golem Understand/Research | P2 | FND-02, FND-04, RES-01, retrieval benchmark | Not started; `/api/ai` exists (single OpenAI call, now budgeted) |
 | AI-03 Socratic chavruta / tutors | P3 | AI-02 | Not started |
 | AI-04 Draft cards/tests/shiurim | P3 | AI-02, LRN-07, TCH-01 | Not started |
