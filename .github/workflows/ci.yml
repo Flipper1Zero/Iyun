@@ -126,6 +126,8 @@ jobs:
         run: npm run test:cycles
       - name: Holidays, fasts and the Omer match the printed calendar
         run: npm run test:calendar
+      - name: Saved daily learning calendar (unbroken run, tractate order)
+        run: npm run test:calendar-snapshot
       - name: Zmanim match published sunrise and sunset times
         run: npm run test:zmanim
       - name: Verb forms are matched to their roots by spelling rules
