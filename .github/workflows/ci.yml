@@ -110,6 +110,8 @@ jobs:
         run: npm run test:plans
       - name: Chiddush builder (cleaning, limits, text output)
         run: npm run test:chiddush
+      - name: Learning journal (cleaning, tags, search, streak)
+        run: npm run test:journal
       - name: Test yourself (choosing, marking, weak cards, limits)
         run: npm run test:selftest
       - name: Worksheet builder (cleaning, problems, text and key)
@@ -348,6 +350,8 @@ jobs:
         run: npm run test:plans-ui
       - name: Chiddush builder page (write, link, save, copy, delete)
         run: npm run test:chiddush-ui
+      - name: Learning journal page (write, tag, search, reload, delete)
+        run: npm run test:journal-ui
       - name: Test yourself page (start, mark, result, review schedule untouched)
         run: npm run test:selftest-ui
       - name: Worksheet page (write, preview, key, print view, phone width)

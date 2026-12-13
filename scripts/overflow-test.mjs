@@ -62,6 +62,7 @@ const PAGES = [
   'wordlab.html',
   'plans.html',
   'chiddush.html',
+  'journal.html',
   'selftest.html',
   'worksheet.html',
   'lesson.html',

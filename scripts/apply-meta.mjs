@@ -128,6 +128,12 @@ const pages = {
       'Write down a question, the answers you considered and your own idea, one part at a time. Your writing stays on your device.' +
       UNOFFICIAL,
   },
+  'journal.html': {
+    title: 'Learning journal · Iyun',
+    desc:
+      'Write a few dated lines about what you learned or wondered, with your own tags, and look back by tag or word. Your writing stays on your device.' +
+      UNOFFICIAL,
+  },
   'plans.html': {
     title: 'Learning plans · Iyun',
     desc:
