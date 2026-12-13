@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Worksheets and tests · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Write your own questions and answer key, then print a worksheet or test. The site writes nothing for you and your worksheets stay on your device. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/worksheet.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Worksheets and tests · Iyun"><meta property="og:description" content="Write your own questions and answer key, then print a worksheet or test. The site writes nothing for you and your worksheets stay on your device. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/worksheet.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Worksheets and tests · Iyun"><meta name="twitter:description" content="Write your own questions and answer key, then print a worksheet or test. The site writes nothing for you and your worksheets stay on your device. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page ws-page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Worksheets and tests</h1>
+      <p>
+        Write your own questions and the answer key, then print the worksheet. The site does not write questions
+        or answers and does not copy text from the library. Worksheets stay on this device.
+      </p>
+      <p id="ws-summary" role="status"></p>
+      <ul id="ws-list"></ul>
+      <form id="ws-form">
+        <h2>Write</h2>
+        <p>
+          <label for="ws-title">Title</label>
+          <input id="ws-title" maxlength="120" autocomplete="off" />
+        </p>
+        <p>
+          <label for="ws-intro">Instructions for the student</label>
+          <textarea id="ws-intro" rows="2" maxlength="1000"></textarea>
+        </p>
+        <div id="ws-questions"></div>
+        <p>
+          <button type="button" class="btn secondary" data-add="open">Add a written question</button>
+          <button type="button" class="btn secondary" data-add="choice">Add a multiple choice question</button>
+          <button type="button" class="btn secondary" data-add="blank">Add a fill in the blank</button>
+        </p>
+        <p>
+          <label for="ws-cards">Questions from my cards</label>
+          <select id="ws-cards">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+          </select>
+          <button type="button" class="btn secondary" id="ws-fromcards">Add from my Chazarah cards</button>
+        </p>
+        <ul id="ws-problems" role="status"></ul>
+        <p>
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn secondary" id="ws-new">Start a new one</button>
+          <button type="button" class="btn secondary" id="ws-delete">Delete</button>
+          <label><input id="ws-withkey" type="checkbox" checked /> Print the answer key on its own page</label>
+          <button type="button" class="btn" id="ws-print">Print</button>
+          <button type="button" class="btn secondary" id="ws-copy">Copy as text</button>
+        </p>
+        <p id="ws-msg" role="status"></p>
+      </form>
+      <section id="ws-print-area" aria-labelledby="ws-preview-h">
+        <h2 id="ws-preview-h">Preview</h2>
+        <div id="ws-sheet"></div>
+        <div id="ws-key" class="ws-key"></div>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="words.js"></script>
+    <script src="vendor/ts-fsrs.umd.js"></script>
+    <script src="chazarah.js"></script>
+    <script src="worksheet.js"></script>
+    <script src="worksheet-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

@@ -60,7 +60,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | ID | Pri | Deps | Existing | Status |
 |---|---|---|---|---|
 | TCH-01 Shiur Builder | P2 | | sheets, `shiur.js`/rooms | Existing, limited |
-| TCH-02 Worksheet / test builder | P2 | LRN-07 | print CSS | Not started |
+| TCH-02 Worksheet / test builder | P2 | LRN-07 | print CSS | Partially built | `worksheet.html`: the teacher writes written, multiple choice (2 to 5 options, one marked) and fill in the blank questions with an answer key, optional questions from their own Chazarah cards, problems listed before printing, a print view with name and date lines and the key on its own page (or left out), copy as text, kept on this device (`iyun.worksheets.v1`); the site writes no questions or answers and copies no library text; `test:worksheet`, `test:worksheet-ui`. Not built: sharing with a class, grading, questions drawn from reviewed sugya material, PDF export |
 | TCH-03 Presentation / Teaching Board | P2 | | live pointer (`shiur-pointer.js`) | Existing, limited |
 | TCH-04 Passage Questions | P2 | classrooms | shiur-room questions, closed classrooms behind flag | Existing, limited |
 | TCH-05 Curriculum / dashboards | P3 | | classrooms, grades (flag off) | Existing, limited; lawyer review gate |

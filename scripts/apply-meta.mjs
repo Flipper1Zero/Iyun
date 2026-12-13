@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'worksheet.html': {
+    title: 'Worksheets and tests · Iyun',
+    desc:
+      'Write your own questions and answer key, then print a worksheet or test. The site writes nothing for you and your worksheets stay on your device.' +
+      UNOFFICIAL,
+  },
   'selftest.html': {
     title: 'Test yourself · Iyun',
     desc:

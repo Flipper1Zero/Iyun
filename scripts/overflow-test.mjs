@@ -63,6 +63,7 @@ const PAGES = [
   'plans.html',
   'chiddush.html',
   'selftest.html',
+  'worksheet.html',
   'privacy.html',
   'terms.html',
 ];
