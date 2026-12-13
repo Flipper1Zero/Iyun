@@ -1,6 +1,6 @@
-// signs off or revokes a suggested-punctuation file. A person with a registered key (annotations/reviewers.json) runs:
-//   node scripts/review-punctuation.mjs signoff <tractate-file-slug> --reviewer "Name" --key <ed25519-private-key.pem> [--date YYYY-MM-DD]
-//   node scripts/review-punctuation.mjs revoke  <tractate-file-slug> --reviewer "Name" --reason "..."
+// signs off or revokes a suggested-punctuation file (or, with --type nikud, a vocalization layer). A person with a registered key (annotations/reviewers.json) runs:
+//   node scripts/review-layer.mjs signoff <tractate-file-slug> --reviewer "Name" --key <ed25519-private-key.pem> [--date YYYY-MM-DD]
+//   node scripts/review-layer.mjs revoke  <tractate-file-slug> --reviewer "Name" --reason "..."
 // signoff binds the review to the canonical text as it is now (sourceDigest) and signs the checksum, reviewer and date; the build re-checks all of it. Nothing here runs in CI or the build.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,9 +8,12 @@ import { root, appendEvent } from './review-lib.mjs';
 import { recordChecksum, signRecord, sourceDigest } from './publish-policy.mjs';
 import { loadTractate } from './review-lib.mjs';
 const [cmd, slug] = process.argv.slice(2);
+// --type nikud signs a vocalization layer (nikud/<slug>.json) instead of a punctuation file
+const TYPE = process.argv.includes('--type') ? process.argv[process.argv.indexOf('--type') + 1] : 'punctuation';
+if (!/^(punctuation|nikud)$/.test(TYPE)) { console.error('--type must be punctuation or nikud'); process.exit(2); }
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-if (!/^(signoff|revoke)$/.test(cmd || '') || !slug) { console.error('usage: review-punctuation.mjs signoff|revoke <slug> --reviewer <name> [--key <pem>] [--reason <text>]'); process.exit(2); }
-const file = path.join(root, 'punctuation', slug + '.json');
+if (!/^(signoff|revoke)$/.test(cmd || '') || !slug) { console.error('usage: review-layer.mjs signoff|revoke <slug> --reviewer <name> [--key <pem>] [--reason <text>]'); process.exit(2); }
+const file = path.join(root, TYPE, slug + '.json');
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 const reviewer = String(arg('--reviewer') || '').trim();
 if (reviewer.length < 2) { console.error('--reviewer is required'); process.exit(2); }
@@ -22,14 +25,14 @@ if (cmd === 'signoff') {
   const next = { ...data, tractate: /^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate, machine: true, reviewed: true, reviewer, reviewedAt: date, sourceDigest: sourceDigest(lt.dapim) };
   delete next.signature;
   next.reviewedChecksum = recordChecksum(next);
-  next.signature = signRecord(next, fs.readFileSync(key, 'utf8'), { type: 'punctuation', tractate: next.tractate, daf: '', edition: lt.edition, sourceDigest: next.sourceDigest });
+  next.signature = signRecord(next, fs.readFileSync(key, 'utf8'), { type: TYPE, tractate: next.tractate, daf: '', edition: lt.edition, sourceDigest: next.sourceDigest });
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
-  appendEvent({ kind: 'human-signoff', scope: 'punctuation', tractate: next.tractate, reviewer, checksum: next.reviewedChecksum });
+  appendEvent({ kind: 'human-signoff', scope: TYPE, tractate: next.tractate, reviewer, checksum: next.reviewedChecksum });
   console.log('signed off', slug, 'by', reviewer);
 } else {
   const next = { ...data, reviewed: false };
   for (const k of ['reviewer', 'reviewedAt', 'reviewedChecksum', 'signature']) delete next[k];
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
-  appendEvent({ kind: 'revoked', scope: 'punctuation', tractate: /^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate, reviewer, reason: arg('--reason') || '' });
+  appendEvent({ kind: 'revoked', scope: TYPE, tractate: /^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate, reviewer, reason: arg('--reason') || '' });
   console.log('revoked', slug);
 }

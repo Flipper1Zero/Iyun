@@ -1,7 +1,8 @@
 // assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { annotationPublishable, punctuationPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
+import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
+import { classify, policyAllows } from './rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
@@ -238,10 +239,34 @@ function applyRights() {
   writeDist(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
   return m.counts;
 }
+// vocalization layers (alternate nikud editions) ship only when signed by a registered reviewer against the exact canonical text AND the edition's license is allowed by the rights policy; the index lists what shipped and the reader hides the switch when it is empty
+function putNikud() {
+  const dir = path.join(root, 'nikud');
+  const shipped = [];
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith('.json') || f === 'index.json') continue;
+      const rel = path.join('nikud', f);
+      const data = readJsonStrict(path.join(root, rel), 'The vocalization layer ' + f);
+      if (!includeDrafts) {
+        const lt = loadedTractate(data.tractate);
+        const licenseOk = !!(data.edition && policyAllows(classify(data.edition.license), process.env.IYUN_RIGHTS_POLICY || 'transition') && classify(data.edition.license) !== 'unknown');
+        if (!lt || !nikudPublishable(data, { tractate: tractateName(data.tractate), reviewers, ledger, sourceDigest: sourceDigest(lt.dapim), edition: lt.edition, licenseOk })) continue;
+      }
+      put(rel);
+      shipped.push(f.replace(/\.json$/, ''));
+    }
+  }
+  const to = path.join(dist, 'nikud', 'index.json');
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  writeDist(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
+  return shipped.length;
+}
 const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   texts = putDir('texts'),
   annotations = putAnnotations(),
-  punctuation = putPunctuation();
+  punctuation = putPunctuation(),
+  nikudLayers = putNikud();
 // related-source shards ship only with an approved links source (scripts/links-source.json) and never from a local trial build
 {
   const rel = path.join(dist, 'texts', 'related');

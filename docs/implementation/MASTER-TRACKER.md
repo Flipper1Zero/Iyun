@@ -108,4 +108,4 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | (pilot) Evaluation of Waxman / Talmud Punctuator A, A-Q, D-Q, Dicta, Rabbinic Chunker | Not started (needs model/data license check, local batch run, 30-daf sample) |
 | Yerushalmi / Rashi / Tosafot / Mishnah evaluated separately from Bavli | Not started |
 | Sentence/paragraph boundaries, abbreviation expansion, speaker ID, Shakla V'Tarya highlight, linked refs | Not started |
-| Editorial review queue (alignment errors, sign-off, no auto-approval) | Gate done: punctuation needs registered reviewer ed25519 signature, source-text digest, ledger sign-off, revocation (`publish-policy.mjs`, `review-punctuation.mjs`, 41 tests). Reviewer UI/queue not built; no reviewers registered, nothing ships |
+| Editorial review queue (alignment errors, sign-off, no auto-approval) | Gate done: punctuation needs registered reviewer ed25519 signature, source-text digest, ledger sign-off, revocation (`publish-policy.mjs`, `review-layer.mjs`, 41 tests). Reviewer UI/queue not built; no reviewers registered, nothing ships |

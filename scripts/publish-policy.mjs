@@ -84,7 +84,7 @@ export function sourceDigest(dapim) {
 }
 // the same rule for suggested-punctuation files (machine made): reviewed === true (strictly boolean), a named reviewer and a checksum of the content that was reviewed, so flipping one flag publishes nothing
 // ctx (optional): { tractate, reviewers, ledger, sourceDigest (digest of the current canonical text of that tractate), edition }. With ctx.reviewers present verification is complete and fails closed: the file's own tractate must equal ctx.tractate, the signature must be valid over type 'punctuation' + tractate + edition + source digest, the file's sourceDigest must equal the digest being built, and the latest PUNCTUATION ledger event for the tractate must be a matching sign-off (annotation events never count; a later 'revoked' withdraws it).
-export function punctuationPublishable(data, ctx) {
+function layerPublishable(data, ctx, type) {
   const base =
     !!data &&
     typeof data === 'object' &&
@@ -98,16 +98,24 @@ export function punctuationPublishable(data, ctx) {
   if (strict) {
     if (typeof ctx.sourceDigest !== 'string' || data.sourceDigest !== ctx.sourceDigest) return false;
     if (typeof ctx.tractate !== 'string' || data.tractate !== ctx.tractate) return false;
-    if (!reviewerAuthentic(data, ctx, { type: 'punctuation', tractate: ctx.tractate, daf: '', edition: ctx.edition || '', sourceDigest: ctx.sourceDigest })) return false;
+    if (!reviewerAuthentic(data, ctx, { type: type, tractate: ctx.tractate, daf: '', edition: ctx.edition || '', sourceDigest: ctx.sourceDigest })) return false;
   } else if (typeof ctx.sourceDigest === 'string' && data.sourceDigest !== ctx.sourceDigest) return false;
   const events = ledgerEvents(ctx);
   if (events === false) return false;
   if (strict && events === null) return false;
   if (events) {
     const last = events
-      .filter((e) => e.scope === 'punctuation' && e.tractate === data.tractate && (e.kind === 'human-signoff' || e.kind === 'revoked'))
+      .filter((e) => e.scope === type && e.tractate === data.tractate && (e.kind === 'human-signoff' || e.kind === 'revoked'))
       .at(-1);
     if (!last || last.kind !== 'human-signoff' || last.checksum !== data.reviewedChecksum) return false;
   }
   return true;
+}
+export const punctuationPublishable = (data, ctx) => layerPublishable(data, ctx, 'punctuation');
+// an alternate-edition vocalization layer: everything the punctuation gate checks, plus a named edition with a license the build has judged shippable (ctx.licenseOk, from the rights policy), so a reviewer's signature alone never publishes someone else's text
+export function nikudPublishable(data, ctx) {
+  if (!data || typeof data !== 'object' || !data.edition || typeof data.edition !== 'object') return false;
+  if (typeof data.edition.name !== 'string' || !data.edition.name.trim() || typeof data.edition.license !== 'string' || !data.edition.license.trim()) return false;
+  if (!ctx || ctx.licenseOk !== true) return false;
+  return layerPublishable(data, ctx, 'nikud');
 }

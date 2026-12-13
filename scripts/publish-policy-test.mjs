@@ -1,6 +1,6 @@
 // FND-03: the publication allowlist, sign-off checksum and ledger cross-check. run: node scripts/publish-policy-test.mjs
 import crypto from 'node:crypto';
-import { annotationPublishable as a, punctuationPublishable as p, recordChecksum, signRecord, sourceDigest, dafDigest, reviewerAuthentic } from './publish-policy.mjs';
+import { annotationPublishable as a, punctuationPublishable as p, nikudPublishable as n, recordChecksum, signRecord, sourceDigest, dafDigest, reviewerAuthentic } from './publish-policy.mjs';
 let failed = 0,
   total = 0;
 const ok = (n, c) => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n); };
@@ -93,6 +93,16 @@ ok('punctuation "true" string does not ship', !p({ ...pun, reviewed: 'true' }) &
   ok('fail closed: registry missing/malformed (not an array)', !a(ann, ax({ reviewers: undefined })) && !a(ann, ax({ reviewers: {} })) && !p(rec, cx({ reviewers: 'x' })) && !p(rec, cx({ reviewers: null })));
   ok('fail closed: ledger missing or malformed', !a(ann, (() => { const c = ax(); delete c.ledger; return c; })()) && !a(ann, ax({ ledger: 'x' })) && !a(ann, ax({ ledger: { events: 'x' } })) && !p(rec, (() => { const c = cx(); delete c.ledger; return c; })()) && !p(rec, cx({ ledger: null })) && !p(rec, cx({ ledger: { events: {} } })));
   ok('fail closed: missing source digest or tractate in the context', !a(ann, ax({ dafDigest: undefined })) && !p(rec, cx({ sourceDigest: undefined })) && !p(rec, cx({ tractate: undefined })));
+  // nikud layers (alternate edition): same gate + an edition with a license the build judged shippable
+  const nscope = { ...pscope, type: 'nikud' };
+  const nrec = (() => { const r = { tractate: 'Berakhot', kind: 'nikud', reviewed: true, reviewer: 'R. Levi', reviewedAt: '2026-12-01', sourceDigest: dig, edition: { name: 'Edition X', license: 'CC BY-SA 4.0' }, dafim: {} }; r.reviewedChecksum = recordChecksum(r); r.signature = signRecord(r, kp.privateKey, nscope); return r; })();
+  const nled = (kind) => ({ kind, scope: 'nikud', tractate: 'Berakhot', checksum: nrec.reviewedChecksum });
+  const nx = (o = {}) => ({ tractate: 'Berakhot', edition: EDN, reviewers, sourceDigest: dig, licenseOk: true, ledger: { events: [nled('human-signoff')] }, ...o });
+  ok('nikud layer: signed, bound, ledger sign-off and a shippable license: ships', n(nrec, nx()));
+  ok('nikud layer: a reviewer signature alone does not ship it when the license is not cleared', !n(nrec, nx({ licenseOk: false })) && !n(nrec, nx({ licenseOk: undefined })));
+  ok('nikud layer: a missing edition name or license never ships', !n({ ...nrec, edition: { name: 'X' } }, nx()) && !n({ ...nrec, edition: undefined }, nx()));
+  ok('nikud layer: a punctuation signature is not a nikud sign-off and the other way round', !p(nrec, cx()) && !n({ ...rec, edition: { name: 'E', license: 'CC0' } }, nx()));
+  ok('nikud layer: a punctuation revoke does not withdraw it, a nikud revoke does', n(nrec, nx({ ledger: { events: [nled('human-signoff'), { kind: 'revoked', scope: 'punctuation', tractate: 'Berakhot' }] } })) && !n(nrec, nx({ ledger: { events: [nled('human-signoff'), nled('revoked')] } })));
   ok('an empty registry (nothing registered) ships nothing', !p(rec, cx({ reviewers: [] })) && !a(ann, ax({ reviewers: [] })));
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);

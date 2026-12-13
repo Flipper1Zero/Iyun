@@ -104,6 +104,10 @@ jobs:
         run: npm run test:ref-resolver
       - name: Edition rights decisions (FND-03)
         run: npm run test:rights
+      - name: Punctuation tools (baseline, agreement, reviewer sheet)
+        run: npm run test:punct
+      - name: Display layers (anchors, toggles, nikud edition model)
+        run: npm run test:layers
       - name: Publication allowlist (FND-03)
         run: npm run test:publish-policy
       - name: Daf jump parser tests
@@ -220,6 +224,8 @@ jobs:
         run: npm run test:search
       - name: Offline tractates
         run: npm run test:packs
+      - name: Reader display layers (nikud edition, punctuation parts)
+        run: npm run test:layers-ui
       - name: Two tabs, session changes and storage pressure in a real browser
         run: npm run test:multitab
       - name: Build integrity (sources untouched, checksums, no rights leaks)

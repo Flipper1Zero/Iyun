@@ -2680,3 +2680,17 @@ body .golem-fab[aria-pressed='true'] {
   --ink: var(--chrome-ink);
   --ink-soft: color-mix(in srgb, var(--chrome-ink) 80%, var(--chrome));
 }
+
+/* display layers: the credit line under a vocalized alternate edition and the punctuation-part switches */
+.layer-credit {
+  margin-top: 0.6em;
+  font: 12px/1.4 var(--ui-font, system-ui, sans-serif);
+  color: var(--muted, #6b7280);
+  direction: ltr;
+  text-align: start;
+}
+.parts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}

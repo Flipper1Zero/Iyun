@@ -505,6 +505,21 @@
             ><span>Suggested punctuation (machine-made, not reviewed)</span
             ><input type="checkbox" id="suggest"
           /></label>
+          <label class="row switch-row" id="punctPartsRow" hidden
+            ><span>Suggested punctuation shows</span
+            ><span class="parts"
+              ><label><input type="checkbox" id="partCommas" checked /> commas</label>
+              <label><input type="checkbox" id="partEnds" checked /> sentence ends</label>
+              <label><input type="checkbox" id="partQuotes" checked /> quotation marks</label></span
+          ></label>
+          <label class="row switch-row" id="nikudLayerRow" hidden
+            ><span>Vocalized edition: <b id="nikudLayerName"></b> (alternate, not the main text)</span
+            ><input type="checkbox" id="nikudLayer"
+          /></label>
+          <label class="row switch-row"
+            ><span>Show what abbreviations stand for (on hover)</span
+            ><input type="checkbox" id="abbrevHelp"
+          /></label>
           <label class="row"
             ><span>Main size</span
             ><input type="range" id="mainSize" min="18" max="34" step="1" value="24"

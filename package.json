@@ -102,6 +102,9 @@
     "test:publish-policy": "node scripts/publish-policy-test.mjs",
     "test:build-integrity": "node scripts/build-integrity-test.mjs",
     "test:multitab": "node scripts/multitab-test.mjs",
+    "test:layers": "node scripts/text-layers-test.mjs",
+    "test:layers-ui": "node scripts/layers-ui-test.mjs",
+    "test:punct": "node scripts/punct-test.mjs",
     "test:isolation": "node scripts/account-isolation-test.mjs",
     "test:worker-ai": "node scripts/worker-ai-test.mjs",
     "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs"
