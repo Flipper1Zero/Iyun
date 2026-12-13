@@ -1,5 +1,5 @@
 // FND-03: rights decisions. run: node scripts/rights-lib-test.mjs
-import { classify, policyAllows, decideBook } from './rights-lib.mjs';
+import { classify, policyAllows, decideBook, editionDigest } from './rights-lib.mjs';
 let failed = 0, total = 0;
 const ok = (n, c) => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n); };
 for (const l of ['Public Domain', 'PD', 'CC0', 'CC-BY', 'cc-by-sa', 'CC-BY-SA']) ok(l + ' is open', classify(l) === 'open');
@@ -18,7 +18,13 @@ ok('unknown English is stripped, Hebrew kept', decideBook(rec('CC0', 'unknown'),
 ok('nc English ships by default, is stripped under open policy', decideBook(rec('CC0', 'CC-BY-NC'), 's').action === 'ship' && decideBook(rec('CC0', 'CC-BY-NC'), 's', 'open').action === 'strip-en');
 const mixed = rec('CC0; (none)', null, { heV: { title: 'a', license: 'CC0; (none)', mixed: true, parts: [{ title: 'a', license: 'CC0' }, { title: 'b', license: '' }] } });
 ok('a mixed Hebrew text with one unlicensed part is withheld, not credited to the first edition', decideBook(mixed, 's').action === 'withhold' && decideBook(mixed, 's').he.mixed === true);
-ok('an override with reason and name clears one edition', decideBook(rec('unknown', 'CC0'), 's', 'allow-nc', { s: { he: 'open' } }).action === 'ship');
+const r1 = rec('unknown', 'CC0');
+const good = { he: { license: 'open', edition: r1.heV.title, sha256: editionDigest(r1.he), source: r1.heV.source } };
+ok('an override naming the exact edition and text digest clears it', decideBook(r1, 's', 'allow-nc', { s: good }).action === 'ship');
+ok('a slug-only string override clears nothing', decideBook(r1, 's', 'allow-nc', { s: { he: 'open' } }).action === 'withhold');
+ok('an override for another edition title does not apply', decideBook(r1, 's', 'allow-nc', { s: { he: { ...good.he, edition: 'Other edition' } } }).action === 'withhold');
+ok('an override for a different revision (digest) does not apply', decideBook({ ...r1, he: { ...r1.he, extra: 'x' } }, 's', 'allow-nc', { s: good }).action === 'withhold');
+ok('an override for a different source url does not apply', decideBook(r1, 's', 'allow-nc', { s: { he: { ...good.he, source: 'https://elsewhere.example' } } }).action === 'withhold');
 ok('book with no text at all ships', decideBook({ title: 'outline', outline: [] }, 's').action === 'ship');
 const { classifySentence, decideDaf } = await import('./rights-lib.mjs');
 ok('a daf layer sentence is classified by its named licenses', classifySentence('Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA)') === 'open' && classifySentence('William Davidson Edition - English · CC-BY-NC (non-commercial)') === 'nc' && classifySentence('Some edition') === 'unknown');
@@ -26,6 +32,8 @@ const dafRec = { sources: { gemara: 'Vilna (public domain), Wikisource (CC-BY-SA
 ok('daf: NC English ships by default and is stripped under the open policy, Hebrew is kept', decideDaf(dafRec, 'allow-nc').action === 'ship' && decideDaf(dafRec, 'open').action === 'strip-en');
 ok('daf: an unlicensed Hebrew layer withholds the tractate under enforcement but not in transition', decideDaf({ sources: { gemara: 'No license named' } }, 'allow-nc').action === 'withhold' && decideDaf({ sources: { gemara: 'No license named' } }, 'transition').action === 'ship');
 ok('daf: a file with no gemara source is never shipped', decideDaf({ sources: { rashi: 'x (public domain)' } }, 'transition').action === 'withhold');
-ok('daf: an override clears one layer', decideDaf({ sources: { gemara: 'Mystery' } }, 'allow-nc', { gemara: 'open' }).action === 'ship');
+const dr = { sources: { gemara: 'Mystery' }, dapim: { '2a': { gemara: 'x' } } };
+ok('daf: an override naming the exact sentence and digest clears one layer', decideDaf(dr, 'allow-nc', { gemara: { license: 'open', sentence: 'Mystery', sha256: editionDigest(dr.dapim) } }).action === 'ship');
+ok('daf: a bare-string or wrong-sentence override clears nothing', decideDaf(dr, 'allow-nc', { gemara: 'open' }).action === 'withhold' && decideDaf(dr, 'allow-nc', { gemara: { license: 'open', sentence: 'Other', sha256: editionDigest(dr.dapim) } }).action === 'withhold');
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

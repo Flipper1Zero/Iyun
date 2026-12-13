@@ -163,6 +163,10 @@
       });
       try {
         var doc = await json('texts/daf/' + file + '.json');
+        // a daf whose English layer is withheld (rights gate) has no translations list at all, the reader always expects one
+        (doc.dapim || []).forEach(function (d) {
+          if (!Array.isArray(d.translations)) d.translations = [];
+        });
         window.IYUN_DAFS = doc.dapim;
         window.IYUN_TRACTATE = title;
         window.IYUN_DAF_PREFIX = file + ':';

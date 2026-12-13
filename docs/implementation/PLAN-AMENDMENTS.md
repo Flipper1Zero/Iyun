@@ -13,3 +13,10 @@ Paste these into the online document when convenient.
 - **FND-01:** the Golem conversation log and `recent.clearedAt` were device-only keys that sign-out never cleared; they are now handled like words and scores (set aside per account). Account deletion previously removed every `iyun.*` key including other accounts' set-aside data; now only the deleted account's.
 - **FND-03 / F-appendix:** merged Hebrew texts name every source edition (eight of 354 Mishnah-subset records have two); the builder previously credited the first only. It now records all with their licenses. Edition rights are enforced in the public build; sign-off now carries a content checksum.
 - **H3 licensing:** see LICENSING-RESEARCH.md for the first-pass findings (hebcal-core is GPL-2.0 vs "or later" ambiguity; Sefaria links dataset card says GPL-3.0 while Sefaria texts carry per-text licenses; Bekiut mapping data and Rabbinic Chunker have no stated license; no Waxman repository was found at the cited location).
+
+## 2026-12-13 (batch 3)
+- **F4 Dicta alignment:** 95.03% is the exact-token metric; re-run gives 95.07% exact and 95.77% spelling-tolerant. The plan's wording is kept, but "alignment" must not be read as vocalization accuracy (NIKUD-PILOT.md).
+- **FND-03:** rights overrides are bound to edition title, source and text digest, not the book slug. Public builds regenerate search indexes and the pack list from the filtered files.
+- **App. I gate:** machine punctuation ships only with a registered reviewer's signature, a source-text digest match and a ledger sign-off; revocation withdraws it.
+- **H3 licensing:** per-edition research for unknown-license books is in LICENSING-UNKNOWN-EDITIONS.md.
+(The Google Doc is not edited; these amendments live here.)

@@ -1,14 +1,22 @@
 // assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { annotationPublishable, punctuationPublishable } from './publish-policy.mjs';
+import { annotationPublishable, punctuationPublishable, sourceDigest } from './publish-policy.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
+import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
+import { buildPackList } from './build-pack-list.mjs';
+import { loadTractate } from './review-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 const CLIENT_ROOT = /^(?!server\.js$).+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/;
+// dist files are hard links to the generated sources, so a file is never rewritten in place: it is unlinked first and written as a new file (copy-on-write), the source keeps its bytes
+function writeDist(f, data) {
+  fs.rmSync(f, { force: true });
+  fs.writeFileSync(f, data);
+}
 function put(rel) {
   const from = path.join(root, rel),
     to = path.join(dist, rel);
@@ -49,13 +57,16 @@ const ANNOTATION_META = new Set(['index.json', 'review-priority.json', 'review-s
 let withheld = 0;
 const ledgerFile = path.join(root, 'annotations', 'review-ledger.json'),
   ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { events: [] };
+// the registry of people whose signed sign-offs count (annotations/reviewers.json); without it nothing reviewed ships
+const reviewersFile = path.join(root, 'annotations', 'reviewers.json'),
+  reviewers = fs.existsSync(reviewersFile) ? JSON.parse(fs.readFileSync(reviewersFile, 'utf8')).reviewers || [] : [];
 function putAnnotations() {
   const dir = path.join(root, 'annotations');
   if (!fs.existsSync(dir)) return 0;
   let n = 0;
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
-    if (f === 'review-ledger.json') continue;
+    if (f === 'review-ledger.json' || f === 'reviewers.json') continue;
     const rel = path.join('annotations', f);
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
     if (ANNOTATION_META.has(f)) {
@@ -74,12 +85,12 @@ function putAnnotations() {
     }
     const kept = {};
     for (const [daf, rec] of Object.entries(data.dapim))
-      if (annotationPublishable(rec, { tractate: data.tractate, daf, ledger })) kept[daf] = rec;
+      if (annotationPublishable(rec, { tractate: data.tractate, daf, ledger, reviewers })) kept[daf] = rec;
       else withheld++;
     if (!Object.keys(kept).length) continue;
     const to = path.join(dist, rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.writeFileSync(to, JSON.stringify({ ...data, dapim: kept }));
+    writeDist(to, JSON.stringify({ ...data, dapim: kept }));
     n++;
   }
   return n;
@@ -93,13 +104,18 @@ function putPunctuation() {
     if (!f.endsWith('.json') || f === 'index.json') continue;
     const rel = path.join('punctuation', f);
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-    if (!includeDrafts && !punctuationPublishable(data)) continue;
+    if (!includeDrafts) {
+      // the review is bound to the canonical text it was made against: the digest is recomputed from the text being built
+      let digest = null;
+      try { digest = sourceDigest(loadTractate(/^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate).dapim); } catch {}
+      if (!digest || !punctuationPublishable(data, { reviewers, ledger, sourceDigest: digest })) continue;
+    }
     put(rel);
     shipped.push(f.replace(/\.json$/, ''));
   }
   const to = path.join(dist, 'punctuation', 'index.json');
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.writeFileSync(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
+  writeDist(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
   return shipped.length;
 }
 // FND-03: the public build only ships editions whose rights are known and allowed (scripts/rights-lib.mjs). A book whose Hebrew is not cleared is removed from dist together with every pointer to it, a book whose English is not cleared loses only the English. IYUN_RIGHTS_POLICY=open also drops non-commercial editions.
@@ -119,7 +135,7 @@ function applyRights() {
       delete rec.en;
       delete rec.enV;
       rec.enWithheld = true;
-      fs.writeFileSync(f, JSON.stringify(rec));
+      writeDist(f, JSON.stringify(rec));
     }
   }
   // Gemara daf files: a withheld tractate is removed from the site, a stripped one loses its translation layer
@@ -131,9 +147,9 @@ function applyRights() {
       dafGone.add(title);
     } else if (d.action === 'strip-en' && fs.existsSync(f)) {
       const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
-      for (const dp of rec.dapim || []) delete dp.translations;
+      for (const dp of rec.dapim || []) dp.translations = [];
       rec.enWithheld = true;
-      fs.writeFileSync(f, JSON.stringify(rec));
+      writeDist(f, JSON.stringify(rec));
     }
   }
   if (dafGone.size) {
@@ -145,32 +161,60 @@ function applyRights() {
         if (j.dafs) delete j.dafs[t];
         if (j.tractates) delete j.tractates[t];
       }
-      fs.writeFileSync(pf, JSON.stringify(j));
+      writeDist(pf, JSON.stringify(j));
     }
   }
   const nf = path.join(tdir, 'names.json');
+  const goneTitles = new Set();
   if (gone.size && fs.existsSync(nf)) {
-    const n = JSON.parse(fs.readFileSync(nf, 'utf8')),
-      goneTitles = new Set(Object.entries(n.books || {}).filter(([, s]) => gone.has(s)).map(([t]) => t));
+    const n = JSON.parse(fs.readFileSync(nf, 'utf8'));
+    for (const [t, s] of Object.entries(n.books || {})) if (gone.has(s)) goneTitles.add(t);
     for (const t of goneTitles) delete n.books[t];
     for (const [a, s] of Object.entries(n.aliases || {})) if (gone.has(s)) delete n.aliases[a];
     for (const [k, v] of Object.entries(n.names || {})) if (goneTitles.has(v.title) || goneTitles.has(v.ref)) delete n.names[k];
     for (const [k, list] of Object.entries(n.commentaries || {}))
       n.commentaries[k] = list.filter((t) => !goneTitles.has(t));
-    fs.writeFileSync(nf, JSON.stringify(n));
+    writeDist(nf, JSON.stringify(n));
     const cf = path.join(tdir, 'commentary-index.json');
     if (fs.existsSync(cf)) {
       const ci = JSON.parse(fs.readFileSync(cf, 'utf8'));
       for (const [k, list] of Object.entries(ci)) ci[k] = list.filter((x) => !goneTitles.has(x.t));
-      fs.writeFileSync(cf, JSON.stringify(ci));
+      writeDist(cf, JSON.stringify(ci));
     }
   }
+  // related-source shards: a shard of a withheld book goes, and a pointer to a withheld book goes from the shards that stay
+  const rdir = path.join(tdir, 'related');
+  if (fs.existsSync(rdir) && (gone.size || dafGone.size)) {
+    const titles = [...goneTitles, ...dafGone].sort((a, b) => b.length - a.length);
+    const hits = (r) => titles.some((t) => r === t || r.startsWith(t + ' ') || r.startsWith(t + ',') || r.includes(' on ' + t));
+    for (const f of fs.readdirSync(rdir)) {
+      if (f === '_source.json') continue;
+      const slug = f.replace(/\.json$/, '');
+      const fp = path.join(rdir, f);
+      if (gone.has(slug)) { fs.rmSync(fp, { force: true }); continue; }
+      const j = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      let changed = false;
+      for (const [sec, list] of Object.entries(j.sections || {})) {
+        const kept = list.filter((e) => !hits(String(e.r || '')));
+        if (kept.length !== list.length) { changed = true; if (kept.length) j.sections[sec] = kept; else delete j.sections[sec]; }
+      }
+      if (changed) writeDist(fp, JSON.stringify(j));
+    }
+  }
+  // the search indexes are built from every daf file, so after any daf text was removed they are rebuilt from the files that remain in dist, and the pack list (sizes and checksums) is rebuilt from the final distributed files
+  if (dafGone.size || Object.values(m.dafs || {}).some((d) => d.action !== 'ship')) {
+    const tr = loadTractates(dist);
+    writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
+    writeIndex(buildIndex(tr), path.join(tdir, 'search'));
+  }
+  // always: the offline pack list is regenerated from the final distributed files so its sizes and sha256 values describe exactly what ships
+  if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
   // the public copy of the manifest: what each shipped edition is and under which license (attribution), withheld books are listed by title only
   const pub = { policy: m.policy, counts: m.counts, books: {}, dafs: {} };
   for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
   for (const [slug, d] of Object.entries(m.books))
     pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
-  fs.writeFileSync(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
+  writeDist(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
   return m.counts;
 }
 const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),

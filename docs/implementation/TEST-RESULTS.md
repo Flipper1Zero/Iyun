@@ -23,3 +23,6 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 
 Full library built locally 2026-12-13 (36 dafs, 2073 books): `test:packs` 51/51, `test:search` 79/79, `smoke` 110/110, `test:ux` 152/152, `test:layout` 84/84, `test:home` 30/30, `test:jump`, `test:cite`. The 37-tractate pack check failed earlier only because `build:dapim` had not been run (names.dafs empty, 1 tractate); confirmed by rebuilding. CI runs the full set on every push.
 
+
+## 2026-12-13 batch 3 (local)
+test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation 15/15 (earlier 14/15 failure was the corrupted source tree, see SECURITY-REVIEW.md), account 37, progress 94, layout 84, review ok, precache ok.

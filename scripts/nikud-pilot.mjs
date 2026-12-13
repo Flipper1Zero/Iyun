@@ -29,4 +29,4 @@ for (const d of ours()) {
 const missing = Object.keys(theirs).filter((k) => !rows.some((r) => r.id === k));
 const rep = { tractate, generated: new Date().toISOString(), source: 'Dicta vocalized Bavli (local clone, not redistributed)', words: W, citationWordsExcluded: C, matched: M, unmatchedAbbreviations: A, unmatchedOther: O, ratio: +(M / W).toFixed(4), exact: E, amudim: rows.length, vocalizedOnly: missing, low: rows.filter((r) => r.ratio < 0.9).map((r) => r.id), rows };
 fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(rep, null, 1));
-console.log(tractate + ': ' + M + ' of ' + W + ' words matched (' + (100 * M / W).toFixed(2) + '%), exact spelling ' + E + ', amudim ' + rows.length + ', below 90%: ' + rep.low.length + ', vocalized-only amudim: ' + missing.length);
+console.log(tractate + ': ' + M + ' of ' + W + ' words matched (' + (100 * M / W).toFixed(2) + '%), unmatched ' + A + ' with abbreviation marks and ' + O + ' other, exact spelling ' + E + ', amudim ' + rows.length + ', below 90%: ' + rep.low.length + ', vocalized-only amudim: ' + missing.length);

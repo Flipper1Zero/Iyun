@@ -169,5 +169,32 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok('A signing in again finds the unsynced work again', st['iyun.daf.notes'] === '{"a":1}' && st['iyun.words.v1'] === '[1]' && st['iyun.chazarah.v1'] === '{"v":1}');
   ok('and the set-aside copies are gone once restored', !Object.keys(st).some((k) => k.startsWith('iyun.stash.user-a.')));
 }
+// guest data made before sign-in joins an account only when the person agrees
+for (const agree of [true, false]) {
+  const st = { 'iyun.daf.notes': '{"guest":1}' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  let asked = 0;
+  c.confirmAdopt = async (n) => { asked = n; return agree; };
+  b.setMe(A); await c.signIn('x', 'y');
+  ok('guest data: the person is asked first (' + (agree ? 'adopt' : 'decline') + ')', asked === 1);
+  if (agree) ok('adopted: the guest notes are in the account', st['iyun.daf.notes'] === '{"guest":1}');
+  else ok('declined: the notes are kept aside on this device and not in the account', st['iyun.daf.notes'] === undefined && st['iyun.stash.guest.iyun.daf.notes'] === '{"guest":1}');
+}
+{
+  // Golem history from a guest joins A's set-aside history by id and stays inside the 30 conversations x 40 turns bounds
+  const conv = (id, created, n) => ({ id, ref: 'r', label: 'l', created, turns: Array.from({ length: n }, (_, i) => ({ q: 'q' + i, a: 'a', at: i })) });
+  const mine = { conversations: Array.from({ length: 25 }, (_, i) => conv('m' + i, 100 + i, 3)) };
+  const guest = { conversations: [...Array.from({ length: 25 }, (_, i) => conv('g' + i, 200 + i, 50)), conv('m0', 1, 1)] };
+  const st = { 'iyun.cloud.owner': 'user-a', 'iyun.golem.v1': JSON.stringify(mine) };
+  const b = browser(st, { withServer: true });
+  await b.cloud().ready; // expired session: A's chats are set aside
+  st['iyun.golem.v1'] = JSON.stringify(guest); // a guest chats meanwhile
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  const out = JSON.parse(st['iyun.golem.v1']);
+  ok('Golem merge: capped at 30 conversations, no duplicate ids, newest first', out.conversations.length === 30 && new Set(out.conversations.map((c) => c.id)).size === 30 && out.conversations[0].created >= out.conversations[29].created);
+  ok('Golem merge: turns capped at 40', out.conversations.every((c) => c.turns.length <= 40));
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

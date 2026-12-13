@@ -1,6 +1,7 @@
 // FND-03: per-edition rights decisions for the public build. Every book record says which Hebrew and English edition it carries and under what license; this file turns that into ship / strip-English / withhold. Unknown or missing rights never ship. Pure functions, no file access except loadOverrides().
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 const OPEN = /^(public domain|pd|cc0|cc-by|cc-by-sa)$/i;
 const NC = /(^|[-\s])nc([-\s]|$)/i;
 // 'open' | 'nc' | 'unknown' for one license string; a mixed text ("A; B") is as restricted as its most restricted part
@@ -30,10 +31,23 @@ export function loadOverrides(root) {
     if (v && typeof v.reason === 'string' && v.reason.trim() && typeof v.approvedBy === 'string' && v.approvedBy.trim()) ok[k] = v;
   return ok;
 }
-function side(v, hasText, policy, override) {
+// the identity of one edition's text: its exact title plus a digest of the stored text, so a clearance given for one revision never covers a re-imported or edited one
+export function editionDigest(text) {
+  return crypto.createHash('sha256').update(JSON.stringify(text ?? null)).digest('hex');
+}
+// an override side is { license: 'open'|'nc', edition: '<exact edition title>', sha256: '<editionDigest of the text>', source?: '<url>' }; a bare string (a slug-only clearance) never counts
+export function overrideApplies(override, v, text) {
+  return !!(
+    override && typeof override === 'object' && /^(open|nc)$/.test(override.license) &&
+    typeof override.edition === 'string' && override.edition === (v?.title || '') &&
+    typeof override.sha256 === 'string' && override.sha256 === editionDigest(text) &&
+    (override.source === undefined || override.source === (v?.source || ''))
+  );
+}
+function side(v, hasText, policy, override, text) {
   if (!hasText) return { present: false };
   const cls = classify(v?.license);
-  const cleared = override && /^(open|nc)$/.test(override) ? override : null;
+  const cleared = overrideApplies(override, v, text) ? override.license : null;
   const effective = cleared || cls;
   return {
     present: true,
@@ -51,8 +65,8 @@ function side(v, hasText, policy, override) {
 // rec: a built texts/b/<slug>.json record. action: 'ship' | 'strip-en' (English not allowed, Hebrew is) | 'withhold' (Hebrew not allowed). Records with no text at all (pure outlines) ship.
 export function decideBook(rec, slug, policy = 'allow-nc', overrides = {}) {
   const o = overrides[slug] || {};
-  const he = side(rec.heV, !!rec.he, policy, o.he),
-    en = side(rec.enV, !!rec.en, policy, o.en);
+  const he = side(rec.heV, !!rec.he, policy, o.he, rec.he),
+    en = side(rec.enV, !!rec.en, policy, o.en, rec.en);
   let action = 'ship';
   if (he.present && !he.allowed) action = 'withhold';
   else if (en.present && !en.allowed) action = 'strip-en';
@@ -71,7 +85,9 @@ export function decideDaf(rec, policy = 'allow-nc', override = {}) {
   const layers = {};
   let action = 'ship';
   for (const [name, text] of Object.entries(rec.sources || {})) {
-    const cls = override[name] && /^(open|nc)$/.test(override[name]) ? override[name] : classifySentence(text);
+    const ov = override[name];
+    // a daf-layer clearance names the exact sentence it was given for and the digest of the file's daf text
+    const cls = ov && typeof ov === 'object' && /^(open|nc)$/.test(ov.license) && ov.sentence === String(text) && ov.sha256 === editionDigest(rec.dapim) ? ov.license : classifySentence(text);
     const allowed = policyAllows(cls, policy);
     layers[name] = { class: cls, allowed, text: String(text) };
     if (!allowed && name !== 'english' && action !== 'withhold') action = 'withhold';

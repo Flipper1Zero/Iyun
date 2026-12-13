@@ -12,3 +12,10 @@
 | Owner-approved entries in `scripts/rights-overrides.json` for editions whose license is "unknown" but which the owner can clear | Owner | Books currently withheld by the rights gate in the next build |
 
 - **Unstated-license editions (178 records: 162 unknown + 16 none).** Build default is `transition` (ships, flagged `unreviewed` in rights-manifest.json). Owner/reviewer must clear each via `scripts/rights-overrides.json` (reason + approvedBy) or remove it; then set `IYUN_RIGHTS_POLICY=allow-nc` or `open`. See LICENSING-RESEARCH.md.
+
+## Added 2026-12-13
+- Licensing of unverified editions: see LICENSING-UNKNOWN-EDITIONS.md (subagent research, claims to verify). Needs written answers from Sefaria and permission requests; owner approval alone does not replace copyright permission.
+- Dicta nikud: license version unstated; ask Dicta before any display layer ships real data.
+- Reviewers: a registered reviewer (ed25519 public key in `annotations/reviewers.json`) is needed before any annotation or punctuation can ship; none registered, so nothing ships.
+- `deploy.yml` applies D1 migrations (incl. 0011 `ai_spend`) at the manual deploy; approving a deploy approves the migration.
+- CODEOWNERS/branch protection: owner repository settings.

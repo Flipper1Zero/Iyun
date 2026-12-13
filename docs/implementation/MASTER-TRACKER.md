@@ -22,7 +22,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 |---|---|---|---|---|---|---|
 | RDR-01 | Responsive reader | P1 | | Vilna daf, phone single pane, panes/layout/overflow/print tests | Existing, unverified vs spec | Exact-line resume, edition memory to check |
 | RDR-02 | Markup / punctuation / flowcharts | P1 | FND-03 | `markup.html`, `argument-cues.js`, reviewed-only gating, suggested-punctuation switch (#152) | Existing, unverified vs spec | See Appendix I block below |
-| RDR-03 | Nikud / edition toggle (Dicta) | P1 | FND-03, rights | none | Not started | Needs CC BY-SA attribution plan and alignment (95.03% token match from plan, not re-run) |
+| RDR-03 | Nikud / edition toggle (Dicta) | P1 | FND-03, rights | none | **Measured, not shipped** | Berakhot re-run locally: 95.77% tolerant / 95.07% exact word alignment (plan 95.03% = exact metric); 2,670 of 2,902 unmatched carry abbreviation marks. Alignment is not vowel accuracy. See NIKUD-PILOT.md. Blocked on Dicta license version + reviewer sample; overlay/alternate-edition display layer still to build with fixtures |
 | RDR-04 | Source search (NFKC, punctuation, index version) | P1 | FND-04 | `daf-search.js`, `search-list.js`, MiniSearch shards, `search-test` | Partially verified | normalizer v2 (NFKC, maqaf/paseq, abbreviation quotes), index records `normalizer`, stale detection; `test:search-normalize` 32/32. Full index rebuild + built-index tests pending full library |
 | RDR-05 | Notes / collections / ink foundation | P1 | FND-01 | `notes.js`, `phrase-notes.js`, `sheet.js`, `write.js` | Existing, unverified vs spec | Unified access layer + versioned schema not present |
 
@@ -105,7 +105,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | Sub-task | Status |
 |---|---|
 | Punctuation as independent display layer with original-word IDs, toggle-off restores edition | Partially existing: suggested-punctuation switch + `punctuation/` + `punctuation-align.mjs`, public build ships only `reviewed===true` (now strict). Berakhot data withheld until reviewed. Not re-evaluated |
-| Pilot evaluation of Waxman / Talmud Punctuator A, A-Q, D-Q, Dicta, Rabbinic Chunker | Not started (needs model/data license check, local batch run, 30-daf sample) |
+| (pilot) Evaluation of Waxman / Talmud Punctuator A, A-Q, D-Q, Dicta, Rabbinic Chunker | Not started (needs model/data license check, local batch run, 30-daf sample) |
 | Yerushalmi / Rashi / Tosafot / Mishnah evaluated separately from Bavli | Not started |
 | Sentence/paragraph boundaries, abbreviation expansion, speaker ID, Shakla V'Tarya highlight, linked refs | Not started |
-| Editorial review queue (alignment errors, sign-off, no auto-approval) | Not started; reuse review ledger |
+| Editorial review queue (alignment errors, sign-off, no auto-approval) | Gate done: punctuation needs registered reviewer ed25519 signature, source-text digest, ledger sign-off, revocation (`publish-policy.mjs`, `review-punctuation.mjs`, 41 tests). Reviewer UI/queue not built; no reviewers registered, nothing ships |

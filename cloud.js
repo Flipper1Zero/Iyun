@@ -77,7 +77,18 @@
       const id = (x) => (x && typeof x === 'object' && typeof x.id === 'string' ? 'id:' + x.id : JSON.stringify(x));
       const seen = new Set(a.map(id));
       const out = a.concat(b.filter((x) => !seen.has(id(x))));
-      return { value: JSON.stringify(key === 'iyun.words.v1' ? out.slice(-500) : out) };
+      return { value: JSON.stringify(key === 'iyun.words.v1' ? out.slice(-500) : out.slice(-2000)) };
+    }
+    // Golem history: conversations are united by id and bounded like golem-log.js bounds them (30 conversations, 40 turns each), newest first
+    if (key === 'iyun.golem.v1' && a && b && Array.isArray(a.conversations) && Array.isArray(b.conversations)) {
+      const seen = new Set(a.conversations.map((c) => c && c.id));
+      const all = a.conversations.concat(b.conversations.filter((c) => c && !seen.has(c.id)));
+      const conversations = all
+        .filter((c) => c && typeof c === 'object')
+        .sort((x, y) => (Number(y.created) || 0) - (Number(x.created) || 0))
+        .slice(0, 30)
+        .map((c) => (Array.isArray(c.turns) ? { ...c, turns: c.turns.slice(-40) } : c));
+      return { value: JSON.stringify({ ...b, ...a, conversations }) };
     }
     if (typeof a === 'number' && typeof b === 'number') return { value: JSON.stringify(Math.max(a, b)) };
     const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -133,6 +144,10 @@
     all
       .filter((k) => k && k.startsWith('iyun.') && (!k.startsWith(STASH) || k.startsWith(own)))
       .forEach((k) => localStorage.removeItem(k));
+    // saved offline tractates are public text, but the next person on this device starts without them
+    try {
+      if (window.caches) window.caches.delete('iyun-packs');
+    } catch {}
   };
   // another tab signed in as someone else or out: this tab must not keep acting as the old account
   window.addEventListener('storage', (e) => {
@@ -333,8 +348,31 @@
     const id = cloud.liveRoom();
     return id ? 'rooms/' + id + '/live' : 'live';
   };
+  // asked before guest data joins an account; a page may replace it with its own dialog, the default is the browser's confirm
+  cloud.confirmAdopt = async function (count) {
+    return window.confirm('This browser has ' + count + ' saved study item' + (count === 1 ? '' : 's') + ' from before you signed in. Add them to this account? Choose Cancel to keep them aside on this device only.');
+  };
   // shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events
   async function startSession(user) {
+    // study data made on this browser before anyone signed in (a guest's) is only added to the account the person agrees to; declined data is kept aside on this device, never uploaded and never shown to the account
+    if (!localStorage.getItem('iyun.cloud.owner')) {
+      const guest = keys().filter((k) => localStorage.getItem(k) != null && !/^(iyun\.(theme|font|size)|iyun\.cloud\.)/.test(k));
+      if (guest.length) {
+        let yes = true;
+        try {
+          yes = await cloud.confirmAdopt(guest.length);
+        } catch {
+          yes = false;
+        }
+        if (!yes)
+          guest.forEach((k) => {
+            try {
+              localStorage.setItem(STASH + 'guest.' + k, localStorage.getItem(k));
+              localStorage.removeItem(k);
+            } catch {}
+          });
+      }
+    }
     cloud.user = user;
     prepareOwner(user);
     await sync(true);

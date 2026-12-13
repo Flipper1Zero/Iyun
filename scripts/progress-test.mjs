@@ -443,6 +443,8 @@ async function newPage(opts = {}) {
   });
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
+  // signing in with progress made as a guest asks before adding it to the account: these tests agree
+  page.on('dialog', (d) => d.accept());
   return { context, page };
 }
 const stored = (page, key) =>

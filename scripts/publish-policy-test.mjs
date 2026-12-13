@@ -1,5 +1,6 @@
 // FND-03: the publication allowlist, sign-off checksum and ledger cross-check. run: node scripts/publish-policy-test.mjs
-import { annotationPublishable as a, punctuationPublishable as p, recordChecksum } from './publish-policy.mjs';
+import crypto from 'node:crypto';
+import { annotationPublishable as a, punctuationPublishable as p, recordChecksum, signRecord, sourceDigest, reviewerAuthentic } from './publish-policy.mjs';
 let failed = 0,
   total = 0;
 const ok = (n, c) => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n); };
@@ -45,5 +46,28 @@ ok('punctuation ships only with reviewed true, a named reviewer and a matching c
 ok('punctuation: flipping the flag alone does not ship', !p({ reviewed: true }) && !p({ ...pun, reviewer: '' }) && !p({ ...pun, reviewedChecksum: 'x' }));
 ok('punctuation: changing the content after review invalidates it', !p({ ...pun, sentences: [1, 2, 3] }));
 ok('punctuation "true" string does not ship', !p({ ...pun, reviewed: 'true' }) && !p({ ...pun, reviewed: 1 }) && !p({}) && !p(null));
+// reviewer authenticity, source edition binding, punctuation ledger and revocation
+{
+  const kp = crypto.generateKeyPairSync('ed25519'), other = crypto.generateKeyPairSync('ed25519');
+  const pub = (k) => k.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
+  const reviewers = [{ id: 'r1', name: 'R. Levi', publicKey: pub(kp) }];
+  const text = [{ dafEn: '2a', mishnah: 'm', gemara: 'g' }];
+  const dig = sourceDigest(text);
+  const mk = (extra = {}, key = kp) => { const r = { tractate: 'Berakhot', sentences: [1], reviewed: true, reviewer: 'R. Levi', reviewedAt: '2026-12-01', sourceDigest: dig, ...extra }; r.reviewedChecksum = recordChecksum(r); r.signature = signRecord(r, key.privateKey); return r; };
+  const led = (kind, rec, extra = {}) => ({ kind, scope: 'punctuation', tractate: 'Berakhot', checksum: rec.reviewedChecksum, ...extra });
+  const rec = mk(), cx = (o = {}) => ({ reviewers, sourceDigest: dig, ledger: { events: [led('human-signoff', rec)] }, ...o });
+  ok('punctuation with a registered signed reviewer, matching source digest and ledger sign-off ships', p(rec, cx()));
+  ok('a typed reviewer name without a valid signature does not ship', !p({ ...rec, signature: undefined }, cx()) && !p({ ...rec, signature: 'AAAA' }, cx()));
+  ok('a signature by someone else\'s key does not ship', !p(mk({}, other), cx()));
+  ok('an unregistered reviewer name does not ship', !p(mk({ reviewer: 'Someone Else' }), cx()));
+  ok('changing the reviewed date after signing invalidates the signature', !p({ ...rec, reviewedAt: '2026-12-02' }, cx()));
+  ok('a reviewer revoked before the sign-off date cannot sign, one revoked afterwards leaves earlier sign-offs valid', !p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2026-11-01' }] })) && p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2027-01-01' }] })));
+  ok('a changed canonical text (source digest) withdraws the review', !p(rec, cx({ sourceDigest: sourceDigest([{ dafEn: '2a', mishnah: 'm', gemara: 'g changed' }]) })));
+  ok('no ledger sign-off event: does not ship', !p(rec, cx({ ledger: { events: [] } })));
+  ok('a later revoked ledger event withdraws it, a re-sign-off restores it', !p(rec, cx({ ledger: { events: [led('human-signoff', rec), led('revoked', rec)] } })) && p(rec, cx({ ledger: { events: [led('human-signoff', rec), led('revoked', rec), led('human-signoff', rec)] } })));
+  ok('a ledger sign-off for another tractate does not count', !p(rec, cx({ ledger: { events: [led('human-signoff', rec, { tractate: 'Shabbat' })] } })));
+  ok('annotations: with a registry the same signature rule applies', (() => { const r = { version: 1, ranges: [], status: 'reviewed', reviewer: 'R. Levi', reviewedAt: '2026-12-01' }; r.reviewedChecksum = recordChecksum(r); const unsigned = a(r, { reviewers }); r.signature = signRecord(r, kp.privateKey); return !unsigned && a(r, { reviewers }) && !a({ ...r, ranges: [1] }, { reviewers }); })());
+  ok('an empty registry (nothing registered) ships nothing', !p(rec, cx({ reviewers: [] })));
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
