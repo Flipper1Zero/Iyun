@@ -927,9 +927,6 @@ body.iy .section[data-enter] {
   body.iy .mobile-nav a {
     white-space: nowrap;
   }
-  body.iy .hero-visual:before {
-    display: none;
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -988,11 +985,6 @@ body.iy .hero h1 {
   margin: 0 0 28px;
   letter-spacing: -2.7px;
   line-height: 1.06;
-}
-
-body.iy .hero-visual:before {
-  color: #c8deff0a;
-  top: -100px;
 }
 
 body.iy .search {
@@ -2336,11 +2328,6 @@ html[dir=rtl] body.iy .category svg {
   transform: scaleX(-1);
 }
 
-html[dir=rtl] body.iy .hero-visual:before {
-  right: auto;
-  left: -36px;
-}
-
 html[dir=rtl] body.iy .preview-note {
   text-align: left;
 }
@@ -2734,4 +2721,12 @@ body.iy .actions .signin {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* light theme: warm near white surfaces and a quiet blue accent, no blue wash */
+body.iy[data-theme=light] .hero {
+  background-image: none;
+}
+body.iy[data-theme=light] .search {
+  background: #fff;
 }

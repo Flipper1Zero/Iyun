@@ -253,6 +253,8 @@
         c.appendChild(amb);
       }
       shown.forEach(function (e) {
+        var entry = document.createElement('div');
+        entry.className = 'lex-entry';
         var h = document.createElement('div');
         h.className = 'lex-head';
         h.lang = 'he';
@@ -261,8 +263,9 @@
         var d = document.createElement('p');
         d.className = 'lex-def';
         d.textContent = e.d; // textContent: definitions are never treated as markup
-        c.appendChild(h);
-        c.appendChild(d);
+        entry.appendChild(h);
+        entry.appendChild(d);
+        c.appendChild(entry);
         // a beginner's notebook: kept in this browser only (words.js, the word lab page), the page it was met on is kept so the word can take the reader back
         if (window.IYUN_WORDS) {
           var save = document.createElement('button'),
@@ -286,9 +289,25 @@
             save.textContent = ok ? 'Saved to my words' : 'Could not save';
             save.disabled = ok;
           });
-          c.appendChild(save);
+          entry.appendChild(save);
         }
       });
+      // the card opens small, one meaning and a few lines, and the whole entry is one press away
+      c.classList.remove('lex-open');
+      c.classList.add('lex-compact');
+      var full = document.createElement('button');
+      full.type = 'button';
+      full.className = 'lex-full';
+      full.textContent = 'Show the full entry';
+      full.setAttribute('aria-expanded', 'false');
+      full.addEventListener('click', function () {
+        var open = !c.classList.contains('lex-open');
+        c.classList.toggle('lex-open', open);
+        c.classList.toggle('lex-compact', !open);
+        full.setAttribute('aria-expanded', open ? 'true' : 'false');
+        full.textContent = open ? 'Show less' : 'Show the full entry';
+      });
+      c.appendChild(full);
       var credit = document.createElement('p');
       credit.className = 'lex-credit';
       credit.textContent = info.name + ' (' + info.license + ')';

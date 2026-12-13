@@ -431,8 +431,23 @@
       credit.setAttribute('role', 'note');
       c.appendChild(credit);
     }
+    markEdges();
     applyMode();
     if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
+  }
+  // a marker band runs through the spaces inside one range and is rounded only where the range really starts and ends, a neighbour in the same range keeps its edge square, a different range or an unmarked word makes a rounded end so adjacent ranges stay apart
+  function markEdges() {
+    var ws = Array.prototype.slice.call(R.colMain.querySelectorAll('.w'));
+    ws.forEach(function (w, i) {
+      delete w.dataset.edge;
+      if (!w.dataset.cat) return;
+      var same = function (n) {
+        return !!n && !!n.dataset.cat && n.dataset.range === w.dataset.range && n.dataset.cat === w.dataset.cat;
+      };
+      var before = same(ws[i - 1]),
+        after = same(ws[i + 1]);
+      w.dataset.edge = before && after ? 'mid' : before ? 'end' : after ? 'start' : 'both';
+    });
   }
 
   // commentary is split into one span per word so it can wrap around the columns
@@ -706,6 +721,7 @@
       w.title = catById(prefs.activeCat).label;
     }
     saveMarks();
+    markEdges();
     if (curView.type === 'gemara') {
       focusedWord = key;
       renderXlation(false);

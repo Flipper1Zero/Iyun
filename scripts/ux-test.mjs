@@ -766,6 +766,55 @@ try {
     await c.close();
   }
 
+  console.log('The marker band');
+  {
+    const { page, ctx } = await open(DAF, 1280, 800);
+    await page.waitForSelector('#colMain .w[data-cat]');
+    const r = await page.evaluate(() => {
+      const ws = [...document.querySelectorAll('#colMain .w[data-cat]')];
+      const edges = ws.map((w) => w.dataset.edge);
+      const mid = ws.find((w) => w.dataset.edge === 'mid');
+      const start = ws.find((w) => w.dataset.edge === 'start' || w.dataset.edge === 'both');
+      return {
+        all: edges.every(Boolean),
+        hasMid: !!mid,
+        midSquare: mid ? getComputedStyle(mid).borderTopLeftRadius === '0px' && getComputedStyle(mid).borderTopRightRadius === '0px' : null,
+        startRound: start ? parseFloat(getComputedStyle(start).borderTopRightRadius) > 0 : null,
+      };
+    });
+    ok('every marked word knows its place in its range', r.all, JSON.stringify(r));
+    ok('words inside a range have square edges so the band is continuous', r.hasMid && r.midSquare, JSON.stringify(r));
+    ok('the real start of a range is rounded on the right', r.startRound, JSON.stringify(r));
+    await ctx.close();
+  }
+
+  console.log('The language control in the reader');
+  {
+    const { page, ctx } = await open(DAF, 390, 800);
+    await page.waitForSelector('#colMain .w');
+    const lang = () => page.evaluate(() => window.IYUN_I18N.lang());
+    const before = await lang();
+    await page.click('#langToggle');
+    await page.waitForSelector('.lang-menu');
+    ok(
+      'the globe opens a labelled choice and changes nothing yet',
+      (await lang()) === before &&
+        (await page.getAttribute('.lang-menu', 'aria-label')) === 'Interface language'
+    );
+    await page.keyboard.press('Escape');
+    ok('Escape closes it', (await page.$('.lang-menu')) === null);
+    await page.click('#langToggle');
+    await page.click('.lang-menu button[lang="he"]');
+    ok(
+      'choosing a language switches it',
+      (await lang()) === 'he' && (await page.$('.lang-menu')) === null
+    );
+    await page.click('#langToggle');
+    await page.click('.lang-menu button[lang="en"]');
+    ok('and back again', (await lang()) === 'en');
+    await ctx.close();
+  }
+
   console.log('The dictionary card and the word it explains');
   {
     const { page, ctx } = await open(DAF, 1280, 800);

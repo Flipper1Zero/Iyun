@@ -2678,3 +2678,39 @@ body .golem-fab[aria-pressed='true'] {
   flex-wrap: wrap;
   gap: 4px 12px;
 }
+
+/* light theme in the reader: white and warm paper chrome instead of the navy bar, the blue stays only as the accent */
+@media screen {
+  :root:not([data-theme='sepia']):not([data-theme='night'])[data-theme='light'] {
+    --bg: #f6f4ef;
+    --page: #fff;
+    --panel: #fffefb;
+    --rule: #e4dfd3;
+    --panel-edge: #e4dfd3;
+    --chrome: #fffefb;
+    --chrome-ink: #1c2633;
+    --chrome-edge: #e4dfd3;
+    --shadow: rgba(40, 35, 20, 0.1);
+  }
+  :root[data-theme='light'] .topbar .icon-btn {
+    border-color: #c9c2b2;
+  }
+}
+
+/* marker band: the colour runs through the space between words of one range, square where the range goes on and rounded only at its real start and end (start is the right side in hebrew), a wrapped line keeps square cut edges */
+.w[data-cat] {
+  border-radius: 0;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+}
+.w[data-cat][data-edge='start'] {
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
+}
+.w[data-cat][data-edge='end'] {
+  border-start-end-radius: 7px;
+  border-end-end-radius: 7px;
+}
+.w[data-cat][data-edge='both'] {
+  border-radius: 7px;
+}
