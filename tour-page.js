@@ -173,6 +173,17 @@
   }
   window.IYUN_TOUR_PAGE = { start: begin, exit: exit, state: tour.state };
 
+  // the reader builds its text after the page loads, so wait up to three seconds for the step's target, a target that never appears is passed over by the engine
+  function whenReady(step, fn) {
+    var tries = 0,
+      waiting = setInterval(function () {
+        tries++;
+        if ((step && visible(step)) || tries > 30) {
+          clearInterval(waiting);
+          fn();
+        }
+      }, 100);
+  }
   var q = new URLSearchParams(location.search);
   if (q.get('tour')) {
     var chapter = q.get('tour');
@@ -182,16 +193,17 @@
       '',
       location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash
     );
-    // wait a moment for the page to build its sections, a missing section is skipped by the engine
-    setTimeout(function () {
+    whenReady(((STEPS[chapter] || {}).steps || [])[0], function () {
       begin(chapter);
-    }, 400);
+    });
   } else {
     var back = tour.resumeable();
     if (back)
-      setTimeout(function () {
-        show(tour.resumeable());
-      }, 400);
+      whenReady(back.step, function () {
+        var cur = tour.resumeable();
+        if (cur && visible(cur.step)) show(cur);
+        else if (cur) show(tour.next());
+      });
     else if (tour.state().paused) pause();
   }
 })();

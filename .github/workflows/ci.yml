@@ -366,6 +366,8 @@ jobs:
         run: npm run test:tehillim-ui
       - name: Guided tour on the home page (steps, keyboard, pause, resume, exit)
         run: npm run test:tour-ui
+      - name: Guided tour of the daf reader (every step, nothing marked, phone)
+        run: npm run test:tour-reader-ui
       - name: Learning journal page (write, tag, search, reload, delete)
         run: npm run test:journal-ui
       - name: Test yourself page (start, mark, result, review schedule untouched)

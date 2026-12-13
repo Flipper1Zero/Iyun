@@ -43,6 +43,7 @@
     <script src="embed.js"></script>
     <link rel="stylesheet" href="reader-library.css" />
     <link rel="stylesheet" href="reader-iy.css" />
+    <link rel="stylesheet" href="tour.css" />
   </head>
   <body class="control-hidden mb-collapsed">
     <script src="shell.js" data-chrome="none"></script>
@@ -68,6 +69,7 @@
       <button
         class="top-daf"
         id="jumpBtn"
+        data-tour="daf-jump"
         type="button"
         title="Jump to a daf (j)"
         aria-controls="dafJump"
@@ -98,6 +100,7 @@
         <button
           class="top-ico"
           id="searchBtn"
+          data-tour="search"
           title="Search the tractate (⌘/Ctrl-K)"
           aria-label="Search"
         >
@@ -116,6 +119,7 @@
         <button
           class="top-ico learned-btn"
           id="learnedBtn"
+          data-tour="learned"
           type="button"
           aria-pressed="false"
           title="Mark this amud as learned"
@@ -183,6 +187,7 @@
         <button
           class="top-ico read-mode-btn"
           id="readModeBtn"
+          data-tour="reading-mode"
           type="button"
           aria-pressed="false"
           title="Reading mode: the Gemara at a readable size, with Rashi and Tosafot below"
@@ -210,6 +215,7 @@
           aria-haspopup="true"
           aria-expanded="false"
           id="langToggle"
+          data-tour="language"
           type="button"
           title="עברית / English"
           aria-label="Switch interface language"
@@ -219,6 +225,7 @@
         <button
           class="icon-btn"
           id="controlToggle"
+          data-tour="controls"
           aria-expanded="false"
           aria-controls="controlCenter"
           title="Control Center"
@@ -311,6 +318,7 @@
             <section
               class="col col-main"
               id="colMain"
+              data-tour="text"
               lang="he"
               tabindex="0"
               aria-label="Gemara (left and right arrow keys step through the phrases)"
@@ -335,7 +343,7 @@
           <div class="daf-bottom" id="dafBottom" dir="rtl" lang="he"></div>
         </div>
 
-        <button class="fab-annotate" id="fabAnnotate" title="Markup">A</button>
+        <button class="fab-annotate" id="fabAnnotate" data-tour="markup" title="Markup">A</button>
         <button class="golem-fab" id="golemFab" type="button" title="Search this daf" aria-label="Search this daf" aria-pressed="false">
           <svg
             viewBox="0 0 28 28"
@@ -467,6 +475,13 @@
             <button type="button" class="nav-btn" id="printBoth">Print both sides</button>
           </div>
         </section>
+        <section class="ctl-block" id="tourBlock">
+          <h2 class="ctl-title">Help</h2>
+          <p class="hint">A short walk through the buttons on this page. It changes nothing.</p>
+          <div class="row">
+            <a class="nav-btn" id="tourLink" href="gemara.html?tour=gemara">Take a tour of the reader</a>
+          </div>
+        </section>
         <section class="ctl-block" id="offlineBlock">
           <h2 class="ctl-title">Offline</h2>
           <div id="packSlot"></div>
@@ -565,7 +580,7 @@
       <button type="button" id="mobileNext" aria-label="Next amud">›</button>
     </div>
 
-    <div class="xlation" id="xlation" role="region" aria-label="Translation of the phrase being read">
+    <div class="xlation" id="xlation" data-tour="translation" role="region" aria-label="Translation of the phrase being read">
       <button class="xl-chev" id="xlPrev" title="Previous phrase" aria-label="Previous phrase">
         ‹
       </button>
@@ -767,6 +782,9 @@
     <script src="review-chip.js"></script>
     <script src="reader-keep-place.js"></script>
     <script src="reader-more-commentaries.js"></script>
+    <script src="tour.js"></script>
+    <script src="tour-steps.js"></script>
+    <script src="tour-page.js"></script>
     <script src="pwa.js"></script>
     <script src="share-daf.js"></script>
     <script src="daf-print.js"></script>
