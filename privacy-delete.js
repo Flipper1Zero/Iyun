@@ -20,13 +20,7 @@
       if (!confirm('Permanently delete your account and all data stored on the server?')) return;
       c.request('account', { method: 'DELETE', body: JSON.stringify({ password: pw }) })
         .then(function () {
-          Object.keys(localStorage)
-            .filter(function (k) {
-              return k.indexOf('iyun.') === 0;
-            })
-            .forEach(function (k) {
-              localStorage.removeItem(k);
-            });
+          c.forgetAccount(c.user.id);
           msg.textContent = 'Your account and server data were deleted.';
           setTimeout(function () {
             location.href = 'index.html';

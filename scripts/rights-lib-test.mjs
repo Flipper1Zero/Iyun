@@ -1,0 +1,23 @@
+// FND-03: rights decisions. run: node scripts/rights-lib-test.mjs
+import { classify, policyAllows, decideBook } from './rights-lib.mjs';
+let failed = 0, total = 0;
+const ok = (n, c) => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n); };
+for (const l of ['Public Domain', 'PD', 'CC0', 'CC-BY', 'cc-by-sa', 'CC-BY-SA']) ok(l + ' is open', classify(l) === 'open');
+for (const l of ['CC-BY-NC', 'CC-BY-NC-SA', 'cc-by-nc']) ok(l + ' is non-commercial', classify(l) === 'nc');
+for (const l of ['', undefined, null, 'unknown', '(none)', 'All rights reserved', 'CC-BY-ND']) ok(JSON.stringify(l) + ' is unknown', classify(l) === 'unknown');
+ok('mixed open + nc is nc', classify('CC0; CC-BY-NC') === 'nc');
+ok('mixed open + unknown is unknown', classify('CC0; (none)') === 'unknown');
+ok('unknown never ships under any policy', !policyAllows('unknown', 'allow-nc') && !policyAllows('unknown', 'open'));
+ok('nc ships only under allow-nc', policyAllows('nc', 'allow-nc') && !policyAllows('nc', 'open'));
+const rec = (h, e, extra = {}) => ({ title: 'T', he: ['x'], en: e === null ? undefined : ['y'], heV: { title: 'H', license: h }, enV: e === null ? undefined : { title: 'E', license: e }, ...extra });
+ok('open Hebrew + open English ships', decideBook(rec('CC0', 'CC-BY'), 's').action === 'ship');
+ok('unknown Hebrew is withheld', decideBook(rec('unknown', 'CC0'), 's').action === 'withhold');
+ok('missing Hebrew license is withheld', decideBook(rec('', null), 's').action === 'withhold');
+ok('unknown English is stripped, Hebrew kept', decideBook(rec('CC0', 'unknown'), 's').action === 'strip-en');
+ok('nc English ships by default, is stripped under open policy', decideBook(rec('CC0', 'CC-BY-NC'), 's').action === 'ship' && decideBook(rec('CC0', 'CC-BY-NC'), 's', 'open').action === 'strip-en');
+const mixed = rec('CC0; (none)', null, { heV: { title: 'a', license: 'CC0; (none)', mixed: true, parts: [{ title: 'a', license: 'CC0' }, { title: 'b', license: '' }] } });
+ok('a mixed Hebrew text with one unlicensed part is withheld, not credited to the first edition', decideBook(mixed, 's').action === 'withhold' && decideBook(mixed, 's').he.mixed === true);
+ok('an override with reason and name clears one edition', decideBook(rec('unknown', 'CC0'), 's', 'allow-nc', { s: { he: 'open' } }).action === 'ship');
+ok('book with no text at all ships', decideBook({ title: 'outline', outline: [] }, 's').action === 'ship');
+console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
+process.exit(failed ? 1 : 0);

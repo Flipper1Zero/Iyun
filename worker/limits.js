@@ -1,4 +1,5 @@
 // request limits kept in D1 (FND-02). Each check is ONE statement that counts and inserts together, so two requests arriving at the same moment cannot both slip under the limit.
+import budget from './ai-budget.js';
 const DAY = 86400e3;
 
 // true when the caller is over the limit; `who` counts by something other than the client ip. Returns { over, id } internally via reserve().
@@ -24,22 +25,48 @@ export async function reserve(env, req, scope, max, windowMs, who) {
 export async function limited(env, req, scope, max = 12, windowMs = 60000, who) {
   return (await reserve(env, req, scope, max, windowMs, who)).over;
 }
-// AI calls cost money: each signed-in user has an hourly allowance AND the whole site has a daily one. Numbers come from the environment, the defaults are deliberately small and must be approved before raising. Returns null when allowed, otherwise { status, message }.
-export async function reserveAi(env, req, userId) {
-  const perUser = Math.max(0, parseInt(env.AI_USER_PER_HOUR, 10) || 20),
-    perDay = Math.max(0, parseInt(env.AI_SITE_PER_DAY, 10) || 300);
+// AI calls cost money. Three gates, all counted BEFORE the provider is called: the person's hourly allowance, the site's daily allowance (both request counts) and the month's money budget (worst-case cost). Returns { refused: {status,message} } or { settle(actualMicro) }; call settle with the real cost (or null to keep the reservation) after the call, and settle(0) if the call never reached the provider.
+export async function reserveAi(env, req, userId, inputChars = 13000) {
+  const l = budget.limits((k) => env[k]);
+  if (!budget.enabled(l)) return { refused: { status: 503, message: 'The AI helper is turned off on this server.' } };
+  const held = [];
+  const giveBack = async () => {
+    for (const id of held) await env.DB.prepare('DELETE FROM attempts WHERE rowid=?').bind(id).run();
+  };
   try {
-    const u = await reserve(env, req, 'ai', perUser, 3600e3, userId);
-    if (u.over) return { status: 429, message: 'You have asked a lot of questions this hour. Try again in a little while.' };
-    const g = await reserve(env, req, 'ai-site', perDay, DAY, 'all');
+    const u = await reserve(env, req, 'ai', l.perUser, 3600e3, userId);
+    if (u.over) return { refused: { status: 429, message: 'You have asked a lot of questions this hour. Try again in a little while.' } };
+    held.push(u.id);
+    const g = await reserve(env, req, 'ai-site', l.perDay, DAY, 'all');
     if (g.over) {
-      // give the person's slot back, the call is not going to happen
-      if (u.id != null) await env.DB.prepare('DELETE FROM attempts WHERE rowid=?').bind(u.id).run();
-      return { status: 503, message: 'The AI helper has reached its limit for today. Search and reading still work.' };
+      await giveBack();
+      return { refused: { status: 503, message: 'The AI helper has reached its limit for today. Search and reading still work.' } };
     }
-    return null;
+    held.push(g.id);
+    let est = 0;
+    const month = budget.monthKey();
+    if (l.capMicro !== null) {
+      est = budget.estimateMicro(l, inputChars);
+      await env.DB.prepare('INSERT OR IGNORE INTO ai_spend(month,micro) VALUES(?,0)').bind(month).run();
+      const r = await env.DB.prepare('UPDATE ai_spend SET micro=micro+?1 WHERE month=?2 AND micro+?1<=?3')
+        .bind(est, month, l.capMicro)
+        .run();
+      if (!r.meta || r.meta.changes === 0) {
+        await giveBack();
+        return { refused: { status: 503, message: 'The AI helper has reached its budget for this month. Search and reading still work.' } };
+      }
+    }
+    return {
+      est,
+      async settle(actual) {
+        if (l.capMicro === null || actual == null) return;
+        await env.DB.prepare('UPDATE ai_spend SET micro=MAX(0,micro+?) WHERE month=?').bind(actual - est, month).run().catch(() => {});
+      },
+    };
   } catch {
-    // if the counter cannot be read the money cannot be counted, so no call is made
-    return { status: 503, message: 'The AI helper is unavailable right now.' };
+    // if the counters cannot be read the money cannot be counted, so no call is made
+    await giveBack().catch(() => {});
+    return { refused: { status: 503, message: 'The AI helper is unavailable right now.' } };
   }
 }
+export const aiEnabled = (env) => !!env.OPENAI_API_KEY && budget.enabled(budget.limits((k) => env[k]));

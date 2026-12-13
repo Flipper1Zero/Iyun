@@ -16,6 +16,7 @@ if (record.status !== 'reviewed')
 const was = { reviewer: record.reviewer, reviewedAt: record.reviewedAt };
 record.status = 'draft';
 delete record.reviewer;
+delete record.reviewedChecksum;
 delete record.reviewedAt;
 record.version = (record.version || 1) + 1;
 record.source = 'Previously reviewed, reopened: ' + reason;

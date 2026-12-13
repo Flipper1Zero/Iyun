@@ -92,6 +92,10 @@ jobs:
         run: npm run test:isolation
       - name: AI budget and atomic limits (FND-02)
         run: npm run test:ai-budget
+      - name: AI limits on the real Worker (wrangler local D1)
+        run: npm run test:worker-ai
+      - name: Edition rights decisions (FND-03)
+        run: npm run test:rights
       - name: Publication allowlist (FND-03)
         run: npm run test:publish-policy
       - name: Daf jump parser tests

@@ -11,4 +11,12 @@ Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fix
 | 2026-12-13 | `npm run test:account` | 37/37 pass | Playwright, regression after `cloud.js` edit |
 | 2026-12-13 | `npm run build:site` | ok | "5349 draft dapim withheld", 3 annotation metadata files |
 
+| 2026-12-13 | CI run for commit 464801a (PR #153, GitHub Actions) | all green | jobs `library`, `unit`, `browser-1`..`browser-5`, `build` completed success. First attempt (46172b3) failed `check:precache` because `cloud.js` changed without a service-worker version bump; fixed in 464801a (sw `v169-isolation`) |
+| 2026-12-13 | `npm run test:isolation` (after batch 2) | 26/26 pass | Golem, merge on restore, deletion, stale tab, interrupted sign-out added |
+| 2026-12-13 | `npm run test:ai-budget` (after batch 2) | 25/25 pass | zero = off, defaults 10/200, money cap, settle, refund |
+| 2026-12-13 | `npm run test:worker-ai` | 16/16 pass | REAL Worker under `wrangler dev --local` 4.158.0 with local D1 migrations 0001-0011 and a stub provider counting calls (not production, not real OpenAI) |
+| 2026-12-13 | `npm run test:rights` | 28/28 pass | pure functions |
+| 2026-12-13 | `npm run test:publish-policy` (after checksum/ledger) | 27/27 pass | |
+| 2026-12-13 | `npm run test:review` | pass | regression after signoff/revoke edits |
+
 Not run yet: full `npm run build` (needs Sefaria export), `smoke`, `test:a11y`, the other ~40 suites, wrangler dev.

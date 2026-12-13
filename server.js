@@ -8,6 +8,7 @@ const http = require('node:http'),
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./progress.js');
+const budget = require('./worker/ai-budget.js');
 const shiur = require('./shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
@@ -30,6 +31,8 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS sheets_user_idx ON sheets(user_id,created_at)',
   'CREATE TABLE IF NOT EXISTS sheet_reports(sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,reporter TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(sheet_id,reporter))',
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
+  // estimated AI spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
+  'CREATE TABLE IF NOT EXISTS ai_spend(month TEXT PRIMARY KEY, micro INTEGER NOT NULL DEFAULT 0)',
   // private contact messages (same as migrations/0005_contact.sql)
   "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
   // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
@@ -358,7 +361,7 @@ async function api(req, res, url) {
   if (pathname === '/api/status' && method === 'GET')
     return send(res, 200, {
       server: true,
-      ai: !!process.env.OPENAI_API_KEY,
+      ai: !!process.env.OPENAI_API_KEY && budget.enabled(budget.limits((k) => process.env[k])),
       classrooms: classroomsEnabled(),
       sheetQuestions: sheetQuestionsEnabled(),
       coTeachers: coTeachersEnabled(),
@@ -1369,18 +1372,29 @@ async function askAi(req, res, u) {
       .trim()
       .slice(0, 12000);
   if (!question || !passage) return error(res, 400, 'Provide a question and passage.');
-  // hourly allowance per user plus a daily budget for the whole server, both counted before the call (same numbers and settings as the Worker, FND-02)
-  const perUser = Math.max(0, parseInt(process.env.AI_USER_PER_HOUR, 10) || 20),
-    perDay = Math.max(0, parseInt(process.env.AI_SITE_PER_DAY, 10) || 300);
-  if (!limiter('ai:' + u.id, perUser, 3600e3))
+  // same three gates as the Worker (worker/limits.js): hourly and daily request limits, then the monthly money budget, all counted before the call (FND-02)
+  const l = budget.limits((k) => process.env[k]);
+  if (!budget.enabled(l)) return error(res, 503, 'The AI helper is turned off on this server.');
+  if (!limiter('ai:' + u.id, l.perUser, 3600e3))
     return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
-  if (!limiter('ai-site', perDay, 86400e3)) {
-    // the call will not happen, so the person's slot is given back
-    const mine = attempts.get('ai:' + u.id);
-    mine?.pop();
+  const giveBack = () => attempts.get('ai:' + u.id)?.pop();
+  if (!limiter('ai-site', l.perDay, 86400e3)) {
+    giveBack();
     return error(res, 503, 'The AI helper has reached its limit for today. Search and reading still work.');
   }
-  const response = await fetch('https://api.openai.com/v1/responses', {
+  const month = budget.monthKey();
+  let est = 0;
+  if (l.capMicro !== null) {
+    est = budget.estimateMicro(l, question.length + passage.length);
+    db.prepare('INSERT OR IGNORE INTO ai_spend(month,micro) VALUES(?,0)').run(month);
+    const r = db.prepare('UPDATE ai_spend SET micro=micro+?1 WHERE month=?2 AND micro+?1<=?3').run(est, month, l.capMicro);
+    if (!Number(r.changes)) {
+      giveBack();
+      attempts.get('ai-site')?.pop();
+      return error(res, 503, 'The AI helper has reached its budget for this month. Search and reading still work.');
+    }
+  }
+  const response = await fetch((process.env.AI_BASE_URL || 'https://api.openai.com/v1') + '/responses', {
     method: 'POST',
     headers: {
       authorization: 'Bearer ' + process.env.OPENAI_API_KEY,
@@ -1391,12 +1405,17 @@ async function askAi(req, res, u) {
       instructions:
         'Answer questions about the supplied Torah passage. Ground the answer in that passage. State uncertainty clearly and do not invent quotations or citations.',
       input: 'Passage:\n' + passage + '\n\nQuestion:\n' + question,
-      max_output_tokens: 700,
+      max_output_tokens: budget.MAX_OUTPUT_TOKENS,
     }),
     // a slow provider must not hold the request open
     signal: AbortSignal.timeout(20000),
   }).catch(() => null);
   const out = response && response.ok ? await response.json().catch(() => null) : null;
+  // an error answer from the provider did not bill, so the money is given back; a timeout might have been billed, so it stays counted
+  if (l.capMicro !== null) {
+    const actual = response && !response.ok ? 0 : budget.actualMicro(l, out && out.usage);
+    if (actual != null) db.prepare('UPDATE ai_spend SET micro=MAX(0,micro+?) WHERE month=?').run(actual - est, month);
+  }
   if (!out) return error(res, 502, 'AI service is unavailable.');
   return send(res, 200, { answer: answerText(out) || 'No answer returned.' });
 }

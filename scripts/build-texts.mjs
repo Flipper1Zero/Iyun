@@ -413,15 +413,27 @@ async function loadHebrew(entry, rec) {
     if (j) {
       rec.he = cleanAll(j.text);
       rec.heTitle = j.heTitle || '';
-      // a merged text names the version each part came from; the license lives on that version
-      const src = j.versions?.[0]?.[0];
-      const srcEntry = entry.he.find((x) => x.versionTitle === src);
-      const m = srcEntry ? await fetchVersionMeta(srcEntry) : {};
+      // a merged text names EVERY version its parts came from (FND-03): all of them are recorded with their own license, never just the first. `title`/`source` stay the first for older readers; `mixed` and `parts` tell the truth, and `license` lists each distinct license so a mixed text is reported instead of being credited to one edition
+      const pairs = [];
+      for (const v of j.versions || [])
+        for (const [t, u] of v.length && Array.isArray(v[0]) ? v : [v]) {
+          if (t && !pairs.some((x) => x.title === t)) pairs.push({ title: t, source: u || '' });
+        }
+      if (!pairs.length) pairs.push({ title: 'merged', source: '' });
+      for (const x of pairs) {
+        const e = entry.he.find((h) => h.versionTitle === x.title);
+        x.license = ((e ? await fetchVersionMeta(e) : {}).license || '').trim();
+      }
+      const lic = [...new Set(pairs.map((x) => x.license))];
       rec.heV = {
-        title: src || 'merged',
-        license: m.license || '',
-        source: j.versions?.[0]?.[1] || '',
+        title: pairs[0].title,
+        license: lic.length === 1 ? lic[0] : lic.map((l) => l || '(none)').join('; '),
+        source: pairs[0].source,
       };
+      if (pairs.length > 1) {
+        rec.heV.mixed = true;
+        rec.heV.parts = pairs;
+      }
     }
   } else if (candidates[0]) {
     const j = await fetchCached(candidates[0].json_url);

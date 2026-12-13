@@ -2,9 +2,11 @@
 
 | Item | Needed from | Blocks |
 |---|---|---|
-| Approve AI limits (per-user/hour, site/day) and monthly spend cap | Owner | Raising defaults; AI-02 onward |
+| Approve a monthly USD cap (recommend $25) and verify provider prices; set a provider-side spend limit too | Owner | Enforcing money cap in production; AI-02 onward |
 | Deploy Worker with new `worker/limits.js` (no migration needed; uses existing `attempts` table) | Owner (deploy authority) | Production effect of FND-02 |
 | Educator/rebbe reviewers for Shakla V'Tarya and punctuation | Owner | Any publication of annotations/punctuation (RDR-02, LRN-05, App. I) |
 | License decisions: Dicta CC BY-SA attribution plan, Bekiut derived data, Sefaria links release (license discrepancy), model weights | Owner/legal | RDR-03, RES-01, RES-02, AI-07 |
 | Legal review of classroom/minor-data features | Lawyer | TCH-05, OPS-03, COL-03 |
 | `npm run build` needs Sefaria export download (network, large) | Environment | Browser suites that need the library |
+| Licensing decisions from LICENSING-RESEARCH.md: accept NC texts (rec. no if commercial), CC BY-SA data layer (rec. yes), contact Waxman / Dicta / Rabbinic Chunker authors / Sefaria (BERURIA, links GPL claim) / Ezra Brand / Hebcal; no machine punctuation shipped until Punctuator training-data terms are clear | Owner | RDR-03, RES-01, RES-02, App. I publication (development with fixtures continues) |
+| Owner-approved entries in `scripts/rights-overrides.json` for editions whose license is "unknown" but which the owner can clear | Owner | Books currently withheld by the rights gate in the next build |

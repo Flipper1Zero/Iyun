@@ -1,6 +1,7 @@
 // cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in D1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the R2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../progress.js';
-import { limited, reserveAi } from './limits.js';
+import { limited, reserveAi, aiEnabled } from './limits.js';
+import budget from './ai-budget.js';
 import shiur from '../shiur.js';
 const enc = new TextEncoder();
 // small helpers: json responses, hex and base64url encoding, hashing and random tokens, invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
@@ -224,7 +225,7 @@ async function api(req, env) {
   if (p === '/api/status' && m === 'GET')
     return json(200, {
       server: true,
-      ai: !!env.OPENAI_API_KEY,
+      ai: aiEnabled(env),
       classrooms: env.CLASSROOMS_ENABLED === '1',
       sheetQuestions: env.SHEET_QUESTIONS_ENABLED === '1',
       coTeachers: env.CO_TEACHERS_ENABLED === '1',
@@ -1290,10 +1291,11 @@ async function api(req, env) {
         .trim()
         .slice(0, 12000);
     if (!question || !passage) return fail(400, 'Provide a question and passage.');
-    // every answer is billed to the site's key: hourly allowance per user plus a daily site budget, counted before the call
-    const hold = await reserveAi(env, req, u.id);
-    if (hold) return fail(hold.status, hold.message);
-    const r = await fetch('https://api.openai.com/v1/responses', {
+    // every answer is billed to the site's key: hourly and daily request limits plus a monthly money budget, all counted before the call (worker/limits.js)
+    const gate = await reserveAi(env, req, u.id, question.length + passage.length);
+    if (gate.refused) return fail(gate.refused.status, gate.refused.message);
+    const l = budget.limits((k) => env[k]);
+    const r = await fetch((env.AI_BASE_URL || 'https://api.openai.com/v1') + '/responses', {
       method: 'POST',
       headers: {
         authorization: 'Bearer ' + env.OPENAI_API_KEY,
@@ -1304,12 +1306,14 @@ async function api(req, env) {
         instructions:
           'Answer questions about the supplied Torah passage. Ground the answer in that passage. State uncertainty clearly and do not invent quotations or citations.',
         input: 'Passage:\n' + passage + '\n\nQuestion:\n' + question,
-        max_output_tokens: 700,
+        max_output_tokens: budget.MAX_OUTPUT_TOKENS,
       }),
       // a slow provider must not hold the request open
       signal: AbortSignal.timeout(20000),
     }).catch(() => null);
     const out = r && r.ok ? await r.json().catch(() => null) : null;
+    // a provider that answered with an error did not bill, so the money is given back; a timeout or lost connection might have been billed, so it stays counted
+    await gate.settle(r && !r.ok ? 0 : budget.actualMicro(l, out && out.usage));
     if (!out) return fail(502, 'AI service is unavailable.');
     const answer =
       out.output_text ||

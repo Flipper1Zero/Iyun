@@ -21,6 +21,7 @@ function browser(store, { signoutFails = false } = {}) {
     removeItem: (k) => { delete store[k]; },
   };
   let me = null,
+    putFail = false,
     reloaded = false;
   const fetchStub = async (url, o = {}) => {
     const route = String(url).replace('/api/', '');
@@ -29,10 +30,12 @@ function browser(store, { signoutFails = false } = {}) {
     if (route === 'auth/me') return reply(200, { user: me });
     if (route === 'auth/signout') return signoutFails ? reply(500, { error: 'down' }) : (me = null, reply(200, {}));
     if (route.startsWith('auth/signin')) return reply(200, { user: me });
+    if (route.startsWith('state') && putFail && (o.method || 'GET') === 'PUT') return reply(503, { error: 'offline' });
     if (route.startsWith('state')) return reply(200, { items: [], value: null, ok: true });
     return reply(200, {});
   };
-  const win = { addEventListener() {}, dispatchEvent() {}, EventSource: undefined };
+  const handlers = {};
+  const win = { addEventListener(t, f) { (handlers[t] ||= []).push(f); }, dispatchEvent() {}, EventSource: undefined };
   const ctx = vm.createContext({
     window: win, localStorage: ls, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     document: { documentElement: { dataset: {}, classList: { toggle() {}, add() {}, remove() {} } }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], body: {}, createElement: () => ({}) },
@@ -40,7 +43,7 @@ function browser(store, { signoutFails = false } = {}) {
     CustomEvent: class {}, EventSource: class { addEventListener() {} close() {} }, navigator: {},
   });
   vm.runInContext(src, ctx);
-  return { cloud: () => win.IYUN_CLOUD, setMe: (u) => (me = u), reloaded: () => reloaded, store };
+  return { handlers, putFails: (v) => (putFail = v), cloud: () => win.IYUN_CLOUD, setMe: (u) => (me = u), reloaded: () => reloaded, store };
 }
 const A = { id: 'user-a', name: 'A' },
   B = { id: 'user-b', name: 'B' };
@@ -83,5 +86,73 @@ let threw = false;
 try { await c2.signOut(); } catch { threw = true; }
 ok('a failed server sign-out is reported, not hidden', threw && !br2.reloaded());
 ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] === '[1]' && store2['iyun.cloud.owner'] === 'user-a');
+
+// ---- batch 2: Golem history, merge on restore, deletion, tabs, interrupted sync ----
+{
+  const st = { 'iyun.golem.v1': '[{"q":"secret question"}]', 'iyun.recent.clearedAt': '100' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  await c.signOut();
+  ok('Golem history is gone from the browser after sign-out', st['iyun.golem.v1'] === undefined && st['iyun.recent.clearedAt'] === undefined);
+  ok('and is kept for the same account', st['iyun.stash.user-a.iyun.golem.v1'] === '[{"q":"secret question"}]');
+  b.setMe(B); await c.signIn('x', 'y');
+  ok('another account sees no Golem history', st['iyun.golem.v1'] === undefined);
+  b.setMe(A); await c.signIn('x', 'y');
+  ok('the first account gets it back', st['iyun.golem.v1'] === '[{"q":"secret question"}]' && st['iyun.recent.clearedAt'] === '100');
+}
+{
+  // guest vocabulary already exists when an account with its own saved words signs in: nothing is discarded
+  const st = { 'iyun.cloud.owner': 'user-a', 'iyun.words.v1': JSON.stringify([{ id: 'w1', head: 'א', form: 'א' }, { id: 'w2', head: 'ב', form: 'ב' }]), 'iyun.verbs.score.v1': '{"a":1,"b":2}', 'iyun.golem.v1': 'not json' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  await c.signOut(); // A's copy is set aside, browser is now a guest
+  st['iyun.words.v1'] = JSON.stringify([{ id: 'w2', head: 'ב', form: 'ב' }, { id: 'w3', head: 'ג', form: 'ג' }]);
+  st['iyun.verbs.score.v1'] = '{"b":9,"c":3}';
+  st['iyun.golem.v1'] = 'guest text';
+  b.setMe(A); await c.signIn('x', 'y');
+  const ids = JSON.parse(st['iyun.words.v1']).map((w) => w.id).sort().join();
+  ok('guest and account vocabulary are united, no duplicates', ids === 'w1,w2,w3', ids);
+  const sc = JSON.parse(st['iyun.verbs.score.v1']);
+  ok('score objects are merged, the account value wins a clash', sc.a === 1 && sc.b === 2 && sc.c === 3, JSON.stringify(sc));
+  ok("unmergeable guest data is kept aside, not deleted", st['iyun.golem.v1'] === 'not json' && st['iyun.stash.user-a.iyun.golem.v1.guest'] === 'guest text');
+}
+{
+  // account deletion removes that account's set-aside data and nothing of another account's
+  const st = { 'iyun.stash.user-a.iyun.words.v1': '[1]', 'iyun.stash.user-a.iyun.golem.v1': '[2]', 'iyun.stash.user-a.iyun.golem.v1.guest': 'g', 'iyun.stash.user-b.iyun.words.v1': '[3]', 'iyun.words.v1': '[4]', 'iyun.daf.notes': '{}', 'iyun.cloud.owner': 'user-a', 'iyun.localProfile': '{"name":"A"}' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  c.forgetAccount('user-a');
+  const left = Object.keys(st).sort().join();
+  ok('deleting account A leaves only account B\'s set-aside copy', left === 'iyun.stash.user-b.iyun.words.v1', left);
+}
+{
+  // two tabs: the tab still signed in as A must not upload A's data into B's account
+  const st = {};
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  st['iyun.daf.notes'] = '{"private":"A"}';
+  st['iyun.cloud.owner'] = 'user-b'; // another tab signed in as B
+  let threw = false;
+  try { await c.sync(); } catch { threw = true; }
+  ok('a stale tab refuses to push A data under B', threw);
+  (b.handlers.storage || []).forEach((h) => h({ key: 'iyun.cloud.owner', newValue: 'user-b' }));
+  ok('a storage event from the other tab reloads this one and drops the old user', b.reloaded() && c.user === null);
+}
+{
+  // interrupted sync: sign-out cannot complete while the save fails, nothing is lost or half cleared
+  const st = {};
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  st['iyun.daf.notes'] = '{"n":1}'; st['iyun.words.v1'] = '[1]';
+  b.putFails(true);
+  let threw = false;
+  try { await c.signOut(); } catch { threw = true; }
+  ok('sign-out with an interrupted save reports failure', threw && !b.reloaded());
+  ok('and keeps notes, words and owner', st['iyun.daf.notes'] === '{"n":1}' && st['iyun.words.v1'] === '[1]' && st['iyun.cloud.owner'] === 'user-a');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

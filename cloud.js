@@ -19,10 +19,8 @@
   // the raw localStorage text we last saw on the server for each key, push() compares against it, so only changed keys are sent
   const snapshots = new Map();
 
-  // saved on this device but never uploaded: ai conversations can be long and are private to the person who asked
-  const DEVICE_ONLY = ['iyun.golem.v1', 'iyun.recent.clearedAt'];
-  // personal content that is never synced but still belongs to one account: it is set aside under that account's id on sign-out or account change, and put back when the same account signs in again (FND-01)
-  const LOCAL_PRIVATE = ['iyun.words.v1', 'iyun.verbs.score.v1'];
+  // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own). It belongs to ONE account: on sign-out or account change it is set aside under that account's id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (FND-01)
+  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
@@ -37,8 +35,7 @@
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
         !k.startsWith(STASH) &&
-        !LOCAL_PRIVATE.includes(k) &&
-        !DEVICE_ONLY.includes(k)
+        !LOCAL_PRIVATE.includes(k)
       )
         result.push(k);
     }
@@ -52,24 +49,70 @@
       localStorage.removeItem(k);
     });
   }
+  // joins what is already on this device (usually a guest's) with the account's own set-aside copy so neither is thrown away: lists are united without duplicates (words by id), plain objects are merged with the account's values winning, numbers keep the larger, anything else keeps the account's copy and the guest's goes to <key>.guest
+  function mergePrivate(key, mine, guest) {
+    let a, b;
+    try {
+      a = JSON.parse(mine);
+      b = JSON.parse(guest);
+    } catch {
+      return { value: mine, spill: guest };
+    }
+    if (Array.isArray(a) && Array.isArray(b)) {
+      const id = (x) => (x && typeof x === 'object' && typeof x.id === 'string' ? 'id:' + x.id : JSON.stringify(x));
+      const seen = new Set(a.map(id));
+      const out = a.concat(b.filter((x) => !seen.has(id(x))));
+      return { value: JSON.stringify(key === 'iyun.words.v1' ? out.slice(-500) : out) };
+    }
+    if (typeof a === 'number' && typeof b === 'number') return { value: JSON.stringify(Math.max(a, b)) };
+    const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+    if (obj(a) && obj(b)) return { value: JSON.stringify({ ...b, ...a }) };
+    return { value: mine, spill: guest };
+  }
   function restorePrivate(owner) {
     LOCAL_PRIVATE.forEach((k) => {
       const s = STASH + owner + '.' + k,
-        v = localStorage.getItem(s);
-      // never overwrite what is already here, a guest's words are adopted by the account that signs in first
-      if (v != null && localStorage.getItem(k) == null) localStorage.setItem(k, v);
+        mine = localStorage.getItem(s);
+      if (mine == null) return;
+      const live = localStorage.getItem(k);
+      if (live == null || live === mine) localStorage.setItem(k, mine);
+      else {
+        const m = mergePrivate(k, mine, live);
+        localStorage.setItem(k, m.value);
+        if (m.spill != null) localStorage.setItem(s + '.guest', m.spill);
+      }
       localStorage.removeItem(s);
     });
   }
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
-    // device-only keys belong to the previous person too, so they go with the synced ones
     if (previous && previous !== user.id) {
-      keys().concat(DEVICE_ONLY).forEach((k) => localStorage.removeItem(k));
+      keys().forEach((k) => localStorage.removeItem(k));
       stashPrivate(previous);
     }
     localStorage.setItem('iyun.cloud.owner', user.id);
     restorePrivate(user.id);
+  }
+  // account deletion: removes everything this browser holds for that account (live copies, set-aside copies) and the device profile, but leaves other accounts' set-aside copies alone
+  cloud.forgetAccount = function (id) {
+    const own = STASH + id + '.';
+    const all = [];
+    for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+    all
+      .filter((k) => k && k.startsWith('iyun.') && (!k.startsWith(STASH) || k.startsWith(own)))
+      .forEach((k) => localStorage.removeItem(k));
+  };
+  // another tab signed in as someone else or out: this tab must not keep acting as the old account
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'iyun.cloud.owner' && cloud.user && e.newValue !== cloud.user.id) {
+      cloud.user = null;
+      cloud.events?.close();
+      location.reload();
+    }
+  });
+  // a save is only sent while this browser still belongs to the signed-in account (another tab may have switched it)
+  function stillOwner() {
+    return !cloud.user || localStorage.getItem('iyun.cloud.owner') === cloud.user.id;
   }
   // calls the sync server and resolves with the parsed json, rejects with the server's error message, an empty or non-json body counts as an empty object
   async function request(route, options = {}) {
@@ -96,6 +139,7 @@
   }
   // uploads one key (values that arent json go up as plain strings) for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
   async function putState(key, raw) {
+    if (!stillOwner()) throw new Error('The account on this browser changed. Reload the page.');
     let value;
     try {
       value = JSON.parse(raw);

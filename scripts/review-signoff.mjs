@@ -1,4 +1,5 @@
 // marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json where the file looks like {"tractate":"Yoma","daf":"77a","reviewer":"Name","reviewedAt":"2026-11-24"} it refuses if the daf isn't a draft, the reviewer name is missing, or the text no longer matches the draft, a sign-off means a person really checked the ranges and explanations, so only run it for your own review
+import { recordChecksum } from './publish-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -41,6 +42,7 @@ record.version = (record.version || 1) + 1;
 // validate after the status change so a stale text hash is caught before we write
 const check = api.IYUN_ANNOTATION.validate(text, record);
 if (check.errors.length) throw Error('Cannot sign off: ' + check.errors.join('; '));
+record.reviewedChecksum = recordChecksum(record); // what the reviewer approved; any later edit breaks it and the daf stops shipping
 fs.writeFileSync(annotationFile + '.tmp', JSON.stringify(data, null, 2) + '\n');
 fs.renameSync(annotationFile + '.tmp', annotationFile);
 appendEvent({
@@ -51,5 +53,6 @@ appendEvent({
   at: date,
   annotationVersion: record.version,
   textHash: record.textHash,
+  checksum: record.reviewedChecksum,
 });
 console.log('Signed off', signoff.tractate, signoff.daf, 'by', reviewer, date);

@@ -15,6 +15,7 @@
     "build:search": "node scripts/build-search-index.mjs",
     "build:oshb": "node scripts/fetch-oshb.mjs && node scripts/build-oshb.mjs .oshb-src",
     "build:packs": "node scripts/build-pack-list.mjs",
+    "build:rights": "node scripts/build-rights-manifest.mjs",
     "build:review-index": "node scripts/build-annotation-index.mjs",
     "annotations:signoff": "node scripts/review-signoff.mjs",
     "annotations:record": "node scripts/review-record.mjs",
@@ -88,8 +89,10 @@
     "test:home": "node scripts/home-test.mjs",
     "test:glossary-quiz": "node scripts/glossary-quiz-test.mjs",
     "test:punctuation": "node scripts/punctuation-test.mjs",
+    "test:rights": "node scripts/rights-lib-test.mjs",
     "test:publish-policy": "node scripts/publish-policy-test.mjs",
     "test:isolation": "node scripts/account-isolation-test.mjs",
+    "test:worker-ai": "node scripts/worker-ai-test.mjs",
     "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs"
   },
   "devDependencies": {

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { annotationPublishable, punctuationPublishable } from './publish-policy.mjs';
+import { buildManifest } from './build-rights-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -39,6 +40,8 @@ for (const f of fs.readdirSync(root))
 // public build policy (scripts/publish-policy.mjs, a positive allowlist): only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 let withheld = 0;
+const ledgerFile = path.join(root, 'annotations', 'review-ledger.json'),
+  ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { events: [] };
 function putAnnotations() {
   const dir = path.join(root, 'annotations');
   if (!fs.existsSync(dir)) return 0;
@@ -54,7 +57,7 @@ function putAnnotations() {
     }
     const kept = {};
     for (const [daf, rec] of Object.entries(data.dapim))
-      if (annotationPublishable(rec)) kept[daf] = rec;
+      if (annotationPublishable(rec, { tractate: data.tractate, daf, ledger })) kept[daf] = rec;
       else withheld++;
     if (!Object.keys(kept).length) continue;
     const to = path.join(dist, rel);
@@ -82,10 +85,56 @@ function putPunctuation() {
   fs.writeFileSync(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
   return shipped.length;
 }
+// FND-03: the public build only ships editions whose rights are known and allowed (scripts/rights-lib.mjs). A book whose Hebrew is not cleared is removed from dist together with every pointer to it, a book whose English is not cleared loses only the English. IYUN_RIGHTS_POLICY=open also drops non-commercial editions.
+let rights = null;
+function applyRights() {
+  const tdir = path.join(dist, 'texts');
+  if (!fs.existsSync(path.join(tdir, 'b'))) return null;
+  const m = buildManifest(path.join(root, 'texts'));
+  const gone = new Set();
+  for (const [slug, d] of Object.entries(m.books)) {
+    const f = path.join(tdir, 'b', slug + '.json');
+    if (d.action === 'withhold') {
+      fs.rmSync(f, { force: true });
+      gone.add(slug);
+    } else if (d.action === 'strip-en') {
+      const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+      delete rec.en;
+      delete rec.enV;
+      rec.enWithheld = true;
+      fs.writeFileSync(f, JSON.stringify(rec));
+    }
+  }
+  const nf = path.join(tdir, 'names.json');
+  if (gone.size && fs.existsSync(nf)) {
+    const n = JSON.parse(fs.readFileSync(nf, 'utf8')),
+      goneTitles = new Set(Object.entries(n.books || {}).filter(([, s]) => gone.has(s)).map(([t]) => t));
+    for (const t of goneTitles) delete n.books[t];
+    for (const [a, s] of Object.entries(n.aliases || {})) if (gone.has(s)) delete n.aliases[a];
+    for (const [k, v] of Object.entries(n.names || {})) if (goneTitles.has(v.title) || goneTitles.has(v.ref)) delete n.names[k];
+    for (const [k, list] of Object.entries(n.commentaries || {}))
+      n.commentaries[k] = list.filter((t) => !goneTitles.has(t));
+    fs.writeFileSync(nf, JSON.stringify(n));
+    const cf = path.join(tdir, 'commentary-index.json');
+    if (fs.existsSync(cf)) {
+      const ci = JSON.parse(fs.readFileSync(cf, 'utf8'));
+      for (const [k, list] of Object.entries(ci)) ci[k] = list.filter((x) => !goneTitles.has(x.t));
+      fs.writeFileSync(cf, JSON.stringify(ci));
+    }
+  }
+  // the public copy of the manifest: what each shipped edition is and under which license (attribution), withheld books are listed by title only
+  const pub = { policy: m.policy, counts: m.counts, books: {} };
+  for (const [slug, d] of Object.entries(m.books))
+    pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
+  fs.writeFileSync(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
+  return m.counts;
+}
 const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   texts = putDir('texts'),
   annotations = putAnnotations(),
   punctuation = putPunctuation();
+rights = applyRights();
+if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'allow-nc') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
   'dist ready:',
