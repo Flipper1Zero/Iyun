@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Test yourself · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="A short test made from your own cards. You mark your own answers, and the test does not change your review schedule. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/selftest.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Test yourself · Iyun"><meta property="og:description" content="A short test made from your own cards. You mark your own answers, and the test does not change your review schedule. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/selftest.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Test yourself · Iyun"><meta name="twitter:description" content="A short test made from your own cards. You mark your own answers, and the test does not change your review schedule. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Test yourself</h1>
+      <p>
+        A short test made from your own Chazarah cards. You see the front, think of the answer, then show it and
+        mark whether you knew it. You mark your own answers, the site does not grade them, and a test does not
+        change when your cards come back for review. Results stay on this device.
+      </p>
+      <section id="st-setup" aria-labelledby="st-setup-h">
+        <h2 id="st-setup-h">Set up a test</h2>
+        <p id="st-pool" role="status"></p>
+        <p>
+          <label for="st-kind">Cards</label>
+          <select id="st-kind"></select>
+        </p>
+        <p>
+          <label for="st-count">Number of cards</label>
+          <select id="st-count">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+            <option>30</option>
+          </select>
+        </p>
+        <p>
+          <button type="button" class="btn" id="st-start">Start</button>
+          <button type="button" class="btn secondary" id="st-weak" hidden>Practise what I missed</button>
+        </p>
+      </section>
+      <section id="st-run" aria-labelledby="st-run-h" hidden>
+        <h2 id="st-run-h">Question <span id="st-n"></span></h2>
+        <p id="st-front" dir="auto" class="st-card"></p>
+        <p id="st-back" dir="auto" class="st-card" hidden></p>
+        <p>
+          <button type="button" class="btn" id="st-show">Show the answer</button>
+          <button type="button" class="btn" id="st-known" hidden>I knew it</button>
+          <button type="button" class="btn secondary" id="st-missed" hidden>I missed it</button>
+        </p>
+      </section>
+      <section id="st-done" aria-labelledby="st-done-h" hidden>
+        <h2 id="st-done-h">Result</h2>
+        <p id="st-score" role="status"></p>
+        <ul id="st-miss"></ul>
+        <p><button type="button" class="btn secondary" id="st-again">Set up another test</button></p>
+      </section>
+      <section aria-labelledby="st-hist-h">
+        <h2 id="st-hist-h">Earlier tests</h2>
+        <ul id="st-hist"></ul>
+        <p><button type="button" class="btn secondary" id="st-clear">Clear earlier tests</button></p>
+      </section>
+      <p><a href="chazarah.html">Go to Chazarah to review your cards</a></p>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="words.js"></script>
+    <script src="vendor/ts-fsrs.umd.js"></script>
+    <script src="chazarah.js"></script>
+    <script src="selftest.js"></script>
+    <script src="selftest-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

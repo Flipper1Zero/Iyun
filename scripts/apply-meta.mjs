@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'selftest.html': {
+    title: 'Test yourself · Iyun',
+    desc:
+      'A short test made from your own cards. You mark your own answers, and the test does not change your review schedule.' +
+      UNOFFICIAL,
+  },
   'chiddush.html': {
     title: 'Chiddush builder · Iyun',
     desc:
