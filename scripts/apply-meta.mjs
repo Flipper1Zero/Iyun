@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'plans.html': {
+    title: 'Learning plans · Iyun',
+    desc:
+      'Choose a tractate, a pace and a start day, and see today\'s portion, the day you would finish and how far ahead or behind you are.' +
+      UNOFFICIAL,
+  },
   'about.html': {
     title: 'About · Iyun',
     desc:

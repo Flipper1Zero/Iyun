@@ -106,6 +106,8 @@ jobs:
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
         run: npm run test:layers
+      - name: Learning plans (schedule, finishing day, standing)
+        run: npm run test:plans
       - name: Publication allowlist (FND-03)
         run: npm run test:publish-policy
       - name: Daf jump parser tests
@@ -330,6 +332,8 @@ jobs:
         run: npm run test:related-ui
       - name: Word Lab page
         run: npm run test:wordlab
+      - name: Learning plans page (make, today, standing, remove, phone width)
+        run: npm run test:plans-ui
       - name: Chazarah page (add, review, undo, phone width)
         run: npm run test:chazarah-page
       - name: Home page (daily cards, featured pages, library)

@@ -38,7 +38,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | LRN-06 Kashyos & Terutzim / Chiddush Builder | P2 | RDR-05 | none | Not started |
 | LRN-07 Test prep / practice bechina | P2 | LRN-01 | none | Not started |
 | LRN-08 Learn How to Learn | P2 | educators | none | Awaiting editorial approval (needs educator-authored lesson) |
-| LRN-09 Learning plans / seder / siyum | P2 | LRN-01 | `progress.js`, `learning-cycles.js` | Not started |
+| LRN-09 Learning plans / seder / siyum | P2 | LRN-01 | `progress.js`, `learning-cycles.js` | Partially built | `plans.html`: a tractate, start amud, pace and start day give today's portion, a finishing day and an ahead or behind read from the amudim marked learned, a catch up pace, Shabbat rest optional; plans kept on this device only (`iyun.plans.v1`, adopt or set aside like words); `test:plans` (unit), `test:plans-ui` (browser). Not built: seder or siyum groups, yom tov and fast days skipped, reminders, plans for books other than Bavli tractates |
 | LRN-10 Daily Learning Hub | P2 | | `learning-cycles.js`, `jewish-calendar.js`, calendar snapshot, `cycles-test`, `calendar-test` | Existing, unverified vs spec (Rambam 1/3 grouping, Chitas to check) |
 | LRN-11 Journal / knowledge map | P3 | RDR-05 | none | Not started |
 

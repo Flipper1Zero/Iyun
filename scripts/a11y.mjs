@@ -42,6 +42,7 @@ const pages = [
   '/verbs.html',
   '/chazarah.html',
   '/wordlab.html',
+  '/plans.html',
   '/compare.html?a=book.html%3Fname%3DBereishit%26category%3DTanach&b=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a',
   '/review.html',
   '/review.html?tractate=Berakhot&daf=2a',
