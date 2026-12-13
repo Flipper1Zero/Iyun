@@ -153,10 +153,10 @@
     key.appendChild(kl);
     key.hidden = !$('ws-withkey').checked;
     var p = W.problems(model()),
-      ul2 = $('ws-problems');
-    ul2.textContent = '';
+      box = $('ws-problems');
+    box.textContent = '';
     p.forEach(function (x) {
-      ul2.appendChild(el('li', null, x));
+      box.appendChild(el('p', null, x));
     });
   }
   function load(w) {

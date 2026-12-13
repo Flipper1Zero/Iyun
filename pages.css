@@ -1296,11 +1296,13 @@ body.iy.page .quiz-own {
 .ws-line { border-bottom: 1px solid currentColor; height: 1.8em; margin-top: 0.2em; }
 .ws-q { margin: 1em 0; }
 .ws-q textarea, .ws-q input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
+#ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
 #ws-sheet, #ws-key { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; color: #000; }
 @media print {
   .ws-page .page-main > :not(#ws-print-area) { display: none !important; }
   .ws-page #ws-preview-h { display: none; }
-  #ws-sheet, #ws-key { border: 0; padding: 0; }
+  #ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
+#ws-sheet, #ws-key { border: 0; padding: 0; }
   #ws-key { break-before: page; }
   #ws-key[hidden] { display: none !important; }
 }
