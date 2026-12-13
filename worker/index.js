@@ -1,5 +1,6 @@
 // cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in D1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the R2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../progress.js';
+import { limited, reserveAi } from './limits.js';
 import shiur from '../shiur.js';
 const enc = new TextEncoder();
 // small helpers: json responses, hex and base64url encoding, hashing and random tokens, invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
@@ -91,25 +92,6 @@ async function startSession(env, u) {
         COOKIE + '=' + token + '; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000; Secure',
     }
   );
-}
-// rate limiter kept in D1, returns true when the caller is over the limit, pass `who` to count by something other than the client ip
-async function limited(env, req, scope, max = 12, windowMs = 60000, who) {
-  const key = scope + ':' + (who || req.headers.get('cf-connecting-ip') || 'local'),
-    now = Date.now();
-  await env.DB.prepare('DELETE FROM attempts WHERE key=? AND ts<?')
-    .bind(key, now - windowMs)
-    .run();
-  // occasionally delete old rows for every key, so the table does not grow without limit
-  if (Math.random() < 0.02)
-    await env.DB.prepare('DELETE FROM attempts WHERE ts<?')
-      .bind(now - 3600000)
-      .run();
-  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM attempts WHERE key=?')
-    .bind(key)
-    .first();
-  if (n >= max) return true;
-  await env.DB.prepare('INSERT INTO attempts(key,ts) VALUES(?,?)').bind(key, now).run();
-  return false;
 }
 const bad = (m) => Object.assign(Error(m), { status: 400 });
 // sheets are stored as plain text b/c the client renders them with textContent, passage links are limited to our own book and gemara pages, so a sheet cannot send readers elsewhere
@@ -1300,9 +1282,6 @@ async function api(req, env) {
   // optional ai answer about a passage, off unless OPENAI_API_KEY is set
   if (p === '/api/ai' && m === 'POST') {
     if (!env.OPENAI_API_KEY) return fail(503, 'AI is not configured on this server.');
-    // every answer is billed to the site's key, so each signed-in user gets a small hourly allowance
-    if (await limited(env, req, 'ai', 20, 3600e3, u.id))
-      return fail(429, 'You have asked a lot of questions this hour. Try again in a little while.');
     const d = await body(req),
       question = String(d.question || '')
         .trim()
@@ -1311,6 +1290,9 @@ async function api(req, env) {
         .trim()
         .slice(0, 12000);
     if (!question || !passage) return fail(400, 'Provide a question and passage.');
+    // every answer is billed to the site's key: hourly allowance per user plus a daily site budget, counted before the call
+    const hold = await reserveAi(env, req, u.id);
+    if (hold) return fail(hold.status, hold.message);
     const r = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: {
@@ -1324,9 +1306,11 @@ async function api(req, env) {
         input: 'Passage:\n' + passage + '\n\nQuestion:\n' + question,
         max_output_tokens: 700,
       }),
-    });
-    const out = await r.json();
-    if (!r.ok) return fail(502, 'AI service is unavailable.');
+      // a slow provider must not hold the request open
+      signal: AbortSignal.timeout(20000),
+    }).catch(() => null);
+    const out = r && r.ok ? await r.json().catch(() => null) : null;
+    if (!out) return fail(502, 'AI service is unavailable.');
     const answer =
       out.output_text ||
       (out.output || [])

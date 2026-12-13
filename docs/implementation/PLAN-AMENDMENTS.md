@@ -1,0 +1,9 @@
+# Amendments to Master Plan v2.1 (local; the Google Doc has NOT been edited)
+
+Paste these into the online document when convenient.
+
+## 2026-12-13
+- **C2 (account isolation):** current `cloud.js` already removes synced keys and device-only keys when a different account signs in and on sign-out. The surviving leak was the two never-synced keys `iyun.words.v1` and `iyun.verbs.score.v1`. Fixed (per-account stash). Plan statement "no production exploit proven" stands; not reproduced against production.
+- **FND-02:** Worker limiter was check-then-insert; replaced by an atomic single-statement reservation, plus a site-wide daily budget and a 20 s provider timeout, in both Node and Worker. The old 2% cleanup (rows older than 1 h) would have erased any daily budget; cleanup now keeps 25 h.
+- **FND-03:** annotation publication was a denylist (`status !== 'draft'`); now an allowlist requiring `status==='reviewed'` and a named reviewer.
+- Corpus size: the 5,349 Bavli dapim figure is only the annotation set; the project corpus also includes Yerushalmi and ~2,000 books (see README, docs/LICENSES.md).

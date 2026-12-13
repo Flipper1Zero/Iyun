@@ -1361,8 +1361,6 @@ async function publishLive(req, res, u) {
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
   // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
-  if (!limiter('ai:' + u.id, 20, 3600e3))
-    return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
   const d = await body(req),
     question = String(d.question || '')
       .trim()
@@ -1371,6 +1369,17 @@ async function askAi(req, res, u) {
       .trim()
       .slice(0, 12000);
   if (!question || !passage) return error(res, 400, 'Provide a question and passage.');
+  // hourly allowance per user plus a daily budget for the whole server, both counted before the call (same numbers and settings as the Worker, FND-02)
+  const perUser = Math.max(0, parseInt(process.env.AI_USER_PER_HOUR, 10) || 20),
+    perDay = Math.max(0, parseInt(process.env.AI_SITE_PER_DAY, 10) || 300);
+  if (!limiter('ai:' + u.id, perUser, 3600e3))
+    return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
+  if (!limiter('ai-site', perDay, 86400e3)) {
+    // the call will not happen, so the person's slot is given back
+    const mine = attempts.get('ai:' + u.id);
+    mine?.pop();
+    return error(res, 503, 'The AI helper has reached its limit for today. Search and reading still work.');
+  }
   const response = await fetch('https://api.openai.com/v1/responses', {
     method: 'POST',
     headers: {
@@ -1384,9 +1393,11 @@ async function askAi(req, res, u) {
       input: 'Passage:\n' + passage + '\n\nQuestion:\n' + question,
       max_output_tokens: 700,
     }),
-  });
-  const out = await response.json();
-  if (!response.ok) return error(res, 502, 'AI service is unavailable.');
+    // a slow provider must not hold the request open
+    signal: AbortSignal.timeout(20000),
+  }).catch(() => null);
+  const out = response && response.ok ? await response.json().catch(() => null) : null;
+  if (!out) return error(res, 502, 'AI service is unavailable.');
   return send(res, 200, { answer: answerText(out) || 'No answer returned.' });
 }
 

@@ -21,6 +21,9 @@
 
   // saved on this device but never uploaded: ai conversations can be long and are private to the person who asked
   const DEVICE_ONLY = ['iyun.golem.v1', 'iyun.recent.clearedAt'];
+  // personal content that is never synced but still belongs to one account: it is set aside under that account's id on sign-out or account change, and put back when the same account signs in again (FND-01)
+  const LOCAL_PRIVATE = ['iyun.words.v1', 'iyun.verbs.score.v1'];
+  const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
     const result = [];
@@ -33,8 +36,8 @@
         k !== 'iyun.localProfile' &&
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
-        k !== 'iyun.words.v1' &&
-        k !== 'iyun.verbs.score.v1' &&
+        !k.startsWith(STASH) &&
+        !LOCAL_PRIVATE.includes(k) &&
         !DEVICE_ONLY.includes(k)
       )
         result.push(k);
@@ -42,11 +45,31 @@
     return result;
   }
   // a browser holds one account's data at a time, if a different account signs in, the previous person's synced keys are removed before anything is pulled down
+  function stashPrivate(owner) {
+    LOCAL_PRIVATE.forEach((k) => {
+      const v = localStorage.getItem(k);
+      if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
+      localStorage.removeItem(k);
+    });
+  }
+  function restorePrivate(owner) {
+    LOCAL_PRIVATE.forEach((k) => {
+      const s = STASH + owner + '.' + k,
+        v = localStorage.getItem(s);
+      // never overwrite what is already here, a guest's words are adopted by the account that signs in first
+      if (v != null && localStorage.getItem(k) == null) localStorage.setItem(k, v);
+      localStorage.removeItem(s);
+    });
+  }
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
     // device-only keys belong to the previous person too, so they go with the synced ones
-    if (previous && previous !== user.id) keys().concat(DEVICE_ONLY).forEach((k) => localStorage.removeItem(k));
+    if (previous && previous !== user.id) {
+      keys().concat(DEVICE_ONLY).forEach((k) => localStorage.removeItem(k));
+      stashPrivate(previous);
+    }
     localStorage.setItem('iyun.cloud.owner', user.id);
+    restorePrivate(user.id);
   }
   // calls the sync server and resolves with the parsed json, rejects with the server's error message, an empty or non-json body counts as an empty object
   async function request(route, options = {}) {
@@ -258,11 +281,13 @@
   // pushes any unsaved changes, ends the session, then clears this browser's synced data so the next person starts clean, reloads so the page forgets the old data
   cloud.signOut = async function () {
     await push();
+    const owner = cloud.user?.id || localStorage.getItem('iyun.cloud.owner');
     await request('auth/signout', { method: 'POST', body: '{}' });
     cloud.user = null;
     cloud.events?.close();
     cloud.events = null;
     keys().forEach((k) => localStorage.removeItem(k));
+    if (owner) stashPrivate(owner);
     localStorage.removeItem('iyun.cloud.owner');
     location.reload();
   };

@@ -1,6 +1,7 @@
 // assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { annotationPublishable, punctuationPublishable } from './publish-policy.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -35,7 +36,7 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
-// public build policy: draft (not yet human-reviewed) annotations are not shipped, per-daf records whose status is 'draft' are dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
+// public build policy (scripts/publish-policy.mjs, a positive allowlist): only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 let withheld = 0;
 function putAnnotations() {
@@ -53,7 +54,7 @@ function putAnnotations() {
     }
     const kept = {};
     for (const [daf, rec] of Object.entries(data.dapim))
-      if (rec && rec.status !== 'draft') kept[daf] = rec;
+      if (annotationPublishable(rec)) kept[daf] = rec;
       else withheld++;
     if (!Object.keys(kept).length) continue;
     const to = path.join(dist, rel);
@@ -72,7 +73,7 @@ function putPunctuation() {
     if (!f.endsWith('.json') || f === 'index.json') continue;
     const rel = path.join('punctuation', f);
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-    if (!includeDrafts && data.reviewed !== true) continue;
+    if (!includeDrafts && !punctuationPublishable(data)) continue;
     put(rel);
     shipped.push(f.replace(/\.json$/, ''));
   }

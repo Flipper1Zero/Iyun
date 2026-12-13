@@ -88,6 +88,12 @@ jobs:
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
         run: npm run test:api
+      - name: Account isolation (FND-01)
+        run: npm run test:isolation
+      - name: AI budget and atomic limits (FND-02)
+        run: npm run test:ai-budget
+      - name: Publication allowlist (FND-03)
+        run: npm run test:publish-policy
       - name: Daf jump parser tests
         run: npm run test:jump
       - name: Source sheet draft tests

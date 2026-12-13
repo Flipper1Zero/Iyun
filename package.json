@@ -87,7 +87,10 @@
     "test:account": "node scripts/account-test.mjs",
     "test:home": "node scripts/home-test.mjs",
     "test:glossary-quiz": "node scripts/glossary-quiz-test.mjs",
-    "test:punctuation": "node scripts/punctuation-test.mjs"
+    "test:punctuation": "node scripts/punctuation-test.mjs",
+    "test:publish-policy": "node scripts/publish-policy-test.mjs",
+    "test:isolation": "node scripts/account-isolation-test.mjs",
+    "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",
