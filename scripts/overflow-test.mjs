@@ -65,6 +65,7 @@ const PAGES = [
   'selftest.html',
   'worksheet.html',
   'lesson.html',
+  'present.html',
   'privacy.html',
   'terms.html',
 ];

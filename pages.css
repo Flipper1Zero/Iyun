@@ -1318,3 +1318,13 @@ body.iy.page .quiz-own {
   .lesson-page #ls-preview-h { display: none; }
   #ls-preview { border: 0; padding: 0; }
 }
+
+/* presentation view: large readable blocks, a marked block stays visible on a projector */
+.pr-bar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin-bottom: 1em; }
+.pr-blocks { padding-inline-start: 1.5em; line-height: 1.5; }
+.pr-block { margin: 0.8em 0; padding: 0.4em 0.6em; border-radius: 6px; cursor: pointer; }
+.pr-text { white-space: pre-wrap; }
+.pr-mark { outline: 4px solid currentColor; outline-offset: 2px; }
+.present-page #pr-stage:fullscreen { background: var(--bg, #050a31); color: var(--ink, #fff); overflow: auto; padding: 1.5em; }
+@media (prefers-reduced-motion: no-preference) { .pr-new { animation: pr-in 0.25s ease-out; } }
+@keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }

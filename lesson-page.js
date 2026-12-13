@@ -200,6 +200,7 @@
   }
   function load(l) {
     cur = l ? l.id : newId();
+    $('ls-present').href = 'present.html?id=' + encodeURIComponent(cur);
     blocks = l ? JSON.parse(JSON.stringify(l.blocks)) : [];
     $('ls-title').value = l ? l.title : '';
     say('');
@@ -257,7 +258,7 @@
     e.preventDefault();
     say(
       S.save(localStorage, model())
-        ? 'Saved on this device.'
+        ? 'Saved on this device. You can present it now.'
         : 'Write a title or add a block first.'
     );
     renderList();

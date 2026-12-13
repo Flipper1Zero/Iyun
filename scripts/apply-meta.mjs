@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'present.html': {
+    title: 'Present a shiur · Iyun',
+    desc:
+      'Show the student copy of a lesson on a screen or projector, one block at a time, with larger text, full screen and keyboard keys. Teacher notes never appear.' +
+      UNOFFICIAL,
+  },
   'lesson.html': {
     title: 'Shiur builder · Iyun',
     desc:
