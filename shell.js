@@ -358,9 +358,40 @@
     else onReady();
   }
 
+  function loadAccountScript() {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'cloud.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
   function bindAccount() {
     var cloud = window.IYUN_CLOUD;
-    if (!cloud || !cloud.ready) return;
+    if (!cloud || !cloud.ready) {
+      // pages like About, Contact and Terms do not load the account script, so a remembered name would sit there as a dead button, the first tap loads the script and then opens the menu
+      var first = $('signIn');
+      if (!first || !rememberedName()) return;
+      first.addEventListener('click', function opener(e) {
+        if (window.IYUN_CLOUD && window.IYUN_CLOUD.ready && first.onclick) return;
+        e.preventDefault();
+        first.removeEventListener('click', opener);
+        loadAccountScript()
+          .then(function () {
+            bindAccount();
+            return window.IYUN_CLOUD.ready;
+          })
+          .then(function (c) {
+            if (c && c.user) toggleAccountMenu(first, c);
+            else location.href = 'index.html#signin';
+          })
+          .catch(function () {
+            location.href = 'index.html#signin';
+          });
+      });
+      return;
+    }
     cloud.ready.then(function (c) {
       var btn = $('signIn');
       if (!btn) return;
@@ -522,9 +553,7 @@
     close.type = 'button';
     close.setAttribute('aria-label', 'Close settings');
     close.innerHTML = ICON('close');
-    close.onclick = function () {
-      dialog.close();
-    };
+    close.onclick = closeSettings;
     head.append(h, close);
     var intro = el('p', null, 'These preferences apply immediately and are saved on this device. Reading text size, fonts and commentary layout are set inside each reader.');
     dialog.append(head, intro);
@@ -643,7 +672,12 @@
       if (e.target !== dialog) return;
       var r = dialog.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        dialog.close();
+        closeSettings();
+    });
+    // Escape goes through the same slide-out as the X button
+    dialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeSettings();
     });
     dialog.addEventListener('close', function () {
       var s = $('setStatus');
@@ -717,6 +751,29 @@
       host.append(s);
       s.classList.toggle('hidden', prefs.hidden.indexOf(k) >= 0);
     });
+  }
+  // the panel slides out before it closes, b/c dialog.close() removes it in the same frame, a second press while it is leaving does nothing
+  function closeSettings() {
+    if (!dialog || !dialog.open) return;
+    if (dialog.classList.contains('closing')) return;
+    if (!(window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed()) || !dialog.animate) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add('closing');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      dialog.classList.remove('closing');
+      dialog.close();
+    }
+    dialog.addEventListener('animationend', function onEnd(e) {
+      if (e.target !== dialog) return;
+      dialog.removeEventListener('animationend', onEnd);
+      finish();
+    });
+    setTimeout(finish, 420);
   }
   function openSettings() {
     if (!dialog) {

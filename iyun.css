@@ -2458,6 +2458,20 @@ body.iy .full-rows span > small {
   }
 }
 
+@keyframes iy-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(44px);
+  }
+}
+
+@keyframes iy-slide-out-rtl {
+  to {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+}
+
 @keyframes iy-slide-rtl {
   from {
     opacity: 0;
@@ -2605,6 +2619,28 @@ body.iy .full-rows span > small {
   }
   html[dir=rtl][data-ui-motion=on] body.iy #settingsDialog[open] {
     animation-name: iy-slide-rtl;
+  }
+  html[data-ui-motion=on] body.iy #settingsDialog[open]::backdrop {
+    animation: iy-fade .3s ease-out;
+  }
+  html[data-ui-motion=on] body.iy #settingsDialog.closing {
+    animation: iy-slide-out .26s cubic-bezier(.4, 0, .8, .6) forwards;
+  }
+  html[dir=rtl][data-ui-motion=on] body.iy #settingsDialog.closing {
+    animation-name: iy-slide-out-rtl;
+  }
+  html[data-ui-motion=on] body.iy #settingsDialog.closing::backdrop {
+    animation: iy-fade-out .26s ease-in forwards;
+  }
+  /* the X turns a quarter on hover and again as the panel leaves */
+  html[data-ui-motion=on] body.iy #settingsDialog .modal-head .iconbutton svg {
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1.25);
+  }
+  html[data-ui-motion=on] body.iy #settingsDialog .modal-head .iconbutton:hover svg {
+    transform: rotate(90deg);
+  }
+  html[data-ui-motion=on] body.iy #settingsDialog .modal-head .iconbutton:active svg, html[data-ui-motion=on] body.iy #settingsDialog.closing .modal-head .iconbutton svg {
+    transform: rotate(180deg) scale(.82);
   }
   html[data-ui-motion=on] body.iy.iy-theming, html[data-ui-motion=on] body.iy.iy-theming *, html[data-ui-motion=on] body.iy.iy-theming *::before {
     transition: background-color .38s ease, color .38s ease, border-color .38s ease, fill .38s ease, stroke .38s ease, box-shadow .38s ease !important;

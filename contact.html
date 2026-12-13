@@ -21,10 +21,6 @@
     <script src="shell.js"></script>
     <main id="main" class="page-main contact-page">
       <h1>Contact</h1>
-      <p>
-        Write to the people who run Iyun: a question, a mistake in a text, a bug, an idea, or help with
-        your account. Your message goes to the site operator only. It is not shown to anyone else.
-      </p>
       <form class="card contact-card" id="contactForm">
         <label for="contactKind">What is this about?</label>
         <select id="contactKind">
@@ -40,10 +36,6 @@
         <textarea id="contactMsg" rows="6" maxlength="3000" required></textarea>
         <label for="contactReply">How can we reach you? (optional)</label>
         <input id="contactReply" type="text" maxlength="200" autocomplete="off" />
-        <p class="small">
-          Add an email address if you would like a reply. Without one we cannot answer you. Please do
-          not send a password.
-        </p>
         <p class="contact-actions">
           <button class="btn" id="contactSend" type="submit">Send message</button>
           <span id="contactStatus" role="status" class="small"></span>

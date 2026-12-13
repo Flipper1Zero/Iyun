@@ -145,7 +145,101 @@
       return BY_KEY[k.slice(1)];
     return null;
   }
-  var api = { ENTRIES: ENTRIES, key: key, find: find };
+  // the practice game checks a typed meaning loosely, b/c someone who knows the word will not type the glossary's exact wording, "its obvious", "it is obvious" and "obvious" are all right for פשיטא
+  var STOP = 'a an the is are was were be been being to of it its this that these those very really quite just also do does did'.split(' ');
+  var NEGATIONS = ['not', 'no', 'never', 'without', 'cannot'];
+  // words that may be left out, "what is the reason" is also right as "the reason", and "for it was taught" as "it was taught"
+  var OPTIONAL = ['what', 'how', 'why', 'who', 'when', 'where', 'which', 'as', 'for'];
+  var SYNONYMS = { hard: 'difficult', maybe: 'perhaps', clear: 'obvious', evident: 'obvious' };
+  function words(text) {
+    return String(text || '')
+      .toLowerCase()
+      .replace(/[’‘`]/g, "'")
+      .replace(/\b(it|that|what|there|who|he|she|here)'s\b/g, '$1 is')
+      .replace(/\blet's\b/g, 'let us')
+      .replace(/\bcannot\b/g, 'can not')
+      .replace(/n't\b/g, ' not')
+      .replace(/[^a-z ]+/g, ' ')
+      // "there is" and "there" are two different words in the glossary, so the pair is kept as one word
+      .replace(/\bthere is\b/g, 'thereis')
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+  // a light stem so refuted, refutation and refute meet, and plurals and -ing forms too
+  function stem(w) {
+    if (SYNONYMS[w]) w = SYNONYMS[w];
+    if (NEGATIONS.indexOf(w) >= 0 || w === 'thereis' || w.length <= 3) return w;
+    return w.replace(/(ations?|ation|ings?|ing|ed|es|s|ly|e)$/, '') || w;
+  }
+  function content(text) {
+    var out = [];
+    words(text).forEach(function (w) {
+      if (STOP.indexOf(w) >= 0) return;
+      var s = stem(w);
+      if (out.indexOf(s) < 0) out.push(s);
+    });
+    return out;
+  }
+  // the meanings a glossary line allows: the main wording, each comma part and each bracket, so "say, suppose (let us say that ...)" has three
+  function alternatives(en) {
+    var parts = [],
+      main = String(en || '').replace(/\(([^)]*)\)/g, function (m, inner) {
+        parts.push(inner);
+        return ' ';
+      });
+    parts.push(main);
+    main.split(/[,;?]/).forEach(function (p) {
+      parts.push(p);
+    });
+    return parts.map(content).filter(function (a) {
+      return a.length;
+    });
+  }
+  function negated(list) {
+    return list.some(function (w) {
+      return NEGATIONS.indexOf(w) >= 0;
+    });
+  }
+  // right when the typed words cover the meaning: all of a short one (the question words may be left out), at least half of a long one including its longest word, nothing negated that should not be, and nothing much added that is not in the glossary line
+  function matches(entry, typed) {
+    var user = content(typed),
+      alts = alternatives(entry.en);
+    if (!user.length) return false;
+    var vocabulary = [];
+    alts.forEach(function (a) {
+      a.forEach(function (w) {
+        if (vocabulary.indexOf(w) < 0) vocabulary.push(w);
+      });
+    });
+    return alts.some(function (alt) {
+      if (negated(alt) !== negated(user)) return false;
+      var need = alt.filter(function (w) {
+        return OPTIONAL.indexOf(w) < 0;
+      });
+      if (!need.length) need = alt;
+      if (need.length <= 2) {
+        if (
+          need.some(function (w) {
+            return user.indexOf(w) < 0;
+          })
+        )
+          return false;
+      } else {
+        var hit = alt.filter(function (w) {
+          return user.indexOf(w) >= 0;
+        }).length;
+        var longest = need.slice().sort(function (a, b) {
+          return b.length - a.length;
+        })[0];
+        if (hit < Math.ceil(alt.length / 2) || user.indexOf(longest) < 0) return false;
+      }
+      var extra = user.filter(function (w) {
+        return vocabulary.indexOf(w) < 0;
+      }).length;
+      return extra <= (alt.length <= 2 ? 0 : Math.floor(alt.length / 2));
+    });
+  }
+  var api = { ENTRIES: ENTRIES, key: key, find: find, matches: matches };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_GLOSSARY = api;
 })(typeof window !== 'undefined' ? window : globalThis);

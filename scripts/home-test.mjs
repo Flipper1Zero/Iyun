@@ -86,6 +86,33 @@ try {
   await page.click('#libraryTabs button:has-text("Talmud")');
   const bar = await page.evaluate(() => { const s = document.querySelector('.library-subtabs'); return s ? s.getBoundingClientRect().height : 0; });
   ok('the Bavli / Yerushalmi switch is slim', bar > 0 && bar < 40, String(bar));
+  // the Appearance panel slides in and slides out, with the X leaving by the same road as Escape
+  await page.goto(BASE + '/');
+  await page.waitForSelector('.foot [data-iy-appearance]');
+  await page.click('.foot [data-iy-appearance]');
+  await page.waitForSelector('#settingsDialog[open]');
+  ok('Appearance slides in when it opens', await page.evaluate(() => document.getElementById('settingsDialog').getAnimations().length > 0));
+  await page.waitForTimeout(600);
+  await page.click('#settingsDialog .modal-head .iconbutton');
+  const leaving = await page.evaluate(() => { const d = document.getElementById('settingsDialog'); return d.open && d.classList.contains('closing') && d.getAnimations().length > 0; });
+  ok('pressing X slides it out first, it is still on screen for a moment', leaving);
+  await page.waitForFunction(() => !document.getElementById('settingsDialog').open, null, { timeout: 3000 });
+  ok('and then it is closed', true);
+  await page.click('.foot [data-iy-appearance]');
+  await page.waitForSelector('#settingsDialog[open]');
+  await page.waitForTimeout(600);
+  await page.keyboard.press('Escape');
+  ok('Escape also slides it out', await page.evaluate(() => { const d = document.getElementById('settingsDialog'); return d.open && d.classList.contains('closing'); }));
+  await page.waitForFunction(() => !document.getElementById('settingsDialog').open, null, { timeout: 3000 });
+  // with motion switched off it closes at once
+  const reduced = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const rp = await reduced.newPage();
+  await rp.goto(BASE + '/');
+  await rp.click('.foot [data-iy-appearance]');
+  await rp.waitForSelector('#settingsDialog[open]');
+  await rp.click('#settingsDialog .modal-head .iconbutton');
+  ok('with reduced motion asked for it closes at once', await rp.evaluate(() => !document.getElementById('settingsDialog').open));
+  await reduced.close();
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {

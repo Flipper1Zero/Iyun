@@ -63,6 +63,21 @@ ok(
   G.find('טעמא') === null && G.find('מאי טעמא') === null
 );
 ok('text that is not Hebrew is ignored', G.find('what') === null && G.find('123') === null);
+// the practice game's loose matching
+const entry = (he) => G.ENTRIES.find((e) => e.he === he);
+const plain = (e) => e.en.replace(/\s*\(.*?\)/g, '').replace(/[?.,]/g, '').trim();
+ok('every meaning is accepted as the glossary writes it, or without its bracket', G.ENTRIES.every((e) => G.matches(e, plain(e))), G.ENTRIES.filter((e) => !G.matches(e, plain(e))).map((e) => e.he).join(' '));
+for (const typed of ['it is obvious', 'its obvious', 'it’s obvious', 'obvious', 'that it is obvious', 'It Is Obvious!', 'clear'])
+  ok('"' + typed + '" is right for פשיטא', G.matches(entry('פשיטא'), typed));
+ok('the opposite is not accepted', !G.matches(entry('פשיטא'), 'not obvious') && !G.matches(entry('איכא'), 'there is not') && G.matches(entry('ליכא'), 'there is not'));
+ok('there is and there are two different words', G.matches(entry('איכא'), 'there is') && !G.matches(entry('התם'), 'there is') && G.matches(entry('התם'), 'there'));
+ok('the question words may be left out', G.matches(entry('מאי טעמא'), 'the reason') && G.matches(entry('מאי טעמא'), 'what is the reason?'));
+ok('but not a different question', !G.matches(entry('מאי טעמא'), 'what is the law') && !G.matches(entry('מהו'), 'what is the reason') && !G.matches(entry('מאי'), 'what is the reason'));
+ok('a refutation is a refutation however it is worded', G.matches(entry('תיובתא'), 'refuted') && G.matches(entry('תיובתא'), 'a refutation'));
+ok('nothing and the way a word is said are not meanings', !G.matches(entry('פשיטא'), '') && !G.matches(entry('פשיטא'), 'pshita') && !G.matches(entry('הכא'), 'hakha'));
+const crossed = [];
+for (const e of G.ENTRIES) for (const o of G.ENTRIES) if (o !== e && G.matches(o, plain(e))) crossed.push(e.he + ' for ' + o.he);
+ok('only one pair of words is mixed up by the loose check (it was taught, as it was taught)', crossed.length <= 1, crossed.join(', '));
 if (bad) {
   console.log(bad + ' of ' + n + ' checks failed');
   process.exit(1);
