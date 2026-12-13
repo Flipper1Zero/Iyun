@@ -89,6 +89,12 @@ try {
   await page.click('#iyAccountMenu a[href="account.html"]');
   await page.waitForSelector('#acctSignedIn:not([hidden])');
   ok('the account page shows the email and the chosen role', (await page.textContent('#acctEmail')) === 'tester@example.com' && (await page.isChecked('input[name=acctRole][value=rebbe]')));
+  const gap = await page.evaluate(() => {
+    const field = document.getElementById('deletePw').getBoundingClientRect(),
+      button = document.getElementById('deleteBtn').getBoundingClientRect();
+    return Math.round(button.top - field.bottom);
+  });
+  ok('the delete button has clear space under the password field', gap >= 8, gap + ' px');
   await page.fill('#acctName', 'Tester Two');
   await page.click('#acctNameForm button');
   await page.waitForFunction(() => document.getElementById('acctNameMsg').textContent === 'Saved.');
