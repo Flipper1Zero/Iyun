@@ -61,6 +61,7 @@ const PAGES = [
   'chazarah.html',
   'wordlab.html',
   'plans.html',
+  'chiddush.html',
   'privacy.html',
   'terms.html',
 ];

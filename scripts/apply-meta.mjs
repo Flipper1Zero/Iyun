@@ -92,6 +92,12 @@ const pages = {
       'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
+  'chiddush.html': {
+    title: 'Chiddush builder · Iyun',
+    desc:
+      'Write down a question, the answers you considered and your own idea, one part at a time. Your writing stays on your device.' +
+      UNOFFICIAL,
+  },
   'plans.html': {
     title: 'Learning plans · Iyun',
     desc:
