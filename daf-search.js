@@ -4,13 +4,17 @@
   var PREFIX_LETTERS = 'ושהבכלמד';
   var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
 
-  // drops vowels, cantillation, quote marks + punctuation so only hebrew letters + single spaces are left index and search both go through this so they always agree
+  // bump when normalize() changes: the index records the version it was built with, so a page and an index that disagree are noticed (FND-04/RDR-04)
+  var NORMALIZER_VERSION = 2;
+  // drops vowels, cantillation + punctuation so only hebrew letters + single spaces are left, index and search both go through this so they always agree. Presentation forms (ﬡ, שׁ, ﭏ) are folded to plain letters first (NFKC), a gershayim/geresh/quote BETWEEN two letters is the inside of an abbreviation and is dropped so רמב"ם stays one word, and every other mark (maqaf, paseq, sof pasuq, colon, dash, slash, bracket, comma) separates words instead of gluing them together
   function normalize(text) {
-    return String(text || '')
-      .replace(/[\u0591-\u05C7]/g, function (c) {
-        return c === '\u05BE' ? ' ' : ''; // the maqaf joins words so it counts as a space
-      })
-      .replace(/[^\u05D0-\u05EA\s]/g, '')
+    var t = String(text || '');
+    if (t.normalize) t = t.normalize('NFKC');
+    return t
+      .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
+      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(/([\u05D0-\u05EA])["'\u05F3\u05F4\u2018\u2019\u201C\u201D]+(?=[\u05D0-\u05EA])/g, '$1')
+      .replace(/[^\u05D0-\u05EA\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -251,6 +255,7 @@
   var LANGS = {
     he: {
       normalize: normalize,
+    NORMALIZER_VERSION: NORMALIZER_VERSION,
       wordsOf: wordsOf,
       queryWords: queryWords,
       shardKey: shardKey,
@@ -271,6 +276,7 @@
   var shared = {
     SOURCES: SOURCES,
     normalize: normalize,
+    NORMALIZER_VERSION: NORMALIZER_VERSION,
     wordsOf: wordsOf,
     variants: variants,
     shardKey: shardKey,
@@ -332,6 +338,8 @@
         manifestPromise = fetchJson(base + 'manifest.json').then(
           function (m) {
             m.dir = m.dir || '';
+            // an index built before the normalizer was versioned counts as version 1; a mismatch is reported (stale()), search still runs
+            m.stale = (m.normalizer || 1) !== NORMALIZER_VERSION && lang !== 'en';
             return m;
           },
           function (e) {
@@ -485,7 +493,13 @@
       };
       return result;
     }
-    return { search: search, manifest: manifest, locate: locate };
+    // true when the index was built with a different normalizer than this page uses, so some words with unusual punctuation or presentation forms may not match until the index is rebuilt
+    function stale() {
+      return manifest().then(function (m) {
+        return !!m.stale;
+      });
+    }
+    return { search: search, manifest: manifest, locate: locate, stale: stale };
   }
   shared.createSearch = createSearch;
   if (typeof module === 'object' && module.exports) {

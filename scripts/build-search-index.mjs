@@ -56,6 +56,7 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
   const L = S.LANGS[lang];
   const manifest = {
     version: 2,
+    normalizer: S.NORMALIZER_VERSION,
     chunkSize: CHUNK_SIZE,
     pairMin,
     pairBuckets,

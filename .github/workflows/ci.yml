@@ -94,6 +94,10 @@ jobs:
         run: npm run test:ai-budget
       - name: AI limits on the real Worker (wrangler local D1)
         run: npm run test:worker-ai
+      - name: Search normalization (RDR-04)
+        run: npm run test:search-normalize
+      - name: Reference resolver contract (FND-04)
+        run: npm run test:ref-resolver
       - name: Edition rights decisions (FND-03)
         run: npm run test:rights
       - name: Publication allowlist (FND-03)

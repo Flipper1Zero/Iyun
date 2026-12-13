@@ -1,11 +1,17 @@
 // writes texts/packs.json, the list of files offline-packs.js saves for each tractate (w/ sizes so the page can show the download size first) run after build:dapim: node scripts/build-pack-list.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const size = (rel) => fs.statSync(path.join(root, rel)).size;
-const entry = (rel) => ({ url: rel, bytes: size(rel) });
+// MED-06: every file carries its size and sha256 so offline-packs.js can refuse a download that is not the file the list describes
+const entry = (rel) => ({
+  url: rel,
+  bytes: size(rel),
+  sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, rel))).digest('hex'),
+});
 
 // the scripts + styles gemara.html links, plus the ones daf-loader.js loads itself + the fonts the reader uses if gemara.html gains a file its picked up here w/o a change
 export function readerFiles(rootDir = root) {
@@ -37,7 +43,7 @@ export function buildPackList(rootDir = root) {
     .filter((f) => fs.existsSync(path.join(rootDir, f)))
     .map(entry);
   return {
-    version: 1,
+    version: 2,
     shared,
     sharedBytes: shared.reduce((n, f) => n + f.bytes, 0),
     tractates,

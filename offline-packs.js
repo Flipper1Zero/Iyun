@@ -141,6 +141,27 @@
     function packUrl(url) {
       return url + (url.indexOf('?') < 0 ? '?' : '&') + 'offline-pack=1';
     }
+    // MED-06: a downloaded file must be the file the pack list describes. When the list carries a sha256 (pack list version 2) the bytes are hashed and compared, the size is always compared; a mismatch (truncated download, a proxy rewriting the file, an old list against new files) rejects instead of being saved. Lists without sha256 (version 1) are checked by size only.
+    function verifyStored(entry, stored) {
+      return stored
+        .clone()
+        .arrayBuffer()
+        .then(function (buf) {
+          if (entry.bytes != null && buf.byteLength !== entry.bytes)
+            throw new Error(entry.url + ' is ' + buf.byteLength + ' bytes, the pack list says ' + entry.bytes + '.');
+          var subtle = env.crypto && env.crypto.subtle;
+          if (!entry.sha256 || !subtle) return stored;
+          return subtle.digest('SHA-256', buf).then(function (d) {
+            var hex = Array.prototype.map
+              .call(new Uint8Array(d), function (b) {
+                return ('0' + b.toString(16)).slice(-2);
+              })
+              .join('');
+            if (hex !== entry.sha256) throw new Error(entry.url + ' did not match its checksum.');
+            return stored;
+          });
+        });
+    }
     // a tractate file the reader opened before may also sit in the normal text cache, once its in the pack that copy just takes space (sw reads the pack first)
     function dropOtherCopies(urls) {
       if (!env.caches.keys) return Promise.resolve();
@@ -206,6 +227,9 @@
                     done += n;
                     onProgress(Math.min(done, total), total);
                   });
+                })
+                .then(function (stored) {
+                  return verifyStored(files[i], stored);
                 })
                 .then(function (stored) {
                   added.push(url);
@@ -304,8 +328,79 @@
         });
       });
     }
+    // reads what is stored for a saved tractate and reports what is wrong: files the browser evicted (missing) and files whose bytes no longer match the list (corrupt). Nothing is changed.
+    function verify(title) {
+      return Promise.all([list(), open()]).then(function (both) {
+        var plan = planPack(both[0], title),
+          cache = both[1];
+        if (!plan) throw new Error(title + ' has no offline pack.');
+        return readInfo(cache, title).then(function (info) {
+          if (!info) return { title: title, saved: false, ok: false, missing: [], corrupt: [] };
+          var files = plan.own.concat(plan.shared),
+            missing = [],
+            corrupt = [];
+          return Promise.all(
+            files.map(function (f) {
+              return cache.match(abs(f.url)).then(function (hit) {
+                if (!hit) {
+                  missing.push(f);
+                  return;
+                }
+                return verifyStored(f, hit).catch(function () {
+                  corrupt.push(f);
+                });
+              });
+            })
+          ).then(function () {
+            return { title: title, saved: true, ok: !missing.length && !corrupt.length, missing: missing, corrupt: corrupt };
+          });
+        });
+      });
+    }
+    // downloads again only the missing or corrupt files of a saved tractate, each verified before it replaces anything; a failed file leaves the old copy alone and the promise rejects
+    function repair(title, onProgress) {
+      onProgress = onProgress || function () {};
+      return exclusive(function () {
+        return verify(title).then(function (v) {
+          var bad = v.missing.concat(v.corrupt);
+          if (!v.saved || !bad.length) return v;
+          return open().then(function (cache) {
+            var done = 0,
+              total = bad.reduce(function (n, f) {
+                return n + f.bytes;
+              }, 0);
+            function one(i) {
+              if (i >= bad.length) return Promise.resolve();
+              return env
+                .fetch(packUrl(abs(bad[i].url)), { cache: 'no-store' })
+                .then(function (res) {
+                  if (!res.ok) throw new Error('Could not download ' + bad[i].url + ' (' + res.status + ').');
+                  return readWithProgress(res, function (n) {
+                    done += n;
+                    onProgress(Math.min(done, total), total);
+                  });
+                })
+                .then(function (stored) {
+                  return verifyStored(bad[i], stored);
+                })
+                .then(function (stored) {
+                  return cache.put(abs(bad[i].url), stored);
+                })
+                .then(function () {
+                  return one(i + 1);
+                });
+            }
+            return one(0).then(function () {
+              return { title: title, saved: true, ok: true, repaired: bad.map(function (f) { return f.url; }), missing: [], corrupt: [] };
+            });
+          });
+        });
+      });
+    }
     return {
       list: list,
+      status: status,      verify: verify,
+      repair: repair,
       status: status,
       saved: saved,
       size: size,
@@ -327,6 +422,7 @@
       caches: root.caches,
       fetch: root.fetch.bind(root),
       locks: root.navigator.locks,
+      crypto: root.crypto,
       base: new URL('.', root.location.href).href,
     });
     Object.keys(packs).forEach(function (k) {
