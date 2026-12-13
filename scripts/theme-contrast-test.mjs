@@ -51,6 +51,8 @@ try {
         document.documentElement.setAttribute('data-theme', readerTheme);
         document.body.dataset.theme = readerTheme;
       }, theme);
+      // switching the theme starts colour transitions, axe has to read the final colours and not a blend, so wait until no finite animation or transition is still running
+      await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 10000 });
       await p.addScriptTag({ content: axeSrc });
       const bad = await p.evaluate(async () => {
         const r = await axe.run({ runOnly: ['color-contrast'] });
