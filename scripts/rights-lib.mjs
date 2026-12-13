@@ -58,3 +58,25 @@ export function decideBook(rec, slug, policy = 'allow-nc', overrides = {}) {
   else if (en.present && !en.allowed) action = 'strip-en';
   return { slug, title: rec.title || slug, action, he, en };
 }
+
+// the Gemara daf files (texts/daf/<file>.json) carry their editions as one sentence per layer in `sources` ("Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), ..."). The class of a layer is that of its most restricted named license; a layer that names none is unknown.
+const TOKEN = /public domain|\bCC0\b|\bCC-BY-NC(?:-SA|-ND)?\b|\bCC-BY-SA\b|\bCC-BY\b/gi;
+export function classifySentence(text) {
+  const found = String(text || '').match(TOKEN) || [];
+  if (!found.length) return 'unknown';
+  return classify(found.map((t) => (/public domain/i.test(t) ? 'Public Domain' : t)).join('; '));
+}
+// -> { action: 'ship' | 'strip-en' | 'withhold', layers: { gemara: {class, allowed, text}, ... } }; the Hebrew layers decide withholding, the English layer only strips the translation
+export function decideDaf(rec, policy = 'allow-nc', override = {}) {
+  const layers = {};
+  let action = 'ship';
+  for (const [name, text] of Object.entries(rec.sources || {})) {
+    const cls = override[name] && /^(open|nc)$/.test(override[name]) ? override[name] : classifySentence(text);
+    const allowed = policyAllows(cls, policy);
+    layers[name] = { class: cls, allowed, text: String(text) };
+    if (!allowed && name !== 'english' && action !== 'withhold') action = 'withhold';
+    if (!allowed && name === 'english' && action === 'ship') action = 'strip-en';
+  }
+  for (const need of ['gemara']) if (!layers[need]) action = 'withhold'; // a daf file that does not say where its text comes from is not shipped
+  return { action, layers };
+}

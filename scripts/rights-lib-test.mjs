@@ -20,5 +20,12 @@ const mixed = rec('CC0; (none)', null, { heV: { title: 'a', license: 'CC0; (none
 ok('a mixed Hebrew text with one unlicensed part is withheld, not credited to the first edition', decideBook(mixed, 's').action === 'withhold' && decideBook(mixed, 's').he.mixed === true);
 ok('an override with reason and name clears one edition', decideBook(rec('unknown', 'CC0'), 's', 'allow-nc', { s: { he: 'open' } }).action === 'ship');
 ok('book with no text at all ships', decideBook({ title: 'outline', outline: [] }, 's').action === 'ship');
+const { classifySentence, decideDaf } = await import('./rights-lib.mjs');
+ok('a daf layer sentence is classified by its named licenses', classifySentence('Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA)') === 'open' && classifySentence('William Davidson Edition - English · CC-BY-NC (non-commercial)') === 'nc' && classifySentence('Some edition') === 'unknown');
+const dafRec = { sources: { gemara: 'Vilna (public domain), Wikisource (CC-BY-SA)', rashi: 'Rashi (public domain)', english: 'William Davidson Edition - English · CC-BY-NC' } };
+ok('daf: NC English ships by default and is stripped under the open policy, Hebrew is kept', decideDaf(dafRec, 'allow-nc').action === 'ship' && decideDaf(dafRec, 'open').action === 'strip-en');
+ok('daf: an unlicensed Hebrew layer withholds the tractate under enforcement but not in transition', decideDaf({ sources: { gemara: 'No license named' } }, 'allow-nc').action === 'withhold' && decideDaf({ sources: { gemara: 'No license named' } }, 'transition').action === 'ship');
+ok('daf: a file with no gemara source is never shipped', decideDaf({ sources: { rashi: 'x (public domain)' } }, 'transition').action === 'withhold');
+ok('daf: an override clears one layer', decideDaf({ sources: { gemara: 'Mystery' } }, 'allow-nc', { gemara: 'open' }).action === 'ship');
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

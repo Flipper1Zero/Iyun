@@ -105,6 +105,32 @@ function applyRights() {
       fs.writeFileSync(f, JSON.stringify(rec));
     }
   }
+  // Gemara daf files: a withheld tractate is removed from the site, a stripped one loses its translation layer
+  const dafGone = new Set();
+  for (const [title, d] of Object.entries(m.dafs || {})) {
+    const f = path.join(tdir, 'daf', d.file + '.json');
+    if (d.action === 'withhold') {
+      fs.rmSync(f, { force: true });
+      dafGone.add(title);
+    } else if (d.action === 'strip-en' && fs.existsSync(f)) {
+      const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+      for (const dp of rec.dapim || []) delete dp.translations;
+      rec.enWithheld = true;
+      fs.writeFileSync(f, JSON.stringify(rec));
+    }
+  }
+  if (dafGone.size) {
+    for (const file of ['names.json', 'packs.json']) {
+      const pf = path.join(tdir, file);
+      if (!fs.existsSync(pf)) continue;
+      const j = JSON.parse(fs.readFileSync(pf, 'utf8'));
+      for (const t of dafGone) {
+        if (j.dafs) delete j.dafs[t];
+        if (j.tractates) delete j.tractates[t];
+      }
+      fs.writeFileSync(pf, JSON.stringify(j));
+    }
+  }
   const nf = path.join(tdir, 'names.json');
   if (gone.size && fs.existsSync(nf)) {
     const n = JSON.parse(fs.readFileSync(nf, 'utf8')),
@@ -123,7 +149,8 @@ function applyRights() {
     }
   }
   // the public copy of the manifest: what each shipped edition is and under which license (attribution), withheld books are listed by title only
-  const pub = { policy: m.policy, counts: m.counts, books: {} };
+  const pub = { policy: m.policy, counts: m.counts, books: {}, dafs: {} };
+  for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
   for (const [slug, d] of Object.entries(m.books))
     pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
   fs.writeFileSync(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));

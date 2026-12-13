@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decideBook, loadOverrides } from './rights-lib.mjs';
+import { decideBook, decideDaf, loadOverrides } from './rights-lib.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY || 'transition', overrides = loadOverrides(root)) {
   const dir = path.join(textsDir, 'b'),
@@ -20,7 +20,23 @@ export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY 
     counts[d.action]++;
     books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
   }
-  return { policy, counts, books };
+  // Gemara daf files: one decision per tractate
+  const dafs = {};
+  try {
+    const names = JSON.parse(fs.readFileSync(path.join(textsDir, 'names.json'), 'utf8'));
+    for (const [title, file] of Object.entries(names.dafs || {})) {
+      let rec;
+      try {
+        rec = JSON.parse(fs.readFileSync(path.join(textsDir, 'daf', file + '.json'), 'utf8'));
+      } catch {
+        continue;
+      }
+      const d = decideDaf(rec, policy, (overrides['daf:' + title] || {}));
+      counts[d.action]++;
+      dafs[title] = { file, action: d.action, layers: d.layers };
+    }
+  } catch {}
+  return { policy, counts, books, dafs };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const texts = path.join(root, 'texts');
