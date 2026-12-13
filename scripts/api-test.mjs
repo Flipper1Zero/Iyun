@@ -1155,6 +1155,16 @@ try {
       JSON.stringify(r.json).slice(0, 160)
     );
   }
+  console.log('Chazarah sync');
+  {
+    const K = 'iyun.chazarah.v1';
+    const card = (id, front, last, reps) => ({ id, kind: 'manual', front, back: 'b', source: {}, created: '2026-12-01T00:00:00.000Z', sched: { due: '2026-12-20T00:00:00.000Z', state: reps ? 2 : 0, reps, lapses: 0, stability: 1, difficulty: 5, scheduled_days: 1, learning_steps: 0, last_review: last, box: 0 } });
+    await B.call('PUT', 'state', { key: K, value: { v: 1, cards: { a: card('a', 'A', null, 0) }, log: [], migrated: {}, deleted: {} } });
+    const r = await B.call('PUT', 'state', { key: K, value: { v: 1, cards: { a: card('a', 'A', '2026-12-10T00:00:00.000Z', 1), b: card('b', 'B', null, 0) }, log: [{ id: 'a', at: '2026-12-10T00:00:00.000Z', rating: 3 }], migrated: {}, deleted: {} } });
+    ok('cards from two devices are joined, the reviewed copy wins', r.status === 200 && Object.keys(r.json.value.cards).length === 2 && r.json.value.cards.a.sched.reps === 1, JSON.stringify(r.json).slice(0, 160));
+    const d = await B.call('PUT', 'state', { key: K, value: { v: 1, cards: {}, log: [], migrated: {}, deleted: { b: '2026-12-11T00:00:00.000Z' } } });
+    ok('a card deleted on one device stays deleted after sync', d.status === 200 && !d.json.value.cards.b && !!d.json.value.cards.a);
+  }
   console.log('Review days sync');
   {
     const K = 'iyun.progress.berakhot';

@@ -150,6 +150,32 @@ console.log('storage failures');
   let err = null; try { z.review(c.id, 3); } catch (e) { err = e; }
   ok('a full storage makes review fail loudly and keeps the old data', !!err && s.m['iyun.chazarah.v1'] === snapshot && z.load().cards[c.id].sched.state === 0);
 }
+console.log('consolidation: book TouchQuiz cards, deletion, and merging two devices');
+{
+  const P = require(path.join(root, 'progress.js'));
+  const s = store({ 'iyun.book.Rambam.Hilchot_Teshuva.1.touchquiz': JSON.stringify([{ q: 'What is teshuva?', a: 'Returning' }, { q: '', a: 'x' }]), 'iyun.daf.quiz.v1': JSON.stringify({ 'Berakhot 2a': [{ segment: 1, question: 'Q1', answer: 'A1' }] }) });
+  s.length = 2; s.key = (i) => Object.keys(s.m)[i];
+  const z = mk(s);
+  const r = z.migrate();
+  ok('book TouchQuiz cards are brought in, empty ones skipped', r.book === 1 && r.skipped === 1 && r.quiz === 1, JSON.stringify(r));
+  ok('the book card keeps its source', Object.values(z.load().cards).some((c) => c.front === 'What is teshuva?' && /Hilchot_Teshuva/.test(c.source.ref)));
+  const id = Object.values(z.load().cards).find((c) => c.front === 'Q1').id;
+  z.remove(id);
+  z.migrate();
+  ok('a deleted migrated card does not come back when migration runs again', !z.load().cards[id] && z.load().deleted[id]);
+  // two devices
+  const a = mk(store()), b = mk(store());
+  const ca = a.addManual('Shared', 'S').card; b.addManual('Shared', 'S');
+  T = new Date(2026, 11, 13, 11, 0); a.review(ca.id, 3);
+  b.addManual('Only B', 'B');
+  const m = P.mergeStateValue('iyun.chazarah.v1', a.load(), b.load());
+  ok('merge keeps the card with the later review and cards from both devices', Object.keys(m.cards).length === 2 && m.cards[ca.id].sched.reps === 1, JSON.stringify(Object.keys(m.cards)));
+  ok('merge joins review logs without duplicates', m.log.length === 1 && P.mergeChazarah(m, m).log.length === 1);
+  const gone = JSON.parse(JSON.stringify(b.load())); gone.deleted[ca.id] = new Date(2026, 11, 14).toISOString(); delete gone.cards[ca.id];
+  ok('a deletion on one device wins over an older copy on the other', !P.mergeChazarah(a.load(), gone).cards[ca.id]);
+  ok('garbage on either side does not crash the merge', P.mergeChazarah('x', { v: 1 }).v === 1 && P.mergeChazarah(null, a.load()).cards[ca.id]);
+  ok('the key is merged by the server, not replaced', P.isMergedKey('iyun.chazarah.v1'));
+}
 console.log('ownership');
 {
   const cloud = fs.readFileSync(path.join(root, 'cloud.js'), 'utf8');

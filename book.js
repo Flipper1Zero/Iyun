@@ -646,28 +646,45 @@
       button(root, 'Copy this page link', () => navigator.clipboard?.writeText(location.href));
     },
 
+    // cards live in Chazarah (chazarah.js); older cards saved under dataKey are brought in by its migration, nothing is written to dataKey any more
     touchquiz(root, dataKey) {
-      paragraph(root, 'Make study cards for this section.');
-      const cards = read(dataKey, []),
+      const Z = window.IYUN_CHAZARAH?.shared?.();
+      if (!Z) return paragraph(root, 'Cards are not available right now. Reload the page to try again.');
+      paragraph(root, 'Make study cards for this section. They are reviewed in Chazarah, on a schedule.');
+      const ref = dataKey.replace(/^iyun\.book\./, '').replace(/\.touchquiz$/, ''),
         question = input(root, 'Question'),
         answer = input(root, 'Answer'),
+        msg = node('p'),
         list = node('div');
-      root.append(list);
-      // clicking a card flips it between question and answer
+      msg.setAttribute('role', 'status');
+      root.append(msg, list);
       const show = () => {
         list.replaceChildren();
-        cards.forEach((c) =>
-          button(list, c.q, (ev) => {
-            ev.target.textContent = ev.target.textContent === c.q ? c.a : c.q;
-          })
-        );
+        Object.values(Z.load().cards)
+          .filter((c) => c.source?.ref === ref)
+          .forEach((c) =>
+            // clicking a card flips it between question and answer
+            button(list, c.front, (ev) => {
+              ev.target.textContent = ev.target.textContent === c.front ? c.back : c.front;
+            })
+          );
+        const s = Z.stats(),
+          a = node('a');
+        a.href = 'chazarah.html';
+        a.textContent = 'Review in Chazarah (' + s.due + ' due, ' + s.total + ' in all)';
+        list.append(a);
       };
       button(root, 'Add card', () => {
-        if (!question.value || !answer.value) return;
-        cards.push({ q: question.value, a: answer.value });
-        write(dataKey, cards);
-        question.value = '';
-        answer.value = '';
+        try {
+          const r = Z.addManual(question.value, answer.value, { ref, segment: '' });
+          msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
+          if (r.added) {
+            question.value = '';
+            answer.value = '';
+          }
+        } catch (e) {
+          msg.textContent = e.message;
+        }
         show();
       });
       show();

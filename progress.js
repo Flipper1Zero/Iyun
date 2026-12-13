@@ -284,9 +284,52 @@
     if (storage.getItem(BM_KEY) !== raw) storage.setItem(BM_KEY, raw);
     return changed;
   }
+  // Chazarah (iyun.chazarah.v1): cards joined by id, the card with the later review wins, deletions are remembered (a tombstone beats a card made before it), the review log is the union
+  var CHZ_KEY = 'iyun.chazarah.v1';
+  function chzState(v) {
+    var ok = v && typeof v === 'object' && v.v === 1 && v.cards && typeof v.cards === 'object';
+    return { v: 1, cards: ok ? v.cards : {}, log: ok && Array.isArray(v.log) ? v.log : [], migrated: ok && v.migrated && typeof v.migrated === 'object' ? v.migrated : {}, deleted: ok && v.deleted && typeof v.deleted === 'object' ? v.deleted : {} };
+  }
+  function lastTouch(c) {
+    return (c && c.sched && c.sched.last_review) || '';
+  }
+  function mergeChazarah(saved, incoming) {
+    var a = chzState(saved), b = chzState(incoming), out = { v: 1, cards: {}, log: [], migrated: {}, deleted: {} };
+    [a.deleted, b.deleted].forEach(function (d) {
+      Object.keys(d).forEach(function (id) {
+        if (!out.deleted[id] || String(d[id]) > out.deleted[id]) out.deleted[id] = String(d[id]);
+      });
+    });
+    [a.cards, b.cards].forEach(function (cards) {
+      Object.keys(cards).forEach(function (id) {
+        var c = cards[id];
+        if (!c || typeof c !== 'object' || !c.sched || typeof c.front !== 'string') return;
+        if (out.deleted[id] && out.deleted[id] >= String(c.created || '')) return;
+        var have = out.cards[id];
+        if (!have || lastTouch(c) > lastTouch(have) || (lastTouch(c) === lastTouch(have) && (c.sched.reps || 0) > (have.sched.reps || 0))) out.cards[id] = c;
+      });
+    });
+    var seen = {};
+    a.log.concat(b.log).forEach(function (e) {
+      if (!e || !e.id || !e.at || !out.cards[e.id]) return;
+      var k = e.id + '|' + e.at;
+      if (!seen[k]) {
+        seen[k] = 1;
+        out.log.push(e);
+      }
+    });
+    out.log.sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; });
+    out.log = out.log.slice(-500);
+    [a.migrated, b.migrated].forEach(function (m) {
+      Object.keys(m).forEach(function (k) {
+        if (!out.migrated[k] || String(m[k]) < out.migrated[k]) out.migrated[k] = String(m[k]);
+      });
+    });
+    return out;
+  }
   // true for the keys the servers merge with the saved copy instead of replacing it
   function isMergedKey(key) {
-    return key.indexOf(PREFIX) === 0 || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
+    return key.indexOf(PREFIX) === 0 || key === CHZ_KEY || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
   }
 
   // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
@@ -294,6 +337,7 @@
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
     if (key === HISTORY_KEY) return mergeHistory(saved,incoming,now);
+    if (key === CHZ_KEY) return mergeChazarah(saved, incoming);
     if (key === QUIZ_KEY) return mergeCards(saved, incoming);
     if (key === BM_KEY) return mergeBm(saved, incoming);
     if (key.indexOf(PREFIX) === 0) {
@@ -529,6 +573,7 @@
     mergeRecords: mergeRecords,
     mergeLast: mergeLast,
     mergeStateValue: mergeStateValue,
+    mergeChazarah: mergeChazarah,
     amudOrder: amudOrder,
     learnedList: learnedList,
     summaryOf: summaryOf,

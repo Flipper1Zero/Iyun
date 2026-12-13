@@ -34,7 +34,7 @@
     return p ? new Date(+p[1], +p[2] - 1, +p[3], 0, 0, 0, 0) : null;
   }
   function emptyState() {
-    return { v: 1, cards: {}, log: [], migrated: {} };
+    return { v: 1, cards: {}, log: [], migrated: {}, deleted: {} };
   }
 
   // ---- schedulers ----------------------------------------------------------------------------------------------------
@@ -112,6 +112,7 @@
         if (v && v.v === 1 && v.cards && typeof v.cards === 'object') {
           v.log = Array.isArray(v.log) ? v.log : [];
           v.migrated = v.migrated || {};
+          v.deleted = v.deleted || {};
           return v;
         }
       } catch (e) {}
@@ -157,6 +158,7 @@
       var st = load();
       if (!st.cards[id]) return false;
       delete st.cards[id];
+      st.deleted[id] = clock().toISOString(); // remembered so another device does not bring the card back
       st.log = st.log.filter(function (e) { return e.id !== id; });
       save(st);
       return true;
@@ -231,7 +233,7 @@
         (Array.isArray(quiz[daf]) ? quiz[daf] : []).forEach(function (q) {
           if (!q || !String(q.question || '').trim() || !String(q.answer || '').trim()) { report.skipped++; return; }
           var c = make('manual', String(q.question).trim(), String(q.answer).trim(), { ref: daf, segment: q.segment == null ? '' : String(q.segment) }, now, { legacy: 'quiz' });
-          if (st.cards[c.id]) return;
+          if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
           // keep the old due date: box N with a due day becomes a Review card due at that local midnight
           var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)), due = localMidnightOf(q.due);
           if (box > 0 && due) {
@@ -244,17 +246,46 @@
           report.quiz++;
         });
       });
+      // TouchQuiz cards made in the book reader: iyun.book.<book>.<section>.touchquiz = [{ q, a }]
+      var n = storage.length || 0, bookKeys = [];
+      for (var i = 0; i < n; i++) { var bk = storage.key(i); if (bk && /^iyun\.book\..+\.touchquiz$/.test(bk)) bookKeys.push(bk); }
+      bookKeys.forEach(function (bk) {
+        var arr = [];
+        try { arr = JSON.parse(storage.getItem(bk)) || []; } catch (e) {}
+        var ref = bk.replace(/^iyun\.book\./, '').replace(/\.touchquiz$/, '');
+        (Array.isArray(arr) ? arr : []).forEach(function (q) {
+          if (!q || !String(q.q || '').trim() || !String(q.a || '').trim()) { report.skipped++; return; }
+          var c = make('manual', String(q.q).trim(), String(q.a).trim(), { ref: ref, segment: '' }, now, { legacy: 'book-touchquiz' });
+          if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
+          st.cards[c.id] = c;
+          report.book = (report.book || 0) + 1;
+        });
+      });
       var words = [];
       try { words = JSON.parse(storage.getItem(WORDS_KEY)) || []; } catch (e) {}
       // a saved word is not turned into a card automatically (the learner chooses), migration only counts them
       report.wordsAvailable = Array.isArray(words) ? words.length : 0;
-      st.migrated.quiz = now.toISOString();
+      st.migrated.quiz = st.migrated.quiz || now.toISOString();
+      st.migrated.book = st.migrated.book || now.toISOString();
       save(st);
       return report;
     }
     return { KEY: KEY, add: add, addManual: addManual, addWord: addWord, remove: remove, queue: queue, stats: stats, review: review, undo: undo, migrate: migrate, load: load, scheduler: sched.name };
   }
   var api = { KEY: KEY, RATINGS: RATINGS, create: create, boxScheduler: boxScheduler, fsrsScheduler: fsrsScheduler, endOfLocalDay: endOfLocalDay };
+  // the one store the reader tools share in the browser (cards made in the reader, in the book reader and on the Chazarah page are all in it); null outside a page
+  var sharedZ = null;
+  api.shared = function () {
+    if (sharedZ) return sharedZ;
+    try {
+      if (!root.localStorage) return null;
+      sharedZ = create({ storage: root.localStorage, FSRS: root.FSRS });
+      sharedZ.migrate();
+    } catch (e) {
+      return null;
+    }
+    return sharedZ;
+  };
   root.IYUN_CHAZARAH = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

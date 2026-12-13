@@ -32,4 +32,20 @@ const st3 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chaz
 ok('U undoes it', (st3.log || []).length === 0);
 ok('still no overflow after use', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 ok('no script errors during use', errs.length === 0, errs.join('|'));
+// the book reader's TouchQuiz tool saves into Chazarah and brings its old cards in
+const bp = await ctx.newPage(); const berrs = []; bp.on('pageerror', (e) => berrs.push(e.message));
+await bp.addInitScript(() => { if (!localStorage.getItem('iyun.book.Bereishit.1.touchquiz') && !sessionStorage.seeded) { sessionStorage.seeded = '1'; localStorage.setItem('iyun.book.Bereishit.1.touchquiz', JSON.stringify([{ q: 'Old Q', a: 'Old A' }])); } });
+await bp.goto(base + '/book.html?name=Bereishit&category=Tanach&ref=1'); await bp.waitForTimeout(1500);
+await bp.click('#appsToggle').catch(() => {}); await bp.click('[data-workspace-tool="touchquiz"]').catch(() => {});
+await bp.waitForSelector('text=Review in Chazarah', { timeout: 8000 }).catch(() => {});
+const hasTool = await bp.isVisible('text=Review in Chazarah');
+ok('the book reader card tool opens and uses Chazarah', hasTool);
+if (hasTool) {
+  await bp.fill('input[placeholder="Question"]', 'Book Q'); await bp.fill('input[placeholder="Answer"]', 'Book A'); await bp.click('text="Add card"'); await bp.waitForSelector('text=Saved.');
+  const fronts = await bp.evaluate(() => Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards).map((c) => c.front));
+  ok('a book card is saved in Chazarah', fronts.includes('Book Q'), fronts.join());
+  ok('the old book card was brought in', fronts.includes('Old Q'), fronts.join());
+  ok('nothing new is written to the old book key', !(await bp.evaluate(() => localStorage.getItem('iyun.book.Bereishit.1.touchquiz'))).includes('Book Q'));
+}
+ok('no script errors in the book reader', berrs.length === 0, berrs.join('|'));
 await b.close(); srv.close(); console.log(fail ? fail + ' failed' : 'all passed'); process.exit(fail ? 1 : 0);

@@ -417,10 +417,12 @@
     });
   }
 
+  // study cards live in Chazarah (chazarah.js), the one place cards are made, scheduled and reviewed; this tab saves a card for the passage on screen and lists the ones made for this daf
   function renderQuiz() {
-    paragraph('Create a question about the current passage and reveal its answer while studying.');
-    var cards = read('iyun.daf.quiz.v1', {}),
-      id = currentId();
+    var Z = window.IYUN_CHAZARAH && window.IYUN_CHAZARAH.shared && window.IYUN_CHAZARAH.shared();
+    if (!Z) return paragraph('Cards are not available right now. Reload the page to try again.');
+    paragraph('Create a question about the current passage. Cards are reviewed in Chazarah, on a schedule.');
+    var id = currentId();
     var question = node('input');
     question.placeholder = 'Question';
     content.appendChild(question);
@@ -428,141 +430,43 @@
     answer.rows = 3;
     answer.placeholder = 'Answer';
     content.appendChild(answer);
+    var msg = node('p', 'small muted');
+    msg.setAttribute('role', 'status');
     var list = node('div', 'tool-list');
     button(row(), 'Save card', function () {
-      if (!question.value.trim() || !answer.value.trim()) return;
-      if (!cards[id]) cards[id] = [];
-      cards[id].push({
-        segment: currentSegment(),
-        question: question.value.trim(),
-        answer: answer.value.trim(),
-      });
-      write('iyun.daf.quiz.v1', cards);
-      question.value = '';
-      answer.value = '';
+      try {
+        var r = Z.addManual(question.value, answer.value, { ref: id, segment: String(currentSegment()) });
+        msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
+        if (r.added) {
+          question.value = '';
+          answer.value = '';
+        }
+      } catch (e) {
+        msg.textContent = e.message;
+      }
       show();
     });
+    content.appendChild(msg);
     content.appendChild(list);
     function show() {
       list.replaceChildren();
-      (cards[id] || []).forEach(function (card) {
-        var b = button(list, card.question + ' · Show answer', function () {
-          b.textContent = card.question + ' — ' + card.answer;
-          reader.goSegment(card.segment);
+      var mine = Object.values(Z.load().cards).filter(function (c) {
+        return c.source && c.source.ref === id;
+      });
+      mine.forEach(function (card) {
+        var b = button(list, card.front + ' · Show answer', function () {
+          b.textContent = card.front + ' — ' + card.back;
+          if (card.source.segment !== '' && card.source.segment != null) reader.goSegment(+card.source.segment);
         });
       });
+      var s = Z.stats();
+      var link = node('p', 'small');
+      var a = node('a', null, 'Review in Chazarah (' + s.due + ' due, ' + s.total + ' in all)');
+      a.href = 'chazarah.html';
+      link.appendChild(a);
+      list.appendChild(link);
     }
     show();
-    renderCardReview(cards);
-  }
-
-  // review every card from every daf in one go, with simple spaced repetition: a card you knew comes back after 1, 2, 4, 8, then 16 days, a card you missed comes back today, each card keeps its own box and due date
-  var GAPS = [1, 2, 4, 8, 16];
-  function todayIso() {
-    var d = new Date(),
-      m = d.getMonth() + 1,
-      day = d.getDate();
-    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
-  }
-  function addDaysIso(iso, n) {
-    var p = iso.split('-'),
-      d = new Date(+p[0], +p[1] - 1, +p[2] + n),
-      m = d.getMonth() + 1,
-      day = d.getDate();
-    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
-  }
-  function renderCardReview(cards) {
-    var box = node('div', 'tool-list'),
-      heading = node('h3', null, 'Review all your cards');
-    content.appendChild(heading);
-    content.appendChild(box);
-    function every() {
-      var out = [];
-      Object.keys(cards).forEach(function (daf) {
-        (cards[daf] || []).forEach(function (card) {
-          out.push(card);
-        });
-      });
-      return out;
-    }
-    function due() {
-      var t = todayIso();
-      return every().filter(function (c) {
-        return !c.due || c.due <= t;
-      });
-    }
-    function idle() {
-      box.replaceChildren();
-      var all = every(),
-        d = due();
-      if (!all.length) {
-        box.appendChild(node('p', 'small muted', 'No cards yet. Save a card above on any daf.'));
-        return;
-      }
-      box.appendChild(
-        node(
-          'p',
-          'small muted',
-          all.length +
-            (all.length === 1 ? ' card' : ' cards') +
-            ' in all, ' +
-            d.length +
-            ' due now.'
-        )
-      );
-      if (d.length)
-        button(box, 'Review ' + d.length + (d.length === 1 ? ' card' : ' cards'), function () {
-          ask(d, 0);
-        });
-      else {
-        var next = all
-          .map(function (c) {
-            return c.due;
-          })
-          .sort()[0];
-        box.appendChild(
-          node('p', 'small', 'Nothing is due. The next card comes back on ' + next + '.')
-        );
-      }
-    }
-    function ask(queue, i) {
-      box.replaceChildren();
-      if (i >= queue.length) {
-        write('iyun.daf.quiz.v1', cards);
-        box.appendChild(
-          node(
-            'p',
-            null,
-            'Done. ' + queue.length + (queue.length === 1 ? ' card' : ' cards') + ' reviewed.'
-          )
-        );
-        idle();
-        return;
-      }
-      var card = queue[i];
-      box.appendChild(node('p', 'small muted', 'Card ' + (i + 1) + ' of ' + queue.length));
-      box.appendChild(node('p', null, card.question));
-      var actions = node('div', 'tool-row');
-      box.appendChild(actions);
-      button(actions, 'Show answer', function () {
-        actions.replaceChildren();
-        box.insertBefore(node('p', 'sr-reply', card.answer), actions);
-        function rate(knew) {
-          var b = knew ? Math.min((card.box || 0) + 1, GAPS.length) : 0;
-          card.box = b;
-          card.due = knew ? addDaysIso(todayIso(), GAPS[b - 1]) : todayIso();
-          write('iyun.daf.quiz.v1', cards);
-          ask(queue, i + 1);
-        }
-        button(actions, 'I knew it', function () {
-          rate(true);
-        });
-        button(actions, 'Again', function () {
-          rate(false);
-        });
-      });
-    }
-    idle();
   }
 
   function renderCollections() {

@@ -802,7 +802,7 @@ try {
     );
     await ctx.close();
   }
-  // study cards: review every card from every daf with spaced repetition
+  // study cards: the reader's card tab saves into Chazarah, and brings the old reader cards in
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     await ctx.addInitScript(() => {
@@ -822,39 +822,28 @@ try {
     });
     const page = await ctx.newPage();
     await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a&tool=touchquiz');
-    await page.waitForSelector('text=Review all your cards', { timeout: 15000 });
+    await page.waitForSelector('text=Review in Chazarah', { timeout: 15000 });
     ok(
-      'the review counts cards from every daf and only those due',
-      /3 cards in all, 2 due now/.test(await page.textContent('#toolContent, .tool-panel, body'))
+      'the old reader cards were brought into Chazarah and are counted there',
+      /3 in all/.test(await page.textContent('body')),
+      (await page.textContent('body')).match(/Review in Chazarah[^)]*\)/)?.[0]
     );
-    await page.click('text=Review 2 cards');
+    await page.fill('input[placeholder="Question"]', 'Q new');
+    await page.fill('textarea[placeholder="Answer"]', 'A new');
+    await page.click('text="Save card"');
+    await page.waitForSelector('text=Saved.');
+    const after = await page.evaluate(() => ({
+      chz: Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards).map((c) => c.front),
+      quiz: JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')),
+    }));
+    ok('a new card goes to Chazarah', after.chz.includes('Q new') && after.chz.length === 4, JSON.stringify(after.chz));
     ok(
-      'it asks the first question without the answer',
-      (await page.isVisible('text=Q one')) && !(await page.isVisible('text=A one'))
+      'the old store is no longer written to',
+      Object.values(after.quiz).reduce((n, l) => n + l.length, 0) === 3 && !JSON.stringify(after.quiz).includes('Q new')
     );
-    await page.click('text="Show answer"');
-    ok(
-      'showing the answer offers I knew it and Again',
-      (await page.isVisible('text=A one')) &&
-        (await page.isVisible('text="I knew it"')) &&
-        (await page.isVisible('text="Again"'))
-    );
-    await page.click('text="I knew it"');
-    await page.click('text="Show answer"');
-    await page.click('text="Again"');
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')));
-    const one = saved['berakhot-2a'][0],
-      two = saved['shabbat-10a'][0];
-    ok(
-      'a card you knew moves to box 1 and returns tomorrow, a missed one stays due today',
-      one.box === 1 && /^\d{4}-\d\d-\d\d$/.test(one.due) && one.due > two.due && two.box === 0,
-      JSON.stringify([one, two])
-    );
-    ok(
-      'the review ends with a count and nothing due',
-      /2 cards reviewed/.test(await page.textContent('body')) ||
-        /Nothing is due|due now/.test(await page.textContent('body'))
-    );
+    await page.click('text=Review in Chazarah');
+    await page.waitForSelector('#chz-start');
+    ok('the link opens Chazarah with the card in it', /4 /.test(await page.textContent('#chz-summary')) || /new/.test(await page.textContent('#chz-summary')));
     await ctx.close();
   }
 } catch (e) {

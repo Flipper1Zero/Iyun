@@ -100,6 +100,7 @@
       'argument-cues.js',
       'gemara.js',
       'reading-progress.js',
+      'chazarah.js',
       'study-tools.js',
     ].forEach(warm);
     // the data files that do not depend on each other are requested together
@@ -231,6 +232,8 @@
       packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
     await load('gemara.js');
     await load('reading-progress.js');
+    await load('vendor/ts-fsrs.umd.js').catch(function () {});
+    await load('chazarah.js');
     await load('study-tools.js');
   }
   main().catch(function (e) {
