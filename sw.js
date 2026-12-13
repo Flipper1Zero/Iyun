@@ -4,7 +4,7 @@
    A tractate saved with offline-packs.js lives in its own cache and is never trimmed.
    /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
    Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v182-integrity';
+var VERSION = 'v183-torah-icon';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -149,6 +149,7 @@ var PRECACHE = [
   'icons/favicon.svg',
   'icons/icon-192.png',
   'icons/mishnah.png',
+  'icons/torah.png',
   'icons/gemara.png',
   'manifest.webmanifest',
   'texts/names.json',
