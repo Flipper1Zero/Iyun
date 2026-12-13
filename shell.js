@@ -218,9 +218,7 @@
     '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
     '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
     '<symbol id="icon-calendar" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>' +
-    '<symbol id="icon-daf" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="7" width="8" height="10" rx="1"/><path d="M5.5 7v10M18.5 7v10"/></symbol>' +
     '<symbol id="icon-torah" viewBox="0 0 24 24"><rect x="2" y="4" width="3" height="16" rx="1.5"/><rect x="19" y="4" width="3" height="16" rx="1.5"/><path d="M5 6h14v12H5M9 10h6M9 14h6"/></symbol>' +
-    '<symbol id="icon-mishnah" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/></symbol>' +
     '<symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>' +
     '<symbol id="icon-pen" viewBox="0 0 24 24"><path d="m4 17 13-13 4 4L8 21H4zM14 7l4 4"/></symbol>' +
     '<symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-6a5 5 0 0 1 5 5"/></symbol>' +
@@ -358,9 +356,40 @@
     else onReady();
   }
 
+  function loadAccountScript() {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'cloud.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
   function bindAccount() {
     var cloud = window.IYUN_CLOUD;
-    if (!cloud || !cloud.ready) return;
+    if (!cloud || !cloud.ready) {
+      // pages like About, Contact and Terms do not load the account script, so a remembered name would sit there as a dead button, the first tap loads the script and then opens the menu
+      var first = $('signIn');
+      if (!first || !rememberedName()) return;
+      first.addEventListener('click', function opener(e) {
+        if (window.IYUN_CLOUD && window.IYUN_CLOUD.ready && first.onclick) return;
+        e.preventDefault();
+        first.removeEventListener('click', opener);
+        loadAccountScript()
+          .then(function () {
+            bindAccount();
+            return window.IYUN_CLOUD.ready;
+          })
+          .then(function (c) {
+            if (c && c.user) toggleAccountMenu(first, c);
+            else location.href = 'index.html#signin';
+          })
+          .catch(function () {
+            location.href = 'index.html#signin';
+          });
+      });
+      return;
+    }
     cloud.ready.then(function (c) {
       var btn = $('signIn');
       if (!btn) return;
@@ -522,9 +551,7 @@
     close.type = 'button';
     close.setAttribute('aria-label', 'Close settings');
     close.innerHTML = ICON('close');
-    close.onclick = function () {
-      dialog.close();
-    };
+    close.onclick = closeSettings;
     head.append(h, close);
     var intro = el('p', null, 'These preferences apply immediately and are saved on this device. Reading text size, fonts and commentary layout are set inside each reader.');
     dialog.append(head, intro);
@@ -643,7 +670,12 @@
       if (e.target !== dialog) return;
       var r = dialog.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        dialog.close();
+        closeSettings();
+    });
+    // Escape goes through the same slide-out as the X button
+    dialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeSettings();
     });
     dialog.addEventListener('close', function () {
       var s = $('setStatus');
@@ -717,6 +749,29 @@
       host.append(s);
       s.classList.toggle('hidden', prefs.hidden.indexOf(k) >= 0);
     });
+  }
+  // the panel slides out before it closes, b/c dialog.close() removes it in the same frame, a second press while it is leaving does nothing
+  function closeSettings() {
+    if (!dialog || !dialog.open) return;
+    if (dialog.classList.contains('closing')) return;
+    if (!(window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed()) || !dialog.animate) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add('closing');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      dialog.classList.remove('closing');
+      dialog.close();
+    }
+    dialog.addEventListener('animationend', function onEnd(e) {
+      if (e.target !== dialog) return;
+      dialog.removeEventListener('animationend', onEnd);
+      finish();
+    });
+    setTimeout(finish, 420);
   }
   function openSettings() {
     if (!dialog) {

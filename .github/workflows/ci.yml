@@ -298,6 +298,8 @@ jobs:
         run: npm run test:account
       - name: Home page (daily cards, featured pages, library)
         run: npm run test:home
+      - name: Common words game (loose answers, new words each round)
+        run: npm run test:glossary-quiz
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

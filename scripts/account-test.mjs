@@ -137,6 +137,14 @@ try {
   });
   ok('on the narrowest phones the link row offers the Account page', narrow.text === 'Account' && narrow.href === 'account.html' && narrow.shown, JSON.stringify(narrow));
   await page.setViewportSize({ width: 1100, height: 800 });
+  // pages that never load the account script (About, Contact, Terms, the practice pages) still open the name menu, the first tap loads it
+  for (const staticPage of ['contact.html', 'about.html', 'glossary.html']) {
+    await page.goto(BASE + '/' + staticPage);
+    await page.waitForTimeout(500);
+    await page.click('#signIn');
+    await page.waitForSelector('#iyAccountMenu', { timeout: 5000 }).catch(() => {});
+    ok('the name menu opens on ' + staticPage, (await page.locator('#iyAccountMenu').count()) === 1);
+  }
   await page.evaluate(() => localStorage.setItem('iyun-ui-user', 'Someone Else'));
   const ctx2 = await browser.newContext({ serviceWorkers: 'block' });
   const p2 = await ctx2.newPage();

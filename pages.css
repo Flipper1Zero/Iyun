@@ -1273,3 +1273,21 @@ body.iy.page #deleteBox p:last-child {
   gap: 8px 16px;
   margin-top: 6px;
 }
+
+/* the common words game: phrases are longer than a letter, so the cards are wider and the Hebrew smaller */
+body.iy.page .gloss-quiz .quiz-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+body.iy.page .gloss-quiz .quiz-glyph {
+  font-size: 30px;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: grid;
+  place-items: center;
+}
+body.iy.page .quiz-own {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
