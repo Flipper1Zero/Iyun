@@ -383,11 +383,23 @@ try {
       order: [...c.children].map((x) => x.className.split(' ')[0]),
       def: !!c.querySelector('.lex-def'),
     }));
+    const compact = await page.$eval('.lex-card', (c) => c.classList.contains('lex-compact'));
+    await page.click('.lex-card .lex-full');
+    const opened = await page.$eval('.lex-card', (c) => ({
+      open: c.classList.contains('lex-open') && !c.classList.contains('lex-compact'),
+      label: c.querySelector('.lex-full').textContent,
+      expanded: c.querySelector('.lex-full').getAttribute('aria-expanded'),
+    }));
+    ok(
+      'the dictionary card opens compact and the full entry is one press away',
+      compact && opened.open && opened.label === 'Show less' && opened.expanded === 'true',
+      JSON.stringify(opened)
+    );
     ok(
       'a common word shows its short meaning above the dictionary entry',
       /In short: what\?/.test(both.gloss) &&
         both.def &&
-        both.order.indexOf('lex-gloss') < both.order.indexOf('lex-head'),
+        both.order.indexOf('lex-gloss') < both.order.indexOf('lex-entry'),
       JSON.stringify(both)
     );
     ok(
