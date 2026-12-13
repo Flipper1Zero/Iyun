@@ -24,6 +24,7 @@
       showMargins: false,
       nikud: false,
       punct: true,
+      suggested: false,
       mainSize: 23,
       commSize: 20,
       theme: 'light',
@@ -170,6 +171,8 @@
     showMargins: $('showMargins'),
     nikud: $('nikud'),
     punct: $('punct'),
+    suggest: $('suggest'),
+    suggestRow: $('suggestRow'),
     mainSize: $('mainSize'),
     commSize: $('commSize'),
     theme: $('theme'),
@@ -285,11 +288,51 @@
     return wrap;
   }
 
+  // machine-suggested punctuation, one file per tractate in punctuation/, a file only reaches the site once a person has reviewed it, so the switch stays hidden when the index lists none
+  var suggestIndex = null;
+  var suggestData = {};
+  function suggestSlug(d) {
+    return String(d.masechetEn || '').toLowerCase().replace(/\s+/g, '-');
+  }
+  function suggestedFor(d) {
+    var f = suggestData[suggestSlug(d)];
+    return prefs.suggested && f && typeof f === 'object' && f.dafim && f.dafim[d.dafEn] ? f.dafim[d.dafEn] : null;
+  }
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url);
+      return r.json();
+    });
+  }
+  function loadSuggested() {
+    var slug = suggestSlug(D);
+    if (!suggestIndex)
+      suggestIndex = getJson('punctuation/index.json').catch(function () {
+        return { tractates: [] };
+      });
+    suggestIndex.then(function (ix) {
+      var has = ix.tractates.indexOf(slug) >= 0;
+      if (R.suggestRow) R.suggestRow.hidden = !has;
+      if (!has || !prefs.suggested || suggestData[slug]) return;
+      suggestData[slug] = 'loading';
+      getJson('punctuation/' + slug + '.json')
+        .then(function (f) {
+          suggestData[slug] = f;
+          if (R.suggestRow) R.suggestRow.title = f.source || '';
+          if (suggestSlug(D) === slug) renderMain();
+        })
+        .catch(function () {
+          delete suggestData[slug];
+        });
+    });
+  }
+
   function renderMain() {
     var c = R.colMain;
     c.innerHTML = '';
     if (D.perekFirstWord) c.appendChild(ornament());
     var mk = currentMarks();
+    var suggested = suggestedFor(D);
     var hasMishnah = tokens.length && tokens[0].seg === 'm';
     var seg = el('div', 'seg');
     tokens.forEach(function (tk) {
@@ -301,6 +344,7 @@
       w.dataset.key = tk.key;
       if (rangeByKey[tk.key] !== undefined) w.dataset.range = rangeByKey[tk.key];
       var displayHebrew = prefs.nikud ? tk.h : strip(tk.h);
+      if (suggested) displayHebrew = (suggested.p[tk.key] || '') + displayHebrew + (suggested.s[tk.key] || '');
       w.textContent = displayHebrew;
       if (
         prefs.punct !== false &&
@@ -1301,6 +1345,7 @@
     buildRangeLookup();
     seedDefaultMarks();
     hebrewCueByKey = DEFMARKS[D.id] ? {} : window.IYUN_ARGUMENT_CUES.hebrewMarkers(tokens);
+    loadSuggested();
     updateAnnotationHint(status);
     activeRangeId = DEFMARKS[D.id] && DEFMARKS[D.id].ranges ? 0 : null;
     selectedRangeIds = activeRangeId === null ? [] : [activeRangeId];
@@ -1334,6 +1379,7 @@
     applyTextSizes();
     R.nikud.checked = prefs.nikud;
     if (R.punct) R.punct.checked = prefs.punct !== false;
+    if (R.suggest) R.suggest.checked = !!prefs.suggested;
     R.showRashi.checked = prefs.showRashi;
     R.showTosafot.checked = prefs.showTosafot;
     if (R.showMargins) R.showMargins.checked = prefs.showMargins;
@@ -1631,6 +1677,13 @@
     R.punct.addEventListener('change', function () {
       prefs.punct = R.punct.checked;
       savePrefs();
+      renderDaf();
+    });
+  if (R.suggest)
+    R.suggest.addEventListener('change', function () {
+      prefs.suggested = R.suggest.checked;
+      savePrefs();
+      loadSuggested();
       renderDaf();
     });
   R.mainSize.addEventListener('input', function () {
