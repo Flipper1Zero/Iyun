@@ -12,7 +12,23 @@
     var n = find(step);
     return !!n && n.getClientRects().length > 0;
   }
-  var tour = T.create(STEPS, localStorage, visible),
+  // some browsers refuse localStorage altogether, the tour then keeps its place in memory for this visit
+  var store;
+  try {
+    store = window.localStorage;
+    store.getItem('iyun.tour.v1');
+  } catch (e) {
+    var mem = {};
+    store = {
+      getItem: function (k) {
+        return k in mem ? mem[k] : null;
+      },
+      setItem: function (k, v) {
+        mem[k] = String(v);
+      },
+    };
+  }
+  var tour = T.create(STEPS, store, visible),
     spot = null,
     card = null,
     resumeBtn = null,
