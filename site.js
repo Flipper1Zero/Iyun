@@ -132,8 +132,10 @@
     selected = null;
   // yerushalmi is reached through the talmud tab's Bavli/Yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
+  // a plain press on Library starts at the first section, b/c remembering the last tab sent people back to Talmud after they had left it, only a category tile or a #library=name link picks another one
   function openLibrary(cat) {
-    category = cat || category;
+    category = cat || tabs[0] || 'Tanach';
+    selected = null;
     $('library').hidden = false;
     renderTabs();
     renderGroups();
@@ -1001,6 +1003,7 @@
     if (/^#library/.test(location.hash)) openLibrary(decodeURIComponent(location.hash.split('=')[1] || '') || undefined);
     if (location.hash === '#search') openSearch();
     if (location.hash === '#signin') openAccount('signin');
+    if (location.hash === '#signup') openAccount('signup');
   });
   if (location.hash === '#signin') openAccount('signin');
   if (location.hash === '#signup') openAccount('signup');
