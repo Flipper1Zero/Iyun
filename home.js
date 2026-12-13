@@ -6,14 +6,14 @@
   const catalog = window.IYUN_CATALOG || {};
   const I18N = () => window.IYUN_I18N;
 
-  // sefarim: the eight headline categories; the rest are one click away in the browser, each is [catalog key, english label, hebrew label, spine letter, spine colour]
+  // sefarim: the eight headline categories; the rest are one click away in the browser, each is [catalog key, english label, hebrew label, spine letter, spine colour], every colour is its own hue so no two spines look alike
   const CATS = [
     ['Tanach', 'Tanakh', 'תנ״ך', 'ת', '#376daf'],
     ['Mishnah', 'Mishnah', 'משנה', 'מ', '#a16056'],
     ['Talmud', 'Talmud', 'תלמוד', 'ת', '#367b73'],
     ['Halacha', 'Halacha', 'הלכה', 'ה', '#7669a7'],
     ['Midrash', 'Midrash', 'מדרש', 'מ', '#9d783d'],
-    ['Chasidut', 'Chassidus', 'חסידות', 'ח', '#426ba2'],
+    ['Chasidut', 'Chassidus', 'חסידות', 'ח', '#868a3b'],
     ['Kabbalah', 'Kabbalah', 'קבלה', 'ק', '#8b576e'],
     ['Musar', 'Mussar', 'מוסר', 'מ', '#658452'],
   ];
