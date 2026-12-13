@@ -1,4 +1,4 @@
-// FND-01: private browser state must not cross accounts. Loads cloud.js in a vm with a fake browser. run: node scripts/account-isolation-test.mjs
+// fnd-01: private browser state must not cross accounts, loads cloud.js in a vm with a fake browser, run: node scripts/account-isolation-test.mjs
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -55,11 +55,11 @@ store['iyun.chazarah.v1'] = '{"v":1,"cards":{"x":{}}}';
 const br = browser(store);
 const cloud = br.cloud();
 await cloud.ready;
-// A signs in on a browser that already holds guest data, the account adopts it
+// a signs in on a browser that already holds guest data, so the account adopts it
 const signInAs = async (u) => { br.setMe(u); await cloud.signIn('x', 'y'); };
 await signInAs(A);
 ok('guest words are adopted by the first account', store['iyun.words.v1'] === '[{"w":"אמר"}]');
-// A -> B on the same browser without signing out
+// a to b on the same browser without signing out
 await signInAs(B);
 ok('B does not see A words', store['iyun.words.v1'] === undefined);
 ok('B does not see A verb scores', store['iyun.verbs.score.v1'] === undefined);
@@ -68,17 +68,17 @@ ok('B does not see A synced notes', store['iyun.daf.notes'] === undefined);
 ok('A words are set aside, not destroyed', store['iyun.stash.user-a.iyun.words.v1'] === '[{"w":"אמר"}]');
 ok('stash keys are never synced', !JSON.stringify(Object.keys(store).filter((k) => k.startsWith('iyun.') && !k.startsWith('iyun.stash.') && k.includes('stash'))).includes('stash'));
 store['iyun.words.v1'] = '[{"w":"בעי"}]';
-// B -> A again
+// b to a again
 await signInAs(A);
 ok('A words come back when A returns', store['iyun.words.v1'] === '[{"w":"אמר"}]');
 ok('B words are now set aside', store['iyun.stash.user-b.iyun.words.v1'] === '[{"w":"בעי"}]');
-// sign-out clears private words for the next (guest) person and does not lose them
+// sign-out clears private words for the next guest person and does not lose them
 await cloud.signOut();
 ok('sign-out removes words from the shared browser', store['iyun.words.v1'] === undefined);
 ok('sign-out keeps them for the same account', store['iyun.stash.user-a.iyun.words.v1'] === '[{"w":"אמר"}]');
 ok('sign-out reloads the page', br.reloaded());
 ok('owner marker cleared', store['iyun.cloud.owner'] === undefined);
-// failed server sign-out must not pretend success or wipe data
+// a failed server sign-out must not pretend success or wipe data
 const store2 = { 'iyun.words.v1': '[1]', 'iyun.cloud.owner': 'user-a' };
 const br2 = browser(store2, { signoutFails: true });
 const c2 = br2.cloud();
@@ -89,7 +89,7 @@ try { await c2.signOut(); } catch { threw = true; }
 ok('a failed server sign-out is reported, not hidden', threw && !br2.reloaded());
 ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] === '[1]' && store2['iyun.cloud.owner'] === 'user-a');
 
-// ---- batch 2: Golem history, merge on restore, deletion, tabs, interrupted sync ----
+// second batch: golem history, merge on restore, deletion, tabs, interrupted sync
 {
   const st = { 'iyun.golem.v1': '[{"q":"secret question"}]', 'iyun.recent.clearedAt': '100' };
   const b = browser(st), c = b.cloud();
@@ -104,12 +104,12 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok('the first account gets it back', st['iyun.golem.v1'] === '[{"q":"secret question"}]' && st['iyun.recent.clearedAt'] === '100');
 }
 {
-  // guest vocabulary already exists when an account with its own saved words signs in: nothing is discarded
+  // guest vocabulary already exists when an account with its own saved words signs in, so nothing is discarded
   const st = { 'iyun.cloud.owner': 'user-a', 'iyun.words.v1': JSON.stringify([{ id: 'w1', head: 'א', form: 'א' }, { id: 'w2', head: 'ב', form: 'ב' }]), 'iyun.verbs.score.v1': '{"a":1,"b":2}', 'iyun.golem.v1': 'not json' };
   const b = browser(st), c = b.cloud();
   await c.ready;
   b.setMe(A); await c.signIn('x', 'y');
-  await c.signOut(); // A's copy is set aside, browser is now a guest
+  await c.signOut(); // a's copy is set aside, browser is now a guest
   st['iyun.words.v1'] = JSON.stringify([{ id: 'w2', head: 'ב', form: 'ב' }, { id: 'w3', head: 'ג', form: 'ג' }]);
   st['iyun.verbs.score.v1'] = '{"b":9,"c":3}';
   st['iyun.golem.v1'] = 'guest text';
@@ -121,7 +121,7 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok("unmergeable guest data is kept aside, not deleted", st['iyun.golem.v1'] === 'not json' && st['iyun.stash.user-a.iyun.golem.v1.guest'] === 'guest text');
 }
 {
-  // account deletion removes that account's set-aside data and nothing of another account's
+  // account deletion removes that account set-aside data and nothing of another account
   const st = { 'iyun.stash.user-a.iyun.words.v1': '[1]', 'iyun.stash.user-a.iyun.golem.v1': '[2]', 'iyun.stash.user-a.iyun.golem.v1.guest': 'g', 'iyun.stash.user-b.iyun.words.v1': '[3]', 'iyun.words.v1': '[4]', 'iyun.daf.notes': '{}', 'iyun.cloud.owner': 'user-a', 'iyun.localProfile': '{"name":"A"}' };
   const b = browser(st), c = b.cloud();
   await c.ready;
@@ -130,7 +130,7 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok('deleting account A leaves only account B\'s set-aside copy', left === 'iyun.stash.user-b.iyun.words.v1', left);
 }
 {
-  // two tabs: the tab still signed in as A must not upload A's data into B's account
+  // two tabs: the tab still signed in as a must not upload its data into the account of b
   const st = {};
   const b = browser(st), c = b.cloud();
   await c.ready;
@@ -144,7 +144,7 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok('a storage event from the other tab reloads this one and drops the old user', b.reloaded() && c.user === null);
 }
 {
-  // interrupted sync: sign-out cannot complete while the save fails, nothing is lost or half cleared
+  // interrupted sync: sign-out cannot complete while the save fails, so nothing is lost or half cleared
   const st = {};
   const b = browser(st), c = b.cloud();
   await c.ready;
@@ -156,7 +156,7 @@ ok('a failed sign-out leaves data and owner in place', store2['iyun.words.v1'] =
   ok('sign-out with an interrupted save reports failure', threw && !b.reloaded());
   ok('and keeps notes, words and owner', st['iyun.daf.notes'] === '{"n":1}' && st['iyun.words.v1'] === '[1]' && st['iyun.cloud.owner'] === 'user-a');
 }
-// the session ended on its own (cookie expired): the next person on this browser must not find the account's data
+// the session ended on its own (cookie expired), so the next person on this browser must not find the account data
 {
   const st = { 'iyun.cloud.owner': 'user-a', 'iyun.daf.notes': '{"a":1}', 'iyun.chazarah.v1': '{"v":1}', 'iyun.words.v1': '[1]', 'iyun.golem.v1': '[{"q":"x"}]' };
   const b2 = browser(st, { withServer: true });
@@ -182,13 +182,13 @@ for (const agree of [true, false]) {
   else ok('declined: the notes are kept aside on this device and not in the account', st['iyun.daf.notes'] === undefined && st['iyun.stash.guest.iyun.daf.notes'] === '{"guest":1}');
 }
 {
-  // Golem history from a guest joins A's set-aside history by id and stays inside the 30 conversations x 40 turns bounds
+  // golem history from a guest joins the set-aside history by id and stays inside the 30 conversations x 40 turns bounds
   const conv = (id, created, n) => ({ id, ref: 'r', label: 'l', created, turns: Array.from({ length: n }, (_, i) => ({ q: 'q' + i, a: 'a', at: i })) });
   const mine = { conversations: Array.from({ length: 25 }, (_, i) => conv('m' + i, 100 + i, 3)) };
   const guest = { conversations: [...Array.from({ length: 25 }, (_, i) => conv('g' + i, 200 + i, 50)), conv('m0', 1, 1)] };
   const st = { 'iyun.cloud.owner': 'user-a', 'iyun.golem.v1': JSON.stringify(mine) };
   const b = browser(st, { withServer: true });
-  await b.cloud().ready; // expired session: A's chats are set aside
+  await b.cloud().ready; // expired session: a's chats are set aside
   st['iyun.golem.v1'] = JSON.stringify(guest); // a guest chats meanwhile
   b.setMe(A);
   await b.cloud().signIn('x', 'y');
@@ -221,7 +221,7 @@ for (const agree of [true, false]) {
   ok('declining twice keeps both guests\' words', kept.join() === 'w1,w2');
 }
 {
-  // storage full while setting guest data aside: the live copy stays, nothing is lost, sign-in still completes
+  // storage full while setting guest data aside, the live copy stays, nothing is lost, and sign-in still completes
   const st = { 'iyun.daf.notes': '{"g":1}', 'iyun.words.v1': '[{"id":"w1"}]' };
   const b = browser(st, { quota: (k) => k.startsWith('iyun.stash.guest.') }), c = b.cloud();
   await c.ready;
@@ -233,7 +233,7 @@ for (const agree of [true, false]) {
   ok('quota: the guest data is not destroyed (the live copies remain)', st['iyun.daf.notes'] === '{"g":1}' && st['iyun.words.v1'] === '[{"id":"w1"}]');
 }
 {
-  // storage full during sign-out: private data stays on the device rather than being dropped
+  // storage full during sign-out, private data stays on the device rather than being dropped
   const st = {};
   let full = false;
   const b = browser(st, { quota: (k) => full && k.startsWith('iyun.stash.') }), c = b.cloud();
@@ -246,7 +246,7 @@ for (const agree of [true, false]) {
   ok('quota at sign-out: the account words are not lost', !threw && (st['iyun.words.v1'] === '[{"id":"mine"}]' || st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]'));
 }
 {
-  // session transitions: A signs in, the session expires, B signs in on the same browser, then A returns: nobody sees anybody else's data
+  // session transitions: a signs in, the session expires, b signs in on the same browser, then a returns, and nobody sees another person data
   const st = {};
   const b = browser(st, { withServer: true }), c = b.cloud();
   await c.ready;

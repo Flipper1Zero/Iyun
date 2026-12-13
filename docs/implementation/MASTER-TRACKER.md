@@ -77,7 +77,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | MED-03 Recording / transcript | P3/P4 | none | Not started |
 | MED-04 Scan a Sefer | P3 | none | Not started |
 | MED-05 Personal sefarim / PDF | P3 | none | Not started |
-| MED-06 Offline packages | P1/P3 | `offline-packs.js`, `sw.js`, `packs-test`, `precache-check` | Partially verified | pack list v2 has bytes+sha256; download verifies; `verify`/`repair` API; integrity tests 12/12. 'Check saved copy' button runs verify then repair in the reader pack control ; `test:packs-ui` covers missing, damaged, interrupted and offline |
+| MED-06 Offline packages | P1/P3 | `offline-packs.js`, `sw.js`, `packs-test`, `precache-check` | Partially verified | pack list v2 has bytes+sha256; download verifies; `verify`/`repair` API; integrity tests 12/12. 'Check saved copy' button runs verify then repair in the reader pack control; `test:packs-ui` covers missing, damaged, interrupted and offline |
 
 ## AI
 

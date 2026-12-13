@@ -11,7 +11,7 @@ Two different controls, both enforced before any provider call (`worker/limits.j
 
 Request counts only bound spending indirectly. The money cap reserves the worst-case cost of each call first (input characters counted as one token each, plus 300 tokens of instructions, plus the full 700-token output allowance), then corrects the month total from the provider's reported token usage; a provider error returns the whole reservation, a timeout keeps it (it may have been billed). Totals live in `ai_spend` (migration `0011_ai_spend.sql`, additive). Invalid or negative settings fall back to the defaults; `0` is honoured. `/api/status` reports `ai:false` when any limit is 0.
 
-**The default prices are my assumption of gpt-4.1-mini list prices, not verified from the provider. Check them before relying on the cap.**
+**The default prices are an assumption based on gpt-4.1-mini list prices, not verified from the provider. Check them before relying on the cap.**
 
 ## Cost arithmetic and recommendation
 - Worst-case request (13,000 input characters): about 6,400 micro-dollars, $0.0064. Typical (2,000 input, 400 output tokens): about $0.0014.

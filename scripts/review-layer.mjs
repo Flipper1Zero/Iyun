@@ -1,7 +1,4 @@
-// signs off or revokes a suggested-punctuation file (or, with --type nikud, a vocalization layer). A person with a registered key (annotations/reviewers.json) runs:
-//   node scripts/review-layer.mjs signoff <tractate-file-slug> --reviewer "Name" --key <ed25519-private-key.pem> [--date YYYY-MM-DD]
-//   node scripts/review-layer.mjs revoke  <tractate-file-slug> --reviewer "Name" --reason "..."
-// signoff binds the review to the canonical text as it is now (sourceDigest) and signs the checksum, reviewer and date; the build re-checks all of it. Nothing here runs in CI or the build.
+// signs off or revokes a suggested-punctuation file (or, with --type nikud, a vocalization layer), a person with a registered key (annotations/reviewers.json) runs: node scripts/review-layer.mjs signoff <tractate-file-slug> --reviewer "Name" --key <ed25519-private-key.pem> [--date YYYY-MM-DD], or node scripts/review-layer.mjs revoke  <tractate-file-slug> --reviewer "Name" --reason "...", signoff binds the review to the canonical text as it is now (sourceDigest) and signs the checksum, reviewer and date, the build re-checks all of it, nothing here runs in CI or the build
 import fs from 'node:fs';
 import path from 'node:path';
 import { root, appendEvent } from './review-lib.mjs';

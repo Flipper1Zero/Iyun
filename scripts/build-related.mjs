@@ -1,7 +1,4 @@
-// RES-01: builds texts/related/<book slug>.json (typed links per place) from Sefaria's links CSV files.
-//   node scripts/build-related.mjs --links <file-or-dir> [--out texts/related]
-// Links are pointers (a citation, a citation, a type), never text. The build refuses to write shipped data unless the source is cleared in scripts/links-source.json
-// ({ "approved": true, "approvedBy": "<name>", "license": "...", "reason": "..." }) or IYUN_LINKS_APPROVED=1 is set for a local trial. Without approval nothing is written.
+// res-01: builds texts/related/<book slug>.json (typed links per place) from sefaria links csv files, usage: node scripts/build-related.mjs --links <file-or-dir> [--out texts/related], links are pointers (a citation, a citation, a type), never text, the build refuses to write shipped data unless the source is cleared in scripts/links-source.json ({ 'approved': true, 'approvedBy': '<name>', 'license': '...', 'reason': '...' }) or IYUN_LINKS_APPROVED=1 is set for a local trial, b/c without approval nothing is written
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const R = createRequire(import.meta.url)(path.join(root, 'related.js'));

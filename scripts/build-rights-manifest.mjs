@@ -1,4 +1,4 @@
-// FND-03: writes texts/rights-manifest.json, the per-edition rights decision for every built book (Hebrew and English edition, license, class, mixed parts, what the public build will do). Also used by build-site.mjs through rights-lib. run: node scripts/build-rights-manifest.mjs
+// fnd-03: writes texts/rights-manifest.json, the per-edition rights decision for every built book (hebrew and english edition, license, class, mixed parts, what the public build will do), also used by build-site.mjs through rights-lib, run: node scripts/build-rights-manifest.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY 
     counts[d.action]++;
     books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
   }
-  // Gemara daf files: one decision per tractate
+  // gemara daf files, one decision per tractate
   const dafs = {};
   try {
     const names = JSON.parse(fs.readFileSync(path.join(textsDir, 'names.json'), 'utf8'));

@@ -1,4 +1,4 @@
-// marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json where the file looks like {"tractate":"Yoma","daf":"77a","reviewer":"Name","reviewedAt":"2026-11-24"} it refuses if the daf isn't a draft, the reviewer name is missing, or the text no longer matches the draft, a sign-off means a person really checked the ranges and explanations, so only run it for your own review
+// marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json, where the file looks like { tractate: 'Yoma', daf: '77a', reviewer: 'Name', reviewedAt: '2026-11-24' }, it refuses if the daf is not a draft, the reviewer name is missing, or the text no longer matches the draft, b/c a sign-off means a person really checked the ranges and explanations, so only run it for your own review
 import { recordChecksum, signRecord, dafDigest } from './publish-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,7 @@ if (reviewer.length < 2) throw Error('A reviewer name is required.');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('reviewedAt must be YYYY-MM-DD.');
 const api = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
-// berakhot's text is hand-built; every other tractate comes from the generated files
+// berakhot text is hand built, every other tractate comes from the generated files
 let dapim, slug;
 if (signoff.tractate === 'Berakhot') {
   const handBuilt = { window: {} };
@@ -42,7 +42,7 @@ record.version = (record.version || 1) + 1;
 // validate after the status change so a stale text hash is caught before we write
 const check = api.IYUN_ANNOTATION.validate(text, record);
 if (check.errors.length) throw Error('Cannot sign off: ' + check.errors.join('; '));
-// bound to the exact canonical text of this daf and signed with the reviewer's own key over type + tractate + daf + edition + text digest, so the public build can verify it came from a registered reviewer and cannot be reused elsewhere
+// bound to the exact canonical text of this daf and signed with the reviewers own key over type, tractate, daf, edition and text digest, so the public build can verify it came from a registered reviewer and cannot be reused elsewhere
 record.sourceDigest = dafDigest(text);
 record.reviewedChecksum = recordChecksum(record); // what the reviewer approved; any later edit breaks it and the daf stops shipping
 const keyArg = process.argv.indexOf('--key');

@@ -1,4 +1,4 @@
-// the reader's display layers in a real browser: alternate vocalized edition, independent punctuation parts, abbreviation help, credit line, mismatch shown as original, choices remembered. Layer data is served from hand-made fixtures (never a real edition). run: node scripts/layers-ui-test.mjs
+// the reader's display layers in a real browser: alternate vocalized edition, independent punctuation parts, abbreviation help, credit line, mismatch shown as original, choices remembered, layer data is served from hand-made fixtures (never a real edition), run: node scripts/layers-ui-test.mjs
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';

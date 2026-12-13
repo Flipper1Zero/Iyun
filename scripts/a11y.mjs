@@ -1,4 +1,4 @@
-// runs axe-core against the main pages in headless chromium and exits 1 if any serious or critical wcag A/AA problem turns up, run: node scripts/a11y.mjs [--all] (--all also lists the moderate and minor ones)
+// runs axe-core against the main pages in headless chromium and exits 1 if any serious or critical wcag a/aa problem turns up, run: node scripts/a11y.mjs [--all] (--all also lists the moderate and minor ones)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -7,7 +7,7 @@ import path from 'node:path';
 import { freePort } from './free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const require = createRequire(import.meta.url);
-// playwright is not a regular dependency; fall back to the shared tools folder
+// playwright is not a regular dependency, so fall back to the shared tools folder
 let chromium;
 try {
   ({ chromium } = require('playwright'));
@@ -18,13 +18,13 @@ const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.
 const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'a11y-'));
-// throwaway local server with an empty data dir so we never touch real data
+// throwaway local server with an empty data dir, so we never touch real data
 const srv = spawn(process.execPath, ['server.js'], {
   cwd: root,
   env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
   stdio: 'ignore',
 });
-// wait up to ~10s for the server to answer
+// wait up to about 10s for the server to answer
 for (let i = 0; i < 50; i++) {
   try {
     if ((await fetch(BASE + '/api/status')).ok) break;
@@ -66,7 +66,7 @@ const homeSearch = async (p) => {
   await p.keyboard.press('Control+k');
   await p.keyboard.type('רבי עקיבא');
   await p.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
-  // the card fades and rises when it opens; axe must not sample colours halfway through that
+  // the card fades and rises when it opens, so axe must not sample colours halfway through that
   await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
 };
 const views = [

@@ -1,5 +1,4 @@
-// RDR-03 alignment (pure): matches the words of a canonical amud with the words of a vocalized edition, word for word, without ever changing the canonical text.
-// A canonical word is "covered" only when the vocalized word with the same consonants sits in a matching run; everything else stays unvocalized (original shown).
+// rdr-03 alignment (pure), matches the words of a canonical amud with the words of a vocalized edition, word for word, without ever changing the canonical text, a canonical word is covered only when the vocalized word with the same consonants sits in a matching run, b/c everything else stays unvocalized (original shown)
 export const NIKUD = /[֑-ֽֿ-ׇ]/g; // cantillation, vowel points, dagesh, shin/sin dots; keeps maqaf (U+05BE) for the caller to split on
 export function plain(w) {
   return String(w || '')
@@ -15,11 +14,11 @@ export function tokens(text) {
     .map((raw) => ({ raw, key: plain(raw) }))
     .filter((t) => t.key);
 }
-// spelling differences between the full (maleh) and defective (haser) vocalized editions and the printed text are not errors: yod/vav matres are ignored for matching only
+// spelling differences between the full (maleh) and defective (haser) vocalized editions and the printed text are not errors, so yod and vav matres are ignored for matching only
 export function loose(k) {
   return k.replace(/[וי]/g, '');
 }
-// longest common subsequence of two key lists (DP with a band, fine for one amud); returns pairs [i, j] of equal keys
+// longest common subsequence of two key lists (dp with a band, fine for one amud), returns pairs [i, j] of equal keys
 export function lcs(a, b, eq = (x, y) => x === y) {
   const n = a.length, m = b.length;
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
@@ -31,7 +30,7 @@ export function lcs(a, b, eq = (x, y) => x === y) {
   }
   return out;
 }
-// canonical: string, vocalized: string -> { words, matched, exact, loose, ratio, spans, map } where map[i] is the vocalized form of canonical word i or null
+// canonical is a string, vocalized is a string, returns { words, matched, exact, loose, ratio, spans, map } where map[i] is the vocalized form of canonical word i or null
 export function align(canonical, vocalized) {
   const A = tokens(canonical), B = tokens(vocalized);
   const pairs = lcs(A.map((t) => loose(t.key)), B.map((t) => loose(t.key)));
@@ -43,7 +42,7 @@ export function align(canonical, vocalized) {
   }
   return { words: A.length, vocalizedWords: B.length, matched: pairs.length, exact, loose: pairs.length - exact, ratio: A.length ? pairs.length / A.length : 0, map, canonical: A.map((t) => t.raw) };
 }
-// a run of canonical words with no match, longer than `min`: where the editions really differ (a human looks at these)
+// a run of canonical words with no match, longer than min, is where the editions really differ (a human looks at these)
 export function gaps(res, min = 3) {
   const out = [];
   let s = -1;
@@ -54,7 +53,7 @@ export function gaps(res, min = 3) {
   }
   return out;
 }
-// Dicta text file -> { '2a': text, '2b': text }; header lines look like "*** דף ב. ***" (a) and "*** דף ב: ***" (b)
+// dicta text file -> { '2a': text, '2b': text }, header lines look like '*** דף ב. ***' (a) and '*** דף ב: ***' (b)
 const HEB_NUM = { א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100, ר: 200, ש: 300, ת: 400 };
 export function hebNum(s) {
   let n = 0;

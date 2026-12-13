@@ -1,4 +1,4 @@
-// "My words": words saved from the dictionary card, kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js) a beginner's notebook of the words that keep coming back, each item is the form that was tapped, its headword and the start of the definition, so the list still reads without the dictionary being loaded, in node this file exports the functions for the tests
+// 'my words' list: words saved from the dictionary card, kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js), a beginner's notebook of the words that keep coming back, each item is the form that was tapped, its headword and the start of the definition, so the list still reads without the dictionary being loaded, in node this file exports the functions for the tests
 (function (root) {
   'use strict';
   var KEY = 'iyun.words.v1',
@@ -110,7 +110,7 @@
           return w.head === String(head || '').trim() && w.form === String(form || '').trim() && (sense == null || (w.sense || '') === String(sense));
         });
       },
-      // the learner's own edits: a note and their own wording of the meaning. The dictionary text (def) is never changed, so it can always be shown beside theirs
+      // the learner's own edits: a note and their own wording of the meaning, the dictionary text (def) is never changed, so it can always be shown beside theirs
       update: function (id, patch) {
         var items = list(),
           hit = items.filter(function (w) {

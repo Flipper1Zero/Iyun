@@ -1,4 +1,4 @@
-// FND-04 in the real UI: the home search box goes through the one resolver (exact, section, ambiguous, unavailable)
+// fnd-04 in the real ui: the home search box goes through the one resolver (exact, section, ambiguous, unavailable)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module';
 let chromium;

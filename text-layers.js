@@ -1,4 +1,4 @@
-// RDR-03 / Appendix I: display layers over the canonical text (nikud edition, punctuation, abbreviation help). Nothing here ever changes the canonical words: every function takes the canonical word and a layer record and returns what to DRAW. Layers are keyed by the reader's word key (m3, g12) plus a short hash of the word's letters, so a layer made for an older text can never attach to a different word, and notes, dictionary choices and markup (all keyed by the same word key) are untouched by any toggle. Works in the browser (window.IYUN_LAYERS) and in node (require).
+// rdr-03 / appendix i: display layers over the canonical text (nikud edition, punctuation, abbreviation help), nothing here ever changes the canonical words, every function takes the canonical word and a layer record and returns what to draw Layers are keyed by the reader's word key (m3, g12) plus a short hash of the word's letters, so a layer made for an older text can never attach to a different word, and notes, dictionary choices and markup (all keyed by the same word key) are untouched by any toggle, works in the browser (window.IYUN_LAYERS) and in node (require)
 (function (root) {
   'use strict';
   var HEB = /[א-ת]/g;
@@ -46,7 +46,7 @@
     if (!entry || typeof entry !== 'object' || entry.h !== hash4(letters(word))) return { pre: '', post: '' };
     return { pre: filterMarks(entry.p, t), post: filterMarks(entry.s, t) };
   }
-  // what to draw for one word. state: { nikud: bool (layer chosen), nikudDaf, punctDaf, toggles }. status tells the reader what happened so a mismatch is shown, not hidden
+  // what to draw for one word, state: { nikud: bool (layer chosen), nikudDaf, punctDaf, toggles }, status tells the reader what happened so a mismatch is shown, not hidden
   function renderWord(word, key, state) {
     var text = word, nikud = 'none';
     if (state.nikud && state.nikudDaf) {
@@ -57,7 +57,7 @@
     var p = state.punctDaf ? punctFor(state.punctDaf[key], word, state.toggles) : { pre: '', post: '' };
     return { text: p.pre + text + p.post, nikud: nikud, anchor: anchorOf(key, word) };
   }
-  // after the canonical text changes: where did each old word go? status: same | moved | lost. Position first, then the nearest identical word within a window; never guesses.
+  // after the canonical text changes, find where each old word went, status: same | moved | lost, position first, then the nearest identical word within a window, never guesses
   function reanchor(oldWords, newWords, window_) {
     var win = window_ || 8, out = [], used = {};
     var nh = newWords.map(function (w) { return hash4(letters(w)); });
@@ -80,7 +80,7 @@
     if (!meta || !meta.name) return '';
     return 'Vocalization: ' + meta.name + (meta.license ? ' (' + meta.license + ')' : '') + (meta.attribution ? '. ' + meta.attribution : '') + (meta.url ? ' ' + meta.url : '');
   }
-  // abbreviation help: shown on hover, never replaces the word. A small hand-made list (not copied from any edition); only exact, unambiguous forms.
+  // abbreviation help: shown on hover, never replaces the word, a small hand-made list (not copied from any edition), only exact, unambiguous forms
   var ABBREVIATIONS = {
     'א"ל': 'אמר ליה', 'א"ר': 'אמר רבי', 'ת"ר': 'תנו רבנן', 'ע"י': 'על ידי', 'ק"ש': 'קריאת שמע', 'הקב"ה': 'הקדוש ברוך הוא', 'ר"ת': 'רבינו תם', 'ע"ז': 'עבודה זרה', 'ב"ה': 'בית הלל', 'ב"ש': 'בית שמאי', 'ה"ג': 'הכי גרסינן', 'ה"ק': 'הכי קאמר', 'ה"מ': 'הני מילי', 'מ"ט': 'מאי טעמא', 'ת"ש': 'תא שמע', 'כ"ש': 'כל שכן', 'ק"ו': 'קל וחומר', 'ע"כ': 'עד כאן', 'וכו\'': 'וכולי', 'ר\'': 'רבי'
   };

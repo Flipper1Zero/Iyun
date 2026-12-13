@@ -1,4 +1,4 @@
-// FND-04: the unified reference contract (exact / section / ambiguous / unavailable) over fixtures. run: node scripts/ref-resolver-test.mjs
+// fnd-04: the unified reference contract (exact / section / ambiguous / unavailable) over fixtures, run: node scripts/ref-resolver-test.mjs
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,12 +25,12 @@ want('Genesis 1:1', 'exact', 'Bereishit 1:1');
 want('בראשית א:ג', 'exact', 'Bereishit 1:3');
 want('Mishnah Berachot 2', 'exact', 'Brachot 2');
 want('ירושלמי ברכות א', 'exact', 'Brachot 1');
-// section only: a tractate name alone, a Tanach chapter with no verse
+// section only, a tractate name alone, a tanach chapter with no verse
 want('Shabbat', 'section', 'Shabbat 2a');
 want('Psalms 23', 'section', 'Tehillim 23');
 // ambiguous: never pick one
 want('Berachot 2', 'ambiguous', 'Berakhot 2a / Brachot 2');
-want('Peah 2', 'exact', 'Peah 2'); // only a Mishnah tractate: Peah has no Bavli
+want('Peah 2', 'exact', 'Peah 2'); // only a mishnah tractate: peah has no bavli
 // unavailable, with the original wording kept
 want('Berachot 99a', 'unavailable', '');
 want('Foo 3', 'unavailable', '');

@@ -1,5 +1,4 @@
-// RDR-03 pilot: align a locally cloned Dicta vocalized tractate with our canonical text and write a report. Nothing from the vocalized edition is copied into the repository or the site (its license is CC BY-SA with the version unstated, see docs/implementation/LICENSING-RESEARCH.md); only counts and short gap excerpts of OUR text go in the report.
-//   node scripts/nikud-pilot.mjs Berakhot <path to Dicta .txt> [--out .cache/nikud-berakhot.json]
+// rdr-03 pilot: align a locally cloned dicta vocalized tractate with our canonical text and write a report, nothing from the vocalized edition is copied into the repository or the site (its license is cc by-sa with the version unstated, see docs/implementation/LICENSING-RESEARCH.md), only counts and short gap excerpts of our text go in the report, usage: node scripts/nikud-pilot.mjs Berakhot <path to dicta .txt> [--out .cache/nikud-berakhot.json]
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 import { align, gaps, splitDicta } from './nikud-align-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -15,7 +14,7 @@ const theirs = splitDicta(fs.readFileSync(file, 'utf8'));
 const rows = []; let W = 0, M = 0, E = 0, C = 0, A = 0, O = 0;
 for (const d of ours()) {
   const id = d.dafEn || d.id; const v = theirs[id];
-  // verse citations in parentheses are the edition's own additions (Dicta omits them), they are taken out of the comparison and counted separately
+  // verse citations in parentheses are the edition own additions (dicta omits them), they are taken out of the comparison and counted separately
   const whole = [d.mishnah, d.gemara].filter(Boolean).join(' ');
   const cites = (whole.match(/\([^)]*\)/g) || []).join(' ').split(/\s+/).filter(Boolean).length;
   const text = whole.replace(/\([^)]*\)/g, ' ');

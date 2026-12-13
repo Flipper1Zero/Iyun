@@ -1,4 +1,4 @@
-// LRN-02 Word Lab page in a browser: seeded words, search and filters, edits that leave the dictionary text alone, cards forward and both ways, shared state with Chazarah, common words, phone width
+// lrn-02 word lab page in a browser: seeded words, search and filters, edits that leave the dictionary text alone, cards forward and both ways, shared state with chazarah, common words, phone width
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module';
 let chromium;

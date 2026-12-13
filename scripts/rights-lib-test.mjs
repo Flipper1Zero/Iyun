@@ -1,4 +1,4 @@
-// FND-03: rights decisions. run: node scripts/rights-lib-test.mjs
+// fnd-03: rights decisions, run: node scripts/rights-lib-test.mjs
 import { classify, policyAllows, decideBook, editionDigest } from './rights-lib.mjs';
 let failed = 0, total = 0;
 const ok = (n, c) => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n); };

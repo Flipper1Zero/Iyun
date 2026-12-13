@@ -1,4 +1,4 @@
-// the Chazarah page (chazarah.html): review, add cards, practise saved words. The logic is in chazarah.js; this file only draws it. Everything is put on the page with textContent.
+// the chazarah page (chazarah.html): review, add cards, practice saved words, the logic is in chazarah.js and this file only draws it, everything is put on the page with textContent
 (function () {
   'use strict';
   var C = window.IYUN_CHAZARAH;
@@ -189,7 +189,7 @@
     } else if (shown && /^[1-4]$/.test(e.key)) rate(+e.key);
     else if (e.key === 'u' || e.key === 'U') undoLast();
   });
-  // cards made with TouchQuiz before are copied in once (the old list stays where it was)
+  // cards made with touchquiz before are copied in once (the old list stays where it was)
   try {
     var rep = z.migrate();
     if (rep.quiz) $('chz-summary').textContent = rep.quiz + ' cards from TouchQuiz were brought in.';

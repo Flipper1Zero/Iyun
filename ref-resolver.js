@@ -1,9 +1,4 @@
-// one contract for typed references (FND-04): resolve("Berachot 2") -> { status, label, candidates[], message }. It wraps the existing parsers (daf-jump.js for dapim, book-cite.js for chapters and verses) and never guesses:
-//   exact       one candidate that names a complete unit (a daf with its amud, a verse, a chapter of a Mishnah or Talmud Yerushalmi tractate)
-//   section     one candidate that is only a container (a tractate, a chapter of Tanach with no verse), the reader opens its start
-//   ambiguous   more than one reading ("Berachot 2" is Bavli daf 2a or Mishnah chapter 2); all are returned, the caller asks the person
-//   unavailable the text names a place that does not exist or is not in the library; `message` says why, `label` keeps exactly what was typed so a saved reference never loses its original wording
-// Pure: no network, no DOM. ctx: { catalog, tractates (names the library has, optional), current (the tractate on screen for a bare "10b", optional) }
+// one contract for typed references (fnd-04): resolve('berachot 2') returns { status, label, candidates, message }, it wraps the existing parsers (daf-jump.js for dapim, book-cite.js for chapters and verses) and never guesses, exact means one candidate that names a complete unit (a daf with its amud, a verse, a chapter of a mishnah or talmud yerushalmi tractate), section means one candidate that is only a container (a tractate, a chapter of tanach with no verse) and the reader opens its start, ambiguous means more than one reading ('berachot 2' is bavli daf 2a or mishnah chapter 2) so all are returned and the caller asks the person, unavailable means the text names a place that does not exist or is not in the library, message says why, and label keeps exactly what was typed so a saved reference never loses its original wording, pure: no network, no dom, ctx is { catalog, tractates (names the library has, optional), current (the tractate on screen for a bare '10b', optional) }
 (function (root) {
   'use strict';
   function enc(s) {

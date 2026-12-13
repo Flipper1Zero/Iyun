@@ -92,7 +92,7 @@ try {
   await page.click('#libraryTabs button:has-text("Talmud")');
   const bar = await page.evaluate(() => { const s = document.querySelector('.library-subtabs'); return s ? s.getBoundingClientRect().height : 0; });
   ok('the Bavli / Yerushalmi switch is slim', bar > 0 && bar < 40, String(bar));
-  // the Appearance panel slides in and slides out, with the X leaving by the same road as Escape
+  // the appearance panel slides in and slides out, with the x leaving by the same road as escape
   await page.goto(BASE + '/');
   await page.waitForSelector('.foot [data-iy-appearance]');
   await page.click('.foot [data-iy-appearance]');

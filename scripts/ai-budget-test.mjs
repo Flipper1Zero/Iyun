@@ -1,4 +1,4 @@
-// FND-02: AI admission control in the Worker (worker/limits.js) against a real SQLite table standing in for D1. run: node scripts/ai-budget-test.mjs
+// fnd-02: ai admission control in the worker (worker/limits.js) against a real sqlite table standing in for d1, run: node scripts/ai-budget-test.mjs
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,16 +36,16 @@ function fakeD1(broken = false) {
   };
 }
 const req = (ip = '1.1.1.1') => ({ headers: { get: (h) => (h === 'cf-connecting-ip' ? ip : null) } });
-// 1. a burst of simultaneous requests cannot exceed the limit
+// case 1, a burst of simultaneous requests cannot exceed the limit
 let env = { DB: fakeD1() };
 let res = await Promise.all(Array.from({ length: 40 }, () => limited(env, req(), 'ai', 5, 60000, 'u1')));
 ok('40 simultaneous requests, limit 5: exactly 5 admitted', res.filter((x) => !x).length === 5, String(res.filter((x) => !x).length));
-// 2. the limit is per user
+// case 2, the limit is per user
 ok('another user is not affected', (await limited(env, req(), 'ai', 5, 60000, 'u2')) === false);
-// 3. the window expires
+// case 3, the window expires
 env.DB.db.exec('UPDATE attempts SET ts = ts - 120000');
 ok('after the window the user may ask again', (await limited(env, req(), 'ai', 5, 60000, 'u1')) === false);
-// 4. per-user and site request limits together, counting calls that would reach the provider
+// case 4, per-user and site request limits together, counting calls that would reach the provider
 env = { DB: fakeD1(), AI_USER_PER_HOUR: '3', AI_SITE_PER_DAY: '10' };
 let upstream = 0;
 const ask = async (u, e = env, chars = 1000) => { const g = await reserveAi(e, req(), u, chars); if (!g.refused) upstream++; return g; };
@@ -58,7 +58,7 @@ const over = await ask('z');
 ok('after the limit is spent: 503 with a plain message, no provider call', over.refused?.status === 503 && /limit for today/.test(over.refused.message) && upstream === 10);
 const mine = env.DB.db.prepare("SELECT COUNT(*) n FROM attempts WHERE key='ai:z'").get().n;
 ok("a refused person's slot is given back", mine === 0, String(mine));
-// 4b. settings: defaults, zero means off, junk falls back
+// case 4b, settings: defaults, zero means off, junk falls back
 const get = (o) => (k) => o[k];
 ok('defaults are 10 per user per hour and 200 per site per day', budget.limits(get({})).perUser === 10 && budget.limits(get({})).perDay === 200);
 ok('zero is honoured, not replaced by the default', budget.limits(get({ AI_USER_PER_HOUR: '0' })).perUser === 0 && budget.limits(get({ AI_SITE_PER_DAY: '0' })).perDay === 0);
@@ -71,7 +71,7 @@ for (const [name, e] of [['per-user 0', { AI_USER_PER_HOUR: '0' }], ['site 0', {
   const g = await ask('u', e2);
   ok(name + ': turns AI off (503, no call, status flag false)', g.refused?.status === 503 && upstream === before && aiEnabled(e2) === false);
 }
-// 4c. the money budget is separate from request counts
+// case 4c, the money budget is separate from request counts
 {
   const l = budget.limits(get({}));
   const worst = budget.estimateMicro(l, 13000);
@@ -83,7 +83,7 @@ for (const [name, e] of [['per-user 0', { AI_USER_PER_HOUR: '0' }], ['site 0', {
   reached = rs.filter((g) => !g.refused).length;
   ok('money cap admits only what fits, under concurrency (3 of 12)', reached === 3, String(reached));
   ok('a money refusal says so and returns the request slots', rs.filter((g) => g.refused).every((g) => /budget for this month/.test(g.refused.message)) && e3.DB.db.prepare('SELECT COUNT(*) n FROM attempts').get().n === 6);
-  // settling with real (smaller) usage frees budget for another call
+  // settling with real, smaller usage frees budget for another call
   const first = rs.find((g) => !g.refused);
   await first.settle(budget.actualMicro(l, { input_tokens: 500, output_tokens: 100 }));
   const spent = e3.DB.db.prepare('SELECT micro FROM ai_spend').get().micro;
@@ -97,7 +97,7 @@ for (const [name, e] of [['per-user 0', { AI_USER_PER_HOUR: '0' }], ['site 0', {
   ok('settle(0) after a provider error returns the whole reservation', e4.DB.db.prepare('SELECT micro FROM ai_spend').get().micro === 0);
   ok('no money cap configured: nothing is written to the money table', (await reserveAi({ DB: e4.DB }, req(), 'y', 5000)).est === 0 && e4.DB.db.prepare('SELECT micro FROM ai_spend').get().micro === 0);
 }
-// 5. the sweep must never erase the daily budget
+// case 5, the sweep must never erase the daily budget
 env = { DB: fakeD1(), AI_SITE_PER_DAY: '2' };
 const realRandom = Math.random;
 Math.random = () => 0; // force the cleanup sweep on every call
@@ -105,11 +105,11 @@ await ask('a', env); await ask('b', env);
 const third = await ask('c', env);
 Math.random = realRandom;
 ok('cleanup sweep does not forget the daily budget', third.refused?.status === 503);
-// 6. fail closed
+// case 6, fail closed
 env = { DB: fakeD1(true) };
 const down = await reserveAi(env, req(), 'u');
 ok('database unavailable: no call is admitted', down.refused?.status === 503);
-// 7. both servers use the same gate and a timeout
+// case 7, both servers use the same gate and a timeout
 const w = fs.readFileSync(path.join(root, 'worker/index.js'), 'utf8'),
   s = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
 ok('worker /api/ai reserves before fetching and has a timeout', w.indexOf('reserveAi(env') > 0 && w.indexOf('reserveAi(env') < w.indexOf('AI_BASE_URL') && /AbortSignal\.timeout/.test(w));

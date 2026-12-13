@@ -1,4 +1,4 @@
-// RES-01: typed links -> related-source shards. Uses scripts/fixtures/links-sample.csv (hand-written for this test, not a copy of any dataset)
+// res-01: typed links to related-source shards, uses scripts/fixtures/links-sample.csv (hand-written for this test, not a copy of any dataset)
 import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

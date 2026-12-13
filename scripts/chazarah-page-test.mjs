@@ -1,4 +1,4 @@
-// Browser test of chazarah.html: add a card, review with keyboard, undo, phone width, no overflow.
+// browser test of chazarah.html, add a card, review with keyboard, undo, phone width, no overflow
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module';
 let chromium;
@@ -32,7 +32,7 @@ const st3 = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.chaz
 ok('U undoes it', (st3.log || []).length === 0);
 ok('still no overflow after use', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 ok('no script errors during use', errs.length === 0, errs.join('|'));
-// the book reader's TouchQuiz tool saves into Chazarah and brings its old cards in
+// the book reader's touchquiz tool saves into chazarah and brings its old cards in
 const bp = await ctx.newPage(); const berrs = []; bp.on('pageerror', (e) => berrs.push(e.message));
 await bp.addInitScript(() => { if (!localStorage.getItem('iyun.book.Bereishit.1.touchquiz') && !sessionStorage.seeded) { sessionStorage.seeded = '1'; localStorage.setItem('iyun.book.Bereishit.1.touchquiz', JSON.stringify([{ q: 'Old Q', a: 'Old A' }])); } });
 await bp.goto(base + '/book.html?name=Bereishit&category=Tanach&ref=1'); await bp.waitForTimeout(1500);

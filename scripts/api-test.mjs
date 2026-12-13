@@ -1,4 +1,4 @@
-// tests the http api directly, with no browser, by default it starts the node server on a temporary data folder; pass --base to point it at something else, such as `wrangler dev`, so the worker and the node server are held to the same behaviour, run: node scripts/api-test.mjs [--base=http://localhost:8788 --admin-key=KEY]
+// tests the http api directly with no browser, by default it starts the node server on a temporary data folder, pass --base to point it at something else such as wrangler dev, so the worker and the node server are held to the same behaviour, run: node scripts/api-test.mjs [--base=http://localhost:8788 --admin-key=KEY]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,7 +18,7 @@ let BASE = args.base,
   hook = null,
   hookGot = [];
 const ADMIN = args['admin-key'] || 'api-test-admin';
-// no --base given: start our own server on a random port with throwaway data, so the run never touches real data or a dev server
+// no --base given, so start our own server on a random port with throwaway data, so the run never touches real data or a dev server
 if (!BASE) {
   const PORT = await freePort();
   BASE = 'http://127.0.0.1:' + PORT;
@@ -65,7 +65,7 @@ const ok = (n, c, d = '') => {
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? '  → ' + d : ''));
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-// one fake person: keeps its own session cookie and its own list of live events
+// one fake person, keeps its own session cookie and its own list of live events
 class User {
   constructor(name) {
     this.name = name;
@@ -266,7 +266,7 @@ try {
   );
   const join = await B.call('POST', 'rooms/join', { code: room.code });
   ok('join with invite code', join.status === 200);
-  // a sheet can carry a dedication and be limited to one class: a is in the class with b, c is not
+  // a sheet can carry a dedication and be limited to one class, a is in the class with b, c is not
   const cs = await A.call('POST', 'sheets', {
     title: 'Class only',
     dedication: '  In honor of the class  ',
@@ -456,7 +456,7 @@ try {
     'off-site live links are dropped',
     B.got('live', (d) => d.ref === 'x' && d.url === '')
   );
-  // shiur rooms + teacher tools: late-join state, pointer, questions, recap, assignments + opt-in progress
+  // shiur rooms and teacher tools, late-join state, pointer, questions, recap, assignments and opt-in progress
   console.log('Shiur rooms and assignments');
   const R = 'rooms/' + room.id + '/';
   const st = (await B.call('GET', R + 'state')).json;
@@ -654,7 +654,7 @@ try {
   B.close();
   await wait(1200);
   const membersAfterClose = (await A.call('GET', 'rooms/' + room.id + '/members')).json.members;
-  // the node server notices a closed stream at once, on the worker the durable object only notices on its next probe, and local `wrangler dev` doesn't always pass the abort along, so against --base this check is only informational
+  // the node server notices a closed stream at once, but the worker durable object only notices on its next probe, and local wrangler dev does not always pass the abort along, so against --base this check is only informational
   const benOffline = membersAfterClose.find((m) => m.name === 'ben')?.online === false;
   if (args.base && !benOffline)
     console.log(
@@ -672,7 +672,7 @@ try {
       (await B.call('DELETE', 'rooms/' + room.id)).status === 403
   );
 
-  // deleting an account needs the password and should take the user's data with it, closed classrooms: teacher-owned, protective by default, behind CLASSROOMS_ENABLED, off unless a site opts in
+  // deleting an account needs the password and should take the user data with it, and closed classrooms are teacher-owned, protective by default, behind CLASSROOMS_ENABLED, off unless a site opts in
   console.log('Closed classrooms');
   const classStatus = (await new User('anon-st').call('GET', 'status')).json;
   if (!classStatus.classrooms) {
@@ -806,7 +806,7 @@ try {
       (await S2.call('DELETE', CR + 'members/' + S2.id)).status === 200 &&
         (await S2.call('GET', CR + 'members')).status === 403
     );
-    // S2 left the class earlier in this section, so S2 joins again with the current code
+    // s2 left the class earlier in this section, so s2 joins again with the current code
     await S2.call('POST', 'rooms/join', { code: (await T.call('POST', CR + 'code')).json.code });
     // grades: a teacher records one per student per assignment, the teachers see all, a student sees only their own, nobody else sees any
     ok(

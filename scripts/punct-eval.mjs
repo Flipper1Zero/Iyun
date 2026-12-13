@@ -1,4 +1,4 @@
-// Appendix I evaluation: runs the baseline over Bavli (Berakhot, compared with the Waxman-projected layer in punctuation/) and over Yerushalmi (no reference layer exists: structural statistics only), always reported SEPARATELY. node scripts/punct-eval.mjs [--json]
+// appendix i evaluation: runs the baseline over bavli (berakhot, compared with the waxman-projected layer in punctuation/) and over yerushalmi (no reference layer exists: structural statistics only), always reported separately, run: node scripts/punct-eval.mjs [--json]
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadTractate, root } from './review-lib.mjs';

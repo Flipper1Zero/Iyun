@@ -1,7 +1,4 @@
-// reviewer tool: lists where two punctuation layers disagree (A = baseline or any layer, B = another layer) with canonical context, as a decision sheet; then builds a CANDIDATE layer from the reviewer's decisions. Nothing here publishes anything: the candidate is machine+human work in progress (reviewed:false) and must be signed with scripts/review-layer.mjs.
-//   node scripts/punct-compare.mjs sheet --tractate Berakhot --b punctuation/berachot.json --dapim 2a,2b --out .cache/punct-sheet.json
-//   (reviewer fills "decision": "a" | "b" | "neither" for each row)
-//   node scripts/punct-compare.mjs apply --sheet .cache/punct-sheet.json --out .cache/punct-candidate.json
+// reviewer tool: lists where two punctuation layers disagree (a = baseline or any layer, b = another layer) with canonical context, as a decision sheet, then builds a candidate layer from the reviewer's decisions. Nothing here publishes anything: the candidate is machine+human work in progress (reviewed:false) and must be signed with scripts/review-layer.mjs, usage: node scripts/punct-compare.mjs sheet --tractate Berakhot --b punctuation/berachot.json --dapim 2a,2b --out .cache/punct-sheet.json, the reviewer fills "decision": "a" | "b" | "neither" for each row, then node scripts/punct-compare.mjs apply --sheet .cache/punct-sheet.json --out .cache/punct-candidate.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadTractate, root } from './review-lib.mjs';

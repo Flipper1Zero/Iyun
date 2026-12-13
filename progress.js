@@ -1,11 +1,11 @@
-// learning progress: where the reader stopped, + which amudim of each tractate are learned lives in localStorage under iyun.progress.*, one key per tractate, so cloud.js syncs it the servers require this file too so both merge progress the same way
+// learning progress: where the reader stopped and which amudim of each tractate are learned lives in localStorage under iyun.progress.*, one key per tractate, so cloud.js syncs it, the servers require this file too, so both merge progress the same way
 (function (root) {
   'use strict';
   var PREFIX = 'iyun.progress.';
   var LAST_KEY = PREFIX + 'last';
   var HISTORY_KEY = 'iyun.reading-history.v1';
 
-  // "Bava Kamma" -> "bava-kamma", brachot + berakhot are the same tractate
+  // "bava kamma" -> "bava-kamma", brachot + berakhot are the same tractate
   function slugFor(title) {
     var t = String(title || '').trim();
     if (/^(brachot|berachot)$/i.test(t)) t = 'Berakhot';
@@ -34,7 +34,7 @@
   function cleanTitle(t) {
     return typeof t === 'string' ? t.slice(0, TITLE_MAX) : '';
   }
-  // puts a stored value into the shape the rest of this file expects + drops anything else so a hand edited or half written value cant break the page or grow the saved copy
+  // puts a stored value into the shape the rest of this file expects and drops anything else so a hand edited or half written value cannot break the page or grow the saved copy
   function cleanRecord(v, title, now) {
     var r = emptyRecord(cleanTitle(title));
     if (!isObject(v)) return r;
@@ -82,7 +82,7 @@
     return { title: cleanTitle(v.title), daf: v.daf, at: cleanTime(v.at, now) };
   }
 
-  // joins 2 copies of one tractates record, for every amud the newest action wins (marking it learned or clearing it) thats why clearing gets saved w/ a time too instead of just deleting the mark, servers use the same rule when 2 devices save at once
+  // joins two copies of one tractate record, for every amud the newest action wins (marking it learned or clearing it), that is why clearing gets saved with a time too instead of just deleting the mark, servers use the same rule when two devices save at once
   function mergeRecords(a, b, now) {
     var x = cleanRecord(a, '', now),
       y = cleanRecord(b, '', now),
@@ -189,7 +189,7 @@
       });
     return out;
   }
-  // bookmarks, the lists the readers show stay plain arrays (iyun.daf.bm for dapim, iyun.book.bookmarks for book sections), and next to them goes one record of the last thing done to each bookmark: { 'daf:2a': [time, 1], 'book:Genesis.1': [time, 0] } where 1 means added and 0 means removed, two devices' records are merged item by item (the later action wins), and the lists are rebuilt from the record after every sync, so a removal on one device sticks and an add on another is not lost
+  // bookmarks, the lists the readers show stay plain arrays (iyun.daf.bm for dapim, iyun.book.bookmarks for book sections), and next to them goes one record of the last thing done to each bookmark: { 'daf:2a': [time, 1], 'book:genesis.1': [time, 0] } where 1 means added and 0 means removed, two devices' records are merged item by item (the later action wins), and the lists are rebuilt from the record after every sync, so a removal on one device sticks and an add on another is not lost
   var BM_KEY = 'iyun.bm.state.v1',
     BM_LISTS = { daf: 'iyun.daf.bm', book: 'iyun.book.bookmarks' };
   function cleanBm(v) {
@@ -284,7 +284,7 @@
     if (storage.getItem(BM_KEY) !== raw) storage.setItem(BM_KEY, raw);
     return changed;
   }
-  // Chazarah (iyun.chazarah.v1): cards joined by id, the card with the later review wins, deletions are remembered (a tombstone beats a card made before it), the review log is the union
+  // chazarah (iyun.chazarah.v1): cards joined by id, the card with the later review wins, deletions are remembered (a tombstone beats a card made before it), the review log is the union
   var CHZ_KEY = 'iyun.chazarah.v1';
   function chzState(v) {
     var ok = v && typeof v === 'object' && v.v === 1 && v.cards && typeof v.cards === 'object';
@@ -329,7 +329,7 @@
         if (!out.migrated[k] || String(m[k]) < out.migrated[k]) out.migrated[k] = String(m[k]);
       });
     });
-    // plain objects out, so JSON and later lookups behave normally
+    // plain objects out, so json and later lookups behave normally
     out.cards = Object.assign({}, out.cards);
     out.deleted = Object.assign({}, out.deleted);
     return out;
@@ -339,7 +339,7 @@
     return key.indexOf(PREFIX) === 0 || key === CHZ_KEY || key === QUIZ_KEY || key === BM_KEY || key === HISTORY_KEY;
   }
 
-  // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there progress keys get cleaned + merged so marks from 2 devices both survive, every other key is replaced like before
+  // what the servers save when a reader uploads `incoming` for `key` and `saved` is already there progress keys get cleaned and merged so marks from 2 devices both survive, every other key is replaced like before
   function mergeStateValue(key, saved, incoming, now) {
     now = now || Date.now();
     if (key === LAST_KEY) return mergeLast(saved, incoming, now);
@@ -375,7 +375,7 @@
     };
   }
 
-  // everything below needs a storage object, in the browser thats localStorage and the tests pass their own (why its a parameter and not a global) the local calendar date (yyyy-mm-dd) of a timestamp
+  // everything below needs a storage object, in the browser that is localStorage and the tests pass their own (why its a parameter and not a global) the local calendar date (yyyy-mm-dd) of a timestamp
   function dayOf(ms) {
     var d = new Date(ms),
       m = d.getMonth() + 1,
@@ -618,7 +618,7 @@
         (daf ? '&daf=' + encodeURIComponent(daf) : '')
       );
     };
-    // library menus use catalog names like "Hullin" or "Brachot" but the reader saves progress under the librarys own title ("Chullin", "Berakhot") so look that up when the names are loaded
+    // library menus use catalog names like "hullin" or "brachot" but the reader saves progress under the library's own title ("chullin", "berakhot") so look that up when the names are loaded
     api.titleFor = function (name) {
       var names = root.IYUN_LIB && root.IYUN_LIB.names && root.IYUN_LIB.names.names,
         hit = names && names[name];

@@ -1,4 +1,4 @@
-/* * study tools for the daf reader: the drawer of tools and the panel that * opens beside the text, most tools save to this browser's localStorage, * sign-in, ai answers, shared discussion and cross-device following are * handled by cloud.js when it is loaded, and are skipped when it is not */
+/* study tools for the daf reader, the drawer of tools and the panel that opens beside the text, most tools save to this browser localStorage, sign-in, ai answers, shared discussion and cross-device following are handled by cloud.js when it is loaded, and are skipped when it is not */
 (function () {
   'use strict';
   var reader = window.IYUN_READER;
@@ -220,7 +220,7 @@
       'gemara.html?tractate=' + encodeURIComponent(name) + '&daf=' + encodeURIComponent(d.dafEn)
     );
   }
-  // readable daf name used as the key for shared discussion and live, for example "Shabbat 15b"
+  // readable daf name used as the key for shared discussion and live, for example "shabbat 15b"
   function dafRef(id) {
     return window.IYUN_DAF_LABEL ? window.IYUN_DAF_LABEL(id) : 'Berakhot ' + id;
   }
@@ -287,7 +287,7 @@
     markBar.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));
     paragraph('Tap a word in the center column; Close ends punctuation mode.');
   }
-  // small badge shown on phones while marking words, "Change" reopens the panel
+  // small badge shown on phones while marking words, "change" reopens the panel
   function showMobilePunctuate() {
     panel.hidden = true;
     if (!punctuateBadge) {
@@ -310,7 +310,7 @@
     var id = currentId(),
       key = event.detail.key;
     if (!punctuation[id]) punctuation[id] = {};
-    // an empty mark means "Remove", which deletes the saved mark for this word
+    // an empty mark means "remove", which deletes the saved mark for this word
     if (window.IYUN_PUNCTUATE_CHAR) punctuation[id][key] = window.IYUN_PUNCTUATE_CHAR;
     else delete punctuation[id][key];
     write('iyun.daf.punctuation.v1', punctuation);
@@ -417,7 +417,7 @@
     });
   }
 
-  // study cards live in Chazarah (chazarah.js), the one place cards are made, scheduled and reviewed; this tab saves a card for the passage on screen and lists the ones made for this daf
+  // study cards live in chazarah (chazarah.js), the one place cards are made, scheduled and reviewed; this tab saves a card for the passage on screen and lists the ones made for this daf
   function renderQuiz() {
     var Z = window.IYUN_CHAZARAH && window.IYUN_CHAZARAH.shared && window.IYUN_CHAZARAH.shared();
     if (!Z) return paragraph('Cards are not available right now. Reload the page to try again.');

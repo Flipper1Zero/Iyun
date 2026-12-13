@@ -1,4 +1,4 @@
-// offline tractates: a reader can save a whole tractate in the "iyun-packs" cache and sw.js reads it from there when theres no connection texts/packs.json lists the files, the readers own files are shared by every saved tractate exposed as window.IYUN_PACKS, and in node for the tests
+// offline tractates: a reader can save a whole tractate in the 'iyun-packs' cache and sw.js reads it from there when there is no connection, texts/packs.json lists the files, the readers own files are shared by every saved tractate exposed as window.IYUN_PACKS, and in node for the tests
 (function (root) {
   'use strict';
   var CACHE = 'iyun-packs';
@@ -30,7 +30,7 @@
     var base = env.base;
     var listPromise = null,
       queue = Promise.resolve();
-    // saving + removing run one at a time, across tabs too when the browser has web locks that way a removal or a failed download never deletes shared files another save is counting on
+    // saving and removing run one at a time, across tabs too when the browser has web locks, so that a removal or a failed download never deletes shared files another save is counting on
     function exclusive(fn) {
       if (env.locks && env.locks.request)
         return env.locks.request('iyun-packs', function () {
@@ -141,7 +141,7 @@
     function packUrl(url) {
       return url + (url.indexOf('?') < 0 ? '?' : '&') + 'offline-pack=1';
     }
-    // MED-06: a downloaded file must be the file the pack list describes. When the list carries a sha256 (pack list version 2) the bytes are hashed and compared, the size is always compared; a mismatch (truncated download, a proxy rewriting the file, an old list against new files) rejects instead of being saved. Lists without sha256 (version 1) are checked by size only.
+    // med-06: a downloaded file must be the file the pack list describes, when the list carries a sha256 (pack list version 2) the bytes are hashed and compared, the size is always compared, and a mismatch (truncated download, a proxy rewriting the file, an old list against new files) rejects instead of being saved, lists without sha256 (version 1) are checked by size only
     function verifyStored(entry, stored) {
       return stored
         .clone()
@@ -197,7 +197,7 @@
         );
       });
     }
-    // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes if anything fails whatever this download added is removed again + the promise rejects
+    // saves one tractate, onProgress(doneBytes, totalBytes) gets called as it goes, if anything fails whatever this download added is removed again and the promise rejects
     function download(title, onProgress) {
       onProgress = onProgress || function () {};
       return exclusive(function () {
@@ -328,7 +328,7 @@
         });
       });
     }
-    // reads what is stored for a saved tractate and reports what is wrong: files the browser evicted (missing) and files whose bytes no longer match the list (corrupt). Nothing is changed.
+    // reads what is stored for a saved tractate and reports what is wrong, files the browser evicted (missing) and files whose bytes no longer match the list (corrupt), nothing is changed
     function verify(title) {
       return Promise.all([list(), open()]).then(function (both) {
         var plan = planPack(both[0], title),
@@ -357,7 +357,7 @@
         });
       });
     }
-    // downloads again only the missing or corrupt files of a saved tractate, each verified before it replaces anything; a failed file leaves the old copy alone and the promise rejects
+    // downloads again only the missing or corrupt files of a saved tractate, each verified before it replaces anything, a failed file leaves the old copy alone and the promise rejects
     function repair(title, onProgress) {
       onProgress = onProgress || function () {};
       return exclusive(function () {

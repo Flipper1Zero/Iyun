@@ -1,8 +1,8 @@
-// request limits kept in D1 (FND-02). Each check is ONE statement that counts and inserts together, so two requests arriving at the same moment cannot both slip under the limit.
+// request limits kept in d1 (fnd-02), each check is one statement that counts and inserts together, so two requests arriving at the same moment cannot both slip under the limit
 import budget from './ai-budget.js';
 const DAY = 86400e3;
 
-// true when the caller is over the limit; `who` counts by something other than the client ip. Returns { over, id } internally via reserve().
+// true when the caller is over the limit, `who` counts by something other than the client ip, returns { over, id } internally via reserve()
 export async function reserve(env, req, scope, max, windowMs, who) {
   const key = scope + ':' + (who || req.headers.get('cf-connecting-ip') || 'local'),
     now = Date.now();
@@ -10,7 +10,7 @@ export async function reserve(env, req, scope, max, windowMs, who) {
   await env.DB.prepare('DELETE FROM attempts WHERE key=? AND ts<?')
     .bind(key, now - windowMs)
     .run();
-  // sweep rows nobody can still need: the longest window used anywhere is the daily AI budget, so keep a day and an hour
+  // sweep rows nobody can still need, the longest window used anywhere is the daily ai budget, so keep a day and an hour
   if (Math.random() < 0.02)
     await env.DB.prepare('DELETE FROM attempts WHERE ts<?')
       .bind(now - DAY - 3600e3)
@@ -25,7 +25,7 @@ export async function reserve(env, req, scope, max, windowMs, who) {
 export async function limited(env, req, scope, max = 12, windowMs = 60000, who) {
   return (await reserve(env, req, scope, max, windowMs, who)).over;
 }
-// AI calls cost money. Three gates, all counted BEFORE the provider is called: the person's hourly allowance, the site's daily allowance (both request counts) and the month's money budget (worst-case cost). Returns { refused: {status,message} } or { settle(actualMicro) }; call settle with the real cost (or null to keep the reservation) after the call, and settle(0) if the call never reached the provider.
+// ai calls cost money, three gates, all counted before the provider is called: the person hourly allowance, the site daily allowance (both request counts) and the month money budget (worst-case cost), returns { refused: {status,message} } or { settle(actualMicro) }, call settle with the real cost (or null to keep the reservation) after the call, and settle(0) if the call never reached the provider
 export async function reserveAi(env, req, userId, inputChars = 13000) {
   const l = budget.limits((k) => env[k]);
   if (!budget.enabled(l)) return { refused: { status: 503, message: 'The AI helper is turned off on this server.' } };

@@ -1,4 +1,4 @@
-// Word Lab page (LRN-02): the words saved from the dictionary, with the chosen meaning, the learner's own wording and note, the place each was met, and cards made in Chazarah
+// word lab page (lrn-02): the words saved from the dictionary, with the chosen meaning, the learner own wording and note, the place each was met, and cards made in chazarah
 (function () {
   'use strict';
   var W = window.IYUN_WORDS,
@@ -82,7 +82,7 @@
       row.append(btn('Edit', 'Edit ' + w.head, function () { edit(li, w); }));
       row.append(' ');
       row.append(btn('Remove', 'Remove ' + w.head + ' from my words', function () {
-        // a card made from the word stays in Chazarah: removing a word never deletes the learner's review history
+        // a card made from the word stays in chazarah, removing a word never deletes the learner review history
         W.remove(w.id);
         draw();
       }));

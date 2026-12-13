@@ -456,7 +456,7 @@ body.iy .daily-item .meta svg {
   height: 17px;
 }
 
-/* the Mishnah and Gemara cards use the owner's own drawings, as a mask so they take the accent colour of every theme */
+/* the mishnah and gemara cards use the owner's own drawings, as a mask so they take the accent colour of every theme */
 body.iy .daily-item .meta .meta-icon {
   width: 24px;
   height: 24px;
@@ -2432,7 +2432,7 @@ body.iy .full-rows span > small {
   }
 }
 
-/* motion, calm and short: things respond when you touch them and settle quickly, nothing loops, floats, glows or delays reading, everything below is off when the person's system asks for reduced motion or when "Motion effects" is switched off in the site settings (html[data-ui-motion=off]) */
+/* motion, calm and short: things respond when you touch them and settle quickly, nothing loops, floats, glows or delays reading, everything below is off when the person's system asks for reduced motion or when "motion effects" is switched off in the site settings (html[data-ui-motion=off]) */
 @keyframes iy-fade {
   from {
     opacity: 0;
@@ -2655,7 +2655,7 @@ body.iy .full-rows span > small {
   html[data-ui-motion=on] body.iy #settingsDialog.closing::backdrop {
     animation: iy-fade-out .26s ease-in forwards;
   }
-  /* the X turns a quarter on hover and again as the panel leaves */
+  /* the x turns a quarter on hover and again as the panel leaves */
   html[data-ui-motion=on] body.iy #settingsDialog .modal-head .iconbutton svg {
     transition: transform .3s cubic-bezier(.2, .8, .2, 1.25);
   }

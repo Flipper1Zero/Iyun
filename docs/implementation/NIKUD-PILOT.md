@@ -1,4 +1,4 @@
-# Nikud pilot (RDR-03) — Berakhot
+# Nikud pilot (RDR-03): Berakhot
 
 Status: **measurement only. Nothing from the vocalized source is stored in or shipped by this repo.**
 

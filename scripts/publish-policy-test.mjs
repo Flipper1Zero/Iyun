@@ -1,4 +1,4 @@
-// FND-03: the publication allowlist, sign-off checksum and ledger cross-check. run: node scripts/publish-policy-test.mjs
+// fnd-03: the publication allowlist, sign-off checksum and ledger cross-check, run: node scripts/publish-policy-test.mjs
 import crypto from 'node:crypto';
 import { annotationPublishable as a, punctuationPublishable as p, nikudPublishable as n, recordChecksum, signRecord, sourceDigest, dafDigest, reviewerAuthentic } from './publish-policy.mjs';
 let failed = 0,
@@ -67,11 +67,11 @@ ok('punctuation "true" string does not ship', !p({ ...pun, reviewed: 'true' }) &
   ok('no ledger sign-off event: does not ship', !p(rec, cx({ ledger: { events: [] } })));
   ok('a later revoked ledger event withdraws it, a re-sign-off restores it', !p(rec, cx({ ledger: { events: [led('human-signoff', rec), led('revoked', rec)] } })) && p(rec, cx({ ledger: { events: [led('human-signoff', rec), led('revoked', rec), led('human-signoff', rec)] } })));
   ok('a ledger sign-off for another tractate does not count', !p(rec, cx({ ledger: { events: [led('human-signoff', rec, { tractate: 'Shabbat' })] } })));
-  // transfer between tractates / editions / types
+  // transfer between tractates, editions and types
   ok('a signed punctuation file cannot be moved to another tractate (file says Shabbat, signature says Berakhot)', !p({ ...rec, tractate: 'Shabbat' }, cx({ tractate: 'Shabbat' })));
   ok('a signature made for edition A does not verify against edition B', !p(rec, cx({ edition: 'Some other edition' })));
   ok('a punctuation signature is not accepted as an annotation sign-off (type is signed)', (() => { const ar = { version: 1, ranges: [], status: 'reviewed', reviewer: 'R. Levi', reviewedAt: '2026-12-01', sourceDigest: ddig }; ar.reviewedChecksum = recordChecksum(ar); ar.signature = signRecord(ar, kp.privateKey, { ...pscope, daf: '2a', sourceDigest: ddig }); return !a(ar, { tractate: 'Berakhot', daf: '2a', edition: EDN, reviewers, dafDigest: ddig, ledger: { events: [{ kind: 'human-signoff', tractate: 'Berakhot', daf: '2a', annotationVersion: 1, checksum: ar.reviewedChecksum }] } }); })());
-  // annotations: bound to tractate, daf, edition, the canonical daf text
+  // annotations are bound to tractate, daf, edition and the canonical daf text
   const ar = { version: 1, ranges: [], status: 'reviewed', reviewer: 'R. Levi', reviewedAt: '2026-12-01', sourceDigest: ddig };
   ar.reviewedChecksum = recordChecksum(ar);
   const ascope = { type: 'annotation', tractate: 'Berakhot', daf: '2a', edition: EDN, sourceDigest: ddig };
@@ -93,7 +93,7 @@ ok('punctuation "true" string does not ship', !p({ ...pun, reviewed: 'true' }) &
   ok('fail closed: registry missing/malformed (not an array)', !a(ann, ax({ reviewers: undefined })) && !a(ann, ax({ reviewers: {} })) && !p(rec, cx({ reviewers: 'x' })) && !p(rec, cx({ reviewers: null })));
   ok('fail closed: ledger missing or malformed', !a(ann, (() => { const c = ax(); delete c.ledger; return c; })()) && !a(ann, ax({ ledger: 'x' })) && !a(ann, ax({ ledger: { events: 'x' } })) && !p(rec, (() => { const c = cx(); delete c.ledger; return c; })()) && !p(rec, cx({ ledger: null })) && !p(rec, cx({ ledger: { events: {} } })));
   ok('fail closed: missing source digest or tractate in the context', !a(ann, ax({ dafDigest: undefined })) && !p(rec, cx({ sourceDigest: undefined })) && !p(rec, cx({ tractate: undefined })));
-  // nikud layers (alternate edition): same gate + an edition with a license the build judged shippable
+  // nikud layers (alternate edition) get the same gate plus an edition with a license the build judged shippable
   const nscope = { ...pscope, type: 'nikud' };
   const nrec = (() => { const r = { tractate: 'Berakhot', kind: 'nikud', reviewed: true, reviewer: 'R. Levi', reviewedAt: '2026-12-01', sourceDigest: dig, edition: { name: 'Edition X', license: 'CC BY-SA 4.0' }, dafim: {} }; r.reviewedChecksum = recordChecksum(r); r.signature = signRecord(r, kp.privateKey, nscope); return r; })();
   const nled = (kind) => ({ kind, scope: 'nikud', tractate: 'Berakhot', checksum: nrec.reviewedChecksum });

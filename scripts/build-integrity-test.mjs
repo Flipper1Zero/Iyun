@@ -1,4 +1,4 @@
-// build integrity: dist is made from hard links, so a rights-filtered build must never change the generated sources, successive builds under different policies must not lose material, and what ships must match its checksums and leak nothing withheld. run: node scripts/build-integrity-test.mjs (needs the built text library)
+// build integrity: dist is made from hard links, so a rights-filtered build must never change the generated sources, successive builds under different policies must not lose material, and what ships must match its checksums and leak nothing withheld, run: node scripts/build-integrity-test.mjs (needs the built text library)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -74,7 +74,7 @@ const idxSrc = fs.readFileSync(path.join(root, 'texts', 'search-en', 'manifest.j
 ok('the English search index was rebuilt from the filtered files', strippedDafs.length === 0 || idxSrc !== idxDist);
 const rel = path.join(strict, 'texts', 'related');
 ok('related-source shards never ship from an unapproved links source', !fs.existsSync(rel));
-// the reader must still open a daf whose English layer was withheld (this was a crash: D.translations was missing)
+// the reader must still open a daf whose english layer was withheld (this was a crash, D.translations was missing)
 {
   let chromium = null;
   try { ({ chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright')); } catch { try { ({ chromium } = (await import('node:module')).createRequire('/opt/node-tools/node_modules/')('playwright')); } catch {} }

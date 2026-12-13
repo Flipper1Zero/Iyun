@@ -31,7 +31,7 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS sheets_user_idx ON sheets(user_id,created_at)',
   'CREATE TABLE IF NOT EXISTS sheet_reports(sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,reporter TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(sheet_id,reporter))',
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
-  // estimated AI spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
+  // estimated ai spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
   'CREATE TABLE IF NOT EXISTS ai_spend(month TEXT PRIMARY KEY, micro INTEGER NOT NULL DEFAULT 0)',
   // private contact messages (same as migrations/0005_contact.sql)
   "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
@@ -169,7 +169,7 @@ async function body(req) {
     throw Object.assign(Error('Invalid JSON.'), { status: 400 });
   }
 }
-// session tokens are stored only as SHA-256 hashes, so a copy of the database cannot be used to sign in
+// session tokens are stored only as sha-256 hashes, so a copy of the database cannot be used to sign in
 function sha(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
@@ -1091,7 +1091,7 @@ async function shiurRoute(req, res, u, method, match) {
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
-    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
+    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom, calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
     const d = await body(req),
       hasReply = 'reply' in d,
       sent = String(d.reply || '')
@@ -1362,7 +1362,7 @@ async function publishLive(req, res, u) {
   return send(res, 200, { ok: true });
 }
 
-// answers a question about a passage with OpenAI, needs OPENAI_API_KEY on the server
+// answers a question about a passage with openai, needs OPENAI_API_KEY on the server
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
   // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
@@ -1374,7 +1374,7 @@ async function askAi(req, res, u) {
       .trim()
       .slice(0, 12000);
   if (!question || !passage) return error(res, 400, 'Provide a question and passage.');
-  // same three gates as the Worker (worker/limits.js): hourly and daily request limits, then the monthly money budget, all counted before the call (FND-02)
+  // same three gates as the worker (worker/limits.js): hourly and daily request limits, then the monthly money budget, all counted before the call (fnd-02)
   const l = budget.limits((k) => process.env[k]);
   if (!budget.enabled(l)) return error(res, 503, 'The AI helper is turned off on this server.');
   if (!limiter('ai:' + u.id, l.perUser, 3600e3))

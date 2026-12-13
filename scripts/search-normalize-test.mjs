@@ -1,4 +1,4 @@
-// RDR-04: Hebrew search normalization (NFKC, abbreviation quotes, maqaf, punctuation word joins) and index version agreement. run: node scripts/search-normalize-test.mjs
+// rdr-04: hebrew search normalization (nfkc, abbreviation quotes, maqaf, punctuation word joins) and index version agreement, run: node scripts/search-normalize-test.mjs
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

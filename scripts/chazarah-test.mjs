@@ -1,4 +1,4 @@
-// LRN-01: the Chazarah review engine with the real vendored ts-fsrs, a fake storage and a controllable clock. run: TZ=America/New_York node scripts/chazarah-test.mjs (it sets TZ itself)
+// lrn-01: the chazarah review engine with the real vendored ts-fsrs, a fake storage and a controllable clock, run: TZ=America/New_York node scripts/chazarah-test.mjs (it sets TZ itself)
 process.env.TZ = 'America/New_York';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -15,7 +15,7 @@ const FSRS = ctx.FSRS;
 let failed = 0, total = 0;
 const ok = (n, c, d = '') => { total++; if (!c) failed++; console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : '')); };
 const store = (init = {}) => { const m = { ...init }; return { m, getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; };
-let T = new Date(2026, 11, 13, 10, 0, 0); // local 13 Dec 2026 10:00
+let T = new Date(2026, 11, 13, 10, 0, 0); // local 13 dec 2026 10:00
 const mk = (storage, extra = {}) => C.create({ storage, now: () => T, FSRS, ...extra });
 
 console.log('empty and broken stores');
@@ -102,7 +102,7 @@ console.log('migration from the old stores');
   ok('the old store is untouched', s.m['iyun.daf.quiz.v1'] === before);
   const again = z.migrate();
   ok('migrating twice adds nothing', again.quiz === 0 && Object.keys(z.load().cards).length === 4);
-  // a known card reviewed under FSRS afterwards still works from the migrated state
+  // a known card reviewed under fsrs afterwards still works from the migrated state
   T = new Date(2026, 11, 20, 9, 0, 0);
   const r = z.review(known.id, 3);
   ok('a migrated card can be reviewed with FSRS and moves later', r.sched.state === 2 && new Date(r.sched.due) > T && r.sched.reps === 3, JSON.stringify(r.sched));
@@ -134,7 +134,7 @@ console.log('time zones and DST (TZ=America/New_York)');
   T = new Date(2026, 2, 7, 23, 30);
   const z = C.create({ storage: store(), now: () => T });
   const c = z.addManual('Q', 'A').card;
-  z.review(c.id, 3); // box: due 8 March local midnight
+  z.review(c.id, 3); // box: due 8 march local midnight
   T = new Date(2026, 2, 8, 0, 5);
   ok('a card due on the DST day is due that morning', z.queue().length === 1);
   T = new Date(2026, 2, 7, 23, 59);

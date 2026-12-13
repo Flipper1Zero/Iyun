@@ -19,7 +19,7 @@
   // the raw localStorage text we last saw on the server for each key, push() compares against it, so only changed keys are sent
   const snapshots = new Map();
 
-  // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own). It belongs to ONE account: on sign-out or account change it is set aside under that account's id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (FND-01)
+  // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
   const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
@@ -108,7 +108,7 @@
       const out = a.concat(b.filter((x) => !seen.has(id(x))));
       return { value: JSON.stringify(key === 'iyun.words.v1' ? out.slice(-500) : out.slice(-2000)) };
     }
-    // Golem history: conversations are united by id and bounded like golem-log.js bounds them (30 conversations, 40 turns each), newest first
+    // golem history: conversations are united by id and bounded like golem-log.js bounds them (30 conversations, 40 turns each), newest first
     if (key === 'iyun.golem.v1' && a && b && Array.isArray(a.conversations) && Array.isArray(b.conversations)) {
       const seen = new Set(a.conversations.map((c) => c && c.id));
       const all = a.conversations.concat(b.conversations.filter((c) => c && !seen.has(c.id)));
@@ -194,7 +194,7 @@
   async function request(route, options = {}) {
     const r = await fetch('/api/' + route, {
       credentials: 'same-origin',
-      // state requests say which account this tab believes it is, so a tab that was signed in as A cannot write A's data into B's account after B signed in from another tab (the server refuses a mismatch)
+      // state requests say which account this tab believes it is, so a tab that was signed in as one account cannot write its data into another account after the other account signed in from a different tab (the server refuses a mismatch)
       headers: { 'content-type': 'application/json', ...(route.startsWith('state') && cloud.user ? { 'x-iyun-owner': cloud.user.id } : {}), ...(options.headers || {}) },
       ...options,
     });
@@ -214,7 +214,7 @@
     const P = window.IYUN_PROGRESS;
     return !!(P && P.reconcileBookmarks && P.reconcileBookmarks(localStorage));
   }
-  // uploads one key (values that arent json go up as plain strings) for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
+  // uploads one key (values that are not json go up as plain strings) for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
   async function putState(key, raw) {
     if (!stillOwner()) throw new Error('The account on this browser changed. Reload the page.');
     let value;
@@ -248,7 +248,7 @@
     snapshots.set(key, raw);
     return changed;
   }
-  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out the snapshot stays at the servers value so a mark it hasnt seen yet goes up on the next push
+  // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out, the snapshot stays at the servers value so a mark it has not seen yet goes up on the next push
   function adoptProgress(key, value) {
     const P = window.IYUN_PROGRESS;
     let local = null;
@@ -335,7 +335,7 @@
     relay('assignment', 'iyun:cloudassignment');
   }
   cloud.request = request;
-  // pushes this browsers changes + pulls the accounts a sync thats still running gets reused so a slow request never has 2 pushes of the same key in flight
+  // pushes this browser changes and pulls the account, a sync that is still running gets reused so a slow request never has two pushes of the same key in flight
   let syncing = null;
   cloud.sync = function () {
     syncing ||= sync(false).finally(() => {
@@ -383,7 +383,7 @@
   };
   // shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events
   async function startSession(user) {
-    // study data made on this browser before anyone signed in (a guest's: synced notes and cards AND the device-private words, verb scores, Golem chats) is only added to the account the person agrees to; declined data is kept aside on this device (iyun.stash.guest.*), never uploaded, never shown to the account, and comes back when no one is signed in
+    // study data made on this browser before anyone signed in (a guest's: synced notes and cards and the device-private words, verb scores, golem chats) is only added to the account the person agrees to; declined data is kept aside on this device (iyun.stash.guest.*), never uploaded, never shown to the account, and comes back when no one is signed in
     if (!localStorage.getItem('iyun.cloud.owner')) {
       const guest = keys().concat(LOCAL_PRIVATE).filter((k) => localStorage.getItem(k) != null && !/^(iyun\.(theme|font|size)|iyun\.cloud\.)/.test(k));
       if (guest.length) {
@@ -751,7 +751,7 @@
     document.querySelectorAll('[data-account-link]').forEach((a) => {
       if (cloud.user) a.textContent = cloud.user.name;
     });
-    // "Name | Sign up" made no sense: what is only for someone who is not signed in goes
+    // "name | sign up" made no sense: what is only for someone who is not signed in goes
     document.querySelectorAll('[data-signed-out-only]').forEach((e) => {
       e.style.display = cloud.user ? 'none' : '';
     });

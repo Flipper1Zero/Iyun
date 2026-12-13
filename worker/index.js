@@ -187,7 +187,7 @@ const roomUsers = async (env, rid) =>
     await env.DB.prepare('SELECT user_id FROM room_members WHERE room_id=?').bind(rid).all()
   ).results.map((x) => x.user_id);
 
-// handles /api/* requests, each route is matched by path and method, in the order below, saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read otherwise the merge runs again on the newer copy (node server doesnt need this, it reads + writes in one sync step)
+// handles /api/* requests, each route is matched by path and method, in the order below, saves a merged progress value, D1 requests from 2 saves can interleave so the write only lands if updated_at is still what was read otherwise the merge runs again on the newer copy (node server does not need this, it reads and writes in one sync step)
 async function saveMerged(env, userId, key, incoming) {
   for (let attempt = 0; attempt < 30; attempt++) {
     const row = await env.DB.prepare(
@@ -810,7 +810,7 @@ async function api(req, env) {
     );
     return json(200, { room: { id: room.id, name: room.name, code: room.code, mode: room.mode } });
   }
-  // shiur routes (same as server.js): state, pointer, questions, recap, assignments + opt-in progress
+  // shiur routes (same as server.js): state, pointer, questions, recap, assignments and opt-in progress
   const shiurMatch =
     /^\/api\/rooms\/([0-9a-f-]+)\/(state|pointer|questions|recap|assignments)(?:\/([0-9a-f-]+))?(?:\/(answered|status|grades)(?:\/([0-9a-f-]+))?)?$/.exec(
       p
@@ -882,7 +882,7 @@ async function api(req, env) {
     }
     if (kind === 'questions' && itemId && action === 'answered' && m === 'POST') {
       if (!owner) return only();
-      // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
+      // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom, calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
       const d = await body(req),
         hasReply = 'reply' in d,
         sent = String(d.reply || '')

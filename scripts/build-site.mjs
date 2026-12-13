@@ -1,4 +1,4 @@
-// assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
+// assembles dist with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard linked when possible so it is fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 const CLIENT_ROOT = /^(?!server\.js$).+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/;
-// dist files are hard links to the generated sources, so a file is never rewritten in place: it is unlinked first and written as a new file (copy-on-write), the source keeps its bytes
+// dist files are hard links to the generated sources, so a file is never rewritten in place, it is unlinked first and written as a new file (copy on write), so the source keeps its bytes
 function writeDist(f, data) {
   fs.rmSync(f, { force: true });
   fs.writeFileSync(f, data);
@@ -47,7 +47,7 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
-// rights policy: a production build never uses the research-only `transition` policy (it ships unstated-license editions). It defaults to `allow-nc`, accepts `open` (stricter), refuses anything else, and a production build with no text library or no rights result stops instead of shipping unfiltered.
+// rights policy, a production build never uses the research only transition policy (it ships unstated-license editions), it defaults to allow-nc, accepts open (stricter) and refuses anything else, and a production build with no text library or no rights result stops instead of shipping unfiltered
 const PRODUCTION = process.env.IYUN_PRODUCTION === '1';
 if (PRODUCTION) {
   const chosen = process.env.IYUN_RIGHTS_POLICY || 'allow-nc';
@@ -57,13 +57,13 @@ if (PRODUCTION) {
   }
   process.env.IYUN_RIGHTS_POLICY = chosen;
 }
-// public build policy (scripts/publish-policy.mjs, a positive allowlist): only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
+// public build policy (scripts/publish-policy.mjs, a positive allowlist), only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 if (includeDrafts && process.env.IYUN_PRODUCTION === '1') {
   console.error('IYUN_INCLUDE_DRAFTS=1 is a preview setting and is refused in a production build.');
   process.exit(1);
 }
-// the annotation files that are metadata, not per-daf records; anything else in annotations/ must hold a `dapim` object or the build stops (a renamed key must not ship unfiltered). The review ledger names reviewers and is never shipped.
+// the annotation files that are metadata and not per-daf records, anything else in annotations/ must hold a dapim object or the build stops, b/c a renamed key must not ship unfiltered, and the review ledger names reviewers so it is never shipped
 const ANNOTATION_META = new Set(['index.json', 'review-priority.json', 'review-state.json']);
 let withheld = 0;
 const readJsonStrict = (f, what) => {
@@ -72,7 +72,7 @@ const readJsonStrict = (f, what) => {
 const ledgerFile = path.join(root, 'annotations', 'review-ledger.json'),
   ledger = fs.existsSync(ledgerFile) ? readJsonStrict(ledgerFile, 'The review ledger') : { events: [] };
 if (!Array.isArray(ledger.events)) { console.error('The review ledger has no events list; the build stops.'); process.exit(1); }
-// the registry of people whose signed sign-offs count (annotations/reviewers.json); without it nothing reviewed ships
+// the registry of people whose signed sign-offs count (annotations/reviewers.json), without it nothing reviewed ships
 const reviewersFile = path.join(root, 'annotations', 'reviewers.json'),
   reviewers = fs.existsSync(reviewersFile) ? readJsonStrict(reviewersFile, 'The reviewer registry').reviewers : [];
 if (!Array.isArray(reviewers)) { console.error('The reviewer registry has no `reviewers` list; the build stops.'); process.exit(1); }
@@ -103,7 +103,7 @@ function putAnnotations() {
       continue;
     }
     const kept = {};
-    // each record is verified against the canonical text and edition it is being built with; missing text means nothing ships
+    // each record is verified against the canonical text and edition it is being built with, missing text means nothing ships
     const lt = loadedTractate(data.tractate);
     for (const [daf, rec] of Object.entries(data.dapim)) {
       const cd = lt && lt.dapim.find((d) => d.dafEn === daf);
@@ -128,7 +128,7 @@ function putPunctuation() {
     const rel = path.join('punctuation', f);
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
     if (!includeDrafts) {
-      // the review is bound to the canonical text it was made against: the digest is recomputed from the text being built
+      // the review is bound to the canonical text it was made against, so the digest is recomputed from the text being built
       const lt = loadedTractate(data.tractate);
       if (!lt || !punctuationPublishable(data, { tractate: tractateName(data.tractate), reviewers, ledger, sourceDigest: sourceDigest(lt.dapim), edition: lt.edition })) continue;
     }
@@ -140,7 +140,7 @@ function putPunctuation() {
   writeDist(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
   return shipped.length;
 }
-// FND-03: the public build only ships editions whose rights are known and allowed (scripts/rights-lib.mjs). A book whose Hebrew is not cleared is removed from dist together with every pointer to it, a book whose English is not cleared loses only the English. IYUN_RIGHTS_POLICY=open also drops non-commercial editions.
+// fnd-03: the public build only ships editions whose rights are known and allowed (scripts/rights-lib.mjs), a book whose hebrew is not cleared is removed from dist together with every pointer to it, a book whose english is not cleared loses only the english, IYUN_RIGHTS_POLICY=open also drops non-commercial editions
 let rights = null;
 function applyRights() {
   const tdir = path.join(dist, 'texts');
@@ -160,7 +160,7 @@ function applyRights() {
       writeDist(f, JSON.stringify(rec));
     }
   }
-  // Gemara daf files: a withheld tractate is removed from the site, a stripped one loses its translation layer
+  // gemara daf files, a withheld tractate is removed from the site, a stripped one loses its translation layer
   const dafGone = new Set();
   for (const [title, d] of Object.entries(m.dafs || {})) {
     const f = path.join(tdir, 'daf', d.file + '.json');
@@ -204,7 +204,7 @@ function applyRights() {
       writeDist(cf, JSON.stringify(ci));
     }
   }
-  // related-source shards: a shard of a withheld book goes, and a pointer to a withheld book goes from the shards that stay
+  // related-source shards, a shard of a withheld book goes, and a pointer to a withheld book goes from the shards that stay
   const rdir = path.join(tdir, 'related');
   if (fs.existsSync(rdir) && (gone.size || dafGone.size)) {
     const titles = [...goneTitles, ...dafGone].sort((a, b) => b.length - a.length);
@@ -229,9 +229,9 @@ function applyRights() {
     writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
     writeIndex(buildIndex(tr), path.join(tdir, 'search'));
   }
-  // always: the offline pack list is regenerated from the final distributed files so its sizes and sha256 values describe exactly what ships
+  // always regenerate the offline pack list from the final distributed files, so its sizes and sha256 values describe exactly what ships
   if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
-  // the public copy of the manifest: what each shipped edition is and under which license (attribution), withheld books are listed by title only
+  // the public copy of the manifest, what each shipped edition is and under which license (attribution), withheld books are listed by title only
   const pub = { policy: m.policy, counts: m.counts, books: {}, dafs: {} };
   for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
   for (const [slug, d] of Object.entries(m.books))
@@ -239,7 +239,7 @@ function applyRights() {
   writeDist(path.join(tdir, 'rights-manifest.json'), JSON.stringify(pub));
   return m.counts;
 }
-// vocalization layers (alternate nikud editions) ship only when signed by a registered reviewer against the exact canonical text AND the edition's license is allowed by the rights policy; the index lists what shipped and the reader hides the switch when it is empty
+// vocalization layers (alternate nikud editions) ship only when signed by a registered reviewer against the exact canonical text and the edition license is allowed by the rights policy, the index lists what shipped and the reader hides the switch when it is empty
 function putNikud() {
   const dir = path.join(root, 'nikud');
   const shipped = [];

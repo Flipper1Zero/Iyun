@@ -1,4 +1,4 @@
-// MED-06 in a real browser: save a tractate, then "Check saved copy" with missing files, damaged files, an interrupted download and no connection
+// med-06 in a real browser: save a tractate, then 'check saved copy' with missing files, damaged files, an interrupted download and no connection
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module';
 let chromium;
@@ -19,7 +19,7 @@ const text = () => page.textContent('#pc .pack-status');
 const note = () => page.textContent('#pc .pack-note');
 const waitSaved = async () => { try { await page.waitForFunction(() => /is saved on this device/.test(document.querySelector('#pc .pack-status')?.textContent || ''), null, { timeout: 15000 }); } catch (e) { console.log('DBG', await text(), '|', await page.textContent('#pc .pack-button')); throw e; } };
 await page.waitForFunction(() => document.querySelector('#pc .pack-button')?.dataset.action, null, { timeout: 10000 });
-// interrupted download: one file fails the first time
+// interrupted download, one file fails the first time
 let blocked = true;
 await page.route((u) => u.pathname.endsWith('/' + own), (r) => (blocked ? r.abort() : r.continue()));
 await page.click('#pc .pack-button');

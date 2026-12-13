@@ -20,7 +20,7 @@
     complex = false,
     segments = [],
     active = 0,
-    picked = false, // true once the reader picks a line, so + Sheet never adds line 1 by default
+    picked = false, // true once the reader picks a line, so + sheet never adds line 1 by default
     words = [],
     tool = '',
     armed = '',
@@ -62,7 +62,7 @@
     }
   }
 
-  // reference used for bookmarks and live sync, e.g "Genesis.1" or "Berakhot, 2a"
+  // reference used for bookmarks and live sync, e.g "genesis.1" or "berakhot, 2a"
   function sectionRef() {
     return canonical + (section ? (complex ? ', ' : '.') + section : '');
   }
@@ -161,7 +161,7 @@
     setReference(displayName);
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
-    intro.dir = 'ltr'; // an English sentence: inside the right-to-left reader its colon landed at the wrong end
+    intro.dir = 'ltr'; // an english sentence: inside the right-to-left reader its colon landed at the wrong end
     intro.textContent = 'Choose a volume or commentary:';
     intro.style.fontSize = '20px';
     $('bookText').append(intro);
@@ -240,7 +240,7 @@
     }
   }
 
-  // the source line under the text: the licence of each language and how many lines have english
+  // the source line under the text: the license of each language and how many lines have english
   function sourceSummary() {
     const hebrewPart = 'Hebrew: ' + lib.licenseText(rec.heV, 'not available for this title') + '. ';
     const englishPart = rec.enV
@@ -428,7 +428,7 @@
     $('controls').hidden = !$('controls').hidden;
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
-  // under 1150px the control center floats over the text, so it starts closed there (reader sees the text + the + sheet button first)
+  // under 1150px the control center floats over the text, so it starts closed there (reader sees the text and the sheet button first)
   if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
@@ -647,7 +647,7 @@
       button(root, 'Copy this page link', () => navigator.clipboard?.writeText(location.href));
     },
 
-    // cards live in Chazarah (chazarah.js); older cards saved under dataKey are brought in by its migration, nothing is written to dataKey any more
+    // cards live in chazarah (chazarah.js); older cards saved under dataKey are brought in by its migration, nothing is written to dataKey any more
     touchquiz(root, dataKey) {
       const Z = window.IYUN_CHAZARAH?.shared?.();
       if (!Z) return paragraph(root, 'Cards are not available right now. Reload the page to try again.');

@@ -1,4 +1,4 @@
-// Appendix I: a transparent rule-based BASELINE for sentence boundaries, question marks, quotation spans and paragraph breaks over unpunctuated talmudic words, plus the metrics used to compare any two punctuation layers. Output is a suggestion layer in the same shape as punctuation/<slug>.json ({ p: {key: pre}, s: {key: post} } per daf): machine-made, unreviewed, a display layer only. It does not predict commas. Rules are cue-word lists written for this project (not copied from any model); see docs/implementation/PUNCTUATION-EVAL.md.
+// appendix i: a transparent rule-based baseline for sentence boundaries, question marks, quotation spans and paragraph breaks over unpunctuated talmudic words, plus the metrics used to compare any two punctuation layers. Output is a suggestion layer in the same shape as punctuation/<slug>.json ({ p: {key: pre}, s: {key: post} } per daf): machine-made, unreviewed, a display layer only, it does not predict commas, rules are cue-word lists written for this project (not copied from any model); see docs/implementation/PUNCTUATION-EVAL.md
 const L = (w) => String(w || '').replace(/[^א-ת]/g, '');
 const set = (a) => new Set(a.map((x) => x.split(' ').map(L).join(' ')));
 // sentence openers (one or two words); a boundary is placed before them when enough words have passed since the last one
@@ -69,7 +69,7 @@ export function positions(layer, keys) {
   }
   return out;
 }
-// agreement between a candidate and a reference: exact and within +-tol words, precision / recall / F1 per mark kind. The reference is only another layer (often machine-made), so this is AGREEMENT, not accuracy.
+// agreement between a candidate and a reference: exact and within +-tol words, precision / recall / f1 per mark kind, the reference is only another layer (often machine-made), so this is agreement, not accuracy
 export function agreement(cand, ref, tol = 1) {
   const res = {};
   for (const kind of ['end', 'question', 'comma', 'open', 'close']) {

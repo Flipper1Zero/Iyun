@@ -1,5 +1,4 @@
-// RES-01: related sources from typed links ("Mareh Mekomos", parallels, quotations, Mesoras HaShas). Pure: no DOM, no network. UMD for the builder script, the tests and the reader.
-// A link is a pointer between two places: it never carries text. Types are shown by label, an unknown type is shown as "Related (type not stated)" and never invented into a known one.
+// res-01: related sources from typed links ('mareh mekomos', parallels, quotations, mesoras hashas), pure, no dom, no network, umd for the builder script, the tests and the reader, a link is a pointer between two places, it never carries text, types are shown by label, an unknown type is shown as 'related (type not stated)' and never invented into a known one
 (function (root) {
   'use strict';
   var TYPES = {
@@ -23,7 +22,7 @@
     var k = String(t || '').trim().toLowerCase();
     return TYPES[k] || 'Related (type not stated)';
   }
-  // RFC 4180: quoted fields may hold commas, doubled quotes and line breaks
+  // rfc 4180: quoted fields may hold commas, doubled quotes and line breaks
   function parseCsv(text) {
     var rows = [], row = [], f = '', q = false, i = 0, c;
     text = String(text || '').replace(/^﻿/, '');
@@ -45,7 +44,7 @@
     if (f !== '' || row.length) { row.push(f); rows.push(row); }
     return rows;
   }
-  // "Genesis 1:3-5" -> { book:'Genesis', sec:'1', seg:'3', addr:'1:3-5', sectionOnly:false }; "Berakhot 2a" -> sec '2a'; a book name alone has no address
+  // "genesis 1:3-5" -> { book:'genesis', sec:'1', seg:'3', addr:'1:3-5', sectionOnly:false }; "berakhot 2a" -> sec '2a'; a book name alone has no address
   function parseRef(ref) {
     ref = String(ref == null ? '' : ref).slice(0, 300);
     var m = /^(.*?)\s+(\d+[ab]?(?:[:.]\d+)*(?:-\d+[ab]?(?:[:.]\d+)*)?)$/.exec(String(ref || '').trim());
@@ -53,7 +52,7 @@
     var first = m[2].split('-')[0].split(/[:.]/);
     return { book: m[1], sec: first[0], seg: first[1] || '', addr: m[2], sectionOnly: first.length < 2 };
   }
-  // rows: array of arrays with a header (Citation 1, Citation 2, Conection Type [sic, as in the dataset], ...); opts.has(book) says which books the library carries
+  // rows: array of arrays with a header (citation 1, citation 2, conection type [sic, as in the dataset], ...); opts.has(book) says which books the library carries
   function buildEdges(rows, opts) {
     opts = opts || {};
     var has = opts.has || function () { return true; };
@@ -86,7 +85,7 @@
     }
     return { shards: shards, stats: stats };
   }
-  // the edges that touch a place: ref "Genesis 1:3" matches a link at that verse, at a range that includes it, or at the whole chapter; groups come out in a fixed reading order
+  // the edges that touch a place: ref "genesis 1:3" matches a link at that verse, at a range that includes it, or at the whole chapter; groups come out in a fixed reading order
   function forRef(shard, ref) {
     var p = parseRef(ref), list = (shard && shard[p.sec || '_']) || [], groups = {};
     list.forEach(function (e) {

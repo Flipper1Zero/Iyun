@@ -1,4 +1,4 @@
-// FND-02 on the REAL Worker: wrangler dev --local (workerd + local D1 with the repo's migrations) against a stub AI provider that counts every call that reaches it. run: node scripts/worker-ai-test.mjs (needs `npm ci`; no network, no Cloudflare login)
+// fnd-02 on the real worker: wrangler dev --local (workerd and local d1 with the repos migrations) against a stub ai provider that counts every call that reaches it, run: node scripts/worker-ai-test.mjs (needs npm ci, no network, no cloudflare login)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -1,4 +1,4 @@
-// shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
+// shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append-only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,7 +14,7 @@ export function loadApi() {
   return api;
 }
 
-// the hebrew text of a tractate + the annotation file name for it (berakhot is hand built, rest generated)
+// the hebrew text of a tractate and the annotation file name for it (berakhot is hand built, the rest is generated)
 export function loadTractate(tractate) {
   if (tractate === 'Berakhot') {
     const handBuilt = { window: {} };
@@ -26,7 +26,7 @@ export function loadTractate(tractate) {
   if (!slug) throw Error('Unknown tractate: ' + tractate);
   const file = path.join(root, 'texts/daf', slug + '.json');
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // the edition a review is bound to: the sentence the daf file gives for its Gemara layer
+  // the edition a review is bound to, the sentence the daf file gives for its gemara layer
   return { slug, dapim: doc.dapim, edition: String((doc.sources && doc.sources.gemara) || '') };
 }
 
@@ -52,7 +52,7 @@ export function appendEvent(event) {
   writeJson(ledgerFile, ledger);
 }
 
-// the latest ai-check for a daf that still applies to the annotation as it is now (same version + text hash), a newer edit makes an older check stale on purpose, so it has to be redone
+// the latest ai-check for a daf that still applies to the annotation as it is now (same version and text hash), a newer edit makes an older check stale on purpose, so it has to be redone
 export function currentAiCheck(ledger, tractate, daf, version, textHash) {
   const list = ledger.events.filter(
     (e) =>

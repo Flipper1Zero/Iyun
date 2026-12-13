@@ -1,4 +1,4 @@
-// real multi-tab and session-transition checks with a real browser and the Node server: two tabs share one cookie jar and one localStorage, as in a normal browser. run: node scripts/multitab-test.mjs
+// real multi-tab and session-transition checks with a real browser and the node server, two tabs share one cookie jar and one localStorage, as in a normal browser, run: node scripts/multitab-test.mjs
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -29,14 +29,14 @@ try {
   const t3 = await open();
   ok('work saved in one tab reaches another tab of the same account', (await t3.evaluate(() => localStorage.getItem('iyun.daf.notes') || '')).includes('A-private-note'));
   await t3.close();
-  // tab 1 signs out and B signs up in the same browser; tab 2 still believes it is A
+  // tab 1 signs out and b signs up in the same browser, tab 2 still believes it is a
   await t1.evaluate(() => window.IYUN_CLOUD.signOut()).catch(() => {});
   await t1.waitForLoadState();
   t1.on('pageerror', () => {});
   const t1b = await open();
   await t1b.evaluate(() => window.IYUN_CLOUD.signUp('Tab B', 'b@example.com', 'another long password', true));
   ok('B does not see A\'s notes after signing in on the same browser', !(await t1b.evaluate(() => localStorage.getItem('iyun.daf.notes') || '')).includes('A-private-note'));
-  // the stale tab tries to save A's data under B's session
+  // the stale tab tries to save the data of a under the session of b
   const refused = await t2.evaluate(async () => {
     try { localStorage.setItem('iyun.daf.notes', JSON.stringify({ secret: 'A-late-write' })); await window.IYUN_CLOUD.sync(true); return !window.IYUN_CLOUD.user; } catch { return true; }
   });

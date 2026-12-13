@@ -1,5 +1,4 @@
-// RES-01 panel: the related sources of the passage on screen, grouped by link type, with a type filter and the provenance of the data. No data and offline are said plainly.
-// mount(root, { ref, book, getShard: () => Promise<{sections}|null>, resolve: (text) => url|null, label })
+// res-01 panel: the related sources of the passage on screen, grouped by link type, with a type filter and the provenance of the data, no data and offline are said plainly, the api is mount(root, { ref, book, getShard: () => Promise<{sections}|null>, resolve: (text) => url|null, label })
 (function (root) {
   'use strict';
   function el(tag, cls, text) {

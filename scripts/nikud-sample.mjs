@@ -1,4 +1,4 @@
-// prints a seeded sample of canonical words that did not match the vocalized edition, with the neighbouring words of OUR text, for a human reviewer (no vocalized text is printed or stored)
+// prints a seeded sample of canonical words that did not match the vocalized edition, with the neighbouring words of our text, for a human reviewer (no vocalized text is printed or stored)
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 import { align, splitDicta } from './nikud-align-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

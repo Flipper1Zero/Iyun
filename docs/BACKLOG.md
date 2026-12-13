@@ -37,7 +37,7 @@ Not verified from the audit: shared link highlights its passage; markup colors a
 
 ## Persona test findings (2026-12-08)
 
-Three Haiku agents used a local build as a student on a phone, a rebbe with a class, and an adult learner with a chavrusa. Their reports are model output; the bugs below were re-checked by hand before fixing. Feature ideas are their suggestions, not verified demand.
+Three model-driven reviewers used a local build as a student on a phone, a rebbe with a class, and an adult learner with a chavrusa. Their reports are model output; the bugs below were re-checked by hand before fixing. Feature ideas are their suggestions, not verified demand.
 
 ### Fixed (PRs #70-#72)
 

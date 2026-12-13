@@ -1,4 +1,4 @@
-// tests offline tractates: offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline + opens it through the service worker run: node scripts/packs-test.mjs
+// tests offline tractates, offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline and opens it through the service worker, run: node scripts/packs-test.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -255,13 +255,13 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
     if (rel in body) return new Response(body[rel]);
     return new Response('no', { status: 404 });
   };
-  // 1. good download is saved and verifies clean
+  // case 1, a good download is saved and verifies clean
   let caches = fakeCaches();
   let packs = Packs.makePacks({ caches, fetch: serve(), base: BASE, crypto: webcrypto });
   await packs.download('Tamid');
   let v = await packs.verify('Tamid');
   ok('a good download verifies clean', v.saved && v.ok && !v.missing.length && !v.corrupt.length, JSON.stringify(v));
-  // 2. same size, different bytes is refused and nothing is kept
+  // case 2, same size but different bytes is refused and nothing is kept
   caches = fakeCaches();
   packs = Packs.makePacks({ caches, fetch: serve({ 'texts/daf/tamid.json': 'X'.repeat(50) }), base: BASE, crypto: webcrypto });
   let err = null;
@@ -269,13 +269,13 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
   ok('a file with the right size but the wrong bytes is rejected by its checksum', err && /checksum/.test(err.message), err && err.message);
   const left = (await caches.open(Packs.CACHE).then((c) => c.keys())).map((k) => k.url);
   ok('a rejected download leaves nothing behind', left.length === 0, left.join());
-  // 3. truncated file refused by size
+  // case 3, a truncated file is refused by size
   caches = fakeCaches();
   packs = Packs.makePacks({ caches, fetch: serve({ 'gemara.js': 'B'.repeat(7) }), base: BASE, crypto: webcrypto });
   err = null;
   try { await packs.download('Tamid'); } catch (e) { err = e; }
   ok('a truncated file is rejected by its size', err && /bytes/.test(err.message), err && err.message);
-  // 4. eviction and corruption are detected, repair fixes exactly those files
+  // case 4, eviction and corruption are detected, and repair fixes exactly those files
   caches = fakeCaches();
   packs = Packs.makePacks({ caches, fetch: serve(), base: BASE, crypto: webcrypto });
   await packs.download('Tamid');
@@ -290,16 +290,16 @@ console.log('Integrity: checksums, verify and repair (MED-06)');
   ok('repair downloads only the two bad files', rep.ok && rep.repaired.length === 2, JSON.stringify(rep));
   v = await packs.verify('Tamid');
   ok('after repair everything verifies', v.ok, JSON.stringify(v));
-  // 5. a failed repair keeps the old copy and reports the error
+  // case 5, a failed repair keeps the old copy and reports the error
   await store.put(BASE + 'texts/daf/tamid.json', new Response('Z'.repeat(50)));
   const packs2 = Packs.makePacks({ caches, fetch: serve({ 'texts/daf/tamid.json': 'Q'.repeat(50) }), base: BASE, crypto: webcrypto });
   err = null;
   try { await packs2.repair('Tamid'); } catch (e) { err = e; }
   ok('a repair that downloads a bad file fails and keeps the previous copy', err && (await (await store.match(BASE + 'texts/daf/tamid.json')).text()) === 'Z'.repeat(50));
-  // 6. not saved
+  // case 6, not saved
   v = await Packs.makePacks({ caches: fakeCaches(), fetch: serve(), base: BASE, crypto: webcrypto }).verify('Tamid');
   ok('verify on a tractate that was never saved says so', v.saved === false && v.ok === false);
-  // 7. a version-1 list (no checksums) still works, size only
+  // case 7, a version 1 list (no checksums) still works, size only
   caches = fakeCaches();
   const net = fakeFetch();
   packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE, crypto: webcrypto });
@@ -361,7 +361,7 @@ for (let i = 0; i < 50; i++) {
 }
 const browser = await chromium.launch();
 const errors = [];
-// serious + critical wcag a and aa problems inside one part of the page
+// serious and critical wcag a and aa problems inside one part of the page
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 async function axeProblems(page, selector) {
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSrc });

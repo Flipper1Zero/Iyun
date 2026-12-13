@@ -1,4 +1,4 @@
-// RES-01 in the book reader: the Related sources tool, with a shard built from the hand-written fixture and served only inside the test
+// res-01 in the book reader: the related sources tool, with a shard built from the hand-written fixture and served only inside the test
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module';
 let chromium;

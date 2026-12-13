@@ -1,4 +1,4 @@
-// Appendix I tools: baseline rules, agreement metrics, reviewer sheet and candidate layer. Hand-made fixtures only. run: node scripts/punct-test.mjs
+// appendix i tools: baseline rules, agreement metrics, reviewer sheet and candidate layer, hand-made fixtures only, run: node scripts/punct-test.mjs
 import { baseline, paragraphs, positions, agreement, disagreements } from './punct-lib.mjs';
 import { makeSheet, applySheet } from './punct-compare.mjs';
 let failed = 0, total = 0;

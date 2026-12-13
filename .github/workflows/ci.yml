@@ -1,8 +1,6 @@
 name: CI
 
-# builds the text library from the open dataset once, then runs the checks in parallel jobs
-# the built library is packed into one artifact that every test job unpacks, so no job rebuilds it
-# the job named build is the one required check: it passes only when every job above it passed
+# builds the text library from the open dataset once, then runs the checks in parallel jobs, the built library is packed into one artifact that every test job unpacks so no job rebuilds it, the job named build is the one required check so it passes only when every job above it passed
 on:
   pull_request:
   push:

@@ -60,7 +60,7 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
-  // "Clear" hides what was opened before this moment from the recent row, on this device only, the reading history is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
+  // "clear" hides what was opened before this moment from the recent row, on this device only, the reading history is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
   const CLEARED_KEY = 'iyun.recent.clearedAt';
   function clearedAt() {
     try {
@@ -78,7 +78,7 @@
       (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
       all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
-    // nothing recent: no row at all, so no "Recent" label and no clear button
+    // nothing recent: no row at all, so no "recent" label and no clear button
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
@@ -130,9 +130,9 @@
   // the library overlay shows one category at a time; `selected` is the open book, if any
   let category = 'Tanach',
     selected = null;
-  // yerushalmi is reached through the talmud tab's Bavli/Yerushalmi switch, not its own tab
+  // yerushalmi is reached through the talmud tab's bavli/yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
-  // a plain press on Library starts at the first section, b/c remembering the last tab sent people back to Talmud after they had left it, only a category tile or a #library=name link picks another one
+  // a plain press on library starts at the first section, b/c remembering the last tab sent people back to talmud after they had left it, only a category tile or a #library=name link picks another one
   function openLibrary(cat) {
     category = cat || tabs[0] || 'Tanach';
     selected = null;
@@ -532,7 +532,7 @@
       g.books.forEach((name) => entries.push({ cat, name, group: g.group }))
     )
   );
-  // search uses MiniSearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
+  // search uses minisearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
   let searchIndex = null,
     searchLoading = null;
   function normalizeQuery(t) {
@@ -588,7 +588,7 @@
       .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
-  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader search-list.js handles arrows + enter
+  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader search-list.js handles arrows and enter
   const resultsList = window.IYUN_SEARCH_LIST
     ? window.IYUN_SEARCH_LIST.attach($('searchInput'), $('searchResults'), {
         label: 'Search results',
@@ -664,7 +664,7 @@
     talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
     talmudResult = null;
     root.replaceChildren();
-    // starts the MiniSearch load in the background, results fall back to substring matching until it is ready
+    // starts the minisearch load in the background, results fall back to substring matching until it is ready
     loadSearchIndex();
     if (!raw) {
       $('searchHint').textContent = '';
@@ -673,7 +673,7 @@
     }
     const scope = $('homeSearchScope').value;
     const hits = scope==='talmud' ? [] : findBooks(raw);
-    // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
+    // "berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
@@ -696,11 +696,11 @@
       talmud.append(waiting);
       searchTalmud(raw, run, talmud, waiting);
     } else if (raw.length >= 3 && /^[\x20-\x7e]+$/.test(raw)) {
-      // english letters: a well known word ("shema", "Rabbi Akiva") is searched as its hebrew, anything else in the english translations, a query that names a book ("Genesis") is left to the book list unless it has several words
+      // english letters: a well known word ("shema", "rabbi akiva") is searched as its hebrew, anything else in the english translations, a query that names a book ("genesis") is left to the book list unless it has several words
       loadDafSearch()
         .then((S) => {
           if (run !== searchRun) return;
-          // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "Genesis"
+          // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "genesis"
           if (hits.length && !S.transliterate(raw) && !/\s/.test(raw.trim())) return;
           const waiting = document.createElement('p');
           waiting.className = 'site-search-wait';
@@ -830,7 +830,7 @@
       openSearch();
     }
   });
-  // interface language (Hebrew/English) is handled by i18n.js; refresh the labels this script builds when it changes
+  // interface language (hebrew/english) is handled by i18n.js; refresh the labels this script builds when it changes
   function relabel() {
     const I = window.IYUN_I18N;
     if (!I) return;

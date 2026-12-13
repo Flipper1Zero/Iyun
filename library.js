@@ -41,7 +41,7 @@
       ? lib.names.unavailable[category + '|' + group + '|' + name] || ''
       : '';
   };
-  // commentators built for a base text, e.g "Genesis" -> ["Rashi on Genesis", "Ramban on Genesis", ...]
+  // commentators built for a base text, e.g "genesis" -> ["rashi on genesis", "ramban on genesis", ...]
   lib.commentaries = function (title) {
     return lib.names && lib.names.commentaries ? lib.names.commentaries[title] || [] : [];
   };

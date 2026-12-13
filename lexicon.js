@@ -1,4 +1,4 @@
-// tap-a-word dictionary card, only does anything when the build produced texts/lexicon/ (names.json then has a "lexicon" entry), otherwise it stays out of the way + shows nothing, entries are only ever shown as supplied, w/ the dictionary's name + license credited on the card, and a lookup that needs a prefix guess says so
+// tap-a-word dictionary card, only does anything when the build produced texts/lexicon/ (names.json then has a 'lexicon' entry), otherwise it stays out of the way and shows nothing, entries are only ever shown as supplied, with the dictionary name and license credited on the card, and a lookup that needs a prefix guess says so
 (function () {
   'use strict';
   var info = null,
@@ -37,7 +37,7 @@
   function shard(letter) {
     var f = letter.codePointAt(0).toString(16);
     if (!shards[f]) {
-      // a 404 just means no headword starts with that letter, anything else (offline, server error) is a failed request, which is not the same as "no entry", so it is flagged and not remembered (the next tap tries again)
+      // a 404 just means no headword starts with that letter, anything else (offline, server error) is a failed request, which is not the same as 'no entry', so it is flagged and not remembered (the next tap tries again)
       shards[f] = fetch('texts/lexicon/' + f + '.json').then(
         function (r) {
           if (r.ok) return r.json();
@@ -263,7 +263,7 @@
         d.textContent = e.d; // textContent: definitions are never treated as markup
         c.appendChild(h);
         c.appendChild(d);
-        // a beginner's notebook: kept in this browser only (words.js, the Word Lab page); the page it was met on is kept so the word can take the reader back
+        // a beginner's notebook: kept in this browser only (words.js, the word lab page), the page it was met on is kept so the word can take the reader back
         if (window.IYUN_WORDS) {
           var save = document.createElement('button'),
             sense = window.IYUN_WORDS.senseId(e.d);
