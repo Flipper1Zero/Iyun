@@ -20,4 +20,4 @@ Done since batch 1: FND-04 resolver wired (search/home/book), MED-06 integrity +
 See BLOCKERS.md: approve AI limits, deploy Worker (apply additive migration 0011 first), reviewers, licenses.
 
 ## Known limits of the work so far
-Worker limiter is tested on SQLite, not D1. Nothing deployed. No human review of any Torah material.
+The Worker (limiter + budget) is tested against the real Worker code on local D1 via wrangler (`test:worker-ai`, in CI); only a live Cloudflare deploy is untested. Nothing deployed. No human review of any Torah material.

@@ -1,5 +1,16 @@
 # Licensing of Hebrew editions with missing/unknown license metadata
 
+> **How to read this file (added by the maintainer agent).** It is subagent research; every claim carries an evidence URL and must be re-checked before anyone relies on it. "Ship after owner action" below means *after the rights holder or text provider has confirmed the license in writing*, not after the project owner's own approval, which cannot substitute for copyright permission. Production builds exclude all of these books regardless (see below). The drafts for asking are in PERMISSION-REQUESTS.md and have not been sent.
+
+### The numbers (what each one measures)
+| Number | What it counts | When / where measured |
+|---|---|---|
+| **178** | Books whose **Hebrew** edition had no usable license when the CI library was first built: 162 with the value `unknown` + 16 with none, i.e. the books withheld by the `allow-nc` policy at that time (DECISIONS.md, 2026-12-13) | earlier, smaller library snapshot |
+| **196** | Books withheld by `allow-nc` on the **full local library** (2,073 books) today. Every one has Hebrew license class `unknown`: 182 literally say `unknown` / `unknown; (none)`, **14 have an empty string**, and 36 of the 196 are *mixed* editions in which at least one part is unknown | `buildManifest(texts, 'allow-nc')`, 2026-12-13 |
+| 196 "empty license fields" (subagent wording) | inaccurate: only 14 are empty; the rest carry Sefaria's explicit `unknown` | corrected here |
+| **1** daf tractate | Tamid: Rashi and Tosafot sentences state no license, so the whole tractate is withheld by `allow-nc` | same run |
+The difference 196 - 178 = 18 is library growth/rebuild (more books built, the Tamid-style daf layers, and editions whose source changed), not a change in the rule. Both numbers are "unknown Hebrew license" counts, not "copyright-protected" counts: most of these works are old and probably public domain, but the *digitization's* license is unconfirmed.
+
 Researched 2026-12-13 (public pages only, via WebFetch/WebSearch). Research notes, not legal advice.
 Input: scratchpad `unknown.json` (99 editions, 196 books; counts below come from it).
 Rules used: nothing is assumed to be permitted. "UNCONFIRMED" = I could not read a primary statement. Fetch tools

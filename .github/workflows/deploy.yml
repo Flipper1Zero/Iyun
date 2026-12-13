@@ -55,6 +55,8 @@ jobs:
       - run: npm run build:site
         env:
           IYUN_PRODUCTION: '1'
+          # production never ships unstated-license editions (allow-nc withholds unknown, open also drops non-commercial)
+          IYUN_RIGHTS_POLICY: allow-nc
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply orbitdodge-mercava --remote
       - name: Deploy the Worker

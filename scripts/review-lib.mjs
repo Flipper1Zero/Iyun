@@ -19,13 +19,15 @@ export function loadTractate(tractate) {
   if (tractate === 'Berakhot') {
     const handBuilt = { window: {} };
     vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
-    return { slug: 'berakhot', dapim: handBuilt.window.IYUN_DAFS };
+    return { slug: 'berakhot', dapim: handBuilt.window.IYUN_DAFS, edition: 'Berakhot (daf-data.js): Vilna Talmud, Hebrew Wikisource, via Sefaria export' };
   }
   const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));
   const slug = names.dafs && names.dafs[tractate];
   if (!slug) throw Error('Unknown tractate: ' + tractate);
   const file = path.join(root, 'texts/daf', slug + '.json');
-  return { slug, dapim: JSON.parse(fs.readFileSync(file, 'utf8')).dapim };
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // the edition a review is bound to: the sentence the daf file gives for its Gemara layer
+  return { slug, dapim: doc.dapim, edition: String((doc.sources && doc.sources.gemara) || '') };
 }
 
 export function readAnnotations(slug) {

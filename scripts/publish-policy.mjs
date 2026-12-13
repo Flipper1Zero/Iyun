@@ -13,9 +13,8 @@ export function recordChecksum(rec) {
   for (const k of Object.keys(rec || {})) if (!SIGNOFF_FIELDS.includes(k)) body[k] = rec[k];
   return crypto.createHash('sha256').update(canonical(body)).digest('hex');
 }
-// ctx (optional): { tractate, daf, ledger } with ledger = the parsed review-ledger.json
+// ctx (optional): { tractate, daf, ledger, reviewers, dafDigest, edition }. With ctx.reviewers present (the public build always supplies it) verification is complete and fails closed: the registry and ledger must be well formed, the reviewer registered and not revoked, the signature valid over this exact type/tractate/daf/edition/source text, the record's sourceDigest equal to the digest of the canonical daf text being built, and the ledger's latest ANNOTATION event for that daf a matching sign-off (punctuation events never count here).
 export function annotationPublishable(rec, ctx) {
-  if (!reviewerAuthentic(rec, ctx)) return false;
   if (
     !rec ||
     typeof rec !== 'object' ||
@@ -26,9 +25,18 @@ export function annotationPublishable(rec, ctx) {
     rec.reviewedChecksum !== recordChecksum(rec)
   )
     return false;
-  if (ctx && ctx.ledger) {
-    const last = (ctx.ledger.events || [])
-      .filter((e) => (e.kind === 'human-signoff' || e.kind === 'revoked') && e.tractate === ctx.tractate && e.daf === ctx.daf)
+  const strict = !!ctx && 'reviewers' in ctx;
+  if (strict) {
+    if (typeof ctx.dafDigest !== 'string' || rec.sourceDigest !== ctx.dafDigest) return false;
+    if (typeof ctx.tractate !== 'string' || typeof ctx.daf !== 'string') return false;
+    if (!reviewerAuthentic(rec, ctx, { type: 'annotation', tractate: ctx.tractate, daf: ctx.daf, edition: ctx.edition || '', sourceDigest: ctx.dafDigest })) return false;
+  }
+  const events = ledgerEvents(ctx);
+  if (events === false) return false;
+  if (strict && events === null) return false;
+  if (events) {
+    const last = events
+      .filter((e) => (e.scope === undefined || e.scope === 'annotation') && (e.kind === 'human-signoff' || e.kind === 'revoked') && e.tractate === ctx.tractate && e.daf === ctx.daf)
       .at(-1);
     if (!last || last.kind !== 'human-signoff' || last.annotationVersion !== rec.version || last.checksum !== rec.reviewedChecksum) return false;
   }
@@ -36,25 +44,37 @@ export function annotationPublishable(rec, ctx) {
 }
 // ---- reviewer authenticity ----
 // annotations/reviewers.json lists the people allowed to sign off: { reviewers: [{ id, name, publicKey (base64 DER SPKI, ed25519), since?, revokedAt? (YYYY-MM-DD) }] }. A sign-off carries `signature` = ed25519 over signoffPayload(rec) made with that reviewer's private key (kept by the reviewer, never in the repo). Changing the registry is a reviewed change to a protected path (CODEOWNERS recommendation in docs/implementation/SECURITY-REVIEW.md); a name typed into a record proves nothing on its own.
-export function signoffPayload(rec) {
-  return [recordChecksum(rec), String(rec.reviewer || ''), String(rec.reviewedAt || '')].join('|');
+// what a signature covers: the record's checksum, reviewer and date PLUS where it is allowed to be used: its type (annotation or punctuation), tractate, daf, the source edition and the digest of the canonical text. Copying a signed record to another tractate, daf, edition or type therefore breaks the signature.
+export function signoffPayload(rec, scope = {}) {
+  return [recordChecksum(rec), String(rec.reviewer || ''), String(rec.reviewedAt || ''), String(scope.type || ''), String(scope.tractate || ''), String(scope.daf || ''), String(scope.edition || ''), String(scope.sourceDigest || '')].join('|');
 }
-export function signRecord(rec, privateKeyPem) {
-  return crypto.sign(null, Buffer.from(signoffPayload(rec)), privateKeyPem).toString('base64');
+export function signRecord(rec, privateKeyPem, scope = {}) {
+  return crypto.sign(null, Buffer.from(signoffPayload(rec, scope)), privateKeyPem).toString('base64');
 }
-// -> true when ctx.reviewers is not given (library use), otherwise the record must be signed by a registered, not-yet-revoked reviewer
-export function reviewerAuthentic(rec, ctx) {
-  if (!ctx || !Array.isArray(ctx.reviewers)) return true;
+// the registry must be an array, otherwise nothing is authentic (fail closed); a record needs a registered, not-yet-revoked reviewer and a valid signature over its scope
+export function reviewerAuthentic(rec, ctx, scope = {}) {
+  if (!ctx || !('reviewers' in ctx)) return true;
+  if (!Array.isArray(ctx.reviewers)) return false;
   const entry = ctx.reviewers.find((r) => r && typeof r.name === 'string' && r.name === rec.reviewer && typeof r.publicKey === 'string');
   if (!entry || typeof rec.signature !== 'string') return false;
   if (entry.revokedAt && !(typeof rec.reviewedAt === 'string' && rec.reviewedAt < entry.revokedAt)) return false;
   if (entry.since && !(typeof rec.reviewedAt === 'string' && rec.reviewedAt >= entry.since)) return false;
   try {
     const key = crypto.createPublicKey({ key: Buffer.from(entry.publicKey, 'base64'), format: 'der', type: 'spki' });
-    return crypto.verify(null, Buffer.from(signoffPayload(rec)), key, Buffer.from(rec.signature, 'base64'));
+    return crypto.verify(null, Buffer.from(signoffPayload(rec, scope)), key, Buffer.from(rec.signature, 'base64'));
   } catch {
     return false;
   }
+}
+// a ledger that is present must be { events: [...] }; anything else fails closed
+function ledgerEvents(ctx) {
+  if (!ctx || !('ledger' in ctx)) return null;
+  const l = ctx.ledger;
+  return l && typeof l === 'object' && Array.isArray(l.events) ? l.events.filter((e) => e && typeof e === 'object') : false;
+}
+// sha256 of one daf's canonical text (id, mishnah, gemara): what an annotation review is bound to
+export function dafDigest(daf) {
+  return crypto.createHash('sha256').update(canonical([daf && daf.dafEn, (daf && daf.mishnah) || '', (daf && daf.gemara) || ''])).digest('hex');
 }
 // identity of the source text a review was made against: sha256 over each daf's id, mishnah and gemara, so any change to the canonical text withdraws earlier reviews
 export function sourceDigest(dapim) {
@@ -63,7 +83,7 @@ export function sourceDigest(dapim) {
   return h.digest('hex');
 }
 // the same rule for suggested-punctuation files (machine made): reviewed === true (strictly boolean), a named reviewer and a checksum of the content that was reviewed, so flipping one flag publishes nothing
-// ctx (optional): { reviewers, sourceDigest (of the current canonical text of that tractate), ledger }. When given: the sign-off must be signed by a registered reviewer, name the same source digest and edition the file was made against, and the ledger's latest punctuation event for the tractate must be a matching sign-off (a later 'revoked' event withdraws it).
+// ctx (optional): { tractate, reviewers, ledger, sourceDigest (digest of the current canonical text of that tractate), edition }. With ctx.reviewers present verification is complete and fails closed: the file's own tractate must equal ctx.tractate, the signature must be valid over type 'punctuation' + tractate + edition + source digest, the file's sourceDigest must equal the digest being built, and the latest PUNCTUATION ledger event for the tractate must be a matching sign-off (annotation events never count; a later 'revoked' withdraws it).
 export function punctuationPublishable(data, ctx) {
   const base =
     !!data &&
@@ -74,10 +94,17 @@ export function punctuationPublishable(data, ctx) {
     typeof data.reviewedChecksum === 'string' &&
     data.reviewedChecksum === recordChecksum(data);
   if (!base || !ctx) return base;
-  if (!reviewerAuthentic(data, ctx)) return false;
-  if (typeof ctx.sourceDigest === 'string' && data.sourceDigest !== ctx.sourceDigest) return false;
-  if (ctx.ledger) {
-    const last = (ctx.ledger.events || [])
+  const strict = 'reviewers' in ctx;
+  if (strict) {
+    if (typeof ctx.sourceDigest !== 'string' || data.sourceDigest !== ctx.sourceDigest) return false;
+    if (typeof ctx.tractate !== 'string' || data.tractate !== ctx.tractate) return false;
+    if (!reviewerAuthentic(data, ctx, { type: 'punctuation', tractate: ctx.tractate, daf: '', edition: ctx.edition || '', sourceDigest: ctx.sourceDigest })) return false;
+  } else if (typeof ctx.sourceDigest === 'string' && data.sourceDigest !== ctx.sourceDigest) return false;
+  const events = ledgerEvents(ctx);
+  if (events === false) return false;
+  if (strict && events === null) return false;
+  if (events) {
+    const last = events
       .filter((e) => e.scope === 'punctuation' && e.tractate === data.tractate && (e.kind === 'human-signoff' || e.kind === 'revoked'))
       .at(-1);
     if (!last || last.kind !== 'human-signoff' || last.checksum !== data.reviewedChecksum) return false;

@@ -18,18 +18,18 @@ if (cmd === 'signoff') {
   const key = arg('--key');
   if (!key) { console.error('--key (your private key) is required'); process.exit(2); }
   const date = arg('--date') || new Date().toISOString().slice(0, 10);
-  const dapim = loadTractate(/^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate).dapim;
-  const next = { ...data, machine: true, reviewed: true, reviewer, reviewedAt: date, sourceDigest: sourceDigest(dapim) };
+  const lt = loadTractate(/^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate);
+  const next = { ...data, tractate: /^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate, machine: true, reviewed: true, reviewer, reviewedAt: date, sourceDigest: sourceDigest(lt.dapim) };
   delete next.signature;
   next.reviewedChecksum = recordChecksum(next);
-  next.signature = signRecord(next, fs.readFileSync(key, 'utf8'));
+  next.signature = signRecord(next, fs.readFileSync(key, 'utf8'), { type: 'punctuation', tractate: next.tractate, daf: '', edition: lt.edition, sourceDigest: next.sourceDigest });
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
-  appendEvent({ kind: 'human-signoff', scope: 'punctuation', tractate: data.tractate, reviewer, checksum: next.reviewedChecksum });
+  appendEvent({ kind: 'human-signoff', scope: 'punctuation', tractate: next.tractate, reviewer, checksum: next.reviewedChecksum });
   console.log('signed off', slug, 'by', reviewer);
 } else {
   const next = { ...data, reviewed: false };
   for (const k of ['reviewer', 'reviewedAt', 'reviewedChecksum', 'signature']) delete next[k];
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
-  appendEvent({ kind: 'revoked', scope: 'punctuation', tractate: data.tractate, reviewer, reason: arg('--reason') || '' });
+  appendEvent({ kind: 'revoked', scope: 'punctuation', tractate: /^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate, reviewer, reason: arg('--reason') || '' });
   console.log('revoked', slug);
 }

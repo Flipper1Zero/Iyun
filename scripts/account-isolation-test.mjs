@@ -12,12 +12,12 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null } = {}) {
   const ls = {
     get length() { return Object.keys(store).length; },
     key: (i) => Object.keys(store)[i] ?? null,
     getItem: (k) => (k in store ? store[k] : null),
-    setItem: (k, v) => { store[k] = String(v); },
+    setItem: (k, v) => { if (quota && quota(k, String(v))) throw Object.assign(new Error('quota'), { name: 'QuotaExceededError' }); store[k] = String(v); },
     removeItem: (k) => { delete store[k]; },
   };
   let me = null,
@@ -35,7 +35,7 @@ function browser(store, { signoutFails = false, withServer = false } = {}) {
     return reply(200, {});
   };
   const handlers = {};
-  const win = { addEventListener(t, f) { (handlers[t] ||= []).push(f); }, dispatchEvent() {}, EventSource: undefined };
+  const win = { addEventListener(t, f) { (handlers[t] ||= []).push(f); }, dispatchEvent() {}, EventSource: undefined, confirm: () => true };
   const ctx = vm.createContext({
     window: win, localStorage: ls, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     document: { documentElement: { dataset: {}, classList: { toggle() {}, add() {}, remove() {} } }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], body: {}, createElement: () => ({}) },
@@ -195,6 +195,73 @@ for (const agree of [true, false]) {
   const out = JSON.parse(st['iyun.golem.v1']);
   ok('Golem merge: capped at 30 conversations, no duplicate ids, newest first', out.conversations.length === 30 && new Set(out.conversations.map((c) => c.id)).size === 30 && out.conversations[0].created >= out.conversations[29].created);
   ok('Golem merge: turns capped at 40', out.conversations.every((c) => c.turns.length <= 40));
+}
+// declined guest data, including the device-private keys, is never lost
+{
+  const st = { 'iyun.daf.notes': '{"g":1}', 'iyun.words.v1': '[{"id":"w1"}]', 'iyun.golem.v1': '{"conversations":[{"id":"c1","ref":"r","label":"l","created":1,"turns":[]}]}', 'iyun.verbs.score.v1': '{"v":2}' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  let asked = 0;
+  c.confirmAdopt = async (n) => { asked = n; return false; };
+  b.setMe(A); await c.signIn('x', 'y');
+  ok('declined: the prompt counted synced and device-private guest items', asked === 4);
+  ok('declined: none of it is visible to the account', st['iyun.daf.notes'] === undefined && st['iyun.words.v1'] === undefined && st['iyun.golem.v1'] === undefined && st['iyun.verbs.score.v1'] === undefined);
+  ok('declined: all of it is kept aside byte for byte', st['iyun.stash.guest.iyun.daf.notes'] === '{"g":1}' && st['iyun.stash.guest.iyun.words.v1'] === '[{"id":"w1"}]' && st['iyun.stash.guest.iyun.golem.v1'].includes('"c1"') && st['iyun.stash.guest.iyun.verbs.score.v1'] === '{"v":2}');
+  await c.signOut();
+  ok('after sign-out the guest data is back where a guest uses it, and the account data is not', st['iyun.daf.notes'] === '{"g":1}' && st['iyun.words.v1'] === '[{"id":"w1"}]' && !Object.keys(st).some((k) => k.startsWith('iyun.stash.guest.')));
+}
+{
+  // a second decline merges with what was already set aside instead of overwriting it
+  const st = { 'iyun.words.v1': '[{"id":"w2"}]', 'iyun.stash.guest.iyun.words.v1': '[{"id":"w1"}]' };
+  const b = browser(st), c = b.cloud();
+  await c.ready;
+  c.confirmAdopt = async () => false;
+  b.setMe(A); await c.signIn('x', 'y');
+  const kept = JSON.parse(st['iyun.stash.guest.iyun.words.v1']).map((w) => w.id).sort();
+  ok('declining twice keeps both guests\' words', kept.join() === 'w1,w2');
+}
+{
+  // storage full while setting guest data aside: the live copy stays, nothing is lost, sign-in still completes
+  const st = { 'iyun.daf.notes': '{"g":1}', 'iyun.words.v1': '[{"id":"w1"}]' };
+  const b = browser(st, { quota: (k) => k.startsWith('iyun.stash.guest.') }), c = b.cloud();
+  await c.ready;
+  c.confirmAdopt = async () => false;
+  b.setMe(A);
+  let threw = false;
+  try { await c.signIn('x', 'y'); } catch { threw = true; }
+  ok('quota: sign-in completes even when the guest data cannot be set aside', !threw && c.user && c.user.id === 'user-a');
+  ok('quota: the guest data is not destroyed (the live copies remain)', st['iyun.daf.notes'] === '{"g":1}' && st['iyun.words.v1'] === '[{"id":"w1"}]');
+}
+{
+  // storage full during sign-out: private data stays on the device rather than being dropped
+  const st = {};
+  let full = false;
+  const b = browser(st, { quota: (k) => full && k.startsWith('iyun.stash.') }), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  st['iyun.words.v1'] = '[{"id":"mine"}]';
+  full = true;
+  let threw = false;
+  try { await c.signOut(); } catch { threw = true; }
+  ok('quota at sign-out: the account words are not lost', !threw && (st['iyun.words.v1'] === '[{"id":"mine"}]' || st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]'));
+}
+{
+  // session transitions: A signs in, the session expires, B signs in on the same browser, then A returns: nobody sees anybody else's data
+  const st = {};
+  const b = browser(st, { withServer: true }), c = b.cloud();
+  await c.ready;
+  b.setMe(A); await c.signIn('x', 'y');
+  st['iyun.daf.notes'] = '{"a":1}'; st['iyun.words.v1'] = '[{"id":"a"}]';
+  b.setMe(null);
+  const c2 = browser(st, { withServer: true }); // new page load, the cookie is gone
+  await c2.cloud().ready;
+  ok('transition 1: after expiry the page holds none of A\'s data', st['iyun.daf.notes'] === undefined && st['iyun.words.v1'] === undefined);
+  c2.setMe(B); await c2.cloud().signIn('x', 'y');
+  ok('transition 2: B signs in and sees neither A\'s notes nor words', st['iyun.daf.notes'] === undefined && st['iyun.words.v1'] === undefined);
+  st['iyun.words.v1'] = '[{"id":"b"}]';
+  await c2.cloud().signOut();
+  c2.setMe(A); await c2.cloud().signIn('x', 'y');
+  ok('transition 3: A returns and gets A\'s own work, not B\'s', st['iyun.daf.notes'] === '{"a":1}' && st['iyun.words.v1'] === '[{"id":"a"}]');
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

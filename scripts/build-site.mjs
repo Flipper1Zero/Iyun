@@ -1,7 +1,7 @@
 // assembles dist/ with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard-linked when possible, so it's fast and uses no extra disk, run: node scripts/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { annotationPublishable, punctuationPublishable, sourceDigest } from './publish-policy.mjs';
+import { annotationPublishable, punctuationPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
@@ -46,6 +46,16 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
+// rights policy: a production build never uses the research-only `transition` policy (it ships unstated-license editions). It defaults to `allow-nc`, accepts `open` (stricter), refuses anything else, and a production build with no text library or no rights result stops instead of shipping unfiltered.
+const PRODUCTION = process.env.IYUN_PRODUCTION === '1';
+if (PRODUCTION) {
+  const chosen = process.env.IYUN_RIGHTS_POLICY || 'allow-nc';
+  if (!/^(allow-nc|open)$/.test(chosen)) {
+    console.error('IYUN_RIGHTS_POLICY=' + chosen + ' is refused in a production build (allowed: allow-nc, open). Unknown-license material stays out of public distributions until its rights are established.');
+    process.exit(1);
+  }
+  process.env.IYUN_RIGHTS_POLICY = chosen;
+}
 // public build policy (scripts/publish-policy.mjs, a positive allowlist): only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 if (includeDrafts && process.env.IYUN_PRODUCTION === '1') {
@@ -55,11 +65,19 @@ if (includeDrafts && process.env.IYUN_PRODUCTION === '1') {
 // the annotation files that are metadata, not per-daf records; anything else in annotations/ must hold a `dapim` object or the build stops (a renamed key must not ship unfiltered). The review ledger names reviewers and is never shipped.
 const ANNOTATION_META = new Set(['index.json', 'review-priority.json', 'review-state.json']);
 let withheld = 0;
+const readJsonStrict = (f, what) => {
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.error(what + ' (' + path.basename(f) + ') exists but cannot be read as JSON; the build stops rather than guess what was approved.'); process.exit(1); }
+};
 const ledgerFile = path.join(root, 'annotations', 'review-ledger.json'),
-  ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile, 'utf8')) : { events: [] };
+  ledger = fs.existsSync(ledgerFile) ? readJsonStrict(ledgerFile, 'The review ledger') : { events: [] };
+if (!Array.isArray(ledger.events)) { console.error('The review ledger has no events list; the build stops.'); process.exit(1); }
 // the registry of people whose signed sign-offs count (annotations/reviewers.json); without it nothing reviewed ships
 const reviewersFile = path.join(root, 'annotations', 'reviewers.json'),
-  reviewers = fs.existsSync(reviewersFile) ? JSON.parse(fs.readFileSync(reviewersFile, 'utf8')).reviewers || [] : [];
+  reviewers = fs.existsSync(reviewersFile) ? readJsonStrict(reviewersFile, 'The reviewer registry').reviewers : [];
+if (!Array.isArray(reviewers)) { console.error('The reviewer registry has no `reviewers` list; the build stops.'); process.exit(1); }
+const tractateName = (t) => (/^bera[ck]h?ot$/i.test(t) ? 'Berakhot' : t);
+const loaded = new Map();
+const loadedTractate = (t) => { const n = tractateName(t); if (!loaded.has(n)) { try { loaded.set(n, loadTractate(n)); } catch { loaded.set(n, null); } } return loaded.get(n); };
 function putAnnotations() {
   const dir = path.join(root, 'annotations');
   if (!fs.existsSync(dir)) return 0;
@@ -84,9 +102,13 @@ function putAnnotations() {
       continue;
     }
     const kept = {};
-    for (const [daf, rec] of Object.entries(data.dapim))
-      if (annotationPublishable(rec, { tractate: data.tractate, daf, ledger, reviewers })) kept[daf] = rec;
+    // each record is verified against the canonical text and edition it is being built with; missing text means nothing ships
+    const lt = loadedTractate(data.tractate);
+    for (const [daf, rec] of Object.entries(data.dapim)) {
+      const cd = lt && lt.dapim.find((d) => d.dafEn === daf);
+      if (cd && annotationPublishable(rec, { tractate: tractateName(data.tractate), daf, ledger, reviewers, dafDigest: dafDigest(cd), edition: lt.edition })) kept[daf] = rec;
       else withheld++;
+    }
     if (!Object.keys(kept).length) continue;
     const to = path.join(dist, rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -106,9 +128,8 @@ function putPunctuation() {
     const data = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
     if (!includeDrafts) {
       // the review is bound to the canonical text it was made against: the digest is recomputed from the text being built
-      let digest = null;
-      try { digest = sourceDigest(loadTractate(/^bera[ck]h?ot$/i.test(data.tractate) ? 'Berakhot' : data.tractate).dapim); } catch {}
-      if (!digest || !punctuationPublishable(data, { reviewers, ledger, sourceDigest: digest })) continue;
+      const lt = loadedTractate(data.tractate);
+      if (!lt || !punctuationPublishable(data, { tractate: tractateName(data.tractate), reviewers, ledger, sourceDigest: sourceDigest(lt.dapim), edition: lt.edition })) continue;
     }
     put(rel);
     shipped.push(f.replace(/\.json$/, ''));
@@ -234,6 +255,10 @@ const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   }
 }
 rights = applyRights();
+if (PRODUCTION && !rights) {
+  console.error('A production build needs the built text library (texts/b) so the rights gate can run. Run npm run build:texts first.');
+  process.exit(1);
+}
 if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'transition') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(

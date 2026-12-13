@@ -64,6 +64,35 @@
     });
     stashPrivate(owner);
   }
+  // guest data kept aside because the person declined to add it to an account: merged with anything already set aside, never overwritten
+  function setAsideGuest(k) {
+    const v = localStorage.getItem(k),
+      slot = STASH + 'guest.' + k;
+    if (v == null) return;
+    try {
+      const had = localStorage.getItem(slot);
+      localStorage.setItem(slot, had == null || had === v ? v : mergePrivate(k, had, v).value);
+      localStorage.removeItem(k);
+    } catch {
+      // storage is full: the live copy stays where it is rather than being lost
+    }
+  }
+  // with no account signed in the guest's own data comes back to where the guest uses it
+  function restoreGuest() {
+    const pre = STASH + 'guest.',
+      all = [];
+    for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+    all.forEach((s) => {
+      if (!s || !s.startsWith(pre)) return;
+      const k = s.slice(pre.length),
+        mine = localStorage.getItem(s),
+        live = localStorage.getItem(k);
+      try {
+        localStorage.setItem(k, live == null || live === mine ? mine : mergePrivate(k, live, mine).value);
+        localStorage.removeItem(s);
+      } catch {}
+    });
+  }
   // joins what is already on this device (usually a guest's) with the account's own set-aside copy so neither is thrown away: lists are united without duplicates (words by id), plain objects are merged with the account's values winning, numbers keep the larger, anything else keeps the account's copy and the guest's goes to <key>.guest
   function mergePrivate(key, mine, guest) {
     let a, b;
@@ -354,9 +383,9 @@
   };
   // shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events
   async function startSession(user) {
-    // study data made on this browser before anyone signed in (a guest's) is only added to the account the person agrees to; declined data is kept aside on this device, never uploaded and never shown to the account
+    // study data made on this browser before anyone signed in (a guest's: synced notes and cards AND the device-private words, verb scores, Golem chats) is only added to the account the person agrees to; declined data is kept aside on this device (iyun.stash.guest.*), never uploaded, never shown to the account, and comes back when no one is signed in
     if (!localStorage.getItem('iyun.cloud.owner')) {
-      const guest = keys().filter((k) => localStorage.getItem(k) != null && !/^(iyun\.(theme|font|size)|iyun\.cloud\.)/.test(k));
+      const guest = keys().concat(LOCAL_PRIVATE).filter((k) => localStorage.getItem(k) != null && !/^(iyun\.(theme|font|size)|iyun\.cloud\.)/.test(k));
       if (guest.length) {
         let yes = true;
         try {
@@ -364,13 +393,7 @@
         } catch {
           yes = false;
         }
-        if (!yes)
-          guest.forEach((k) => {
-            try {
-              localStorage.setItem(STASH + 'guest.' + k, localStorage.getItem(k));
-              localStorage.removeItem(k);
-            } catch {}
-          });
+        if (!yes) guest.forEach(setAsideGuest);
       }
     }
     cloud.user = user;
@@ -404,6 +427,7 @@
     keys().forEach((k) => localStorage.removeItem(k));
     if (owner) stashPrivate(owner);
     localStorage.removeItem('iyun.cloud.owner');
+    restoreGuest();
     location.reload();
   };
 
@@ -769,6 +793,7 @@
           stashAll(gone);
           localStorage.removeItem('iyun.cloud.owner');
         }
+        restoreGuest();
       }
       if (cloud.user) {
         prepareOwner(cloud.user);

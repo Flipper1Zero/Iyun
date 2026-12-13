@@ -1,9 +1,9 @@
 // marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json where the file looks like {"tractate":"Yoma","daf":"77a","reviewer":"Name","reviewedAt":"2026-11-24"} it refuses if the daf isn't a draft, the reviewer name is missing, or the text no longer matches the draft, a sign-off means a person really checked the ranges and explanations, so only run it for your own review
-import { recordChecksum } from './publish-policy.mjs';
+import { recordChecksum, signRecord, dafDigest } from './publish-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { annDir, appendEvent } from './review-lib.mjs';
+import { annDir, appendEvent, loadTractate } from './review-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const signoffFile = process.argv[2];
 if (!signoffFile) throw Error('Pass a sign-off JSON file.');
@@ -42,11 +42,19 @@ record.version = (record.version || 1) + 1;
 // validate after the status change so a stale text hash is caught before we write
 const check = api.IYUN_ANNOTATION.validate(text, record);
 if (check.errors.length) throw Error('Cannot sign off: ' + check.errors.join('; '));
+// bound to the exact canonical text of this daf and signed with the reviewer's own key over type + tractate + daf + edition + text digest, so the public build can verify it came from a registered reviewer and cannot be reused elsewhere
+record.sourceDigest = dafDigest(text);
 record.reviewedChecksum = recordChecksum(record); // what the reviewer approved; any later edit breaks it and the daf stops shipping
+const keyArg = process.argv.indexOf('--key');
+if (keyArg > 0) {
+  const lt = loadTractate(signoff.tractate);
+  record.signature = signRecord(record, fs.readFileSync(process.argv[keyArg + 1], 'utf8'), { type: 'annotation', tractate: signoff.tractate, daf: signoff.daf, edition: lt.edition, sourceDigest: record.sourceDigest });
+} else console.warn('No --key given: this sign-off is recorded but is unsigned, so the public build will not ship it.');
 fs.writeFileSync(annotationFile + '.tmp', JSON.stringify(data, null, 2) + '\n');
 fs.renameSync(annotationFile + '.tmp', annotationFile);
 appendEvent({
   kind: 'human-signoff',
+  scope: 'annotation',
   tractate: signoff.tractate,
   daf: signoff.daf,
   actor: reviewer,

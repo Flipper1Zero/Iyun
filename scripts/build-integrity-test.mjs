@@ -41,6 +41,16 @@ for (const [label, dist] of [['strict', strict], ['permissive', full]]) {
   for (const t of Object.values(list.tractates)) for (const e of t.files) check(e);
   ok(label + ' build: all ' + n + ' offline pack entries match the distributed files (size + sha256)', n > 0 && bad === 0);
 }
+// production builds can never use the research-only transition policy
+{
+  const run = (env) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-prod-')); let code = 0, out = ''; try { out = execFileSync('node', ['scripts/build-site.mjs'], { cwd: root, env: { ...process.env, IYUN_DIST_DIR: dir, IYUN_PRODUCTION: '1', ...env }, stdio: 'pipe', maxBuffer: 1 << 26 }).toString(); } catch (e) { code = e.status || 1; } return { code, dir }; };
+  const bad = run({ IYUN_RIGHTS_POLICY: 'transition' });
+  ok('a production build with the transition policy is refused', bad.code !== 0);
+  const dflt = run({ IYUN_RIGHTS_POLICY: '' });
+  const pm = dflt.code === 0 ? JSON.parse(fs.readFileSync(path.join(dflt.dir, 'texts', 'rights-manifest.json'), 'utf8')) : null;
+  ok('a production build with no policy set defaults to allow-nc and withholds unknown-license books', !!pm && pm.policy === 'allow-nc' && Object.values(pm.books).every((b) => b.action !== 'ship' || !b.he || b.he.license !== 'unknown'));
+  for (const d of [bad.dir, dflt.dir]) fs.rmSync(d, { recursive: true, force: true });
+}
 // leaks under the strict policy
 const withheld = Object.entries(rm.books).filter(([, d]) => d.action === 'withhold').map(([s]) => s);
 const wTitles = Object.entries(rm.books).filter(([, d]) => d.action === 'withhold').map(([, d]) => d.title);

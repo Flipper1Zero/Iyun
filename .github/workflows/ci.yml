@@ -220,6 +220,8 @@ jobs:
         run: npm run test:search
       - name: Offline tractates
         run: npm run test:packs
+      - name: Two tabs, session changes and storage pressure in a real browser
+        run: npm run test:multitab
       - name: Build integrity (sources untouched, checksums, no rights leaks)
         run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)

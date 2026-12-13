@@ -18,11 +18,14 @@ record.status = 'draft';
 delete record.reviewer;
 delete record.reviewedChecksum;
 delete record.reviewedAt;
+delete record.signature;
+delete record.sourceDigest;
 record.version = (record.version || 1) + 1;
 record.source = 'Previously reviewed, reopened: ' + reason;
 writeJson(file, data);
 appendEvent({
   kind: 'revoked',
+  scope: 'annotation',
   tractate: input.tractate,
   daf: input.daf,
   actor,
