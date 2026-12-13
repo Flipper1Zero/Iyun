@@ -300,6 +300,8 @@ jobs:
         run: npm run test:home
       - name: Common words game (loose answers, new words each round)
         run: npm run test:glossary-quiz
+      - name: Suggested punctuation (switch, marks, kept out of the public build)
+        run: npm run test:punctuation
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
