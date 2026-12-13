@@ -13,7 +13,7 @@
     purple: ['#765b9b', '#cfb8f0'],
   };
   var HOME_SECTIONS = {
-    daily: 'Daily learning',
+    daily: 'Limud Yomi',
     library: 'Sefarim',
     tools: 'Study tools',
     about: 'About Iyun',
@@ -302,7 +302,7 @@
       '<a href="#appearance" data-iy-appearance data-i18n="footer.appearance">Appearance</a>' +
       '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +
       '</nav></footer>' +
-      '<div class="shell preview-note" data-i18n="footer.disclaimer">Iyun is free, open-source software (GPL-3.0). Texts from Sefaria and other open sources.</div>'
+      '<div class="shell preview-note" data-i18n="footer.credits">Sources and credits are on the <a href="about.html">About page</a>.</div>'
     );
   }
 

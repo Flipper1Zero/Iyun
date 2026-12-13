@@ -37,3 +37,7 @@ What is left of the master plan, and what each item is waiting for. The tracker 
 - Register reviewers, until then no annotations, punctuation or nikud ship.
 - Revoke the old Cloudflare token, upload the social preview picture, lawyer review, real phone testing.
 - CODEOWNERS and branch protection settings.
+
+## From the owner's consolidated feedback brief
+
+See `REDESIGN-MAP.md` for each section and what is known. First: light theme, Hebrew amud labels, selection menu and dictionary popup audits, language control, marker-stroke rendering prototype, the tour engine.
