@@ -475,6 +475,7 @@
     ['sync', 'Audio sync', '▷'],
     ['writer', 'Writer', '✎'],
     ['touchquiz', 'TouchQuiz', '?'],
+    ['related', 'Related sources', '⇄'],
     ['collections', 'Collections', '▤'],
     ['chavruta', 'Chavruta', '☷'],
     ['media', 'Media', '▶'],
@@ -688,6 +689,23 @@
         show();
       });
       show();
+    },
+
+    related(root) {
+      const verse = !complex && segments.length ? ':' + (active + 1) : '';
+      window.IYUN_RELATED_PANEL?.mount(root, {
+        ref: canonical + ' ' + section + verse,
+        book: canonical,
+        getShard: () => lib.related(canonical),
+        // a target opens only when the reference resolver finds exactly one place for it in this library
+        resolve: (text) => {
+          const r = window.IYUN_REF?.resolve(text, { catalog: window.IYUN_CATALOG });
+          return r && r.status === 'exact' ? r.candidates[0].url : null;
+        },
+      });
+      // the panel follows the line the reader moves to
+      const follow = () => tool === 'related' && toolBuilders.related(root);
+      window.addEventListener('iyun:book-segment', follow, { once: true });
     },
 
     collections(root, dataKey) {

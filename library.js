@@ -62,6 +62,23 @@
     if (!lib.books.has(title)) lib.books.set(title, json('texts/b/' + s.books[title] + '.json'));
     return lib.books.get(title);
   };
+  // typed links for a book (texts/related/<slug>.json, see scripts/build-related.mjs), or null when there is none
+  lib.related = async function (title) {
+    const s = await lib.load();
+    if (!s.books[title]) return null;
+    if (!lib.relatedShards) lib.relatedShards = new Map();
+    if (!lib.relatedShards.has(title))
+      lib.relatedShards.set(
+        title,
+        fetch('texts/related/' + s.books[title] + '.json').then((r) => (r.ok ? r.json() : null))
+      );
+    try {
+      return await lib.relatedShards.get(title);
+    } catch (e) {
+      lib.relatedShards.delete(title);
+      throw e;
+    }
+  };
   async function part(name) {
     if (!lib.parts.has(name)) lib.parts.set(name, json('texts/b/' + name + '.json'));
     return lib.parts.get(name);
