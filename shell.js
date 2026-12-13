@@ -302,8 +302,7 @@
       '<a href="index.html?tour=home" data-i18n="footer.tour">Take a tour</a>' +
       '<a href="#appearance" data-iy-appearance data-i18n="footer.appearance">Appearance</a>' +
       '<a href="https://github.com/Flipper1Zero/Iyun" rel="noopener">GitHub</a>' +
-      '</nav></footer>' +
-      '<div class="shell preview-note" data-i18n="footer.credits">Sources and credits are on the <a href="about.html">About page</a>.</div>'
+      '</nav></footer>'
     );
   }
 
