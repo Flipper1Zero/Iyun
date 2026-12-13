@@ -26,7 +26,7 @@ Maps the owner's consolidated feedback brief (sections A to L) to what is in the
 | D | Continuous marker strokes for Shakla V'Tarya | Each marked word now knows its place in its range. The colour runs through the spaces inside a range, edges are square inside and rounded only at the real start and end, cut edges at line wraps stay square. Checked in a screenshot and `ux-test`. Role colours, per-line grouped geometry for overlapping personal marks, print not done | Overlap with personal marks, print |
 | E | Text layers, personal markup | Display layers and fixtures built, no reviewer registered so nothing ships | Personal markup panel clean up |
 | F | Studio, structured documents | `write.html`, `notes.html`, `sheet.html` exist. Editor library comparison not done | Benchmark note, then decide |
-| G | Flowchart workspace | `personal-flow.js` exists, small sidebar only | Full page editor prototype |
+| G | Flowchart workspace | `personal-flow.js` small sidebar editor | `flowchart.html`: saved charts listed, any daf started by exact reference, the same editor on a full page, a readable outline, print, delete with confirm, reader panel links to it (`test:flowchart`, `test:flowchart-ui`). Not built: opening a chart at a single passage (reader has no segment address), shared or taught charts |
 | H | Shiur audio sync | `audio-sync.js`, `shiur.js` exist, manual sync only | Cue contract and local player |
 | I | Chavruta and chaburahs | `chavruta.html`, `shiur-room.js` exist | Server side membership audit before anything new |
 | J | Connected workflows | Several pages added this session link to the shared reference resolver | Context actions |

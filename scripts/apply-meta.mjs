@@ -146,6 +146,12 @@ const pages = {
       'Today\'s reading of Tehillim by the usual monthly division, with any day of the Hebrew month. The division is waiting to be confirmed.' +
       UNOFFICIAL,
   },
+  'flowchart.html': {
+    title: 'Flowcharts · Iyun',
+    desc:
+      'Draw how an argument moves on a full page, with an outline you can read or print. Your charts stay on your device.' +
+      UNOFFICIAL,
+  },
   'journal.html': {
     title: 'Learning journal · Iyun',
     desc:

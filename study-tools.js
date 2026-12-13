@@ -342,6 +342,12 @@
         reader.goSegment(i);
       },
     });
+    var full = node('a', null, 'Open this chart on a full page');
+    full.className = 'ws-btn';
+    full.href =
+      'flowchart.html?ref=' +
+      encodeURIComponent('daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId());
+    content.appendChild(full);
     var preset = node('details', 'flow-preset');
     preset.appendChild(node('summary', null, 'Marked moves of the argument on this daf (draft markup)'));
     preset.appendChild(

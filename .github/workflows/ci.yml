@@ -114,6 +114,8 @@ jobs:
         run: npm run test:board
       - name: Test preparation (logic and limits)
         run: npm run test:bechina
+      - name: Flowcharts (references, list, outline)
+        run: npm run test:flowchart
       - name: Monthly Tehillim (logic and limits)
         run: npm run test:tehillim
       - name: Welcome record (per account, choices, chapters by length)
@@ -364,6 +366,8 @@ jobs:
         run: npm run test:board-ui
       - name: Test preparation page (in a browser at phone width)
         run: npm run test:bechina-ui
+      - name: Flowchart page (in a browser at phone width)
+        run: npm run test:flowchart-ui
       - name: Monthly Tehillim page (in a browser at phone width)
         run: npm run test:tehillim-ui
       - name: Welcome screen (shown once, skip, start the tour, next chapter)

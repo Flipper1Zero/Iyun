@@ -134,6 +134,7 @@
       }
       var nodes = clean(readAll()[opts.ref]);
       layout(nodes);
+      if (opts.onChange) opts.onChange(nodes);
       var selected = null,
         view = { x: -20, y: -20, k: 1 },
         undoStack = [],
@@ -147,6 +148,7 @@
           // defineProperty keeps a ref like "__proto__" from becoming a real prototype change
           Object.defineProperty(data, opts.ref, { value: nodes, enumerable: true, writable: true, configurable: true });
           localStorage.setItem(opts.key, JSON.stringify(data));
+          if (opts.onChange) opts.onChange(nodes);
           return true;
         } catch (e) {
           status.textContent = 'Could not save here: browser storage is full or blocked. Your chart stays open until you leave.';

@@ -65,6 +65,7 @@ const PAGES = [
   'board.html',
   'bechina.html',
   'tehillim.html',
+  'flowchart.html',
   'journal.html',
   'selftest.html',
   'worksheet.html',
