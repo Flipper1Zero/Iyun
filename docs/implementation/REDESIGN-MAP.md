@@ -20,8 +20,8 @@ Maps the owner's consolidated feedback brief (sections A to L) to what is in the
 | B | Search and unavailable titles | Search and reference resolver built and tested earlier. Per-title unavailable report not written | Write the per-title report |
 | C1 | Language control, control center | Not audited | Audit the language button in the reader |
 | C2 | Restore the markup bar | A floating button toggles the bar (`fabAnnotate`), not browser tested for the closed state | Browser test close and reopen |
-| C3 | Hebrew amud dots, daf geometry | Not started | Hebrew amud labels in running heads |
-| C4 | Selection menu, Make a note | Not audited | Audit every action |
+| C3 | Hebrew amud dots, daf geometry | The running head now shows the dot for amud a and the colon for amud b (ג. and ג:), tested in `cite-test`. Navigation and print labels, daf geometry not looked at | Check the other places the Hebrew daf is shown, then geometry, needs the screenshot |
+| C4 | Selection menu, Make a note | Make a note added to the selection menu, it opens the phrase note card on the selected words (`ux-test`). Copy, share, add to sheet and highlight were already tested. Disconnected word highlights, add to collection and flowchart, Ask Golem not done | Highlight geometry with the marker rendering work |
 | C5 | Translation credits, dictionary popup | Not audited | Audit popup size |
 | D | Continuous marker strokes for Shakla V'Tarya | Existing renderer not compared with the brief | Prototype per-line grouped geometry, demo data only |
 | E | Text layers, personal markup | Display layers and fixtures built, no reviewer registered so nothing ships | Personal markup panel clean up |

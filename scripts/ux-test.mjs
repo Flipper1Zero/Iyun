@@ -683,7 +683,7 @@ try {
       a.map((b) => b.textContent.trim())
     );
     ok(
-      'selecting words offers copy, share, sheet and highlight in one toolbar',
+      'selecting words offers copy, share, sheet, note and highlight in one toolbar',
       JSON.stringify(labels) ===
         JSON.stringify([
           'Copy selection',
@@ -691,6 +691,7 @@ try {
           'Copy both',
           'Share',
           'Add to sheet',
+          'Make a note',
           'Highlight',
         ]),
       JSON.stringify(labels)
@@ -738,6 +739,16 @@ try {
       !!shared && /tractate=Berakhot/.test(shared.url) && /2a/.test(shared.title),
       JSON.stringify(shared)
     );
+    await select();
+    await page.waitForSelector('.sheet-menu');
+    await page.click('.sheet-menu >> text=Make a note');
+    await page.waitForSelector('.pn-card');
+    ok(
+      'Make a note opens the phrase note card with the selected words quoted',
+      (await page.$eval('.pn-card .pn-quote', (n) => n.textContent.trim().length)) > 3
+    );
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => document.querySelectorAll('.pn-card').forEach((n) => n.remove()));
     await select();
     await page.waitForSelector('.sheet-menu');
     await page.click('.sheet-menu >> text=Highlight');

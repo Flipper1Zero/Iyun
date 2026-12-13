@@ -263,7 +263,7 @@
   }
 
   function renderHead() {
-    R.headDaf.textContent = D.daf;
+    R.headDaf.textContent = D.daf + (/a$/.test(D.dafEn || '') ? '.' : /b$/.test(D.dafEn || '') ? ':' : '');
     R.headRunning.textContent = prefs.nikud ? D.runningHead : strip(D.runningHead);
     R.headAmud.textContent = D.dafEn.toUpperCase();
   }
@@ -2668,6 +2668,20 @@
       );
       window.getSelection().removeAllRanges();
     });
+    // the words are collected now, b/c some phones clear the selection before the click lands
+    var noteWords = [],
+      selNow = window.getSelection();
+    if (selNow && selNow.rangeCount && R.colMain) {
+      var selRange = selNow.getRangeAt(0);
+      noteWords = Array.prototype.filter.call(R.colMain.querySelectorAll('.w'), function (w) {
+        return selRange.intersectsNode(w);
+      });
+    }
+    if (noteWords.length && window.IYUN_PN)
+      tool('Make a note', function () {
+        window.IYUN_PN.fromWords(noteWords);
+        window.getSelection().removeAllRanges();
+      });
     tool('Highlight', function () {
       var n = highlightSelection();
       showToast(
