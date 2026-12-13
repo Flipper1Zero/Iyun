@@ -10,6 +10,7 @@ ok('mixed open + unknown is unknown', classify('CC0; (none)') === 'unknown');
 ok('unknown never ships under any policy', !policyAllows('unknown', 'allow-nc') && !policyAllows('unknown', 'open'));
 ok('nc ships only under allow-nc', policyAllows('nc', 'allow-nc') && !policyAllows('nc', 'open'));
 const rec = (h, e, extra = {}) => ({ title: 'T', he: ['x'], en: e === null ? undefined : ['y'], heV: { title: 'H', license: h }, enV: e === null ? undefined : { title: 'E', license: e }, ...extra });
+ok('transition policy keeps unstated-license editions shipping but flags them', policyAllows('unknown', 'transition') && decideBook(rec('unknown', 'CC0'), 's', 'transition').action === 'ship' && decideBook(rec('unknown', 'CC0'), 's', 'transition').he.unreviewed === true && decideBook(rec('unknown', 'CC0'), 's', 'allow-nc').action === 'withhold');
 ok('open Hebrew + open English ships', decideBook(rec('CC0', 'CC-BY'), 's').action === 'ship');
 ok('unknown Hebrew is withheld', decideBook(rec('unknown', 'CC0'), 's').action === 'withhold');
 ok('missing Hebrew license is withheld', decideBook(rec('', null), 's').action === 'withhold');

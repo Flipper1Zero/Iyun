@@ -134,7 +134,7 @@ const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   annotations = putAnnotations(),
   punctuation = putPunctuation();
 rights = applyRights();
-if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'allow-nc') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
+if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'transition') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
   'dist ready:',

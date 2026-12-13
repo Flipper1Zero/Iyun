@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decideBook, loadOverrides } from './rights-lib.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY || 'allow-nc', overrides = loadOverrides(root)) {
+export function buildManifest(textsDir, policy = process.env.IYUN_RIGHTS_POLICY || 'transition', overrides = loadOverrides(root)) {
   const dir = path.join(textsDir, 'b'),
     books = {},
     counts = { ship: 0, 'strip-en': 0, withhold: 0 };

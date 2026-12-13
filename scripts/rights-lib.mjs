@@ -16,9 +16,9 @@ export function classify(license) {
   }
   return worst;
 }
-// policy 'allow-nc' (default, the owner's existing position for this non-commercial site, see docs/LICENSES.md) or 'open' (only open licenses; the recommended setting if the site ever becomes commercial or redistributes data, see docs/implementation/LICENSING-RESEARCH.md)
+// policy 'transition' = the build default until the owner clears or removes the editions whose license is unstated: everything that shipped before keeps shipping, but each such edition is flagged in the manifest (no new unreviewed text may be added silently). 'allow-nc' (default, the owner's existing position for this non-commercial site, see docs/LICENSES.md) or 'open' (only open licenses; the recommended setting if the site ever becomes commercial or redistributes data, see docs/implementation/LICENSING-RESEARCH.md)
 export function policyAllows(cls, policy) {
-  return cls === 'open' || (cls === 'nc' && policy !== 'open');
+  return cls === 'open' || (cls === 'nc' && policy !== 'open') || (cls === 'unknown' && policy === 'transition');
 }
 // an override is the owner's (or a named reviewer's) written clearance of one edition: { "<slug>": { he?: "open", en?: "open", reason, approvedBy, date } }, it only counts with a reason and a name
 export function loadOverrides(root) {
@@ -45,6 +45,7 @@ function side(v, hasText, policy, override) {
     parts: v?.parts,
     override: cleared ? 'cleared by override' : undefined,
     allowed: policyAllows(effective, policy),
+    unreviewed: effective === 'unknown' ? true : undefined,
   };
 }
 // rec: a built texts/b/<slug>.json record. action: 'ship' | 'strip-en' (English not allowed, Hebrew is) | 'withhold' (Hebrew not allowed). Records with no text at all (pure outlines) ship.

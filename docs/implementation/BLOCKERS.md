@@ -10,3 +10,5 @@
 | `npm run build` needs Sefaria export download (network, large) | Environment | Browser suites that need the library |
 | Licensing decisions from LICENSING-RESEARCH.md: accept NC texts (rec. no if commercial), CC BY-SA data layer (rec. yes), contact Waxman / Dicta / Rabbinic Chunker authors / Sefaria (BERURIA, links GPL claim) / Ezra Brand / Hebcal; no machine punctuation shipped until Punctuator training-data terms are clear | Owner | RDR-03, RES-01, RES-02, App. I publication (development with fixtures continues) |
 | Owner-approved entries in `scripts/rights-overrides.json` for editions whose license is "unknown" but which the owner can clear | Owner | Books currently withheld by the rights gate in the next build |
+
+- **Unstated-license editions (178 records: 162 unknown + 16 none).** Build default is `transition` (ships, flagged `unreviewed` in rights-manifest.json). Owner/reviewer must clear each via `scripts/rights-overrides.json` (reason + approvedBy) or remove it; then set `IYUN_RIGHTS_POLICY=allow-nc` or `open`. See LICENSING-RESEARCH.md.
