@@ -1,5 +1,5 @@
 // tests the daf yomi page: today's daf from the built calendar, learned state shared with the reader, streak, last-14-days, coming week run: node tests/browser/dafyomi-test.mjs (needs the built library + playwright, like the smoke test)
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 let chromium;

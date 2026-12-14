@@ -1,5 +1,5 @@
 // builds the index for searching every tractate at once (daf-search.js) into texts/search/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build/build-search-index.mjs
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import crypto from 'node:crypto';
 import fs from 'node:fs';

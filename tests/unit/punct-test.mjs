@@ -1,6 +1,6 @@
 // appendix i tools (baseline rules, agreement metrics, reviewer sheet, candidate layer) tested on hand-made fixtures only, b/c no real edition text belongs in the repo; run: node tests/unit/punct-test.mjs
-import { baseline, paragraphs, positions, agreement, disagreements } from '../../scripts/punct-lib.mjs';
-import { makeSheet, applySheet } from '../../scripts/punct-compare.mjs';
+import { baseline, paragraphs, positions, agreement, disagreements } from '../../scripts/editorial/punct-lib.mjs';
+import { makeSheet, applySheet } from '../../scripts/editorial/punct-compare.mjs';
 let failed = 0,
   total = 0;
 const ok = (n, c, d = '') => {

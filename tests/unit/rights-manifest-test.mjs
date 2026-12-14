@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
-import { editionDigest } from '../../scripts/rights-lib.mjs';
+import { editionDigest } from '../../scripts/lib/rights-lib.mjs';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-rights-'));
 const write = (name, data) => fs.writeFileSync(path.join(tmp, name), JSON.stringify(data));
 try {

@@ -1,17 +1,17 @@
 // drafts shakla v'tarya annotations with a language model, one chunk of a daf at a time, it can be stopped and restarted: dapim that already have a candidate are skipped, credentials: OPENAI_API_KEY, or --provider=cloudflare with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, add --preview to see how each daf would be split without calling anything, examples:
-//   node scripts/draft-annotations.mjs --tractate=Berakhot --daf=3a
-//   node scripts/draft-annotations.mjs --tractate=Berakhot --all --limit=10
-//   node scripts/draft-annotations.mjs --all --limit=10
+//   node scripts/editorial/draft-annotations.mjs --tractate=Berakhot --daf=3a
+//   node scripts/editorial/draft-annotations.mjs --tractate=Berakhot --all --limit=10
+//   node scripts/editorial/draft-annotations.mjs --all --limit=10
 // results go to .cache/annotation-candidates and nowhere else, a person has to read them and import them with import-annotation.mjs, covering every word only proves the format is right, not that the labels are
-import clientPaths from '../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { fillBerakhotEnglish } from './build/berakhot-english.mjs';
+import { fillBerakhotEnglish } from '../build/berakhot-english.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => {
     const [key, ...rest] = arg.replace(/^--/, '').split('=');

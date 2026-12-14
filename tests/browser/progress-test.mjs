@@ -1,5 +1,5 @@
 // tests learning progress, progress.js on its own, then the reader, home page and library in a browser, and then 2 devices syncing through the node server, run: node tests/browser/progress-test.mjs
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 const P = require(clientPath(root, 'progress.js'));

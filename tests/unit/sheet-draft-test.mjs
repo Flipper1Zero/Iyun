@@ -1,4 +1,4 @@
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import vm from 'node:vm';

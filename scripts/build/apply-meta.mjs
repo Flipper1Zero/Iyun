@@ -1,7 +1,7 @@
 // writes the shared head metadata (description, canonical, icons, manifest, open graph, twitter) into every page between the <!--meta:start--> and <!--meta:end--> markers, safe to re-run, --check exits 1 if any page is out of date, run: node scripts/build/apply-meta.mjs [--check] SITE_URL, default https://orbitdodge.com, the absolute urls are needed for social previews
 import fs from 'node:fs';
 import path from 'node:path';
-import clientPaths from '../client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const SITE = (process.env.SITE_URL || 'https://orbitdodge.com').replace(/\/$/, '');

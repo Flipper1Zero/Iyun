@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 let chromium;

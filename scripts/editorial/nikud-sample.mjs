@@ -1,11 +1,11 @@
 // prints a seeded sample of canonical words that did not match the vocalized edition, with the neighbouring words of our text, for a human reviewer (no vocalized text is printed or stored)
-import clientPaths from '../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { align, splitDicta } from './nikud-align-lib.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const w = {};
 vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), { window: w });
 const theirs = splitDicta(fs.readFileSync(process.argv[2], 'utf8'));

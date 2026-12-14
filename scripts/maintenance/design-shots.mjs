@@ -1,11 +1,11 @@
-// screenshots every main page at the widths people use and reports sideways scrolling, script errors and failed requests, usage: node scripts/design-shots.mjs [outDir] [--widths=320,390,1440] [--pages=home,about]
+// screenshots every main page at the widths people use and reports sideways scrolling, script errors and failed requests, usage: node scripts/maintenance/design-shots.mjs [outDir] [--widths=320,390,1440] [--pages=home,about]
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
-import { freePort } from './free-port.mjs';
+import { freePort } from '../lib/free-port.mjs';
 const require = createRequire(import.meta.url);
 let chromium;
 try {
@@ -13,7 +13,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
 const out = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(os.tmpdir(), 'iyun-shots'));
 const opt = (name, dflt) => (args.find((a) => a.startsWith('--' + name + '='))?.split('=')[1] ?? dflt).split(',');

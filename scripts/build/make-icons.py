@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generates the PWA icons, favicon set and social-preview image into icons/.
 Original artwork (an open book under a star on a night sky); no third-party imagery.
-Usage: python3 scripts/make-icons.py   (needs Pillow; fonts: DejaVu Sans)"""
+Usage: python3 scripts/build/make-icons.py   (needs Pillow; fonts: DejaVu Sans)"""
 import math, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'icons'); os.makedirs(OUT, exist_ok=True)
 SS = 4  # supersampling factor
 NAVY, DEEP, PAGE, GOLD, INK = (10, 20, 80), (5, 10, 49), (244, 241, 230), (255, 216, 107), (24, 36, 90)

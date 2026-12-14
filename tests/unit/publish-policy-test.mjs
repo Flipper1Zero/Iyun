@@ -9,7 +9,7 @@ import {
   sourceDigest,
   dafDigest,
   reviewerAuthentic,
-} from '../../scripts/publish-policy.mjs';
+} from '../../scripts/editorial/publish-policy.mjs';
 let failed = 0,
   total = 0;
 const ok = (n, c) => {

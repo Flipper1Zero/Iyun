@@ -1,6 +1,6 @@
 // lrn-01: the chazarah review engine with the real vendored ts-fsrs, a fake storage and a controllable clock, run: TZ=America/New_York node tests/unit/chazarah-test.mjs (it sets TZ itself)
 process.env.TZ = 'America/New_York';
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import vm from 'node:vm';

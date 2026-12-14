@@ -1,5 +1,5 @@
 // builds the local text library from the open sefaria export dataset, output is texts/names.json (menu name to book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names], hebrew comes from the sefaria merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
@@ -577,7 +577,7 @@ results.forEach((r, i) => {
     if (!r.en) noEn++;
   }
 });
-// status of every menu entry (and collection volume), so the ui and scripts/verify-library.mjs never have to guess
+// status of every menu entry (and collection volume), so the ui and scripts/maintenance/verify-library.mjs never have to guess
 const unavailable = {};
 for (const t of queries) {
   const key = menuKey(t.cat, t.group, t.name),

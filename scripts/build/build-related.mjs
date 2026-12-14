@@ -1,5 +1,5 @@
 // res-01: builds texts/related/<book slug>.json (typed links per place) from sefaria links csv files, usage: node scripts/build/build-related.mjs --links <file-or-dir> [--out texts/related], links are pointers (a citation, a citation, a type), never text, the build refuses to write shipped data unless the source is cleared in scripts/links-source.json ({ 'approved': true, 'approvedBy': '<name>', 'license': '...', 'reason': '...' }) or IYUN_LINKS_APPROVED=1 is set for a local trial, b/c without approval nothing is written
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';

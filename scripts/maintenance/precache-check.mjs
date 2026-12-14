@@ -1,12 +1,12 @@
-// checks sw.js's precache list against the pages: every file in the list has to exist, and every css/js file a precached page loads w/ <script src>/<link href> has to be in the list too (else that page opens blank offline on a first visit), files that are loaded later by code, not by a tag, are fine and don't show up here run: node scripts/precache-check.mjs
+// checks sw.js's precache list against the pages: every file in the list has to exist, and every css/js file a precached page loads w/ <script src>/<link href> has to be in the list too (else that page opens blank offline on a first visit), files that are loaded later by code, not by a tag, are fine and don't show up here run: node scripts/maintenance/precache-check.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import clientPaths from './client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const block = /var PRECACHE = \[([\s\S]*?)\];/.exec(sw);
 if (!block) {

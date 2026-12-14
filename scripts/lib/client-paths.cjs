@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const sourceRoot = path.resolve(__dirname, '..');
+const sourceRoot = path.resolve(__dirname, '../..');
 const styleFiles = Object.freeze([
   'book-layout.css',
   'book.css',

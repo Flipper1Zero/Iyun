@@ -1494,7 +1494,7 @@ async function serveStatic(req, env) {
     encodeBody: 'manual',
   });
 }
-// used by scripts/upload-site.mjs to push the site into r2, does nothing unless the UPLOAD_KEY secret is set
+// used by scripts/release/upload-site.mjs to push the site into r2, does nothing unless the UPLOAD_KEY secret is set
 async function upload(req, env) {
   const auth = req.headers.get('authorization') || '';
   if (!env.UPLOAD_KEY || !same(auth, 'Bearer ' + env.UPLOAD_KEY))

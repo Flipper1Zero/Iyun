@@ -14,7 +14,7 @@ const env = { ...process.env, IYUN_ANNOTATIONS_DIR: tmp };
 function run(script, payload) {
   const file = path.join(tmp, 'in.json');
   fs.writeFileSync(file, JSON.stringify(payload));
-  return execFileSync(process.execPath, [path.join(root, 'scripts', script), file], {
+  return execFileSync(process.execPath, [path.join(root, 'scripts', 'editorial', script), file], {
     env,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],

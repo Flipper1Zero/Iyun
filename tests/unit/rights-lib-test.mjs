@@ -1,5 +1,5 @@
 // fnd-03: rights decisions, run: node tests/unit/rights-lib-test.mjs
-import { classify, policyAllows, decideBook, editionDigest } from '../../scripts/rights-lib.mjs';
+import { classify, policyAllows, decideBook, editionDigest } from '../../scripts/lib/rights-lib.mjs';
 let failed = 0,
   total = 0;
 const ok = (n, c) => {
@@ -99,7 +99,7 @@ ok(
   'book with no text at all ships',
   decideBook({ title: 'outline', outline: [] }, 's').action === 'ship'
 );
-const { classifySentence, decideDaf } = await import('../../scripts/rights-lib.mjs');
+const { classifySentence, decideDaf } = await import('../../scripts/lib/rights-lib.mjs');
 ok('no-derivatives credits are not mistaken for open or NC licenses', classifySentence('Edition · CC-BY-ND') === 'unknown' && classifySentence('Edition · CC-BY-NC-ND') === 'unknown' && classify('CC-BY-NC-ND') === 'unknown');
 ok(
   'a daf layer sentence is classified by its named licenses',

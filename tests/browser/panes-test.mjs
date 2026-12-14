@@ -1,7 +1,7 @@
 // checks the reading-mode tab bar (gemara / rashi / tosafot / all) in a phone-sized browser run: node tests/browser/panes-test.mjs [--base=http://localhost:8000] (needs the built library + playwright)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const baseArg = process.argv.find((a) => a.startsWith('--base='));

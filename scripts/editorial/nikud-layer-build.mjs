@@ -1,12 +1,12 @@
-// rdr-03: builds a nikud layer (nikud/<slug>.json) from a vocalized edition lined up with the canonical words, the layer holds only the vocalized form of words that matched, keyed by the reader's word keys (m#/g#) with a hash of each canonical word, plus the edition's name/license/attribution, it never carries the canonical text and is unreviewed (reviewed:false) until signed with scripts/review-layer.mjs
-//   node scripts/nikud-layer-build.mjs --tractate Berakhot --vocalized <json { "2a": "vocalized text", ... }> --edition-name "..." --license "..." [--attribution "..."] [--url ...] [--out nikud/berakhot.json]
+// rdr-03: builds a nikud layer (nikud/<slug>.json) from a vocalized edition lined up with the canonical words, the layer holds only the vocalized form of words that matched, keyed by the reader's word keys (m#/g#) with a hash of each canonical word, plus the edition's name/license/attribution, it never carries the canonical text and is unreviewed (reviewed:false) until signed with scripts/editorial/review-layer.mjs
+//   node scripts/editorial/nikud-layer-build.mjs --tractate Berakhot --vocalized <json { "2a": "vocalized text", ... }> --edition-name "..." --license "..." [--attribution "..."] [--url ...] [--out nikud/berakhot.json]
 // the vocalized input is not shipped or committed unless its license allows (see docs/implementation/NIKUD-PILOT.md), b/c the editions carry their own terms, so tests use hand-made fixtures only
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { plain, loose, lcs, tokens } from './nikud-align-lib.mjs';
 import { loadTractate, root } from './review-lib.mjs';
-const L = createRequire(import.meta.url)('../src/js/text-layers.js');
+const L = createRequire(import.meta.url)('../../src/js/text-layers.js');
 // the words of a daf cut exactly like gemara.js cuts them (mishnah first, minus the paragraph's printed first word, then the gemara) so the keys match what the reader draws
 export function dafWords(d) {
   const letters = (s) => String(s || '').replace(/[^א-ת]/g, '');
@@ -57,7 +57,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
     src = arg('--vocalized');
   if (!tractate || !src || !arg('--edition-name') || !arg('--license')) {
     console.error(
-      'usage: node scripts/nikud-layer-build.mjs --tractate T --vocalized file.json --edition-name N --license L [--attribution A] [--url U] [--out path]'
+      'usage: node scripts/editorial/nikud-layer-build.mjs --tractate T --vocalized file.json --edition-name N --license L [--attribution A] [--url U] [--out path]'
     );
     process.exit(2);
   }

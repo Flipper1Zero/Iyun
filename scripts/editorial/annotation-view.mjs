@@ -1,13 +1,13 @@
-// plain-text view of the next unannotated dapim: hebrew words with their keys, then the english lines with the hebrew span each one seems to cover, run: node scripts/annotation-view.mjs --tractate=Yoma [--next=1]
+// plain-text view of the next unannotated dapim: hebrew words with their keys, then the english lines with the hebrew span each one seems to cover, run: node scripts/editorial/annotation-view.mjs --tractate=Yoma [--next=1]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const batchData = JSON.parse(
   execFileSync(
     process.execPath,
     [
-      'scripts/annotation-batch-data.mjs',
+      'scripts/editorial/annotation-batch-data.mjs',
       '--tractate=' + args.tractate,
       '--next=' + (args.next || 1),
     ],

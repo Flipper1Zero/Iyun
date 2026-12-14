@@ -58,7 +58,7 @@ export function verifyReleaseManifest(dir, manifest) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [mode, directory, output] = process.argv.slice(2);
   if (!['build', 'verify'].includes(mode) || !directory || !output)
-    throw Error('Usage: node scripts/release-manifest.mjs build|verify dist manifest.json');
+    throw Error('Usage: node scripts/release/release-manifest.mjs build|verify dist manifest.json');
   const dir = path.resolve(directory), target = path.resolve(output);
   const relative = path.relative(dir, target);
   if (!relative || (!relative.startsWith('..' + path.sep) && relative !== '..' && !path.isAbsolute(relative)))

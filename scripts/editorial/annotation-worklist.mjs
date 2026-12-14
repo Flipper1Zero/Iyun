@@ -1,13 +1,13 @@
-// shows how many dapim are missing, drafted or reviewed, with --daf it prints that daf's words with their keys, for hand annotation, run: node scripts/annotation-worklist.mjs [--tractate=Berakhot] [--daf=2b] [--list=1]
-import clientPaths from '../scripts/client-paths.cjs';
+// shows how many dapim are missing, drafted or reviewed, with --daf it prints that daf's words with their keys, for hand annotation, run: node scripts/editorial/annotation-worklist.mjs [--tractate=Berakhot] [--daf=2b] [--list=1]
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { fillBerakhotEnglish } from './build/berakhot-english.mjs';
+import { fillBerakhotEnglish } from '../build/berakhot-english.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => arg.replace(/^--/, '').split('='))
 );

@@ -51,3 +51,5 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | Page source layout | 36 byte-identical renames | Public page URL and mapped fingerprints preserved; existing metadata and duplicate-ID checks use new paths. Full CI pending. |
 
 | 2026-12-14 | Browser source directory migration | 106 byte-identical JS renames; 151 source-reference scans | Module paths, dynamic lookups, and URL mapping changed; full Node/Worker/browser CI not run locally. |
+
+| 2026-12-14 | Development tool directories | 34 additional moves, 160 source/config files scanned | Verified source paths and npm references; full syntax, build and Chromium CI pending. |

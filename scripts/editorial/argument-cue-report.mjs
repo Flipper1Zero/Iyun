@@ -1,12 +1,12 @@
 // reports how many of the english argument cues (the lines that open a question, answer, objection and so on) can be matched to words in the hebrew text, run: npm run annotations:cues [-- --tractate=Shabbat]
-import clientPaths from '../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json')));
 const api = {};

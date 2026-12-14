@@ -1,14 +1,14 @@
-// prints json for a few dapim that still have no annotation: numbered hebrew words, the english lines and where each seems to sit in the hebrew, it is the input the drafting step works from, run: node scripts/annotation-batch-data.mjs --tractate=Berakhot --start=0 --limit=5
-//      node scripts/annotation-batch-data.mjs --tractate=Yoma --next=3   (next 3 with no annotation)
-import clientPaths from '../scripts/client-paths.cjs';
+// prints json for a few dapim that still have no annotation: numbered hebrew words, the english lines and where each seems to sit in the hebrew, it is the input the drafting step works from, run: node scripts/editorial/annotation-batch-data.mjs --tractate=Berakhot --start=0 --limit=5
+//      node scripts/editorial/annotation-batch-data.mjs --tractate=Yoma --next=3   (next 3 with no annotation)
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { fillBerakhotEnglish } from './build/berakhot-english.mjs';
+import { fillBerakhotEnglish } from '../build/berakhot-english.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => arg.replace(/^--/, '').split('='))
 );

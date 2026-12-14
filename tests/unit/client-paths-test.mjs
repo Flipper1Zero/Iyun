@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 
 const { clientPath, styleFiles, pageFiles, jsFiles } = clientPaths;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');

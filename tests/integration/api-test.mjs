@@ -1,5 +1,5 @@
 // tests the http api directly with no browser, by default it starts the node server on a temporary data folder, pass --base to point it at something else such as wrangler dev, so the worker and the node server are held to the same behaviour, run: node tests/integration/api-test.mjs [--base=http://localhost:8788 --admin-key=KEY]
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,7 +8,7 @@ import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import stateKeys from '../../worker/state-keys.js';
 import { spawn } from 'node:child_process';
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {

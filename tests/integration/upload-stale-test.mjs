@@ -39,7 +39,7 @@ const srv = http.createServer((req, res) => {
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const base = 'http://127.0.0.1:' + srv.address().port;
-const child = spawn('node', ['scripts/upload-site.mjs'], {
+const child = spawn('node', ['scripts/release/upload-site.mjs'], {
   cwd: root,
   env: {
     ...process.env,

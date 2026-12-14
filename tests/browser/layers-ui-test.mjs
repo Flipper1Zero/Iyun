@@ -5,9 +5,9 @@ import os from 'os';
 import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
-import { freePort } from '../../scripts/free-port.mjs';
-import { buildLayer } from '../../scripts/nikud-layer-build.mjs';
-import { loadTractate } from '../../scripts/review-lib.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
+import { buildLayer } from '../../scripts/editorial/nikud-layer-build.mjs';
+import { loadTractate } from '../../scripts/editorial/review-lib.mjs';
 const require = createRequire(import.meta.url);
 let chromium;
 try {

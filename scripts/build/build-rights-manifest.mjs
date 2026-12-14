@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decideBook, decideDaf, loadOverrides } from '../rights-lib.mjs';
+import { decideBook, decideDaf, loadOverrides } from '../lib/rights-lib.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export function buildManifest(
   textsDir,

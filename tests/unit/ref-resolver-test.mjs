@@ -1,5 +1,5 @@
 // fnd-04, the unified reference contract (exact / section / ambiguous / unavailable) checked over fixtures; run: node tests/unit/ref-resolver-test.mjs
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 import path from 'node:path';

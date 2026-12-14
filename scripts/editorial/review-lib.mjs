@@ -1,11 +1,11 @@
 // shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append-only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
-import clientPaths from '../scripts/client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 // tests point this at a temp copy so they never touch the real annotations
 export const annDir = process.env.IYUN_ANNOTATIONS_DIR || path.join(root, 'annotations');
 export const ledgerFile = path.join(annDir, 'review-ledger.json');

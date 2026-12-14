@@ -1,11 +1,11 @@
-// writes annotations/index.json (review progress per tractate and per daf + the review queue) and annotations/review-state.json (the ai checks that still apply), for review.html, needs the built library, run: node scripts/build-annotation-index.mjs
+// writes annotations/index.json (review progress per tractate and per daf + the review queue) and annotations/review-state.json (the ai checks that still apply), for review.html, needs the built library, run: node scripts/build/build-annotation-index.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { annDir, readLedger, currentAiCheck } from './review-lib.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { annDir, readLedger, currentAiCheck } from '../editorial/review-lib.mjs';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const rows = JSON.parse(
-  execFileSync(process.execPath, ['scripts/annotation-worklist.mjs', '--all=1', '--list=1'], {
+  execFileSync(process.execPath, ['scripts/editorial/annotation-worklist.mjs', '--all=1', '--list=1'], {
     cwd: root,
     encoding: 'utf8',
     maxBuffer: 1e9,

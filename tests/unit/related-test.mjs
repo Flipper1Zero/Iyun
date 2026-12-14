@@ -1,5 +1,5 @@
 // res-01: typed links to related-source shards, uses scripts/fixtures/links-sample.csv (hand-written for this test, not a copy of any dataset)
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';

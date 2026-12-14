@@ -1,5 +1,5 @@
 // checks the typed daf jump parser (daf-jump.js): english + hebrew cites, the period + colon amud marks, other spellings for every tractate, and dapim out of range
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import vm from 'node:vm';

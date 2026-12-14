@@ -1,10 +1,10 @@
-// uploads dist/ to the site's R2 bucket through the worker's authenticated /__upload route, text files are gzip-compressed (served with content-encoding: gzip); unchanged files are skipped, usage: SITE_URL=https://<worker-host> UPLOAD_KEY=<secret> node scripts/upload-site.mjs
+// uploads dist/ to the site's R2 bucket through the worker's authenticated /__upload route, text files are gzip-compressed (served with content-encoding: gzip); unchanged files are skipped, usage: SITE_URL=https://<worker-host> UPLOAD_KEY=<secret> node scripts/release/upload-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { verifyReleaseManifest } from './release-manifest.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST || path.join(root, 'dist'),
   annotationsSrc = process.env.IYUN_ANNOTATIONS || path.join(root, 'annotations');
 const base = (process.env.SITE_URL || '').replace(/\/$/, ''),

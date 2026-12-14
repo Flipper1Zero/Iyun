@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import clientPaths from './client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const pages = ['index.html', 'gemara.html', 'book.html', 'daf-yomi.html', 'chazarah.html'];
 const read = (file) => fs.readFileSync(clientPath(root, file), 'utf8');
 function summarize(files) {

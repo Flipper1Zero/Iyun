@@ -1,5 +1,5 @@
 // checks when the translation strip bolds a literal part (en-typography.js) only splits on a clear marker, plain text is the answer whenever its not clear
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import vm from 'node:vm';

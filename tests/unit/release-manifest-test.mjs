@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release-manifest.mjs';
+import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release/release-manifest.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-release-'));
 const put = (key, body) => {

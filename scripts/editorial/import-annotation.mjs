@@ -1,12 +1,12 @@
-// merges an annotation draft exported from the reader into annotations/<tractate>.json, every daf is validated against the real text first, and nothing is written if any fail, run: node scripts/import-annotation.mjs ~/Downloads/shakla-2b-draft.json [--check] (--check validates and reports without writing)
-import clientPaths from '../scripts/client-paths.cjs';
+// merges an annotation draft exported from the reader into annotations/<tractate>.json, every daf is validated against the real text first, and nothing is written if any fail, run: node scripts/editorial/import-annotation.mjs ~/Downloads/shakla-2b-draft.json [--check] (--check validates and reports without writing)
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const input = process.argv[2];
 if (!input) throw Error('Pass a reader-exported annotation JSON file.');
 const update = JSON.parse(fs.readFileSync(input));

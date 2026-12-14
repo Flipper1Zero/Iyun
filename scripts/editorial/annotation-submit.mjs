@@ -1,9 +1,9 @@
-// takes a short drafted daf, builds a full annotation record from it and imports it through import-annotation.mjs, which does the validation, the record is always saved as a draft; a person has to review it before it counts, input: {"tractate":"Yoma","daf":"77a","ranges":[["g0","g39","statement","short English explanation"], ...]} run: node scripts/annotation-submit.mjs file.json
+// takes a short drafted daf, builds a full annotation record from it and imports it through import-annotation.mjs, which does the validation, the record is always saved as a draft; a person has to review it before it counts, input: {"tractate":"Yoma","daf":"77a","ranges":[["g0","g39","statement","short English explanation"], ...]} run: node scripts/editorial/annotation-submit.mjs file.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const inputFile = process.argv[2];
 if (!inputFile) throw Error('Pass the drafted JSON file.');
 const input = JSON.parse(fs.readFileSync(inputFile, 'utf8'));
@@ -12,7 +12,7 @@ const batchData = JSON.parse(
   execFileSync(
     process.execPath,
     [
-      'scripts/annotation-batch-data.mjs',
+      'scripts/editorial/annotation-batch-data.mjs',
       '--tractate=' + input.tractate,
       '--start=0',
       '--limit=100000',
@@ -45,7 +45,7 @@ fs.writeFileSync(
 );
 try {
   console.log(
-    execFileSync(process.execPath, ['scripts/import-annotation.mjs', tmp], {
+    execFileSync(process.execPath, ['scripts/editorial/import-annotation.mjs', tmp], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],

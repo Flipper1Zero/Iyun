@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath, pageFiles } = clientPaths;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 let total = 0,

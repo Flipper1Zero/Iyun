@@ -1,15 +1,15 @@
 // assembles dist with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard linked when possible so it is fast and uses no extra disk, run: node scripts/build/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import clientPaths from '../client-paths.cjs';
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath, styleFiles, pageFiles, jsFiles } = clientPaths;
-import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from '../publish-policy.mjs';
-import { classify, classifySentence, policyAllows } from '../rights-lib.mjs';
+import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from '../editorial/publish-policy.mjs';
+import { classify, classifySentence, policyAllows } from '../lib/rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
-import { loadTractate } from '../review-lib.mjs';
+import { loadTractate } from '../editorial/review-lib.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -64,7 +64,7 @@ if (PRODUCTION) {
   }
   process.env.IYUN_RIGHTS_POLICY = chosen;
 }
-// public build policy (scripts/publish-policy.mjs, a positive allowlist), only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
+// public build policy (scripts/editorial/publish-policy.mjs, a positive allowlist), only per-daf records that are 'reviewed' with a named reviewer ship, every other record is dropped from each tractate file, and files with nothing left are skipped, the small metadata files (index, review-state, review-priority) carry counts only and stay, set IYUN_INCLUDE_DRAFTS=1 to ship drafts (preview builds)
 const includeDrafts = process.env.IYUN_INCLUDE_DRAFTS === '1';
 if (includeDrafts && process.env.IYUN_PRODUCTION === '1') {
   console.error('IYUN_INCLUDE_DRAFTS=1 is a preview setting and is refused in a production build.');
@@ -147,7 +147,7 @@ function putPunctuation() {
   writeDist(to, JSON.stringify({ tractates: shipped.sort() }) + '\n');
   return shipped.length;
 }
-// fnd-03: the public build only ships editions whose rights are known and allowed (scripts/rights-lib.mjs), a book whose hebrew is not cleared is removed from dist together with every pointer to it, a book whose english is not cleared loses only the english, IYUN_RIGHTS_POLICY=open also drops non-commercial editions
+// fnd-03: the public build only ships editions whose rights are known and allowed (scripts/lib/rights-lib.mjs), a book whose hebrew is not cleared is removed from dist together with every pointer to it, a book whose english is not cleared loses only the english, IYUN_RIGHTS_POLICY=open also drops non-commercial editions
 let rights = null;
 function applyRights() {
   const tdir = path.join(dist, 'texts');

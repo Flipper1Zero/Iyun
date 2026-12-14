@@ -1,14 +1,14 @@
-// rdr-03 pilot: align a locally cloned dicta vocalized tractate with our canonical text and write a report, b/c the vocalized edition is cc by-sa with the version unstated so nothing from it is copied into the repository or the site, only counts and short gap excerpts of our text go in the report (see docs/implementation/LICENSING-RESEARCH.md); usage: node scripts/nikud-pilot.mjs Berakhot <path to dicta .txt> [--out .cache/nikud-berakhot.json]
-import clientPaths from '../scripts/client-paths.cjs';
+// rdr-03 pilot: align a locally cloned dicta vocalized tractate with our canonical text and write a report, b/c the vocalized edition is cc by-sa with the version unstated so nothing from it is copied into the repository or the site, only counts and short gap excerpts of our text go in the report (see docs/implementation/LICENSING-RESEARCH.md); usage: node scripts/editorial/nikud-pilot.mjs Berakhot <path to dicta .txt> [--out .cache/nikud-berakhot.json]
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { align, gaps, splitDicta } from './nikud-align-lib.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const [tractate, file] = process.argv.slice(2);
 if (!tractate || !file) {
-  console.error('usage: node scripts/nikud-pilot.mjs <Tractate> <dicta.txt>');
+  console.error('usage: node scripts/editorial/nikud-pilot.mjs <Tractate> <dicta.txt>');
   process.exit(2);
 }
 const oi = process.argv.indexOf('--out');

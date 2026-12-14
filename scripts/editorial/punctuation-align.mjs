@@ -1,10 +1,10 @@
-// lines up a punctuated plain-text edition (one unit per line, marks as separate tokens) with the words of the daf reader and writes the marks it can place, usage: node scripts/punctuation-align.mjs <punctuated.txt> <daf-data.js> <out.json>
+// lines up a punctuated plain-text edition (one unit per line, marks as separate tokens) with the words of the daf reader and writes the marks it can place, usage: node scripts/editorial/punctuation-align.mjs <punctuated.txt> <daf-data.js> <out.json>
 import fs from 'fs';
 import vm from 'vm';
 
 const [textPath, dafPath, outPath] = process.argv.slice(2);
 if (!textPath || !dafPath || !outPath) {
-  console.error('usage: node scripts/punctuation-align.mjs <punctuated.txt> <daf-data.js> <out.json>');
+  console.error('usage: node scripts/editorial/punctuation-align.mjs <punctuated.txt> <daf-data.js> <out.json>');
   process.exit(2);
 }
 

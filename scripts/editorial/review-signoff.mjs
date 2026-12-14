@@ -1,12 +1,12 @@
-// marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json, where the file looks like { tractate: 'Yoma', daf: '77a', reviewer: 'Name', reviewedAt: '2026-11-24' }, it refuses if the daf is not a draft, the reviewer name is missing, or the text no longer matches the draft, b/c a sign-off means a person really checked the ranges and explanations, so only run it for your own review
-import clientPaths from '../scripts/client-paths.cjs';
+// marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/editorial/review-signoff.mjs signoff.json, where the file looks like { tractate: 'Yoma', daf: '77a', reviewer: 'Name', reviewedAt: '2026-11-24' }, it refuses if the daf is not a draft, the reviewer name is missing, or the text no longer matches the draft, b/c a sign-off means a person really checked the ranges and explanations, so only run it for your own review
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import { recordChecksum, signRecord, dafDigest } from './publish-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { annDir, appendEvent, loadTractate } from './review-lib.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const signoffFile = process.argv[2];
 if (!signoffFile) throw Error('Pass a sign-off JSON file.');
 const signoff = JSON.parse(fs.readFileSync(signoffFile, 'utf8'));

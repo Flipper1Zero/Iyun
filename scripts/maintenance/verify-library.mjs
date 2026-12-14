@@ -1,10 +1,10 @@
-// sanity check to run after a build, verifies the built library against the menu: every catalog title must open to real text, open to a collection whose volumes all resolve, or be explicitly marked unavailable, no menu entry should lead to a missing file, usage: node scripts/verify-library.mjs [--base=https://orbitdodge.com] (with --base it also head-checks every file on that host)
-import clientPaths from '../scripts/client-paths.cjs';
+// sanity check to run after a build, verifies the built library against the menu: every catalog title must open to real text, open to a collection whose volumes all resolve, or be explicitly marked unavailable, no menu entry should lead to a missing file, usage: node scripts/maintenance/verify-library.mjs [--base=https://orbitdodge.com] (with --base it also head-checks every file on that host)
+import clientPaths from '../lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');

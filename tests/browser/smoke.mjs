@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   shots = path.join(root, '.smoke');
 fs.mkdirSync(shots, { recursive: true });

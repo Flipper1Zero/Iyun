@@ -1,5 +1,5 @@
 // fnd-01: private browser state must not cross accounts, loads cloud.js in a vm with a fake browser, run: node tests/unit/account-isolation-test.mjs
-import clientPaths from '../../scripts/client-paths.cjs';
+import clientPaths from '../../scripts/lib/client-paths.cjs';
 const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import vm from 'node:vm';

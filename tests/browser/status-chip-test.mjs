@@ -1,7 +1,7 @@
 // checks the markup status badge: states + wording (an ai check is never shown as a person's review), the dialog, and that the old per-tap "Draft markup" line is gone from the translation strip run: node tests/browser/status-chip-test.mjs [--base=http://localhost:8000]
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const baseArg = process.argv.find((a) => a.startsWith('--base='));

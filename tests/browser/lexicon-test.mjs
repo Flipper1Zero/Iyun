@@ -10,7 +10,7 @@ import { Readable } from 'node:stream';
 import { keyNorm, plainText, buildLexicon } from '../../scripts/build/build-lexicon.mjs';
 import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from '../../scripts/build/fetch-jastrow.mjs';
 
-import { freePort } from '../../scripts/free-port.mjs';
+import { freePort } from '../../scripts/lib/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 let chromium;
