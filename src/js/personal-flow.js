@@ -126,7 +126,7 @@
       root.append(section);
       function readAll() {
         try {
-          var x = JSON.parse(localStorage.getItem(opts.key) || '{}');
+          var x = JSON.parse((opts.storage || localStorage).getItem(opts.key) || '{}');
           return x && typeof x === 'object' && !Array.isArray(x) ? x : {};
         } catch (e) {
           return {};
@@ -147,7 +147,7 @@
           var data = readAll();
           // defineProperty keeps a ref like "__proto__" from becoming a real prototype change
           Object.defineProperty(data, opts.ref, { value: nodes, enumerable: true, writable: true, configurable: true });
-          localStorage.setItem(opts.key, JSON.stringify(data));
+          (opts.storage || localStorage).setItem(opts.key, JSON.stringify(data));
           if (opts.onChange) opts.onChange(nodes);
           return true;
         } catch (e) {

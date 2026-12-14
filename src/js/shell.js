@@ -610,6 +610,9 @@
     reset.type = 'button';
     reset.id = 'setReset';
     dialog.append(reset);
+    var tour = el('a', 'reset', 'Take a tour of Iyun');
+    tour.href = 'index.html?tour=1';
+    dialog.append(tour);
     var note = el('p', 'pref-status');
     note.setAttribute('role', 'status');
     note.id = 'setStatus';

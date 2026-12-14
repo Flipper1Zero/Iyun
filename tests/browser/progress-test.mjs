@@ -732,7 +732,20 @@ try {
       JSON.stringify(onServer?.learned)
     );
     // bookmarks: an add on one device reaches the other, and a removal sticks instead of coming back
-    const bmList = (pg) => pg.evaluate(() => localStorage.getItem('iyun.daf.bm'));
+    // Bookmark updates can reload a page to refresh its rendered bookmark list.
+    // Retry only interrupted execution contexts, never assertion or application failures.
+    async function stablePage(pg, fn) {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          await pg.waitForLoadState('domcontentloaded');
+          await pg.waitForFunction(() => !!window.IYUN_CLOUD?.ready);
+          return await pg.evaluate(fn);
+        } catch (e) {
+          if (!/Execution context was destroyed|Cannot find context with specified id/.test(String(e.message)) || attempt === 4) throw e;
+        }
+      }
+    }
+    const bmList = (pg) => stablePage(pg, () => localStorage.getItem('iyun.daf.bm'));
     await one.page.evaluate(() => {
       const P = window.IYUN_PROGRESS;
       localStorage.setItem('iyun.daf.bm', JSON.stringify(['11a', '12a']));
@@ -751,7 +764,8 @@ try {
       JSON.parse((await bmList(two.page)) || '[]').join() === '11a,12a',
       await bmList(two.page)
     );
-    await one.page.evaluate(() => {
+    await stablePage(one.page, async () => {
+      await window.IYUN_CLOUD.ready;
       localStorage.setItem('iyun.daf.bm', JSON.stringify(['11a']));
       window.IYUN_PROGRESS.noteBookmark(localStorage, 'daf', '12a', false);
       return window.IYUN_CLOUD.sync();
@@ -762,7 +776,7 @@ try {
         timeout: 20000,
       })
       .catch(() => {});
-    await one.page.evaluate(() => window.IYUN_CLOUD.sync());
+    await stablePage(one.page, async () => { await window.IYUN_CLOUD.ready; return window.IYUN_CLOUD.sync(); });
     ok(
       'a bookmark removed on one device is gone on the other and does not come back',
       JSON.parse((await bmList(two.page)) || '[]').join() === '11a' &&

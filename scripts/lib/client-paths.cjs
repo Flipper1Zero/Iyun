@@ -26,6 +26,7 @@ const styleFiles = Object.freeze([
   'shiur-room.css',
   'styles.css',
   'tools.css',
+  'tour.css',
   'write.css',
 ]);
 
@@ -166,6 +167,7 @@ const jsFiles = Object.freeze([
   'study-tools.js',
   'tehillim-page.js',
   'tehillim.js',
+  'tour.js',
   'text-layers.js',
   'verb-drill.js',
   'verb-page.js',

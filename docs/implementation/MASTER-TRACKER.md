@@ -132,3 +132,22 @@ Reject state responses after the browser owner or session changes, including a p
 ## FND-01 explicit account changes under quota (2026-12-14)
 
 Stage private state before explicit sign-in, sign-up and sign-out; a failed storage copy stops the request rather than allowing another account to inherit the data. Retry after storage is freed. This does not solve an expired cookie or offline/cross-tab races during the transition. Full CI and real-browser checks pending.
+
+## FND-05 guided tour (2026-12-14)
+
+Draft: role choice, five homepage steps, six reader steps, back/next/skip/end, restart from settings, motion preference support, read-only demo with guards for progress and Gemara preferences. Browser tests cover homepage navigation. Full CI pending; tool explanations are guided highlights, not interactive exercises.
+
+## FND-05 first-visit and practice follow-up (2026-12-14)
+
+A device-local first-visit invitation is shown automatically without blocking the home page, dismissible or restartable. The actual reader waits for loading before its demo steps. Practice includes commentary tabs, dictionary, phrase navigation, temporary highlighting, real flowchart editor with in-memory storage, notes and an isolated Chazarah card. Reader preference, progress, pane and cloud sync guards preserve real study data. End-to-end phone walkthrough and storage assertions added; first CI failure was a home test selector typo, corrected here. Full CI pending.
+
+## FND-05 audit follow-up
+
+Prior Chromium home suite passed 45/45; full CI blocked by sepia welcome contrast. Explicit theme-resistant foreground, actual search/library/preview exercises, role-specific prompts, dictionary definition display, reader note input bridge and desktop traversal added. Full CI pending.
+
+## FND-05 lookup and bookmark-test follow-up
+
+CI 49333321998: sepia contrast passed; desktop tour passed. Mobile lookup timed out on a word without a definition. Select a real daf word with a built-in glossary entry and show its definition even without optional lexicon shards. Assert matching glossary text. Bookmark sync test now retries only navigation-destroyed execution contexts; existing add/remove assertions retained. Full CI pending.
+
+
+Main reconciliation: preserved merged account transition fixes, history audit, test additions and tour-specific guards; fresh combined CI required.
