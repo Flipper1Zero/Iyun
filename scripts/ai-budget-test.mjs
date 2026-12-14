@@ -125,6 +125,46 @@ ok(
     budget.limits(get({ AI_MONTHLY_USD_CAP: ' ' })).capMicro === null
 );
 ok(
+  'a monthly cap outside the safe integer range turns the helper off',
+  ['9'.repeat(400), '9007199255'].every((v) => {
+    const l = budget.limits(get({ AI_MONTHLY_USD_CAP: v }));
+    return l.capMicro === 0 && !budget.enabled(l);
+  })
+);
+{
+  const l = budget.limits(get({}));
+  const invalid = [
+    null,
+    {},
+    { input_tokens: -500, output_tokens: 0 },
+    { input_tokens: 0, output_tokens: -1 },
+    { input_tokens: null, output_tokens: 0 },
+    { input_tokens: '500', output_tokens: 0 },
+    { input_tokens: 1.5, output_tokens: 1 },
+    { input_tokens: 0, output_tokens: NaN },
+    { input_tokens: Infinity, output_tokens: 0 },
+    { input_tokens: Number.MAX_SAFE_INTEGER + 1, output_tokens: 0 },
+    { input_tokens: 0, output_tokens: true },
+  ];
+  ok('invalid provider usage keeps the reservation', invalid.every((u) => budget.actualMicro(l, u) === null));
+  ok(
+    'valid whole token counts, including zero, settle normally',
+    budget.actualMicro(l, { input_tokens: 0, output_tokens: 0 }) === 0 &&
+      budget.actualMicro(l, { input_tokens: 500, output_tokens: 100 }) === 360
+  );
+  ok(
+    'an out of range computed cost keeps the reservation',
+    budget.actualMicro({ ...l, priceIn: Number.MAX_SAFE_INTEGER }, { input_tokens: 2, output_tokens: 0 }) === null
+  );
+  const e = { DB: fakeD1(), AI_MONTHLY_USD_CAP: '1' };
+  const g = await reserveAi(e, req(), 'usage-test', 1000);
+  await g.settle(budget.actualMicro(l, { input_tokens: -500, output_tokens: 0 }));
+  ok(
+    'invalid usage does not lower the recorded monthly spend',
+    e.DB.db.prepare('SELECT micro FROM ai_spend').get().micro === g.est
+  );
+}
+ok(
   'a price of zero cannot switch the cap off',
   budget.limits(get({ AI_PRICE_IN_USD_PER_MTOK: '0', AI_PRICE_OUT_USD_PER_MTOK: '0' })).priceIn >
     0 && budget.limits(get({ AI_PRICE_OUT_USD_PER_MTOK: '-1' })).priceOut > 0
