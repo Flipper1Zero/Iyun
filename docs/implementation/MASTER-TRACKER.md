@@ -119,3 +119,8 @@ Draft change: invalid provider usage no longer refunds a reservation, and unrepr
 ## FND-01 server sync boundary (2026-12-14)
 
 Draft: both servers reject local-only and reserved cloud/stash keys on state writes and omit old rows with those keys from ordinary sync reads, preserving account export. 107 focused checks passed with synthetic stores and the actual handler code. Five regression checks added to test:api (two use the throwaway Node database). Full Node/Worker CI, quota transition behavior and actual two-tab checks remain pending. FND-01 stays partially verified.
+
+
+## FND-03 review index (2026-12-14)
+
+Draft: review progress and the queue use the same signed annotation gate as publication. A recorded but unsigned, stale or revoked approval remains in the draft count. Nine generator fixture checks passed with a test double for the signed gate; four real-signature assertions added to the existing publication policy suite. No actual reviewer or annotation changed. Full CI pending; public distribution metadata must still be checked against the filtered release.

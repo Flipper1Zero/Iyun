@@ -9,6 +9,7 @@ import {
   sourceDigest,
   dafDigest,
   reviewerAuthentic,
+  annotationReviewStatus,
 } from '../../scripts/editorial/publish-policy.mjs';
 let failed = 0,
   total = 0;
@@ -277,6 +278,24 @@ ok(
     a(ann, ax())
   );
   ok('annotation: unsigned does not ship', !a(ar, ax()));
+  ok('review index counts a valid signed approval', annotationReviewStatus(ann, ax()) === 'reviewed');
+  ok(
+    'review index keeps unsigned, revoked or stale records in the queue',
+    annotationReviewStatus(ar, ax()) === 'draft' &&
+      annotationReviewStatus(ann, ax({ ledger: { events: [aev('revoked')] } })) === 'draft' &&
+      annotationReviewStatus(ann, ax({ dafDigest: 'changed' })) === 'draft'
+  );
+  ok(
+    'review index refuses to count a checksum alone or an absent reviewer registry',
+    annotationReviewStatus(ann, { tractate: 'Berakhot', daf: '2a' }) === 'draft' &&
+      annotationReviewStatus(ann, ax({ reviewers: [] })) === 'draft'
+  );
+  ok(
+    'review index distinguishes missing and draft records',
+    annotationReviewStatus(null, ax()) === 'missing' &&
+      annotationReviewStatus({ status: 'draft' }, ax()) === 'draft' &&
+      annotationReviewStatus({ status: 'unknown' }, ax()) === 'missing'
+  );
   ok('annotation: a signed review cannot be moved to another daf', !a(ann, ax({ daf: '2b' })));
   ok(
     'annotation: cannot be moved to another tractate',

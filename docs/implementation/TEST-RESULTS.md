@@ -53,3 +53,6 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | Browser source directory migration | 106 byte-identical JS renames; 151 source-reference scans | Module paths, dynamic lookups, and URL mapping changed; full Node/Worker/browser CI not run locally. |
 
 | 2026-12-14 | Development tool directories | 34 additional moves, 160 source/config files scanned | Verified source paths and npm references; full syntax, build and Chromium CI pending. |
+
+
+| 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |

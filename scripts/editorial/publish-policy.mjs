@@ -77,6 +77,14 @@ export function annotationPublishable(rec, ctx) {
   }
   return true;
 }
+// a review count is not a second approval path, b/c a hand-set status or a stale signature must leave the daf in the queue
+export function annotationReviewStatus(rec, ctx) {
+  if (!rec || typeof rec !== 'object') return 'missing';
+  if (rec.status === 'draft') return 'draft';
+  if (rec.status !== 'reviewed') return 'missing';
+  return ctx && 'reviewers' in ctx && annotationPublishable(rec, ctx) ? 'reviewed' : 'draft';
+}
+
 // the registry lists the people allowed to sign off, { reviewers: [{ id, name, publicKey (base64 der spki, ed25519), since?, revokedAt? (YYYY-MM-DD) }] }, a sign-off carries signature = ed25519 over signoffPayload(rec) made with that reviewers private key (kept by the reviewer and never in the repo), changing the registry is a reviewed change to a protected path (CODEOWNERS recommendation in docs/implementation/SECURITY-REVIEW.md), b/c a name typed into a record proves nothing on its own, what a signature covers is the record checksum, reviewer and date plus where it may be used, its type (annotation or punctuation), tractate, daf, the source edition and the digest of the canonical text, so copying a signed record to another tractate, daf, edition or type breaks the signature
 export function signoffPayload(rec, scope = {}) {
   return [
