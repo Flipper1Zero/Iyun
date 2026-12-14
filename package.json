@@ -137,6 +137,7 @@
     "test:worker-ai": "node tests/integration/worker-ai-test.mjs",
     "test:ai-budget": "node --no-warnings tests/integration/ai-budget-test.mjs",
     "test:release-manifest": "node tests/unit/release-manifest-test.mjs",
+    "test:release-stage": "node tests/unit/release-store-test.mjs",
     "build:release": "node scripts/release/release-manifest.mjs build dist .release-manifest.json",
     "inspect:assets": "node scripts/maintenance/inspect-assets.mjs",
     "test:client-paths": "node tests/unit/client-paths-test.mjs"
