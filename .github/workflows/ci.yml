@@ -227,6 +227,16 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - name: Top bars, home page, Control Center and book reader layout
         run: npm run test:ux
+      # Ordinary CI uses transition-mode text fixtures. The public server must
+      # only serve a rights-filtered production distribution; build it here in
+      # this isolated shard instead of weakening the production guard.
+      - name: Assemble rights-filtered public distribution for runtime audit
+        run: npm run build:site
+        env:
+          IYUN_PRODUCTION: '1'
+          IYUN_RIGHTS_POLICY: allow-nc
+      - name: Public build runtime and coverage audit
+        run: node tests/browser/runtime-audit.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7
