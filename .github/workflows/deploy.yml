@@ -33,7 +33,7 @@ jobs:
             library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-
             library-
       - name: Build the text library
-        run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
+        run: npm run build:library
       # jastrow from sefaria's public dump, fetch-jastrow stops if sefaria's own record of the version has no license, and it runs after the text build b/c that rewrites names.json and build-lexicon patches it
       - name: Build the Jastrow dictionary
         run: |
@@ -47,6 +47,8 @@ jobs:
           key: library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
       - name: Verify the library (fails the deploy if any title would 404)
         run: npm run verify
+      - name: Verify Shakla v'Tarya annotations
+        run: npm run verify:annotations
       - run: npm run build:site
         env:
           IYUN_PRODUCTION: '1'

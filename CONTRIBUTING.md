@@ -22,6 +22,8 @@ Open http://127.0.0.1:8000 for local development. For public self-hosting, build
 
 Before submitting a PR, run the relevant tests from [package.json](package.json), including library and annotation checks if your change affects texts. Browser tests require Playwright and Chromium; see [CI](.github/workflows/ci.yml) for setup.
 
+See [the documentation index](docs/README.md) for data layout, testing, review and development guides.
+
 ## A few ground rules
 
 Keep changes focused, respect text licenses and add attribution in [NOTICE.md](NOTICE.md). Do not copy proprietary material, commit secrets or use real people's data in tests. Never mark unreviewed Torah material as reviewed.

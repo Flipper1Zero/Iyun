@@ -1,7 +1,9 @@
 # Katz-student benchmark: findings and ranked backlog
 
+> Historical record from December 2026. For current maintenance and feature status, see [STATUS.md](../STATUS.md). Statements about deployment, tests and publication below reflect their original dates, not current guarantees.
+
 Benchmark only: the Mercava audit was used to find gaps, nothing was copied from it, and unverified Mercava features (Katz Lessons, activation-gated Golem) are not requirements.
-Status words follow docs/STATUS.md. Nothing here is human verified or production deployed. No real-device testing was possible (headless Chromium only).
+Status words follow docs/archive/STATUS.md. Nothing here is human verified or production deployed. No real-device testing was possible (headless Chromium only).
 
 ## Verified this round (Auto-tested + Browser-tested at 390px phone and 1280px desktop)
 

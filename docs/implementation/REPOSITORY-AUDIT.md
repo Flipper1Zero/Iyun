@@ -20,11 +20,18 @@ Baseline: main at 9ca16b1 (548 tracked files, 47.2 MB uncompressed tracked conte
 
 Run 532 failed at annotation validation: the newly tracked reviewer registry was read as a tractate. Validate its list separately; keep rejecting malformed tractate records. The ledger uses the same schema as the review scripts' empty default. Also correct the lightweight CI path's NUL-delimited filename parsing, which previously caused even documentation-only changes to use full CI. Both changes require CI validation on the new head.
 
+## Documentation and build cleanup
+
+- Added a documentation index and a single status entry point. Archived the four early reports in `docs/archive/` without losing their historical findings.
+- Removed two byte-identical QA screenshot copies (477,036 bytes of checkout content); the capture descriptions point to their surviving images.
+- Shared the library build command across local builds, CI and deployment. The npm deploy command now assembles the production distribution once instead of first building a transition distribution and overwriting it. The manual deploy workflow also checks annotation validity before assembling the site.
+- No application or editorial content removed. CI must validate the shared build path.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.
 - Test public self-hosting against the full library and verify all derived text data and source provenance, including legacy Berakhot and commentary editions.
-- Pin browser tooling, measure first-load performance, and consolidate public documentation and old screenshots.
+- Pin browser tooling, measure first-load performance, and review remaining historical screenshots.
 - Verify flashcard migration, storage edge cases, account isolation and test assertions. Preserve data and editorial history.
 - Review Git history for accidental secrets using a local scanner. No history rewrite or production object deletion is authorized.
 

@@ -8,6 +8,7 @@
     "url": "https://github.com/Flipper1Zero/Iyun.git"
   },
   "scripts": {
+    "build:library": "npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot",
     "build:texts": "node scripts/build-texts.mjs",
     "build:dapim": "node scripts/build-dapim.mjs",
     "build:titles": "node scripts/build-titles.mjs",
@@ -25,7 +26,7 @@
     "meta": "node scripts/apply-meta.mjs",
     "meta:check": "node scripts/apply-meta.mjs --check",
     "build:site": "node scripts/build-site.mjs",
-    "build": "npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot && npm run verify && npm run verify:annotations && npm run build:site",
+    "build": "npm run build:library && npm run verify && npm run verify:annotations && npm run build:site",
     "verify": "node scripts/verify-library.mjs",
     "verify:annotations": "node scripts/validate-annotations.mjs",
     "annotations:worklist": "node scripts/annotation-worklist.mjs",
@@ -81,7 +82,7 @@
     "start": "node server.js",
     "dev:worker": "wrangler dev",
     "upload": "node scripts/upload-site.mjs",
-    "deploy": "npm run build && IYUN_PRODUCTION=1 npm run build:site && wrangler deploy && npm run upload",
+    "deploy": "npm run build:library && npm run verify && npm run verify:annotations && IYUN_PRODUCTION=1 npm run build:site && wrangler deploy && npm run upload",
     "start:public": "IYUN_SERVE_DIST=1 node server.js",
     "test:rights-manifest": "node scripts/rights-manifest-test.mjs",
     "test:tools": "node scripts/tools-test.mjs",
