@@ -16,7 +16,7 @@ This page is the starting point for current development. It is an index, not a c
 
 | Item | State |
 | --- | --- |
-| Maintenance PR | Draft; not merged or deployed. |
+| Maintenance PRs | Merged; main `8da6b54` passed [all nine CI jobs](https://github.com/Flipper1Zero/Iyun/actions/runs/49238859628). Not deployed during maintenance. |
 | Live version, feature flags and library verification | Not rechecked during maintenance. See the [dated deployment record](archive/STATUS.md#deployment-state-read-this-first) for previous checks. |
 | Real device and human editorial review | No new checks or approvals during maintenance. |
 
