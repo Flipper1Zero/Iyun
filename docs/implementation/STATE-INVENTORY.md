@@ -1,6 +1,6 @@
 # Browser state inventory (FND-01)
 
-Every `iyun.*` key found in `*.js` on 2026-12-13, who owns it, and what sign-out, account change and account deletion do. Source of truth for behavior: `cloud.js` (`keys()`, `LOCAL_PRIVATE`, `prepareOwner`, `signOut`, `forgetAccount`). Test: `scripts/account-isolation-test.mjs`. Only `localStorage` holds personal data; the Cache Storage used by `sw.js`/`offline-packs.js` holds public texts only, and there is no IndexedDB.
+Every `iyun.*` key found in `*.js` on 2026-12-13, who owns it, and what sign-out, account change and account deletion do. Source of truth for behavior: `cloud.js` (`keys()`, `LOCAL_PRIVATE`, `prepareOwner`, `signOut`, `forgetAccount`). Test: `tests/unit/account-isolation-test.mjs`. Only `localStorage` holds personal data; the Cache Storage used by `sw.js`/`offline-packs.js` holds public texts only, and there is no IndexedDB.
 
 | Class | Keys | Synced | Sign-out | Other account signs in | Account deletion |
 |---|---|---|---|---|---|

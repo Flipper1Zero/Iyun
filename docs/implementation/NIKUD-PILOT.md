@@ -3,16 +3,16 @@
 Status: **measurement only. Nothing from the vocalized source is stored in or shipped by this repo.**
 
 ## Method
-`scripts/nikud-pilot.mjs` aligns a locally cloned copy of the Dicta vocalized Bavli (read-only, outside the repo)
-with Iyun's canonical Berakhot text word by word (`scripts/nikud-align-lib.mjs`: strip vowels/punctuation,
+`scripts/editorial/nikud-pilot.mjs` aligns a locally cloned copy of the Dicta vocalized Bavli (read-only, outside the repo)
+with Iyun's canonical Berakhot text word by word (`scripts/editorial/nikud-align-lib.mjs`: strip vowels/punctuation,
 LCS alignment per amud). Parenthetical verse citations are excluded from comparison and counted separately.
-Output goes to `.cache/` (git-ignored). `scripts/nikud-sample.mjs` prints a seeded sample of unmatched
+Output goes to `.cache/` (git-ignored). `scripts/editorial/nikud-sample.mjs` prints a seeded sample of unmatched
 canonical words with Iyun's own context for human inspection.
 
 ## Results (Berakhot, "maleh" file)
 - 65,696 of 68,598 canonical words matched (95.77%); exact-spelling matches 65,215 (maleh) / 60,322 (haser).
 - 125 amudim; 1 below 90% (52b, 84.5%); 0 vocalized-only amudim; 2,902 unmatched words.
-- Unmatched words (recorded by `scripts/nikud-pilot.mjs`, run 2026-12-13): **2,670 carry abbreviation marks (׳ ״ ' ") and 232 do not** (92% / 8%). The marked ones are where the editions expand or spell abbreviations differently, so the remaining 232 are the real textual differences to inspect.
+- Unmatched words (recorded by `scripts/editorial/nikud-pilot.mjs`, run 2026-12-13): **2,670 carry abbreviation marks (׳ ״ ' ") and 232 do not** (92% / 8%). The marked ones are where the editions expand or spell abbreviations differently, so the remaining 232 are the real textual differences to inspect.
 - Sampled unmatched words are mostly abbreviations/expansions (ר', ת"ר, א"ל, א"ר, ע"י, הקב"ה, ק"ש) and
   censorship/spelling substitutions (e.g. כוכבים) where the two editions differ.
 

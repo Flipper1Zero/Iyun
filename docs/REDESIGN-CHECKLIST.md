@@ -59,7 +59,7 @@ Hebrew interface runs right to left.
 | Notes metadata | `npm run test:notes` | see below |
 | Shnayim Mikra data | `npm run test:shnayim` | all 157 calendar weeks checked against the Torah text |
 | Everything else | the existing `test:*`, `smoke`, `verify`, `check:precache`, `meta:check` | see below |
-| Visual review | `node scripts/design-shots.mjs` | 18 pages at 320, 375, 390, 768, 1024, 1440, 1920 px |
+| Visual review | `node scripts/maintenance/design-shots.mjs` | 18 pages at 320, 375, 390, 768, 1024, 1440, 1920 px |
 
 ## Latest results (final run, clean tree snapshot)
 
@@ -70,7 +70,7 @@ All 51 scripts below passed (exit code 0) on the last full run; none was skipped
 - `smoke` 106/106, `test:ux` 139/139, `test:a11y` (axe, serious/critical) none, `test:wcag` 52/52, `test:themes` 12/12,
   `test:overflow` 69/69 (every page at 320, 390 and 768 px), `test:layout`, `test:access`, `test:print`, `test:motion`.
 - `test:tools` 52/52, `test:notes` 8/8, `test:shnayim` 8/8 (157 calendar weeks), `test:classroom` 19/19, `test:shiur` 35/35.
-- `node scripts/design-shots.mjs`: 18 pages x 7 widths (320, 375, 390, 768, 1024, 1440, 1920) with no sideways scroll,
+- `node scripts/maintenance/design-shots.mjs`: 18 pages x 7 widths (320, 375, 390, 768, 1024, 1440, 1920) with no sideways scroll,
   script error or failed request. Screenshots of the main pages at 1440 and 390 px are in `docs/redesign/`.
 
 Existing tests that were changed, and why (the behaviour changed on purpose, no assertion was weakened):
@@ -86,7 +86,7 @@ wait in the keyboard-focus test.
 - Motion (all off under `prefers-reduced-motion` and the Appearance motion switch): staggered load, spring stack,
   spine lift, Daily-learning wipe + arrow, one-time progress fill, Search FLIP expansion, tool-icon hover/press,
   settings side panel, live theme transition, one-time scroll reveals, view-transition between pages.
-- Rashi page: "Test yourself" quiz with a new random order each time (`letters.js`, `scripts/letters-test.mjs`).
+- Rashi page: "Test yourself" quiz with a new random order each time (`letters.js`, `tests/browser/letters-test.mjs`).
 - `changelog.html` added and linked from the footer.
 - Study-tool icons made distinct.
 - Account dialog: student / rebbe / learner choice, "Forgot password?" note, terms and privacy links, no

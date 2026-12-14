@@ -3,9 +3,9 @@
 Historical implementation notes. For current scope, consult [MASTER-TRACKER.md](MASTER-TRACKER.md) and [REPOSITORY-AUDIT.md](REPOSITORY-AUDIT.md).
 
 ## Done this session (batch 1: P0 safeguards)
-- FND-01 partial: private local words/verb scores isolated per account (`cloud.js`, `scripts/account-isolation-test.mjs`).
-- FND-02 partial: `worker/limits.js` atomic limiter + site daily budget + timeouts; Node parity (`server.js`); `scripts/ai-budget-test.mjs`.
-- FND-03 partial: allowlist `scripts/publish-policy.mjs` + test; used by `build-site.mjs`.
+- FND-01 partial: private local words/verb scores isolated per account (`cloud.js`, `tests/unit/account-isolation-test.mjs`).
+- FND-02 partial: `worker/limits.js` atomic limiter + site daily budget + timeouts; Node parity (`server.js`); `tests/integration/ai-budget-test.mjs`.
+- FND-03 partial: allowlist `scripts/editorial/publish-policy.mjs` + test; used by `build-site.mjs`.
 - Tracker docs created here. CI runs the three new tests.
 
 ## Next actionable (in order) - updated 2026-12-13
@@ -14,7 +14,7 @@ Done since batch 1: FND-04 resolver wired (search/home/book), MED-06 integrity +
 2. App. I: punctuation model evaluation harness (30-daf sample, quotation boundaries, sentence segmentation, stable word anchors, independent toggles), reviewer queue UI.
 3. FND-01 device-prefs split; FND-02 versioned gateway; guest private-key adoption prompt.
 4. LRN-03.. TCH, COL, MED, AI, OPS in dependency order.
-5. After CI: use `scripts/build-integrity-test.mjs` whenever build-site changes.
+5. After CI: use `tests/browser/build-integrity-test.mjs` whenever build-site changes.
 
 ## Needs owner
 See BLOCKERS.md: approve AI limits, deploy Worker (apply additive migration 0011 first), reviewers, licenses.

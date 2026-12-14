@@ -48,7 +48,7 @@ Written 2026-12-09. Everything below is built, tested by machine, merged and (si
 
 ## Licenses of every text in the library (owner decision)
 
-`docs/LICENSES.md` (made by `node scripts/license-report.mjs --write`) lists the license each edition states: of 2071 records, 342 Hebrew and 136 English editions are CC-BY-NC (non-commercial), 162 Hebrew editions say `unknown` and 16 say nothing, and the rest are public domain, CC0, CC-BY or CC-BY-SA. Nothing was hidden or changed. Whether a non-commercial or unstated edition may stay on a public site is for the owner (and a lawyer) to decide; the site already shows the stated license next to each quoted passage.
+`docs/LICENSES.md` (made by `node scripts/maintenance/license-report.mjs --write`) lists the license each edition states: of 2071 records, 342 Hebrew and 136 English editions are CC-BY-NC (non-commercial), 162 Hebrew editions say `unknown` and 16 say nothing, and the rest are public domain, CC0, CC-BY or CC-BY-SA. Nothing was hidden or changed. Whether a non-commercial or unstated edition may stay on a public site is for the owner (and a lawyer) to decide; the site already shows the stated license next to each quoted passage.
 
 ## Maintenance decisions (2026-12-14)
 

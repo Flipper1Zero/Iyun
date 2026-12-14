@@ -74,5 +74,5 @@ What this does **not** do and why: it does not send grades anywhere (no email, n
 
 ## Tests
 
-- `npm run test:api` has a "Closed classrooms" section (member list, posting, question isolation incl. live events, presence, code rotation, outsiders, the flag off by default). Run it against the Worker too: `wrangler d1 migrations apply orbitdodge-mercava --local`, `wrangler dev --local --var ADMIN_KEY:k --var CLASSROOMS_ENABLED:1`, then `node scripts/api-test.mjs --base=http://localhost:8787 --admin-key=k`.
+- `npm run test:api` has a "Closed classrooms" section (member list, posting, question isolation incl. live events, presence, code rotation, outsiders, the flag off by default). Run it against the Worker too: `wrangler d1 migrations apply orbitdodge-mercava --local`, `wrangler dev --local --var ADMIN_KEY:k --var CLASSROOMS_ENABLED:1`, then `node tests/integration/api-test.mjs --base=http://localhost:8787 --admin-key=k`.
 - `npm run test:classroom` drives the group page with a teacher and a student.
