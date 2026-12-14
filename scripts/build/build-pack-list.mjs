@@ -16,7 +16,7 @@ const entryIn = (rootDir) => (rel) => {
 
 // the scripts and styles gemara.html links, plus the ones daf-loader.js loads itself, plus the fonts the reader uses, so if gemara.html gains a file it is picked up here without a change
 export function readerFiles(rootDir = root) {
-  const html = fs.readFileSync(path.join(rootDir, 'gemara.html'), 'utf8');
+  const html = fs.readFileSync(clientPath(rootDir, 'gemara.html'), 'utf8');
   const linked = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g)].map((m) => m[1]);
   const loader = fs.readFileSync(path.join(rootDir, 'daf-loader.js'), 'utf8');
   const loaded = [...loader.matchAll(/load\('([\w./-]+\.js)'\)/g)].map((m) => m[1]);

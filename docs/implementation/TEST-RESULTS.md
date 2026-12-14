@@ -47,3 +47,5 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | Build script relocation | 17 reversible comparisons | Root resolution and internal module/command references updated. Full library, Node and browser CI pending. |
 
 | 2026-12-14 | Stylesheet source layout | 24 byte-identical renames | Git blob hashes match every recorded public stylesheet fingerprint; regression suite added for source and dist path resolution. Full Node/Chromium CI pending. |
+
+| 2026-12-14 | Page source layout | 36 byte-identical renames | Public page URL and mapped fingerprints preserved; existing metadata and duplicate-ID checks use new paths. Full CI pending. |

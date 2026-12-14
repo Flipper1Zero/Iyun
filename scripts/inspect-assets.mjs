@@ -6,7 +6,7 @@ import clientPaths from './client-paths.cjs';
 const { clientPath } = clientPaths;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pages = ['index.html', 'gemara.html', 'book.html', 'daf-yomi.html', 'chazarah.html'];
-const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const read = (file) => fs.readFileSync(clientPath(root, file), 'utf8');
 function summarize(files) {
   const unique = [...new Set(files)];
   return {

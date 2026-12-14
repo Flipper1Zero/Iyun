@@ -2,14 +2,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath, pageFiles } = clientPaths;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 let total = 0,
   failed = 0;
 // the icon sprite shell.js puts at the top of every page counts too, b/c getElementById finds the first match and a symbol named bookmark or sheet once shadowed the real button and heading of the same name
 const sprite = [...fs.readFileSync(path.join(root, 'shell.js'), 'utf8').matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
-for (const f of fs.readdirSync(root).filter((f) => f.endsWith('.html'))) {
+for (const f of pageFiles) {
   const html = fs
-    .readFileSync(path.join(root, f), 'utf8')
+    .readFileSync(clientPath(root, f), 'utf8')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<script[\s\S]*?<\/script>/g, '');
   const seen = new Map();
