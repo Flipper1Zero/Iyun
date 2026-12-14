@@ -1,0 +1,160 @@
+// the daily cards open the text, every icon is its own, the featured pages look like a daf, a chumash page and a rambam page, and the library has no filter box and fits the screen
+import { spawn } from 'child_process';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { freePort } from '../../scripts/free-port.mjs';
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
+}
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PORT = await freePort(),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'home-'));
+const srv = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data }, stdio: 'ignore' });
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+let total = 0,
+  failed = 0;
+function ok(name, cond, detail = '') {
+  total++;
+  if (cond) console.log('  ✓ ' + name);
+  else {
+    failed++;
+    console.log('  ✗ ' + name + (detail ? ' :: ' + detail : ''));
+  }
+}
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(BASE + '/');
+  await page.waitForFunction(() => document.querySelector('.stack-card [data-preview].is-ready'));
+  const daily = await page.$$eval('.daily-item', (l) => l.map((a) => ({ href: a.getAttribute('href'), icon: a.querySelector('.meta use')?.getAttribute('href') || 'file:' + a.querySelector('.meta .meta-icon')?.dataset.icon })));
+  ok('the daily cards go straight to the text', daily.length === 3 && daily.every((d) => /^(book|gemara)\.html\?/.test(d.href)), JSON.stringify(daily));
+  ok('each daily card has its own icon', new Set(daily.map((d) => d.icon)).size === 3, JSON.stringify(daily.map((d) => d.icon)));
+  const spines = await page.$$eval('.category .book-spine', (l) => l.map((s) => s.style.getPropertyValue('--book-color').trim()));
+  const hue = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    if (!d) return 0;
+    const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return (h * 60 + 360) % 360;
+  };
+  const hues = spines.map(hue);
+  let closest = 360;
+  for (let i = 0; i < hues.length; i++) for (let j = i + 1; j < hues.length; j++) closest = Math.min(closest, Math.abs(hues[i] - hues[j]) > 180 ? 360 - Math.abs(hues[i] - hues[j]) : Math.abs(hues[i] - hues[j]));
+  ok('the eight sefarim spines are different colours, no two within 20 degrees of hue', spines.length === 8 && new Set(spines).size === 8 && closest >= 20, spines.join() + ' closest ' + Math.round(closest));
+  const maskLoaded = await page.evaluate(async () => {
+    const names = [...document.querySelectorAll('.meta-icon')].map((n) => getComputedStyle(n).getPropertyValue('--icon').trim());
+    const sizes = await Promise.all(names.map((u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = u.replace(/^url\(["']?|["']?\)$/g, ''); })));
+    return { names, sizes };
+  });
+  ok('the Mishnah, Gemara and Torah cards use the three drawn icons, and all files load', maskLoaded.names.length === 3 && maskLoaded.sizes.every((w) => w > 0), JSON.stringify(maskLoaded));
+  const tools = await page.$$eval('.tool use', (l) => l.map((u) => u.getAttribute('href')));
+  ok('every study tool has its own icon', tools.length === 8 && new Set(tools).size === 8, tools.join());
+  ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);
+  ok('the daf runs its commentary under the Gemara', (await page.locator('.daf-low').count()) === 2);
+  await page.waitForFunction(() => document.querySelector('.daf-gem p').textContent.length > 120);
+  ok('the daf shows real text from the library', true);
+  await page.click('.stack-card[data-depth="0"] .stack-hit');
+  await page.waitForTimeout(700);
+  ok('the Chumash card shows Hebrew with verse numbers beside the translation', (await page.locator('.chumash-he .vnum').count()) >= 3 && (await page.locator('.chumash-en p').count()) >= 3);
+  await page.click('.stack-card[data-depth="0"] .stack-hit');
+  await page.waitForTimeout(700);
+  ok('the Rambam card shows the book, chapter and lettered halachot', (await page.locator('.rambam-head h3').count()) === 1 && (await page.locator('.rambam-list li').count()) >= 2);
+  ok('the search box has no explanation text under it', (await page.evaluate(() => { document.getElementById('heroInput').value = ''; window.IYUN_OPEN_SEARCH(''); return document.getElementById('searchHint').textContent; })) === '');
+  await page.keyboard.press('Escape');
+  await page.click('#browseAll');
+  await page.waitForSelector('#library:not([hidden])');
+  for (const tab of ['Tanach', 'Talmud', 'Halacha']) {
+    await page.click('#libraryTabs button:has-text("' + tab + '")');
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const lib = document.getElementById('library');
+      return { filter: !!lib.querySelector('input[type=search]'), over: lib.scrollWidth > lib.clientWidth, tall: lib.scrollHeight - lib.clientHeight, lone: [...lib.querySelectorAll('.book-col')].filter((c) => !c.children.length).length };
+    });
+    ok(tab + ': no filter box, nothing runs sideways, no empty column', !m.filter && !m.over && m.lone === 0, JSON.stringify(m));
+    ok(tab + ': the whole list fits within 160 px of the screen', m.tall <= 160, String(m.tall));
+  }
+  await page.click('#libraryTabs button:has-text("Talmud")');
+  const bar = await page.evaluate(() => { const s = document.querySelector('.library-subtabs'); return s ? s.getBoundingClientRect().height : 0; });
+  ok('the Bavli / Yerushalmi switch is slim', bar > 0 && bar < 40, String(bar));
+  // the appearance panel slides in and slides out, with the x leaving by the same road as escape
+  await page.goto(BASE + '/');
+  await page.waitForSelector('.foot [data-iy-appearance]');
+  await page.click('.foot [data-iy-appearance]');
+  await page.waitForSelector('#settingsDialog[open]');
+  ok('Appearance slides in when it opens', await page.evaluate(() => document.getElementById('settingsDialog').getAnimations().length > 0));
+  await page.waitForTimeout(600);
+  await page.click('#settingsDialog .modal-head .iconbutton');
+  const leaving = await page.evaluate(() => { const d = document.getElementById('settingsDialog'); return d.open && d.classList.contains('closing') && d.getAnimations().length > 0; });
+  ok('pressing X slides it out first, it is still on screen for a moment', leaving);
+  await page.waitForFunction(() => !document.getElementById('settingsDialog').open, null, { timeout: 3000 });
+  ok('and then it is closed', true);
+  await page.click('.foot [data-iy-appearance]');
+  await page.waitForSelector('#settingsDialog[open]');
+  await page.waitForTimeout(600);
+  await page.keyboard.press('Escape');
+  ok('Escape also slides it out', await page.evaluate(() => { const d = document.getElementById('settingsDialog'); return d.open && d.classList.contains('closing'); }));
+  await page.waitForFunction(() => !document.getElementById('settingsDialog').open, null, { timeout: 3000 });
+  // with motion switched off it closes at once
+  const reduced = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const rp = await reduced.newPage();
+  await rp.goto(BASE + '/');
+  await rp.click('.foot [data-iy-appearance]');
+  await rp.waitForSelector('#settingsDialog[open]');
+  await rp.click('#settingsDialog .modal-head .iconbutton');
+  ok('with reduced motion asked for it closes at once', await rp.evaluate(() => !document.getElementById('settingsDialog').open));
+  await reduced.close();
+  // the library starts at the first section on every plain press, and only a tile picks another one
+  await page.goto(BASE + '/');
+  await page.click('#browseAll');
+  await page.waitForSelector('#library:not([hidden])');
+  const activeTab = () => page.evaluate(() => document.querySelector('#libraryTabs button.active')?.textContent.trim());
+  await page.click('#libraryTabs button:has-text("Talmud")');
+  ok('the Talmud tab can be opened', (await activeTab()) === 'Talmud');
+  await page.click('#menuClose');
+  await page.click('.iy-head a[href="index.html#library"]');
+  await page.waitForSelector('#library:not([hidden])');
+  ok('pressing Library in the header starts at the first section, not the last one', (await activeTab()) === 'Tanach', await activeTab());
+  await page.click('#libraryTabs button:has-text("Halacha")');
+  await page.click('#menuClose');
+  await page.click('#browseAll');
+  ok('Browse library starts at the first section too', (await activeTab()) === 'Tanach', await activeTab());
+  await page.click('#menuClose');
+  await page.locator('.category', { hasText: 'Chassidus' }).click();
+  ok('a category tile opens its own section', (await activeTab()) === 'Chasidut' || (await activeTab()) === 'Chassidus', await activeTab());
+  await page.click('#menuClose');
+  // in a reader the library opens on the section of the book being read
+  await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
+  await page.waitForSelector('#readerMenuToggle');
+  await page.click('#readerMenuToggle');
+  await page.waitForSelector('.reader-library:not([hidden])');
+  const readerTab = () => page.evaluate(() => document.querySelector('.reader-library-tabs button.active')?.textContent.trim());
+  ok('in a Chassidus book the library opens on Chassidus', /Chasi?dut|Chassidus/.test(await readerTab()), await readerTab());
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await page.waitForSelector('#readerMenuToggle');
+  await page.click('#readerMenuToggle');
+  await page.waitForSelector('.reader-library:not([hidden])');
+  ok('in the Gemara reader the library opens on Talmud', (await readerTab()) === 'Talmud', await readerTab());
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} finally {
+  await browser.close();
+  srv.kill();
+}
+console.log(`\n${total - failed}/${total} checks passed${failed ? ', ' + failed + ' FAILED' : ''}`);
+process.exit(failed ? 1 : 0);

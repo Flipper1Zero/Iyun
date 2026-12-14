@@ -38,3 +38,5 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | Unit test layout first batch | 145/145 passed before and after | Exact six test bodies and corresponding first-party modules evaluated in JS isolate with module-resolution, console and exit adapters. No full Node checkout or integration run. |
 
 | 2026-12-14 | Unit test layout second batch | 403/403 passed before and after | Exact first-party test bodies and modules with module-resolution and process/console adapters; includes calendar, glossary, words, zmanim and verb drill. 16 browser moves checked by reversible source comparison, not browser execution. |
+
+| 2026-12-14 | Remaining test relocation | 70/70 reversible source comparisons | All 101 suites in tests/, 98 npm test/smoke command paths verified in Git tree. Not executed in Node or Chromium locally; CI pending. Prior 548 harness assertions retained. |

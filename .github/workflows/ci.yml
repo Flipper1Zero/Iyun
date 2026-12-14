@@ -63,7 +63,7 @@ jobs:
       # cheap early failure for a typo, before the slow library build
       - name: Syntax check
         run: |
-          for f in worker/index.js server.js *.js scripts/*.mjs tests/unit/*.mjs tests/browser/*.mjs; do node --check "$f"; done
+          for f in worker/index.js server.js *.js scripts/*.mjs tests/unit/*.mjs tests/browser/*.mjs tests/integration/*.mjs; do node --check "$f"; done
       - name: Fast checks before library generation
         run: npm run test:rights && npm run test:rights-manifest && npm run test:chazarah && npm run test:release-manifest
       - name: Build text library (books, daf layouts, calendar)

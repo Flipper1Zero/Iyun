@@ -18,7 +18,7 @@
 
 ## Test file layout
 
-Use the same npm commands from the repository root. Standalone logic suites belong in `tests/unit/` (15 moved so far), browser suites in `tests/browser/` (16 moved so far). Remaining suites still live in `scripts/` until their path dependencies and helpers can be migrated. CI syntax-checks all three directories.
+Use the existing npm commands from the repository root. All 101 test suites now live under `tests/`: 36 standalone unit suites, 54 browser suites, and 11 integration suites. CI syntax-checks each directory and keeps the existing test commands and jobs. Shared development helpers and fixtures remain under `scripts/` for now.
 
 ## Gaps no automated test can close (need a real device)
 
