@@ -45,6 +45,12 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - Release manifest fixture suite passed 14 checks locally with Node 22; the committed blobs match the tested files. This is a local release integrity gate, not an atomic R2 activation protocol.
 - Rights and Chazarah tests now run before library generation rather than after it, so errors stop CI before the costly library build. New release fixtures also run there. No existing tests removed.
 
+## Reader loading
+
+- The book reader and Gemara loader no longer load the 196,175-byte vendored FSRS scheduler. They create and list cards but do not grade them. The dedicated review page still uses FSRS. The shell still precaches the library so offline review remains available.
+- Added a regression to check both readers and the review page, and a reproducible static asset inventory command (`npm run inspect:assets`). The removed raw bytes are script-resource savings, not measured transfer or page-load time; on a fresh PWA install the service worker may still download the scheduler.
+- Bumped the shell version and regenerated its file fingerprints.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.

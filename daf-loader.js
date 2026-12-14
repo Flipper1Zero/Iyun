@@ -237,7 +237,7 @@
     await load('text-layers.js');
     await load('gemara.js');
     await load('reading-progress.js');
-    await load('vendor/ts-fsrs.umd.js').catch(function () {});
+    // Readers create cards; the review page loads the full scheduler.
     await load('chazarah.js');
     await load('study-tools.js');
   }

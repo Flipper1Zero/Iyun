@@ -137,7 +137,8 @@
     "test:worker-ai": "node scripts/worker-ai-test.mjs",
     "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs",
     "test:release-manifest": "node scripts/release-manifest-test.mjs",
-    "build:release": "node scripts/release-manifest.mjs build dist .release-manifest.json"
+    "build:release": "node scripts/release-manifest.mjs build dist .release-manifest.json",
+    "inspect:assets": "node scripts/inspect-assets.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",
