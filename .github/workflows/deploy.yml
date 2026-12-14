@@ -30,23 +30,23 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache
-          key: library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
+          key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
           restore-keys: |
-            library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-
+            library-${{ hashFiles('scripts/build/*.mjs', 'scripts/build-*.mjs', 'catalog*.js') }}-
             library-
       - name: Build the text library
         run: npm run build:library
       # jastrow from sefaria's public dump, fetch-jastrow stops if sefaria's own record of the version has no license, and it runs after the text build b/c that rewrites names.json and build-lexicon patches it
       - name: Build the Jastrow dictionary
         run: |
-          node scripts/fetch-jastrow.mjs --out jastrow-entries.jsonl
-          node scripts/build-lexicon.mjs jastrow-entries.jsonl
+          node scripts/build/fetch-jastrow.mjs --out jastrow-entries.jsonl
+          node scripts/build/build-lexicon.mjs jastrow-entries.jsonl
       - name: Save downloaded source files (even if a later step fails)
         if: always()
         uses: actions/cache/save@v4
         with:
           path: .cache
-          key: library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
+          key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
       - name: Verify the library (fails the deploy if any title would 404)
         run: npm run verify
       - name: Verify Shakla v'Tarya annotations

@@ -1,14 +1,14 @@
-// assembles dist with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard linked when possible so it is fast and uses no extra disk, run: node scripts/build-site.mjs
+// assembles dist with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard linked when possible so it is fast and uses no extra disk, run: node scripts/build/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
-import { classify, classifySentence, policyAllows } from './rights-lib.mjs';
+import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from '../publish-policy.mjs';
+import { classify, classifySentence, policyAllows } from '../rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
-import { loadTractate } from './review-lib.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
+import { loadTractate } from '../review-lib.mjs';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);

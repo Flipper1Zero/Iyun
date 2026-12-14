@@ -1,6 +1,6 @@
 # Permission-request drafts (NOT SENT - the owner must authorize each one)
 
-Principles: ask for the exact license of each named text/version and for the specific use; never imply permission was granted; keep personal details out (sign with the project's public contact only). Attach the book/edition list generated from `texts/rights-manifest.json` (`node scripts/build-rights-manifest.mjs`, books with `he.class === 'unknown'`).
+Principles: ask for the exact license of each named text/version and for the specific use; never imply permission was granted; keep personal details out (sign with the project's public contact only). Attach the book/edition list generated from `texts/rights-manifest.json` (`node scripts/build/build-rights-manifest.mjs`, books with `he.class === 'unknown'`).
 
 ## 1. Sefaria (covers about 150 of the 196 books)
 To: Sefaria support (address unconfirmed; the help center page returned 403 to research, so find it on sefaria.org/contact).

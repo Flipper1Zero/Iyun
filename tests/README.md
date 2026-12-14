@@ -6,4 +6,4 @@ Use the existing npm commands from the repository root. They are the stable entr
 - `browser/`: Chromium and mixed reader/browser suites (54).
 - `integration/`: server, Worker, generated-library and release integration suites (11).
 
-Shared build helpers and fixtures remain in `scripts/`. Keep tests out of the public distribution. Every suite must retain its npm entry point and CI coverage.
+Build tools live in `scripts/build/`; shared editorial helpers and fixtures remain in `scripts/`. Keep tests out of the public distribution. Every suite must retain its npm entry point and CI coverage.

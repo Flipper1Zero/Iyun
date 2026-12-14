@@ -7,8 +7,8 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { Readable } from 'node:stream';
-import { keyNorm, plainText, buildLexicon } from '../../scripts/build-lexicon.mjs';
-import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from '../../scripts/fetch-jastrow.mjs';
+import { keyNorm, plainText, buildLexicon } from '../../scripts/build/build-lexicon.mjs';
+import { decodeBson, definitionText, entriesFromBson, extractFromTarGz } from '../../scripts/build/fetch-jastrow.mjs';
 
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -55,7 +55,7 @@ console.log('Builder');
     JSON.stringify([r.count, r.skipped])
   );
   const cli = (args) =>
-    spawnSync(process.execPath, [path.join(root, 'scripts/build-lexicon.mjs'), ...args], {
+    spawnSync(process.execPath, [path.join(root, 'scripts/build/build-lexicon.mjs'), ...args], {
       encoding: 'utf8',
     });
   ok(

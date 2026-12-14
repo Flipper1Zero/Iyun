@@ -1,7 +1,7 @@
-// builds texts/calendar.json (daf yomi per day, weekly parasha per saturday) from the open sefaria calendar api, build-time only; the site reads the static file, usage: node scripts/build-calendar.mjs [startYear] [endYear]
+// builds texts/calendar.json (daf yomi per day, weekly parasha per saturday) from the open sefaria calendar api, build-time only; the site reads the static file, usage: node scripts/build/build-calendar.mjs [startYear] [endYear]
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 // --snapshot: use the committed calendar (scripts/calendar-snapshot.json) instead of ~1,100 live requests that sefaria rate-limits from ci
 if (process.argv.includes('--snapshot')) {
   fs.mkdirSync(path.join(root, 'texts'), { recursive: true });

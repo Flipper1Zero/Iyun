@@ -1,5 +1,5 @@
-// checks scripts/build-commentary-index.mjs with a small made-up library (no real data): which commentaries are listed, which are left out, what is kept
-import { buildIndex } from '../../scripts/build-commentary-index.mjs';
+// checks scripts/build/build-commentary-index.mjs with a small made-up library (no real data): which commentaries are listed, which are left out, what is kept
+import { buildIndex } from '../../scripts/build/build-commentary-index.mjs';
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

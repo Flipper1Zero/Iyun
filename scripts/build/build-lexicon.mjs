@@ -2,14 +2,14 @@
 //
 // input: json lines, one entry per line:
 //   {"headword":"מילתא","definition":"word, matter ...","lexicon":"Jastrow Dictionary","license":"Public Domain"}
-// run: node scripts/build-lexicon.mjs path/to/entries.jsonl (writes texts/lexicon/ + patches texts/names.json)
-//        node scripts/build-lexicon.mjs path/to/entries.jsonl --out dir  (writes only into dir, names.json untouched)
+// run: node scripts/build/build-lexicon.mjs path/to/entries.jsonl (writes texts/lexicon/ + patches texts/names.json)
+//        node scripts/build/build-lexicon.mjs path/to/entries.jsonl --out dir  (writes only into dir, names.json untouched)
 // no input file -> prints what's missing + exits 0 (the site just has no dictionary until a dump is supplied)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 // same normalizer the browser uses (lexicon.js keyNorm), so a tapped word finds its headword
 export function keyNorm(s) {
@@ -86,7 +86,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!input) {
     console.log('No dictionary file given, so no dictionary is built (nothing is invented).');
     console.log(
-      'See docs/DICTIONARY.md for the source + license check, then: node scripts/build-lexicon.mjs entries.jsonl'
+      'See docs/DICTIONARY.md for the source + license check, then: node scripts/build/build-lexicon.mjs entries.jsonl'
     );
     process.exit(0);
   }

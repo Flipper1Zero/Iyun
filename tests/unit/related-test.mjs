@@ -117,7 +117,7 @@ ok(
 );
 console.log('builder and approval gate');
 {
-  const B = await import(path.join(root, 'scripts/build-related.mjs'));
+  const B = await import(path.join(root, 'scripts/build/build-related.mjs'));
   const had = process.env.IYUN_LINKS_APPROVED;
   delete process.env.IYUN_LINKS_APPROVED;
   ok(

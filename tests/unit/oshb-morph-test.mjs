@@ -69,7 +69,7 @@ ok('unknown part of speech', M.decode('HZ') === null);
 ok('an unknown letter is reported, not dropped quietly', M.decode('HVZp3ms').unknown.length === 1);
 ok('a known tag reports nothing unknown', M.decode('HVqp3ms').unknown.length === 0);
 // the build step: a sample in the same shape as the real files, with vowels, accents, a slash and a sof pasuq
-const { parseBook, consonants } = await import('../../scripts/build-oshb.mjs');
+const { parseBook, consonants } = await import('../../scripts/build/build-oshb.mjs');
 const sample = `<verse osisID="Gen.1.1"><w lemma="b/7225" morph="HR/Ncfsa" id="01xyz">בְּ/רֵאשִׁ֖ית</w><w lemma="1254 a" morph="HVqp3ms" id="01abc">בָּרָ֣א</w><seg type="x-sof-pasuq">׃</seg></verse><verse osisID="Gen.1.2"><w lemma="1961" morph="HVqp3fs">הָיְתָ֥ה</w></verse>`;
 const book = parseBook(sample);
 ok(

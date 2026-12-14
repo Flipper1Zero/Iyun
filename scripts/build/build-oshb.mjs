@@ -1,4 +1,4 @@
-// turns the open scriptures hebrew bible files (one osis xml file per book, tags cc by 4.0, see about.html) into small json files for the grammar card: texts/oshb/<Book>.json = { "<chapter>:<verse>": [ "consonants|lemma|morph", ... ] } with the words in reading order run: node scripts/build-oshb.mjs <folder with the wlc xml files> (the xml is downloaded by hand and never committed)
+// turns the open scriptures hebrew bible files (one osis xml file per book, tags cc by 4.0, see about.html) into small json files for the grammar card: texts/oshb/<Book>.json = { "<chapter>:<verse>": [ "consonants|lemma|morph", ... ] } with the words in reading order run: node scripts/build/build-oshb.mjs <folder with the wlc xml files> (the xml is downloaded by hand and never committed)
 import fs from 'fs';
 import path from 'path';
 
@@ -30,7 +30,7 @@ if (
     console.error('Give the folder that holds Gen.xml and the other book files.');
     process.exit(1);
   }
-  const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'texts', 'oshb');
+  const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../..', 'texts', 'oshb');
   fs.mkdirSync(dest, { recursive: true });
   let total = 0;
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.xml'))) {

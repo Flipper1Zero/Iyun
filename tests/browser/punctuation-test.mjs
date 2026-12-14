@@ -86,7 +86,7 @@ try {
 
   // the public build leaves the file out until it says reviewed
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'dist-'));
-  const build = (env) => spawnSync(process.execPath, ['scripts/build-site.mjs'], { cwd: root, env: { ...process.env, IYUN_DIST_DIR: out, ...env }, encoding: 'utf8' });
+  const build = (env) => spawnSync(process.execPath, ['scripts/build/build-site.mjs'], { cwd: root, env: { ...process.env, IYUN_DIST_DIR: out, ...env }, encoding: 'utf8' });
   build({});
   ok('the public build has no punctuation file', !fs.existsSync(path.join(out, 'punctuation/berachot.json')));
   ok('and its index lists none', JSON.parse(fs.readFileSync(path.join(out, 'punctuation/index.json'), 'utf8')).tractates.length === 0);

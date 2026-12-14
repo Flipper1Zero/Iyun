@@ -1,7 +1,7 @@
-// writes the shared head metadata (description, canonical, icons, manifest, open graph, twitter) into every page between the <!--meta:start--> and <!--meta:end--> markers, safe to re-run, --check exits 1 if any page is out of date, run: node scripts/apply-meta.mjs [--check] SITE_URL, default https://orbitdodge.com, the absolute urls are needed for social previews
+// writes the shared head metadata (description, canonical, icons, manifest, open graph, twitter) into every page between the <!--meta:start--> and <!--meta:end--> markers, safe to re-run, --check exits 1 if any page is out of date, run: node scripts/build/apply-meta.mjs [--check] SITE_URL, default https://orbitdodge.com, the absolute urls are needed for social previews
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const SITE = (process.env.SITE_URL || 'https://orbitdodge.com').replace(/\/$/, '');
 const NAME = 'Iyun · Torah study';
 const UNOFFICIAL = ' Free and open-source.';
@@ -262,7 +262,7 @@ for (const [file, p] of Object.entries(pages)) {
 }
 if (process.argv.includes('--check')) {
   if (stale.length) {
-    console.error('Out of date (run: node scripts/apply-meta.mjs):', stale.join(', '));
+    console.error('Out of date (run: node scripts/build/apply-meta.mjs):', stale.join(', '));
     process.exit(1);
   }
   console.log('meta up to date for', done, 'pages');

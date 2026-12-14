@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { buildIndex, writeIndex } from '../../scripts/build-search-index.mjs';
+import { buildIndex, writeIndex } from '../../scripts/build/build-search-index.mjs';
 
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');

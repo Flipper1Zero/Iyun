@@ -1,4 +1,4 @@
-// builds the index for searching every tractate at once (daf-search.js) into texts/search/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build-search-index.mjs
+// builds the index for searching every tractate at once (daf-search.js) into texts/search/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build/build-search-index.mjs
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const S = createRequire(import.meta.url)(path.join(root, 'daf-search.js'));
 const out = path.join(root, 'texts', 'search');
 const CHUNK_SIZE = 8;

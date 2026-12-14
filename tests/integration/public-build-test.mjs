@@ -9,7 +9,7 @@ function ok(name, cond, detail = '') {
   if (!cond) failed++;
 }
 const build = (env) =>
-  spawnSync('node', ['scripts/build-site.mjs'], {
+  spawnSync('node', ['scripts/build/build-site.mjs'], {
     cwd: root,
     env: { ...process.env, ...env },
     encoding: 'utf8',

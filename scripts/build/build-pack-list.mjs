@@ -1,10 +1,10 @@
-// writes texts/packs.json, the list of files offline-packs.js saves for each tractate (with sizes so the page can show the download size first), run after build:dapim: node scripts/build-pack-list.mjs
+// writes texts/packs.json, the list of files offline-packs.js saves for each tractate (with sizes so the page can show the download size first), run after build:dapim: node scripts/build/build-pack-list.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 // med-06: every file carries its size and sha256 so offline-packs.js can refuse a download that is not the file the list describes
 const entryIn = (rootDir) => (rel) => {

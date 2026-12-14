@@ -1,10 +1,10 @@
-// builds the local text library from the open sefaria export dataset, output is texts/names.json (menu name to book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names], hebrew comes from the sefaria merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
+// builds the local text library from the open sefaria export dataset, output is texts/names.json (menu name to book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names], hebrew comes from the sefaria merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const [k, v] = a.replace(/^--/, '').split('=');

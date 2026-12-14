@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { buildManifest } from '../../scripts/build-rights-manifest.mjs';
+import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 let failed = 0,
   total = 0;
@@ -36,7 +36,7 @@ const snapshot = () => {
 const same = (a, b) => a.size === b.size && [...a].every(([k, v]) => b.get(k) === v);
 const build = (policy) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-dist-'));
-  execFileSync('node', ['scripts/build-site.mjs'], {
+  execFileSync('node', ['scripts/build/build-site.mjs'], {
     cwd: root,
     env: { ...process.env, IYUN_DIST_DIR: dir, IYUN_RIGHTS_POLICY: policy },
     stdio: 'pipe',
@@ -97,7 +97,7 @@ for (const [label, dist] of [
     let code = 0,
       out = '';
     try {
-      out = execFileSync('node', ['scripts/build-site.mjs'], {
+      out = execFileSync('node', ['scripts/build/build-site.mjs'], {
         cwd: root,
         env: { ...process.env, IYUN_DIST_DIR: dir, IYUN_PRODUCTION: '1', ...env },
         stdio: 'pipe',

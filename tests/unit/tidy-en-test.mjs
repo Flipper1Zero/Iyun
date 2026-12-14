@@ -1,5 +1,5 @@
 // run: node tests/unit/tidy-en-test.mjs
-import { tidyEnglish } from '../../scripts/tidy-en.mjs';
+import { tidyEnglish } from '../../scripts/build/tidy-en.mjs';
 let failed = 0;
 function ok(name, cond, detail = '') {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (cond || !detail ? '' : '  → ' + detail));

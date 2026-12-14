@@ -1,9 +1,9 @@
-// downloads the 39 open scriptures hebrew bible book files (data only, tags cc by 4.0) into .oshb-src/ for scripts/build-oshb.mjs the files are only ever read as text and picked apart with patterns; nothing in them is run
+// downloads the 39 open scriptures hebrew bible book files (data only, tags cc by 4.0) into .oshb-src/ for scripts/build/build-oshb.mjs the files are only ever read as text and picked apart with patterns; nothing in them is run
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
-const { BOOKS } = createRequire(import.meta.url)('../oshb-align.js');
-const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '..', '.oshb-src');
+const { BOOKS } = createRequire(import.meta.url)('../../oshb-align.js');
+const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../..', '.oshb-src');
 fs.mkdirSync(dest, { recursive: true });
 const base = 'https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/';
 let words = 0;

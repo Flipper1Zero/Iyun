@@ -1,9 +1,9 @@
-// fnd-03: writes texts/rights-manifest.json, the per-edition rights decision for every built book (hebrew and english edition, license, class, mixed parts, what the public build will do), also used by build-site.mjs through rights-lib, run: node scripts/build-rights-manifest.mjs
+// fnd-03: writes texts/rights-manifest.json, the per-edition rights decision for every built book (hebrew and english edition, license, class, mixed parts, what the public build will do), also used by build-site.mjs through rights-lib, run: node scripts/build/build-rights-manifest.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decideBook, decideDaf, loadOverrides } from './rights-lib.mjs';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+import { decideBook, decideDaf, loadOverrides } from '../rights-lib.mjs';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export function buildManifest(
   textsDir,
   policy = process.env.IYUN_RIGHTS_POLICY || 'transition',

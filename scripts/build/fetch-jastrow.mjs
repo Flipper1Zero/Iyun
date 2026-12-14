@@ -1,5 +1,5 @@
-// makes the jsonl for scripts/build-lexicon.mjs from sefaria's public database dump (the jastrow dictionary entries in it) run: node scripts/fetch-jastrow.mjs [--out entries.jsonl] [--bson lexicon_entry.bson]
-//       node scripts/build-lexicon.mjs entries.jsonl
+// makes the jsonl for scripts/build/build-lexicon.mjs from sefaria's public database dump (the jastrow dictionary entries in it) run: node scripts/build/fetch-jastrow.mjs [--out entries.jsonl] [--bson lexicon_entry.bson]
+//       node scripts/build/build-lexicon.mjs entries.jsonl
 // it downloads the ~2.7 gb dump stream (nothing is saved except the one collection it needs) unless --bson points at a copy the license is read from sefaria's own record of the jastrow version, if that record has none the script stops, nothing is assumed no dependencies: a small gunzip + tar reader + bson reader live below
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -212,5 +212,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     entries.map((e) => JSON.stringify({ ...e, lexicon, license })).join('\n') + '\n'
   );
   console.log('Wrote ' + entries.length + ' entries to ' + out);
-  console.log('Next: node scripts/build-lexicon.mjs ' + out);
+  console.log('Next: node scripts/build/build-lexicon.mjs ' + out);
 }

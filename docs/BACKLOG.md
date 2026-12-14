@@ -25,3 +25,5 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 
 
 - **Device-only state stays off the sync API (2026-12-14)**: both servers refuse browser-private keys, cloud ownership keys and saved-aside data; old rows stay available to the account owner through export but are no longer pulled into live storage. 107 focused fixture checks passed. Five checks added to test:api. No service worker change (server code only). Not done: full CI, quota transition fix and real-device checks.
+
+- **Build script layout (2026-12-14)**: moved 17 text-generation, metadata and data-fetch helpers into `scripts/build/`. Npm entry points unchanged; updated relative imports, CI, deployment references and current guides. No public files or service worker changed. Source comparisons and committed paths checked; full CI pending.

@@ -1,7 +1,7 @@
-// writes texts/commentary-index.json: for every bavli tractate, the commentaries on it that are in the library (other than rashi and tosafot, which the daf reader already shows) and the amudim each one has comments on, so the daf reader can link to a commentary at the amud being read and never to a place where it has nothing, only reads files `npm run build:texts` already wrote, run: node scripts/build-commentary-index.mjs shape: { "Berakhot": [ { "t": "Rashba on Berakhot", "h": "<Hebrew title>", "a": "2a,2b,3a,..." }, ... ], ... }
+// writes texts/commentary-index.json: for every bavli tractate, the commentaries on it that are in the library (other than rashi and tosafot, which the daf reader already shows) and the amudim each one has comments on, so the daf reader can link to a commentary at the amud being read and never to a place where it has nothing, only reads files `npm run build:texts` already wrote, run: node scripts/build/build-commentary-index.mjs shape: { "Berakhot": [ { "t": "Rashba on Berakhot", "h": "<Hebrew title>", "a": "2a,2b,3a,..." }, ... ], ... }
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   texts = path.join(root, 'texts');
 export function buildIndex(names, readBook) {
   const out = {};
