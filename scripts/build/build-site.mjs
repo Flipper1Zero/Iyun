@@ -10,6 +10,7 @@ import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
 import { loadTractate } from '../editorial/review-lib.mjs';
+import { buildDafShards } from '../maintenance/daf-shard-pilot.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -308,6 +309,12 @@ if (PRODUCTION && !rights) {
   process.exit(1);
 }
 if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'transition') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
+// Do not copy local experimental assets into normal releases.
+fs.rmSync(path.join(dist,'texts','daf-shards'),{recursive:true,force:true});
+if (process.env.IYUN_DAF_SHARDS === '1') {
+  if (!PRODUCTION || !rights) throw Error('Daf shard pilot requires a production rights-filtered build');
+  console.log('Daf shard runtime pilot:',buildDafShards(dist),'daf files');
+}
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
   'dist ready:',

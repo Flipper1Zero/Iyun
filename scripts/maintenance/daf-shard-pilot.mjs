@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
+import {fileURLToPath} from 'node:url';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const bytes=s=>Buffer.byteLength(s);
 const compressed=s=>gzipSync(s,{level:9}).length;
@@ -19,7 +20,7 @@ export function splitDafs(document) {
     seen.add(daf.id);
     const payload=JSON.stringify(daf), digest=hash(payload);
     records.push({id:daf.id,dafEn:daf.dafEn,dafHe:daf.dafHe,masechetEn:daf.masechetEn,
-      masechetHe:daf.masechetHe,hasMargins:!!(daf.masoret?.length||daf.einMishpat?.length),
+      masechetHe:daf.masechetHe,perekFirstWord:daf.perekFirstWord,hasMargins:!!(daf.masoret?.length||daf.einMishpat?.length),
       bytes:bytes(payload),sha256:digest});
     payloads.set(daf.id,payload);
   }
@@ -50,15 +51,15 @@ function summary(label,document,oldCompressed,extraBytes=0) {
     objectCount:index.records.length+1,exactRoundTrip:true};
 }
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-function run(dist) {
+function pilotDocuments(dist) {
   const names=read(path.join(dist,'texts/names.json'));
   const rights=read(path.join(dist,'texts/rights-manifest.json'));
   assert.ok(rights.production,'Use the final rights-filtered production build');
-  const results=[];
+  const documents=[];
   const file=names.dafs.Shabbat;
   assert.ok(file,'Shabbat is unavailable');
   const raw=fs.readFileSync(path.join(dist,'texts/daf',file+'.json'),'utf8');
-  results.push(summary('Shabbat',JSON.parse(raw),compressed(raw)));
+  documents.push({title:'Shabbat',slug:file,document:JSON.parse(raw),oldCompressed:compressed(raw),extraBytes:0});
   // Berakhot still has a separate canonical layout JS and loads its English
   // from the filtered book. This pilot reproduces the existing loader, rather
   // than treating the generated ordinary tractate layout as identical.
@@ -87,12 +88,33 @@ function run(dist) {
   const metadata={source:'Existing Berakhot layout JS and post-rights-filter English edition',
     bookSlug:slug||null};
   const normalized=JSON.parse(JSON.stringify({metadata,dapim}));
-  results.push(summary('Berakhot',normalized,compressed(script)+bookBytes,
-    compressed(fs.readFileSync(path.join(dist,'daf-palette.js'),'utf8'))));
+  documents.push({title:'Berakhot',slug:'berakhot',document:normalized,oldCompressed:compressed(script)+bookBytes,
+    extraBytes:compressed(fs.readFileSync(path.join(dist,'daf-palette.js'),'utf8'))});
+  return documents;
+}
+export function buildDafShards(dist) {
+  const root=path.join(dist,'texts','daf-shards');
+  fs.rmSync(root,{recursive:true,force:true});
+  let count=0;
+  for(const {slug,document} of pilotDocuments(dist)) {
+    assert.match(slug,/^[a-z0-9_-]+$/i);
+    const {index,payloads}=splitDafs(document), dir=path.join(root,slug);
+    fs.mkdirSync(dir,{recursive:true});
+    for(const record of index.records) {
+      fs.writeFileSync(path.join(dir,record.sha256+'.json'),payloads.get(record.id),{flag:'wx'});
+      count++;
+    }
+    fs.writeFileSync(path.join(dir,'index.json'),JSON.stringify(index),{flag:'wx'});
+  }
+  return count;
+}
+function run(dist) {
+  const results=pilotDocuments(dist).map(({title,document,oldCompressed,extraBytes})=>summary(title,document,oldCompressed,extraBytes));
   fs.mkdirSync('.smoke',{recursive:true});
   fs.writeFileSync('.smoke/daf-shard-report.json',JSON.stringify({scope:'offline payload pilot, not production timing or publication approval',results},null,2));
   console.log('Daf shard pilot: '+JSON.stringify(results));
 }
+if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
 if(process.argv.includes('--self-test')){
   const fixture={sources:{gemara:'fixture'},dapim:[{id:'a:2a',dafEn:'2a',gemara:'א',rashi:[{dh:'א',text:'ב'}],translations:[{he:'א',en:'one',credit:'fixture'}]},
     {id:'a:2b',dafEn:'2b',gemara:'ב',custom:{anchor:'m0'}}]};
@@ -101,3 +123,4 @@ if(process.argv.includes('--self-test')){
   assert.throws(()=>splitDafs({...fixture,dapim:[fixture.dapim[0],fixture.dapim[0]]}));
   console.log('Daf shard round-trip and duplicate-id fixtures passed');
 } else run(process.argv[2]||'dist');
+}
