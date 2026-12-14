@@ -48,6 +48,7 @@ const pages = [
   '/bechina.html',
   '/tehillim.html',
   '/flowchart.html',
+  '/tools.html',
   '/journal.html',
   '/selftest.html',
   '/worksheet.html',

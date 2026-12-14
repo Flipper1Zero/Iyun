@@ -152,6 +152,12 @@ const pages = {
       'Draw how an argument moves on a full page, with an outline you can read or print. Your charts stay on your device.' +
       UNOFFICIAL,
   },
+  'tools.html': {
+    title: 'Study tools · Iyun',
+    desc:
+      'Every study tool in one place: markup, flowcharts, audio sync, chavruta, notes, media, chaburahs, a journal, test preparation and more.' +
+      UNOFFICIAL,
+  },
   'journal.html': {
     title: 'Learning journal · Iyun',
     desc:

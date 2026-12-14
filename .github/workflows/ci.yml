@@ -362,6 +362,8 @@ jobs:
         run: npm run test:board-ui
       - name: Test preparation page (in a browser at phone width)
         run: npm run test:bechina-ui
+      - name: Study tools page (all tools listed, home link, phone width)
+        run: npm run test:tools-ui
       - name: Flowchart page (in a browser at phone width)
         run: npm run test:flowchart-ui
       - name: Monthly Tehillim page (in a browser at phone width)
