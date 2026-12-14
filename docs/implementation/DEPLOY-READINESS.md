@@ -20,4 +20,5 @@ The deploy workflow builds a SHA-256 manifest outside the public distribution an
 
 - Open the live site and compare the version in `sw.js` with the live one. Check `/api/status`: classrooms on; sheet questions, co-teachers and grades off. Check that `/__upload` returns 404. If the host returns 429, do not dispatch another deploy.
 - Check search, one daf, the home page and a new page, such as the learning journal.
-- Run the live library verifier and feature-specific browser checks, including script errors. Record only actual live checks in `docs/STATUS.md`.
+- The workflow verifies every file in the production release manifest, hashes the live names index, rights manifest and service worker, and requires 404 for known source text files omitted from the build. It cannot prove that unknown historical R2 keys or browser caches are gone; atomic activation remains required.
+- Run feature-specific browser checks, including script errors. Record only actual live checks in `docs/STATUS.md`.

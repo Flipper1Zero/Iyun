@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
+import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release/release-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 let failed = 0,
   total = 0;
@@ -123,6 +124,10 @@ for (const [label, dist] of [
         (b) => b.action !== 'ship' || !b.he || b.he.license !== 'unknown'
       )
   );
+  if (dflt.code === 0) {
+    const release = buildReleaseManifest(dflt.dir);
+    ok('the full production distribution passes the release manifest gate', verifyReleaseManifest(dflt.dir, release).release === release.release);
+  }
   for (const d of [bad.dir, dflt.dir]) fs.rmSync(d, { recursive: true, force: true });
 }
 // leaks under the strict policy
