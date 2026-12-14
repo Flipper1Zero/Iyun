@@ -110,7 +110,29 @@ try {
       () => !window.IYUN_CLOUD || !window.IYUN_CLOUD.user || window.IYUN_CLOUD.user.name !== 'Tab A'
     )
   );
-  // storage quota in a real browser, b/c filling storage must not break sign-out
+  // an explicit sign-out must stop if the browser refuses the private copy
+  const blocked = await t1b.evaluate(async () => {
+    const owner = localStorage.getItem('iyun.cloud.owner');
+    localStorage.setItem('iyun.words.v1', '[{"id":"b1"}]');
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('iyun.stash.')) throw new DOMException('full', 'QuotaExceededError');
+      return set.call(this, key, value);
+    };
+    let refused = false;
+    try {
+      await window.IYUN_CLOUD.signOut();
+    } catch {
+      refused = true;
+    } finally {
+      Storage.prototype.setItem = set;
+    }
+    return refused && window.IYUN_CLOUD.user?.id === owner &&
+      localStorage.getItem('iyun.cloud.owner') === owner &&
+      localStorage.getItem('iyun.words.v1') === '[{"id":"b1"}]';
+  });
+  ok('a failed private stash does not end the account session', blocked);
+  // storage quota in a real browser, b/c sign-out must work once space is freed
   const quotaOk = await t1b.evaluate(async () => {
     const fill = [];
     try {

@@ -128,3 +128,7 @@ Draft: review progress and the queue use the same signed annotation gate as publ
 ## FND-01 in-flight sync (2026-12-14)
 
 Reject state responses after the browser owner or session changes, including a progress write, initial pull and periodic pull. Clear sync snapshots when preparing an owner. Six new checks reproduce stale responses with a synthetic browser. Full CI pending. Quota failure, session transition UI and real-device checks remain open.
+
+## FND-01 explicit account changes under quota (2026-12-14)
+
+Stage private state before explicit sign-in, sign-up and sign-out; a failed storage copy stops the request rather than allowing another account to inherit the data. Retry after storage is freed. This does not solve an expired cookie or offline/cross-tab races during the transition. Full CI and real-browser checks pending.

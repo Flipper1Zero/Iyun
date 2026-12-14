@@ -43,15 +43,20 @@
   }
   // a browser holds one account's data at a time, if a different account signs in, the previous person's synced keys are removed before anything is pulled down
   function stashPrivate(owner) {
+    let complete = true;
     LOCAL_PRIVATE.forEach((k) => {
       const v = localStorage.getItem(k);
       try {
         if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
         localStorage.removeItem(k);
       } catch {
-        // storage is full: leave this key where it is rather than lose it, the sign-out still goes through
+        complete = false;
       }
     });
+    return complete;
+  }
+  function storageError() {
+    return Error('There is not enough browser storage to safely change accounts. Free some space and try again.');
   }
   // the session ended without a sign-out (cookie expired, ended on the server): the signed-in account's synced keys and private keys are set aside the same way, so the next person on this browser starts clean and the same account finds its unsynced work again at its next sign-in
   function stashAll(owner) {
@@ -68,13 +73,16 @@
   function setAsideGuest(k) {
     const v = localStorage.getItem(k),
       slot = STASH + 'guest.' + k;
-    if (v == null) return;
+    if (v == null) return true;
     try {
       const had = localStorage.getItem(slot);
-      localStorage.setItem(slot, had == null || had === v ? v : mergePrivate(k, had, v).value);
+      const merged = had == null || had === v ? { value: v } : mergePrivate(k, had, v);
+      if (merged.spill != null) return false;
+      localStorage.setItem(slot, merged.value);
       localStorage.removeItem(k);
+      return true;
     } catch {
-      // storage is full: the live copy stays where it is rather than being lost
+      return false;
     }
   }
   // with no account signed in the guest's own data comes back to where the guest uses it
@@ -159,8 +167,8 @@
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
     if (previous && previous !== user.id) {
+      if (!stashPrivate(previous)) throw storageError();
       keys().forEach((k) => localStorage.removeItem(k));
-      stashPrivate(previous);
     }
     snapshots.clear();
     localStorage.setItem('iyun.cloud.owner', user.id);
@@ -392,51 +400,71 @@
   cloud.confirmAdopt = async function (count) {
     return window.confirm('This browser has ' + count + ' saved study item' + (count === 1 ? '' : 's') + ' from before you signed in. Add them to this account? Choose Cancel to keep them aside on this device only.');
   };
-  // shared end of sign-in and sign-up: remember the user, sync their data, then listen for live events
-  async function startSession(user) {
-    // study data made on this browser before anyone signed in (a guest's: synced notes and cards and the device-private words, verb scores, golem chats) is only added to the account the person agrees to; declined data is kept aside on this device (iyun.stash.guest.*), never uploaded, never shown to the account, and comes back when no one is signed in
-    if (!localStorage.getItem('iyun.cloud.owner')) {
+  // set private data aside before the request changes the server session
+  async function authenticate(route, body) {
+    const owner = localStorage.getItem('iyun.cloud.owner');
+    let declined = false;
+    if (owner) {
+      if (cloud.user) await push();
+      if (!stashPrivate(owner)) {
+        restorePrivate(owner);
+        throw storageError();
+      }
+    } else {
       const guest = keys().concat(LOCAL_PRIVATE).filter((k) => localStorage.getItem(k) != null && !/^(iyun\.(theme|font|size)|iyun\.cloud\.)/.test(k));
       if (guest.length) {
-        let yes = true;
+        let yes;
         try {
           yes = await cloud.confirmAdopt(guest.length);
         } catch {
           yes = false;
         }
-        if (!yes) guest.forEach(setAsideGuest);
+        declined = !yes;
+        if (declined && !guest.every(setAsideGuest)) {
+          restoreGuest();
+          throw storageError();
+        }
       }
     }
-    cloud.user = user;
-    prepareOwner(user);
+    let data;
+    try {
+      data = await request(route, { method: 'POST', body: JSON.stringify(body) });
+    } catch (e) {
+      if (owner) restorePrivate(owner);
+      else if (declined) restoreGuest();
+      throw e;
+    }
+    prepareOwner(data.user);
+    cloud.user = data.user;
     await sync(true);
     connectEvents();
-    return user;
+    return data.user;
   }
-  cloud.signIn = async function (email, password) {
-    const data = await request('auth/signin', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    });
-    return startSession(data.user);
+  cloud.signIn = function (email, password) {
+    return authenticate('auth/signin', { email, password });
   };
-  cloud.signUp = async function (name, email, password, ageConfirmed) {
-    const data = await request('auth/signup', {
-      method: 'POST',
-      body: JSON.stringify({ name, email, password, ageConfirmed: ageConfirmed === true }),
-    });
-    return startSession(data.user);
+  cloud.signUp = function (name, email, password, ageConfirmed) {
+    return authenticate('auth/signup', { name, email, password, ageConfirmed: ageConfirmed === true });
   };
   // pushes any unsaved changes, ends the session, then clears this browser's synced data so the next person starts clean, reloads so the page forgets the old data
   cloud.signOut = async function () {
     await push();
     const owner = cloud.user?.id || localStorage.getItem('iyun.cloud.owner');
-    await request('auth/signout', { method: 'POST', body: '{}' });
+    if (owner && !stashPrivate(owner)) {
+      restorePrivate(owner);
+      throw storageError();
+    }
+    try {
+      await request('auth/signout', { method: 'POST', body: '{}' });
+    } catch (e) {
+      if (owner) restorePrivate(owner);
+      throw e;
+    }
     cloud.user = null;
     cloud.events?.close();
     cloud.events = null;
+    if (owner && !stashPrivate(owner)) throw storageError();
     keys().forEach((k) => localStorage.removeItem(k));
-    if (owner) stashPrivate(owner);
     localStorage.removeItem('iyun.cloud.owner');
     restoreGuest();
     location.reload();

@@ -30,6 +30,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
       delete store[k];
     },
   };
+  const authCalls = [];
   let me = null,
     putFail = false,
     reloaded = false;
@@ -38,6 +39,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     const reply = (status, data) => ({ ok: status < 400, status, json: async () => data });
     if (route === 'status') return reply(200, { ok: true, server: withServer });
     if (route === 'auth/me') return reply(200, { user: me });
+    if (route.startsWith('auth/')) authCalls.push(route);
     if (route === 'auth/signout')
       return signoutFails ? reply(500, { error: 'down' }) : ((me = null), reply(200, {}));
     if (route.startsWith('auth/signin')) return reply(200, { user: me });
@@ -91,6 +93,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
   vm.runInContext(src, ctx);
   return {
     handlers,
+    authCalls,
     putFails: (v) => (putFail = v),
     cloud: () => win.IYUN_CLOUD,
     setMe: (u) => (me = u),
@@ -456,9 +459,10 @@ for (const agree of [true, false]) {
   ok("declining twice keeps both guests' words", kept.join() === 'w1,w2');
 }
 {
-  // storage full while setting guest data aside, the live copy stays, nothing is lost, and sign-in still completes
+  // a declined guest adoption must not change the server session if storage is full
   const st = { 'iyun.daf.notes': '{"g":1}', 'iyun.words.v1': '[{"id":"w1"}]' };
-  const b = browser(st, { quota: (k) => k.startsWith('iyun.stash.guest.') }),
+  let full = true;
+  const b = browser(st, { quota: (k) => full && k === 'iyun.stash.guest.iyun.words.v1' }),
     c = b.cloud();
   await c.ready;
   c.confirmAdopt = async () => false;
@@ -470,13 +474,17 @@ for (const agree of [true, false]) {
     threw = true;
   }
   ok(
-    'quota: sign-in completes even when the guest data cannot be set aside',
-    !threw && c.user && c.user.id === 'user-a'
+    'quota: sign-in is refused before the server session changes',
+    threw && !c.user && !st['iyun.cloud.owner'] && !b.authCalls.includes('auth/signin')
   );
   ok(
     'quota: the guest data is not destroyed (the live copies remain)',
     st['iyun.daf.notes'] === '{"g":1}' && st['iyun.words.v1'] === '[{"id":"w1"}]'
   );
+  full = false;
+  await c.signIn('x', 'y');
+  ok('quota: retry keeps declined data out of the account', c.user === A &&
+    !st['iyun.daf.notes'] && !st['iyun.words.v1'] && st['iyun.stash.guest.iyun.words.v1'] === '[{"id":"w1"}]');
 }
 {
   // storage full during sign-out, private data stays on the device rather than being dropped
@@ -496,11 +504,38 @@ for (const agree of [true, false]) {
     threw = true;
   }
   ok(
-    'quota at sign-out: the account words are not lost',
-    !threw &&
-      (st['iyun.words.v1'] === '[{"id":"mine"}]' ||
-        st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]')
+    'quota at sign-out: the session and words are retained',
+    threw && c.user === A && st['iyun.cloud.owner'] === A.id &&
+      st['iyun.words.v1'] === '[{"id":"mine"}]' && !b.authCalls.includes('auth/signout')
   );
+  full = false;
+  await c.signOut();
+  ok('quota at sign-out: retry clears the live data and preserves the account copy',
+    !c.user && !st['iyun.cloud.owner'] && !st['iyun.words.v1'] &&
+    st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]');
+}
+{
+  const st = {};
+  let full = false;
+  const b = browser(st, { quota: (k) => full && k.startsWith('iyun.stash.') }),
+    c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  await c.signIn('x', 'y');
+  st['iyun.words.v1'] = '[{"id":"a"}]';
+  b.setMe(B);
+  full = true;
+  let threw = false;
+  try { await c.signIn('x', 'y'); } catch { threw = true; }
+  ok('quota at direct switch: A retains ownership and no new sign-in is sent',
+    threw && c.user === A && st['iyun.cloud.owner'] === A.id &&
+    st['iyun.words.v1'] === '[{"id":"a"}]' &&
+    b.authCalls.filter((r) => r === 'auth/signin').length === 1);
+  full = false;
+  await c.signIn('x', 'y');
+  ok('quota at direct switch: retry isolates A words from B', c.user === B &&
+    st['iyun.cloud.owner'] === B.id && !st['iyun.words.v1'] &&
+    st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"a"}]');
 }
 {
   // session transitions: a signs in, the session expires, b signs in on the same browser, then a returns, and nobody sees another person data
