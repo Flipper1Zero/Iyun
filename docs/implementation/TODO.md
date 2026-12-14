@@ -8,7 +8,7 @@ What is left of the master plan, and what each item is waiting for. The tracker 
 - Teaching board: connect sources to the board, save and reopen several boards.
 - Journal (LRN-11): the knowledge map, links from entries to texts.
 - Test preparation (LRN-07): question sessions with a key and rubric, response history, printable pack.
-- Daily hub (LRN-10): Daf Yomi readings after 2027-06-07 are empty in the saved calendar, refresh the snapshot.
+- Daily hub (LRN-10): Daf Yomi readings stop on 2027-06-07 because the source (Sefaria calendar) publishes nothing after the current cycle ends, checked live on 2026-12-14, so a refresh does not help. The next cycle starts with Berakhot, to be added from the source when it publishes it, or by a rule the owner approves.
 - FND-01 device settings split, FND-02 versioned gateway.
 - Reviewer queue page.
 - Check the unverified findings in `HANDOFF.md` before fixing any of them.
