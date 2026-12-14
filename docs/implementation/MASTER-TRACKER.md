@@ -136,3 +136,7 @@ A device-local first-visit invitation is shown automatically without blocking th
 ## FND-05 audit follow-up
 
 Prior Chromium home suite passed 45/45; full CI blocked by sepia welcome contrast. Explicit theme-resistant foreground, actual search/library/preview exercises, role-specific prompts, dictionary definition display, reader note input bridge and desktop traversal added. Full CI pending.
+
+## FND-05 lookup and bookmark-test follow-up
+
+CI 49333321998: sepia contrast passed; desktop tour passed. Mobile lookup timed out on a word without a definition. Select a real daf word with a built-in glossary entry and show its definition even without optional lexicon shards. Assert matching glossary text. Bookmark sync test now retries only navigation-destroyed execution contexts; existing add/remove assertions retained. Full CI pending.

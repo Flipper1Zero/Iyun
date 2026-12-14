@@ -173,12 +173,19 @@
       if (index === 2) {
         if (document.body.classList.contains('reading-mode')) window.IYUN_PANES?.select('gemara');
         practice('Look up a word', async () => {
-          const word = document.querySelector('#colMain .w');
+          const glossary = window.IYUN_GLOSSARY;
+          const word = [...document.querySelectorAll('#colMain .w')].find(n => glossary?.find(n.textContent));
           if (!word || !window.IYUN_LEX) throw Error('not ready');
-          await window.IYUN_LEX.show(word);
-          const meanings = [...document.querySelectorAll('.lex-card .lex-def, .lex-card .lex-gloss')].map(n => n.textContent.trim()).filter(Boolean);
-          status.textContent = meanings.length ? 'Dictionary lookup: ' + word.textContent.trim() + ' — ' + meanings[0] : 'No definition is available for this word right now.';
-          window.IYUN_LEX.close();
+          const entry = glossary.find(word.textContent);
+          // the built-in glossary is available even when the optional dictionary shards are absent
+          status.textContent = 'Dictionary lookup: ' + word.textContent.trim() + ' — ' + entry.en + ' (Iyun starter glossary)';
+          try {
+            await window.IYUN_LEX.show(word);
+            const card = document.querySelector('.lex-card:not([hidden])');
+            const definition = card?.querySelector('.lex-def')?.textContent.trim();
+            const qualifier = card?.querySelector('.lex-note')?.textContent.trim();
+            if (definition) status.textContent += ' · Dictionary: ' + definition + (qualifier ? ' (' + qualifier + ')' : '');
+          } finally { window.IYUN_LEX.close(); }
         });
         practice('Next phrase', () => {
           const r = window.IYUN_READER;

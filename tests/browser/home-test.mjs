@@ -97,6 +97,14 @@ try {
   ok('phrase exercise runs', /Moved/.test(await demo.locator('.tour-practice-status').textContent()));
   await demo.getByRole('button',{name:'Look up a word',exact:true}).click();
   await demo.waitForFunction(() => document.querySelector('.tour-practice-status')?.textContent.includes('Dictionary lookup:'));
+  ok('dictionary demo shows a real glossary definition for a word on this daf', await demo.evaluate(() => {
+    const result = document.querySelector('.tour-practice-status').textContent;
+    return [...document.querySelectorAll('#colMain .w')].some(w => {
+      const entry = window.IYUN_GLOSSARY.find(w.textContent);
+      return entry && result.includes(w.textContent.trim() + ' — ' + entry.en);
+    });
+  }));
+  await demo.waitForFunction(() => ![...document.querySelectorAll('#iyunTour button')].find(b => b.textContent === 'Look up a word')?.disabled);
   await demo.locator('#iyunTour .tour-next').click();
   await demo.getByRole('button',{name:'Highlight a word',exact:true}).click();
   ok('actual daf has a temporary highlight', await demo.locator('#colMain .w[data-hl="yellow"]').count() > 0);
