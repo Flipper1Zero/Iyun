@@ -9,40 +9,93 @@ export function buildManifest(
   policy = process.env.IYUN_RIGHTS_POLICY || 'transition',
   overrides = loadOverrides(root)
 ) {
-  const dir = path.join(textsDir, 'b'),
-    books = {},
-    counts = { ship: 0, 'strip-en': 0, withhold: 0 };
-  for (const f of fs
-    .readdirSync(dir)
-    .filter((x) => x.endsWith('.json'))
-    .sort()) {
-    let rec;
-    try {
-      rec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-    } catch {
-      continue;
-    }
-    const slug = f.replace(/\.json$/, ''),
-      d = decideBook(rec, slug, policy, overrides);
-    counts[d.action]++;
-    books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
+  const dir = path.join(textsDir, 'b');
+  const books = Object.create(null), dafs = Object.create(null);
+  const counts = { ship: 0, 'strip-en': 0, withhold: 0 };
+  const read = (file) => {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!data || typeof data !== 'object' || Array.isArray(data))
+      throw Error('Invalid rights record: ' + file);
+    return data;
+  };
+  const records = new Map();
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+    records.set(f.slice(0, -5), read(path.join(dir, f)));
   }
-  // the gemara dafs come from names.json b/c they are not in texts/b
-  const dafs = {};
-  try {
-    const names = JSON.parse(fs.readFileSync(path.join(textsDir, 'names.json'), 'utf8'));
-    for (const [title, file] of Object.entries(names.dafs || {})) {
-      let rec;
-      try {
-        rec = JSON.parse(fs.readFileSync(path.join(textsDir, 'daf', file + '.json'), 'utf8'));
-      } catch {
-        continue;
-      }
-      const d = decideDaf(rec, policy, overrides['daf:' + title] || {});
-      counts[d.action]++;
-      dafs[title] = { file, action: d.action, layers: d.layers };
+  const names = read(path.join(textsDir, 'names.json'));
+  const bookIndex = names.books;
+  if (!bookIndex || typeof bookIndex !== 'object' || Array.isArray(bookIndex))
+    throw Error('Invalid books index');
+  for (const slug of Object.values(bookIndex))
+    if (typeof slug !== 'string' || !records.has(slug))
+      throw Error('Missing indexed book: ' + slug);
+
+  // Split records contain text, but their edition metadata belongs to the parent.
+  // Reconstruct the original edition for digest checks and inherit the decision
+  // for every part. Never treat a standalone part as an unlicensed outline.
+  const owners = new Map();
+  for (const [slug, rec] of records) {
+    if (!rec.parts) continue;
+    if (!rec.title || typeof rec.parts !== 'object' || Array.isArray(rec.parts))
+      throw Error('Invalid split book: ' + slug);
+    for (const part of new Set(Object.values(rec.parts))) {
+      if (typeof part !== 'string' || !records.has(part) || part === slug ||
+          records.get(part).parts || records.get(part).title ||
+          (owners.has(part) && owners.get(part) !== slug))
+        throw Error('Invalid or shared book part: ' + part);
+      owners.set(part, slug);
     }
-  } catch {}
+  }
+  for (const [slug, rec] of records) {
+    if (owners.has(slug)) continue;
+    if (!rec.title || typeof rec.title !== 'string')
+      throw Error('Orphan or malformed book record: ' + slug);
+    let edition = rec;
+    if (rec.parts) {
+      const he = Object.create(null), en = Object.create(null);
+      const keys = Array.isArray(rec.keys) ? rec.keys : Object.keys(rec.parts);
+      if (keys.length !== Object.keys(rec.parts).length ||
+          new Set(keys).size !== keys.length)
+        throw Error('Invalid split book keys: ' + slug);
+      for (const key of keys) {
+        const part = records.get(rec.parts[key]);
+        if (!part || !part.he || !Object.hasOwn(part.he, key))
+          throw Error('Missing split text: ' + slug + ' / ' + key);
+        he[key] = part.he[key];
+        if (part.en && Object.hasOwn(part.en, key)) en[key] = part.en[key];
+      }
+      edition = { ...rec, he, en: rec.hasEn ? en : null };
+    }
+    const d = decideBook(edition, slug, policy, overrides);
+    books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
+    counts[d.action]++;
+  }
+  for (const [part, parent] of owners) {
+    const d = books[parent];
+    books[part] = { ...d, parent };
+    counts[d.action]++;
+  }
+  const dafIndex = names.dafs ?? {};
+  if (typeof dafIndex !== 'object' || Array.isArray(dafIndex))
+    throw Error('Invalid daf index');
+  const dafDir = path.join(textsDir, 'daf');
+  const indexed = new Set();
+  for (const [title, file] of Object.entries(dafIndex)) {
+    if (typeof file !== 'string' || !/^[a-z0-9-]+$/i.test(file) || indexed.has(file))
+      throw Error('Invalid daf filename: ' + file);
+    indexed.add(file);
+    const rec = read(path.join(dafDir, file + '.json'));
+    if (!Array.isArray(rec.dapim) || rec.tractate !== title)
+      throw Error('Invalid daf record: ' + title);
+    const d = decideDaf(rec, policy, overrides['daf:' + title] || {});
+    counts[d.action]++;
+    dafs[title] = { file, action: d.action, layers: d.layers };
+  }
+  if (fs.existsSync(dafDir)) {
+    for (const f of fs.readdirSync(dafDir))
+      if (f.endsWith('.json') && !indexed.has(f.slice(0, -5)))
+        throw Error('Unindexed daf record: ' + f);
+  }
   return { policy, counts, books, dafs };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

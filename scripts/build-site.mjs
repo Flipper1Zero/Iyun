@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from './publish-policy.mjs';
-import { classify, policyAllows } from './rights-lib.mjs';
+import { classify, classifySentence, policyAllows } from './rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
 import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
@@ -156,22 +156,37 @@ function applyRights() {
       const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
       delete rec.en;
       delete rec.enV;
+      if (rec.parts) rec.hasEn = false;
       rec.enWithheld = true;
       writeDist(f, JSON.stringify(rec));
     }
   }
   // gemara daf files, a withheld tractate is removed from the site, a stripped one loses its translation layer
   const dafGone = new Set();
+  const policy = process.env.IYUN_RIGHTS_POLICY || 'transition';
   for (const [title, d] of Object.entries(m.dafs || {})) {
     const f = path.join(tdir, 'daf', d.file + '.json');
     if (d.action === 'withhold') {
       fs.rmSync(f, { force: true });
       dafGone.add(title);
-    } else if (d.action === 'strip-en' && fs.existsSync(f)) {
+    } else {
       const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
-      for (const dp of rec.dapim || []) dp.translations = [];
-      rec.enWithheld = true;
-      writeDist(f, JSON.stringify(rec));
+      let changed = false;
+      for (const dp of rec.dapim) {
+        if (d.action === 'strip-en') { dp.translations = []; changed = true; }
+        // Commentary English is an independent edition, not the Gemara translation.
+        for (const key of ['rashi', 'tosafot']) {
+          for (const c of dp[key] || []) {
+            if (c.en && !policyAllows(classifySentence(c.enCredit), policy)) {
+              delete c.en;
+              delete c.enCredit;
+              changed = true;
+            }
+          }
+        }
+      }
+      if (d.action === 'strip-en') rec.enWithheld = true;
+      if (changed) writeDist(f, JSON.stringify(rec));
     }
   }
   if (dafGone.size) {
