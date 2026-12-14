@@ -6,11 +6,21 @@ This page is the starting point for current development. It is an index, not a c
 | --- | --- |
 | Feature implementation and acceptance evidence | [Master tracker](implementation/MASTER-TRACKER.md) |
 | Repository cleanup and deployment integrity | [Maintenance audit](implementation/REPOSITORY-AUDIT.md) |
-| Next work and dependencies | [To do](implementation/TODO.md) |
+| Next work and dependencies | [Backlog](BACKLOG.md), [to do](implementation/TODO.md) |
 | Owner decisions and external blockers | [Blockers](implementation/BLOCKERS.md), [decisions](implementation/DECISIONS.md) |
 | Test evidence | [Test results](implementation/TEST-RESULTS.md), [GitHub Actions](https://github.com/Flipper1Zero/Iyun/actions) |
 | Deployment | [Release checklist](implementation/DEPLOY-READINESS.md), [deploy workflow](../.github/workflows/deploy.yml) |
 | Text rights and human review | [Licenses](LICENSES.md), [review guide](REVIEW.md), [needs review](NEEDS-REVIEW.md) |
+
+## Deployment
+
+| Item | State |
+| --- | --- |
+| Maintenance PR | Draft; not merged or deployed. |
+| Live version, feature flags and library verification | Not rechecked during maintenance. See the [dated deployment record](archive/STATUS.md#deployment-state-read-this-first) for previous checks. |
+| Real device and human editorial review | No new checks or approvals during maintenance. |
+
+Only update live status after checking the live site.
 
 ## Status terminology
 

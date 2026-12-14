@@ -16,7 +16,7 @@
 
 ## Development and design
 
-- [Current status](STATUS.md)
+- [Current status](STATUS.md) · [Backlog](BACKLOG.md)
 - [Feature tracker](implementation/MASTER-TRACKER.md)
 - [Repository maintenance](implementation/REPOSITORY-AUDIT.md)
 - [Deployment checklist](implementation/DEPLOY-READINESS.md)

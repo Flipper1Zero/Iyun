@@ -82,7 +82,7 @@
     "start": "node server.js",
     "dev:worker": "wrangler dev",
     "upload": "node scripts/upload-site.mjs",
-    "deploy": "npm run build:library && npm run verify && npm run verify:annotations && IYUN_PRODUCTION=1 npm run build:site && npm run build:release && wrangler deploy && IYUN_RELEASE_MANIFEST=.release-manifest.json npm run upload",
+    "deploy": "node -e \"console.error('Use the GitHub Deploy workflow from main. Local deployment is disabled.'); process.exit(1)\"",
     "start:public": "IYUN_SERVE_DIST=1 node server.js",
     "test:rights-manifest": "node scripts/rights-manifest-test.mjs",
     "test:tools": "node scripts/tools-test.mjs",

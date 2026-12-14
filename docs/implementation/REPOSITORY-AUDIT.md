@@ -6,7 +6,7 @@ Baseline: main at 9ca16b1 (548 tracked files, 47.2 MB uncompressed tracked conte
 
 - Rights manifest no longer silently skips malformed books or dafs. Split book parts inherit the parent's edition decision; orphan parts and dafs fail validation. Commentary English is filtered independently of Gemara English.
 - Local development server restricts static requests to browser assets. Public self-hosting uses a rights-filtered dist via `npm run start:public` (or NODE_ENV=production).
-- The npm deploy command explicitly runs the production rights gate before uploading.
+- The GitHub Deploy workflow runs the production rights gate before uploading. The local deploy command is now disabled under the supplied rules.
 - Synthetic regression checks added to CI.
 
 ## Second batch
@@ -24,7 +24,7 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 
 - Added a documentation index and a single status entry point. Archived the four early reports in `docs/archive/` without losing their historical findings.
 - Removed two byte-identical QA screenshot copies (477,036 bytes of checkout content); the capture descriptions point to their surviving images.
-- Shared the library build command across local builds, CI and deployment. The npm deploy command now assembles the production distribution once instead of first building a transition distribution and overwriting it. The manual deploy workflow also checks annotation validity before assembling the site.
+- Shared the library build command across local builds, CI and deployment. The manual workflow assembles the production distribution once. The manual deploy workflow also checks annotation validity before assembling the site.
 - No application or editorial content removed. CI must validate the shared build path.
 
 ## Rights manifest efficiency
@@ -41,7 +41,7 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 
 ## Release integrity and early tests
 
-- Added deterministic SHA-256 release manifests for exact production distribution contents, with checks for required files, invalid paths, symlinks, private editorial files and production rights policy. Both deploy entry points generate a manifest before deployment and verify it before the first upload request.
+- Added deterministic SHA-256 release manifests for exact production distribution contents, with checks for required files, invalid paths, symlinks, private editorial files and production rights policy. The manual workflow generates a manifest before deployment and verifies it before the first upload request.
 - Release manifest fixture suite passed 14 checks locally with Node 22; the committed blobs match the tested files. This is a local release integrity gate, not an atomic R2 activation protocol.
 - Rights and Chazarah tests now run before library generation rather than after it, so errors stop CI before the costly library build. New release fixtures also run there. No existing tests removed.
 
@@ -50,6 +50,13 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - The book reader and Gemara loader no longer load the 196,175-byte vendored FSRS scheduler. They create and list cards but do not grade them. The dedicated review page still uses FSRS. The shell still precaches the library so offline review remains available.
 - Added a regression to check both readers and the review page, and a reproducible static asset inventory command (`npm run inspect:assets`). The removed raw bytes are script-resource savings, not measured transfer or page-load time; on a fresh PWA install the service worker may still download the scheduler.
 - Bumped the shell version and regenerated its file fingerprints.
+
+## Rules check
+
+- Keep deployment restricted to main through the manual GitHub workflow; local deployment is disabled. No deploy has been run.
+- Restore the required backlog and deployment table, and record human decisions in NEEDS-REVIEW. Archive earlier evidence rather than losing it.
+- Existing maintenance branch predates the supplied rules; finish its corrections without rewriting history. New work uses separate draft PRs on claude/ branches. The current PR stays draft pending CI and review.
+- No new feature flags, paid service, reviewer approval, Hebrew wording or Torah source changes. Full formatting, browser and integration checks are pending; do not claim compliance beyond the checked scope.
 
 ## Remaining
 

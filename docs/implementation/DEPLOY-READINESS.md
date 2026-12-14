@@ -4,7 +4,7 @@ A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It
 
 ## Before the run
 
-- The pull request is merged, or you choose to deploy from the branch, and CI is green on that commit.
+- The pull request is merged to main and CI is green on that commit. Run only the GitHub Deploy workflow from main; the local deploy command is disabled.
 - The repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set. The old token that was meant to be revoked is revoked and the new one is in its place.
 - You accept migration 0011 (adds the `ai_spend` table, no data is changed). The workflow applies it.
 - Rights policy stays `allow-nc` in the workflow. The 196 editions with no stated license stay withheld until each is cleared in `scripts/rights-overrides.json`.
@@ -18,6 +18,6 @@ The deploy workflow builds a SHA-256 manifest outside the public distribution an
 
 ## After the run
 
-- Open the live site and compare the version in `sw.js` with the live one.
+- Open the live site and compare the version in `sw.js` with the live one. Check `/api/status`: classrooms on; sheet questions, co-teachers and grades off. Check that `/__upload` returns 404. If the host returns 429, do not dispatch another deploy.
 - Check search, one daf, the home page and a new page, such as the learning journal.
-- Report what was checked and what was not.
+- Run the live library verifier and feature-specific browser checks, including script errors. Record only actual live checks in `docs/STATUS.md`.
