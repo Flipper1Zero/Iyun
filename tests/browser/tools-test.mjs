@@ -119,6 +119,7 @@ try {
     await page.reload();
     await page.waitForSelector('#toolPanel:not([hidden])').catch(() => {});
     await page.evaluate(() => window.IYUN_OPEN_TOOL('flowcharts'));
+    await page.waitForSelector('.personal-flow');
     ok('the chart is still there after a reload', (await page.locator('.pflow-node').count()) === 3);
     await page.locator('.pflow-node').first().focus();
     await page.locator('.pflow-inspector button:has-text("Remove step")').click();
@@ -199,6 +200,8 @@ try {
   console.log('Conversation');
   {
     const { ctx, page, errors } = await openDaf('markup');
+    // The conversation module is deliberately loaded on demand.
+    await page.evaluate(() => window.IYUN_LOAD_STUDY_MODULE('golem'));
     await page.evaluate(() => {
       window.__calls = [];
       window.__fakeCloud = {
