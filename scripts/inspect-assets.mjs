@@ -1,4 +1,4 @@
-// Static asset baseline, not a network or browser timing measurement.
+// count files and raw bytes only, b/c this is not a network or browser timing measurement
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

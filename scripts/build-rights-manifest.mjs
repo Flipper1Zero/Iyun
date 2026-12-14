@@ -22,8 +22,7 @@ export function buildManifest(
   const readBook = (slug) => read(path.join(dir, slug + '.json'));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     const slug = f.slice(0, -5), rec = readBook(slug);
-    // Ordinary books can be classified on the first read. Keep only the
-    // decision and split metadata, not thousands of parsed text records.
+    // keep the edition decision after the first read, b/c holding or parsing the whole library again wastes memory and time
     records.set(slug, {
       title: rec.title,
       parts: rec.parts,
@@ -39,9 +38,7 @@ export function buildManifest(
     if (typeof slug !== 'string' || !records.has(slug))
       throw Error('Missing indexed book: ' + slug);
 
-  // Split records contain text, but their edition metadata belongs to the parent.
-  // Reconstruct the original edition for digest checks and inherit the decision
-  // for every part. Never treat a standalone part as an unlicensed outline.
+  // split records carry text but not edition metadata, so reconstruct the parent edition for its digest check and use its decision for every part, b/c a part must never ship as an outline without its own rights decision
   const owners = new Map();
   for (const [slug, rec] of records) {
     if (!rec.parts) continue;
@@ -70,7 +67,7 @@ export function buildManifest(
       const parts = new Map();
       for (const partSlug of new Set(Object.values(rec.parts))) {
         const part = readBook(partSlug);
-        // Extra keys are not covered by the parent's edition digest.
+        // reject extra keys b/c the parent edition digest doesnt cover them
         const expected = new Set(keys.filter((key) => rec.parts[key] === partSlug));
         for (const side of ['he', 'en']) {
           if (part[side] && (typeof part[side] !== 'object' || Array.isArray(part[side]) ||

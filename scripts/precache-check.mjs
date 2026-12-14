@@ -37,9 +37,7 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
     if (!set.has(u.replace(/^\//, ''))) fail(page + ' loads ' + u + ' but it is not precached');
   }
 }
-// The shell version must change whenever any precached file changes.
- // Record each file's Git-format content fingerprint for precise diagnostics.
- // This detects cache-version changes; it is not a publication/security signature.
+// keep a fingerprint of each precached file so a failed version check names the changed files, these are cache change checks and not rights or security signatures
 {
   const files = {};
   for (const f of [...list].sort()) {

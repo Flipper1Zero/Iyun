@@ -34,7 +34,7 @@ try {
   write('b/orphan.p1.json', { he: { x: ['unclassified'] } });
   assert.throws(() => buildManifest(tmp, 'open', {}), /Orphan/);
   fs.rmSync(path.join(tmp, 'b/orphan.p1.json'));
-  // Ordinary books retain their edition decisions without reading the text twice.
+  // count reads too, b/c the rights decisions must stay the same when the second read is removed
   write('b/ordinary.json', {
     title: 'Ordinary', he: ['Hebrew'], en: ['English'],
     heV: { title: 'Hebrew', license: 'CC0' },

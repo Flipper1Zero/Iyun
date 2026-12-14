@@ -154,7 +154,7 @@ const still = await page.evaluate(
 ok('offline repair failing does not delete the other saved files', still >= 1, String(still));
 await ctx.setOffline(false);
 ok('back online it repairs', /Repaired 1 file/.test(await check()));
-// A failed CacheStorage removal must leave the removal control usable.
+// a storage failure shouldnt leave the removal button disabled
 await page.evaluate(() => {
   const api = window.IYUN_PACKS;
   const remove = api.remove;

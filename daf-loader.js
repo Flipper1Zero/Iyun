@@ -237,7 +237,7 @@
     await load('text-layers.js');
     await load('gemara.js');
     await load('reading-progress.js');
-    // Readers create cards; the review page loads the full scheduler.
+    // the reader only makes cards, the review page loads the full scheduler when its needed
     await load('chazarah.js');
     await load('study-tools.js');
   }

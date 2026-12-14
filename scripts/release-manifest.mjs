@@ -19,7 +19,7 @@ function readFile(dir, key) {
   return fs.readFileSync(file);
 }
 
-// The manifest describes the exact bytes of a production distribution. It is kept outside dist.
+// keep the manifest outside dist so it doesnt become part of the release it describes
 export function buildReleaseManifest(dir) {
   if (!fs.lstatSync(dir).isDirectory()) throw Error('Release root must be a real directory');
   const entries = [];

@@ -308,7 +308,7 @@
       save(st);
       return e.id;
     }
-    // Legacy cards have no reliable creation timestamp. A tombstone blocks automatic re-import; a learner can still explicitly add the card again.
+    // old cards have no reliable creation time, so a deletion blocks automatic reimport but the learner can still add the card again
     function migrate() {
       var st = load(),
         now = clock(),
