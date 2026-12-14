@@ -128,7 +128,7 @@
     },
     // a chumash page: the hebrew with its verse numbers on the right, the translation facing it
     async chumash(host) {
-      const [he, rashi] = await Promise.all([sectionOf('Genesis', '1'), maybe(sectionOf('Rashi on Genesis', '1'))]);
+      const he = await sectionOf('Genesis', '1');
       if (!he.he.length) throw new Error('no text');
       const heCol = host.querySelector('.chumash-he'),
         enCol = host.querySelector('.chumash-en');
@@ -154,6 +154,7 @@
       }
       if (!enCol.childNodes.length) {
         host.classList.add('no-en');
+        const rashi = await maybe(sectionOf('Rashi on Genesis', '1'));
         if (rashi && rashi.he.length) {
           const note = document.createElement('p');
           note.className = 'chumash-rashi';
@@ -291,13 +292,8 @@
   fill(0);
   // if the library is slow or missing, the opening text already on the page is shown anyway
   setTimeout(() => stack.querySelectorAll('[data-preview]').forEach((h) => h.classList.add('is-ready')), 2500);
-  // load the others quietly once the page is idle, so the first turn already shows real text
-  const later = () => {
-    fill(1);
-    fill(2);
-  };
-  if (window.requestIdleCallback) window.requestIdleCallback(later, { timeout: 4000 });
-  else setTimeout(later, 1500);
+  // Each card already has its opening excerpt. Fetch the full book only when
+  // that card comes to the front; an idle homepage should not download hidden sefarim.
 
   // the stylesheet only hides these when motion is on and this script is running, and everything is shown again after a moment even if the observer never fires so nothing can stay hidden; whole groups are marked and not their items, b/c a grid that is drawn again later (after a language change for example) must still arrive
   (function reveal() {

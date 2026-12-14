@@ -89,12 +89,21 @@ try {
           // prevent external calls; audit local assets only
           await ctx.route('**/*',route=>route.request().url().startsWith(origin+'/') ? route.continue() : route.abort());
           await page.addInitScript(()=>{
-            window.auditMetrics={lcp:null,cls:0,longTasks:0,longTaskMs:0};
+            window.auditMetrics={lcp:null,cls:0,layoutShiftTotal:0,shifts:[],longTasks:0,longTaskMs:0};
+            let first=-1,last=-1,session=0;
             for(const type of ['largest-contentful-paint','layout-shift','longtask']){
               try { new PerformanceObserver(list=>{
                 for(const e of list.getEntries()){
                   if(type==='largest-contentful-paint') window.auditMetrics.lcp=e.startTime;
-                  if(type==='layout-shift'&&!e.hadRecentInput) window.auditMetrics.cls+=e.value;
+                  if(type==='layout-shift'&&!e.hadRecentInput) {
+                    const m=window.auditMetrics;
+                    m.layoutShiftTotal+=e.value;
+                    if(first<0||e.startTime-last>1000||e.startTime-first>5000){first=e.startTime;session=0;}
+                    session+=e.value;last=e.startTime;m.cls=Math.max(m.cls,session);
+                    m.shifts.push({at:e.startTime,value:e.value,sources:(e.sources||[]).map(s=>{
+                      const n=s.node;return {tag:n?.nodeName,id:n?.id||'',className:typeof n?.className==='string'?n.className.slice(0,120):'',from:[s.previousRect.x,s.previousRect.y,s.previousRect.width,s.previousRect.height],to:[s.currentRect.x,s.currentRect.y,s.currentRect.width,s.currentRect.height]};
+                    })});
+                  }
                   if(type==='longtask'){window.auditMetrics.longTasks++;window.auditMetrics.longTaskMs+=e.duration;}
                 }
               }).observe({type,buffered:true}); } catch {}
@@ -105,15 +114,17 @@ try {
           if(!response?.ok()) throw Error('Non-successful route '+route);
           let contentReady=null;
           if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); }
-          if(name==='book.html') { await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='book.html') { await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry')); contentReady=await page.evaluate(()=>performance.now()); }
           await page.waitForTimeout(1000);
           const metrics=await page.evaluate(()=>{
             const n=performance.getEntriesByType('navigation')[0], resources=performance.getEntriesByType('resource');
             return {...window.auditMetrics, domContentLoaded:n.domContentLoadedEventEnd, load:n.loadEventEnd, ttfb:n.responseStart,
               fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,
               requests:resources.length, transferBytes:resources.reduce((s,r)=>s+r.transferSize, n.transferSize),
-              decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize)};
+              decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize),
+              largestResources:resources.filter(r=>r.name.startsWith(location.origin+'/')).sort((a,b)=>b.transferSize-a.transferSize).slice(0,10).map(r=>({path:new URL(r.name).pathname,transferBytes:r.transferSize,decodedBytes:r.decodedBodySize,duration:r.duration}))};
           });
+          if(name==='book.html' && await page.locator('#bookText .retry').count()) throw Error('Book did not load: '+route);
           if (!Number.isFinite(metrics.domContentLoaded) || !Number.isFinite(metrics.load) ||
               metrics.requests < 1 || metrics.decodedBytes < 1 ||
               (['gemara.html','book.html'].includes(name) && !Number.isFinite(contentReady)))
@@ -125,7 +136,7 @@ try {
             await page.coverage.startCSSCoverage({resetOnNavigation:false});
             await page.reload({waitUntil:'load'});
             if(name==='gemara.html') await page.waitForSelector('#colMain .w', {state:'attached'});
-            if(name==='book.html') await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0);
+            if(name==='book.html') await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry'));
             // sample actual interactions without signing in or writing study data
             if(name==='index.html'){
               await page.evaluate(()=>window.IYUN_OPEN_SEARCH?.('Berakhot'));
