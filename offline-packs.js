@@ -549,7 +549,13 @@
         api
           .remove(title)
           .then(refresh)
-          .then(function () {
+          .catch(function (e) {
+            text.textContent = 'Could not remove the saved copy: ' +
+              String((e && e.message) || 'storage error').replace(/[.!?]?$/, '.') +
+              ' Try again.';
+            button.disabled = false;
+          })
+          .finally(function () {
             busy = false;
           });
         return;

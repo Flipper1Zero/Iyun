@@ -37,40 +37,34 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
     if (!set.has(u.replace(/^\//, ''))) fail(page + ' loads ' + u + ' but it is not precached');
   }
 }
-// sw.js has to be bumped (version) whenever a precached file changes, or returning visitors keep the old copy and can end up with old and new files mixed (it was forgotten once, for six changes in a row), scripts/sw-version.json holds the version and a hash of every precached file it was written for: a changed file without a new version fails here, after bumping version run: node scripts/precache-check.mjs --write
+// keep a fingerprint of each precached file so a failed version check names the changed files, these are cache change checks and not rights or security signatures
 {
-  const h = crypto.createHash('sha256');
+  const files = {};
   for (const f of [...list].sort()) {
     if (f === './' || f.startsWith('texts/') || f === 'sw.js') continue;
     const file = path.join(root, f);
-    if (fs.existsSync(file)) h.update(f + '\n').update(fs.readFileSync(file));
+    if (!fs.existsSync(file)) continue;
+    const bytes = fs.readFileSync(file);
+    files[f] = crypto.createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
   }
-  const hash = h.digest('hex');
   const version = /var VERSION = '([^']+)'/.exec(sw)[1];
   const recordFile = path.join(root, 'scripts/sw-version.json');
   const rec = fs.existsSync(recordFile) ? JSON.parse(fs.readFileSync(recordFile, 'utf8')) : null;
+  const previous = rec && rec.files && typeof rec.files === 'object' ? rec.files : {};
+  const changed = [...new Set([...Object.keys(files), ...Object.keys(previous)])]
+    .filter((f) => files[f] !== previous[f]);
   if (process.argv.includes('--write')) {
-    if (rec && rec.hash !== hash && rec.version === version) {
-      console.error(
-        'Bump VERSION in sw.js first (it is still ' + version + '), then run --write again.'
-      );
+    if (bad || (rec && rec.version === version && (rec.schema !== 2 || changed.length))) {
+      console.error('Fix precache errors and bump VERSION in sw.js before running --write.');
       process.exit(1);
     }
-    fs.writeFileSync(recordFile, JSON.stringify({ version, hash }, null, 2) + '\n');
+    fs.writeFileSync(recordFile, JSON.stringify({ schema: 2, version, files }, null, 2) + '\n');
     console.log('wrote scripts/sw-version.json for ' + version);
     process.exit(0);
   }
-  if (!rec) fail('scripts/sw-version.json is missing: run node scripts/precache-check.mjs --write');
-  else if (rec.hash !== hash)
-    fail(
-      'a precached file changed since sw.js ' +
-        rec.version +
-        ': bump VERSION in sw.js, then run node scripts/precache-check.mjs --write'
-    );
-  else if (rec.version !== version)
-    fail(
-      'sw.js says ' + version + ' but scripts/sw-version.json says ' + rec.version + ': run --write'
-    );
+  if (!rec || rec.schema !== 2) fail('scripts/sw-version.json needs a version 2 record: bump VERSION and run --write');
+  else if (changed.length) fail('precached files changed: ' + changed.join(', ') + '; bump VERSION and run --write');
+  else if (rec.version !== version) fail('sw.js and scripts/sw-version.json versions differ: run --write');
 }
 // a page marked noindex does not belong in the sitemap
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');

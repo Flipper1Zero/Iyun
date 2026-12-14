@@ -11,6 +11,8 @@ concurrency:
 
 jobs:
   deploy:
+    # dont start the job on another ref, b/c even an always step would otherwise reach cloudflare
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -33,7 +35,7 @@ jobs:
             library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-
             library-
       - name: Build the text library
-        run: npm run build:texts && npm run build:dapim && npm run build:titles && npm run build:commentary-index && npm run build:oshb && npm run build:search && npm run build:packs && npm run build:review-index && node scripts/build-calendar.mjs --snapshot
+        run: npm run build:library
       # jastrow from sefaria's public dump, fetch-jastrow stops if sefaria's own record of the version has no license, and it runs after the text build b/c that rewrites names.json and build-lexicon patches it
       - name: Build the Jastrow dictionary
         run: |
@@ -47,24 +49,29 @@ jobs:
           key: library-${{ hashFiles('scripts/build-*.mjs', 'catalog*.js') }}-${{ github.run_id }}
       - name: Verify the library (fails the deploy if any title would 404)
         run: npm run verify
+      - name: Verify Shakla v'Tarya annotations
+        run: npm run verify:annotations
       - run: npm run build:site
         env:
           IYUN_PRODUCTION: '1'
           # production never ships unstated-license editions (allow-nc withholds unknown, open also drops non-commercial)
           IYUN_RIGHTS_POLICY: allow-nc
+      - name: Record production distribution checksums
+        run: node scripts/release-manifest.mjs build dist "$RUNNER_TEMP/release-manifest.json"
       - name: Apply database migrations
         run: npx wrangler d1 migrations apply orbitdodge-mercava --remote
       - name: Deploy the Worker
         run: npx wrangler deploy
       # the upload route is only open while this one-off random key exists, and the next step removes it even if the upload fails
       - name: Upload the site files to R2 (temporary upload key)
+        id: upload
         run: |
           KEY=$(openssl rand -hex 32)
           echo "::add-mask::$KEY"
           printf '%s' "$KEY" | npx wrangler secret put UPLOAD_KEY
-          UPLOAD_KEY="$KEY" npm run upload
+          UPLOAD_KEY="$KEY" IYUN_RELEASE_MANIFEST="$RUNNER_TEMP/release-manifest.json" npm run upload
       - name: Close the upload route again
-        if: always()
+        if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure' || steps.upload.outcome == 'cancelled')
         run: echo y | npx wrangler secret delete UPLOAD_KEY || true
       - name: Verify the deployed host serves every file
         run: node scripts/verify-library.mjs --base="$SITE_URL"

@@ -16,7 +16,7 @@ The Hebrew text is never edited by any of this. Only the status fields of an ann
 
 `review.html` lists the dapim waiting on a person in the order of `annotations/review-priority.json` (Berakhot first, then Shabbat 2a to 20b, edit the file to change it). The site doesn't track readers so there is no usage data to sort by, the list is picked by hand. Run `npm run build:review-index` after any change to rebuild `annotations/index.json` and `annotations/review-state.json`.
 
-## Checking a daf with ChatGPT (or any AI)
+## Recording a machine-assisted check
 
 1. get the daf's draft + Hebrew: `node scripts/annotation-view.mjs` (or open it on `review.html?tractate=Yoma&daf=77a`)
 2. have the AI check each range against the Hebrew and write a result file
@@ -43,7 +43,7 @@ That only writes to the ledger. The daf stays a draft (the reader says "AI-check
 
 Open the daf on `review.html?tractate=...&daf=...`, mark every range Correct or Problem, then
 
-- all correct + your name + the confirm box -> download the sign-off file, a maintainer runs `npm run annotations:signoff -- file.json`
+- All correct: download the sign-off file. A registered human reviewer signs their own checked record with `npm run annotations:signoff -- file.json --key /path/to/private-key.pem`. The public key must be registered in `annotations/reviewers.json`; keep the private key outside the repository. Unsigned records are not eligible for public distribution.
 - any problem -> download the problem report, a maintainer runs `npm run annotations:record -- file.json` (kind `human-issues`) and fixes the draft
 
 ## Undoing a review

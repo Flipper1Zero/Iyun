@@ -100,6 +100,7 @@ ok(
   decideBook({ title: 'outline', outline: [] }, 's').action === 'ship'
 );
 const { classifySentence, decideDaf } = await import('./rights-lib.mjs');
+ok('no-derivatives credits are not mistaken for open or NC licenses', classifySentence('Edition · CC-BY-ND') === 'unknown' && classifySentence('Edition · CC-BY-NC-ND') === 'unknown' && classify('CC-BY-NC-ND') === 'unknown');
 ok(
   'a daf layer sentence is classified by its named licenses',
   classifySentence('Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA)') ===

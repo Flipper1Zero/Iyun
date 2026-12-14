@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 const OPEN = /^(public domain|pd|cc0|cc-by|cc-by-sa)$/i;
-const NC = /(^|[-\s])nc([-\s]|$)/i;
+const NC = /^cc-by-nc(?:-sa)?$/i;
 // 'open' | 'nc' | 'unknown' for one license string, a mixed text like 'A; B' is as restricted as its most restricted part
 export function classify(license) {
   const parts = String(license ?? '')
@@ -92,7 +92,7 @@ export function decideBook(rec, slug, policy = 'allow-nc', overrides = {}) {
 }
 
 // the gemara daf files (texts/daf/<file>.json) carry their editions as one sentence per layer in sources, for example 'vilna talmud (public domain), digitized on hebrew wikisource (cc-by-sa), ...', so the class of a layer is that of its most restricted named license, and a layer that names none is unknown
-const TOKEN = /public domain|\bCC0\b|\bCC-BY-NC(?:-SA|-ND)?\b|\bCC-BY-SA\b|\bCC-BY\b/gi;
+const TOKEN = /public domain|\bCC0\b|\bCC-BY(?:-[A-Z]+)*\b/gi;
 export function classifySentence(text) {
   const found = String(text || '').match(TOKEN) || [];
   if (!found.length) return 'unknown';

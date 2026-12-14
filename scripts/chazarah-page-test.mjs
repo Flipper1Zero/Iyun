@@ -103,6 +103,7 @@ await bp.addInitScript(() => {
 });
 await bp.goto(base + '/book.html?name=Bereishit&category=Tanach&ref=1');
 await bp.waitForTimeout(1500);
+ok('book reader does not initialize FSRS', await bp.evaluate(() => typeof window.FSRS === 'undefined'));
 await bp.click('#appsToggle').catch(() => {});
 await bp.click('[data-workspace-tool="touchquiz"]').catch(() => {});
 await bp.waitForSelector('text=Review in Chazarah', { timeout: 8000 }).catch(() => {});
@@ -126,6 +127,24 @@ if (hasTool) {
   );
 }
 ok('no script errors in the book reader', berrs.length === 0, berrs.join('|'));
+const dp = await ctx.newPage();
+const derrs = [];
+dp.on('pageerror', (e) => derrs.push(e.message));
+await dp.goto(base + '/gemara.html?tractate=Berakhot&daf=2a');
+await dp.waitForFunction(() => window.IYUN_CHAZARAH?.shared);
+ok('Gemara reader does not initialize FSRS', await dp.evaluate(() => typeof window.FSRS === 'undefined'));
+ok('Gemara reader can still create a card', await dp.evaluate(() => {
+  const z = window.IYUN_CHAZARAH.shared();
+  const card = z.addManual('Daf Q', 'Daf A', { ref: 'Berakhot 2a' }).card;
+  return !!z.load().cards[card.id];
+}));
+ok('no script errors in the Gemara reader', derrs.length === 0, derrs.join('|'));
+await page.reload();
+await page.waitForFunction(() => window.IYUN_CHAZARAH?.shared && window.FSRS);
+ok('review page uses the full scheduler for cards created in readers', await page.evaluate(() => {
+  const z = window.IYUN_CHAZARAH.shared();
+  return z.scheduler === 'fsrs' && Object.values(z.load().cards).some(c => c.front === 'Daf Q');
+}));
 await b.close();
 srv.close();
 console.log(fail ? fail + ' failed' : 'all passed');

@@ -1,5 +1,7 @@
 # Platform audit log
 
+> Historical record from December 2026. For current maintenance and feature status, see [STATUS.md](../STATUS.md). Statements about deployment, tests and publication below reflect their original dates, not current guarantees.
+
 Status words: **Implemented** (merged code), **Auto-tested** (`npm run test:*`), **Browser-tested** (driven in Chromium via Playwright), **Human verified** (a person on a real device), **Production deployed** (live on orbitdodge.com). Nothing below is human verified or production deployed.
 
 ## Per-category load audit (2026-12-07)
@@ -35,5 +37,5 @@ No page errors, failed requests or horizontal scroll in any of the 28 runs.
 | A4 | Nothing has been used on a real phone. | Blocked: no device |
 | A5 | Draft markup (`annotations/*.json`, status `draft`) is served in the public build. Each daf shows a "Draft · not reviewed" badge, but the text is public. Whether to withhold drafts is a policy decision. | Open, needs owner decision |
 | A6 | The tap-a-word dictionary is not built in `deploy.yml` (source is a 2.7 GB dump plus a license check, see `docs/DICTIONARY.md`), so production has no dictionary even after a deploy. | Open, needs owner decision |
-| A7 | Reload returns the reader to the top of the daf; the pane is remembered, the place is not. | Open, ranked first in `docs/BACKLOG.md` |
-| A8 | Katz-student pass (2026-12-07): citation search, navigation, phone reading, dictionary failure message and phone notes were checked and fixed; see `docs/STATUS.md`. Not a real-device test. | Done, A4 still blocked |
+| A7 | Reload returns the reader to the top of the daf; the pane is remembered, the place is not. | Open, ranked first in `docs/archive/BACKLOG.md` |
+| A8 | Katz-student pass (2026-12-07): citation search, navigation, phone reading, dictionary failure message and phone notes were checked and fixed; see `docs/archive/STATUS.md`. Not a real-device test. | Done, A4 still blocked |

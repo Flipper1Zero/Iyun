@@ -14,6 +14,14 @@ const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
   port = Number(process.env.PORT || 8000);
+// Keep source-mode development available, but make public self-hosting explicit.
+const publicOnly = process.env.IYUN_SERVE_DIST === '1' || process.env.NODE_ENV === 'production';
+const staticRoot = publicOnly ? path.join(root, 'dist') : root;
+if (publicOnly) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts', 'rights-manifest.json'), 'utf8'));
+  if (manifest.production !== true || !['allow-nc', 'open'].includes(manifest.policy))
+    throw Error('Build a rights-filtered dist before serving in production.');
+}
 const storeDir = process.env.IYUN_DATA_DIR || path.join(root, 'data');
 fs.mkdirSync(storeDir, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(path.join(storeDir, 'iyun.sqlite'));
@@ -1467,7 +1475,7 @@ function sendLibraryListing(res, pathname) {
   let listing;
   try {
     listing = libraryListing(
-      JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8')),
+      JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts', 'names.json'), 'utf8')),
       pathname
     );
   } catch {
@@ -1476,14 +1484,16 @@ function sendLibraryListing(res, pathname) {
   return send(res, 200, listing);
 }
 
-// never serve dotfiles, the database folder or our own source
+// Only browser assets are eligible in source mode. Private registry and ledger
+// files remain unavailable even when editorial preview data is present.
 function isBlockedPath(decoded) {
-  return (
-    decoded.includes('\0') ||
-    decoded.split('/').some((x) => x.startsWith('.') && x.length > 1) ||
-    decoded.startsWith('/data/') ||
-    decoded === '/server.js'
-  );
+  if (decoded.includes('\0') || decoded.includes('\\') ||
+      decoded.split('/').some((x) => x.startsWith('.'))) return true;
+  if (/^\/annotations\/(reviewers|review-ledger)\.json$/.test(decoded)) return true;
+  if (/^\/(fonts|icons|vendor|texts|annotations|punctuation|nikud)\//.test(decoded))
+    return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml)$/.test(decoded);
+  return decoded === '/server.js' ||
+    !/^\/[^/]+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/.test(decoded);
 }
 // streams a file from disk, head gets the headers only
 function sendFile(req, res, file) {
@@ -1534,10 +1544,14 @@ function staticFile(req, res, url) {
     decoded += '.html'; // so /about works without the extension
   else if (libraryPaths.has(decoded)) return sendLibraryListing(res, decoded);
   if (isBlockedPath(decoded)) return error(res, 404, 'Not found.');
-  const file = path.resolve(root, '.' + decoded);
+  const file = path.resolve(staticRoot, '.' + decoded);
   // stop path traversal out of the project folder
-  if (!file.startsWith(root + path.sep)) return error(res, 404, 'Not found.');
-  sendFile(req, res, file);
+  if (!file.startsWith(staticRoot + path.sep)) return error(res, 404, 'Not found.');
+  // Refuse symlinks that escape the public tree.
+  let real;
+  try { real = fs.realpathSync(file); } catch { return error(res, 404, 'Not found.'); }
+  if (!real.startsWith(fs.realpathSync(staticRoot) + path.sep)) return error(res, 404, 'Not found.');
+  sendFile(req, res, real);
 }
 http
   .createServer((req, res) => {

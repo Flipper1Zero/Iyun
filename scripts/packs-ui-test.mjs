@@ -154,6 +154,20 @@ const still = await page.evaluate(
 ok('offline repair failing does not delete the other saved files', still >= 1, String(still));
 await ctx.setOffline(false);
 ok('back online it repairs', /Repaired 1 file/.test(await check()));
+// a storage failure shouldnt leave the removal button disabled
+await page.evaluate(() => {
+  const api = window.IYUN_PACKS;
+  const remove = api.remove;
+  api.remove = async () => { throw Error('test storage failure'); };
+  window.restorePackRemove = () => { api.remove = remove; };
+});
+await page.click('#pc button:has-text("Remove offline copy")');
+await page.waitForFunction(() => /Could not remove/.test(document.querySelector('#pc .pack-status').textContent));
+ok('failed removal leaves the retry control enabled', await page.isEnabled('#pc .pack-button'));
+await page.evaluate(() => window.restorePackRemove());
+await page.click('#pc button:has-text("Remove offline copy")');
+await page.waitForFunction(() => document.querySelector('#pc .pack-button').dataset.action === 'save');
+ok('removal can be retried successfully', await page.isEnabled('#pc .pack-button'));
 ok('no script errors', errs.length === 0, errs.join('|'));
 await b.close();
 srv.close();

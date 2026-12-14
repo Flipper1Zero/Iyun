@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
+import { verifyReleaseManifest } from './release-manifest.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
   dist = process.env.IYUN_DIST || path.join(root, 'dist'),
   annotationsSrc = process.env.IYUN_ANNOTATIONS || path.join(root, 'annotations');
@@ -15,6 +16,11 @@ if (!base || !key) {
 if (!fs.existsSync(dist)) {
   console.error('dist/ is missing. Run: npm run build:site');
   process.exit(1);
+}
+const releaseFile = process.env.IYUN_RELEASE_MANIFEST;
+if (releaseFile) {
+  const release = verifyReleaseManifest(dist, JSON.parse(fs.readFileSync(releaseFile, 'utf8')));
+  console.log('Verified release', release.release);
 }
 const files = [];
 (function walk(d) {

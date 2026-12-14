@@ -49,3 +49,10 @@ Written 2026-12-09. Everything below is built, tested by machine, merged and (si
 ## Licenses of every text in the library (owner decision)
 
 `docs/LICENSES.md` (made by `node scripts/license-report.mjs --write`) lists the license each edition states: of 2071 records, 342 Hebrew and 136 English editions are CC-BY-NC (non-commercial), 162 Hebrew editions say `unknown` and 16 say nothing, and the rest are public domain, CC0, CC-BY or CC-BY-SA. Nothing was hidden or changed. Whether a non-commercial or unstated edition may stay on a public site is for the owner (and a lawyer) to decide; the site already shows the stated license next to each quoted passage.
+
+## Maintenance decisions (2026-12-14)
+
+- Owner/legal: non-open or unstated edition rights, permissions and any proposed publication-policy change remain owner decisions. Existing production policy is not changed by this work.
+- Owner: approval before any production deploy, release activation migration, R2 deletion or history rewrite. Deployment only from main through the manual workflow.
+- Teacher/Hebrew editor: no new Hebrew wording, Torah text enhancement or editorial approval was added in the maintenance batch. The existing review requirements remain in force.
+- Real devices: verify offline removal recovery, Chazarah and reader performance; browser tests do not establish real-phone behavior.

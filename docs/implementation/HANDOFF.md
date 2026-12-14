@@ -1,6 +1,6 @@
 # Handoff
 
-Branch: `claude/dreamy-thompson-1031br`. Read this, then MASTER-TRACKER.md (find your row), then only the plan section for that ID.
+Historical implementation notes. For current scope, consult [MASTER-TRACKER.md](MASTER-TRACKER.md) and [REPOSITORY-AUDIT.md](REPOSITORY-AUDIT.md).
 
 ## Done this session (batch 1: P0 safeguards)
 - FND-01 partial: private local words/verb scores isolated per account (`cloud.js`, `scripts/account-isolation-test.mjs`).
@@ -23,7 +23,7 @@ See BLOCKERS.md: approve AI limits, deploy Worker (apply additive migration 0011
 The Worker (limiter + budget) is tested against the real Worker code on local D1 via wrangler (`test:worker-ai`, in CI); only a live Cloudflare deploy is untested. Nothing deployed. No human review of any Torah material.
 
 ## Possible issues noticed during the comment audit (model output, not yet reproduced)
-Six Haiku readers went through every changed file and noted these. None has been reproduced or fixed, check each before acting.
+These are unverified audit observations. Reproduce each before changing the implementation.
 - chazarah.js migrate(): a deleted legacy card may come back on every load, because the tombstone is compared with the migration time (one script run found it, not yet confirmed in a browser).
 - gemara.js: `D.translations` is read without a fallback in several places, a daf with the list stripped by the rights gate may throw there (the loader normalizes it, so check that every path goes through the loader).
 - scripts/build-search-index.mjs writeIndex(): comment and code disagree about when the old index folder is removed.

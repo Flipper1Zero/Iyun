@@ -353,12 +353,27 @@ console.log('consolidation: book TouchQuiz cards, deletion, and merging two devi
     )
   );
   const id = Object.values(z.load().cards).find((c) => c.front === 'Q1').id;
+  const book = Object.values(z.load().cards).find((c) => c.front === 'What is teshuva?');
+  T = new Date(2026, 11, 13, 10, 30);
   z.remove(id);
+  z.remove(book.id);
+  T = new Date(2026, 11, 13, 10, 45);
   z.migrate();
   ok(
-    'a deleted migrated card does not come back when migration runs again',
-    !z.load().cards[id] && z.load().deleted[id]
+    'deleted legacy cards do not return on a later migration',
+    !z.load().cards[id] && z.load().deleted[id] &&
+      !z.load().cards[book.id] && z.load().deleted[book.id]
   );
+  s.m['iyun.daf.quiz.v1'] = JSON.stringify({
+    'Berakhot 2a': [{ segment: 1, question: 'Q1', answer: 'A1' },
+      { segment: 2, question: 'New from another device', answer: 'A2' }],
+  });
+  z.migrate();
+  ok('new legacy cards still migrate without restoring deleted cards',
+    !z.load().cards[id] && Object.values(z.load().cards).some((c) => c.front === 'New from another device'));
+  ok('a learner can explicitly add the deleted card again',
+    z.addManual('Q1', 'A1', { ref: 'Berakhot 2a', segment: '1' }).card.id === id &&
+      !!z.load().cards[id]);
   // two devices
   const a = mk(store()),
     b = mk(store());
