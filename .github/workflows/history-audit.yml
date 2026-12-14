@@ -1,0 +1,23 @@
+name: History audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/maintenance/history-audit.py
+      - .github/workflows/history-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - run: python3 scripts/maintenance/history-audit.py --self-test
+      - run: python3 scripts/maintenance/history-audit.py
