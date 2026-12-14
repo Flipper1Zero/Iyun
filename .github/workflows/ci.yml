@@ -118,10 +118,6 @@ jobs:
         run: npm run test:flowchart
       - name: Monthly Tehillim (logic and limits)
         run: npm run test:tehillim
-      - name: Welcome record (per account, choices, chapters by length)
-        run: npm run test:welcome
-      - name: Guided tour engine (order, skipping, pause, resume, completion)
-        run: npm run test:tour
       - name: Learning journal (cleaning, tags, search, streak)
         run: npm run test:journal
       - name: Test yourself (choosing, marking, weak cards, limits)
@@ -370,12 +366,6 @@ jobs:
         run: npm run test:flowchart-ui
       - name: Monthly Tehillim page (in a browser at phone width)
         run: npm run test:tehillim-ui
-      - name: Welcome screen (shown once, skip, start the tour, next chapter)
-        run: npm run test:welcome-ui
-      - name: Guided tour on the home page (steps, keyboard, pause, resume, exit)
-        run: npm run test:tour-ui
-      - name: Guided tour of the daf reader (every step, nothing marked, phone)
-        run: npm run test:tour-reader-ui
       - name: Learning journal page (write, tag, search, reload, delete)
         run: npm run test:journal-ui
       - name: Test yourself page (start, mark, result, review schedule untouched)

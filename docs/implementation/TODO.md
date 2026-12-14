@@ -42,4 +42,4 @@ Decision from the owner: no API key is used for now, so AI stays off and nothing
 
 ## From the owner's consolidated feedback brief
 
-See `REDESIGN-MAP.md` for each section and what is known. First: light theme, Hebrew amud labels, selection menu and dictionary popup audits, language control, marker-stroke rendering prototype, the tour engine.
+See `REDESIGN-MAP.md` for each section and what is known. First: light theme, Hebrew amud labels, selection menu and dictionary popup audits, language control, marker-stroke rendering prototype.
