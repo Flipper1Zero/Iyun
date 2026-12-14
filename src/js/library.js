@@ -32,6 +32,9 @@
       (lib.store = json('texts/names.json').then(function (s) {
         lib.names = s;
         return s;
+      }).catch(function (error) {
+        lib.store = null;
+        throw error;
       }))
     );
   };
@@ -56,32 +59,36 @@
   lib.hasBook = async function (title) {
     return !!(await lib.load()).books[title];
   };
+  // Share in-flight and successful requests, but allow a failed request to be retried.
+  function cached(map, key, load) {
+    if (!map.has(key)) {
+      const pending = Promise.resolve().then(load).catch(error => {
+        if (map.get(key) === pending) map.delete(key);
+        throw error;
+      });
+      map.set(key, pending);
+    }
+    return map.get(key);
+  }
   lib.book = async function (title) {
     const s = await lib.load();
     if (!s.books[title]) throw Error('This title is not in the open text library.');
-    if (!lib.books.has(title)) lib.books.set(title, json('texts/b/' + s.books[title] + '.json'));
-    return lib.books.get(title);
+    return cached(lib.books, title, () => json('texts/b/' + s.books[title] + '.json'));
   };
   // typed links for a book (texts/related/<slug>.json, see scripts/build-related.mjs), or null when there is none
   lib.related = async function (title) {
     const s = await lib.load();
     if (!s.books[title]) return null;
     if (!lib.relatedShards) lib.relatedShards = new Map();
-    if (!lib.relatedShards.has(title))
-      lib.relatedShards.set(
-        title,
-        fetch('texts/related/' + s.books[title] + '.json').then((r) => (r.ok ? r.json() : null))
-      );
-    try {
-      return await lib.relatedShards.get(title);
-    } catch (e) {
-      lib.relatedShards.delete(title);
-      throw e;
-    }
+    return cached(lib.relatedShards, title, async () => {
+      const r = await fetch('texts/related/' + s.books[title] + '.json');
+      if (r.status === 404) return null;
+      if (!r.ok) throw Error('Could not load related sources');
+      return r.json();
+    });
   };
   async function part(name) {
-    if (!lib.parts.has(name)) lib.parts.set(name, json('texts/b/' + name + '.json'));
-    return lib.parts.get(name);
+    return cached(lib.parts, name, () => json('texts/b/' + name + '.json'));
   }
   function flat(v, out = []) {
     if (typeof v === 'string') {
