@@ -20,4 +20,12 @@ The deploy workflow builds a SHA-256 manifest outside the public distribution an
 
 - Open the live site and compare the version in `sw.js` with the live one. Check `/api/status`: classrooms on; sheet questions, co-teachers and grades off. Check that `/__upload` returns 404. If the host returns 429, do not dispatch another deploy.
 - Check search, one daf, the home page and a new page, such as the learning journal.
-- Run the live library verifier and feature-specific browser checks, including script errors. Record only actual live checks in `docs/STATUS.md`.
+- The workflow verifies every file in the production release manifest, hashes the live names index, rights manifest and service worker, and requires 404 for known source text files omitted from the build. It cannot prove that unknown historical R2 keys or browser caches are gone; atomic activation remains required.
+- Run feature-specific browser checks, including script errors. Record only actual live checks in `docs/STATUS.md`.
+
+
+## Atomic release operations (#164)
+
+Require the local Worker/R2 integration and full production capacity checks. Retention requires one complete stored copy per release plus legacy objects. Stage costs include one HEAD and at most one PUT per file, manifest and marker writes, paginated listing, and a pointer read per static request. Actual billing depends on account limits and traffic; obtain explicit approval before activation. No automatic retention deletion.
+
+If migration starts but the pointer is missing, preserve the bucket and freeze deploys. Never delete the migration marker or reopen legacy routing. An authorized operator must verify the most recent intended manifest, full stored object hashes, current rights and activation records, then repair the pointer under an exclusive maintenance window and verify live paths and withheld files. Do not restore an older pointer merely because it once served. Leave the service unavailable if safe recovery cannot be verified. Browser offline revocation remains a separate gate. These checks use local R2 only, not production.

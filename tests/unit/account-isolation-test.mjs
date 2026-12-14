@@ -14,13 +14,13 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false, quota = null } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null, corrupt = false } = {}) {
   const ls = {
     get length() {
       return Object.keys(store).length;
     },
     key: (i) => Object.keys(store)[i] ?? null,
-    getItem: (k) => (k in store ? store[k] : null),
+    getItem: (k) => (corrupt ? '{not json[' : (k in store ? store[k] : null)),
     setItem: (k, v) => {
       if (quota && quota(k, String(v)))
         throw Object.assign(new Error('quota'), { name: 'QuotaExceededError' });
@@ -30,6 +30,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
       delete store[k];
     },
   };
+  const authCalls = [];
   let me = null,
     putFail = false,
     reloaded = false;
@@ -38,11 +39,16 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     const reply = (status, data) => ({ ok: status < 400, status, json: async () => data });
     if (route === 'status') return reply(200, { ok: true, server: withServer });
     if (route === 'auth/me') return reply(200, { user: me });
+    if (route.startsWith('auth/')) authCalls.push(route);
     if (route === 'auth/signout')
       return signoutFails ? reply(500, { error: 'down' }) : ((me = null), reply(200, {}));
     if (route.startsWith('auth/signin')) return reply(200, { user: me });
     if (route.startsWith('state') && putFail && (o.method || 'GET') === 'PUT')
       return reply(503, { error: 'offline' });
+    if (route.startsWith('state') && stateReply) {
+      const data = await stateReply(o);
+      if (data) return reply(200, data);
+    }
     if (route.startsWith('state')) return reply(200, { items: [], value: null, ok: true });
     return reply(200, {});
   };
@@ -87,6 +93,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
   vm.runInContext(src, ctx);
   return {
     handlers,
+    authCalls,
     putFails: (v) => (putFail = v),
     cloud: () => win.IYUN_CLOUD,
     setMe: (u) => (me = u),
@@ -452,9 +459,10 @@ for (const agree of [true, false]) {
   ok("declining twice keeps both guests' words", kept.join() === 'w1,w2');
 }
 {
-  // storage full while setting guest data aside, the live copy stays, nothing is lost, and sign-in still completes
+  // a declined guest adoption must not change the server session if storage is full
   const st = { 'iyun.daf.notes': '{"g":1}', 'iyun.words.v1': '[{"id":"w1"}]' };
-  const b = browser(st, { quota: (k) => k.startsWith('iyun.stash.guest.') }),
+  let full = true;
+  const b = browser(st, { quota: (k) => full && k === 'iyun.stash.guest.iyun.words.v1' }),
     c = b.cloud();
   await c.ready;
   c.confirmAdopt = async () => false;
@@ -466,13 +474,17 @@ for (const agree of [true, false]) {
     threw = true;
   }
   ok(
-    'quota: sign-in completes even when the guest data cannot be set aside',
-    !threw && c.user && c.user.id === 'user-a'
+    'quota: sign-in is refused before the server session changes',
+    threw && !c.user && !st['iyun.cloud.owner'] && !b.authCalls.includes('auth/signin')
   );
   ok(
     'quota: the guest data is not destroyed (the live copies remain)',
     st['iyun.daf.notes'] === '{"g":1}' && st['iyun.words.v1'] === '[{"id":"w1"}]'
   );
+  full = false;
+  await c.signIn('x', 'y');
+  ok('quota: retry keeps declined data out of the account', c.user === A &&
+    !st['iyun.daf.notes'] && !st['iyun.words.v1'] && st['iyun.stash.guest.iyun.words.v1'] === '[{"id":"w1"}]');
 }
 {
   // storage full during sign-out, private data stays on the device rather than being dropped
@@ -492,11 +504,38 @@ for (const agree of [true, false]) {
     threw = true;
   }
   ok(
-    'quota at sign-out: the account words are not lost',
-    !threw &&
-      (st['iyun.words.v1'] === '[{"id":"mine"}]' ||
-        st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]')
+    'quota at sign-out: the session and words are retained',
+    threw && c.user === A && st['iyun.cloud.owner'] === A.id &&
+      st['iyun.words.v1'] === '[{"id":"mine"}]' && !b.authCalls.includes('auth/signout')
   );
+  full = false;
+  await c.signOut();
+  ok('quota at sign-out: retry clears the live data and preserves the account copy',
+    !c.user && !st['iyun.cloud.owner'] && !st['iyun.words.v1'] &&
+    st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"mine"}]');
+}
+{
+  const st = {};
+  let full = false;
+  const b = browser(st, { quota: (k) => full && k.startsWith('iyun.stash.') }),
+    c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  await c.signIn('x', 'y');
+  st['iyun.words.v1'] = '[{"id":"a"}]';
+  b.setMe(B);
+  full = true;
+  let threw = false;
+  try { await c.signIn('x', 'y'); } catch { threw = true; }
+  ok('quota at direct switch: A retains ownership and no new sign-in is sent',
+    threw && c.user === A && st['iyun.cloud.owner'] === A.id &&
+    st['iyun.words.v1'] === '[{"id":"a"}]' &&
+    b.authCalls.filter((r) => r === 'auth/signin').length === 1);
+  full = false;
+  await c.signIn('x', 'y');
+  ok('quota at direct switch: retry isolates A words from B', c.user === B &&
+    st['iyun.cloud.owner'] === B.id && !st['iyun.words.v1'] &&
+    st['iyun.stash.user-a.iyun.words.v1'] === '[{"id":"a"}]');
 }
 {
   // session transitions: a signs in, the session expires, b signs in on the same browser, then a returns, and nobody sees another person data
@@ -529,6 +568,89 @@ for (const agree of [true, false]) {
     "transition 3: A returns and gets A's own work, not B's",
     st['iyun.daf.notes'] === '{"a":1}' && st['iyun.words.v1'] === '[{"id":"a"}]'
   );
+}
+
+for (const mode of ['pull', 'progress put', 'first sync']) {
+  const st = {};
+  let hold = false, release, started;
+  const pending = new Promise((resolve) => { started = resolve; });
+  const b = browser(st, {
+    stateReply: (o) => {
+      if (!hold || ((o.method === 'PUT') !== (mode === 'progress put'))) return null;
+      hold = false;
+      return new Promise((resolve) => {
+        release = resolve;
+        started();
+      });
+    },
+  });
+  const c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  if (mode !== 'first sync') await c.signIn('x', 'y');
+  if (mode === 'progress put') st['iyun.progress.test'] = '{"a":1}';
+  hold = true;
+  const oldSync = (mode === 'first sync' ? c.signIn('x', 'y') : c.sync()).then(
+    () => false,
+    () => true
+  );
+  await pending;
+  // the owner marker changes before the storage event reaches this tab
+  st['iyun.cloud.owner'] = B.id;
+  if (mode !== 'first sync') {
+    st['iyun.daf.notes'] = '{"b":1}';
+    st['iyun.progress.test'] = '{"b":1}';
+  }
+  release({ items: [{ key: 'iyun.daf.notes', value: { a: 1 } }], value: { a: 1 } });
+  ok('stale ' + mode + ': the old sync stops', await oldSync);
+  ok(
+    'stale ' + mode + ': the new account state is untouched',
+    mode === 'first sync'
+      ? st['iyun.daf.notes'] === undefined
+      : st['iyun.daf.notes'] === '{"b":1}' && st['iyun.progress.test'] === '{"b":1}'
+  );
+}
+
+{
+  // a verified expired session cannot lose its owner marker on a partial storage failure
+  const st = {'iyun.cloud.owner': A.id, 'iyun.daf.notes':'{"a":1}', 'iyun.words.v1':'[1]'};
+  const b = browser(st, {withServer:true, quota:k=>k==='iyun.stash.user-a.iyun.words.v1'});
+  const c=b.cloud();
+  await c.ready;
+  ok('expiry quota: recovery remains blocked and owner retained', c.storageBlocked && st['iyun.cloud.owner']===A.id);
+  ok('expiry quota: both live copies retained before removal', st['iyun.daf.notes']==='{"a":1}' && st['iyun.words.v1']==='[1]');
+  b.setMe(B);
+  let rejected=false;try{await c.signIn('x','y')}catch{rejected=true}
+  ok('expiry quota: no new session allowed while recovery blocked', rejected && !b.authCalls.includes('auth/signin'));
+  const retry=browser(st,{withServer:true});
+  await retry.cloud().ready;
+  ok('expiry quota: retry separates and preserves the old data', !st['iyun.cloud.owner'] && !st['iyun.daf.notes'] && !st['iyun.words.v1'] && st['iyun.stash.user-a.iyun.daf.notes']==='{"a":1}');
+}
+{
+  const st={'iyun.daf.notes':'{"guest":1}', 'iyun.stash.guest.iyun.daf.notes':'not json'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('guest restore: incompatible recovery copy and live value survive', st['iyun.daf.notes']==='{"guest":1}' && st['iyun.stash.guest.iyun.daf.notes']==='not json');
+}
+{
+  const st={'iyun.daf.notes':'{"live":1}','iyun.stash.user-a.iyun.daf.notes':'{"saved":1}'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  ok('account restore: conflicting synced recovery copy is retained', st['iyun.stash.user-a.iyun.daf.notes']==='{"saved":1}');
+}
+{
+  const st={'iyun.cloud.owner':A.id,'iyun.words.v1':'[2]','iyun.stash.user-a.iyun.words.v1':'[1]'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('expiry conflict: older recovery copy and current value are preserved', b.cloud().storageBlocked && st['iyun.words.v1']==='[2]' && st['iyun.stash.user-a.iyun.words.v1']==='[1]');
+}
+
+{
+  const b=browser({}, {withServer:true,corrupt:true});
+  await b.cloud().ready;
+  ok('corrupt owner marker: no infinite reload and recovery is blocked', !b.reloaded() && b.cloud().storageBlocked);
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

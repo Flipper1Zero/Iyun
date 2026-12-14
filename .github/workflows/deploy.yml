@@ -73,5 +73,5 @@ jobs:
       - name: Close the upload route again
         if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure' || steps.upload.outcome == 'cancelled')
         run: echo y | npx wrangler secret delete UPLOAD_KEY || true
-      - name: Verify the deployed host serves every file
-        run: node scripts/maintenance/verify-library.mjs --base="$SITE_URL"
+      - name: Verify the deployed release and withheld paths
+        run: node scripts/release/verify-release-host.mjs "$SITE_URL" dist "$RUNNER_TEMP/release-manifest.json"

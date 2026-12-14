@@ -38,3 +38,8 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 
 
 - **Review count follows signed approvals (2026-12-14)**: a recorded sign-off that the publication gate rejects still counts as a draft in the review queue. Nine generator fixture checks passed with a test double and four checks added to `test:publish-policy`. No service worker change (build script only). Not done: full CI and verification of release metadata after filtering. No new approvals.
+
+- **Maintenance baseline (2026-12-14)**: maintenance PRs merged; main `8da6b54` passed all nine CI jobs. No production release. Historical refs, raw-object secret scan, semantic dead-code audit and performance measurements remain open.
+- **Account sync (2026-12-14)**: guard in-flight state responses against account changes; six new regression checks. SW v219-sync-owner. Full CI pending; storage quota transitions still need a separate fix.
+
+- **Account storage (2026-12-14)**: reject explicit session changes when private data or declined guest data cannot be safely set aside. Keep the original account until retry where possible. SW v220-account-storage. Synthetic checks passed; real browser regression added. Session expiry, external sign-in and offline recovery still need a stronger state boundary.
