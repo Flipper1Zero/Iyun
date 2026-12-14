@@ -494,3 +494,7 @@ body[data-theme='night'] .mg-block .bk-he .verse-num,
 body[data-theme='night'] .mg-letter {
   color: #a9a698;
 }
+
+/* Keep the printed reader geometry from the first paint, before the edition
+   and its commentary arrive. The loading state uses the same heading footprint. */
+body[data-format='loading'] #bookTitle { min-height: calc(clamp(30px, 5vw, 46px) * 1.2 + 20px); }

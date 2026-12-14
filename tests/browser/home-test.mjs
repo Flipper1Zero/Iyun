@@ -184,6 +184,18 @@ try {
   ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);
   ok('the daf runs its commentary under the Gemara', (await page.locator('.daf-low').count()) === 2);
   await page.waitForFunction(() => document.querySelector('.daf-gem p').textContent.length > 120);
+  // Only the visible preview should request its books on an idle homepage.
+  const idle = await ctx.newPage();
+  await idle.goto(BASE + '/index.html');
+  await idle.waitForFunction(() => document.querySelector('.daf-gem p').textContent.length > 120);
+  await idle.waitForTimeout(4200);
+  const hidden = await idle.evaluate(() => {const b=window.IYUN_LIB;return ['Genesis','Rashi on Genesis','Mishneh Torah, Foundations of the Torah'].filter(t=>b.books.has(t));});
+  ok('idle home does not fetch books for hidden previews', hidden.length===0,hidden.join());
+  await idle.click('.stack-card[data-depth="0"] .stack-hit');
+  await idle.waitForFunction(() => window.IYUN_LIB.books.has('Genesis'));
+  await idle.waitForFunction(() => document.querySelectorAll('.chumash-he .vnum').length >= 3);
+  ok('selected preview still loads real Chumash text',true);
+  await idle.close();
   ok('the daf shows real text from the library', true);
   await page.click('.stack-card[data-depth="0"] .stack-hit');
   await page.waitForTimeout(700);
