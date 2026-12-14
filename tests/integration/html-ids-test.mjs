@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 let total = 0,
   failed = 0;
 // the icon sprite shell.js puts at the top of every page counts too, b/c getElementById finds the first match and a symbol named bookmark or sheet once shadowed the real button and heading of the same name
-const sprite = [...fs.readFileSync(path.join(root, 'shell.js'), 'utf8').matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
+const sprite = [...fs.readFileSync(clientPath(root, 'shell.js'), 'utf8').matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
 for (const f of pageFiles) {
   const html = fs
     .readFileSync(clientPath(root, f), 'utf8')

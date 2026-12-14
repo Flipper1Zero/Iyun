@@ -1,6 +1,6 @@
 // checks oshb-morph.js against the examples in the open scriptures table of morphology codes, and that unknown letters are reported
 import { createRequire } from 'module';
-const M = createRequire(import.meta.url)('../../oshb-morph.js');
+const M = createRequire(import.meta.url)('../../src/js/oshb-morph.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

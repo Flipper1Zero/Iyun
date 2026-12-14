@@ -1,3 +1,7 @@
 # Frontend sources
 
-HTML pages live in `pages/`, and stylesheets in `styles/`. The site builder and local development server preserve the flat public URLs. Offline pack and service worker fingerprints use those same URL keys. Update `scripts/client-paths.cjs` and the precache list when adding a page or stylesheet. JavaScript modules remain at the root until their module and loader references can move together.
+- `pages/`: HTML pages.
+- `styles/`: CSS stylesheets.
+- `js/`: browser JavaScript modules.
+
+The site builder and local development server preserve flat public URLs. The shared path map in `scripts/client-paths.cjs` is an explicit list of source files, not an unrestricted file server. Offline packs, metadata generation and service worker fingerprints use the same public keys. Update the map and precache list when adding a new browser file. The service worker itself remains at the root.

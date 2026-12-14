@@ -1,4 +1,6 @@
 // merges an annotation draft exported from the reader into annotations/<tractate>.json, every daf is validated against the real text first, and nothing is written if any fail, run: node scripts/import-annotation.mjs ~/Downloads/shakla-2b-draft.json [--check] (--check validates and reports without writing)
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -11,12 +13,12 @@ const update = JSON.parse(fs.readFileSync(input));
 if (update.schema !== 1 || !update.tractate || !update.dapim)
   throw Error('Invalid annotation export.');
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
 // berakhot's text is hand-built; every other tractate comes from the generated files
 let dapim, slug;
 if (update.tractate === 'Berakhot') {
   const built = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), built);
+  vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), built);
   dapim = built.window.IYUN_DAFS;
   slug = 'berakhot';
 } else {

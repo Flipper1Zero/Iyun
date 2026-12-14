@@ -68,7 +68,7 @@ async function user(name, keepToolsFolded = false) {
 }
 // the csv builder on its own
 {
-  const SH = require('../../shiur.js');
+  const SH = require('../../src/js/shiur.js');
   ok('a CSV cell with a comma or quote is quoted', SH.csvCell('A "B", C') === '"A ""B"", C"');
   ok(
     'a name that looks like a formula is defused',

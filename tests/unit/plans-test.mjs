@@ -1,8 +1,8 @@
 // learning plans: schedule, siyum date, standing against the plan, catch up pace, storage limits, run: node tests/unit/plans-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const P = require('../../plans.js');
-const C = require('../../learning-cycles.js');
+const P = require('../../src/js/plans.js');
+const C = require('../../src/js/learning-cycles.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

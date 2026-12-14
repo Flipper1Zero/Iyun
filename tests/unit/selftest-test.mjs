@@ -1,7 +1,7 @@
 // test yourself: choosing cards, marking, recording, weak cards, limits, run: node tests/unit/selftest-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const T = require('../../selftest.js');
+const T = require('../../src/js/selftest.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

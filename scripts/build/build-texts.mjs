@@ -1,4 +1,6 @@
 // builds the local text library from the open sefaria export dataset, output is texts/names.json (menu name to book lookup) and texts/b/<slug>.json (one file per book), usage: node scripts/build/build-texts.mjs [--only=Tanach,Mishnah,...] [--concurrency=8] [--refresh-names], hebrew comes from the sefaria merged version when there is one, else the first usable hebrew version, its license is recorded and shown to readers, english is only taken from versions with a reusable license (public domain, CC0, cc-by, cc-by-sa, or a non-commercial one, which is flagged)
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -147,8 +149,8 @@ async function pool(items, fn) {
   return results;
 }
 const win = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog.js'), 'utf8'), { window: win });
-vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog-directories.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'catalog.js'), 'utf8'), { window: win });
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'catalog-directories.js'), 'utf8'), {
   window: win,
 });
 const CAT = win.IYUN_CATALOG,

@@ -1,4 +1,6 @@
 // tests the daf yomi page: today's daf from the built calendar, learned state shared with the reader, streak, last-14-days, coming week run: node tests/browser/dafyomi-test.mjs (needs the built library + playwright, like the smoke test)
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -178,7 +180,7 @@ try {
       rows[2][0].includes(cal.mishnah[idx]),
       rows[2][0] + ' vs ' + cal.mishnah[idx]
     );
-    const CY = require('../../learning-cycles.js'),
+    const CY = require('../../src/js/learning-cycles.js'),
       nowD = new Date(DAY + 'T12:00:00'),
       nachToday = CY.nachYomi(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()),
       amudToday = CY.amudYomi(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
@@ -188,7 +190,7 @@ try {
         rows[1][0].includes(amudToday.cycleName + ' ' + amudToday.daf + amudToday.side),
       JSON.stringify([rows[0][0], rows[1][0], nachToday, amudToday])
     );
-    const JC = require('../../jewish-calendar.js'),
+    const JC = require('../../src/js/jewish-calendar.js'),
       jline = await page.$eval('#dyJewishDay', (e) => e.textContent),
       jobs = JC.observances(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
     ok(
@@ -198,7 +200,7 @@ try {
       jline
     );
     // the times panel: nothing is shown until a place is chosen, then the times come from zmanim.js, and the place stays on this device
-    const ZM = require('../../zmanim.js'),
+    const ZM = require('../../src/js/zmanim.js'),
       zNote = await page.$eval('#dyZmanimNote', (e) => e.hidden),
       zRows0 = await page.$$eval('#dyZmanimList li', (l) => l.length);
     ok(
@@ -231,7 +233,7 @@ try {
     ok('the place is kept in this browser', !!stored && /Asia\/Jerusalem/.test(stored), stored);
     ok(
       'and the sync leaves that key out',
-      /k !== 'iyun\.zmanim\.place'/.test(fs.readFileSync(path.join(root, 'cloud.js'), 'utf8'))
+      /k !== 'iyun\.zmanim\.place'/.test(fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8'))
     );
     await page.selectOption('#dyPlace', '__other');
     await page.fill('#dyLat', '95');

@@ -1,4 +1,6 @@
 // shows how many dapim are missing, drafted or reviewed, with --daf it prints that daf's words with their keys, for hand annotation, run: node scripts/annotation-worklist.mjs [--tractate=Berakhot] [--daf=2b] [--list=1]
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -10,9 +12,9 @@ const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => arg.replace(/^--/, '').split('='))
 );
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
 const handBuilt = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), handBuilt);
 const namesFile = path.join(root, 'texts/names.json');
 const names = fs.existsSync(namesFile) ? JSON.parse(fs.readFileSync(namesFile)) : null;
 if (names) fillBerakhotEnglish(root, names, handBuilt.window.IYUN_DAFS);

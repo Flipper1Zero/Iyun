@@ -1,9 +1,11 @@
 // rdr-04: hebrew search normalization (nfkc, abbreviation quotes, maqaf, punctuation word joins) and index version agreement, run: node tests/unit/search-normalize-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const S = createRequire(import.meta.url)(path.join(root, 'daf-search.js'));
+const S = createRequire(import.meta.url)(clientPath(root, 'daf-search.js'));
 let failed = 0,
   total = 0;
 function eq(name, got, want) {

@@ -1,4 +1,6 @@
 // builds texts/daf/<slug>.json: data for the vilna-style daf reader (gemara, rashi, tosafot and matching english) for every bavli tractate, and records the files in texts/names.json, run `npm run build:texts` first, since this reuses its rashi, tosafot and english book files, gemara hebrew: "Wikisource Talmud Bavli" (vilna text, cc-by-sa) from the open sefaria-export dataset, Rashi/Tosafot: "Vilna Edition" (public domain), english: the version build-texts picked, usage: node scripts/build/build-dapim.mjs [--only=Shabbat,Eruvin]
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -152,7 +154,7 @@ const credit = (v) =>
 const tractates = new Map(); // Sefaria title -> menu name
 const catalog = (() => {
   const w = {};
-  new Function('window', fs.readFileSync(path.join(root, 'catalog.js'), 'utf8'))(w);
+  new Function('window', fs.readFileSync(clientPath(root, 'catalog.js'), 'utf8'))(w);
   return w.IYUN_CATALOG;
 })();
 for (const g of catalog.Talmud)

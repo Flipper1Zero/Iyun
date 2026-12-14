@@ -3,6 +3,8 @@
 //   node scripts/draft-annotations.mjs --tractate=Berakhot --all --limit=10
 //   node scripts/draft-annotations.mjs --all --limit=10
 // results go to .cache/annotation-candidates and nowhere else, a person has to read them and import them with import-annotation.mjs, covering every word only proves the format is right, not that the labels are
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -38,10 +40,10 @@ const model =
     ? process.env.OPENAI_MODEL || 'gpt-4.1-mini'
     : process.env.CLOUDFLARE_AI_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
-vm.runInNewContext(fs.readFileSync(path.join(root, 'argument-cues.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'argument-cues.js'), 'utf8'), api);
 const built = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), built);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), built);
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json')));
 fillBerakhotEnglish(root, names, built.window.IYUN_DAFS);
 const allowed = new Set(['statement', 'proof', 'attack', 'defense', 'question', 'answer']);

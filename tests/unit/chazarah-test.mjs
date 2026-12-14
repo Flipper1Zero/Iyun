@@ -1,5 +1,7 @@
 // lrn-01: the chazarah review engine with the real vendored ts-fsrs, a fake storage and a controllable clock, run: TZ=America/New_York node tests/unit/chazarah-test.mjs (it sets TZ itself)
 process.env.TZ = 'America/New_York';
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -7,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
-const C = require(path.join(root, 'chazarah.js'));
+const C = require(clientPath(root, 'chazarah.js'));
 const ctx = vm.createContext({});
 ctx.globalThis = ctx;
 vm.runInContext(fs.readFileSync(path.join(root, 'vendor/ts-fsrs.umd.js'), 'utf8'), ctx);
@@ -327,7 +329,7 @@ console.log('storage failures');
 }
 console.log('consolidation: book TouchQuiz cards, deletion, and merging two devices');
 {
-  const P = require(path.join(root, 'progress.js'));
+  const P = require(clientPath(root, 'progress.js'));
   const s = store({
     'iyun.book.Rambam.Hilchot_Teshuva.1.touchquiz': JSON.stringify([
       { q: 'What is teshuva?', a: 'Returning' },
@@ -427,7 +429,7 @@ console.log('consolidation: book TouchQuiz cards, deletion, and merging two devi
 }
 console.log('ownership');
 {
-  const cloud = fs.readFileSync(path.join(root, 'cloud.js'), 'utf8');
+  const cloud = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');
   ok(
     'the store key is an iyun.* key and not on the device-only list, so it syncs with the account and is cleared on sign-out',
     C.KEY.startsWith('iyun.') && !/LOCAL_PRIVATE = \[[^\]]*chazarah/.test(cloud)

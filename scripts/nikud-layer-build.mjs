@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { plain, loose, lcs, tokens } from './nikud-align-lib.mjs';
 import { loadTractate, root } from './review-lib.mjs';
-const L = createRequire(import.meta.url)('../text-layers.js');
+const L = createRequire(import.meta.url)('../src/js/text-layers.js');
 // the words of a daf cut exactly like gemara.js cuts them (mishnah first, minus the paragraph's printed first word, then the gemara) so the keys match what the reader draws
 export function dafWords(d) {
   const letters = (s) => String(s || '').replace(/[^א-ת]/g, '');

@@ -1,10 +1,12 @@
 // res-01: typed links to related-source shards, uses scripts/fixtures/links-sample.csv (hand-written for this test, not a copy of any dataset)
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const R = createRequire(import.meta.url)(path.join(root, 'related.js'));
+const R = createRequire(import.meta.url)(clientPath(root, 'related.js'));
 let failed = 0,
   total = 0;
 const ok = (n, c, d = '') => {

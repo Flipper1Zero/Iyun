@@ -1,4 +1,6 @@
 // builds the index for searching every tractate at once (daf-search.js) into texts/search/, reads berakhot from daf-data.js and the rest from texts/daf/, so run it after build:dapim, run: node scripts/build/build-search-index.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const S = createRequire(import.meta.url)(path.join(root, 'daf-search.js'));
+const S = createRequire(import.meta.url)(clientPath(root, 'daf-search.js'));
 const out = path.join(root, 'texts', 'search');
 const CHUNK_SIZE = 8;
 // pairs of neighbouring words only get listed when both words are this common, b/c rare words already narrow a search well and listing every pair would make the index several times bigger
@@ -17,7 +19,7 @@ const PAIR_BUCKETS = 512;
 // each tractate in the order the bavli prints them, berakhot first
 export function loadTractates(rootDir = root) {
   const sandbox = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'daf-data.js'), 'utf8'), sandbox);
+  vm.runInNewContext(fs.readFileSync(clientPath(rootDir, 'daf-data.js'), 'utf8'), sandbox);
   const list = [{ title: 'Berakhot', he: 'ברכות', dapim: sandbox.window.IYUN_DAFS }];
   const namesFile = path.join(rootDir, 'texts', 'names.json');
   if (!fs.existsSync(namesFile)) return list;

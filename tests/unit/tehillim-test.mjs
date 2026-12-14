@@ -1,6 +1,6 @@
 // monthly tehillim: every psalm once, in order, and the short month, run: node tests/unit/tehillim-test.mjs
 import { createRequire } from 'node:module';
-const T = createRequire(import.meta.url)('../../tehillim.js');
+const T = createRequire(import.meta.url)('../../src/js/tehillim.js');
 let fail = 0;
 const ok = (n, c) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n);

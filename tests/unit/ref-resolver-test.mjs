@@ -1,12 +1,14 @@
 // fnd-04, the unified reference contract (exact / section / ambiguous / unavailable) checked over fixtures; run: node tests/unit/ref-resolver-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
-for (const f of ['catalog.js', 'daf-jump.js', 'book-cite.js']) require(path.join(root, f));
-const { resolve } = require(path.join(root, 'ref-resolver.js'));
+for (const f of ['catalog.js', 'daf-jump.js', 'book-cite.js']) require(clientPath(root, f));
+const { resolve } = require(clientPath(root, 'ref-resolver.js'));
 let failed = 0,
   total = 0;
 function want(q, status, firstRef, ctx) {

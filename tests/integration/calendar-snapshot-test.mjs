@@ -10,8 +10,8 @@ if (!fs.existsSync(file)) {
   process.exit(0);
 }
 const snap = JSON.parse(fs.readFileSync(file, 'utf8'));
-const C = require('../../learning-cycles.js');
-const CAL = require('../../jewish-calendar.js');
+const C = require('../../src/js/learning-cycles.js');
+const CAL = require('../../src/js/jewish-calendar.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

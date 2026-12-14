@@ -1,10 +1,12 @@
 // fnd-01: private browser state must not cross accounts, loads cloud.js in a vm with a fake browser, run: node tests/unit/account-isolation-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const src = fs.readFileSync(path.join(root, 'cloud.js'), 'utf8');
+const src = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');
 let failed = 0,
   total = 0;
 const ok = (n, c, d = '') => {

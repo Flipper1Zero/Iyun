@@ -1,4 +1,6 @@
 // tests the http api directly with no browser, by default it starts the node server on a temporary data folder, pass --base to point it at something else such as wrangler dev, so the worker and the node server are held to the same behaviour, run: node tests/integration/api-test.mjs [--base=http://localhost:8788 --admin-key=KEY]
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -1163,7 +1165,7 @@ try {
   }
   console.log('Device-only state keys');
   {
-    const source = fs.readFileSync(path.join(root, 'cloud.js'), 'utf8');
+    const source = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');
     const privateKeys = [...source.match(/const LOCAL_PRIVATE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)]
       .map((m) => m[1]);
     const denied = privateKeys.concat([

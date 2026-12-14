@@ -1,4 +1,6 @@
 // rdr-03 pilot: align a locally cloned dicta vocalized tractate with our canonical text and write a report, b/c the vocalized edition is cc by-sa with the version unstated so nothing from it is copied into the repository or the site, only counts and short gap excerpts of our text go in the report (see docs/implementation/LICENSING-RESEARCH.md); usage: node scripts/nikud-pilot.mjs Berakhot <path to dicta .txt> [--out .cache/nikud-berakhot.json]
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -17,7 +19,7 @@ const out = path.resolve(
 function ours() {
   if (tractate === 'Berakhot') {
     const w = {};
-    vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), { window: w });
+    vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), { window: w });
     return w.IYUN_DAFS;
   }
   const n = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8'));

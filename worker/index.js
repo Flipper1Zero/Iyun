@@ -1,10 +1,10 @@
 // cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in d1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the r2 bucket bound as site, keep the api behaviour in step with server.js
-import progress from '../progress.js';
+import progress from '../src/js/progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
 const { isSyncKey } = stateKeys;
-import shiur from '../shiur.js';
+import shiur from '../src/js/shiur.js';
 const enc = new TextEncoder();
 // small helpers: json responses, hex and base64url encoding, hashing and random tokens, invite codes: lowercase letters and digits with no look-alikes (no 0 o 1 l i) and no hyphen, so they are easy to read out and paste
 const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';

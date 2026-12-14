@@ -1,13 +1,15 @@
 // the typed chapter/verse cites for non-daf books (genesis 1:3, תהילים כג, mishnah brachot 2) resolve to the right book + numbering run: node tests/unit/book-cite-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
-require(path.join(root, 'catalog.js'));
-require(path.join(root, 'daf-jump.js'));
-const B = require(path.join(root, 'book-cite.js'));
+require(clientPath(root, 'catalog.js'));
+require(clientPath(root, 'daf-jump.js'));
+const B = require(clientPath(root, 'book-cite.js'));
 const J = globalThis.IYUN_DAF_JUMP;
 let failed = 0,
   total = 0;

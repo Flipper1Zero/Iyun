@@ -1,6 +1,6 @@
 // checks oshb-align.js: matching what the reader shows to the words of the grammar data, and giving nothing when they do not line up
 import { createRequire } from 'module';
-const A = createRequire(import.meta.url)('../../oshb-align.js');
+const A = createRequire(import.meta.url)('../../src/js/oshb-align.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import clientPaths from '../client-paths.cjs';
-const { clientPath, styleFiles, pageFiles } = clientPaths;
+const { clientPath, styleFiles, pageFiles, jsFiles } = clientPaths;
 import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from '../publish-policy.mjs';
 import { classify, classifySentence, policyAllows } from '../rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
@@ -49,7 +49,7 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
-for (const f of [...styleFiles, ...pageFiles]) {
+for (const f of [...styleFiles, ...pageFiles, ...jsFiles]) {
   if (fs.existsSync(path.join(root, f))) throw Error('Duplicate browser source: ' + f);
   put(f);
   files++;

@@ -1,8 +1,8 @@
 // reference checker: exact, partial and missing quotes, nikud and punctuation ignored, parts of a daf, other dapim, hostile text, run: node tests/unit/refcheck-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-globalThis.IYUN_DAF_SEARCH = require('../../daf-search.js');
-const R = require('../../refcheck.js');
+globalThis.IYUN_DAF_SEARCH = require('../../src/js/daf-search.js');
+const R = require('../../src/js/refcheck.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

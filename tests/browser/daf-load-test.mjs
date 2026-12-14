@@ -1,4 +1,6 @@
 // the daf reader must not wait for its files one after another, every request is held back 400 ms, like a slow connection, and the text has to show up in well under what ten requests in a row would take (they took 5 to 6 seconds), also: an alternate spelling of the tractate still gets its annotations, b/c the loader starts that request before it knows the spelling means berakhot
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -96,7 +98,7 @@ try {
     const vm = await import('node:vm');
     const grab = (f) => {
       const box = {};
-      vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), { window: box });
+      vm.runInNewContext(fs.readFileSync(clientPath(root, f), 'utf8'), { window: box });
       return JSON.stringify([box.IYUN_PALETTE, box.IYUN_DEFAULT_MARKS]);
     };
     ok(

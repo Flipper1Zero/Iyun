@@ -1,4 +1,6 @@
 // shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append-only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -10,7 +12,7 @@ export const ledgerFile = path.join(annDir, 'review-ledger.json');
 
 export function loadApi() {
   const api = {};
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
+  vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
   return api;
 }
 
@@ -18,7 +20,7 @@ export function loadApi() {
 export function loadTractate(tractate) {
   if (tractate === 'Berakhot') {
     const handBuilt = { window: {} };
-    vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
+    vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), handBuilt);
     return { slug: 'berakhot', dapim: handBuilt.window.IYUN_DAFS, edition: 'Berakhot (daf-data.js): Vilna Talmud, Hebrew Wikisource, via Sefaria export' };
   }
   const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));

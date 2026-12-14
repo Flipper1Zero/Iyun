@@ -1,6 +1,6 @@
 // flowchart workspace helpers: refs, titles, saved charts, outline, run: node tests/unit/flowchart-test.mjs
 import { createRequire } from 'node:module';
-const F = createRequire(import.meta.url)('../../flowchart.js');
+const F = createRequire(import.meta.url)('../../src/js/flowchart.js');
 let fail = 0;
 const ok = (n, c) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n);

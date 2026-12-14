@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
-const { BOOKS } = createRequire(import.meta.url)('../../oshb-align.js');
+const { BOOKS } = createRequire(import.meta.url)('../../src/js/oshb-align.js');
 const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../..', '.oshb-src');
 fs.mkdirSync(dest, { recursive: true });
 const base = 'https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/';

@@ -1,4 +1,6 @@
 // checks the typed daf jump parser (daf-jump.js): english + hebrew cites, the period + colon amud marks, other spellings for every tractate, and dapim out of range
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
@@ -6,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const src = fs.readFileSync(path.join(root, 'daf-jump.js'), 'utf8');
+const src = fs.readFileSync(clientPath(root, 'daf-jump.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(src, sandbox);
 const { parseDafJump, resolveTractate, tractates } = sandbox.window.IYUN_DAF_JUMP;

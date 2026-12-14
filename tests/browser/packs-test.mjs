@@ -12,7 +12,7 @@ const { clientPath } = clientPaths;
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
-const Packs = require(path.join(root, 'offline-packs.js'));
+const Packs = require(clientPath(root, 'offline-packs.js'));
 let failed = 0,
   total = 0;
 function ok(name, condition, detail = '') {

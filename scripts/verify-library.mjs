@@ -1,4 +1,6 @@
 // sanity check to run after a build, verifies the built library against the menu: every catalog title must open to real text, open to a collection whose volumes all resolve, or be explicitly marked unavailable, no menu entry should lead to a missing file, usage: node scripts/verify-library.mjs [--base=https://orbitdodge.com] (with --base it also head-checks every file on that host)
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -19,12 +21,12 @@ if (!fs.existsSync(path.join(textDir, 'names.json'))) {
 }
 const namesIndex = JSON.parse(fs.readFileSync(path.join(textDir, 'names.json'), 'utf8'));
 const win = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog.js'), 'utf8'), { window: win });
-vm.runInNewContext(fs.readFileSync(path.join(root, 'catalog-directories.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'catalog.js'), 'utf8'), { window: win });
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'catalog-directories.js'), 'utf8'), {
   window: win,
 });
 const lib = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'library.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'library.js'), 'utf8'), {
   window: lib,
   fetch: async () => {
     throw 0;

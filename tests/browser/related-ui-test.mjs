@@ -12,7 +12,7 @@ try {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const R = createRequire(import.meta.url)(path.join(root, 'related.js'));
+const R = createRequire(import.meta.url)(clientPath(root, 'related.js'));
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));
 const slug = names.books.Genesis;
 const built = R.buildEdges(

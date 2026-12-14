@@ -1,6 +1,6 @@
 // checks verb-drill.js: which verbs can be asked about and how the answer choices are made
 import { createRequire } from 'module';
-const D = createRequire(import.meta.url)('../../verb-drill.js');
+const D = createRequire(import.meta.url)('../../src/js/verb-drill.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

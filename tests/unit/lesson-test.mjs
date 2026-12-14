@@ -1,7 +1,7 @@
 // shiur builder: cleaning, order, time, the student copy never carries teacher only parts, templates, run: node tests/unit/lesson-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const S = require('../../lesson.js');
+const S = require('../../src/js/lesson.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

@@ -1,6 +1,6 @@
 // checks words.js (the 'my words' list): adding, duplicates, removing, the cap, junk in storage, and a csv that is safe to open
 import { createRequire } from 'module';
-const W = createRequire(import.meta.url)('../../words.js');
+const W = createRequire(import.meta.url)('../../src/js/words.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

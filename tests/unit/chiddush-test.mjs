@@ -1,7 +1,7 @@
 // chiddush builder: cleaning, saving, limits, text output, run: node tests/unit/chiddush-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const K = require('../../chiddush.js');
+const K = require('../../src/js/chiddush.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

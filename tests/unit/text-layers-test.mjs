@@ -1,6 +1,6 @@
 // the display-layer module: nothing mutates the canonical text, anchors are stable, toggles are independent, mismatches are shown, run: node tests/unit/text-layers-test.mjs
 import { createRequire } from 'node:module';
-const L = createRequire(import.meta.url)('../../text-layers.js');
+const L = createRequire(import.meta.url)('../../src/js/text-layers.js');
 let failed = 0,
   total = 0;
 const ok = (n, c, d = '') => {

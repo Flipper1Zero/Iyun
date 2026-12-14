@@ -1,4 +1,6 @@
 // marks a drafted daf as reviewed, recording who reviewed it and when, run: node scripts/review-signoff.mjs signoff.json, where the file looks like { tractate: 'Yoma', daf: '77a', reviewer: 'Name', reviewedAt: '2026-11-24' }, it refuses if the daf is not a draft, the reviewer name is missing, or the text no longer matches the draft, b/c a sign-off means a person really checked the ranges and explanations, so only run it for your own review
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { recordChecksum, signRecord, dafDigest } from './publish-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,12 +15,12 @@ const reviewer = String(signoff.reviewer || '').trim(),
 if (reviewer.length < 2) throw Error('A reviewer name is required.');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('reviewedAt must be YYYY-MM-DD.');
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
 // berakhot text is hand built, every other tractate comes from the generated files
 let dapim, slug;
 if (signoff.tractate === 'Berakhot') {
   const handBuilt = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
+  vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), handBuilt);
   dapim = handBuilt.window.IYUN_DAFS;
   slug = 'berakhot';
 } else {

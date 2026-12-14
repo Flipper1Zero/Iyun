@@ -1,5 +1,7 @@
 // prints json for a few dapim that still have no annotation: numbered hebrew words, the english lines and where each seems to sit in the hebrew, it is the input the drafting step works from, run: node scripts/annotation-batch-data.mjs --tractate=Berakhot --start=0 --limit=5
 //      node scripts/annotation-batch-data.mjs --tractate=Yoma --next=3   (next 3 with no annotation)
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -13,14 +15,14 @@ const args = Object.fromEntries(
 const tractate = args.tractate || 'Berakhot';
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json')));
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
-vm.runInNewContext(fs.readFileSync(path.join(root, 'argument-cues.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'argument-cues.js'), 'utf8'), api);
 const slug = tractate === 'Berakhot' ? 'berakhot' : names.dafs?.[tractate];
 if (!slug) throw Error('Unknown tractate: ' + tractate);
 let dapim;
 if (tractate === 'Berakhot') {
   const built = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), built);
+  vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), built);
   dapim = built.window.IYUN_DAFS;
   fillBerakhotEnglish(root, names, dapim);
 } else dapim = JSON.parse(fs.readFileSync(path.join(root, 'texts/daf', slug + '.json'))).dapim;

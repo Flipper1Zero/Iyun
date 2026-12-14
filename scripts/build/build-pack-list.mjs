@@ -18,7 +18,7 @@ const entryIn = (rootDir) => (rel) => {
 export function readerFiles(rootDir = root) {
   const html = fs.readFileSync(clientPath(rootDir, 'gemara.html'), 'utf8');
   const linked = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g)].map((m) => m[1]);
-  const loader = fs.readFileSync(path.join(rootDir, 'daf-loader.js'), 'utf8');
+  const loader = fs.readFileSync(clientPath(rootDir, 'daf-loader.js'), 'utf8');
   const loaded = [...loader.matchAll(/load\('([\w./-]+\.js)'\)/g)].map((m) => m[1]);
   const fonts = fs
     .readdirSync(path.join(rootDir, 'fonts'))

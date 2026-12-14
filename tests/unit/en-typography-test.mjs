@@ -1,4 +1,6 @@
 // checks when the translation strip bolds a literal part (en-typography.js) only splits on a clear marker, plain text is the answer whenever its not clear
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
@@ -7,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sandbox = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'en-typography.js'), 'utf8'), sandbox);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'en-typography.js'), 'utf8'), sandbox);
 const { splitEnDisplay } = sandbox.window.IYUN_EN_TYPO;
 
 let checks = 0;

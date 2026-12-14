@@ -1,4 +1,6 @@
 // checks every file in annotations/ against the text the reader actually shows, so a ranges file can't drift out of sync with the words, ci runs this too, run: node scripts/validate-annotations.mjs (or npm run verify:annotations)
+import clientPaths from '../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -6,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, 'annotation-data.js'), 'utf8'), api);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
 // berakhot's text is hand-built in daf-data.js; every other tractate is generated under texts/
 const handBuilt = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
+vm.runInNewContext(fs.readFileSync(clientPath(root, 'daf-data.js'), 'utf8'), handBuilt);
 const namesFile = path.join(root, 'texts/names.json');
 const names = fs.existsSync(namesFile) ? JSON.parse(fs.readFileSync(namesFile)) : null;
 const issues = [];

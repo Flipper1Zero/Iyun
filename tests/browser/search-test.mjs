@@ -1,4 +1,6 @@
 // tests the search across every tractate: the helpers in daf-search.js, the index build on a small made up library, the built index, + both search boxes driven from the keyboard run: node tests/browser/search-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,7 +12,7 @@ import { buildIndex, writeIndex } from '../../scripts/build/build-search-index.m
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
-const S = require(path.join(root, 'daf-search.js'));
+const S = require(clientPath(root, 'daf-search.js'));
 let failed = 0,
   total = 0;
 function ok(name, condition, detail = '') {

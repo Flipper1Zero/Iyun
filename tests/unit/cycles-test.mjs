@@ -1,10 +1,12 @@
 // tests learning-cycles.js (nach yomi and amud yomi): the documented examples of the schedules it copies, both cycle edges, and totals run: node tests/unit/cycles-test.mjs
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const C = createRequire(import.meta.url)(path.join(root, 'learning-cycles.js'));
+const C = createRequire(import.meta.url)(clientPath(root, 'learning-cycles.js'));
 let failed = 0,
   total = 0;
 function ok(name, condition, detail = '') {
