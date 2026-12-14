@@ -1,4 +1,4 @@
-// reference checker page in a browser: exact, partial, missing, wrong daf, unclear and unavailable references, nothing is guessed, run: node scripts/refcheck-ui-test.mjs
+// reference checker page in a browser: exact, partial, missing, wrong daf, unclear and unavailable references, nothing is guessed, run: node tests/browser/refcheck-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',

@@ -1,6 +1,6 @@
 // checks glossary.js (the starter glossary of common gemara words): well-formed entries and the matching used by the dictionary card
 import { createRequire } from 'module';
-const G = createRequire(import.meta.url)('../glossary.js');
+const G = createRequire(import.meta.url)('../../glossary.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

@@ -1,4 +1,4 @@
-// chiddush builder page in a browser: write, link a place, save, reload, copy, delete, phone width, run: node scripts/chiddush-ui-test.mjs
+// chiddush builder page in a browser: write, link a place, save, reload, copy, delete, phone width, run: node tests/browser/chiddush-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',

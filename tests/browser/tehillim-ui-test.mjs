@@ -1,4 +1,4 @@
-// study tools page and the home link to it, run: node scripts/tools-ui-test.mjs
+// monthly tehillim page in a browser: today, another day, link, phone width, run: node tests/browser/tehillim-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -46,32 +46,27 @@ page.on(
   'response',
   (r) => r.status() >= 400 && !/\/api\//.test(r.url()) && errs.push(r.status() + ' ' + r.url())
 );
-await page.goto(base + '/index.html');
-await page.waitForSelector('#toolGrid a');
-const link = page.locator('#tools .section-head a');
+await page.goto(base + '/tehillim.html');
 ok(
-  'the home heading link says all study tools',
-  (await link.textContent()).trim().startsWith('All study tools')
-);
-ok('and goes to the tools page', (await link.getAttribute('href')) === 'tools.html');
-await page.goto(base + '/tools.html');
-const hrefs = await page.$$eval('main a.tool', (as) => as.map((a) => a.getAttribute('href')));
-ok(
-  'every tool on the home grid is listed',
-  ['chavruta.html', 'notes.html', 'chavruta.html#chaburahs'].every((h) => hrefs.includes(h)) &&
-    hrefs.filter((h) => /tool=/.test(h)).length === 5,
-  hrefs.join()
+  'today shows a day and a reading',
+  /^Today is day \d+ of .+: Psalm/.test(await page.textContent('#th-today')),
+  await page.textContent('#th-today')
 );
 ok(
-  'the newer tools are listed',
-  ['flowchart.html', 'journal.html', 'bechina.html', 'board.html'].every((h) => hrefs.includes(h))
+  'the open link points at the book page',
+  /^book\.html\?name=Tehillim/.test(await page.getAttribute('#th-open', 'href'))
 );
-const broken = [];
-for (const h of new Set(hrefs.map((x) => x.split(/[?#]/)[0]))) {
-  const r = await page.request.get(base + '/' + h);
-  if (r.status() !== 200) broken.push(h);
-}
-ok('every listed page exists', broken.length === 0, broken.join());
+await page.selectOption('#th-day', '25');
+ok(
+  'day 25 is the first part of psalm 119',
+  /Day 25: Psalm 119, verses 1 to 96/.test(await page.textContent('#th-pick'))
+);
+await page.selectOption('#th-day', '30');
+ok('day 30 is psalms 145 to 150', /Psalms 145 to 150/.test(await page.textContent('#th-pick')));
+ok(
+  'the picked link follows',
+  (await page.getAttribute('#th-pick-open', 'href')).endsWith('ref=145')
+);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );

@@ -1,4 +1,4 @@
-// teaching board in a browser: draw, label, undo, reload, picture, phone width, run: node scripts/board-ui-test.mjs
+// teaching board in a browser: draw, label, undo, reload, picture, phone width, run: node tests/browser/board-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',

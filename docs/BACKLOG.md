@@ -18,3 +18,5 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 
 
 - **Test layout, first batch (2026-12-14)**: moved six standalone suites into `tests/unit/`, with their existing npm commands and CI syntax checks intact. All 145 assertions produced identical passing output before and after the move in a JS harness with module-path adapters. No public files or service worker changed. Not done: full Node and CI run on this revision, remaining suites, browser assets and build-script layout.
+
+- **Test layout, second batch (2026-12-14)**: moved nine more unit suites and sixteen browser suites in the same draft PR. All 403 additional unit assertions gave identical passing output before and after in a JS harness; all 16 browser file changes reverse exactly to the old source (paths and run-command comments only). All npm command names preserved and CI syntax check includes both test directories. No public or service worker change. Not done: full Node/Chromium CI, remaining tests and browser source layout.

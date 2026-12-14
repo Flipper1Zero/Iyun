@@ -1,6 +1,6 @@
 // checks jewish-calendar.js against dates that are printed in every jewish calendar (diaspora, so two days of yom tov)
 import { createRequire } from 'module';
-const C = createRequire(import.meta.url)('../jewish-calendar.js');
+const C = createRequire(import.meta.url)('../../jewish-calendar.js');
 let n = 0,
   bad = 0;
 function has(iso, text, want = true) {

@@ -1,4 +1,4 @@
-// journal page in a browser: write, tag, search, reload, delete, phone width, run: node scripts/journal-ui-test.mjs
+// journal page in a browser: write, tag, search, reload, delete, phone width, run: node tests/browser/journal-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',

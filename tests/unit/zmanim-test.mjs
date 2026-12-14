@@ -1,6 +1,6 @@
 // checks zmanim.js against sunrise and sunset times printed by public almanacs for well-known places, plus rules that must always hold
 import { createRequire } from 'module';
-const Z = createRequire(import.meta.url)('../zmanim.js');
+const Z = createRequire(import.meta.url)('../../zmanim.js');
 let n = 0,
   bad = 0;
 function ok(name, cond, detail = '') {

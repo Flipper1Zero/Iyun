@@ -1,4 +1,4 @@
-// shiur builder page in a browser: blocks, reorder by keyboard, linked source, student copy leaks nothing, print view, copy, phone width, run: node scripts/lesson-ui-test.mjs
+// shiur builder page in a browser: blocks, reorder by keyboard, linked source, student copy leaks nothing, print view, copy, phone width, run: node tests/browser/lesson-ui-test.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ try {
 } catch {
   ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright'));
 }
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',

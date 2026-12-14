@@ -18,7 +18,7 @@
 
 ## Test file layout
 
-New standalone unit suites belong in `tests/unit/`. The board, bechina, journal, lesson, worksheet and selftest suites have moved there; their `npm run test:*` commands are unchanged. The remaining suites still live in `scripts/` until their paths and helpers can be migrated together. CI checks both directories.
+Use the same npm commands from the repository root. Standalone logic suites belong in `tests/unit/` (15 moved so far), browser suites in `tests/browser/` (16 moved so far). Remaining suites still live in `scripts/` until their path dependencies and helpers can be migrated. CI syntax-checks all three directories.
 
 ## Gaps no automated test can close (need a real device)
 
