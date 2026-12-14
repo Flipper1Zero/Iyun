@@ -1,6 +1,6 @@
 # Deploy readiness
 
-A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It never runs on a push. Claude does not start it, you do, or you tell Claude in plain words to start it once the list below is settled.
+A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It never runs on a push. Deployment requires explicit maintainer approval.
 
 ## Before the run
 

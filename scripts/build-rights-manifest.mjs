@@ -19,8 +19,10 @@ export function buildManifest(
     return data;
   };
   const records = new Map();
+  const readBook = (slug) => read(path.join(dir, slug + '.json'));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
-    records.set(f.slice(0, -5), read(path.join(dir, f)));
+    const slug = f.slice(0, -5), rec = readBook(slug);
+    records.set(slug, { title: rec.title, parts: rec.parts });
   }
   const names = read(path.join(textsDir, 'names.json'));
   const bookIndex = names.books;
@@ -46,8 +48,9 @@ export function buildManifest(
       owners.set(part, slug);
     }
   }
-  for (const [slug, rec] of records) {
+  for (const [slug, meta] of records) {
     if (owners.has(slug)) continue;
+    const rec = readBook(slug);
     if (!rec.title || typeof rec.title !== 'string')
       throw Error('Orphan or malformed book record: ' + slug);
     let edition = rec;
@@ -57,8 +60,22 @@ export function buildManifest(
       if (keys.length !== Object.keys(rec.parts).length ||
           new Set(keys).size !== keys.length)
         throw Error('Invalid split book keys: ' + slug);
+      const parts = new Map();
+      for (const partSlug of new Set(Object.values(rec.parts))) {
+        const part = readBook(partSlug);
+        // Extra keys are not covered by the parent's edition digest.
+        const expected = new Set(keys.filter((key) => rec.parts[key] === partSlug));
+        for (const side of ['he', 'en']) {
+          if (part[side] && (typeof part[side] !== 'object' || Array.isArray(part[side]) ||
+              Object.keys(part[side]).some((key) => !expected.has(key))))
+            throw Error('Unexpected split text: ' + partSlug);
+        }
+        if (!rec.hasEn && part.en && Object.keys(part.en).length)
+          throw Error('Unrecorded split translation: ' + partSlug);
+        parts.set(partSlug, part);
+      }
       for (const key of keys) {
-        const part = records.get(rec.parts[key]);
+        const part = parts.get(rec.parts[key]);
         if (!part || !part.he || !Object.hasOwn(part.he, key))
           throw Error('Missing split text: ' + slug + ' / ' + key);
         he[key] = part.he[key];

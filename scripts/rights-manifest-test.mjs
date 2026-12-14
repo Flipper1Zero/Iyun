@@ -22,6 +22,9 @@ try {
   assert.equal(m.books['split.p1'].parent, 'split');
   m = buildManifest(tmp, 'allow-nc', {});
   assert.equal(m.books['split.p1'].action, 'ship');
+  write('b/split.p1.json', { he: { chapter: ['hebrew'], hidden: ['extra'] }, en: {} });
+  assert.throws(() => buildManifest(tmp, 'open', {}), /Unexpected split text/);
+  write('b/split.p1.json', { he: { chapter: ['hebrew'] }, en: { chapter: ['english'] } });
   write('b/broken.json', null);
   assert.throws(() => buildManifest(tmp, 'open', {}), /Invalid rights record/);
   fs.writeFileSync(path.join(tmp, 'b/broken.json'), '{');

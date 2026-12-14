@@ -9,11 +9,18 @@ Baseline: main at 9ca16b1 (548 tracked files, 47.2 MB uncompressed tracked conte
 - The npm deploy command explicitly runs the production rights gate before uploading.
 - Synthetic regression checks added to CI.
 
+## Second batch
+
+- Documentation and branding-image-only changes use the lightweight CI path; the aggregate check remains mandatory and unknown changes run full CI.
+- Added contributor templates, monthly grouped dependency updates, CODEOWNERS, empty editorial registries, and Node/editor/Git defaults. Branch protection must be enabled separately by the owner.
+- Clarified public self-hosting and signed review instructions; removed obsolete branch/session wording without removing attribution or review disclosures.
+- No-derivatives license credits are not classified as reusable; rebuilt search indexes after commentary filtering. Manifest validation streams ordinary books and rejects split-part content outside the parent mapping.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.
 - Test public self-hosting against the full library and verify all derived text data and source provenance, including legacy Berakhot and commentary editions.
-- Optimize CI, browser install and first-load performance; consolidate public documentation and old screenshots.
+- Pin browser tooling, measure first-load performance, and consolidate public documentation and old screenshots.
 - Verify flashcard migration, storage edge cases, account isolation and test assertions. Preserve data and editorial history.
 - Review Git history for accidental secrets using a local scanner. No history rewrite or production object deletion is authorized.
 

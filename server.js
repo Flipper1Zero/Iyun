@@ -19,7 +19,7 @@ const publicOnly = process.env.IYUN_SERVE_DIST === '1' || process.env.NODE_ENV =
 const staticRoot = publicOnly ? path.join(root, 'dist') : root;
 if (publicOnly) {
   const manifest = JSON.parse(fs.readFileSync(path.join(staticRoot, 'texts', 'rights-manifest.json'), 'utf8'));
-  if (!['allow-nc', 'open'].includes(manifest.policy))
+  if (manifest.production !== true || !['allow-nc', 'open'].includes(manifest.policy))
     throw Error('Build a rights-filtered dist before serving in production.');
 }
 const storeDir = process.env.IYUN_DATA_DIR || path.join(root, 'data');

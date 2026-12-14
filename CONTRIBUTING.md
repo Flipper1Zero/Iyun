@@ -18,7 +18,7 @@ npm run build
 npm start
 ```
 
-Open http://127.0.0.1:8000. The initial build downloads the text library. Iyun uses HTML, CSS and JavaScript, with a local Node server and a Cloudflare Worker for production.
+Open http://127.0.0.1:8000 for local development. For public self-hosting, build with `IYUN_PRODUCTION=1 npm run build:site` and use `npm run start:public`. The initial build downloads the text library. Iyun uses HTML, CSS and JavaScript, with a local Node server and a Cloudflare Worker for production.
 
 Before submitting a PR, run the relevant tests from [package.json](package.json), including library and annotation checks if your change affects texts. Browser tests require Playwright and Chromium; see [CI](.github/workflows/ci.yml) for setup.
 

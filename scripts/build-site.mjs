@@ -163,6 +163,7 @@ function applyRights() {
   }
   // gemara daf files, a withheld tractate is removed from the site, a stripped one loses its translation layer
   const dafGone = new Set();
+  let dafChanged = false;
   const policy = process.env.IYUN_RIGHTS_POLICY || 'transition';
   for (const [title, d] of Object.entries(m.dafs || {})) {
     const f = path.join(tdir, 'daf', d.file + '.json');
@@ -186,7 +187,7 @@ function applyRights() {
         }
       }
       if (d.action === 'strip-en') rec.enWithheld = true;
-      if (changed) writeDist(f, JSON.stringify(rec));
+      if (changed) { dafChanged = true; writeDist(f, JSON.stringify(rec)); }
     }
   }
   if (dafGone.size) {
@@ -239,7 +240,7 @@ function applyRights() {
     }
   }
   // the search indexes are built from every daf file, so after any daf text was removed they are rebuilt from the files that remain in dist, and the pack list (sizes and checksums) is rebuilt from the final distributed files
-  if (dafGone.size || Object.values(m.dafs || {}).some((d) => d.action !== 'ship')) {
+  if (dafChanged || dafGone.size || Object.values(m.dafs || {}).some((d) => d.action !== 'ship')) {
     const tr = loadTractates(dist);
     writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
     writeIndex(buildIndex(tr), path.join(tdir, 'search'));
@@ -247,7 +248,7 @@ function applyRights() {
   // always regenerate the offline pack list from the final distributed files, so its sizes and sha256 values describe exactly what ships
   if (fs.existsSync(path.join(tdir, 'packs.json'))) writeDist(path.join(tdir, 'packs.json'), JSON.stringify(buildPackList(dist)));
   // the public copy of the manifest, what each shipped edition is and under which license (attribution), withheld books are listed by title only
-  const pub = { policy: m.policy, counts: m.counts, books: {}, dafs: {} };
+  const pub = { production: PRODUCTION, policy: m.policy, counts: m.counts, books: {}, dafs: {} };
   for (const [t, d] of Object.entries(m.dafs || {})) pub.dafs[t] = { action: d.action, layers: Object.fromEntries(Object.entries(d.layers).map(([k, v]) => [k, { class: v.class, text: v.text }])) };
   for (const [slug, d] of Object.entries(m.books))
     pub.books[slug] = d.action === 'withhold' ? { title: d.title, action: d.action } : { title: d.title, action: d.action, he: d.he.present ? { edition: d.he.edition, license: d.he.license, mixed: d.he.mixed || undefined, parts: d.he.parts } : undefined, en: d.en.present && d.action === 'ship' ? { edition: d.en.edition, license: d.en.license } : undefined };
