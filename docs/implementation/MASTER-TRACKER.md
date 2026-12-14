@@ -109,3 +109,8 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 | Yerushalmi / Rashi / Tosafot / Mishnah evaluated separately from Bavli | Not started |
 | Sentence/paragraph boundaries, abbreviation expansion, speaker ID, Shakla V'Tarya highlight, linked refs | Not started |
 | Editorial review queue (alignment errors, sign-off, no auto-approval) | Gate done: punctuation needs registered reviewer ed25519 signature, source-text digest, ledger sign-off, revocation (`publish-policy.mjs`, `review-layer.mjs`, 41 tests). Reviewer UI/queue not built; no reviewers registered, nothing ships |
+
+
+## FND-02 follow-up (2026-12-14)
+
+Draft change: invalid provider usage no longer refunds a reservation, and unrepresentable configured money caps turn the helper off. 18 focused helper checks passed; SQLite and Worker CI pending. FND-02 remains partially verified. No change to AI availability, defaults or spending approval.

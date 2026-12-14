@@ -18,12 +18,15 @@
     // a money cap that is set but not a plain non-negative number (5usd, $5, Infinity) must not silently mean no cap, so it turns the helper off until it is fixed
     var rawCap = get('AI_MONTHLY_USD_CAP'),
       capSet = !(rawCap === undefined || rawCap === null || String(rawCap).trim() === ''),
-      cap = !capSet ? null : /^\d+(\.\d+)?$/.test(String(rawCap).trim()) ? Number(rawCap) : 0;
+      cap = !capSet ? null : /^\d+(\.\d+)?$/.test(String(rawCap).trim()) ? Number(rawCap) : 0,
+      capMicro = cap === null ? null : Math.round(cap * 1e6);
+    // an out of range cap must turn the helper off rather than allow spending without a usable limit
+    if (capMicro !== null && !Number.isSafeInteger(capMicro)) capMicro = 0;
     return {
       perUser: Math.floor(num(get('AI_USER_PER_HOUR'), DEFAULTS.perUser)),
       perDay: Math.floor(num(get('AI_SITE_PER_DAY'), DEFAULTS.perDay)),
       // null = no money cap configured (request limits still apply), 0 = ai off
-      capMicro: cap === null ? null : Math.round(cap * 1e6),
+      capMicro: capMicro,
       priceIn: positive(get('AI_PRICE_IN_USD_PER_MTOK'), DEFAULTS.priceIn),
       priceOut: positive(get('AI_PRICE_OUT_USD_PER_MTOK'), DEFAULTS.priceOut),
     };
@@ -38,8 +41,17 @@
     return Math.ceil((Number(inputChars) + 300) * l.priceIn + MAX_OUTPUT_TOKENS * l.priceOut);
   }
   function actualMicro(l, usage) {
-    if (!usage || !isFinite(usage.input_tokens) || !isFinite(usage.output_tokens)) return null;
-    return Math.ceil(usage.input_tokens * l.priceIn + usage.output_tokens * l.priceOut);
+    // a malformed usage report must keep the reservation, b/c treating missing or negative tokens as a refund can let more calls through the cap
+    if (
+      !usage ||
+      !Number.isSafeInteger(usage.input_tokens) ||
+      usage.input_tokens < 0 ||
+      !Number.isSafeInteger(usage.output_tokens) ||
+      usage.output_tokens < 0
+    )
+      return null;
+    var cost = Math.ceil(usage.input_tokens * l.priceIn + usage.output_tokens * l.priceOut);
+    return Number.isSafeInteger(cost) && cost >= 0 ? cost : null;
   }
   function monthKey(now) {
     return new Date(now === undefined ? Date.now() : now).toISOString().slice(0, 7);

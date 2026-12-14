@@ -20,3 +20,7 @@ Request counts only bound spending indirectly. The money cap reserves the worst-
 
 ## Verification
 `npm run test:worker-ai` runs the real Worker under `wrangler dev --local` with local D1 and a stub provider counting calls: 12 simultaneous requests from one user reach the provider 3 times at a limit of 3; the site limit holds across users; limit 0 refuses and reports AI off; the money cap admits only what fits under concurrency; a provider error returns the reserved money. `npm run test:ai-budget` covers the same logic on a SQLite stand-in plus settings parsing.
+
+## Usage validation (2026-12-14)
+
+Proposed FND-02 fix: only nonnegative safe integer token counts can settle a reservation. Missing, negative, coerced, fractional or out-of-range usage keeps the reservation. A configured cap outside the safe integer range turns the helper off. No default, price, provider, feature flag or approved limit changed. The shared helper passed 18 focused checks against synthetic values; the SQLite regression suite has not yet run on this revision. No real provider called.
