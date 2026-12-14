@@ -11,6 +11,7 @@
     user: null,
     events: null,
     ready: null,
+    storageBlocked: false,
   };
   // how often a signed-in page pushes its changes and pulls everyone else's
   const SYNC_INTERVAL_MS = 8000;
@@ -42,32 +43,61 @@
     return result;
   }
   // a browser holds one account's data at a time, if a different account signs in, the previous person's synced keys are removed before anything is pulled down
-  function stashPrivate(owner) {
-    let complete = true;
-    LOCAL_PRIVATE.forEach((k) => {
-      const v = localStorage.getItem(k);
-      try {
-        if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
-        localStorage.removeItem(k);
-      } catch {
-        complete = false;
+  // Preserve a previous recovery copy if it differs. A failed copy must not erase the live value.
+  function stashKeys(owner, list) {
+    try {
+      const copies = list.map(k => [k, localStorage.getItem(k)]).filter(([, value]) => value != null);
+      for (const [k, value] of copies) {
+        const prior = localStorage.getItem(STASH + owner + '.' + k);
+        if (prior != null && prior !== value) return false;
       }
-    });
-    return complete;
+      for (const [k, value] of copies) localStorage.setItem(STASH + owner + '.' + k, value);
+      for (const [k, value] of copies) {
+        if (localStorage.getItem(k) !== value) return false;
+        localStorage.removeItem(k);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function stashPrivate(owner) {
+    return stashKeys(owner, LOCAL_PRIVATE);
   }
   function storageError() {
     return Error('There is not enough browser storage to safely change accounts. Free some space and try again.');
   }
   // the session ended without a sign-out (cookie expired, ended on the server): the signed-in account's synced keys and private keys are set aside the same way, so the next person on this browser starts clean and the same account finds its unsynced work again at its next sign-in
   function stashAll(owner) {
-    keys().forEach((k) => {
-      const v = localStorage.getItem(k);
-      try {
-        if (v != null) localStorage.setItem(STASH + owner + '.' + k, v);
-        localStorage.removeItem(k);
-      } catch {}
-    });
-    stashPrivate(owner);
+    try {
+      return stashKeys(owner, keys().concat(LOCAL_PRIVATE));
+    } catch {
+      return false;
+    }
+  }
+  // A verified session transition failed. Keep the owner marker and refuse further cloud actions
+  // until a fresh page can safely recover the data. The modal is a visible recovery boundary,
+  // not a storage security boundary against scripts or browser developer tools.
+  function blockStorage() {
+    cloud.storageBlocked = true;
+    cloud.user = null;
+    cloud.events?.close();
+    cloud.events = null;
+    snapshots.clear();
+    if (!document.body || !document.createElement) return;
+    const dialog = document.createElement('dialog');
+    if (!dialog.showModal) return;
+    dialog.setAttribute('aria-label', 'Browser storage recovery');
+    const message = document.createElement('p');
+    message.textContent = 'Your saved study data could not be safely set aside. Keep this browser private, free storage space without deleting Iyun data, and reload to retry.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Reload and retry';
+    retry.addEventListener('click', () => location.reload());
+    dialog.append(message, retry);
+    dialog.addEventListener('cancel', e => e.preventDefault());
+    document.body.append(dialog);
+    dialog.showModal();
   }
   // guest data kept aside because the person declined to add it to an account: merged with anything already set aside, never overwritten
   function setAsideGuest(k) {
@@ -96,7 +126,9 @@
         mine = localStorage.getItem(s),
         live = localStorage.getItem(k);
       try {
-        localStorage.setItem(k, live == null || live === mine ? mine : mergePrivate(k, live, mine).value);
+        const merged = live == null || live === mine ? { value: mine } : mergePrivate(k, live, mine);
+        if (merged.spill != null) return; // retain both conflicting copies
+        localStorage.setItem(k, merged.value);
         localStorage.removeItem(s);
       } catch {}
     });
@@ -142,7 +174,9 @@
       const k = s.slice(pre.length);
       if (LOCAL_PRIVATE.includes(k)) return;
       try {
-        if (localStorage.getItem(k) == null) localStorage.setItem(k, localStorage.getItem(s));
+        const mine = localStorage.getItem(s), live = localStorage.getItem(k);
+        if (live != null && live !== mine) return; // keep the recovery copy until conflict resolution
+        if (live == null) localStorage.setItem(k, mine);
         localStorage.removeItem(s);
       } catch {}
     });
@@ -155,8 +189,13 @@
         if (live == null || live === mine) localStorage.setItem(k, mine);
         else {
           const m = mergePrivate(k, mine, live);
+          if (m.spill != null) {
+            const slot = s + '.guest', prior = localStorage.getItem(slot);
+            if (prior != null && prior !== m.spill) return;
+            // write the conflicting copy before replacing the live value
+            localStorage.setItem(slot, m.spill);
+          }
           localStorage.setItem(k, m.value);
-          if (m.spill != null) localStorage.setItem(s + '.guest', m.spill);
         }
         localStorage.removeItem(s);
       } catch {
@@ -167,8 +206,10 @@
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');
     if (previous && previous !== user.id) {
-      if (!stashPrivate(previous)) throw storageError();
-      keys().forEach((k) => localStorage.removeItem(k));
+      if (!stashAll(previous)) {
+        blockStorage();
+        throw storageError();
+      }
     }
     snapshots.clear();
     localStorage.setItem('iyun.cloud.owner', user.id);
@@ -202,6 +243,7 @@
   }
   // calls the sync server and resolves with the parsed json, rejects with the server's error message, an empty or non-json body counts as an empty object
   async function request(route, options = {}) {
+    if (cloud.storageBlocked) throw storageError();
     const r = await fetch('/api/' + route, {
       credentials: 'same-origin',
       // state requests say which account this tab believes it is, so a tab that was signed in as one account cannot write its data into another account after the other account signed in from a different tab (the server refuses a mismatch)
@@ -402,11 +444,12 @@
   };
   // set private data aside before the request changes the server session
   async function authenticate(route, body) {
+    if (cloud.storageBlocked) throw storageError();
     const owner = localStorage.getItem('iyun.cloud.owner');
     let declined = false;
     if (owner) {
       if (cloud.user) await push();
-      if (!stashPrivate(owner)) {
+      if (!(cloud.user ? stashPrivate(owner) : stashAll(owner))) {
         restorePrivate(owner);
         throw storageError();
       }
@@ -829,10 +872,14 @@
       if (!cloud.user) {
         const gone = localStorage.getItem('iyun.cloud.owner');
         if (gone) {
-          stashAll(gone);
+          if (!stashAll(gone)) {
+            blockStorage();
+            return resolveCloud();
+          }
           localStorage.removeItem('iyun.cloud.owner');
         }
         restoreGuest();
+        if (gone) location.reload();
       }
       if (cloud.user) {
         prepareOwner(cloud.user);

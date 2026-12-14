@@ -610,5 +610,42 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
       : st['iyun.daf.notes'] === '{"b":1}' && st['iyun.progress.test'] === '{"b":1}'
   );
 }
+
+{
+  // a verified expired session cannot lose its owner marker on a partial storage failure
+  const st = {'iyun.cloud.owner': A.id, 'iyun.daf.notes':'{"a":1}', 'iyun.words.v1':'[1]'};
+  const b = browser(st, {withServer:true, quota:k=>k==='iyun.stash.user-a.iyun.words.v1'});
+  const c=b.cloud();
+  await c.ready;
+  ok('expiry quota: recovery remains blocked and owner retained', c.storageBlocked && st['iyun.cloud.owner']===A.id);
+  ok('expiry quota: both live copies retained before removal', st['iyun.daf.notes']==='{"a":1}' && st['iyun.words.v1']==='[1]');
+  b.setMe(B);
+  let rejected=false;try{await c.signIn('x','y')}catch{rejected=true}
+  ok('expiry quota: no new session allowed while recovery blocked', rejected && !b.authCalls.includes('auth/signin'));
+  const retry=browser(st,{withServer:true});
+  await retry.cloud().ready;
+  ok('expiry quota: retry separates and preserves the old data', !st['iyun.cloud.owner'] && !st['iyun.daf.notes'] && !st['iyun.words.v1'] && st['iyun.stash.user-a.iyun.daf.notes']==='{"a":1}');
+}
+{
+  const st={'iyun.daf.notes':'{"guest":1}', 'iyun.stash.guest.iyun.daf.notes':'not json'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('guest restore: incompatible recovery copy and live value survive', st['iyun.daf.notes']==='{"guest":1}' && st['iyun.stash.guest.iyun.daf.notes']==='not json');
+}
+{
+  const st={'iyun.daf.notes':'{"live":1}','iyun.stash.user-a.iyun.daf.notes':'{"saved":1}'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  ok('account restore: conflicting synced recovery copy is retained', st['iyun.stash.user-a.iyun.daf.notes']==='{"saved":1}');
+}
+{
+  const st={'iyun.cloud.owner':A.id,'iyun.words.v1':'[2]','iyun.stash.user-a.iyun.words.v1':'[1]'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('expiry conflict: older recovery copy and current value are preserved', b.cloud().storageBlocked && st['iyun.words.v1']==='[2]' && st['iyun.stash.user-a.iyun.words.v1']==='[1]');
+}
+
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
