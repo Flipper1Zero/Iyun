@@ -63,5 +63,28 @@ m[B.KEY] = '{bad';
 ok('bad json loads empty', B.load(st).length === 0);
 m[B.KEY] = '{"a":1}';
 ok('wrong shape loads empty', B.load(st).length === 0);
+// pinned sources
+const sm = B.cleanSources([
+  { label: ' Berakhot 2a ', url: 'gemara.html?tractate=Berakhot&daf=2a' },
+  { label: 'Same again', url: 'gemara.html?tractate=Berakhot&daf=2a' },
+  { label: 'Elsewhere', url: 'https://example.test/x' },
+  { label: 'Script', url: 'javascript:alert(1)' },
+  { label: ' ', url: 'book.html?name=Tehillim' },
+  null,
+]);
+ok(
+  'only reader links with a label are kept, once each',
+  sm.length === 1 && sm[0].label === 'Berakhot 2a'
+);
+ok(
+  'at most twenty sources',
+  B.cleanSources(
+    Array.from({ length: 30 }, (_, i) => ({ label: 'x' + i, url: 'book.html?ref=' + i }))
+  ).length === B.MAX_SOURCES
+);
+B.saveSources(st, sm);
+ok('sources save and load back', B.loadSources(st).length === 1);
+m[B.SKEY] = '{bad';
+ok('bad sources json loads empty', B.loadSources(st).length === 0);
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);

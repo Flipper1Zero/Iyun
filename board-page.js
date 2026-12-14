@@ -130,5 +130,56 @@
     else if (w.requestFullscreen) w.requestFullscreen().catch(function () {});
     else say('Full screen is not available here.');
   });
+  // pinned sources
+  var srcs = B.loadSources(localStorage);
+  function drawSources() {
+    var ul = $('bd-srcs');
+    ul.textContent = '';
+    srcs.forEach(function (s, i) {
+      var li = document.createElement('li'),
+        a = document.createElement('a'),
+        rm = document.createElement('button');
+      a.textContent = s.label;
+      a.href = s.url;
+      rm.type = 'button';
+      rm.className = 'btn secondary';
+      rm.textContent = 'Remove';
+      rm.setAttribute('aria-label', 'Remove ' + s.label);
+      rm.addEventListener('click', function () {
+        srcs.splice(i, 1);
+        B.saveSources(localStorage, srcs);
+        drawSources();
+        $('bd-src-msg').textContent = 'Removed.';
+      });
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(' '));
+      li.appendChild(rm);
+      ul.appendChild(li);
+    });
+  }
+  $('bd-src-add').addEventListener('click', function () {
+    var R = window.IYUN_REF,
+      typed = $('bd-src').value.trim(),
+      msg = $('bd-src-msg');
+    if (!typed) return (msg.textContent = 'Type a text first.');
+    if (srcs.length >= B.MAX_SOURCES) return (msg.textContent = 'The list is full.');
+    var r = R ? R.resolve(typed) : null,
+      c = r && (r.status === 'exact' || r.status === 'section') && r.candidates && r.candidates[0];
+    if (!c)
+      return (msg.textContent =
+        'That text was not found. Try a name and number such as Berakhot 2a.');
+    if (
+      srcs.some(function (s) {
+        return s.url === c.url;
+      })
+    )
+      return (msg.textContent = 'That text is already pinned.');
+    srcs.push({ label: typed, url: c.url });
+    B.saveSources(localStorage, srcs);
+    $('bd-src').value = '';
+    msg.textContent = 'Pinned.';
+    drawSources();
+  });
+  drawSources();
   paint();
 })();

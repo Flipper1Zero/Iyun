@@ -76,15 +76,33 @@ const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#jr-d
 ok('the download is a text file', dl.suggestedFilename() === 'journal.txt');
 await page.click('#jr-list li:last-child button');
 ok('an entry reopens with its parts', (await page.inputValue('#jr-tags')) === 'timing, rashi');
+await page.click('#jr-new');
+await page.fill('#jr-text', 'About the first daf');
+await page.fill('#jr-ref', 'zzz not a text');
+await page.click('#jr-form button[type=submit]');
+ok('an unknown text is not guessed', /was not found/.test(await page.textContent('#jr-msg')));
+await page.fill('#jr-ref', 'Berakhot 2a');
+await page.click('#jr-form button[type=submit]');
+ok('a known text is linked', /Saved on this device/.test(await page.textContent('#jr-msg')));
+ok(
+  'the map lists it with its count',
+  /Berakhot 2a: 1 entry/.test(await page.textContent('#jr-map')),
+  await page.textContent('#jr-map')
+);
+ok(
+  'the map link opens the daf',
+  /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(await page.getAttribute('#jr-map a', 'href'))
+);
+ok('the list shows an open link', (await page.locator('#jr-list a').count()) === 1);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );
 ok('no sideways scroll at 375px', over <= 0, over + 'px');
 await page.click('#jr-delete');
-ok('delete removes one', /^1 entry/.test(await page.textContent('#jr-summary')));
+ok('delete removes one', /^2 entries/.test(await page.textContent('#jr-summary')));
 ok(
   'stored under the private key',
-  await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.journal.v1')).length === 1)
+  await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.journal.v1')).length === 2)
 );
 ok('no script errors or failed files', errs.length === 0, errs.join(' | '));
 await b.close();

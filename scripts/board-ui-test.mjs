@@ -73,6 +73,40 @@ ok('the picture is a png', dl.suggestedFilename() === 'board.png');
 page.once('dialog', (d) => d.accept());
 await page.click('#bd-clear');
 ok('clear empties the board', (await items()).length === 0);
+await page.fill('#bd-src', 'nonsense');
+await page.click('#bd-src-add');
+ok('an unknown text is not pinned', /was not found/.test(await page.textContent('#bd-src-msg')));
+await page.fill('#bd-src', 'Berakhot 2a');
+await page.click('#bd-src-add');
+ok(
+  'a known text is pinned with a reader link',
+  (await page.getAttribute('#bd-srcs a', 'href')) === 'gemara.html?tractate=Berakhot&daf=2a'
+);
+await page.fill('#bd-src', 'Berakhot 2a');
+await page.click('#bd-src-add');
+ok(
+  'the same text is not pinned twice',
+  /already pinned/.test(await page.textContent('#bd-src-msg')) &&
+    (await page.locator('#bd-srcs li').count()) === 1
+);
+await page.reload();
+ok('pinned sources survive a reload', (await page.locator('#bd-srcs li').count()) === 1);
+ok(
+  'clearing the board keeps the sources',
+  await (async () => {
+    page.once('dialog', (d) => d.accept());
+    await page.click('#bd-clear');
+    return (await page.locator('#bd-srcs li').count()) === 1;
+  })()
+);
+await page.click('#bd-srcs button');
+ok(
+  'remove unpins it',
+  (await page.locator('#bd-srcs li').count()) === 0 &&
+    (await page.evaluate(
+      () => JSON.parse(localStorage.getItem('iyun.board.sources.v1')).length
+    )) === 0
+);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );

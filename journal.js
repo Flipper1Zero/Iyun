@@ -4,7 +4,8 @@
   var KEY = 'iyun.journal.v1',
     MAX_ENTRIES = 1000,
     MAX_TAGS = 5,
-    LIMITS = { place: 120, text: 3000, tag: 24 };
+    LIMITS = { place: 120, text: 3000, tag: 24, label: 120 },
+    LINK = /^(gemara|book)\.html\?[A-Za-z0-9=&%._+\-]{1,200}$/;
 
   function str(v, n) {
     return typeof v === 'string' ? v.slice(0, n) : '';
@@ -34,6 +35,10 @@
       place: str(e.place, LIMITS.place),
       text: str(e.text, LIMITS.text),
       tags: cleanTags(e.tags),
+      // a link is kept only when it points at a reader page of this site, so a stored entry cannot send the reader elsewhere
+      link: typeof e.link === 'string' && LINK.test(e.link) ? e.link : '',
+      linkLabel:
+        typeof e.link === 'string' && LINK.test(e.link) ? str(e.linkLabel, LIMITS.label) : '',
       at: Number.isFinite(Number(e.at)) ? Number(e.at) : 0,
     };
   }
@@ -89,6 +94,25 @@
         return b.count - a.count || (a.tag < b.tag ? -1 : 1);
       });
   }
+  // texts the entries point at, most written about first, the knowledge map is only what the learner linked
+  function textMap(list) {
+    var m = {};
+    list.forEach(function (e) {
+      if (!e.link) return;
+      var x =
+        m[e.link] ||
+        (m[e.link] = { url: e.link, label: e.linkLabel || e.link, count: 0, last: '' });
+      x.count++;
+      if (e.date > x.last) x.last = e.date;
+    });
+    return Object.keys(m)
+      .map(function (k) {
+        return m[k];
+      })
+      .sort(function (a, b) {
+        return b.count - a.count || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0);
+      });
+  }
   function filter(list, opt) {
     var tag = opt && opt.tag,
       q = ((opt && opt.query) || '').trim().toLowerCase();
@@ -124,6 +148,7 @@
         return (
           e.date +
           (e.place ? ' · ' + e.place : '') +
+          (e.linkLabel ? ' · ' + e.linkLabel : '') +
           '\n' +
           e.text +
           (e.tags.length ? '\nTags: ' + e.tags.join(', ') : '')
@@ -142,6 +167,7 @@
     save: save,
     remove: remove,
     tagCounts: tagCounts,
+    textMap: textMap,
     filter: filter,
     streak: streak,
     toText: toText,

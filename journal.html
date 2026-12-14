@@ -47,6 +47,11 @@
           <select id="jr-tag"></select>
         </p>
       </form>
+      <section aria-labelledby="jr-map-h">
+        <h2 id="jr-map-h">Texts you have written about</h2>
+        <p id="jr-map-note"></p>
+        <ul id="jr-map"></ul>
+      </section>
       <ul id="jr-list" class="cd-list"></ul>
       <p>
         <button type="button" class="btn secondary" id="jr-copy">Copy shown entries as text</button>
@@ -61,6 +66,10 @@
         <p>
           <label for="jr-place">Where you were learning</label>
           <input id="jr-place" maxlength="120" autocomplete="off" />
+        </p>
+        <p>
+          <label for="jr-ref">Link to a text (optional, for example Berakhot 2a)</label>
+          <input id="jr-ref" maxlength="80" autocomplete="off" />
         </p>
         <p>
           <label for="jr-text">What you learned or wondered</label>
@@ -79,8 +88,13 @@
       </form>
     </main>
     <div data-iy-footer></div>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
     <script src="progress.js"></script>
     <script src="cloud.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
+    <script src="ref-resolver.js"></script>
     <script src="journal.js"></script>
     <script src="journal-page.js"></script>
     <script src="i18n.js"></script>

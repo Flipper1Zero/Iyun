@@ -1334,3 +1334,18 @@ body.iy.page .quiz-own {
 .bd-wrap { max-width: 100%; background: #0b1448; }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
+
+/* test preparation: the question pack prints alone */
+@media print {
+  body.bc-printing .page-main > :not(section),
+  body.bc-printing .page-main > section:not(:has(#bc-pack)),
+  body.bc-printing .page-main > section:has(#bc-pack) > :not(#bc-pack) {
+    display: none !important;
+  }
+  body.bc-printing #bc-pack {
+    white-space: pre-wrap;
+    color: #000;
+    background: none;
+    border: 0;
+  }
+}

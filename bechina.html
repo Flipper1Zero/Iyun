@@ -53,6 +53,15 @@
           <div id="bc-topics"></div>
           <button type="button" class="btn secondary" id="bc-add">Add a topic</button>
         </fieldset>
+        <fieldset>
+          <legend>Your questions</legend>
+          <p class="small">
+            Write questions the way you expect them, with the answer as you would give it. They are yours: the site
+            sets none and checks none.
+          </p>
+          <div id="bc-questions"></div>
+          <button type="button" class="btn secondary" id="bc-add-q">Add a question</button>
+        </fieldset>
         <p>
           <button type="submit" class="btn">Save</button>
           <button type="button" class="btn secondary" id="bc-new">Start a new one</button>
@@ -61,6 +70,27 @@
         </p>
         <p id="bc-msg" role="status"></p>
       </form>
+      <section aria-labelledby="bc-prac-h">
+        <h2 id="bc-prac-h">Practise</h2>
+        <p id="bc-prac-note"></p>
+        <p><button type="button" class="btn" id="bc-prac-start">Start a practice round</button></p>
+        <div id="bc-prac" hidden>
+          <p id="bc-prac-count" role="status"></p>
+          <p id="bc-prac-q"></p>
+          <p><button type="button" class="btn secondary" id="bc-prac-show">Show my answer</button></p>
+          <p id="bc-prac-key" hidden></p>
+          <p id="bc-prac-rate" hidden>
+            <button type="button" class="btn secondary" data-r="0">Missed it</button>
+            <button type="button" class="btn secondary" data-r="1">Shaky</button>
+            <button type="button" class="btn secondary" data-r="2">Knew it</button>
+          </p>
+        </div>
+        <p>
+          <button type="button" class="btn secondary" id="bc-pack-copy">Copy the questions</button>
+          <button type="button" class="btn secondary" id="bc-pack-print">Print the questions with answers</button>
+        </p>
+        <pre id="bc-pack" hidden></pre>
+      </section>
       <section aria-labelledby="bc-plan-h">
         <h2 id="bc-plan-h">Plan</h2>
         <p id="bc-plan-note"></p>

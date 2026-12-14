@@ -68,14 +68,33 @@
       <div id="bd-wrap" class="bd-wrap">
         <canvas id="bd-canvas" width="1280" height="720" role="img" aria-label="Teaching board drawing area"></canvas>
       </div>
+      <section aria-labelledby="bd-src-h">
+        <h2 id="bd-src-h">Sources for this lesson</h2>
+        <p class="small">
+          Pin the texts you will point to, for example Berakhot 2a. Each opens in the reader. The list stays beside
+          the board and is not drawn on it.
+        </p>
+        <p>
+          <label for="bd-src">Text</label>
+          <input id="bd-src" maxlength="80" autocomplete="off" />
+          <button type="button" class="btn secondary" id="bd-src-add">Pin this text</button>
+        </p>
+        <p id="bd-src-msg" role="status"></p>
+        <ul id="bd-srcs"></ul>
+      </section>
       <p class="small">
         With the label tool, type the text first, then click or tap where it should go. The keyboard shortcut
         Ctrl+Z, or Cmd+Z, undoes the last stroke.
       </p>
     </main>
     <div data-iy-footer></div>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
     <script src="progress.js"></script>
     <script src="cloud.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
+    <script src="ref-resolver.js"></script>
     <script src="board.js"></script>
     <script src="board-page.js"></script>
     <script src="i18n.js"></script>

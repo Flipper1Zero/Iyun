@@ -63,5 +63,58 @@ const s3 = store();
 for (let i = 0; i < 3; i++)
   J.save(s3, { id: 'z' + i, date: '2026-04-0' + (i + 1), text: 'x'.repeat(5000) });
 ok('text cut to limit', J.load(s3)[0].text.length === J.LIMITS.text);
+// links to texts and the map of them
+const lm = {};
+const ls = { getItem: (k) => lm[k] ?? null, setItem: (k, v) => (lm[k] = v) };
+J.save(ls, {
+  id: 'l1',
+  date: '2026-04-01',
+  text: 'a',
+  link: 'gemara.html?tractate=Berakhot&daf=2a',
+  linkLabel: 'Berakhot 2a',
+});
+J.save(ls, {
+  id: 'l2',
+  date: '2026-04-03',
+  text: 'b',
+  link: 'gemara.html?tractate=Berakhot&daf=2a',
+  linkLabel: 'Berakhot 2a',
+});
+J.save(ls, {
+  id: 'l3',
+  date: '2026-04-02',
+  text: 'c',
+  link: 'book.html?name=Tehillim&category=Tanach&ref=1',
+  linkLabel: 'Tehillim 1',
+});
+J.save(ls, {
+  id: 'l4',
+  date: '2026-04-02',
+  text: 'd',
+  link: 'https://example.test/x',
+  linkLabel: 'Elsewhere',
+});
+J.save(ls, {
+  id: 'l5',
+  date: '2026-04-02',
+  text: 'e',
+  link: 'javascript:alert(1)',
+  linkLabel: 'Bad',
+});
+const lmap = J.textMap(J.load(ls));
+ok(
+  'map counts entries per text, most written about first',
+  lmap.length === 2 &&
+    lmap[0].count === 2 &&
+    lmap[0].last === '2026-04-03' &&
+    lmap[1].label === 'Tehillim 1'
+);
+ok(
+  'a link to another site or a script is dropped',
+  J.load(ls)
+    .filter((e) => e.id === 'l4' || e.id === 'l5')
+    .every((e) => e.link === '' && e.linkLabel === '')
+);
+ok('text export names the linked text', /2026-04-03 · Berakhot 2a/.test(J.toText(J.load(ls))));
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);

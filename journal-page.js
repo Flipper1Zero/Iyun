@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var J = window.IYUN_JOURNAL,
-    cur = null;
+    R = window.IYUN_REF,
+    cur = null,
+    link = null;
   function $(id) {
     return document.getElementById(id);
   }
@@ -34,6 +36,8 @@
     cur = e ? e.id : newId();
     $('jr-date').value = e ? e.date : today();
     $('jr-place').value = e ? e.place : '';
+    $('jr-ref').value = e ? e.linkLabel : '';
+    link = e ? { url: e.link, label: e.linkLabel } : null;
     $('jr-text').value = e ? e.text : '';
     $('jr-tags').value = e ? e.tags.join(', ') : '';
     $('jr-form-h').textContent = e ? 'Edit this entry' : 'Write';
@@ -64,6 +68,22 @@
         (all.length === 1 ? ' entry' : ' entries') +
         (s > 1 ? ', written on ' + s + ' days in a row.' : '.')
       : 'You have not written anything yet.';
+    var map = J.textMap(all),
+      mu = $('jr-map');
+    mu.textContent = '';
+    $('jr-map-note').textContent = map.length
+      ? ''
+      : 'Link an entry to a text and it is listed here.';
+    map.forEach(function (m) {
+      var li = el('li'),
+        a = el('a', m.label);
+      a.href = m.url;
+      li.appendChild(a);
+      li.appendChild(
+        el('span', ': ' + m.count + (m.count === 1 ? ' entry' : ' entries') + ', last ' + m.last)
+      );
+      mu.appendChild(li);
+    });
     list.textContent = '';
     shown().forEach(function (e) {
       var li = el('li'),
@@ -75,6 +95,11 @@
         $('jr-text').focus();
       });
       li.appendChild(b);
+      if (e.link) {
+        var a = el('a', 'Open ' + (e.linkLabel || 'the text'));
+        a.href = e.link;
+        li.appendChild(el('p')).appendChild(a);
+      }
       li.appendChild(el('p', e.text.length > 160 ? e.text.slice(0, 160) + '…' : e.text));
       if (e.tags.length) li.appendChild(el('p', 'Tags: ' + e.tags.join(', ')));
       list.appendChild(li);
@@ -83,7 +108,23 @@
   $('jr-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!J.validDate($('jr-date').value)) return say('Choose a date.');
+    // the text typed in the link field is looked up again only when it changed, an unclear one is not guessed
+    var typed = $('jr-ref').value.trim(),
+      use = null;
+    if (typed && link && link.label === typed) use = link;
+    else if (typed) {
+      var r = R ? R.resolve(typed) : null,
+        c =
+          r && (r.status === 'exact' || r.status === 'section') && r.candidates && r.candidates[0];
+      if (!c)
+        return say(
+          'That text was not found. Try a name and number such as Berakhot 2a, or clear the field.'
+        );
+      use = { url: c.url, label: typed };
+    }
     var saved = J.save(localStorage, {
+      link: use ? use.url : '',
+      linkLabel: use ? use.label : '',
       id: cur,
       date: $('jr-date').value,
       place: $('jr-place').value,

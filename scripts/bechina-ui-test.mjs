@@ -83,6 +83,76 @@ ok(
   (await page.inputValue('[aria-label="Topic 2"]')) === 'Second mishnah' &&
     (await page.inputValue('[aria-label="How ready topic 2 feels"]')) === '3'
 );
+ok(
+  'practice is not offered before there are questions',
+  await page.locator('#bc-prac-start').isDisabled()
+);
+await page.fill('[aria-label="Question 1"]', 'What is the first law?');
+await page.fill('[aria-label="Your answer to question 1"]', 'My own answer one');
+await page.click('#bc-add-q');
+await page.fill('[aria-label="Question 2"]', 'What is the second law?');
+await page.click('#bc-form button[type=submit]');
+ok(
+  'practice note counts untried questions',
+  /2 questions: 2 not tried/.test(await page.textContent('#bc-prac-note')),
+  await page.textContent('#bc-prac-note')
+);
+await page.click('#bc-prac-start');
+ok(
+  'first question shown without its answer',
+  /Question 1 of 2/.test(await page.textContent('#bc-prac-count')) &&
+    (await page.locator('#bc-prac-key').isHidden())
+);
+await page.click('#bc-prac-show');
+ok(
+  'own answer shown on request',
+  (await page.locator('#bc-prac-key').isVisible()) &&
+    /My own answer one|You wrote no answer/.test(await page.textContent('#bc-prac-key'))
+);
+await page.click('#bc-prac-rate button[data-r="2"]');
+await page.click('#bc-prac-show');
+await page.click('#bc-prac-rate button[data-r="0"]');
+ok(
+  'round ends and the note counts results',
+  /Round finished/.test(await page.textContent('#bc-prac-note')) &&
+    /1 missed last time/.test(await page.textContent('#bc-prac-note')) &&
+    /1 known/.test(await page.textContent('#bc-prac-note')),
+  await page.textContent('#bc-prac-note')
+);
+ok(
+  'results are kept in storage',
+  await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('iyun.bechina.v1'))[0].questions.every(
+      (q) => q.history.length === 1
+    )
+  )
+);
+await page.reload();
+await page.click('#bc-list button');
+ok('results survive a reload', /1 missed last time/.test(await page.textContent('#bc-prac-note')));
+await page.click('#bc-form button[type=submit]');
+ok(
+  'saving the form keeps the results',
+  await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('iyun.bechina.v1'))[0].questions.every(
+      (q) => q.history.length === 1
+    )
+  )
+);
+await page.evaluate(
+  () => (window.print = () => (window.__printed = document.getElementById('bc-pack').textContent))
+);
+await page.click('#bc-pack-print');
+ok(
+  'print pack holds questions and own answers',
+  await page.evaluate(
+    () =>
+      /1\. What is the first law\?/.test(window.__printed) &&
+      /My own answer one/.test(window.__printed)
+  )
+);
+await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+ok('pack hidden again after printing', await page.locator('#bc-pack').isHidden());
 await page.click('#bc-copy');
 await page.waitForFunction(() =>
   /Copied|Could not copy/.test(document.getElementById('bc-msg').textContent)

@@ -4,7 +4,10 @@
   var KEY = 'iyun.bechina.v1',
     MAX_EXAMS = 30,
     MAX_TOPICS = 60,
-    LIMITS = { name: 120, topic: 120 },
+    MAX_QUESTIONS = 100,
+    MAX_HISTORY = 20,
+    LIMITS = { name: 120, topic: 120, question: 300, key: 600 },
+    RESULT = ['Missed it', 'Shaky', 'Knew it'],
     READY = ['Not started', 'Shaky', 'Fairly sure', 'Ready'];
 
   function str(v, n) {
@@ -36,7 +39,30 @@
           return true;
         })
         .slice(0, MAX_TOPICS);
-    return { id: e.id, name: str(e.name, LIMITS.name), date: e.date, topics: topics };
+    var questions = (Array.isArray(e.questions) ? e.questions : [])
+      .map(function (q) {
+        if (!q || typeof q !== 'object') return null;
+        var text = str(q.q, LIMITS.question).trim();
+        if (!text) return null;
+        var hist = (Array.isArray(q.history) ? q.history : [])
+          .filter(function (h) {
+            return h && validDate(h.d) && (h.r === 0 || h.r === 1 || h.r === 2);
+          })
+          .map(function (h) {
+            return { d: h.d, r: h.r };
+          })
+          .slice(-MAX_HISTORY);
+        return { q: text, key: str(q.key, LIMITS.key).trim(), history: hist };
+      })
+      .filter(Boolean)
+      .slice(0, MAX_QUESTIONS);
+    return {
+      id: e.id,
+      name: str(e.name, LIMITS.name),
+      date: e.date,
+      topics: topics,
+      questions: questions,
+    };
   }
   function load(storage) {
     var list;
@@ -113,6 +139,62 @@
     t.setUTCDate(t.getUTCDate() + n);
     return t.toISOString().slice(0, 10);
   }
+  function lastResult(q) {
+    return q.history.length ? q.history[q.history.length - 1] : null;
+  }
+  // questions to practise now: never tried first, then the weakest last result, then the longest since it was tried, the learner's own order breaks ties
+  function session(exam, n) {
+    var max = n > 0 ? Math.min(n, MAX_QUESTIONS) : 10;
+    return exam.questions
+      .map(function (q, i) {
+        var l = lastResult(q);
+        return { i: i, r: l ? l.r : -1, d: l ? l.d : '' };
+      })
+      .sort(function (a, b) {
+        return a.r - b.r || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0) || a.i - b.i;
+      })
+      .slice(0, max)
+      .map(function (x) {
+        return x.i;
+      });
+  }
+  // a new exam with one more result on question i, a second result on the same day replaces the first
+  function record(exam, i, result, today) {
+    var c = clean(JSON.parse(JSON.stringify(exam)));
+    if (
+      !c ||
+      !c.questions[i] ||
+      !(result === 0 || result === 1 || result === 2) ||
+      !validDate(today)
+    )
+      return null;
+    var h = c.questions[i].history.filter(function (x) {
+      return x.d !== today;
+    });
+    h.push({ d: today, r: result });
+    c.questions[i].history = h.slice(-MAX_HISTORY);
+    return c;
+  }
+  function stats(exam) {
+    var s = { total: exam.questions.length, untried: 0, missed: 0, shaky: 0, knew: 0 };
+    exam.questions.forEach(function (q) {
+      var l = lastResult(q);
+      if (!l) s.untried++;
+      else if (l.r === 0) s.missed++;
+      else if (l.r === 1) s.shaky++;
+      else s.knew++;
+    });
+    return s;
+  }
+  // the question pack, with the learner's own answers only when asked for
+  function packText(exam, withKeys) {
+    var lines = [exam.name + ', ' + exam.date, ''];
+    exam.questions.forEach(function (q, i) {
+      lines.push(i + 1 + '. ' + q.q);
+      if (withKeys) lines.push('   ' + (q.key || '(no answer written)'));
+    });
+    return lines.join('\n');
+  }
   function toText(exam, today) {
     var lines = [exam.name + ', ' + exam.date];
     exam.topics.forEach(function (t) {
@@ -143,6 +225,13 @@
     plan: plan,
     addDays: addDays,
     toText: toText,
+    MAX_QUESTIONS: MAX_QUESTIONS,
+    MAX_HISTORY: MAX_HISTORY,
+    RESULT: RESULT,
+    session: session,
+    record: record,
+    stats: stats,
+    packText: packText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.IYUN_BECHINA = api;

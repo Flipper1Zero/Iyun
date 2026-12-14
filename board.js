@@ -8,7 +8,10 @@
     MAX_POINTS = 1500,
     COLORS = ['#ffffff', '#ffd166', '#8ecae6', '#ef476f'],
     WIDTHS = [3, 6, 12],
-    MAX_LABEL = 120;
+    MAX_LABEL = 120,
+    SKEY = 'iyun.board.sources.v1',
+    MAX_SOURCES = 20,
+    LINK = /^(gemara|book)\.html\?[A-Za-z0-9=&%._+\-]{1,200}$/;
 
   function num(v, lo, hi, d) {
     v = Number(v);
@@ -77,7 +80,36 @@
     });
     return out.length ? out : points.slice(0, 1);
   }
+  // sources the teacher has pinned beside the board, each a label and a link to a reader page of this site
+  function cleanSources(list) {
+    var seen = {};
+    return (Array.isArray(list) ? list : [])
+      .map(function (s) {
+        if (!s || typeof s.label !== 'string' || typeof s.url !== 'string') return null;
+        var label = s.label.trim().slice(0, 80);
+        if (!label || !LINK.test(s.url) || seen[s.url]) return null;
+        seen[s.url] = 1;
+        return { label: label, url: s.url };
+      })
+      .filter(Boolean)
+      .slice(0, MAX_SOURCES);
+  }
+  function loadSources(storage) {
+    try {
+      return cleanSources(JSON.parse(storage.getItem(SKEY) || '[]'));
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveSources(storage, list) {
+    storage.setItem(SKEY, JSON.stringify(cleanSources(list)));
+  }
   var api = {
+    SKEY: SKEY,
+    MAX_SOURCES: MAX_SOURCES,
+    cleanSources: cleanSources,
+    loadSources: loadSources,
+    saveSources: saveSources,
     KEY: KEY,
     W: W,
     H: H,

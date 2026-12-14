@@ -4,10 +4,10 @@ What is left of the master plan, and what each item is waiting for. The tracker 
 
 ## Can be built next, no outside decision needed
 
-- Dikduk and Aramaic trainer (LRN-03): extend the verb drill past Tanach.
-- Teaching board: connect sources to the board, save and reopen several boards.
-- Journal (LRN-11): the knowledge map, links from entries to texts.
-- Test preparation (LRN-07): question sessions with a key and rubric, response history, printable pack.
+- Dikduk and Aramaic trainer (LRN-03): extend the verb drill past Tanach, needs forms checked by the Hebrew editor first, not written from memory.
+- Teaching board: save and reopen several boards (sources are pinned beside the board now).
+- Journal (LRN-11): a visual knowledge map (the list of linked texts exists).
+- Test preparation (LRN-07): a reviewed key and rubric supplied by the site, needs a reviewer.
 - Daily hub (LRN-10): Daf Yomi readings stop on 2027-06-07 because the source (Sefaria calendar) publishes nothing after the current cycle ends, checked live on 2026-12-14, so a refresh does not help. The next cycle starts with Berakhot, to be added from the source when it publishes it, or by a rule the owner approves.
 - FND-01 device settings split, FND-02 versioned gateway.
 - Reviewer queue page.
