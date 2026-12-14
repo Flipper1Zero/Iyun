@@ -11,8 +11,11 @@ const origin = 'http://127.0.0.1:' + port;
 const data = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-audit-'));
 const server = spawn(process.execPath, ['server.js'], {
   env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', IYUN_DATA_DIR: data, IYUN_SERVE_DIST: '1' },
-  stdio: 'ignore'
+  stdio: ['ignore', 'pipe', 'pipe']
 });
+let startupLog = '', serverError;
+for (const stream of [server.stdout, server.stderr]) stream.on('data', chunk => { startupLog = (startupLog + chunk).slice(-8000); });
+server.on('error', error => { serverError = error; });
 let browser;
 const reports = [], coverage = new Map();
 const pages = fs.readdirSync('dist').filter(f => f.endsWith('.html')).sort().map(f =>
@@ -45,10 +48,11 @@ function union(ranges) {
 try {
   let ready = false;
   for(let i=0;i<100;i++){
+    if (server.exitCode !== null || serverError) break;
     try { if((await fetch(origin+'/api/status')).ok){ready=true;break;} } catch {}
     await delay(200);
   }
-  if(!ready) throw Error('Audit server did not start');
+  if(!ready) throw Error('Audit server did not start: ' + (serverError?.message || startupLog || 'no startup output'));
   browser = await chromium.launch();
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
     for (const route of pages) {
@@ -78,7 +82,7 @@ try {
           const response=await page.goto(origin+'/'+route,{waitUntil:'load',timeout:30000});
           if(!response?.ok()) throw Error('Non-successful route '+route);
           let contentReady=null;
-          if(name==='gemara.html') { await page.waitForSelector('#colMain .w'); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); }
           if(name==='book.html') { await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0); contentReady=await page.evaluate(()=>performance.now()); }
           await page.waitForTimeout(1000);
           const metrics=await page.evaluate(()=>{
@@ -88,13 +92,17 @@ try {
               requests:resources.length, transferBytes:resources.reduce((s,r)=>s+r.transferSize, n.transferSize),
               decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize)};
           });
+          if (!Number.isFinite(metrics.domContentLoaded) || !Number.isFinite(metrics.load) ||
+              metrics.requests < 1 || metrics.decodedBytes < 1 ||
+              (['gemara.html','book.html'].includes(name) && !Number.isFinite(contentReady)))
+            throw Error('Incomplete timing measurements for ' + route);
           reports.push({route,width:viewport.width,run,contentReady,metrics,errors});
           console.log(JSON.stringify({route,width:viewport.width,run,contentReady,metrics,errors}));
           if(run===0){
             await page.coverage.startJSCoverage({resetOnNavigation:false});
             await page.coverage.startCSSCoverage({resetOnNavigation:false});
             await page.reload({waitUntil:'load'});
-            if(name==='gemara.html') await page.waitForSelector('#colMain .w');
+            if(name==='gemara.html') await page.waitForSelector('#colMain .w', {state:'attached'});
             if(name==='book.html') await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0);
             // sample actual interactions without signing in or writing study data
             if(name==='index.html'){
@@ -112,6 +120,10 @@ try {
       }
     }
   }
+  const expected = 2 * pages.reduce((count, route) => count + (keyPages.has(route.split('?')[0]) ? 3 : 1), 0);
+  if (reports.length !== expected || !coverage.size ||
+      ![...coverage.values()].some(r=>r.kind==='js') || ![...coverage.values()].some(r=>r.kind==='css'))
+    throw Error('Incomplete runtime audit: ' + reports.length + '/' + expected + ' timing samples; ' + coverage.size + ' assets');
 } finally {
   if(browser) await browser.close();
   server.kill();
