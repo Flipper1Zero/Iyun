@@ -98,6 +98,7 @@
   }
 
   function readStored(k) {
+    if (new URLSearchParams(location.search).get('tour') === '1') return null;
     try {
       return JSON.parse(localStorage.getItem(k)) || null;
     } catch (e) {

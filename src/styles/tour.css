@@ -14,3 +14,12 @@
 #startTour{margin-top:12px}
 @media(max-width:600px){.iyun-tour{right:16px;bottom:16px;padding:14px}}
 @media(prefers-reduced-motion:reduce){.iyun-tour,.tour-highlight{animation:none!important;transition:none!important}}
+
+.tour-welcome{margin-top:12px;padding:12px 16px;border:1px solid #5379b3;border-radius:12px;background:#102340;color:#eef4ff;max-width:420px;font:14px/1.45 system-ui,sans-serif}
+.tour-welcome p{margin:5px 0 9px;color:inherit}
+.tour-welcome button,.tour-practice button{font:inherit;color:inherit;background:#203b61;border:1px solid #6081ad;border-radius:8px;padding:7px 10px;cursor:pointer;margin:3px}
+.tour-practice{border-top:1px solid #5379b3;margin:12px 0;padding-top:8px}
+.tour-practice label{display:block;margin:8px 0}
+.tour-practice textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;font:inherit;color:#eef4ff;background:#203b61;border:1px solid #6081ad;border-radius:6px}
+.tour-practice-status{font-size:13px}
+.tour-flow{max-width:100%;overflow:auto;max-height:240px}

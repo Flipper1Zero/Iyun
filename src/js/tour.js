@@ -27,6 +27,29 @@
     ['#controlToggle', 'Make the reader yours', 'Open controls for text size, commentary, punctuation and learning progress.']
   ];
   const total = home.length + daf.length + 2;
+  const seenKey = 'iyun-tour-seen-v1';
+  let welcome;
+  function remember() {
+    try { localStorage.setItem(seenKey, '1'); } catch {}
+    welcome?.remove();
+    welcome = null;
+  }
+  function memoryStore() {
+    const values = new Map();
+    return { getItem: k => values.get(k) ?? null, setItem: (k,v) => values.set(k,String(v)),
+      key: i => [...values.keys()][i] ?? null, get length() { return values.size; } };
+  }
+  const practiceStore = memoryStore();
+  let practiceNote = '', practiceCard = null;
+  let readerReady = !demo;
+  let observer;
+  function freezeNew() {
+    for (const n of document.body.children) {
+      if (n === panel || n.inert || ['SCRIPT','STYLE','LINK'].includes(n.tagName)) continue;
+      n.inert = true;
+      frozen.push(n);
+    }
+  }
   let role = valid(params.get('role') || savedRole()), step = 0, panel, highlighted, previous, frozen = [];
   const node = (tag, text, cls) => {
     const n = document.createElement(tag);
@@ -45,7 +68,9 @@
     highlighted = null;
   }
   function finish() {
+    remember();
     clear();
+    observer?.disconnect();
     if (demo) return location.replace('index.html');
     panel.remove();
     panel = null;
@@ -56,6 +81,8 @@
   }
   function render() {
     clear();
+    window.IYUN_LEX?.close();
+    if (demo && document.getElementById('toolPanel')?.hidden === false) document.getElementById('toolClose')?.click();
     const heading = node('h2');
     heading.id = 'tourTitle';
     heading.tabIndex = -1;
@@ -88,6 +115,86 @@
       if (step === home.length && role === 'rebbe') detail.textContent += ' Explore the teaching tools in the full tools list.';
       if (step === home.length && role === 'student') detail.textContent += ' Try Chazarah after a shiur.';
     }
+    if (demo && selected) {
+      const exercise = node('div', '', 'tour-practice');
+      const status = node('p', '', 'tour-practice-status');
+      status.setAttribute('role','status');
+      function practice(label, action) {
+        const b = button(label, async () => {
+          b.disabled = true;
+          try { await action(); } catch { status.textContent = 'This demo tool is unavailable right now. You can still continue.'; }
+          finally { b.disabled = false; }
+        });
+        b.disabled = !readerReady;
+        exercise.append(b);
+      }
+      const index = step - home.length - 1;
+      if (index === 1) {
+        practice('Try Rashi', () => {
+          if (document.body.classList.contains('reading-mode')) window.IYUN_PANES?.select('rashi');
+          status.textContent = 'Rashi is beside the Gemara, or in its own reading-mode tab.';
+        });
+        practice('Try Tosafot', () => {
+          if (document.body.classList.contains('reading-mode')) window.IYUN_PANES?.select('tosafot');
+          status.textContent = 'Tosafot is the other commentary column.';
+        });
+      }
+      if (index === 2) {
+        practice('Look up a word', async () => {
+          const word = document.querySelector('#colMain .w');
+          if (!word || !window.IYUN_LEX) throw Error('not ready');
+          await window.IYUN_LEX.show(word);
+          status.textContent = 'Dictionary lookup: ' + word.textContent.trim() + '. The card is a preview; no word was saved.';
+        });
+        practice('Next phrase', () => {
+          const r = window.IYUN_READER;
+          if (!r) throw Error('not ready');
+          r.goSegment(r.segment() + 1);
+          status.textContent = 'Moved to the next available phrase.';
+        });
+      }
+      if (index === 3) {
+        practice('Highlight a word', () => {
+          const word = document.querySelector('#colMain .w'), color = document.querySelector('#hlBar [data-hl="yellow"]');
+          if (!word || !color) throw Error('not ready');
+          if (document.body.classList.contains('mb-collapsed')) document.getElementById('fabAnnotate').click();
+          if (color.getAttribute('aria-pressed') !== 'true') color.click();
+          if (word.dataset.hl !== 'yellow') word.click();
+          if (color.getAttribute('aria-pressed') === 'true') color.click();
+          status.textContent = 'Highlighted in this demo only.';
+        });
+      }
+      if (index === 4) {
+        practice('Try a flowchart', () => {
+          if (!window.IYUN_PERSONAL_FLOW) throw Error('not ready');
+          const area = node('div', '', 'tour-flow');
+          exercise.append(area);
+          window.IYUN_PERSONAL_FLOW.mount(area, { key:'practice-flow', ref:'demo', storage:practiceStore,
+            current:() => window.IYUN_READER.segment(), text:() => document.getElementById('xlText')?.textContent || '', open:i => window.IYUN_READER.goSegment(i) });
+          status.textContent = 'Add or connect steps. This chart disappears when you leave the demo.';
+        });
+        const label = node('label', 'Practice note');
+        const note = node('textarea');
+        note.rows = 2;
+        note.value = practiceNote;
+        note.oninput = () => practiceNote = note.value;
+        label.append(note);
+        exercise.append(label, button('Save practice note', () => { status.textContent = 'Practice note kept only in this tour.'; }));
+        practice('Make a practice Chazarah card', () => {
+          const Z = window.IYUN_CHAZARAH?.create({storage:practiceStore});
+          if (!Z) throw Error('not ready');
+          practiceCard = Z.addManual('What is the first Mishnah in Berakhot about?', 'The time for reciting the evening Shema.', {ref:'2a',segment:'0'});
+          status.textContent = 'Practice card created. It is not added to your real Chazarah schedule.';
+        });
+        exercise.append(button('Reveal practice answer', () => {
+          status.textContent = practiceCard ? 'The time for reciting the evening Shema.' : 'Make the practice card first.';
+        }));
+      }
+      if (exercise.childElementCount) {
+        exercise.append(status);
+        content.push(exercise);
+      }
+    }
     const back = button('Back', () => {
       if (demo && step === home.length + 1) location.href = 'index.html?tour=1&step=' + home.length + '&role=' + role;
       else { step--; render(); }
@@ -99,6 +206,7 @@
       else { step++; render(); }
     });
     next.className = 'tour-next';
+    next.disabled = demo && !readerReady && step < total - 1;
     const actions = node('div', '', 'tour-actions');
     actions.append(back, button('Skip tour', finish), next);
     content.push(actions, button('End tour', finish));
@@ -122,14 +230,15 @@
     panel.setAttribute('role','dialog');
     panel.setAttribute('aria-modal','true');
     panel.setAttribute('aria-labelledby','tourTitle');
-    frozen = [...document.body.children].filter(n => !n.inert && !['SCRIPT','STYLE','LINK'].includes(n.tagName));
-    frozen.forEach(n => n.inert = true);
+    freezeNew();
     document.body.append(panel);
+    observer = new MutationObserver(freezeNew);
+    observer.observe(document.body,{childList:true});
     panel.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Escape') { e.preventDefault(); finish(); }
       if (e.key !== 'Tab') return;
-      const items = [...panel.querySelectorAll('button:not(:disabled),input:checked')];
+      const items = [...panel.querySelectorAll('button:not(:disabled),input:checked,textarea,select,a[href]')];
       if (e.shiftKey && (document.activeElement === items[0] || !items.includes(document.activeElement))) { e.preventDefault(); items.at(-1).focus(); }
       else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
     });
@@ -139,12 +248,26 @@
     document.addEventListener('keydown', e => {
       if (panel && !panel.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
+    window.addEventListener('iyun:tour-ready', () => { readerReady = true; if (panel) render(); }, {once:true});
+    readerReady = !!window.IYUN_OPEN_TOOL;
     start(home.length + 1);
   } else if (document.getElementById('startTour')) {
-    document.getElementById('startTour').onclick = () => start(0);
+    document.getElementById('startTour').onclick = () => { remember(); start(0); };
     if (params.get('tour') === '1') {
       const n = Number(params.get('step'));
+      remember();
       start(Number.isInteger(n) && n >= 0 && n <= home.length ? n : 0);
+    } else {
+      let seen = true;
+      try { seen = !!localStorage.getItem(seenKey); } catch {}
+      if (!seen && !location.hash) {
+        welcome = node('aside', '', 'tour-welcome');
+        welcome.id = 'tourWelcome';
+        welcome.setAttribute('aria-label','Welcome to Iyun');
+        welcome.append(node('strong','New to Iyun?'), node('p','Learn your way around the site and try the daf tools without changing your saved work.'),
+          button('Start guided tour', () => { remember(); start(0); }), button('Not now', remember));
+        document.getElementById('startTour').after(welcome);
+      }
     }
   }
 })();

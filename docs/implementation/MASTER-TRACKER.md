@@ -128,3 +128,7 @@ Draft: review progress and the queue use the same signed annotation gate as publ
 ## FND-05 guided tour (2026-12-14)
 
 Draft: role choice, five homepage steps, six reader steps, back/next/skip/end, restart from settings, motion preference support, read-only demo with guards for progress and Gemara preferences. Browser tests cover homepage navigation. Full CI pending; tool explanations are guided highlights, not interactive exercises.
+
+## FND-05 first-visit and practice follow-up (2026-12-14)
+
+A device-local first-visit invitation is shown automatically without blocking the home page, dismissible or restartable. The actual reader waits for loading before its demo steps. Practice includes commentary tabs, dictionary, phrase navigation, temporary highlighting, real flowchart editor with in-memory storage, notes and an isolated Chazarah card. Reader preference, progress, pane and cloud sync guards preserve real study data. End-to-end phone walkthrough and storage assertions added; first CI failure was a home test selector typo, corrected here. Full CI pending.
