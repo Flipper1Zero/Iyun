@@ -1,5 +1,7 @@
 # Security
 
-If you find a security problem, for example in accounts, sessions, source-sheet moderation, or the Worker, please tell us privately. Use the "Report a vulnerability" button on the Security tab of https://github.com/Flipper1Zero/Iyun. Please do not open a public issue. Include the steps to reproduce the problem. Do not test against other people's accounts or data.
+If you find a vulnerability in Iyun, please [report it privately](https://github.com/Flipper1Zero/Iyun/security/advisories/new). If private reporting is unavailable, contact a maintainer privately.
 
-Two things look odd, but they are on purpose. The `/api/admin/*` routes stay closed until the `ADMIN_KEY` secret is set. The `/__upload` route stays closed until `UPLOAD_KEY` is set. We open it only while a deploy is running.
+Include what is affected, how to reproduce the issue and its possible impact. Do not post vulnerabilities, credentials or personal data in public issues, and do not test against other people's accounts or data.
+
+For ordinary bugs and text corrections, use [GitHub Issues](https://github.com/Flipper1Zero/Iyun/issues).

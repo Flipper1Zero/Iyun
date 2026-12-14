@@ -1,47 +1,29 @@
 # Contributing to Iyun
 
-Thanks for wanting to help. Iyun is a free Torah study site, licensed GPL-3.0-or-later. It is plain static HTML, CSS, and vanilla JavaScript, plus one Cloudflare Worker. When you run it on your own machine, `server.js` takes the Worker's place. There is no framework and no bundler. The code is at https://github.com/Flipper1Zero/Iyun.
+Contributions are welcome, whether you are a developer, talmid, rebbe or someone who enjoys learning Torah.
 
-## Getting it running
+## How to help
 
-    npm install            # only needed for deploys (wrangler)
-    npm run build          # downloads the open texts and builds the library; takes a few minutes the first time
-    npm start              # http://127.0.0.1:8000
+- Report bugs, suggest features or point out errors in texts through [GitHub Issues](https://github.com/Flipper1Zero/Iyun/issues). Include the source reference or steps to reproduce the problem.
+- Help review Gemara annotations, following [the review guide](docs/REVIEW.md). A public sign-off must be signed by a registered human reviewer. AI checks do not count as human review.
+- Improve the code, documentation, accessibility or library with a pull request. Open an issue first for larger changes.
 
-You need Node 24 or newer.
+## Getting started
 
-## Before you open a pull request
+Use Node.js 24 or newer.
 
-Please run these:
+```sh
+npm ci
+npm run build
+npm start
+```
 
-    npm run verify              # every catalog title opens, or is clearly marked unavailable
-    npm run verify:annotations
-    npm run meta:check          # shared <head> is in sync; `npm run meta` rewrites it
-    npm run test:api            # accounts, sheets, groups, live events (Node server)
-    npm run smoke               # browser tests; needs Playwright and Chromium
-    npm run check:precache      # the service worker's offline list covers every page's scripts and styles
-    npm run test:layout         # print layouts per kind of book
-    npm run test:compare        # compare page
-    npm run test:review         # review scripts
-    npm run test:lexicon        # dictionary builder + card (fixtures only)
-    npm run test:dafyomi        # Daf Yomi page
-    npm run test:shiur          # shiur rooms, assignments, pointer
-    npm run test:pnotes         # phrase notes on the daf
+Open http://127.0.0.1:8000. The initial build downloads the text library. Iyun uses HTML, CSS and JavaScript, with a local Node server and a Cloudflare Worker for production.
 
-CI runs the same checks, so you will hear about any failure either way.
+Before submitting a PR, run the relevant tests from [package.json](package.json), including library and annotation checks if your change affects texts. Browser tests require Playwright and Chromium; see [CI](.github/workflows/ci.yml) for setup.
 
-## Where help matters most
+## A few ground rules
 
-1. **Reviewing annotations.** The Shakla v'Tarya markup in `annotations/` was drafted with machine help, and nobody has signed it off yet. To review a daf, check its ranges and roles against the Hebrew. Then follow the steps in [docs/REVIEW.md](docs/REVIEW.md) and the README, which use `npm run annotations:signoff`. The script records the reviewer and the date. Never mark a daf reviewed unless you have actually checked it.
-2. **Open sources.** We want better English translations under open licenses, and we are missing some titles.
-3. **Bugs and accessibility.** Keyboard use, screen readers, phones, and Hebrew and right-to-left layout all need attention.
+Keep changes focused, respect text licenses and add attribution in [NOTICE.md](NOTICE.md). Do not copy proprietary material, commit secrets or use real people's data in tests. Never mark unreviewed Torah material as reviewed.
 
-## Ground rules
-
-- Add only texts, fonts, and images that carry an open license. Put the credit in `NOTICE.md`.
-- Do not copy code, text, translations, or artwork from proprietary study platforms.
-- Do not use real people's data in tests. Do not commit secrets. `.gitignore` already covers `data/` and `.wrangler/`. Do not commit `.env` files either.
-- Keep the site light. It should still feel quick on a slow phone.
-- Be kind to each other. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-
-By contributing, you agree that your work is licensed under the project's licenses: GPL-3.0-or-later for code, and CC BY-SA 4.0 for annotations.
+Code contributions are GPL-3.0-or-later; annotation contributions are CC BY-SA 4.0. Other resources retain their own licenses. Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
