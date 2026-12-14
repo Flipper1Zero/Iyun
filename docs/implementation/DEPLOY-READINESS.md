@@ -12,6 +12,10 @@ A deploy is started by hand from the Actions tab (Deploy, then Run workflow). It
 - AI stays off: no provider key has been used, so no AI cap is needed for now. Set `AI_MONTHLY_USD_CAP` and check prices before any key is added.
 - The Tehillim division is unconfirmed, the page says so.
 
+## Release preflight
+
+The deploy workflow builds a SHA-256 manifest outside the public distribution and the uploader verifies it before sending files. Local equivalent: `npm run build:release` after a production build. The manifest does not make the existing R2 uploads atomic or revoke cached/offline copies. Release staging and activation are still pending.
+
 ## After the run
 
 - Open the live site and compare the version in `sw.js` with the live one.

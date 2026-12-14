@@ -82,7 +82,7 @@
     "start": "node server.js",
     "dev:worker": "wrangler dev",
     "upload": "node scripts/upload-site.mjs",
-    "deploy": "npm run build:library && npm run verify && npm run verify:annotations && IYUN_PRODUCTION=1 npm run build:site && wrangler deploy && npm run upload",
+    "deploy": "npm run build:library && npm run verify && npm run verify:annotations && IYUN_PRODUCTION=1 npm run build:site && npm run build:release && wrangler deploy && IYUN_RELEASE_MANIFEST=.release-manifest.json npm run upload",
     "start:public": "IYUN_SERVE_DIST=1 node server.js",
     "test:rights-manifest": "node scripts/rights-manifest-test.mjs",
     "test:tools": "node scripts/tools-test.mjs",
@@ -135,7 +135,9 @@
     "test:punct": "node scripts/punct-test.mjs",
     "test:isolation": "node scripts/account-isolation-test.mjs",
     "test:worker-ai": "node scripts/worker-ai-test.mjs",
-    "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs"
+    "test:ai-budget": "node --no-warnings scripts/ai-budget-test.mjs",
+    "test:release-manifest": "node scripts/release-manifest-test.mjs",
+    "build:release": "node scripts/release-manifest.mjs build dist .release-manifest.json"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

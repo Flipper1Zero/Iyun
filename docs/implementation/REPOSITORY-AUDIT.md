@@ -39,6 +39,12 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - Recover the offline pack removal control after a rejected removal. Browser regression exercises failure and successful retry.
 - Precache records now list per-file Git-format content fingerprints calculated from working-tree bytes so changes identify the actual file. Version bumps are still required; no change to rights or offline storage policy.
 
+## Release integrity and early tests
+
+- Added deterministic SHA-256 release manifests for exact production distribution contents, with checks for required files, invalid paths, symlinks, private editorial files and production rights policy. Both deploy entry points generate a manifest before deployment and verify it before the first upload request.
+- Release manifest fixture suite passed 14 checks locally with Node 22; the committed blobs match the tested files. This is a local release integrity gate, not an atomic R2 activation protocol.
+- Rights and Chazarah tests now run before library generation rather than after it, so errors stop CI before the costly library build. New release fixtures also run there. No existing tests removed.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.

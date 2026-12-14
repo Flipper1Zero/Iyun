@@ -64,6 +64,8 @@ jobs:
       - name: Syntax check
         run: |
           for f in worker/index.js server.js *.js scripts/*.mjs; do node --check "$f"; done
+      - name: Fast checks before library generation
+        run: npm run test:rights && npm run test:rights-manifest && npm run test:chazarah && npm run test:release-manifest
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -124,14 +126,10 @@ jobs:
         run: npm run test:worker-ai
       - name: Related sources (links to shards)
         run: npm run test:related
-      - name: Chazarah engine (LRN-01)
-        run: npm run test:chazarah
       - name: Search normalization (RDR-04)
         run: npm run test:search-normalize
       - name: Reference resolver contract (FND-04)
         run: npm run test:ref-resolver
-      - name: Edition rights decisions (FND-03)
-        run: npm run test:rights && npm run test:rights-manifest
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
