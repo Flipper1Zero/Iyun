@@ -14,13 +14,13 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null, corrupt = false } = {}) {
   const ls = {
     get length() {
       return Object.keys(store).length;
     },
     key: (i) => Object.keys(store)[i] ?? null,
-    getItem: (k) => (k in store ? store[k] : null),
+    getItem: (k) => (corrupt ? '{not json[' : (k in store ? store[k] : null)),
     setItem: (k, v) => {
       if (quota && quota(k, String(v)))
         throw Object.assign(new Error('quota'), { name: 'QuotaExceededError' });
@@ -609,6 +609,48 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
       ? st['iyun.daf.notes'] === undefined
       : st['iyun.daf.notes'] === '{"b":1}' && st['iyun.progress.test'] === '{"b":1}'
   );
+}
+
+{
+  // a verified expired session cannot lose its owner marker on a partial storage failure
+  const st = {'iyun.cloud.owner': A.id, 'iyun.daf.notes':'{"a":1}', 'iyun.words.v1':'[1]'};
+  const b = browser(st, {withServer:true, quota:k=>k==='iyun.stash.user-a.iyun.words.v1'});
+  const c=b.cloud();
+  await c.ready;
+  ok('expiry quota: recovery remains blocked and owner retained', c.storageBlocked && st['iyun.cloud.owner']===A.id);
+  ok('expiry quota: both live copies retained before removal', st['iyun.daf.notes']==='{"a":1}' && st['iyun.words.v1']==='[1]');
+  b.setMe(B);
+  let rejected=false;try{await c.signIn('x','y')}catch{rejected=true}
+  ok('expiry quota: no new session allowed while recovery blocked', rejected && !b.authCalls.includes('auth/signin'));
+  const retry=browser(st,{withServer:true});
+  await retry.cloud().ready;
+  ok('expiry quota: retry separates and preserves the old data', !st['iyun.cloud.owner'] && !st['iyun.daf.notes'] && !st['iyun.words.v1'] && st['iyun.stash.user-a.iyun.daf.notes']==='{"a":1}');
+}
+{
+  const st={'iyun.daf.notes':'{"guest":1}', 'iyun.stash.guest.iyun.daf.notes':'not json'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('guest restore: incompatible recovery copy and live value survive', st['iyun.daf.notes']==='{"guest":1}' && st['iyun.stash.guest.iyun.daf.notes']==='not json');
+}
+{
+  const st={'iyun.daf.notes':'{"live":1}','iyun.stash.user-a.iyun.daf.notes':'{"saved":1}'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  ok('account restore: conflicting synced recovery copy is retained', st['iyun.stash.user-a.iyun.daf.notes']==='{"saved":1}');
+}
+{
+  const st={'iyun.cloud.owner':A.id,'iyun.words.v1':'[2]','iyun.stash.user-a.iyun.words.v1':'[1]'};
+  const b=browser(st,{withServer:true});
+  await b.cloud().ready;
+  ok('expiry conflict: older recovery copy and current value are preserved', b.cloud().storageBlocked && st['iyun.words.v1']==='[2]' && st['iyun.stash.user-a.iyun.words.v1']==='[1]');
+}
+
+{
+  const b=browser({}, {withServer:true,corrupt:true});
+  await b.cloud().ready;
+  ok('corrupt owner marker: no infinite reload and recovery is blocked', !b.reloaded() && b.cloud().storageBlocked);
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
