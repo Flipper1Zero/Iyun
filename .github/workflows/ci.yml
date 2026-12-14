@@ -1,8 +1,6 @@
 name: CI
 
-# builds the text library from the open dataset once, then runs the checks in parallel jobs
-# the built library is packed into one artifact that every test job unpacks, so no job rebuilds it
-# the job named build is the one required check: it passes only when every job above it passed
+# builds the text library from the open dataset once, then runs the checks in parallel jobs, the built library is packed into one artifact that every test job unpacks so no job rebuilds it, the job named build is the one required check so it passes only when every job above it passed
 on:
   pull_request:
   push:
@@ -88,6 +86,50 @@ jobs:
         run: npm run meta:check
       - name: API tests (accounts, sheets, moderation, groups, live events)
         run: npm run test:api
+      - name: Account isolation (FND-01)
+        run: npm run test:isolation
+      - name: AI budget and atomic limits (FND-02)
+        run: npm run test:ai-budget
+      - name: AI limits on the real Worker (wrangler local D1)
+        run: npm run test:worker-ai
+      - name: Related sources (links to shards)
+        run: npm run test:related
+      - name: Chazarah engine (LRN-01)
+        run: npm run test:chazarah
+      - name: Search normalization (RDR-04)
+        run: npm run test:search-normalize
+      - name: Reference resolver contract (FND-04)
+        run: npm run test:ref-resolver
+      - name: Edition rights decisions (FND-03)
+        run: npm run test:rights
+      - name: Punctuation tools (baseline, agreement, reviewer sheet)
+        run: npm run test:punct
+      - name: Display layers (anchors, toggles, nikud edition model)
+        run: npm run test:layers
+      - name: Learning plans (schedule, finishing day, standing)
+        run: npm run test:plans
+      - name: Chiddush builder (cleaning, limits, text output)
+        run: npm run test:chiddush
+      - name: Teaching board (logic and limits)
+        run: npm run test:board
+      - name: Test preparation (logic and limits)
+        run: npm run test:bechina
+      - name: Flowcharts (references, list, outline)
+        run: npm run test:flowchart
+      - name: Monthly Tehillim (logic and limits)
+        run: npm run test:tehillim
+      - name: Learning journal (cleaning, tags, search, streak)
+        run: npm run test:journal
+      - name: Test yourself (choosing, marking, weak cards, limits)
+        run: npm run test:selftest
+      - name: Worksheet builder (cleaning, problems, text and key)
+        run: npm run test:worksheet
+      - name: Shiur builder (cleaning, order, time, student copy leaks nothing)
+        run: npm run test:lesson
+      - name: Reference checker (exact, partial, missing, hostile text)
+        run: npm run test:refcheck
+      - name: Publication allowlist (FND-03)
+        run: npm run test:publish-policy
       - name: Daf jump parser tests
         run: npm run test:jump
       - name: Source sheet draft tests
@@ -100,6 +142,8 @@ jobs:
         run: npm run test:cycles
       - name: Holidays, fasts and the Omer match the printed calendar
         run: npm run test:calendar
+      - name: Saved daily learning calendar (unbroken run, tractate order)
+        run: npm run test:calendar-snapshot
       - name: Zmanim match published sunrise and sunset times
         run: npm run test:zmanim
       - name: Verb forms are matched to their roots by spelling rules
@@ -202,6 +246,12 @@ jobs:
         run: npm run test:search
       - name: Offline tractates
         run: npm run test:packs
+      - name: Reader display layers (nikud edition, punctuation parts)
+        run: npm run test:layers-ui
+      - name: Two tabs, session changes and storage pressure in a real browser
+        run: npm run test:multitab
+      - name: Build integrity (sources untouched, checksums, no rights leaks)
+        run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)
         run: npm run test:notes
       - name: Upload screenshots
@@ -296,6 +346,42 @@ jobs:
         run: npm run test:letters
       - name: Account dialog and page, contact page
         run: npm run test:account
+      - name: Reference resolver in the site search
+        run: npm run test:ref-nav
+      - name: Offline pack check and repair (missing, damaged, interrupted, offline)
+        run: npm run test:packs-ui
+      - name: Related sources in the book reader
+        run: npm run test:related-ui
+      - name: Word Lab page
+        run: npm run test:wordlab
+      - name: Learning plans page (make, today, standing, remove, phone width)
+        run: npm run test:plans-ui
+      - name: Chiddush builder page (write, link, save, copy, delete)
+        run: npm run test:chiddush-ui
+      - name: Teaching board page (in a browser at phone width)
+        run: npm run test:board-ui
+      - name: Test preparation page (in a browser at phone width)
+        run: npm run test:bechina-ui
+      - name: Study tools page (all tools listed, home link, phone width)
+        run: npm run test:tools-ui
+      - name: Flowchart page (in a browser at phone width)
+        run: npm run test:flowchart-ui
+      - name: Monthly Tehillim page (in a browser at phone width)
+        run: npm run test:tehillim-ui
+      - name: Learning journal page (write, tag, search, reload, delete)
+        run: npm run test:journal-ui
+      - name: Test yourself page (start, mark, result, review schedule untouched)
+        run: npm run test:selftest-ui
+      - name: Worksheet page (write, preview, key, print view, phone width)
+        run: npm run test:worksheet-ui
+      - name: Shiur builder page (blocks, reorder, student copy, print view, phone width)
+        run: npm run test:lesson-ui
+      - name: Presentation view (one block at a time, no teacher parts, keys, projector size)
+        run: npm run test:present-ui
+      - name: Reference checker page (exact, partial, missing, wrong daf, unclear reference)
+        run: npm run test:refcheck-ui
+      - name: Chazarah page (add, review, undo, phone width)
+        run: npm run test:chazarah-page
       - name: Home page (daily cards, featured pages, library)
         run: npm run test:home
       - name: Common words game (loose answers, new words each round)

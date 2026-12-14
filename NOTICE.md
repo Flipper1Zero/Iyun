@@ -22,6 +22,7 @@ Open Sans, Frank Ruhl Libre, Noto Rashi Hebrew, and Assistant. Each font's licen
 ## Code we bundle or use
 
 - [MiniSearch](https://github.com/lucaong/minisearch) 7.1.2 (MIT, Copyright 2022 Luca Ongaro) is vendored in `vendor/minisearch.js`. Its license is in `vendor/minisearch.LICENSE.txt`.
+- [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 6.0.1 (MIT, Copyright 2026 Open Spaced Repetition) is vendored in `vendor/ts-fsrs.umd.js` (the package's own UMD build, unmodified) and used by `chazarah.js` for spaced-repetition scheduling. Its license is in `vendor/ts-fsrs.LICENSE.txt`.
 - [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0) is a development dependency. It is used only by `npm run test:a11y`. We do not ship it.
 
 ## Annotations (`annotations/`)

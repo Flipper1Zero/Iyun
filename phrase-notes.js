@@ -343,6 +343,29 @@
       return mode;
     },
     pick: pick,
+    // opens the note card for words chosen some other way, such as the selection menu, the words are read in order and the card is the same one the tap route uses
+    fromWords: function (ws) {
+      ws = (ws || []).filter(function (w) {
+        return w && w.dataset && w.dataset.key;
+      });
+      if (!ws.length) return false;
+      var quote = ws
+        .map(function (x) {
+          return x.textContent.trim();
+        })
+        .join(' ');
+      edit(
+        {
+          dafId: dafId,
+          start: ws[0].dataset.key,
+          end: ws[ws.length - 1].dataset.key,
+          quote: quote,
+          text: '',
+        },
+        quote
+      );
+      return true;
+    },
     decorate: function (id) {
       if (id) dafId = id;
       decorate();

@@ -111,3 +111,24 @@
 body.lex-open {
   padding-bottom: 46vh;
 }
+
+/* compact first: each meaning is cut to a few lines and the whole entry is one press away, every meaning stays listed b/c the learner chooses which one to save */
+.lex-card.lex-compact .lex-def {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lex-card.lex-compact {
+  max-height: 30vh;
+}
+.lex-full {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}

@@ -85,7 +85,7 @@
         });
     });
   }
-  // the files below are fetched one after another in the order they must run, and each wait used to start only when the one before had finished, so a slow connection spent most of its time waiting in a line, asking for them all at the start costs nothing: they still run in the same order
+  // the files below are fetched in parallel by warm(), so a slow connection does not queue them one behind another, and they still run in the order listed
   function warm(src) {
     var l = document.createElement('link');
     l.rel = 'preload';
@@ -100,11 +100,12 @@
       'argument-cues.js',
       'gemara.js',
       'reading-progress.js',
+      'chazarah.js',
       'study-tools.js',
     ].forEach(warm);
-    // the data files that do not depend on each other are requested together
+    // these fetches do not depend on each other, so they start together to save a round trip
     var pNames = json('texts/names.json').catch(function () {
-      return null; // without the built library only Berakhot is available
+      return null; // without the built library only berakhot is available
     });
     var pChecks = json('annotations/review-state.json').catch(function () {
       return null; // no checks recorded
@@ -119,7 +120,7 @@
     if (hasBerakhot) await load('daf-data.js');
     else await load('daf-palette.js');
     var names = await pNames;
-    // a link w/ another spelling (berachos, shabbos, succah) opens the same daf, and the address bar says the real name
+    // a link with another spelling (berachos, shabbos, succah) opens the same daf, and the address bar says the real name
     var canon = want && window.IYUN_DAF_JUMP ? window.IYUN_DAF_JUMP.resolveTractate(want) : null;
     if (canon && canon !== want && (canon === 'Berakhot' || !names || !names.names[want])) {
       want = canon;
@@ -162,6 +163,10 @@
       });
       try {
         var doc = await json('texts/daf/' + file + '.json');
+        // a daf whose english layer is withheld (rights gate) has no translations list at all, the reader always expects one
+        (doc.dapim || []).forEach(function (d) {
+          if (!Array.isArray(d.translations)) d.translations = [];
+        });
         window.IYUN_DAFS = doc.dapim;
         window.IYUN_TRACTATE = title;
         window.IYUN_DAF_PREFIX = file + ':';
@@ -229,8 +234,11 @@
     var packSlot = document.getElementById('packSlot');
     if (packSlot && window.IYUN_PACKS)
       packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
+    await load('text-layers.js');
     await load('gemara.js');
     await load('reading-progress.js');
+    await load('vendor/ts-fsrs.umd.js').catch(function () {});
+    await load('chazarah.js');
     await load('study-tools.js');
   }
   main().catch(function (e) {

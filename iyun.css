@@ -299,16 +299,6 @@ body.iy .hero-visual {
   perspective: 1100px;
 }
 
-body.iy .hero-visual:before {
-  content: 'עיון';
-  position: absolute;
-  right: -36px;
-  top: -100px;
-  font: 260px var(--serif);
-  color: #ffffff05;
-  pointer-events: none;
-}
-
 body.iy .book {
   background: #f1e9d7;
   color: #403a30;
@@ -456,7 +446,7 @@ body.iy .daily-item .meta svg {
   height: 17px;
 }
 
-/* the Mishnah and Gemara cards use the owner's own drawings, as a mask so they take the accent colour of every theme */
+/* the mishnah and gemara cards use the owner's own drawings, as a mask so they take the accent colour of every theme */
 body.iy .daily-item .meta .meta-icon {
   width: 24px;
   height: 24px;
@@ -472,6 +462,10 @@ body.iy .meta-icon[data-icon=mishnah] {
 
 body.iy .meta-icon[data-icon=gemara] {
   --icon: url(icons/gemara.png);
+}
+
+body.iy .meta-icon[data-icon=torah] {
+  --icon: url(icons/torah.png);
 }
 
 body.iy .daily-item h3 {
@@ -933,9 +927,6 @@ body.iy .section[data-enter] {
   body.iy .mobile-nav a {
     white-space: nowrap;
   }
-  body.iy .hero-visual:before {
-    display: none;
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -994,11 +985,6 @@ body.iy .hero h1 {
   margin: 0 0 28px;
   letter-spacing: -2.7px;
   line-height: 1.06;
-}
-
-body.iy .hero-visual:before {
-  color: #c8deff0a;
-  top: -100px;
 }
 
 body.iy .search {
@@ -2342,11 +2328,6 @@ html[dir=rtl] body.iy .category svg {
   transform: scaleX(-1);
 }
 
-html[dir=rtl] body.iy .hero-visual:before {
-  right: auto;
-  left: -36px;
-}
-
 html[dir=rtl] body.iy .preview-note {
   text-align: left;
 }
@@ -2428,7 +2409,7 @@ body.iy .full-rows span > small {
   }
 }
 
-/* motion, calm and short: things respond when you touch them and settle quickly, nothing loops, floats, glows or delays reading, everything below is off when the person's system asks for reduced motion or when "Motion effects" is switched off in the site settings (html[data-ui-motion=off]) */
+/* motion, calm and short: things respond when you touch them and settle quickly, nothing loops, floats, glows or delays reading, everything below is off when the person's system asks for reduced motion or when "motion effects" is switched off in the site settings (html[data-ui-motion=off]) */
 @keyframes iy-fade {
   from {
     opacity: 0;
@@ -2563,7 +2544,6 @@ body.iy .full-rows span > small {
   html[dir=rtl][data-ui-motion=on] body.iy a:hover .arrow, html[dir=rtl][data-ui-motion=on] body.iy a:focus-visible .arrow {
     transform: scaleX(-1) translateX(7px);
   }
-  /* study tools: the icon answers a hover and a press */
   /* header buttons answer a hover and a press: the sun turns, the lens leans in, the language mark and sign-in lift */
   html[data-ui-motion=on] body.iy .iconbutton {
     transition: background var(--motion), transform .18s cubic-bezier(.2, .8, .2, 1);
@@ -2612,6 +2592,7 @@ body.iy .full-rows span > small {
     transform: scale(.96);
     transition-duration: .08s;
   }
+  /* study tools: the icon answers a hover and a press */
   html[data-ui-motion=on] body.iy .tool svg {
     transition: transform .45s cubic-bezier(.2, .8, .2, 1.25);
   }
@@ -2651,7 +2632,7 @@ body.iy .full-rows span > small {
   html[data-ui-motion=on] body.iy #settingsDialog.closing::backdrop {
     animation: iy-fade-out .26s ease-in forwards;
   }
-  /* the X turns a quarter on hover and again as the panel leaves */
+  /* the x turns a quarter on hover and again as the panel leaves */
   html[data-ui-motion=on] body.iy #settingsDialog .modal-head .iconbutton svg {
     transition: transform .3s cubic-bezier(.2, .8, .2, 1.25);
   }
@@ -2740,4 +2721,12 @@ body.iy .actions .signin {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* light theme: warm near white surfaces and a quiet blue accent, no blue wash */
+body.iy[data-theme=light] .hero {
+  background-image: none;
+}
+body.iy[data-theme=light] .search {
+  background: #fff;
 }

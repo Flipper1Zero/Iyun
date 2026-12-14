@@ -161,7 +161,7 @@ try {
   await page.waitForSelector('#colMain .w');
   ok(
     'the link opens 46a',
-    (await where()) === 'Berakhot 46a' && (await head()) === 'מו',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו.',
     await where()
   );
   await page.reload();
@@ -171,7 +171,7 @@ try {
   await page.waitForSelector('#colMain .w');
   ok(
     'a direct link with another spelling opens the same daf, address bar corrected',
-    (await where()) === 'Berakhot 46a' && (await head()) === 'מו',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו.',
     await where()
   );
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=45b');
@@ -184,10 +184,13 @@ try {
   ok('and on to 46b', (await where()) === 'Berakhot 46b');
   await page.goBack();
   await page.waitForTimeout(600);
-  ok('Back returns to 46a', (await where()) === 'Berakhot 46a' && (await head()) === 'מו');
+  ok('Back returns to 46a', (await where()) === 'Berakhot 46a' && (await head()) === 'מו.');
   await page.goBack();
   await page.waitForTimeout(600);
-  ok('Back again returns to 45b', (await where()) === 'Berakhot 45b' && (await head()) === 'מה');
+  ok(
+    'Back again returns to 45b, the head shows the colon for amud b',
+    (await where()) === 'Berakhot 45b' && (await head()) === 'מה:'
+  );
   await page.goForward();
   await page.waitForTimeout(600);
   ok('Forward goes to 46a', (await where()) === 'Berakhot 46a');

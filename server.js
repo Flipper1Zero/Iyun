@@ -8,6 +8,7 @@ const http = require('node:http'),
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./progress.js');
+const budget = require('./worker/ai-budget.js');
 const shiur = require('./shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
@@ -30,6 +31,8 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS sheets_user_idx ON sheets(user_id,created_at)',
   'CREATE TABLE IF NOT EXISTS sheet_reports(sheet_id TEXT NOT NULL REFERENCES sheets(id) ON DELETE CASCADE,reporter TEXT NOT NULL,reason TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(sheet_id,reporter))',
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
+  // estimated ai spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
+  'CREATE TABLE IF NOT EXISTS ai_spend(month TEXT PRIMARY KEY, micro INTEGER NOT NULL DEFAULT 0)',
   // private contact messages (same as migrations/0005_contact.sql)
   "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
   // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
@@ -101,7 +104,6 @@ const coTeachersEnabled = () => process.env.CO_TEACHERS_ENABLED === '1';
 // grades are assessment data about students, so recording one needs the site to opt in (existing grades stay visible to their student if it is turned off)
 const gradesEnabled = () => process.env.GRADES_ENABLED === '1';
 
-// content types for the static files we serve
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -166,7 +168,7 @@ async function body(req) {
     throw Object.assign(Error('Invalid JSON.'), { status: 400 });
   }
 }
-// session tokens are stored only as SHA-256 hashes, so a copy of the database cannot be used to sign in
+// session tokens are stored only as sha-256 hashes, so a copy of the database cannot be used to sign in
 function sha(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
@@ -358,7 +360,7 @@ async function api(req, res, url) {
   if (pathname === '/api/status' && method === 'GET')
     return send(res, 200, {
       server: true,
-      ai: !!process.env.OPENAI_API_KEY,
+      ai: !!process.env.OPENAI_API_KEY && budget.enabled(budget.limits((k) => process.env[k])),
       classrooms: classroomsEnabled(),
       sheetQuestions: sheetQuestionsEnabled(),
       coTeachers: coTeachersEnabled(),
@@ -394,6 +396,8 @@ async function api(req, res, url) {
   if (sheetQ) return sheetQuestions(req, res, u, method, sheetQ[1], sheetQ[2], !!sheetQ[3]);
   const ownSheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (ownSheetRoute && method === 'DELETE') return deleteMySheet(res, u, ownSheetRoute[1]);
+  if (pathname === '/api/state' && u && req.headers['x-iyun-owner'] && req.headers['x-iyun-owner'] !== u.id)
+    return error(res, 409, 'This browser is signed in as a different account now. Reload the page.');
   if (pathname === '/api/state' && method === 'GET') return listState(res, u);
   if (pathname === '/api/state' && method === 'PUT') return saveState(req, res, u);
   if (pathname === '/api/rooms' && method === 'GET')
@@ -630,7 +634,6 @@ async function moderateSheet(req, res, id) {
   return send(res, 200, { ok: true });
 }
 
-// changes the display name
 async function renameAccount(req, res, u) {
   const d = await body(req),
     name = String(d.name || '').trim();
@@ -852,7 +855,7 @@ async function saveState(req, res, u) {
   if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
     return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
-  // progress gets merged w/ the saved copy (see progress.js), everything else is replaced
+  // progress gets merged with the saved copy (see progress.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
     merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
     value = JSON.stringify(merged);
@@ -1027,7 +1030,7 @@ function removeMember(res, u, rid, uid) {
   return send(res, 200, { ok: true });
 }
 
-// shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments), every one needs group membership, the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need the owner
+// shiur routes: /api/rooms/:id/(state|pointer|questions|recap|assignments), every one needs group membership, the teacher-only ones (pointer, answered, recap, creating/deleting assignments, seeing who is done) need a teacher, the owner or a co-teacher
 async function shiurRoute(req, res, u, method, match) {
   const [, rid, kind, itemId, action, target] = match;
   if (!roomMember(rid, u.id)) return error(res, 403, 'This group is private.');
@@ -1086,7 +1089,7 @@ async function shiurRoute(req, res, u, method, match) {
   }
   if (kind === 'questions' && itemId && action === 'answered' && method === 'POST') {
     if (!owner) return only();
-    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
+    // an optional written reply goes with it; only the teacher and the one who asked see it in a closed classroom, calling this again edits the reply (an empty one removes it) and keeps the first answered time; leaving the reply key out keeps whatever reply is there
     const d = await body(req),
       hasReply = 'reply' in d,
       sent = String(d.reply || '')
@@ -1133,7 +1136,7 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT id,ref,ref_end,note,due_at,created_at FROM assignments WHERE room_id=? ORDER BY created_at DESC LIMIT 100'
       )
       .all(rid);
-    // each student sees only their own status, the owner's list shows who chose to share (see the status route)
+    // each student sees only their own status, a teacher's list shows who chose to share (see the status route)
     const mineRows = db
       .prepare(
         'SELECT assignment_id,opened_at,done_at FROM assignment_status WHERE room_id=? AND user_id=?'
@@ -1222,7 +1225,7 @@ async function shiurRoute(req, res, u, method, match) {
     }
     return error(res, 404, 'Not found.');
   }
-  // the owner sees only students who chose to share, never anyone else
+  // a teacher sees only students who chose to share, never anyone else
   if (kind === 'assignments' && itemId && action === 'status' && method === 'GET') {
     if (!owner) return only();
     const rows = db
@@ -1230,7 +1233,7 @@ async function shiurRoute(req, res, u, method, match) {
         'SELECT u.name,s.opened_at,s.done_at FROM assignment_status s JOIN users u ON u.id=s.user_id WHERE s.assignment_id=? AND s.room_id=? ORDER BY u.name'
       )
       .all(itemId, rid);
-    // students only: the owner is a member of the room but is not one of the people being counted
+    // students only: the teachers are members of the room too, but they are not counted
     return send(res, 200, {
       shared: rows,
       members: Math.max(0, roomUsers(rid).length - teachers.length),
@@ -1245,7 +1248,7 @@ async function shareLive(req, res, u, rid) {
     position = passagePosition(d);
   if (!position) return error(res, 400, 'Invalid passage.');
   const link = passageUrl(String(d.url || '').slice(0, 400));
-  // only the owner's shares are logged, they are the shiur's "current passage" for late joiners and the recap
+  // only a teacher's shares are logged, they are the shiur's "current passage" for late joiners and the recap
   if (roomTeacher(rid, u.id)) {
     const last = db
       .prepare(
@@ -1357,12 +1360,10 @@ async function publishLive(req, res, u) {
   return send(res, 200, { ok: true });
 }
 
-// answers a question about a passage with OpenAI, needs OPENAI_API_KEY on the server
+// answers a question about a passage with openai, needs OPENAI_API_KEY on the server
 async function askAi(req, res, u) {
   if (!process.env.OPENAI_API_KEY) return error(res, 503, 'AI is not configured on this server.');
   // every answer is billed to the server's key, so each signed-in user gets a small hourly allowance
-  if (!limiter('ai:' + u.id, 20, 3600e3))
-    return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
   const d = await body(req),
     question = String(d.question || '')
       .trim()
@@ -1371,7 +1372,29 @@ async function askAi(req, res, u) {
       .trim()
       .slice(0, 12000);
   if (!question || !passage) return error(res, 400, 'Provide a question and passage.');
-  const response = await fetch('https://api.openai.com/v1/responses', {
+  // same three gates as the worker (worker/limits.js): hourly and daily request limits, then the monthly money budget, all counted before the call (fnd-02)
+  const l = budget.limits((k) => process.env[k]);
+  if (!budget.enabled(l)) return error(res, 503, 'The AI helper is turned off on this server.');
+  if (!limiter('ai:' + u.id, l.perUser, 3600e3))
+    return error(res, 429, 'You have asked a lot of questions this hour. Try again in a little while.');
+  const giveBack = () => attempts.get('ai:' + u.id)?.pop();
+  if (!limiter('ai-site', l.perDay, 86400e3)) {
+    giveBack();
+    return error(res, 503, 'The AI helper has reached its limit for today. Search and reading still work.');
+  }
+  const month = budget.monthKey();
+  let est = 0;
+  if (l.capMicro !== null) {
+    est = budget.estimateMicro(l, question.length + passage.length);
+    db.prepare('INSERT OR IGNORE INTO ai_spend(month,micro) VALUES(?,0)').run(month);
+    const r = db.prepare('UPDATE ai_spend SET micro=micro+?1 WHERE month=?2 AND micro+?1<=?3').run(est, month, l.capMicro);
+    if (!Number(r.changes)) {
+      giveBack();
+      attempts.get('ai-site')?.pop();
+      return error(res, 503, 'The AI helper has reached its budget for this month. Search and reading still work.');
+    }
+  }
+  const response = await fetch((process.env.AI_BASE_URL || 'https://api.openai.com/v1') + '/responses', {
     method: 'POST',
     headers: {
       authorization: 'Bearer ' + process.env.OPENAI_API_KEY,
@@ -1382,11 +1405,18 @@ async function askAi(req, res, u) {
       instructions:
         'Answer questions about the supplied Torah passage. Ground the answer in that passage. State uncertainty clearly and do not invent quotations or citations.',
       input: 'Passage:\n' + passage + '\n\nQuestion:\n' + question,
-      max_output_tokens: 700,
+      max_output_tokens: budget.MAX_OUTPUT_TOKENS,
     }),
-  });
-  const out = await response.json();
-  if (!response.ok) return error(res, 502, 'AI service is unavailable.');
+    // a slow provider must not hold the request open
+    signal: AbortSignal.timeout(20000),
+  }).catch(() => null);
+  const out = response && response.ok ? await response.json().catch(() => null) : null;
+  // an error answer from the provider did not bill, so the money is given back; a timeout might have been billed, so it stays counted
+  if (l.capMicro !== null) {
+    const actual = response && !response.ok ? 0 : budget.actualMicro(l, out && out.usage);
+    if (actual != null) db.prepare('UPDATE ai_spend SET micro=MAX(0,micro+?) WHERE month=?').run(actual - est, month);
+  }
+  if (!out) return error(res, 502, 'AI service is unavailable.');
   return send(res, 200, { answer: answerText(out) || 'No answer returned.' });
 }
 

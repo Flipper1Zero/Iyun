@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flowcharts · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Draw how an argument moves on a full page, with an outline you can read or print. Your charts stay on your device. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/flowchart.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Flowcharts · Iyun"><meta property="og:description" content="Draw how an argument moves on a full page, with an outline you can read or print. Your charts stay on your device. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/flowchart.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Flowcharts · Iyun"><meta name="twitter:description" content="Draw how an argument moves on a full page, with an outline you can read or print. Your charts stay on your device. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="reader-iy.css" />
+    <link rel="stylesheet" href="flowchart.css" />
+  </head>
+  <body class="iy page flow-page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Flowcharts</h1>
+      <p>
+        Draw how an argument moves, on a full page. Boxes are your own sketch. They are not reviewed markup and
+        they are not an authoritative map of the sugya. Charts you made in the reader open here unchanged, and they
+        stay on this device.
+      </p>
+      <section aria-labelledby="fc-saved-h">
+        <h2 id="fc-saved-h">Your charts</h2>
+        <p id="fc-summary" role="status"></p>
+        <ul id="fc-list" class="cd-list"></ul>
+      </section>
+      <form id="fc-new">
+        <h2>Start a chart</h2>
+        <p>
+          <label for="fc-ref">Which daf is it about</label>
+          <input id="fc-ref" maxlength="80" autocomplete="off" aria-describedby="fc-ref-note" />
+          <span id="fc-ref-note" role="status"></span>
+        </p>
+        <p><button type="submit" class="btn">Start</button></p>
+      </form>
+      <section id="fc-work" aria-labelledby="fc-work-h" hidden>
+        <h2 id="fc-work-h"></h2>
+        <p class="fc-actions">
+          <a class="btn secondary" id="fc-open" href="#">Open the daf</a>
+          <button type="button" class="btn secondary" id="fc-print">Print</button>
+          <button type="button" class="btn secondary" id="fc-delete">Delete this chart</button>
+        </p>
+        <div id="fc-editor"></div>
+        <h3>Outline</h3>
+        <p class="small">The same chart as a list, for reading with a screen reader or copying.</p>
+        <ul id="fc-outline"></ul>
+        <p id="fc-msg" role="status"></p>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="daf-jump.js"></script>
+    <script src="book-cite.js"></script>
+    <script src="ref-resolver.js"></script>
+    <script src="personal-flow.js"></script>
+    <script src="flowchart.js"></script>
+    <script src="flowchart-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

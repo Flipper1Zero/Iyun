@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Learning plans · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Choose a tractate, a pace and a start day, and see today's portion, the day you would finish and how far ahead or behind you are. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/plans.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Learning plans · Iyun"><meta property="og:description" content="Choose a tractate, a pace and a start day, and see today's portion, the day you would finish and how far ahead or behind you are. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/plans.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Learning plans · Iyun"><meta name="twitter:description" content="Choose a tractate, a pace and a start day, and see today's portion, the day you would finish and how far ahead or behind you are. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Learning plans</h1>
+      <p>
+        Choose a tractate, a starting day and how many amudim you want to learn each day. The plan shows today's
+        portion, the day you would finish and how far ahead or behind you are, using the amudim you marked as
+        learned in the reader. Plans stay on this device.
+      </p>
+      <p id="pl-summary" role="status"></p>
+      <ul id="pl-list" class="pl-list"></ul>
+      <section aria-labelledby="pl-new-h">
+        <h2 id="pl-new-h">New plan</h2>
+        <form id="pl-form">
+          <p>
+            <label for="pl-name">Name (optional)</label>
+            <input id="pl-name" maxlength="60" autocomplete="off" />
+          </p>
+          <p>
+            <label for="pl-tractate">Tractate</label>
+            <select id="pl-tractate"></select>
+          </p>
+          <p>
+            <label for="pl-from">Start at</label>
+            <input id="pl-from" value="2a" size="5" autocomplete="off" aria-describedby="pl-from-help" />
+            <span id="pl-from-help" class="small">For example 2a or 17b.</span>
+          </p>
+          <p>
+            <label for="pl-start">First day</label>
+            <input id="pl-start" type="date" />
+          </p>
+          <p>
+            <label for="pl-pace">Amudim each day</label>
+            <select id="pl-pace"></select>
+          </p>
+          <p>
+            <label><input id="pl-shabbat" type="checkbox" checked /> Rest on Shabbat</label>
+          </p>
+          <p>
+            <button type="submit" class="btn">Make this plan</button>
+          </p>
+          <p id="pl-error" role="alert"></p>
+        </form>
+        <p class="small">Yom tov and fast days are not skipped, so the finishing day assumes you learn on them.</p>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="learning-cycles.js"></script>
+    <script src="plans.js"></script>
+    <script src="plans-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

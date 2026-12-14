@@ -1,0 +1,43 @@
+/* flowchart page: the chart editor is the one the reader panel uses, here it gets the room of a full page */
+.flow-page {
+  --t-ink: var(--pg-ink, #172a40);
+  --t-muted: var(--pg-muted, #465c76);
+  --t-line: var(--pg-line, #c3d0e2);
+  --t-panel: var(--pg-card, #fff);
+  --t-bg: var(--pg-card, #fff);
+  --t-accent: var(--pg-accent, #175d98);
+}
+.flow-page .page-main {
+  max-width: 1100px;
+}
+.flow-page .pflow-canvas {
+  height: clamp(360px, 68vh, 760px);
+}
+.fc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#fc-outline {
+  padding-inline-start: 1.2em;
+}
+#fc-outline ul {
+  padding-inline-start: 1.2em;
+}
+@media print {
+  .flow-page .page-head,
+  .flow-page .fc-actions,
+  .flow-page #fc-new,
+  .flow-page #fc-saved-h,
+  .flow-page #fc-summary,
+  .flow-page #fc-list,
+  .flow-page .ws-toolbar,
+  .flow-page .ws-field,
+  .flow-page .ws-status {
+    display: none !important;
+  }
+  .flow-page .pflow-canvas {
+    height: 70vh;
+    color: #000;
+  }
+}

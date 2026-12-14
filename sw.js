@@ -1,18 +1,12 @@
-/* Service worker. Makes the site installable and readable offline.
-   The shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background.
-   Texts are cached as you open them, up to a limit, so books you have read still open offline.
-   A tractate saved with offline-packs.js lives in its own cache and is never trimmed.
-   /api/ is never cached. Page loads fall back to the cached page, then to an offline notice.
-   Bump VERSION whenever a precached file changes, otherwise returning visitors keep the old copy. */
-var VERSION = 'v168-design';
+/* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
+var VERSION = 'v212-tools-page';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
   // word lists of the search index for all tractates, own cache so a few searches dont push the books you read out of the text cache
   SEARCH = 'search-' + VERSION,
   SEARCH_LIMIT = 300,
-  // tractates saved for offline (offline-packs.js), no version in the name + no limit
-  // so a download survives site updates and only goes when the reader removes it
+    // tractates saved for offline (offline-packs.js) have no version in the name and no limit, so a download survives site updates and only goes when the reader removes it
   PACKS = 'iyun-packs';
 var PRECACHE = [
   './',
@@ -43,6 +37,50 @@ var PRECACHE = [
   'letters.html',
   'glossary.html',
   'verbs.html',
+  'chazarah.html',
+  'wordlab.html',
+  'wordlab-page.js',
+  'refcheck.html',
+  'refcheck.js',
+  'refcheck-page.js',
+  'present.html',
+  'present-page.js',
+  'lesson.html',
+  'lesson.js',
+  'lesson-page.js',
+  'worksheet.html',
+  'worksheet.js',
+  'worksheet-page.js',
+  'selftest.html',
+  'selftest.js',
+  'selftest-page.js',
+  'chiddush.html',
+  'chiddush.js',
+  'chiddush-page.js',
+  'board.html',
+  'board.js',
+  'board-page.js',
+  'bechina.html',
+  'bechina.js',
+  'bechina-page.js',
+  'tools.html',
+  'tools.css',
+  'flowchart.html',
+  'flowchart.js',
+  'flowchart-page.js',
+  'flowchart.css',
+  'tehillim.html',
+  'tehillim.js',
+  'tehillim-page.js',
+  'journal.html',
+  'journal.js',
+  'journal-page.js',
+  'plans.html',
+  'plans.js',
+  'plans-page.js',
+  'chazarah.js',
+  'chazarah-page.js',
+  'vendor/ts-fsrs.umd.js',
   'verb-drill.js',
   'verb-page.js',
   'glossary.js',
@@ -89,6 +127,9 @@ var PRECACHE = [
   'site.js',
   'daf-jump.js',
   'book-cite.js',
+  'ref-resolver.js',
+  'related.js',
+  'related-panel.js',
   'en-typography.js',
   'sheet-draft.js',
   'pwa.js',
@@ -123,6 +164,7 @@ var PRECACHE = [
   'sheet.js',
   'book-layout.js',
   'gemara.js',
+  'text-layers.js',
   'daf-loader.js',
   'study-tools.js',
   'progress.js',
@@ -140,6 +182,7 @@ var PRECACHE = [
   'icons/favicon.svg',
   'icons/icon-192.png',
   'icons/mishnah.png',
+  'icons/torah.png',
   'icons/gemara.png',
   'manifest.webmanifest',
   'texts/names.json',
@@ -241,8 +284,7 @@ function networkFirst(req, cacheName) {
       });
     });
 }
-// Answer from the cache right away if we have it, and refresh the copy from the network in the background.
-// no cached copy = use the network answer, `limit` is how many entries the cache may keep (0 = no limit)
+// answer from the cache right away if we have it and refresh the copy from the network in the background, no cached copy = use the network answer, `limit` is how many entries the cache may keep (0 = no limit)
 function staleWhileRevalidate(req, cacheName, limit) {
   return caches.open(cacheName).then(function (cache) {
     return cache.match(req).then(function (hit) {
@@ -267,7 +309,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request,
     url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  // The API and the dev-server internals must always hit the network.
+  // the api and the dev-server internals must always hit the network
   if (url.pathname.indexOf('/api/') === 0 || url.pathname.indexOf('/__') === 0) return;
   if (req.mode === 'navigate') {
     e.respondWith(
@@ -295,7 +337,7 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
-  // offline-packs.js fetches w/ this flag + stores the answer itself so its not saved twice
+  // offline-packs.js fetches w/ this flag + stores the answer itself so it isnt saved twice
   if (url.searchParams.has('offline-pack')) return;
   if (url.pathname.indexOf('/texts/search/') === 0) {
     // a search can read hundreds of text files once each, they go straight to the network so they dont crowd the cache or wait on it
@@ -304,9 +346,7 @@ self.addEventListener('fetch', function (e) {
     else e.respondWith(cacheFirst(req, SEARCH, SEARCH_LIMIT));
     return;
   }
-  // Only book and daf texts are capped. The small index files belong with the shell so they are never evicted.
-  // a book or daf text in a saved pack gets read from the pack (also saves downloading a big tractate again)
-  // the small index files still come from the network first so they stay current
+  // only book and daf texts are capped, the small index files belong with the shell so they are never evicted, a book or daf text in a saved pack gets read from the pack (also saves downloading a big tractate again), and the small index files still come from the network first so they stay current
   if (url.pathname.indexOf('/texts/') === 0) {
     var bigText =
       url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0;

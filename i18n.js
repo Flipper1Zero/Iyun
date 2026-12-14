@@ -182,6 +182,11 @@
     });
     document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
       if (!b.hasAttribute('data-lang-icon')) b.textContent = lang === 'he' ? 'EN' : 'עב';
+      if (b.hasAttribute('data-lang-menu')) {
+        b.setAttribute('aria-label', t('lang.menu', 'Interface language'));
+        b.setAttribute('title', 'עברית / English');
+        return;
+      }
       b.setAttribute('aria-label', lang === 'he' ? 'Switch to English' : 'החלפה לעברית');
       b.setAttribute('title', lang === 'he' ? 'English' : 'עברית');
     });
@@ -196,11 +201,68 @@
     }
     apply();
   }
+  // in the reader the globe opens a small labelled choice instead of switching at once, b/c a single press that rewrites every label read as the page changing language by itself
+  var menu = null;
+  function closeMenu() {
+    if (!menu) return;
+    var opener = menu.opener;
+    menu.remove();
+    menu = null;
+    if (opener) opener.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(b) {
+    closeMenu();
+    menu = document.createElement('div');
+    menu.className = 'lang-menu';
+    menu.setAttribute('role', 'group');
+    menu.setAttribute('aria-label', t('lang.menu', 'Interface language'));
+    menu.opener = b;
+    var title = document.createElement('p');
+    title.className = 'lang-menu-title';
+    title.textContent = t('lang.menu', 'Interface language');
+    menu.appendChild(title);
+    [
+      ['en', 'English'],
+      ['he', 'עברית'],
+    ].forEach(function (pair) {
+      var o = document.createElement('button');
+      o.type = 'button';
+      o.textContent = pair[1];
+      o.lang = pair[0];
+      o.setAttribute('aria-pressed', lang === pair[0] ? 'true' : 'false');
+      o.addEventListener('click', function () {
+        set(pair[0]);
+        closeMenu();
+        b.focus();
+      });
+      menu.appendChild(o);
+    });
+    var r = b.getBoundingClientRect();
+    menu.style.top = Math.round(r.bottom + 6) + 'px';
+    menu.style.insetInlineEnd = '12px';
+    document.body.appendChild(menu);
+    b.setAttribute('aria-expanded', 'true');
+    menu.querySelector('button[aria-pressed="true"]').focus();
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-lang-toggle],#langToggle');
     if (b) {
       e.preventDefault();
+      if (b.hasAttribute('data-lang-menu')) {
+        if (menu && menu.opener === b) closeMenu();
+        else openMenu(b);
+        return;
+      }
       set(lang === 'he' ? 'en' : 'he');
+      return;
+    }
+    if (menu && !menu.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu) {
+      var o = menu.opener;
+      closeMenu();
+      if (o) o.focus();
     }
   });
   window.IYUN_I18N = {

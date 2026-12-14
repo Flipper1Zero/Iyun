@@ -1,4 +1,4 @@
-// checks which print layout (family) each kind of book gets, and the stuff in them that was checked against the real data (rema glosses in shulchan arukh, responsa title, tosefta labels) run: node scripts/layout-test.mjs (needs the built library + playwright, like the smoke test)
+// checks which print layout (family) each kind of book gets, and the things in them that were checked against the real data (rema glosses in shulchan arukh, responsa title, tosefta labels), run: node scripts/layout-test.mjs (needs the built library and playwright, like the smoke test)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -90,7 +90,7 @@ try {
         bold: labels.length ? getComputedStyle(labels[0]).fontWeight : '',
         gloss: document.querySelectorAll('.rema-gloss').length,
         loneRows: document.querySelectorAll('.bk-row.rema').length,
-        // a gloss run only exists in rows w/ exactly one label
+        // a gloss run only exists in rows with exactly one label
         glossOnlyInLoneRows: [...document.querySelectorAll('.rema-gloss')].every((w) =>
           w.closest('.bk-row').classList.contains('rema')
         ),
@@ -106,7 +106,7 @@ try {
     );
     await ctx.close();
   }
-  // the hebrew text itself must be the same w/ or w/o the layout (words untouched, just classes)
+  // the hebrew text itself must be the same with or without the layout, b/c only classes change, not the words
   {
     const { page, ctx } = await open('Shulchan Arukh, Orach Chayim', 'Halakhah');
     const shown = await page.evaluate(() =>
@@ -259,7 +259,7 @@ try {
     ok('and clears the message', (await page.inputValue('#contactMsg')) === '');
     await ctx.close();
   }
-  // hebrew interface: the header of the info pages reads right to left and nothing overflows
+  // hebrew interface, the header of the info pages reads right to left and nothing overflows
   {
     const ctx = await browser.newContext({
       serviceWorkers: 'block',
@@ -344,7 +344,7 @@ try {
       await page.goto(BASE + url);
       await page.waitForTimeout(1800);
       await page.evaluate((sel) => {
-        // the torah is set as pages of verses with rashi under each block: scroll to some verses rather than to a place that may be inside rashi
+        // the torah is set as pages of verses with rashi under each block, so scroll to some verses rather than to a place that may be inside rashi
         const ws = [...document.querySelectorAll(sel)];
         if (sel.includes('bk-he') && ws.length)
           ws[Math.floor(ws.length * 0.3)].scrollIntoView({ block: 'center' });
@@ -385,7 +385,7 @@ try {
       await ctx.close();
     }
   }
-  // the rashi script page: 27 letters (22 and 5 final forms) in print and in rashi script, each in its own font, and a line to practice on
+  // the rashi script page, 27 letters (22 and 5 final forms) in print and in rashi script, each in its own font, and a line to practice on
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -431,7 +431,7 @@ try {
     );
     await ctx.close();
   }
-  // my words on the notes page: the saved words are listed, can be removed one by one and downloaded as a csv, and stay on this device
+  // my words on the notes page, the saved words are listed, can be removed one by one and downloaded as a csv, and stay on this device
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -475,7 +475,7 @@ try {
     ok(
       'the CSV download has the header and a formula-safe cell',
       dl.suggestedFilename() === 'my-words.csv' &&
-        csv.startsWith('\ufeff"Word as seen","Headword","Meaning","Saved"') &&
+        csv.startsWith('\ufeff"Word as seen","Headword","Dictionary meaning","My meaning","Note","Where I met it","Exact entry","Saved"') &&
         csv.includes('"\'=1+1"'),
       csv.slice(0, 120)
     );
@@ -606,7 +606,7 @@ try {
     );
     await ctx.close();
   }
-  // the list is for the tractate being read: it used to take the tractate from the page's first moment (berakhot) for every tractate
+  // the list is for the tractate being read, it used to take berakhot from the first page moment for every tractate
   {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 800 },
@@ -633,7 +633,7 @@ try {
     );
     await ctx.close();
   }
-  // the glossary page: four groups, every entry in a table with its hebrew, how it is said and its meaning
+  // the glossary page, four groups, every entry in a table with its hebrew, how it is said and its meaning
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -672,7 +672,7 @@ try {
     }
     await ctx.close();
   }
-  // the hebrew size slider of the book reader changes the hebrew (it did nothing once: the family styles size the hebrew in rem)
+  // the hebrew size slider of the book reader must change the hebrew, it once did nothing b/c the family styles size the hebrew in rem
   {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 800 },
@@ -735,7 +735,7 @@ try {
     ok('the browser clear button inside search boxes is hidden by a rule', hidden);
     await ctx.close();
   }
-  // the control center (theme, text size, offline save) can be reached from the header on a phone
+  // the control center (theme, text size, offline save) must be reachable from the header on a phone
   for (const w of [320, 390]) {
     const ctx = await browser.newContext({
       serviceWorkers: 'block',
@@ -802,7 +802,7 @@ try {
     );
     await ctx.close();
   }
-  // study cards: review every card from every daf with spaced repetition
+  // study cards, the reader card tab saves into chazarah and brings the old reader cards in
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     await ctx.addInitScript(() => {
@@ -822,39 +822,28 @@ try {
     });
     const page = await ctx.newPage();
     await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a&tool=touchquiz');
-    await page.waitForSelector('text=Review all your cards', { timeout: 15000 });
+    await page.waitForSelector('text=Review in Chazarah', { timeout: 15000 });
     ok(
-      'the review counts cards from every daf and only those due',
-      /3 cards in all, 2 due now/.test(await page.textContent('#toolContent, .tool-panel, body'))
+      'the old reader cards were brought into Chazarah and are counted there',
+      /3 in all/.test(await page.textContent('body')),
+      (await page.textContent('body')).match(/Review in Chazarah[^)]*\)/)?.[0]
     );
-    await page.click('text=Review 2 cards');
+    await page.fill('input[placeholder="Question"]', 'Q new');
+    await page.fill('textarea[placeholder="Answer"]', 'A new');
+    await page.click('text="Save card"');
+    await page.waitForSelector('text=Saved.');
+    const after = await page.evaluate(() => ({
+      chz: Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards).map((c) => c.front),
+      quiz: JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')),
+    }));
+    ok('a new card goes to Chazarah', after.chz.includes('Q new') && after.chz.length === 4, JSON.stringify(after.chz));
     ok(
-      'it asks the first question without the answer',
-      (await page.isVisible('text=Q one')) && !(await page.isVisible('text=A one'))
+      'the old store is no longer written to',
+      Object.values(after.quiz).reduce((n, l) => n + l.length, 0) === 3 && !JSON.stringify(after.quiz).includes('Q new')
     );
-    await page.click('text="Show answer"');
-    ok(
-      'showing the answer offers I knew it and Again',
-      (await page.isVisible('text=A one')) &&
-        (await page.isVisible('text="I knew it"')) &&
-        (await page.isVisible('text="Again"'))
-    );
-    await page.click('text="I knew it"');
-    await page.click('text="Show answer"');
-    await page.click('text="Again"');
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.quiz.v1')));
-    const one = saved['berakhot-2a'][0],
-      two = saved['shabbat-10a'][0];
-    ok(
-      'a card you knew moves to box 1 and returns tomorrow, a missed one stays due today',
-      one.box === 1 && /^\d{4}-\d\d-\d\d$/.test(one.due) && one.due > two.due && two.box === 0,
-      JSON.stringify([one, two])
-    );
-    ok(
-      'the review ends with a count and nothing due',
-      /2 cards reviewed/.test(await page.textContent('body')) ||
-        /Nothing is due|due now/.test(await page.textContent('body'))
-    );
+    await page.click('text=Review in Chazarah');
+    await page.waitForSelector('#chz-start');
+    ok('the link opens Chazarah with the card in it', /4 /.test(await page.textContent('#chz-summary')) || /new/.test(await page.textContent('#chz-summary')));
     await ctx.close();
   }
 } catch (e) {

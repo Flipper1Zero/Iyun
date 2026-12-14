@@ -173,6 +173,14 @@
     punct: $('punct'),
     suggest: $('suggest'),
     suggestRow: $('suggestRow'),
+    punctPartsRow: $('punctPartsRow'),
+    partCommas: $('partCommas'),
+    partEnds: $('partEnds'),
+    partQuotes: $('partQuotes'),
+    nikudLayerRow: $('nikudLayerRow'),
+    nikudLayer: $('nikudLayer'),
+    nikudLayerName: $('nikudLayerName'),
+    abbrevHelp: $('abbrevHelp'),
     mainSize: $('mainSize'),
     commSize: $('commSize'),
     theme: $('theme'),
@@ -255,7 +263,7 @@
   }
 
   function renderHead() {
-    R.headDaf.textContent = D.daf;
+    R.headDaf.textContent = D.daf + (/a$/.test(D.dafEn || '') ? '.' : /b$/.test(D.dafEn || '') ? ':' : '');
     R.headRunning.textContent = prefs.nikud ? D.runningHead : strip(D.runningHead);
     R.headAmud.textContent = D.dafEn.toUpperCase();
   }
@@ -298,6 +306,38 @@
     var f = suggestData[suggestSlug(d)];
     return prefs.suggested && f && typeof f === 'object' && f.dafim && f.dafim[d.dafEn] ? f.dafim[d.dafEn] : null;
   }
+  // display layers (text-layers.js): device-only preferences, an alternate vocalized edition that only shows once a reviewer-signed, license-cleared layer shipped, and independent punctuation parts, b/c none of it may touch the canonical words, notes, dictionary choices or markup, which are all keyed by the word key
+  var LAYERS = window.IYUN_LAYERS || null;
+  var layerPrefs = LAYERS ? LAYERS.loadPrefs() : { nikud: false, commas: true, ends: true, quotes: true, abbreviations: false };
+  var nikudIndex = null;
+  var nikudData = {};
+  function nikudFor(d) {
+    var f = nikudData[suggestSlug(d)];
+    return layerPrefs.nikud && f && typeof f === 'object' && f.dafim && f.dafim[d.dafEn] ? f : null;
+  }
+  function loadNikudLayer() {
+    if (!LAYERS) return;
+    var slug = suggestSlug(D);
+    if (!nikudIndex)
+      nikudIndex = getJson('nikud/index.json').catch(function () {
+        return { tractates: [] };
+      });
+    nikudIndex.then(function (ix) {
+      var has = ix.tractates.indexOf(slug) >= 0;
+      if (R.nikudLayerRow) R.nikudLayerRow.hidden = !has;
+      if (!has || !layerPrefs.nikud || nikudData[slug]) return;
+      nikudData[slug] = 'loading';
+      getJson('nikud/' + slug + '.json')
+        .then(function (f) {
+          nikudData[slug] = f;
+          if (R.nikudLayerName && f.edition) R.nikudLayerName.textContent = f.edition.name;
+          if (suggestSlug(D) === slug) renderMain();
+        })
+        .catch(function () {
+          delete nikudData[slug];
+        });
+    });
+  }
   function getJson(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url);
@@ -333,6 +373,8 @@
     if (D.perekFirstWord) c.appendChild(ornament());
     var mk = currentMarks();
     var suggested = suggestedFor(D);
+    var layer = nikudFor(D);
+    var layerApplied = 0;
     var hasMishnah = tokens.length && tokens[0].seg === 'm';
     var seg = el('div', 'seg');
     tokens.forEach(function (tk) {
@@ -344,7 +386,16 @@
       w.dataset.key = tk.key;
       if (rangeByKey[tk.key] !== undefined) w.dataset.range = rangeByKey[tk.key];
       var displayHebrew = prefs.nikud ? tk.h : strip(tk.h);
-      if (suggested) displayHebrew = (suggested.p[tk.key] || '') + displayHebrew + (suggested.s[tk.key] || '');
+      if (layer && layer.dafim[D.dafEn]) {
+        // the alternate vocalized edition replaces the drawn text only where its word fits this exact canonical word, anything else is shown as it is
+        var lw = LAYERS.nikudFor(layer.dafim[D.dafEn][tk.key], tk.h);
+        if (lw) {
+          displayHebrew = lw;
+          layerApplied++;
+        }
+      }
+      if (suggested)
+        displayHebrew = (LAYERS ? LAYERS.filterMarks(suggested.p[tk.key], layerPrefs) : suggested.p[tk.key] || '') + displayHebrew + (LAYERS ? LAYERS.filterMarks(suggested.s[tk.key], layerPrefs) : suggested.s[tk.key] || '');
       w.textContent = displayHebrew;
       if (
         prefs.punct !== false &&
@@ -367,12 +418,36 @@
       }
       var hl = allHl[D.id] && allHl[D.id][tk.key];
       if (hl) w.dataset.hl = hl;
+      if (LAYERS && layerPrefs.abbreviations) {
+        var ab = LAYERS.expandAbbreviation(tk.h);
+        if (ab) w.title = (w.title ? w.title + ' · ' : '') + 'Abbreviation: ' + ab;
+      }
       w.appendChild(document.createTextNode(' '));
       seg.appendChild(w);
     });
     c.appendChild(seg);
+    if (layer && layerApplied && layer.edition) {
+      var credit = el('div', 'layer-credit', LAYERS.attribution(layer.edition));
+      credit.setAttribute('role', 'note');
+      c.appendChild(credit);
+    }
+    markEdges();
     applyMode();
     if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
+  }
+  // a marker band runs through the spaces inside one range and is rounded only where the range really starts and ends, a neighbour in the same range keeps its edge square, a different range or an unmarked word makes a rounded end so adjacent ranges stay apart
+  function markEdges() {
+    var ws = Array.prototype.slice.call(R.colMain.querySelectorAll('.w'));
+    ws.forEach(function (w, i) {
+      delete w.dataset.edge;
+      if (!w.dataset.cat) return;
+      var same = function (n) {
+        return !!n && !!n.dataset.cat && n.dataset.range === w.dataset.range && n.dataset.cat === w.dataset.cat;
+      };
+      var before = same(ws[i - 1]),
+        after = same(ws[i + 1]);
+      w.dataset.edge = before && after ? 'mid' : before ? 'end' : after ? 'start' : 'both';
+    });
   }
 
   // commentary is split into one span per word so it can wrap around the columns
@@ -436,7 +511,7 @@
   }
   function renderDaf() {
     layoutColumns();
-    renderMain(); // the Gemara column sets the height
+    renderMain(); // the gemara column sets the height
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
     var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
@@ -646,6 +721,7 @@
       w.title = catById(prefs.activeCat).label;
     }
     saveMarks();
+    markEdges();
     if (curView.type === 'gemara') {
       focusedWord = key;
       renderXlation(false);
@@ -1294,9 +1370,9 @@
       hint.textContent +=
         ' Dotted Hebrew terms show literal discourse cues, not full argument ranges.';
   }
-  // keeps the address bar on the amud were showing (reload used to land on the old one) the first load rewrites the entry, every step after that adds one, so back returns to the amud you came from
+  // keeps the address bar on the amud we are showing (reload used to land on the old one), b/c the first load rewrites the entry and every step after that adds one, so back returns to the amud you came from
   var urlMode = 'replace';
-  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it the number is the one in the strip's "3 / 14" counter
+  // the address bar carries the phrase the reader picked (?phrase=3 is the 3rd range), so the link can be shared and a reload keeps it, and the number is the one in the strip's "3 / 14" counter
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);
@@ -1346,6 +1422,7 @@
     seedDefaultMarks();
     hebrewCueByKey = DEFMARKS[D.id] ? {} : window.IYUN_ARGUMENT_CUES.hebrewMarkers(tokens);
     loadSuggested();
+    loadNikudLayer();
     updateAnnotationHint(status);
     activeRangeId = DEFMARKS[D.id] && DEFMARKS[D.id].ranges ? 0 : null;
     selectedRangeIds = activeRangeId === null ? [] : [activeRangeId];
@@ -1380,6 +1457,12 @@
     R.nikud.checked = prefs.nikud;
     if (R.punct) R.punct.checked = prefs.punct !== false;
     if (R.suggest) R.suggest.checked = !!prefs.suggested;
+    if (R.punctPartsRow) R.punctPartsRow.hidden = !prefs.suggested;
+    if (R.partCommas) R.partCommas.checked = layerPrefs.commas;
+    if (R.partEnds) R.partEnds.checked = layerPrefs.ends;
+    if (R.partQuotes) R.partQuotes.checked = layerPrefs.quotes;
+    if (R.nikudLayer) R.nikudLayer.checked = layerPrefs.nikud;
+    if (R.abbrevHelp) R.abbrevHelp.checked = layerPrefs.abbreviations;
     R.showRashi.checked = prefs.showRashi;
     R.showTosafot.checked = prefs.showTosafot;
     if (R.showMargins) R.showMargins.checked = prefs.showMargins;
@@ -1625,7 +1708,7 @@
     }
     jumpMessage(parsed.tractate + ' ' + parsed.daf + ' is missing from this edition.');
   }
-  // opens the control center if its closed, then puts the cursor in the jump box
+  // opens the control center if it is closed, then puts the cursor in the jump box
   function openDafJump() {
     if (!R.dafJump) return;
     if (prefs.controlHidden) R.controlToggle.click();
@@ -1682,10 +1765,22 @@
   if (R.suggest)
     R.suggest.addEventListener('change', function () {
       prefs.suggested = R.suggest.checked;
+      if (R.punctPartsRow) R.punctPartsRow.hidden = !prefs.suggested;
       savePrefs();
       loadSuggested();
       renderDaf();
     });
+  // layers: each switch is independent and remembered on this device
+  [['partCommas', 'commas'], ['partEnds', 'ends'], ['partQuotes', 'quotes'], ['nikudLayer', 'nikud'], ['abbrevHelp', 'abbreviations']].forEach(function (pair) {
+    var box = R[pair[0]];
+    if (!box || !LAYERS) return;
+    box.addEventListener('change', function () {
+      layerPrefs[pair[1]] = box.checked;
+      LAYERS.savePrefs(layerPrefs);
+      if (pair[1] === 'nikud') loadNikudLayer();
+      renderDaf();
+    });
+  });
   R.mainSize.addEventListener('input', function () {
     prefs.mainSize = +R.mainSize.value;
     applyTextSizes();
@@ -1749,7 +1844,7 @@
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
-  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time its used) results are a listbox that works w/ arrows + enter (search-list.js)
+  // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time it is used), and the results are a listbox that works w/ arrows + enter (search-list.js)
   var searchList = $('searchList'),
     searchStatus = $('searchStatus'),
     scopeAll = prefs.searchScope === 'all',
@@ -1822,7 +1917,7 @@
   function runSearch() {
     var raw = sEl.input.value.trim(),
       run = ++searchRun;
-    if (allResult) allResult.cancel(); // stop the old searchs file loop right away
+    if (allResult) allResult.cancel(); // stop the old search's file loop right away
     allResult = null;
     if (normHeb(raw).length < 2) return showSearchHint();
     if (scopeAll) return runSearchAll(raw, run);
@@ -2142,7 +2237,7 @@
       return;
     }
     if (e.key === 'Escape') {
-      // phone: the full screen panel sits on top of everything so it goes first wide screen: the panel sits beside the text, so escape closes it only when focus is inside it
+      // phone: the full screen panel sits on top of everything so it goes first, b/c on a wide screen the panel sits beside the text, so escape closes it only when focus is inside it
       if (
         !prefs.controlHidden &&
         (window.innerWidth <= 900 || $('controlCenter').contains(document.activeElement))
@@ -2224,7 +2319,7 @@
     sEl.input.value = requestedSearch;
     runSearch();
   } else if (requestedFind) {
-    // link from a search result: open the daf w/ the phrase already highlighted page gets drawn again once the fonts load so the highlight goes on again after that
+    // link from a search result: open the daf w/ the phrase already highlighted, and the page gets drawn again once the fonts load so the highlight goes on again after that
     var applyFind = function () {
       applySearchHits(normHeb(requestedFind));
     };
@@ -2293,7 +2388,7 @@
     renderDaf();
   });
 
-  // phone: the amud buttons float just above whatever bottom bar is showing the strip grows + shrinks w/ each phrase so this watches its real size instead of a fixed offset
+  // phone: the amud buttons float just above whatever bottom bar is showing, and the strip grows + shrinks w/ each phrase, so this watches its real size instead of a fixed offset
   function placeAmudBar() {
     var bar = $('mobileAmud');
     if (!bar || getComputedStyle(bar).display === 'none') return;
@@ -2316,7 +2411,7 @@
   window.addEventListener('resize', placeAmudBar);
   placeAmudBar();
 
-  // swipe left or right to change the amud a 2nd finger = pinch zoom, so tracking stops right away and that can never flip the page slow drags (ppl reading or scrolling) dont count either
+  // swipe left or right to change the amud, b/c a 2nd finger means pinch zoom, so tracking stops right away and that can never flip the page; slow drags (ppl reading or scrolling) dont count either
   (function () {
     var SWIPE_MIN = 72,
       SWIPE_MAX_MS = 600;
@@ -2524,7 +2619,7 @@
     writeStored(LS_HL, allHl);
     return allOn ? -words.length : words.length;
   }
-  // the passage gets read when the menu opens, b/c on some phones tapping the menu button clears the selection before the click fires a small dark toolbar over the selection: copy it (hebrew, english, both, each with where it is from), share it, add it to the sheet draft, highlight it
+  // the passage gets read when the menu opens and not when a button is pressed, b/c on some phones tapping a menu button clears the selection before the click fires; the menu is a small dark toolbar over the selection that copies it (hebrew, english or both, each with where it is from), shares it, adds it to the sheet draft or highlights it
   function openSheetMenu(rect, block, focusMenu) {
     closeSheetMenu();
     sheetMenu = el('div', 'sheet-menu');
@@ -2589,6 +2684,20 @@
       );
       window.getSelection().removeAllRanges();
     });
+    // the words are collected now, b/c some phones clear the selection before the click lands
+    var noteWords = [],
+      selNow = window.getSelection();
+    if (selNow && selNow.rangeCount && R.colMain) {
+      var selRange = selNow.getRangeAt(0);
+      noteWords = Array.prototype.filter.call(R.colMain.querySelectorAll('.w'), function (w) {
+        return selRange.intersectsNode(w);
+      });
+    }
+    if (noteWords.length && window.IYUN_PN)
+      tool('Make a note', function () {
+        window.IYUN_PN.fromWords(noteWords);
+        window.getSelection().removeAllRanges();
+      });
     tool('Highlight', function () {
       var n = highlightSelection();
       showToast(

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Present a shiur · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Show the student copy of a lesson on a screen or projector, one block at a time, with larger text, full screen and keyboard keys. Teacher notes never appear. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/present.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Present a shiur · Iyun"><meta property="og:description" content="Show the student copy of a lesson on a screen or projector, one block at a time, with larger text, full screen and keyboard keys. Teacher notes never appear. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/present.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Present a shiur · Iyun"><meta name="twitter:description" content="Show the student copy of a lesson on a screen or projector, one block at a time, with larger text, full screen and keyboard keys. Teacher notes never appear. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page present-page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <div id="pr-pick">
+        <h1>Present a shiur</h1>
+        <p>
+          Show a lesson from the Shiur builder on a screen or projector, one block at a time. Only the student copy
+          is shown, your notes, answers and times never appear here. Nothing is sent anywhere.
+        </p>
+        <ul id="pr-list"></ul>
+        <p id="pr-empty" role="status"></p>
+      </div>
+      <section id="pr-stage" hidden aria-label="Presentation">
+        <div class="pr-bar">
+          <button type="button" class="btn secondary" id="pr-exit">Back to the list</button>
+          <button type="button" class="btn secondary" id="pr-full">Full screen</button>
+          <button type="button" class="btn secondary" id="pr-smaller" aria-label="Smaller text">A−</button>
+          <button type="button" class="btn secondary" id="pr-bigger" aria-label="Larger text">A+</button>
+          <button type="button" class="btn secondary" id="pr-all">Show everything</button>
+          <button type="button" class="btn secondary" id="pr-prev">Previous</button>
+          <button type="button" class="btn" id="pr-next">Next</button>
+          <span id="pr-pos" role="status"></span>
+        </div>
+        <h1 id="pr-title"></h1>
+        <ol id="pr-blocks" class="pr-blocks"></ol>
+        <p class="small">Keys: right arrow or space for the next block, left arrow for the previous, plus and minus for the text size, F for full screen.</p>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="lesson.js"></script>
+    <script src="present-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

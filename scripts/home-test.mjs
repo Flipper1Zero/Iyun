@@ -62,7 +62,7 @@ try {
     const sizes = await Promise.all(names.map((u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = u.replace(/^url\(["']?|["']?\)$/g, ''); })));
     return { names, sizes };
   });
-  ok('the Mishnah and Gemara cards use the two drawn icons, and both files load', maskLoaded.names.length === 2 && maskLoaded.sizes.every((w) => w > 0), JSON.stringify(maskLoaded));
+  ok('the Mishnah, Gemara and Torah cards use the three drawn icons, and all files load', maskLoaded.names.length === 3 && maskLoaded.sizes.every((w) => w > 0), JSON.stringify(maskLoaded));
   const tools = await page.$$eval('.tool use', (l) => l.map((u) => u.getAttribute('href')));
   ok('every study tool has its own icon', tools.length === 8 && new Set(tools).size === 8, tools.join());
   ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);
@@ -92,7 +92,7 @@ try {
   await page.click('#libraryTabs button:has-text("Talmud")');
   const bar = await page.evaluate(() => { const s = document.querySelector('.library-subtabs'); return s ? s.getBoundingClientRect().height : 0; });
   ok('the Bavli / Yerushalmi switch is slim', bar > 0 && bar < 40, String(bar));
-  // the Appearance panel slides in and slides out, with the X leaving by the same road as Escape
+  // the appearance panel slides in and slides out, with the x leaving by the same road as escape
   await page.goto(BASE + '/');
   await page.waitForSelector('.foot [data-iy-appearance]');
   await page.click('.foot [data-iy-appearance]');

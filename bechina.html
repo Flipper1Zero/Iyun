@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Test preparation · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Name a test, its date and topics, mark how ready each feels, and see a plan that starts with the least ready topics. Your plan stays on your device. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/bechina.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Test preparation · Iyun"><meta property="og:description" content="Name a test, its date and topics, mark how ready each feels, and see a plan that starts with the least ready topics. Your plan stays on your device. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/bechina.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Test preparation · Iyun"><meta name="twitter:description" content="Name a test, its date and topics, mark how ready each feels, and see a plan that starts with the least ready topics. Your plan stays on your device. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main">
+      <h1>Test preparation</h1>
+      <p>
+        Name a test, its date and the topics it covers, mark how ready each topic feels, and see a plan that puts
+        the least ready topics first and keeps the last day for a read through. The site sets no questions and gives
+        no marks. Everything stays on this device.
+      </p>
+      <p id="bc-summary" role="status"></p>
+      <ul id="bc-list" class="cd-list"></ul>
+      <form id="bc-form">
+        <h2 id="bc-form-h">Add a test</h2>
+        <p>
+          <label for="bc-name">Name of the test</label>
+          <input id="bc-name" maxlength="120" autocomplete="off" />
+        </p>
+        <p>
+          <label for="bc-date">Date of the test</label>
+          <input id="bc-date" type="date" required />
+        </p>
+        <fieldset>
+          <legend>Topics</legend>
+          <div id="bc-topics"></div>
+          <button type="button" class="btn secondary" id="bc-add">Add a topic</button>
+        </fieldset>
+        <fieldset>
+          <legend>Your questions</legend>
+          <p class="small">
+            Write questions the way you expect them, with the answer as you would give it. They are yours: the site
+            sets none and checks none.
+          </p>
+          <div id="bc-questions"></div>
+          <button type="button" class="btn secondary" id="bc-add-q">Add a question</button>
+        </fieldset>
+        <p>
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn secondary" id="bc-new">Start a new one</button>
+          <button type="button" class="btn secondary" id="bc-copy">Copy as text</button>
+          <button type="button" class="btn secondary" id="bc-delete">Delete</button>
+        </p>
+        <p id="bc-msg" role="status"></p>
+      </form>
+      <section aria-labelledby="bc-prac-h">
+        <h2 id="bc-prac-h">Practise</h2>
+        <p id="bc-prac-note"></p>
+        <p><button type="button" class="btn" id="bc-prac-start">Start a practice round</button></p>
+        <div id="bc-prac" hidden>
+          <p id="bc-prac-count" role="status"></p>
+          <p id="bc-prac-q"></p>
+          <p><button type="button" class="btn secondary" id="bc-prac-show">Show my answer</button></p>
+          <p id="bc-prac-key" hidden></p>
+          <p id="bc-prac-rate" hidden>
+            <button type="button" class="btn secondary" data-r="0">Missed it</button>
+            <button type="button" class="btn secondary" data-r="1">Shaky</button>
+            <button type="button" class="btn secondary" data-r="2">Knew it</button>
+          </p>
+        </div>
+        <p>
+          <button type="button" class="btn secondary" id="bc-pack-copy">Copy the questions</button>
+          <button type="button" class="btn secondary" id="bc-pack-print">Print the questions with answers</button>
+        </p>
+        <pre id="bc-pack" hidden></pre>
+      </section>
+      <section aria-labelledby="bc-plan-h">
+        <h2 id="bc-plan-h">Plan</h2>
+        <p id="bc-plan-note"></p>
+        <ol id="bc-plan"></ol>
+      </section>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="bechina.js"></script>
+    <script src="bechina-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

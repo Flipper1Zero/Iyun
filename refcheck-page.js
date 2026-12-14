@@ -1,0 +1,164 @@
+// reference checker page (ai-01): resolves the typed place with the shared resolver, loads that tractate from this site only, and reports word for word results, a missing text or an unclear reference is said plainly and nothing is guessed
+(function () {
+  'use strict';
+  var C = window.IYUN_REFCHECK,
+    R = window.IYUN_REF;
+  function $(id) {
+    return document.getElementById(id);
+  }
+  function el(tag, text) {
+    var n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function json(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('missing ' + url);
+      return r.json();
+    });
+  }
+  function script(src) {
+    return new Promise(function (ok, bad) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = ok;
+      s.onerror = bad;
+      document.head.appendChild(s);
+    });
+  }
+  // the dapim of a tractate and the edition names, or null when this library does not hold it
+  function tractate(title) {
+    if (title === 'Berakhot')
+      return (window.IYUN_DAFS ? Promise.resolve() : script('daf-data.js')).then(function () {
+        return {
+          dapim: window.IYUN_DAFS,
+          sources: {
+            gemara:
+              'Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA), via the Sefaria open export',
+          },
+        };
+      });
+    return json('texts/names.json')
+      .then(function (n) {
+        var id = n && n.dafs && n.dafs[title];
+        return id ? json('texts/daf/' + id + '.json') : null;
+      })
+      .then(function (j) {
+        return j && j.dapim ? { dapim: j.dapim, sources: j.sources || {} } : null;
+      });
+  }
+  function show(where, verdict) {
+    $('rc-out').hidden = false;
+    $('rc-where').textContent = where || '';
+    $('rc-source').textContent = '';
+    $('rc-verdict').textContent = verdict || '';
+    $('rc-parts').textContent = '';
+    $('rc-else').textContent = '';
+    $('rc-note').textContent = C.NOTE;
+  }
+  function link(text, url) {
+    var a = el('a', text);
+    a.href = url;
+    return a;
+  }
+  function check(ref, quote) {
+    var r = R.resolve(ref);
+    if (!C.words(quote).length) return show('', 'Paste the quoted Hebrew or Aramaic words first.');
+    if (r.status === 'unavailable') return show('', r.message);
+    if (r.status === 'ambiguous')
+      return show(
+        '',
+        'More than one text matches. Add the tractate name, for example Berakhot 2a.'
+      );
+    var c = r.candidates[0];
+    if (c.kind !== 'daf')
+      return show(
+        '',
+        'This check works on one daf of the Talmud Bavli. Type a tractate and a daf, for example Berakhot 2a.'
+      );
+    var parts = c.ref.split(' ');
+    var daf = parts.pop(),
+      title = parts.join(' ');
+    show('Checking ' + c.ref + '.', 'Loading the text.');
+    tractate(title).then(
+      function (t) {
+        if (!t)
+          return show(
+            'Checking ' + c.ref + '.',
+            'This library does not hold the text of ' +
+              title +
+              ', so the quotation cannot be checked here.'
+          );
+        var d = t.dapim.filter(function (x) {
+          return x.dafEn === daf;
+        })[0];
+        if (!d)
+          return show('Checking ' + c.ref + '.', 'This library has no text for ' + c.ref + '.');
+        var res = C.checkDaf(d, quote);
+        show('Checked ' + c.ref + '.', C.LABEL[res.best] + '.');
+        $('rc-source').textContent =
+          'Texts: ' +
+          ['gemara', 'rashi', 'tosafot']
+            .map(function (k) {
+              return t.sources[k];
+            })
+            .filter(Boolean)
+            .join('; ') +
+          '.';
+        var ul = $('rc-parts');
+        res.parts.forEach(function (p) {
+          ul.appendChild(
+            el(
+              'li',
+              p.part +
+                ': ' +
+                C.LABEL[p.status] +
+                (p.status === 'partial'
+                  ? ' (' + p.run + ' of ' + p.total + ' words in a row)'
+                  : '') +
+                '.'
+            )
+          );
+        });
+        if (res.best !== 'exact') {
+          var more = C.findElsewhere(t.dapim, quote, daf),
+            p = $('rc-else');
+          if (more.length) {
+            p.appendChild(
+              document.createTextNode('The whole quotation is found word for word on: ')
+            );
+            more.forEach(function (x, i) {
+              if (i) p.appendChild(document.createTextNode(', '));
+              p.appendChild(
+                link(
+                  title + ' ' + x,
+                  'gemara.html?tractate=' +
+                    encodeURIComponent(title) +
+                    '&daf=' +
+                    encodeURIComponent(x)
+                )
+              );
+            });
+            p.appendChild(document.createTextNode('.'));
+          } else
+            p.textContent =
+              'The whole quotation is not found word for word on any other daf of ' +
+              title +
+              ' either.';
+        } else {
+          $('rc-else').appendChild(link('Open ' + c.ref + ' in the reader', c.url));
+        }
+      },
+      function () {
+        show(
+          'Checking ' + c.ref + '.',
+          'The text could not be loaded. Check your connection and try again.'
+        );
+      }
+    );
+  }
+  $('rc-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    check($('rc-ref').value, $('rc-quote').value);
+  });
+})();

@@ -1,16 +1,20 @@
-// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/ only the parts a search needs get fetched, the first time someone searches in node it exports the same helpers for the build + the tests
+// search across every tractate of the bavli at once, using the index scripts/build-search-index.mjs writes to texts/search/, only the parts a search needs get fetched, and when loaded in node it exports the same helpers for the build and the tests
 (function (root) {
   'use strict';
   var PREFIX_LETTERS = 'ושהבכלמד';
   var SOURCES = ['GEMARA', 'RASHI', 'TOSAFOT'];
 
-  // drops vowels, cantillation, quote marks + punctuation so only hebrew letters + single spaces are left index and search both go through this so they always agree
+  // bump when normalize() changes: the index records the version it was built with, so a page and an index that disagree are noticed (fnd-04/rdr-04)
+  var NORMALIZER_VERSION = 2;
+  // drops vowels, cantillation and punctuation so only hebrew letters and single spaces are left, index and search both go through this so they always agree, presentation forms (ﬡ, שׁ, ﭏ) are folded to plain letters first (nfkc), a gershayim/geresh/quote between two letters is the inside of an abbreviation and is dropped so רמב"ם stays one word, and every other mark (maqaf, paseq, sof pasuq, colon, dash, slash, bracket, comma) separates words instead of gluing them together
   function normalize(text) {
-    return String(text || '')
-      .replace(/[\u0591-\u05C7]/g, function (c) {
-        return c === '\u05BE' ? ' ' : ''; // the maqaf joins words so it counts as a space
-      })
-      .replace(/[^\u05D0-\u05EA\s]/g, '')
+    var t = String(text || '');
+    if (t.normalize) t = t.normalize('NFKC');
+    return t
+      .replace(/[\u05BE\u05C0\u05C3]/g, ' ')
+      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(/([\u05D0-\u05EA])["'\u05F3\u05F4\u2018\u2019\u201C\u201D]+(?=[\u05D0-\u05EA])/g, '$1')
+      .replace(/[^\u05D0-\u05EA\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -18,7 +22,7 @@
     var n = normalize(text);
     return n ? n.split(' ') : [];
   }
-  // the forms a word is listed under: itself, and w/ up to 2 attached front letters taken off (as long as 2+ letters are left)
+  // the forms a word is listed under: itself, and the word with up to 2 attached front letters taken off (as long as 2+ letters are left)
   function variants(word) {
     var out = [word];
     for (var i = 0; i < 2 && word.length - i > 2 && PREFIX_LETTERS.indexOf(word[i]) >= 0; i++)
@@ -34,7 +38,7 @@
     }
     return key;
   }
-  // a posting is one number: the amuds place in the whole bavli x 4, plus the source (0 gemara, 1 rashi, 2 tosafot) lists are sorted + saved as the gaps between numbers (keeps the files small)
+  // a posting is one number: the amuds place in the whole bavli x 4, plus the source (0 gemara, 1 rashi, 2 tosafot) lists are sorted and saved as the gaps between numbers (keeps the files small)
   function encodePostings(sorted) {
     var out = [],
       prev = 0;
@@ -99,7 +103,7 @@
     }
     return h % buckets;
   }
-  // where the phrase starts in the text, or -1 phrase has to end at the end of a word, and can only start inside a word when whats before it is one of the front letters the index takes off same rule the index uses so every match is also an index candidate
+  // where the phrase starts in the text, or -1; the phrase has to end at the end of a word, and can only start inside a word when what is before it is one of the front letters the index takes off, same rule the index uses so every match is also an index candidate
   function findPhrase(text, phrase) {
     var at = text.indexOf(phrase);
     while (at >= 0) {
@@ -171,7 +175,7 @@
     [['hillel'], 'הלל'],
     [['shammai', 'shamai'], 'שמאי'],
   ];
-  // "Sh'ma" / "shema" -> "שמע", only for a query with no hebrew letters in it; null when the word is not in the list
+  // "sh'ma" / "shema" -> "שמע", only for a query with no hebrew letters in it; null when the word is not in the list
   function transliterate(q) {
     if (!q || /[֐-׿]/.test(q)) return null;
     var key = String(q)
@@ -251,6 +255,7 @@
   var LANGS = {
     he: {
       normalize: normalize,
+    NORMALIZER_VERSION: NORMALIZER_VERSION,
       wordsOf: wordsOf,
       queryWords: queryWords,
       shardKey: shardKey,
@@ -271,6 +276,7 @@
   var shared = {
     SOURCES: SOURCES,
     normalize: normalize,
+    NORMALIZER_VERSION: NORMALIZER_VERSION,
     wordsOf: wordsOf,
     variants: variants,
     shardKey: shardKey,
@@ -326,12 +332,14 @@
       }
       return texts[name];
     }
-    // the manifest names the folder the rest of this builds files are in, so an old manifest + new files can never get mixed
+    // the manifest names the folder the rest of the index files are in, so an old manifest and new files can never get mixed
     function manifest() {
       if (!manifestPromise)
         manifestPromise = fetchJson(base + 'manifest.json').then(
           function (m) {
             m.dir = m.dir || '';
+            // an index built before the normalizer was versioned counts as version 1; a mismatch is reported (stale()), search still runs
+            m.stale = (m.normalizer || 1) !== NORMALIZER_VERSION && lang !== 'en';
             return m;
           },
           function (e) {
@@ -349,7 +357,7 @@
         return decodePostings(shard[word]);
       });
     }
-    // places where 2 words stand next to each other build only lists pairs of common words (both in at least m.pairMin places) b/c rare words already narrow a search
+    // pair lists only exist for common words, both in at least m.pairMin places, b/c rare words already narrow a search
     function postingsForPair(left, right, m) {
       var key = left + ' ' + right;
       return load(m.dir + 'p/' + pairBucket(key, m.pairBuckets) + '.json').then(function (bucket) {
@@ -368,7 +376,7 @@
       var t = m.tractates[lo];
       return { tractate: t.title, he: t.he, daf: t.amudim[place - t.start] };
     }
-    // finds the places that have every query word + every pair of neighbouring common words resolves w/ a result whose more() checks the exact phrase against the text an english-letter query that is a known word is searched as its hebrew; the result says what was actually searched
+    // finds the places that have every query word and every pair of neighbouring common words resolves with a result whose more() checks the exact phrase against the text, an english-letter query that is a known word is searched as its hebrew, and the result says what was actually searched
     function search(q) {
       // an english-letter query that is a known word searches the hebrew index; the english engine never maps
       var he = L === LANGS.he ? transliterate(q) : null;
@@ -428,7 +436,7 @@
         m.dir + 't/' + (posting & 3) + '/' + Math.floor((posting >> 2) / m.chunkSize) + '.json'
       );
     }
-    // more(n, opts) resolves w/ up to n more hits, stops early after opts.budget places (so a phrase w/ few hits cant keep a phone busy) or after cancel() opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
+    // more(n, opts) resolves with up to n more hits, stops early after opts.budget places (so a phrase with few hits cannot keep a phone busy) or after cancel(), opts.onProgress(scanned, candidates) gets called as it goes, a few text files are fetched ahead at a time
     function resultFor(m, phrase, places, anyOrder) {
       var next = 0,
         cancelled = false,
@@ -485,7 +493,13 @@
       };
       return result;
     }
-    return { search: search, manifest: manifest, locate: locate };
+    // true when the index was built with a different normalizer than this page uses, so some words with unusual punctuation or presentation forms may not match until the index is rebuilt
+    function stale() {
+      return manifest().then(function (m) {
+        return !!m.stale;
+      });
+    }
+    return { search: search, manifest: manifest, locate: locate, stale: stale };
   }
   shared.createSearch = createSearch;
   if (typeof module === 'object' && module.exports) {
@@ -505,7 +519,7 @@
     if (!englishInstance) englishInstance = createSearch('texts/search-en/', null, 'en');
     return englishInstance.search(q);
   };
-  // link to the daf, w/ the phrase to highlight once it opens
+  // link to the daf, with the phrase to highlight once it opens
   shared.href = function (hit, q) {
     return (
       'gemara.html?tractate=' +

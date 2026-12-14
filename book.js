@@ -20,7 +20,7 @@
     complex = false,
     segments = [],
     active = 0,
-    picked = false, // true once the reader picks a line, so + Sheet never adds line 1 by default
+    picked = false, // true once the reader picks a line, so + sheet never adds line 1 by default
     words = [],
     tool = '',
     armed = '',
@@ -62,7 +62,7 @@
     }
   }
 
-  // reference used for bookmarks and live sync, e.g "Genesis.1" or "Berakhot, 2a"
+  // reference used for bookmarks and live sync, e.g "genesis.1" or "berakhot, 2a"
   function sectionRef() {
     return canonical + (section ? (complex ? ', ' : '.') + section : '');
   }
@@ -124,7 +124,7 @@
         section = (outline.find((o) => o.id === '2a') || outline[0]).id;
       sectionList();
       await loadSection();
-      // a link to a section this book does not have used to open the first one w/o saying so
+      // a link to a section this book does not have used to open the first one without saying so
       if (missingRef) {
         const note = document.createElement('p');
         note.id = 'refNotice';
@@ -161,7 +161,7 @@
     setReference(displayName);
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
-    intro.dir = 'ltr'; // an English sentence: inside the right-to-left reader its colon landed at the wrong end
+    intro.dir = 'ltr'; // an english sentence: inside the right-to-left reader its colon landed at the wrong end
     intro.textContent = 'Choose a volume or commentary:';
     intro.style.fontSize = '20px';
     $('bookText').append(intro);
@@ -240,7 +240,7 @@
     }
   }
 
-  // the source line under the text: the licence of each language and how many lines have english
+  // the source line under the text: the license of each language and how many lines have english
   function sourceSummary() {
     const hebrewPart = 'Hebrew: ' + lib.licenseText(rec.heV, 'not available for this title') + '. ';
     const englishPart = rec.enV
@@ -345,10 +345,10 @@
     goSegment(si);
   }
 
-  // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function recordBookVisit(segment) {
     window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
   }
+  // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function goSegment(i, broadcast = true) {
     if (!segments.length) return;
     active = Math.max(0, Math.min(segments.length - 1, i));
@@ -428,7 +428,7 @@
     $('controls').hidden = !$('controls').hidden;
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
-  // under 1150px the control center floats over the text, so it starts closed there (reader sees the text + the + sheet button first)
+  // under 1150px the control center floats over the text, so it starts closed there (reader sees the text and the sheet button first)
   if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
@@ -475,6 +475,7 @@
     ['sync', 'Audio sync', '▷'],
     ['writer', 'Writer', '✎'],
     ['touchquiz', 'TouchQuiz', '?'],
+    ['related', 'Related sources', '⇄'],
     ['collections', 'Collections', '▤'],
     ['chavruta', 'Chavruta', '☷'],
     ['media', 'Media', '▶'],
@@ -646,31 +647,65 @@
       button(root, 'Copy this page link', () => navigator.clipboard?.writeText(location.href));
     },
 
+    // cards live in chazarah (chazarah.js); older cards saved under dataKey are brought in by its migration, nothing is written to dataKey any more
     touchquiz(root, dataKey) {
-      paragraph(root, 'Make study cards for this section.');
-      const cards = read(dataKey, []),
+      const Z = window.IYUN_CHAZARAH?.shared?.();
+      if (!Z) return paragraph(root, 'Cards are not available right now. Reload the page to try again.');
+      paragraph(root, 'Make study cards for this section. They are reviewed in Chazarah, on a schedule.');
+      const ref = dataKey.replace(/^iyun\.book\./, '').replace(/\.touchquiz$/, ''),
         question = input(root, 'Question'),
         answer = input(root, 'Answer'),
+        msg = node('p'),
         list = node('div');
-      root.append(list);
-      // clicking a card flips it between question and answer
+      msg.setAttribute('role', 'status');
+      root.append(msg, list);
       const show = () => {
         list.replaceChildren();
-        cards.forEach((c) =>
-          button(list, c.q, (ev) => {
-            ev.target.textContent = ev.target.textContent === c.q ? c.a : c.q;
-          })
-        );
+        Object.values(Z.load().cards)
+          .filter((c) => c.source?.ref === ref)
+          .forEach((c) =>
+            // clicking a card flips it between question and answer
+            button(list, c.front, (ev) => {
+              ev.target.textContent = ev.target.textContent === c.front ? c.back : c.front;
+            })
+          );
+        const s = Z.stats(),
+          a = node('a');
+        a.href = 'chazarah.html';
+        a.textContent = 'Review in Chazarah (' + s.due + ' due, ' + s.total + ' in all)';
+        list.append(a);
       };
       button(root, 'Add card', () => {
-        if (!question.value || !answer.value) return;
-        cards.push({ q: question.value, a: answer.value });
-        write(dataKey, cards);
-        question.value = '';
-        answer.value = '';
+        try {
+          const r = Z.addManual(question.value, answer.value, { ref, segment: '' });
+          msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
+          if (r.added) {
+            question.value = '';
+            answer.value = '';
+          }
+        } catch (e) {
+          msg.textContent = e.message;
+        }
         show();
       });
       show();
+    },
+
+    related(root) {
+      const verse = !complex && segments.length ? ':' + (active + 1) : '';
+      window.IYUN_RELATED_PANEL?.mount(root, {
+        ref: canonical + ' ' + section + verse,
+        book: canonical,
+        getShard: () => lib.related(canonical),
+        // a target opens only when the reference resolver finds exactly one place for it in this library
+        resolve: (text) => {
+          const r = window.IYUN_REF?.resolve(text, { catalog: window.IYUN_CATALOG });
+          return r && r.status === 'exact' ? r.candidates[0].url : null;
+        },
+      });
+      // the panel follows the line the reader moves to
+      const follow = () => tool === 'related' && toolBuilders.related(root);
+      window.addEventListener('iyun:book-segment', follow, { once: true });
     },
 
     collections(root, dataKey) {

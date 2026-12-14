@@ -1,4 +1,4 @@
-// shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
+// shared bits for the review scripts (ai-check, signoff, revoke, index), the ledger is an append-only list of review events kept next to the annotations, nothing in here ever turns a draft into reviewed by itself, only review-signoff.mjs does that and only for a named person
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,18 +14,20 @@ export function loadApi() {
   return api;
 }
 
-// the hebrew text of a tractate + the annotation file name for it (berakhot is hand built, rest generated)
+// the hebrew text of a tractate and the annotation file name for it (berakhot is hand built, the rest is generated)
 export function loadTractate(tractate) {
   if (tractate === 'Berakhot') {
     const handBuilt = { window: {} };
     vm.runInNewContext(fs.readFileSync(path.join(root, 'daf-data.js'), 'utf8'), handBuilt);
-    return { slug: 'berakhot', dapim: handBuilt.window.IYUN_DAFS };
+    return { slug: 'berakhot', dapim: handBuilt.window.IYUN_DAFS, edition: 'Berakhot (daf-data.js): Vilna Talmud, Hebrew Wikisource, via Sefaria export' };
   }
   const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));
   const slug = names.dafs && names.dafs[tractate];
   if (!slug) throw Error('Unknown tractate: ' + tractate);
   const file = path.join(root, 'texts/daf', slug + '.json');
-  return { slug, dapim: JSON.parse(fs.readFileSync(file, 'utf8')).dapim };
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // the review is bound to this edition string b/c a changed source text makes the old review stale
+  return { slug, dapim: doc.dapim, edition: String((doc.sources && doc.sources.gemara) || '') };
 }
 
 export function readAnnotations(slug) {
@@ -50,7 +52,7 @@ export function appendEvent(event) {
   writeJson(ledgerFile, ledger);
 }
 
-// the latest ai-check for a daf that still applies to the annotation as it is now (same version + text hash), a newer edit makes an older check stale on purpose, so it has to be redone
+// the latest ai-check for a daf that still applies to the annotation as it is now (same version and text hash), a newer edit makes an older check stale on purpose, so it has to be redone
 export function currentAiCheck(ledger, tractate, daf, version, textHash) {
   const list = ledger.events.filter(
     (e) =>

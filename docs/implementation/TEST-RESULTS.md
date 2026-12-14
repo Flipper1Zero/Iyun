@@ -1,0 +1,28 @@
+# Test results (actual runs only)
+
+Environment: Linux container, Node v22.23.5, no `texts/` build, 2026-12-13. "Fixture" = synthetic data; nothing here is production or human verified.
+
+| Date | Command | Result | Notes |
+|---|---|---|---|
+| 2026-12-13 | `npm run test:isolation` | 14/14 pass | fixture: cloud.js in a vm with fake browser. Same test on pre-fix `cloud.js`: 7 fail |
+| 2026-12-13 | `npm run test:ai-budget` | 12/12 pass | SQLite stand-in for the limiter logic; superseded for the Worker by `test:worker-ai` (real Worker, local D1) below |
+| 2026-12-13 | `npm run test:publish-policy` | 14/14 pass | pure function |
+| 2026-12-13 | `npm run test:api` | 158/158 pass | regression after Worker/server edits (Node server; the Worker itself is covered by `test:worker-ai`) |
+| 2026-12-13 | `npm run test:account` | 37/37 pass | Playwright, regression after `cloud.js` edit |
+| 2026-12-13 | `npm run build:site` | ok | "5349 draft dapim withheld", 3 annotation metadata files |
+
+| 2026-12-13 | CI run for commit 464801a (PR #153, GitHub Actions) | all green | jobs `library`, `unit`, `browser-1`..`browser-5`, `build` completed success. First attempt (46172b3) failed `check:precache` because `cloud.js` changed without a service-worker version bump; fixed in 464801a (sw `v169-isolation`) |
+| 2026-12-13 | `npm run test:isolation` (after batch 2) | 26/26 pass | Golem, merge on restore, deletion, stale tab, interrupted sign-out added |
+| 2026-12-13 | `npm run test:ai-budget` (after batch 2) | 25/25 pass | zero = off, defaults 10/200, money cap, settle, refund |
+| 2026-12-13 | `npm run test:worker-ai` | 16/16 pass | REAL Worker under `wrangler dev --local` 4.158.0 with local D1 migrations 0001-0011 and a stub provider counting calls (not production, not real OpenAI) |
+| 2026-12-13 | `npm run test:rights` | 28/28 pass | pure functions |
+| 2026-12-13 | `npm run test:publish-policy` (after checksum/ledger) | 27/27 pass | |
+| 2026-12-13 | `npm run test:review` | pass | regression after signoff/revoke edits |
+| 2026-12-13 | `test:ref-resolver` / `test:search-normalize` / `test:chazarah` (engine + page, Playwright 375px) / packs integrity block / `test:isolation` | 20/20, 32/32, 46/46 + 12 page checks, 12/12, 27/27 | pure + browser; `overflow-test` and `a11y` fail only on steps needing the full text library (partial local `texts/`), not run clean yet |
+| 2026-12-13 | CI run for commit 20a1332 (PR #153) | all green | library, unit, browser-1..5, build; after the rights-gate `transition` default and moving the Chazarah page test to a browser job. Earlier runs on f84b2d2/fbbebc2/dbde304/4c0e427 failed for those two reasons (fixed) |
+
+Full library built locally 2026-12-13 (36 dafs, 2073 books): `test:packs` 51/51, `test:search` 79/79, `smoke` 110/110, `test:ux` 152/152, `test:layout` 84/84, `test:home` 30/30, `test:jump`, `test:cite`. The 37-tractate pack check failed earlier only because `build:dapim` had not been run (names.dafs empty, 1 tractate); confirmed by rebuilding. CI runs the full set on every push.
+
+
+## 2026-12-13 batch 3 (local)
+test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation 15/15 (earlier 14/15 failure was the corrupted source tree, see SECURITY-REVIEW.md), account 37, progress 94, layout 84, review ok, precache ok.

@@ -756,10 +756,10 @@ body.iy .recent-clear:hover, body.iy .recent-clear:focus-visible {
 
 /* light and warm-paper themes: the hero is light too (it used to stay navy under a light bar) */
 body.iy:is([data-theme=light], [data-theme=sepia]) {
-  --hero: #dce8f6;
+  --hero: #f8f6f1;
   --hero-text: #14283f;
-  --hero-soft: #3b5069;
-  --hero-line: #9db4cf;
+  --hero-soft: #4a5566;
+  --hero-line: #d9d4c8;
 }
 
 body.iy[data-theme=sepia] {
@@ -771,10 +771,6 @@ body.iy[data-theme=sepia] {
 
 body.iy:is([data-theme=light], [data-theme=sepia]) .hero {
   background-image: none;
-}
-
-body.iy:is([data-theme=light], [data-theme=sepia]) .hero-visual:before {
-  color: #14283f0d;
 }
 
 body.iy:is([data-theme=light], [data-theme=sepia]) .hero p, body.iy:is([data-theme=light], [data-theme=sepia]) .hero .kicker {

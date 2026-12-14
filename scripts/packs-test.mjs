@@ -1,4 +1,4 @@
-// tests offline tractates: offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline + opens it through the service worker run: node scripts/packs-test.mjs
+// tests offline tractates, offline-packs.js in node against a small cache api written here, then a browser that saves a tractate, goes offline and opens it through the service worker, run: node scripts/packs-test.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -233,6 +233,80 @@ console.log('offline-packs.js on its own');
   );
 }
 
+console.log('Integrity: checksums, verify and repair (MED-06)');
+{
+  const { createHash, webcrypto } = await import('node:crypto');
+  const sha = (t) => createHash('sha256').update(t).digest('hex');
+  const body = { 'gemara.html': 'A'.repeat(10), 'gemara.js': 'B'.repeat(20), 'texts/daf/tamid.json': 'T'.repeat(50) };
+  const mk = (extra = {}) => ({
+    version: 2,
+    shared: [
+      { url: 'gemara.html', bytes: 10, sha256: sha(body['gemara.html']) },
+      { url: 'gemara.js', bytes: 20, sha256: sha(body['gemara.js']) },
+    ],
+    sharedBytes: 30,
+    tractates: { Tamid: { files: [{ url: 'texts/daf/tamid.json', bytes: 50, sha256: sha(body['texts/daf/tamid.json']) }], bytes: 50, annotations: 'annotations/tamid.json' } },
+    ...extra,
+  });
+  const serve = (override = {}) => async (url) => {
+    const rel = url.replace(BASE, '').replace(/[?&]offline-pack=1$/, '');
+    if (rel === 'texts/packs.json') return new Response(JSON.stringify(mk()));
+    if (rel in override) return new Response(override[rel], { status: 200 });
+    if (rel in body) return new Response(body[rel]);
+    return new Response('no', { status: 404 });
+  };
+  // case 1, a good download is saved and verifies clean
+  let caches = fakeCaches();
+  let packs = Packs.makePacks({ caches, fetch: serve(), base: BASE, crypto: webcrypto });
+  await packs.download('Tamid');
+  let v = await packs.verify('Tamid');
+  ok('a good download verifies clean', v.saved && v.ok && !v.missing.length && !v.corrupt.length, JSON.stringify(v));
+  // case 2, same size but different bytes is refused and nothing is kept
+  caches = fakeCaches();
+  packs = Packs.makePacks({ caches, fetch: serve({ 'texts/daf/tamid.json': 'X'.repeat(50) }), base: BASE, crypto: webcrypto });
+  let err = null;
+  try { await packs.download('Tamid'); } catch (e) { err = e; }
+  ok('a file with the right size but the wrong bytes is rejected by its checksum', err && /checksum/.test(err.message), err && err.message);
+  const left = (await caches.open(Packs.CACHE).then((c) => c.keys())).map((k) => k.url);
+  ok('a rejected download leaves nothing behind', left.length === 0, left.join());
+  // case 3, a truncated file is refused by size
+  caches = fakeCaches();
+  packs = Packs.makePacks({ caches, fetch: serve({ 'gemara.js': 'B'.repeat(7) }), base: BASE, crypto: webcrypto });
+  err = null;
+  try { await packs.download('Tamid'); } catch (e) { err = e; }
+  ok('a truncated file is rejected by its size', err && /bytes/.test(err.message), err && err.message);
+  // case 4, eviction and corruption are detected, and repair fixes exactly those files
+  caches = fakeCaches();
+  packs = Packs.makePacks({ caches, fetch: serve(), base: BASE, crypto: webcrypto });
+  await packs.download('Tamid');
+  const store = await caches.open(Packs.CACHE);
+  await store.delete(BASE + 'gemara.js');
+  await store.put(BASE + 'texts/daf/tamid.json', new Response('Z'.repeat(50)));
+  v = await packs.verify('Tamid');
+  ok('verify reports the evicted file as missing', v.missing.map((f) => f.url).join() === 'gemara.js', JSON.stringify(v.missing));
+  ok('verify reports the altered file as corrupt', v.corrupt.map((f) => f.url).join() === 'texts/daf/tamid.json', JSON.stringify(v.corrupt));
+  ok('verify changes nothing', (await (await store.match(BASE + 'texts/daf/tamid.json')).text()) === 'Z'.repeat(50));
+  const rep = await packs.repair('Tamid');
+  ok('repair downloads only the two bad files', rep.ok && rep.repaired.length === 2, JSON.stringify(rep));
+  v = await packs.verify('Tamid');
+  ok('after repair everything verifies', v.ok, JSON.stringify(v));
+  // case 5, a failed repair keeps the old copy and reports the error
+  await store.put(BASE + 'texts/daf/tamid.json', new Response('Z'.repeat(50)));
+  const packs2 = Packs.makePacks({ caches, fetch: serve({ 'texts/daf/tamid.json': 'Q'.repeat(50) }), base: BASE, crypto: webcrypto });
+  err = null;
+  try { await packs2.repair('Tamid'); } catch (e) { err = e; }
+  ok('a repair that downloads a bad file fails and keeps the previous copy', err && (await (await store.match(BASE + 'texts/daf/tamid.json')).text()) === 'Z'.repeat(50));
+  // case 6, not saved
+  v = await Packs.makePacks({ caches: fakeCaches(), fetch: serve(), base: BASE, crypto: webcrypto }).verify('Tamid');
+  ok('verify on a tractate that was never saved says so', v.saved === false && v.ok === false);
+  // case 7, a version 1 list (no checksums) still works, size only
+  caches = fakeCaches();
+  const net = fakeFetch();
+  packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE, crypto: webcrypto });
+  await packs.download('Meilah');
+  ok('a version 1 list without checksums still downloads (size check only)', (await packs.verify('Meilah')).ok);
+}
+
 console.log('The built pack list');
 if (fs.existsSync(path.join(root, 'texts', 'names.json'))) {
   const built = buildPackList();
@@ -287,7 +361,7 @@ for (let i = 0; i < 50; i++) {
 }
 const browser = await chromium.launch();
 const errors = [];
-// serious + critical wcag a and aa problems inside one part of the page
+// serious and critical wcag a and aa problems inside one part of the page
 const axeSrc = fs.readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 async function axeProblems(page, selector) {
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSrc });

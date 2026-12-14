@@ -1,0 +1,185 @@
+// learning plans (lrn-09): a tractate, a start day and a pace give a day by day schedule, a siyum date and an honest read of how far ahead or behind the learner is, pure logic without the dom, storage and the clock are passed in, plans stay on this device (iyun.plans.v1, in cloud.js LOCAL_PRIVATE)
+(function (root) {
+  'use strict';
+  var KEY = 'iyun.plans.v1',
+    MAX_PLANS = 20,
+    MAX_PER_DAY = 8,
+    NAME_MAX = 60;
+
+  function isDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return false;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]),
+      d = new Date(t);
+    return (
+      d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]
+    );
+  }
+  function dayNumber(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5);
+  }
+  function dateOf(n) {
+    return new Date(n * 864e5).toISOString().slice(0, 10);
+  }
+  // 0 is sunday, shabbos is 6
+  function weekday(n) {
+    return new Date(n * 864e5).getUTCDay();
+  }
+  // amud number 0 is 2a, 1 is 2b, 2 is 3a
+  function labelOf(i) {
+    return 2 + Math.floor(i / 2) + (i % 2 ? 'b' : 'a');
+  }
+  function indexOf(label) {
+    var m = /^(\d+)([ab])$/.exec(label || '');
+    return m && +m[1] >= 2 ? (+m[1] - 2) * 2 + (m[2] === 'b' ? 1 : 0) : -1;
+  }
+  function clean(p, total) {
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
+    var perDay = Math.floor(Number(p.perDay));
+    if (typeof p.id !== 'string' || !p.id || p.id.length > 40) return null;
+    if (typeof p.tractate !== 'string' || !p.tractate || p.tractate.length > 40) return null;
+    if (!isDate(p.start)) return null;
+    if (!(perDay >= 1 && perDay <= MAX_PER_DAY)) return null;
+    var from = indexOf(p.from || '2a');
+    if (from < 0 || (total && from >= total)) return null;
+    return {
+      id: p.id,
+      name: String(p.name || '').slice(0, NAME_MAX),
+      tractate: p.tractate,
+      from: labelOf(from),
+      start: p.start,
+      perDay: perDay,
+      skipShabbat: p.skipShabbat !== false,
+    };
+  }
+  // the study days of a plan, counted from its start date, a skipped day carries no portion
+  function studyDay(p, day) {
+    return !(p.skipShabbat && weekday(day) === 6);
+  }
+  // study days from the start up to and including the given day
+  function studyDaysThrough(p, today) {
+    var a = dayNumber(p.start),
+      n = 0;
+    for (var d = a; d <= today; d++) if (studyDay(p, d)) n++;
+    return n;
+  }
+  // the portion planned for one calendar day, null when the day is before the start, a skipped day or past the end
+  function portionOn(p, total, date) {
+    p = clean(p, total);
+    if (!p) return null;
+    var day = dayNumber(date),
+      a = dayNumber(p.start);
+    if (day < a || !studyDay(p, day)) return null;
+    var k = studyDaysThrough(p, day) - 1,
+      first = indexOf(p.from) + k * p.perDay,
+      end = total;
+    if (first >= end) return null;
+    var last = Math.min(first + p.perDay, end) - 1;
+    return { first: labelOf(first), last: labelOf(last), count: last - first + 1 };
+  }
+  // the day the last amud is planned for
+  function siyumDate(p, total) {
+    p = clean(p, total);
+    if (!p) return null;
+    var left = total - indexOf(p.from),
+      days = Math.ceil(left / p.perDay),
+      day = dayNumber(p.start),
+      seen = 0;
+    while (true) {
+      if (studyDay(p, day)) seen++;
+      if (seen >= days) return dateOf(day);
+      day++;
+    }
+  }
+  // how the learner stands against the plan on a given day, only amudim inside the plan range count
+  function standing(p, total, learned, date) {
+    p = clean(p, total);
+    if (!p) return null;
+    var from = indexOf(p.from),
+      day = dayNumber(date),
+      due = 0;
+    // today's own portion is not owed until the day is over
+    if (day > dayNumber(p.start))
+      due = Math.min(studyDaysThrough(p, day - 1) * p.perDay, total - from);
+    var done = 0;
+    (learned || []).forEach(function (l) {
+      var i = indexOf(l);
+      if (i >= from && i < total) done++;
+    });
+    var left = total - from - done;
+    return { due: due, done: done, left: left, ahead: done - due };
+  }
+  // a gentler pace that still finishes on the original day, null when it would be more than the largest allowed
+  function catchUpPace(p, total, learned, date) {
+    p = clean(p, total);
+    if (!p) return null;
+    var end = dayNumber(siyumDate(p, total)),
+      day = dayNumber(date);
+    if (day > end) return null;
+    var days = 0;
+    for (var d = day; d <= end; d++) if (studyDay(p, d)) days++;
+    var s = standing(p, total, learned, date),
+      need = days ? Math.ceil(s.left / days) : s.left;
+    return need >= 1 && need <= MAX_PER_DAY ? need : null;
+  }
+  function load(storage) {
+    var list;
+    try {
+      list = JSON.parse(storage.getItem(KEY) || '[]');
+    } catch (e) {
+      list = [];
+    }
+    if (!Array.isArray(list)) list = [];
+    return list
+      .map(function (p) {
+        return clean(p);
+      })
+      .filter(Boolean)
+      .slice(0, MAX_PLANS);
+  }
+  function save(storage, list) {
+    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_PLANS)));
+  }
+  function add(storage, plan, total) {
+    var list = load(storage),
+      c = clean(plan, total);
+    if (!c) return { ok: false, why: 'The plan is not complete.' };
+    if (list.length >= MAX_PLANS)
+      return { ok: false, why: 'You can keep up to ' + MAX_PLANS + ' plans.' };
+    if (
+      list.some(function (x) {
+        return x.id === c.id;
+      })
+    )
+      return { ok: false, why: 'That plan already exists.' };
+    list.push(c);
+    save(storage, list);
+    return { ok: true, plan: c };
+  }
+  function remove(storage, id) {
+    save(
+      storage,
+      load(storage).filter(function (p) {
+        return p.id !== id;
+      })
+    );
+  }
+  var api = {
+    KEY: KEY,
+    MAX_PER_DAY: MAX_PER_DAY,
+    isDate: isDate,
+    labelOf: labelOf,
+    indexOf: indexOf,
+    clean: clean,
+    portionOn: portionOn,
+    siyumDate: siyumDate,
+    standing: standing,
+    catchUpPace: catchUpPace,
+    load: load,
+    add: add,
+    remove: remove,
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.IYUN_PLANS = api;
+})(typeof window !== 'undefined' ? window : globalThis);

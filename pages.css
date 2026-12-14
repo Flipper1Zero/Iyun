@@ -1291,3 +1291,61 @@ body.iy.page .quiz-own {
   padding: 4px 12px;
   font-size: 12px;
 }
+
+/* worksheet page: the preview is what prints, the key starts on its own page */
+.ws-line { border-bottom: 1px solid currentColor; height: 1.8em; margin-top: 0.2em; }
+.ws-q { margin: 1em 0; }
+.ws-q textarea, .ws-q input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
+#ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
+#ws-sheet, #ws-key { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; color: #000; }
+@media print {
+  .ws-page .page-main > :not(#ws-print-area) { display: none !important; }
+  .ws-page #ws-preview-h { display: none; }
+  #ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
+#ws-sheet, #ws-key { border: 0; padding: 0; }
+  #ws-key { break-before: page; }
+  #ws-key[hidden] { display: none !important; }
+}
+
+/* shiur builder page: the preview is what prints, the page around it is hidden */
+.ls-block { margin: 1em 0; }
+.ls-block textarea, .ls-block input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
+.ls-text { white-space: pre-wrap; }
+#ls-preview { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; }
+#ls-preview, #ls-preview * { color: #000; }
+@media print {
+  .lesson-page .page-main > :not(#ls-print-area) { display: none !important; }
+  .lesson-page #ls-preview-h { display: none; }
+  #ls-preview { border: 0; padding: 0; }
+}
+
+/* presentation view: large readable blocks, a marked block stays visible on a projector */
+.pr-bar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; margin-bottom: 1em; }
+.pr-blocks { padding-inline-start: 1.5em; line-height: 1.5; }
+.pr-block { margin: 0.8em 0; padding: 0.4em 0.6em; border-radius: 6px; cursor: pointer; }
+.pr-text { white-space: pre-wrap; }
+.pr-mark { outline: 4px solid currentColor; outline-offset: 2px; }
+.present-page #pr-stage:fullscreen { background: var(--bg, #050a31); color: var(--ink, #fff); overflow: auto; padding: 1.5em; }
+@media (prefers-reduced-motion: no-preference) { .pr-new { animation: pr-in 0.25s ease-out; } }
+@keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
+.bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; }
+.bd-wrap { max-width: 100%; background: #0b1448; }
+.bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
+
+/* test preparation: the question pack prints alone */
+@media print {
+  body.bc-printing .page-main > :not(section),
+  body.bc-printing .page-main > section:not(:has(#bc-pack)),
+  body.bc-printing .page-main > section:has(#bc-pack) > :not(#bc-pack) {
+    display: none !important;
+  }
+  body.bc-printing #bc-pack {
+    white-space: pre-wrap;
+    color: #000;
+    background: none;
+    border: 0;
+  }
+}

@@ -60,7 +60,7 @@
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
   }
-  // "Clear" hides what was opened before this moment from the recent row, on this device only, the reading history is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
+  // "clear" hides what was opened before this moment from the recent row, on this device only, the reading history is synced and merges between devices, so it is not deleted; the time is kept here and older visits are filtered out
   const CLEARED_KEY = 'iyun.recent.clearedAt';
   function clearedAt() {
     try {
@@ -78,7 +78,7 @@
       (!skip || progress.visitKey(r) !== progress.visitKey(skip)) &&
       all.findIndex(v=>progress.visitKey(v)===progress.visitKey(r))===i
     );
-    // nothing recent: no row at all, so no "Recent" label and no clear button
+    // nothing recent: no row at all, so no "recent" label and no clear button
     if (!list.length) return null;
     const row = document.createElement('nav');
     row.className = 'recent-row';
@@ -130,9 +130,9 @@
   // the library overlay shows one category at a time; `selected` is the open book, if any
   let category = 'Tanach',
     selected = null;
-  // yerushalmi is reached through the talmud tab's Bavli/Yerushalmi switch, not its own tab
+  // yerushalmi is reached through the talmud tab's bavli/yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
-  // a plain press on Library starts at the first section, b/c remembering the last tab sent people back to Talmud after they had left it, only a category tile or a #library=name link picks another one
+  // a plain press on library starts at the first section, b/c remembering the last tab sent people back to talmud after they had left it, only a category tile or a #library=name link picks another one
   function openLibrary(cat) {
     category = cat || tabs[0] || 'Tanach';
     selected = null;
@@ -253,7 +253,7 @@
       b.setAttribute('aria-label', book + ' (not in the open text library)');
       const s = document.createElement('small');
       s.className = 'na';
-      s.textContent = 'not in open library';
+      s.textContent = 'Not in open library';
       b.append(s);
     }
     if (category === 'Talmud' && progress) {
@@ -397,7 +397,7 @@
     block.append(grid);
     return block;
   }
-  // summary line at the top of a tractate: a bar, a count, a resume link + the checklist switch
+  // summary line at the top of a tractate: a bar, a count, a resume link and the checklist switch
   function detailProgress(tractate, total, onChecklist) {
     progress.setTotal(tractate, total);
     const box = document.createElement('div');
@@ -469,7 +469,7 @@
         );
       drawSections(false);
       if (category === 'Talmud' && !result.directory && progress) {
-        // progress is saved under the librarys title, which needs the name list
+        // progress is saved under the library's title, which needs the name list
         await window.IYUN_LIB.load().catch(() => {});
         if (selected !== book) return;
         const tractate = progress.titleFor(book),
@@ -532,7 +532,7 @@
       g.books.forEach((name) => entries.push({ cat, name, group: g.group }))
     )
   );
-  // search uses MiniSearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
+  // search uses minisearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
   let searchIndex = null,
     searchLoading = null;
   function normalizeQuery(t) {
@@ -588,7 +588,7 @@
       .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
-  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader search-list.js handles arrows + enter
+  // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader, search-list.js handles arrows and enter
   const resultsList = window.IYUN_SEARCH_LIST
     ? window.IYUN_SEARCH_LIST.attach($('searchInput'), $('searchResults'), {
         label: 'Search results',
@@ -607,13 +607,12 @@
     group.append(title);
     return group;
   }
-  // a typed daf citation -> { group } w/ a link to that daf, or a plain explanation when the daf does not exist
+  // a typed citation -> { group } of links, through the one reference resolver (ref-resolver.js): an exact or section match is one link, an ambiguous one lists every reading so nothing is guessed, an unavailable one says why
   function citeJump(raw) {
+    const R = window.IYUN_REF;
+    if (!R) return null;
+    const r = R.resolve(raw, { catalog });
     const J = window.IYUN_DAF_JUMP;
-    const r = J?.parseDafJump(raw, {});
-    // "Genesis 1:3", "Psalms 23", "Mishnah Brachot 2" go to that chapter (and verse) in the book itself
-    const bc = window.IYUN_BOOK_CITE?.parseBookCite(raw, catalog, J);
-    const info = r && J.tractates.find((t) => t.name === r.tractate);
     const group = resultGroup('Go to');
     const option = (href, text, sub) => {
       const a = document.createElement('a');
@@ -626,54 +625,36 @@
       a.append(strong, small);
       return a;
     };
-    const explicit = /^\s*(talmud\s+)?(mishn|yerushalmi|tanach|tanakh|משנה|ירושלמי|תנ)/i.test(raw);
-    const bcOption = () => {
-      const where = bc.name + ' ' + bc.ref + (bc.seg ? ':' + bc.seg : '');
-      const kind = bc.category === 'Talmud Yerushalmi' ? 'Yerushalmi' : bc.category;
-      group.append(
-        option(
-          'book.html?name=' +
-            encodeURIComponent(bc.name) +
-            '&category=' +
-            encodeURIComponent(bc.category) +
-            '&group=' +
-            encodeURIComponent(bc.group) +
-            '&ref=' +
-            encodeURIComponent(bc.ref) +
-            (bc.seg ? '&seg=' + encodeURIComponent(bc.seg) : ''),
-          where,
-          kind + (bc.seg ? ' · chapter ' + bc.ref + ', verse ' + bc.seg : ' · chapter ' + bc.ref)
-        )
-      );
-    };
-    if (!r) {
-      if (bc) bcOption();
-      return bc ? { group } : null;
-    }
-    const daf = (d, text) =>
-      option(
-        'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + encodeURIComponent(d),
-        text,
-        'Talmud Bavli' + (info ? ' · ' + info.he : '')
-      );
-    const nameOnly = !!J.resolveTractate(raw);
-    if (r.error) {
-      // a chapter cite like "Mishnah Brachot 2" is not a mistyped daf, so the daf error stays out of the way
-      if (bc) {
-        bcOption();
-        return { group };
+    const sub = (c) => {
+      if (c.work === 'Talmud Bavli') {
+        const info = J && J.tractates.find((t) => t.name === c.title);
+        return 'Talmud Bavli' + (info ? ' · ' + info.he : '') + (c.kind === 'tractate' ? ' · opens at the first daf' : '');
       }
+      const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
+      return kind + ' · ' + c.kind;
+    };
+    if (r.status === 'unavailable') {
+      // text that does not look like a citation is an ordinary search word, so it gets no message
+      const looksLikeCite = !!(J && J.parseDafJump(raw, {}));
+      if (!looksLikeCite) return null;
       const msg = document.createElement('p');
       msg.className = 'site-search-wait';
       msg.setAttribute('role', 'status');
-      msg.textContent = 'Talmud Bavli: ' + r.error;
+      msg.textContent = 'Talmud Bavli: ' + r.message;
       group.append(msg);
-      if (info) group.append(daf(info.first, 'Open ' + r.tractate + ' ' + info.first + ' instead'));
-    } else {
-      group.append(
-        daf(r.daf, nameOnly ? r.tractate + ' · from ' + r.daf : r.tractate + ' ' + r.daf)
-      );
+      const t = J.parseDafJump(raw, {});
+      const info = t && J.tractates.find((x) => x.name === t.tractate);
+      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + info.name + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
+      return { group };
     }
+    if (r.status === 'ambiguous') {
+      const msg = document.createElement('p');
+      msg.className = 'site-search-wait';
+      msg.setAttribute('role', 'status');
+      msg.textContent = 'This could be more than one text. Choose one:';
+      group.append(msg);
+    }
+    r.candidates.forEach((c) => group.append(option(c.url, c.ref, sub(c))));
     return { group };
   }
   function renderSearch() {
@@ -683,7 +664,7 @@
     talmudResult?.cancel(); // the old talmud search stops reading files as soon as the query changes
     talmudResult = null;
     root.replaceChildren();
-    // starts the MiniSearch load in the background, results fall back to substring matching until it is ready
+    // starts the minisearch load in the background, results fall back to substring matching until it is ready
     loadSearchIndex();
     if (!raw) {
       $('searchHint').textContent = '';
@@ -692,7 +673,7 @@
     }
     const scope = $('homeSearchScope').value;
     const hits = scope==='talmud' ? [] : findBooks(raw);
-    // "Berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
+    // "berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     $('searchHint').textContent =
@@ -715,11 +696,11 @@
       talmud.append(waiting);
       searchTalmud(raw, run, talmud, waiting);
     } else if (raw.length >= 3 && /^[\x20-\x7e]+$/.test(raw)) {
-      // english letters: a well known word ("shema", "Rabbi Akiva") is searched as its hebrew, anything else in the english translations, a query that names a book ("Genesis") is left to the book list unless it has several words
+      // english letters: a well known word ("shema", "rabbi akiva") is searched as its hebrew, anything else in the english translations, a query that names a book ("genesis") is left to the book list unless it has several words
       loadDafSearch()
         .then((S) => {
           if (run !== searchRun) return;
-          // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "Genesis"
+          // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "genesis"
           if (hits.length && !S.transliterate(raw) && !/\s/.test(raw.trim())) return;
           const waiting = document.createElement('p');
           waiting.className = 'site-search-wait';
@@ -734,7 +715,7 @@
     root.append(talmud);
     resultsList?.reset();
   }
-  // daf-search.js + its index only load once someone types hebrew here
+  // daf-search.js and its index only load once someone searches the text here, b/c a page that is only browsed never needs them
   let dafSearchLoading = null;
   function loadDafSearch() {
     if (window.IYUN_DAF_SEARCH) return Promise.resolve(window.IYUN_DAF_SEARCH);
@@ -825,7 +806,7 @@
     a.append(strong, small);
     return a;
   }
-  // every match opens in the daf readers search (set to all tractates) so its always offered last
+  // every match opens in the daf readers search (set to all tractates) so it is always offered last
   function gemaraSearchLink(raw) {
     const daf = document.createElement('a');
     daf.setAttribute('role', 'option');
@@ -849,7 +830,7 @@
       openSearch();
     }
   });
-  // interface language (Hebrew/English) is handled by i18n.js; refresh the labels this script builds when it changes
+  // interface language (hebrew/english) is handled by i18n.js; refresh the labels this script builds when it changes
   function relabel() {
     const I = window.IYUN_I18N;
     if (!I) return;

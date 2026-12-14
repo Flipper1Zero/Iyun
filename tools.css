@@ -1,0 +1,32 @@
+/* study tools page: the home page's tool cards in groups, under a short header band in the same deep blue */
+body.tools-page .tools-hero {
+  background: var(--hero);
+  color: var(--hero-text);
+}
+body.tools-page .tools-hero .shell {
+  padding: calc(56px * var(--space)) 0 calc(44px * var(--space));
+}
+body.tools-page .tools-hero h1 {
+  font: normal clamp(34px, 5vw, 52px) / 1.1 var(--serif);
+  letter-spacing: -0.8px;
+  margin: 0 0 14px;
+}
+body.tools-page .tools-hero p {
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #c4d8f5;
+  margin: 0;
+}
+body.tools-page .tools-hero a {
+  color: #fff;
+  text-decoration: underline;
+}
+body.tools-page .tools-lead {
+  margin: -8px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+body.tools-page .section:last-of-type {
+  border-bottom: 0;
+}
