@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { annDir, readLedger, currentAiCheck } from './review-lib.mjs';
+import { annDir, readLedger, currentAiCheck, loadTractate } from './review-lib.mjs';
+import { annotationReviewStatus, dafDigest } from './publish-policy.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rows = JSON.parse(
   execFileSync(process.execPath, ['scripts/annotation-worklist.mjs', '--all=1', '--list=1'], {
@@ -13,6 +14,11 @@ const rows = JSON.parse(
 ).dapim;
 const names = JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8'));
 const ledger = readLedger();
+const registryFile = path.join(annDir, 'reviewers.json');
+const reviewers = fs.existsSync(registryFile)
+  ? JSON.parse(fs.readFileSync(registryFile, 'utf8')).reviewers
+  : [];
+const sources = new Map();
 // need each draft's version to know if an ai check is still current
 const versions = {};
 function annotationOf(tractate, daf) {
@@ -24,8 +30,24 @@ function annotationOf(tractate, daf) {
 // one letter per daf in the compact list: r(eviewed by a person), d(raft), a(i checked, agrees, still waiting on a person), i(ai checked, flagged problems), m(issing)
 const state = {};
 function codeOf(row) {
-  if (row.status !== 'draft') return row.status === 'reviewed' ? 'r' : 'm';
+  if (row.status !== 'draft' && row.status !== 'reviewed') return 'm';
   const rec = annotationOf(row.tractate, row.daf);
+  if (!rec) return 'm';
+  // only load canonical text for recorded sign-offs, b/c the draft count does not need another copy of the whole library
+  if (row.status === 'reviewed') {
+    if (!sources.has(row.tractate)) sources.set(row.tractate, loadTractate(row.tractate));
+    const lt = sources.get(row.tractate);
+    const text = lt.dapim.find((d) => d.dafEn === row.daf);
+    const status = annotationReviewStatus(rec, {
+      tractate: row.tractate,
+      daf: row.daf,
+      edition: lt.edition,
+      dafDigest: text ? dafDigest(text) : undefined,
+      reviewers,
+      ledger,
+    });
+    return status === 'reviewed' ? 'r' : status === 'draft' ? 'd' : 'm';
+  }
   const check = currentAiCheck(ledger, row.tractate, row.daf, rec.version, rec.textHash);
   if (!check) return 'd';
   (state[row.tractate] ||= {})[row.daf] = {

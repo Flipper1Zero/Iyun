@@ -114,3 +114,8 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 ## FND-02 follow-up (2026-12-14)
 
 Draft change: invalid provider usage no longer refunds a reservation, and unrepresentable configured money caps turn the helper off. 18 focused helper checks passed; SQLite and Worker CI pending. FND-02 remains partially verified. No change to AI availability, defaults or spending approval.
+
+
+## FND-03 review index (2026-12-14)
+
+Draft: review progress and the queue use the same signed annotation gate as publication. A recorded but unsigned, stale or revoked approval remains in the draft count. Nine generator fixture checks passed with a test double for the signed gate; four real-signature assertions added to the existing publication policy suite. No actual reviewer or annotation changed. Full CI pending; public distribution metadata must still be checked against the filtered release.

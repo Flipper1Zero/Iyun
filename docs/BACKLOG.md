@@ -191,3 +191,6 @@ Keep STATUS.md current after each merged round; keep CI green; no AI-checked wor
 
 
 - **AI usage accounting (2026-12-14)**: an invalid token count returned by the provider no longer reduces the monthly reservation, and an out-of-range cap turns the helper off. 18 focused helper checks passed, 5 checks added to `test:ai-budget`. No service worker change (server code only). Not done: full SQLite and Worker CI on this branch; AI remains off, no provider calls made.
+
+
+- **Review count follows signed approvals (2026-12-14)**: a recorded sign-off that the publication gate rejects still counts as a draft in the review queue. Nine generator fixture checks passed with a test double and four checks added to `test:publish-policy`. No service worker change (build script only). Not done: full CI and verification of release metadata after filtering. No new approvals.
