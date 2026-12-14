@@ -308,7 +308,7 @@
       save(st);
       return e.id;
     }
-    // copies the old stores in, old keys are left untouched (this is reversible), existing chazarah cards are never overwritten
+    // old cards have no reliable creation time, so a deletion blocks automatic reimport but the learner can still add the card again
     function migrate() {
       var st = load(),
         now = clock(),
@@ -331,7 +331,7 @@
             now,
             { legacy: 'quiz' }
           );
-          if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
+          if (st.cards[c.id] || st.deleted[c.id]) return;
           // keep the old due date: box N with a due day becomes a review card due at that local midnight
           var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)),
             due = localMidnightOf(q.due);
@@ -397,7 +397,7 @@
             now,
             { legacy: 'book-touchquiz' }
           );
-          if (st.cards[c.id] || (st.deleted[c.id] && st.deleted[c.id] >= c.created)) return;
+          if (st.cards[c.id] || st.deleted[c.id]) return;
           st.cards[c.id] = c;
           report.book = (report.book || 0) + 1;
         });
