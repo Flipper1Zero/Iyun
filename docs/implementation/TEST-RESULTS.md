@@ -33,3 +33,6 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | FND-02 focused shared budget helper fixtures | 18/18 pass | Ran the proposed repository helper directly with synthetic values; previous code accepted negative, null, string and fractional counts and an infinite configured cap. SQLite and full Worker tests pending. No provider calls. |
+
+
+| 2026-12-14 | FND-01 shared key validator and state handler fixtures | 107/107 passed | Evaluated the actual Node and Worker state handler source with synthetic database adapters. Previous handlers accepted reserved owner keys. No real database, production request or full integration suite used. |

@@ -114,3 +114,8 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 ## FND-02 follow-up (2026-12-14)
 
 Draft change: invalid provider usage no longer refunds a reservation, and unrepresentable configured money caps turn the helper off. 18 focused helper checks passed; SQLite and Worker CI pending. FND-02 remains partially verified. No change to AI availability, defaults or spending approval.
+
+
+## FND-01 server sync boundary (2026-12-14)
+
+Draft: both servers reject local-only and reserved cloud/stash keys on state writes and omit old rows with those keys from ordinary sync reads, preserving account export. 107 focused checks passed with synthetic stores and the actual handler code. Five regression checks added to test:api (two use the throwaway Node database). Full Node/Worker CI, quota transition behavior and actual two-tab checks remain pending. FND-01 stays partially verified.
