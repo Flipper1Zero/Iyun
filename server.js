@@ -10,6 +10,7 @@ const { promisify } = require('node:util'),
 const { mergeStateValue } = require('./progress.js');
 const budget = require('./worker/ai-budget.js');
 const { isSyncKey } = require('./worker/state-keys.js');
+const { clientPath } = require('./scripts/client-paths.cjs');
 const shiur = require('./shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
@@ -1545,7 +1546,7 @@ function staticFile(req, res, url) {
     decoded += '.html'; // so /about works without the extension
   else if (libraryPaths.has(decoded)) return sendLibraryListing(res, decoded);
   if (isBlockedPath(decoded)) return error(res, 404, 'Not found.');
-  const file = path.resolve(staticRoot, '.' + decoded);
+  const file = publicOnly ? path.resolve(staticRoot, '.' + decoded) : clientPath(staticRoot, decoded);
   // stop path traversal out of the project folder
   if (!file.startsWith(staticRoot + path.sep)) return error(res, 404, 'Not found.');
   // Refuse symlinks that escape the public tree.

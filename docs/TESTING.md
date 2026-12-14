@@ -18,7 +18,7 @@
 
 ## Test file layout
 
-Use the existing npm commands from the repository root. All 101 test suites now live under `tests/`: 36 standalone unit suites, 54 browser suites, and 11 integration suites. CI syntax-checks each directory and keeps the existing test commands and jobs. Shared development helpers and fixtures remain under `scripts/` for now.
+Use the existing npm commands from the repository root. All 102 test suites now live under `tests/`: 37 standalone unit suites, 54 browser suites, and 11 integration suites. CI syntax-checks each directory and keeps the existing test commands and jobs. Shared development helpers and fixtures remain under `scripts/` for now.
 
 ## Gaps no automated test can close (need a real device)
 

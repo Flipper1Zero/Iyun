@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import clientPaths from '../client-paths.cjs';
+const { clientPath } = clientPaths;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 // med-06: every file carries its size and sha256 so offline-packs.js can refuse a download that is not the file the list describes
 const entryIn = (rootDir) => (rel) => {
-  const data = fs.readFileSync(path.join(rootDir, rel));
+  const data = fs.readFileSync(clientPath(rootDir, rel));
   return { url: rel, bytes: data.length, sha256: crypto.createHash('sha256').update(data).digest('hex') };
 };
 
@@ -40,7 +42,7 @@ export function buildPackList(rootDir = root) {
   tractates.Berakhot.annotations = 'annotations/berakhot.json';
   for (const t of Object.values(tractates)) t.bytes = t.files.reduce((n, f) => n + f.bytes, 0);
   const shared = readerFiles(rootDir)
-    .filter((f) => fs.existsSync(path.join(rootDir, f)))
+    .filter((f) => fs.existsSync(clientPath(rootDir, f)))
     .map(entry);
   return {
     version: 2,

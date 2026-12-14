@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import clientPaths from './client-paths.cjs';
+const { clientPath } = clientPaths;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
@@ -21,7 +23,7 @@ const fail = (m) => {
 for (const f of list) {
   // texts/names.json only exists after the build, the rest are in the repo
   if (f === './' || f.startsWith('texts/')) continue;
-  if (!fs.existsSync(path.join(root, f))) fail('precache lists a file that does not exist: ' + f);
+  if (!fs.existsSync(clientPath(root, f))) fail('precache lists a file that does not exist: ' + f);
 }
 const dup = list.filter((x, i) => list.indexOf(x) !== i);
 if (dup.length) fail('listed twice: ' + [...new Set(dup)].join(', '));
@@ -42,7 +44,7 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
   const files = {};
   for (const f of [...list].sort()) {
     if (f === './' || f.startsWith('texts/') || f === 'sw.js') continue;
-    const file = path.join(root, f);
+    const file = clientPath(root, f);
     if (!fs.existsSync(file)) continue;
     const bytes = fs.readFileSync(file);
     files[f] = crypto.createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
@@ -70,7 +72,7 @@ for (const page of list.filter((f) => f.endsWith('.html'))) {
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const m of sitemap.matchAll(/<loc>https:\/\/orbitdodge\.com\/([^<?]*)/g)) {
   const f = m[1] || 'index.html';
-  const file = path.join(root, f);
+  const file = clientPath(root, f);
   if (
     f.endsWith('.html') &&
     fs.existsSync(file) &&

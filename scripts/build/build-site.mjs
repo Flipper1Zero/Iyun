@@ -1,6 +1,8 @@
 // assembles dist with only the files the browser needs, picked from an explicit list so nothing private ships by accident, files are hard linked when possible so it is fast and uses no extra disk, run: node scripts/build/build-site.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import clientPaths from '../client-paths.cjs';
+const { clientPath, styleFiles } = clientPaths;
 import { annotationPublishable, punctuationPublishable, nikudPublishable, sourceDigest, dafDigest } from '../publish-policy.mjs';
 import { classify, classifySentence, policyAllows } from '../rights-lib.mjs';
 import { approval as relatedApproval } from './build-related.mjs';
@@ -19,7 +21,7 @@ function writeDist(f, data) {
   fs.writeFileSync(f, data);
 }
 function put(rel) {
-  const from = path.join(root, rel),
+  const from = clientPath(root, rel),
     to = path.join(dist, rel);
   fs.mkdirSync(path.dirname(to), { recursive: true });
   try {
@@ -47,6 +49,11 @@ for (const f of fs.readdirSync(root))
     put(f);
     files++;
   }
+for (const f of styleFiles) {
+  if (fs.existsSync(path.join(root, f))) throw Error('Duplicate stylesheet source: ' + f);
+  put(f);
+  files++;
+}
 // rights policy, a production build never uses the research only transition policy (it ships unstated-license editions), it defaults to allow-nc, accepts open (stricter) and refuses anything else, and a production build with no text library or no rights result stops instead of shipping unfiltered
 const PRODUCTION = process.env.IYUN_PRODUCTION === '1';
 if (PRODUCTION) {

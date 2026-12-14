@@ -2,7 +2,7 @@
 
 Use the existing npm commands from the repository root. They are the stable entry points for local development and CI.
 
-- `unit/`: standalone logic and fixture suites (36).
+- `unit/`: standalone logic and fixture suites (37).
 - `browser/`: Chromium and mixed reader/browser suites (54).
 - `integration/`: server, Worker, generated-library and release integration suites (11).
 

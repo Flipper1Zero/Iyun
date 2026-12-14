@@ -2,6 +2,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 let chromium;
 try {
@@ -18,7 +20,7 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 const srv = http.createServer((q, r) => {
-  const f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+  const f = clientPath(root, decodeURIComponent(q.url.split('?')[0]));
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
     r.writeHead(404);
     return r.end();

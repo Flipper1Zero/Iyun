@@ -138,7 +138,8 @@
     "test:ai-budget": "node --no-warnings tests/integration/ai-budget-test.mjs",
     "test:release-manifest": "node tests/unit/release-manifest-test.mjs",
     "build:release": "node scripts/release-manifest.mjs build dist .release-manifest.json",
-    "inspect:assets": "node scripts/inspect-assets.mjs"
+    "inspect:assets": "node scripts/inspect-assets.mjs",
+    "test:client-paths": "node tests/unit/client-paths-test.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

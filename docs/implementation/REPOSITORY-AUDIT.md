@@ -72,3 +72,8 @@ No tests have been executed independently on the complete repository in this env
 ## Deployment guard follow-up (2026-12-14)
 
 CI run 540 on 4c70861 passed all nine jobs (changes, library, unit, five browser shards and aggregate build). During final review, the main-only step guard still allowed the unconditional cleanup step to run after rejecting another ref. Move the guard to the job and run cleanup only when the upload step actually ran, including failure or cancellation. Eight structural checks passed; CI on this correction is pending. No workflow dispatched and no secret accessed or changed.
+
+
+## Source layout (2026-12-14)
+
+The organization draft moves 101 existing suites, 17 build scripts and 24 stylesheets. Existing public URL keys and 175 precache fingerprints match the Git tree, including the 24 unchanged stylesheet blobs. `scripts/client-paths.cjs` maps only enumerated styles from the source root, not arbitrary public paths; distribution files remain flat. A regression suite and CI gate were added. Full integration CI is still required. Other frontend files and editorial/deployment helpers remain in their prior locations.

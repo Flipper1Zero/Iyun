@@ -2,6 +2,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 import { createRequire } from 'node:module';
 let chromium;
 try {
@@ -26,7 +28,7 @@ const types = {
 };
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]);
-  const f = path.join(root, p);
+  const f = clientPath(root, p);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
     r.writeHead(404);
     return r.end();

@@ -6,6 +6,8 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { buildPackList } from '../../scripts/build/build-pack-list.mjs';
+import clientPaths from '../../scripts/client-paths.cjs';
+const { clientPath } = clientPaths;
 
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -314,7 +316,7 @@ if (fs.existsSync(path.join(root, 'texts', 'names.json'))) {
   ok(
     'every listed file exists with the size given',
     [...built.shared, ...Object.values(built.tractates).flatMap((t) => t.files)].every(
-      (f) => fs.statSync(path.join(root, f.url)).size === f.bytes
+      (f) => fs.statSync(clientPath(root, f.url)).size === f.bytes
     )
   );
   ok(

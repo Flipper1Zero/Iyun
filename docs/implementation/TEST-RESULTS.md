@@ -45,3 +45,5 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | FND-01 shared key validator and state handler fixtures | 107/107 passed | Evaluated the actual Node and Worker state handler source with synthetic database adapters. Previous handlers accepted reserved owner keys. No real database, production request or full integration suite used. |
 
 | 2026-12-14 | Build script relocation | 17 reversible comparisons | Root resolution and internal module/command references updated. Full library, Node and browser CI pending. |
+
+| 2026-12-14 | Stylesheet source layout | 24 byte-identical renames | Git blob hashes match every recorded public stylesheet fingerprint; regression suite added for source and dist path resolution. Full Node/Chromium CI pending. |
