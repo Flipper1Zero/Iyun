@@ -14,13 +14,13 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null, corrupt = false } = {}) {
   const ls = {
     get length() {
       return Object.keys(store).length;
     },
     key: (i) => Object.keys(store)[i] ?? null,
-    getItem: (k) => (k in store ? store[k] : null),
+    getItem: (k) => (corrupt ? '{not json[' : (k in store ? store[k] : null)),
     setItem: (k, v) => {
       if (quota && quota(k, String(v)))
         throw Object.assign(new Error('quota'), { name: 'QuotaExceededError' });
@@ -647,5 +647,10 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   ok('expiry conflict: older recovery copy and current value are preserved', b.cloud().storageBlocked && st['iyun.words.v1']==='[2]' && st['iyun.stash.user-a.iyun.words.v1']==='[1]');
 }
 
+{
+  const b=browser({}, {withServer:true,corrupt:true});
+  await b.cloud().ready;
+  ok('corrupt owner marker: no infinite reload and recovery is blocked', !b.reloaded() && b.cloud().storageBlocked);
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

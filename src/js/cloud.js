@@ -877,6 +877,12 @@
             return resolveCloud();
           }
           localStorage.removeItem('iyun.cloud.owner');
+          // A corrupt or inaccessible store may report a value even after removal.
+          // Do not enter an endless reload loop or restore guest data in that case.
+          if (localStorage.getItem('iyun.cloud.owner') !== null) {
+            blockStorage();
+            return resolveCloud();
+          }
         }
         restoreGuest();
         if (gone) location.reload();
