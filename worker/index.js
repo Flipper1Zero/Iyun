@@ -3,7 +3,7 @@ import progress from '../src/js/progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
-import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease } from './release-store.js';
+import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 const { isSyncKey } = stateKeys;
 import shiur from '../src/js/shiur.js';
 const enc = new TextEncoder();
@@ -1552,17 +1552,18 @@ async function releaseUpload(req, env) {
   if (op === 'active' && req.method === 'GET')
     return json(200, { release: await activeReleaseId(env.SITE) });
   if (op === 'manifest' && req.method === 'POST')
-    return json(200, { release: await stageManifest(env.SITE, await req.json()) });
+    return json(200, { release: await stageManifest(env.SITE, await readReleaseJSON(req)) });
   if (op === 'file' && req.method === 'GET')
     return json(200, { present: await stagedFilePresent(env.SITE, id, key) });
   if (op === 'file' && req.method === 'PUT') {
     if (!key) return fail(400, 'Missing release file.');
     const type = TYPES[key.split('.').pop().toLowerCase()] || 'application/octet-stream';
-    await stageFile(env.SITE, id, key, new Uint8Array(await req.arrayBuffer()), type, params.get('enc') || undefined);
+    await stageFile(env.SITE, id, key, await readReleaseBody(req), type, params.get('enc') || undefined);
     return json(200, { ok: true });
   }
   if (op === 'activate' && req.method === 'POST') {
-    const data = await req.json();
+    const data = await readReleaseJSON(req, 4096);
+    if (!data || typeof data !== 'object') return fail(400, 'Invalid activation body.');
     if (data.expectedCurrent !== null && typeof data.expectedCurrent !== 'string')
       return fail(400, 'Missing expected active release.');
     return json(200, { release: await activateRelease(env.SITE, id, data.expectedCurrent) });

@@ -1,5 +1,6 @@
 // immutable release storage, kept separate from public routing and the upload workflow
 const ACTIVE = '__release/active.json';
+const MIGRATION = '__release/migration.json';
 const prefix = (id) => '__release/' + id + '/';
 const digestPattern = /^[a-f0-9]{64}$/;
 const required = ['index.html', 'gemara.html', 'book.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
@@ -8,6 +9,48 @@ const absent = { etagDoesNotMatch: '*' };
 const MAX_FILE = 32 * 1024 * 1024;
 const MAX_STORED = MAX_FILE + 64 * 1024;
 const loaded = new WeakMap();
+
+// Do not buffer an unbounded request before checking its size. Content-Length is
+// only a preliminary check; the stream itself is always counted.
+export async function readReleaseBody(req, limit = MAX_STORED) {
+  const invalid = (message, status) => Object.assign(Error(message), { status });
+  const length = req.headers.get('content-length');
+  if (length !== null) {
+    if (!/^\d+$/.test(length)) throw invalid('Invalid Content-Length.', 400);
+    if (!Number.isSafeInteger(Number(length)) || Number(length) > limit)
+      throw invalid('Release upload is too large.', 413);
+  }
+  const reader = req.body?.getReader();
+  const chunks = [];
+  let size = 0;
+  if (reader) {
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) {
+          try { await reader.cancel(); } catch {}
+          throw invalid('Release upload is too large.', 413);
+        }
+        if (value.byteLength) chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+  if (length !== null && size !== Number(length))
+    throw invalid('Release upload length mismatch.', 400);
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return bytes;
+}
+export async function readReleaseJSON(req, limit) {
+  const bytes = await readReleaseBody(req, limit);
+  try { return JSON.parse(new TextDecoder().decode(bytes)); }
+  catch { throw Object.assign(Error('Invalid release JSON.'), { status: 400 }); }
+}
 
 function validPath(key) {
   return typeof key === 'string' && key.length > 0 && !key.startsWith('__') &&
@@ -136,7 +179,11 @@ export async function stageFile(bucket, id, key, bytes, contentType, encoding) {
 
 async function pointer(bucket) {
   const obj = await bucket.get(ACTIVE);
-  if (!obj) return null;
+  if (!obj) {
+    // Once migration starts, a missing pointer is not permission to serve old keys.
+    if (await bucket.head(MIGRATION)) throw Error('Active release pointer missing; operator recovery required');
+    return null;
+  }
   const data = await obj.json();
   if (data.schema !== 1 || typeof data.release !== 'string' || !digestPattern.test(data.release))
     throw Error('Invalid active release pointer');
@@ -170,6 +217,11 @@ export async function activateRelease(bucket, id, expectedCurrent) {
   if ((current?.release ?? null) !== expectedCurrent) throw Error('Active release changed');
   const { files } = await loadRelease(bucket, id);
   await verifyStaged(bucket, id, files);
+  // Record the one-way migration before the first pointer write. If that write is
+  // interrupted, public routing and subsequent activation fail closed; recovery
+  // requires an operator, rather than guessing whether a pointer was deleted.
+  const migration = await bucket.put(MIGRATION, JSON.stringify({ schema: 1 }), { onlyIf: absent });
+  if (!current && !migration) throw Error('Release migration already started; operator recovery required');
   // an old release cannot be selected again after the active pointer moves on
   const marker = prefix(id) + 'activation.json';
   const record = JSON.stringify({ previous: expectedCurrent });

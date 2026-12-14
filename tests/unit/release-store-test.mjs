@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import worker from '../../worker/index.js';
 import { uploadRelease } from '../../scripts/release/upload-release.mjs';
-import { validateRelease, stageManifest, stageFile, activateRelease, activeRelease, releaseFile } from '../../worker/release-store.js';
+import { validateRelease, stageManifest, stageFile, activateRelease, activeRelease, releaseFile, readReleaseBody } from '../../worker/release-store.js';
 
 const enc = new TextEncoder();
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -96,6 +96,26 @@ await assert.rejects(activateRelease(bucket, id(c), id(b)), /changed/);
 assert.equal((await activeRelease(bucket)).manifest.release, id(b));
 assert.equal(await activateRelease(bucket, id(c), id(b)), id(c));
 assert.equal(await activateRelease(bucket, id(c), id(b)), id(c));
+// Count the actual bytes even when the sender omits or understates Content-Length.
+const streamRequest = (parts, length) => ({
+  headers: new Headers(length == null ? {} : {'content-length': String(length)}),
+  body: new ReadableStream({ start(controller) { for (const p of parts) controller.enqueue(enc.encode(p)); controller.close(); } })
+});
+assert.equal(new TextDecoder().decode(await readReleaseBody(streamRequest(['ab','cd']), 4)), 'abcd');
+await assert.rejects(readReleaseBody(streamRequest(['abc','de']), 4), e => e.status === 413);
+await assert.rejects(readReleaseBody(streamRequest(['abc','de'], 2), 4), e => e.status === 413);
+await assert.rejects(readReleaseBody(streamRequest(['ab'], 3), 4), e => e.status === 400);
+await assert.rejects(readReleaseBody(streamRequest(['a'], 5), 4), e => e.status === 413);
+const interrupted = new Bucket();
+await stageManifest(interrupted, a.manifest);
+for (const [key, bytes] of a.contents) await stageFile(interrupted, id(a), key, bytes, 'text/plain');
+interrupted.race = true;
+await assert.rejects(activateRelease(interrupted, id(a), null), /changed/);
+await assert.rejects(activeRelease(interrupted), /pointer missing/);
+await assert.rejects(activateRelease(interrupted, id(a), null), /pointer missing/);
+bucket.objects.delete('__release/active.json');
+await assert.rejects(activeRelease(bucket), /pointer missing/);
+await assert.rejects(activateRelease(bucket, id(a), null), /pointer missing/);
 console.log('Release staging checks passed');
 
 const live = new Bucket();
@@ -141,6 +161,13 @@ try {
   assert.equal((await page('/index.html')).headers.get('cache-control'), 'no-cache');
   await upload(secondRelease);
   assert.equal((await activeRelease(live)).manifest.release, id(secondRelease));
+  const oversized = await request(host + '/__release?op=file&release=' + id(secondRelease) + '&key=index.html', {
+    method: 'PUT', headers: { authorization: 'Bearer fixture-key', 'content-length': String(64*1024*1024) }, body: 'short'
+  });
+  assert.equal(oversized.status, 413);
+  live.objects.delete('__release/active.json');
+  assert.equal((await page('/legacy-only.html')).status, 500);
+  assert.equal((await request(host + '/__upload?key=index.html', { headers: { authorization: 'Bearer fixture-key' } })).status, 500);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
