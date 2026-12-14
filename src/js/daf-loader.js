@@ -17,7 +17,30 @@
       document.body.appendChild(s);
     });
   }
+  // Load optional tools on first use; they remain in the offline shell cache.
+  var studyModules = {
+    flowcharts: ['personal-flow.js', 'IYUN_PERSONAL_FLOW'],
+    sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC'],
+    media: ['media-manager.js', 'IYUN_MEDIA'],
+    golem: ['golem-log.js', 'IYUN_GOLEM']
+  }, studyRequests = new Map();
+  window.IYUN_LOAD_STUDY_MODULE = function (id) {
+    var spec = studyModules[id];
+    if (!spec || window[spec[1]]) return Promise.resolve();
+    if (!studyRequests.has(id)) {
+      var pending = load(spec[0]).then(function () {
+        if (!window[spec[1]]) throw Error('Study tool did not initialize');
+      }).catch(function (error) {
+        studyRequests.delete(id);
+        throw error;
+      });
+      studyRequests.set(id, pending);
+    }
+    return studyRequests.get(id);
+  };
   function fail(msg) {
+    document.body.removeAttribute('data-reader-loading');
+    document.body.classList.remove('loading-bar-closed');
     var grid = document.getElementById('dafGrid');
     if (grid) {
       grid.textContent = '';
@@ -234,7 +257,7 @@
       });
       try {
         var doc;
-        if (pilot && title === 'Shabbat') {
+        if (pilot) {
           try {
             window.IYUN_DAF_STORE = await makeDafStore(file, file + ':', function () {
               return json('texts/daf/' + file + '.json').then(function (full) { return full.dapim; });

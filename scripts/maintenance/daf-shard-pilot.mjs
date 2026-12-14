@@ -1,5 +1,4 @@
-// A non-publishing pilot: prove that a daf can be separated from its
-// tractate without changing text, annotations anchors or source metadata.
+// Lossless daf shards from the final rights-filtered distribution; also report compressed sizes.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,25 +40,28 @@ function summary(label,document,oldCompressed,extraBytes=0) {
   const sizes=[...payloads.values()].map(compressed).sort((a,b)=>a-b);
   const median=sizes[Math.floor(sizes.length/2)], largest=sizes.at(-1);
   const sample=label==='Shabbat'?'10b':'46a';
-  const selected=index.records.find(r=>r.dafEn===sample);
+  const selected=index.records.find(r=>r.dafEn===sample)||index.records[0];
   assert.ok(selected,'Representative daf missing');
   return {tractate:label,records:sizes.length,originalCompressed:oldCompressed,
     indexCompressed,medianDafCompressed:median,maxDafCompressed:largest,
-    representativeDaf:sample,representativeCompressed:compressed(payloads.get(selected.id)),
+    representativeDaf:selected.dafEn,representativeCompressed:compressed(payloads.get(selected.id)),
     initialPilotCompressed:indexCompressed+compressed(payloads.get(selected.id))+extraBytes,
     totalShardCompressed:indexCompressed+sizes.reduce((a,b)=>a+b,0),
     objectCount:index.records.length+1,exactRoundTrip:true};
 }
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-function pilotDocuments(dist) {
+function* pilotDocuments(dist, all = false) {
   const names=read(path.join(dist,'texts/names.json'));
   const rights=read(path.join(dist,'texts/rights-manifest.json'));
   assert.ok(rights.production,'Use the final rights-filtered production build');
-  const documents=[];
-  const file=names.dafs.Shabbat;
-  assert.ok(file,'Shabbat is unavailable');
-  const raw=fs.readFileSync(path.join(dist,'texts/daf',file+'.json'),'utf8');
-  documents.push({title:'Shabbat',slug:file,document:JSON.parse(raw),oldCompressed:compressed(raw),extraBytes:0});
+  assert.ok(names.dafs.Shabbat,'Shabbat is unavailable');
+  for(const [title,file] of Object.entries(names.dafs)) {
+    if(title==='Berakhot'||(!all&&title!=='Shabbat'))continue;
+    assert.match(file,/^[a-z0-9_-]+$/i);
+    assert.ok(rights.dafs[title]&&rights.dafs[title].action!=='withhold','Unexpected unapproved daf: '+title);
+    const raw=fs.readFileSync(path.join(dist,'texts/daf',file+'.json'),'utf8');
+    yield {title,slug:file,document:JSON.parse(raw),oldCompressed:compressed(raw),extraBytes:0};
+  }
   // Berakhot still has a separate canonical layout JS and loads its English
   // from the filtered book. This pilot reproduces the existing loader, rather
   // than treating the generated ordinary tractate layout as identical.
@@ -88,19 +90,19 @@ function pilotDocuments(dist) {
   const metadata={source:'Existing Berakhot layout JS and post-rights-filter English edition',
     bookSlug:slug||null};
   const normalized=JSON.parse(JSON.stringify({metadata,dapim}));
-  documents.push({title:'Berakhot',slug:'berakhot',document:normalized,oldCompressed:compressed(script)+bookBytes,
-    extraBytes:compressed(fs.readFileSync(path.join(dist,'daf-palette.js'),'utf8'))});
-  return documents;
+  yield {title:'Berakhot',slug:'berakhot',document:normalized,oldCompressed:compressed(script)+bookBytes,
+    extraBytes:compressed(fs.readFileSync(path.join(dist,'daf-palette.js'),'utf8'))};
 }
-export function buildDafShards(dist) {
+export function buildDafShards(dist, all = false) {
   const root=path.join(dist,'texts','daf-shards');
   fs.rmSync(root,{recursive:true,force:true});
   let count=0;
-  for(const {slug,document} of pilotDocuments(dist)) {
+  for(const {slug,document} of pilotDocuments(dist,all)) {
     assert.match(slug,/^[a-z0-9_-]+$/i);
     const {index,payloads}=splitDafs(document), dir=path.join(root,slug);
     fs.mkdirSync(dir,{recursive:true});
     for(const record of index.records) {
+      assert.equal(record.id,(slug==='berakhot'?'':slug+':')+record.dafEn,'Daf reader identity mismatch');
       fs.writeFileSync(path.join(dir,record.sha256+'.json'),payloads.get(record.id),{flag:'wx'});
       count++;
     }
@@ -109,10 +111,11 @@ export function buildDafShards(dist) {
   return count;
 }
 function run(dist) {
-  const results=pilotDocuments(dist).map(({title,document,oldCompressed,extraBytes})=>summary(title,document,oldCompressed,extraBytes));
+  const results=[...pilotDocuments(dist,process.env.IYUN_DAF_SHARDS==='all'||process.argv.includes('--all'))].map(({title,document,oldCompressed,extraBytes})=>summary(title,document,oldCompressed,extraBytes));
   fs.mkdirSync('.smoke',{recursive:true});
   fs.writeFileSync('.smoke/daf-shard-report.json',JSON.stringify({scope:'offline payload pilot, not production timing or publication approval',results},null,2));
   console.log('Daf shard pilot: '+JSON.stringify(results));
+  console.log('Daf shard totals: '+JSON.stringify({tractates:results.length,records:results.reduce((n,r)=>n+r.records,0),objects:results.reduce((n,r)=>n+r.objectCount,0),storedBytes:results.reduce((n,r)=>n+r.totalShardCompressed,0)}));
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
 if(process.argv.includes('--self-test')){

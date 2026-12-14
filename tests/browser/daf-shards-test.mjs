@@ -36,8 +36,20 @@ try {
     await readyDaf(page,second);
     await page.goBack();await readyDaf(page,first);
     await page.goForward();await readyDaf(page,second);
-    await page.evaluate(()=>window.IYUN_DAF_STORE.all());
+    // Bookmark navigation must render the bookmarked page before updating state.
+    await page.evaluate(()=>document.getElementById('bookmarkBtn').click());
+    await page.evaluate(d=>window.IYUN_READER.openDaf(d),first);
+    await page.evaluate(()=>document.querySelector('#bmList .bm-go').click());
+    await readyDaf(page,second);
+    // The actual tractate search UI loads the legacy data once, then returns real hits.
+    const word=await page.evaluate(()=>Array.from(document.querySelectorAll('#colMain .w')).map(e=>e.textContent.replace(/[^א-ת]/g,'')).find(w=>w.length>=3));
+    assert.ok(word,'search word present');
+    await page.evaluate(()=>{document.getElementById('searchBtn').click();document.getElementById('scopeHere').click();});
+    await page.fill('#searchInput',word);
+    await page.waitForSelector('#searchList .sr-item');
     assert.ok(await page.evaluate(()=>window.IYUN_DAF_STORE.allLoaded()));
+    await page.locator('#searchList .sr-item').first().click();
+    await page.waitForFunction(()=>!!document.querySelector('.search-hit'));
     assert.deepEqual(errors,[]);
     await ctx.close();
     const fallback=await browser.newContext({serviceWorkers:'block'});
@@ -48,4 +60,40 @@ try {
     await fallback.close();
     console.log(title+': first-daf parity, single payload, next/back/forward, full search data and fallback passed');
   }
+  // Every distributed Bavli tractate must actually start via one hash-checked record.
+  for(const [title,slug] of Object.entries(names.dafs)){
+    if(title==='Shabbat'||title==='Berakhot')continue;
+    const index=JSON.parse(fs.readFileSync('dist/texts/daf-shards/'+slug+'/index.json','utf8'));
+    const record=index.records[0], ctx=await browser.newContext({serviceWorkers:'block'});
+    try{
+      const page=await ctx.newPage(),requests=[];
+      page.on('request',r=>requests.push(new URL(r.url()).pathname));
+      await page.goto(base+'/gemara.html?tractate='+encodeURIComponent(title)+'&daf='+record.dafEn+'&dafShards=1');
+      await page.waitForFunction(id=>window.IYUN_READER?.daf().id===id&&!!window.IYUN_DAF_STORE&&!!document.querySelector('#colMain .w'),record.id);
+      assert.equal(requests.filter(p=>/\/daf-shards\/.*\/[a-f0-9]{64}\.json$/.test(p)).length,1);
+      assert.ok(!requests.some(p=>p.startsWith('/texts/daf/')));
+      console.log('Shard startup: '+title+' '+record.dafEn);
+    }finally{await ctx.close();}
+  }
+  // Install a real offline pack with the service worker, then navigate without a connection.
+  const offline=await browser.newContext();
+  try{
+    const page=await offline.newPage();
+    const url=base+'/gemara.html?tractate=Shabbat&daf=10b&dafShards=1';
+    await page.goto(url);
+    await page.evaluate(()=>navigator.serviceWorker.ready);
+    await page.reload();
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller&&!!window.IYUN_READER&&!!window.IYUN_PACKS?.download);
+    await page.evaluate(()=>window.IYUN_PACKS.download('Shabbat'));
+    assert.ok((await page.evaluate(()=>window.IYUN_PACKS.verify('Shabbat'))).ok,'saved pack verifies');
+    await offline.setOffline(true);
+    await page.reload();
+    await page.waitForFunction(()=>window.IYUN_READER?.daf().dafEn==='10b'&&!!document.querySelector('#colMain .w'));
+    assert.equal(await page.evaluate(()=>window.IYUN_READER.openDaf('11a')),true);
+    await page.waitForFunction(()=>window.IYUN_READER?.daf().dafEn==='11a');
+    await page.waitForFunction(()=>typeof window.IYUN_OPEN_TOOL==='function');
+    await page.evaluate(()=>window.IYUN_OPEN_TOOL('flowcharts'));
+    await page.waitForSelector('.personal-flow');
+    console.log('Real saved Shabbat pack: verified, offline navigation and lazy flowchart passed');
+  }finally{await offline.close();}
 } finally {if(browser)await browser.close();server.kill();fs.rmSync(data,{recursive:true,force:true});}

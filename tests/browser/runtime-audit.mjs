@@ -22,6 +22,7 @@ const pages = fs.readdirSync('dist').filter(f => f.endsWith('.html')).sort().map
   f === 'gemara.html' ? f + '?tractate=Berakhot&daf=46a' :
   f === 'book.html' ? f + '?name=Bereishit&category=Tanach&group=Torah&ref=1' : f);
 pages.push('gemara.html?tractate=Shabbat&daf=10b', 'book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=1');
+pages.push('gemara.html?tractate=Berakhot&daf=46a&dafShards=1', 'gemara.html?tractate=Shabbat&daf=10b&dafShards=1');
 const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','daf-yomi.html']);
 const delay = ms => new Promise(r=>setTimeout(r,ms));
 function collect(entries, kind) {
@@ -113,8 +114,16 @@ try {
           const response=await page.goto(origin+'/'+route,{waitUntil:'load',timeout:30000});
           if(!response?.ok()) throw Error('Non-successful route '+route);
           let contentReady=null;
-          if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); if(route.includes('dafShards=1') && !await page.evaluate(()=>!!window.IYUN_DAF_STORE&&!window.IYUN_DAF_STORE.allLoaded())) throw Error('Per-daf audit unexpectedly fell back'); }
           if(name==='book.html') { await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry')); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='index.html'){
+            await page.waitForFunction(()=>document.querySelector('.daf-gem p')?.textContent.length>120);
+            const preview=await page.evaluate(()=>({
+              generated:!!document.getElementById('builtHomePreviews'),
+              bookRequests:performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.startsWith('/texts/b/')).length
+            }));
+            if(!preview.generated || preview.bookRequests) throw Error('Homepage preview fetched whole books: '+JSON.stringify(preview));
+          }
           await page.waitForTimeout(1000);
           const metrics=await page.evaluate(()=>{
             const n=performance.getEntriesByType('navigation')[0], resources=performance.getEntriesByType('resource');
@@ -124,6 +133,10 @@ try {
               decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize),
               largestResources:resources.filter(r=>r.name.startsWith(location.origin+'/')).sort((a,b)=>b.transferSize-a.transferSize).slice(0,10).map(r=>({path:new URL(r.name).pathname,transferBytes:r.transferSize,decodedBytes:r.decodedBodySize,duration:r.duration}))};
           });
+          if(name==='gemara.html'){
+            const eager=await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/\/(personal-flow|audio-sync|media-manager|golem-log)\.js$/.test(new URL(r.name).pathname)).map(r=>r.name));
+            if(eager.length) throw Error('Optional tools loaded eagerly: '+eager.join(','));
+          }
           if(name==='book.html' && await page.locator('#bookText .retry').count()) throw Error('Book did not load: '+route);
           if (!Number.isFinite(metrics.domContentLoaded) || !Number.isFinite(metrics.load) ||
               metrics.requests < 1 || metrics.decodedBytes < 1 ||
@@ -139,12 +152,29 @@ try {
             if(name==='book.html') await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry'));
             // sample actual interactions without signing in or writing study data
             if(name==='index.html'){
+              // Switching the built cards needs neither a connection nor a cached book.
+              await page.waitForFunction(()=>document.querySelector('.daf-gem p')?.textContent.length>120);
+              await ctx.setOffline(true);
+              try {
+                await page.evaluate(()=>document.querySelector('.stack-card[data-depth="0"] .stack-hit').click());
+                await page.waitForFunction(()=>document.querySelectorAll('.chumash-he .vnum').length>=3);
+                await page.evaluate(()=>document.querySelector('.stack-card[data-depth="0"] .stack-hit').click());
+                await page.waitForFunction(()=>document.querySelectorAll('.rambam-list li').length>=3);
+              } finally { await ctx.setOffline(false); }
+              if(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.startsWith('/texts/b/'))))
+                throw Error('Selected preview downloaded whole books');
               await page.evaluate(()=>window.IYUN_OPEN_SEARCH?.('Berakhot'));
               await page.waitForTimeout(300);
               await page.evaluate(()=>document.getElementById('searchClose')?.click());
               await page.evaluate(()=>window.IYUN_OPEN_LIBRARY?.('Talmud'));
             }
-            if(name==='gemara.html') await page.evaluate(()=>window.IYUN_READER?.goSegment(1));
+            if(name==='gemara.html'){
+              await page.evaluate(()=>window.IYUN_READER?.goSegment(1));
+              await page.waitForFunction(()=>typeof window.IYUN_OPEN_TOOL==='function');
+              await page.evaluate(()=>window.IYUN_OPEN_TOOL('flowcharts'));
+              await page.waitForSelector('.personal-flow');
+              await page.evaluate(()=>document.getElementById('toolClose').click());
+            }
             await page.waitForTimeout(500);
             collect(await page.coverage.stopJSCoverage(),'js');
             collect(await page.coverage.stopCSSCoverage(),'css');

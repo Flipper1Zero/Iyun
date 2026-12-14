@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v234-daf-shard-runtime';
+var VERSION = 'v237-integrated-daf-shards';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -348,10 +348,17 @@ self.addEventListener('fetch', function (e) {
     else e.respondWith(cacheFirst(req, SEARCH, SEARCH_LIMIT));
     return;
   }
+  // Content-addressed daf records can be reused; their mutable index must be refreshed.
+  if (url.pathname.indexOf('/texts/daf-shards/') === 0) {
+    if (/\/index\.json$/.test(url.pathname)) e.respondWith(networkFirst(req,TEXTS));
+    else e.respondWith(cacheFirst(req,TEXTS,TEXT_LIMIT));
+    return;
+  }
   // only book and daf texts are capped, the small index files belong with the shell so they are never evicted, a book or daf text in a saved pack gets read from the pack (also saves downloading a big tractate again), and the small index files still come from the network first so they stay current
   if (url.pathname.indexOf('/texts/') === 0) {
     var bigText =
-      url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0;
+      url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0 ||
+      url.pathname.indexOf('/texts/chapters/') === 0;
     e.respondWith(
       (bigText ? fromPack(req) : Promise.resolve(null)).then(function (saved) {
         return (

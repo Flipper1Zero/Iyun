@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
 import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release/release-manifest.mjs';
@@ -63,6 +64,73 @@ ok(
   'and every daf file',
   fs.readdirSync(path.join(full, 'texts', 'daf')).length === srcFiles('daf')
 );
+// Compare generated shards with the final distributed book and its credit.
+for(const [label,dir] of [['strict',strict],['permissive',full]]) {
+  const names=JSON.parse(fs.readFileSync(path.join(dir,'texts','names.json'),'utf8'));
+  const rights=JSON.parse(fs.readFileSync(path.join(dir,'texts','rights-manifest.json'),'utf8'));
+  const chapters=node=>Array.isArray(node)?node:node&&Array.isArray(node[''])?node['']:null;
+  let count=0,valid=true;
+  for(const [title,files] of Object.entries(names.commentaryChapters||{})){
+    const slug=names.books[title],edition=rights.books[slug];
+    const rec=JSON.parse(fs.readFileSync(path.join(dir,'texts','b',slug+'.json'),'utf8'));
+    for(const [i,file] of files.entries()){
+      count++;
+      const p=path.join(dir,'texts','chapters',file),data=JSON.parse(fs.readFileSync(p,'utf8'));
+      const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+      if(!edition||edition.action==='withhold'||!file.endsWith('.'+sha(p)+'.json')||
+        !same(data.he,chapters(rec.he)?.[i]??null)||!same(data.en,chapters(rec.en)?.[i]??null)||
+        !same(data.heV,rec.heV)||!same(data.enV,rec.enV)||
+        (edition.action==='strip-en'&&(data.en!==null||data.enV))) valid=false;
+    }
+  }
+  ok(label+' commentary chapter shards retain exact verse structure and rights',valid&&count>0);
+  const supported=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy'].flatMap(t=>['Rashi on '+t,'Onkelos '+t]);
+  for(const title of supported) {
+    const slug=names.books[title],edition=rights.books[slug];
+    if(!slug||!edition||!['ship','strip-en'].includes(edition.action))continue;
+    const rec=JSON.parse(fs.readFileSync(path.join(dir,'texts','b',slug+'.json'),'utf8'));
+    const length=Math.max(chapters(rec.he)?.length||0,chapters(rec.en)?.length||0);
+    if(!rec.parts&&length>0&&length<=1000)
+      ok(label+' chapter coverage: '+title,names.commentaryChapters?.[title]?.length===length);
+  }
+}
+// Inspect the actual published HTML under both rights policies.
+for (const [label, dir] of [['strict', strict], ['permissive', full]]) {
+  const html = fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  const embedded = /<script type="application\/json" id="builtHomePreviews">([\s\S]*?)<\/script>/.exec(html);
+  const data = embedded && JSON.parse(embedded[1]);
+  const rights = JSON.parse(fs.readFileSync(path.join(dir,'texts','rights-manifest.json'),'utf8'));
+  const names = JSON.parse(fs.readFileSync(path.join(dir,'texts','names.json'),'utf8'));
+  const entries = Object.entries(data?.sections || {});
+  // Compare with the same library reader used by the unbuilt homepage, rather
+  // than just checking the generator's own metadata.
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(dir,'library.js'),'utf8'), {
+    window,
+    fetch: async url => {
+      const file = path.join(dir,url);
+      return {ok:fs.existsSync(file),status:fs.existsSync(file)?200:404,json:async()=>JSON.parse(fs.readFileSync(file,'utf8'))};
+    }
+  });
+  const limits = {'Berakhot|2a':[3,0],'Rashi on Berakhot|2a':[8,0],'Tosafot on Berakhot|2a':[5,0],'Genesis|1':[3,3],'Rashi on Genesis|1':[1,0],'Mishneh Torah, Foundations of the Torah|1':[3,0]};
+  let exact=true;
+  for (const [key,s] of entries) {
+    const rec=await window.IYUN_LIB.book(s.source.title);
+    const item=rec.outline.find(o=>String(o.id)===s.source.ref);
+    const actual=await window.IYUN_LIB.section(rec,item);
+    const [he,en]=limits[key] || [-1,-1];
+    if(he<0 || JSON.stringify(s.he)!==JSON.stringify(actual.he.slice(0,he)) ||
+      JSON.stringify(s.en)!==JSON.stringify(actual.en.slice(0,en))) exact=false;
+  }
+  ok(label + ' embedded excerpts exactly match reader text and requested line limits',entries.length>0 && exact);
+  ok(label + ' homepage preview is bounded and generated', !!data && data.schema===1 && entries.length>0 && Buffer.byteLength(embedded[1])<=65536);
+  ok(label + ' homepage previews reference only shipped editions', entries.every(([key,s])=>{
+    const credit=rights.books[s.source.slug];
+    return key===s.source.title+'|'+s.source.ref && names.books[s.source.title]===s.source.slug &&
+      credit && credit.action!=='withhold' && JSON.stringify(credit.he)===JSON.stringify(s.source.he) &&
+      (!s.en.length || credit.action==='ship' && JSON.stringify(credit.en)===JSON.stringify(s.source.en));
+  }));
+}
 const strictBooks = fs.readdirSync(path.join(strict, 'texts', 'b')).length;
 ok(
   'the strict build did filter something (' + (srcFiles('b') - strictBooks) + ' books withheld)',

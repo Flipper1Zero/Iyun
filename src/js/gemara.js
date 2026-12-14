@@ -2322,6 +2322,8 @@
   renderCats();
   renderBookmarks();
   loadDaf(curIdx);
+  document.body.removeAttribute('data-reader-loading');
+  document.body.classList.remove('loading-bar-closed');
   urlMode = 'push'; // from here on each amud step adds a history entry
   var params = new URLSearchParams(window.location.search),
     sharedPhrase = Number(params.get('phrase')),

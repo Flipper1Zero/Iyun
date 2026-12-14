@@ -43,7 +43,7 @@
     drawer = $('appsDrawer'),
     panel = $('toolPanel');
   var content = $('toolContent');
-  var currentTool = null;
+  var currentTool = null, toolGeneration = 0;
   var punctuateBadge = null;
   // storage can be blocked (private windows, disabled site data) or full, the tools still work for the session when that happens, so errors are ignored
   function read(key, fallback) {
@@ -103,6 +103,7 @@
   }
   // runs cleanup hooks that tools attach to their elements and resets punctuation mode so the reader stops treating taps as marks, audio sync releases its own file when its panel is emptied
   function closeTool(returnFocus) {
+    toolGeneration++;
     var wasOpen = !panel.hidden;
     Array.prototype.forEach.call(content.querySelectorAll('*'), function (item) {
       if (item._cleanup) item._cleanup();
@@ -164,6 +165,25 @@
     button(nav, 'Next phrase ›', function () {
       reader.goSegment(currentSegment() + 1);
     });
+    var generation = toolGeneration;
+    if (['flowcharts','sync','media','golem'].includes(id)) {
+      var loading = node('p', null, 'Loading study tool…');
+      loading.setAttribute('role','status');
+      content.appendChild(loading);
+      window.IYUN_LOAD_STUDY_MODULE(id).then(function () {
+        if (generation !== toolGeneration) return;
+        loading.remove();
+        renderTool(id);
+      }).catch(function () {
+        if (generation !== toolGeneration) return;
+        loading.textContent = 'This tool could not be loaded.';
+        button(content,'Retry',function () { openTool(id); });
+      });
+      return;
+    }
+    renderTool(id);
+  }
+  function renderTool(id) {
     if (id === 'markup') renderMarkup();
     else if (id === 'punctuate') renderPunctuate();
     else if (id === 'flowcharts') renderFlowcharts();
@@ -598,9 +618,10 @@
       if (!list.children.length)
         list.appendChild(node('p', null, 'No matching passage on this daf.'));
     });
+    var generation = toolGeneration;
     if (cloud)
       cloud.ready.then(function () {
-        if (currentTool !== 'golem') return;
+        if (currentTool !== 'golem' || generation !== toolGeneration) return;
         if (!cloud.ai) {
           paragraph(
             'AI questions are not turned on for this site. Passage search above still works.'

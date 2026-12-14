@@ -45,7 +45,7 @@
         encodeURIComponent(now.name) +
         '&daf=' +
         now.daf.replace(/[ab]$/, '') +
-        side;
+        side + (new URLSearchParams(location.search).get('dafShards') === '1' ? '&dafShards=1' : '');
     return new Promise(function (resolve, reject) {
       clearOther();
       frame = document.createElement('iframe');
@@ -60,7 +60,8 @@
           try {
             var d = frame.contentDocument,
               words = d && d.querySelectorAll('#colMain .w').length;
-            if (words > 20 && d.getElementById('daf')) {
+            var otherReader = frame.contentWindow.IYUN_READER;
+            if (words > 20 && d.getElementById('daf') && otherReader && otherReader.daf().dafEn === now.daf.replace(/[ab]$/, '') + side) {
               var fonts = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
               clearInterval(t);
               fonts.then(function () {
