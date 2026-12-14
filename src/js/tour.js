@@ -41,7 +41,7 @@
   }
   const practiceStore = memoryStore();
   let practiceNote = '', practiceCard = null;
-  let readerReady = !demo;
+  let readerReady = !demo, renderGeneration = 0;
   let observer;
   function freezeNew() {
     for (const n of document.body.children) {
@@ -68,6 +68,8 @@
     highlighted = null;
   }
   function finish() {
+    renderGeneration++;
+    window.IYUN_LEX?.close();
     remember();
     clear();
     observer?.disconnect();
@@ -82,6 +84,7 @@
     if (params.has('tour')) history.replaceState(null, '', 'index.html');
   }
   function render() {
+    const generation = ++renderGeneration;
     clear();
     document.getElementById('searchClose')?.click();
     document.getElementById('menuClose')?.click();
@@ -153,8 +156,8 @@
       function practice(label, action) {
         const b = button(label, async () => {
           b.disabled = true;
-          try { await action(); } catch { status.textContent = 'This demo tool is unavailable right now. You can still continue.'; }
-          finally { b.disabled = false; }
+          try { await action(); } catch { if (generation === renderGeneration) status.textContent = 'This demo tool is unavailable right now. You can still continue.'; }
+          finally { if (generation === renderGeneration) b.disabled = false; }
         });
         b.disabled = !readerReady;
         exercise.append(b);
@@ -181,11 +184,12 @@
           status.textContent = 'Dictionary lookup: ' + word.textContent.trim() + ' — ' + entry.en + ' (Iyun starter glossary)';
           try {
             await window.IYUN_LEX.show(word);
+            if (generation !== renderGeneration) return;
             const card = document.querySelector('.lex-card:not([hidden])');
             const definition = card?.querySelector('.lex-def')?.textContent.trim();
             const qualifier = card?.querySelector('.lex-note')?.textContent.trim();
             if (definition) status.textContent += ' · Dictionary: ' + definition + (qualifier ? ' (' + qualifier + ')' : '');
-          } finally { window.IYUN_LEX.close(); }
+          } finally { if (generation === renderGeneration) window.IYUN_LEX.close(); }
         });
         practice('Next phrase', () => {
           const r = window.IYUN_READER;

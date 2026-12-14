@@ -132,7 +132,10 @@
       });
     });
   }
+  var lookupGeneration = 0;
   function closeCard() {
+    lookupGeneration++;
+    clearTimeout(noneTimer);
     if (card) card.hidden = true;
     document.body.classList.remove('lex-open');
   }
@@ -140,7 +143,9 @@
   function revealWord(wordEl) {
     document.body.classList.add('lex-open');
     if (!wordEl || !wordEl.getBoundingClientRect || !card) return;
+    var generation = lookupGeneration;
     var move = function () {
+      if (generation !== lookupGeneration || card.hidden) return;
       var top = card.getBoundingClientRect().top,
         r = wordEl.getBoundingClientRect();
       if (r.bottom > top - 12) window.scrollBy(0, r.bottom - top + 28);
@@ -182,11 +187,13 @@
     }, 4500);
   }
   function show(wordEl) {
+    var generation = ++lookupGeneration;
     clearTimeout(noneTimer);
     var text = wordEl && wordEl.textContent;
     // the starter glossary (glossary.js) has a one-line meaning for the words that come back on every page, shown above the dictionary entry
     var gl = window.IYUN_GLOSSARY && window.IYUN_GLOSSARY.find(text);
     return lookup(text).then(function (r) {
+      if (generation !== lookupGeneration) return;
       if (r && r.failed && !gl) {
         showNone(
           navigator.onLine === false

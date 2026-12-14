@@ -128,6 +128,36 @@ try {
   ok('finish returns to normal home without reopening tour', await demo.locator('#iyunTour').count() === 0);
   ok('no errors during demo', demoErrors.length === 0, demoErrors.join(' | '));
   await demo.close();
+  // A direct tool link must not start ordinary study tools in the demo or migrate real cards.
+  const isolated = await browser.newContext({ serviceWorkers:'block', viewport:{width:390,height:844} });
+  const direct = await isolated.newPage();
+  await direct.goto(BASE + '/index.html');
+  await direct.evaluate(() => {
+    localStorage.setItem('iyun.workspace.reader.v1', JSON.stringify({width:500, layouts:[{name:'My layout',settings:{width:500}}]}));
+    localStorage.setItem('iyun.daf.quiz.v1','{}');
+  });
+  const isolatedBefore = await direct.evaluate(() => Object.entries(localStorage).filter(([k])=>/^(iyun\.workspace\.reader|iyun\.daf\.quiz|iyun\.chazarah)/.test(k)).sort());
+  await direct.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a&tour=1&role=student&tool=touchquiz');
+  await direct.waitForFunction(() => !document.querySelector('#iyunTour .tour-next')?.disabled);
+  ok('direct tool query does not open normal TouchQuiz in demo', await direct.locator('#toolPanel').evaluate(n=>n.hidden));
+  ok('direct demo leaves real workspace and card storage unchanged', JSON.stringify(isolatedBefore) === JSON.stringify(await direct.evaluate(() => Object.entries(localStorage).filter(([k])=>/^(iyun\.workspace\.reader|iyun\.daf\.quiz|iyun\.chazarah)/.test(k)).sort())));
+  await direct.locator('#iyunTour .tour-next').click();
+  await direct.locator('#iyunTour .tour-next').click();
+  // Simulate an outstanding dictionary request; a previous step cannot close a new one.
+  await direct.evaluate(() => {
+    const close = window.IYUN_LEX.close;
+    window.demoCloseCount = 0;
+    window.IYUN_LEX.close = () => { window.demoCloseCount++; close(); };
+    window.IYUN_LEX.show = () => new Promise(resolve => { window.finishDemoLookup = resolve; });
+  });
+  await direct.getByRole('button',{name:'Look up a word',exact:true}).click();
+  await direct.waitForFunction(() => !!window.finishDemoLookup);
+  await direct.locator('#iyunTour .tour-next').click();
+  const closes = await direct.evaluate(() => window.demoCloseCount);
+  await direct.evaluate(() => window.finishDemoLookup());
+  await direct.waitForTimeout(100);
+  ok('late dictionary lookup does not close the next step overlay', closes === await direct.evaluate(() => window.demoCloseCount));
+  await isolated.close();
   const daily = await page.$$eval('.daily-item', (l) => l.map((a) => ({ href: a.getAttribute('href'), icon: a.querySelector('.meta use')?.getAttribute('href') || 'file:' + a.querySelector('.meta .meta-icon')?.dataset.icon })));
   ok('the daily cards go straight to the text', daily.length === 3 && daily.every((d) => /^(book|gemara)\.html\?/.test(d.href)), JSON.stringify(daily));
   ok('each daily card has its own icon', new Set(daily.map((d) => d.icon)).size === 3, JSON.stringify(daily.map((d) => d.icon)));
