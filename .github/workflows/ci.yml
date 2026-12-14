@@ -86,12 +86,15 @@ jobs:
         run: npm run build:site
       # the index files are rewritten by the build and are tracked in git, so they travel with the library
       - name: Pack the built library for the test jobs
-        run: tar -cf "$RUNNER_TEMP/library.tar" texts dist annotations/index.json annotations/review-state.json scripts/name-resolution.json
+        run: |
+          time tar -I 'gzip -3' -cf "$RUNNER_TEMP/library.tar.gz" texts dist annotations/index.json annotations/review-state.json scripts/name-resolution.json
+          stat -c 'Compressed library artifact: %s bytes' "$RUNNER_TEMP/library.tar.gz"
       - name: Upload the built library
         uses: actions/upload-artifact@v7
         with:
           name: library
-          path: ${{ runner.temp }}/library.tar
+          path: ${{ runner.temp }}/library.tar.gz
+          compression-level: 0
           retention-days: 1
           if-no-files-found: error
 
@@ -113,7 +116,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Service worker precache covers every page's scripts and styles
         run: npm run check:precache
       - name: Page metadata is in sync
@@ -221,7 +224,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
         uses: actions/cache@v6
         with:
@@ -268,7 +271,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
         uses: actions/cache@v6
         with:
@@ -319,7 +322,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
         uses: actions/cache@v6
         with:
@@ -362,7 +365,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
         uses: actions/cache@v6
         with:
@@ -447,7 +450,7 @@ jobs:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
-        run: tar -xf "$RUNNER_TEMP/library/library.tar"
+        run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
         uses: actions/cache@v6
         with:

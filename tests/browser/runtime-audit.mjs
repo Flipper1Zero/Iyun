@@ -124,6 +124,10 @@ try {
               decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize),
               largestResources:resources.filter(r=>r.name.startsWith(location.origin+'/')).sort((a,b)=>b.transferSize-a.transferSize).slice(0,10).map(r=>({path:new URL(r.name).pathname,transferBytes:r.transferSize,decodedBytes:r.decodedBodySize,duration:r.duration}))};
           });
+          if(name==='gemara.html'){
+            const eager=await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/\/(personal-flow|audio-sync|media-manager|golem-log)\.js$/.test(new URL(r.name).pathname)).map(r=>r.name));
+            if(eager.length) throw Error('Optional tools loaded eagerly: '+eager.join(','));
+          }
           if(name==='book.html' && await page.locator('#bookText .retry').count()) throw Error('Book did not load: '+route);
           if (!Number.isFinite(metrics.domContentLoaded) || !Number.isFinite(metrics.load) ||
               metrics.requests < 1 || metrics.decodedBytes < 1 ||
@@ -144,7 +148,13 @@ try {
               await page.evaluate(()=>document.getElementById('searchClose')?.click());
               await page.evaluate(()=>window.IYUN_OPEN_LIBRARY?.('Talmud'));
             }
-            if(name==='gemara.html') await page.evaluate(()=>window.IYUN_READER?.goSegment(1));
+            if(name==='gemara.html'){
+              await page.evaluate(()=>window.IYUN_READER?.goSegment(1));
+              await page.waitForFunction(()=>typeof window.IYUN_OPEN_TOOL==='function');
+              await page.evaluate(()=>window.IYUN_OPEN_TOOL('flowcharts'));
+              await page.waitForSelector('.personal-flow');
+              await page.evaluate(()=>document.getElementById('toolClose').click());
+            }
             await page.waitForTimeout(500);
             collect(await page.coverage.stopJSCoverage(),'js');
             collect(await page.coverage.stopCSSCoverage(),'css');

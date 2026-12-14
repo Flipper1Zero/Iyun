@@ -33,6 +33,19 @@
   document.documentElement.classList.add('iy-js');
   // reader pages load this file with data-chrome="none": they get the saved choices on <html> only, b/c their own text themes live on <body>
   var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
+  // Apply the initial reading layout before the text arrives.
+  if (document.body?.hasAttribute('data-reader-loading')) {
+    var readerMode = null, barOpen = true;
+    if (new URLSearchParams(location.search).get('tour') !== '1') {
+      try {
+        var saved = JSON.parse(localStorage.getItem('iyun.daf.prefs.v4') || '{}') || {};
+        readerMode = saved.readingMode;
+        barOpen = saved.barOpen !== false;
+      } catch {}
+    }
+    document.body.classList.toggle('reading-mode', readerMode === 'on' || (readerMode !== 'off' && window.innerWidth <= 900));
+    if (!barOpen) document.body.classList.add('loading-bar-closed');
+  }
 
   function $(id) {
     return document.getElementById(id);
