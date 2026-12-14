@@ -140,6 +140,7 @@
         });
       }
       if (index === 2) {
+        if (document.body.classList.contains('reading-mode')) window.IYUN_PANES?.select('gemara');
         practice('Look up a word', async () => {
           const word = document.querySelector('#colMain .w');
           if (!word || !window.IYUN_LEX) throw Error('not ready');
@@ -167,6 +168,7 @@
       if (index === 4) {
         practice('Try a flowchart', () => {
           if (!window.IYUN_PERSONAL_FLOW) throw Error('not ready');
+          if (exercise.querySelector('.tour-flow')) return;
           const area = node('div', '', 'tour-flow');
           exercise.append(area);
           window.IYUN_PERSONAL_FLOW.mount(area, { key:'practice-flow', ref:'demo', storage:practiceStore,
@@ -238,7 +240,8 @@
       e.stopPropagation();
       if (e.key === 'Escape') { e.preventDefault(); finish(); }
       if (e.key !== 'Tab') return;
-      const items = [...panel.querySelectorAll('button:not(:disabled),input:checked,textarea,select,a[href]')];
+      const items = [...panel.querySelectorAll('button:not(:disabled),input:not([type=radio]):not(:disabled),input[type=radio]:checked,textarea:not(:disabled),select:not(:disabled),a[href]')].filter(n => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+      if (!items.length) return;
       if (e.shiftKey && (document.activeElement === items[0] || !items.includes(document.activeElement))) { e.preventDefault(); items.at(-1).focus(); }
       else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
     });
