@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/iyun-logo-mark.png">
+    <img src="branding/iyun-logo-square.png" alt="Iyun: the Hebrew word עיון above an open book" width="160">
+  </picture>
+</p>
+
 # Iyun · עיון
 
 [Iyun](https://orbitdodge.com) is a free, open-source platform for Torah learning. Our goal is to make Torah learning more accessible by bringing traditional Jewish texts and modern learning tools together in one place.
