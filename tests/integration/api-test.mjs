@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import stateKeys from '../../worker/state-keys.js';
 import { spawn } from 'node:child_process';
 import { freePort } from '../../scripts/free-port.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -1158,6 +1160,43 @@ try {
     ok('a state write from a tab that thinks it is another account is refused', r.status === 409, JSON.stringify(r));
     const g = await B.call('GET', 'state', undefined, hdr);
     ok('and so is a read', g.status === 409);
+  }
+  console.log('Device-only state keys');
+  {
+    const source = fs.readFileSync(path.join(root, 'cloud.js'), 'utf8');
+    const privateKeys = [...source.match(/const LOCAL_PRIVATE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)]
+      .map((m) => m[1]);
+    const denied = privateKeys.concat([
+      'iyun.localProfile',
+      'iyun.zmanim.place',
+      'iyun.cloud.owner',
+      'iyun.cloud.probe',
+      'iyun.stash.user-a.iyun.words.v1',
+      'iyun.stash.guest.iyun.daf.notes',
+    ]);
+    ok('the server key rules cover all of the browser private keys', denied.every((k) => !stateKeys.isSyncKey(k)));
+    const replies = await Promise.all(denied.map((key) => B.call('PUT', 'state', { key, value: 'fixture' })));
+    ok('device-only keys cannot be saved on the server', replies.every((r) => r.status === 400));
+    const sync = await B.call('GET', 'state');
+    ok('device-only keys are absent from sync', sync.status === 200 &&
+      Array.isArray(sync.json.items) && sync.json.items.every((x) => stateKeys.isSyncKey(x.key)));
+    if (data) {
+      // seed only the throwaway local database, b/c a key accepted by an older server must not be pulled into a browser again
+      const oldKey = 'iyun.stash.user-a.iyun.words.v1';
+      const db = new DatabaseSync(path.join(data, 'iyun.sqlite'));
+      try {
+        db.prepare('INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?)')
+          .run(B.id, oldKey, JSON.stringify('old fixture'), Date.now());
+      } finally {
+        db.close();
+      }
+      const current = await B.call('GET', 'state');
+      ok('an old private row is not restored into live storage', current.status === 200 &&
+        Array.isArray(current.json.items) && !current.json.items.some((x) => x.key === oldKey));
+      const exported = await B.call('GET', 'account/export');
+      ok('the owner can still export an old private row', exported.status === 200 &&
+        Array.isArray(exported.json.synced) && exported.json.synced.some((x) => x.key === oldKey));
+    }
   }
   console.log('Chazarah sync');
   {

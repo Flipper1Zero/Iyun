@@ -9,6 +9,7 @@ const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./progress.js');
 const budget = require('./worker/ai-budget.js');
+const { isSyncKey } = require('./worker/state-keys.js');
 const shiur = require('./shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
@@ -852,16 +853,16 @@ function deleteMySheet(res, u, id) {
 function listState(res, u) {
   const rows = db.prepare('SELECT key,value,updated_at FROM user_state WHERE user_id=?').all(u.id);
   return send(res, 200, {
-    items: rows.map((x) => ({ key: x.key, value: JSON.parse(x.value), updatedAt: x.updated_at })),
+    items: rows
+      .filter((x) => isSyncKey(x.key))
+      .map((x) => ({ key: x.key, value: JSON.parse(x.value), updatedAt: x.updated_at })),
   });
 }
 
 async function saveState(req, res, u) {
   const d = await body(req),
-    key = String(d.key || '');
-  // only keys in our own namespace, and no control characters
-  if (!key.startsWith('iyun.') || key.length > 150 || /[\x00-\x1f]/.test(key))
-    return error(res, 400, 'Invalid state key.');
+    key = d?.key;
+  if (!isSyncKey(key)) return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
   // progress gets merged with the saved copy (see progress.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
