@@ -223,11 +223,8 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # playwright isn't in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+      - name: Install matching Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
       - name: Top bars, home page, Control Center and book reader layout
         run: npm run test:ux
       - name: Upload screenshots
@@ -261,11 +258,8 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # playwright isn't in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+      - name: Install matching Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
       - name: Smoke tests
         run: npm run smoke
       - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
@@ -315,11 +309,8 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # playwright isn't in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+      - name: Install matching Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
       - name: Accessibility (axe-core, serious and critical issues fail)
         run: npm run test:a11y
       - name: Text spacing and focus not obscured (WCAG 1.4.12 and 2.4.11)
@@ -361,11 +352,8 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # playwright isn't in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+      - name: Install matching Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
       - name: Pages still work when browser storage is blocked, full or corrupt
         run: npm run test:storage
       - name: Keyboard-only use and offline
@@ -449,11 +437,8 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # playwright isn't in package.json, so it is installed only here
-      - name: Install browser for smoke tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+      - name: Install matching Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
       - name: Print layouts per kind of text (rema, responsa, tosefta)
         run: npm run test:layout
       - name: The daf prints one amud to a page

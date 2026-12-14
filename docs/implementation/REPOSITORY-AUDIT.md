@@ -32,12 +32,19 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - Classify ordinary book files during their first read, retaining the small edition decision rather than parsing every ordinary file again. Split-book validation and digest reconstruction remain intact.
 - Local Node 22 fixture suite passed, including read counts, all three rights policies, malformed records and invalidation of a digest-bound override after source changes. No full library timing measurement yet.
 
+## Browser tooling and reliability
+
+- Pin Playwright 1.65.1 and its matching core in the npm lockfile. Browser jobs install the matching Chromium from the local dependency; no floating npm installs in five shards. Lock metadata checked against the upstream package definitions and published distribution checksums; npm installation still needs CI.
+- Prevent legacy flashcard migration from recreating cards with deletion tombstones. Keep importing new legacy cards and allow explicit re-addition. Regression tests advance the clock and cover both legacy stores.
+- Recover the offline pack removal control after a rejected removal. Browser regression exercises failure and successful retry.
+- Precache records now list per-file Git-format content fingerprints calculated from working-tree bytes so changes identify the actual file. Version bumps are still required; no change to rights or offline storage policy.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.
 - Test public self-hosting against the full library and verify all derived text data and source provenance, including legacy Berakhot and commentary editions.
-- Pin browser tooling, measure first-load performance, and review remaining historical screenshots.
-- Verify flashcard migration, storage edge cases, account isolation and test assertions. Preserve data and editorial history.
+- Measure first-load performance, and review remaining historical screenshots.
+- Verify flashcard migration and pack UI regressions in CI, storage edge cases, account isolation and test assertions. Preserve data and editorial history.
 - Review Git history for accidental secrets using a local scanner. No history rewrite or production object deletion is authorized.
 
 No tests have been executed independently on the complete repository in this environment; CI must validate the proposed changes.
