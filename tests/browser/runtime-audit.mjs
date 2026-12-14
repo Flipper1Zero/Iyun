@@ -115,6 +115,14 @@ try {
           let contentReady=null;
           if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); }
           if(name==='book.html') { await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry')); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='index.html'){
+            await page.waitForFunction(()=>document.querySelector('.daf-gem p')?.textContent.length>120);
+            const preview=await page.evaluate(()=>({
+              generated:!!document.getElementById('builtHomePreviews'),
+              bookRequests:performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.startsWith('/texts/b/')).length
+            }));
+            if(!preview.generated || preview.bookRequests) throw Error('Homepage preview fetched whole books: '+JSON.stringify(preview));
+          }
           await page.waitForTimeout(1000);
           const metrics=await page.evaluate(()=>{
             const n=performance.getEntriesByType('navigation')[0], resources=performance.getEntriesByType('resource');
@@ -139,6 +147,13 @@ try {
             if(name==='book.html') await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry'));
             // sample actual interactions without signing in or writing study data
             if(name==='index.html'){
+              // The other two cards must also fill without downloading books.
+              await page.evaluate(()=>document.querySelector('.stack-card[data-depth="0"] .stack-hit').click());
+              await page.waitForFunction(()=>document.querySelectorAll('.chumash-he .vnum').length>=3);
+              await page.evaluate(()=>document.querySelector('.stack-card[data-depth="0"] .stack-hit').click());
+              await page.waitForFunction(()=>document.querySelectorAll('.rambam-list li').length>=3);
+              if(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.startsWith('/texts/b/'))))
+                throw Error('Selected preview downloaded whole books');
               await page.evaluate(()=>window.IYUN_OPEN_SEARCH?.('Berakhot'));
               await page.waitForTimeout(300);
               await page.evaluate(()=>document.getElementById('searchClose')?.click());

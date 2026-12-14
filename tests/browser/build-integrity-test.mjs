@@ -63,6 +63,22 @@ ok(
   'and every daf file',
   fs.readdirSync(path.join(full, 'texts', 'daf')).length === srcFiles('daf')
 );
+// Inspect the actual published HTML under both rights policies.
+for (const [label, dir] of [['strict', strict], ['permissive', full]]) {
+  const html = fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  const embedded = /<script type="application\/json" id="builtHomePreviews">([\s\S]*?)<\/script>/.exec(html);
+  const data = embedded && JSON.parse(embedded[1]);
+  const rights = JSON.parse(fs.readFileSync(path.join(dir,'texts','rights-manifest.json'),'utf8'));
+  const names = JSON.parse(fs.readFileSync(path.join(dir,'texts','names.json'),'utf8'));
+  const entries = Object.entries(data?.sections || {});
+  ok(label + ' homepage preview is bounded and generated', !!data && data.schema===1 && entries.length>0 && Buffer.byteLength(embedded[1])<=65536);
+  ok(label + ' homepage previews reference only shipped editions', entries.every(([key,s])=>{
+    const credit=rights.books[s.source.slug];
+    return key===s.source.title+'|'+s.source.ref && names.books[s.source.title]===s.source.slug &&
+      credit && credit.action!=='withhold' && JSON.stringify(credit.he)===JSON.stringify(s.source.he) &&
+      (!s.en.length || credit.action==='ship' && JSON.stringify(credit.en)===JSON.stringify(s.source.en));
+  }));
+}
 const strictBooks = fs.readdirSync(path.join(strict, 'texts', 'b')).length;
 ok(
   'the strict build did filter something (' + (srcFiles('b') - strictBooks) + ' books withheld)',

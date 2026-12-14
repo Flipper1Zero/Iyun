@@ -10,6 +10,7 @@ import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
 import { loadTractate } from '../editorial/review-lib.mjs';
+import { homePreviews, embedHomePreviews } from './build-home-previews.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -308,6 +309,10 @@ if (PRODUCTION && !rights) {
   process.exit(1);
 }
 if (rights) console.log('rights (' + (process.env.IYUN_RIGHTS_POLICY || 'transition') + '): shipped ' + rights.ship + ', English withheld ' + rights['strip-en'] + ', books withheld ' + rights.withhold);
+if (rights) {
+  const index = path.join(dist, 'index.html');
+  writeDist(index, embedHomePreviews(fs.readFileSync(index, 'utf8'), homePreviews(dist)));
+}
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
   'dist ready:',
