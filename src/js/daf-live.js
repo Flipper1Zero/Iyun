@@ -71,9 +71,10 @@
     window.addEventListener('iyun:daf', announce);
     window.addEventListener('iyun:segmentchange', announce);
     // following: move to the leader's daf and phrase; another tractate means a page load
-    window.addEventListener('iyun:cloudlive', function (e) {
-      if (c.liveMode() !== 'follow') return;
-      var d = e.detail || {};
+    var followGeneration = 0;
+    window.addEventListener('iyun:cloudlive', async function (e) {
+      if (c.liveMode() !== 'follow' || !reader()) return;
+      var generation = ++followGeneration, d = e.detail || {};
       if (typeof d.from === 'string' && d.from && d.from !== leader) {
         leader = d.from.slice(0, 40);
         paint();
@@ -84,7 +85,7 @@
         location.href = d.url;
         return;
       }
-      if (reader().daf().dafEn !== m[2] && !reader().openDaf(m[2])) return;
+      if (!(await reader().openDaf(m[2])) || generation !== followGeneration || c.liveMode() !== 'follow') return;
       if (Number.isInteger(d.segment)) reader().goSegment(d.segment);
     });
   });

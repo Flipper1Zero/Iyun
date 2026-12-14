@@ -2,7 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const titles=['Rashi on Genesis','Onkelos Genesis'];
+// These five Torah books share the chapter/verse alignment used by the printed layout.
+const bases=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy'];
+const titles=bases.flatMap(title=>['Rashi on '+title,'Onkelos '+title]);
 const chapters=node=>Array.isArray(node)?node:node&&Array.isArray(node[''])?node['']:null;
 export function chapterData(rec,index) {
   return {he:chapters(rec.he)?.[index]??null,en:chapters(rec.en)?.[index]??null,

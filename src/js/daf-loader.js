@@ -17,7 +17,30 @@
       document.body.appendChild(s);
     });
   }
+  // Load optional tools on first use; they remain in the offline shell cache.
+  var studyModules = {
+    flowcharts: ['personal-flow.js', 'IYUN_PERSONAL_FLOW'],
+    sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC'],
+    media: ['media-manager.js', 'IYUN_MEDIA'],
+    golem: ['golem-log.js', 'IYUN_GOLEM']
+  }, studyRequests = new Map();
+  window.IYUN_LOAD_STUDY_MODULE = function (id) {
+    var spec = studyModules[id];
+    if (!spec || window[spec[1]]) return Promise.resolve();
+    if (!studyRequests.has(id)) {
+      var pending = load(spec[0]).then(function () {
+        if (!window[spec[1]]) throw Error('Study tool did not initialize');
+      }).catch(function (error) {
+        studyRequests.delete(id);
+        throw error;
+      });
+      studyRequests.set(id, pending);
+    }
+    return studyRequests.get(id);
+  };
   function fail(msg) {
+    document.body.removeAttribute('data-reader-loading');
+    document.body.classList.remove('loading-bar-closed');
     var grid = document.getElementById('dafGrid');
     if (grid) {
       grid.textContent = '';
@@ -52,7 +75,7 @@
       window.location.search = '?tractate=' + encodeURIComponent(sel.value);
     });
   }
-  async function fillBerakhotEnglish(names) {
+  async function fillBerakhotEnglish(names, dapim) {
     var slug = names && names.books && names.books.Berakhot;
     if (!slug) return;
     var book;
@@ -63,7 +86,7 @@
     }
     if (!Array.isArray(book.en) || !Array.isArray(book.he)) return;
     var credit = book.enV && book.enV.title + ' · ' + (book.enV.license || 'license not stated');
-    (window.IYUN_DAFS || []).forEach(function (daf) {
+    (dapim || window.IYUN_DAFS || []).forEach(function (daf) {
       if (daf.translations && daf.translations.length) return;
       var match = /^(\d+)([ab])$/.exec(daf.dafEn);
       if (!match) return;
@@ -84,6 +107,71 @@
           return line.en.trim();
         });
     });
+  }
+  // Keep complete records for the reader; the index supplies navigation only.
+  async function makeDafStore(slug, prefix, legacy) {
+    if (!/^[a-z0-9_-]+$/i.test(slug) || !window.crypto?.subtle) throw Error('Daf shards unavailable');
+    var base = 'texts/daf-shards/' + slug + '/', index = await json(base + 'index.json');
+    if (index.schema !== 1 || !Array.isArray(index.records) || !index.records.length) throw Error('Invalid daf index');
+    var records = index.records.slice(), seen = new Set(), loaded = new Set(), pending = new Map(), full = null;
+    records.forEach(function (record) {
+      if (!record || !/^\d+[ab]$/.test(record.dafEn) || record.id !== prefix + record.dafEn ||
+          !/^[a-f0-9]{64}$/.test(record.sha256) || seen.has(record.id)) throw Error('Invalid daf index record');
+      seen.add(record.id);
+    });
+    var store = { records: records, metadata: index.metadata, prepare: function () {},
+      isLoaded: function (i) { return loaded.has(i); }, allLoaded: function () { return loaded.size === records.length; } };
+    async function checked(i, text) {
+      var expected = index.records[i], bytes = new TextEncoder().encode(text);
+      var digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), function (v) { return v.toString(16).padStart(2, '0'); }).join('');
+      if (bytes.length !== expected.bytes || digest !== expected.sha256) throw Error('Daf checksum mismatch');
+      var data = JSON.parse(text);
+      if (data.id !== expected.id || data.dafEn !== expected.dafEn) throw Error('Daf identity mismatch');
+      if (!Array.isArray(data.translations)) data.translations = [];
+      return data;
+    }
+    function install(i, data) {
+      if (!loaded.has(i)) { store.prepare(data); records[i] = data; loaded.add(i); }
+      return records[i];
+    }
+    store.all = function () {
+      if (store.allLoaded()) return Promise.resolve(records);
+      if (!full) full = Promise.resolve().then(legacy).then(async function (data) {
+        if (!Array.isArray(data) || data.length !== records.length) throw Error('Full daf source does not match index');
+        // Validate before installing fallback records; never mix releases.
+        var checkedData = await Promise.all(data.map(function (d, i) { return checked(i, JSON.stringify(d)); }));
+        checkedData.forEach(function (d, i) { install(i, d); });
+        return records;
+      }).catch(function (error) { full = null; throw error; });
+      return full;
+    };
+    store.ensure = function (i) {
+      if (loaded.has(i)) return Promise.resolve(records[i]);
+      if (!pending.has(i)) {
+        var record = index.records[i];
+        var request = fetch(base + record.sha256 + '.json').then(function (response) {
+          if (!response.ok) throw Error('Daf is unavailable');
+          return response.text();
+        }).then(function (text) { return checked(i, text); }).then(function (data) { return install(i, data); })
+          .catch(function () { return store.all().then(function () { return records[i]; }); })
+          .finally(function () { pending.delete(i); });
+        pending.set(i, request);
+      }
+      return pending.get(i);
+    };
+    var saved = null;
+    try { if (params.get('tour') !== '1') saved = JSON.parse(localStorage.getItem('iyun.daf.prefs.v4') || 'null'); } catch (e) {}
+    var target = params.get('daf') ? prefix + params.get('daf') : saved?.curDaf;
+    var first = records.findIndex(function (d) { return d.id === target; });
+    await store.ensure(Math.max(0, first));
+    return store;
+  }
+  async function legacyBerakhot(names) {
+    var oldDafs = window.IYUN_DAFS, oldPalette = window.IYUN_PALETTE, oldMarks = window.IYUN_DEFAULT_MARKS, data;
+    try { await load('daf-data.js'); data = window.IYUN_DAFS; }
+    finally { window.IYUN_DAFS = oldDafs; window.IYUN_PALETTE = oldPalette; window.IYUN_DEFAULT_MARKS = oldMarks; }
+    await fillBerakhotEnglish(names, data);
+    return data;
   }
   // the files below are fetched in parallel by warm(), so a slow connection does not queue them one behind another, and they still run in the order listed
   function warm(src) {
@@ -116,8 +204,8 @@
         })
       : null;
     // berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
-    var hasBerakhot = isBerakhot(want);
-    if (hasBerakhot) await load('daf-data.js');
+    var hasBerakhot = isBerakhot(want), pilot = params.get('dafShards') === '1';
+    if (hasBerakhot && !pilot) await load('daf-data.js');
     else await load('daf-palette.js');
     var names = await pNames;
     // a link with another spelling (berachos, shabbos, succah) opens the same daf, and the address bar says the real name
@@ -133,12 +221,18 @@
     }
     if (isBerakhot(want)) {
       // another spelling (berachos) is only known to be berakhot after the name check above, and then its data file is still to load
-      if (!hasBerakhot) await load('daf-data.js');
+      if (pilot) {
+        try {
+          window.IYUN_DAF_STORE = await makeDafStore('berakhot', '', function () { return legacyBerakhot(names); });
+          window.IYUN_DAFS = window.IYUN_DAF_STORE.records;
+        } catch (e) { /* old builds still use the original reader */ }
+      }
+      if (!window.IYUN_DAF_STORE && (!hasBerakhot || pilot)) await load('daf-data.js');
       if (!pAnnotations)
         pAnnotations = json('annotations/berakhot.json').catch(function () {
           return null;
         });
-      await fillBerakhotEnglish(names);
+      if (!window.IYUN_DAF_STORE) await fillBerakhotEnglish(names);
     } else {
       if (!names) {
         fail('This tractate’s text could not be loaded. Please try again in a moment.');
@@ -162,10 +256,19 @@
         return null; // most tractates have no annotated daf yet
       });
       try {
-        var doc = await json('texts/daf/' + file + '.json');
+        var doc;
+        if (pilot) {
+          try {
+            window.IYUN_DAF_STORE = await makeDafStore(file, file + ':', function () {
+              return json('texts/daf/' + file + '.json').then(function (full) { return full.dapim; });
+            });
+            doc = Object.assign({}, window.IYUN_DAF_STORE.metadata, { dapim: window.IYUN_DAF_STORE.records });
+          } catch (e) { /* full tractate fallback */ }
+        }
+        if (!doc) doc = await json('texts/daf/' + file + '.json');
         // a daf whose english layer is withheld (rights gate) has no translations list at all, the reader always expects one
         (doc.dapim || []).forEach(function (d) {
-          if (!Array.isArray(d.translations)) d.translations = [];
+          if (!window.IYUN_DAF_STORE && !Array.isArray(d.translations)) d.translations = [];
         });
         window.IYUN_DAFS = doc.dapim;
         window.IYUN_TRACTATE = title;
@@ -198,34 +301,26 @@
     await load('annotation-data.js');
     await load('argument-cues.js');
     var annotations = pAnnotations ? await pAnnotations : null;
-    if (annotations && annotations.schema === 1) {
-      window.IYUN_ANNOTATION_STATUS = {};
-      (window.IYUN_DAFS || []).forEach(function (daf) {
-        var record = annotations.dapim && annotations.dapim[daf.dafEn];
-        if (!record) return;
-        var check = window.IYUN_ANNOTATION.validate(daf, record);
-        if (check.errors.length) {
-          console.warn('Ignoring invalid annotation for ' + daf.id, check.errors);
-          return;
-        }
-        window.IYUN_DEFAULT_MARKS[daf.id] = record;
-        window.IYUN_ANNOTATION_STATUS[daf.id] = record.status;
-      });
-    }
-    // ai checks that still apply (optional), so the reader can tell "ai checked" apart from "a person reviewed it"
+    if (annotations && annotations.schema === 1) window.IYUN_ANNOTATION_STATUS = {};
     window.IYUN_AI_CHECK = {};
-    var checks = await pChecks;
-    if (checks) {
-      var mine = checks[window.IYUN_TRACTATE] || {};
-      (window.IYUN_DAFS || []).forEach(function (daf) {
-        if (
-          mine[daf.dafEn] &&
-          window.IYUN_ANNOTATION_STATUS &&
-          window.IYUN_ANNOTATION_STATUS[daf.id] === 'draft'
-        )
-          window.IYUN_AI_CHECK[daf.id] = mine[daf.dafEn];
-      });
+    var checks = await pChecks, mine = checks && checks[window.IYUN_TRACTATE] || {};
+    function prepareDaf(daf) {
+      var record = annotations && annotations.schema === 1 && annotations.dapim && annotations.dapim[daf.dafEn];
+      if (!record) return;
+      var check = window.IYUN_ANNOTATION.validate(daf, record);
+      if (check.errors.length) {
+        console.warn('Ignoring invalid annotation for ' + daf.id, check.errors);
+        return;
+      }
+      window.IYUN_DEFAULT_MARKS[daf.id] = record;
+      window.IYUN_ANNOTATION_STATUS[daf.id] = record.status;
+      if (mine[daf.dafEn] && record.status === 'draft') window.IYUN_AI_CHECK[daf.id] = mine[daf.dafEn];
     }
+    var store = window.IYUN_DAF_STORE;
+    if (store) store.prepare = prepareDaf;
+    (window.IYUN_DAFS || []).forEach(function (daf, i) {
+      if (!store || store.isLoaded(i)) prepareDaf(daf);
+    });
     fillPicker(names, window.IYUN_TRACTATE);
     // the jump box suggests a daf of the tractate being read, not always shabbat
     var jumpBox = document.getElementById('dafJump');

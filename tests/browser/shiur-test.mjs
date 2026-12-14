@@ -257,7 +257,8 @@ try {
 
   console.log('Pointer on the daf');
   for (const U of [A, B]) {
-    await U.page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await U.page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a'+(process.env.IYUN_SHARD_TEST === '1'?'&dafShards=1':''));
+    if(process.env.IYUN_SHARD_TEST === '1') await U.page.waitForFunction(()=>!!window.IYUN_DAF_STORE);
     await U.page.waitForSelector('#colMain .w', { timeout: 20000 });
   }
   await A.page.evaluate((id) => {

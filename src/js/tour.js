@@ -210,8 +210,9 @@
         });
       }
       if (index === 4) {
-        practice('Try a flowchart', () => {
-          if (!window.IYUN_PERSONAL_FLOW) throw Error('not ready');
+        practice('Try a flowchart', async () => {
+          await window.IYUN_LOAD_STUDY_MODULE('flowcharts');
+          if (!window.IYUN_PERSONAL_FLOW || !exercise.isConnected) return;
           if (exercise.querySelector('.tour-flow')) return;
           const area = node('div', '', 'tour-flow');
           exercise.append(area);

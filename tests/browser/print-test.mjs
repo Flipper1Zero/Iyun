@@ -49,7 +49,8 @@ try {
   });
   const page = await ctx.newPage();
   const open = async (daf) => {
-    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + daf);
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + daf + (process.env.IYUN_SHARD_TEST === '1' ? '&dafShards=1' : ''));
+    if(process.env.IYUN_SHARD_TEST === '1') await page.waitForFunction(()=>!!window.IYUN_DAF_STORE);
     await page.waitForFunction(
       () => window.IYUN_DAFS && document.querySelectorAll('#colMain .w').length > 20,
       null,
