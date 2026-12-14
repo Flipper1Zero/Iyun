@@ -11,7 +11,11 @@
 
 Iyun is designed for anyone looking to learn, whether on their own, with a chavruta, or with others.
 
-![The Iyun home page, with search and today's learning](docs/screenshots/iyun-home.png)
+[**Open Iyun ↗**](https://orbitdodge.com)
+
+[![The Iyun home page, with search and today's learning](docs/screenshots/iyun-home.png)](https://orbitdodge.com)
+
+<sub>[Interactive HTML demo](docs/demos/iyun-preview.html) — download and open in your browser to explore the design, animations and sample learning tools.</sub>
 
 ## Contributing
 
