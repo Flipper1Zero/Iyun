@@ -124,3 +124,7 @@ Draft: both servers reject local-only and reserved cloud/stash keys on state wri
 ## FND-03 review index (2026-12-14)
 
 Draft: review progress and the queue use the same signed annotation gate as publication. A recorded but unsigned, stale or revoked approval remains in the draft count. Nine generator fixture checks passed with a test double for the signed gate; four real-signature assertions added to the existing publication policy suite. No actual reviewer or annotation changed. Full CI pending; public distribution metadata must still be checked against the filtered release.
+
+## FND-05 guided tour (2026-12-14)
+
+Draft: role choice, five homepage steps, six reader steps, back/next/skip/end, restart from settings, motion preference support, read-only demo with guards for progress and Gemara preferences. Browser tests cover homepage navigation. Full CI pending; tool explanations are guided highlights, not interactive exercises.

@@ -106,6 +106,7 @@
   }
   // storage can throw (private mode, quota), and the reader works fine without it
   function writeStored(k, v) {
+    if (new URLSearchParams(location.search).get('tour') === '1') return;
     try {
       localStorage.setItem(k, JSON.stringify(v));
     } catch (e) {}

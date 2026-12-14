@@ -1,0 +1,16 @@
+/* guided tour */
+.iyun-tour{position:fixed;z-index:2147483000;right:20px;bottom:20px;width:min(390px,calc(100vw - 32px));box-sizing:border-box;padding:20px;border:1px solid #5379b3;border-radius:18px;color:#eef4ff;background:#102340;box-shadow:0 12px 48px #0008;font:15px/1.5 system-ui,sans-serif;max-height:calc(100dvh - 32px);overflow:auto}
+.iyun-tour h2{color:inherit;font-size:22px;margin:4px 0 8px}
+.iyun-tour p{margin:6px 0 14px;color:inherit}
+.iyun-tour .tour-count{font-size:12px;color:#b7d5ff}
+.iyun-tour button{font:inherit;color:inherit;background:#203b61;border:1px solid #6081ad;border-radius:9px;padding:9px 12px;cursor:pointer}
+.iyun-tour button:disabled{opacity:.5;cursor:default}
+.iyun-tour .tour-next{background:#a9d0ff;color:#102340;font-weight:600}
+.tour-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tour-roles{border:0;padding:0;margin:0 0 12px}
+.tour-roles label{display:block;margin:8px 0}
+.tour-roles input{margin-right:9px}
+.tour-highlight{outline:3px solid #8bc5ff!important;outline-offset:5px;box-shadow:0 0 0 7px #438ee355!important}
+#startTour{margin-top:12px}
+@media(max-width:600px){.iyun-tour{right:16px;bottom:16px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.iyun-tour,.tour-highlight{animation:none!important;transition:none!important}}
