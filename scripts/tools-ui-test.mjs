@@ -55,9 +55,7 @@ ok(
 );
 ok('and goes to the tools page', (await link.getAttribute('href')) === 'tools.html');
 await page.goto(base + '/tools.html');
-const hrefs = await page.$$eval('main a[role=listitem]', (as) =>
-  as.map((a) => a.getAttribute('href'))
-);
+const hrefs = await page.$$eval('main a.tool', (as) => as.map((a) => a.getAttribute('href')));
 ok(
   'every tool on the home grid is listed',
   ['chavruta.html', 'notes.html', 'chavruta.html#chaburahs'].every((h) => hrefs.includes(h)) &&

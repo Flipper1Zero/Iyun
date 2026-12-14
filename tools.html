@@ -23,41 +23,119 @@
   <!--meta:end-->
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="iyun.css" />
-    <link rel="stylesheet" href="common.css" />
-    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="tools.css" />
   </head>
-  <body class="iy page" data-theme="blue">
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body class="iy tools-page" data-theme="blue">
     <script src="shell.js"></script>
-    <main id="main" class="page-main">
-      <h1 data-i18n="home.tools">Study tools</h1>
-      <p>Every tool for working with a text, in one place. The first group opens on a daf in the reader.</p>
-      <h2>With a text</h2>
-      <div class="full-rows" role="list">
-        <a role="listitem" href="gemara.html?daf=2a&amp;tool=markup"><span>Markup<small>Understand the structure</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="gemara.html?daf=2a&amp;tool=flowcharts"><span>Flowcharts in the reader<small>Follow the argument beside the text</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="gemara.html?daf=2a&amp;tool=sync"><span>Audio sync<small>Learn with a recording</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="chavruta.html"><span>Chavruta<small>Learn with a partner</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="gemara.html?daf=2a&amp;tool=punctuate"><span>Punctuation<small>Mark your own reading</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="notes.html"><span>Notes<small>Keep your insights</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="gemara.html?daf=2a&amp;tool=media"><span>Media<small>Attach media to a text</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="chavruta.html#chaburahs"><span>Chaburahs<small>Private learning groups</small></span><span aria-hidden="true">›</span></a>
+    <main id="main">
+      <header class="tools-hero">
+        <div class="shell">
+          <h1 data-i18n="home.tools">Study tools</h1>
+          <p>Everything for working with a text, in one place. <a href="reference.html">Reference tools</a> for learning to read the texts are on their own page.</p>
+        </div>
+      </header>
+      <div class="shell">
+        <section class="section">
+          <div class="section-head"><h2>With a text</h2></div>
+          <p class="tools-lead">These open on a daf in the reader, or on their own page.</p>
+          <div class="tool-grid">
+            <a class="tool" href="gemara.html?daf=2a&amp;tool=markup">
+              <svg aria-hidden="true"><use href="#icon-pen" /></svg>
+              <span><strong data-i18n="app.markup">Markup</strong><p data-i18n="tool.markup">Understand the structure</p></span>
+            </a>
+            <a class="tool" href="gemara.html?daf=2a&amp;tool=flowcharts">
+              <svg aria-hidden="true"><use href="#icon-flow" /></svg>
+              <span><strong data-i18n="app.flowcharts">Flowcharts</strong><p data-i18n="tool.flowcharts">Follow the argument</p></span>
+            </a>
+            <a class="tool" href="gemara.html?daf=2a&amp;tool=sync">
+              <svg aria-hidden="true"><use href="#icon-audio" /></svg>
+              <span><strong data-i18n="app.sync">Audio sync</strong><p data-i18n="tool.sync">Learn with a recording</p></span>
+            </a>
+            <a class="tool" href="chavruta.html">
+              <svg aria-hidden="true"><use href="#icon-users" /></svg>
+              <span><strong data-i18n="app.chavruta">Chavruta</strong><p data-i18n="tool.chavruta">Learn with a partner</p></span>
+            </a>
+            <a class="tool" href="gemara.html?daf=2a&amp;tool=punctuate">
+              <svg aria-hidden="true"><use href="#icon-quote" /></svg>
+              <span><strong data-i18n="app.punctuate">Punctuation</strong><p data-i18n="tool.punctuate">Mark your own reading</p></span>
+            </a>
+            <a class="tool" href="notes.html">
+              <svg aria-hidden="true"><use href="#icon-bookmark" /></svg>
+              <span><strong data-i18n="app.notes">Notes</strong><p data-i18n="tool.notes">Keep your insights</p></span>
+            </a>
+            <a class="tool" href="gemara.html?daf=2a&amp;tool=media">
+              <svg aria-hidden="true"><use href="#icon-sheet" /></svg>
+              <span><strong data-i18n="app.media">Media</strong><p data-i18n="tool.media">Attach media to a text</p></span>
+            </a>
+            <a class="tool" href="chavruta.html#chaburahs">
+              <svg aria-hidden="true"><use href="#icon-group" /></svg>
+              <span><strong data-i18n="app.networks">Chaburahs</strong><p data-i18n="tool.networks">Private learning groups</p></span>
+            </a>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head"><h2>Think and write</h2></div>
+          <p class="tools-lead">Your own questions, ideas and plans. They stay on your device.</p>
+          <div class="tool-grid">
+            <a class="tool" href="flowchart.html">
+              <svg aria-hidden="true"><use href="#icon-flow" /></svg>
+              <span><strong>Flowcharts, full page</strong><p>Draw how an argument moves</p></span>
+            </a>
+            <a class="tool" href="journal.html">
+              <svg aria-hidden="true"><use href="#icon-pen" /></svg>
+              <span><strong>Learning journal</strong><p>Dated notes with your own tags</p></span>
+            </a>
+            <a class="tool" href="chiddush.html">
+              <svg aria-hidden="true"><use href="#icon-pen" /></svg>
+              <span><strong>Chiddush builder</strong><p>Your question, answers and own idea</p></span>
+            </a>
+            <a class="tool" href="write.html">
+              <svg aria-hidden="true"><use href="#icon-sheet" /></svg>
+              <span><strong>Source sheets</strong><p>Write a sheet from the texts you are learning</p></span>
+            </a>
+            <a class="tool" href="plans.html">
+              <svg aria-hidden="true"><use href="#icon-calendar" /></svg>
+              <span><strong>Learning plans</strong><p>A tractate, a pace and a finishing day</p></span>
+            </a>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head"><h2>Review and prepare</h2></div>
+          <p class="tools-lead">Come back to what you have learned, and get ready for a test.</p>
+          <div class="tool-grid">
+            <a class="tool" href="chazarah.html">
+              <svg aria-hidden="true"><use href="#icon-book" /></svg>
+              <span><strong>Chazarah</strong><p>Review your cards and saved words</p></span>
+            </a>
+            <a class="tool" href="selftest.html">
+              <svg aria-hidden="true"><use href="#icon-quote" /></svg>
+              <span><strong>Test yourself</strong><p>A short test from your own cards</p></span>
+            </a>
+            <a class="tool" href="bechina.html">
+              <svg aria-hidden="true"><use href="#icon-calendar" /></svg>
+              <span><strong>Test preparation</strong><p>Your own questions, a plan and a practice round</p></span>
+            </a>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head"><h2>Teach</h2></div>
+          <p class="tools-lead">For a rebbe or a teacher preparing and giving a shiur.</p>
+          <div class="tool-grid">
+            <a class="tool" href="lesson.html">
+              <svg aria-hidden="true"><use href="#icon-live" /></svg>
+              <span><strong>Shiur builder</strong><p>Plan a shiur with sources, questions and times</p></span>
+            </a>
+            <a class="tool" href="worksheet.html">
+              <svg aria-hidden="true"><use href="#icon-sheet" /></svg>
+              <span><strong>Worksheets and tests</strong><p>Write questions and an answer key, then print</p></span>
+            </a>
+            <a class="tool" href="board.html">
+              <svg aria-hidden="true"><use href="#icon-live" /></svg>
+              <span><strong>Teaching board</strong><p>Draw and label while you teach</p></span>
+            </a>
+          </div>
+        </section>
       </div>
-      <h2>For your own learning and teaching</h2>
-      <div class="full-rows" role="list">
-        <a role="listitem" href="flowchart.html"><span>Flowcharts, full page<small>Draw how an argument moves</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="journal.html"><span>Learning journal<small>Dated notes with your own tags</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="chiddush.html"><span>Chiddush builder<small>Your question, answers and own idea</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="plans.html"><span>Learning plans<small>A tractate, a pace and a finishing day</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="chazarah.html"><span>Chazarah<small>Review your cards and saved words</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="selftest.html"><span>Test yourself<small>A short test from your own cards</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="bechina.html"><span>Test preparation<small>Your own questions, a plan and a practice round</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="lesson.html"><span>Shiur builder<small>Plan a shiur with sources, questions and times</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="worksheet.html"><span>Worksheets and tests<small>Write questions and an answer key, then print</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="board.html"><span>Teaching board<small>Draw and label while you teach</small></span><span aria-hidden="true">›</span></a>
-        <a role="listitem" href="write.html"><span>Source sheets<small>Write a sheet from the texts you are learning</small></span><span aria-hidden="true">›</span></a>
-      </div>
-      <p><a href="reference.html">Reference tools</a>, for learning to read the texts.</p>
     </main>
     <div data-iy-footer></div>
     <script src="i18n.js"></script>
