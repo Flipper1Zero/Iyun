@@ -2714,3 +2714,9 @@ body .golem-fab[aria-pressed='true'] {
 .w[data-cat][data-edge='both'] {
   border-radius: 7px;
 }
+
+/* Reserve the mobile phrase strip while the text loads. */
+@media (max-width:900px) {
+  body[data-reader-loading].reading-mode:not(.loading-bar-closed) .xlation { min-height: 145px; }
+  body[data-reader-loading].loading-bar-closed .xlation { display:none; }
+}

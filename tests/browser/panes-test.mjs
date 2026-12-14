@@ -136,6 +136,8 @@ try {
     await page.$eval('#paneTab-tosafot', (b) => b.getAttribute('aria-selected') === 'true')
   );
   await page.reload();
+  // Layout is applied before data arrives; wait for the reader, not just visible tabs.
+  await page.waitForFunction(() => !document.body.hasAttribute('data-reader-loading') && !!document.querySelector('#colMain .w'));
   await page.waitForSelector('.pane-tab:not([hidden])');
   ok(
     'the choice is remembered after a reload',

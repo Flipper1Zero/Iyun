@@ -8,7 +8,7 @@
       ? 'auto'
       : 'smooth';
   }
-  var DAFS = window.IYUN_DAFS;
+  var DAFS = window.IYUN_DAFS, dafStore = window.IYUN_DAF_STORE, navigationGeneration = 0;
   var PAL = window.IYUN_PALETTE;
   var DEFMARKS = window.IYUN_DEFAULT_MARKS || {};
   var NIKUD_RE = /[֑-ׇ]/g;
@@ -564,7 +564,7 @@
 
   // no tractate has ein mishpat or masoret data yet, so the switch stays hidden until a daf in the open tractate has some (the drawing code stays for then)
   var marginsAvailable = DAFS.some(function (d) {
-    return (d.einMishpat && d.einMishpat.length) || (d.masoret && d.masoret.length);
+    return d.hasMargins || (d.einMishpat && d.einMishpat.length) || (d.masoret && d.masoret.length);
   });
   if ($('showMarginsRow')) $('showMarginsRow').hidden = !marginsAvailable;
 
@@ -1401,15 +1401,35 @@
     var id = (window.IYUN_DAF_PREFIX || '') + want;
     for (var i = 0; i < DAFS.length; i++) {
       if (DAFS[i].id !== id) continue;
-      if (i !== curIdx) {
-        urlMode = 'none';
-        loadDaf(i);
-        urlMode = 'push';
-      }
+      if (i !== curIdx) loadDaf(i, 'none');
+      else navigationGeneration++;
       return;
     }
   });
-  function loadDaf(idx) {
+  function loadDaf(idx, mode) {
+    idx = Math.max(0, Math.min(DAFS.length - 1, idx));
+    var generation = ++navigationGeneration, requestedMode = mode || urlMode;
+    function render() {
+      if (generation !== navigationGeneration) return false;
+      var previousMode = urlMode;
+      urlMode = requestedMode;
+      try { renderLoadedDaf(idx); } finally { urlMode = previousMode; }
+      return true;
+    }
+    if (!dafStore || dafStore.isLoaded(idx)) return Promise.resolve(render());
+    return dafStore.ensure(idx).then(render, function () {
+      if (generation !== navigationGeneration) return false;
+      if (R.dafPicker) R.dafPicker.value = D.id;
+      if (requestedMode === 'none') {
+        var previousMode = urlMode;
+        urlMode = 'replace';
+        try { syncUrl(); } finally { urlMode = previousMode; }
+      }
+      showToast('This daf could not be loaded. Try again when connected.');
+      return false;
+    });
+  }
+  function renderLoadedDaf(idx) {
     focusedWord = null;
     curIdx = Math.max(0, Math.min(DAFS.length - 1, idx));
     D = DAFS[curIdx];
@@ -1923,6 +1943,14 @@
     allResult = null;
     if (normHeb(raw).length < 2) return showSearchHint();
     if (scopeAll) return runSearchAll(raw, run);
+    if (dafStore && !dafStore.allLoaded()) {
+      searchStatus.textContent = 'Loading tractate for search…';
+      searchList.innerHTML = '';
+      dafStore.all().then(function () { if (run === searchRun) runSearch(); }, function () {
+        if (run === searchRun) searchStatus.textContent = 'Tractate search could not load. Try again when connected.';
+      });
+      return;
+    }
     var q = normHeb(raw);
     var hits = [],
       MAX = 80;
@@ -1959,10 +1987,9 @@
       });
       item.addEventListener('click', function () {
         closeSearch();
-        loadDaf(h.dafIdx);
-        setTimeout(function () {
-          applySearchHits(q);
-        }, 60);
+        loadDaf(h.dafIdx).then(function (ok) {
+          if (ok) setTimeout(function () { if (D.id === h.id) applySearchHits(q); }, 60);
+        });
       });
       frag.appendChild(item);
     });
@@ -2081,10 +2108,9 @@
       for (var i = 0; i < DAFS.length; i++) {
         if (DAFS[i].dafEn === h.daf) {
           closeSearch();
-          loadDaf(i);
-          setTimeout(function () {
-            applySearchHits(normHeb(raw));
-          }, 60);
+          loadDaf(i).then(function (ok) {
+            if (ok) setTimeout(function () { if (D.dafEn === h.daf) applySearchHits(normHeb(raw)); }, 60);
+          });
           return;
         }
       }
@@ -2296,6 +2322,8 @@
   renderCats();
   renderBookmarks();
   loadDaf(curIdx);
+  document.body.removeAttribute('data-reader-loading');
+  document.body.classList.remove('loading-bar-closed');
   urlMode = 'push'; // from here on each amud step adds a history entry
   var params = new URLSearchParams(window.location.search),
     sharedPhrase = Number(params.get('phrase')),
@@ -2354,14 +2382,15 @@
         })[0] || null
       );
     },
-    // opens another daf of this tractate by its name ("46b"); false when it is not in this edition
+    // resolves true after opening the daf; false when missing or superseded
     openDaf: function (dafEn) {
       for (var n = 0; n < DAFS.length; n++)
         if (DAFS[n].dafEn === dafEn) {
-          if (n !== curIdx) loadDaf(n);
-          return true;
+          if (n !== curIdx) return loadDaf(n);
+          navigationGeneration++;
+          return Promise.resolve(true);
         }
-      return false;
+      return Promise.resolve(false);
     },
     goSegment: function (i) {
       if (!D.translations.length) return;
