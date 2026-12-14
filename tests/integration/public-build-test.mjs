@@ -33,7 +33,23 @@ const hasDrafts = fs
       /"status": *"draft"/.test(fs.readFileSync(path.join(root, 'annotations', f), 'utf8'))
   );
 console.log('Public build');
-const pub = build({ IYUN_INCLUDE_DRAFTS: '' });
+// A local root export must never become a public file merely because of its extension.
+const fixtures = ['.iyun-build-private-fixture.txt', '.iyun-build-private-fixture.js'];
+const created = [];
+let pub;
+try {
+  for (const name of fixtures) {
+    fs.writeFileSync(path.join(root, name), 'local test fixture', { flag: 'wx' });
+    created.push(name);
+  }
+  pub = build({ IYUN_INCLUDE_DRAFTS: '' });
+  ok('unlisted root text and JavaScript exports are not shipped',
+    fixtures.every(name => !fs.existsSync(path.join(root, 'dist', name))));
+  ok('all four public root files still ship',
+    ['manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js'].every(name => fs.existsSync(path.join(root, 'dist', name))));
+} finally {
+  for (const name of created) fs.rmSync(path.join(root, name));
+}
 ok('the build runs', pub.status === 0, pub.stderr);
 ok('no draft dapim in dist/annotations', draftsIn() === 0, String(draftsIn()));
 ok(
