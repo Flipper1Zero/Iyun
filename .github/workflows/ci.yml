@@ -241,6 +241,8 @@ jobs:
           IYUN_RIGHTS_POLICY: allow-nc
       - name: Measure production release capacity
         run: node scripts/release/release-capacity.mjs
+      - name: Measure lossless per-daf payload pilot
+        run: node scripts/maintenance/daf-shard-pilot.mjs --self-test && node scripts/maintenance/daf-shard-pilot.mjs
       - name: Public build runtime and coverage audit
         run: node tests/browser/runtime-audit.mjs
       - name: Upload screenshots
