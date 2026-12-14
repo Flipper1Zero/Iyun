@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildManifest } from './build-rights-manifest.mjs';
+import { editionDigest } from './rights-lib.mjs';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-rights-'));
 const write = (name, data) => fs.writeFileSync(path.join(tmp, name), JSON.stringify(data));
 try {
@@ -33,6 +34,47 @@ try {
   write('b/orphan.p1.json', { he: { x: ['unclassified'] } });
   assert.throws(() => buildManifest(tmp, 'open', {}), /Orphan/);
   fs.rmSync(path.join(tmp, 'b/orphan.p1.json'));
+  // Ordinary books retain their edition decisions without reading the text twice.
+  write('b/ordinary.json', {
+    title: 'Ordinary', he: ['Hebrew'], en: ['English'],
+    heV: { title: 'Hebrew', license: 'CC0' },
+    enV: { title: 'English', license: 'CC-BY-NC' }
+  });
+  write('b/unknown.json', {
+    title: 'Unknown', he: ['Unknown license'], heV: { title: 'Edition' }
+  });
+  write('names.json', { books: { Split: 'split', Ordinary: 'ordinary', Unknown: 'unknown' }, dafs: {} });
+  const counts = new Map(), readFile = fs.readFileSync;
+  try {
+    fs.readFileSync = function(file, ...args) {
+      if (typeof file === 'string' && file.startsWith(path.join(tmp, 'b') + path.sep))
+        counts.set(path.basename(file), (counts.get(path.basename(file)) || 0) + 1);
+      return readFile.call(this, file, ...args);
+    };
+    m = buildManifest(tmp, 'open', {});
+  } finally {
+    fs.readFileSync = readFile;
+  }
+  assert.equal(counts.get('ordinary.json'), 1);
+  assert.equal(counts.get('unknown.json'), 1);
+  assert.equal(m.books.ordinary.action, 'strip-en');
+  assert.equal(m.books.unknown.action, 'withhold');
+  assert.equal(m.books['split.p1'].action, 'strip-en');
+  assert.equal(m.counts['strip-en'], 3);
+  assert.equal(m.counts.withhold, 1);
+  m = buildManifest(tmp, 'allow-nc', {});
+  assert.equal(m.books.ordinary.action, 'ship');
+  assert.equal(m.books.unknown.action, 'withhold');
+  m = buildManifest(tmp, 'transition', {});
+  assert.equal(m.books.unknown.action, 'ship');
+  const approved = {
+    unknown: { he: { license: 'open', edition: 'Edition', sha256: editionDigest(['Unknown license']) } }
+  };
+  assert.equal(buildManifest(tmp, 'open', approved).books.unknown.action, 'ship');
+  write('b/unknown.json', {
+    title: 'Unknown', he: ['Changed source'], heV: { title: 'Edition' }
+  });
+  assert.equal(buildManifest(tmp, 'open', approved).books.unknown.action, 'withhold');
   write('daf/orphan.json', { tractate: 'Orphan', dapim: [] });
   assert.throws(() => buildManifest(tmp, 'open', {}), /Unindexed daf/);
   console.log('rights manifest checks passed');

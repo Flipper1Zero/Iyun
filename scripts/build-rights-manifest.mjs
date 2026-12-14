@@ -22,7 +22,14 @@ export function buildManifest(
   const readBook = (slug) => read(path.join(dir, slug + '.json'));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     const slug = f.slice(0, -5), rec = readBook(slug);
-    records.set(slug, { title: rec.title, parts: rec.parts });
+    // Ordinary books can be classified on the first read. Keep only the
+    // decision and split metadata, not thousands of parsed text records.
+    records.set(slug, {
+      title: rec.title,
+      parts: rec.parts,
+      decision: typeof rec.title === 'string' && rec.title && !rec.parts
+        ? decideBook(rec, slug, policy, overrides) : null,
+    });
   }
   const names = read(path.join(textsDir, 'names.json'));
   const bookIndex = names.books;
@@ -50,11 +57,11 @@ export function buildManifest(
   }
   for (const [slug, meta] of records) {
     if (owners.has(slug)) continue;
-    const rec = readBook(slug);
-    if (!rec.title || typeof rec.title !== 'string')
+    if (!meta.title || typeof meta.title !== 'string')
       throw Error('Orphan or malformed book record: ' + slug);
-    let edition = rec;
-    if (rec.parts) {
+    let d = meta.decision;
+    if (meta.parts) {
+      const rec = readBook(slug);
       const he = Object.create(null), en = Object.create(null);
       const keys = Array.isArray(rec.keys) ? rec.keys : Object.keys(rec.parts);
       if (keys.length !== Object.keys(rec.parts).length ||
@@ -81,9 +88,9 @@ export function buildManifest(
         he[key] = part.he[key];
         if (part.en && Object.hasOwn(part.en, key)) en[key] = part.en[key];
       }
-      edition = { ...rec, he, en: rec.hasEn ? en : null };
+      const edition = { ...rec, he, en: rec.hasEn ? en : null };
+      d = decideBook(edition, slug, policy, overrides);
     }
-    const d = decideBook(edition, slug, policy, overrides);
     books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
     counts[d.action]++;
   }

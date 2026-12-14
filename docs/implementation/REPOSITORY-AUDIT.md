@@ -27,6 +27,11 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - Shared the library build command across local builds, CI and deployment. The npm deploy command now assembles the production distribution once instead of first building a transition distribution and overwriting it. The manual deploy workflow also checks annotation validity before assembling the site.
 - No application or editorial content removed. CI must validate the shared build path.
 
+## Rights manifest efficiency
+
+- Classify ordinary book files during their first read, retaining the small edition decision rather than parsing every ordinary file again. Split-book validation and digest reconstruction remain intact.
+- Local Node 22 fixture suite passed, including read counts, all three rights policies, malformed records and invalidation of a digest-bound override after source changes. No full library timing measurement yet.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.
