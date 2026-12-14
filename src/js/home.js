@@ -89,7 +89,16 @@
     return cut.slice(0, cut.lastIndexOf(' ')) + '…';
   };
   const VERSE = 'אבגדהוזחטיכלמנסעפצקרשת';
+  const built = document.getElementById('builtHomePreviews');
+  const builtSections = built ? JSON.parse(built.textContent).sections : null;
   async function sectionOf(title, id) {
+    // An omitted preview in a built page means it is unavailable, not that
+    // we should download an entire book to replace it.
+    if (builtSections) {
+      const section = builtSections[title + '|' + id];
+      if (!section) throw Error('Preview unavailable: ' + title);
+      return section;
+    }
     const lib = window.IYUN_LIB;
     const rec = await lib.book(title);
     const item = (rec.outline || []).find((o) => String(o.id) === String(id));

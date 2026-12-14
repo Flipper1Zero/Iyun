@@ -24,7 +24,9 @@ export function readerFiles(rootDir = root) {
     .readdirSync(path.join(rootDir, 'fonts'))
     .filter((f) => /^(frank-ruhl-libre|noto-rashi-hebrew|open-sans)-.*\.woff2$/.test(f))
     .map((f) => 'fonts/' + f);
-  return [...new Set(['gemara.html', 'texts/names.json', ...linked, ...loaded, ...fonts])];
+  // Optional tools are loaded through a table, not literal load() calls.
+  const optional = ['personal-flow.js', 'audio-sync.js', 'media-manager.js', 'golem-log.js'];
+  return [...new Set(['gemara.html', 'texts/names.json', ...linked, ...loaded, ...optional, ...fonts])];
 }
 
 export function buildPackList(rootDir = root) {

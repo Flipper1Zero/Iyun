@@ -27,10 +27,6 @@
       });
     return out;
   }
-  // some commentaries keep their chapters under the default key ("") next to an introduction
-  function chapters(node) {
-    return Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null;
-  }
   // hebrew letters for a number, as printed chapter and verse numbers, 15 and 16 are written as tet-vav and tet-zayin so that the spelling does not form a divine name
   function heNum(n) {
     if (!(n > 0) || n > 999) return String(n);
@@ -126,11 +122,10 @@
   // loads one commentary for this section and adds it under each row that has text for it, commentary is optional, so a failed load is ignored
   function addCommentary(rows, item, spec, myGen) {
     if (!spec.title || item.i == null) return;
-    lib.book(spec.title).then(
+    lib.commentaryChapter(spec.title, item.i).then(
       function (rec) {
         if (myGen !== gen) return;
-        var heCh = chapters(rec.he),
-          node = heCh && heCh[item.i];
+        var node = rec.he;
         if (!node) return;
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
