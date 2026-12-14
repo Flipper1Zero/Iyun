@@ -72,6 +72,8 @@
     clear();
     observer?.disconnect();
     if (demo) return location.replace('index.html');
+    document.getElementById('searchClose')?.click();
+    document.getElementById('menuClose')?.click();
     panel.remove();
     panel = null;
     frozen.forEach(n => n.inert = false);
@@ -81,6 +83,8 @@
   }
   function render() {
     clear();
+    document.getElementById('searchClose')?.click();
+    document.getElementById('menuClose')?.click();
     window.IYUN_LEX?.close();
     if (demo && document.getElementById('toolPanel')?.hidden === false) document.getElementById('toolClose')?.click();
     const heading = node('h2');
@@ -114,6 +118,33 @@
       detail.textContent = selected[2];
       if (step === home.length && role === 'rebbe') detail.textContent += ' Explore the teaching tools in the full tools list.';
       if (step === home.length && role === 'student') detail.textContent += ' Try Chazarah after a shiur.';
+      if (step === 2 && role === 'learner') detail.textContent += ' Pick a daily cycle that fits your schedule.';
+      if (step === home.length + 4 && role === 'student') detail.textContent += ' Identify the question and answer before your next shiur.';
+      if (step === home.length + 5 && role === 'rebbe') detail.textContent += ' Sketch an argument you can explain to your talmidim.';
+      if (step === home.length + 6 && role === 'learner') detail.textContent += ' Adjust the text to your preferred reading size.';
+    }
+    if (!demo && selected) {
+      const practice = node('div', '', 'tour-practice');
+      const result = node('p', '', 'tour-practice-status');
+      result.setAttribute('role','status');
+      if (step === 1) {
+        const input = node('input');
+        input.setAttribute('aria-label','Practice search');
+        input.value = 'Berakhot';
+        practice.append(input, button('Try search', () => {
+          window.IYUN_OPEN_SEARCH(input.value.trim());
+          result.textContent = 'The actual search results are open behind this panel.';
+        }));
+      }
+      if (step === 3) practice.append(button('Next sefer preview', () => {
+        document.querySelector('.stack-card[data-depth="0"] .stack-hit')?.click();
+        result.textContent = document.getElementById('stackStatus')?.textContent || '';
+      }));
+      if (step === 4) for (const category of ['Tanach','Mishnah','Talmud']) practice.append(button(category, () => {
+        window.IYUN_OPEN_LIBRARY(category);
+        result.textContent = 'Browsing ' + category + ' in the actual library.';
+      }));
+      if (practice.childElementCount) { practice.append(result); content.push(practice); }
     }
     if (demo && selected) {
       const exercise = node('div', '', 'tour-practice');
@@ -145,7 +176,9 @@
           const word = document.querySelector('#colMain .w');
           if (!word || !window.IYUN_LEX) throw Error('not ready');
           await window.IYUN_LEX.show(word);
-          status.textContent = 'Dictionary lookup: ' + word.textContent.trim() + '. The card is a preview; no word was saved.';
+          const meanings = [...document.querySelectorAll('.lex-card .lex-def, .lex-card .lex-gloss')].map(n => n.textContent.trim()).filter(Boolean);
+          status.textContent = meanings.length ? 'Dictionary lookup: ' + word.textContent.trim() + ' — ' + meanings[0] : 'No definition is available for this word right now.';
+          window.IYUN_LEX.close();
         });
         practice('Next phrase', () => {
           const r = window.IYUN_READER;
@@ -179,9 +212,21 @@
         const note = node('textarea');
         note.rows = 2;
         note.value = practiceNote;
-        note.oninput = () => practiceNote = note.value;
+        note.oninput = () => {
+          practiceNote = note.value;
+          const actual = document.getElementById('notes');
+          if (actual) { actual.value = note.value; actual.dispatchEvent(new Event('input',{bubbles:true})); }
+        };
         label.append(note);
         exercise.append(label, button('Save practice note', () => { status.textContent = 'Practice note kept only in this tour.'; }));
+        if (role === 'rebbe') exercise.append(button('Plan a shiur question', () => {
+          note.value = 'What is the question in this passage?';
+          note.dispatchEvent(new Event('input'));
+        }));
+        if (role === 'student') exercise.append(button('Practice a review question', () => {
+          note.value = 'What did I learn from this passage?';
+          note.dispatchEvent(new Event('input'));
+        }));
         practice('Make a practice Chazarah card', () => {
           const Z = window.IYUN_CHAZARAH?.create({storage:practiceStore});
           if (!Z) throw Error('not ready');

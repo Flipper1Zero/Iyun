@@ -132,3 +132,7 @@ Draft: role choice, five homepage steps, six reader steps, back/next/skip/end, r
 ## FND-05 first-visit and practice follow-up (2026-12-14)
 
 A device-local first-visit invitation is shown automatically without blocking the home page, dismissible or restartable. The actual reader waits for loading before its demo steps. Practice includes commentary tabs, dictionary, phrase navigation, temporary highlighting, real flowchart editor with in-memory storage, notes and an isolated Chazarah card. Reader preference, progress, pane and cloud sync guards preserve real study data. End-to-end phone walkthrough and storage assertions added; first CI failure was a home test selector typo, corrected here. Full CI pending.
+
+## FND-05 audit follow-up
+
+Prior Chromium home suite passed 45/45; full CI blocked by sepia welcome contrast. Explicit theme-resistant foreground, actual search/library/preview exercises, role-specific prompts, dictionary definition display, reader note input bridge and desktop traversal added. Full CI pending.
