@@ -26,3 +26,6 @@ Full library built locally 2026-12-13 (36 dafs, 2073 books): `test:packs` 51/51,
 
 ## 2026-12-13 batch 3 (local)
 test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation 15/15 (earlier 14/15 failure was the corrupted source tree, see SECURITY-REVIEW.md), account 37, progress 94, layout 84, review ok, precache ok.
+
+
+| 2026-12-14 | FND-02 focused shared budget helper fixtures | 18/18 pass | Ran the proposed repository helper directly with synthetic values; previous code accepted negative, null, string and fractional counts and an infinite configured cap. SQLite and full Worker tests pending. No provider calls. |
