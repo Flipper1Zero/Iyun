@@ -18,3 +18,8 @@ Every `iyun.*` key found in `*.js` on 2026-12-13, who owns it, and what sign-out
 - Preferences are still synced and cleared with account content; splitting true device preferences (font size, theme, language) from account data is a product call, tracked in MASTER-TRACKER FND-01.
 - `zmanim.place` and `localProfile` are removed only on account deletion, not on sign-out (they are device settings; confirm that is wanted).
 - Real two-browser-tab behaviour is tested with simulated `storage` events, not two real tabs.
+
+
+## Server-side sync boundary (2026-12-14)
+
+Draft FND-01 change: Node and the Worker use the same state key validator. All 13 device-private keys in the current browser list, the local profile, zmanim place and reserved cloud/stash namespaces are refused on sync writes. Existing rows with those keys are excluded from ordinary sync reads, but remain in the account's own export until the owner chooses deletion. The browser quota transition bug is separate and still open. No production data changed.

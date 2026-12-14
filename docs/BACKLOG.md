@@ -17,4 +17,7 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 - **AI usage accounting (2026-12-14)**: an invalid token count returned by the provider no longer reduces the monthly reservation, and an out-of-range cap turns the helper off. 18 focused helper checks passed, 5 checks added to `test:ai-budget`. No service worker change (server code only). Not done: full SQLite and Worker CI on this branch; AI remains off, no provider calls made.
 
 
+- **Device-only state stays off the sync API (2026-12-14)**: both servers refuse browser-private keys, cloud ownership keys and saved-aside data; old rows stay available to the account owner through export but are no longer pulled into live storage. 107 focused fixture checks passed. Five checks added to test:api. No service worker change (server code only). Not done: full CI, quota transition fix and real-device checks.
+
+
 - **Review count follows signed approvals (2026-12-14)**: a recorded sign-off that the publication gate rejects still counts as a draft in the review queue. Nine generator fixture checks passed with a test double and four checks added to `test:publish-policy`. No service worker change (build script only). Not done: full CI and verification of release metadata after filtering. No new approvals.
