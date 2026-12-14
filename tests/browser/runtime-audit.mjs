@@ -28,14 +28,36 @@ function collect(entries, kind) {
   for (const e of entries) {
     if (!e.url.startsWith(origin + '/')) continue;
     const url = new URL(e.url), name = url.pathname;
-    if (!/\.(js|css)$/.test(name) || !e.text) continue;
+    const source = kind === 'js' ? e.source : e.text;
+    if (!/\.(js|css)$/.test(name) || typeof source !== 'string' || !source.length) continue;
     const key = kind + ':' + name;
-    const row = coverage.get(key) || {kind, path:name, sourceLength:e.text.length, ranges:[], samples:0};
-    if (row.sourceLength !== e.text.length) throw Error('Source changed during audit: ' + name);
-    row.ranges.push(...e.ranges.map(r=>[r.start,r.end]));
+    const row = coverage.get(key) || {kind, path:name, sourceLength:source.length, ranges:[], samples:0};
+    if (row.sourceLength !== source.length) throw Error('Source changed during audit: ' + name);
+    const ranges = kind === 'js' ? executedRanges(e.functions) : e.ranges.map(r=>[r.start,r.end]);
+    row.ranges.push(...ranges);
     row.samples++;
     coverage.set(key,row);
   }
+}
+// V8 ranges are nested; an unexecuted inner block overrides its executed parent.
+function executedRanges(functions) {
+  const events = [];
+  for (const fn of functions) for (const r of fn.ranges) {
+    const entry = { a:r.startOffset, b:r.endOffset, count:r.count };
+    if (entry.b > entry.a) events.push({at:entry.a,entry,start:true},{at:entry.b,entry,start:false});
+  }
+  events.sort((a,b)=>a.at-b.at || Number(a.start)-Number(b.start));
+  const active = new Set(), result=[];
+  let last = 0;
+  for (const event of events) {
+    if(event.at>last && active.size) {
+      const inner=[...active].sort((a,b)=>(a.b-a.a)-(b.b-b.a)||a.count-b.count)[0];
+      if(inner.count>0) result.push([last,event.at]);
+    }
+    if(event.start) active.add(event.entry); else active.delete(event.entry);
+    last=event.at;
+  }
+  return result;
 }
 function union(ranges) {
   let end = 0, covered = 0;
