@@ -162,6 +162,7 @@
       keys().forEach((k) => localStorage.removeItem(k));
       stashPrivate(previous);
     }
+    snapshots.clear();
     localStorage.setItem('iyun.cloud.owner', user.id);
     restorePrivate(user.id);
   }
@@ -187,8 +188,9 @@
     }
   });
   // a save is only sent while this browser still belongs to the signed-in account (another tab may have switched it)
-  function stillOwner() {
-    return !cloud.user || localStorage.getItem('iyun.cloud.owner') === cloud.user.id;
+  function assertSyncOwner(user) {
+    if (!user || cloud.user !== user || localStorage.getItem('iyun.cloud.owner') !== user.id)
+      throw new Error('The account on this browser changed. Reload the page.');
   }
   // calls the sync server and resolves with the parsed json, rejects with the server's error message, an empty or non-json body counts as an empty object
   async function request(route, options = {}) {
@@ -215,8 +217,8 @@
     return !!(P && P.reconcileBookmarks && P.reconcileBookmarks(localStorage));
   }
   // uploads one key (values that are not json go up as plain strings) for a progress key the server sends back the merged value and that becomes the local copy, returns whatever the server kept
-  async function putState(key, raw) {
-    if (!stillOwner()) throw new Error('The account on this browser changed. Reload the page.');
+  async function putState(key, raw, user) {
+    assertSyncOwner(user);
     let value;
     try {
       value = JSON.parse(raw);
@@ -224,6 +226,7 @@
       value = raw;
     }
     const saved = await request('state', { method: 'PUT', body: JSON.stringify({ key, value }) });
+    assertSyncOwner(user);
     if (isProgressKey(key) && saved && 'value' in saved) {
       adoptProgress(key, saved.value);
       return saved.value;
@@ -232,12 +235,14 @@
     return value;
   }
   // sends every key whose local value differs from the last snapshot
-  async function push() {
-    if (!cloud.user) return;
+  async function push(user = cloud.user) {
+    if (!user) return;
+    assertSyncOwner(user);
     reconcileBookmarks();
     for (const k of keys()) {
+      assertSyncOwner(user);
       const raw = localStorage.getItem(k);
-      if (snapshots.get(k) !== raw) await putState(k, raw);
+      if (snapshots.get(k) !== raw) await putState(k, raw, user);
     }
   }
   // writes one server value into localStorage, returns true when the local copy changed
@@ -263,9 +268,10 @@
     return changed;
   }
   // downloads the account's state, with reload set, the page reloads when something changed so the open page shows the new data
-  async function pull(reload) {
-    if (!cloud.user) return;
+  async function pull(reload, user) {
+    assertSyncOwner(user);
     const { items } = await request('state');
+    assertSyncOwner(user);
     let changed = false,
       progressChanged = false;
     for (const item of items) {
@@ -279,21 +285,26 @@
   }
   // the first sync after sign-in uploads keys the server has never seen, then the server wins for the rest, after that, every few seconds we push our changes and pull anyone else's
   async function sync(initial) {
-    if (!cloud.user) return;
-    if (initial) await firstSync();
+    const user = cloud.user;
+    if (!user) return;
+    if (initial) await firstSync(user);
     else {
-      await push();
-      await pull(true);
+      await push(user);
+      await pull(true, user);
     }
   }
-  async function firstSync() {
+  async function firstSync(user) {
+    assertSyncOwner(user);
     reconcileBookmarks();
-    const { items } = await request('state'),
-      remote = new Map(items.map((x) => [x.key, x.value]));
+    const { items } = await request('state');
+    assertSyncOwner(user);
+    const remote = new Map(items.map((x) => [x.key, x.value]));
     for (const k of keys()) {
-      if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k)));
-      else if (!remote.has(k)) await putState(k, localStorage.getItem(k));
+      assertSyncOwner(user);
+      if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k), user));
+      else if (!remote.has(k)) await putState(k, localStorage.getItem(k), user);
     }
+    assertSyncOwner(user);
     let changed = false;
     for (const [k, v] of remote) {
       if (isProgressKey(k)) adoptProgress(k, v);

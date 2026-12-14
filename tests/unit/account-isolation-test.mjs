@@ -14,7 +14,7 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false, quota = null } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null } = {}) {
   const ls = {
     get length() {
       return Object.keys(store).length;
@@ -43,6 +43,10 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     if (route.startsWith('auth/signin')) return reply(200, { user: me });
     if (route.startsWith('state') && putFail && (o.method || 'GET') === 'PUT')
       return reply(503, { error: 'offline' });
+    if (route.startsWith('state') && stateReply) {
+      const data = await stateReply(o);
+      if (data) return reply(200, data);
+    }
     if (route.startsWith('state')) return reply(200, { items: [], value: null, ok: true });
     return reply(200, {});
   };
@@ -528,6 +532,47 @@ for (const agree of [true, false]) {
   ok(
     "transition 3: A returns and gets A's own work, not B's",
     st['iyun.daf.notes'] === '{"a":1}' && st['iyun.words.v1'] === '[{"id":"a"}]'
+  );
+}
+
+for (const mode of ['pull', 'progress put', 'first sync']) {
+  const st = {};
+  let hold = false, release, started;
+  const pending = new Promise((resolve) => { started = resolve; });
+  const b = browser(st, {
+    stateReply: (o) => {
+      if (!hold || ((o.method === 'PUT') !== (mode === 'progress put'))) return null;
+      hold = false;
+      return new Promise((resolve) => {
+        release = resolve;
+        started();
+      });
+    },
+  });
+  const c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  if (mode !== 'first sync') await c.signIn('x', 'y');
+  if (mode === 'progress put') st['iyun.progress.test'] = '{"a":1}';
+  hold = true;
+  const oldSync = (mode === 'first sync' ? c.signIn('x', 'y') : c.sync()).then(
+    () => false,
+    () => true
+  );
+  await pending;
+  // the owner marker changes before the storage event reaches this tab
+  st['iyun.cloud.owner'] = B.id;
+  if (mode !== 'first sync') {
+    st['iyun.daf.notes'] = '{"b":1}';
+    st['iyun.progress.test'] = '{"b":1}';
+  }
+  release({ items: [{ key: 'iyun.daf.notes', value: { a: 1 } }], value: { a: 1 } });
+  ok('stale ' + mode + ': the old sync stops', await oldSync);
+  ok(
+    'stale ' + mode + ': the new account state is untouched',
+    mode === 'first sync'
+      ? st['iyun.daf.notes'] === undefined
+      : st['iyun.daf.notes'] === '{"b":1}' && st['iyun.progress.test'] === '{"b":1}'
   );
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
