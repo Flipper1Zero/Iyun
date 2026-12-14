@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { buildManifest } from '../../scripts/build/build-rights-manifest.mjs';
 import { buildReleaseManifest, verifyReleaseManifest } from '../../scripts/release/release-manifest.mjs';
@@ -71,6 +72,27 @@ for (const [label, dir] of [['strict', strict], ['permissive', full]]) {
   const rights = JSON.parse(fs.readFileSync(path.join(dir,'texts','rights-manifest.json'),'utf8'));
   const names = JSON.parse(fs.readFileSync(path.join(dir,'texts','names.json'),'utf8'));
   const entries = Object.entries(data?.sections || {});
+  // Compare with the same library reader used by the unbuilt homepage, rather
+  // than just checking the generator's own metadata.
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(dir,'library.js'),'utf8'), {
+    window,
+    fetch: async url => {
+      const file = path.join(dir,url);
+      return {ok:fs.existsSync(file),status:fs.existsSync(file)?200:404,json:async()=>JSON.parse(fs.readFileSync(file,'utf8'))};
+    }
+  });
+  const limits = {'Berakhot|2a':[3,0],'Rashi on Berakhot|2a':[8,0],'Tosafot on Berakhot|2a':[5,0],'Genesis|1':[3,3],'Rashi on Genesis|1':[1,0],'Mishneh Torah, Foundations of the Torah|1':[3,0]};
+  let exact=true;
+  for (const [key,s] of entries) {
+    const rec=await window.IYUN_LIB.book(s.source.title);
+    const item=rec.outline.find(o=>String(o.id)===s.source.ref);
+    const actual=await window.IYUN_LIB.section(rec,item);
+    const [he,en]=limits[key] || [-1,-1];
+    if(he<0 || JSON.stringify(s.he)!==JSON.stringify(actual.he.slice(0,he)) ||
+      JSON.stringify(s.en)!==JSON.stringify(actual.en.slice(0,en))) exact=false;
+  }
+  ok(label + ' embedded excerpts exactly match reader text and requested line limits',entries.length>0 && exact);
   ok(label + ' homepage preview is bounded and generated', !!data && data.schema===1 && entries.length>0 && Buffer.byteLength(embedded[1])<=65536);
   ok(label + ' homepage previews reference only shipped editions', entries.every(([key,s])=>{
     const credit=rights.books[s.source.slug];

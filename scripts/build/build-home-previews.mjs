@@ -29,7 +29,7 @@ export function homePreviews(dist) {
   const sections={};
   for(const [title,id,heCount,enCount] of requests) {
     const slug=names.books?.[title], edition=rights.books?.[slug];
-    if(typeof slug!=='string' || !/^[a-z0-9_-]+$/i.test(slug) || !edition || edition.action==='withhold') continue;
+    if(typeof slug!=='string' || !/^[a-z0-9_-]+$/i.test(slug) || !edition || !['ship','strip-en'].includes(edition.action)) continue;
     const rec=read(path.join(dir,'b',slug+'.json'));
     const item=rec.outline?.find(o=>String(o.id)===id);
     if(!item) continue;
