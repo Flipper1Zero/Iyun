@@ -16,6 +16,10 @@ Baseline: main at 9ca16b1 (548 tracked files, 47.2 MB uncompressed tracked conte
 - Clarified public self-hosting and signed review instructions; removed obsolete branch/session wording without removing attribution or review disclosures.
 - No-derivatives license credits are not classified as reusable; rebuilt search indexes after commentary filtering. Manifest validation streams ordinary books and rejects split-part content outside the parent mapping.
 
+## CI follow-up
+
+Run 532 failed at annotation validation: the newly tracked reviewer registry was read as a tractate. Validate its list separately; keep rejecting malformed tractate records. The ledger uses the same schema as the review scripts' empty default. Also correct the lightweight CI path's NUL-delimited filename parsing, which previously caused even documentation-only changes to use full CI. Both changes require CI validation on the new head.
+
 ## Remaining
 
 - Stage releases atomically and ensure the Worker cannot serve obsolete R2 objects.
