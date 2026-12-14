@@ -21,7 +21,13 @@ for (const filename of fs
     (name) => name.endsWith('.json') && name !== 'index.json' && !name.startsWith('review-')
   )) {
   const doc = JSON.parse(fs.readFileSync(path.join(root, 'annotations', filename)));
-  if (doc.schema !== 1 || !doc.dapim) {
+  // The reviewer registry is private metadata, not a tractate.
+  if (filename === 'reviewers.json') {
+    if (!doc || !Array.isArray(doc.reviewers))
+      issues.push(filename + ': invalid reviewer registry');
+    continue;
+  }
+  if (!doc || doc.schema !== 1 || !doc.dapim || typeof doc.dapim !== 'object' || Array.isArray(doc.dapim)) {
     issues.push(filename + ': invalid document');
     continue;
   }
