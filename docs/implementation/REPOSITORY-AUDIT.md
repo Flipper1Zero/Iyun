@@ -67,3 +67,8 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 - Review Git history for accidental secrets using a local scanner. No history rewrite or production object deletion is authorized.
 
 No tests have been executed independently on the complete repository in this environment; CI must validate the proposed changes.
+
+
+## Deployment guard follow-up (2026-12-14)
+
+CI run 540 on 4c70861 passed all nine jobs (changes, library, unit, five browser shards and aggregate build). During final review, the main-only step guard still allowed the unconditional cleanup step to run after rejecting another ref. Move the guard to the job and run cleanup only when the upload step actually ran, including failure or cancellation. Eight structural checks passed; CI on this correction is pending. No workflow dispatched and no secret accessed or changed.

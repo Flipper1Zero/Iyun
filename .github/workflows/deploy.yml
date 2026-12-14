@@ -11,6 +11,8 @@ concurrency:
 
 jobs:
   deploy:
+    # dont start the job on another ref, b/c even an always step would otherwise reach cloudflare
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -18,12 +20,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_URL: ${{ vars.SITE_URL || 'https://orbitdodge.com' }}
     steps:
-      - name: Require main
-        run: |
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "Deploy only from main."
-            exit 1
-          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -68,13 +64,14 @@ jobs:
         run: npx wrangler deploy
       # the upload route is only open while this one-off random key exists, and the next step removes it even if the upload fails
       - name: Upload the site files to R2 (temporary upload key)
+        id: upload
         run: |
           KEY=$(openssl rand -hex 32)
           echo "::add-mask::$KEY"
           printf '%s' "$KEY" | npx wrangler secret put UPLOAD_KEY
           UPLOAD_KEY="$KEY" IYUN_RELEASE_MANIFEST="$RUNNER_TEMP/release-manifest.json" npm run upload
       - name: Close the upload route again
-        if: always()
+        if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure' || steps.upload.outcome == 'cancelled')
         run: echo y | npx wrangler secret delete UPLOAD_KEY || true
       - name: Verify the deployed host serves every file
         run: node scripts/verify-library.mjs --base="$SITE_URL"

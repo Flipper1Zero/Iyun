@@ -9,3 +9,6 @@ Earlier dated findings and checks are retained in [the historical backlog](archi
 - **Browser tooling (2026-12-14)**: pin the existing CI browser dependency, without a separate floating install in each shard. Not done: final npm and browser checks, and measured CI savings.
 
 All entries above describe draft-branch work, not merged or live changes. Human decisions belong in [NEEDS-REVIEW.md](NEEDS-REVIEW.md).
+
+
+- **Deployment guard (2026-12-14)**: only the main ref starts the deploy job; an upload that never ran cannot cause secret cleanup. Cleanup still runs after an attempted upload fails or is cancelled. Eight structural checks passed. No service worker change. Not done: CI on the new revision, no production deploy.
