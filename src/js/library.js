@@ -75,6 +75,26 @@
     if (!s.books[title]) throw Error('This title is not in the open text library.');
     return cached(lib.books, title, () => json('texts/b/' + s.books[title] + '.json'));
   };
+  // Keep verse-aligned nesting; old builds and saved offline books use the full-book path.
+  function chapters(node) {
+    return Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null;
+  }
+  lib.commentaryChapter = async function (title, index) {
+    if (!Number.isSafeInteger(index) || index < 0) throw Error('Invalid chapter');
+    const names = await lib.load();
+    if (!names.books[title]) throw Error('Commentary unavailable');
+    const file = names.commentaryChapters?.[title]?.[index];
+    if (typeof file === 'string' && /^[a-z0-9_-]+\.[0-9]+\.[0-9a-f]{64}\.json$/i.test(file)) {
+      try {
+        return await cached(lib.parts, 'commentary:' + file, () => json('texts/chapters/' + file));
+      } catch (error) {
+        // An offline pack may have the original book but not the new shard.
+      }
+    }
+    const rec = await lib.book(title);
+    return { he: chapters(rec.he)?.[index] ?? null, en: chapters(rec.en)?.[index] ?? null,
+      heV: rec.heV, enV: rec.enV };
+  };
   // typed links for a book (texts/related/<slug>.json, see scripts/build-related.mjs), or null when there is none
   lib.related = async function (title) {
     const s = await lib.load();
