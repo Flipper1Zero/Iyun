@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import worker from '../../worker/index.js';
+import { uploadRelease } from '../../scripts/release/upload-release.mjs';
 import { validateRelease, stageManifest, stageFile, activateRelease, activeRelease, releaseFile } from '../../worker/release-store.js';
 
 const enc = new TextEncoder();
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const keys = ['book.html', 'gemara.html', 'index.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
 
-function fixture(label, extra = []) {
-  const contents = new Map([...keys, ...extra].sort().map((key) => [key, enc.encode(label + ':' + key)]));
+function fixture(label, extra = [], overrides = {}) {
+  const contents = new Map([...keys, ...extra].sort().map((key) => [key, enc.encode(overrides[key] ?? (label + ':' + key))]));
   const body = { schema: 1, policy: 'open', files: [...contents].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: hash(bytes) })) };
   return { contents, manifest: { ...body, release: hash(JSON.stringify(body)) } };
 }
@@ -17,7 +23,17 @@ class Bucket {
   async get(key) {
     const row = this.objects.get(key);
     if (!row) return null;
-    return { ...row, text: async () => new TextDecoder().decode(row.bytes), json: async () => JSON.parse(new TextDecoder().decode(row.bytes)) };
+    return {
+      ...row,
+      body: new Blob([row.bytes]).stream(),
+      httpEtag: '"' + row.etag + '"',
+      writeHttpMetadata(headers) {
+        for (const [key, value] of Object.entries(row.httpMetadata || {}))
+          headers.set(key.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase()), value);
+      },
+      text: async () => new TextDecoder().decode(row.bytes),
+      json: async () => JSON.parse(new TextDecoder().decode(row.bytes)),
+    };
   }
   async head(key) { return this.objects.get(key) || null; }
   async put(key, value, options = {}) {
@@ -27,7 +43,7 @@ class Bucket {
     if (this.race && key === '__release/active.json') { this.race = false; return null; }
     const bytes = typeof value === 'string' ? enc.encode(value) : value;
     if (options.sha256) assert.equal(hash(bytes), options.sha256);
-    const row = { key, bytes, size: bytes.length, etag: String(++this.sequence), customMetadata: options.customMetadata };
+    const row = { key, bytes, size: bytes.length, etag: String(++this.sequence), customMetadata: options.customMetadata, httpMetadata: options.httpMetadata };
     this.objects.set(key, row);
     return row;
   }
@@ -57,6 +73,7 @@ await assert.rejects(stageFile(bucket, id(a), 'index.html', enc.encode('wrong'))
 await assert.rejects(stageFile(bucket, id(a), '__internal/x', enc.encode('wrong')), /checksum/);
 await stage(a);
 await stage(a);
+await assert.rejects(stageFile(bucket, id(a), 'index.html', gzipSync('wrong'), 'text/html', 'gzip'), /checksum/);
 assert.equal(await activeRelease(bucket), null);
 assert.equal(await activateRelease(bucket, id(a), null), id(a));
 const first = await activeRelease(bucket);
@@ -80,3 +97,51 @@ assert.equal((await activeRelease(bucket)).manifest.release, id(b));
 assert.equal(await activateRelease(bucket, id(c), id(b)), id(c));
 assert.equal(await activateRelease(bucket, id(c), id(b)), id(c));
 console.log('Release staging checks passed');
+
+const live = new Bucket();
+const env = { SITE: live, UPLOAD_KEY: 'fixture-key' };
+const host = 'https://example.test';
+const request = (url, options) => worker.fetch(new Request(url, options), env);
+const page = (key) => request(host + key);
+await live.put('legacy-only.html', 'legacy', { httpMetadata: { contentType: 'text/html' } });
+assert.equal(await (await page('/legacy-only.html')).text(), 'legacy');
+assert.equal((await page('/__release?op=active')).status, 404);
+const title = 'Old Book';
+const filename = 'old-a1b2c3';
+const firstRelease = fixture('first', ['texts/b/' + filename + '.json'], {
+  'texts/names.json': JSON.stringify({ books: { [title]: filename }, aliases: { old: filename } }),
+  'texts/rights-manifest.json': JSON.stringify({ production: true, policy: 'open' }),
+});
+const secondRelease = fixture('second', [], {
+  'texts/names.json': JSON.stringify({ books: {}, aliases: {} }),
+  'texts/rights-manifest.json': JSON.stringify({ production: true, policy: 'open' }),
+});
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-stage-'));
+try {
+  async function upload(f) {
+    for (const [key, bytes] of f.contents) {
+      const file = path.join(tmp, key);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, bytes);
+    }
+    await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: f.manifest, fetcher: request, log() {} });
+  }
+  await upload(firstRelease);
+  assert.equal((await page('/legacy-only.html')).status, 404);
+  assert.equal((await page('/texts/b/old.json')).status, 200);
+  assert.equal((await page('/texts/b/' + filename + '.json')).status, 200);
+  assert.equal((await page('/texts/b/old.json')).headers.get('content-encoding'), 'gzip');
+  assert.equal((await (await page('/texts/b/')).json()).count, 1);
+  assert.equal((await page('/__release/' + id(firstRelease) + '/files/index.html')).status, 404);
+  await upload(secondRelease);
+  assert.equal((await page('/texts/b/old.json')).status, 404);
+  assert.equal((await page('/texts/b/' + filename + '.json')).status, 404);
+  assert.equal((await (await page('/texts/b/')).json()).count, 0);
+  assert.equal((await request(host + '/__upload?key=index.html', { headers: { authorization: 'Bearer fixture-key' } })).status, 409);
+  assert.equal((await page('/index.html')).headers.get('cache-control'), 'no-cache');
+  await upload(secondRelease);
+  assert.equal((await activeRelease(live)).manifest.release, id(secondRelease));
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+console.log('Release upload and serving checks passed');

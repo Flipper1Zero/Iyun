@@ -5,6 +5,9 @@ const digestPattern = /^[a-f0-9]{64}$/;
 const required = ['index.html', 'gemara.html', 'book.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
 const privateFiles = new Set(['server.js', 'annotations/reviewers.json', 'annotations/review-ledger.json']);
 const absent = { etagDoesNotMatch: '*' };
+const MAX_FILE = 32 * 1024 * 1024;
+const MAX_STORED = MAX_FILE + 64 * 1024;
+const loaded = new WeakMap();
 
 function validPath(key) {
   return typeof key === 'string' && key.length > 0 && !key.startsWith('__') &&
@@ -26,7 +29,7 @@ export async function validateRelease(manifest) {
   let previous = '';
   for (const entry of manifest.files) {
     if (!entry || !validPath(entry.path) || entry.path <= previous ||
-        !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 ||
+        !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 || entry.bytes > MAX_FILE ||
         typeof entry.sha256 !== 'string' || !digestPattern.test(entry.sha256))
       throw Error('Invalid release file');
     const file = { path: entry.path, bytes: entry.bytes, sha256: entry.sha256 };
@@ -42,11 +45,28 @@ export async function validateRelease(manifest) {
 
 async function loadRelease(bucket, id) {
   if (typeof id !== 'string' || !digestPattern.test(id)) throw Error('Invalid release id');
-  const obj = await bucket.get(prefix(id) + 'manifest.json');
-  if (!obj) throw Error('Release manifest not staged');
-  const result = await validateRelease(await obj.json());
-  if (result.manifest.release !== id) throw Error('Release id mismatch');
-  return result;
+  // immutable manifests can be reused, the active pointer itself is never cached
+  let cache = loaded.get(bucket);
+  if (!cache) {
+    cache = new Map();
+    loaded.set(bucket, cache);
+  }
+  if (cache.has(id)) return cache.get(id);
+  const pending = (async () => {
+    const obj = await bucket.get(prefix(id) + 'manifest.json');
+    if (!obj) throw Error('Release manifest not staged');
+    const result = await validateRelease(await obj.json());
+    if (result.manifest.release !== id) throw Error('Release id mismatch');
+    return result;
+  })();
+  cache.set(id, pending);
+  while (cache.size > 2) cache.delete(cache.keys().next().value);
+  try {
+    return await pending;
+  } catch (e) {
+    if (cache.get(id) === pending) cache.delete(id);
+    throw e;
+  }
 }
 
 export async function stageManifest(bucket, manifest) {
@@ -58,21 +78,58 @@ export async function stageManifest(bucket, manifest) {
 }
 
 function matches(obj, entry) {
-  return !!obj && obj.size === entry.bytes && obj.customMetadata?.sha256 === entry.sha256;
+  return !!obj && obj.customMetadata?.sha256 === entry.sha256 &&
+    obj.customMetadata?.rawBytes === String(entry.bytes) &&
+    obj.customMetadata?.storedBytes === String(obj.size);
 }
 
-// the stored representation is raw bytes, so r2 can also check the same digest
-export async function stageFile(bucket, id, key, bytes, contentType) {
+export async function stagedFilePresent(bucket, id, key) {
   const { files } = await loadRelease(bucket, id);
   const entry = files.get(key);
-  if (!entry || !(bytes instanceof Uint8Array) || bytes.byteLength !== entry.bytes ||
-      await sha256(bytes) !== entry.sha256) throw Error('Release file checksum mismatch');
+  if (!entry) throw Error('File is not in the release');
+  return matches(await bucket.head(prefix(id) + 'files/' + key), entry);
+}
+
+// bound decompressed size to the manifest before hashing raw bytes
+async function rawBytes(bytes, entry, encoding) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > MAX_STORED)
+    throw Error('Invalid release file size');
+  if (!encoding) return bytes;
+  if (encoding !== 'gzip') throw Error('Invalid release encoding');
+  const raw = new Uint8Array(entry.bytes);
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  let offset = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (offset + value.byteLength > raw.byteLength) {
+        await reader.cancel();
+        throw Error('Release file checksum mismatch');
+      }
+      raw.set(value, offset);
+      offset += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (offset !== raw.byteLength) throw Error('Release file checksum mismatch');
+  return raw;
+}
+
+export async function stageFile(bucket, id, key, bytes, contentType, encoding) {
+  const { files } = await loadRelease(bucket, id);
+  const entry = files.get(key);
+  if (!entry) throw Error('Release file checksum mismatch');
+  const raw = await rawBytes(bytes, entry, encoding);
+  if (raw.byteLength !== entry.bytes || await sha256(raw) !== entry.sha256)
+    throw Error('Release file checksum mismatch');
   const name = prefix(id) + 'files/' + key;
   const saved = await bucket.put(name, bytes, {
     onlyIf: absent,
-    sha256: entry.sha256,
-    customMetadata: { sha256: entry.sha256 },
-    httpMetadata: { contentType, cacheControl: 'no-cache' },
+    sha256: encoding ? await sha256(bytes) : entry.sha256,
+    customMetadata: { sha256: entry.sha256, rawBytes: String(entry.bytes), storedBytes: String(bytes.byteLength) },
+    httpMetadata: { contentType, ...(encoding ? { contentEncoding: encoding } : {}), cacheControl: 'no-cache' },
   });
   if (!saved && !matches(await bucket.head(name), entry)) throw Error('Immutable release file conflict');
 }
@@ -126,6 +183,10 @@ export async function activateRelease(bucket, id, expectedCurrent) {
   });
   if (!saved) throw Error('Active release changed');
   return id;
+}
+
+export async function activeReleaseId(bucket) {
+  return (await pointer(bucket))?.release ?? null;
 }
 
 // take one snapshot per request, do not mix the index of one release with another
