@@ -12,3 +12,6 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 
 
 - **Deployment guard (2026-12-14)**: only the main ref starts the deploy job; an upload that never ran cannot cause secret cleanup. Cleanup still runs after an attempted upload fails or is cancelled. Eight structural checks passed. No service worker change. Not done: CI on the new revision, no production deploy.
+
+
+- **AI usage accounting (2026-12-14)**: an invalid token count returned by the provider no longer reduces the monthly reservation, and an out-of-range cap turns the helper off. 18 focused helper checks passed, 5 checks added to `test:ai-budget`. No service worker change (server code only). Not done: full SQLite and Worker CI on this branch; AI remains off, no provider calls made.
