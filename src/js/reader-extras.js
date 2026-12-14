@@ -244,10 +244,6 @@
     var i = PRIORITY.indexOf(commentatorName(t));
     return i < 0 ? 99 : i;
   }
-  // some commentaries keep their chapters under the default node ("") next to an introduction; use that array
-  function chapters(node) {
-    return Array.isArray(node) ? node : node && Array.isArray(node['']) ? node[''] : null;
-  }
   function refreshCommentators() {
     var list = lib
         .commentaries(B.canonical)
@@ -319,15 +315,13 @@
     }
     body.appendChild(el('p', 'comment-note', 'Loading…'));
     var seg = B.active,
-      title = sel.value;
-    lib.book(title).then(
+      title = sel.value, section = B.section;
+    lib.commentaryChapter(title, item.i).then(
       function (rec) {
-        if (title !== sel.value || seg !== B.active) return; // the reader moved on
+        if (title !== sel.value || seg !== B.active || section !== B.section || panel.hidden) return;
         body.replaceChildren();
-        var heCh = chapters(rec.he),
-          enCh = chapters(rec.en);
-        var heNode = heCh ? heCh[item.i] : null,
-          enNode = enCh ? enCh[item.i] : null;
+        var heNode = rec.he,
+          enNode = rec.en;
         var he = flat(heNode && heNode[seg]),
           en = flat(enNode && enNode[seg]);
         body.appendChild(el('h3', 'comment-ref', commentatorName(title) + ' on ' + citeLabel()));
@@ -340,6 +334,7 @@
         body.appendChild(el('p', 'comment-credit', creditText(rec)));
       },
       function (err) {
+        if (title !== sel.value || seg !== B.active || section !== B.section || panel.hidden) return;
         body.replaceChildren();
         body.appendChild(
           el('p', 'comment-note', 'This commentary could not be loaded: ' + err.message)

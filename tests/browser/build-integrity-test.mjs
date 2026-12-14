@@ -64,6 +64,27 @@ ok(
   'and every daf file',
   fs.readdirSync(path.join(full, 'texts', 'daf')).length === srcFiles('daf')
 );
+// Compare generated shards with the final distributed book and its credit.
+for(const [label,dir] of [['strict',strict],['permissive',full]]) {
+  const names=JSON.parse(fs.readFileSync(path.join(dir,'texts','names.json'),'utf8'));
+  const rights=JSON.parse(fs.readFileSync(path.join(dir,'texts','rights-manifest.json'),'utf8'));
+  const chapters=node=>Array.isArray(node)?node:node&&Array.isArray(node[''])?node['']:null;
+  let count=0,valid=true;
+  for(const [title,files] of Object.entries(names.commentaryChapters||{})){
+    const slug=names.books[title],edition=rights.books[slug];
+    const rec=JSON.parse(fs.readFileSync(path.join(dir,'texts','b',slug+'.json'),'utf8'));
+    for(const [i,file] of files.entries()){
+      count++;
+      const p=path.join(dir,'texts','chapters',file),data=JSON.parse(fs.readFileSync(p,'utf8'));
+      const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+      if(!edition||edition.action==='withhold'||!file.endsWith('.'+sha(p)+'.json')||
+        !same(data.he,chapters(rec.he)?.[i]??null)||!same(data.en,chapters(rec.en)?.[i]??null)||
+        !same(data.heV,rec.heV)||!same(data.enV,rec.enV)||
+        (edition.action==='strip-en'&&(data.en!==null||data.enV))) valid=false;
+    }
+  }
+  ok(label+' commentary chapter shards retain exact verse structure and rights',valid&&count>0);
+}
 // Inspect the actual published HTML under both rights policies.
 for (const [label, dir] of [['strict', strict], ['permissive', full]]) {
   const html = fs.readFileSync(path.join(dir,'index.html'),'utf8');
