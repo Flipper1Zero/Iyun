@@ -1,6 +1,6 @@
-// journal logic: cleaning, saving, filtering, streak, run: node scripts/journal-test.mjs
+// journal logic: cleaning, saving, filtering, streak, run: node tests/unit/journal-test.mjs
 import { createRequire } from 'node:module';
-const J = createRequire(import.meta.url)('../journal.js');
+const J = createRequire(import.meta.url)('../../journal.js');
 let fail = 0;
 const ok = (n, c) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n);

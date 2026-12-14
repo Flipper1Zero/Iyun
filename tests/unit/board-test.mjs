@@ -1,6 +1,6 @@
-// board logic: cleaning, limits, undo, thinning, run: node scripts/board-test.mjs
+// board logic: cleaning, limits, undo, thinning, run: node tests/unit/board-test.mjs
 import { createRequire } from 'node:module';
-const B = createRequire(import.meta.url)('../board.js');
+const B = createRequire(import.meta.url)('../../board.js');
 let fail = 0;
 const ok = (n, c) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n);

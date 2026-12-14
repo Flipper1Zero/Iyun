@@ -1,7 +1,7 @@
-// worksheet builder: cleaning, limits, problems found before printing, text and answer key, cards to questions, run: node scripts/worksheet-test.mjs
+// worksheet builder: cleaning, limits, problems found before printing, text and answer key, cards to questions, run: node tests/unit/worksheet-test.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const W = require('../worksheet.js');
+const W = require('../../worksheet.js');
 let failed = 0;
 const ok = (name, cond, detail) => {
   console.log((cond ? '  ✓ ' : '  ✗ ') + name + (!cond && detail ? '  → ' + detail : ''));

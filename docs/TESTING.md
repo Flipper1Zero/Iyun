@@ -16,6 +16,10 @@
 | `npm run test:lexicon`                                                                           | dictionary builder rules and the tap-a-word card (fixtures only)                                              |
 | `test:jump`, `test:progress`, `test:search`, `test:packs`, `test:sheet-draft`, `test:typography` | their feature areas                                                                                           |
 
+## Test file layout
+
+New standalone unit suites belong in `tests/unit/`. The board, bechina, journal, lesson, worksheet and selftest suites have moved there; their `npm run test:*` commands are unchanged. The remaining suites still live in `scripts/` until their paths and helpers can be migrated together. CI checks both directories.
+
 ## Gaps no automated test can close (need a real device)
 
 1. **Touch selection on a phone.** Phrase notes use two taps (not long-press), which headless Chromium can exercise, but how it feels on a real phone is only covered by the checklist below (the owner reported the first checklist run passed).

@@ -15,3 +15,6 @@ All entries above describe draft-branch work, not merged or live changes. Human 
 
 
 - **AI usage accounting (2026-12-14)**: an invalid token count returned by the provider no longer reduces the monthly reservation, and an out-of-range cap turns the helper off. 18 focused helper checks passed, 5 checks added to `test:ai-budget`. No service worker change (server code only). Not done: full SQLite and Worker CI on this branch; AI remains off, no provider calls made.
+
+
+- **Test layout, first batch (2026-12-14)**: moved six standalone suites into `tests/unit/`, with their existing npm commands and CI syntax checks intact. All 145 assertions produced identical passing output before and after the move in a JS harness with module-path adapters. No public files or service worker changed. Not done: full Node and CI run on this revision, remaining suites, browser assets and build-script layout.

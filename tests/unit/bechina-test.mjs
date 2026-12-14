@@ -1,6 +1,6 @@
-// test preparation logic: cleaning, days left, plan, run: node scripts/bechina-test.mjs
+// test preparation logic: cleaning, days left, plan, run: node tests/unit/bechina-test.mjs
 import { createRequire } from 'node:module';
-const X = createRequire(import.meta.url)('../bechina.js');
+const X = createRequire(import.meta.url)('../../bechina.js');
 let fail = 0;
 const ok = (n, c, d) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n + (c ? '' : ' ' + (d || '')));

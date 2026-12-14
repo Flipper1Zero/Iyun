@@ -33,3 +33,6 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | FND-02 focused shared budget helper fixtures | 18/18 pass | Ran the proposed repository helper directly with synthetic values; previous code accepted negative, null, string and fractional counts and an infinite configured cap. SQLite and full Worker tests pending. No provider calls. |
+
+
+| 2026-12-14 | Unit test layout first batch | 145/145 passed before and after | Exact six test bodies and corresponding first-party modules evaluated in JS isolate with module-resolution, console and exit adapters. No full Node checkout or integration run. |
