@@ -134,6 +134,8 @@ jobs:
         run: npm run test:search-normalize
       - name: Reference resolver contract (FND-04)
         run: npm run test:ref-resolver
+      - name: Library retries and request deduplication
+        run: node tests/unit/library-cache-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)

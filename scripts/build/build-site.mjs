@@ -15,7 +15,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
-const CLIENT_ROOT = /^(?!server\.js$).+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/;
+// Root files are explicit too: temporary exports, debugging scripts and notes must not ship.
+const CLIENT_ROOT = ['manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js'];
 // dist files are hard links to the generated sources, so a file is never rewritten in place, it is unlinked first and written as a new file (copy on write), so the source keeps its bytes
 function writeDist(f, data) {
   fs.rmSync(f, { force: true });
@@ -45,11 +46,10 @@ function putDir(rel) {
   return n;
 }
 let files = 0;
-for (const f of fs.readdirSync(root))
-  if (fs.statSync(path.join(root, f)).isFile() && CLIENT_ROOT.test(f)) {
-    put(f);
-    files++;
-  }
+for (const f of CLIENT_ROOT) {
+  put(f);
+  files++;
+}
 for (const f of [...styleFiles, ...pageFiles, ...jsFiles]) {
   if (fs.existsSync(path.join(root, f))) throw Error('Duplicate browser source: ' + f);
   put(f);
