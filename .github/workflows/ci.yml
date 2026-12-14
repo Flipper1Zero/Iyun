@@ -21,7 +21,7 @@ jobs:
     outputs:
       full: ${{ steps.scope.outputs.full }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - id: scope
@@ -46,14 +46,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Cache downloaded source files
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
@@ -74,7 +74,7 @@ jobs:
       # saved even on failure so a retry doesn't re-download everything
       - name: Save downloaded source files (even if a later step fails)
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
@@ -88,7 +88,7 @@ jobs:
       - name: Pack the built library for the test jobs
         run: tar -cf "$RUNNER_TEMP/library.tar" texts dist annotations/index.json annotations/review-state.json scripts/name-resolution.json
       - name: Upload the built library
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: library
           path: ${{ runner.temp }}/library.tar
@@ -101,14 +101,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
@@ -205,21 +205,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Cache the Playwright browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -229,7 +229,7 @@ jobs:
         run: npm run test:ux
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-screenshots-1
           path: .smoke/
@@ -240,21 +240,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Cache the Playwright browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -280,7 +280,7 @@ jobs:
         run: npm run test:notes
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-screenshots-2
           path: .smoke/
@@ -291,21 +291,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Cache the Playwright browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -323,7 +323,7 @@ jobs:
         run: npm run test:themes
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-screenshots-3
           path: .smoke/
@@ -334,21 +334,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Cache the Playwright browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -408,7 +408,7 @@ jobs:
         run: npm run test:punctuation
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-screenshots-4
           path: .smoke/
@@ -419,21 +419,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: tar -xf "$RUNNER_TEMP/library/library.tar"
       - name: Cache the Playwright browser
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -467,7 +467,7 @@ jobs:
         run: npm run test:tools
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-screenshots-5
           path: .smoke/
