@@ -844,6 +844,7 @@
   }
   // resolves to the cloud object once we know whether a server and a signed-in user exist
   cloud.ready = (async () => {
+    if (/\/gemara\.html$/.test(location.pathname || '') && /(?:^|[?&])tour=1(?:&|$)/.test(location.search || '')) return resolveCloud();
     // ask the backend once per session, on a static host, remember that so other pages skip the failing request
     let cached = null;
     try {

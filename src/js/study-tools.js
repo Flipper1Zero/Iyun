@@ -1,6 +1,8 @@
 /* study tools for the daf reader, the drawer of tools and the panel that opens beside the text, most tools save to this browser localStorage, sign-in, ai answers, shared discussion and cross-device following are handled by cloud.js when it is loaded, and are skipped when it is not */
 (function () {
   'use strict';
+  // The guided reader uses its own temporary exercises, never the ordinary saved tools.
+  if (new URLSearchParams(location.search).get('tour') === '1' && /\/gemara\.html$/.test(location.pathname)) return;
   var reader = window.IYUN_READER;
   var cloud = window.IYUN_CLOUD;
   var $ = function (id) {

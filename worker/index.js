@@ -3,6 +3,7 @@ import progress from '../src/js/progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
+import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 const { isSyncKey } = stateKeys;
 import shiur from '../src/js/shiur.js';
 const enc = new TextEncoder();
@@ -1341,20 +1342,24 @@ const TYPES = {
   webmanifest: 'application/manifest+json',
   xml: 'application/xml; charset=utf-8',
 };
-// texts/names.json is the built library index, it is kept in memory for ten minutes per isolate, if r2 has no copy, the last one loaded is kept and served
+// keep the index with the release it belongs to, never use an old index for a new release
 let NAMES = null,
-  NAMES_AT = 0;
-async function libraryIndex(env) {
-  if (NAMES && Date.now() - NAMES_AT < 600000) return NAMES;
-  const o = await env.SITE.get('texts/names.json');
-  if (!o) return NAMES;
+  NAMES_AT = 0,
+  NAMES_RELEASE = null;
+async function libraryIndex(env, release) {
+  const id = release?.manifest.release ?? null;
+  if (NAMES && NAMES_RELEASE === id && (id || Date.now() - NAMES_AT < 600000)) return NAMES;
+  const o = release ? await releaseFile(env.SITE, release, 'texts/names.json') : await env.SITE.get('texts/names.json');
+  if (!o) return !id && NAMES_RELEASE === null ? NAMES : null;
   const raw =
     o.httpMetadata && o.httpMetadata.contentEncoding === 'gzip'
       ? o.body.pipeThrough(new DecompressionStream('gzip'))
       : o.body;
-  NAMES = await new Response(raw).json();
+  const names = await new Response(raw).json();
+  NAMES = names;
+  NAMES_RELEASE = id;
   NAMES_AT = Date.now();
-  return NAMES;
+  return names;
 }
 const stripHash = (f) => f.replace(/-[0-9a-f]{6}$/, '');
 const jsonHeaders = {
@@ -1363,8 +1368,8 @@ const jsonHeaders = {
   'access-control-allow-origin': '*',
 };
 // directory urls under /texts/ have no file behind them, so answer with a small json index instead of a 404
-async function textsIndex(key, env) {
-  const n = await libraryIndex(env);
+async function textsIndex(key, env, release) {
+  const n = await libraryIndex(env, release);
   if (!n) return null;
   if (key === 'texts/')
     return {
@@ -1433,30 +1438,34 @@ async function serveStatic(req, env) {
   }
   // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });
+  const release = await activeRelease(env.SITE);
+  const get = (name) => release
+    ? releaseFile(env.SITE, release, name, { onlyIf: req.headers })
+    : env.SITE.get(name, { onlyIf: req.headers });
   if (key === 'texts/' || key === 'texts/b/' || key === 'texts/daf/' || key === 'texts') {
-    const idx = await textsIndex(key === 'texts' ? 'texts/' : key, env);
+    const idx = await textsIndex(key === 'texts' ? 'texts/' : key, env, release);
     if (idx)
       return new Response(req.method === 'HEAD' ? null : JSON.stringify(idx), {
-        headers: { ...jsonHeaders, ...SECURITY },
+        headers: { ...jsonHeaders, ...SECURITY, ...(release ? { 'cache-control': 'no-cache' } : {}) },
       });
   }
   if (key.startsWith('s/') && key.length > 2) key = 'sheet.html'; // /s/<id> is a shared sheet
   if (key === '' || key.endsWith('/')) key += 'index.html';
-  let obj = await env.SITE.get(key, { onlyIf: req.headers });
+  let obj = await get(key);
   // /about -> about.html
   if (!obj && !/\.[a-z0-9]+$/i.test(key))
-    obj = await env.SITE.get(key + '.html', { onlyIf: req.headers });
+    obj = await get(key + '.html');
   // /texts/b/genesis.json -> the hashed filename it really lives under
   if (!obj) {
     const m = /^texts\/(b|daf)\/([a-z0-9-]+)\.json$/.exec(key);
     if (m) {
-      const n = await libraryIndex(env);
+      const n = await libraryIndex(env, release);
       const file =
         m[1] === 'b'
           ? n?.aliases?.[m[2]]
           : Object.values(n?.dafs || {}).find((f) => stripHash(f) === m[2]);
       if (file)
-        obj = await env.SITE.get('texts/' + m[1] + '/' + file + '.json', { onlyIf: req.headers });
+        obj = await get('texts/' + m[1] + '/' + file + '.json');
     }
   }
   if (!obj) {
@@ -1499,6 +1508,7 @@ async function upload(req, env) {
   const auth = req.headers.get('authorization') || '';
   if (!env.UPLOAD_KEY || !same(auth, 'Bearer ' + env.UPLOAD_KEY))
     return new Response('Not found', { status: 404 });
+  if (await activeReleaseId(env.SITE)) return fail(409, 'Use the release upload route.');
   const url = new URL(req.url),
     key = url.searchParams.get('key') || '';
   if (!key || key.includes('..') || key.startsWith('/') || key.startsWith('__'))
@@ -1532,6 +1542,34 @@ async function upload(req, env) {
   }
   return fail(405, 'Method not allowed.');
 }
+// the same one-off upload secret protects all release operations
+async function releaseUpload(req, env) {
+  const auth = req.headers.get('authorization') || '';
+  if (!env.UPLOAD_KEY || !same(auth, 'Bearer ' + env.UPLOAD_KEY))
+    return new Response('Not found', { status: 404 });
+  const params = new URL(req.url).searchParams;
+  const op = params.get('op'), id = params.get('release'), key = params.get('key');
+  if (op === 'active' && req.method === 'GET')
+    return json(200, { release: await activeReleaseId(env.SITE) });
+  if (op === 'manifest' && req.method === 'POST')
+    return json(200, { release: await stageManifest(env.SITE, await readReleaseJSON(req)) });
+  if (op === 'file' && req.method === 'GET')
+    return json(200, { present: await stagedFilePresent(env.SITE, id, key) });
+  if (op === 'file' && req.method === 'PUT') {
+    if (!key) return fail(400, 'Missing release file.');
+    const type = TYPES[key.split('.').pop().toLowerCase()] || 'application/octet-stream';
+    await stageFile(env.SITE, id, key, await readReleaseBody(req), type, params.get('enc') || undefined);
+    return json(200, { ok: true });
+  }
+  if (op === 'activate' && req.method === 'POST') {
+    const data = await readReleaseJSON(req, 4096);
+    if (!data || typeof data !== 'object') return fail(400, 'Invalid activation body.');
+    if (data.expectedCurrent !== null && typeof data.expectedCurrent !== 'string')
+      return fail(400, 'Missing expected active release.');
+    return json(200, { release: await activateRelease(env.SITE, id, data.expectedCurrent) });
+  }
+  return fail(400, 'Invalid release operation.');
+}
 // entry point, api calls, the upload hook and static files are routed from here
 export default {
   async fetch(req, env) {
@@ -1539,6 +1577,7 @@ export default {
     try {
       if (p.startsWith('/api/')) return await api(req, env);
       if (p === '/__upload') return await upload(req, env);
+      if (p === '/__release') return await releaseUpload(req, env);
       return await serveStatic(req, env);
     } catch (e) {
       if (!e.status) console.error('Error:', e.message);

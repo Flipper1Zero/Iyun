@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'iyun.reader.pane';
+  var demo = new URLSearchParams(location.search).get('tour') === '1';
   var PANES = [
     { id: 'gemara', label: 'Gemara', col: 'colMain' },
     { id: 'rashi', label: 'Rashi', col: 'colRashi' },
@@ -112,7 +113,7 @@
     if (document.body.dataset.pane === id) return;
     scroll[effective(visible())] = window.scrollY;
     cur = id;
-    if (remember) {
+    if (remember && !demo) {
       try {
         localStorage.setItem(KEY, id);
       } catch (e) {}
@@ -129,6 +130,7 @@
   var restored = false,
     saveTimer = 0;
   function savePos() {
+    if (demo) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       if (!dafId || !document.body.classList.contains('reading-mode')) return;
@@ -143,7 +145,7 @@
   window.addEventListener('scroll', savePos, { passive: true });
   // only the first daf after a load goes back to the saved spot, and only if its the same daf + same tab
   function restorePos() {
-    if (restored) return;
+    if (restored || demo) return;
     restored = true;
     if (/[?&]phrase=/.test(location.search)) return; // a shared phrase link scrolls to the phrase instead
     var p = null;
@@ -171,7 +173,7 @@
     setTimeout(refresh, 0);
   });
   function init() {
-    cur = stored();
+    cur = demo ? 'gemara' : stored();
     build();
     refresh();
     // rashi/tosafot fill in after the daf renders, so a tab that was empty can appear

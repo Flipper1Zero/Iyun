@@ -240,8 +240,10 @@
     // the reader only makes cards, the review page loads the full scheduler when its needed
     await load('chazarah.js');
     await load('study-tools.js');
+    window.dispatchEvent(new Event('iyun:tour-ready'));
   }
   main().catch(function (e) {
     fail(String(e.message || e));
+    window.dispatchEvent(new Event('iyun:tour-ready'));
   });
 })();

@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:chazarah && npm run test:release-manifest
+        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -126,6 +126,8 @@ jobs:
         run: npm run test:ai-budget
       - name: AI limits on the real Worker (wrangler local D1)
         run: npm run test:worker-ai
+      - name: Local Worker and R2 release checks
+        run: node tests/integration/worker-release-test.mjs
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
@@ -235,6 +237,8 @@ jobs:
         env:
           IYUN_PRODUCTION: '1'
           IYUN_RIGHTS_POLICY: allow-nc
+      - name: Measure production release capacity
+        run: node scripts/release/release-capacity.mjs
       - name: Public build runtime and coverage audit
         run: node tests/browser/runtime-audit.mjs
       - name: Upload screenshots
