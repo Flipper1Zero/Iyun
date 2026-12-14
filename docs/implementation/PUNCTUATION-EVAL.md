@@ -3,9 +3,9 @@
 Status: a rule-based baseline and the comparison tools exist. No punctuation model has been run, and nothing here is shipped.
 
 ## What was built
-- `scripts/punct-lib.mjs`: a rule-based baseline for sentence ends, question marks, quotation spans and paragraph breaks. The cue lists were written for this project and are not copied from any model. It does not predict commas.
-- `scripts/punct-eval.mjs`: compares the baseline with the existing punctuation layer for Berakhot. Bavli and Yerushalmi are reported separately.
-- `scripts/punct-compare.mjs`: makes a decision sheet of the places where two layers disagree, with the canonical words around each one, and builds a candidate layer from a reviewer's decisions. The candidate stays unreviewed until it is signed with `scripts/review-layer.mjs`.
+- `scripts/editorial/punct-lib.mjs`: a rule-based baseline for sentence ends, question marks, quotation spans and paragraph breaks. The cue lists were written for this project and are not copied from any model. It does not predict commas.
+- `scripts/editorial/punct-eval.mjs`: compares the baseline with the existing punctuation layer for Berakhot. Bavli and Yerushalmi are reported separately.
+- `scripts/editorial/punct-compare.mjs`: makes a decision sheet of the places where two layers disagree, with the canonical words around each one, and builds a candidate layer from a reviewer's decisions. The candidate stays unreviewed until it is signed with `scripts/editorial/review-layer.mjs`.
 - `text-layers.js`: the display layers in the reader (alternate vocalized edition, independent punctuation parts, abbreviation help). Words are anchored by their key plus a short hash of their letters, so a layer made for older text never attaches to a different word.
 
 ## Results (Berakhot, 125 amudim, 71,366 words, run locally)
