@@ -227,6 +227,8 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - name: Top bars, home page, Control Center and book reader layout
         run: npm run test:ux
+      - name: Public build runtime and coverage audit
+        run: node tests/browser/runtime-audit.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7

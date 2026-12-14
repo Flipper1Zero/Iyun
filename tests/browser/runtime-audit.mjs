@@ -1,0 +1,124 @@
+// report-only browser coverage and performance audit of the actual public build
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+import { freePort } from '../../scripts/lib/free-port.mjs';
+
+const port = await freePort();
+const origin = 'http://127.0.0.1:' + port;
+const data = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-audit-'));
+const server = spawn(process.execPath, ['server.js'], {
+  env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', IYUN_DATA_DIR: data, IYUN_SERVE_DIST: '1' },
+  stdio: 'ignore'
+});
+let browser;
+const reports = [], coverage = new Map();
+const pages = fs.readdirSync('dist').filter(f => f.endsWith('.html')).sort().map(f =>
+  f === 'gemara.html' ? f + '?tractate=Berakhot&daf=46a' :
+  f === 'book.html' ? f + '?name=Bereishit&category=Tanach&group=Torah&ref=1' : f);
+pages.push('gemara.html?tractate=Shabbat&daf=10b', 'book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=1');
+const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','daf-yomi.html']);
+const delay = ms => new Promise(r=>setTimeout(r,ms));
+function collect(entries, kind) {
+  for (const e of entries) {
+    if (!e.url.startsWith(origin + '/')) continue;
+    const url = new URL(e.url), name = url.pathname;
+    if (!/\.(js|css)$/.test(name) || !e.text) continue;
+    const key = kind + ':' + name;
+    const row = coverage.get(key) || {kind, path:name, sourceLength:e.text.length, ranges:[], samples:0};
+    if (row.sourceLength !== e.text.length) throw Error('Source changed during audit: ' + name);
+    row.ranges.push(...e.ranges.map(r=>[r.start,r.end]));
+    row.samples++;
+    coverage.set(key,row);
+  }
+}
+function union(ranges) {
+  let end = 0, covered = 0;
+  for (const [a,b] of ranges.sort((x,y)=>x[0]-y[0])) {
+    covered += Math.max(0,b-Math.max(a,end));
+    end = Math.max(end,b);
+  }
+  return covered;
+}
+try {
+  let ready = false;
+  for(let i=0;i<100;i++){
+    try { if((await fetch(origin+'/api/status')).ok){ready=true;break;} } catch {}
+    await delay(200);
+  }
+  if(!ready) throw Error('Audit server did not start');
+  browser = await chromium.launch();
+  for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+    for (const route of pages) {
+      const name = route.split('?')[0];
+      const runs = keyPages.has(name) ? 3 : 1;
+      for(let run=0;run<runs;run++){
+        const ctx = await browser.newContext({viewport, serviceWorkers:'block', reducedMotion:'reduce'});
+        try {
+          const page = await ctx.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(e.message));
+          // prevent external calls; audit local assets only
+          await ctx.route('**/*',route=>route.request().url().startsWith(origin+'/') ? route.continue() : route.abort());
+          await page.addInitScript(()=>{
+            window.auditMetrics={lcp:null,cls:0,longTasks:0,longTaskMs:0};
+            for(const type of ['largest-contentful-paint','layout-shift','longtask']){
+              try { new PerformanceObserver(list=>{
+                for(const e of list.getEntries()){
+                  if(type==='largest-contentful-paint') window.auditMetrics.lcp=e.startTime;
+                  if(type==='layout-shift'&&!e.hadRecentInput) window.auditMetrics.cls+=e.value;
+                  if(type==='longtask'){window.auditMetrics.longTasks++;window.auditMetrics.longTaskMs+=e.duration;}
+                }
+              }).observe({type,buffered:true}); } catch {}
+            }
+          });
+          // timings are taken before enabling instrumented coverage; coverage is a separate pass
+          const response=await page.goto(origin+'/'+route,{waitUntil:'load',timeout:30000});
+          if(!response?.ok()) throw Error('Non-successful route '+route);
+          let contentReady=null;
+          if(name==='gemara.html') { await page.waitForSelector('#colMain .w'); contentReady=await page.evaluate(()=>performance.now()); }
+          if(name==='book.html') { await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0); contentReady=await page.evaluate(()=>performance.now()); }
+          await page.waitForTimeout(1000);
+          const metrics=await page.evaluate(()=>{
+            const n=performance.getEntriesByType('navigation')[0], resources=performance.getEntriesByType('resource');
+            return {...window.auditMetrics, domContentLoaded:n.domContentLoadedEventEnd, load:n.loadEventEnd, ttfb:n.responseStart,
+              fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,
+              requests:resources.length, transferBytes:resources.reduce((s,r)=>s+r.transferSize, n.transferSize),
+              decodedBytes:resources.reduce((s,r)=>s+r.decodedBodySize,n.decodedBodySize)};
+          });
+          reports.push({route,width:viewport.width,run,contentReady,metrics,errors});
+          console.log(JSON.stringify({route,width:viewport.width,run,contentReady,metrics,errors}));
+          if(run===0){
+            await page.coverage.startJSCoverage({resetOnNavigation:false});
+            await page.coverage.startCSSCoverage({resetOnNavigation:false});
+            await page.reload({waitUntil:'load'});
+            if(name==='gemara.html') await page.waitForSelector('#colMain .w');
+            if(name==='book.html') await page.waitForFunction(()=>document.getElementById('bookText')?.textContent.trim().length>0);
+            // sample actual interactions without signing in or writing study data
+            if(name==='index.html'){
+              await page.evaluate(()=>window.IYUN_OPEN_SEARCH?.('Berakhot'));
+              await page.waitForTimeout(300);
+              await page.evaluate(()=>document.getElementById('searchClose')?.click());
+              await page.evaluate(()=>window.IYUN_OPEN_LIBRARY?.('Talmud'));
+            }
+            if(name==='gemara.html') await page.evaluate(()=>window.IYUN_READER?.goSegment(1));
+            await page.waitForTimeout(500);
+            collect(await page.coverage.stopJSCoverage(),'js');
+            collect(await page.coverage.stopCSSCoverage(),'css');
+          }
+        } finally { await ctx.close(); }
+      }
+    }
+  }
+} finally {
+  if(browser) await browser.close();
+  server.kill();
+  fs.rmSync(data,{recursive:true,force:true});
+  const assets=[...coverage.values()].map(({ranges,...r})=>({...r,coveredLength:union(ranges)})).sort((a,b)=>(b.sourceLength-b.coveredLength)-(a.sourceLength-a.coveredLength));
+  fs.mkdirSync('.smoke',{recursive:true});
+  fs.writeFileSync('.smoke/runtime-audit.json',JSON.stringify({commit:process.env.GITHUB_SHA||null,scope:'local public build; cold contexts; sampled interactions; source lengths in UTF-16 units, not network bytes',reports,assets},null,2));
+  console.log('Audit artifact: .smoke/runtime-audit.json; '+reports.length+' timing samples; '+assets.length+' covered assets');
+  console.log('Largest observed unused source ranges (not deletion candidates):',JSON.stringify(assets.slice(0,15)));
+}
