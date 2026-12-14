@@ -330,7 +330,19 @@ if (rights) {
 fs.rmSync(path.join(dist,'texts','daf-shards'),{recursive:true,force:true});
 if (['1','all'].includes(process.env.IYUN_DAF_SHARDS)) {
   if (!PRODUCTION || !rights) throw Error('Daf shards require a production rights-filtered build');
-  console.log('Daf shard runtime pilot:',buildDafShards(dist,process.env.IYUN_DAF_SHARDS==='all'),'daf files');
+  const all = process.env.IYUN_DAF_SHARDS === 'all';
+  console.log('Daf shards:',buildDafShards(dist,all),'daf files');
+  // A release containing every shard can use them on normal reader links.
+  // The small pilot remains query-only, and ordinary builds keep the legacy reader.
+  if (all) {
+    const reader = path.join(dist,'gemara.html');
+    const html = fs.readFileSync(reader,'utf8');
+    if (!html.includes('</head>')) throw Error('Missing reader head');
+    writeDist(reader,html.replace('</head>','<meta name="iyun-daf-shards" content="all">\n</head>'));
+    // The offline pack must match the actual distributed reader, including its mode.
+    const packs = path.join(dist,'texts','packs.json');
+    if (fs.existsSync(packs)) writeDist(packs,JSON.stringify(buildPackList(dist)));
+  }
 }
 if (!texts) console.warn('WARNING: texts/ is missing. Run: npm run build');
 console.log(
