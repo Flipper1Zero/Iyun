@@ -72,3 +72,12 @@ No tests have been executed independently on the complete repository in this env
 ## Deployment guard follow-up (2026-12-14)
 
 CI run 540 on 4c70861 passed all nine jobs (changes, library, unit, five browser shards and aggregate build). During final review, the main-only step guard still allowed the unconditional cleanup step to run after rejecting another ref. Move the guard to the job and run cleanup only when the upload step actually ran, including failure or cancellation. Eight structural checks passed; CI on this correction is pending. No workflow dispatched and no secret accessed or changed.
+
+
+## Source layout (2026-12-14)
+
+The organization draft moves 101 existing suites, 17 build scripts and 24 stylesheets. Existing public URL keys and 175 precache fingerprints match the Git tree, including the 24 unchanged stylesheet blobs. `scripts/lib/client-paths.cjs` maps only enumerated styles from the source root, not arbitrary public paths; distribution files remain flat. A regression suite and CI gate were added. Full integration CI is still required. Other frontend files and editorial/deployment helpers remain in their prior locations.
+
+The draft now also separates all 36 HTML pages and 106 browser JS modules into `src/pages/` and `src/js/`. The root holds only the server, service worker and project configuration/metadata. The build and development server use an explicit source map, while public URLs remain unchanged. No direct npm dependency is unused (axe-core, Playwright and Wrangler all have consumers). No nonempty duplicate Git blobs were found in the post-maintenance tree. This is not a proof of semantic dead-code absence.
+
+Development scripts are now grouped under `scripts/build`, `scripts/editorial`, `scripts/lib`, `scripts/maintenance` and `scripts/release`, with configuration/fixtures kept at their existing stable paths. The 20 root files are governance, configuration, service worker and server, not flat browser application modules. All moves are pending full CI; historical documentation can refer to paths that existed at the time.

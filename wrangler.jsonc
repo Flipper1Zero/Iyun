@@ -1,6 +1,6 @@
 {
   // One Worker: /api/* is the API (D1 + Durable Objects); everything else is served from the R2 bucket SITE,
-  // which scripts/upload-site.mjs fills from dist/ (built by scripts/build-site.mjs).
+  // which scripts/release/upload-site.mjs fills from dist/ (built by scripts/build/build-site.mjs).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "orbitdodge-mercava",
   "main": "worker/index.js",

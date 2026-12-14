@@ -1,6 +1,6 @@
 # Data layout (for people building on Iyun's texts)
 
-Iyun serves its library as plain static JSON, so any tool can read it without a key or an API. This page describes the files as they are built by `npm run build` (see `scripts/build-*.mjs`). It was written from the real build output on 2026-12-07; field names are the ones in the files. Texts keep the licenses and credits recorded in `NOTICE.md` and in each file's own `sources` / `credit` fields.
+Iyun serves its library as plain static JSON, so any tool can read it without a key or an API. This page describes the files as they are built by `npm run build` (see `scripts/build/`). It was written from the real build output on 2026-12-07; field names are the ones in the files. Texts keep the licenses and credits recorded in `NOTICE.md` and in each file's own `sources` / `credit` fields.
 
 Nothing here is a stability promise: the layout can change between releases, so read `sw.js` (`VERSION`) or the build date in `texts/names.json` (`generated`) if you cache.
 

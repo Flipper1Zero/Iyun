@@ -1,0 +1,313 @@
+// the citation flow a student uses to reach an assigned daf: home search resolves "Berachos 46a" in every spelling, the link opens that daf, reload keeps it, Back/Forward walk between dapim, a daf or section that does not exist says so, and other texts keep their own numbering run: node tests/browser/cite-test.mjs (needs the built library + playwright, like the smoke test)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+import { freePort } from '../../scripts/lib/free-port.mjs';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm install && npx playwright install chromium');
+  process.exit(1);
+}
+let failed = 0,
+  total = 0;
+function ok(name, condition, detail = '') {
+  total++;
+  if (!condition) failed++;
+  console.log((condition ? '  ✓ ' : '  ✗ ') + name + (!condition && detail ? '  → ' + detail : ''));
+}
+const PORT = await freePort(),
+  BASE = 'http://127.0.0.1:' + PORT,
+  data = fs.mkdtempSync(path.join(os.tmpdir(), 'cite-'));
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: root,
+  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+  stdio: 'ignore',
+});
+for (let i = 0; i < 50; i++) {
+  try {
+    if ((await fetch(BASE + '/api/status')).ok) break;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 200));
+}
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    serviceWorkers: 'block',
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const search = async (q) => {
+    await page.goto(BASE + '/index.html');
+    await page.click('#searchToggle');
+    await page.fill('#searchInput', q);
+    await page.waitForTimeout(1200);
+    return page.$$eval('#searchResults [role=option]', (a) =>
+      a.map((x) => ({ href: x.getAttribute('href'), text: x.innerText }))
+    );
+  };
+  const where = () =>
+    page.evaluate(() => {
+      const p = new URLSearchParams(location.search);
+      return p.get('tractate') + ' ' + p.get('daf');
+    });
+  const head = () => page.evaluate(() => document.querySelector('#headDaf')?.innerText || '');
+
+  console.log('citation search');
+  for (const q of ['Berachos 46a', 'Berakhot 46a', 'Brachot 46a', 'ברכות מו ע״א', 'ברכות מו ע"א']) {
+    const r = await search(q);
+    ok(
+      `"${q}" offers the daf first`,
+      r[0]?.href === 'gemara.html?tractate=Berakhot&daf=46a',
+      JSON.stringify(r[0])
+    );
+  }
+  const alone = await search('ברכות');
+  ok(
+    'Hebrew tractate name alone surfaces the Bavli tractate first',
+    alone[0]?.href === 'gemara.html?tractate=Berakhot&daf=2a',
+    JSON.stringify(alone[0])
+  );
+  ok(
+    'and the other Brachot books stay listed with their kind',
+    alone.some((x) => /Mishnah/.test(x.text)) && alone.some((x) => /Yerushalmi/.test(x.text))
+  );
+  const bad = await search('Berachos 99a');
+  ok(
+    'a daf that does not exist is explained, with a way forward',
+    /no 99a/.test(await page.textContent('#searchResults')) &&
+      /gemara\.html\?tractate=Berakhot&daf=2a/.test(bad[0]?.href || ''),
+    JSON.stringify(bad[0])
+  );
+  await search('zzzqq');
+  ok(
+    'no results says so and still offers the full-text search',
+    /No book matches/.test(await page.textContent('#searchHint')) &&
+      (await page.$$('#searchResults [role=option]')).length === 1
+  );
+  const mish = await search('Brachot 1');
+  ok(
+    'a Mishnah-style cite does not hide the Mishnah book',
+    mish.some((x) => /category=Mishnah/.test(x.href))
+  );
+
+  console.log('chapter and verse cites in the other books');
+  const gen = await search('Genesis 1:3');
+  ok(
+    '"Genesis 1:3" goes to Bereishit chapter 1, verse 3',
+    gen[0]?.href === 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=1&seg=3',
+    JSON.stringify(gen[0])
+  );
+  await page.click('#searchResults [role=option]');
+  await page.waitForSelector('.verse');
+  await page.waitForTimeout(600);
+  const sel = await page.evaluate(() => [
+    document.querySelector('h1')?.innerText,
+    [...document.querySelectorAll('.w.selected, .verse .selected')].map(
+      (w) => w.closest('.verse').dataset.segment
+    )[0],
+  ]);
+  ok(
+    'the book opens on that chapter with verse 3 picked',
+    /BEREISHIT 1$/.test(sel[0]) && sel[1] === '2',
+    JSON.stringify(sel)
+  );
+  const heb = await search('תהילים כג');
+  ok(
+    'a Hebrew chapter ("תהילים כג") goes to Tehillim 23',
+    heb[0]?.href === 'book.html?name=Tehillim&category=Tanach&group=Ketuvim&ref=23',
+    JSON.stringify(heb[0])
+  );
+  const mc = await search('Mishnah Brachot 2');
+  ok(
+    '"Mishnah Brachot 2" is a Mishnah chapter, not a mistyped daf',
+    mc[0]?.href === 'book.html?name=Brachot&category=Mishnah&group=Zeraim&ref=2' &&
+      !/no 1a|runs from/.test(await page.textContent('#searchResults')),
+    JSON.stringify(mc[0])
+  );
+  const sam = await search('1 Samuel 3');
+  ok(
+    '"1 Samuel 3" is Shmuel I',
+    /name=Shmuel%20I&/.test(sam[0]?.href || ''),
+    JSON.stringify(sam[0])
+  );
+
+  const hd = await search('ברכות מו');
+  ok(
+    '"ברכות מו" is daf 46a, not a Mishnah chapter 46',
+    hd[0]?.href === 'gemara.html?tractate=Berakhot&daf=46a' &&
+      !hd.some((x) => /chapter 46/.test(x.text)),
+    JSON.stringify(hd[0])
+  );
+  const gm = await search('גמרא');
+  ok(
+    'a short Hebrew word does not fuzzy-match an unrelated book',
+    !gm.some((x) => /Tevat Gome|תיבת גמא/.test(x.text)),
+    JSON.stringify(gm.slice(0, 2))
+  );
+
+  console.log('opening and moving');
+  await search('Berachos 46a');
+  await page.click('#searchResults [role=option]');
+  await page.waitForSelector('#colMain .w');
+  ok(
+    'the link opens 46a',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו.',
+    await where()
+  );
+  await page.reload();
+  await page.waitForSelector('#colMain .w');
+  ok('reload stays on 46a', (await where()) === 'Berakhot 46a');
+  await page.goto(BASE + '/gemara.html?tractate=Berachos&daf=46a');
+  await page.waitForSelector('#colMain .w');
+  ok(
+    'a direct link with another spelling opens the same daf, address bar corrected',
+    (await where()) === 'Berakhot 46a' && (await head()) === 'מו.',
+    await where()
+  );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=45b');
+  await page.waitForSelector('#colMain .w');
+  await page.click('#railNext');
+  await page.waitForTimeout(600);
+  ok('45b then next goes to 46a', (await where()) === 'Berakhot 46a');
+  await page.click('#railNext');
+  await page.waitForTimeout(600);
+  ok('and on to 46b', (await where()) === 'Berakhot 46b');
+  await page.goBack();
+  await page.waitForTimeout(600);
+  ok('Back returns to 46a', (await where()) === 'Berakhot 46a' && (await head()) === 'מו.');
+  await page.goBack();
+  await page.waitForTimeout(600);
+  ok(
+    'Back again returns to 45b, the head shows the colon for amud b',
+    (await where()) === 'Berakhot 45b' && (await head()) === 'מה:'
+  );
+  await page.goForward();
+  await page.waitForTimeout(600);
+  ok('Forward goes to 46a', (await where()) === 'Berakhot 46a');
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=99a');
+  await page.waitForSelector('#colMain .w');
+  ok(
+    'a daf link out of range says so instead of silently opening another',
+    /99a is not in this edition/.test(await page.textContent('#toast'))
+  );
+
+  console.log('picker shows where a chapter starts');
+  await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=20b');
+  await page.waitForSelector('#colMain .w');
+  const opts = await page.$$eval('#dafPicker option', (o) => o.map((x) => x.textContent));
+  ok(
+    'a daf that opens a chapter says so in the picker, the next one does not',
+    opts.includes('Shabbat 20b · new chapter: במה') && opts.includes('Shabbat 21a'),
+    JSON.stringify(opts.slice(36, 40))
+  );
+
+  console.log('a shared phrase link');
+  const strip = () =>
+    page.evaluate(() =>
+      document.querySelector('#xlText .xl-meta, #xlText')?.innerText.replace(/\s+/g, ' ')
+    );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=5');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    '?phrase=5 opens on the 5th phrase',
+    /guest asks that the host avoid shame/.test(await strip()),
+    await strip()
+  );
+  await page.click('#colMain .w >> nth=100');
+  await page.waitForTimeout(400);
+  const tapped = await page.evaluate(() => new URLSearchParams(location.search).get('phrase'));
+  ok('tapping another phrase puts its number in the address', tapped === '4', tapped);
+  await page.reload();
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(1000);
+  ok(
+    'a reload keeps that phrase',
+    /Yohanan says the host breaks bread/.test(await strip()),
+    await strip()
+  );
+  await page.click('#railNext');
+  await page.waitForTimeout(600);
+  ok(
+    'the next daf does not carry the phrase number over',
+    !(await page.evaluate(() => location.search.includes('phrase')))
+  );
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=46a&phrase=99');
+  await page.waitForSelector('#colMain .w');
+  await page.waitForTimeout(800);
+  ok('a phrase that does not exist says so', /no phrase 99/.test(await page.textContent('#toast')));
+
+  console.log('recently opened');
+  // earlier checks opened other dapim, in the old list and in the reading history that the home page now reads
+  await page.evaluate(() => {
+    localStorage.removeItem('iyun.recent.v1');
+    localStorage.removeItem('iyun.reading-history.v1');
+  });
+  for (const d of ['2a', '46a', '47b']) {
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=' + d);
+    await page.waitForSelector('#colMain .w');
+    await page.waitForTimeout(300);
+  }
+  await page.goto(BASE + '/index.html');
+  await page.waitForSelector('.recent-row a');
+  const recent = await page.$$eval('.recent-row a', (a) =>
+    a.map((x) => [x.textContent, x.getAttribute('href')])
+  );
+  ok(
+    'home lists the dapim opened before the one it offers to continue, newest first',
+    JSON.stringify(recent.map((r) => r[0])) === JSON.stringify(['Berakhot 46a', 'Berakhot 2a']) &&
+      /Berakhot 47b/.test(await page.textContent('.resume-card')),
+    JSON.stringify(recent)
+  );
+  await page.click('.recent-row a');
+  await page.waitForSelector('#colMain .w');
+  ok('a recent link opens that daf', (await where()) === 'Berakhot 46a', await where());
+
+  console.log('other texts keep their own numbering');
+  const book = async (q) => {
+    await page.goto(BASE + '/book.html?' + q);
+    await page.waitForTimeout(1500);
+    return page.evaluate(() => ({
+      h1: document.querySelector('h1')?.innerText || '',
+      note: document.getElementById('refNotice')?.innerText || '',
+    }));
+  };
+  let r = await book('name=Brachot&category=Mishnah&group=Zeraim&ref=2');
+  ok('Mishnah Brachot ref 2 is chapter 2', /BRACHOT 2$/.test(r.h1) && !r.note, JSON.stringify(r));
+  r = await book('name=Brachot&category=Mishnah&group=Zeraim&ref=46a');
+  ok(
+    'a Bavli daf is not forced onto Mishnah: it says there is no such section',
+    /no section/.test(r.note) && /BRACHOT 1$/.test(r.h1),
+    JSON.stringify(r)
+  );
+  r = await book('name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=46a');
+  ok('nor onto the Yerushalmi', /no section/.test(r.note), JSON.stringify(r));
+  r = await book('name=Bereishit&category=Tanach&ref=99');
+  ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
+  r = await book('name=Siddur%20Ashkenaz&category=Tefilla');
+  ok(
+    'Siddur opens on a named prayer, not a daf',
+    /Modeh Ani/i.test(r.h1) && !r.note,
+    JSON.stringify(r)
+  );
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+} catch (e) {
+  ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
+} finally {
+  await browser.close();
+  srv.kill();
+  fs.rmSync(data, { recursive: true, force: true });
+}
+console.log('\n' + (failed ? failed + ' failed, ' : 'All ') + total + ' checks passed');
+process.exit(failed ? 1 : 0);

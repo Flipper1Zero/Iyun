@@ -7,10 +7,11 @@ const http = require('node:http'),
   zlib = require('node:zlib');
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
-const { mergeStateValue } = require('./progress.js');
+const { mergeStateValue } = require('./src/js/progress.js');
 const budget = require('./worker/ai-budget.js');
 const { isSyncKey } = require('./worker/state-keys.js');
-const shiur = require('./shiur.js');
+const { clientPath } = require('./scripts/lib/client-paths.cjs');
+const shiur = require('./src/js/shiur.js');
 const scrypt = promisify(crypto.scrypt),
   root = __dirname,
   host = process.env.HOST || '127.0.0.1',
@@ -1545,7 +1546,7 @@ function staticFile(req, res, url) {
     decoded += '.html'; // so /about works without the extension
   else if (libraryPaths.has(decoded)) return sendLibraryListing(res, decoded);
   if (isBlockedPath(decoded)) return error(res, 404, 'Not found.');
-  const file = path.resolve(staticRoot, '.' + decoded);
+  const file = publicOnly ? path.resolve(staticRoot, '.' + decoded) : clientPath(staticRoot, decoded);
   // stop path traversal out of the project folder
   if (!file.startsWith(staticRoot + path.sep)) return error(res, 404, 'Not found.');
   // Refuse symlinks that escape the public tree.

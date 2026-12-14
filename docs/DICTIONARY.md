@@ -9,8 +9,8 @@ The owner chose to use Sefaria's Jastrow. The Deploy workflow now runs the two c
 ## How to get the real dictionary
 
 ```bash
-node scripts/fetch-jastrow.mjs --out jastrow-entries.jsonl
-node scripts/build-lexicon.mjs jastrow-entries.jsonl
+node scripts/build/fetch-jastrow.mjs --out jastrow-entries.jsonl
+node scripts/build/build-lexicon.mjs jastrow-entries.jsonl
 ```
 
 Then `npm run build:site` (or the usual `npm run build`, and re-run the second command after it, since `npm run build` rewrites `names.json`) and deploy as usual. Both steps need only Node, no packages. The first one:

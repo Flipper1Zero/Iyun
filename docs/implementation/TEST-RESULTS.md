@@ -35,7 +35,24 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 | 2026-12-14 | FND-02 focused shared budget helper fixtures | 18/18 pass | Ran the proposed repository helper directly with synthetic values; previous code accepted negative, null, string and fractional counts and an infinite configured cap. SQLite and full Worker tests pending. No provider calls. |
 
 
+| 2026-12-14 | Unit test layout first batch | 145/145 passed before and after | Exact six test bodies and corresponding first-party modules evaluated in JS isolate with module-resolution, console and exit adapters. No full Node checkout or integration run. |
+
+| 2026-12-14 | Unit test layout second batch | 403/403 passed before and after | Exact first-party test bodies and modules with module-resolution and process/console adapters; includes calendar, glossary, words, zmanim and verb drill. 16 browser moves checked by reversible source comparison, not browser execution. |
+
+| 2026-12-14 | Remaining test relocation | 70/70 reversible source comparisons | All 101 suites in tests/, 98 npm test/smoke command paths verified in Git tree. Not executed in Node or Chromium locally; CI pending. Prior 548 harness assertions retained. |
+
+
 | 2026-12-14 | FND-01 shared key validator and state handler fixtures | 107/107 passed | Evaluated the actual Node and Worker state handler source with synthetic database adapters. Previous handlers accepted reserved owner keys. No real database, production request or full integration suite used. |
+
+| 2026-12-14 | Build script relocation | 17 reversible comparisons | Root resolution and internal module/command references updated. Full library, Node and browser CI pending. |
+
+| 2026-12-14 | Stylesheet source layout | 24 byte-identical renames | Git blob hashes match every recorded public stylesheet fingerprint; regression suite added for source and dist path resolution. Full Node/Chromium CI pending. |
+
+| 2026-12-14 | Page source layout | 36 byte-identical renames | Public page URL and mapped fingerprints preserved; existing metadata and duplicate-ID checks use new paths. Full CI pending. |
+
+| 2026-12-14 | Browser source directory migration | 106 byte-identical JS renames; 151 source-reference scans | Module paths, dynamic lookups, and URL mapping changed; full Node/Worker/browser CI not run locally. |
+
+| 2026-12-14 | Development tool directories | 34 additional moves, 160 source/config files scanned | Verified source paths and npm references; full syntax, build and Chromium CI pending. |
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |

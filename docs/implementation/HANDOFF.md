@@ -26,7 +26,7 @@ The Worker (limiter + budget) is tested against the real Worker code on local D1
 These are unverified audit observations. Reproduce each before changing the implementation.
 - chazarah.js migrate(): a deleted legacy card may come back on every load, because the tombstone is compared with the migration time (one script run found it, not yet confirmed in a browser).
 - gemara.js: `D.translations` is read without a fallback in several places, a daf with the list stripped by the rights gate may throw there (the loader normalizes it, so check that every path goes through the loader).
-- scripts/build-search-index.mjs writeIndex(): comment and code disagree about when the old index folder is removed.
+- scripts/build/build-search-index.mjs writeIndex(): comment and code disagree about when the old index folder is removed.
 - offline-packs.js: removing an offline copy has no error handler, the button can stay disabled after a failed removal.
 - cloud.js restorePrivate(): spill files ending in `.guest` are kept but never restored.
 - worker/index.js: a teacher can still delete a grade while GRADES_ENABLED is off (only PUT is gated), this only removes data so it may be intended.

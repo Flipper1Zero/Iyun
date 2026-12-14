@@ -46,7 +46,7 @@ Source of truth for requirements, acceptance criteria and tests: the Master Plan
 
 | ID | Pri | Deps | Existing | Status |
 |---|---|---|---|---|
-| RES-01 Related Sources / Mareh Mekomos | P1 | FND-04, rights | commentary index, reader-more-commentaries | Partially verified | `related.js` (CSV parse, typed edges, inverse/duplicate handling, unknown types), `scripts/build-related.mjs` (gated on `scripts/links-source.json`, nothing ships until approved), reader panel `related-panel.js`; `test:related` 24, `test:related-ui`. Only a hand-written fixture used; real Sefaria links data not imported (owner approval needed, repo and dataset card are both GPL-3.0, see LICENSING-RESEARCH.md) |
+| RES-01 Related Sources / Mareh Mekomos | P1 | FND-04, rights | commentary index, reader-more-commentaries | Partially verified | `related.js` (CSV parse, typed edges, inverse/duplicate handling, unknown types), `scripts/build/build-related.mjs` (gated on `scripts/links-source.json`, nothing ships until approved), reader panel `related-panel.js`; `test:related` 24, `test:related-ui`. Only a hand-written fixture used; real Sefaria links data not imported (owner approval needed, repo and dataset card are both GPL-3.0, see LICENSING-RESEARCH.md) |
 | RES-02 Mishnah Map (Bekiut) | P2 | FND-04, license | none | Not started; derived-data license unverified |
 | RES-03 Concordance / Phrase Explorer / abbreviations | P2 | RDR-04 | `glossary.js` | Existing, limited |
 | RES-04 Tanna/Amora Explorer | P3 | rights | none | Not started |

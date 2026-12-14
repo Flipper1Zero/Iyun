@@ -18,7 +18,7 @@ The Hebrew text is never edited by any of this. Only the status fields of an ann
 
 ## Recording a machine-assisted check
 
-1. get the daf's draft + Hebrew: `node scripts/annotation-view.mjs` (or open it on `review.html?tractate=Yoma&daf=77a`)
+1. get the daf's draft + Hebrew: `node scripts/editorial/annotation-view.mjs` (or open it on `review.html?tractate=Yoma&daf=77a`)
 2. have the AI check each range against the Hebrew and write a result file
 
 ```json

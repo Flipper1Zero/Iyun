@@ -16,6 +16,10 @@
 | `npm run test:lexicon`                                                                           | dictionary builder rules and the tap-a-word card (fixtures only)                                              |
 | `test:jump`, `test:progress`, `test:search`, `test:packs`, `test:sheet-draft`, `test:typography` | their feature areas                                                                                           |
 
+## Test file layout
+
+Use the existing npm commands from the repository root. All 102 test suites now live under `tests/`: 37 standalone unit suites, 54 browser suites, and 11 integration suites. CI syntax-checks each directory and keeps the existing test commands and jobs. Development tools are grouped by purpose under `scripts/`; fixtures and configuration remain there.
+
 ## Gaps no automated test can close (need a real device)
 
 1. **Touch selection on a phone.** Phrase notes use two taps (not long-press), which headless Chromium can exercise, but how it feels on a real phone is only covered by the checklist below (the owner reported the first checklist run passed).
