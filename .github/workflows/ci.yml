@@ -290,24 +290,34 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
+        id: browser2_ready
         run: npx --no-install playwright install --with-deps chromium
       - name: Smoke tests
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run smoke
       - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:overflow
       - name: Learning progress (resume, checklist, sync between devices)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:progress
       - name: Search across every tractate, from the keyboard
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:search
       - name: Offline tractates
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:packs
       - name: Reader display layers (nikud edition, punctuation parts)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:layers-ui
       - name: Two tabs, session changes and storage pressure in a real browser
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:multitab
       - name: Build integrity (sources untouched, checksums, no rights leaks)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:notes
       - name: Upload screenshots
         if: always()

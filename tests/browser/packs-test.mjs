@@ -517,16 +517,8 @@ try {
   console.log('Library page');
   await page.goto(SITE + '/index.html');
   await page.click('#menuToggle');
-  await page.evaluate(() =>
-    [...document.querySelectorAll('#libraryTabs button')]
-      .find((b) => b.textContent.includes('Talmud'))
-      .click()
-  );
-  await page.evaluate(() =>
-    [...document.querySelectorAll('.book-button')]
-      .find((b) => b.textContent.startsWith('Shabbat'))
-      .click()
-  );
+  await page.locator('#libraryTabs button').filter({hasText: 'Talmud'}).click();
+  await page.locator('.book-button').filter({hasText: /^Shabbos(?:\s|$)/}).click();
   const shabbatTotal = Packs.formatBytes(packList.tractates.Shabbat.bytes + packList.sharedBytes);
   await page
     .waitForFunction(
