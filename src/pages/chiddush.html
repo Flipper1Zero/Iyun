@@ -33,7 +33,7 @@
       <h1>Chiddush builder</h1>
       <p>
         Write down a question, the answers you considered and your own idea, one part at a time. Everything here
-        is your own writing and stays on this device. The site does not write or check any of it.
+        is your own writing and stays on this device unless you choose to copy it into a source sheet. The site does not write or check any of it.
       </p>
       <p id="cd-summary" role="status"></p>
       <ul id="cd-list" class="cd-list"></ul>
@@ -73,8 +73,10 @@
           <button type="button" class="btn secondary" id="cd-new">Start a new one</button>
           <button type="button" class="btn secondary" id="cd-copy">Copy as text</button>
           <button type="button" class="btn secondary" id="cd-download">Download as text</button>
+          <button type="button" class="btn secondary" id="cd-sheet">Add to source sheet draft</button>
           <button type="button" class="btn secondary" id="cd-delete">Delete</button>
         </p>
+        <p class="small muted">Adding to a source sheet copies your writing into Notes, which may sync to your signed-in account. It does not publish anything. <a href="notes.html#sheet">Open source sheet draft</a>.</p>
         <p id="cd-msg" role="status"></p>
       </form>
     </main>
@@ -87,6 +89,7 @@
     <script src="book-cite.js"></script>
     <script src="library.js"></script>
     <script src="ref-resolver.js"></script>
+    <script src="sheet-draft.js"></script>
     <script src="chiddush.js"></script>
     <script src="chiddush-page.js"></script>
     <script src="i18n.js"></script>

@@ -1247,11 +1247,94 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
   [
     "Hilchos Melachim u'Milchamoseihem",
     "Mishneh Torah, Kings and Wars"
-  ]
+  ],
+  ["Hakdamah: Mesiras Torah Shebe'al Peh","Mishneh Torah, Transmission of the Oral Law"],
+  ["Minyan HaMitzvos: Mitzvos Aseh","Mishneh Torah, Positive Mitzvot"],
+  ["Minyan HaMitzvos: Mitzvos Lo Sa'aseh","Mishneh Torah, Negative Mitzvot"],
+  ["Hilchos Avodah Zarah v'Chukos HaGoyim","Mishneh Torah, Foreign Worship and Customs of the Nations"],
+  ["Hilchos Krias Shema","Mishneh Torah, Reading the Shema"],
+  ["Hilchos Tefillah u'Birchas Kohanim","Mishneh Torah, Prayer and the Priestly Blessing"],
+  ["Hilchos Tefillin, Mezuzah v'Sefer Torah","Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"],
+  ["Hilchos Tzitzis","Mishneh Torah, Fringes"],
+  ["Hilchos Milah","Mishneh Torah, Circumcision"],
+  ["Seder Tefillos","Mishneh Torah, The Order of Prayer"],
+  ["Hilchos Eruvin","Mishneh Torah, Eruvin"],
+  ["Hilchos Shevisas Asor","Mishneh Torah, Rest on the Tenth of Tishrei"],
+  ["Hilchos Shevisas Yom Tov","Mishneh Torah, Rest on a Holiday"],
+  ["Hilchos Chametz u'Matzah","Mishneh Torah, Leavened and Unleavened Bread"],
+  ["Hilchos Shofar, Sukkah v'Lulav","Mishneh Torah, Shofar, Sukkah and Lulav"],
+  ["Hilchos Shekalim","Mishneh Torah, Sheqel Dues"],
+  ["Hilchos Kiddush HaChodesh","Mishneh Torah, Sanctification of the New Month"],
+  ["Hilchos Ta'aniyos","Mishneh Torah, Fasts"],
+  ["Hilchos Megillah v'Chanukah","Mishneh Torah, Scroll of Esther and Hanukkah"],
+  ["Hilchos Ishus","Mishneh Torah, Marriage"],
+  ["Hilchos Geirushin","Mishneh Torah, Divorce"],
+  ["Hilchos Yibum v'Chalitzah","Mishneh Torah, Levirate Marriage and Release"],
+  ["Hilchos Na'arah Besulah","Mishneh Torah, Virgin Maiden"],
+  ["Hilchos Sotah","Mishneh Torah, Woman Suspected of Infidelity"],
+  ["Hilchos Issurei Bi'ah","Mishneh Torah, Forbidden Intercourse"],
+  ["Hilchos Ma'achalos Asuros","Mishneh Torah, Forbidden Foods"],
+  ["Hilchos Shechitah","Mishneh Torah, Ritual Slaughter"],
+  ["Hilchos Shevuos","Mishneh Torah, Oaths"],
+  ["Hilchos Nedarim","Mishneh Torah, Vows"],
+  ["Hilchos Nezirus","Mishneh Torah, Nazariteship"],
+  ["Hilchos Arachin va'Charamin","Mishneh Torah, Appraisals and Devoted Property"],
+  ["Hilchos Kilayim","Mishneh Torah, Diverse Species"],
+  ["Hilchos Matnos Aniyim","Mishneh Torah, Gifts to the Poor"],
+  ["Hilchos Terumos","Mishneh Torah, Heave Offerings"],
+  ["Hilchos Ma'aser","Mishneh Torah, Tithes"],
+  ["Hilchos Ma'aser Sheni v'Neta Reva'i","Mishneh Torah, Second Tithes and Fourth Year's Fruit"],
+  ["Hilchos Bikkurim u'She'ar Matnos Kehunah ShebiGevulin","Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"],
+  ["Hilchos Shemitah v'Yovel","Mishneh Torah, Sabbatical Year and the Jubilee"],
+  ["Hilchos Klei HaMikdash v'HaOvdim Bo","Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein"],
+  ["Hilchos Bi'as HaMikdash","Mishneh Torah, Admission into the Sanctuary"],
+  ["Hilchos Issurei Mizbe'ach","Mishneh Torah, Things Forbidden on the Altar"],
+  ["Hilchos Ma'aseh HaKorbanos","Mishneh Torah, Sacrificial Procedure"],
+  ["Hilchos Temidin u'Musafin","Mishneh Torah, Daily Offerings and Additional Offerings"],
+  ["Hilchos Pesulei HaMukdashin","Mishneh Torah, Sacrifices Rendered Unfit"],
+  ["Hilchos Avodas Yom HaKippurim","Mishneh Torah, Service on the Day of Atonement"],
+  ["Hilchos Me'ilah","Mishneh Torah, Trespass"],
+  ["Hilchos Korban Pesach","Mishneh Torah, Paschal Offering"],
+  ["Hilchos Chagigah","Mishneh Torah, Festival Offering"],
+  ["Hilchos Bechoros","Mishneh Torah, Firstlings"],
+  ["Hilchos Shegagos","Mishneh Torah, Offerings for Unintentional Transgressions"],
+  ["Hilchos Mechusrei Kaparah","Mishneh Torah, Offerings for Those with Incomplete Atonement"],
+  ["Hilchos Temurah","Mishneh Torah, Substitution"],
+  ["Hilchos Tum'as Meis","Mishneh Torah, Defilement by a Corpse"],
+  ["Hilchos Parah Adumah","Mishneh Torah, Red Heifer"],
+  ["Hilchos Tum'as Tzara'as","Mishneh Torah, Defilement by Leprosy"],
+  ["Hilchos Metam'ei Mishkav u'Moshav","Mishneh Torah, Those Who Defile Bed or Seat"],
+  ["Hilchos She'ar Avos HaTum'os","Mishneh Torah, Other Sources of Defilement"],
+  ["Hilchos Tum'as Ochlin","Mishneh Torah, Defilement of Foods"],
+  ["Hilchos Keilim","Mishneh Torah, Vessels"],
+  ["Hilchos Mikvaos","Mishneh Torah, Immersion Pools"],
+  ["Hilchos Nizkei Mamon","Mishneh Torah, Damages to Property"],
+  ["Hilchos Geneivah","Mishneh Torah, Theft"],
+  ["Hilchos Gezeilah va'Aveidah","Mishneh Torah, Robbery and Lost Property"],
+  ["Hilchos Chovel u'Mazik","Mishneh Torah, One Who Injures a Person or Property"],
+  ["Hilchos Rotze'ach u'Shemiras HaNefesh","Mishneh Torah, Murderer and the Preservation of Life"],
+  ["Hilchos Mechirah","Mishneh Torah, Sales"],
+  ["Hilchos Zechiyah u'Matanah","Mishneh Torah, Ownerless Property and Gifts"],
+  ["Hilchos Shecheinim","Mishneh Torah, Neighbors"],
+  ["Hilchos Sheluchin v'Shutafin","Mishneh Torah, Agents and Partners"],
+  ["Hilchos Avadim","Mishneh Torah, Slaves"],
+  ["Hilchos Sechirus","Mishneh Torah, Hiring"],
+  ["Hilchos She'eilah u'Pikadon","Mishneh Torah, Borrowing and Deposit"],
+  ["Hilchos Malveh v'Loveh","Mishneh Torah, Creditor and Debtor"],
+  ["Hilchos To'en v'Nit'an","Mishneh Torah, Plaintiff and Defendant"],
+  ["Hilchos Nachalos","Mishneh Torah, Inheritances"],
+  ["Hilchos Sanhedrin v'HaOnashin HaMesurin Lahem","Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction"],
+  ["Hilchos Eidus","Mishneh Torah, Testimony"],
+  ["Hilchos Mamrim","Mishneh Torah, Rebels"],
+  ["Hilchos Aveilus","Mishneh Torah, Mourning"]
 ];
   var exact = Object.create(null), aliases = Object.create(null);
   function key(s) { return String(s || '').trim().toLowerCase(); }
   groups.forEach(function (g) {
+    // Rambam is an explicit search alias, not a new edition or stored identifier.
+    if (g.some(function (n) { return /^Mishneh Torah, /.test(n); })) {
+      g = g.concat(['Rambam ' + g[0], 'Mishneh Torah, ' + g[0]]);
+    }
     g.forEach(function (n) { exact[key(n)] = g[0]; aliases[key(n)] = g; });
   });
   function title(s) {
@@ -1263,15 +1346,22 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     if (on >= 0) return title(s.slice(0,on)) + ' on ' + title(s.slice(on+4));
     return s;
   }
-  function terms(s) {
-    var found = aliases[key(s)] || [];
-    return [s,title(s)].concat(found).join(' ');
+  function names(s) {
+    s = String(s || '');
+    var found = aliases[key(s)];
+    if (found) return Array.from(new Set([s,title(s)].concat(found)));
+    var prefix = /^(Mishnah|Tosefta|Jerusalem Talmud|Talmud Yerushalmi|Yerushalmi) (.+)$/.exec(s);
+    if (prefix) return Array.from(new Set([s,title(s)].concat(names(prefix[2]).map(function(n) { return prefix[1] + ' ' + n; }))));
+    var on = s.indexOf(' on ');
+    if (on >= 0) return Array.from(new Set([s,title(s)].concat(names(s.slice(on+4)).map(function(n) { return s.slice(0,on) + ' on ' + n; }))));
+    return [s,title(s)];
   }
+  function terms(s) { return names(s).join(' '); }
   function ref(s) {
     s = String(s || '');
     var m = /^(.*?)(\s+\d[^\n]*)$/.exec(s);
     if (!m) return title(s);
     return title(m[1]) + m[2];
   }
-  window.IYUN_DISPLAY = { title:title, terms:terms, ref:ref };
+  window.IYUN_DISPLAY = { title:title, terms:terms, names:names, ref:ref };
 })();

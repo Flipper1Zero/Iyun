@@ -74,4 +74,14 @@ for (const raw of ['{"bad":true}', 'null', '[null]', '{bad']) {
   assert.equal(draft.clearDamaged(raw), true);
   assert.equal(draft.read().length,0);
 }
+assert.equal(draft.addNotes(['First note','Second note']).ok,true);
+assert.equal(draft.read().length,2);
+assert.equal(draft.addNotes(['First note','Second note']).error,'duplicate');
+assert.equal(draft.addNotes(['a'.repeat(4001)]).error,'invalid');
+const before=draft.readStatus().raw;
+assert.equal(draft.addNotes(Array(59).fill('extra')).error,'full');
+assert.equal(draft.readStatus().raw,before);
+store.set(draft.key,'{broken');
+assert.equal(draft.addNotes(['new']).error,'damaged');
+assert.equal(store.get(draft.key),'{broken');
 console.log('sheet-draft: existing and damaged-data recovery checks passed');
