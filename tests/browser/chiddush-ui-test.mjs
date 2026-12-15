@@ -109,6 +109,12 @@ ok(
   'the link is rebuilt on reload',
   /Matches Berakhot 2a/.test(await page.textContent('#cd-place-note'))
 );
+await page.click('#cd-sheet');
+ok('explicit export copies the writing as notes without publishing',
+  /Nothing was published/.test(await page.textContent('#cd-msg')) &&
+  await page.evaluate(()=>JSON.parse(localStorage.getItem('iyun.sheet.draft')).some(b=>b.type==='note' && b.text.includes('Maybe the second is about time.'))));
+await page.click('#cd-sheet');
+ok('repeat export does not duplicate the draft', /already in the source sheet draft/.test(await page.textContent('#cd-msg')));
 await page.click('#cd-copy');
 await page
   .waitForFunction(() =>
