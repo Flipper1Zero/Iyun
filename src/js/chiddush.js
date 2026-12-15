@@ -103,6 +103,18 @@
     out.push('', 'Written by the learner. Not checked by a teacher.');
     return out.join('\n');
   }
+  // Use note blocks, never quote or certify the learner's own writing as Torah text.
+  function toSheetNotes(e) {
+    var c = clean(e);
+    if (!c || (!c.title.trim() && !c.question.trim() && !c.idea.trim())) return [];
+    var text = toText(c), blocks = [], part = '';
+    for (var ch of text) {
+      if (part.length + ch.length > 4000) { blocks.push(part); part = ''; }
+      part += ch;
+    }
+    if (part) blocks.push(part);
+    return blocks;
+  }
   var api = {
     KEY: KEY,
     MAX_ANSWERS: MAX_ANSWERS,
@@ -112,6 +124,7 @@
     save: save,
     remove: remove,
     toText: toText,
+    toSheetNotes: toSheetNotes,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_CHIDDUSH = api;

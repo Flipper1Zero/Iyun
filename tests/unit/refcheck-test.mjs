@@ -90,5 +90,12 @@ ok(
   'the note says it compares words only',
   /only compares words/.test(R.NOTE) && /does not say whether the text supports/.test(R.NOTE)
 );
+ok('section check is scoped to the requested displayed line',
+  R.checkSection({he:['אב גד','בראשית ברא אלהים']},1,'בראשית ברא אלהים').status==='none' &&
+  R.checkSection({he:['אב גד','בראשית ברא אלהים']},2,'בראשית ברא אלהים').status==='exact');
+ok('an unavailable displayed line cannot be checked',
+  R.checkSection({he:['אב גד']},2,'אב גד')===null && R.checkSection({he:[],en:['hello']},null,'אב')===null);
+ok('elsewhere search requires full normalized words',
+  R.findElsewhere([{dafEn:'1a',gemara:'מקום'},{dafEn:'2a',gemara:'קום'}],'קום','').join()==='2a');
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);

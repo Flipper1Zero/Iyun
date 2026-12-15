@@ -11,6 +11,35 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => arg.replace(/^--/, '').split('='))
 );
+// Yerushalmi has a separate reader edition and numbering system. Inventory its
+// actual outline, without fabricating Bavli-compatible ranges or approvals.
+if (args.corpus === 'yerushalmi') {
+  const names = JSON.parse(fs.readFileSync(path.join(root,'texts/names.json'),'utf8'));
+  const catalog = {window:{}};
+  vm.runInNewContext(fs.readFileSync(clientPath(root,'catalog.js'),'utf8'),catalog);
+  const entries = catalog.window.IYUN_CATALOG['Talmud Yerushalmi'].flatMap(g=>g.books);
+  const rows=[], unavailable=[], seen=new Set();
+  for (const tractate of entries) {
+    if (args.tractate && args.tractate!==tractate) continue;
+    const query='Jerusalem Talmud '+(tractate==='Brachot'?'Berakhot':tractate);
+    const hit=names.names?.[query];
+    const title=hit && !hit.missing && !hit.collection ? hit.title : names.books?.[query] ? query : null;
+    const slug=title && names.books?.[title];
+    if (!slug) { unavailable.push({tractate,reason:'No unique built edition'}); continue; }
+    if (seen.has(title)) { unavailable.push({tractate,reason:'Duplicate edition mapping',title}); continue; }
+    seen.add(title);
+    const record=JSON.parse(fs.readFileSync(path.join(root,'texts/b',slug+'.json'),'utf8'));
+    const outline=record.outline||[];
+    if (!outline.length) { unavailable.push({tractate,title,reason:'No reader outline'}); continue; }
+    for (const item of outline) {
+      if (args.daf && String(item.id)!==args.daf) continue;
+      rows.push({tractate,edition:title,readerSection:String(item.id),status:'missing',reviewed:false});
+    }
+  }
+  console.log(JSON.stringify({corpus:'Yerushalmi',unit:'built reader section (not a verified perek/halachah mapping)',total:rows.length,status:{missing:rows.length,draft:0,reviewed:0},unavailable,...(args.list||args.daf?{sections:rows}:{})},null,2));
+  process.exit(0);
+}
+if (args.corpus && args.corpus !== 'bavli') throw Error('Use --corpus=bavli or --corpus=yerushalmi.');
 const api = {};
 vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
 const handBuilt = { window: {} };

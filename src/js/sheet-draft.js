@@ -76,6 +76,24 @@
     if (!writeDraft(draft)) return { ok: false, error: 'storage' };
     return { ok: true, count: draft.length };
   }
+  // A multi-block import is all-or-nothing. No truncation or eviction.
+  function addNotes(notes) {
+    if (!Array.isArray(notes) || !notes.length || notes.some(function (text) {
+      return typeof text !== 'string' || !text.trim() || text.length > 4000;
+    })) return {ok:false,error:'invalid'};
+    var status = readStatus();
+    if (!status.ok) return {ok:false,error:status.raw == null ? 'storage' : 'damaged'};
+    var draft = status.blocks;
+    if (draft.some(function (b, i) {
+      return notes.every(function (text,j) {
+        var n = draft[i+j];
+        return n && n.type === 'note' && n.text === text;
+      });
+    })) return {ok:false,error:'duplicate',count:draft.length};
+    if (draft.length + notes.length > MAX_BLOCKS) return {ok:false,error:'full'};
+    var blocks = draft.concat(notes.map(function (text) { return {type:'note',text:text}; }));
+    return writeDraft(blocks) ? {ok:true,count:blocks.length} : {ok:false,error:'storage'};
+  }
   root.IYUN_SHEET_DRAFT = {
     key: DRAFT_KEY,
     maxBlocks: MAX_BLOCKS,
@@ -84,5 +102,6 @@
     clearDamaged: clearDamaged,
     write: writeDraft,
     addPassage: addPassage,
+    addNotes: addNotes,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

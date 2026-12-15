@@ -62,12 +62,38 @@
     return a;
   }
   var generation = 0;
+  async function checkBook(ref, quote, request) {
+    show('Checking ' + ref + '.', 'Loading the text.');
+    try {
+      var verified = await R.verify(ref);
+      if (request !== generation) return;
+      if (verified.status !== 'exact' && verified.status !== 'section')
+        return show('', verified.message || 'No unique verified text matches this reference.');
+      var c = verified.candidates[0], lib = window.IYUN_LIB;
+      if (!lib || !c || !c.verified || !c.edition)
+        return show('', 'This reference is not mapped to a checked edition.');
+      var record = await lib.book(c.edition);
+      var item = (record.outline || []).find(function(o) { return String(o.id) === c.section; });
+      if (!item) throw Error('Missing section');
+      var section = await lib.section(record,item);
+      if (request !== generation) return;
+      var result = C.checkSection(section,c.segment,quote);
+      if (!result) return show('Checking ' + c.ref + '.', 'The requested Hebrew text is unavailable in this edition.');
+      show('Checked ' + c.ref + ' (displayed reader ' + (c.segment == null ? 'section' : 'line') + ').', C.LABEL[result.status] + '.');
+      $('rc-source').textContent = 'Edition: ' + c.edition + '; ' + lib.licenseText(record.heV,'Hebrew edition metadata unavailable.');
+      $('rc-parts').appendChild(el('li','Hebrew: ' + C.LABEL[result.status] +
+        (result.status === 'partial' ? ' (' + result.run + ' of ' + result.total + ' words in a row)' : '') + '.'));
+      $('rc-else').appendChild(link('Open the checked section in the reader',c.url));
+    } catch(e) {
+      if (request === generation) show('', 'The edition could not be loaded. Check your connection and try again.');
+    }
+  }
   function check(ref, quote) {
     var request = ++generation;
     var r = R.resolve(ref), count = C.words(quote).length;
     if (!count) return show('', 'Paste the quoted Hebrew or Aramaic words first.');
     if (count > C.MAX_QUOTE_WORDS) return show('', 'Use at most ' + C.MAX_QUOTE_WORDS + ' words per check. The full quote was not verified.');
-    if (r.status === 'unavailable') return show('', r.message);
+    if (r.status === 'unavailable' || r.status === 'unverified') return checkBook(ref, quote, request);
     if (r.status === 'ambiguous')
       return show(
         '',

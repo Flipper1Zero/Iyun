@@ -146,6 +146,21 @@
     renderList();
     say('Deleted.');
   });
+  $('cd-sheet').addEventListener('click', function () {
+    var D = window.IYUN_SHEET_DRAFT;
+    if (!D) return say('Source sheet storage is unavailable.');
+    var notes = K.toSheetNotes(read());
+    if (!notes.length) return say('Write a title, a question or an idea first.');
+    var result = D.addNotes(notes);
+    if (result.ok) return say('Added to the source sheet draft. Nothing was published.');
+    var messages = {
+      full:'The source sheet draft is full. No writing was added.',
+      damaged:'The source sheet draft is damaged. Recover it in Notes first.',
+      duplicate:'This writing is already in the source sheet draft.',
+      storage:'Could not save the source sheet draft. Your writing is still here.'
+    };
+    say(messages[result.error] || 'Could not add the writing. Nothing was published.');
+  });
   $('cd-copy').addEventListener('click', function () {
     var t = K.toText(read());
     if (navigator.clipboard && navigator.clipboard.writeText)

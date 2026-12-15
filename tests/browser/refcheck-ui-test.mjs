@@ -91,7 +91,11 @@ ok('a daf that does not exist is said so', /999|no matching|not exist|no text/i.
 t = await run('Berachos', 'מאימתי קורין את שמע');
 ok('a tractate with no daf is not guessed', /Type a tractate and a daf|More than one/.test(t), t);
 t = await run('Bereishit 1:1', 'בראשית ברא אלהים');
-ok('a verse is not checked here and says why', /one daf of the Talmud Bavli/.test(t), t);
+ok('a verified Chumash verse is checked in its displayed Hebrew line',
+  /Found word for word/.test(t) && /displayed reader line/.test(t) &&
+  (await page.getAttribute('#rc-else a','href')).includes('seg=1'),t);
+t = await run('Bereishit 1:2','בראשית ברא אלהים');
+ok('a quotation from another verse does not match the requested line',/Not found/.test(t),t);
 t = await run('Shabbat 2a', 'קורין את שמע');
 ok(
   'a tractate this library holds is checked too',
