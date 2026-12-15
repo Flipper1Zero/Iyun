@@ -4,6 +4,7 @@ import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
 import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
+import { edgePlan, readEdge, writeEdge } from './release-edge.js';
 const { isSyncKey } = stateKeys;
 import shiur from '../src/js/shiur.js';
 const enc = new TextEncoder();
@@ -1427,7 +1428,7 @@ const NOT_FOUND_PAGE =
   '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
   '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main></body></html>';
 // serves files from r2, plus the json index and lookups under /texts/
-async function serveStatic(req, env) {
+async function serveStatic(req, env, ctx) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
     return new Response('Method not allowed.', { status: 405 });
   let key;
@@ -1451,6 +1452,9 @@ async function serveStatic(req, env) {
   }
   if (key.startsWith('s/') && key.length > 2) key = 'sheet.html'; // /s/<id> is a shared sheet
   if (key === '' || key.endsWith('/')) key += 'index.html';
+  const edge = edgePlan(req, env, ctx, release, key);
+  const hit = await readEdge(edge, SECURITY);
+  if (hit) return hit;
   let obj = await get(key);
   // /about -> about.html
   if (!obj && !/\.[a-z0-9]+$/i.test(key))
@@ -1497,8 +1501,10 @@ async function serveStatic(req, env) {
   headers.append('vary', 'accept-encoding');
   for (const [k, v] of Object.entries(SECURITY)) headers.set(k, v);
   if (!('body' in obj)) return new Response(null, { status: 304, headers });
+  // Cache only verified public release objects; preserve raw gzip bytes in both paths.
+  const body = writeEdge(edge, obj, headers);
   // files are uploaded already gzipped, encodeBody 'manual' stops cloudflare from compressing them again
-  return new Response(req.method === 'HEAD' ? null : obj.body, {
+  return new Response(req.method === 'HEAD' ? null : body, {
     headers,
     encodeBody: 'manual',
   });
@@ -1572,13 +1578,13 @@ async function releaseUpload(req, env) {
 }
 // entry point, api calls, the upload hook and static files are routed from here
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
     try {
       if (p.startsWith('/api/')) return await api(req, env);
       if (p === '/__upload') return await upload(req, env);
       if (p === '/__release') return await releaseUpload(req, env);
-      return await serveStatic(req, env);
+      return await serveStatic(req, env, ctx);
     } catch (e) {
       if (!e.status) console.error('Error:', e.message);
       return fail(e.status || 500, e.status ? e.message : 'Server error.');
