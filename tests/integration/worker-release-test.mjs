@@ -24,6 +24,7 @@ async function start(){
 async function stop(){if(!child)return;const p=child;child=null;if(p.exitCode===null&&p.signalCode===null){const done=once(p,'exit');p.kill('SIGTERM');const timer=setTimeout(()=>p.kill('SIGKILL'),3000);try{await done;}finally{clearTimeout(timer);}}}
 function fixture(label,old=false,many=false){
   const raw={'book.html':label,'gemara.html':label,'index.html':label+':index','sw.js':label,'texts/names.json':JSON.stringify({books:old?{'Old Book':'old-abc123'}:{},aliases:old?{old:'old-abc123'}:{},dafs:{}}),'texts/rights-manifest.json':JSON.stringify({production:true,policy:'open'})};
+  raw['texts/daf-shards/shabbat/index.json']=JSON.stringify({label});
   if(old)raw['texts/b/old-abc123.json']='{"old":true}';
   if(many)for(let i=0;i<1002;i++)raw['fixture/'+String(i).padStart(4,'0')+'.txt']=label;
   const bytes=new Map(Object.keys(raw).sort().map(k=>[k,Buffer.from(raw[k])]));
@@ -48,6 +49,29 @@ try{
   ok(await (await fetch(base+'/index.html')).text()==='a:index','gzip decoded correctly');
   ok((await fetch(base+'/legacy-only.html')).status===404,'legacy isolated');
   ok((await fetch(base+'/texts/b/old.json')).ok,'alias resolves');
+  const direct=base+'/texts/b/old-abc123.json';
+  const miss=await fetch(direct);
+  ok(miss.headers.get('x-iyun-edge-cache')==='MISS' && await miss.text()==='{"old":true}','cache miss serves exact gzip bytes');
+  let hit;
+  for(let attempt=0;attempt<20;attempt++){
+    const r=await fetch(direct+'?ignored='+attempt);
+    const body=await r.text();
+    assert.equal(body,'{"old":true}');
+    if(r.headers.get('x-iyun-edge-cache')==='HIT'){hit=r;break;}
+    await wait(100);
+  }
+  ok(hit?.headers.get('content-encoding')==='gzip','native cache hit preserves gzip');
+  ok(hit.headers.get('cache-control')==='no-cache' && hit.headers.get('x-content-type-options')==='nosniff','cache hit preserves security and client revalidation');
+  const conditional=await fetch(direct,{headers:{'if-none-match':hit.headers.get('etag')}});
+  ok(conditional.status===304 && !conditional.headers.has('x-iyun-edge-cache'),'conditional request bypasses cache');
+  const bypassed=await fetch(direct,{headers:{'cache-control':'no-cache'}});
+  ok(bypassed.ok && !bypassed.headers.has('x-iyun-edge-cache') && await bypassed.text()==='{"old":true}','explicit revalidation bypasses cache');
+  const head=await fetch(direct,{method:'HEAD'});
+  ok(head.ok && !head.headers.has('x-iyun-edge-cache'),'HEAD bypasses cache');
+  ok((await fetch(base+'/__edge/v1/'+id(a)+'/texts/b/old-abc123.json/body')).status===404,'synthetic cache key is not publicly reachable');
+  const shardUrl=base+'/texts/daf-shards/shabbat/index.json';
+  const shard=await fetch(shardUrl);
+  ok(await shard.text()===JSON.stringify({label:'a'}),'old shard index read');
   ok((await fetch(base+'/__upload?key=index.html',{headers})).status===409,'legacy uploader disabled');
   ok((await (await call('file',{release:id(a),key:'index.html'})).json()).present===true,'stored metadata supports retry');
   await Promise.all([stage(b),stage(c)]);
@@ -56,6 +80,9 @@ try{
   const winner=race[0].ok?b:c;
   ok((await activate(winner,id(a))).ok,'winner retry idempotent');
   ok((await fetch(base+'/texts/b/old.json')).status===404,'removed alias stays removed');
+  ok((await fetch(direct)).status===404,'cached revoked direct path stays removed');
+  const changed=await fetch(shardUrl);
+  ok(await changed.text()===JSON.stringify({label:winner===b?'b':'c'}),'same path after activation never serves old cache');
   ok(!(await activate(a,id(winner))).ok,'old rollback refused');
   await stop();
   const del=spawnSync(cli,['r2','object','delete','orbitdodge-mercava-site/__release/active.json','--local','--persist-to',dir],{env,encoding:'utf8',timeout:30000});
