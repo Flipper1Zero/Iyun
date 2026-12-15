@@ -67,7 +67,7 @@
     titles.forEach(function (t) {
       var o = document.createElement('option');
       o.value = t;
-      o.textContent = t;
+      o.textContent = window.IYUN_DISPLAY?.title(t) || t;
       if (t === current) o.selected = true;
       sel.appendChild(o);
     });
@@ -276,9 +276,9 @@
         window.IYUN_TRACTATE = title;
         window.IYUN_DAF_PREFIX = file + ':';
         window.IYUN_DAF_SOURCES = doc.sources;
-        document.title = 'Iyun · ' + title + ' · Daf';
+        document.title = 'Iyun · ' + (window.IYUN_DISPLAY?.title(title) || title) + ' · Daf';
         var si = document.getElementById('searchInput');
-        if (si) si.placeholder = 'Search ' + title + ' — Gemara, Rashi, Tosafot…';
+        if (si) si.placeholder = 'Search ' + (window.IYUN_DISPLAY?.title(title) || title) + ' — Gemara, Rashi, Tosafos…';
         setHint(
           title +
             ' — Gemara: ' +

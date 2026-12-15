@@ -112,4 +112,16 @@ check('private flowcharts are refused by sync API',()=> {
   assert.equal(K.isSyncKey('iyun.workspace.flow.v1'),false);
   assert.equal(K.isSyncKey('iyun.chazarah.v1'),true);
 });
+const catalogWindow={};
+vm.runInNewContext(fs.readFileSync(new URL('../../src/js/catalog.js',import.meta.url),'utf8'),{window:catalogWindow});
+check('traditional titles preserve canonical catalog and search aliases',()=> {
+  const D=catalogWindow.IYUN_DISPLAY;
+  assert.equal(D.title('Genesis'),'Bereishis');
+  assert.equal(D.title('Tosafot on Genesis'),'Tosafos on Bereishis');
+  assert.equal(D.title('Jerusalem Talmud Berakhot'),'Yerushalmi Berachos');
+  assert.equal(D.title('unknown edition'),'unknown edition');
+  assert(D.terms('Bereishit').includes('Genesis'));
+  assert(D.terms('Berakhot').includes('Berachos'));
+  assert(catalogWindow.IYUN_CATALOG.Tanach.some(g=>g.books.includes('Bereishit')));
+});
 console.log(checks+' audit regressions passed');

@@ -3,6 +3,9 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const catalog = window.IYUN_CATALOG || {};
+  const showTitle = window.IYUN_DISPLAY?.title || (s => s);
+  const titleTerms = window.IYUN_DISPLAY?.terms || (s => s);
+  const showRef = window.IYUN_DISPLAY?.ref || (s => s);
   // learning progress from progress.js home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
   // the bar fills from empty to the real percentage the first time it is drawn on a page; later redraws just show it
@@ -28,7 +31,7 @@
     kicker.className = 'resume-kicker';
     kicker.textContent = window.IYUN_I18N?.t('home.resume','Continue learning') || 'Continue learning';
     const strong = document.createElement('strong');
-    strong.textContent = last.title + ' ' + last.ref;
+    strong.textContent = showTitle(last.title) + ' ' + last.ref;
     a.append(kicker, strong);
     if (last.kind !== 'daf') return a;
     const sum = progress.summary(last.title);
@@ -89,7 +92,7 @@
     list.slice(0, 3).forEach((r) => {
       const a = document.createElement('a');
       a.href = progress.visitHref(r);
-      a.textContent = r.title + ' ' + r.ref;
+      a.textContent = showTitle(r.title) + ' ' + r.ref;
       row.append(a);
     });
     const clear = document.createElement('button');
@@ -230,7 +233,7 @@
       const col = document.createElement('div');
       col.className = 'book-group';
       const h = document.createElement('h2');
-      h.textContent = group.group;
+      h.textContent = showTitle(group.group);
       const list = document.createElement('div');
       list.className = 'book-list' + (group.books.length > 12 && width / count >= 340 ? ' multi' : '');
       group.books.forEach((book) => list.append(bookButton(book, group.group)));
@@ -245,7 +248,7 @@
   function bookButton(book, groupName) {
     const b = document.createElement('button');
     b.className = 'book-button';
-    b.textContent = book;
+    b.textContent = showTitle(book);
     // titles in the public menu that the open dataset does not contain are marked, so they are not dead links
     if (window.IYUN_LIB.unavailable(category, groupName, book)) {
       b.classList.add('unavailable');
@@ -322,14 +325,14 @@
     const mishnahRef = cal.mishnah?.[index];
     const dafRef = cal.daf?.[index];
     if (mishnahRef) {
-      $('homeMishnahRef').textContent = mishnahRef;
+      $('homeMishnahRef').textContent = showRef(mishnahRef);
       const match = /^Mishnah (.+?) (\d+):/.exec(mishnahRef);
       if (match && window.IYUN_BOOK_CITE) {
         const hit = window.IYUN_BOOK_CITE.parseBookCite('Mishnah ' + match[1] + ' ' + match[2], catalog, window.IYUN_DAF_JUMP);
         if (hit) $('homeMishnah').href = bookTarget(hit.name, hit.category, match[2], hit.group);
       }
     }
-    if (dafRef) $('homeDafRef').textContent = dafRef;
+    if (dafRef) $('homeDafRef').textContent = showRef(dafRef);
     const shabbat = new Date(today);
     shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
     const parasha = cal.parasha?.[localIsoDate(shabbat)];
@@ -350,7 +353,7 @@
     flourish.className = 'detail-flourish';
     flourish.textContent = '❧';
     const title = document.createElement('h2');
-    title.textContent = book.toUpperCase();
+    title.textContent = showTitle(book).toUpperCase();
     const sections = document.createElement('div');
     sections.className = 'detail-sections';
     const note = document.createElement('p');
@@ -561,12 +564,12 @@
         x.he = he[x.name] || '';
       });
       const ms = new window.MiniSearch({
-        fields: ['name', 'he', 'cat', 'group'],
+        fields: ['name', 'he', 'cat', 'group', 'aliases'],
         idField: 'id',
         processTerm: (t) => normalizeQuery(t) || null,
       });
       ms.addAll(
-        entries.map((x, i) => ({ id: i, name: x.name, he: x.he, cat: x.cat, group: x.group || '' }))
+        entries.map((x, i) => ({ id: i, name: x.name, he: x.he, cat: x.cat, group: x.group || '', aliases: titleTerms(x.name) }))
       );
       searchIndex = ms;
       renderSearch();
@@ -585,7 +588,7 @@
     }
     const low = q.toLowerCase();
     return entries
-      .filter((x) => x.name.toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
+      .filter((x) => titleTerms(x.name).toLowerCase().includes(low) || x.cat.toLowerCase().includes(low))
       .slice(0, 55);
   }
   // results are one listbox: books first, then talmud hits when the query is hebrew, then a link to see every match in the daf reader, search-list.js handles arrows and enter
@@ -781,7 +784,7 @@
     a.className = 'talmud-hit';
     a.href = S.href(h, raw);
     const strong = document.createElement('strong');
-    strong.textContent = h.tractate + ' ' + h.daf;
+    strong.textContent = showTitle(h.tractate) + ' ' + h.daf;
     const snip = document.createElement('span');
     snip.className = 'talmud-snip';
     snip.lang = h.lang === 'en' ? 'en' : 'he';
@@ -800,7 +803,7 @@
     a.setAttribute('role', 'option');
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
-    strong.textContent = shared ? x.name + ' (' + x.cat + ')' : x.name;
+    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + ')' : showTitle(x.name);
     const small = document.createElement('small');
     small.textContent = shared ? x.he || '' : x.cat + (x.he ? ' · ' + x.he : '');
     a.append(strong, small);

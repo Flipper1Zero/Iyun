@@ -85,7 +85,7 @@
       a.textContent = o.id;
       a.className = o.id === section ? 'current' : '';
       // bare "1", "2" mean nothing to a screen reader out of context
-      a.setAttribute('aria-label', displayName + ' ' + o.id);
+      a.setAttribute('aria-label', showTitle(displayName) + ' ' + o.id);
       if (o.id === section) a.setAttribute('aria-current', 'location');
       root.append(a);
     });
@@ -95,6 +95,7 @@
     );
   }
   const lib = window.IYUN_LIB;
+  const showTitle = window.IYUN_DISPLAY?.title || (s => s);
 
   // titles listed under a catalog collection, the directory, when present, wins over the library's children
   function collectionTitles(info) {
@@ -104,7 +105,7 @@
   }
 
   async function init() {
-    $('sideTitle').textContent = displayName;
+    $('sideTitle').textContent = showTitle(displayName);
     try {
       const info = await lib.resolve(category, displayName);
       if (!info) throw Error(NOT_IN_LIBRARY);
@@ -157,8 +158,8 @@
 
   // a catalog entry that groups several books or volumes: show them as links to each one
   function showCollection(info) {
-    $('bookTitle').textContent = displayName;
-    setReference(displayName);
+    $('bookTitle').textContent = showTitle(displayName);
+    setReference(showTitle(displayName));
     $('bookText').replaceChildren();
     const intro = document.createElement('p');
     intro.dir = 'ltr'; // an english sentence: inside the right-to-left reader its colon landed at the wrong end
@@ -187,7 +188,7 @@
         encodeURIComponent(category) +
         '&group=' +
         encodeURIComponent(group);
-      a.textContent = title;
+      a.textContent = showTitle(title);
       a.style.cssText =
         'display:block;direction:ltr;text-align:left;font:16px Open Sans,sans-serif;padding:8px;color:#0669bd';
       $('bookText').append(a);
@@ -201,8 +202,8 @@
     if ($('topRefName')) $('topRefName').textContent = text;
   }
   async function loadSection() {
-    setReference(displayName + ' ' + section);
-    $('bookTitle').textContent = displayName + ' ' + section;
+    setReference(showTitle(displayName) + ' ' + section);
+    $('bookTitle').textContent = showTitle(displayName) + ' ' + section;
     $('bookText').textContent = 'Loading text…';
     try {
       const item = outline.find((o) => o.id === section);
@@ -230,7 +231,7 @@
       $('notes').value = read(key('notes'), '');
       updateBookmark();
       sectionList();
-      document.title = displayName + ' ' + section + ' · Iyun';
+      document.title = showTitle(displayName) + ' ' + section + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
       recordBookVisit(seg > 0 && seg <= segments.length ? seg : 0);
