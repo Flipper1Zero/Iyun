@@ -4,7 +4,8 @@
   var K = window.IYUN_CHIDDUSH,
     R = window.IYUN_REF,
     cur = null,
-    url = '';
+    url = '',
+    placeCheck = 0;
   function $(id) {
     return document.getElementById(id);
   }
@@ -75,13 +76,18 @@
       text = $('cd-place').value.trim();
     note.textContent = '';
     url = '';
+    var check = ++placeCheck;
     if (!text || !R) return;
     var id = cur;
     var r = R.resolve(text);
     if ((r.status === 'unverified' || r.status === 'unavailable')) {
       note.textContent = 'Checking the edition…';
-      r = await R.verify(text);
-      if (id !== cur || $('cd-place').value.trim() !== text) return;
+      try {
+        r = await R.verify(text);
+      } catch (e) {
+        r = { status: 'unavailable', message: 'The edition could not be checked. Try again when online.' };
+      }
+      if (check !== placeCheck || id !== cur || $('cd-place').value.trim() !== text) return;
       note.textContent = '';
     }
     if (r.status === 'exact') {
@@ -93,7 +99,7 @@
     } else if (r.status === 'ambiguous')
       note.textContent = 'More than one text matches. Add the book or tractate name.';
     else if (r.status === 'section') note.textContent = 'Add a daf, chapter or verse to link it.';
-    else note.textContent = r.message || 'That is not linked, it does not match a text in the library.';
+    else note.textContent = 'That is not linked. ' + (r.message || 'It does not match a text in the library.');
   }
   function renderList() {
     var list = K.load(localStorage),

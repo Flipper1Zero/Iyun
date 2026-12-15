@@ -60,11 +60,31 @@ ok(
   await page.textContent('#cd-place-note')
 );
 await page.fill('#cd-place', 'qwertyuiop');
+await page.waitForFunction(() => /not linked/.test(document.getElementById('cd-place-note').textContent));
 ok(
   'an unknown place is not linked',
   (await page.$('#cd-place-note a')) === null &&
-    /not linked/.test(await page.textContent('#cd-place-note'))
+    /not linked/.test(await page.textContent('#cd-place-note')) &&
+    /No matching text/.test(await page.textContent('#cd-place-note')),
+  await page.textContent('#cd-place-note')
 );
+// A slow verification must not attach its link to a newer entry or field value.
+await page.evaluate(() => {
+  const R = window.IYUN_REF;
+  const original = R.verify;
+  R.verify = () => new Promise(resolve => { window.finishPlaceCheck = resolve; });
+  window.restorePlaceCheck = () => { R.verify = original; };
+});
+await page.fill('#cd-place', 'qwertyuiop');
+await page.fill('#cd-place', 'Berakhot 2a');
+await page.evaluate(() => {
+  window.finishPlaceCheck({status:'exact', candidates:[{ref:'Stale reference',url:'book.html?name=Wrong'}]});
+  window.restorePlaceCheck();
+});
+ok('a stale verification cannot overwrite the current link',
+  /Matches Berakhot 2a/.test(await page.textContent('#cd-place-note')) &&
+  (await page.getAttribute('#cd-place-note a', 'href')).includes('daf=2a'));
+
 await page.fill('#cd-place', 'Berakhot 2a');
 await page.fill('#cd-question', 'Why does it ask twice?');
 await page.fill('[aria-label="Answer 1"]', 'A different case');
