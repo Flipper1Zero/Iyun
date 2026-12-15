@@ -280,7 +280,8 @@
     }
     const saved = await request('state', { method: 'PUT', body: JSON.stringify({ key, value }) });
     assertSyncOwner(user);
-    if (isProgressKey(key) && saved && 'value' in saved) {
+    if (isProgressKey(key)) {
+      if (!saved || saved.value == null) throw Error('The server did not return the merged study data. Local work has been kept.');
       adoptProgress(key, saved.value);
       return saved.value;
     }
