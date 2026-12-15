@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v242-cloud-reconnect';
+var VERSION = 'v243-reconnect-pack-recovery';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -265,8 +265,25 @@ function cacheFirst(req, cacheName, limit) {
   });
 }
 // the copy saved in an offline pack, if theres one
+function packBackupKey(url) {
+  var clean = new URL(url);
+  clean.search = '';
+  clean.hash = '';
+  return new URL('pack-rollback/bytes/' + encodeURIComponent(clean.href), self.registration.scope).href;
+}
 function fromPack(req) {
-  return caches.open(PACKS).then(function (cache) {
+  return caches.open(PACKS).then(async function (cache) {
+    var clean = new URL(req.url);
+    clean.search = '';
+    clean.hash = '';
+    var pending = await cache.match(new URL('pack-rollback/manifest.json', self.registration.scope).href);
+    if (pending) {
+      var journal;
+      try { journal = await pending.json(); } catch (e) { return null; }
+      if (!journal || journal.version !== 1 || !Array.isArray(journal.entries)) return null;
+      var entry = journal.entries.find(function (e) { return e && e.url === clean.href; });
+      if (entry) return entry.existed ? cache.match(packBackupKey(clean.href)) : null;
+    }
     return cache.match(req, { ignoreSearch: true });
   });
 }
@@ -284,7 +301,9 @@ function networkFirst(req, cacheName, limit, packFallback) {
       var names = packFallback ? [cacheName, PACKS] : [cacheName];
       return Promise.all(names.map(function (name) {
         return caches.open(name).then(function (c) {
-          return c.delete(req, { ignoreSearch: true });
+          return c.delete(req, { ignoreSearch: true }).then(function () {
+            if (name === PACKS) return c.delete(packBackupKey(req.url));
+          });
         }).catch(function () {});
       })).then(function () { return res; });
     }

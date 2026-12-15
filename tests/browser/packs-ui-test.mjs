@@ -86,8 +86,18 @@ await page.waitForFunction(
   { timeout: 30000 }
 );
 ok(
-  'an interrupted download says it stopped and kept nothing',
-  /Nothing was kept/.test(await text())
+  'an interrupted download explains recovery and permits a retry',
+  /download stopped/.test(await text()) &&
+    /previous saved copy is kept when recovery succeeds/.test(await text()) &&
+    await page.isEnabled('#pc .pack-button')
+);
+ok(
+  'a failed first save leaves no committed pack or partial cache files',
+  await page.evaluate(async (title) => {
+    const info = await window.IYUN_PACKS.status(title);
+    const cache = await caches.open('iyun-packs');
+    return !info && (await cache.keys()).length === 0;
+  }, T)
 );
 ok(
   'the check button is hidden while nothing is saved',
