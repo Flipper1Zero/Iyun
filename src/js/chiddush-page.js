@@ -70,13 +70,20 @@
     };
   }
   // an exact match is linked, anything less says what is missing and links nothing
-  function checkPlace() {
+  async function checkPlace() {
     var note = $('cd-place-note'),
       text = $('cd-place').value.trim();
     note.textContent = '';
     url = '';
     if (!text || !R) return;
+    var id = cur;
     var r = R.resolve(text);
+    if (r.status === 'unverified') {
+      note.textContent = 'Checking the edition…';
+      r = await R.verify(text);
+      if (id !== cur || $('cd-place').value.trim() !== text) return;
+      note.textContent = '';
+    }
     if (r.status === 'exact') {
       url = r.candidates[0].url;
       note.appendChild(document.createTextNode('Matches ' + r.candidates[0].ref + '. '));
@@ -86,7 +93,7 @@
     } else if (r.status === 'ambiguous')
       note.textContent = 'More than one text matches. Add the book or tractate name.';
     else if (r.status === 'section') note.textContent = 'Add a daf, chapter or verse to link it.';
-    else note.textContent = 'That is not linked, it does not match a text in the library.';
+    else note.textContent = r.message || 'That is not linked, it does not match a text in the library.';
   }
   function renderList() {
     var list = K.load(localStorage),

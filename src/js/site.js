@@ -634,7 +634,7 @@
         return 'Talmud Bavli' + (info ? ' · ' + info.he : '') + (c.kind === 'tractate' ? ' · opens at the first daf' : '');
       }
       const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
-      return kind + ' · ' + c.kind;
+      return kind + ' · ' + c.kind + (c.verified === false ? ' · location not verified' : '');
     };
     if (r.status === 'unavailable') {
       // text that does not look like a citation is an ordinary search word, so it gets no message
@@ -657,7 +657,7 @@
       msg.textContent = 'This could be more than one text. Choose one:';
       group.append(msg);
     }
-    r.candidates.forEach((c) => group.append(option(c.url, c.ref, sub(c))));
+    r.candidates.forEach((c) => group.append(option(c.url, showRef(c.ref), sub(c))));
     return { group };
   }
   function renderSearch() {

@@ -67,10 +67,17 @@
             b.ref = v;
             link();
           });
-        var link = function () {
+        var link = async function () {
           note.textContent = '';
           b.url = '';
-          var r = R && b.ref.trim() ? R.resolve(b.ref.trim()) : null;
+          var typed = b.ref.trim();
+          var r = R && typed ? R.resolve(typed) : null;
+          if (r && r.status === 'unverified') {
+            note.textContent = 'Checking the edition…';
+            r = await R.verify(typed);
+            if (b.ref.trim() !== typed) return;
+            note.textContent = '';
+          }
           if (r && r.status === 'exact') {
             b.url = r.candidates[0].url;
             note.appendChild(document.createTextNode('Matches ' + r.candidates[0].ref + '. '));

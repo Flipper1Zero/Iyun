@@ -233,7 +233,15 @@
       sectionList();
       document.title = showTitle(displayName) + ' ' + section + ' · Iyun';
       const seg = Number(params.get('seg'));
-      if (seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
+      if (Number.isInteger(seg) && seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
+      else if (params.has('seg') && params.get('seg') !== '0') {
+        const notice = document.createElement('p');
+        notice.className = 'ref-notice'; notice.setAttribute('role', 'status');
+        notice.textContent = 'This section does not have the requested line or verse. Showing the start of the section.';
+        $('bookText').before(notice);
+        params.delete('seg');
+        const url = new URL(location.href); url.searchParams.delete('seg'); history.replaceState(null, '', url);
+      }
       recordBookVisit(seg > 0 && seg <= segments.length ? seg : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
     } catch (e) {

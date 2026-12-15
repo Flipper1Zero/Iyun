@@ -105,7 +105,7 @@
       list.appendChild(li);
     });
   }
-  $('jr-form').addEventListener('submit', function (ev) {
+  $('jr-form').addEventListener('submit', async function (ev) {
     ev.preventDefault();
     if (!J.validDate($('jr-date').value)) return say('Choose a date.');
     // the text typed in the link field is looked up again only when it changed, an unclear one is not guessed
@@ -113,8 +113,14 @@
       use = null;
     if (typed && link && link.label === typed) use = link;
     else if (typed) {
-      var r = R ? R.resolve(typed) : null,
-        c =
+      var id = cur;
+      var r = R ? R.resolve(typed) : null;
+      if (r && r.status === 'unverified') {
+        say('Checking the edition…');
+        r = await R.verify(typed);
+        if (id !== cur || $('jr-ref').value.trim() !== typed) return;
+      }
+      var c =
           r && (r.status === 'exact' || r.status === 'section') && r.candidates && r.candidates[0];
       if (!c)
         return say(
