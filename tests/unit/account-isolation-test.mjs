@@ -49,7 +49,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
       const data = await stateReply(o);
       if (data) return reply(200, data);
     }
-    if (route.startsWith('state')) return reply(200, { items: [], value: null, ok: true });
+    if (route.startsWith('state')) return reply(200, { items: [], value: o.method === 'PUT' ? JSON.parse(o.body).value : null, ok: true });
     return reply(200, {});
   };
   const handlers = {};
@@ -312,7 +312,7 @@ ok(
   const st = {
     'iyun.cloud.owner': 'user-a',
     'iyun.daf.notes': '{"a":1}',
-    'iyun.chazarah.v1': '{"v":1}',
+    'iyun.chazarah.v1': '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}',
     'iyun.words.v1': '[1]',
     'iyun.golem.v1': '[{"q":"x"}]',
   };
@@ -337,7 +337,7 @@ ok(
     'A signing in again finds the unsynced work again',
     st['iyun.daf.notes'] === '{"a":1}' &&
       st['iyun.words.v1'] === '[1]' &&
-      st['iyun.chazarah.v1'] === '{"v":1}'
+      st['iyun.chazarah.v1'] === '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}'
   );
   ok(
     'and the set-aside copies are gone once restored',
