@@ -70,6 +70,9 @@
     if (s.he) parts.push(s.he);
     if (s.en) parts.push(s.en);
     parts.push(verseUrl());
+    var rec = B.rec || {};
+    if (s.he && rec.heV) parts.push('Hebrew: ' + lib.licenseText(rec.heV));
+    if (s.en && rec.enV) parts.push('English: ' + lib.licenseText(rec.enV));
     return parts.join('\n');
   }
   // uses the async clipboard api when it exists, execCommand covers older browsers and insecure contexts
@@ -118,9 +121,7 @@
     $('shareBtn').addEventListener('click', function () {
       var data = {
         title: citeLabel(),
-        text:
-          (B.segments[B.active] && (B.segments[B.active].en || B.segments[B.active].he)) ||
-          citeLabel(),
+        text: citeText(),
         url: verseUrl(),
       };
       if (navigator.share)

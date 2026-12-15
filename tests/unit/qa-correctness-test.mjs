@@ -107,4 +107,9 @@ offline=false;netStatus=200;
 const freshText=await (await sw.networkFirst(req,sw.TEXTS,60,true)).text();
 check('connected reading uses fresh text',()=>assert.equal(freshText,'new'));
 
+check('private flowcharts are refused by sync API',()=> {
+  const K=require('../../worker/state-keys.js');
+  assert.equal(K.isSyncKey('iyun.workspace.flow.v1'),false);
+  assert.equal(K.isSyncKey('iyun.chazarah.v1'),true);
+});
 console.log(checks+' audit regressions passed');

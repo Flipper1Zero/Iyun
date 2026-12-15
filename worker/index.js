@@ -361,10 +361,10 @@ async function api(req, env) {
         : 'ip:' + (await sha(req.headers.get('cf-connecting-ip') || 'local')).slice(0, 16);
     if (await limited(env, req, 'report', 10, 3600e3, who))
       return fail(429, 'Too many reports. Try again later.');
-    const row = await env.DB.prepare('SELECT id,hidden FROM sheets WHERE id=?')
+    const row = await env.DB.prepare('SELECT id,hidden,user_id,room_id,(SELECT name FROM rooms WHERE id=sheets.room_id) AS room_name FROM sheets WHERE id=?')
       .bind(sheetMatch[1])
       .first();
-    if (!row) return fail(404, 'This sheet does not exist.');
+    if (!row || (row.room_id && !(me && me.id === row.user_id) && !adminOk(env, req) && !(me && row.room_name && (await isMember(env, row.room_id, me.id))))) return fail(404, 'This sheet does not exist.');
     const d = await body(req),
       reason = String(d.reason || '')
         .trim()
@@ -504,7 +504,7 @@ async function api(req, env) {
         exportedAt: new Date().toISOString(),
         account: { email: acct.email, name: acct.name, createdAt: acct.created_at },
         synced: await all('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
-        sheets: await all('SELECT id,title,body,created_at,hidden FROM sheets WHERE user_id=?'),
+        sheets: await all('SELECT id,title,body,created_at,hidden,dedication,room_id,allow_questions,report_count FROM sheets WHERE user_id=?'),
         groups: await all(
           "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
         ),

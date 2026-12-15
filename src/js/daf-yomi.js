@@ -299,6 +299,10 @@
           var a = el('a', null, ref);
           a.href = url;
           li.appendChild(a);
+          if (c[0] === 'yerushalmi') {
+            a.textContent = ref + ' (open maseches)';
+            li.appendChild(el('span', 'small muted', 'Exact daily passage not mapped.'));
+          }
         } else li.appendChild(document.createTextNode(ref));
         ul.appendChild(li);
       }
