@@ -55,8 +55,8 @@ try {
   console.log('Reading mode tabs');
   const tabs = await page.$$eval('.pane-tab:not([hidden])', (b) => b.map((x) => x.textContent));
   ok(
-    'tabs are Gemara, Rashi, Tosafot, All',
-    tabs.join(',') === 'Gemara,Rashi,Tosafot,All',
+    'tabs are Gemara, Rashi, Tosafos, All',
+    tabs.join(',') === 'Gemara,Rashi,Tosafos,All',
     tabs.join(',')
   );
   ok(
