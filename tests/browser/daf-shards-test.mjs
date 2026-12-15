@@ -23,13 +23,14 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     const url=base+'/gemara.html?tractate='+title+'&daf='+first;
     const readyDaf=async(p,d)=>p.waitForFunction(d=>window.IYUN_READER?.daf().dafEn===d&&document.querySelector('#colMain .w'),d);
-    await page.goto(url+'&dafShards=1');await readyDaf(page,first);
+    await page.goto(url);await readyDaf(page,first);
     const initial=await page.evaluate(()=>JSON.stringify(window.IYUN_READER.daf()));
     assert.ok(await page.evaluate(()=>!!window.IYUN_DAF_STORE&&!window.IYUN_DAF_STORE.allLoaded()));
     assert.equal(requests.filter(p=>/\/daf-shards\/.*\/[a-f0-9]{64}\.json$/.test(p)).length,1);
     assert.ok(!requests.some(p=>p==='/daf-data.js'||p.startsWith('/texts/daf/')||(title==='Berakhot'&&p==='/texts/b/'+names.books.Berakhot+'.json')),'no full layout or translation download');
     const baseline=await ctx.newPage();
-    await baseline.goto(url);await readyDaf(baseline,first);
+    await baseline.goto(url+'&dafShards=0');await readyDaf(baseline,first);
+    assert.ok(await baseline.evaluate(()=>!window.IYUN_DAF_STORE),'explicit legacy rollback works');
     assert.deepEqual(JSON.parse(initial),JSON.parse(await baseline.evaluate(()=>JSON.stringify(window.IYUN_READER.daf()))),'exact reader data parity');
     await baseline.close();
     assert.equal(await page.evaluate(d=>window.IYUN_READER.openDaf(d),second),true);
@@ -55,7 +56,7 @@ try {
     const fallback=await browser.newContext({serviceWorkers:'block'});
     await fallback.route('**/texts/daf-shards/**',route=>route.abort());
     const legacy=await fallback.newPage();
-    await legacy.goto(url+'&dafShards=1');await readyDaf(legacy,first);
+    await legacy.goto(url);await readyDaf(legacy,first);
     assert.ok(await legacy.evaluate(()=>!window.IYUN_DAF_STORE),'full reader remains available when index fails');
     await fallback.close();
     console.log(title+': first-daf parity, single payload, next/back/forward, full search data and fallback passed');
@@ -68,7 +69,7 @@ try {
     try{
       const page=await ctx.newPage(),requests=[];
       page.on('request',r=>requests.push(new URL(r.url()).pathname));
-      await page.goto(base+'/gemara.html?tractate='+encodeURIComponent(title)+'&daf='+record.dafEn+'&dafShards=1');
+      await page.goto(base+'/gemara.html?tractate='+encodeURIComponent(title)+'&daf='+record.dafEn);
       await page.waitForFunction(id=>window.IYUN_READER?.daf().id===id&&!!window.IYUN_DAF_STORE&&!!document.querySelector('#colMain .w'),record.id);
       assert.equal(requests.filter(p=>/\/daf-shards\/.*\/[a-f0-9]{64}\.json$/.test(p)).length,1);
       assert.ok(!requests.some(p=>p.startsWith('/texts/daf/')));
@@ -79,7 +80,7 @@ try {
   const offline=await browser.newContext();
   try{
     const page=await offline.newPage();
-    const url=base+'/gemara.html?tractate=Shabbat&daf=10b&dafShards=1';
+    const url=base+'/gemara.html?tractate=Shabbat&daf=10b';
     await page.goto(url);
     await page.evaluate(()=>navigator.serviceWorker.ready);
     await page.reload();

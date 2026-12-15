@@ -204,7 +204,9 @@
         })
       : null;
     // berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
-    var hasBerakhot = isBerakhot(want), pilot = params.get('dafShards') === '1';
+    var hasBerakhot = isBerakhot(want), mode = params.get('dafShards');
+    var pilot = mode === '1' || (mode !== '0' &&
+      !!document.querySelector('meta[name="iyun-daf-shards"][content="all"]'));
     if (hasBerakhot && !pilot) await load('daf-data.js');
     else await load('daf-palette.js');
     var names = await pNames;

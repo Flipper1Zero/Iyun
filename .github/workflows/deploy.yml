@@ -3,6 +3,11 @@ name: Deploy
 # builds the text library and deploys the worker and site to cloudflare, it only runs when someone starts it by hand (actions tab, then deploy, then run workflow), never on a push, repository secrets: CLOUDFLARE_API_TOKEN (needs edit rights for workers, d1 and r2) and CLOUDFLARE_ACCOUNT_ID, optional repository variable: SITE_URL (defaults to https://orbitdodge.com)
 on:
   workflow_dispatch:
+    inputs:
+      enable_daf_shards:
+        description: 'Enable per-daf loading for this release (adds ~5,368 objects; unchecked keeps legacy)'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy
@@ -56,6 +61,9 @@ jobs:
           IYUN_PRODUCTION: '1'
           # production never ships unstated-license editions (allow-nc withholds unknown, open also drops non-commercial)
           IYUN_RIGHTS_POLICY: allow-nc
+          IYUN_DAF_SHARDS: ${{ inputs.enable_daf_shards && 'all' || '' }}
+      - name: Check release capacity before remote changes
+        run: node scripts/release/release-capacity.mjs
       - name: Record production distribution checksums
         run: node scripts/release/release-manifest.mjs build dist "$RUNNER_TEMP/release-manifest.json"
       - name: Apply database migrations
