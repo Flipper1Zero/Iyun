@@ -67,5 +67,11 @@ for (const [q,status] of [['Genesis 1:2','exact'],['Genesis 99:1','unavailable']
   const result=await verify(q,{library:fixture});
   if(result.status!==status){failed++;console.log('FAIL verified '+q+' '+result.status)}
 }
+const indexed = {...fixture, load:async()=>({books:{'Mishneh Torah, Foundations of the Torah':'fixture'}})};
+for (const [q,status] of [['Mishneh Torah, Foundations of the Torah 1:2','exact'],['Mishneh Torah, Foundations of the Torah 1:3','unavailable'],['Mishneh Torah, Foundations of the Torah 9:1','unavailable']]) {
+  total++;
+  const result=await verify(q,{library:indexed});
+  if(result.status!==status){failed++;console.log('FAIL indexed '+q+' '+result.status)}
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
