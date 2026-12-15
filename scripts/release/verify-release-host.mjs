@@ -4,8 +4,9 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { verifyReleaseManifest } from './release-manifest.mjs';
 
-const critical = new Set(['texts/names.json', 'texts/rights-manifest.json', 'sw.js']);
-const knownText = /^(texts\/(b|daf|related|lexicon|search|search-en)\/|annotations\/|punctuation\/|nikud\/).+\.json$/;
+const critical = new Set(['index.html', 'gemara.html', 'book.html', 'texts/names.json', 'texts/rights-manifest.json', 'texts/packs.json', 'sw.js']);
+const criticalPath = key => critical.has(key) || /^texts\/daf-shards\/[a-z0-9_-]+\/index\.json$/i.test(key);
+const knownText = /^(texts\/(b|daf|daf-shards|chapters|related|lexicon|search|search-en)\/|annotations\/|punctuation\/|nikud\/).+\.json$/;
 
 // check the built release, not the unfiltered source catalog
 export function releaseChecks(manifest, sourceKeys) {
@@ -13,7 +14,7 @@ export function releaseChecks(manifest, sourceKeys) {
   const checks = manifest.files.map((f) => ({
     path: f.path,
     status: 200,
-    ...(critical.has(f.path) ? { sha256: f.sha256 } : {}),
+    ...(criticalPath(f.path) ? { sha256: f.sha256 } : {}),
   }));
   for (const key of new Set(sourceKeys))
     if (knownText.test(key) && !expected.has(key)) checks.push({ path: key, status: 404 });

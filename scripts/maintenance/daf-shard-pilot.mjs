@@ -111,7 +111,7 @@ export function buildDafShards(dist, all = false) {
   return count;
 }
 function run(dist) {
-  const results=[...pilotDocuments(dist,process.env.IYUN_DAF_SHARDS==='all'||process.argv.includes('--all'))].map(({title,document,oldCompressed,extraBytes})=>summary(title,document,oldCompressed,extraBytes));
+  const results=Array.from(pilotDocuments(dist,process.env.IYUN_DAF_SHARDS==='all'||process.argv.includes('--all')),({title,document,oldCompressed,extraBytes})=>summary(title,document,oldCompressed,extraBytes));
   fs.mkdirSync('.smoke',{recursive:true});
   fs.writeFileSync('.smoke/daf-shard-report.json',JSON.stringify({scope:'offline payload pilot, not production timing or publication approval',results},null,2));
   console.log('Daf shard pilot: '+JSON.stringify(results));
