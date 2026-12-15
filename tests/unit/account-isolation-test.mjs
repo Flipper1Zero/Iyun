@@ -662,5 +662,26 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   try { await b.cloud().signIn('x','y'); } catch { rejected = true; }
   ok('invalid merged save: rejects null instead of replacing local cards', rejected && st['iyun.chazarah.v1']===raw);
 }
+{
+  const st = {'iyun.calendar.region':'israel'};
+  const items = [
+    {key:'iyun.cloud.owner',value:'user-b'},
+    {key:'iyun.stash.user-a.iyun.daf.notes',value:{bad:1}},
+    {key:'iyun.words.v1',value:[1]},
+    {key:'iyun.calendar.region',value:'diaspora'},
+    {key:'iyun.daf.notes',value:{mine:1}}
+  ];
+  const b = browser(st, { stateReply: o => o.method === 'PUT' ? null : { items } });
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('initial sync ignores server copies of device-private and internal keys',
+    st['iyun.cloud.owner'] === A.id && st['iyun.calendar.region'] === 'israel' &&
+    !st['iyun.words.v1'] && !st['iyun.stash.user-a.iyun.daf.notes'] && st['iyun.daf.notes'] === '{"mine":1}');
+  await b.cloud().sync();
+  ok('periodic pull also ignores device-private and internal keys',
+    st['iyun.cloud.owner'] === A.id && st['iyun.calendar.region'] === 'israel' &&
+    !st['iyun.words.v1'] && !st['iyun.stash.user-a.iyun.daf.notes']);
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

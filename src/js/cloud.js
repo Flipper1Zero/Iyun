@@ -260,9 +260,15 @@
     return data;
   }
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
+  function canSyncKey(k) {
+    return typeof k === 'string' && k.startsWith('iyun.') && k.length > 5 && k.length <= 150 &&
+      !/[\x00-\x1f]/.test(k) && k !== 'iyun.stash' && !k.startsWith(STASH) &&
+      k !== 'iyun.cloud' && !k.startsWith('iyun.cloud.') && !LOCAL_PRIVATE.includes(k) &&
+      !['iyun.localProfile', 'iyun.zmanim.place', 'iyun.calendar.region', 'iyun.zmanim.candleMinutes'].includes(k);
+  }
   function isProgressKey(k) {
     const P = window.IYUN_PROGRESS;
-    return P && P.isMergedKey ? P.isMergedKey(k) : k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1' || k === 'iyun.chazarah.v1';
+    return P && P.isMergedKey ? P.isMergedKey(k) : k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1' || k === 'iyun.chazarah.v1' || k === 'iyun.daf.quiz.v1';
   }
   // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from before the record existed are in it, and after one so another device's removals and additions show up
   function reconcileBookmarks() {
@@ -293,7 +299,7 @@
     if (!user) return;
     assertSyncOwner(user);
     reconcileBookmarks();
-    for (const k of keys()) {
+    for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       const raw = localStorage.getItem(k);
       if (snapshots.get(k) !== raw) await putState(k, raw, user);
@@ -329,7 +335,7 @@
     let changed = false,
       progressChanged = false;
     for (const item of items) {
-      if (LOCAL_PRIVATE.includes(item.key)) continue;
+      if (!canSyncKey(item.key)) continue;
       if (isProgressKey(item.key)) {
         if (adoptProgress(item.key, item.value)) progressChanged = true;
       } else {
@@ -358,8 +364,8 @@
     reconcileBookmarks();
     const { items } = await request('state');
     assertSyncOwner(user);
-    const remote = new Map(items.filter((x) => !LOCAL_PRIVATE.includes(x.key)).map((x) => [x.key, x.value]));
-    for (const k of keys()) {
+    const remote = new Map(items.filter((x) => canSyncKey(x.key)).map((x) => [x.key, x.value]));
+    for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k), user));
       else if (!remote.has(k)) await putState(k, localStorage.getItem(k), user);
