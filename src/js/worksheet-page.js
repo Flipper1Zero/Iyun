@@ -225,7 +225,7 @@
   $('ws-form').addEventListener('submit', function (e) {
     e.preventDefault();
     say(
-      W.save(localStorage, model()) ? 'Saved on this device.' : 'Write a title or a question first.'
+      W.save(localStorage, model()) ? 'Saved on this device.' : 'Could not save. Add a title or question, or export and remove an old worksheet if your collection is full.'
     );
     renderList();
   });

@@ -131,7 +131,7 @@
       text: $('jr-text').value,
       tags: $('jr-tags').value,
     });
-    if (!saved) return say('Write something before saving.');
+    if (!saved) return say('Could not save. Write something first, or export and remove an old entry if your journal is full.');
     say('Saved on this device.');
     draw();
   });

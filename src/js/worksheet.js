@@ -61,17 +61,19 @@
       list = [];
     }
     if (!Array.isArray(list)) return [];
-    return list.map(clean).filter(Boolean).slice(0, MAX_SHEETS);
+    return list.map(clean).filter(Boolean);
   }
   function save(storage, w, now) {
     var c = clean(w);
     if (!c || (!c.title.trim() && !c.questions.length)) return null;
     c.at = now || Date.now();
-    var list = load(storage).filter(function (x) {
+    var existing = load(storage);
+    if (existing.length >= MAX_SHEETS && !existing.some(function (x) { return x.id === c.id; })) return null;
+    var list = existing.filter(function (x) {
       return x.id !== c.id;
     });
     list.unshift(c);
-    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_SHEETS)));
+    storage.setItem(KEY, JSON.stringify(list));
     return c;
   }
   function remove(storage, id) {

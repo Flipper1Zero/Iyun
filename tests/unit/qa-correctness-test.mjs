@@ -46,4 +46,26 @@ submit('Shabbat 2a','אב גד');await tick();submit('Eruvin 2a','אב גד');aw
 const response={ok:true,json:async()=>({dapim:[{dafEn:'2a',gemara:'אב גד'}],sources:{}})};
 pending['texts/daf/b.json'](response);await tick();pending['texts/daf/a.json'](response);await tick();
 check('older response cannot replace newer result',()=>assert.equal(nodes['rc-where'].textContent,'Checked Eruvin 2a.'));
+
+// Full collections must not silently discard old or new work.
+const stores = [
+  [J,1000,i=>({id:'j'+i,date:'2026-12-14',text:'Entry '+i})],
+  [require('../../src/js/chiddush.js'),200,i=>({id:'c'+i,title:'Idea '+i})],
+  [W,40,i=>({id:'w'+i,title:'Sheet '+i})],
+  [require('../../src/js/lesson.js'),40,i=>({id:'l'+i,title:'Lesson '+i})],
+  [require('../../src/js/bechina.js'),30,i=>({id:'e'+i,name:'Exam '+i,date:'2026-12-14'})],
+];
+for (const [api,cap,make] of stores) check(api.KEY+' preserves work at capacity',()=> {
+  let raw=JSON.stringify(Array.from({length:cap},(_,i)=>make(i)));
+  const storage={getItem:()=>raw,setItem:(k,v)=>{raw=v}};
+  const before=raw;
+  assert.equal(api.save(storage,make(cap),100),null);
+  assert.equal(raw,before);
+  assert(api.save(storage,make(0),101));
+  assert.equal(api.load(storage).length,cap);
+  raw=JSON.stringify(Array.from({length:cap+1},(_,i)=>make(i)));
+  assert(api.save(storage,make(0),102));
+  assert.equal(api.load(storage).length,cap+1);
+});
+
 console.log(checks+' audit regressions passed');

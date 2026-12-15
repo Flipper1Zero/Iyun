@@ -259,7 +259,7 @@
     say(
       S.save(localStorage, model())
         ? 'Saved on this device. You can present it now.'
-        : 'Write a title or add a block first.'
+        : 'Could not save. Add a title or block, or export and remove an old lesson if your collection is full.'
     );
     renderList();
   });
@@ -270,7 +270,7 @@
   $('ls-copy-lesson').addEventListener('click', function () {
     var d = S.duplicate(model(), newId());
     if (!d) return say('There is nothing to copy yet.');
-    S.save(localStorage, d);
+    if (!S.save(localStorage, d)) return say('The copy could not be saved. Your existing lessons are unchanged.');
     load(d);
     renderList();
     say('A copy was saved. You are now editing the copy.');

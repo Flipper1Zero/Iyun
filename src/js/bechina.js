@@ -72,19 +72,21 @@
       list = [];
     }
     if (!Array.isArray(list)) return [];
-    return list.map(clean).filter(Boolean).slice(0, MAX_EXAMS);
+    return list.map(clean).filter(Boolean);
   }
   function save(storage, exam) {
     var c = clean(exam);
     if (!c || !c.name.trim()) return null;
-    var list = load(storage).filter(function (x) {
+    var existing = load(storage);
+    if (existing.length >= MAX_EXAMS && !existing.some(function (x) { return x.id === c.id; })) return null;
+    var list = existing.filter(function (x) {
       return x.id !== c.id;
     });
     list.push(c);
     list.sort(function (a, b) {
       return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
     });
-    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_EXAMS)));
+    storage.setItem(KEY, JSON.stringify(list));
     return c;
   }
   function remove(storage, id) {

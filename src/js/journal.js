@@ -53,19 +53,21 @@
       list = [];
     }
     if (!Array.isArray(list)) return [];
-    return list.map(clean).filter(Boolean).sort(byDate).slice(0, MAX_ENTRIES);
+    return list.map(clean).filter(Boolean).sort(byDate);
   }
   // saves one entry, replaces the one with the same id, returns it or null when it is empty or the date is wrong
   function save(storage, entry, now) {
     var c = clean(entry);
     if (!c || !c.text.trim()) return null;
     c.at = now || Date.now();
-    var list = load(storage).filter(function (x) {
+    var existing = load(storage);
+    if (existing.length >= MAX_ENTRIES && !existing.some(function (x) { return x.id === c.id; })) return null;
+    var list = existing.filter(function (x) {
       return x.id !== c.id;
     });
     list.push(c);
     list.sort(byDate);
-    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_ENTRIES)));
+    storage.setItem(KEY, JSON.stringify(list));
     return c;
   }
   function remove(storage, id) {

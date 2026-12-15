@@ -157,7 +157,7 @@
     ev.preventDefault();
     if (!$('bc-name').value.trim()) return say('Write a name for the test.');
     if (!X.validDate($('bc-date').value)) return say('Choose a date.');
-    if (!X.save(localStorage, read())) return say('That could not be saved.');
+    if (!X.save(localStorage, read())) return say('That could not be saved. Export and remove an old test if your collection is full.');
     say('Saved on this device.');
     draw();
     drawPlan();
