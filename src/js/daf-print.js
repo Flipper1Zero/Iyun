@@ -45,7 +45,9 @@
         encodeURIComponent(now.name) +
         '&daf=' +
         now.daf.replace(/[ab]$/, '') +
-        side + (new URLSearchParams(location.search).get('dafShards') === '1' ? '&dafShards=1' : '');
+        side;
+    var mode = new URLSearchParams(location.search).get('dafShards');
+    if (mode === '0' || mode === '1') url += '&dafShards=' + mode;
     return new Promise(function (resolve, reject) {
       clearOther();
       frame = document.createElement('iframe');

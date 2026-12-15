@@ -11,3 +11,18 @@ Static tree size at snapshot: first-party src/js 2,723,945 bytes; src/styles 294
 The initial run 49344728838 failed before the first browser sample: the ordinary CI build used a nonproduction rights manifest, and the public server refused it. The audit shard now builds its own production-filtered distribution and captures startup diagnostics. It rejects missing timing or coverage results. The next CI run must verify that all selected routes remain readable under the production rights policy.
 
 Run 49359541324: 104/104 timings; 25 CSS assets, no JS assets because Playwright JS coverage uses source/functions/ranges rather than CSS text/ranges. Corrected collection and nested zero-count range handling. Partial local measurements (3 runs/viewport): home desktop LCP 104 ms, ~1.72 MB transfer; Berakhot desktop reader-ready 2663 ms, ~1.33 MB; Shabbat 1783 ms, ~2.72 MB; Bereishit CLS 1.20 desktop / 1.28 phone; Yerushalmi CLS 1.06 / 1.11. Audit still failed; investigate layout shifts and resource composition, no production claim.
+
+## Integrated optimization results (2026-12-14)
+
+PRs #171–174 passed all nine CI jobs and merged through #174 at 693c3c4, with no difference between the tested integrated tree a1520ab and merged main. CI 49420034891 browser-1: 116 timing samples, 135 covered assets. Exact round-trip on 5,332 distributed amudim in 36 Bavli tractates (this is the available reader corpus, not the 5,349 annotation-target count). 374 chapter commentary files. Native Chromium startup for every distributed tractate, first-daf parity, bookmark/search, back/forward, real verified offline Shabbat pack and offline lazy flowchart, two-sided printing and authenticated live follow passed.
+
+| Mobile route | Legacy transfer | Shards transfer | Legacy ready | Shards ready |
+| --- | ---: | ---: | ---: | ---: |
+| Berakhot 46a | 1,327,738 B | 501,771 B | 283.6 ms | 201.4 ms |
+| Shabbat 10b | 2,714,614 B | 512,519 B | 455.5 ms | 209.7 ms |
+
+Homepage 262,572 B; Bereishit reader 600,172 B. Median mobile Gemara CLS ~0.014. Remaining layout concerns: homepage mobile CLS 0.213 and Bereishit mobile CLS 0.513; these are not passing field Core Web Vitals. CI-local measurements only, not a live production claim.
+
+The full opt-in build measured 13,995 objects, 355,010,991 stored bytes, 2,332,744 manifest bytes and 357,343,735 bytes total retention per release; daf shards account for 5,368 objects and 44,677,567 stored bytes. The release validator passed. Earlier non-shard build: 8,253 objects and 307,609,392 stored bytes; the difference also includes commentary expansion and other changes. R2 operation/retention headroom must be checked by the owner before enabling on the live site.
+
+Activation: Deploy is manual only. The `enable_daf_shards` workflow input defaults to false; selecting it builds the full rights-filtered corpus and normal links use the shard loader. The same release supports `dafShards=0` per-link rollback and automatic full-source fallback. Redeploy with the input unchecked to roll back site-wide. Self-hosters may use `IYUN_PRODUCTION=1 IYUN_DAF_SHARDS=all npm run build:site`. The two-tractate setting `IYUN_DAF_SHARDS=1` still requires `dafShards=1`. Keep the original files and approval gates. No live deployment authorized by these changes.

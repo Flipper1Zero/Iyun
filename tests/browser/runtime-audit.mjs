@@ -22,7 +22,11 @@ const pages = fs.readdirSync('dist').filter(f => f.endsWith('.html')).sort().map
   f === 'gemara.html' ? f + '?tractate=Berakhot&daf=46a' :
   f === 'book.html' ? f + '?name=Bereishit&category=Tanach&group=Torah&ref=1' : f);
 pages.push('gemara.html?tractate=Shabbat&daf=10b', 'book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=1');
-pages.push('gemara.html?tractate=Berakhot&daf=46a&dafShards=1', 'gemara.html?tractate=Shabbat&daf=10b&dafShards=1');
+// Explicitly compare the rollback route with normal links in the full-shard build.
+for (let i=0;i<pages.length;i++) {
+  if (pages[i].startsWith('gemara.html?')) pages[i]+='&dafShards=0';
+}
+pages.push('gemara.html?tractate=Berakhot&daf=46a','gemara.html?tractate=Shabbat&daf=10b');
 const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','daf-yomi.html']);
 const delay = ms => new Promise(r=>setTimeout(r,ms));
 function collect(entries, kind) {
@@ -114,7 +118,7 @@ try {
           const response=await page.goto(origin+'/'+route,{waitUntil:'load',timeout:30000});
           if(!response?.ok()) throw Error('Non-successful route '+route);
           let contentReady=null;
-          if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); if(route.includes('dafShards=1') && !await page.evaluate(()=>!!window.IYUN_DAF_STORE&&!window.IYUN_DAF_STORE.allLoaded())) throw Error('Per-daf audit unexpectedly fell back'); }
+          if(name==='gemara.html') { await page.waitForSelector('#colMain .w', {state:'attached'}); contentReady=await page.evaluate(()=>performance.now()); if(!route.includes('dafShards=0') && !await page.evaluate(()=>!!window.IYUN_DAF_STORE&&!window.IYUN_DAF_STORE.allLoaded())) throw Error('Per-daf audit unexpectedly fell back'); }
           if(name==='book.html') { await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry')); contentReady=await page.evaluate(()=>performance.now()); }
           if(name==='index.html'){
             await page.waitForFunction(()=>document.querySelector('.daf-gem p')?.textContent.length>120);
