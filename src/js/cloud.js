@@ -19,6 +19,25 @@
   const PROBE_KEY = 'iyun.cloud.probe';
   // the raw localStorage text we last saw on the server for each key, push() compares against it, so only changed keys are sent
   const snapshots = new Map();
+  let probeInFlight = null, retryProbe = false, authBusy = false, timerStarted = false;
+  function startSyncTimer() {
+    if (timerStarted) return;
+    timerStarted = true;
+    setInterval(() => {
+      if (authBusy || cloud.storageBlocked) return;
+      if (retryProbe) probeConnection().catch(() => {});
+      else if (cloud.user) cloud.sync().catch(() => {});
+    }, SYNC_INTERVAL_MS);
+  }
+  async function duringAuth(fn) {
+    if (authBusy) throw Error('An account change is already in progress.');
+    authBusy = true;
+    try {
+      if (probeInFlight) await probeInFlight;
+      if (syncing) await syncing.catch(() => {});
+      return await fn();
+    } finally { authBusy = false; }
+  }
 
   // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
   const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1'];
@@ -415,6 +434,7 @@
   // pushes this browser changes and pulls the account, a sync that is still running gets reused so a slow request never has two pushes of the same key in flight
   let syncing = null;
   cloud.sync = function () {
+    if (authBusy || retryProbe || cloud.storageBlocked) return Promise.resolve();
     syncing ||= sync(false).finally(() => {
       syncing = null;
     });
@@ -496,17 +516,23 @@
     prepareOwner(data.user);
     cloud.user = data.user;
     await sync(true);
+    retryProbe = false;
+    cloud.available = true;
+    markCloudState(true);
     connectEvents();
+    startSyncTimer();
+    labelAccountLinks();
     return data.user;
   }
   cloud.signIn = function (email, password) {
-    return authenticate('auth/signin', { email, password });
+    return duringAuth(() => authenticate('auth/signin', { email, password }));
   };
   cloud.signUp = function (name, email, password, ageConfirmed) {
-    return authenticate('auth/signup', { name, email, password, ageConfirmed: ageConfirmed === true });
+    return duringAuth(() => authenticate('auth/signup', { name, email, password, ageConfirmed: ageConfirmed === true }));
   };
   // pushes any unsaved changes, ends the session, then clears this browser's synced data so the next person starts clean, reloads so the page forgets the old data
-  cloud.signOut = async function () {
+  cloud.signOut = function () { return duringAuth(signOut); };
+  async function signOut() {
     await push();
     const owner = cloud.user?.id || localStorage.getItem('iyun.cloud.owner');
     if (owner && !stashPrivate(owner)) {
@@ -522,12 +548,13 @@
     cloud.user = null;
     cloud.events?.close();
     cloud.events = null;
+    retryProbe = false;
     if (owner && !stashPrivate(owner)) throw storageError();
     keys().forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('iyun.cloud.owner');
     restoreGuest();
     location.reload();
-  };
+  }
 
   // small dom helpers for the panels below, text always goes in with textContent
   function node(tag, text) {
@@ -859,13 +886,8 @@
     return cloud;
   }
   // resolves to the cloud object once we know whether a server and a signed-in user exist
-  cloud.ready = (async () => {
+  async function probe() {
     if (/\/gemara\.html$/.test(location.pathname || '') && /(?:^|[?&])tour=1(?:&|$)/.test(location.search || '')) return resolveCloud();
-    // ask the backend once per session, on a static host, remember that so other pages skip the failing request
-    let cached = null;
-    try {
-      cached = sessionStorage.getItem(PROBE_KEY);
-    } catch {}
     // opened from disk there is no server to ask
     if (location.protocol === 'file:') {
       markCloudState(false);
@@ -873,7 +895,11 @@
     }
     try {
       const status = await request('status');
-      if (!status.server) throw Error('no backend');
+      if (!status.server) {
+        retryProbe = false;
+        markCloudState(false);
+        return resolveCloud();
+      }
       cloud.available = true;
       cloud.ai = !!status.ai;
       cloud.classrooms = !!status.classrooms;
@@ -884,7 +910,13 @@
       try {
         sessionStorage.setItem(PROBE_KEY, 'on');
       } catch {}
+      const previous = localStorage.getItem('iyun.cloud.owner');
       const me = await request('auth/me');
+      if (localStorage.getItem('iyun.cloud.owner') !== previous) {
+        location.reload();
+        return resolveCloud();
+      }
+      if (!Object.prototype.hasOwnProperty.call(me, 'user') || (me.user && !me.user.id)) throw Error('Invalid session response.');
       cloud.user = me.user;
       if (!cloud.user) {
         const gone = localStorage.getItem('iyun.cloud.owner');
@@ -908,18 +940,30 @@
         prepareOwner(cloud.user);
         await sync(true);
         connectEvents();
-        setInterval(() => cloud.sync().catch(() => {}), SYNC_INTERVAL_MS);
+        startSyncTimer();
       }
+      retryProbe = false;
     } catch {
-      if (!cloud.available) {
-        markCloudState(false);
-        try {
-          sessionStorage.removeItem(PROBE_KEY);
-        } catch {}
-      }
+      cloud.available = false;
       cloud.user = null;
+      cloud.events?.close();
+      cloud.events = null;
+      markCloudState(false);
+      try { sessionStorage.removeItem(PROBE_KEY); } catch {}
+      retryProbe = !cloud.storageBlocked;
+      if (retryProbe) startSyncTimer();
     }
     return resolveCloud();
-  })();
+  }
+  function probeConnection() {
+    if (cloud.storageBlocked) return Promise.resolve(cloud);
+    if (probeInFlight) return probeInFlight;
+    probeInFlight = probe().finally(() => { probeInFlight = null; });
+    return probeInFlight;
+  }
+  window.addEventListener('online', () => {
+    if (retryProbe && !authBusy && !cloud.storageBlocked) probeConnection().catch(() => {});
+  });
+  cloud.ready = probeConnection();
   window.IYUN_CLOUD = cloud;
 })();

@@ -96,6 +96,38 @@ function fakeFetch(broken = new Set(), slow = new Map()) {
 console.log('offline-packs.js on its own');
 
 {
+  // Simulate termination after writes but before the commit point, then open a
+  // new pack manager. Recovery cannot depend on the previous JS process.
+  const caches = fakeCaches(), net = fakeFetch();
+  const first = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
+  await first.download('Tamid');
+  const cache = await caches.open(Packs.CACHE);
+  const old = BASE + 'texts/daf/tamid.json', added = BASE + 'texts/daf/meilah.json';
+  const withdrawn = BASE + 'annotations/tamid.json';
+  const backup = url => BASE + 'pack-rollback/bytes/' + encodeURIComponent(url);
+  const manifest = BASE + 'pack-rollback/manifest.json';
+  await cache.put(backup(old), await cache.match(old));
+  await cache.put(manifest, new Response(JSON.stringify({version:1, entries:[
+    {url:old, existed:true}, {url:added, existed:false}, {url:withdrawn, existed:true}
+  ]})));
+  await cache.put(old, new Response('y'.repeat(5000)));
+  await cache.put(added, new Response('partial'));
+  await cache.put(withdrawn, new Response('withdrawn'));
+  const reopened = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
+  ok('reopening restores committed bytes after an interrupted save',
+    !!(await reopened.status('Tamid')) && (await (await cache.match(old)).text()) === 'x'.repeat(5000));
+  ok('reopening removes files added by the interrupted save', !(await cache.match(added)));
+  ok('recovery does not restore a file whose backup was withdrawn', !(await cache.match(withdrawn)));
+  ok('recovery removes its durable journal and backup copies',
+    !(await cache.match(manifest)) && !(await cache.match(backup(old))));
+  await cache.put(backup(old), new Response('orphan'));
+  await reopened.status('Tamid');
+  ok('an orphaned backup after commit is cleaned without changing live bytes',
+    !(await cache.match(backup(old))) && (await (await cache.match(old)).text()) === 'x'.repeat(5000));
+}
+
+
+{
   const caches = fakeCaches();
   const net = fakeFetch();
   const packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
