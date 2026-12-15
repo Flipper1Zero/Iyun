@@ -35,6 +35,8 @@
         k !== 'iyun.localProfile' &&
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
+        k !== 'iyun.calendar.region' &&
+        k !== 'iyun.zmanim.candleMinutes' &&
         !k.startsWith(STASH) &&
         !LOCAL_PRIVATE.includes(k)
       )

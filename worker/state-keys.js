@@ -18,6 +18,8 @@ const LOCAL_ONLY = new Set([
   'iyun.workspace.flow.v1',
   'iyun.localProfile',
   'iyun.zmanim.place',
+  'iyun.calendar.region',
+  'iyun.zmanim.candleMinutes',
 ]);
 
 function isSyncKey(key) {

@@ -50,7 +50,7 @@
     var y = d.getFullYear(),
       m = d.getMonth(),
       day = d.getDate(),
-      list = C.observances(y, m, day);
+      list = C.observances(y, m, day, C.region());
     return (
       (withDate === false ? '' : C.label(y, m, day)) +
       (list.length ? (withDate === false ? '' : ' · ') + list.join(' · ') : '')
@@ -102,6 +102,16 @@
     box.hidden = !due.length && !off;
   }
   var cal = null;
+  var regionSelect = $('dyCalendarRegion');
+  if (regionSelect && window.IYUN_CALENDAR) {
+    regionSelect.value = window.IYUN_CALENDAR.region();
+    regionSelect.addEventListener('change', function () {
+      try { localStorage.setItem('iyun.calendar.region', regionSelect.value); }
+      catch (e) { regionSelect.value = window.IYUN_CALENDAR.region(); }
+      if (cal) render();
+      window.dispatchEvent(new Event('iyun:calendar-region'));
+    });
+  }
   function render() {
     var now = new Date(),
       idx = Math.round((Date.parse(iso(now)) - Date.parse(cal.start)) / 864e5),
