@@ -67,6 +67,8 @@
         <h2 id="dyTodayH" style="margin-top: 0">Today</h2>
         <p id="dyTodayName" class="dy-name"></p>
         <p id="dyJewishDay" class="small muted"></p>
+        <label>Holiday calendar <select id="dyCalendarRegion"><option value="diaspora">Diaspora</option><option value="israel">Israel</option></select></label>
+        <p class="small muted">Holiday labels use civil dates. This setting does not change the published weekly reading schedule; use your local calendar for evening boundaries.</p>
         <div class="row">
           <a class="btn" id="dyOpenA" href="#">Open side a</a>
           <a class="btn secondary" id="dyOpenB" href="#">Open side b</a>
@@ -84,6 +86,7 @@
         <div class="row">
           <label for="dyPlace">Place</label>
           <select id="dyPlace"></select>
+          <label>Candle-lighting offset <select id="dyCandleMinutes"><option value="18">18 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="40">40 minutes</option></select></label>
           <button class="btn secondary" id="dyPlaceForget" type="button" hidden>
             Forget this place
           </button>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Daf reader · Iyun</title>
     <!--meta:start-->
-  <meta name="description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes. Free and open-source.">
+  <meta name="description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafos, synced English where available, search, bookmarks and notes. Free and open-source.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#050a31">
   <link rel="canonical" href="https://orbitdodge.com/gemara.html">
@@ -15,10 +15,10 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
-  <meta property="og:title" content="Daf reader · Iyun"><meta property="og:description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes. Free and open-source.">
+  <meta property="og:title" content="Daf reader · Iyun"><meta property="og:description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafos, synced English where available, search, bookmarks and notes. Free and open-source.">
   <meta property="og:url" content="https://orbitdodge.com/gemara.html"><meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Daf reader · Iyun"><meta name="twitter:description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes. Free and open-source.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Daf reader · Iyun"><meta name="twitter:description" content="Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafos, synced English where available, search, bookmarks and notes. Free and open-source.">
   <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
   <!--meta:end-->
     <!-- the daf fonts start downloading now, not when the text is first drawn (they arrived after it on a slow phone and the whole page shifted when they did) -->
@@ -186,7 +186,7 @@
           id="readModeBtn"
           type="button"
           aria-pressed="false"
-          title="Reading mode: the Gemara at a readable size, with Rashi and Tosafot below"
+          title="Reading mode: the Gemara at a readable size, with Rashi and Tosafos below"
           aria-label="Reading mode"
         >
           <svg
@@ -246,7 +246,7 @@
           <input
             type="search"
             id="searchInput"
-            placeholder="Search Berakhot: Gemara, Rashi, Tosafot…"
+            placeholder="Search Berachos: Gemara, Rashi, Tosafos…"
             aria-label="Search the text"
             autocomplete="off"
           />
@@ -293,7 +293,7 @@
           <!-- the first lines of rashi and tosafot run across the top of the page, above the gemara, as on a printed daf -->
           <div class="daf-top" id="dafTop" dir="rtl" lang="he" hidden>
             <div class="dt-col" id="topRashi" role="group" aria-label="Rashi, first lines"></div>
-            <div class="dt-col" id="topTosafot" role="group" aria-label="Tosafot, first lines"></div>
+            <div class="dt-col" id="topTosafot" role="group" aria-label="Tosafos, first lines"></div>
           </div>
 
           <div class="daf-grid" id="dafGrid">
@@ -323,7 +323,7 @@
               class="col col-commentary"
               id="colTosafot"
               lang="he"
-              aria-label="Tosafot"
+              aria-label="Tosafos"
             ></section>
             <aside
               class="col col-margin col-ein"
@@ -473,12 +473,12 @@
           <div id="packSlot"></div>
         </section>
         <section class="ctl-block">
-          <h2 class="ctl-title">Commentaries</h2>
+          <h2 class="ctl-title">Mefarshim</h2>
           <label class="row switch-row"
             ><span>Rashi</span><input type="checkbox" id="showRashi" checked
           /></label>
           <label class="row switch-row"
-            ><span>Tosafot</span><input type="checkbox" id="showTosafot" checked
+            ><span>Tosafos</span><input type="checkbox" id="showTosafot" checked
           /></label>
           <label class="row switch-row"
             ><span>Markup toolbar (highlights, notes)</span><input type="checkbox" id="showMarkbar"
@@ -486,9 +486,9 @@
           <label class="row switch-row" id="showMarginsRow" hidden
             ><span>Ein Mishpat and Masoret</span><input type="checkbox" id="showMargins"
           /></label>
-          <p class="hint">Click a Rashi or Tosafot comment to see its translation.</p>
+          <p class="hint">Click a Rashi or Tosafos comment to see its translation.</p>
           <div id="moreComm" hidden>
-            <h3 class="ctl-sub">More commentaries on this amud</h3>
+            <h3 class="ctl-sub">More Mefarshim on this amud</h3>
             <ul id="moreCommList" class="more-comm"></ul>
             <p class="hint">Each opens in the book reader at this amud.</p>
           </div>

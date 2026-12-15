@@ -175,10 +175,16 @@ try {
       rows.length === 5 && rows.every((r) => r.length === 4 && /^Today/.test(r[0])),
       JSON.stringify(rows[0])
     );
+    const mishnahRef = cal.mishnah[idx];
+    const mishnahLink = await page.getAttribute('#dyCyclesList ul:nth-of-type(3) li:first-child a', 'href');
+    const mishnahParams = new URLSearchParams((mishnahLink || '').split('?')[1] || '');
+    const mishnahChapter = / (\d+):/.exec(mishnahRef)?.[1];
     ok(
-      "today's Mishnah Yomi reading is the calendar's",
-      rows[2][0].includes(cal.mishnah[idx]),
-      rows[2][0] + ' vs ' + cal.mishnah[idx]
+      "today's Mishnah Yomi reading uses the traditional title and keeps the calendar chapter",
+      rows[2][0].includes(mishnahRef.replace('Meilah', "Me'ilah")) &&
+        mishnahParams.get('category') === 'Mishnah' &&
+        mishnahParams.get('ref') === mishnahChapter,
+      rows[2][0] + ' vs ' + mishnahRef + ' / ' + mishnahLink
     );
     const CY = require('../../src/js/learning-cycles.js'),
       nowD = new Date(DAY + 'T12:00:00'),

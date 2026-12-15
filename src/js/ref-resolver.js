@@ -21,6 +21,9 @@
       title: b.name,
       ref: b.name + ' ' + b.ref + (b.seg ? ':' + b.seg : ''),
       complete: !!complete,
+      section: String(b.ref),
+      segment: b.seg ? Number(b.seg) : null,
+      verified: false,
       url:
         'book.html?name=' +
         enc(b.name) +
@@ -83,10 +86,62 @@
         message: 'More than one text matches "' + text + '".',
       };
     var c = out[0];
-    var exact = c.kind === 'daf' || c.kind === 'verse' || (c.kind === 'chapter' && c.complete);
-    return { status: exact ? 'exact' : 'section', label: label, candidates: out, message: '' };
+    if (c.work !== 'Talmud Bavli')
+      return { status: 'unverified', label: label, candidates: out, message: 'Title recognized; the exact location has not been checked against the edition.' };
+    return { status: c.kind === 'daf' ? 'exact' : 'section', label: label, candidates: out, message: '' };
   }
-  var api = { resolve: resolve };
+  // Resolve against the actual available edition, not generic numeric bounds.
+  async function verify(input, ctx) {
+    ctx = ctx || {};
+    var result = resolve(input, ctx), lib = ctx.library || root.IYUN_LIB;
+    // Exact indexed titles can cover works outside the hand-written citation catalog.
+    // Never infer a named section or convert between numbering systems.
+    if (result.status === 'unavailable' && lib && typeof lib.load === 'function') {
+      var match = /^(.+?)\s+(\d{1,4})(?::(\d{1,5}))?$/.exec(result.label.trim());
+      if (match) {
+        try {
+          var index = await lib.load(), title = match[1], books = index.books || {};
+          if (!Object.prototype.hasOwnProperty.call(books, title)) {
+            var matches = Object.keys(books).filter(function (name) {
+              return name.toLowerCase() === title.toLowerCase();
+            });
+            title = matches.length === 1 ? matches[0] : '';
+          }
+          if (title && !/^(Jerusalem Talmud|Yerushalmi)\b/i.test(title)) {
+            result = { status: 'unverified', label: result.label, candidates: [bookCandidate({
+              name: title, category: 'Library', ref: match[2], seg: match[3] || null
+            })], message: 'Checking indexed edition.' };
+          }
+        } catch (e) { return result; }
+      }
+    }
+    if (result.status !== 'unverified') return result;
+    var c = result.candidates[0];
+    function unavailable(message) {
+      return { status: 'unavailable', label: result.label, candidates: [], message: message };
+    }
+    if (!lib) return result;
+    // Folio numbering is not interchangeable with a Yerushalmi perek/halachah citation.
+    if (c.work === 'Talmud Yerushalmi') return unavailable('This Yerushalmi chapter or halachah is not mapped to the reader edition.');
+    try {
+      var info = c.work === 'Library' ? { title: c.title } : await lib.resolve(c.work, c.title);
+      if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
+      var record = await lib.book(info.title);
+      var item = (record.outline || []).find(function (o) { return String(o.id) === c.section; });
+      if (!item) return unavailable('This edition has no section ' + c.section + '.');
+      if (c.segment != null) {
+        var section = await lib.section(record, item);
+        var count = (section.he || []).length || (section.en || []).length;
+        if (!Number.isInteger(c.segment) || c.segment < 1 || c.segment > count)
+          return unavailable('This section has no line or verse ' + c.segment + '.');
+      }
+      c.verified = true;
+      return { status: c.complete ? 'exact' : 'section', label: result.label, candidates: [c], message: '' };
+    } catch (e) {
+      return unavailable('The edition could not be checked. Try again when connected.');
+    }
+  }
+  var api = { resolve: resolve, verify: verify };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

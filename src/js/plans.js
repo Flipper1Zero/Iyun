@@ -1,6 +1,7 @@
 // learning plans (lrn-09): a tractate, a start day and a pace give a day by day schedule, a siyum date and an honest read of how far ahead or behind the learner is, pure logic without the dom, storage and the clock are passed in, plans stay on this device (iyun.plans.v1, in cloud.js LOCAL_PRIVATE)
 (function (root) {
   'use strict';
+  var calendar = root.IYUN_CALENDAR || (typeof module === 'object' && module.exports ? require('./jewish-calendar.js') : null);
   var KEY = 'iyun.plans.v1',
     MAX_PLANS = 20,
     MAX_PER_DAY = 8,
@@ -51,11 +52,18 @@
       start: p.start,
       perDay: perDay,
       skipShabbat: p.skipShabbat !== false,
+      skipYomTov: p.skipYomTov === true,
+      region: p.region === 'israel' ? 'israel' : 'diaspora',
     };
   }
   // the study days of a plan, counted from its start date, a skipped day carries no portion
   function studyDay(p, day) {
-    return !(p.skipShabbat && weekday(day) === 6);
+    if (p.skipShabbat && weekday(day) === 6) return false;
+    if (p.skipYomTov && calendar) {
+      var d = new Date(day * 864e5);
+      if (calendar.isYomTov(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), p.region)) return false;
+    }
+    return true;
   }
   // study days from the start up to and including the given day
   function studyDaysThrough(p, today) {
@@ -102,11 +110,12 @@
     // today's own portion is not owed until the day is over
     if (day > dayNumber(p.start))
       due = Math.min(studyDaysThrough(p, day - 1) * p.perDay, total - from);
-    var done = 0;
-    (learned || []).forEach(function (l) {
+    var seen = new Set();
+    (Array.isArray(learned) ? learned : []).forEach(function (l) {
       var i = indexOf(l);
-      if (i >= from && i < total) done++;
+      if (i >= from && i < total) seen.add(i);
     });
+    var done = seen.size;
     var left = total - from - done;
     return { due: due, done: done, left: left, ahead: done - due };
   }
@@ -115,7 +124,7 @@
     p = clean(p, total);
     if (!p) return null;
     var end = dayNumber(siyumDate(p, total)),
-      day = dayNumber(date);
+      day = Math.max(dayNumber(date), dayNumber(p.start));
     if (day > end) return null;
     var days = 0;
     for (var d = day; d <= end; d++) if (studyDay(p, d)) days++;

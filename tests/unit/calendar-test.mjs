@@ -56,6 +56,16 @@ has('2026-05-16', 'Rosh Chodesh', false);
 has('2026-06-15', 'Rosh Chodesh (first of two days)');
 has('2026-06-16', 'Rosh Chodesh Tamuz');
 has('2026-09-12', 'Rosh Chodesh', false);
+// Both regional calendars and the optional study-plan pause use civil dates.
+for (const [y,m,d,region,want] of [
+  [2026,8,27,'israel',false], [2026,8,27,'diaspora',true],
+  [2026,9,4,'israel',false], [2026,9,4,'diaspora',true],
+  [2027,5,12,'israel',false], [2027,5,12,'diaspora',true]
+]) {
+  n++;
+  if (C.isYomTov(y,m,d,region) !== want) { bad++; console.log('FAIL regional holiday', y,m,d,region); }
+}
+has('2027-03-24', 'Shushan Purim');
 // an ordinary day has nothing
 has('2026-11-10', 'Fast', false);
 console.log(label());

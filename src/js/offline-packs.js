@@ -115,7 +115,7 @@
       return Promise.all(
         plan.shared.map(function (f) {
           return cache.match(abs(f.url)).then(function (hit) {
-            return hit ? null : f;
+            return hit ? verifyStored(f, hit).then(function () { return null; }, function () { return f; }) : f;
           });
         })
       ).then(function (missing) {
@@ -169,7 +169,7 @@
         return Promise.all(
           names
             .filter(function (n) {
-              return /^texts-/.test(n);
+              return /^texts-v\d/.test(n);
             })
             .map(function (n) {
               return env.caches.open(n).then(function (c) {
@@ -211,7 +211,13 @@
                 return n + f.bytes;
               }, 0),
               done = 0,
-              added = [];
+              prior = new Map();
+            function replace(url, response) {
+              return cache.match(url).then(function (old) {
+                if (!prior.has(url)) prior.set(url, old || null);
+                return cache.put(url, response);
+              });
+            }
             onProgress(0, total);
             function fetchOne(i) {
               if (i >= files.length) return Promise.resolve();
@@ -232,8 +238,7 @@
                   return verifyStored(files[i], stored);
                 })
                 .then(function (stored) {
-                  added.push(url);
-                  return cache.put(url, stored);
+                  return replace(url, stored);
                 })
                 .then(function () {
                   return fetchOne(i + 1);
@@ -247,8 +252,7 @@
                 .fetch(packUrl(url), { cache: 'no-store' })
                 .then(function (res) {
                   if (!res.ok) return;
-                  added.push(url);
-                  return cache.put(url, res);
+                  return replace(url, res);
                 })
                 .catch(function () {});
             }
@@ -265,15 +269,14 @@
                     .concat(plan.annotations ? [plan.annotations] : []),
                   savedAt: Date.now(),
                 };
-                return cache
-                  .put(
+                return replace(
                     abs(infoKey(title)),
                     new Response(JSON.stringify(info), {
                       headers: { 'content-type': 'application/json' },
                     })
                   )
                   .then(function () {
-                    return dropOtherCopies(info.files.map(abs));
+                    return dropOtherCopies(info.files.map(abs)).catch(function () {});
                   })
                   .then(function () {
                     onProgress(total, total);
@@ -281,23 +284,9 @@
                   });
               })
               .catch(function (e) {
-                var sharedUrls = plan.shared.map(function (f) {
-                  return abs(f.url);
-                });
-                var own = added.filter(function (u) {
-                  return sharedUrls.indexOf(u) < 0;
-                });
-                return Promise.all(
-                  own.map(function (url) {
-                    return cache.delete(url);
-                  })
-                )
-                  .then(function () {
-                    return dropSharedIfUnused(cache, plan.shared, title);
-                  })
-                  .then(function () {
-                    throw e;
-                  });
+                return Promise.all(Array.from(prior.entries()).map(function (entry) {
+                  return entry[1] ? cache.put(entry[0], entry[1]) : cache.delete(entry[0]);
+                })).then(function () { throw e; });
               });
           });
         });

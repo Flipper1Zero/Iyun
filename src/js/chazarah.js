@@ -14,12 +14,38 @@
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return (h >>> 0).toString(36);
   }
-  function cardId(kind, source, front) {
+  function legacyCardId(kind, source, front) {
     return (
       kind +
       '-' +
       hash([kind, source && source.ref, source && source.segment, front].join('\u0001'))
     );
+  }
+  // Include the full question and answer, and use two independent short hashes.
+  // Existing card IDs are retained when the full identity matches.
+  function identity(c) {
+    var source = c.source || {};
+    return JSON.stringify([c.kind, source.ref || '', source.segment == null ? '' : String(source.segment), c.front, c.back]);
+  }
+  function fingerprint(value) {
+    var a = 2166136261, b = 0x9e3779b9;
+    for (var i = 0; i < value.length; i++) {
+      a = Math.imul(a ^ value.charCodeAt(i), 16777619);
+      b = Math.imul(b ^ value.charCodeAt(value.length - 1 - i), 0x85ebca6b);
+    }
+    return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
+  }
+  function sameCard(a, b) { return !!a && identity(a) === identity(b); }
+  function matchingCard(st, card) {
+    return Object.values(st.cards).find(function (c) { return sameCard(c, card); });
+  }
+  function availableId(st, card) {
+    var base = card.id, n = 0;
+    while (st.cards[card.id] && !sameCard(st.cards[card.id], card)) {
+      n++;
+      card.id = base + '-' + fingerprint(identity(card) + ':' + n);
+    }
+    return card.id;
   }
   // end of the learner's local calendar day, built from the calendar so a 23 or 25 hour dst day is still one day
   function endOfLocalDay(now) {
@@ -142,7 +168,7 @@
     }
     function make(kind, front, back, source, now, extra) {
       var c = {
-        id: cardId(kind, source, front),
+        id: '',
         kind: kind,
         front: String(front),
         back: String(back),
@@ -151,12 +177,18 @@
         sched: fresh(now),
       };
       for (var k in extra || {}) c[k] = extra[k];
+      c.id = kind + '-2-' + fingerprint(identity(c));
       return c;
     }
     // adds a card, returns { added:boolean, card }; the same content from the same source is the same card (so a repeat save changes nothing), the same word from a different source is a separate card
     function add(card) {
+      if (typeof card.front !== 'string' || card.front.length > 600 || typeof card.back !== 'string' || card.back.length > 2100)
+        throw new Error('Use up to 600 characters for the question and 2100 for the answer. The card was not saved.');
       var st = load();
-      if (st.cards[card.id]) return { added: false, card: st.cards[card.id] };
+      var same = matchingCard(st, card);
+      if (same) return { added: false, card: same };
+      if (Object.keys(st.cards).length >= 3000) throw new Error('Your card collection is full. The new card was not saved.');
+      availableId(st, card);
       st.cards[card.id] = card;
       save(st);
       return { added: true, card: card };
@@ -331,7 +363,9 @@
             now,
             { legacy: 'quiz' }
           );
-          if (st.cards[c.id] || st.deleted[c.id]) return;
+          if (matchingCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
+          availableId(st, c);
+          if (st.deleted[c.id] || Object.keys(st.cards).length >= 3000 || c.front.length > 600 || c.back.length > 2100) { report.skipped++; return; }
           // keep the old due date: box N with a due day becomes a review card due at that local midnight
           var box = Math.max(0, Math.min(+q.box || 0, GAPS.length)),
             due = localMidnightOf(q.due);
@@ -397,7 +431,9 @@
             now,
             { legacy: 'book-touchquiz' }
           );
-          if (st.cards[c.id] || st.deleted[c.id]) return;
+          if (matchingCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
+          availableId(st, c);
+          if (st.deleted[c.id] || Object.keys(st.cards).length >= 3000 || c.front.length > 600 || c.back.length > 2100) { report.skipped++; return; }
           st.cards[c.id] = c;
           report.book = (report.book || 0) + 1;
         });

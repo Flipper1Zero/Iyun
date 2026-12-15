@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v238-daf-release-switch';
+var VERSION = 'v241-reference-qa';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -197,10 +197,11 @@ self.addEventListener('install', function (e) {
     caches
       .open(SHELL)
       .then(function (c) {
-        // one missing optional file must not block the install
+        // keep the previous shell when a required asset cannot be installed
         return Promise.all(
           PRECACHE.map(function (u) {
-            return c.add(u).catch(function () {});
+            var added = c.add(u);
+            return u === 'texts/names.json' ? added.catch(function () {}) : added;
           })
         );
       })
@@ -217,7 +218,7 @@ self.addEventListener('activate', function (e) {
         return Promise.all(
           keys
             .filter(function (k) {
-              return k !== SHELL && k !== TEXTS && k !== SEARCH && k !== PACKS;
+              return /^(shell|texts|search)-v\d/.test(k) && k !== SHELL && k !== TEXTS && k !== SEARCH && k !== PACKS;
             })
             .map(function (k) {
               return caches.delete(k);
@@ -269,22 +270,33 @@ function fromPack(req) {
     return cache.match(req, { ignoreSearch: true });
   });
 }
-function networkFirst(req, cacheName) {
-  return fetch(req)
-    .then(function (res) {
-      if (res && res.ok) {
-        var copy = res.clone();
-        caches.open(cacheName).then(function (c) {
-          c.put(req, copy);
-        });
-      }
-      return res;
-    })
-    .catch(function () {
-      return caches.match(req).then(function (hit) {
-        return hit || Response.error();
-      });
-    });
+// A connected reader must respect a withdrawal or update.
+function networkFirst(req, cacheName, limit, packFallback) {
+  return fetch(req, { cache: 'no-store' }).then(function (res) {
+    if (res && res.ok) {
+      return caches.open(cacheName).then(function (c) {
+        return c.put(req, res.clone());
+      }).then(function () {
+        if (limit) trimSoon(cacheName, limit);
+      }).catch(function () {}).then(function () { return res; });
+    }
+    if (res && (res.status === 404 || res.status === 410)) {
+      var names = packFallback ? [cacheName, PACKS] : [cacheName];
+      return Promise.all(names.map(function (name) {
+        return caches.open(name).then(function (c) {
+          return c.delete(req, { ignoreSearch: true });
+        }).catch(function () {});
+      })).then(function () { return res; });
+    }
+    return res;
+  }, function () {
+    return caches.open(cacheName).then(function (c) {
+      return c.match(req);
+    }).catch(function () { return null; }).then(function (hit) {
+      if (hit) return hit;
+      return packFallback ? fromPack(req) : null;
+    }).then(function (hit) { return hit || Response.error(); }, function () { return Response.error(); });
+  });
 }
 // answer from the cache right away if we have it and refresh the copy from the network in the background, no cached copy = use the network answer, `limit` is how many entries the cache may keep (0 = no limit)
 function staleWhileRevalidate(req, cacheName, limit) {
@@ -341,10 +353,10 @@ self.addEventListener('fetch', function (e) {
   }
   // offline-packs.js fetches w/ this flag + stores the answer itself so it isnt saved twice
   if (url.searchParams.has('offline-pack')) return;
-  if (url.pathname.indexOf('/texts/search/') === 0) {
+  if (/^\/texts\/search(?:-en)?\//.test(url.pathname)) {
     // a search can read hundreds of text files once each, they go straight to the network so they dont crowd the cache or wait on it
     if (/\/t\/\d\//.test(url.pathname)) return;
-    if (url.pathname === '/texts/search/manifest.json') e.respondWith(networkFirst(req, SEARCH));
+    if (/^\/texts\/search(?:-en)?\/manifest\.json$/.test(url.pathname)) e.respondWith(networkFirst(req, SEARCH));
     else e.respondWith(cacheFirst(req, SEARCH, SEARCH_LIMIT));
     return;
   }
@@ -359,20 +371,12 @@ self.addEventListener('fetch', function (e) {
     var bigText =
       url.pathname.indexOf('/texts/b/') === 0 || url.pathname.indexOf('/texts/daf/') === 0 ||
       url.pathname.indexOf('/texts/chapters/') === 0;
-    e.respondWith(
-      (bigText ? fromPack(req) : Promise.resolve(null)).then(function (saved) {
-        return (
-          saved ||
-          staleWhileRevalidate(
-            req,
-            url.pathname === '/texts/names.json' || url.pathname === '/texts/calendar.json'
-              ? SHELL
-              : TEXTS,
-            bigText ? TEXT_LIMIT : 0
-          )
-        );
-      })
-    );
+    e.respondWith(networkFirst(
+      req,
+      url.pathname === '/texts/names.json' || url.pathname === '/texts/calendar.json' ? SHELL : TEXTS,
+      bigText ? TEXT_LIMIT : 0,
+      true
+    ));
     return;
   }
   e.respondWith(staleWhileRevalidate(req, SHELL, 0));

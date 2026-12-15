@@ -4,6 +4,8 @@
   const lib = window.IYUN_LIB,
     catalog = window.IYUN_CATALOG || {};
   if (!lib) return;
+  const showTitle = window.IYUN_DISPLAY?.title || (s => s);
+  const titleTerms = window.IYUN_DISPLAY?.terms || (s => s);
   const parashot = [
     ['Bereshit', 1, 6],
     ['Noach', 6, 11],
@@ -94,7 +96,7 @@
       return chapters
         .map(([name, _en, a, b]) => ({ name, refs: amudRange(a, b).filter((x) => valid.has(x)) }))
         .filter((g) => g.refs.length);
-    return [{ name: cat === 'Talmud' ? 'Daf' : 'Chapters', refs: ids }];
+    return [{ name: cat === 'Talmud' ? 'Daf' : cat === 'Tanach' || cat === 'Mishnah' ? 'Perakim' : 'Sections', refs: ids }];
   }
   const cache = new Map();
   async function fetchJson(url) {
@@ -252,7 +254,7 @@
       const resume = document.createElement('a');
       resume.className = 'reader-library-resume';
       resume.href = progress.href(last.title, last.daf);
-      resume.textContent = 'Continue learning: ' + last.title + ' ' + last.daf;
+      resume.textContent = 'Continue learning: ' + showTitle(last.title) + ' ' + last.daf;
       body.append(resume);
     }
     const wrap = document.createElement('div');
@@ -261,11 +263,12 @@
       const col = document.createElement('section');
       col.className = 'reader-library-group';
       const h = document.createElement('h2');
-      h.textContent = group.group;
+      h.textContent = showTitle(group.group);
       col.append(h);
       group.books.forEach((book) => {
         const b = document.createElement('button');
-        b.textContent = book;
+        b.textContent = showTitle(book);
+        b.dataset.searchTitles = titleTerms(book);
         const bar = category === 'Talmud' && progress ? progress.miniBar(progress.titleFor(book)) : null;
         if (bar) b.append(bar);
         b.onclick = () => showBook(book, group.group);
@@ -274,7 +277,7 @@
       wrap.append(col);
     });
     const filter=document.createElement('input');filter.type='search';filter.className='reader-library-filter';filter.placeholder='Filter this collection';filter.setAttribute('aria-label','Filter current collection');body.append(filter,wrap);
-    filter.addEventListener('input',()=>{const q=filter.value.toLowerCase().trim();wrap.querySelectorAll('.reader-library-group').forEach(g=>{g.querySelectorAll('button').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);});g.hidden=![...g.querySelectorAll('button')].some(b=>!b.hidden);});});
+    filter.addEventListener('input',()=>{const q=filter.value.toLowerCase().trim();wrap.querySelectorAll('.reader-library-group').forEach(g=>{g.querySelectorAll('button').forEach(b=>{b.hidden=!!q&&!(b.dataset.searchTitles || b.textContent).toLowerCase().includes(q);});g.hidden=![...g.querySelectorAll('button')].some(b=>!b.hidden);});});
   }
   async function showBook(book, group) {
     const current = ++version;
@@ -296,7 +299,7 @@
     flourish.textContent = '❧';
     d.append(flourish);
     const title = document.createElement('h1');
-    title.textContent = book.toUpperCase();
+    title.textContent = showTitle(book).toUpperCase();
     d.append(title, flourish.cloneNode(true));
     const sections = document.createElement('div');
     sections.className = 'reader-library-sections';

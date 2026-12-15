@@ -64,19 +64,22 @@
           </p>
           <p>
             <label><input id="pl-shabbat" type="checkbox" checked /> Rest on Shabbat</label>
+            <label><input id="pl-yomtov" type="checkbox" /> Rest on Yom Tov</label>
+            <label>Holiday calendar <select id="pl-region"><option value="diaspora">Diaspora</option><option value="israel">Israel</option></select></label>
           </p>
           <p>
             <button type="submit" class="btn">Make this plan</button>
           </p>
           <p id="pl-error" role="alert"></p>
         </form>
-        <p class="small">Yom tov and fast days are not skipped, so the finishing day assumes you learn on them.</p>
+        <p class="small">Yom Tov is skipped only if selected. Fast days are not skipped separately. Dates use the selected civil-day calendar.</p>
       </section>
     </main>
     <div data-iy-footer></div>
     <script src="progress.js"></script>
     <script src="cloud.js"></script>
     <script src="learning-cycles.js"></script>
+    <script src="jewish-calendar.js"></script>
     <script src="plans.js"></script>
     <script src="plans-page.js"></script>
     <script src="i18n.js"></script>

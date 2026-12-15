@@ -73,8 +73,7 @@
     if (which !== 'en') parts.push(p.he);
     if (which !== 'he' && p.en) parts.push(p.en);
     var tail = '— ' + p.ref + ' (' + p.url + ')';
-    if (which !== 'he' && p.en && p.license) tail += '\n' + p.license;
-    else if (which === 'he' && p.license) tail += '\n' + p.license.split('. ')[0];
+    if (p.license) tail += '\n' + p.license;
     return parts.join('\n') + '\n' + tail;
   }
   function copy(text, done) {
@@ -134,7 +133,7 @@
     tool('Share', function () {
       if (navigator.share)
         navigator
-          .share({ title: p.ref, text: (p.en ? p.he + '\n' + p.en : p.he) + '\n— ' + p.ref, url: p.url })
+          .share({ title: p.ref, text: quote(p, 'both'), url: p.url })
           .catch(function (err) {
             if (!err || err.name !== 'AbortError') copy(quote(p, 'both'), 'Copied with its source');
           });
@@ -158,7 +157,7 @@
             ? 'That passage is already in your sheet draft.'
             : r.error === 'full'
               ? 'The sheet draft is full. Open Notes to publish or clear it.'
-              : 'Could not save the draft.'
+              : r.error === 'damaged' ? 'The saved draft is damaged. Open Notes to recover it.' : 'Could not save the draft.'
       );
       window.getSelection().removeAllRanges();
     });

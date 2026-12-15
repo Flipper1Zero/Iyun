@@ -165,6 +165,8 @@ jobs:
         run: npm run test:lesson
       - name: Reference checker (exact, partial, missing, hostile text)
         run: npm run test:refcheck
+      - name: Audited study and reference regressions
+        run: node tests/unit/qa-correctness-test.mjs
       - name: Publication allowlist (FND-03)
         run: npm run test:publish-policy
       - name: Daf jump parser tests
@@ -209,7 +211,7 @@ jobs:
   # browser shards, each one installs chromium (cached) and runs its share of the browser tests
   browser-1:
     needs: library
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -229,9 +231,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
-        run: npx --no-install playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx --no-install playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
       - name: Top bars, home page, Control Center and book reader layout
         run: npm run test:ux
       # Ordinary CI uses transition-mode text fixtures. The public server must
@@ -266,7 +275,7 @@ jobs:
 
   browser-2:
     needs: library
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -286,26 +295,43 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
-        run: npx --no-install playwright install --with-deps chromium
+        id: browser2_ready
+        run: |
+          for attempt in 1 2 3; do
+            if npx --no-install playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
       - name: Smoke tests
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run smoke
       - name: Every page at 320, 390 and 768 px (no sideways scroll, no errors)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:overflow
       - name: Learning progress (resume, checklist, sync between devices)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:progress
       - name: Search across every tractate, from the keyboard
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:search
       - name: Offline tractates
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:packs
       - name: Reader display layers (nikud edition, punctuation parts)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:layers-ui
       - name: Two tabs, session changes and storage pressure in a real browser
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:multitab
       - name: Build integrity (sources untouched, checksums, no rights leaks)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
       - name: Notes (folders, tags, search, export and import)
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:notes
       - name: Upload screenshots
         if: always()
@@ -317,7 +343,7 @@ jobs:
 
   browser-3:
     needs: library
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -337,9 +363,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
-        run: npx --no-install playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx --no-install playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
       - name: Accessibility (axe-core, serious and critical issues fail)
         run: npm run test:a11y
       - name: Text spacing and focus not obscured (WCAG 1.4.12 and 2.4.11)
@@ -360,7 +393,7 @@ jobs:
 
   browser-4:
     needs: library
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -380,9 +413,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
-        run: npx --no-install playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx --no-install playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
       - name: Pages still work when browser storage is blocked, full or corrupt
         run: npm run test:storage
       - name: Keyboard-only use and offline
@@ -445,7 +485,7 @@ jobs:
 
   browser-5:
     needs: library
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -465,9 +505,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install matching Chromium and system dependencies
-        run: npx --no-install playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx --no-install playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
       - name: Print layouts per kind of text (rema, responsa, tosefta)
         run: npm run test:layout
       - name: The daf prints one amud to a page

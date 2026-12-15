@@ -49,7 +49,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
       const data = await stateReply(o);
       if (data) return reply(200, data);
     }
-    if (route.startsWith('state')) return reply(200, { items: [], value: null, ok: true });
+    if (route.startsWith('state')) return reply(200, { items: [], value: o.method === 'PUT' ? JSON.parse(o.body).value : null, ok: true });
     return reply(200, {});
   };
   const handlers = {};
@@ -312,7 +312,7 @@ ok(
   const st = {
     'iyun.cloud.owner': 'user-a',
     'iyun.daf.notes': '{"a":1}',
-    'iyun.chazarah.v1': '{"v":1}',
+    'iyun.chazarah.v1': '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}',
     'iyun.words.v1': '[1]',
     'iyun.golem.v1': '[{"q":"x"}]',
   };
@@ -337,7 +337,7 @@ ok(
     'A signing in again finds the unsynced work again',
     st['iyun.daf.notes'] === '{"a":1}' &&
       st['iyun.words.v1'] === '[1]' &&
-      st['iyun.chazarah.v1'] === '{"v":1}'
+      st['iyun.chazarah.v1'] === '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}'
   );
   ok(
     'and the set-aside copies are gone once restored',
@@ -651,6 +651,37 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   const b=browser({}, {withServer:true,corrupt:true});
   await b.cloud().ready;
   ok('corrupt owner marker: no infinite reload and recovery is blocked', !b.reloaded() && b.cloud().storageBlocked);
+}
+{
+  const raw = '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}';
+  const st = {'iyun.chazarah.v1': raw};
+  const b = browser(st, {withServer:true, stateReply:o=>o.method==='PUT'?{ok:true,value:null}:null});
+  await b.cloud().ready;
+  b.setMe(A);
+  let rejected = false;
+  try { await b.cloud().signIn('x','y'); } catch { rejected = true; }
+  ok('invalid merged save: rejects null instead of replacing local cards', rejected && st['iyun.chazarah.v1']===raw);
+}
+{
+  const st = {'iyun.calendar.region':'israel'};
+  const items = [
+    {key:'iyun.cloud.owner',value:'user-b'},
+    {key:'iyun.stash.user-a.iyun.daf.notes',value:{bad:1}},
+    {key:'iyun.words.v1',value:[1]},
+    {key:'iyun.calendar.region',value:'diaspora'},
+    {key:'iyun.daf.notes',value:{mine:1}}
+  ];
+  const b = browser(st, { stateReply: o => o.method === 'PUT' ? null : { items } });
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x', 'y');
+  ok('initial sync ignores server copies of device-private and internal keys',
+    st['iyun.cloud.owner'] === A.id && st['iyun.calendar.region'] === 'israel' &&
+    !st['iyun.words.v1'] && !st['iyun.stash.user-a.iyun.daf.notes'] && st['iyun.daf.notes'] === '{"mine":1}');
+  await b.cloud().sync();
+  ok('periodic pull also ignores device-private and internal keys',
+    st['iyun.cloud.owner'] === A.id && st['iyun.calendar.region'] === 'israel' &&
+    !st['iyun.words.v1'] && !st['iyun.stash.user-a.iyun.daf.notes']);
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

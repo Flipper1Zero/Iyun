@@ -69,7 +69,7 @@ try {
     await fb.waitForSelector('#colMain .w', { timeout: 20000 });
     ok(
       'the left pane shows the first text',
-      /Genesis/.test(
+      /Bereishis/.test(
         await fa.evaluate(() => document.title + document.body.innerText.slice(0, 400))
       )
     );
@@ -348,7 +348,7 @@ try {
     ok(
       'switching back to English restores the English message and labels',
       /not in the library/.test(await page.textContent('#pickMsg')) &&
-        (await page.textContent('h1')) === 'Compare texts'
+        (await page.textContent('h1')) === 'Compare sefarim'
     );
     ok('no script errors', errors.length === 0, errors.join('; '));
     await ctx.close();

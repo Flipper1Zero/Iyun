@@ -123,7 +123,10 @@
       row.append(
         btn('Remove', 'Remove ' + w.head + ' from my words', function () {
           // a card made from the word stays in chazarah, removing a word never deletes the learner review history
-          W.remove(w.id);
+          if (!W.remove(w.id)) {
+            $('wl-summary').textContent = 'Could not remove this word. Check storage and try again.';
+            return;
+          }
           draw();
         })
       );

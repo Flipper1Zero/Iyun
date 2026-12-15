@@ -211,7 +211,7 @@
   // the stack: click or swipe the front card to bring the next sefer forward
   const stack = $('bookStack');
   const cards = [...stack.querySelectorAll('.stack-card')];
-  const names = ['Berakhot', 'Bereishit', 'Mishneh Torah'];
+  const names = ['Berachos', 'Bereishis', 'Mishneh Torah'];
   let active = 0,
     start = null,
     suppress = false,

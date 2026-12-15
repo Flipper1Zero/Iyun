@@ -265,8 +265,8 @@ try {
   );
   ok(
     'home lists the dapim opened before the one it offers to continue, newest first',
-    JSON.stringify(recent.map((r) => r[0])) === JSON.stringify(['Berakhot 46a', 'Berakhot 2a']) &&
-      /Berakhot 47b/.test(await page.textContent('.resume-card')),
+    JSON.stringify(recent.map((r) => r[0])) === JSON.stringify(['Berachos 46a', 'Berachos 2a']) &&
+      /Berachos 47b/.test(await page.textContent('.resume-card')),
     JSON.stringify(recent)
   );
   await page.click('.recent-row a');

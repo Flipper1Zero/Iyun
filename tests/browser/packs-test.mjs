@@ -94,6 +94,30 @@ function fakeFetch(broken = new Set(), slow = new Map()) {
 }
 
 console.log('offline-packs.js on its own');
+
+{
+  const caches = fakeCaches();
+  const net = fakeFetch();
+  const packs = Packs.makePacks({ caches, fetch: net.fetch, base: BASE });
+  await packs.download('Tamid');
+  const cache = await caches.open(Packs.CACHE);
+  await cache.put(BASE+'gemara.js',new Response('wrong'));
+  ok('invalid shared bytes are counted for repair',(await packs.size('Meilah')).shared===20);
+  await packs.download('Meilah');
+  ok('new pack repairs invalid shared bytes',(await (await cache.match(BASE+'gemara.js')).arrayBuffer()).byteLength===20);
+  const before = await (await cache.match(BASE+'texts/daf/tamid.json')).text();
+  const broken = fakeFetch(new Set(['gemara.html']));
+  await cache.put(BASE+'gemara.html',new Response('old'));
+  const retry = Packs.makePacks({caches,fetch:async url=>{
+    if(url.includes('texts/daf/tamid.json'))return new Response('y'.repeat(5000));
+    return broken.fetch(url);
+  },base:BASE});
+  let stopped=false;
+  try{await retry.download('Tamid')}catch{stopped=true}
+  ok('interrupted resave restores old tractate bytes',stopped && await (await cache.match(BASE+'texts/daf/tamid.json')).text()===before);
+  ok('interrupted resave retains old pack info',!!(await retry.status('Tamid')));
+}
+
 {
   ok(
     'sizes are shown in KB and MB',
@@ -493,16 +517,8 @@ try {
   console.log('Library page');
   await page.goto(SITE + '/index.html');
   await page.click('#menuToggle');
-  await page.evaluate(() =>
-    [...document.querySelectorAll('#libraryTabs button')]
-      .find((b) => b.textContent.includes('Talmud'))
-      .click()
-  );
-  await page.evaluate(() =>
-    [...document.querySelectorAll('.book-button')]
-      .find((b) => b.textContent.startsWith('Shabbat'))
-      .click()
-  );
+  await page.locator('#libraryTabs button').filter({hasText: 'Talmud'}).click();
+  await page.locator('.book-button').filter({hasText: /^Shabbos(?:\s|$)/}).click();
   const shabbatTotal = Packs.formatBytes(packList.tractates.Shabbat.bytes + packList.sharedBytes);
   await page
     .waitForFunction(
