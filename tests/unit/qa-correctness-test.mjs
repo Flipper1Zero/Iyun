@@ -124,4 +124,14 @@ check('traditional titles preserve canonical catalog and search aliases',()=> {
   assert(D.terms('Berakhot').includes('Berachos'));
   assert(catalogWindow.IYUN_CATALOG.Tanach.some(g=>g.books.includes('Bereishit')));
 });
+check('distinct card content cannot be rejected as the same legacy hash',()=> {
+  const C=require('../../src/js/chazarah.js');
+  let raw=null;
+  const z=C.create({storage:{getItem:()=>raw,setItem:(k,v)=>{raw=v}}});
+  assert(z.addManual('Ab','First').added);
+  assert(z.addManual('BA','Second').added);
+  assert(z.addManual('Ab','Different answer').added);
+  assert(!z.addManual('Ab','First').added);
+  assert.equal(Object.keys(z.load().cards).length,3);
+});
 console.log(checks+' audit regressions passed');

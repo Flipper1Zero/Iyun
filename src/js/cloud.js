@@ -329,7 +329,12 @@
       if (LOCAL_PRIVATE.includes(item.key)) continue;
       if (isProgressKey(item.key)) {
         if (adoptProgress(item.key, item.value)) progressChanged = true;
-      } else if (adoptRemote(item.key, item.value)) changed = true;
+      } else {
+        const local = localStorage.getItem(item.key);
+        // A local edit made while the pull was in flight belongs to the next push.
+        if ((snapshots.has(item.key) && local !== snapshots.get(item.key)) || (!snapshots.has(item.key) && local != null)) continue;
+        if (adoptRemote(item.key, item.value)) changed = true;
+      }
     }
     if (reconcileBookmarks()) changed = true;
     if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));

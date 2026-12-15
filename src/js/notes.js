@@ -159,8 +159,10 @@
     if (note.dafId) {
       var dafNotes = read(DAF_NOTES_KEY, {});
       delete dafNotes[note.dafId];
-      write(DAF_NOTES_KEY, dafNotes);
-    } else localStorage.removeItem(note.key);
+      return write(DAF_NOTES_KEY, dafNotes);
+    }
+    // A missing key is invisible to push(); an empty note is an explicit synced value.
+    return write(note.key, '');
   }
 
   // the loaded notes, and which of them are ticked for the sheet draft (keyed by note key)
@@ -209,7 +211,7 @@
     del.type = 'button';
     del.addEventListener('click', function () {
       if (confirm('Delete this note?')) {
-        removeNote(note);
+        if (!removeNote(note)) return;
         var data=organization();delete data[note.key];write(ORGANIZE_KEY,data);
         delete selected[note.key];renderNotes();
       }
