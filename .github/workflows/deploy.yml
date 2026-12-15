@@ -63,6 +63,9 @@ jobs:
           IYUN_RIGHTS_POLICY: allow-nc
           IYUN_DAF_SHARDS: ${{ inputs.enable_daf_shards && 'all' || '' }}
       - name: Check release capacity before remote changes
+        env:
+          IYUN_RELEASE_MAX_FILES: ${{ vars.IYUN_RELEASE_MAX_FILES || '20000' }}
+          IYUN_RELEASE_MAX_BYTES: ${{ vars.IYUN_RELEASE_MAX_BYTES || '536870912' }}
         run: node scripts/release/release-capacity.mjs
       - name: Record production distribution checksums
         run: node scripts/release/release-manifest.mjs build dist "$RUNNER_TEMP/release-manifest.json"
