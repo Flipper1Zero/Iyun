@@ -143,6 +143,7 @@
           return unavailable('This section has no line or verse ' + c.segment + '.');
       }
       c.verified = true;
+      c.edition = info.title;
       return { status: c.complete ? 'exact' : 'section', label: result.label, candidates: [c], message: '' };
     } catch (e) {
       return unavailable('The edition could not be checked. Try again when connected.');

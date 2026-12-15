@@ -51,14 +51,17 @@
       })
       .join(' ');
   }
-  // the parts of one daf the quote is looked for in, each reported on its own
-  function checkDaf(daf, quote) {
-    var parts = [
+  function dafParts(daf) {
+    return [
       ['Mishnah', daf && daf.mishnah],
       ['Gemara', daf && daf.gemara],
       ['Rashi', commentaryText(daf && daf.rashi)],
       ['Tosafot', commentaryText(daf && daf.tosafot)],
-    ].map(function (p) {
+    ];
+  }
+  // The detailed comparison is only needed for the requested daf.
+  function checkDaf(daf, quote) {
+    var parts = dafParts(daf).map(function (p) {
       var r = compare(quote, p[1] || '');
       return { part: p[0], status: r.status, run: r.run, total: r.total, at: r.at };
     });
@@ -69,13 +72,33 @@
   }
   // the amudim of a tractate where the whole quote is found word for word, at most 10
   function findElsewhere(dapim, quote, skip) {
-    var out = [];
-    if (words(quote).length > MAX_QUOTE_WORDS) return out;
-    (dapim || []).forEach(function (d) {
-      if (out.length >= 10 || !d || d.dafEn === skip) return;
-      if (checkDaf(d, quote).best === 'exact') out.push(d.dafEn);
-    });
+    var out = [], q = words(quote);
+    if (!q.length || q.length > MAX_QUOTE_WORDS) return out;
+    var needle = ' ' + q.join(' ') + ' ';
+    var normalize = norm();
+    for (var d of dapim || []) {
+      if (out.length >= 10) break;
+      if (!d || d.dafEn === skip) continue;
+      // Exact word boundaries, same normalization as compare(). Avoid computing
+      // a quadratic partial-match table for every page of a tractate.
+      if (dafParts(d).some(function (part) {
+        return (' ' + normalize(part[1] || '') + ' ').indexOf(needle) >= 0;
+      })) out.push(d.dafEn);
+    }
     return out;
+  }
+  // The line numbering here is the built reader's displayed line numbering.
+  // Do not silently substitute a chapter when an individual line was requested.
+  function checkSection(section, segment, quote) {
+    var lines = section && section.he;
+    if (!Array.isArray(lines) || !lines.length) return null;
+    if (segment != null) {
+      if (!Number.isSafeInteger(segment) || segment < 1 || segment > lines.length) return null;
+      lines = [lines[segment-1]];
+    }
+    var text = lines.join(' ');
+    if (!words(text).length) return null;
+    return compare(quote,text);
   }
   var LABEL = {
     exact: 'Found word for word',
@@ -92,6 +115,7 @@
     compare: compare,
     checkDaf: checkDaf,
     findElsewhere: findElsewhere,
+    checkSection: checkSection,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_REFCHECK = api;
