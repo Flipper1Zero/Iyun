@@ -94,6 +94,27 @@
   async function verify(input, ctx) {
     ctx = ctx || {};
     var result = resolve(input, ctx), lib = ctx.library || root.IYUN_LIB;
+    // Exact indexed titles can cover works outside the hand-written citation catalog.
+    // Never infer a named section or convert between numbering systems.
+    if (result.status === 'unavailable' && lib && typeof lib.load === 'function') {
+      var match = /^(.+?)\s+(\d{1,4})(?::(\d{1,5}))?$/.exec(result.label.trim());
+      if (match) {
+        try {
+          var index = await lib.load(), title = match[1], books = index.books || {};
+          if (!Object.prototype.hasOwnProperty.call(books, title)) {
+            var matches = Object.keys(books).filter(function (name) {
+              return name.toLowerCase() === title.toLowerCase();
+            });
+            title = matches.length === 1 ? matches[0] : '';
+          }
+          if (title && !/^(Jerusalem Talmud|Yerushalmi)\b/i.test(title)) {
+            result = { status: 'unverified', label: result.label, candidates: [bookCandidate({
+              name: title, category: 'Library', ref: match[2], seg: match[3] || null
+            })], message: 'Checking indexed edition.' };
+          }
+        } catch (e) { return result; }
+      }
+    }
     if (result.status !== 'unverified') return result;
     var c = result.candidates[0];
     function unavailable(message) {
@@ -103,7 +124,7 @@
     // Folio numbering is not interchangeable with a Yerushalmi perek/halachah citation.
     if (c.work === 'Talmud Yerushalmi') return unavailable('This Yerushalmi chapter or halachah is not mapped to the reader edition.');
     try {
-      var info = await lib.resolve(c.work, c.title);
+      var info = c.work === 'Library' ? { title: c.title } : await lib.resolve(c.work, c.title);
       if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
       var record = await lib.book(info.title);
       var item = (record.outline || []).find(function (o) { return String(o.id) === c.section; });

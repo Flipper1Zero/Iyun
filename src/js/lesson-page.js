@@ -72,7 +72,7 @@
           b.url = '';
           var typed = b.ref.trim();
           var r = R && typed ? R.resolve(typed) : null;
-          if (r && r.status === 'unverified') {
+          if (r && (r.status === 'unverified' || r.status === 'unavailable')) {
             note.textContent = 'Checking the edition…';
             r = await R.verify(typed);
             if (b.ref.trim() !== typed) return;

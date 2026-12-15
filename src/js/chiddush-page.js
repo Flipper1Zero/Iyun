@@ -78,7 +78,7 @@
     if (!text || !R) return;
     var id = cur;
     var r = R.resolve(text);
-    if (r.status === 'unverified') {
+    if ((r.status === 'unverified' || r.status === 'unavailable')) {
       note.textContent = 'Checking the edition…';
       r = await R.verify(text);
       if (id !== cur || $('cd-place').value.trim() !== text) return;

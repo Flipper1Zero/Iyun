@@ -115,7 +115,7 @@
     else if (typed) {
       var id = cur;
       var r = R ? R.resolve(typed) : null;
-      if (r && r.status === 'unverified') {
+      if (r && (r.status === 'unverified' || r.status === 'unavailable')) {
         say('Checking the edition…');
         r = await R.verify(typed);
         if (id !== cur || $('jr-ref').value.trim() !== typed) return;
