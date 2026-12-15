@@ -102,9 +102,16 @@
         try {
           var index = await lib.load(), title = match[1], books = index.books || {};
           if (!Object.prototype.hasOwnProperty.call(books, title)) {
+            var typed = title.toLowerCase();
             var matches = Object.keys(books).filter(function (name) {
-              return name.toLowerCase() === title.toLowerCase();
+              return name.toLowerCase() === typed;
             });
+            if (!matches.length && root.IYUN_DISPLAY && root.IYUN_DISPLAY.names) {
+              matches = Object.keys(books).filter(function (name) {
+                return root.IYUN_DISPLAY.names(name).some(function (alias) { return alias.toLowerCase() === typed; });
+              });
+            }
+            if (matches.length > 1) return {status:'ambiguous',label:result.label,candidates:[],message:'More than one indexed edition matches this title. Use the full edition name.'};
             title = matches.length === 1 ? matches[0] : '';
           }
           if (title && !/^(Jerusalem Talmud|Yerushalmi)\b/i.test(title)) {

@@ -73,5 +73,18 @@ for (const [q,status] of [['Mishneh Torah, Foundations of the Torah 1:2','exact'
   const result=await verify(q,{library:indexed});
   if(result.status!==status){failed++;console.log('FAIL indexed '+q+' '+result.status)}
 }
+for (const q of ['Hilchos Yesodei HaTorah 1:2','Rambam Hilchos Yesodei HaTorah 1:2','Mishneh Torah, Hilchos Yesodei HaTorah 1:2']) {
+  total++;
+  const result=await verify(q,{library:indexed});
+  if(result.status!=='exact'||result.candidates[0].title!=='Mishneh Torah, Foundations of the Torah'){
+    failed++; console.log('FAIL canonical traditional reference '+q+' '+JSON.stringify(result));
+  }
+}
+// Tanach parser still resolves through its canonical catalog; indexed aliases never guess between editions.
+const duplicate={...fixture,load:async()=>({books:{'Mishneh Torah, Foundations of the Torah':'one','Mishneh Torah, Hilchos Yesodei HaTorah':'two'}})};
+total++;
+if((await verify('Rambam Hilchos Yesodei HaTorah 1:2',{library:duplicate})).status!=='ambiguous'){
+  failed++; console.log('FAIL ambiguous indexed traditional title');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

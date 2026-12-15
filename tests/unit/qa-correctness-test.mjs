@@ -124,6 +124,21 @@ check('traditional titles preserve canonical catalog and search aliases',()=> {
   assert(D.terms('Berakhot').includes('Berachos'));
   assert(catalogWindow.IYUN_CATALOG.Tanach.some(g=>g.books.includes('Bereishit')));
 });
+vm.runInNewContext(fs.readFileSync(new URL('../../src/js/catalog-directories.js',import.meta.url),'utf8'),{window:catalogWindow});
+check('Rambam directory uses traditional labels without changing edition keys',()=> {
+  const D=catalogWindow.IYUN_DISPLAY;
+  const sections=catalogWindow.IYUN_DIRECTORIES['Halacha|Popular|Mishneh Torah'];
+  assert.equal(sections.length,88);
+  const pending='Mishneh Torah, Overview of Mishneh Torah Contents';
+  assert.equal(D.title(pending),pending);
+  for(const canonical of sections.filter(x=>x!==pending)){
+    assert.notEqual(D.title(canonical),canonical);
+    assert(D.names(canonical).includes(canonical));
+    assert(D.names(canonical).includes('Rambam '+D.title(canonical)));
+  }
+  assert(D.terms('Mishnah Berakhot').includes('Mishnah Brachot'));
+  assert.equal(D.title('Mishneh Torah, Kings and Wars'),'Hilchos Melachim u\'Milchamoseihem');
+});
 check('distinct card content cannot be rejected as the same legacy hash',()=> {
   const C=require('../../src/js/chazarah.js');
   let raw=null;
