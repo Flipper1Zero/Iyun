@@ -86,4 +86,25 @@ check('new cards respect server length limits',()=> {
   assert(z.addManual('x'.repeat(600),'x'.repeat(2100)).added);
 });
 
+
+const swStores=new Map();
+const swCaches={async open(name){if(!swStores.has(name))swStores.set(name,new Map());const m=swStores.get(name);return {async match(req){return m.get(req.url||req)?.clone()},async put(req,res){m.set(req.url||req,res.clone())},async delete(req){return m.delete(req.url||req)},async keys(){return [...m.keys()]}}}};
+let netStatus=404, offline=false, calls=0;
+const sw={self:{addEventListener(){}},caches:swCaches,fetch:async()=>{calls++;if(offline)throw Error('offline');return new Response(netStatus===200?'new':'missing',{status:netStatus})},Response,URL,location:{origin:'https://iyun.test'},clearTimeout(){},setTimeout(){}};
+vm.createContext(sw);
+vm.runInContext(fs.readFileSync(new URL('../../sw.js',import.meta.url),'utf8'),sw);
+const req={url:'https://iyun.test/texts/b/test.json'};
+const pack=await swCaches.open('iyun-packs');
+await pack.put(req,new Response('old'));
+const gone=await sw.networkFirst(req,sw.TEXTS,60,true);
+const withdrawn=await pack.match(req);
+check('online withdrawal overrides and invalidates saved pack',()=>{assert.equal(gone.status,404);assert.equal(calls,1);assert.equal(withdrawn,undefined)});
+await pack.put(req,new Response('saved'));
+offline=true;
+const savedText=await (await sw.networkFirst(req,sw.TEXTS,60,true)).text();
+check('offline pack remains a fallback',()=>assert.equal(savedText,'saved'));
+offline=false;netStatus=200;
+const freshText=await (await sw.networkFirst(req,sw.TEXTS,60,true)).text();
+check('connected reading uses fresh text',()=>assert.equal(freshText,'new'));
+
 console.log(checks+' audit regressions passed');
