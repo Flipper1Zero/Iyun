@@ -3,6 +3,8 @@
   'use strict';
   var CACHE = 'iyun-packs';
   var INFO = 'pack-info/';
+  var ROLLBACK = 'pack-rollback/';
+  var JOURNAL = ROLLBACK + 'manifest.json';
 
   function formatBytes(n) {
     if (n >= 1e6) return (n / 1e6).toFixed(1) + ' MB';
@@ -32,11 +34,10 @@
       queue = Promise.resolve();
     // saving and removing run one at a time, across tabs too when the browser has web locks, so that a removal or a failed download never deletes shared files another save is counting on
     function exclusive(fn) {
+      function runRecovered() { return recover().then(fn); }
       if (env.locks && env.locks.request)
-        return env.locks.request('iyun-packs', function () {
-          return fn();
-        });
-      var run = queue.then(fn, fn);
+        return env.locks.request('iyun-packs', runRecovered);
+      var run = queue.then(runRecovered, runRecovered);
       queue = run.catch(function () {});
       return run;
     }
@@ -45,6 +46,49 @@
     }
     function open() {
       return env.caches.open(CACHE);
+    }
+    function backupKey(url) {
+      return abs(ROLLBACK + 'bytes/' + encodeURIComponent(url));
+    }
+    function readJournal(cache) {
+      return cache.match(abs(JOURNAL)).then(function (hit) {
+        if (!hit) return null;
+        return hit.json().then(function (journal) {
+          if (!journal || journal.version !== 1 || !Array.isArray(journal.entries) ||
+              journal.entries.some(function (entry) {
+                return !entry || typeof entry.url !== 'string' || typeof entry.existed !== 'boolean' ||
+                  !entry.url.startsWith(base) || entry.url.startsWith(abs(ROLLBACK));
+              })) throw Error('The offline recovery record is damaged.');
+          return journal;
+        });
+      });
+    }
+    function writeJournal(cache, journal) {
+      return cache.put(abs(JOURNAL), new Response(JSON.stringify(journal), {
+        headers: { 'content-type': 'application/json' }
+      }));
+    }
+    function cleanupBackups(cache) {
+      return cache.keys().then(function (keys) {
+        return Promise.all(keys.filter(function (key) {
+          return key.url.indexOf(abs(ROLLBACK + 'bytes/')) === 0;
+        }).map(function (key) { return cache.delete(key); }));
+      });
+    }
+    // Keep backups until the entire rollback is durable. If an online withdrawal
+    // removed a backup, do not recreate the withdrawn file from the new bytes.
+    async function recover() {
+      var cache = await open(), journal = await readJournal(cache);
+      if (journal) {
+        for (var i = journal.entries.length - 1; i >= 0; i--) {
+          var entry = journal.entries[i];
+          var old = entry.existed ? await cache.match(backupKey(entry.url)) : null;
+          if (old) await cache.put(entry.url, old);
+          else await cache.delete(entry.url);
+        }
+        await cache.delete(abs(JOURNAL));
+      }
+      await cleanupBackups(cache);
     }
     function list() {
       if (!listPromise)
@@ -66,12 +110,13 @@
       });
     }
     function status(title) {
-      return open().then(function (cache) {
-        return readInfo(cache, title);
+      return exclusive(function () {
+        return open().then(function (cache) { return readInfo(cache, title); });
       });
     }
     // lists the saved tractates from their info entries in the cache, b/c the cache is the only record of what is saved
-    function saved() {
+    function saved() { return exclusive(readSaved); }
+    function readSaved() {
       return open().then(function (cache) {
         return cache.keys().then(function (keys) {
           var infos = keys.filter(function (k) {
@@ -125,7 +170,8 @@
       });
     }
     // what saving a tractate would download right now: its own files, plus the shared reader files the first time
-    function size(title) {
+    function size(title) { return exclusive(function () { return readSize(title); }); }
+    function readSize(title) {
       return Promise.all([list(), open()]).then(function (both) {
         var plan = planPack(both[0], title);
         if (!plan) return null;
@@ -185,7 +231,7 @@
     }
     // deletes the shared files unless another saved tractate still needs them
     function dropSharedIfUnused(cache, shared, except) {
-      return saved().then(function (left) {
+      return readSaved().then(function (left) {
         var others = left.filter(function (info) {
           return info.title !== except;
         });
@@ -211,12 +257,16 @@
                 return n + f.bytes;
               }, 0),
               done = 0,
-              prior = new Map();
-            function replace(url, response) {
-              return cache.match(url).then(function (old) {
-                if (!prior.has(url)) prior.set(url, old || null);
-                return cache.put(url, response);
-              });
+              journal = { version: 1, entries: [] };
+            async function replace(url, response) {
+              if (!journal.entries.some(function (entry) { return entry.url === url; })) {
+                var old = await cache.match(url);
+                if (old) await cache.put(backupKey(url), old);
+                journal.entries.push({ url: url, existed: !!old });
+                // Never mutate the committed file until its rollback record is saved.
+                await writeJournal(cache, journal);
+              }
+              return cache.put(url, response);
             }
             onProgress(0, total);
             function fetchOne(i) {
@@ -250,11 +300,11 @@
               var url = abs(plan.annotations);
               return env
                 .fetch(packUrl(url), { cache: 'no-store' })
+                .catch(function () { return null; })
                 .then(function (res) {
-                  if (!res.ok) return;
+                  if (!res || !res.ok) return;
                   return replace(url, res);
-                })
-                .catch(function () {});
+                });
             }
             return fetchOne(0)
               .then(fetchAnnotations)
@@ -276,17 +326,21 @@
                     })
                   )
                   .then(function () {
-                    return dropOtherCopies(info.files.map(abs)).catch(function () {});
+                    onProgress(total, total);
+                    // Removing the journal is the commit point. Orphaned backup
+                    // entries after this point can be cleaned on the next visit.
+                    return cache.delete(abs(JOURNAL));
                   })
                   .then(function () {
-                    onProgress(total, total);
-                    return info;
-                  });
+                    return cleanupBackups(cache).catch(function () {});
+                  })
+                  .then(function () {
+                    return dropOtherCopies(info.files.map(abs)).catch(function () {});
+                  })
+                  .then(function () { return info; });
               })
               .catch(function (e) {
-                return Promise.all(Array.from(prior.entries()).map(function (entry) {
-                  return entry[1] ? cache.put(entry[0], entry[1]) : cache.delete(entry[0]);
-                })).then(function () { throw e; });
+                return recover().then(function () { throw e; });
               });
           });
         });
@@ -318,7 +372,8 @@
       });
     }
     // reads what is stored for a saved tractate and reports what is wrong, files the browser evicted (missing) and files whose bytes no longer match the list (corrupt), nothing is changed
-    function verify(title) {
+    function verify(title) { return exclusive(function () { return readVerify(title); }); }
+    function readVerify(title) {
       return Promise.all([list(), open()]).then(function (both) {
         var plan = planPack(both[0], title),
           cache = both[1];
@@ -350,7 +405,7 @@
     function repair(title, onProgress) {
       onProgress = onProgress || function () {};
       return exclusive(function () {
-        return verify(title).then(function (v) {
+        return readVerify(title).then(function (v) {
           var bad = v.missing.concat(v.corrupt);
           if (!v.saved || !bad.length) return v;
           return open().then(function (cache) {
@@ -388,7 +443,7 @@
     }
     return {
       list: list,
-      status: status,      verify: verify,
+      verify: verify,
       repair: repair,
       status: status,
       saved: saved,
@@ -572,7 +627,7 @@
           text.textContent =
             'The download stopped: ' +
             String(e.message || 'network error').replace(/[.!?]?$/, '.') +
-            ' Nothing was kept, so you can try again.';
+            ' Any previous saved copy is kept when recovery succeeds. Try again.';
           button.textContent = 'Try again';
         });
     });
