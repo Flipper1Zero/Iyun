@@ -14,7 +14,7 @@ const ok = (n, c, d = '') => {
   if (!c) failed++;
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
-function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null, corrupt = false } = {}) {
+function browser(store, { signoutFails = false, withServer = false, quota = null, stateReply = null, corrupt = false, initiallyOffline = false, initialUser = null } = {}) {
   const ls = {
     get length() {
       return Object.keys(store).length;
@@ -31,12 +31,14 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     },
   };
   const authCalls = [];
-  let me = null,
+  let me = initialUser,
+    offline = initiallyOffline,
     putFail = false,
     reloaded = false;
   const fetchStub = async (url, o = {}) => {
     const route = String(url).replace('/api/', '');
     const reply = (status, data) => ({ ok: status < 400, status, json: async () => data });
+    if (offline) throw Error('offline');
     if (route === 'status') return reply(200, { ok: true, server: withServer });
     if (route === 'auth/me') return reply(200, { user: me });
     if (route.startsWith('auth/')) authCalls.push(route);
@@ -52,7 +54,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     if (route.startsWith('state')) return reply(200, { items: [], value: o.method === 'PUT' ? JSON.parse(o.body).value : null, ok: true });
     return reply(200, {});
   };
-  const handlers = {};
+  const handlers = {}, timers = [];
   const win = {
     addEventListener(t, f) {
       (handlers[t] ||= []).push(f);
@@ -80,7 +82,7 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
     },
     fetch: fetchStub,
     console,
-    setInterval() {},
+    setInterval(fn) { timers.push(fn); },
     setTimeout,
     clearTimeout,
     CustomEvent: class {},
@@ -93,6 +95,8 @@ function browser(store, { signoutFails = false, withServer = false, quota = null
   vm.runInContext(src, ctx);
   return {
     handlers,
+    timers,
+    setOffline: value => { offline = value; },
     authCalls,
     putFails: (v) => (putFail = v),
     cloud: () => win.IYUN_CLOUD,
@@ -682,6 +686,28 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   ok('periodic pull also ignores device-private and internal keys',
     st['iyun.cloud.owner'] === A.id && st['iyun.calendar.region'] === 'israel' &&
     !st['iyun.words.v1'] && !st['iyun.stash.user-a.iyun.daf.notes']);
+}
+{
+  const st = {'iyun.cloud.owner': A.id, 'iyun.daf.notes':'{"saved":1}'};
+  const b = browser(st, {withServer:true, initiallyOffline:true, initialUser:A});
+  const c = b.cloud();
+  await c.ready;
+  ok('offline start preserves owner and local work', !c.available && st['iyun.cloud.owner']===A.id && st['iyun.daf.notes']==='{"saved":1}');
+  b.setOffline(false);
+  b.handlers.online[0]();
+  for (let i=0; i<20 && !c.events; i++) await new Promise(resolve=>setTimeout(resolve,0));
+  ok('online event reconnects the same account without a reload', c.available && c.user?.id===A.id && !!c.events && !b.reloaded());
+  ok('reconnect starts only one sync interval', b.timers.length===1);
+}
+{
+  const b = browser({}, {withServer:true});
+  const c = b.cloud();
+  await c.ready;
+  b.setMe(A);
+  await c.signIn('x','y');
+  ok('sign-in without navigation starts regular sync', b.timers.length===1 && c.user?.id===A.id);
+  await c.signIn('x','y');
+  ok('repeated sign-in does not duplicate the sync timer', b.timers.length===1);
 }
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
