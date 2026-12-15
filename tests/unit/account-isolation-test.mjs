@@ -652,5 +652,15 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   await b.cloud().ready;
   ok('corrupt owner marker: no infinite reload and recovery is blocked', !b.reloaded() && b.cloud().storageBlocked);
 }
+{
+  const raw = '{"v":1,"cards":{"x":{"front":"Question","back":"Answer","sched":{}}}}';
+  const st = {'iyun.chazarah.v1': raw};
+  const b = browser(st, {withServer:true, stateReply:o=>o.method==='PUT'?{ok:true,value:null}:null});
+  await b.cloud().ready;
+  b.setMe(A);
+  let rejected = false;
+  try { await b.cloud().signIn('x','y'); } catch { rejected = true; }
+  ok('invalid merged save: rejects null instead of replacing local cards', rejected && st['iyun.chazarah.v1']===raw);
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
