@@ -124,7 +124,7 @@
   $('cd-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var saved = K.save(localStorage, read());
-    say(saved ? 'Saved on this device.' : 'Could not save. Check the title, question or idea, or export and remove an old entry if your collection is full.');
+    say(saved ? 'Saved on this device.' : 'Write a title, a question or an idea first, or export and remove an old entry if your collection is full.');
     renderList();
   });
   $('cd-delete').addEventListener('click', function () {

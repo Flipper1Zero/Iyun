@@ -64,4 +64,14 @@ assert.equal(draft.addPassage({ type: 'passage', ref: 'One more', he: 'ב', en: 
 const notesSrc = fs.readFileSync(clientPath(root, 'notes.js'), 'utf8');
 assert.match(notesSrc, /IYUN_SHEET_DRAFT\.maxBlocks/);
 
-console.log('sheet-draft: ' + 11 + ' checks passed');
+for (const raw of ['{"bad":true}', 'null', '[null]', '{bad']) {
+  store.set(draft.key, raw);
+  assert.equal(draft.readStatus().ok, false);
+  assert.equal(draft.addPassage({type:'passage',ref:'x',he:'א'}).error,'damaged');
+  assert.equal(draft.write([]), false);
+  assert.equal(store.get(draft.key), raw);
+  assert.equal(draft.clearDamaged('different'), false);
+  assert.equal(draft.clearDamaged(raw), true);
+  assert.equal(draft.read().length,0);
+}
+console.log('sheet-draft: existing and damaged-data recovery checks passed');

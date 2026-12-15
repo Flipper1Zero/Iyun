@@ -449,6 +449,7 @@
       else if (result.error === 'duplicate') toast('That line is already in your sheet draft.');
       else if (result.error === 'full')
         toast('The sheet draft is full. Open Notes to publish or clear it.');
+      else if (result.error === 'damaged') toast('The saved draft is damaged. Open Notes to recover it.');
       else toast('Could not save the draft (storage is full or blocked).');
     });
 
