@@ -40,6 +40,11 @@
   }
   // returns false when the browser refuses the write, usually b/c storage is full
   function write(key, value) {
+    if (key === SHEET_DRAFT_KEY && window.IYUN_SHEET_DRAFT) {
+      if (window.IYUN_SHEET_DRAFT.write(value)) return true;
+      toast('Could not save the draft. Check its size or recover damaged draft data below.');
+      return false;
+    }
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true;
@@ -154,8 +159,10 @@
     if (note.dafId) {
       var dafNotes = read(DAF_NOTES_KEY, {});
       delete dafNotes[note.dafId];
-      write(DAF_NOTES_KEY, dafNotes);
-    } else localStorage.removeItem(note.key);
+      return write(DAF_NOTES_KEY, dafNotes);
+    }
+    // A missing key is invisible to push(); an empty note is an explicit synced value.
+    return write(note.key, '');
   }
 
   // the loaded notes, and which of them are ticked for the sheet draft (keyed by note key)
@@ -204,7 +211,7 @@
     del.type = 'button';
     del.addEventListener('click', function () {
       if (confirm('Delete this note?')) {
-        removeNote(note);
+        if (!removeNote(note)) return;
         var data=organization();delete data[note.key];write(ORGANIZE_KEY,data);
         delete selected[note.key];renderNotes();
       }
@@ -392,7 +399,7 @@
 
   // the draft is a list of blocks (passages or free text) kept in localStorage until it is published
   function readDraft() {
-    return read(SHEET_DRAFT_KEY, []);
+    return window.IYUN_SHEET_DRAFT.read();
   }
   // step is -1 to move a block up, or 1 to move it down
   function moveButton(blocks, index, step) {
@@ -459,6 +466,21 @@
       blocks = readDraft();
     box.replaceChildren();$('sheetDraftPreview').replaceChildren();
     $('sheetTitle').value = read(SHEET_TITLE_KEY, '');
+    var status = window.IYUN_SHEET_DRAFT.readStatus();
+    if (!status.ok) {
+      box.appendChild(el('p', 'muted small', status.raw == null ? 'Browser storage is unavailable.' : 'The saved draft is damaged. It has not been overwritten. Download the recovery data before clearing the draft.'));
+      if (status.raw != null) {
+        var recovery = el('button', 'btn secondary', 'Download draft recovery data');
+        recovery.type = 'button';
+        recovery.onclick = function () {
+          var url = URL.createObjectURL(new Blob([status.raw], { type: 'text/plain' }));
+          var a = el('a'); a.href = url; a.download = 'iyun-draft-recovery.txt';
+          a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        };
+        box.appendChild(recovery);
+      }
+      return;
+    }
     if (!blocks.length)
       box.appendChild(
         el(
@@ -517,21 +539,28 @@
     t.blocks.forEach(function (text) {
       blocks.push({ type: 'note', text: text + '\n' });
     });
-    write(SHEET_DRAFT_KEY, blocks);
+    if (!write(SHEET_DRAFT_KEY, blocks)) return;
     if (!read(SHEET_TITLE_KEY, '')) write(SHEET_TITLE_KEY, t.title);
     renderDraft();
     toast('Added ' + t.blocks.length + ' prompts to your sheet.');
   });
   $('addText').addEventListener('click', function () {
     var blocks = readDraft();
+    if (blocks.length >= MAX_DRAFT_BLOCKS) return toast('The sheet draft is full. Remove a block first.');
     blocks.push({ type: 'note', text: '' });
-    write(SHEET_DRAFT_KEY, blocks);
+    if (!write(SHEET_DRAFT_KEY, blocks)) return;
     renderDraft();
   });
   // clearing also resets the title, since the title belongs to the draft
   $('clearDraft').addEventListener('click', function () {
-    if (readDraft().length && !confirm('Clear the whole draft?')) return;
-    write(SHEET_DRAFT_KEY, []);
+    var status = window.IYUN_SHEET_DRAFT.readStatus();
+    if (!status.ok) {
+      if (status.raw == null || !confirm('Clear the damaged draft? Download its recovery data first.')) return;
+      if (!window.IYUN_SHEET_DRAFT.clearDamaged(status.raw)) return toast('Could not clear the damaged draft.');
+    } else {
+      if (status.blocks.length && !confirm('Clear the whole draft?')) return;
+      if (!write(SHEET_DRAFT_KEY, [])) return;
+    }
     write(SHEET_TITLE_KEY, '');
     renderDraft();
   });
@@ -547,7 +576,8 @@
     picks.forEach(function (n) {
       blocks.push({ type: 'note', text: n.label + '\n' + n.text });
     });
-    write(SHEET_DRAFT_KEY, blocks.slice(0, MAX_DRAFT_BLOCKS));
+    if (blocks.length > MAX_DRAFT_BLOCKS) return toast('The selected notes do not fit in the draft. Remove a block or select fewer notes.');
+    if (!write(SHEET_DRAFT_KEY, blocks)) return;
     selected = {};
     renderNotes();
     renderDraft();

@@ -11,18 +11,40 @@
       return null;
     }
   })();
-  function readDraft() {
-    if (!store) return [];
+  function validBlocks(blocks) {
+    return Array.isArray(blocks) && blocks.every(function (b) {
+      return b && typeof b === 'object' && !Array.isArray(b) &&
+        (b.type === 'passage' || b.type === 'note');
+    });
+  }
+  function readStatus() {
+    if (!store) return { ok: false, raw: null, blocks: [] };
+    var raw = null;
     try {
-      return JSON.parse(store.getItem(DRAFT_KEY)) || [];
-    } catch (e) {
-      return [];
-    }
+      raw = store.getItem(DRAFT_KEY);
+      if (raw == null) return { ok: true, raw: null, blocks: [] };
+      var blocks = JSON.parse(raw);
+      if (validBlocks(blocks)) return { ok: true, raw: raw, blocks: blocks };
+    } catch (e) {}
+    return { ok: false, raw: raw, blocks: [] };
+  }
+  function readDraft() {
+    return readStatus().blocks;
   }
   function writeDraft(blocks) {
-    if (!store) return false;
+    if (!store || !validBlocks(blocks) || !readStatus().ok || blocks.length > MAX_BLOCKS) return false;
     try {
-      store.setItem(DRAFT_KEY, JSON.stringify(blocks.slice(0, MAX_BLOCKS)));
+      store.setItem(DRAFT_KEY, JSON.stringify(blocks));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function clearDamaged(expectedRaw) {
+    var status = readStatus();
+    if (!store || status.ok || status.raw == null || status.raw !== expectedRaw) return false;
+    try {
+      store.setItem(DRAFT_KEY, '[]');
       return true;
     } catch (e) {
       return false;
@@ -31,7 +53,9 @@
   function addPassage(block) {
     if (!block || block.type !== 'passage') return { ok: false, error: 'invalid' };
     if (!block.ref || (!block.he && !block.en)) return { ok: false, error: 'empty' };
-    var draft = readDraft();
+    var status = readStatus();
+    if (!status.ok) return { ok: false, error: status.raw == null ? 'storage' : 'damaged' };
+    var draft = status.blocks;
     var entry = {
       type: 'passage',
       ref: String(block.ref).slice(0, 160),
@@ -56,6 +80,8 @@
     key: DRAFT_KEY,
     maxBlocks: MAX_BLOCKS,
     read: readDraft,
+    readStatus: readStatus,
+    clearDamaged: clearDamaged,
     write: writeDraft,
     addPassage: addPassage,
   };

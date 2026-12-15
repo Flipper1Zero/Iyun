@@ -819,3 +819,459 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
   {group:"Nezikin",books:["Bava Kamma","Bava Metzia","Bava Batra","Sanhedrin","Shevuot","Avodah Zarah","Makkot","Horayot"]},
   {group:"Taharot",books:["Niddah"]}
 ];
+
+// Traditional display titles only. Canonical catalog keys, routes, editions and stored refs stay unchanged.
+(function () {
+  'use strict';
+  var groups = [
+  [
+    "Bereishis",
+    "Bereishit",
+    "Bereshit",
+    "Breishis",
+    "Genesis",
+    "בראשית"
+  ],
+  [
+    "Shemos",
+    "Shemot",
+    "Exodus",
+    "שמות"
+  ],
+  [
+    "Vayikra",
+    "Leviticus",
+    "ויקרא"
+  ],
+  [
+    "Bamidbar",
+    "Numbers",
+    "במדבר"
+  ],
+  [
+    "Devarim",
+    "Deuteronomy",
+    "דברים"
+  ],
+  [
+    "Yehoshua",
+    "Joshua",
+    "יהושע"
+  ],
+  [
+    "Shoftim",
+    "Judges",
+    "שופטים"
+  ],
+  [
+    "Shmuel I",
+    "I Samuel",
+    "1 Samuel",
+    "Samuel I",
+    "שמואל א"
+  ],
+  [
+    "Shmuel II",
+    "II Samuel",
+    "2 Samuel",
+    "Samuel II",
+    "שמואל ב"
+  ],
+  [
+    "Melachim I",
+    "I Kings",
+    "1 Kings",
+    "Kings I",
+    "מלכים א"
+  ],
+  [
+    "Melachim II",
+    "II Kings",
+    "2 Kings",
+    "Kings II",
+    "מלכים ב"
+  ],
+  [
+    "Yeshayahu",
+    "Isaiah",
+    "Yeshaya",
+    "ישעיהו"
+  ],
+  [
+    "Yirmiyahu",
+    "Jeremiah",
+    "Yirmiya",
+    "ירמיהו"
+  ],
+  [
+    "Yechezkel",
+    "Ezekiel",
+    "יחזקאל"
+  ],
+  [
+    "Hoshea",
+    "Hosea",
+    "הושע"
+  ],
+  [
+    "Yoel",
+    "Joel",
+    "יואל"
+  ],
+  [
+    "Amos",
+    "עמוס"
+  ],
+  [
+    "Ovadiah",
+    "Obadiah",
+    "עובדיה"
+  ],
+  [
+    "Yonah",
+    "Jonah",
+    "יונה"
+  ],
+  [
+    "Michah",
+    "Micah",
+    "מיכה"
+  ],
+  [
+    "Nachum",
+    "Nahum",
+    "נחום"
+  ],
+  [
+    "Chavakuk",
+    "Habakkuk",
+    "חבקוק"
+  ],
+  [
+    "Tzefaniah",
+    "Zephaniah",
+    "צפניה"
+  ],
+  [
+    "Chaggai",
+    "Haggai",
+    "חגי"
+  ],
+  [
+    "Zechariah",
+    "Zecharia",
+    "זכריה"
+  ],
+  [
+    "Malachi",
+    "מלאכי"
+  ],
+  [
+    "Tehillim",
+    "Psalms",
+    "Psalm",
+    "Tehilim",
+    "תהילים"
+  ],
+  [
+    "Mishlei",
+    "Proverbs",
+    "משלי"
+  ],
+  [
+    "Iyov",
+    "Job",
+    "איוב"
+  ],
+  [
+    "Shir Hashirim",
+    "Song of Songs",
+    "Song of Solomon",
+    "שיר השירים"
+  ],
+  [
+    "Rus",
+    "Ruth",
+    "רות"
+  ],
+  [
+    "Eicha",
+    "Eichah",
+    "Lamentations",
+    "איכה"
+  ],
+  [
+    "Koheles",
+    "Kohelet",
+    "Ecclesiastes",
+    "קהלת"
+  ],
+  [
+    "Esther",
+    "אסתר"
+  ],
+  [
+    "Daniel",
+    "דניאל"
+  ],
+  [
+    "Ezra",
+    "עזרא"
+  ],
+  [
+    "Nechemiah",
+    "Nehemiah",
+    "נחמיה"
+  ],
+  [
+    "Divrei Hayamim I",
+    "I Chronicles",
+    "1 Chronicles",
+    "Chronicles I",
+    "דברי הימים א"
+  ],
+  [
+    "Divrei Hayamim II",
+    "II Chronicles",
+    "2 Chronicles",
+    "Chronicles II",
+    "דברי הימים ב"
+  ],
+  [
+    "Berachos",
+    "Berakhot",
+    "Berachot",
+    "Brachot",
+    "Brachos",
+    "ברכות"
+  ],
+  [
+    "Shabbos",
+    "Shabbat",
+    "Shabbath",
+    "שבת"
+  ],
+  [
+    "Pesachim",
+    "Pesahim",
+    "פסחים"
+  ],
+  [
+    "Sukkah",
+    "Succah",
+    "סוכה"
+  ],
+  [
+    "Beitzah",
+    "Betzah",
+    "ביצה"
+  ],
+  [
+    "Ta'anis",
+    "Ta'anit",
+    "Taanit",
+    "Taanis",
+    "תענית"
+  ],
+  [
+    "Chagigah",
+    "Hagigah",
+    "חגיגה"
+  ],
+  [
+    "Yevamos",
+    "Yevamot",
+    "יבמות"
+  ],
+  [
+    "Kesubos",
+    "Ketubot",
+    "Ketuboth",
+    "כתובות"
+  ],
+  [
+    "Makkos",
+    "Makkot",
+    "מכות"
+  ],
+  [
+    "Shevuos",
+    "Shevuot",
+    "שבועות"
+  ],
+  [
+    "Horayos",
+    "Horayot",
+    "הוריות"
+  ],
+  [
+    "Zevachim",
+    "Zevahim",
+    "זבחים"
+  ],
+  [
+    "Menachos",
+    "Menachot",
+    "Menahot",
+    "מנחות"
+  ],
+  [
+    "Chullin",
+    "Hullin",
+    "חולין"
+  ],
+  [
+    "Bechoros",
+    "Bechorot",
+    "Bekhorot",
+    "בכורות"
+  ],
+  [
+    "Arachin",
+    "Arakhin",
+    "ערכין"
+  ],
+  [
+    "Kerisos",
+    "Keritot",
+    "Keretot",
+    "כריתות"
+  ],
+  [
+    "Me'ilah",
+    "Meilah",
+    "מעילה"
+  ],
+  [
+    "Shevi'is",
+    "Sheviit",
+    "Shevi'it",
+    "שביעית"
+  ],
+  [
+    "Terumos",
+    "Terumot",
+    "תרומות"
+  ],
+  [
+    "Ma'asros",
+    "Maaserot",
+    "Ma'aserot",
+    "Ma'asrot",
+    "מעשרות"
+  ],
+  [
+    "Eduyos",
+    "Eduyot",
+    "עדיות"
+  ],
+  [
+    "Pirkei Avos",
+    "Pirkei Avot",
+    "Avot",
+    "Ethics of the Fathers",
+    "אבות"
+  ],
+  [
+    "Middos",
+    "Middot",
+    "מדות"
+  ],
+  [
+    "Keilim",
+    "Kelim",
+    "כלים"
+  ],
+  [
+    "Ohalos",
+    "Ohalot",
+    "Oholot",
+    "אהלות"
+  ],
+  [
+    "Mikvaos",
+    "Mikvaot",
+    "Mikvot",
+    "מקוואות"
+  ],
+  [
+    "Tosafos",
+    "Tosafot"
+  ],
+  [
+    "Mesores HaShas",
+    "Mesorat HaShas"
+  ],
+  [
+    "Taharos",
+    "Taharot",
+    "Tahorot"
+  ],
+  [
+    "Kesuvim",
+    "Ketuvim"
+  ],
+  [
+    "Yerushalmi",
+    "Talmud Yerushalmi",
+    "Jerusalem Talmud"
+  ],
+  [
+    "Hilchos Yesodei HaTorah",
+    "Mishneh Torah, Foundations of the Torah"
+  ],
+  [
+    "Hilchos De'os",
+    "Mishneh Torah, Human Dispositions"
+  ],
+  [
+    "Hilchos Talmud Torah",
+    "Mishneh Torah, Torah Study"
+  ],
+  [
+    "Hilchos Teshuvah",
+    "Mishneh Torah, Repentance"
+  ],
+  [
+    "Hilchos Berachos",
+    "Mishneh Torah, Blessings"
+  ],
+  [
+    "Hilchos Shabbos",
+    "Mishneh Torah, Sabbath"
+  ],
+  [
+    "Hilchos Beis HaBechirah",
+    "Mishneh Torah, The Chosen Temple"
+  ],
+  [
+    "Hilchos Melachim u'Milchamoseihem",
+    "Mishneh Torah, Kings and Wars"
+  ]
+];
+  var exact = Object.create(null), aliases = Object.create(null);
+  function key(s) { return String(s || '').trim().toLowerCase(); }
+  groups.forEach(function (g) {
+    g.forEach(function (n) { exact[key(n)] = g[0]; aliases[key(n)] = g; });
+  });
+  function title(s) {
+    s = String(s || '');
+    if (exact[key(s)]) return exact[key(s)];
+    var prefix = /^(Mishnah|Tosefta|Jerusalem Talmud|Talmud Yerushalmi) (.+)$/.exec(s);
+    if (prefix) return (prefix[1] === 'Jerusalem Talmud' || prefix[1] === 'Talmud Yerushalmi' ? 'Yerushalmi' : prefix[1]) + ' ' + title(prefix[2]);
+    var on = s.indexOf(' on ');
+    if (on >= 0) return title(s.slice(0,on)) + ' on ' + title(s.slice(on+4));
+    return s;
+  }
+  function terms(s) {
+    var found = aliases[key(s)] || [];
+    return [s,title(s)].concat(found).join(' ');
+  }
+  function ref(s) {
+    s = String(s || '');
+    var m = /^(.*?)(\s+\d[^\n]*)$/.exec(s);
+    if (!m) return title(s);
+    return title(m[1]) + m[2];
+  }
+  window.IYUN_DISPLAY = { title:title, terms:terms, ref:ref };
+})();

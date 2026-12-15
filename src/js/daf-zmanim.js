@@ -47,13 +47,20 @@
       times = Z.zmanim(d[0], d[1], d[2], place.lat, place.lon),
       friday = new Date(Date.UTC(d[0], d[1], d[2])).getUTCDay() === 5,
       shown = 0;
+    var C = window.IYUN_CALENDAR, region = C ? C.region() : 'diaspora',
+      tomorrow = C && C.isYomTov(d[0], d[1], d[2] + 1, region),
+      todayHoly = new Date(Date.UTC(d[0], d[1], d[2])).getUTCDay() === 6 || (C && C.isYomTov(d[0], d[1], d[2], region));
+    var offset = 18;
+    try { offset = Number(localStorage.getItem('iyun.zmanim.candleMinutes')) || 18; } catch (e) {}
+    if ([18, 20, 30, 40].indexOf(offset) < 0) offset = 18;
     Z.LIST.forEach(function (item) {
-      if (item.onlyFriday && !friday) return;
-      var when = times[item.key];
+      if (item.onlyFriday && !friday && !(tomorrow && !todayHoly)) return;
+      var when = item.key === 'candles' && times.sunset ? new Date(times.sunset.getTime() - offset * 60000) : times[item.key];
       if (!when) return;
-      list.appendChild(row(Z.clock(when, place.tz, item.round), item.label));
+      list.appendChild(row(Z.clock(when, place.tz, item.round), item.key === 'candles' ? 'Candle lighting (' + offset + ' minutes before sunset; check local custom)' : item.label));
       shown++;
     });
+    if (tomorrow && todayHoly && !friday) list.appendChild(row('—', 'Holy-day transition: consult your local calendar for candle-lighting time.'));
     $('dyZmanimMsg').textContent = shown
       ? (place.name ? place.name + ': ' : '') +
         'times for today, in the ' +
@@ -90,6 +97,16 @@
       $('dyTz').value = current.tz;
     }
   }
+  var candleSelect = $('dyCandleMinutes');
+  if (candleSelect) {
+    try { candleSelect.value = localStorage.getItem('iyun.zmanim.candleMinutes') || '18'; } catch (e) {}
+    if (!candleSelect.value) candleSelect.value = '18';
+    candleSelect.addEventListener('change', function () {
+      try { localStorage.setItem('iyun.zmanim.candleMinutes', candleSelect.value); } catch (e) {}
+      show(load());
+    });
+  }
+  window.addEventListener('iyun:calendar-region', function () { show(load()); });
   var current = load();
   fillMenu(current);
   show(current);

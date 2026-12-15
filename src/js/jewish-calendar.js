@@ -44,7 +44,8 @@
     return 0;
   }
 
-  function observances(y, m0, d) {
+  function observances(y, m0, d, region) {
+    var israel = region === 'israel';
     var h = hebrewDate(y, m0, d),
       out = [],
       m = h.month,
@@ -52,11 +53,11 @@
     if (m === 'Tishri') {
       if (n === 1 || n === 2) out.push('Rosh Hashanah');
       if (n === 10) out.push('Yom Kippur');
-      if (n === 15 || n === 16) out.push('Sukkot');
-      if (n >= 17 && n <= 20) out.push('Chol HaMoed Sukkot');
+      if (n === 15 || (!israel && n === 16)) out.push('Sukkot');
+      if (n >= (israel ? 16 : 17) && n <= 20) out.push('Chol HaMoed Sukkot');
       if (n === 21) out.push('Hoshana Rabbah');
       if (n === 22) out.push('Shemini Atzeret');
-      if (n === 23) out.push('Simchat Torah');
+      if (n === (israel ? 22 : 23)) out.push('Simchat Torah');
       // tzom gedaliah is the 3rd, or the 4th when the 3rd is shabbat
       if ((n === 3 && h.weekday !== 6) || (n === 4 && h.weekday === 0))
         out.push('Fast of Gedaliah');
@@ -71,18 +72,19 @@
     // purim is in the last adar: plain adar in a regular year, adar ii in a leap year
     if (m === 'Adar II' || m === 'Adar') {
       if (n === 14) out.push('Purim');
+      if (n === 15) out.push('Shushan Purim');
       // taanit esther is the 13th, or the thursday before when the 13th is shabbat
       if ((n === 13 && h.weekday !== 6) || (n === 11 && h.weekday === 4))
         out.push('Fast of Esther');
     }
     if (m === 'Adar I' && n === 14) out.push('Purim Katan');
     if (m === 'Nisan') {
-      if (n === 15 || n === 16) out.push('Pesach');
-      if (n >= 17 && n <= 20) out.push('Chol HaMoed Pesach');
-      if (n === 21 || n === 22) out.push('Pesach');
+      if (n === 15 || (!israel && n === 16)) out.push('Pesach');
+      if (n >= (israel ? 16 : 17) && n <= 20) out.push('Chol HaMoed Pesach');
+      if (n === 21 || (!israel && n === 22)) out.push('Pesach');
     }
     if (m === 'Iyar' && n === 18) out.push('Lag BaOmer');
-    if (m === 'Sivan' && (n === 6 || n === 7)) out.push('Shavuot');
+    if (m === 'Sivan' && (n === 6 || (!israel && n === 7))) out.push('Shavuot');
     if (m === 'Tamuz' && ((n === 17 && h.weekday !== 6) || (n === 18 && h.weekday === 0)))
       out.push('Fast of the 17th of Tamuz');
     if (m === 'Av' && ((n === 9 && h.weekday !== 6) || (n === 10 && h.weekday === 0)))
@@ -100,7 +102,17 @@
     return h.day + ' ' + h.month + ' ' + h.year;
   }
 
-  var api = { hebrewDate: hebrewDate, observances: observances, label: label };
+  // Civil-date observance labels, not a ruling on when a holy day begins or ends.
+  function isYomTov(y, m0, d, region) {
+    return observances(y, m0, d, region).some(function (name) {
+      return ['Rosh Hashanah', 'Yom Kippur', 'Sukkot', 'Shemini Atzeret', 'Simchat Torah', 'Pesach', 'Shavuot'].indexOf(name) !== -1;
+    });
+  }
+  function region() {
+    try { return root.localStorage.getItem('iyun.calendar.region') === 'israel' ? 'israel' : 'diaspora'; }
+    catch (e) { return 'diaspora'; }
+  }
+  var api = { hebrewDate: hebrewDate, observances: observances, label: label, isYomTov: isYomTov, region: region };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_CALENDAR = api;
 })(typeof window !== 'undefined' ? window : globalThis);

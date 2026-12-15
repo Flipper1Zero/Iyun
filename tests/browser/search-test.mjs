@@ -487,7 +487,7 @@ try {
             ...document.querySelectorAll(
               '#searchResults [role="group"][aria-label="Books"] a strong'
             ),
-          ].filter((n) => /^Brachot/.test(n.textContent)).length >= 2,
+          ].filter((n) => /^Berachos/.test(n.textContent)).length >= 2,
         null,
         { timeout: 8000 }
       )
@@ -496,14 +496,20 @@ try {
       '#searchResults [role="group"][aria-label="Books"] a strong',
       (ns) => ns.map((n) => n.textContent)
     );
-    const brachot = titles.filter((t) => /^Brachot/.test(t));
-    ok('several books named Brachot are found', brachot.length >= 2, titles.join(' | '));
+    const brachot = titles.filter((t) => /^Berachos/.test(t));
+    ok('all four Berachos works are found', brachot.length === 4, titles.join(' | '));
     ok(
       'each one names its kind of text in the title',
       brachot.every((t) => /\((Mishnah|Talmud|Tosefta|Talmud Yerushalmi)\)$/.test(t)),
       brachot.join(' | ')
     );
     ok('and the titles are all different', new Set(brachot).size === brachot.length);
+    for (const alias of ['Brachot', 'Berakhot']) {
+      await page.fill('#searchInput', alias);
+      const options = page.locator('#searchResults [role="group"][aria-label="Books"] a strong').filter({hasText: /^Berachos/});
+      await options.first().waitFor({state:'visible'});
+      ok('the title alias ' + alias + ' still finds Berachos', await options.count() >= 1);
+    }
     await context.close();
   }
 
@@ -576,7 +582,8 @@ try {
     );
     ok(
       'Hebrew text finds hits in the Talmud',
-      hits.some((t) => t.startsWith('Berakhot 2a')),
+      hits.some((t) => t.startsWith('Berachos 2a')) &&
+        await page.locator('#searchResults a.talmud-hit[href*="tractate=Berakhot"][href*="daf=2a"]').count() > 0,
       hits.slice(0, 3).join(' | ')
     );
     ok(

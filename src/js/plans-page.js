@@ -163,6 +163,8 @@
             start: $('pl-start').value,
             perDay: Number(pace.value),
             skipShabbat: $('pl-shabbat').checked,
+            skipYomTov: $('pl-yomtov').checked,
+            region: $('pl-region').value,
           },
           totalOf(name)
         );

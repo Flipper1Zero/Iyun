@@ -1330,7 +1330,7 @@
   function updateNav() {
     if (R.railDaf) R.railDaf.textContent = D.dafEn;
     if (R.mobileAmudLabel) R.mobileAmudLabel.textContent = D.dafEn;
-    if ($('topDafName')) $('topDafName').textContent = currentTractate();
+    if ($('topDafName')) $('topDafName').textContent = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;

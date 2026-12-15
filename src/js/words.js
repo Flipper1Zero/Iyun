@@ -129,13 +129,18 @@
             return w.id !== id;
           });
         if (next.length === items.length) return false;
-        write(next);
+        if (!write(next)) return false;
         changed();
         return true;
       },
     };
   }
   // a csv a spreadsheet can open: a leading quote on cells that start with = + - or @ so nothing runs as a formula
+  function savedDate(at) {
+    if (at == null || at === '') return '';
+    var date = new Date(at);
+    return Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : '';
+  }
   function csv(items) {
     var cell = function (v) {
       var t = String(v == null ? '' : v);
@@ -150,7 +155,7 @@
           .map(function (w) {
             return (
               '\r\n' +
-              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : 'exact', new Date(w.at).toISOString().slice(0, 10)].map(cell).join(',')
+              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : 'exact', savedDate(w.at)].map(cell).join(',')
             );
           })
           .join('')

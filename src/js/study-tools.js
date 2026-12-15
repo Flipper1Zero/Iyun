@@ -452,10 +452,12 @@
     var id = currentId();
     var question = node('input');
     question.placeholder = 'Question';
+    question.maxLength = 600;
     content.appendChild(question);
     var answer = node('textarea');
     answer.rows = 3;
     answer.placeholder = 'Answer';
+    answer.maxLength = 2100;
     content.appendChild(answer);
     var msg = node('p', 'small muted');
     msg.setAttribute('role', 'status');

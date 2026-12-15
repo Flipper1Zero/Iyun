@@ -217,10 +217,10 @@ try {
     await wait(500);
     await q.click('#searchToggle');
     for (const [term, want] of [
-      ['בראשית', 'Bereishit'],
+      ['בראשית', 'Bereishis'],
       ['Bamidbr', 'Bamidbar'],
       ['shmuel', 'Shmuel I'],
-      ['שְׁמוֹת', 'Shemot'],
+      ['שְׁמוֹת', 'Shemos'],
     ]) {
       await q.fill('#searchInput', term);
       await wait(900);
@@ -339,7 +339,7 @@ try {
   await wait(1500);
   ok(
     'chapter links carry the book name and mark the current one',
-    (await p.getAttribute('#sectionsList a:first-child', 'aria-label')) === 'Brachot 1' &&
+    (await p.getAttribute('#sectionsList a:first-child', 'aria-label')) === 'Berachos 1' &&
       (await p.getAttribute('#sectionsList a:first-child', 'aria-current')) === 'location'
   );
 
@@ -374,7 +374,7 @@ try {
   await p.click('#readerMenuToggle');
   await wait(200);
   ok('book reader opens the library', await p.isVisible('.reader-library'));
-  await p.click('.reader-library-group button:text-is("Bereishit")');
+  await p.click('.reader-library-group button:text-is("Bereishis")');
   await wait(350);
   ok(
     'Bereishit is grouped by parasha',

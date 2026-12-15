@@ -6,7 +6,7 @@
   var PANES = [
     { id: 'gemara', label: 'Gemara', col: 'colMain' },
     { id: 'rashi', label: 'Rashi', col: 'colRashi' },
-    { id: 'tosafot', label: 'Tosafot', col: 'colTosafot' },
+    { id: 'tosafot', label: 'Tosafos', col: 'colTosafot' },
     { id: 'all', label: 'All', col: null },
   ];
   var bar = null,

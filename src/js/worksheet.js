@@ -21,17 +21,14 @@
         source: str(q.source, L.source),
       };
     if (type === 'choice') {
-      var opts = (Array.isArray(q.options) ? q.options : [])
-        .filter(function (o) {
-          return typeof o === 'string' && o.trim();
-        })
-        .slice(0, MAX_OPTIONS)
-        .map(function (o) {
-          return o.slice(0, L.option);
-        });
+      var opts = [], c = Number(q.correct), correct = -1;
+      (Array.isArray(q.options) ? q.options : []).forEach(function (o, i) {
+        if (typeof o !== 'string' || !o.trim() || opts.length >= MAX_OPTIONS) return;
+        if (q.correct != null && q.correct !== '' && Number.isInteger(c) && i === c) correct = opts.length;
+        opts.push(o.slice(0, L.option));
+      });
       out.options = opts;
-      var c = Math.floor(Number(q.correct));
-      out.correct = c >= 0 && c < opts.length ? c : -1;
+      out.correct = correct;
     }
     // lines to leave for a written answer, only used for open questions
     if (type === 'open') {
@@ -64,17 +61,19 @@
       list = [];
     }
     if (!Array.isArray(list)) return [];
-    return list.map(clean).filter(Boolean).slice(0, MAX_SHEETS);
+    return list.map(clean).filter(Boolean);
   }
   function save(storage, w, now) {
     var c = clean(w);
     if (!c || (!c.title.trim() && !c.questions.length)) return null;
     c.at = now || Date.now();
-    var list = load(storage).filter(function (x) {
+    var existing = load(storage);
+    if (existing.length >= MAX_SHEETS && !existing.some(function (x) { return x.id === c.id; })) return null;
+    var list = existing.filter(function (x) {
       return x.id !== c.id;
     });
     list.unshift(c);
-    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_SHEETS)));
+    storage.setItem(KEY, JSON.stringify(list));
     return c;
   }
   function remove(storage, id) {

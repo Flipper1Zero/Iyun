@@ -52,7 +52,7 @@
       list = [];
     }
     if (!Array.isArray(list)) return [];
-    return list.map(clean).filter(Boolean).slice(0, MAX_ENTRIES);
+    return list.map(clean).filter(Boolean);
   }
   // saves one entry, replaces the one with the same id, newest first, returns the stored entry or null when it is not usable
   function save(storage, entry, now) {
@@ -60,11 +60,13 @@
     if (!c) return null;
     if (!c.title.trim() && !c.question.trim() && !c.idea.trim()) return null;
     c.at = now || Date.now();
-    var list = load(storage).filter(function (x) {
+    var existing = load(storage);
+    if (existing.length >= MAX_ENTRIES && !existing.some(function (x) { return x.id === c.id; })) return null;
+    var list = existing.filter(function (x) {
       return x.id !== c.id;
     });
     list.unshift(c);
-    storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_ENTRIES)));
+    storage.setItem(KEY, JSON.stringify(list));
     return c;
   }
   function remove(storage, id) {

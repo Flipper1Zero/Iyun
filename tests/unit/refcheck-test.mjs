@@ -41,7 +41,7 @@ ok(
   'latin text is ignored, so an english quote is empty',
   R.compare('hello world', text).status === 'empty'
 );
-ok('a very long quote is cut, not crashed', R.compare('א '.repeat(5000), text).total === 400);
+ok('a very long quote is rejected without claiming a full match', R.compare('א '.repeat(5000), text).status === 'too-long');
 const hostile = '<script>alert(1)</script> __proto__ constructor ' + text;
 ok('hostile text is just text', R.compare('קורין את שמע', hostile).status === 'exact');
 const daf = {

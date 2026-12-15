@@ -44,7 +44,7 @@
     return p.from === p.to ? 'Psalm ' + p.from : 'Psalms ' + p.from + ' to ' + p.to;
   }
   function link(p) {
-    return p ? 'book.html?name=Tehillim&category=Tanach&ref=' + p.from : '';
+    return p ? 'book.html?name=Tehillim&category=Tanach&ref=' + p.from + (p.fromVerse ? '&seg=' + p.fromVerse : '') : '';
   }
   // every chapter once and in order, used by the tests
   function covered() {

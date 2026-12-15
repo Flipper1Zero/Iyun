@@ -4,7 +4,8 @@
   var K = window.IYUN_CHIDDUSH,
     R = window.IYUN_REF,
     cur = null,
-    url = '';
+    url = '',
+    placeCheck = 0;
   function $(id) {
     return document.getElementById(id);
   }
@@ -70,13 +71,25 @@
     };
   }
   // an exact match is linked, anything less says what is missing and links nothing
-  function checkPlace() {
+  async function checkPlace() {
     var note = $('cd-place-note'),
       text = $('cd-place').value.trim();
     note.textContent = '';
     url = '';
+    var check = ++placeCheck;
     if (!text || !R) return;
+    var id = cur;
     var r = R.resolve(text);
+    if ((r.status === 'unverified' || r.status === 'unavailable')) {
+      note.textContent = 'Checking the edition…';
+      try {
+        r = await R.verify(text);
+      } catch (e) {
+        r = { status: 'unavailable', message: 'The edition could not be checked. Try again when online.' };
+      }
+      if (check !== placeCheck || id !== cur || $('cd-place').value.trim() !== text) return;
+      note.textContent = '';
+    }
     if (r.status === 'exact') {
       url = r.candidates[0].url;
       note.appendChild(document.createTextNode('Matches ' + r.candidates[0].ref + '. '));
@@ -86,7 +99,7 @@
     } else if (r.status === 'ambiguous')
       note.textContent = 'More than one text matches. Add the book or tractate name.';
     else if (r.status === 'section') note.textContent = 'Add a daf, chapter or verse to link it.';
-    else note.textContent = 'That is not linked, it does not match a text in the library.';
+    else note.textContent = 'That is not linked. ' + (r.message || 'It does not match a text in the library.');
   }
   function renderList() {
     var list = K.load(localStorage),
@@ -124,7 +137,7 @@
   $('cd-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var saved = K.save(localStorage, read());
-    say(saved ? 'Saved on this device.' : 'Write a title, a question or an idea first.');
+    say(saved ? 'Saved on this device.' : 'Write a title, a question or an idea first, or export and remove an old entry if your collection is full.');
     renderList();
   });
   $('cd-delete').addEventListener('click', function () {

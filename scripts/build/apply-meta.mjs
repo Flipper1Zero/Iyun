@@ -23,11 +23,11 @@ const pages = {
   'gemara.html': {
     title: 'Daf reader · Iyun',
     desc:
-      'Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafot, synced English where available, search, bookmarks and notes.' +
+      'Every Bavli tractate in the traditional Vilna page layout: Gemara with Rashi and Tosafos, synced English where available, search, bookmarks and notes.' +
       UNOFFICIAL,
   },
   'compare.html': {
-    title: 'Compare texts · Iyun',
+    title: 'Compare sefarim · Iyun',
     desc: 'Read two texts side by side, each with its own place in the text.' + UNOFFICIAL,
     noindex: true,
   },

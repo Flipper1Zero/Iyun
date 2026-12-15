@@ -21,7 +21,7 @@
   const snapshots = new Map();
 
   // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
-  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1'];
+  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
@@ -35,6 +35,8 @@
         k !== 'iyun.localProfile' &&
         k !== 'iyun.cloud.owner' &&
         k !== 'iyun.zmanim.place' &&
+        k !== 'iyun.calendar.region' &&
+        k !== 'iyun.zmanim.candleMinutes' &&
         !k.startsWith(STASH) &&
         !LOCAL_PRIVATE.includes(k)
       )
@@ -258,8 +260,15 @@
     return data;
   }
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
+  function canSyncKey(k) {
+    return typeof k === 'string' && k.startsWith('iyun.') && k.length > 5 && k.length <= 150 &&
+      !/[\x00-\x1f]/.test(k) && k !== 'iyun.stash' && !k.startsWith(STASH) &&
+      k !== 'iyun.cloud' && !k.startsWith('iyun.cloud.') && !LOCAL_PRIVATE.includes(k) &&
+      !['iyun.localProfile', 'iyun.zmanim.place', 'iyun.calendar.region', 'iyun.zmanim.candleMinutes'].includes(k);
+  }
   function isProgressKey(k) {
-    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1';
+    const P = window.IYUN_PROGRESS;
+    return P && P.isMergedKey ? P.isMergedKey(k) : k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1' || k === 'iyun.chazarah.v1' || k === 'iyun.daf.quiz.v1';
   }
   // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from before the record existed are in it, and after one so another device's removals and additions show up
   function reconcileBookmarks() {
@@ -277,7 +286,8 @@
     }
     const saved = await request('state', { method: 'PUT', body: JSON.stringify({ key, value }) });
     assertSyncOwner(user);
-    if (isProgressKey(key) && saved && 'value' in saved) {
+    if (isProgressKey(key)) {
+      if (!saved || saved.value == null) throw Error('The server did not return the merged study data. Local work has been kept.');
       adoptProgress(key, saved.value);
       return saved.value;
     }
@@ -289,7 +299,7 @@
     if (!user) return;
     assertSyncOwner(user);
     reconcileBookmarks();
-    for (const k of keys()) {
+    for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       const raw = localStorage.getItem(k);
       if (snapshots.get(k) !== raw) await putState(k, raw, user);
@@ -325,9 +335,15 @@
     let changed = false,
       progressChanged = false;
     for (const item of items) {
+      if (!canSyncKey(item.key)) continue;
       if (isProgressKey(item.key)) {
         if (adoptProgress(item.key, item.value)) progressChanged = true;
-      } else if (adoptRemote(item.key, item.value)) changed = true;
+      } else {
+        const local = localStorage.getItem(item.key);
+        // A local edit made while the pull was in flight belongs to the next push.
+        if ((snapshots.has(item.key) && local !== snapshots.get(item.key)) || (!snapshots.has(item.key) && local != null)) continue;
+        if (adoptRemote(item.key, item.value)) changed = true;
+      }
     }
     if (reconcileBookmarks()) changed = true;
     if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
@@ -348,8 +364,8 @@
     reconcileBookmarks();
     const { items } = await request('state');
     assertSyncOwner(user);
-    const remote = new Map(items.map((x) => [x.key, x.value]));
-    for (const k of keys()) {
+    const remote = new Map(items.filter((x) => canSyncKey(x.key)).map((x) => [x.key, x.value]));
+    for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k), user));
       else if (!remote.has(k)) await putState(k, localStorage.getItem(k), user);
@@ -851,7 +867,7 @@
       cached = sessionStorage.getItem(PROBE_KEY);
     } catch {}
     // opened from disk there is no server to ask
-    if (location.protocol === 'file:' || cached === 'off') {
+    if (location.protocol === 'file:') {
       markCloudState(false);
       return resolveCloud();
     }
@@ -898,7 +914,7 @@
       if (!cloud.available) {
         markCloudState(false);
         try {
-          sessionStorage.setItem(PROBE_KEY, 'off');
+          sessionStorage.removeItem(PROBE_KEY);
         } catch {}
       }
       cloud.user = null;

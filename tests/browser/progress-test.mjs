@@ -574,7 +574,7 @@ try {
     console.log('Home page and library');
     await page.goto(BASE + '/index.html');
     const card = page.locator('#resumeSlot .resume-card');
-    ok('the home page offers to continue', (await card.textContent()).includes('Shabbat 10b'));
+    ok('the home page offers to continue', (await card.textContent()).includes('Shabbos 10b'));
     ok(
       'the continue link opens the right daf',
       (await card.getAttribute('href')) === 'gemara.html?tractate=Shabbat&daf=10b'
@@ -591,14 +591,14 @@ try {
         .filter((b) => b.querySelector('.progress-mini'))
         .map((b) => b.firstChild.textContent.trim())
     );
-    ok('the Talmud grid shows a bar on Shabbat only', bars.join() === 'Shabbat', bars.join());
+    ok('the Talmud grid shows a bar on Shabbos only', bars.join() === 'Shabbos', bars.join());
     ok(
       'the Talmud tab has a continue link',
-      (await page.textContent('#libraryBody .resume-row')).includes('Shabbat 10b')
+      (await page.textContent('#libraryBody .resume-row')).includes('Shabbos 10b')
     );
     await page.evaluate(() =>
       [...document.querySelectorAll('.book-button')]
-        .find((b) => b.textContent.startsWith('Shabbat'))
+        .find((b) => b.textContent.startsWith('Shabbos'))
         .click()
     );
     await page.waitForSelector('#detailProgress');
@@ -626,7 +626,7 @@ try {
     await page.goto(BASE + '/index.html');
     const bookResume = await page.getAttribute('#resumeSlot .resume-card','href');
     ok('Continue learning resumes a Chumash verse', bookResume && bookResume.includes('name=Bereishit') && bookResume.includes('seg=3'));
-    ok('previous Gemara remains in recent history', (await page.textContent('.recent-row')).includes('Shabbat 10b'));
+    ok('previous Gemara remains in recent history', (await page.textContent('.recent-row')).includes('Shabbos 10b'));
     await context.close();
   }
 
