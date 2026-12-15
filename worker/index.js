@@ -53,8 +53,30 @@ function same(a, b) {
 }
 // reads and parses the json body, bodies over about 256 kb are rejected
 async function body(req) {
-  const text = await req.text();
-  if (text.length > 256000) throw Object.assign(Error('Request too large.'), { status: 413 });
+  const limit = 256000;
+  const tooLarge = () => Object.assign(Error('Request too large.'), { status: 413 });
+  if (Number(req.headers.get('content-length')) > limit) throw tooLarge();
+  const reader = req.body && req.body.getReader();
+  let text = '';
+  if (reader) {
+    const decoder = new TextDecoder();
+    let size = 0;
+    try {
+      for (;;) {
+        const part = await reader.read();
+        if (part.done) break;
+        size += part.value.byteLength;
+        if (size > limit) {
+          await reader.cancel().catch(() => {});
+          throw tooLarge();
+        }
+        text += decoder.decode(part.value, { stream: true });
+      }
+      text += decoder.decode();
+    } finally {
+      reader.releaseLock();
+    }
+  }
   try {
     return JSON.parse(text || '{}');
   } catch {

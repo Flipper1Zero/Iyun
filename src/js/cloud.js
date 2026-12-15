@@ -259,7 +259,8 @@
   }
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
   function isProgressKey(k) {
-    return k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1';
+    const P = window.IYUN_PROGRESS;
+    return P && P.isMergedKey ? P.isMergedKey(k) : k.startsWith('iyun.progress.') || k === 'iyun.bm.state.v1' || k === 'iyun.reading-history.v1' || k === 'iyun.chazarah.v1';
   }
   // bookmarks: the lists are rebuilt from the record of what was added and removed (see progress.js), before a sync so bookmarks from before the record existed are in it, and after one so another device's removals and additions show up
   function reconcileBookmarks() {
@@ -851,7 +852,7 @@
       cached = sessionStorage.getItem(PROBE_KEY);
     } catch {}
     // opened from disk there is no server to ask
-    if (location.protocol === 'file:' || cached === 'off') {
+    if (location.protocol === 'file:') {
       markCloudState(false);
       return resolveCloud();
     }
@@ -898,7 +899,7 @@
       if (!cloud.available) {
         markCloudState(false);
         try {
-          sessionStorage.setItem(PROBE_KEY, 'off');
+          sessionStorage.removeItem(PROBE_KEY);
         } catch {}
       }
       cloud.user = null;

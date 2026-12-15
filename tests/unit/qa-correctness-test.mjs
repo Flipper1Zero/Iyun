@@ -68,4 +68,22 @@ for (const [api,cap,make] of stores) check(api.KEY+' preserves work at capacity'
   assert.equal(api.load(storage).length,cap+1);
 });
 
+check('word removal does not claim success on blocked storage',()=> {
+  const words=require('../../src/js/words.js');
+  const raw=JSON.stringify([{id:'w',head:'a',form:'a',at:1}]);
+  const st=words.store({getItem:()=>raw,setItem:()=>{throw Error('blocked')}});
+  assert.equal(st.remove('w'),false);
+  assert.equal(st.list().length,1);
+  assert.doesNotThrow(()=>words.csv([{head:'a',form:'a',at:'bad'}]));
+});
+check('new cards respect server length limits',()=> {
+  const C=require('../../src/js/chazarah.js');
+  let raw=null;
+  const z=C.create({storage:{getItem:()=>raw,setItem:(k,v)=>{raw=v}}});
+  assert.throws(()=>z.addManual('x'.repeat(601),'answer'),/not saved/);
+  assert.throws(()=>z.addManual('question','x'.repeat(2101)),/not saved/);
+  assert.equal(raw,null);
+  assert(z.addManual('x'.repeat(600),'x'.repeat(2100)).added);
+});
+
 console.log(checks+' audit regressions passed');

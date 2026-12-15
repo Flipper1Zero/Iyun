@@ -155,6 +155,8 @@
     }
     // adds a card, returns { added:boolean, card }; the same content from the same source is the same card (so a repeat save changes nothing), the same word from a different source is a separate card
     function add(card) {
+      if (typeof card.front !== 'string' || card.front.length > 600 || typeof card.back !== 'string' || card.back.length > 2100)
+        throw new Error('Use up to 600 characters for the question and 2100 for the answer. The card was not saved.');
       var st = load();
       if (st.cards[card.id]) return { added: false, card: st.cards[card.id] };
       st.cards[card.id] = card;
