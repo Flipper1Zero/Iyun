@@ -80,7 +80,7 @@
   }
   // every tag in use with how many entries carry it, most used first
   function tagCounts(list) {
-    var m = {};
+    var m = Object.create(null);
     list.forEach(function (e) {
       e.tags.forEach(function (t) {
         m[t] = (m[t] || 0) + 1;

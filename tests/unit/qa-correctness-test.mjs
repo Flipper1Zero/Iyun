@@ -1,0 +1,49 @@
+// Regressions for the audited study and reference edge cases.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const W = require('../../src/js/worksheet.js');
+const P = require('../../src/js/plans.js');
+const T = require('../../src/js/tehillim.js');
+const J = require('../../src/js/journal.js');
+globalThis.IYUN_DAF_SEARCH = require('../../src/js/daf-search.js');
+const R = require('../../src/js/refcheck.js');
+let checks = 0;
+function check(name, fn) { fn(); checks++; console.log('ok '+name); }
+check('answer follows option identity',()=> {
+  const q = W.cleanQuestion({type:'choice',text:'Which?',options:['','Correct','Wrong'],correct:1});
+  assert.equal(W.answerLine(q),'A. Correct');
+  assert.equal(W.cleanQuestion({type:'choice',text:'x',options:['','a','b'],correct:0}).correct,-1);
+});
+const p = {id:'p',tractate:'Berakhot',from:'2a',start:'2026-12-21',perDay:3,skipShabbat:true};
+check('duplicate amudim counted once',()=>assert.equal(P.standing(p,12,['2a','2a'],'2026-12-21').done,1));
+check('catch-up does not count days before start',()=>assert.equal(P.catchUpPace(p,12,[],'2026-12-14'),3));
+check('Tehillim 119 second half deep link',()=>assert.match(T.link(T.forDay(26)),/&seg=97$/));
+check('overlong quote cannot be exact',()=> {
+  const q = Array(400).fill('בראשית').join(' ');
+  assert.equal(R.compare(q,q).status,'exact');
+  assert.equal(R.compare(q+' שונה',q).status,'too-long');
+  assert.deepEqual(R.findElsewhere([{dafEn:'2a',gemara:q}],q+' שונה'),[]);
+});
+check('journal uses own tag keys',()=> {
+  const tags = J.tagCounts([{tags:['constructor','__proto__','normal']}]);
+  assert.equal(tags.length,3);
+  assert(tags.every(x=>x.count===1));
+});
+check('legal groups fragment exists',()=>assert.match(fs.readFileSync(new URL('../../src/pages/terms.html',import.meta.url),'utf8'),/id="groups"/));
+const nodes = {};
+function node(){return {textContent:'',children:[],handlers:{},appendChild(n){this.children.push(n)},addEventListener(k,f){this.handlers[k]=f}};}
+const doc = {getElementById(id){return nodes[id]??=node()},createElement:node,createTextNode:t=>({textContent:t})};
+const pending = {};
+const window = {IYUN_REFCHECK:R,IYUN_REF:{resolve(ref){return {status:'exact',candidates:[{kind:'daf',ref,url:'gemara.html'}]}}}};
+function fetchMock(url){if(url==='texts/names.json')return Promise.resolve({ok:true,json:async()=>({dafs:{Shabbat:'a',Eruvin:'b'}})});return new Promise(ok=>pending[url]=ok);}
+vm.runInNewContext(fs.readFileSync(new URL('../../src/js/refcheck-page.js',import.meta.url),'utf8'),{window,document:doc,fetch:fetchMock});
+function submit(ref,quote){doc.getElementById('rc-ref').value=ref;doc.getElementById('rc-quote').value=quote;nodes['rc-form'].handlers.submit({preventDefault(){}});}
+async function tick(){for(let i=0;i<20;i++)await Promise.resolve();}
+submit('Shabbat 2a','אב גד');await tick();submit('Eruvin 2a','אב גד');await tick();
+const response={ok:true,json:async()=>({dapim:[{dafEn:'2a',gemara:'אב גד'}],sources:{}})};
+pending['texts/daf/b.json'](response);await tick();pending['texts/daf/a.json'](response);await tick();
+check('older response cannot replace newer result',()=>assert.equal(nodes['rc-where'].textContent,'Checked Eruvin 2a.'));
+console.log(checks+' audit regressions passed');

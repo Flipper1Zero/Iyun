@@ -102,11 +102,12 @@
     // today's own portion is not owed until the day is over
     if (day > dayNumber(p.start))
       due = Math.min(studyDaysThrough(p, day - 1) * p.perDay, total - from);
-    var done = 0;
-    (learned || []).forEach(function (l) {
+    var seen = new Set();
+    (Array.isArray(learned) ? learned : []).forEach(function (l) {
       var i = indexOf(l);
-      if (i >= from && i < total) done++;
+      if (i >= from && i < total) seen.add(i);
     });
+    var done = seen.size;
     var left = total - from - done;
     return { due: due, done: done, left: left, ahead: done - due };
   }
@@ -115,7 +116,7 @@
     p = clean(p, total);
     if (!p) return null;
     var end = dayNumber(siyumDate(p, total)),
-      day = dayNumber(date);
+      day = Math.max(dayNumber(date), dayNumber(p.start));
     if (day > end) return null;
     var days = 0;
     for (var d = day; d <= end; d++) if (studyDay(p, d)) days++;

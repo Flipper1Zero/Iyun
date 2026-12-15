@@ -165,6 +165,8 @@ jobs:
         run: npm run test:lesson
       - name: Reference checker (exact, partial, missing, hostile text)
         run: npm run test:refcheck
+      - name: Audited study and reference regressions
+        run: node tests/unit/qa-correctness-test.mjs
       - name: Publication allowlist (FND-03)
         run: npm run test:publish-policy
       - name: Daf jump parser tests

@@ -7,14 +7,13 @@
   var loading = null;
   function load() {
     if (!loading)
-      loading = fetch('texts/commentary-index.json').then(
-        function (r) {
-          return r.ok ? r.json() : {};
-        },
-        function () {
-          return {};
-        }
-      );
+      loading = fetch('texts/commentary-index.json').then(function (r) {
+        if (!r.ok) throw new Error('Commentary index unavailable');
+        return r.json();
+      }).catch(function () {
+        loading = null;
+        return {};
+      });
     return loading;
   }
   function render(amud) {

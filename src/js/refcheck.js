@@ -33,8 +33,9 @@
   }
   // exact means every word of the quote follows in the same order in the text, partial means a run of two or more words does, none otherwise
   function compare(quote, text) {
-    var q = words(quote).slice(0, MAX_QUOTE_WORDS),
-      t = words(text);
+    var q = words(quote);
+    if (q.length > MAX_QUOTE_WORDS) return { status: 'too-long', run: 0, total: q.length, at: -1 };
+    var t = words(text);
     if (!q.length) return { status: 'empty', run: 0, total: 0, at: -1 };
     if (!t.length) return { status: 'none', run: 0, total: q.length, at: -1 };
     var b = longestRun(q, t);
@@ -42,7 +43,7 @@
     if (b.len >= 2) return { status: 'partial', run: b.len, total: q.length, at: b.tAt };
     return { status: 'none', run: b.len, total: q.length, at: -1 };
   }
-  var RANK = { exact: 3, partial: 2, none: 1, empty: 0 };
+  var RANK = { exact: 3, partial: 2, none: 1, empty: 0, 'too-long': -1 };
   function commentaryText(list) {
     return (Array.isArray(list) ? list : [])
       .map(function (c) {
@@ -69,6 +70,7 @@
   // the amudim of a tractate where the whole quote is found word for word, at most 10
   function findElsewhere(dapim, quote, skip) {
     var out = [];
+    if (words(quote).length > MAX_QUOTE_WORDS) return out;
     (dapim || []).forEach(function (d) {
       if (out.length >= 10 || !d || d.dafEn === skip) return;
       if (checkDaf(d, quote).best === 'exact') out.push(d.dafEn);
@@ -80,6 +82,7 @@
     partial: 'Only part of the quote is there',
     none: 'Not found',
     empty: 'There is no quote to check',
+    'too-long': 'The quote is too long to verify in one check',
   };
   var api = {
     NOTE: NOTE,

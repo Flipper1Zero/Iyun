@@ -61,9 +61,12 @@
     a.href = url;
     return a;
   }
+  var generation = 0;
   function check(ref, quote) {
-    var r = R.resolve(ref);
-    if (!C.words(quote).length) return show('', 'Paste the quoted Hebrew or Aramaic words first.');
+    var request = ++generation;
+    var r = R.resolve(ref), count = C.words(quote).length;
+    if (!count) return show('', 'Paste the quoted Hebrew or Aramaic words first.');
+    if (count > C.MAX_QUOTE_WORDS) return show('', 'Use at most ' + C.MAX_QUOTE_WORDS + ' words per check. The full quote was not verified.');
     if (r.status === 'unavailable') return show('', r.message);
     if (r.status === 'ambiguous')
       return show(
@@ -82,6 +85,7 @@
     show('Checking ' + c.ref + '.', 'Loading the text.');
     tractate(title).then(
       function (t) {
+        if (request !== generation) return;
         if (!t)
           return show(
             'Checking ' + c.ref + '.',
@@ -150,6 +154,7 @@
         }
       },
       function () {
+        if (request !== generation) return;
         show(
           'Checking ' + c.ref + '.',
           'The text could not be loaded. Check your connection and try again.'
