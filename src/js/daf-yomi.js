@@ -296,11 +296,11 @@
         li.appendChild(el('span', 'dy-date', n === 0 ? 'Today' : label(addDays(now, n))));
         var url = cycleUrl(ref, c[2], c[3]);
         if (url) {
-          var a = el('a', null, ref);
+          var a = el('a', null, window.IYUN_DISPLAY?.ref(ref) || ref);
           a.href = url;
           li.appendChild(a);
           if (c[0] === 'yerushalmi') {
-            a.textContent = ref + ' (open maseches)';
+            a.textContent = (window.IYUN_DISPLAY?.ref(ref) || ref) + ' (open maseches)';
             li.appendChild(el('span', 'small muted', 'Exact daily passage not mapped.'));
           }
         } else li.appendChild(document.createTextNode(ref));

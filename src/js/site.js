@@ -817,7 +817,7 @@
     const strong = document.createElement('strong');
     strong.textContent = 'Search the whole Talmud for “' + raw + '”';
     const small = document.createElement('small');
-    small.textContent = 'Gemara, Rashi, Tosafot';
+    small.textContent = 'Gemara, Rashi, Tosafos';
     daf.append(strong, small);
     return daf;
   }

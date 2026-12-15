@@ -96,7 +96,7 @@
       return chapters
         .map(([name, _en, a, b]) => ({ name, refs: amudRange(a, b).filter((x) => valid.has(x)) }))
         .filter((g) => g.refs.length);
-    return [{ name: cat === 'Talmud' ? 'Daf' : 'Chapters', refs: ids }];
+    return [{ name: cat === 'Talmud' ? 'Daf' : cat === 'Tanach' || cat === 'Mishnah' ? 'Perakim' : 'Sections', refs: ids }];
   }
   const cache = new Map();
   async function fetchJson(url) {
