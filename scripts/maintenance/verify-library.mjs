@@ -108,6 +108,28 @@ function checkBook(label, title) {
   }
   return true;
 }
+// a book that has its own shelf entry should not turn up again as a volume in another folder (ml-66: a fuzzy name lookup once filed Seder Olam Rabbah under Derech Eretz Rabbah and Tanna DeVei Eliyahu), commentary folders are left out b/c a commentary on a book is listed under its commentator by design
+const shelfTitles = new Map();
+for (const [cat, groups] of Object.entries(CAT))
+  for (const g of groups)
+    for (const name of g.books) {
+      if (cat === 'Commentaries' || namesIndex.unavailable?.[cat + '|' + g.group + '|' + name]) continue;
+      const h = resolve(cat, name);
+      if (h && h.title) shelfTitles.set(h.title, cat + '|' + g.group + '|' + name);
+    }
+for (const [cat, groups] of Object.entries(CAT))
+  for (const g of groups)
+    for (const name of g.books) {
+      const key = cat + '|' + g.group + '|' + name;
+      if (cat === 'Commentaries' || namesIndex.unavailable?.[key]) continue;
+      const h = resolve(cat, name);
+      if (!h || !h.collection) continue;
+      for (const k of DIR[key] || h.children || []) {
+        const c = resolve(cat, k);
+        const own = c && c.title && shelfTitles.get(c.title);
+        if (own && own !== key) bad(key + ' lists "' + k + '", which is already its own entry at ' + own);
+      }
+    }
 for (const [cat, groups] of Object.entries(CAT))
   for (const g of groups)
     for (const name of g.books) {

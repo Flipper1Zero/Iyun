@@ -170,6 +170,14 @@
       };
       $('libraryTabs').append(b);
     });
+    // on a phone the strip scrolls sideways, so the chosen tab is brought into it rather than left past the edge (ml-62), only the strip scrolls, never the page
+    const strip = $('libraryTabs'),
+      on = strip.querySelector('.active');
+    if (on && strip.scrollWidth > strip.clientWidth) {
+      const left = on.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
+      if (left < strip.scrollLeft || left + on.offsetWidth > strip.scrollLeft + strip.clientWidth)
+        strip.scrollLeft = left - (strip.clientWidth - on.offsetWidth) / 2;
+    }
   }
   let groupsWidth = 0;
   window.addEventListener('resize', () => {

@@ -290,6 +290,8 @@ try {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(BASE + '/index.html#library=Halacha');
   await page.waitForSelector('.book-button');
+  const tabSeen = await page.evaluate(() => { const s = document.getElementById('libraryTabs'), a = s.querySelector('.active').getBoundingClientRect(), r = s.getBoundingClientRect(); return a.left >= r.left - 1 && a.right <= r.right + 1; });
+  ok('on a phone the chosen library tab is in view in the tab strip', tabSeen);
   await page.evaluate(() => [...document.querySelectorAll('.book-button')].find((b) => b.textContent.trim().startsWith('Mishneh Torah')).click());
   await page.waitForSelector('.detail-grid.volumes a');
   const mt = await page.evaluate(() => ({
