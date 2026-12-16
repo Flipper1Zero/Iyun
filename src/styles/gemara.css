@@ -570,7 +570,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 .perek {
   display: flex;
   justify-content: center;
-  margin: 139px 0 48px;
+  margin: 1em 0 1em;
 }
 .pk-frame {
   position: relative;
@@ -599,8 +599,10 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   transform: scaleY(1.18);
 }
 .pk-opener.xl-active {
-  background: color-mix(in srgb, rgb(71, 85, 105) 16%, transparent);
-  border-radius: 3px;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: #3FABFF;
+  text-underline-offset: 0.12em;
 }
 
 /* rashi and tosafot: rashi script, with the opening words (dibur hamatchil) in bold square script */
