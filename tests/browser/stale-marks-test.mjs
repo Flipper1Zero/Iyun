@@ -1,4 +1,4 @@
-// x09/cx-01, x10/cx-03 and x11/cx-06: an amud with no reviewed argument map drops marks an older build seeded, keeps every mark the learner changed or added, says it has no map in place of mode buttons, and the perek opener has no gray box, no assumed role and only a one-line gap, with a map loaded the modes are one radio group, the test library ships draft maps so the no-map case blocks the annotation files the way the public build leaves them out, screenshots go to .smoke/, run: node tests/browser/stale-marks-test.mjs
+// x09/cx-01, x10/cx-03, cx-04, cx-07 and x11/cx-06: an amud with no reviewed argument map drops marks an older build seeded, keeps every mark the learner changed or added, says it has no map in place of mode buttons, and the perek opener has no gray box, no assumed role and only a one-line gap, with a map loaded the modes are one radio group, the test library ships draft maps so the no-map case blocks the annotation files the way the public build leaves them out, screenshots go to .smoke/, run: node tests/browser/stale-marks-test.mjs
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -113,8 +113,35 @@ try {
     if (opener.active)
       ok('the reading position on the opener is an underline in the interface blue', opener.deco.includes('underline') && opener.decoColor !== 'rgb(63, 171, 255)', JSON.stringify(opener));
   }
+  // cx-07: the edition shows once as a short link to the credits, english reads from the left, three lines until More
+  const strip = await page.evaluate(() => {
+    const t = document.getElementById('xlText');
+    const en = t.querySelector('.xl-en');
+    const src = [...t.querySelectorAll('.xl-source')];
+    const line = en ? parseFloat(getComputedStyle(en).lineHeight) || 22 : 22;
+    return {
+      sources: src.length,
+      pills: t.querySelectorAll('.xl-prov').length,
+      href: src[0]?.getAttribute('href') || null,
+      text: src[0]?.textContent || '',
+      full: src[0]?.title || '',
+      align: getComputedStyle(t).textAlign,
+      lines: t.clientHeight / line,
+      more: !document.getElementById('xlExpand').hidden,
+      over: t.scrollHeight > t.clientHeight + 2,
+      hasEn: !!en && !en.classList.contains('xl-note'),
+    };
+  });
+  if (!strip.hasEn) console.log('  - the first phrase has no english here, the credit line is not exercised');
+  else {
+    ok('the strip names its source once', strip.pills === 1 && strip.sources <= 1, JSON.stringify(strip));
+    if (strip.sources) ok('the source is a short link to the credits with the full credit as its title', strip.href === 'about.html#credits' && strip.text.length < strip.full.length + 10 && !/·.*·/.test(strip.text), JSON.stringify(strip));
+    ok('the english is left aligned', strip.align === 'start' || strip.align === 'left', strip.align);
+    ok('the strip shows at most three lines', strip.lines <= 3.6, JSON.stringify(strip));
+    ok('More shows exactly when there is more to read', strip.more === strip.over, JSON.stringify(strip));
+  }
   // cx-03: no map means one line and no mode buttons
-  await page.click('#fabAnnotate');
+  if ((await page.getAttribute('#fabAnnotate', 'aria-pressed')) !== 'true') await page.click('#fabAnnotate');
   await page.waitForTimeout(300);
   const empty = await page.evaluate(() => ({
     modes: document.getElementById('mbModes').hidden,
@@ -144,7 +171,32 @@ try {
   const hasMap = await p2.evaluate(() => !!((window.IYUN_DEFAULT_MARKS || {})['2a'] || {}).ranges?.length);
   if (!hasMap) console.log('  - this library has no map for 2a, the mode group is not exercised here');
   else {
+    // cx-04: the map switch is a named toggle, off by default for a new reader, and off leaves no role colour on the daf
+    const filled = () =>
+      p2.$$eval('#colMain .w[data-cat]:not(.xl-active)', (ws) =>
+        ws.filter((w) => !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(w).backgroundColor) || getComputedStyle(w).textDecorationLine !== 'none').length
+      );
+    const toggle = await p2.evaluate(() => {
+      const b = document.getElementById('fabAnnotate');
+      return { name: b.getAttribute('aria-label'), pressed: b.getAttribute('aria-pressed'), label: b.querySelector('.fab-label')?.textContent, keys: b.getAttribute('aria-keyshortcuts') };
+    });
+    ok('the map switch has a name, a visible label and a shortcut', toggle.name === 'Argument map' && toggle.label === 'Map' && toggle.keys === 'S', JSON.stringify(toggle));
+    ok('a new reader starts with the map off', toggle.pressed === 'false', JSON.stringify(toggle));
+    ok('off leaves no role colour on the daf', (await filled()) === 0, String(await filled()));
     await p2.click('#fabAnnotate');
+    await p2.waitForTimeout(300);
+    ok('pressing it turns the map on', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true');
+    ok('on shows the role colours', (await filled()) > 0, String(await filled()));
+    await p2.click('#mbClose');
+    await p2.waitForTimeout(200);
+    ok('the bar close button turns the map off', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'false' && (await filled()) === 0, String(await filled()));
+    await p2.evaluate(() => document.activeElement && document.activeElement.blur());
+    await p2.keyboard.press('s');
+    await p2.waitForTimeout(200);
+    ok('the S key turns it back on and says so', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && /Argument map on/.test(await p2.textContent('#toast')), await p2.textContent('#toast'));
+    await p2.reload();
+    await ready(p2);
+    ok('the choice is kept across a reload', (await p2.getAttribute('#fabAnnotate', 'aria-pressed')) === 'true' && (await filled()) > 0);
     await p2.waitForTimeout(300);
     const checked = () => p2.$$eval('#mbModes [role=radio]', (bs) => bs.filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.mode));
     ok('the empty-state line is hidden when there is a map', await p2.$eval('#mbEmpty', (e) => e.hidden));

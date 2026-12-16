@@ -666,13 +666,55 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   font-weight: 700;
   font-size: 18px;
 }
+/* the argument map switch: a round button with its name under it, filled when on and an outline when off, so the state never rests on a thin outline */
 .fab-annotate {
-  left: 15px;
+  left: 10px;
   top: 44%;
-  font-family: 'Frank Ruhl Libre', serif;
+  width: 44px;
+  height: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-soft);
 }
-.fab-annotate[aria-pressed='true'] {
-  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+.fab-glyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 18px;
+  border: 2px solid var(--accent);
+  background: var(--panel, #fff);
+  color: var(--accent);
+}
+.fab-annotate[aria-pressed='true'] .fab-glyph {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(0, 80, 160, 0.6);
+}
+.fab-label {
+  font: 600 11px/1 system-ui, sans-serif;
+  color: var(--ink-soft);
+}
+.fab-annotate:focus-visible {
+  outline: none;
+}
+.fab-annotate:focus-visible .fab-glyph {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+/* argument map off: no role colour or role line anywhere on the daf, the reading highlight and personal highlights stay */
+body.svt-off .w[data-cat]:not(.xl-active):not([data-hl]) {
+  background: transparent !important;
+}
+body.svt-off .w[data-cat] {
+  text-decoration: none !important;
 }
 .fab-apps {
   right: max(30px, calc((100vw - 1080px) / 2 + 10px));
@@ -732,13 +774,22 @@ body.control-hidden .xlation {
   opacity: 0.28;
   cursor: default;
 }
+/* cx-07: english reads from the left, three lines at most until More is pressed */
 .xl-text {
   margin: 0;
   flex: 1;
   display: block;
   max-height: 134px;
   overflow-y: auto;
-  text-align: center;
+  text-align: start;
+}
+.xlation:not(.xlation-expanded) .xl-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  max-height: none;
 }
 .xl-expand {
   appearance: none;
@@ -758,14 +809,14 @@ body.control-hidden .xlation {
   max-height: min(55vh, 560px);
   text-align: left;
 }
-.xl-source {
-  margin-inline-start: 8px;
+a.xl-source {
   color: var(--ink-soft);
-  font-size: 11px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-soft) 45%, transparent);
+  text-underline-offset: 2px;
 }
-.xl-source::after {
-  content: ' · ';
-  white-space: pre;
+a.xl-source:hover {
+  color: var(--accent);
 }
 .xl-cue {
   display: inline-block;
