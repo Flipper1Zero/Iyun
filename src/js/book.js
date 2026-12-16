@@ -119,6 +119,9 @@
       outline = rec.outline || [];
       complex = outline.some((o) => o.pk);
       if (!outline.length) throw Error('No text in this book');
+      // some commentaries name their chapters "Text, 1", "Text, 2", so a link to chapter 1 opens "Text, 1"
+      if (!outline.some((o) => o.id === section) && outline.some((o) => o.id === 'Text, ' + section))
+        section = 'Text, ' + section;
       const missingRef =
         params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))

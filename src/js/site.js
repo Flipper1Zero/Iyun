@@ -535,6 +535,17 @@
       g.books.forEach((name) => entries.push({ cat, name, group: g.group }))
     )
   );
+  // the volumes inside a folder book ("Hilchos Shabbos" in the Mishneh Torah, "Orach Chayim" in the Shulchan Arukh) are found by name too, commentary folders are left out b/c every tractate name would bring back dozens of them
+  const listed = new Set(entries.map((x) => x.cat + '|' + x.name));
+  Object.entries(window.IYUN_DIRECTORIES || {}).forEach(([key, children]) => {
+    const [cat, group, parent] = key.split('|');
+    if (cat === 'Commentaries') return;
+    children.forEach((name) => {
+      if (name === parent || listed.has(cat + '|' + name)) return;
+      listed.add(cat + '|' + name);
+      entries.push({ cat, name, group, parent });
+    });
+  });
   // search uses minisearch (mit, vendor/minisearch.js) for prefix and typo-tolerant matching over english names, hebrew names (vowels and cantillation ignored), categories and groups, it loads on first use; until then (or if it fails) a plain substring match runs
   let searchIndex = null,
     searchLoading = null;
@@ -578,13 +589,37 @@
     });
     return searchLoading;
   }
+  // spelling-blind key for comparing a query with a title: "Shulchan Aruch" and "Shulchan Arukh" are the same, as are "Bereishis" and "Bereishit" once letters are doubled or not
+  function looseKey(t) {
+    return normalizeQuery(t)
+      .replace(/kh/g, 'ch')
+      .replace(/([a-z])\1+/g, '$1')
+      .replace(/[^a-z0-9\u05D0-\u05EA]/g, '');
+  }
+  // a title or alias that is exactly what was typed comes first, then one that starts with it, the rest keep minisearch's order
+  function rankTier(x, key) {
+    const names = [x.name, x.he].concat(window.IYUN_DISPLAY?.names ? window.IYUN_DISPLAY.names(x.name) : []).map(looseKey);
+    if (names.includes(key)) return 0;
+    if (names.some((n) => n && n.startsWith(key))) return 1;
+    return 2;
+  }
   function findBooks(q) {
     if (searchIndex) {
-      // typo tolerance only for longer words: on a 3-4 letter hebrew word one wrong letter is a different word (גמרא vs גמא)
-      const opt = { prefix: true, fuzzy: q.length >= 6 ? 0.2 : 0, boost: { name: 3, he: 3 } };
+      // typo tolerance only for longer words: on a 3-4 letter hebrew word one wrong letter is a different word (גמרא vs גמא), a volume inside a folder book ranks a little below a book of its own
+      const opt = {
+        prefix: true,
+        fuzzy: q.length >= 6 ? 0.2 : 0,
+        boost: { name: 3, he: 3, aliases: 3 },
+        boostDocument: (id) => (entries[id].parent ? 0.7 : 1),
+      };
       let r = searchIndex.search(q, { ...opt, combineWith: 'AND' });
       if (!r.length) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
-      return r.slice(0, 55).map((h) => entries[h.id]);
+      const key = looseKey(q);
+      return r
+        .slice(0, 55)
+        .map((h, i) => ({ x: entries[h.id], i, tier: rankTier(entries[h.id], key) }))
+        .sort((a, b) => a.tier - b.tier || a.i - b.i)
+        .map((o) => o.x);
     }
     const low = q.toLowerCase();
     return entries
@@ -614,7 +649,8 @@
   function citeJump(raw) {
     const R = window.IYUN_REF;
     if (!R) return null;
-    const r = R.resolve(raw, { catalog });
+    // when the library index is already loaded a commentator's cite is only offered for a commentary the library has
+    const r = R.resolve(raw, { catalog, books: window.IYUN_LIB?.names?.books });
     const J = window.IYUN_DAF_JUMP;
     const group = resultGroup('Go to');
     const option = (href, text, sub) => {
@@ -631,8 +667,10 @@
     const sub = (c) => {
       if (c.work === 'Talmud Bavli') {
         const info = J && J.tractates.find((t) => t.name === c.title);
-        return 'Talmud Bavli' + (info ? ' · ' + info.he : '') + (c.kind === 'tractate' ? ' · opens at the first daf' : '');
+        return 'Talmud Bavli' + (info ? ' · ' + info.he : '') + (c.layer ? ' · ' + c.layer + ' is printed beside the Gemara' : '') + (c.kind === 'tractate' ? ' · opens at the first daf' : '');
       }
+      if (c.work === 'Commentary')
+        return 'Commentary · ' + (c.kind === 'book' ? 'opens at the start' : c.verse ? 'opens at the chapter, look for verse ' + c.verse : c.kind);
       const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
       return kind + ' · ' + c.kind + (c.verified === false ? ' · location not verified' : '');
     };
@@ -658,7 +696,38 @@
       group.append(msg);
     }
     r.candidates.forEach((c) => group.append(option(c.url, showRef(c.ref), sub(c))));
-    return { group };
+    return { group, found: r.candidates.length > 0 };
+  }
+  // "rambam teshuva 3", "orach chaim 1", "tanya 12": a book found by its name plus a section number, offered as a Go to once the library confirms that edition has that section (ml-24)
+  function bookSectionJump(raw, run, root) {
+    const m = /^(.+?)\s+(\d{1,4})(?::(\d{1,5}))?$/.exec(raw);
+    const R = window.IYUN_REF,
+      lib = window.IYUN_LIB;
+    if (!m || !R?.verify || !lib || !searchIndex) return;
+    const key = looseKey(m[1]);
+    const exact = findBooks(m[1]).filter((x) => rankTier(x, key) === 0);
+    // one book, or the same name in several places, has to be meant, anything looser is left to the book list
+    const names = [...new Set(exact.map((x) => x.name))];
+    if (names.length !== 1) return;
+    R.verify(names[0] + ' ' + m[2] + (m[3] ? ':' + m[3] : ''), { catalog, library: lib })
+      .then((r) => {
+        if (run !== searchRun || r.status !== 'exact' && r.status !== 'section') return;
+        const c = r.candidates[0];
+        const group = resultGroup('Go to');
+        const a = document.createElement('a');
+        a.setAttribute('role', 'option');
+        a.href = c.url;
+        const strong = document.createElement('strong');
+        strong.textContent = showTitle(names[0]) + ' ' + m[2] + (m[3] ? ':' + m[3] : '');
+        const small = document.createElement('small');
+        small.textContent = 'Checked against the edition in the library';
+        a.append(strong, small);
+        group.append(a);
+        root.prepend(group);
+        $('searchHint').textContent = '';
+        resultsList?.refresh();
+      })
+      .catch(() => {});
   }
   function renderSearch() {
     const raw = $('searchInput').value.trim(),
@@ -679,6 +748,7 @@
     // "berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
+    else if (scope !== 'talmud') bookSectionJump(raw, run, root);
     $('searchHint').textContent =
       scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
@@ -705,6 +775,8 @@
           if (run !== searchRun) return;
           // a known hebrew-spelling word is always searched; other english is searched in the translations unless it names a book (one word with a book match) such as "genesis"
           if (hits.length && !S.transliterate(raw) && !/\s/.test(raw.trim())) return;
+          // a typed citation that already has a Go to ("berachos 2a") is a place, not words to find in the translations
+          if (jump && jump.found) return;
           const waiting = document.createElement('p');
           waiting.className = 'site-search-wait';
           waiting.textContent = 'Searching every tractate…';
@@ -803,9 +875,10 @@
     a.setAttribute('role', 'option');
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
-    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + ')' : showTitle(x.name);
+    // the same name can sit in two groups of one category (ramban on tanach and ramban on the talmud), the group then tells them apart
+    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + (x.group ? ', ' + x.group : '') + ')' : showTitle(x.name);
     const small = document.createElement('small');
-    small.textContent = shared ? x.he || '' : x.cat + (x.he ? ' · ' + x.he : '');
+    small.textContent = shared ? x.he || '' : (x.parent ? showTitle(x.parent) : x.cat) + (x.he ? ' · ' + x.he : '');
     a.append(strong, small);
     return a;
   }

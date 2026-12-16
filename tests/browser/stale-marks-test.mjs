@@ -158,6 +158,35 @@ try {
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(root, '.smoke', 'markbar-nomap-' + w + '.png') });
   }
+  // cx-05: on a phone the Highlight button opens the legend with all six roles, each label whole and inside the screen
+  await page.setViewportSize({ width: 500, height: 900 });
+  await page.waitForTimeout(250);
+  if (!(await page.$eval('body', (b) => b.classList.contains('mb-expanded')))) await page.click('#mbMore');
+  await page.waitForTimeout(300);
+  const legend = await page.evaluate(() => {
+    const bar = document.querySelector('.markbar').getBoundingClientRect();
+    return [...document.querySelectorAll('#mbCats .mb-cat')].map((c) => {
+      const r = c.getBoundingClientRect();
+      const st = getComputedStyle(c);
+      return {
+        text: c.textContent.trim(),
+        shown: st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0,
+        inside: r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1,
+        whole: c.scrollWidth <= c.clientWidth + 1,
+      };
+    });
+  });
+  ok('on a phone the opened legend shows all six roles', legend.length === 6 && legend.every((c) => c.shown), JSON.stringify(legend));
+  ok('every role sits inside the screen and the bar', legend.every((c) => c.inside), JSON.stringify(legend));
+  ok('no role label is cut off', legend.every((c) => c.whole), JSON.stringify(legend));
+  const fit = await page.evaluate(() => ({
+    bar: Math.round(document.querySelector('.markbar').getBoundingClientRect().height),
+    room: Math.round(parseFloat(getComputedStyle(document.body).getPropertyValue('--mb-h'))),
+  }));
+  ok('the page keeps room for the taller bar', Math.abs(fit.bar - fit.room) <= 2, JSON.stringify(fit));
+  await page.screenshot({ path: path.join(root, '.smoke', 'markbar-phone-legend.png') });
+  await page.click('#mbMore');
+  await page.waitForTimeout(200);
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 

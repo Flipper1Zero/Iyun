@@ -17,7 +17,8 @@
     var complete = b.seg || b.category !== 'Tanach';
     return {
       work: b.category,
-      kind: b.seg ? 'verse' : 'chapter',
+      // a numbered line is a verse in tanach, a mishnah in the mishnah and a halakhah in the yerushalmi
+      kind: !b.seg ? 'chapter' : b.category === 'Mishnah' ? 'mishnah' : b.category === 'Talmud Yerushalmi' ? 'halakhah' : 'verse',
       title: b.name,
       ref: b.name + ' ' + b.ref + (b.seg ? ':' + b.seg : ''),
       complete: !!complete,
@@ -35,6 +36,96 @@
         enc(b.ref) +
         (b.seg ? '&seg=' + enc(b.seg) : ''),
     };
+  }
+  // a commentator's name typed before a cite ("tosafot berakhot 2a", "rashi bereishit 1", "רש"י בראשית א") names that commentary on the place, on the daf rashi and tosafot are printed beside the gemara so the daf itself opens, any other commentator opens "<name> on <tractate or book>" in the book reader, [canonical, english spellings, hebrew spellings, on the daf page]
+  var COMMENTATORS = [
+    ['Rashi', ['rashi'], ['רשי'], true],
+    ['Tosafot', ['tosafot', 'tosafos', 'tosfos', 'tosafoth', 'tosfot'], ['תוספות', 'תוס'], true],
+    ['Ramban', ['ramban', 'nachmanides'], ['רמבן'], false],
+    ['Ibn Ezra', ['ibn ezra', 'even ezra'], ['אבן עזרא', 'אבע'], false],
+    ['Rashbam', ['rashbam'], ['רשבם'], false],
+    ['Sforno', ['sforno', 'seforno'], ['ספורנו'], false],
+    ['Radak', ['radak'], ['רדק'], false],
+    ['Ralbag', ['ralbag'], ['רלבג'], false],
+    ['Malbim', ['malbim'], ['מלבים'], false],
+    ['Or HaChaim', ['or hachaim', 'ohr hachaim', 'or hachayim', 'ohr hachayim'], ['אור החיים'], false],
+    ['Kli Yakar', ['kli yakar', 'keli yakar'], ['כלי יקר'], false],
+    ['Metzudat David', ['metzudat david', 'metzudos dovid', 'metzudat dovid'], ['מצודת דוד'], false],
+    ['Rashba', ['rashba'], ['רשבא'], false],
+    ['Ritva', ['ritva'], ['ריטבא'], false],
+    // the rosh and the rif are laid out by rif pages, not vilna dapim, so they are left out here
+  ];
+  // the english titles the library uses after "<commentator> on", by the catalog's tanach names
+  var TANACH_EN = {
+    Bereishit: 'Genesis', Shemot: 'Exodus', Vayikra: 'Leviticus', Bamidbar: 'Numbers', Devarim: 'Deuteronomy',
+    Yehoshua: 'Joshua', Shoftim: 'Judges', 'Shmuel I': 'I Samuel', 'Shmuel II': 'II Samuel', 'Melachim I': 'I Kings',
+    'Melachim II': 'II Kings', Yeshayahu: 'Isaiah', Yirmiyahu: 'Jeremiah', Yechezkel: 'Ezekiel', Hoshea: 'Hosea',
+    Yoel: 'Joel', Amos: 'Amos', Ovadiah: 'Obadiah', Yonah: 'Jonah', Michah: 'Micah', Nachum: 'Nahum',
+    Chavakuk: 'Habakkuk', Tzefaniah: 'Zephaniah', Chaggai: 'Haggai', Zechariah: 'Zechariah', Malachi: 'Malachi',
+    Tehillim: 'Psalms', Mishlei: 'Proverbs', Iyov: 'Job', 'Shir Hashirim': 'Song of Songs', Ruth: 'Ruth',
+    Eicha: 'Lamentations', Kohelet: 'Ecclesiastes', Esther: 'Esther', Daniel: 'Daniel', Ezra: 'Ezra',
+    Nechemiah: 'Nehemiah', 'Divrei Hayamim I': 'I Chronicles', 'Divrei Hayamim II': 'II Chronicles',
+  };
+  // -> { who, onPage, rest } when the text starts with a commentator's name and has more after it, else null
+  function splitCommentator(text) {
+    var lower = text.toLowerCase();
+    var heb = text.replace(/[֑-ׇ]/g, '').replace(/["'׳״’]/g, '');
+    for (var i = 0; i < COMMENTATORS.length; i++) {
+      var c = COMMENTATORS[i];
+      var m = null;
+      c[1].some(function (w) {
+        m = new RegExp('^' + w.replace(/ /g, '\\s+') + '(?:\\s+on)?\\s+(.+)$').exec(lower);
+        return m;
+      });
+      if (m) return { who: c[0], onPage: c[3], rest: text.slice(text.length - m[1].length) };
+      c[2].some(function (w) {
+        m = new RegExp('^' + w + '(?:\\s+על)?\\s+(.+)$').exec(heb);
+        return m;
+      });
+      // the hebrew test ran on the text without quote marks, so the rest is taken from that same text
+      if (m) return { who: c[0], onPage: c[3], rest: m[1] };
+    }
+    return null;
+  }
+  function hasBook(ctx, title) {
+    return !ctx.books || Object.prototype.hasOwnProperty.call(ctx.books, title);
+  }
+  // the places a commentator's cite can open, [] when the rest is not a cite or the library has no such commentary
+  function commentaryCandidates(split, ctx, J, B) {
+    var out = [];
+    var d = J.parseDafJump(split.rest, { tractates: ctx.tractates, current: ctx.current });
+    if (d && !d.error) {
+      var bare = !/[\s\d]/.test(split.rest.replace(/["'.״׳]/g, '')) || J.resolveTractate(split.rest) === d.tractate;
+      if (split.onPage) {
+        var c = dafCandidate(d, bare);
+        c.layer = split.who;
+        c.ref = split.who + ', ' + c.ref;
+        out.push(c);
+      } else if (!bare) {
+        var t = split.who + ' on ' + d.tractate;
+        if (hasBook(ctx, t))
+          out.push({
+            work: 'Commentary', kind: 'daf', title: t, ref: t + ' ' + d.daf, verified: false,
+            url: 'book.html?name=' + enc(t) + '&category=Talmud&ref=' + enc(d.daf),
+          });
+      }
+    }
+    // a tanach book with or without a chapter: "rashi bereishit 1", "ramban bereishit"
+    var withChapter = /\s(\d{1,3}|[א-ת"'״׳]{1,5})([:.]\S+)?$/.test(split.rest);
+    var b = B.parseBookCite(withChapter ? split.rest : split.rest + ' 1', { Tanach: [] }, J);
+    if (b && b.category === 'Tanach' && TANACH_EN[b.name]) {
+      var title = split.who + ' on ' + TANACH_EN[b.name];
+      if (hasBook(ctx, title)) {
+        // a commentary's lines are its comments, not verses, so a typed verse opens the chapter and says so
+        out.push({
+          work: 'Commentary', kind: !withChapter ? 'book' : 'chapter', title: title,
+          ref: title + (withChapter ? ' ' + b.ref : ''), complete: withChapter, section: withChapter ? String(b.ref) : '',
+          segment: null, verified: false, verse: b.seg ? Number(b.seg) : null,
+          url: 'book.html?name=' + enc(title) + '&category=Library' + (withChapter ? '&ref=' + enc(b.ref) : ''),
+        });
+      }
+    }
+    return out;
   }
   function resolve(input, ctx) {
     ctx = ctx || {};
@@ -56,6 +147,18 @@
         candidates: [],
         message: 'The reference parsers are not loaded.',
       };
+    var split = splitCommentator(text);
+    if (split) {
+      var cc = commentaryCandidates(split, ctx, J, B);
+      if (cc.length > 1)
+        return { status: 'ambiguous', label: label, candidates: cc, message: 'More than one text matches "' + text + '".' };
+      if (cc.length === 1) {
+        var one = cc[0];
+        if (one.work === 'Talmud Bavli')
+          return { status: one.kind === 'daf' ? 'exact' : 'section', label: label, candidates: cc, message: '' };
+        return { status: one.kind === 'book' ? 'section' : 'unverified', label: label, candidates: cc, message: one.kind === 'book' ? '' : 'Title recognized; the exact location has not been checked against the edition.' };
+      }
+    }
     var d = J.parseDafJump(text, { tractates: ctx.tractates, current: ctx.current });
     var b = B.parseBookCite(text, ctx.catalog || root.IYUN_CATALOG, J);
     var out = [];
@@ -131,7 +234,7 @@
     // Folio numbering is not interchangeable with a Yerushalmi perek/halachah citation.
     if (c.work === 'Talmud Yerushalmi') return unavailable('This Yerushalmi chapter or halachah is not mapped to the reader edition.');
     try {
-      var info = c.work === 'Library' ? { title: c.title } : await lib.resolve(c.work, c.title);
+      var info = c.work === 'Library' || c.work === 'Commentary' ? { title: c.title } : await lib.resolve(c.work, c.title);
       if (!info || !info.title || info.collection) return unavailable('The exact edition is not available.');
       var record = await lib.book(info.title);
       var item = (record.outline || []).find(function (o) { return String(o.id) === c.section; });

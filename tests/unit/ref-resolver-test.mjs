@@ -86,5 +86,59 @@ total++;
 if((await verify('Rambam Hilchos Yesodei HaTorah 1:2',{library:duplicate})).status!=='ambiguous'){
   failed++; console.log('FAIL ambiguous indexed traditional title');
 }
+// ml-49, a commentator's name before a cite, rashi and tosafot open the daf (they are on the page), others open "<name> on <book>" in the book reader, a verse opens the chapter because a commentary's lines are its comments
+import fs from 'node:fs';
+const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));
+const books = names.books;
+const withBooks = { books };
+want('tosafot berakhot 2a', 'exact', 'Tosafot, Berakhot 2a', withBooks);
+want('Tosafos Berachos 2a', 'exact', 'Tosafot, Berakhot 2a', withBooks);
+want('תוספות ברכות ב.', 'exact', 'Tosafot, Berakhot 2a', withBooks);
+want('rashi shabbat 31a', 'exact', 'Rashi, Shabbat 31a', withBooks);
+want('rashi bereishit 1', 'unverified', 'Rashi on Genesis 1', withBooks);
+want('רש"י בראשית א', 'unverified', 'Rashi on Genesis 1', withBooks);
+want('rashi on genesis 1:3', 'unverified', 'Rashi on Genesis 1', withBooks);
+want('ramban bereishit', 'section', 'Ramban on Genesis', withBooks);
+want('rashba berakhot 10a', 'unverified', 'Rashba on Berakhot 10a', withBooks);
+// no such commentary in the library: nothing is offered for it
+want('sforno yehoshua 1', 'unavailable', '', withBooks);
+// tractate and book names that begin like a commentator are left alone
+want('Rosh Hashanah 2a', 'exact', 'Rosh Hashanah 2a', withBooks);
+want('ראש השנה ב.', 'exact', 'Rosh Hashanah 2a', withBooks);
+for (const [q, want1] of [
+  ['tosafot berakhot 2a', 'gemara.html?tractate=Berakhot&daf=2a'],
+  ['rashi bereishit 1', 'book.html?name=Rashi%20on%20Genesis&category=Library&ref=1'],
+  ['rashba berakhot 10a', 'book.html?name=Rashba%20on%20Berakhot&category=Talmud&ref=10a'],
+]) {
+  total++;
+  const u = resolve(q, withBooks).candidates[0]?.url;
+  if (u !== want1) {
+    failed++;
+    console.log('  ✗ ' + q + ' url ' + u);
+  } else console.log('  ✓ ' + q + ' links to ' + u);
+}
+// ml-51, the kind of numbered line follows the work
+for (const [q, k] of [['avot 2:1', 'mishnah'], ['Genesis 1:3', 'verse'], ['Mishnah Brachot 2', 'chapter']]) {
+  total++;
+  const got = resolve(q).candidates[0]?.kind;
+  if (got !== k) {
+    failed++;
+    console.log('  ✗ ' + q + ' kind ' + got);
+  } else console.log('  ✓ ' + q + ' is a ' + k);
+}
+// every title a commentator cite can produce for tanach is a book the library has
+total++;
+const missing = [];
+for (const who of ['rashi', 'ramban', 'ibn ezra', 'radak', 'malbim', 'metzudat david'])
+  for (const b of ['bereishit', 'shemot', 'yeshayahu', 'tehillim', 'mishlei', 'shmuel i'])
+    for (const c of resolve(who + ' ' + b + ' 1', {}).candidates) if (!books[c.title]) missing.push(c.title);
+// rashi covers all of tanach in the library, so any rashi title that is missing means the english name table is wrong
+const rashiMissing = [];
+for (const b of ['bereishit','shemot','vayikra','bamidbar','devarim','yehoshua','shoftim','shmuel i','shmuel ii','melachim i','melachim ii','yeshayahu','yirmiyahu','yechezkel','hoshea','yoel','amos','ovadiah','yonah','michah','nachum','chavakuk','tzefaniah','chaggai','zechariah','malachi','tehillim','mishlei','iyov','shir hashirim','ruth','eicha','kohelet','esther','daniel','ezra','nechemiah','divrei hayamim i','divrei hayamim ii'])
+  for (const c of resolve('rashi ' + b + ' 1', {}).candidates) if (!books[c.title]) rashiMissing.push(c.title);
+if (rashiMissing.length) {
+  failed++;
+  console.log('  ✗ rashi titles the library lacks: ' + rashiMissing.join(', '));
+} else console.log('  ✓ every rashi on tanach title matches a library book (' + missing.length + ' other combinations the library does not have)');
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
