@@ -177,6 +177,46 @@ export async function stageFile(bucket, id, key, bytes, contentType, encoding) {
   if (!saved && !matches(await bucket.head(name), entry)) throw Error('Immutable release file conflict');
 }
 
+// a deploy rarely changes most files, so copy the ones the active release already holds (same path, size and checksum) inside the bucket instead of sending them again, each copy is checked the same way an upload is (decompressed size + checksum against the manifest) and the activation still lists every staged file, so a bad copy cant go live, anything that doesnt qualify is handed back for a normal upload
+export async function carryFiles(bucket, id, from, keys) {
+  const bad = (message) => Object.assign(Error(message), { status: 400 });
+  if (!digestPattern.test(id || '') || !digestPattern.test(from || '')) throw bad('Invalid release id.');
+  const current = await pointer(bucket);
+  // only the live release is a source, a staged one that never went live isnt trusted
+  if (!current || current.release !== from) throw Object.assign(Error('Carry source is not the active release.'), { status: 409 });
+  const next = await loadRelease(bucket, id), old = await loadRelease(bucket, from);
+  const carried = [], missing = [];
+  for (const key of keys) {
+    const entry = next.files.get(key);
+    if (!entry) throw bad('File is not in the release.');
+    const before = old.files.get(key);
+    if (!before || before.sha256 !== entry.sha256 || before.bytes !== entry.bytes) { missing.push(key); continue; }
+    const name = prefix(id) + 'files/' + key;
+    // a repeated call (or an upload that got there first) has nothing left to copy
+    if (matches(await bucket.head(name), entry)) { carried.push(key); continue; }
+    const source = await bucket.get(prefix(from) + 'files/' + key);
+    if (!matches(source, before)) { missing.push(key); continue; }
+    const bytes = new Uint8Array(await source.arrayBuffer());
+    const encoding = source.httpMetadata?.contentEncoding || undefined;
+    try {
+      const raw = await rawBytes(bytes, entry, encoding);
+      if (bytes.byteLength !== source.size || raw.byteLength !== entry.bytes || await sha256(raw) !== entry.sha256) throw Error('mismatch');
+    } catch {
+      missing.push(key);
+      continue;
+    }
+    const saved = await bucket.put(name, bytes, {
+      onlyIf: absent,
+      sha256: await sha256(bytes),
+      customMetadata: { sha256: entry.sha256, rawBytes: String(entry.bytes), storedBytes: String(bytes.byteLength) },
+      httpMetadata: { contentType: source.httpMetadata?.contentType, ...(encoding ? { contentEncoding: encoding } : {}), cacheControl: 'no-cache' },
+    });
+    if (!saved && !matches(await bucket.head(name), entry)) throw Error('Immutable release file conflict');
+    carried.push(key);
+  }
+  return { carried, missing };
+}
+
 async function pointer(bucket) {
   const obj = await bucket.get(ACTIVE);
   if (!obj) {
