@@ -168,7 +168,27 @@ body.iy .library-bar {
   border-bottom: 1px solid var(--line);
 }
 
+/* the skip link waits above the page until keyboard focus reaches it, this page does not load common.css where the same rule lives */
+body.iy .skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0a2a66;
+  font: 600 14px/1 'Open Sans', system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 2px 10px #0004;
+}
+
+body.iy .skip-link:focus {
+  top: 8px;
+}
+
 body.iy .library-subtabs {
+  position: relative;
   display: inline-flex;
   padding: 2px;
   gap: 2px;
@@ -190,9 +210,30 @@ body.iy .library-subtabs button:hover {
   color: var(--ink);
 }
 
+body.iy .library-subtabs button {
+  position: relative;
+}
+
 body.iy .library-subtabs button.active {
-  background: var(--line);
   color: var(--ink);
+}
+
+/* the pill behind the active name, it slides between the two */
+body.iy .library-subtabs .thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 5px;
+  background: var(--line);
+  pointer-events: none;
+  transition: transform var(--motion) cubic-bezier(.2, .75, .2, 1), width var(--motion) cubic-bezier(.2, .75, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.iy .library-subtabs .thumb {
+    transition: none;
+  }
 }
 
 body.iy .library-bar .resume-row {

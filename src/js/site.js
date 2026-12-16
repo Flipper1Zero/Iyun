@@ -21,8 +21,9 @@
     span.style.transition = 'width .95s cubic-bezier(.2,.75,.2,1) .5s';
     requestAnimationFrame(() => requestAnimationFrame(() => (span.style.width = target)));
   }
-  function resumeLink(className) {
-    const last = latestVisit();
+  // tab is 'Talmud' or 'Talmud Yerushalmi' for the library row, nothing for the home card (whatever was opened last)
+  function resumeLink(className, tab) {
+    const last = latestVisit(tab);
     if (!last) return null;
     const a = document.createElement('a');
     a.className = className;
@@ -56,9 +57,12 @@
     return a;
   }
   // combine older gemara history (including synced resume) with new sefer visits
-  function latestVisit() {
+  function latestVisit(tab) {
     if (!progress) return null;
-    const local = progress.history()[0];
+    // a bavli daf is saved as a daf visit and a yerushalmi page as a book visit, so the two tabs each get their own
+    const isYer = (r) => r.kind === 'book' && r.category === 'Talmud Yerushalmi';
+    if (tab === 'Talmud Yerushalmi') return progress.history().find(isYer) || null;
+    const local = tab ? progress.history().find((r) => r.kind === 'daf') : progress.history()[0];
     const last = progress.last();
     const synced = last ? {kind:'daf',title:last.title,ref:last.daf,at:Number(last.at)||0} : null;
     return local && (!synced || local.at >= synced.at) ? local : synced;
@@ -193,11 +197,15 @@
     const bar = document.createElement('div');
     bar.className = 'library-bar';
     if (category.startsWith('Talmud')) bar.append(talmudSubtabs());
-    if (category === 'Talmud') {
-      const resume = resumeLink('resume-row');
+    if (category.startsWith('Talmud')) {
+      const resume = resumeLink('resume-row', category);
       if (resume) bar.append(resume);
     }
     if (bar.childNodes.length) root.append(bar);
+    // the pill can only slide once the switch is in the page, it starts where it sat b4 the click
+    const sub = bar.querySelector('.library-subtabs');
+    if (sub) placeThumb(sub, thumbFrom);
+    thumbFrom = null;
     root.append(bookGroups());
     // book names load lazily, redraw once they arrive so titles that are not in the open library get marked
     if (!window.IYUN_LIB.names)
@@ -206,6 +214,30 @@
           if (!$('library').hidden && !selected) renderGroups();
         })
         .catch(() => {});
+  }
+  // where the switch's pill was before a click, the list is redrawn on every click so the pill has to start from the old spot
+  let thumbFrom = null;
+  function placeThumb(sub, from) {
+    const active = sub.querySelector('button.active');
+    if (!active) return;
+    let thumb = sub.querySelector('.thumb');
+    if (!thumb) {
+      thumb = document.createElement('span');
+      thumb.className = 'thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      sub.prepend(thumb);
+    }
+    const at = (x, w) => {
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + x + 'px)';
+    };
+    if (from && window.IYUN_SHELL && window.IYUN_SHELL.motionAllowed()) {
+      thumb.style.transition = 'none';
+      at(from.x, from.w);
+      sub.offsetWidth;
+      thumb.style.transition = '';
+    }
+    at(active.offsetLeft, active.offsetWidth);
   }
   // the talmud tab has a bavli / yerushalmi switch in place of its own tab
   function talmudSubtabs() {
@@ -219,6 +251,8 @@
           ? 'active'
           : '';
       b.onclick = () => {
+        const was = sub.querySelector('button.active');
+        thumbFrom = was ? { x: was.offsetLeft, w: was.offsetWidth } : null;
         category = i === 0 ? 'Talmud' : 'Talmud Yerushalmi';
         selected = null;
         renderTabs();
