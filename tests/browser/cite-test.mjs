@@ -196,8 +196,9 @@ try {
   ok('"orach chaim" puts the Shulchan Arukh volume first', /Orach Chayim/.test((await firstBook('orach chaim'))[0] || ''));
   ok('"שולחן ערוך" puts the Shulchan Arukh first', (await firstBook('שולחן ערוך'))[0] === 'Shulchan Arukh');
   const chumash = await firstBook('chumash');
-  ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishit', 'Shemot', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
-  ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishit');
+  // rows show the reader's display names (bereishis, shemos), the catalog keys stay bereishit, shemot
+  ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishis', 'Shemos', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
+  ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishis');
   // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
   for (const q of ['chovos halevavos', 'chofetz chaim']) {
     await search(q);
