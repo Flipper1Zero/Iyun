@@ -165,6 +165,23 @@ try {
     method: 'PUT', headers: { authorization: 'Bearer fixture-key', 'content-length': String(64*1024*1024) }, body: 'short'
   });
   assert.equal(oversized.status, 413);
+  // the upload key put just before the upload may answer 404 for a few seconds on any call, the upload waits for it and gives up if it never comes
+  const third = fixture('third');
+  for (const [key, bytes] of third.contents) fs.writeFileSync(path.join(tmp, key), bytes);
+  let pending = 2, waits = 0;
+  const slowKey = (url, options) => (pending-- > 0 ? Promise.resolve(new Response('Not found', { status: 404 })) : request(url, options));
+  await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: third.manifest, fetcher: slowKey, log() {}, wait: async () => { waits++; } });
+  assert.equal(waits, 2);
+  assert.equal((await activeRelease(live)).manifest.release, id(third));
+  const neverKey = () => Promise.resolve(new Response('Not found', { status: 404 }));
+  await assert.rejects(uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: third.manifest, fetcher: neverKey, log() {}, wait: async () => {} }), /Release active: HTTP 404/);
+  let calls = 0, misses = 2;
+  const laterMiss = (url, options) => (calls++ > 0 && misses-- > 0 ? Promise.resolve(new Response('Not found', { status: 404 })) : request(url, options));
+  waits = 0;
+  await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: third.manifest, fetcher: laterMiss, log() {}, wait: async () => { waits++; } });
+  assert.equal(waits, 2);
+  const badRequest = () => Promise.resolve(new Response('{}', { status: 400 }));
+  await assert.rejects(uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: third.manifest, fetcher: badRequest, log() {}, wait: async () => { throw Error('should not wait'); } }), /Release active: HTTP 400/);
   live.objects.delete('__release/active.json');
   assert.equal((await page('/legacy-only.html')).status, 500);
   assert.equal((await request(host + '/__upload?key=index.html', { headers: { authorization: 'Bearer fixture-key' } })).status, 500);
