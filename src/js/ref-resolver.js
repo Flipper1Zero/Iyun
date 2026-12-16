@@ -252,7 +252,86 @@
       return unavailable('The edition could not be checked. Try again when connected.');
     }
   }
-  var api = { resolve: resolve, verify: verify };
+  // the weekly torah portions and where each one starts, so typing vayigash or ויגש opens bereishit 44:18 (portions named like their book are left to the book itself)
+  var PARASHOT = [
+    ['Noach', 'Bereishit', 6, 9, ['Noah'], 'נח'],
+    ['Lech Lecha', 'Bereishit', 12, 1, ['Lech-Lecha', 'Lekh Lekha'], 'לך לך'],
+    ['Vayera', 'Bereishit', 18, 1, ['Vayeira'], 'וירא'],
+    ['Chayei Sara', 'Bereishit', 23, 1, ['Chayei Sarah', 'Chaye Sarah'], 'חיי שרה'],
+    ['Toldot', 'Bereishit', 25, 19, ['Toldos', 'Toledot'], 'תולדות'],
+    ['Vayetzei', 'Bereishit', 28, 10, ['Vayeitzei', 'Vayetze'], 'ויצא'],
+    ['Vayishlach', 'Bereishit', 32, 4, [], 'וישלח'],
+    ['Vayeshev', 'Bereishit', 37, 1, ['Vayeishev'], 'וישב'],
+    ['Miketz', 'Bereishit', 41, 1, ['Mikeitz', 'Mikketz'], 'מקץ'],
+    ['Vayigash', 'Bereishit', 44, 18, [], 'ויגש'],
+    ['Vayechi', 'Bereishit', 47, 28, ['Vayichi', 'Vaychi'], 'ויחי'],
+    ['Vaera', 'Shemot', 6, 2, ["Va'eira", 'Vaeira'], 'וארא'],
+    ['Bo', 'Shemot', 10, 1, [], 'בא'],
+    ['Beshalach', 'Shemot', 13, 17, ['Beshalach', 'Beshallach'], 'בשלח'],
+    ['Yitro', 'Shemot', 18, 1, ['Yisro', 'Jethro'], 'יתרו'],
+    ['Mishpatim', 'Shemot', 21, 1, [], 'משפטים'],
+    ['Terumah', 'Shemot', 25, 1, ['Teruma'], 'תרומה'],
+    ['Tetzaveh', 'Shemot', 27, 20, ['Tetzave'], 'תצוה'],
+    ['Ki Tisa', 'Shemot', 30, 11, ['Ki Sisa', 'Ki Tissa'], 'כי תשא'],
+    ['Vayakhel', 'Shemot', 35, 1, [], 'ויקהל'],
+    ['Pekudei', 'Shemot', 38, 21, ['Pekudey', 'Pikudei'], 'פקודי'],
+    ['Tzav', 'Vayikra', 6, 1, ['Tsav'], 'צו'],
+    ['Shemini', 'Vayikra', 9, 1, ['Shmini'], 'שמיני'],
+    ['Tazria', 'Vayikra', 12, 1, ['Sazria'], 'תזריע'],
+    ['Metzora', 'Vayikra', 14, 1, ['Metsora'], 'מצורע'],
+    ['Acharei Mot', 'Vayikra', 16, 1, ['Achrei Mot', 'Acharei Mos', 'Achrei Mos'], 'אחרי מות'],
+    ['Kedoshim', 'Vayikra', 19, 1, [], 'קדושים'],
+    ['Emor', 'Vayikra', 21, 1, [], 'אמור'],
+    ['Behar', 'Vayikra', 25, 1, [], 'בהר'],
+    ['Bechukotai', 'Vayikra', 26, 3, ['Bechukosai', 'Bechukotay', 'בחקתי'], 'בחוקותי'],
+    ['Nasso', 'Bamidbar', 4, 21, ['Naso'], 'נשא'],
+    ["Beha'alotcha", 'Bamidbar', 8, 1, ['Behaalotcha', 'Behaaloscha', "Beha'aloscha"], 'בהעלותך'],
+    ["Sh'lach", 'Bamidbar', 13, 1, ['Shelach', 'Shlach', 'Shelach Lecha'], 'שלח'],
+    ['Korach', 'Bamidbar', 16, 1, ['Korah'], 'קרח'],
+    ['Chukat', 'Bamidbar', 19, 1, ['Chukas', 'Chukkat'], 'חקת'],
+    ['Balak', 'Bamidbar', 22, 2, [], 'בלק'],
+    ['Pinchas', 'Bamidbar', 25, 10, ['Pinehas'], 'פינחס'],
+    ['Matot', 'Bamidbar', 30, 2, ['Matos', 'Mattot'], 'מטות'],
+    ['Masei', 'Bamidbar', 33, 1, ["Mas'ei", 'Masey'], 'מסעי'],
+    ['Vaetchanan', 'Devarim', 3, 23, ["Va'etchanan", 'Vaeschanan'], 'ואתחנן'],
+    ['Eikev', 'Devarim', 7, 12, ['Ekev', 'Eikev'], 'עקב'],
+    ["Re'eh", 'Devarim', 11, 26, ['Reeh', 'Re’eh'], 'ראה'],
+    // shoftim is also the book of judges, so this portion needs parashat in front
+    ['Shoftim', 'Devarim', 16, 18, ['Shofetim'], 'שופטים', true],
+    ['Ki Teitzei', 'Devarim', 21, 10, ['Ki Seitzei', 'Ki Tetze', 'Ki Teitze'], 'כי תצא'],
+    ['Ki Tavo', 'Devarim', 26, 1, ['Ki Savo'], 'כי תבוא'],
+    ['Nitzavim', 'Devarim', 29, 9, ['Nitsavim'], 'נצבים'],
+    ['Vayeilech', 'Devarim', 31, 1, ['Vayelech'], 'וילך'],
+    ["Ha'Azinu", 'Devarim', 32, 1, ['Haazinu', "Ha'azinu"], 'האזינו'],
+    ["V'Zot HaBerachah", 'Devarim', 33, 1, ['Vezot Haberakhah', 'Vezos Habracha', 'Zos Habracha'], 'וזאת הברכה'],
+  ];
+  var PARASHA_PREFIX = /^(parashat|parashas|parshat|parshas|parasha|parsha|פרשת)\s+/i;
+  function parashaKey(t) {
+    return String(t || '')
+      .toLowerCase()
+      .replace(/[\u0591-\u05C7]/g, '')
+      .trim()
+      .replace(PARASHA_PREFIX, '')
+      .replace(/[^a-z\u05D0-\u05EA]/g, '');
+  }
+  var parashaIndex = null;
+  // the portion typed, with or without parashat in front, or null
+  function parasha(text) {
+    if (!parashaIndex) {
+      parashaIndex = Object.create(null);
+      PARASHOT.forEach(function (p) {
+        [p[0], p[5]].concat(p[4]).forEach(function (n) {
+          parashaIndex[parashaKey(n)] = p;
+        });
+      });
+    }
+    // a number after the name is a chapter, not a portion
+    if (/\d/.test(String(text || ''))) return null;
+    var p = parashaIndex[parashaKey(text)];
+    if (p && p[6] && !PARASHA_PREFIX.test(String(text || '').trim())) p = null;
+    return p ? { name: p[0], book: p[1], chapter: p[2], verse: p[3], ref: p[1] + ' ' + p[2] + ':' + p[3] } : null;
+  }
+  var api = { resolve: resolve, verify: verify, parasha: parasha };
   root.IYUN_REF = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

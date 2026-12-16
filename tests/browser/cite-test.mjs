@@ -198,6 +198,9 @@ try {
   for (const [q, href] of [
     ['rambam teshuva 3', 'book.html?name=Mishneh%20Torah%2C%20Repentance&category=Library&group=&ref=3'],
     ['orach chaim 1', 'book.html?name=Shulchan%20Arukh%2C%20Orach%20Chayim&category=Library&group=&ref=1'],
+    // a weekly portion opens the chumash where it starts
+    ['vayigash', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=44&seg=18'],
+    ['פרשת לך לך', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=12&seg=1'],
   ]) {
     await search(q);
     await page.waitForTimeout(2500);

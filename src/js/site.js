@@ -710,7 +710,21 @@
     let names = [...new Set(found.filter((x) => rankTier(x, key) === 0).map((x) => x.name))];
     if (!names.length) names = [...new Set(found.filter((x) => rankTier(x, key) === 1).map((x) => x.name))];
     if (names.length !== 1) return;
-    R.verify(names[0] + ' ' + m[2] + (m[3] ? ':' + m[3] : ''), { catalog, library: lib })
+    checkedGoTo(names[0] + ' ' + m[2] + (m[3] ? ':' + m[3] : ''), showTitle(names[0]) + ' ' + m[2] + (m[3] ? ':' + m[3] : ''), 'Checked against the edition in the library', run, root);
+  }
+  // a weekly portion (vayigash, פרשת ויגש) opens the chumash where it starts
+  function parashaJump(raw, run, root) {
+    const p = window.IYUN_REF?.parasha?.(raw);
+    if (!p) return false;
+    checkedGoTo(p.ref, 'Parashat ' + p.name, 'Starts at ' + showTitle(p.book) + ' ' + p.chapter + ':' + p.verse, run, root);
+    return true;
+  }
+  // the link goes up only once the library shows the place exists
+  function checkedGoTo(ref, title, note, run, root) {
+    const R = window.IYUN_REF,
+      lib = window.IYUN_LIB;
+    if (!R?.verify || !lib) return;
+    R.verify(ref, { catalog, library: lib })
       .then((r) => {
         if (run !== searchRun || r.status !== 'exact' && r.status !== 'section') return;
         const c = r.candidates[0];
@@ -719,9 +733,9 @@
         a.setAttribute('role', 'option');
         a.href = c.url;
         const strong = document.createElement('strong');
-        strong.textContent = showTitle(names[0]) + ' ' + m[2] + (m[3] ? ':' + m[3] : '');
+        strong.textContent = title;
         const small = document.createElement('small');
-        small.textContent = 'Checked against the edition in the library';
+        small.textContent = note;
         a.append(strong, small);
         group.append(a);
         root.prepend(group);
@@ -749,7 +763,7 @@
     // "berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
-    else if (scope !== 'talmud') bookSectionJump(raw, run, root);
+    else if (scope !== 'talmud' && !parashaJump(raw, run, root)) bookSectionJump(raw, run, root);
     $('searchHint').textContent =
       scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {

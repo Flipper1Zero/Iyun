@@ -140,5 +140,48 @@ if (rashiMissing.length) {
   failed++;
   console.log('  ✗ rashi titles the library lacks: ' + rashiMissing.join(', '));
 } else console.log('  ✓ every rashi on tanach title matches a library book (' + missing.length + ' other combinations the library does not have)');
+// the weekly portions: names, hebrew and parashat in front all find the start, and every start is a real verse in the library's chumash
+{
+  const { parasha } = require(clientPath(root, 'ref-resolver.js'));
+  const fs = require('node:fs');
+  const names = JSON.parse(fs.readFileSync(path.join(root, 'texts/names.json'), 'utf8'));
+  const flat = (n) => (Array.isArray(n) ? n.flatMap(flat) : n == null ? [] : [n]);
+  const real = {
+    load: async () => names,
+    resolve: async (c, n) => names.names[n] || (names.books[n] ? { title: n } : null),
+    book: async (t) => JSON.parse(fs.readFileSync(path.join(root, 'texts/b', names.books[t] + '.json'), 'utf8')),
+    section: async (rec, item) => ({ he: flat(item.i != null ? rec.he?.[item.i] : rec.he), en: [] }),
+  };
+  for (const [q, want] of [
+    ['vayigash', 'Bereishit 44:18'],
+    ['Parashat Vayigash', 'Bereishit 44:18'],
+    ['ויגש', 'Bereishit 44:18'],
+    ['פרשת לך לך', 'Bereishit 12:1'],
+    ['lech-lecha', 'Bereishit 12:1'],
+    ['Ki Seitzei', 'Devarim 21:10'],
+    ['parshas shoftim', 'Devarim 16:18'],
+    ['shoftim', null],
+    ['bereishit', null],
+    ['vayigash 3', null],
+  ]) {
+    total++;
+    const got = parasha(q)?.ref || null;
+    if (got !== want) {
+      failed++;
+      console.log('  ✗ portion ' + q + ' gave ' + got);
+    } else console.log('  ✓ portion ' + q + ' → ' + got);
+  }
+  total++;
+  const bad = [];
+  for (const q of ['noach','lech lecha','vayera','chayei sara','toldot','vayetzei','vayishlach','vayeshev','miketz','vayigash','vayechi','vaera','bo','beshalach','yitro','mishpatim','terumah','tetzaveh','ki tisa','vayakhel','pekudei','tzav','shemini','tazria','metzora','acharei mot','kedoshim','emor','behar','bechukotai','nasso','behaalotcha','shelach','korach','chukat','balak','pinchas','matot','masei','vaetchanan','eikev','reeh','parashat shoftim','ki teitzei','ki tavo','nitzavim','vayeilech','haazinu','vezot haberakhah']) {
+    const p = parasha(q);
+    const r = p && (await verify(p.ref, { library: real }));
+    if (!r || r.status !== 'exact') bad.push(q + ' ' + (p?.ref || 'not found') + ' ' + (r?.message || ''));
+  }
+  if (bad.length) {
+    failed++;
+    console.log('  ✗ portions that do not open a real verse: ' + bad.join('; '));
+  } else console.log('  ✓ all 49 portions open a verse that exists in the library');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
