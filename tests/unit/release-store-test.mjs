@@ -199,11 +199,32 @@ try {
     const wrong = releaseClient({ base: host, key: 'not-the-key', fetcher: request, sleep });
     await assert.rejects(wrong('active'), /HTTP 404.*wrong upload key/);
     assert.ok(slept.reduce((a, b) => a + b, 0) <= 60000);
-    // the cap for the whole upload, not just one call
-    slept.length = 0;
-    const dead = releaseClient({ base: host, key: 'x', fetcher: async () => notFound(), sleep });
-    for (let n = 0; n < 6; n++) await dead('active').catch(() => {});
-    assert.ok(slept.reduce((a, b) => a + b, 0) <= 180000);
+  }
+  // a big release w/ 404s all over it still goes up, b/c the wait is per call and 2 files go at once, adding every wait together would run out long before anything is actually wrong
+  {
+    const extra = Array.from({ length: 600 }, (_, n) => 'extra/file-' + n + '.txt');
+    const big = fixture('big', extra, plain);
+    reached.length = slept.length = 0;
+    let n = 0;
+    await upload(big, { sleep, fetcher: async (url, init) => (n++ % 3 === 2 ? notFound() : counted(url, init)) });
+    assert.equal((await activeRelease(live)).manifest.release, id(big));
+    assert.ok(slept.reduce((a, b) => a + b, 0) > 180000, 'more waiting than any one cap');
+    assert.equal(reached.filter((o) => o === 'activate').length, 1);
+  }
+  // the whole upload has a deadline, and a request that hangs gets cut at what is left of it
+  {
+    let t = 0;
+    const calls = [];
+    const failing = releaseClient({ base: host, key: 'fixture-key', fetcher: async () => { calls.push(t); return new Response('no', { status: 500 }); }, sleep: async (ms) => { t += ms; }, now: () => t, deadlineMs: 5000 });
+    await assert.rejects(failing('active'), /deadline passed/);
+    assert.ok(calls.length < 5, 'stops retrying at the deadline');
+    // a timeout signal alone doesnt keep node running, a real socket would
+    const keepAlive = setInterval(() => {}, 50);
+    const started = Date.now();
+    const hung = releaseClient({ base: host, key: 'fixture-key', deadlineMs: 300, fetcher: (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason))) });
+    await assert.rejects(hung('active'), /deadline passed/);
+    clearInterval(keepAlive);
+    assert.ok(Date.now() - started < 3000, 'a hung request is cut at the deadline');
   }
   // real errors arent hidden: a 400 fails on the first try, a 500 only gets the usual few retries, and a 429 or a dropped connection does get retried
   {

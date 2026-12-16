@@ -81,24 +81,31 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
-      # the upload route is only open while this one-off random key exists, and the next step removes it even if the upload fails
-      - name: Upload the site files to R2 (temporary upload key)
-        id: upload
+      # the upload route is only open while this one-off random key exists, the key goes to the later steps through the env (masked) b/c the close step has to try it against the route to prove it stopped working
+      - name: Open the upload route (temporary upload key)
+        id: open
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           KEY=$(openssl rand -hex 32)
           echo "::add-mask::$KEY"
+          echo "UPLOAD_KEY=$KEY" >> "$GITHUB_ENV"
           printf '%s' "$KEY" | npx wrangler secret put UPLOAD_KEY
-          UPLOAD_KEY="$KEY" IYUN_RELEASE_MANIFEST="$RUNNER_TEMP/release-manifest.json" npm run upload
+      - name: Upload the site files to R2
+        id: upload
+        env:
+          IYUN_RELEASE_MANIFEST: ${{ runner.temp }}/release-manifest.json
+        run: |
+          npm run upload
           # reviewers load drafts through the api from private storage, the public release above has none
-          UPLOAD_KEY="$KEY" node scripts/release/upload-review-drafts.mjs
-      - name: Close the upload route again
-        if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure' || steps.upload.outcome == 'cancelled')
+          node scripts/release/upload-review-drafts.mjs
+      # runs after a failed or cancelled upload too, and fails the deploy if the key cant be removed or still works, so the route is never left open without anyone knowing
+      - name: Close the upload route again and check it is closed
+        if: always() && steps.open.outcome != 'skipped'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: echo y | npx wrangler secret delete UPLOAD_KEY || true
+        run: node scripts/release/close-upload.mjs
       - name: Verify the deployed release and withheld paths
         run: node scripts/release/verify-release-host.mjs "$SITE_URL" dist "$RUNNER_TEMP/release-manifest.json"

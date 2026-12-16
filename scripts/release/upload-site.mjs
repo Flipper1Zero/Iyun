@@ -25,6 +25,7 @@ if (releaseFile) {
   await uploadRelease({ base, key, dist, release });
   process.exit(0);
 }
+// everything from here down is the pre-release path (/__upload), the worker answers it w/ a 409 once a release is live so it cant run against production anymore, the deploy always sets IYUN_RELEASE_MANIFEST and exits above, only test:upload-stale still runs this part
 const files = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {

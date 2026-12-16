@@ -5,40 +5,47 @@ import zlib from 'node:zlib';
 
 const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
-// 404 waits are counted in ms of requested delay, not wall time, so the limits hold the same in tests
-const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000, NOT_FOUND_TOTAL = 180000;
-const REQUEST_TIMEOUT = 180000;
+// all in ms, a 404 that keeps coming on one call for NOT_FOUND_PER_CALL means the key or the route is really wrong, the whole upload gets DEADLINE of wall time, and one req gets REQUEST_TIMEOUT or whats left of the deadline, whichever is less
+const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000;
+const REQUEST_TIMEOUT = 180000, DEADLINE = 30 * 60000;
 
-export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
-  let waitedTotal = 0;
+export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now, deadlineMs = DEADLINE, requestTimeoutMs = REQUEST_TIMEOUT }) {
+  const deadline = now() + deadlineMs;
   return async function call(op, params = {}, method = 'GET', body) {
     const url = base + '/__release?' + new URLSearchParams({ op, ...params });
+    const late = () => Error('Release ' + op + ': upload deadline passed');
     let retries = 0, waited = 0, rejected = 0;
+    // sleeping past the deadline would only delay the same failure
+    const pause = async (ms) => {
+      if (now() + ms >= deadline) throw late();
+      await sleep(ms);
+    };
     for (;;) {
+      const left = deadline - now();
+      if (left <= 0) throw late();
       let response;
       try {
-        response = await fetcher(url, { method, headers: { authorization: 'Bearer ' + key }, body, signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
+        response = await fetcher(url, { method, headers: { authorization: 'Bearer ' + key }, body, signal: AbortSignal.timeout(Math.min(requestTimeoutMs, left)) });
       } catch (e) {
-        // a dropped connection can mean the worker already did it, which is fine b/c every op here is safe to repeat (manifest + files only write if absent, activate returns early when that release is already live)
+        // a dropped connection or a stalled req can mean the worker already did it, which is fine b/c every op here is safe to repeat (manifest + files only write if absent, activate returns early when that release is already live)
         if (retries >= 4) throw e;
-        await sleep(1000 * ++retries);
+        await pause(1000 * ++retries);
         continue;
       }
       if (response.ok) return response.json();
       if (response.status === 404) {
-        // the route checks the key before it reads the body or touches the bucket, so a 404 means nothing ran and repeating any op is safe, the secret was only just set and takes a few secs to reach every worker instance (or an older version is still answering), which showed up as 404s on diff calls of the same deploy w/ the same key, so every call waits it out w/ a growing delay, a cap per call + one for the whole upload, and a key thats still wrong after that fails w/ the 404 instead of hanging
+        // the route checks the key b4 it reads the body or touches the bucket, so a 404 means nothing ran and repeating any op is safe, the secret was only just set and takes a few secs to reach every worker instance (or an older version is still answering), which is why diff calls of one deploy w/ the same key got 404s, so each call waits it out w/ a growing delay and a key thats still wrong after NOT_FOUND_PER_CALL fails w/ the 404, the wait isnt added up over the whole upload b/c the 2 file workers wait at the same time and a big release can hit scattered 404s w/o anything being wrong
         const delay = Math.min(NOT_FOUND_FIRST * 2 ** rejected, NOT_FOUND_MAX);
-        if (waited + delay > NOT_FOUND_PER_CALL || waitedTotal + delay > NOT_FOUND_TOTAL)
+        if (waited + delay > NOT_FOUND_PER_CALL)
           throw Error('Release ' + op + ': HTTP 404 (still rejected after ' + Math.round(waited / 1000) + 's, wrong upload key or route missing)');
         rejected++;
         waited += delay;
-        waitedTotal += delay;
-        await sleep(delay);
+        await pause(delay);
         continue;
       }
-      // a real error from the worker (400, 413, 500 after its retries) is not hidden or retried more than the usual few times
+      // a real error from the worker (400, 413, a 500 that keeps coming) isnt hidden, only 429 + 5xx get the few retries
       if ((response.status === 429 || response.status >= 500) && retries < 4) {
-        await sleep(1000 * ++retries);
+        await pause(1000 * ++retries);
         continue;
       }
       throw Error('Release ' + op + ': HTTP ' + response.status);
@@ -46,8 +53,8 @@ export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new 
   };
 }
 
-export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, sleep }) {
-  const call = releaseClient({ base, key, fetcher, sleep });
+export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, ...timing }) {
+  const call = releaseClient({ base, key, fetcher, ...timing });
   const current = (await call('active')).release;
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
