@@ -66,6 +66,9 @@ const pages = [
   '/chavruta.html',
   '/sheet.html',
   '/markup.html',
+  '/reference.html',
+  '/account.html',
+  '/changelog.html',
 ];
 // the main reading pages at phone width too (they reflow, so contrast + target size can differ)
 const phonePages = [
@@ -73,6 +76,10 @@ const phonePages = [
   '/gemara.html?tractate=Shabbat&daf=10a',
   '/compare.html?a=book.html%3Fname%3DBereishit%26category%3DTanach&b=gemara.html%3Ftractate%3DBerakhot%26daf%3D2a',
   '/review.html',
+  '/',
+  '/notes.html',
+  '/write.html',
+  '/reference.html',
 ];
 // same pages with search results open, at phone + desktop width, b/c a long result list scrolls and has to work from the keyboard too
 const homeSearch = async (p) => {
@@ -80,6 +87,13 @@ const homeSearch = async (p) => {
   await p.keyboard.type('רבי עקיבא');
   await p.waitForSelector('#searchResults a.talmud-hit', { timeout: 15000 });
   // the card fades and rises when it opens, so axe must not sample colours halfway through that
+  await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
+};
+// the library on a folder of long volume names (ml-62), grouped and with hebrew titles
+const mishnehTorah = async (p) => {
+  await p.waitForSelector('.book-button');
+  await p.evaluate(() => [...document.querySelectorAll('.book-button')].find((b) => b.textContent.trim().startsWith('Mishneh Torah')).click());
+  await p.waitForSelector('.detail-grid.volumes a');
   await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
 };
 const views = [
@@ -101,6 +115,7 @@ const views = [
       wait: '#searchList .sr-item',
     },
     { u: '/', width, setup: homeSearch, label: '/ with the search open' },
+    { u: '/#library=Halacha', width, setup: mishnehTorah, label: '/ with the Mishneh Torah folder open' },
   ]),
 ];
 const all = process.argv.includes('--all'),
