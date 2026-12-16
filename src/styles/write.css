@@ -13,6 +13,37 @@
   padding: 6px 12px;
   font-size: 13px;
 }
+.wr-cite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: -6px 0 16px;
+}
+.wr-cite label {
+  font-size: 13px;
+}
+.wr-cite input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--rule, #8886);
+  border-radius: 8px;
+}
+.wr-cite .btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.wr-cite [role='status'] {
+  flex-basis: 100%;
+}
+.wr-cite [role='status']:empty {
+  display: none;
+}
 .wr-banner {
   padding: 8px 12px;
   border: 1px solid var(--rule, #8886);
@@ -155,6 +186,7 @@
   .page-head,
   .page-foot,
   .wr-bar,
+  .wr-cite,
   .wr-banner,
   .wr-help,
   .wr-handle,

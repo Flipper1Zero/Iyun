@@ -515,6 +515,113 @@
     status(added ? 'Added ' + added + ' passage' + (added === 1 ? '' : 's') : 'Already in the sheet');
   });
 
+  // a source typed by its reference, the parsers and the library load on first use so the editor stays light, only an exact match adds text, anything less says why and adds nothing
+  var citeLoad = null;
+  function loadCiteTools() {
+    if (window.IYUN_REF && window.IYUN_LIB) return Promise.resolve();
+    if (citeLoad) return citeLoad;
+    var files = ['catalog.js', 'catalog-directories.js', 'daf-jump.js', 'book-cite.js', 'library.js', 'ref-resolver.js'];
+    citeLoad = files.reduce(function (p, src) {
+      return p.then(function () {
+        return new Promise(function (ok, fail) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = ok;
+          s.onerror = function () {
+            fail(new Error(src));
+          };
+          document.head.appendChild(s);
+        });
+      });
+    }, Promise.resolve());
+    citeLoad.catch(function () {
+      citeLoad = null;
+    });
+    return citeLoad;
+  }
+  function plain(html) {
+    var d = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html');
+    // footnotes stay with the reader, the sheet keeps the line itself
+    d.body.querySelectorAll('.footnote, .footnote-marker, sup').forEach(function (n) {
+      n.remove();
+    });
+    return (d.body.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function lines(list, seg) {
+    var picked = seg ? [list[seg - 1]] : list;
+    return picked.map(plain).filter(Boolean).join(' ').slice(0, 4000);
+  }
+  async function citeText(c) {
+    // a daf is laid out by the gemara page, so only its reference is added here
+    if (!c.edition) return { he: '', en: '' };
+    var lib = window.IYUN_LIB,
+      record = await lib.book(c.edition),
+      item = (record.outline || []).find(function (o) {
+        return String(o.id) === c.section;
+      });
+    if (!item) return { he: '', en: '' };
+    var s = await lib.section(record, item);
+    return { he: lines(s.he || [], c.segment), en: lines(s.en || [], c.segment) };
+  }
+  var citeBusy = false;
+  $('wrCite').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var input = $('wrCiteInput'),
+      note = $('wrCiteNote'),
+      text = input.value.trim();
+    if (!text) {
+      note.textContent = 'Type a reference first, like Bereishit 1:1 or Berakhot 2a.';
+      input.focus();
+      return;
+    }
+    if (citeBusy) return;
+    citeBusy = true;
+    note.textContent = 'Looking it up…';
+    try {
+      await loadCiteTools();
+      var R = window.IYUN_REF,
+        r = R.resolve(text);
+      if (r.status === 'unverified' || r.status === 'unavailable') r = await R.verify(text);
+      if (r.status !== 'exact') {
+        note.textContent =
+          r.status === 'ambiguous'
+            ? 'More than one text matches. Add the book or tractate name.'
+            : r.status === 'section'
+              ? 'Add a daf with its side, or a chapter and verse, to pick one passage.'
+              : 'Nothing was added. ' + (r.message || 'It does not match a text in the library.');
+        return;
+      }
+      var c = r.candidates[0];
+      if (doc.blocks.length >= MAX_BLOCKS) {
+        note.textContent = 'This sheet is full.';
+        return;
+      }
+      var words = await citeText(c);
+      var dup = doc.blocks.some(function (b) {
+        return b.type === 'passage' && b.ref === c.ref && b.he === words.he && b.en === words.en;
+      });
+      if (dup) {
+        note.textContent = c.ref + ' is already in the sheet.';
+        return;
+      }
+      var last = doc.blocks[doc.blocks.length - 1];
+      var nb = { id: newId(), type: 'passage', ref: c.ref, he: words.he, en: words.en };
+      if (last && last.type === 'p' && !last.text) doc.blocks.splice(doc.blocks.length - 1, 0, nb);
+      else doc.blocks.push(nb);
+      render();
+      commit(true);
+      input.value = '';
+      note.textContent =
+        words.he || words.en
+          ? 'Added ' + c.ref + '.'
+          : 'Added the reference ' + c.ref + '. Use “Add to sheet” on the daf to bring its words.';
+    } catch (err) {
+      note.textContent = 'The library could not be reached. Try again when you are online.';
+    } finally {
+      citeBusy = false;
+    }
+  });
+
   // save and open files
   function download(name, mime, text) {
     var a = document.createElement('a');

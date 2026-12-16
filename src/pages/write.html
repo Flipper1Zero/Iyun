@@ -45,6 +45,12 @@
         <input id="wrFile" type="file" accept=".json,application/json" hidden />
         <span id="wrStatus" class="small muted" role="status" aria-live="polite"></span>
       </div>
+      <form id="wrCite" class="wr-cite" novalidate>
+        <label for="wrCiteInput">Add a source by its reference</label>
+        <input id="wrCiteInput" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Bereishit 1:1, Berakhot 2a" />
+        <button class="btn secondary" type="submit">Add source</button>
+        <span id="wrCiteNote" class="small muted" role="status" aria-live="polite"></span>
+      </form>
       <p id="wrBanner" class="wr-banner small" hidden>
         This sheet was opened from a link.
         <button class="btn secondary" id="wrRestore" type="button">Back to my own sheet</button>
