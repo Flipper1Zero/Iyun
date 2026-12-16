@@ -58,6 +58,10 @@ ok(
 ok('and goes to the tools page', (await link.getAttribute('href')) === 'tools.html');
 await page.goto(base + '/tools.html');
 const hrefs = await page.$$eval('main a.tool', (as) => as.map((a) => a.getAttribute('href')));
+const toolIcons = await page.$$eval('main a.tool', (as) => as.map((a) => a.querySelector('use')?.getAttribute('href') + ' ' + a.querySelector('strong').textContent.trim()));
+const iconUsers = {};
+toolIcons.forEach((t) => { const [id, ...name] = t.split(' '); (iconUsers[id] = iconUsers[id] || []).push(name.join(' ')); });
+ok('no two tools share an icon', Object.values(iconUsers).every((v) => v.length === 1), JSON.stringify(Object.values(iconUsers).filter((v) => v.length > 1)));
 ok(
   'every tool on the home grid is listed',
   ['chavruta.html', 'notes.html', 'chavruta.html#chaburahs'].every((h) => hrefs.includes(h)) &&

@@ -149,6 +149,9 @@
     Commentaries: 'מפרשים',
   };
 
+  // the library tabs spell these the way the home page shelves do, the catalog keys stay as they are (they are in links)
+  var TAB_EN = { Chasidut: 'Chassidus', Musar: 'Mussar' };
+
   function t(key, fallback) {
     return (DICT[lang] && DICT[lang][key]) || fallback || DICT.en[key] || key;
   }
@@ -273,7 +276,7 @@
     set: set,
     apply: apply,
     tab: function (name) {
-      return lang === 'he' ? TABS[name] || name : name;
+      return lang === 'he' ? TABS[name] || name : TAB_EN[name] || name;
     },
   };
   // the script can be loaded after the dom is ready, in which case there is nothing to wait for

@@ -275,8 +275,11 @@ try {
   ok('Browse library starts at the first section too', (await activeTab()) === 'Tanach', await activeTab());
   await page.click('#menuClose');
   await page.locator('.category', { hasText: 'Chassidus' }).click();
-  ok('a category tile opens its own section', (await activeTab()) === 'Chasidut' || (await activeTab()) === 'Chassidus', await activeTab());
+  ok('a category tile opens the section with the same name', (await activeTab()) === 'Chassidus', await activeTab());
+  const tabNames = await page.$$eval('#libraryTabs button', (bs) => bs.map((b) => b.textContent.trim()));
   await page.click('#menuClose');
+  const tileNames = await page.$$eval('.category strong', (ss) => ss.map((s) => s.textContent.trim()));
+  ok('every shelf on the home page has a library tab spelled the same', tileNames.every((n) => tabNames.includes(n)), tileNames.join() + ' | ' + tabNames.join());
   // in a reader the library opens on the section of the book being read
   await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
   await page.waitForSelector('#readerMenuToggle');

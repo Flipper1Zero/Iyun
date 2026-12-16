@@ -8,7 +8,7 @@
 
   // sefarim: the eight headline categories; the rest are one click away in the browser, each is [catalog key, english label, hebrew label, spine letter, spine colour], every colour is its own hue so no two spines look alike
   const CATS = [
-    ['Tanach', 'Tanakh', 'תנ״ך', 'ת', '#376daf'],
+    ['Tanach', 'Tanach', 'תנ״ך', 'ת', '#376daf'],
     ['Mishnah', 'Mishnah', 'משנה', 'מ', '#a16056'],
     ['Talmud', 'Talmud', 'תלמוד', 'ת', '#367b73'],
     ['Halacha', 'Halacha', 'הלכה', 'ה', '#7669a7'],
