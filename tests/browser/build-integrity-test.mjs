@@ -56,9 +56,13 @@ const rm = JSON.parse(fs.readFileSync(path.join(strict, 'texts', 'rights-manifes
 const full = build('transition');
 ok('sources unchanged after the following permissive build', same(before, snapshot()));
 const srcFiles = (sub) => fs.readdirSync(path.join(root, 'texts', sub)).length;
+// the project's own holds (scripts/rights-holds.json) stay out of every build, so they are the only books a permissive build may leave out
+const heldOut = Object.values(JSON.parse(fs.readFileSync(path.join(full, 'texts', 'rights-manifest.json'), 'utf8')).books)
+  .filter((d) => d.action === 'withhold').length;
 ok(
-  'a permissive build after a strict one ships every book again (nothing was permanently removed)',
-  fs.readdirSync(path.join(full, 'texts', 'b')).length === srcFiles('b')
+  'a permissive build after a strict one ships every book again but the held ones (nothing was permanently removed)',
+  fs.readdirSync(path.join(full, 'texts', 'b')).length === srcFiles('b') - heldOut && heldOut <= 10,
+  fs.readdirSync(path.join(full, 'texts', 'b')).length + ' of ' + srcFiles('b') + ', held ' + heldOut
 );
 ok(
   'and every daf file',
@@ -215,6 +219,11 @@ ok(
   wTitles.every((t) => !(names.books || {})[t]) &&
     withheld.every((s) => !Object.values(names.aliases || {}).includes(s))
 );
+ok(
+  'no shelf of several books still lists a withheld book',
+  Object.values(names.names || {}).every((v) => !Array.isArray(v.children) || v.children.every((t) => !wTitles.includes(t)))
+);
+ok('Kol Dodi Dofek is held back in every build', wTitles.includes('Kol Dodi Dofek'));
 const ci = JSON.parse(fs.readFileSync(path.join(strict, 'texts', 'commentary-index.json'), 'utf8'));
 ok(
   'the commentary index does not list withheld books',

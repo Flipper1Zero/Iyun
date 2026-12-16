@@ -38,15 +38,13 @@
   renderCategories();
   $('browseAll').onclick = () => window.IYUN_OPEN_LIBRARY && window.IYUN_OPEN_LIBRARY();
 
-  // study tools: each opens the tool on the reader; chavruta, notes and chaburahs have pages
+  // study tools: each opens the tool on the reader; chavruta, notes and chaburahs have pages, audio sync and media stay on the tools page only since the site ships no recordings of its own
   const TOOLS = [
     ['markup', 'Markup', 'Understand the structure', 'pen', 'gemara.html?daf=2a&tool=markup'],
     ['flowcharts', 'Flowcharts', 'Follow the argument', 'flow', 'gemara.html?daf=2a&tool=flowcharts'],
-    ['sync', 'Audio sync', 'Learn with a recording', 'audio', 'gemara.html?daf=2a&tool=sync'],
     ['chavruta', 'Chavruta', 'Learn with a partner', 'users', 'chavruta.html'],
     ['punctuate', 'Punctuation', 'Mark your own reading', 'quote', 'gemara.html?daf=2a&tool=punctuate'],
     ['notes', 'Notes', 'Keep your insights', 'bookmark', 'notes.html'],
-    ['media', 'Media', 'Attach media to a text', 'sheet', 'gemara.html?daf=2a&tool=media'],
     ['networks', 'Chaburahs', 'Private learning groups', 'group', 'chavruta.html#chaburahs'],
   ];
   function renderTools() {
@@ -72,7 +70,10 @@
   // hero search opens the real search with what was typed
   $('heroSearch').onsubmit = (e) => {
     e.preventDefault();
-    if (window.IYUN_OPEN_SEARCH) window.IYUN_OPEN_SEARCH($('heroInput').value.trim(), $('heroSearch'));
+    if (!window.IYUN_OPEN_SEARCH) return;
+    window.IYUN_OPEN_SEARCH($('heroInput').value.trim(), $('heroSearch'));
+    // the query now lives in the search dialog, so the box is empty when the dialog closes
+    $('heroInput').value = '';
   };
 
   const strip = (s) =>

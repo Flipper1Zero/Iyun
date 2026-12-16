@@ -202,9 +202,15 @@ try {
   ok('the Chumash card shows Hebrew with verse numbers beside the translation', (await page.locator('.chumash-he .vnum').count()) >= 3 && (await page.locator('.chumash-en p').count()) >= 3);
   await page.click('.stack-card[data-depth="0"] .stack-hit');
   await page.waitForTimeout(700);
-  ok('the Rambam card shows the book, chapter and lettered halachot', (await page.locator('.rambam-head h3').count()) === 1 && (await page.locator('.rambam-list li').count()) >= 2);
+  ok('the Rambam card shows the book, chapter and lettered halachot', (await page.locator('.rambam-head .mini-title').count()) === 1 && (await page.locator('.rambam-list li').count()) >= 2);
   ok('the search box has no explanation text under it', (await page.evaluate(() => { document.getElementById('heroInput').value = ''; window.IYUN_OPEN_SEARCH(''); return document.getElementById('searchHint').textContent; })) === '');
   await page.keyboard.press('Escape');
+  await page.fill('#heroInput', 'Berakhot');
+  await page.press('#heroInput', 'Enter');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  ok('closing the search leaves the home box empty', (await page.inputValue('#heroInput')) === '', await page.inputValue('#heroInput'));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
   for (const tab of ['Tanach', 'Talmud', 'Halacha']) {

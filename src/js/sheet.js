@@ -30,7 +30,7 @@
     var home = el('a', 'btn', 'Go to the home page');
     home.href = 'index.html';
     var notes = el('a', '', 'Write a sheet of your own');
-    notes.href = 'notes.html';
+    notes.href = 'write.html';
     if (/sign in/i.test(msg)) {
       var signin = el('a', 'btn', 'Sign in');
       signin.href = 'index.html#signin';
