@@ -5,28 +5,50 @@ import zlib from 'node:zlib';
 
 const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
-export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, keyWaitMs = 5000 }) {
-  async function call(op, params = {}, method = 'GET', body, waitForKey = false) {
+// 404 waits are counted in ms of requested delay, not wall time, so the limits hold the same in tests
+const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000, NOT_FOUND_TOTAL = 180000;
+const REQUEST_TIMEOUT = 180000;
+
+export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
+  let waitedTotal = 0;
+  return async function call(op, params = {}, method = 'GET', body) {
     const url = base + '/__release?' + new URLSearchParams({ op, ...params });
-    for (let attempt = 0; ; attempt++) {
+    let retries = 0, waited = 0, rejected = 0;
+    for (;;) {
       let response;
       try {
-        response = await fetcher(url, { method, headers: { authorization: 'Bearer ' + key }, body });
+        response = await fetcher(url, { method, headers: { authorization: 'Bearer ' + key }, body, signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
       } catch (e) {
-        if (attempt >= 4) throw e;
-      }
-      if (response?.ok) return response.json();
-      // a freshly set upload secret can take a few seconds to reach every Worker instance, until then the route answers 404
-      if (waitForKey && response?.status === 404 && attempt < 12) {
-        await new Promise((resolve) => setTimeout(resolve, keyWaitMs));
+        // a dropped connection can mean the worker already did it, which is fine b/c every op here is safe to repeat (manifest + files only write if absent, activate returns early when that release is already live)
+        if (retries >= 4) throw e;
+        await sleep(1000 * ++retries);
         continue;
       }
-      if (response && ((response.status !== 429 && response.status < 500) || attempt >= 4))
-        throw Error('Release ' + op + ': HTTP ' + response.status);
-      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+      if (response.ok) return response.json();
+      if (response.status === 404) {
+        // the route checks the key before it reads the body or touches the bucket, so a 404 means nothing ran and repeating any op is safe, the secret was only just set and takes a few secs to reach every worker instance (or an older version is still answering), which showed up as 404s on diff calls of the same deploy w/ the same key, so every call waits it out w/ a growing delay, a cap per call + one for the whole upload, and a key thats still wrong after that fails w/ the 404 instead of hanging
+        const delay = Math.min(NOT_FOUND_FIRST * 2 ** rejected, NOT_FOUND_MAX);
+        if (waited + delay > NOT_FOUND_PER_CALL || waitedTotal + delay > NOT_FOUND_TOTAL)
+          throw Error('Release ' + op + ': HTTP 404 (still rejected after ' + Math.round(waited / 1000) + 's, wrong upload key or route missing)');
+        rejected++;
+        waited += delay;
+        waitedTotal += delay;
+        await sleep(delay);
+        continue;
+      }
+      // a real error from the worker (400, 413, 500 after its retries) is not hidden or retried more than the usual few times
+      if ((response.status === 429 || response.status >= 500) && retries < 4) {
+        await sleep(1000 * ++retries);
+        continue;
+      }
+      throw Error('Release ' + op + ': HTTP ' + response.status);
     }
-  }
-  const current = (await call('active', {}, 'GET', undefined, true)).release;
+  };
+}
+
+export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, sleep }) {
+  const call = releaseClient({ base, key, fetcher, sleep });
+  const current = (await call('active')).release;
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
     throw Error('Staged manifest id mismatch');
