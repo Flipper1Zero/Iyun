@@ -9,7 +9,8 @@ const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./src/js/progress.js');
 const budget = require('./worker/ai-budget.js');
-const { isSyncKey } = require('./worker/state-keys.js');
+const stateKeys = require('./worker/state-keys.js');
+const { isSyncKey, overQuota } = stateKeys;
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
 const scrypt = promisify(crypto.scrypt),
@@ -540,7 +541,7 @@ function readSheet(req, res, id) {
   });
 }
 
-// anyone can report a sheet, three distinct reporters hide it until an admin reviews it
+// anyone can report a sheet, three distinct signed-in reporters hide it until an admin reviews it
 async function reportSheet(req, res, id) {
   const me = user(req),
     // signed-out reporters are keyed by a hashed ip, so one person can only report a sheet once
@@ -560,7 +561,10 @@ async function reportSheet(req, res, id) {
     .run(row.id, who, reason || '(no reason given)', new Date().toISOString());
   if (ins.changes) {
     db.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?').run(row.id);
-    db.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3').run(row.id);
+    // only signed-in reporters count toward hiding, a signed-out report just goes to the admin queue b/c anyone can come back from three addresses
+    db.prepare(
+      "UPDATE sheets SET hidden=1 WHERE id=?1 AND (SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1 AND reporter LIKE 'u:%')>=3"
+    ).run(row.id);
   }
   return send(res, 200, { ok: true });
 }
@@ -686,6 +690,11 @@ async function deleteAccount(req, res, u) {
     return error(res, 401, 'Password is incorrect.');
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
+    // their reports go too, and the reported sheets get their count back
+    const reported = db.prepare('SELECT sheet_id FROM sheet_reports WHERE reporter=?').all('u:' + u.id);
+    db.prepare('DELETE FROM sheet_reports WHERE reporter=?').run('u:' + u.id);
+    for (const x of reported)
+      db.prepare('UPDATE sheets SET report_count=(SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1) WHERE id=?1').run(x.sheet_id);
     db.prepare('DELETE FROM messages WHERE user_id=?').run(u.id);
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
@@ -872,6 +881,13 @@ async function saveState(req, res, u) {
     key = d?.key;
   if (!isSyncKey(key)) return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
+  if (!limiter('state:' + u.id, stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW))
+    return error(res, 429, 'Syncing too often. Try again in a few minutes.');
+  const usage = db
+    .prepare('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)),0) AS bytes FROM user_state WHERE user_id=? AND key<>?')
+    .get(u.id, key);
+  const full = overQuota(usage || {}, JSON.stringify(d.value).length);
+  if (full) return error(res, 413, full);
   // progress gets merged with the saved copy (see progress.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
     merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
@@ -915,6 +931,9 @@ async function createRoom(req, res, u) {
 }
 
 async function joinRoom(req, res, u) {
+  // invite codes are short, so trying codes is limited per account
+  if (!limiter('join:' + u.id, 20, 600e3))
+    return error(res, 429, 'Too many tries. Wait a few minutes and check the invite code.');
   const d = await body(req),
     room = db.prepare('SELECT * FROM rooms WHERE code=?').get(String(d.code || '').trim());
   if (!room) return error(res, 404, 'Invite code not found.');

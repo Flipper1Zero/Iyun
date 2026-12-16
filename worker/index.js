@@ -385,8 +385,10 @@ async function api(req, env) {
       await env.DB.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?')
         .bind(row.id)
         .run();
-      // three distinct reports hide the sheet until someone reviews it
-      await env.DB.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3')
+      // three distinct signed-in reports hide the sheet until someone reviews it, a signed-out report only goes to the admin queue b/c anyone can come back from three addresses
+      await env.DB.prepare(
+        "UPDATE sheets SET hidden=1 WHERE id=?1 AND (SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1 AND reporter LIKE 'u:%')>=3"
+      )
         .bind(row.id)
         .run();
     }
@@ -578,7 +580,17 @@ async function api(req, env) {
       for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
     });
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
+    // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
+    const reported = (
+      await env.DB.prepare('SELECT sheet_id FROM sheet_reports WHERE reporter=?').bind('u:' + u.id).all()
+    ).results.map((x) => x.sheet_id);
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM sheet_reports WHERE reporter=?').bind('u:' + u.id),
+      ...reported.map((sid) =>
+        env.DB.prepare(
+          'UPDATE sheets SET report_count=(SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1) WHERE id=?1'
+        ).bind(sid)
+      ),
       env.DB.prepare('DELETE FROM messages WHERE user_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
@@ -763,6 +775,15 @@ async function api(req, env) {
       key = d?.key;
     if (!isSyncKey(key)) return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
+    if (await limited(env, req, 'state', stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW, u.id))
+      return fail(429, 'Syncing too often. Try again in a few minutes.');
+    const usage = await env.DB.prepare(
+      'SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)),0) AS bytes FROM user_state WHERE user_id=? AND key<>?'
+    )
+      .bind(u.id, key)
+      .first();
+    const full = stateKeys.overQuota(usage || {}, JSON.stringify(d.value).length);
+    if (full) return fail(413, full);
     // progress and study cards get merged with the saved copy (see progress.js), everything else is replaced
     if (progress.isMergedKey(key)) {
       const saved = await saveMerged(env, u.id, key, d.value);
@@ -815,6 +836,9 @@ async function api(req, env) {
     return json(201, { room: { id, name, code, created_at: now, mode } });
   }
   if (p === '/api/rooms/join' && m === 'POST') {
+    // invite codes are short, so trying codes is limited per account
+    if (await limited(env, req, 'join', 20, 600e3, u.id))
+      return fail(429, 'Too many tries. Wait a few minutes and check the invite code.');
     const d = await body(req),
       room = await env.DB.prepare('SELECT * FROM rooms WHERE code=?')
         .bind(String(d.code || '').trim())

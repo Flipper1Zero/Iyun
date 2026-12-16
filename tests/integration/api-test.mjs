@@ -253,6 +253,22 @@ try {
       (await new User('anon5').call('GET', 'sheets/' + sid)).status === 404
   );
 
+  // a signed-out reporter can come back from new addresses, so only signed-in reports hide a sheet
+  {
+    const sid3 = (
+      await A.call('POST', 'sheets', { title: 'Open report sheet', blocks: [{ type: 'note', text: 'x' }] })
+    ).json.id;
+    const anonReport = await new User('anonR').call('POST', 'sheets/' + sid3 + '/report', { reason: 'signed-out-report' });
+    ok('a signed-out report is still accepted', anonReport.status === 200, JSON.stringify(anonReport));
+    await B.call('POST', 'sheets/' + sid3 + '/report', { reason: 'spam' });
+    await C.call('POST', 'sheets/' + sid3 + '/report', { reason: 'spam' });
+    ok(
+      'two signed-in reports and a signed-out one leave the sheet up',
+      (await new User('anonR2').call('GET', 'sheets/' + sid3)).status === 200
+    );
+    await A.call('DELETE', 'sheets/' + sid3);
+  }
+
   console.log('Groups, presence, live and room events');
   const room = (await A.call('POST', 'rooms', { name: 'Beit Test' })).json.room;
   ok('create group', !!room?.id);
@@ -1323,8 +1339,54 @@ try {
       (await new User('anon7').call('GET', 'account/export')).status === 401
     );
   }
+  console.log('Join limit');
+  {
+    // existing users only from here on, b/c sign-ups share a small rate limit with account deletion below
+    let last = 0;
+    for (let i = 0; i < 21; i++) last = (await C.call('POST', 'rooms/join', { code: 'nope' + i })).status;
+    ok('guessing invite codes is limited', last === 429, 'status ' + last);
+  }
+  console.log('Sync storage ceiling');
+  {
+    const put = (key, value) => B.call('PUT', 'state', { key, value });
+    const have = (await B.call('GET', 'state')).json.items.length;
+    // the stored count can include rows the sync list leaves out, so fill most of the way in bulk and then one at a time until the ceiling answers
+    const keys = Array.from({ length: stateKeys.MAX_KEYS - 10 - have }, (_, i) => 'iyun.test.q' + i);
+    for (let i = 0; i < keys.length; i += 50) await Promise.all(keys.slice(i, i + 50).map((k) => put(k, 1)));
+    let saved = keys.length + have,
+      over = null;
+    for (let i = 0; i < 20 && !over; i++) {
+      const r = await put('iyun.test.tail' + i, 1);
+      if (r.status === 200) saved++;
+      else over = r;
+    }
+    ok('keys save up to the ceiling', saved >= stateKeys.MAX_KEYS - 10 && saved <= stateKeys.MAX_KEYS, 'saved ' + saved);
+    ok('one key past the ceiling is refused with 413', over?.status === 413, JSON.stringify(over));
+    ok('a key already saved can still change', (await put('iyun.test.q0', 2)).status === 200);
+    const big = 'x'.repeat(149990),
+      fit = Math.floor(stateKeys.MAX_BYTES / (big.length + 2));
+    let status = 0;
+    for (let i = 0; i < fit; i += 10)
+      status = Math.max(...(await Promise.all(Array.from({ length: Math.min(10, fit - i) }, (_, j) => A.call('PUT', 'state', { key: 'iyun.test.big' + (i + j), value: big })))).map((r) => r.status));
+    ok('items up to the size ceiling save', status === 200, 'status ' + status);
+    const full = await A.call('PUT', 'state', { key: 'iyun.test.bigover', value: big });
+    ok('one more large item is refused with 413', full.status === 413, JSON.stringify(full).slice(0, 160));
+    let rate = 0;
+    for (let i = 0; i < stateKeys.MAX_SAVES && rate !== 429; i += 50)
+      rate = (await Promise.all(Array.from({ length: 50 }, () => put('iyun.test.q1', i)))).some((r) => r.status === 429) ? 429 : 200;
+    ok('saving faster than the limit gets 429', rate === 429, 'status ' + rate);
+  }
   // deleting an account needs the password and should take the user data with it
   console.log('Account deletion');
+  const reportedByBen = (
+    await A.call('POST', 'sheets', { title: 'Reported by Ben', blocks: [{ type: 'note', text: 'y' }] })
+  ).json.id;
+  await B.call('POST', 'sheets/' + reportedByBen + '/report', { reason: 'ben-report-reason' });
+  const adminReports = async () =>
+    JSON.stringify(
+      (await new User('adm2').call('GET', 'admin/reports', undefined, { authorization: 'Bearer ' + ADMIN })).json
+    );
+  ok('the report shows in the admin queue', (await adminReports()).includes('ben-report-reason'));
   ok(
     'wrong password does not delete',
     (await B.call('DELETE', 'account', { password: 'nope-nope' })).status === 401
@@ -1337,6 +1399,7 @@ try {
     (await B.call('DELETE', 'account', { password: 'password-ben' })).status === 200
   );
   ok('signed out afterwards', (await B.call('GET', 'auth/me')).json.user === null);
+  ok('their reports are gone from the admin queue', !(await adminReports()).includes('ben-report-reason'));
   ok('their sheet is gone', (await new User('anon6').call('GET', 'sheets/' + sid2)).status === 404);
   ok(
     'their messages are gone from the group',
