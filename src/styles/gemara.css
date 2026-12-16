@@ -893,10 +893,24 @@ body.control-hidden .markbar {
   background: var(--accent);
   color: #fff;
 }
-.mb-modes .mb-clear[hidden] {
+.mb-modes[hidden],
+.mb-clear[hidden],
+.mb-empty[hidden] {
   display: none;
 }
-.mb-modes .mb-clear {
+.mb-empty {
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.mb-clear {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  padding: 3px 7px;
+  cursor: pointer;
+  border-radius: 5px;
   font-size: 10px;
   text-transform: uppercase;
 }
@@ -1480,9 +1494,13 @@ body.control-hidden .control {
     display: none;
   }
   .mb-modes button,
+  .mb-clear,
   .mb-cat {
     min-width: 44px;
     min-height: 44px;
+  }
+  .mb-empty {
+    white-space: normal;
   }
   .mb-close {
     position: relative;

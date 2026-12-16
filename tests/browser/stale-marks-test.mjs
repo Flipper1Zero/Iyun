@@ -1,4 +1,4 @@
-// x09/cx-01 and x11/cx-06: an amud with no reviewed argument map drops marks an older build seeded, keeps every mark the learner changed or added, and the perek opener has no gray box, no assumed role and only a one-line gap, run: node tests/browser/stale-marks-test.mjs
+// x09/cx-01, x10/cx-03 and x11/cx-06: an amud with no reviewed argument map drops marks an older build seeded, keeps every mark the learner changed or added, says it has no map in place of mode buttons, and the perek opener has no gray box, no assumed role and only a one-line gap, with a map loaded the modes are one radio group, the test library ships draft maps so the no-map case blocks the annotation files the way the public build leaves them out, screenshots go to .smoke/, run: node tests/browser/stale-marks-test.mjs
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -44,12 +44,16 @@ const ready = (page) => page.waitForSelector('#colMain .w[data-key="g0"]', { tim
 const browser = await chromium.launch();
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+  // the public build ships no draft maps, so the annotation files are left out here too
+  await ctx.route('**/annotations/berakhot.json', (route) => route.fulfill({ status: 404, body: '' }));
+  fs.mkdirSync(path.join(root, '.smoke'), { recursive: true });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(URL);
   await ready(page);
   const reviewed = await page.evaluate(() => !!(window.IYUN_DEFAULT_MARKS || {})['2a']);
+  ok('with the annotation files left out 2a has no argument map', !reviewed);
   // an older build seeded g3 and g5, the learner then changed g5 and marked g7 by hand
   await page.evaluate(
     ([key]) =>
@@ -109,8 +113,60 @@ try {
     if (opener.active)
       ok('the reading position on the opener is an underline in the interface blue', opener.deco.includes('underline') && opener.decoColor !== 'rgb(63, 171, 255)', JSON.stringify(opener));
   }
+  // cx-03: no map means one line and no mode buttons
+  await page.click('#fabAnnotate');
+  await page.waitForTimeout(300);
+  const empty = await page.evaluate(() => ({
+    modes: document.getElementById('mbModes').hidden,
+    clear: document.getElementById('mbClear').hidden,
+    shown: !document.getElementById('mbEmpty').hidden && document.getElementById('mbEmpty').getBoundingClientRect().width > 0,
+    text: document.getElementById('mbEmpty').textContent,
+    cats: document.querySelectorAll('#mbCats .mb-cat').length,
+  }));
+  ok('with no map the mode buttons are hidden', empty.modes && empty.clear, JSON.stringify(empty));
+  ok('and the bar says there is no reviewed map', empty.shown && /No reviewed argument map/.test(empty.text), JSON.stringify(empty));
+  ok('manual marking stays available', empty.cats === 6, JSON.stringify(empty));
+  for (const [w, h] of [[1440, 900], [820, 1180], [500, 900]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(root, '.smoke', 'markbar-nomap-' + w + '.png') });
+  }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
+
+  // with a map loaded (the test library has drafts) the modes are one radio group with one checked choice
+  const ctx2 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+  const p2 = await ctx2.newPage();
+  const errors2 = [];
+  p2.on('pageerror', (e) => errors2.push(String(e)));
+  await p2.goto(URL);
+  await ready(p2);
+  const hasMap = await p2.evaluate(() => !!((window.IYUN_DEFAULT_MARKS || {})['2a'] || {}).ranges?.length);
+  if (!hasMap) console.log('  - this library has no map for 2a, the mode group is not exercised here');
+  else {
+    await p2.click('#fabAnnotate');
+    await p2.waitForTimeout(300);
+    const checked = () => p2.$$eval('#mbModes [role=radio]', (bs) => bs.filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.mode));
+    ok('the empty-state line is hidden when there is a map', await p2.$eval('#mbEmpty', (e) => e.hidden));
+    const first = await checked();
+    ok('exactly one mode is checked', first.length === 1, JSON.stringify(first));
+    await p2.click('#mbModes [data-mode=single]');
+    ok('clicking a mode checks only it', JSON.stringify(await checked()) === '["single"]', JSON.stringify(await checked()));
+    await p2.focus('#mbModes [data-mode=single]');
+    await p2.keyboard.press('ArrowRight');
+    ok('the arrow key moves the choice', JSON.stringify(await checked()) === '["multiple"]', JSON.stringify(await checked()));
+    ok('Clear shows only in Multiple', !(await p2.$eval('#mbClear', (e) => e.hidden)));
+    await p2.keyboard.press('ArrowRight');
+    ok('and wraps around', JSON.stringify(await checked()) === '["all"]', JSON.stringify(await checked()));
+    ok('one tab stop in the group', (await p2.$$eval('#mbModes [role=radio]', (bs) => bs.filter((b) => b.tabIndex === 0).length)) === 1);
+    for (const [w, h] of [[1440, 900], [820, 1180], [500, 900]]) {
+      await p2.setViewportSize({ width: w, height: h });
+      await p2.waitForTimeout(250);
+      await p2.screenshot({ path: path.join(root, '.smoke', 'markbar-map-' + w + '.png') });
+    }
+  }
+  ok('no script errors with a map', errors2.length === 0, errors2.join(' | '));
+  await ctx2.close();
 } finally {
   await browser.close();
   srv.kill();

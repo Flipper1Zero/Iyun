@@ -676,10 +676,17 @@
   function applyMode() {
     document.body.classList.remove('mode-all', 'mode-single', 'mode-multiple');
     document.body.classList.add('mode-' + prefs.mode);
+    // the modes only choose among ranges that came with the daf, an amud without any gets one honest line instead of buttons that do nothing
+    var hasMap = !!(DEFMARKS[D.id] && DEFMARKS[D.id].ranges && DEFMARKS[D.id].ranges.length);
+    R.mbModes.hidden = !hasMap;
+    $('mbEmpty').hidden = hasMap;
     Array.prototype.forEach.call(R.mbModes.querySelectorAll('button'), function (b) {
-      b.classList.toggle('active', b.dataset.mode === prefs.mode);
+      var on = b.dataset.mode === prefs.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
     });
-    $('mbClear').hidden = prefs.mode !== 'multiple';
+    $('mbClear').hidden = !hasMap || prefs.mode !== 'multiple';
     var visible = prefs.mode === 'single' ? [activeRangeId] : selectedRangeIds;
     Array.prototype.forEach.call(R.colMain.querySelectorAll('.w'), function (w) {
       if (w.dataset.cat && visible.indexOf(+w.dataset.range) >= 0) w.dataset.catActive = '1';
@@ -895,14 +902,30 @@
       renderXlation(false);
     }
   });
+  function chooseMode(mode) {
+    prefs.mode = mode;
+    savePrefs();
+    if (activeRangeId !== null) selectedRangeIds = [activeRangeId];
+    applyMode();
+  }
   Array.prototype.forEach.call(R.mbModes.querySelectorAll('button'), function (b) {
     if (!b.dataset.mode) return;
     b.addEventListener('click', function () {
-      prefs.mode = b.dataset.mode;
-      savePrefs();
-      if (activeRangeId !== null) selectedRangeIds = [activeRangeId];
-      applyMode();
+      chooseMode(b.dataset.mode);
     });
+  });
+  // a radio group moves with the arrow keys and keeps one tab stop
+  R.mbModes.addEventListener('keydown', function (e) {
+    var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!keys[e.key]) return;
+    var list = Array.prototype.slice.call(R.mbModes.querySelectorAll('button[data-mode]')),
+      at = list.findIndex(function (b) {
+        return b.dataset.mode === prefs.mode;
+      }),
+      next = list[(at + keys[e.key] + list.length) % list.length];
+    e.preventDefault();
+    chooseMode(next.dataset.mode);
+    next.focus();
   });
   $('mbClear').addEventListener('click', function () {
     selectedRangeIds = activeRangeId === null ? [] : [activeRangeId];

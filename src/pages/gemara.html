@@ -592,12 +592,13 @@
     </div>
 
     <div class="markbar" id="markbar">
-      <div class="mb-modes" id="mbModes" role="group" aria-label="Scope">
-        <button data-mode="all" class="active">All</button>
-        <button data-mode="single">Single</button>
-        <button data-mode="multiple">Multiple</button>
-        <button class="mb-clear" id="mbClear" type="button" hidden>Clear</button>
+      <div class="mb-modes" id="mbModes" role="radiogroup" aria-label="Which argument ranges show">
+        <button type="button" role="radio" data-mode="all" class="active" aria-checked="true">All</button>
+        <button type="button" role="radio" data-mode="single" aria-checked="false" tabindex="-1">Single</button>
+        <button type="button" role="radio" data-mode="multiple" aria-checked="false" tabindex="-1">Multiple</button>
       </div>
+      <button class="mb-clear" id="mbClear" type="button" hidden>Clear</button>
+      <span class="mb-empty" id="mbEmpty" role="status" hidden>No reviewed argument map for this amud yet</span>
       <div class="mb-cats" id="mbCats"></div>
       <div class="hl-bar" id="hlBar" role="group" aria-label="Highlighter">
         <button
