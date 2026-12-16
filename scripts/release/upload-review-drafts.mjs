@@ -34,7 +34,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   // same client as the release upload, so a key that hasnt reached every worker instance yet is waited out the same way and a real error (like a 400) fails right away instead of being retried
-  const call = releaseClient({ base, key });
+  const call = releaseClient({ base, key, log: console.log });
   let sent = 0;
   for (const f of draftFiles(dir)) {
     try {

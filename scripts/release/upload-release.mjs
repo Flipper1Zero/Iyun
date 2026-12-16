@@ -7,9 +7,10 @@ const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
 // all in ms, a 404 that keeps coming on one call for NOT_FOUND_PER_CALL means the key or the route is really wrong, the whole upload gets DEADLINE of wall time, and one req gets REQUEST_TIMEOUT or whats left of the deadline, whichever is less
 const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000;
-const REQUEST_TIMEOUT = 180000, DEADLINE = 30 * 60000;
+// the deploy job itself stops at 90 min and the build + deploy take about 10 of those, a release of 8675 files took over 30 min at 2 uploads at a time (7800 done when a 30 min deadline cut it off), so the deadline has to leave room for that
+const REQUEST_TIMEOUT = 180000, DEADLINE = 60 * 60000, CONCURRENCY = 4;
 
-export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now, deadlineMs = DEADLINE, requestTimeoutMs = REQUEST_TIMEOUT }) {
+export function releaseClient({ base, key, fetcher = fetch, log = () => {}, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now, deadlineMs = DEADLINE, requestTimeoutMs = REQUEST_TIMEOUT }) {
   const deadline = now() + deadlineMs;
   return async function call(op, params = {}, method = 'GET', body) {
     const url = base + '/__release?' + new URLSearchParams({ op, ...params });
@@ -29,15 +30,18 @@ export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new 
       } catch (e) {
         // a dropped connection or a stalled req can mean the worker already did it, which is fine b/c every op here is safe to repeat (manifest + files only write if absent, activate returns early when that release is already live)
         if (retries >= 4) throw e;
+        log('Release ' + op + ': ' + (e.name || 'error') + ', retry ' + (retries + 1));
         await pause(1000 * ++retries);
         continue;
       }
       if (response.ok) return response.json();
       if (response.status === 404) {
-        // the route checks the key b4 it reads the body or touches the bucket, so a 404 means nothing ran and repeating any op is safe, the secret was only just set and takes a few secs to reach every worker instance (or an older version is still answering), which is why diff calls of one deploy w/ the same key got 404s, so each call waits it out w/ a growing delay and a key thats still wrong after NOT_FOUND_PER_CALL fails w/ the 404, the wait isnt added up over the whole upload b/c the 2 file workers wait at the same time and a big release can hit scattered 404s w/o anything being wrong
+        // the route checks the key b4 it reads the body or touches the bucket, so a 404 means nothing ran and repeating any op is safe, the secret was only just set and takes a few secs to reach every worker instance (or an older version is still answering), which is why diff calls of one deploy w/ the same key got 404s, so each call waits it out w/ a growing delay and a key thats still wrong after NOT_FOUND_PER_CALL fails w/ the 404, the wait isnt added up over the whole upload b/c the file workers wait at the same time and a big release can hit scattered 404s w/o anything being wrong
         const delay = Math.min(NOT_FOUND_FIRST * 2 ** rejected, NOT_FOUND_MAX);
         if (waited + delay > NOT_FOUND_PER_CALL)
           throw Error('Release ' + op + ': HTTP 404 (still rejected after ' + Math.round(waited / 1000) + 's, wrong upload key or route missing)');
+        // one line per call, once the wait is long enough that its not just a late secret
+        if (waited < 5000 && waited + delay >= 5000) log('Release ' + op + ': still HTTP 404 after ' + Math.round((waited + delay) / 1000) + 's, waiting for the upload key');
         rejected++;
         waited += delay;
         await pause(delay);
@@ -45,6 +49,7 @@ export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new 
       }
       // a real error from the worker (400, 413, a 500 that keeps coming) isnt hidden, only 429 + 5xx get the few retries
       if ((response.status === 429 || response.status >= 500) && retries < 4) {
+        log('Release ' + op + ': HTTP ' + response.status + ', retry ' + (retries + 1));
         await pause(1000 * ++retries);
         continue;
       }
@@ -53,14 +58,14 @@ export function releaseClient({ base, key, fetcher = fetch, sleep = (ms) => new 
   };
 }
 
-export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, ...timing }) {
-  const call = releaseClient({ base, key, fetcher, ...timing });
+export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, concurrency = CONCURRENCY, ...timing }) {
+  const call = releaseClient({ base, key, fetcher, log, ...timing });
   const current = (await call('active')).release;
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
     throw Error('Staged manifest id mismatch');
   let next = 0, sent = 0, skipped = 0, bytes = 0;
-  await Promise.all(Array.from({ length: 2 }, async () => {
+  await Promise.all(Array.from({ length: concurrency }, async () => {
     while (next < release.files.length) {
       const file = release.files[next++], params = { release: id, key: file.path };
       if ((await call('file', params)).present) skipped++;

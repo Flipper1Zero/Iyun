@@ -192,7 +192,7 @@ try {
     slept.length = 0;
     await assert.rejects(upload(fixture('dead-' + op, [], plain), { fetcher: rejecting(op, Infinity), sleep }), /HTTP 404/, op);
     assert.equal((await activeRelease(live)).manifest.release, before, 'still the old release, ' + op);
-    assert.ok(slept.length > 0 && slept.reduce((a, b) => a + b, 0) <= 180000);
+    assert.ok(slept.length > 0 && slept.reduce((a, b) => a + b, 0) <= 4 * 60000, 'each call stops at 60s, 4 at a time');
   }
   {
     slept.length = 0;
@@ -200,7 +200,7 @@ try {
     await assert.rejects(wrong('active'), /HTTP 404.*wrong upload key/);
     assert.ok(slept.reduce((a, b) => a + b, 0) <= 60000);
   }
-  // a big release w/ 404s all over it still goes up, b/c the wait is per call and 2 files go at once, adding every wait together would run out long before anything is actually wrong
+  // a big release w/ 404s all over it still goes up, b/c the wait is per call and several files go at once, adding every wait together would run out long before anything is actually wrong
   {
     const extra = Array.from({ length: 600 }, (_, n) => 'extra/file-' + n + '.txt');
     const big = fixture('big', extra, plain);
@@ -210,6 +210,43 @@ try {
     assert.equal((await activeRelease(live)).manifest.release, id(big));
     assert.ok(slept.reduce((a, b) => a + b, 0) > 180000, 'more waiting than any one cap');
     assert.equal(reached.filter((o) => o === 'activate').length, 1);
+  }
+  // the first real deploy had 8675 files and took over 30 min at 2 at a time, the deadline cut it off w/ 7800 done, so a long but healthy release has to finish, here every req takes 1 s of fake time and the whole thing runs ~50 min
+  {
+    const extra = Array.from({ length: 1500 }, (_, n) => 'extra/slow-' + n + '.txt');
+    const slow = fixture('slow', extra, plain);
+    let t = 0;
+    await upload(slow, { sleep, now: () => t, fetcher: async (url, init) => { t += 1000; return counted(url, init); } });
+    assert.equal((await activeRelease(live)).manifest.release, id(slow));
+    assert.ok(t > 30 * 60000 && t < 60 * 60000, 'ran ' + Math.round(t / 60000) + ' min of fake time');
+  }
+  // files go up several at a time, but not more than asked, and each one is sent once
+  {
+    const extra = Array.from({ length: 40 }, (_, n) => 'extra/par-' + n + '.txt');
+    const par = fixture('par', extra, plain);
+    let open = 0, most = 0;
+    reached.length = 0;
+    await upload(par, { fetcher: async (url, init) => {
+      open++;
+      most = Math.max(most, open);
+      await new Promise((resolve) => setTimeout(resolve, 2));
+      try { return await counted(url, init); } finally { open--; }
+    } });
+    assert.equal(most, 4, 'default is 4 at a time');
+    assert.equal((await activeRelease(live)).manifest.release, id(par));
+    await upload(fixture('par2', extra, plain), { concurrency: 1, fetcher: async (url, init) => { open++; most = Math.max(most, open); try { return await counted(url, init); } finally { open--; } } });
+  }
+  // retries show in the deploy log w/ the op and the reason, so a slow deploy can be told from a stuck one
+  {
+    const lines = [];
+    const noisy = releaseClient({ base: host, key: 'fixture-key', fetcher: rejecting('active', 1, 503), sleep, log: (m) => lines.push(m) });
+    await noisy('active');
+    assert.deepEqual(lines, ['Release active: HTTP 503, retry 1']);
+    lines.length = 0;
+    const waiting = releaseClient({ base: host, key: 'fixture-key', fetcher: rejecting('active', 8), sleep, log: (m) => lines.push(m) });
+    await waiting('active');
+    assert.equal(lines.length, 1);
+    assert.match(lines[0], /still HTTP 404 after \d+s/);
   }
   // the whole upload has a deadline, and a request that hangs gets cut at what is left of it
   {
