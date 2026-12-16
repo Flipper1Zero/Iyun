@@ -534,7 +534,7 @@
         el(
           'p',
           'muted small',
-          'The draft is empty. Add passages by selecting text in the reader and choosing Add to sheet, or add notes and text blocks here.'
+          'The draft is empty. Add passages with + Sheet in the reader (or select text and choose Add to sheet), or add notes and text blocks here.'
         )
       );
     blocks.forEach(function (b, i) {

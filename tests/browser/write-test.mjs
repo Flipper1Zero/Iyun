@@ -141,6 +141,27 @@ try {
   ok('a daf is added by its reference with a pointer to the daf', /Add to sheet/.test(await note()) && (await page.$$eval('.wr-passage .ref', (ns) => ns.some((n) => n.textContent === 'Berakhot 2a'))), await note());
   await page.reload();
   ok('added sources are saved with the sheet', (await page.$$eval('.wr-passage .ref', (ns) => ns.map((n) => n.textContent))).includes('Bereishit 1:1'));
+  ok(
+    'a cited passage links back to the reader and names its licenses',
+    await page.evaluate(() => {
+      const box = [...document.querySelectorAll('.wr-passage')].find((n) => n.querySelector('.ref')?.textContent === 'Bereishit 1:1');
+      return !!box && /^book\.html\?/.test(box.querySelector('.ref a')?.getAttribute('href') || '') && /Hebrew: .+English: /.test(box.querySelector('.lic')?.textContent || '');
+    })
+  );
+
+  console.log('Publish hands the sheet to the Notes draft');
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
+  await Promise.all([page.waitForURL(/notes\.html#sheet$/), page.click('#wrPublish')]);
+  const after = await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]'));
+  ok('what was already in the Notes draft is kept', before.every((b, i) => JSON.stringify(after[i]) === JSON.stringify(b)), JSON.stringify(after).slice(0, 200));
+  ok('the sheet text and the cited passage join the Notes draft', after.some((b) => b.type === 'note' && b.text === 'A heading') && after.some((b) => b.type === 'passage' && b.ref === 'Bereishit 1:1' && /^book\.html\?/.test(b.url)), JSON.stringify(after).slice(0, 300));
+  ok('a reference without words goes over as a note', after.some((b) => b.type === 'note' && b.text === 'Berakhot 2a'));
+  ok('the sheet title fills the empty Notes title', (await page.inputValue('#sheetTitle')) === 'Shema sheet');
+  await page.goto(BASE + '/write.html');
+  await page.click('#wrPublish');
+  await page.waitForURL(/notes\.html#sheet$/);
+  ok('publishing twice does not repeat blocks', (await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.sheet.draft') || '[]').length)) === after.length);
+  await page.goto(BASE + '/write.html');
   await page.evaluate(() => {
     navigator.clipboard.writeText = (t) => {
       window.__copied = t;
