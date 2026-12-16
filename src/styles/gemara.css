@@ -2785,22 +2785,50 @@ body .golem-fab[aria-pressed='true'] {
   }
 }
 
-/* marker band: the colour runs through the space between words of one range, square where the range goes on and rounded only at its real start and end (start is the right side in hebrew), a wrapped line keeps square cut edges */
+/* marker band: the colour runs through the space between words of one range, rounded like a marker pen at its real start and end (start is the right side in hebrew) and square where the range goes on over a line break */
 .w[data-cat] {
   border-radius: 0;
   box-decoration-break: slice;
   -webkit-box-decoration-break: slice;
+  /* a see-through border top and bottom trims the colour, so wrapped lines get a gap b/w them, a border on an inline box doesnt change the line height so no text moves */
+  border-block: 0.1em solid transparent;
+  /* the colour rules above set the background shorthand, which would put the clip back, so this one is important */
+  background-clip: padding-box !important;
 }
 .w[data-cat][data-edge='start'] {
-  border-start-start-radius: 7px;
-  border-end-start-radius: 7px;
+  border-start-start-radius: 0.6em;
+  border-end-start-radius: 0.6em;
 }
 .w[data-cat][data-edge='end'] {
-  border-start-end-radius: 7px;
-  border-end-end-radius: 7px;
+  border-start-end-radius: 0.6em;
+  border-end-end-radius: 0.6em;
 }
 .w[data-cat][data-edge='both'] {
-  border-radius: 7px;
+  border-radius: 0.6em;
+}
+
+/* the phrase being read is one pill over the band, rounded at the first and last word of the run (a run is words next to each other), on a marked word it is a darker shade of that band instead of yellow */
+.w.xl-active,
+.cw.xl-active {
+  border-radius: 0;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+}
+.w.xl-active:not(.xl-active + .w),
+.cw.xl-active:not(.xl-active + .cw) {
+  border-start-start-radius: 0.6em;
+  border-end-start-radius: 0.6em;
+}
+.w.xl-active:not(:has(+ .w.xl-active)),
+.cw.xl-active:not(:has(+ .cw.xl-active)) {
+  border-start-end-radius: 0.6em;
+  border-end-end-radius: 0.6em;
+}
+.w.xl-active[data-cat] {
+  background: color-mix(in srgb, var(--fill) 88%, transparent);
+}
+body:has(.daf-head) .col-main .w.xl-active[data-cat] {
+  background: color-mix(in srgb, var(--c) 48%, var(--panel));
 }
 
 /* Reserve the mobile phrase strip while the text loads. */
