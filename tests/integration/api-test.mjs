@@ -95,9 +95,10 @@ class User {
     return { status: r.status, json: j };
   }
   async signup() {
+    this.email = this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com';
     const r = await this.call('POST', 'auth/signup', {
       name: this.name,
-      email: this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com',
+      email: this.email,
       password: 'password-' + this.name,
       ageConfirmed: true,
     });
@@ -1345,6 +1346,36 @@ try {
     let last = 0;
     for (let i = 0; i < 21; i++) last = (await C.call('POST', 'rooms/join', { code: 'nope' + i })).status;
     ok('guessing invite codes is limited', last === 429, 'status ' + last);
+  }
+  console.log('Reviewer drafts');
+  {
+    const admin = { authorization: 'Bearer ' + ADMIN },
+      adm = new User('adm-rev');
+    // against wrangler dev the drafts are only in private storage after an upload, the node server reads the repo folder
+    if (args['upload-key'])
+      await fetch(BASE + '/__release?op=review&key=berakhot.json', {
+        method: 'PUT',
+        headers: { authorization: 'Bearer ' + args['upload-key'], 'content-type': 'application/json' },
+        body: fs.readFileSync(path.join(root, 'annotations', 'berakhot.json')),
+      });
+    ok('signed out, drafts need an account', (await new User('anon-rev').call('GET', 'review/drafts/berakhot.json')).status === 401);
+    ok('the static route never serves the private drafts', (await fetch(BASE + '/private/review/annotations/berakhot.json')).status === 404);
+    ok('an account off the reviewer list is refused', (await C.call('GET', 'review/drafts/berakhot.json')).status === 403);
+    ok('and is told it is not a reviewer', (await C.call('GET', 'review/me')).json?.reviewer === false);
+    ok('the reviewer list is closed without the admin key', (await adm.call('GET', 'admin/reviewers')).status === 404);
+    ok('adding someone without the key does nothing', (await adm.call('POST', 'admin/reviewers', { email: C.email })).status === 404);
+    ok('an unknown email is refused', (await adm.call('POST', 'admin/reviewers', { email: 'nobody@example.test' }, admin)).status === 404);
+    ok('the admin adds a reviewer by email', (await adm.call('POST', 'admin/reviewers', { email: C.email }, admin)).status === 200);
+    const list = (await adm.call('GET', 'admin/reviewers', undefined, admin)).json?.reviewers || [];
+    ok('the admin list shows the reviewer', list.some((r) => r.email === C.email.toLowerCase()), JSON.stringify(list).slice(0, 120));
+    ok('the reviewer is told so', (await C.call('GET', 'review/me')).json?.reviewer === true);
+    const draft = await C.call('GET', 'review/drafts/berakhot.json');
+    ok('the reviewer loads a draft with its dapim', draft.status === 200 && !!draft.json?.dapim?.['2a'], 'status ' + draft.status);
+    ok('the index and ledger files are not drafts', (await C.call('GET', 'review/drafts/index.json')).status === 404);
+    ok('odd names are refused', (await C.call('GET', 'review/drafts/..%2Fusers.json')).status === 404);
+    ok('a missing tractate is 404', (await C.call('GET', 'review/drafts/no-such-tractate.json')).status === 404);
+    ok('the admin removes the reviewer', (await adm.call('DELETE', 'admin/reviewers', { email: C.email }, admin)).status === 200);
+    ok('and the draft is closed again', (await C.call('GET', 'review/drafts/berakhot.json')).status === 403);
   }
   console.log('Sync storage ceiling');
   {

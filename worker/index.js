@@ -3,6 +3,7 @@ import progress from '../src/js/progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
+import reviewAccess from './review-access.js';
 import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 import { edgePlan, readEdge, writeEdge } from './release-edge.js';
 const { isSyncKey } = stateKeys;
@@ -464,6 +465,29 @@ async function api(req, env) {
     else return fail(400, 'Action must be handled or delete.');
     return json(200, { ok: true });
   }
+  // the admin names reviewers by the email of an existing account, the list answers with names and emails b/c only the admin key reads it
+  if (p === '/api/admin/reviewers') {
+    if (!adminOk(env, req)) return fail(404, 'API route not found.');
+    if (m === 'GET')
+      return json(200, {
+        reviewers: (
+          await env.DB.prepare(
+            'SELECT u.name,u.email,r.added_at FROM reviewers r JOIN users u ON u.id=r.user_id ORDER BY r.added_at'
+          ).all()
+        ).results,
+      });
+    if (m !== 'POST' && m !== 'DELETE') return fail(405, 'Method not allowed.');
+    const d = await body(req),
+      email = String(d.email || '').trim().toLowerCase(),
+      row = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
+    if (!row) return fail(404, 'No account with that email.');
+    if (m === 'POST')
+      await env.DB.prepare('INSERT OR IGNORE INTO reviewers(user_id,added_at) VALUES(?,?)')
+        .bind(row.id, new Date().toISOString())
+        .run();
+    else await env.DB.prepare('DELETE FROM reviewers WHERE user_id=?').bind(row.id).run();
+    return json(200, { ok: true });
+  }
   if (p === '/api/admin/reports' && m === 'GET') {
     if (!adminOk(env, req)) return fail(404, 'API route not found.');
     const rows = (
@@ -501,6 +525,20 @@ async function api(req, env) {
   // everything below needs a signed-in user
   const u = await currentUser(env, req);
   if (!u) return fail(401, 'Sign in to use this feature.');
+  // x08/if-042: a reviewer loads draft ranges from private storage the deploy fills, the public site never carries them
+  if (p === '/api/review/me' && m === 'GET')
+    return json(200, { reviewer: !!(await env.DB.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').bind(u.id).first()) });
+  const draftMatch = /^\/api\/review\/drafts\/([^/]+)$/.exec(p);
+  if (draftMatch && m === 'GET') {
+    if (!(await env.DB.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').bind(u.id).first()))
+      return fail(403, 'This account is not on the reviewer list.');
+    if (!reviewAccess.isDraftFile(draftMatch[1])) return fail(404, 'No draft file with that name.');
+    const o = await env.SITE.get(reviewAccess.draftKey(draftMatch[1]));
+    if (!o) return fail(404, 'No draft file with that name.');
+    return new Response(o.body, {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', ...SECURITY },
+    });
+  }
   // everything the site holds about the signed-in user, as one json download, no password hash or salt
   if (p === '/api/account/export' && m === 'GET') {
     const all = async (sql) => (await env.DB.prepare(sql).bind(u.id).all()).results,
@@ -1499,6 +1537,8 @@ async function serveStatic(req, env, ctx) {
   }
   // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });
+  // reviewer-only drafts live under private/, the api hands them out after its own checks, the static route never does
+  if (key.startsWith('private/')) return new Response('Not found', { status: 404 });
   const release = await activeRelease(env.SITE);
   const get = (name) => release
     ? releaseFile(env.SITE, release, name, { onlyIf: req.headers })
@@ -1625,6 +1665,14 @@ async function releaseUpload(req, env) {
     if (!key) return fail(400, 'Missing release file.');
     const type = TYPES[key.split('.').pop().toLowerCase()] || 'application/octet-stream';
     await stageFile(env.SITE, id, key, await readReleaseBody(req), type, params.get('enc') || undefined);
+    return json(200, { ok: true });
+  }
+  // draft annotation files for reviewers go to private storage, outside any release, the static route refuses private/
+  if (op === 'review' && req.method === 'PUT') {
+    if (!reviewAccess.isDraftFile(key)) return fail(400, 'Not a draft annotation file.');
+    await env.SITE.put(reviewAccess.draftKey(key), await readReleaseBody(req), {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
     return json(200, { ok: true });
   }
   if (op === 'activate' && req.method === 'POST') {

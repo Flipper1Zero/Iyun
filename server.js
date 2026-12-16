@@ -11,6 +11,7 @@ const { mergeStateValue } = require('./src/js/progress.js');
 const budget = require('./worker/ai-budget.js');
 const stateKeys = require('./worker/state-keys.js');
 const { isSyncKey, overQuota } = stateKeys;
+const reviewAccess = require('./worker/review-access.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
 const scrypt = promisify(crypto.scrypt),
@@ -44,6 +45,8 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
   // estimated ai spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
   'CREATE TABLE IF NOT EXISTS ai_spend(month TEXT PRIMARY KEY, micro INTEGER NOT NULL DEFAULT 0)',
+  // reviewers of the draft argument maps (same as migrations/0012_reviewers.sql)
+  'CREATE TABLE IF NOT EXISTS reviewers(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, added_at TEXT NOT NULL)',
   // private contact messages (same as migrations/0005_contact.sql)
   "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
   // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
@@ -391,11 +394,15 @@ async function api(req, res, url) {
   const contactAdmin = /^\/api\/admin\/contact\/([0-9a-f]{12,40})$/.exec(pathname);
   if (contactAdmin && method === 'POST') return handleContact(req, res, contactAdmin[1]);
   if (pathname === '/api/admin/reports' && method === 'GET') return listReports(req, res);
+  if (pathname === '/api/admin/reviewers') return adminReviewers(req, res, method);
   const adminSheetRoute = /^\/api\/admin\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (adminSheetRoute && method === 'POST') return moderateSheet(req, res, adminSheetRoute[1]);
 
   const u = requireUser(req, res);
   if (!u) return;
+  if (pathname === '/api/review/me' && method === 'GET') return send(res, 200, { reviewer: isReviewer(u.id) });
+  const draftRoute = /^\/api\/review\/drafts\/([^/]+)$/.exec(pathname);
+  if (draftRoute && method === 'GET') return readDraft(res, u, draftRoute[1]);
   if (pathname === '/api/account' && method === 'DELETE') return deleteAccount(req, res, u);
   if (pathname === '/api/account' && method === 'PATCH') return renameAccount(req, res, u);
   if (pathname === '/api/account/password' && method === 'POST') return changePassword(req, res, u);
@@ -640,6 +647,36 @@ function listReports(req, res) {
           .all(r.id),
       })),
   });
+}
+
+// the admin names reviewers by the email of an existing account, list answers with names and emails b/c only the admin key reads it
+const isReviewer = (id) => !!db.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').get(id);
+async function adminReviewers(req, res, method) {
+  if (!adminOk(req)) return error(res, 404, 'API route not found.');
+  if (method === 'GET')
+    return send(res, 200, {
+      reviewers: db
+        .prepare('SELECT u.name,u.email,r.added_at FROM reviewers r JOIN users u ON u.id=r.user_id ORDER BY r.added_at')
+        .all(),
+    });
+  if (method !== 'POST' && method !== 'DELETE') return error(res, 405, 'Method not allowed.');
+  const d = await body(req),
+    email = String(d.email || '').trim().toLowerCase(),
+    row = db.prepare('SELECT id FROM users WHERE email=?').get(email);
+  if (!row) return error(res, 404, 'No account with that email.');
+  if (method === 'POST')
+    db.prepare('INSERT OR IGNORE INTO reviewers(user_id,added_at) VALUES(?,?)').run(row.id, new Date().toISOString());
+  else db.prepare('DELETE FROM reviewers WHERE user_id=?').run(row.id);
+  return send(res, 200, { ok: true });
+}
+// a reviewer loads a tractate's draft ranges here, the dev server reads the repo's annotations folder, the public pages never carry drafts
+function readDraft(res, u, name) {
+  if (!isReviewer(u.id)) return error(res, 403, 'This account is not on the reviewer list.');
+  if (!reviewAccess.isDraftFile(name)) return error(res, 404, 'No draft file with that name.');
+  const file = path.join(root, 'annotations', name);
+  if (!fs.existsSync(file)) return error(res, 404, 'No draft file with that name.');
+  res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store' });
+  return res.end(fs.readFileSync(file));
 }
 
 async function moderateSheet(req, res, id) {

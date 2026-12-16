@@ -92,6 +92,8 @@ jobs:
           echo "::add-mask::$KEY"
           printf '%s' "$KEY" | npx wrangler secret put UPLOAD_KEY
           UPLOAD_KEY="$KEY" IYUN_RELEASE_MANIFEST="$RUNNER_TEMP/release-manifest.json" npm run upload
+          # reviewers load drafts through the api from private storage, the public release above has none
+          UPLOAD_KEY="$KEY" node scripts/release/upload-review-drafts.mjs
       - name: Close the upload route again
         if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure' || steps.upload.outcome == 'cancelled')
         env:
