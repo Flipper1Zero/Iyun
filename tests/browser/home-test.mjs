@@ -211,6 +211,7 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   ok('closing the search leaves the home box empty', (await page.inputValue('#heroInput')) === '', await page.inputValue('#heroInput'));
+  ok('closing the search puts focus back in the home box', (await page.evaluate(() => document.activeElement?.id)) === 'heroInput', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
   for (const tab of ['Tanach', 'Talmud', 'Halacha']) {
@@ -261,6 +262,7 @@ try {
   await page.click('#libraryTabs button:has-text("Talmud")');
   ok('the Talmud tab can be opened', (await activeTab()) === 'Talmud');
   await page.click('#menuClose');
+  ok('closing the library puts focus back on the button that opened it', (await page.evaluate(() => document.activeElement?.id)) === 'browseAll', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('.iy-head a[href="index.html#library"]');
   await page.waitForSelector('#library:not([hidden])');
   ok('pressing Library in the header starts at the first section, not the last one', (await activeTab()) === 'Tanach', await activeTab());

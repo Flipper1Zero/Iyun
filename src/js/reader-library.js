@@ -191,9 +191,11 @@
   const tabs = overlay.querySelector('.reader-library-tabs'),
     body = overlay.querySelector('.reader-library-body');
   function close() {
+    const wasOpen = !overlay.hidden;
     overlay.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('reader-library-open');
+    if (wasOpen) window.IYUN_SHELL?.focusBack(overlay, toggle);
   }
   // the section of the book being read, so the library opens where the reader already is (Chassidus book, Chassidus tab) and not on whatever was last looked at
   function currentCategory() {

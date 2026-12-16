@@ -95,6 +95,33 @@ try {
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
   await ctx2.close();
+  // phrase notes from the daf are listed with the other notes, and editing or deleting one here changes the phrase note itself
+  const ctx3 = await browser.newContext({ serviceWorkers: 'block' });
+  await ctx3.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('iyun.daf.notes', JSON.stringify({ '2a': 'Plain daf note' }));
+      localStorage.setItem('iyun.daf.pnotes.v1', JSON.stringify({ '2a': [{ id: 'p1', dafId: '2a', start: 'w1', end: 'w3', quote: 'מאימתי קורין את שמע', text: 'When does the night start', created: 1, updated: 1 }] }));
+      sessionStorage.setItem('seeded', '1');
+    }
+  });
+  const third = await ctx3.newPage();
+  const errors3 = [];
+  third.on('pageerror', (e) => errors3.push(String(e)));
+  await third.goto(BASE + '/notes.html');
+  await third.waitForSelector('#list details.note-organization', { timeout: 10000 });
+  const titles = await third.$$eval('#list > .card a.grow', (a) => a.map((x) => x.textContent));
+  ok('a phrase note is listed with the plain notes', titles.some((t) => /מאימתי/.test(t) && /phrase note/.test(t)) && titles.some((t) => /Berakhot 2a$/.test(t)), titles.join(' | '));
+  const phraseCard = third.locator('#list > .card', { hasText: 'phrase note' });
+  await phraseCard.locator('textarea').fill('When does the night start for shema');
+  const edited = await third.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.pnotes.v1'))['2a'][0].text);
+  ok('editing it here changes the phrase note itself', edited === 'When does the night start for shema', edited);
+  third.once('dialog', (d) => d.accept());
+  await phraseCard.locator('button:has-text("Delete")').click();
+  await third.waitForFunction(() => !document.querySelector('#list').textContent.includes('phrase note'));
+  const left = await third.evaluate(() => [localStorage.getItem('iyun.daf.pnotes.v1'), localStorage.getItem('iyun.daf.notes')]);
+  ok('deleting it here removes only the phrase note', left[0] === '{}' && /Plain daf note/.test(left[1]), left.join(' | '));
+  ok('no script errors with phrase notes', errors3.length === 0, errors3.join(' | '));
+  await ctx3.close();
 } finally {
   await browser.close();
   srv.kill();

@@ -157,6 +157,7 @@ try {
     await page.click('.sync-cue button:has-text("Remove")');
     ok('a cue can be removed', (Object.values(await saved(page, 'iyun.daf.audio-cues.v1'))[0] || []).length === 0);
     await page.click('#toolClose');
+    ok('closing a tool does not drop focus to the top of the page', await page.evaluate(() => document.activeElement && document.activeElement !== document.body && !document.getElementById('toolPanel').contains(document.activeElement)), await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
     await page.evaluate(() => window.IYUN_OPEN_TOOL('markup'));
     ok('switching tools leaves no audio element behind', (await page.locator('audio').count()) === 0);
     ok('no script errors', errors.length === 0, errors.join(' | '));

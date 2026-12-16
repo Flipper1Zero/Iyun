@@ -136,7 +136,10 @@
   // yerushalmi is reached through the talmud tab's bavli/yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
   // a plain press on library starts at the first section, b/c remembering the last tab sent people back to talmud after they had left it, only a category tile or a #library=name link picks another one
+  let libraryOpener = null,
+    searchOpener = null;
   function openLibrary(cat) {
+    if ($('library').hidden) libraryOpener = document.activeElement;
     category = cat || tabs[0] || 'Tanach';
     selected = null;
     $('library').hidden = false;
@@ -146,8 +149,10 @@
   }
   function closeLibrary() {
     if (/^#library/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    const wasOpen = !$('library').hidden;
     $('library').hidden = true;
     document.body.style.overflow = '';
+    if (wasOpen) window.IYUN_SHELL?.focusBack($('library'), libraryOpener);
   }
   function renderTabs() {
     $('libraryTabs').replaceChildren();
@@ -495,6 +500,7 @@
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
   // the card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere
   function openSearch(q, origin) {
+    if ($('siteSearch').hidden) searchOpener = document.activeElement;
     $('siteSearch').hidden = false;
     if (typeof q === 'string') $('searchInput').value = q;
     renderSearch();
@@ -521,8 +527,10 @@
     $('searchInput').focus();
   }
   function closeSearch() {
+    const wasOpen = !$('siteSearch').hidden;
     $('siteSearch').hidden = true;
     $('searchInput').value = '';
+    if (wasOpen) window.IYUN_SHELL?.focusBack($('siteSearch'), searchOpener);
   }
   $('searchClose').onclick = closeSearch;
   $('homeSearchScope').addEventListener('change',renderSearch);

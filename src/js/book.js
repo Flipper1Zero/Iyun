@@ -419,6 +419,30 @@
   $('next').onclick = () => shiftSection(1);
   $('phrasePrev').onclick = () => goSegment(active - 1);
   $('phraseNext').onclick = () => goSegment(active + 1);
+  // on a phone the phrase bar can be folded down to one small button, and the page keeps room under the last line for whatever the bar still covers (ml-61)
+  const FOLD_KEY = 'iyun.book.phraseFolded';
+  const strip = document.querySelector('.translation-strip');
+  function setFolded(folded) {
+    strip.classList.toggle('folded', folded);
+    $('phraseFold').setAttribute('aria-expanded', String(!folded));
+    $('phraseFold').setAttribute('aria-label', folded ? 'Show the phrase bar' : 'Hide the phrase bar');
+    $('phraseFold').textContent = folded ? '⌃' : '⌄';
+  }
+  setFolded(localStorage.getItem(FOLD_KEY) === '1');
+  $('phraseFold').onclick = () => {
+    const folded = !strip.classList.contains('folded');
+    setFolded(folded);
+    try {
+      localStorage.setItem(FOLD_KEY, folded ? '1' : '0');
+    } catch {}
+  };
+  const roomForStrip = () => {
+    const r = strip.getBoundingClientRect();
+    document.documentElement.style.setProperty('--strip-space', r.height ? Math.ceil(window.innerHeight - r.top + 16) + 'px' : '0px');
+  };
+  if (window.ResizeObserver) new ResizeObserver(roomForStrip).observe(strip);
+  window.addEventListener('resize', roomForStrip);
+  roomForStrip();
   // the family styles size the hebrew in rem, so the slider also sets a scale they multiply by (28 is the default size)
   const applySize = () => {
     $('sizeValue').textContent = $('size').value;
@@ -524,10 +548,12 @@
   $('toolClose').onclick = closeTool;
 
   // closing a tool runs the cleanup hooks it attached to its elements and releases its audio
-  function closeTool() {
+  function closeTool(switching) {
+    const wasOpen = !$('toolPanel').hidden;
     tool = '';
     armed = '';
     $('toolPanel').hidden = true;
+    if (wasOpen && switching !== true) window.IYUN_SHELL?.focusBack($('toolPanel'), toolOpener, $('appsToggle'));
     Array.from($('toolBody').querySelectorAll('*')).forEach((item) => item._cleanup?.());
     // the tool panel is emptied on the next open, which also stops audio sync and frees its file
     $('toolBody').replaceChildren();
@@ -798,9 +824,12 @@
     },
   };
 
+  let toolOpener = null;
   function openTool(id) {
     if (!toolBuilders[id]) return;
-    closeTool();
+    const opener = document.activeElement;
+    closeTool(true);
+    if (opener && !$('toolPanel').contains(opener)) toolOpener = opener;
     $('appsDrawer').hidden = true;
     $('appsToggle').setAttribute('aria-expanded','false');
     tool = id;
