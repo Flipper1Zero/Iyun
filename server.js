@@ -517,11 +517,18 @@ function readSheet(req, res, id) {
     );
   if (row.hidden && !(me && me.id === row.user_id) && !adminOk(req))
     return error(res, 410, 'This sheet was hidden after reports and is waiting for review.');
+  // students in a class do not see each other's names, so a class sheet a student wrote carries no byline for classmates, its author, the class teachers and the admin still see it
+  const byline =
+    !row.room_id ||
+    (me && me.id === row.user_id) ||
+    adminOk(req) ||
+    !!roomTeacher(row.room_id, row.user_id) ||
+    !!(me && roomTeacher(row.room_id, me.id));
   return send(res, 200, {
     sheet: {
       id: row.id,
       title: row.title,
-      author: row.name,
+      author: byline ? row.name : '',
       created_at: row.created_at,
       blocks: JSON.parse(row.body),
       hidden: !!row.hidden,
@@ -1254,6 +1261,9 @@ async function shiurRoute(req, res, u, method, match) {
 
 // tells everyone in the group which passage a member is reading
 async function shareLive(req, res, u, rid) {
+  // in a closed class only a teacher leads, a student's position would carry their name to every classmate and move anyone following
+  if (roomMode(rid) === 'class' && !roomTeacher(rid, u.id))
+    return error(res, 403, 'Only the teacher can share the place in a class.');
   const d = await body(req),
     position = passagePosition(d);
   if (!position) return error(res, 400, 'Invalid passage.');

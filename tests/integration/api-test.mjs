@@ -725,6 +725,50 @@ try {
       (await T.call('POST', CR + 'messages', { body: 'read 2a tonight', ref: '' })).status ===
         201 && (await S1.call('GET', CR + 'messages')).json.messages.length === 1
     );
+    // x01 / ml-1: a student cannot lead the class, so their name and place never reach classmates
+    ok(
+      'a student cannot share their place with the class (403)',
+      (await S1.call('POST', CR + 'live', { ref: 'Berakhot 2a', segment: 3 })).status === 403
+    );
+    await wait(300);
+    ok(
+      'and no classmate hears about it',
+      !S2.got('live', (d) => d.fromId === S1.id) && !T.got('live', (d) => d.fromId === S1.id)
+    );
+    ok(
+      'the teacher can share the place, and students follow it',
+      (await T.call('POST', CR + 'live', { ref: 'Berakhot 2a', segment: 4 })).status === 200 &&
+        (await wait(300), S1.got('live', (d) => d.fromId === T.id && d.segment === 4))
+    );
+    // x01 / ml-2: a class sheet a student wrote reaches classmates without the student's name
+    const ss = await S1.call('POST', 'sheets', {
+      title: 'My notes on 2a',
+      blocks: [{ type: 'note', text: 'student work' }],
+      roomId: cr.json.room.id,
+    });
+    const ssPath = 'sheets/' + ss.json.id;
+    const ssS2 = await S2.call('GET', ssPath),
+      ssT = await T.call('GET', ssPath),
+      ssS1 = await S1.call('GET', ssPath);
+    ok(
+      'a classmate opens a student class sheet with no author name',
+      ss.status === 201 && ssS2.status === 200 && ssS2.json.sheet.author === '' &&
+        !JSON.stringify(ssS2.json).includes(S1.name),
+      JSON.stringify(ssS2.json)
+    );
+    ok(
+      'the teacher and the author still see the name',
+      ssT.json.sheet.author === S1.name && ssS1.json.sheet.author === S1.name
+    );
+    const ts = await T.call('POST', 'sheets', {
+      title: 'Teacher sheet',
+      blocks: [{ type: 'note', text: 'from the rebbe' }],
+      roomId: cr.json.room.id,
+    });
+    ok(
+      "a teacher's class sheet keeps the teacher's name for students",
+      (await S2.call('GET', 'sheets/' + ts.json.id)).json.sheet.author === T.name
+    );
     const q = (await S1.call('POST', CR + 'questions', { ref: 'Berakhot.2a', body: 'why here?' }))
       .json.question;
     ok(

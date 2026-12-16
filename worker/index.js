@@ -338,11 +338,18 @@ async function api(req, env) {
     // hidden sheets stay visible to their author and to the admin
     if (row.hidden && !(me && me.id === row.user_id) && !adminOk(env, req))
       return fail(410, 'This sheet was hidden after reports and is waiting for review.');
+    // students in a class do not see each other's names, so a class sheet a student wrote carries no byline for classmates, its author, the class teachers and the admin still see it
+    const byline =
+      !row.room_id ||
+      (me && me.id === row.user_id) ||
+      adminOk(env, req) ||
+      !!(await isTeacher(env, row.room_id, row.user_id)) ||
+      !!(me && (await isTeacher(env, row.room_id, me.id)));
     return json(200, {
       sheet: {
         id: row.id,
         title: row.title,
-        author: row.name,
+        author: byline ? row.name : '',
         created_at: row.created_at,
         blocks: JSON.parse(row.body),
         hidden: !!row.hidden,
@@ -1213,6 +1220,13 @@ async function api(req, env) {
     }
     // tells every group member which passage the sender is reading
     if (sub === 'live' && m === 'POST') {
+      // in a closed class only a teacher leads, a student's position would carry their name to every classmate and move anyone following
+      if (
+        (await env.DB.prepare('SELECT mode FROM rooms WHERE id=?').bind(rid).first())?.mode ===
+          'class' &&
+        !(await isTeacher(env, rid, u.id))
+      )
+        return fail(403, 'Only the teacher can share the place in a class.');
       const d = await body(req),
         ref = String(d.ref || '').slice(0, 160),
         segment = Number(d.segment);
