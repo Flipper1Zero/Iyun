@@ -7,6 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { fillBerakhotEnglish } from './berakhot-english.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const S = createRequire(import.meta.url)(clientPath(root, 'daf-search.js'));
@@ -24,6 +25,8 @@ export function loadTractates(rootDir = root) {
   const namesFile = path.join(rootDir, 'texts', 'names.json');
   if (!fs.existsSync(namesFile)) return list;
   const names = JSON.parse(fs.readFileSync(namesFile, 'utf8'));
+  // the hand-built berakhot data has no english, the reader fills it from the berakhot book in the same library, so the index does too, it reads the book under rootDir so a build from dist only sees english that passed the rights gate
+  fillBerakhotEnglish(rootDir, names, list[0].dapim);
   for (const [title, file] of Object.entries(names.dafs || {})) {
     const doc = JSON.parse(
       fs.readFileSync(path.join(rootDir, 'texts', 'daf', file + '.json'), 'utf8')

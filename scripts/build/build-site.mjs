@@ -250,7 +250,12 @@ function applyRights() {
     }
   }
   // the search indexes are built from every daf file, so after any daf text was removed they are rebuilt from the files that remain in dist, and the pack list (sizes and checksums) is rebuilt from the final distributed files
-  if (dafChanged || dafGone.size || Object.values(m.dafs || {}).some((d) => d.action !== 'ship')) {
+  // berakhot english in the index comes from the berakhot book, so a withheld or stripped berakhot book also means a rebuild from dist
+  const berakhotSlug = (() => {
+    try { return JSON.parse(fs.readFileSync(path.join(root, 'texts', 'names.json'), 'utf8')).books?.Berakhot; } catch (e) { return null; }
+  })();
+  const berakhotBookCut = !!berakhotSlug && (m.books[berakhotSlug]?.action || 'withhold') !== 'ship';
+  if (dafChanged || dafGone.size || berakhotBookCut || Object.values(m.dafs || {}).some((d) => d.action !== 'ship')) {
     const tr = loadTractates(dist);
     writeIndex(buildIndex(tr, { lang: 'en' }), path.join(tdir, 'search-en'));
     writeIndex(buildIndex(tr), path.join(tdir, 'search'));
