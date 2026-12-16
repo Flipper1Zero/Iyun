@@ -17,7 +17,7 @@ This page is the starting point for current development. It is an index, not a c
 | Item | State |
 | --- | --- |
 | Maintenance PRs | Merged; main `8da6b54` passed [all nine CI jobs](https://github.com/Flipper1Zero/Iyun/actions/runs/49238859628). Not deployed during maintenance. |
-| Live version, feature flags and library verification | Not rechecked during maintenance. See the [dated deployment record](archive/STATUS.md#deployment-state-read-this-first) for previous checks. |
+| Live version, feature flags and library verification | Checked live on 2026-12-16 after deploy run 49874699490 (`f3eaa8c`): service worker `v270-v3-storage-safe`, sheet questions, co-teachers and grades off, classrooms on, upload routes closed. Details and what was not checked are in the [backlog](BACKLOG.md). Earlier checks are in the [dated deployment record](archive/STATUS.md#deployment-state-read-this-first). |
 | Real device and human editorial review | No new checks or approvals during maintenance. |
 
 Only update live status after checking the live site.
