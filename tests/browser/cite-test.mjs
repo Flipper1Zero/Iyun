@@ -195,9 +195,22 @@ try {
   ok('"hilchos shabbos" puts the Mishneh Torah laws of Shabbos first', (await firstBook('hilchos shabbos'))[0] === 'Hilchos Shabbos');
   ok('"orach chaim" puts the Shulchan Arukh volume first', /Orach Chayim/.test((await firstBook('orach chaim'))[0] || ''));
   ok('"שולחן ערוך" puts the Shulchan Arukh first', (await firstBook('שולחן ערוך'))[0] === 'Shulchan Arukh');
+  const chumash = await firstBook('chumash');
+  ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishit', 'Shemot', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
+  ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishit');
+  // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
+  for (const q of ['chovos halevavos', 'chofetz chaim']) {
+    await search(q);
+    await page.waitForTimeout(1500);
+    const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
+    ok('"' + q + '" says it is not in the library yet', /not in the library yet/.test(line), line);
+    const rows = await page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
+    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot/.test(t)), JSON.stringify(rows));
+  }
   for (const [q, href] of [
     ['rambam teshuva 3', 'book.html?name=Mishneh%20Torah%2C%20Repentance&category=Library&group=&ref=3'],
     ['orach chaim 1', 'book.html?name=Shulchan%20Arukh%2C%20Orach%20Chayim&category=Library&group=&ref=1'],
+    ['shulchan aruch oc 1', 'book.html?name=Shulchan%20Arukh%2C%20Orach%20Chayim&category=Library&group=&ref=1'],
     // a weekly portion opens the chumash where it starts
     ['vayigash', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=44&seg=18'],
     ['פרשת לך לך', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=12&seg=1'],

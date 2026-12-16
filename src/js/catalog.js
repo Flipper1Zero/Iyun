@@ -1330,10 +1330,10 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
   // search names for works people call by another name (ml-24), the first name stays the one shown
   ["Likutei Amarim","Tanya","Likkutei Amarim","תניא","ליקוטי אמרים"],
   ["Shulchan Arukh","שולחן ערוך"],
-  ["Shulchan Arukh, Orach Chayim","Orach Chayim","Orach Chaim","Shulchan Aruch Orach Chaim","Shulchan Arukh Orach Chayim","OC","אורח חיים","שולחן ערוך אורח חיים"],
-  ["Shulchan Arukh, Yoreh De'ah","Yoreh Deah","Yoreh De'ah","Shulchan Aruch Yoreh Deah","YD","יורה דעה","שולחן ערוך יורה דעה"],
-  ["Shulchan Arukh, Even HaEzer","Even HaEzer","Even Haezer","Shulchan Aruch Even Haezer","EH","אבן העזר","שולחן ערוך אבן העזר"],
-  ["Shulchan Arukh, Choshen Mishpat","Choshen Mishpat","Chosen Mishpat","Shulchan Aruch Choshen Mishpat","CM","חושן משפט","שולחן ערוך חושן משפט"]
+  ["Shulchan Arukh, Orach Chayim","Shulchan Aruch OC","Shulchan Arukh OC","Orach Chayim","Orach Chaim","Shulchan Aruch Orach Chaim","Shulchan Arukh Orach Chayim","OC","אורח חיים","שולחן ערוך אורח חיים"],
+  ["Shulchan Arukh, Yoreh De'ah","Shulchan Aruch YD","Shulchan Arukh YD","Yoreh Deah","Yoreh De'ah","Shulchan Aruch Yoreh Deah","YD","יורה דעה","שולחן ערוך יורה דעה"],
+  ["Shulchan Arukh, Even HaEzer","Shulchan Aruch EH","Shulchan Arukh EH","Even HaEzer","Even Haezer","Shulchan Aruch Even Haezer","EH","אבן העזר","שולחן ערוך אבן העזר"],
+  ["Shulchan Arukh, Choshen Mishpat","Shulchan Aruch CM","Shulchan Arukh CM","Choshen Mishpat","Chosen Mishpat","Shulchan Aruch Choshen Mishpat","CM","חושן משפט","שולחן ערוך חושן משפט"]
 ];
   var exact = Object.create(null), aliases = Object.create(null);
   function key(s) { return String(s || '').trim().toLowerCase(); }

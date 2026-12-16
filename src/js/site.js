@@ -580,7 +580,15 @@
         processTerm: (t) => normalizeQuery(t) || null,
       });
       ms.addAll(
-        entries.map((x, i) => ({ id: i, name: x.name, he: x.he, cat: x.cat, group: x.group || '', aliases: titleTerms(x.name) }))
+        entries.map((x, i) => ({
+          id: i,
+          name: x.name,
+          he: x.he,
+          cat: x.cat,
+          // the five books are also found as chumash, and onkelos is read inside them (ml-48), kept on the group so all five rank alike and in order
+          group: (x.group || '') + (x.cat === 'Tanach' && x.group === 'Torah' ? ' Chumash Chumashim חומש Onkelos Onkeles אונקלוס' : ''),
+          aliases: titleTerms(x.name),
+        }))
       );
       searchIndex = ms;
       renderSearch();
@@ -744,6 +752,23 @@
       })
       .catch(() => {});
   }
+  // basic works the library does not have yet, so a search for one says so plainly instead of offering unrelated books (ml-52)
+  const MISSING_WORKS = [
+    ['Sifra', 'ספרא'],
+    ['Sifrei', 'Sifre', 'Sifrei Bamidbar', 'Sifrei Devarim', 'ספרי'],
+    ['Mekhilta deRabbi Yishmael', 'Mechilta deRabbi Yishmael', "Mekhilta d'Rabbi Yishmael", 'Mechilta Rabbi Yishmael', 'מכילתא דרבי ישמעאל'],
+    ['Zohar', 'Zohar HaKadosh', 'זוהר', 'זהר'],
+    ['Moreh Nevukhim', 'Moreh Nevuchim', 'Moreh Nevuchim', 'Guide for the Perplexed', 'Guide of the Perplexed', 'מורה נבוכים'],
+    ['Emunot veDeot', 'Emunos vDeos', 'Emunot vDeot', 'Emunos veDeos', 'אמונות ודעות'],
+    ['Chovot HaLevavot', 'Chovos HaLevavos', 'Chovos Halevovos', 'Duties of the Heart', 'חובות הלבבות'],
+    ['Chafetz Chaim', 'Chofetz Chaim', 'Chofetz Chayim', 'Sefer Chafetz Chaim', 'חפץ חיים', 'ספר חפץ חיים'],
+  ];
+  function missingWork(raw) {
+    const key = looseKey(raw);
+    if (!key) return null;
+    const w = MISSING_WORKS.find((names) => names.some((n) => looseKey(n) === key));
+    return w ? w[0] : null;
+  }
   function renderSearch() {
     const raw = $('searchInput').value.trim(),
       root = $('searchResults'),
@@ -759,13 +784,25 @@
       return;
     }
     const scope = $('homeSearchScope').value;
-    const hits = scope==='talmud' ? [] : findBooks(raw);
+    let hits = scope==='talmud' ? [] : findBooks(raw);
+    const missing = scope==='talmud' ? null : missingWork(raw);
+    if (missing) {
+      // only books that are about that work stay (a commentary on it, tikkunei zohar), the rest were loose matches
+      const key = looseKey(missing);
+      hits = hits.filter((x) => looseKey(x.name).includes(key));
+      const group = resultGroup('Not in the library');
+      const p = document.createElement('p');
+      p.className = 'search-missing';
+      p.textContent = showTitle(missing) + ' is not in the library yet.';
+      group.append(p);
+      root.append(group);
+    }
     // "berachos 46a", "ברכות מו ע״א" and the like go straight to the daf, this is the bavli (daf numbering), so it says so, and the other brachot books still show under books
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     else if (scope !== 'talmud' && !parashaJump(raw, run, root)) bookSectionJump(raw, run, root);
     $('searchHint').textContent =
-      scope==='talmud' || hits.length || jump ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
+      scope==='talmud' || hits.length || jump || missing ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {
       const books = resultGroup('Books');
       // several books can share a name (brachot is a mishnah, a talmud, a tosefta and a yerushalmi), so say which one in the title
