@@ -1479,8 +1479,8 @@ try {
     await page.waitForTimeout(500);
     const links = await page.$$eval('#status a', (a) => a.map((x) => x.getAttribute('href')));
     ok(
-      'a sheet that cannot be opened offers the way home and to Notes',
-      links.includes('index.html') && links.includes('notes.html'),
+      'a sheet that cannot be opened offers the way home and to writing a sheet',
+      links.includes('index.html') && links.includes('write.html'),
       links.join()
     );
     await ctx.close();

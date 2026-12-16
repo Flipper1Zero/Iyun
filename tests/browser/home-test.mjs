@@ -180,7 +180,7 @@ try {
   });
   ok('the Mishnah, Gemara and Torah cards use the three drawn icons, and all files load', maskLoaded.names.length === 3 && maskLoaded.sizes.every((w) => w > 0), JSON.stringify(maskLoaded));
   const tools = await page.$$eval('.tool use', (l) => l.map((u) => u.getAttribute('href')));
-  ok('every study tool has its own icon', tools.length === 8 && new Set(tools).size === 8, tools.join());
+  ok('every study tool has its own icon', tools.length === 6 && new Set(tools).size === 6, tools.join());
   ok('the gemara card has the three columns of a daf and Rashi script', (await page.locator('.daf-page .daf-tos, .daf-page .daf-gem, .daf-page .daf-ras').count()) >= 3);
   ok('the daf runs its commentary under the Gemara', (await page.locator('.daf-low').count()) === 2);
   await page.waitForFunction(() => document.querySelector('.daf-gem p').textContent.length > 120);
