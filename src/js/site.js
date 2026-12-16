@@ -306,11 +306,11 @@
     shabbat.setDate(shabbat.getDate() + ((6 - shabbat.getDay() + 7) % 7));
     const parasha = cal.parasha[localIsoDate(shabbat)];
     if (!parasha?.ref) return;
-    const m = /^(.*?)\s+(\d+)/.exec(parasha.ref);
+    const m = /^(.*?)\s+(\d+)(?::(\d+))?/.exec(parasha.ref);
     if (m) {
-      // straight to the text of the parasha: its first chapter in the chumash
+      // straight to the text of the parasha: its first verse in the chumash, which is mid-chapter for portions like vayigash (ml-58)
       const hit = window.IYUN_BOOK_CITE && window.IYUN_BOOK_CITE.parseBookCite(m[1] + ' ' + m[2], catalog, window.IYUN_DAF_JUMP);
-      if (hit) $('weeklyParasha').href = bookTarget(hit.name, hit.category, m[2], hit.group);
+      if (hit) $('weeklyParasha').href = bookTarget(hit.name, hit.category, m[2], hit.group) + (m[3] && m[3] !== '1' ? '&seg=' + m[3] : '');
       $('weeklyParasha').title = 'Weekly Parasha: ' + (parasha.name || parasha.ref);
     }
   }
@@ -621,7 +621,8 @@
         boostDocument: (id) => (entries[id].parent ? 0.7 : 1),
       };
       let r = searchIndex.search(q, { ...opt, combineWith: 'AND' });
-      if (!r.length) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
+      // any-word matching is only a fallback for a short title, a phrase of three or more words with no title match is a text search, so loose title hits would only be noise
+      if (!r.length && q.trim().split(/\s+/).length <= 2) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
       const key = looseKey(q);
       return r
         .slice(0, 55)
