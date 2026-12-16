@@ -5,8 +5,8 @@ import zlib from 'node:zlib';
 
 const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
-export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log }) {
-  async function call(op, params = {}, method = 'GET', body) {
+export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, keyWaitMs = 5000 }) {
+  async function call(op, params = {}, method = 'GET', body, waitForKey = false) {
     const url = base + '/__release?' + new URLSearchParams({ op, ...params });
     for (let attempt = 0; ; attempt++) {
       let response;
@@ -16,12 +16,17 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
         if (attempt >= 4) throw e;
       }
       if (response?.ok) return response.json();
+      // a freshly set upload secret can take a few seconds to reach every Worker instance, until then the route answers 404
+      if (waitForKey && response?.status === 404 && attempt < 12) {
+        await new Promise((resolve) => setTimeout(resolve, keyWaitMs));
+        continue;
+      }
       if (response && ((response.status !== 429 && response.status < 500) || attempt >= 4))
         throw Error('Release ' + op + ': HTTP ' + response.status);
       await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
     }
   }
-  const current = (await call('active')).release;
+  const current = (await call('active', {}, 'GET', undefined, true)).release;
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
     throw Error('Staged manifest id mismatch');
