@@ -250,7 +250,8 @@ try {
   unavailableCount += await p.$$eval('.book-button.unavailable', (x) => x.length);
   ok(
     'titles missing from the open dataset are marked, not dead ends',
-    unavailableCount === 6,
+    // 6 titles the dataset never had, plus 7 shelf names found missing in the v3 shelf sweep (Iggeret Hashabbat, Kochvei Ohr, Shuvah Yisrael, Toras Habayis, Kitzur Shulchan Aruch Yalkut Yosef, Maadanei Yom Tov, Lev Hachamim) that used to open unrelated books
+    unavailableCount === 13,
     'marked: ' + unavailableCount
   );
   await p.click('#libraryTabs button:has-text("Halacha")');

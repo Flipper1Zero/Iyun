@@ -177,9 +177,12 @@
     B.goSegment(found[foundPos]);
     $('findCount').textContent = foundPos + 1 + ' / ' + found.length + ' lines';
   }
+  var findOpener = null,
+    commentOpener = null;
   function openFind() {
     var bar = $('findBar');
     if (!bar) return;
+    if (bar.hidden) findOpener = document.activeElement;
     bar.hidden = false;
     $('findInput').focus();
     $('findInput').select();
@@ -187,7 +190,9 @@
   function closeFind() {
     var bar = $('findBar');
     if (!bar) return;
+    var wasOpen = !bar.hidden;
     bar.hidden = true;
+    if (wasOpen && window.IYUN_SHELL) window.IYUN_SHELL.focusBack(bar, findOpener, $('findToggle'));
     clearFind();
     $('findInput').value = '';
   }
@@ -346,6 +351,7 @@
   function openComments() {
     var p = $('commentPanel');
     if (!p) return;
+    if (p.hidden) commentOpener = document.activeElement;
     p.hidden = false;
     document.body.classList.add('comment-open'); // the text moves over so the panel does not sit on it (book.css)
     $('commentToggle').setAttribute('aria-expanded', 'true');
@@ -354,7 +360,9 @@
   function closeComments() {
     var p = $('commentPanel');
     if (!p) return;
+    var wasOpen = !p.hidden;
     p.hidden = true;
+    if (wasOpen && window.IYUN_SHELL) window.IYUN_SHELL.focusBack(p, commentOpener, $('commentToggle'));
     document.body.classList.remove('comment-open');
     if ($('commentToggle')) $('commentToggle').setAttribute('aria-expanded', 'false');
   }

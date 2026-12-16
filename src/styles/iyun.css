@@ -2736,3 +2736,10 @@ body.iy[data-theme=light] .hero {
 body.iy[data-theme=light] .search {
   background: #fff;
 }
+
+/* a list of rows written as ul/li (reference page), the links keep their own role b/c a role on the link itself hid it from screen readers as a link (ml-69) */
+body.iy ul.full-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

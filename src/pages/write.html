@@ -38,6 +38,7 @@
         <button class="btn secondary" id="wrRedo" type="button" aria-label="Redo">Redo</button>
         <button class="btn secondary" id="wrPassages" type="button">Add collected passages</button>
         <button class="btn secondary" id="wrShare" type="button">Copy share link</button>
+        <button class="btn secondary" id="wrPublish" type="button">Publish…</button>
         <button class="btn secondary" id="wrSave" type="button">Save file</button>
         <button class="btn secondary" id="wrOpen" type="button">Open file</button>
         <button class="btn secondary" id="wrPrint" type="button">Print</button>
@@ -45,6 +46,12 @@
         <input id="wrFile" type="file" accept=".json,application/json" hidden />
         <span id="wrStatus" class="small muted" role="status" aria-live="polite"></span>
       </div>
+      <form id="wrCite" class="wr-cite" novalidate>
+        <label for="wrCiteInput">Add a source by its reference</label>
+        <input id="wrCiteInput" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Bereishit 1:1, Berakhot 2a" />
+        <button class="btn secondary" type="submit">Add source</button>
+        <span id="wrCiteNote" class="small muted" role="status" aria-live="polite"></span>
+      </form>
       <p id="wrBanner" class="wr-banner small" hidden>
         This sheet was opened from a link.
         <button class="btn secondary" id="wrRestore" type="button">Back to my own sheet</button>
@@ -54,9 +61,10 @@
       <div id="wrDoc" class="wr-doc" aria-label="Sheet"></div>
       <p class="small muted wr-help">
         Type <kbd>/</kbd> at the start of a line to choose a heading, list, quote or divider.
-        <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> moves a block, <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes.
+        <span class="kbd-hint"><kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> moves a block, <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes.</span>
         Your sheet saves in this browser as you type; the share link holds the whole sheet inside the
-        address, so nothing is uploaded and no account is needed.
+        address, so nothing is uploaded and no account is needed. <strong>Publish…</strong> moves the sheet
+        to the Source sheet on the Notes page, where a signed-in account can publish a public link.
       </p>
       <div id="wrMenu" class="wr-menu" role="listbox" aria-label="Block types" hidden></div>
     </main>

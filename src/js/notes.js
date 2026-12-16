@@ -141,14 +141,52 @@
     });
     return out;
   }
+  // notes on a phrase of the daf live in their own store (phrase-notes.js), they are listed here too so every note is in one place
+  function collectPhraseNotes() {
+    var out = [],
+      all = read(PNOTES_KEY, {});
+    if (!all || typeof all !== 'object' || Array.isArray(all)) return out;
+    Object.keys(all).forEach(function (id) {
+      if (!Array.isArray(all[id])) return;
+      var d = dafLabel(id);
+      all[id].forEach(function (n) {
+        if (!n || typeof n.id !== 'string' || typeof n.text !== 'string' || !n.text.trim()) return;
+        var quote = typeof n.quote === 'string' ? n.quote.trim() : '';
+        out.push({
+          kind: 'Phrase note',
+          key: PNOTES_KEY + '#' + n.id,
+          dafId: id,
+          phraseId: n.id,
+          label: d.name + ' ' + d.daf + (quote ? ': ' + (quote.length > 60 ? quote.slice(0, 60) + '…' : quote) : ''),
+          text: n.text,
+          href: 'gemara.html?tractate=' + encodeURIComponent(d.name) + '&daf=' + encodeURIComponent(d.daf),
+        });
+      });
+    });
+    return out;
+  }
+  function findPhrase(all, note) {
+    var list = Array.isArray(all[note.dafId]) ? all[note.dafId] : [];
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === note.phraseId) return { list: list, index: i };
+    return null;
+  }
   function collectNotes() {
     return collectBookNotes()
       .concat(collectDafNotes())
+      .concat(collectPhraseNotes())
       .sort(function (a, b) {
         return a.label.localeCompare(b.label, undefined, { numeric: true });
       });
   }
   function saveNote(note, text) {
+    if (note.phraseId) {
+      var all = read(PNOTES_KEY, {}),
+        at = findPhrase(all, note);
+      if (!at) return;
+      at.list[at.index].text = text.slice(0, 2000);
+      at.list[at.index].updated = Date.now();
+      return write(PNOTES_KEY, all);
+    }
     if (note.dafId) {
       var dafNotes = read(DAF_NOTES_KEY, {});
       dafNotes[note.dafId] = text;
@@ -156,6 +194,14 @@
     } else write(note.key, text);
   }
   function removeNote(note) {
+    if (note.phraseId) {
+      var all = read(PNOTES_KEY, {}),
+        at = findPhrase(all, note);
+      if (!at) return true;
+      at.list.splice(at.index, 1);
+      if (!at.list.length) delete all[note.dafId];
+      return write(PNOTES_KEY, all);
+    }
     if (note.dafId) {
       var dafNotes = read(DAF_NOTES_KEY, {});
       delete dafNotes[note.dafId];
@@ -205,7 +251,7 @@
     });
     var title = el('a', 'grow');
     title.href = note.href;
-    title.textContent = note.label + (note.kind === 'Draft' ? ' (draft)' : '');
+    title.textContent = note.label + (note.kind === 'Draft' ? ' (draft)' : note.kind === 'Phrase note' ? ' (phrase note)' : '');
     title.style.fontWeight = '600';
     var del = el('button', 'btn secondary', 'Delete');
     del.type = 'button';
@@ -252,6 +298,8 @@
       ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
     $('empty').hidden = notes.length > 0;
+    // nothing to add to a sheet until there is a note (ml-64)
+    $('addSelected').parentElement.hidden = !notes.length;
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
     });
@@ -486,7 +534,7 @@
         el(
           'p',
           'muted small',
-          'The draft is empty. Add passages by selecting text in the reader and choosing Add to sheet, or add notes and text blocks here.'
+          'The draft is empty. Add passages with + Sheet in the reader (or select text and choose Add to sheet), or add notes and text blocks here.'
         )
       );
     blocks.forEach(function (b, i) {

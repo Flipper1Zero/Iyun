@@ -181,6 +181,11 @@
     addCommentaries(rows, fmt, myGen);
   }
 
+  // simanim, not chapters: the shulchan arukh, the tur, the works laid out on them and responsa number their sections by siman (ml-63)
+  function sectionWord(rec) {
+    var t = rec.title || '';
+    return document.body.dataset.family === 'responsa' || /Shulchan Ar[uo]kh|Shulchan Aruch|^Tur\b(?! HaArokh)|Arba'?ah Turim|Mishnah Berurah|Ar[uo]kh HaShulchan|Aruch HaShulchan/.test(t) ? ' סימן ' : ' פרק ';
+  }
   // title line: the hebrew name and chapter, as on a printed title page
   function renderHeading(rec) {
     var h1 = $('bookTitle'),
@@ -193,7 +198,7 @@
       he
         ? he +
             (numeric
-              ? (document.body.dataset.family === 'responsa' ? ' סימן ' : ' פרק ') +
+              ? sectionWord(rec) +
                 heNum(Number(B.section))
               : ' ' + B.section)
         : B.displayName + ' ' + B.section
@@ -320,7 +325,8 @@
   // highlights the row for the line that book.js has selected
   function markActiveRow() {
     root.querySelectorAll('.bk-row').forEach(function (r) {
-      r.classList.toggle('active', Number(r.dataset.segment) === B.active);
+      // a row is only marked once the reader picks a line (or a link names one), so the highlight never looks like a choice nobody made (ml-64)
+      r.classList.toggle('active', B.picked && Number(r.dataset.segment) === B.active);
     });
   }
   // hides the english column when the translation box is unticked
@@ -330,6 +336,14 @@
 
   window.addEventListener('iyun:book-loaded', layout);
   window.addEventListener('iyun:book-segment', markActiveRow);
+  // a tap anywhere on a line picks it, the english side and the space between words included, not only a hebrew word (ml-64)
+  root.addEventListener('click', function (e) {
+    var row = e.target.closest && e.target.closest('.bk-row');
+    if (!row || !row.dataset.segment || e.target.closest('.word, a, button, input, select, textarea, label')) return;
+    if (String(window.getSelection ? window.getSelection() : '').trim()) return;
+    var i = Number(row.dataset.segment);
+    if (Number.isInteger(i) && (i !== B.active || !B.picked)) B.goSegment(i);
+  });
   // book.js calls render() again when the nikud checkbox changes, which replaces the verses
   new MutationObserver(function () {
     if (root.querySelector(':scope > .verse')) layout();

@@ -1145,3 +1145,22 @@ body.iy .iy-menu .iy-menu-out:hover {
     transform-origin: top right;
   }
 }
+
+/* folder volumes carry long names ("First Fruits and other Gifts to Priests Outside the Sanctuary"), so they get wide rows that wrap, english on the left and hebrew under it */
+body.iy .detail-grid.volumes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+
+body.iy .detail-grid.volumes a {
+  text-align: start;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.volume-he {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}

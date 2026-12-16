@@ -136,7 +136,10 @@
   // yerushalmi is reached through the talmud tab's bavli/yerushalmi switch, not its own tab
   const tabs = Object.keys(catalog).filter((x) => x !== 'Talmud Yerushalmi');
   // a plain press on library starts at the first section, b/c remembering the last tab sent people back to talmud after they had left it, only a category tile or a #library=name link picks another one
+  let libraryOpener = null,
+    searchOpener = null;
   function openLibrary(cat) {
+    if ($('library').hidden) libraryOpener = document.activeElement;
     category = cat || tabs[0] || 'Tanach';
     selected = null;
     $('library').hidden = false;
@@ -146,8 +149,10 @@
   }
   function closeLibrary() {
     if (/^#library/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    const wasOpen = !$('library').hidden;
     $('library').hidden = true;
     document.body.style.overflow = '';
+    if (wasOpen) window.IYUN_SHELL?.focusBack($('library'), libraryOpener);
   }
   function renderTabs() {
     $('libraryTabs').replaceChildren();
@@ -165,6 +170,14 @@
       };
       $('libraryTabs').append(b);
     });
+    // on a phone the strip scrolls sideways, so the chosen tab is brought into it rather than left past the edge (ml-62), only the strip scrolls, never the page
+    const strip = $('libraryTabs'),
+      on = strip.querySelector('.active');
+    if (on && strip.scrollWidth > strip.clientWidth) {
+      const left = on.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
+      if (left < strip.scrollLeft || left + on.offsetWidth > strip.scrollLeft + strip.clientWidth)
+        strip.scrollLeft = left - (strip.clientWidth - on.offsetWidth) / 2;
+    }
   }
   let groupsWidth = 0;
   window.addEventListener('resize', () => {
@@ -363,14 +376,14 @@
     return { detail, edition, sections, note };
   }
   // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
-  function sectionBlock(part, book, group, directory, checklist) {
+  function sectionBlock(part, book, group, directory, checklist, he) {
     const block = document.createElement('section');
     block.className = 'detail-section';
     const h = document.createElement('h3');
     h.textContent = part.name;
     block.append(h);
     const grid = document.createElement('div');
-    grid.className = 'detail-grid';
+    grid.className = 'detail-grid' + (directory ? ' volumes' : '');
     const tractate =
       !directory && category === 'Talmud' && progress ? progress.titleFor(book) : null;
     part.refs.forEach((ref) => {
@@ -393,7 +406,8 @@
           : bookTarget(book, category, ref, group);
         if (learned) cell.setAttribute('aria-label', ref + ', learned');
       }
-      cell.textContent = ref;
+      if (directory) window.IYUN_NAV.fillVolume(cell, ref, book, he);
+      else cell.textContent = ref;
       cell.classList.toggle('learned', learned);
       grid.append(cell);
     });
@@ -467,7 +481,7 @@
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
           ...result.groups.map((part) =>
-            sectionBlock(part, book, group, result.directory, checklist)
+            sectionBlock(part, book, group, result.directory, checklist, result.he)
           )
         );
       drawSections(false);
@@ -495,6 +509,7 @@
   window.IYUN_OPEN_LIBRARY = (cat) => openLibrary(cat);
   // the card grows out of the box it was opened from (the home page's search bar) instead of appearing from nowhere
   function openSearch(q, origin) {
+    if ($('siteSearch').hidden) searchOpener = document.activeElement;
     $('siteSearch').hidden = false;
     if (typeof q === 'string') $('searchInput').value = q;
     renderSearch();
@@ -521,8 +536,10 @@
     $('searchInput').focus();
   }
   function closeSearch() {
+    const wasOpen = !$('siteSearch').hidden;
     $('siteSearch').hidden = true;
     $('searchInput').value = '';
+    if (wasOpen) window.IYUN_SHELL?.focusBack($('siteSearch'), searchOpener);
   }
   $('searchClose').onclick = closeSearch;
   $('homeSearchScope').addEventListener('change',renderSearch);

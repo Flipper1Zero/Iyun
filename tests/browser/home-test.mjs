@@ -211,6 +211,7 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   ok('closing the search leaves the home box empty', (await page.inputValue('#heroInput')) === '', await page.inputValue('#heroInput'));
+  ok('closing the search puts focus back in the home box', (await page.evaluate(() => document.activeElement?.id)) === 'heroInput', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
   for (const tab of ['Tanach', 'Talmud', 'Halacha']) {
@@ -261,6 +262,7 @@ try {
   await page.click('#libraryTabs button:has-text("Talmud")');
   ok('the Talmud tab can be opened', (await activeTab()) === 'Talmud');
   await page.click('#menuClose');
+  ok('closing the library puts focus back on the button that opened it', (await page.evaluate(() => document.activeElement?.id)) === 'browseAll', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('.iy-head a[href="index.html#library"]');
   await page.waitForSelector('#library:not([hidden])');
   ok('pressing Library in the header starts at the first section, not the last one', (await activeTab()) === 'Tanach', await activeTab());
@@ -284,6 +286,25 @@ try {
   await page.click('#readerMenuToggle');
   await page.waitForSelector('.reader-library:not([hidden])');
   ok('in the Gemara reader the library opens on Talmud', (await readerTab()) === 'Talmud', await readerTab());
+  // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(BASE + '/index.html#library=Halacha');
+  await page.waitForSelector('.book-button');
+  const tabSeen = await page.evaluate(() => { const s = document.getElementById('libraryTabs'), a = s.querySelector('.active').getBoundingClientRect(), r = s.getBoundingClientRect(); return a.left >= r.left - 1 && a.right <= r.right + 1; });
+  ok('on a phone the chosen library tab is in view in the tab strip', tabSeen);
+  await page.evaluate(() => [...document.querySelectorAll('.book-button')].find((b) => b.textContent.trim().startsWith('Mishneh Torah')).click());
+  await page.waitForSelector('.detail-grid.volumes a');
+  const mt = await page.evaluate(() => ({
+    heads: [...document.querySelectorAll('.detail-section h3')].map((h) => h.textContent),
+    first: document.querySelector('.detail-grid.volumes a span')?.textContent,
+    teshuvah: [...document.querySelectorAll('.detail-grid.volumes a')].some((a) => a.firstChild.textContent === 'Repentance'),
+    he: !!document.querySelector('.detail-grid.volumes .volume-he[lang="he"]'),
+    spill: [...document.querySelectorAll('.detail-grid.volumes a')].filter((a) => a.scrollWidth > a.clientWidth + 1).length,
+  }));
+  ok('the Mishneh Torah folder is split into its books', mt.heads.length >= 14 && mt.heads.includes('Sefer Madda') && mt.heads.includes('Sefer Shoftim'), mt.heads.join());
+  ok('its volumes drop the repeated "Mishneh Torah," in front', !!mt.teshuvah && !/^Mishneh Torah/.test(mt.first || ''), mt.first);
+  ok('its volumes show their Hebrew titles', mt.he);
+  ok('no volume name spills out of its tile on a phone', mt.spill === 0, String(mt.spill));
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {

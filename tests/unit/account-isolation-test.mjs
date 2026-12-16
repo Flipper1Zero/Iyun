@@ -709,5 +709,64 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   await c.signIn('x','y');
   ok('repeated sign-in does not duplicate the sync timer', b.timers.length===1);
 }
+// X04: a change made on this device after its last sync survives a reload instead of being replaced by the older server copy
+{
+  const server = { 'iyun.book.berakhot.2a.notes': 'first note', 'iyun.sheet.draft': [{ t: 'old block' }] };
+  const stateful = (o) => {
+    if ((o.method || 'GET') === 'PUT') {
+      const { key, value } = JSON.parse(o.body);
+      server[key] = value;
+      return { ok: true, value };
+    }
+    return { items: Object.entries(server).map(([key, value]) => ({ key, value })) };
+  };
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+  const st = {};
+  const first = browser(st, { stateReply: stateful });
+  await first.cloud().ready;
+  first.setMe(A);
+  await first.cloud().signIn('x', 'y');
+  await tick();
+  ok('first sync brings the note down and remembers what it saw', st['iyun.book.berakhot.2a.notes'] === '"first note"' && /user-a/.test(st['iyun.cloud.synced'] || ''));
+  // the note is deleted and the draft cleared, then the page reloads before the next sync round
+  st['iyun.book.berakhot.2a.notes'] = '';
+  st['iyun.sheet.draft'] = '[]';
+  const second = browser(st, { stateReply: stateful });
+  await second.cloud().ready;
+  second.setMe(A);
+  await second.cloud().signIn('x', 'y');
+  await tick();
+  ok('a note deleted just before a reload stays deleted', st['iyun.book.berakhot.2a.notes'] === '' && server['iyun.book.berakhot.2a.notes'] === '');
+  ok('a draft cleared just before a reload stays cleared', st['iyun.sheet.draft'] === '[]' && Array.isArray(server['iyun.sheet.draft']) && server['iyun.sheet.draft'].length === 0);
+  // another device writes a note, this device has not touched it, so the new server copy comes down as before
+  server['iyun.book.berakhot.2a.notes'] = 'written on the phone';
+  const third = browser(st, { stateReply: stateful });
+  await third.cloud().ready;
+  third.setMe(A);
+  await third.cloud().signIn('x', 'y');
+  await tick();
+  ok('an untouched key still takes the newer server copy', st['iyun.book.berakhot.2a.notes'] === '"written on the phone"');
+  // both sides changed: the server copy wins and this device's version is kept aside, not lost
+  st['iyun.book.berakhot.2a.notes'] = 'edited on the laptop';
+  server['iyun.book.berakhot.2a.notes'] = 'edited on the phone again';
+  const fourth = browser(st, { stateReply: stateful });
+  await fourth.cloud().ready;
+  fourth.setMe(A);
+  await fourth.cloud().signIn('x', 'y');
+  await tick();
+  const kept = JSON.parse(st['iyun.cloud.kept'] || '{}');
+  ok('when both sides changed the server copy wins', st['iyun.book.berakhot.2a.notes'] === '"edited on the phone again"');
+  ok('and this device\'s version is kept aside', kept['iyun.book.berakhot.2a.notes']?.raw === 'edited on the laptop');
+  ok('the sync records are never uploaded', !('iyun.cloud.synced' in server) && !('iyun.cloud.kept' in server));
+  // another account on the same browser does not use A's sync record
+  server['iyun.sheet.draft'] = [{ t: 'B draft' }];
+  st['iyun.sheet.draft'] = '[]';
+  const fifth = browser(st, { stateReply: stateful });
+  await fifth.cloud().ready;
+  fifth.setMe(B);
+  await fifth.cloud().signIn('x', 'y');
+  await tick();
+  ok('a different account ignores the previous account\'s sync record', st['iyun.sheet.draft'] === '[{"t":"B draft"}]' && !/user-a/.test(st['iyun.cloud.synced'] || ''));
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
