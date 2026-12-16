@@ -598,11 +598,12 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
   padding: 1px 12px;
   transform: scaleY(1.18);
 }
+/* where you are reading, in the interface blue and not a category color, so it never reads as a statement */
 .pk-opener.xl-active {
-  background: transparent;
   text-decoration: underline;
-  text-decoration-color: #3FABFF;
-  text-underline-offset: 0.12em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
 }
 
 /* rashi and tosafot: rashi script, with the opening words (dibur hamatchil) in bold square script */

@@ -299,8 +299,13 @@
       '</svg>';
     var word = el('span', 'pk-word');
     var opener = el('span', 'pk-opener', prefs.nikud ? D.perekFirstWord : strip(D.perekFirstWord));
-    opener.dataset.range = '0';
-    opener.style.setProperty('--fill', catById('question').fill);
+    // the opener belongs to the first reviewed range when there is one, its role comes from that range and is never assumed
+    var defaults = DEFMARKS[D.id];
+    if (defaults && defaults.ranges && defaults.ranges.length) {
+      opener.dataset.range = '0';
+      var openerCat = catById(defaults.ranges[0].cat);
+      if (openerCat) opener.title = openerCat.label;
+    }
     word.appendChild(opener);
     frame.appendChild(word);
     wrap.appendChild(frame);

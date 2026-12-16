@@ -521,6 +521,8 @@ jobs:
         run: npm run test:print
       - name: The daf reader does not wait for its files in a line
         run: npm run test:dafload
+      - name: Stale seeded marks go, learner marks stay, the opener is clean
+        run: npm run test:stale-marks
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional
