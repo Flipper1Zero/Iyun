@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -32,6 +32,7 @@ class Bucket {
         for (const [key, value] of Object.entries(row.httpMetadata || {}))
           headers.set(key.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase()), value);
       },
+      arrayBuffer: async () => row.bytes.buffer.slice(row.bytes.byteOffset, row.bytes.byteOffset + row.bytes.byteLength),
       text: async () => new TextDecoder().decode(row.bytes),
       json: async () => JSON.parse(new TextDecoder().decode(row.bytes)),
     };
@@ -301,6 +302,91 @@ try {
     await review('review', { key: 'late-draft.json' }, 'PUT', '{"dapim":{}}');
     assert.equal(slept.length, 3);
     assert.ok(await live.get('private/review/annotations/late-draft.json'));
+  }
+  // a deploy that changes one file sends one file, the rest are copied from the live release inside the bucket (a whole release took 20 min to send b4 this)
+  {
+    const extra = Array.from({ length: 25 }, (_, n) => 'texts/b/carry-' + n + '.json');
+    const shared = (over = {}) => fixture('carry', extra, { ...plain, ...over });
+    const one = shared(), two = shared({ 'index.html': 'a new home page' });
+    await upload(one);
+    const lines = [], puts = [], carries = [];
+    const watching = async (url, init) => {
+      const q = new URL(url).searchParams;
+      if (q.get('op') === 'file' && init?.method === 'PUT') puts.push(q.get('key'));
+      if (q.get('op') === 'carry') carries.push(JSON.parse(init.body).keys.length);
+      return request(url, init);
+    };
+    await upload(two, { fetcher: watching, log: (m) => lines.push(m) });
+    assert.equal((await activeRelease(live)).manifest.release, id(two));
+    assert.deepEqual(puts, ['index.html'], 'only the changed file is sent');
+    assert.ok(lines.some((m) => /^carried \d+ of \d+ files from the live release, 1 to send$/.test(m)), lines.join('|'));
+    assert.ok(carries.length > 1 && carries.every((n) => n <= 10), 'small batches: ' + carries.join());
+    assert.equal(carries.reduce((a, b) => a + b, 0), two.manifest.files.length, 'every file is offered once');
+    // the copy is the same file, still gzip, and the public route serves it
+    const served = await page('/texts/b/carry-3.json');
+    assert.equal(served.status, 200);
+    assert.equal(served.headers.get('content-encoding'), 'gzip');
+    assert.equal(gunzipSync(Buffer.from(await served.arrayBuffer())).toString(), 'carry:texts/b/carry-3.json');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/index.html')).arrayBuffer())).toString(), 'a new home page');
+    assert.equal(live.objects.get('__release/' + id(two) + '/files/texts/b/carry-3.json').customMetadata.sha256, hash(enc.encode('carry:texts/b/carry-3.json')));
+
+    // the route itself: only the live release is a source, only files that are really unchanged are copied, bad bodies are refused, a repeat is harmless
+    const post = (rel, body, key = 'fixture-key') => request(host + '/__release?op=carry&release=' + rel, { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: JSON.stringify(body) });
+    const three = shared({ 'index.html': 'a third home page', 'sw.js': 'new worker' });
+    await stageManifest(live, three.manifest);
+    assert.equal((await post(id(three), { from: id(one), keys: ['book.html'] })).status, 409, 'a release that is not live is not a source');
+    assert.equal((await post(id(three), { from: id(two), keys: ['book.html', 'index.html', 'sw.js'] }, 'wrong')).status, 404);
+    assert.deepEqual(await (await post(id(three), { from: id(two), keys: ['book.html', 'index.html', 'sw.js'] })).json(), { carried: ['book.html'], missing: ['index.html', 'sw.js'] });
+    assert.deepEqual(await (await post(id(three), { from: id(two), keys: ['book.html'] })).json(), { carried: ['book.html'], missing: [] }, 'a repeat changes nothing');
+    assert.equal((await post(id(three), { from: id(two), keys: ['not-in-release.html'] })).status, 400);
+    assert.equal((await post(id(three), { from: id(two), keys: Array.from({ length: 21 }, () => 'book.html') })).status, 400);
+    assert.equal((await post(id(three), { from: id(two), keys: 'book.html' })).status, 400);
+    assert.equal((await post(id(three), { keys: ['book.html'] })).status, 400);
+    assert.equal((await post('nope', { from: id(two), keys: ['book.html'] })).status, 400);
+    assert.equal((await request(host + '/__release?op=carry&release=' + id(three), { headers: { authorization: 'Bearer fixture-key' } })).status, 400, 'GET is not a carry');
+
+    // a damaged copy in the live release (wrong bytes, or wrong recorded checksum) is not carried, it comes back as missing and gets sent the normal way
+    const rows = (n) => live.objects.get('__release/' + id(two) + '/files/texts/b/carry-' + n + '.json');
+    rows(5).bytes = gzipSync(enc.encode('not what the manifest says'));
+    rows(5).size = rows(5).bytes.length;
+    rows(5).customMetadata = { ...rows(5).customMetadata, storedBytes: String(rows(5).size) };
+    rows(6).customMetadata = { ...rows(6).customMetadata, sha256: '0'.repeat(64) };
+    const damaged = await (await post(id(three), { from: id(two), keys: ['texts/b/carry-4.json', 'texts/b/carry-5.json', 'texts/b/carry-6.json'] })).json();
+    assert.deepEqual(damaged, { carried: ['texts/b/carry-4.json'], missing: ['texts/b/carry-5.json', 'texts/b/carry-6.json'] });
+    assert.equal(live.objects.has('__release/' + id(three) + '/files/texts/b/carry-5.json'), false, 'nothing damaged was copied');
+
+    // a release that was only partly carried can not go live
+    await assert.rejects(activateRelease(live, id(three), id(two)), /incomplete/);
+    assert.equal((await activeRelease(live)).manifest.release, id(two));
+    // and a full upload of that same release (damaged files included) does go live, copies and sent files side by side
+    await upload(three);
+    assert.equal((await activeRelease(live)).manifest.release, id(three));
+    assert.equal(gunzipSync(Buffer.from(await (await page('/sw.js')).arrayBuffer())).toString(), 'new worker');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/texts/b/carry-5.json')).arrayBuffer())).toString(), 'carry:texts/b/carry-5.json');
+
+    // nothing live yet means nothing to copy from, no carry calls at all
+    const ops = [];
+    const stub = async (url, init) => {
+      const op = new URL(url).searchParams.get('op');
+      ops.push(op);
+      if (op === 'active') return Response.json({ release: null });
+      if (op === 'manifest' || op === 'activate') return Response.json({ release: id(one) });
+      return Response.json(init?.method === 'PUT' ? { ok: true } : { present: false });
+    };
+    await uploadRelease({ base: host, key: 'k', dist: tmp, release: one.manifest, fetcher: stub, log() {} });
+    assert.ok(!ops.includes('carry'), ops.join());
+    assert.equal(ops.filter((o) => o === 'file').length, 2 * one.manifest.files.length, 'a first release sends every file');
+
+    // a carry that fails for real is not hidden, nothing gets activated
+    const before = (await activeRelease(live)).manifest.release;
+    const broken = shared({ 'index.html': 'broken carry' });
+    await assert.rejects(upload(broken, { sleep, fetcher: async (url, init) => (new URL(url).searchParams.get('op') === 'carry' ? new Response('no', { status: 500 }) : request(url, init)) }), /Release carry: HTTP 500/);
+    assert.equal((await activeRelease(live)).manifest.release, before);
+    // a late upload key (bare 404) on a carry is waited out like every other call
+    slept.length = 0;
+    await upload(broken, { sleep, fetcher: rejecting('carry', 3) });
+    assert.equal((await activeRelease(live)).manifest.release, id(broken));
+    assert.equal(slept.length, 3);
   }
   live.objects.delete('__release/active.json');
   assert.equal((await page('/legacy-only.html')).status, 500);

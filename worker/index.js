@@ -4,7 +4,7 @@ import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
 import reviewAccess from './review-access.js';
-import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
+import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, carryFiles, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 import { edgePlan, readEdge, writeEdge } from './release-edge.js';
 const { isSyncKey } = stateKeys;
 import shiur from '../src/js/shiur.js';
@@ -1666,6 +1666,13 @@ async function releaseUpload(req, env) {
     const type = TYPES[key.split('.').pop().toLowerCase()] || 'application/octet-stream';
     await stageFile(env.SITE, id, key, await readReleaseBody(req), type, params.get('enc') || undefined);
     return json(200, { ok: true });
+  }
+  // copy files the active release already holds, so a deploy only sends what changed, a small batch b/c every file is 3 or 4 bucket calls and one request has a call limit
+  if (op === 'carry' && req.method === 'POST') {
+    const data = await readReleaseJSON(req, 64 * 1024);
+    if (!data || typeof data.from !== 'string' || !Array.isArray(data.keys) || data.keys.length > 20 || !data.keys.every((k) => typeof k === 'string'))
+      return fail(400, 'Invalid carry body.');
+    return json(200, await carryFiles(env.SITE, id, data.from, data.keys));
   }
   // draft annotation files for reviewers go to private storage, outside any release, the static route refuses private/
   if (op === 'review' && req.method === 'PUT') {

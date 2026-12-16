@@ -9,6 +9,8 @@ const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000;
 // the deploy job itself stops at 90 min and the build + deploy take about 10 of those, a release of 8675 files took over 30 min at 2 uploads at a time (7800 done when a 30 min deadline cut it off), so the deadline has to leave room for that
 const REQUEST_TIMEOUT = 180000, DEADLINE = 60 * 60000, CONCURRENCY = 4;
+// files per carry req, the worker does 3 or 4 bucket calls for each and one req can only make so many
+const CARRY_BATCH = 10;
 
 export function releaseClient({ base, key, fetcher = fetch, log = () => {}, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now, deadlineMs = DEADLINE, requestTimeoutMs = REQUEST_TIMEOUT }) {
   const deadline = now() + deadlineMs;
@@ -64,10 +66,27 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
     throw Error('Staged manifest id mismatch');
+  // most files dont change between deploys, so the worker copies those from the live release inside the bucket and only the rest are sent, with nothing live yet there is nothing to copy from
+  let carried = 0, files = release.files;
+  if (current) {
+    const batches = [], left = [];
+    for (let i = 0; i < files.length; i += CARRY_BATCH) batches.push(files.slice(i, i + CARRY_BATCH).map((f) => f.path));
+    let at = 0;
+    await Promise.all(Array.from({ length: concurrency }, async () => {
+      while (at < batches.length) {
+        const res = await call('carry', { release: id }, 'POST', JSON.stringify({ from: current, keys: batches[at++] }));
+        carried += res.carried.length;
+        left.push(...res.missing);
+      }
+    }));
+    const need = new Set(left);
+    files = files.filter((f) => need.has(f.path));
+    log('carried ' + carried + ' of ' + release.files.length + ' files from the live release, ' + files.length + ' to send');
+  }
   let next = 0, sent = 0, skipped = 0, bytes = 0;
   await Promise.all(Array.from({ length: concurrency }, async () => {
-    while (next < release.files.length) {
-      const file = release.files[next++], params = { release: id, key: file.path };
+    while (next < files.length) {
+      const file = files[next++], params = { release: id, key: file.path };
       if ((await call('file', params)).present) skipped++;
       else {
         const raw = fs.readFileSync(path.join(dist, file.path));
@@ -76,10 +95,10 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
         sent++;
         bytes += body.length;
       }
-      if ((sent + skipped) % 200 === 0) log(sent + skipped + '/' + release.files.length);
+      if ((sent + skipped) % 200 === 0) log(sent + skipped + '/' + files.length);
     }
   }));
   const result = await call('activate', { release: id }, 'POST', JSON.stringify({ expectedCurrent: current }));
   if (result.release !== id) throw Error('Release activation mismatch');
-  log('activated', id, 'uploaded', sent, 'skipped', skipped, 'MB sent', (bytes / 1e6).toFixed(1));
+  log('activated', id, 'carried', carried, 'uploaded', sent, 'skipped', skipped, 'MB sent', (bytes / 1e6).toFixed(1));
 }
