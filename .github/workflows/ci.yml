@@ -272,6 +272,8 @@ jobs:
           name: smoke-screenshots-1
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-2:
     needs: library
@@ -340,6 +342,8 @@ jobs:
           name: smoke-screenshots-2
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-3:
     needs: library
@@ -390,6 +394,8 @@ jobs:
           name: smoke-screenshots-3
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-4:
     needs: library
@@ -482,6 +488,8 @@ jobs:
           name: smoke-screenshots-4
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-5:
     needs: library
@@ -550,6 +558,8 @@ jobs:
           name: smoke-screenshots-5
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   # the one required check, its name stays build so branch protection keeps working
   build:
