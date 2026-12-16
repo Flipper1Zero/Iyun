@@ -793,9 +793,9 @@ body.control-hidden .xlation {
 }
 .xl-expand {
   appearance: none;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--chrome-edge, var(--rule));
   background: var(--chrome);
-  color: var(--accent);
+  color: var(--chrome-ink);
   border-radius: 6px;
   padding: 5px 8px;
   cursor: pointer;
