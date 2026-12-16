@@ -787,6 +787,25 @@ try {
     await one.context.close();
     await two.context.close();
   }
+  // ml-59: continue learning offers whichever was opened last, a book or a daf
+  console.log('Continue learning after a book and then a daf');
+  {
+    const { context, page } = await newPage();
+    const bookSaved = (ref) =>
+      page.waitForFunction((r) => window.IYUN_PROGRESS?.history?.()[0]?.kind === 'book' && window.IYUN_PROGRESS.history()[0].ref === r, ref, { timeout: 20000 });
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=44');
+    await bookSaved('44');
+    await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=11a');
+    await page.waitForFunction(() => window.IYUN_READER && document.getElementById('amudChecklist').children.length > 0);
+    await page.goto(BASE + '/index.html');
+    const card = page.locator('#resumeSlot .resume-card');
+    ok('the daf opened last is offered, not the book before it', (await card.getAttribute('href')) === 'gemara.html?tractate=Shabbat&daf=11a', await card.getAttribute('href'));
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=45');
+    await bookSaved('45');
+    await page.goto(BASE + '/index.html');
+    ok('and a book opened after it takes its place', /^book\.html\?name=Genesis/.test((await card.getAttribute('href')) || ''), await card.getAttribute('href'));
+    await context.close();
+  }
   ok('no script errors on any page', errors.length === 0, errors.join(' | '));
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);

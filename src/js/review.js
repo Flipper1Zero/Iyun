@@ -60,6 +60,21 @@
       return r.json();
     });
   }
+  // drafts are not in the public site, a preview build still has the file, otherwise the server hands it only to accounts on the reviewer list
+  function loadDraft(slug) {
+    return fetchJson('annotations/' + slug + '.json').catch(function () {
+      return fetch('/api/review/drafts/' + encodeURIComponent(slug) + '.json', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+      }).then(function (r) {
+        if (r.status === 401) throw Error('Sign in with a reviewer account to load drafts.');
+        if (r.status === 403)
+          throw Error('This account is not on the reviewer list yet. Ask the maintainers to add it.');
+        if (!r.ok) throw Error('No draft for this daf.');
+        return r.json();
+      });
+    });
+  }
   // looking at the progress is open to everyone; checking a daf and signing it off needs an account
   var signedIn = new Promise(function (resolve) {
     var C = window.IYUN_CLOUD;
@@ -291,7 +306,7 @@
     Promise.all([
       loadScript('annotation-data.js'),
       textLoad,
-      fetchJson('annotations/' + t.slug + '.json'),
+      loadDraft(t.slug),
     ])
       .then(function (res) {
         var daf = res[1].filter(function (d) {

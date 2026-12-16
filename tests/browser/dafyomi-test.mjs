@@ -406,6 +406,18 @@ try {
   await page.reload();
   await page.waitForSelector('#shnayimWorkspace:not([hidden])', {timeout:15000});
   ok('weekly reading progress persists', await firstReading.isChecked());
+  ok('a portion that starts a chapter opens the reader at the chapter', /&ref=35$/.test(await page.getAttribute('#shnayimReader', 'href')), await page.getAttribute('#shnayimReader', 'href'));
+  // ml-58: a portion that starts mid-chapter (ki tisa, exodus 30:11) opens the reader at its own first verse
+  {
+    const kc = await browser.newContext({ serviceWorkers: 'block' });
+    const kp = await kc.newPage();
+    await kp.clock.install({ time: new Date('2026-03-03T12:00:00') });
+    await kp.goto(BASE + '/daf-yomi.html');
+    await kp.waitForSelector('#shnayimWorkspace:not([hidden])', { timeout: 15000 });
+    const href = await kp.getAttribute('#shnayimReader', 'href');
+    ok('a portion that starts mid-chapter opens the reader at its first verse', (await kp.textContent('#shnayimStatus')).includes('30:11') && /&ref=30&seg=11$/.test(href), href);
+    await kc.close();
+  }
   // daf yomi is reachable from the home page and from every page's top menu, also on a phone where the header text links fold away
   await page.goto(BASE + '/index.html');
   ok(

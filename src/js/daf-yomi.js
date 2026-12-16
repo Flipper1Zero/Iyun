@@ -532,7 +532,8 @@
     }
     function draw(){
       const c=all.find(x=>x.chapter===+select.value)||all[0];
-      $('shnayimReader').href='book.html?name='+encodeURIComponent(range.book)+'&category=Tanach&ref='+c.chapter;
+      // ml-58: the reader opens at the portion's own first verse in this chapter (vayigash starts at 44:18, not 44:1)
+      $('shnayimReader').href='book.html?name='+encodeURIComponent(range.book)+'&category=Tanach&ref='+c.chapter+(c.verses[0]&&c.verses[0].number>1?'&seg='+c.verses[0].number:'');
       $('shnayimVerses').replaceChildren(...c.verses.map(v=>{
         const id=prefix+c.chapter+':'+v.number;
         if(!Array.isArray(saved[id])) saved[id]=[false,false,false];

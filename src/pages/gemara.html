@@ -336,7 +336,17 @@
           <div class="daf-bottom" id="dafBottom" dir="rtl" lang="he"></div>
         </div>
 
-        <button class="fab-annotate" id="fabAnnotate" title="Markup">A</button>
+        <button
+          class="fab-annotate"
+          id="fabAnnotate"
+          type="button"
+          aria-label="Argument map"
+          aria-pressed="false"
+          aria-keyshortcuts="S"
+          title="Argument map and markup, on or off (S)"
+        >
+          <span class="fab-glyph" aria-hidden="true">A</span><span class="fab-label">Map</span>
+        </button>
         <button class="golem-fab" id="golemFab" type="button" title="Search this daf" aria-label="Search this daf" aria-pressed="false">
           <svg
             viewBox="0 0 28 28"
@@ -481,7 +491,7 @@
             ><span>Tosafos</span><input type="checkbox" id="showTosafot" checked
           /></label>
           <label class="row switch-row"
-            ><span>Markup toolbar (highlights, notes)</span><input type="checkbox" id="showMarkbar"
+            ><span>Argument map and markup toolbar</span><input type="checkbox" id="showMarkbar"
           /></label>
           <label class="row switch-row" id="showMarginsRow" hidden
             ><span>Ein Mishpat and Masoret</span><input type="checkbox" id="showMargins"
@@ -554,7 +564,7 @@
           <p>
             <strong>Shortcuts:</strong> <kbd>←</kbd>/<kbd>→</kbd> step translation ·
             <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> jump to daf
-            · <kbd>b</kbd> bookmark · <kbd>l</kbd> mark the amud learned · <kbd>d</kbd> dictionary
+            · <kbd>b</kbd> bookmark · <kbd>s</kbd> argument map on or off · <kbd>l</kbd> mark the amud learned · <kbd>d</kbd> dictionary
             for the first word of the phrase being read
           </p>
         </section>
@@ -575,11 +585,11 @@
         class="xl-expand"
         id="xlExpand"
         type="button"
-        aria-label="Expand translation"
+        aria-label="Show the whole translation"
         aria-expanded="false"
         hidden
       >
-        Expand
+        More
       </button>
       <button class="xl-chev" id="xlNext" title="Next phrase" aria-label="Next phrase">›</button>
     </div>
@@ -592,12 +602,13 @@
     </div>
 
     <div class="markbar" id="markbar">
-      <div class="mb-modes" id="mbModes" role="group" aria-label="Scope">
-        <button data-mode="all" class="active">All</button>
-        <button data-mode="single">Single</button>
-        <button data-mode="multiple">Multiple</button>
-        <button class="mb-clear" id="mbClear" type="button" hidden>Clear</button>
+      <div class="mb-modes" id="mbModes" role="radiogroup" aria-label="Which argument ranges show">
+        <button type="button" role="radio" data-mode="all" class="active" aria-checked="true">All</button>
+        <button type="button" role="radio" data-mode="single" aria-checked="false" tabindex="-1">Single</button>
+        <button type="button" role="radio" data-mode="multiple" aria-checked="false" tabindex="-1">Multiple</button>
       </div>
+      <button class="mb-clear" id="mbClear" type="button" hidden>Clear</button>
+      <span class="mb-empty" id="mbEmpty" role="status" hidden>No reviewed argument map for this amud yet</span>
       <div class="mb-cats" id="mbCats"></div>
       <div class="hl-bar" id="hlBar" role="group" aria-label="Highlighter">
         <button
@@ -664,7 +675,7 @@
           Highlight
         </button>
         <span class="mb-name" id="mbName"></span>
-        <button class="mb-close" id="mbClose" title="Close" aria-label="Close markup bar">✕</button>
+        <button class="mb-close" id="mbClose" title="Turn the argument map off" aria-label="Turn the argument map off">✕</button>
       </div>
     </div>
 

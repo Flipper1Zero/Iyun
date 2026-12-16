@@ -1054,7 +1054,13 @@ try {
       const t = document.querySelector('.xl-text');
       const range = document.createRange();
       range.selectNodeContents(t);
-      const hit = [...range.getClientRects()].filter(
+      // lines past the three-line cap are clipped by the strip and not on screen, so only the visible part of each line counts
+      const box = t.getBoundingClientRect();
+      const hit = [...range.getClientRects()]
+        .map((x) => ({ left: Math.max(x.left, box.left), right: Math.min(x.right, box.right), top: Math.max(x.top, box.top), bottom: Math.min(x.bottom, box.bottom) }))
+        .map((x) => ({ ...x, width: x.right - x.left, height: x.bottom - x.top }))
+        .filter((x) => x.height > 1)
+        .filter(
         (x) =>
           x.width > 2 &&
           Math.min(x.right, fab.right) - Math.max(x.left, fab.left) > 1 &&

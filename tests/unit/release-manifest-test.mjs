@@ -80,6 +80,7 @@ assert.deepEqual(checks, [
   { path: 'annotations/draft.json', status: 404 },
   { path: 'texts/daf-shards/shabbat/withheld.json', status: 404 },
   { path: 'texts/chapters/withheld.json', status: 404 },
+  { path: 'private/review/annotations/berakhot.json', status: 404 },
 ]);
 const response = (status) => async () => ({ status });
 assert.equal(await checkHost('https://example.test', checks[1], response(200)), null);
