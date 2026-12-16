@@ -165,9 +165,19 @@ try {
     method: 'PUT', headers: { authorization: 'Bearer fixture-key', 'content-length': String(64*1024*1024) }, body: 'short'
   });
   assert.equal(oversized.status, 413);
+  // the upload secret can reach the Worker a moment late, so the first call waits out a 404 but a key that stays wrong still fails
+  let lateCalls = 0;
+  const late = async (url, init) => (++lateCalls < 3 ? new Response('Not found', { status: 404 }) : request(url, init));
+  await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: secondRelease.manifest, fetcher: late, log() {}, keyWaitMs: 1 });
+  assert.ok(lateCalls > 3);
+  await assert.rejects(
+    uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: secondRelease.manifest, fetcher: async () => new Response('Not found', { status: 404 }), log() {}, keyWaitMs: 1 }),
+    /HTTP 404/
+  );
   live.objects.delete('__release/active.json');
   assert.equal((await page('/legacy-only.html')).status, 500);
   assert.equal((await request(host + '/__upload?key=index.html', { headers: { authorization: 'Bearer fixture-key' } })).status, 500);
+
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
