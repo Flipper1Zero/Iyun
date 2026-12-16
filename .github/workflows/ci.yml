@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage
+        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
