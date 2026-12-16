@@ -264,6 +264,8 @@ const FIX = {
   "Me'ilah": 'Meilah',
   "Tosefta Ma'aserot": 'Tosefta Maasrot',
   'Tosefta Keilim Metzia': 'Tosefta Kelim Metzia',
+  // the lookup returned a mixed list (Sefer HaMitzvot, Etz Chaim) instead of the one edition (ml-66)
+  'Sefer Yetzirah (Gra Version)': 'Sefer Yetzirah Gra Version',
 };
 for (const [q, t] of Object.entries(FIX)) {
   if (q in names) {
