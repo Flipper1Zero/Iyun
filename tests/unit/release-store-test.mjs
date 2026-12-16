@@ -165,7 +165,7 @@ try {
     method: 'PUT', headers: { authorization: 'Bearer fixture-key', 'content-length': String(64*1024*1024) }, body: 'short'
   });
   assert.equal(oversized.status, 413);
-  // the upload secret can reach the Worker a moment late, so the first call waits out a 404 but a key that stays wrong still fails
+  // the secret can reach the worker late, so the first req waits out a 404 but a key thats still wrong has to fail
   let lateCalls = 0;
   const late = async (url, init) => (++lateCalls < 3 ? new Response('Not found', { status: 404 }) : request(url, init));
   await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: secondRelease.manifest, fetcher: late, log() {}, keyWaitMs: 1 });

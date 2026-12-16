@@ -16,7 +16,7 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
         if (attempt >= 4) throw e;
       }
       if (response?.ok) return response.json();
-      // a freshly set upload secret can take a few seconds to reach every Worker instance, until then the route answers 404
+      // the secret was only just set, so it can take a few secs to reach every worker instance and the route answers 404 until then, wait it out on the first req (12 waits, keyWaitMs apart) instead of failing the whole deploy, a key thats still wrong after that has to fail w/ the 404 so a real bad key isnt hidden
       if (waitForKey && response?.status === 404 && attempt < 12) {
         await new Promise((resolve) => setTimeout(resolve, keyWaitMs));
         continue;
