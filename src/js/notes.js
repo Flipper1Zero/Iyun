@@ -298,6 +298,8 @@
       ? (shown.length!==notes.length ? shown.length + ' of ' : '') + plural(notes.length, 'note')
       : '';
     $('empty').hidden = notes.length > 0;
+    // nothing to add to a sheet until there is a note (ml-64)
+    $('addSelected').parentElement.hidden = !notes.length;
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
     });

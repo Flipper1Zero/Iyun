@@ -120,6 +120,11 @@ try {
   await third.waitForFunction(() => !document.querySelector('#list').textContent.includes('phrase note'));
   const left = await third.evaluate(() => [localStorage.getItem('iyun.daf.pnotes.v1'), localStorage.getItem('iyun.daf.notes')]);
   ok('deleting it here removes only the phrase note', left[0] === '{}' && /Plain daf note/.test(left[1]), left.join(' | '));
+  ok('with notes listed, the add-to-sheet button shows', await third.locator('#addSelected').isVisible());
+  third.once('dialog', (d) => d.accept());
+  await third.locator('#list > .card button:has-text("Delete")').first().click();
+  await third.waitForFunction(() => !document.querySelector('#list .card'));
+  ok('with no notes, the add-to-sheet button is gone', !(await third.locator('#addSelected').isVisible()));
   ok('no script errors with phrase notes', errors3.length === 0, errors3.join(' | '));
   await ctx3.close();
 } finally {

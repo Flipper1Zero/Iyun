@@ -179,3 +179,10 @@
     break-inside: avoid;
   }
 }
+
+/* keyboard shortcuts mean nothing on a touch screen with no keyboard (ml-64) */
+@media (hover: none) and (pointer: coarse) {
+  .kbd-hint {
+    display: none;
+  }
+}
