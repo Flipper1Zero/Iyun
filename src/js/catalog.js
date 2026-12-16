@@ -413,6 +413,7 @@ window.IYUN_CATALOG = {
         "Ma'arechet HaElokut",
         "Megaleh Amukot",
         "Mitpachat Sefarim",
+        "Sefer Yetzirah (Gra Version)",
         "Sha'ar HaGilgulim"
       ]
     }
