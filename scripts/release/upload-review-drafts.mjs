@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { releaseClient } from './upload-release.mjs';
 
 const require = createRequire(import.meta.url);
 const { isDraftFile } = require('../../worker/review-access.js');
@@ -32,17 +33,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error('Set SITE_URL and UPLOAD_KEY.');
     process.exit(1);
   }
+  // same client as the release upload, so a key that hasnt reached every worker instance yet is waited out the same way and a real error (like a 400) fails right away instead of being retried
+  const call = releaseClient({ base, key });
   let sent = 0;
   for (const f of draftFiles(dir)) {
-    const url = base + '/__release?' + new URLSearchParams({ op: 'review', key: f });
-    let ok = false;
-    for (let attempt = 0; attempt < 4 && !ok; attempt++) {
-      const r = await fetch(url, { method: 'PUT', headers: { authorization: 'Bearer ' + key }, body: fs.readFileSync(path.join(dir, f)) }).catch(() => null);
-      ok = !!r?.ok;
-      if (!ok) await new Promise((res) => setTimeout(res, 1000 * (attempt + 1)));
-    }
-    if (!ok) {
-      console.error('could not store the review copy of ' + f);
+    try {
+      await call('review', { key: f }, 'PUT', fs.readFileSync(path.join(dir, f)));
+    } catch (e) {
+      console.error('could not store the review copy of ' + f + ': ' + e.message);
       process.exit(1);
     }
     sent++;
