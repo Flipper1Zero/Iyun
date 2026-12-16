@@ -95,9 +95,10 @@ class User {
     return { status: r.status, json: j };
   }
   async signup() {
+    this.email = this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com';
     const r = await this.call('POST', 'auth/signup', {
       name: this.name,
-      email: this.name + Date.now() + Math.floor(Math.random() * 1e6) + '@example.com',
+      email: this.email,
       password: 'password-' + this.name,
       ageConfirmed: true,
     });
@@ -252,6 +253,22 @@ try {
     (await A.call('DELETE', 'sheets/' + sid)).status === 200 &&
       (await new User('anon5').call('GET', 'sheets/' + sid)).status === 404
   );
+
+  // a signed-out reporter can come back from new addresses, so only signed-in reports hide a sheet
+  {
+    const sid3 = (
+      await A.call('POST', 'sheets', { title: 'Open report sheet', blocks: [{ type: 'note', text: 'x' }] })
+    ).json.id;
+    const anonReport = await new User('anonR').call('POST', 'sheets/' + sid3 + '/report', { reason: 'signed-out-report' });
+    ok('a signed-out report is still accepted', anonReport.status === 200, JSON.stringify(anonReport));
+    await B.call('POST', 'sheets/' + sid3 + '/report', { reason: 'spam' });
+    await C.call('POST', 'sheets/' + sid3 + '/report', { reason: 'spam' });
+    ok(
+      'two signed-in reports and a signed-out one leave the sheet up',
+      (await new User('anonR2').call('GET', 'sheets/' + sid3)).status === 200
+    );
+    await A.call('DELETE', 'sheets/' + sid3);
+  }
 
   console.log('Groups, presence, live and room events');
   const room = (await A.call('POST', 'rooms', { name: 'Beit Test' })).json.room;
@@ -724,6 +741,50 @@ try {
       'the teacher can, and students can read it',
       (await T.call('POST', CR + 'messages', { body: 'read 2a tonight', ref: '' })).status ===
         201 && (await S1.call('GET', CR + 'messages')).json.messages.length === 1
+    );
+    // x01 / ml-1: a student cannot lead the class, so their name and place never reach classmates
+    ok(
+      'a student cannot share their place with the class (403)',
+      (await S1.call('POST', CR + 'live', { ref: 'Berakhot 2a', segment: 3 })).status === 403
+    );
+    await wait(300);
+    ok(
+      'and no classmate hears about it',
+      !S2.got('live', (d) => d.fromId === S1.id) && !T.got('live', (d) => d.fromId === S1.id)
+    );
+    ok(
+      'the teacher can share the place, and students follow it',
+      (await T.call('POST', CR + 'live', { ref: 'Berakhot 2a', segment: 4 })).status === 200 &&
+        (await wait(300), S1.got('live', (d) => d.fromId === T.id && d.segment === 4))
+    );
+    // x01 / ml-2: a class sheet a student wrote reaches classmates without the student's name
+    const ss = await S1.call('POST', 'sheets', {
+      title: 'My notes on 2a',
+      blocks: [{ type: 'note', text: 'student work' }],
+      roomId: cr.json.room.id,
+    });
+    const ssPath = 'sheets/' + ss.json.id;
+    const ssS2 = await S2.call('GET', ssPath),
+      ssT = await T.call('GET', ssPath),
+      ssS1 = await S1.call('GET', ssPath);
+    ok(
+      'a classmate opens a student class sheet with no author name',
+      ss.status === 201 && ssS2.status === 200 && ssS2.json.sheet.author === '' &&
+        !JSON.stringify(ssS2.json).includes(S1.name),
+      JSON.stringify(ssS2.json)
+    );
+    ok(
+      'the teacher and the author still see the name',
+      ssT.json.sheet.author === S1.name && ssS1.json.sheet.author === S1.name
+    );
+    const ts = await T.call('POST', 'sheets', {
+      title: 'Teacher sheet',
+      blocks: [{ type: 'note', text: 'from the rebbe' }],
+      roomId: cr.json.room.id,
+    });
+    ok(
+      "a teacher's class sheet keeps the teacher's name for students",
+      (await S2.call('GET', 'sheets/' + ts.json.id)).json.sheet.author === T.name
     );
     const q = (await S1.call('POST', CR + 'questions', { ref: 'Berakhot.2a', body: 'why here?' }))
       .json.question;
@@ -1279,8 +1340,84 @@ try {
       (await new User('anon7').call('GET', 'account/export')).status === 401
     );
   }
+  console.log('Join limit');
+  {
+    // existing users only from here on, b/c sign-ups share a small rate limit with account deletion below
+    let last = 0;
+    for (let i = 0; i < 21; i++) last = (await C.call('POST', 'rooms/join', { code: 'nope' + i })).status;
+    ok('guessing invite codes is limited', last === 429, 'status ' + last);
+  }
+  console.log('Reviewer drafts');
+  {
+    const admin = { authorization: 'Bearer ' + ADMIN },
+      adm = new User('adm-rev');
+    // against wrangler dev the drafts are only in private storage after an upload, the node server reads the repo folder
+    if (args['upload-key'])
+      await fetch(BASE + '/__release?op=review&key=berakhot.json', {
+        method: 'PUT',
+        headers: { authorization: 'Bearer ' + args['upload-key'], 'content-type': 'application/json' },
+        body: fs.readFileSync(path.join(root, 'annotations', 'berakhot.json')),
+      });
+    ok('signed out, drafts need an account', (await new User('anon-rev').call('GET', 'review/drafts/berakhot.json')).status === 401);
+    ok('the static route never serves the private drafts', (await fetch(BASE + '/private/review/annotations/berakhot.json')).status === 404);
+    ok('an account off the reviewer list is refused', (await C.call('GET', 'review/drafts/berakhot.json')).status === 403);
+    ok('and is told it is not a reviewer', (await C.call('GET', 'review/me')).json?.reviewer === false);
+    ok('the reviewer list is closed without the admin key', (await adm.call('GET', 'admin/reviewers')).status === 404);
+    ok('adding someone without the key does nothing', (await adm.call('POST', 'admin/reviewers', { email: C.email })).status === 404);
+    ok('an unknown email is refused', (await adm.call('POST', 'admin/reviewers', { email: 'nobody@example.test' }, admin)).status === 404);
+    ok('the admin adds a reviewer by email', (await adm.call('POST', 'admin/reviewers', { email: C.email }, admin)).status === 200);
+    const list = (await adm.call('GET', 'admin/reviewers', undefined, admin)).json?.reviewers || [];
+    ok('the admin list shows the reviewer', list.some((r) => r.email === C.email.toLowerCase()), JSON.stringify(list).slice(0, 120));
+    ok('the reviewer is told so', (await C.call('GET', 'review/me')).json?.reviewer === true);
+    const draft = await C.call('GET', 'review/drafts/berakhot.json');
+    ok('the reviewer loads a draft with its dapim', draft.status === 200 && !!draft.json?.dapim?.['2a'], 'status ' + draft.status);
+    ok('the index and ledger files are not drafts', (await C.call('GET', 'review/drafts/index.json')).status === 404);
+    ok('odd names are refused', (await C.call('GET', 'review/drafts/..%2Fusers.json')).status === 404);
+    ok('a missing tractate is 404', (await C.call('GET', 'review/drafts/no-such-tractate.json')).status === 404);
+    ok('the admin removes the reviewer', (await adm.call('DELETE', 'admin/reviewers', { email: C.email }, admin)).status === 200);
+    ok('and the draft is closed again', (await C.call('GET', 'review/drafts/berakhot.json')).status === 403);
+  }
+  console.log('Sync storage ceiling');
+  {
+    const put = (key, value) => B.call('PUT', 'state', { key, value });
+    const have = (await B.call('GET', 'state')).json.items.length;
+    // the stored count can include rows the sync list leaves out, so fill most of the way in bulk and then one at a time until the ceiling answers
+    const keys = Array.from({ length: stateKeys.MAX_KEYS - 10 - have }, (_, i) => 'iyun.test.q' + i);
+    for (let i = 0; i < keys.length; i += 50) await Promise.all(keys.slice(i, i + 50).map((k) => put(k, 1)));
+    let saved = keys.length + have,
+      over = null;
+    for (let i = 0; i < 20 && !over; i++) {
+      const r = await put('iyun.test.tail' + i, 1);
+      if (r.status === 200) saved++;
+      else over = r;
+    }
+    ok('keys save up to the ceiling', saved >= stateKeys.MAX_KEYS - 10 && saved <= stateKeys.MAX_KEYS, 'saved ' + saved);
+    ok('one key past the ceiling is refused with 413', over?.status === 413, JSON.stringify(over));
+    ok('a key already saved can still change', (await put('iyun.test.q0', 2)).status === 200);
+    const big = 'x'.repeat(149990),
+      fit = Math.floor(stateKeys.MAX_BYTES / (big.length + 2));
+    let status = 0;
+    for (let i = 0; i < fit; i += 10)
+      status = Math.max(...(await Promise.all(Array.from({ length: Math.min(10, fit - i) }, (_, j) => A.call('PUT', 'state', { key: 'iyun.test.big' + (i + j), value: big })))).map((r) => r.status));
+    ok('items up to the size ceiling save', status === 200, 'status ' + status);
+    const full = await A.call('PUT', 'state', { key: 'iyun.test.bigover', value: big });
+    ok('one more large item is refused with 413', full.status === 413, JSON.stringify(full).slice(0, 160));
+    let rate = 0;
+    for (let i = 0; i < stateKeys.MAX_SAVES && rate !== 429; i += 50)
+      rate = (await Promise.all(Array.from({ length: 50 }, () => put('iyun.test.q1', i)))).some((r) => r.status === 429) ? 429 : 200;
+    ok('saving faster than the limit gets 429', rate === 429, 'status ' + rate);
+  }
   // deleting an account needs the password and should take the user data with it
   console.log('Account deletion');
+  const reportedByBen = (
+    await A.call('POST', 'sheets', { title: 'Reported by Ben', blocks: [{ type: 'note', text: 'y' }] })
+  ).json.id;
+  await B.call('POST', 'sheets/' + reportedByBen + '/report', { reason: 'ben-report-reason' });
+  const adminReports = async () =>
+    JSON.stringify(
+      (await new User('adm2').call('GET', 'admin/reports', undefined, { authorization: 'Bearer ' + ADMIN })).json
+    );
+  ok('the report shows in the admin queue', (await adminReports()).includes('ben-report-reason'));
   ok(
     'wrong password does not delete',
     (await B.call('DELETE', 'account', { password: 'nope-nope' })).status === 401
@@ -1293,6 +1430,7 @@ try {
     (await B.call('DELETE', 'account', { password: 'password-ben' })).status === 200
   );
   ok('signed out afterwards', (await B.call('GET', 'auth/me')).json.user === null);
+  ok('their reports are gone from the admin queue', !(await adminReports()).includes('ben-report-reason'));
   ok('their sheet is gone', (await new User('anon6').call('GET', 'sheets/' + sid2)).status === 404);
   ok(
     'their messages are gone from the group',

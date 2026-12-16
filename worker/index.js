@@ -3,6 +3,7 @@ import progress from '../src/js/progress.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
+import reviewAccess from './review-access.js';
 import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 import { edgePlan, readEdge, writeEdge } from './release-edge.js';
 const { isSyncKey } = stateKeys;
@@ -338,11 +339,18 @@ async function api(req, env) {
     // hidden sheets stay visible to their author and to the admin
     if (row.hidden && !(me && me.id === row.user_id) && !adminOk(env, req))
       return fail(410, 'This sheet was hidden after reports and is waiting for review.');
+    // students in a class do not see each other's names, so a class sheet a student wrote carries no byline for classmates, its author, the class teachers and the admin still see it
+    const byline =
+      !row.room_id ||
+      (me && me.id === row.user_id) ||
+      adminOk(env, req) ||
+      !!(await isTeacher(env, row.room_id, row.user_id)) ||
+      !!(me && (await isTeacher(env, row.room_id, me.id)));
     return json(200, {
       sheet: {
         id: row.id,
         title: row.title,
-        author: row.name,
+        author: byline ? row.name : '',
         created_at: row.created_at,
         blocks: JSON.parse(row.body),
         hidden: !!row.hidden,
@@ -378,8 +386,10 @@ async function api(req, env) {
       await env.DB.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?')
         .bind(row.id)
         .run();
-      // three distinct reports hide the sheet until someone reviews it
-      await env.DB.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3')
+      // three distinct signed-in reports hide the sheet until someone reviews it, a signed-out report only goes to the admin queue b/c anyone can come back from three addresses
+      await env.DB.prepare(
+        "UPDATE sheets SET hidden=1 WHERE id=?1 AND (SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1 AND reporter LIKE 'u:%')>=3"
+      )
         .bind(row.id)
         .run();
     }
@@ -455,6 +465,29 @@ async function api(req, env) {
     else return fail(400, 'Action must be handled or delete.');
     return json(200, { ok: true });
   }
+  // the admin names reviewers by the email of an existing account, the list answers with names and emails b/c only the admin key reads it
+  if (p === '/api/admin/reviewers') {
+    if (!adminOk(env, req)) return fail(404, 'API route not found.');
+    if (m === 'GET')
+      return json(200, {
+        reviewers: (
+          await env.DB.prepare(
+            'SELECT u.name,u.email,r.added_at FROM reviewers r JOIN users u ON u.id=r.user_id ORDER BY r.added_at'
+          ).all()
+        ).results,
+      });
+    if (m !== 'POST' && m !== 'DELETE') return fail(405, 'Method not allowed.');
+    const d = await body(req),
+      email = String(d.email || '').trim().toLowerCase(),
+      row = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
+    if (!row) return fail(404, 'No account with that email.');
+    if (m === 'POST')
+      await env.DB.prepare('INSERT OR IGNORE INTO reviewers(user_id,added_at) VALUES(?,?)')
+        .bind(row.id, new Date().toISOString())
+        .run();
+    else await env.DB.prepare('DELETE FROM reviewers WHERE user_id=?').bind(row.id).run();
+    return json(200, { ok: true });
+  }
   if (p === '/api/admin/reports' && m === 'GET') {
     if (!adminOk(env, req)) return fail(404, 'API route not found.');
     const rows = (
@@ -492,6 +525,20 @@ async function api(req, env) {
   // everything below needs a signed-in user
   const u = await currentUser(env, req);
   if (!u) return fail(401, 'Sign in to use this feature.');
+  // x08/if-042: a reviewer loads draft ranges from private storage the deploy fills, the public site never carries them
+  if (p === '/api/review/me' && m === 'GET')
+    return json(200, { reviewer: !!(await env.DB.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').bind(u.id).first()) });
+  const draftMatch = /^\/api\/review\/drafts\/([^/]+)$/.exec(p);
+  if (draftMatch && m === 'GET') {
+    if (!(await env.DB.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').bind(u.id).first()))
+      return fail(403, 'This account is not on the reviewer list.');
+    if (!reviewAccess.isDraftFile(draftMatch[1])) return fail(404, 'No draft file with that name.');
+    const o = await env.SITE.get(reviewAccess.draftKey(draftMatch[1]));
+    if (!o) return fail(404, 'No draft file with that name.');
+    return new Response(o.body, {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', ...SECURITY },
+    });
+  }
   // everything the site holds about the signed-in user, as one json download, no password hash or salt
   if (p === '/api/account/export' && m === 'GET') {
     const all = async (sql) => (await env.DB.prepare(sql).bind(u.id).all()).results,
@@ -571,7 +618,17 @@ async function api(req, env) {
       for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
     });
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
+    // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
+    const reported = (
+      await env.DB.prepare('SELECT sheet_id FROM sheet_reports WHERE reporter=?').bind('u:' + u.id).all()
+    ).results.map((x) => x.sheet_id);
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM sheet_reports WHERE reporter=?').bind('u:' + u.id),
+      ...reported.map((sid) =>
+        env.DB.prepare(
+          'UPDATE sheets SET report_count=(SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1) WHERE id=?1'
+        ).bind(sid)
+      ),
       env.DB.prepare('DELETE FROM messages WHERE user_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
@@ -756,6 +813,15 @@ async function api(req, env) {
       key = d?.key;
     if (!isSyncKey(key)) return fail(400, 'Invalid state key.');
     if (JSON.stringify(d.value) === undefined) return fail(400, 'State item is too large.');
+    if (await limited(env, req, 'state', stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW, u.id))
+      return fail(429, 'Syncing too often. Try again in a few minutes.');
+    const usage = await env.DB.prepare(
+      'SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)),0) AS bytes FROM user_state WHERE user_id=? AND key<>?'
+    )
+      .bind(u.id, key)
+      .first();
+    const full = stateKeys.overQuota(usage || {}, JSON.stringify(d.value).length);
+    if (full) return fail(413, full);
     // progress and study cards get merged with the saved copy (see progress.js), everything else is replaced
     if (progress.isMergedKey(key)) {
       const saved = await saveMerged(env, u.id, key, d.value);
@@ -808,6 +874,9 @@ async function api(req, env) {
     return json(201, { room: { id, name, code, created_at: now, mode } });
   }
   if (p === '/api/rooms/join' && m === 'POST') {
+    // invite codes are short, so trying codes is limited per account
+    if (await limited(env, req, 'join', 20, 600e3, u.id))
+      return fail(429, 'Too many tries. Wait a few minutes and check the invite code.');
     const d = await body(req),
       room = await env.DB.prepare('SELECT * FROM rooms WHERE code=?')
         .bind(String(d.code || '').trim())
@@ -1213,6 +1282,13 @@ async function api(req, env) {
     }
     // tells every group member which passage the sender is reading
     if (sub === 'live' && m === 'POST') {
+      // in a closed class only a teacher leads, a student's position would carry their name to every classmate and move anyone following
+      if (
+        (await env.DB.prepare('SELECT mode FROM rooms WHERE id=?').bind(rid).first())?.mode ===
+          'class' &&
+        !(await isTeacher(env, rid, u.id))
+      )
+        return fail(403, 'Only the teacher can share the place in a class.');
       const d = await body(req),
         ref = String(d.ref || '').slice(0, 160),
         segment = Number(d.segment);
@@ -1461,6 +1537,8 @@ async function serveStatic(req, env, ctx) {
   }
   // keys starting with __ are reserved for internal routes like /__upload
   if (key.includes('..') || key.startsWith('__')) return new Response('Not found', { status: 404 });
+  // reviewer-only drafts live under private/, the api hands them out after its own checks, the static route never does
+  if (key.startsWith('private/')) return new Response('Not found', { status: 404 });
   const release = await activeRelease(env.SITE);
   const get = (name) => release
     ? releaseFile(env.SITE, release, name, { onlyIf: req.headers })
@@ -1587,6 +1665,14 @@ async function releaseUpload(req, env) {
     if (!key) return fail(400, 'Missing release file.');
     const type = TYPES[key.split('.').pop().toLowerCase()] || 'application/octet-stream';
     await stageFile(env.SITE, id, key, await readReleaseBody(req), type, params.get('enc') || undefined);
+    return json(200, { ok: true });
+  }
+  // draft annotation files for reviewers go to private storage, outside any release, the static route refuses private/
+  if (op === 'review' && req.method === 'PUT') {
+    if (!reviewAccess.isDraftFile(key)) return fail(400, 'Not a draft annotation file.');
+    await env.SITE.put(reviewAccess.draftKey(key), await readReleaseBody(req), {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
     return json(200, { ok: true });
   }
   if (op === 'activate' && req.method === 'POST') {

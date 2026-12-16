@@ -21,7 +21,7 @@ jobs:
     outputs:
       full: ${{ steps.scope.outputs.full }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
       - id: scope
@@ -46,14 +46,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Cache downloaded source files
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
@@ -67,14 +67,14 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage
+        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
       # saved even on failure so a retry doesn't re-download everything
       - name: Save downloaded source files (even if a later step fails)
         if: always()
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
@@ -90,7 +90,7 @@ jobs:
           time tar -I 'gzip -3' -cf "$RUNNER_TEMP/library.tar.gz" texts dist annotations/index.json annotations/review-state.json scripts/name-resolution.json
           stat -c 'Compressed library artifact: %s bytes' "$RUNNER_TEMP/library.tar.gz"
       - name: Upload the built library
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library.tar.gz
@@ -104,14 +104,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
@@ -214,21 +214,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -267,32 +267,34 @@ jobs:
         run: node tests/browser/runtime-audit.mjs
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-screenshots-1
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-2:
     needs: library
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -335,32 +337,34 @@ jobs:
         run: npm run test:notes
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-screenshots-2
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-3:
     needs: library
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -385,32 +389,34 @@ jobs:
         run: npm run test:themes
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-screenshots-3
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-4:
     needs: library
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -477,32 +483,34 @@ jobs:
         run: npm run test:punctuation
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-screenshots-4
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   browser-5:
     needs: library
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Download the built library
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: library
           path: ${{ runner.temp }}/library
       - name: Unpack the built library
         run: time tar -xzf "$RUNNER_TEMP/library/library.tar.gz"
       - name: Cache the Playwright browser
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu24-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -521,6 +529,8 @@ jobs:
         run: npm run test:print
       - name: The daf reader does not wait for its files in a line
         run: npm run test:dafload
+      - name: Stale seeded marks go, learner marks stay, the opener is clean
+        run: npm run test:stale-marks
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional
@@ -543,11 +553,13 @@ jobs:
         run: npm run test:tools
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-screenshots-5
           path: .smoke/
           if-no-files-found: ignore
+          # .smoke/ is a dot folder, which upload-artifact skips unless told
+          include-hidden-files: true
 
   # the one required check, its name stays build so branch protection keeps working
   build:

@@ -18,6 +18,8 @@ export function releaseChecks(manifest, sourceKeys) {
   }));
   for (const key of new Set(sourceKeys))
     if (knownText.test(key) && !expected.has(key)) checks.push({ path: key, status: 404 });
+  // the reviewer copies of the drafts sit under private/, which the static route must never serve
+  checks.push({ path: 'private/review/annotations/berakhot.json', status: 404 });
   return checks;
 }
 

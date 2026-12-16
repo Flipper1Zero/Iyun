@@ -76,8 +76,10 @@
   function showSheet(sheet) {
     document.title = sheet.title + ' · Iyun';
     $('title').textContent = sheet.title;
+    // a classmate's sheet comes without a name
     $('byline').textContent =
-      'By ' + sheet.author + ' · ' + new Date(sheet.created_at).toLocaleDateString();
+      (sheet.author ? 'By ' + sheet.author + ' · ' : sheet.classOnly ? 'By a student in ' + sheet.classOnly + ' · ' : '') +
+      new Date(sheet.created_at).toLocaleDateString();
     // a dedication and a class-only notice come before the sources
     var intro = [];
     if (sheet.dedication) intro.push(el('p', 'notice', sheet.dedication));

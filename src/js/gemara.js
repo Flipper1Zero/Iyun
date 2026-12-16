@@ -45,6 +45,16 @@
     readStored(LS_PREF)
   );
   prefs.activeCat = null; // a saved marking color shouldn't be active on reload
+  // cx-04: the map button now turns the argument colours off as well as the toolbar, so someone who already made their own marks keeps seeing them the first time
+  if (prefs.svtToggle !== 1) {
+    var ownMarks = readStored(LS_MARK) || {};
+    if (Object.keys(ownMarks).some(function (k) {
+      var e = ownMarks[k];
+      return e && !e.__seeded && Object.keys(e).length;
+    }))
+      prefs.markbarOpen = true;
+    prefs.svtToggle = 1;
+  }
   // on a phone the panel covers the whole page, so never bring it back open on load
   if (window.innerWidth <= 900) prefs.controlHidden = true;
   var LS_HL = 'iyun.daf.highlights.v1';
@@ -245,8 +255,17 @@
 
   function seedDefaultMarks() {
     var defaults = DEFMARKS[D.id];
-    if (!defaults) return;
     var mk = currentMarks();
+    if (!defaults) {
+      if (!mk.__seeded && !Object.prototype.hasOwnProperty.call(mk, '__seedVersion')) return;
+      Object.keys(mk.__seeded || {}).forEach(function (key) {
+        if (mk[key] === mk.__seeded[key]) delete mk[key];
+      });
+      delete mk.__seeded;
+      delete mk.__seedVersion;
+      saveMarks();
+      return;
+    }
     if (mk.__seedVersion === defaults.version) return;
     var suggested = {};
     tokens.forEach(function (tk) {
@@ -290,8 +309,13 @@
       '</svg>';
     var word = el('span', 'pk-word');
     var opener = el('span', 'pk-opener', prefs.nikud ? D.perekFirstWord : strip(D.perekFirstWord));
-    opener.dataset.range = '0';
-    opener.style.setProperty('--fill', catById('question').fill);
+    // the opener belongs to the first reviewed range when there is one, its role comes from that range and is never assumed
+    var defaults = DEFMARKS[D.id];
+    if (defaults && defaults.ranges && defaults.ranges.length) {
+      opener.dataset.range = '0';
+      var openerCat = catById(defaults.ranges[0].cat);
+      if (openerCat) opener.title = openerCat.label;
+    }
     word.appendChild(opener);
     frame.appendChild(word);
     wrap.appendChild(frame);
@@ -662,10 +686,17 @@
   function applyMode() {
     document.body.classList.remove('mode-all', 'mode-single', 'mode-multiple');
     document.body.classList.add('mode-' + prefs.mode);
+    // the modes only choose among ranges that came with the daf, an amud without any gets one honest line instead of buttons that do nothing
+    var hasMap = !!(DEFMARKS[D.id] && DEFMARKS[D.id].ranges && DEFMARKS[D.id].ranges.length);
+    R.mbModes.hidden = !hasMap;
+    $('mbEmpty').hidden = hasMap;
     Array.prototype.forEach.call(R.mbModes.querySelectorAll('button'), function (b) {
-      b.classList.toggle('active', b.dataset.mode === prefs.mode);
+      var on = b.dataset.mode === prefs.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
     });
-    $('mbClear').hidden = prefs.mode !== 'multiple';
+    $('mbClear').hidden = !hasMap || prefs.mode !== 'multiple';
     var visible = prefs.mode === 'single' ? [activeRangeId] : selectedRangeIds;
     Array.prototype.forEach.call(R.colMain.querySelectorAll('.w'), function (w) {
       if (w.dataset.cat && visible.indexOf(+w.dataset.range) >= 0) w.dataset.catActive = '1';
@@ -881,14 +912,30 @@
       renderXlation(false);
     }
   });
+  function chooseMode(mode) {
+    prefs.mode = mode;
+    savePrefs();
+    if (activeRangeId !== null) selectedRangeIds = [activeRangeId];
+    applyMode();
+  }
   Array.prototype.forEach.call(R.mbModes.querySelectorAll('button'), function (b) {
     if (!b.dataset.mode) return;
     b.addEventListener('click', function () {
-      prefs.mode = b.dataset.mode;
-      savePrefs();
-      if (activeRangeId !== null) selectedRangeIds = [activeRangeId];
-      applyMode();
+      chooseMode(b.dataset.mode);
     });
+  });
+  // a radio group moves with the arrow keys and keeps one tab stop
+  R.mbModes.addEventListener('keydown', function (e) {
+    var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!keys[e.key]) return;
+    var list = Array.prototype.slice.call(R.mbModes.querySelectorAll('button[data-mode]')),
+      at = list.findIndex(function (b) {
+        return b.dataset.mode === prefs.mode;
+      }),
+      next = list[(at + keys[e.key] + list.length) % list.length];
+    e.preventDefault();
+    chooseMode(next.dataset.mode);
+    next.focus();
   });
   $('mbClear').addEventListener('click', function () {
     selectedRangeIds = activeRangeId === null ? [] : [activeRangeId];
@@ -917,17 +964,29 @@
     return (D.rashi && D.rashi.some(has)) || (D.tosafot && D.tosafot.some(has));
   }
   // the markup toolbar and the translation strip used to open and close together, and both started open: on a short screen they covered a third of the text, now the strip stays (it is the phrase translation) and only the toolbar starts folded away
-  function toggleMarkbar(open) {
+  function toggleMarkbar(open, say) {
     prefs.markbarOpen = open;
     savePrefs();
     applyBars();
+    // the keyboard shortcut leaves focus where it was, so the new state is said out loud
+    var t = say && document.getElementById('toast');
+    if (t) {
+      t.textContent = open ? 'Argument map on' : 'Argument map off';
+      t.classList.add('show');
+      setTimeout(function () {
+        t.classList.remove('show');
+      }, 2000);
+    }
   }
   function applyBars() {
     R.markbar.style.display = ''; // shown or folded by the mb-collapsed class on the body (it starts folded, so there is no flash of the open toolbar)
     R.xlation.style.display = prefs.barOpen && dafHasTranslation() ? '' : 'none';
     R.fabAnnotate.setAttribute('aria-pressed', prefs.markbarOpen ? 'true' : 'false');
     document.body.classList.toggle('mb-collapsed', !prefs.markbarOpen);
+    // off means off: no toolbar and no argument colour on the daf, the button, the bar's close button and the settings switch all do the same
+    document.body.classList.toggle('svt-off', !prefs.markbarOpen);
     R.showMarkbar.checked = prefs.markbarOpen; // the toolbar's own close button and this switch stay in step
+    fitStrip();
   }
   R.showMarkbar.addEventListener('change', function () {
     toggleMarkbar(R.showMarkbar.checked);
@@ -954,13 +1013,19 @@
   function renderStrip(label, he, en, countText, noTransMsg, categories, credit, kind) {
     R.xlText.innerHTML = '';
     R.xlation.classList.remove('xlation-expanded');
-    R.xlExpand.hidden = !(en && en.length > 550);
+    R.xlExpand.hidden = true;
     R.xlExpand.setAttribute('aria-expanded', 'false');
-    R.xlExpand.textContent = 'Expand';
+    R.xlExpand.textContent = 'More';
     var meta = el('div', 'xl-meta');
     meta.appendChild(el('span', 'xl-label', label));
     if (countText) meta.appendChild(el('span', 'xl-count', countText));
-    if (credit) meta.appendChild(el('span', 'xl-source', credit));
+    // cx-07: the edition once, as a short link to the credits, the full attribution sits on the about page and in the tooltip
+    if (credit) {
+      var src = el('a', 'xl-source xl-prov', 'English · ' + shortCredit(credit));
+      src.href = 'about.html#credits';
+      src.title = String(credit);
+      meta.appendChild(src);
+    }
     (categories || []).forEach(function (cat) {
       var badge = el('span', 'xl-category', cat.label);
       badge.style.setProperty('--c', cat.color);
@@ -988,7 +1053,19 @@
       R.xlText.appendChild(english);
     }
     R.xlText.scrollTop = 0;
+    fitStrip();
   }
+  function shortCredit(credit) {
+    return String(credit)
+      .split(' · ')[0]
+      .replace(/ - English$/, '');
+  }
+  // the strip shows three lines, More opens the rest, so a long passage never covers the daf
+  function fitStrip() {
+    if (R.xlation.classList.contains('xlation-expanded')) return;
+    R.xlExpand.hidden = R.xlText.scrollHeight <= R.xlText.clientHeight + 2;
+  }
+  window.addEventListener('resize', fitStrip);
   // says where the english under the strip comes from, so a draft line is never mistaken for a reviewed one: the preset markup's own wording follows that daf's review status, the open translation names its edition
   function addProvenance(en, rangeId, credit) {
     var meta = R.xlText.querySelector('.xl-meta');
@@ -1017,11 +1094,9 @@
         cls = 'xl-prov xl-prov-draft';
       }
     } else if (credit) {
-      text =
-        'English · ' +
-        String(credit)
-          .split(' · ')[0]
-          .replace(/ - English$/, '');
+      // the strip already shows the edition as a link
+      if (meta.querySelector('.xl-source')) return;
+      text = 'English · ' + shortCredit(credit);
       title = credit;
       cls = 'xl-prov';
     } else {
@@ -1324,7 +1399,7 @@
   R.xlExpand.addEventListener('click', function () {
     var expanded = R.xlation.classList.toggle('xlation-expanded');
     R.xlExpand.setAttribute('aria-expanded', String(expanded));
-    R.xlExpand.textContent = expanded ? 'Collapse' : 'Expand';
+    R.xlExpand.textContent = expanded ? 'Less' : 'More';
   });
 
   function updateNav() {
@@ -2295,6 +2370,10 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
+    else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      toggleMarkbar(!prefs.markbarOpen, true);
+    }
     else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
       // keyboard route to the dictionary: the first word of the phrase being read
       var word = R.colMain && R.colMain.querySelector('.w[data-cat-active], .w.xl-active');

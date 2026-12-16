@@ -9,7 +9,9 @@ const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./src/js/progress.js');
 const budget = require('./worker/ai-budget.js');
-const { isSyncKey } = require('./worker/state-keys.js');
+const stateKeys = require('./worker/state-keys.js');
+const { isSyncKey, overQuota } = stateKeys;
+const reviewAccess = require('./worker/review-access.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
 const scrypt = promisify(crypto.scrypt),
@@ -43,6 +45,8 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE INDEX IF NOT EXISTS room_members_user_idx ON room_members(user_id)',
   // estimated ai spending per month in millionths of a dollar (same as migrations/0011_ai_spend.sql)
   'CREATE TABLE IF NOT EXISTS ai_spend(month TEXT PRIMARY KEY, micro INTEGER NOT NULL DEFAULT 0)',
+  // reviewers of the draft argument maps (same as migrations/0012_reviewers.sql)
+  'CREATE TABLE IF NOT EXISTS reviewers(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, added_at TEXT NOT NULL)',
   // private contact messages (same as migrations/0005_contact.sql)
   "CREATE TABLE IF NOT EXISTS contact_messages(id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,reply_to TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,handled INTEGER NOT NULL DEFAULT 0)",
   // shiur rooms + teacher tools (same tables as migrations/0003_shiur_assignments.sql)
@@ -390,11 +394,15 @@ async function api(req, res, url) {
   const contactAdmin = /^\/api\/admin\/contact\/([0-9a-f]{12,40})$/.exec(pathname);
   if (contactAdmin && method === 'POST') return handleContact(req, res, contactAdmin[1]);
   if (pathname === '/api/admin/reports' && method === 'GET') return listReports(req, res);
+  if (pathname === '/api/admin/reviewers') return adminReviewers(req, res, method);
   const adminSheetRoute = /^\/api\/admin\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (adminSheetRoute && method === 'POST') return moderateSheet(req, res, adminSheetRoute[1]);
 
   const u = requireUser(req, res);
   if (!u) return;
+  if (pathname === '/api/review/me' && method === 'GET') return send(res, 200, { reviewer: isReviewer(u.id) });
+  const draftRoute = /^\/api\/review\/drafts\/([^/]+)$/.exec(pathname);
+  if (draftRoute && method === 'GET') return readDraft(res, u, draftRoute[1]);
   if (pathname === '/api/account' && method === 'DELETE') return deleteAccount(req, res, u);
   if (pathname === '/api/account' && method === 'PATCH') return renameAccount(req, res, u);
   if (pathname === '/api/account/password' && method === 'POST') return changePassword(req, res, u);
@@ -517,11 +525,18 @@ function readSheet(req, res, id) {
     );
   if (row.hidden && !(me && me.id === row.user_id) && !adminOk(req))
     return error(res, 410, 'This sheet was hidden after reports and is waiting for review.');
+  // students in a class do not see each other's names, so a class sheet a student wrote carries no byline for classmates, its author, the class teachers and the admin still see it
+  const byline =
+    !row.room_id ||
+    (me && me.id === row.user_id) ||
+    adminOk(req) ||
+    !!roomTeacher(row.room_id, row.user_id) ||
+    !!(me && roomTeacher(row.room_id, me.id));
   return send(res, 200, {
     sheet: {
       id: row.id,
       title: row.title,
-      author: row.name,
+      author: byline ? row.name : '',
       created_at: row.created_at,
       blocks: JSON.parse(row.body),
       hidden: !!row.hidden,
@@ -533,7 +548,7 @@ function readSheet(req, res, id) {
   });
 }
 
-// anyone can report a sheet, three distinct reporters hide it until an admin reviews it
+// anyone can report a sheet, three distinct signed-in reporters hide it until an admin reviews it
 async function reportSheet(req, res, id) {
   const me = user(req),
     // signed-out reporters are keyed by a hashed ip, so one person can only report a sheet once
@@ -553,7 +568,10 @@ async function reportSheet(req, res, id) {
     .run(row.id, who, reason || '(no reason given)', new Date().toISOString());
   if (ins.changes) {
     db.prepare('UPDATE sheets SET report_count=report_count+1 WHERE id=?').run(row.id);
-    db.prepare('UPDATE sheets SET hidden=1 WHERE id=? AND report_count>=3').run(row.id);
+    // only signed-in reporters count toward hiding, a signed-out report just goes to the admin queue b/c anyone can come back from three addresses
+    db.prepare(
+      "UPDATE sheets SET hidden=1 WHERE id=?1 AND (SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1 AND reporter LIKE 'u:%')>=3"
+    ).run(row.id);
   }
   return send(res, 200, { ok: true });
 }
@@ -631,6 +649,36 @@ function listReports(req, res) {
   });
 }
 
+// the admin names reviewers by the email of an existing account, list answers with names and emails b/c only the admin key reads it
+const isReviewer = (id) => !!db.prepare('SELECT 1 AS x FROM reviewers WHERE user_id=?').get(id);
+async function adminReviewers(req, res, method) {
+  if (!adminOk(req)) return error(res, 404, 'API route not found.');
+  if (method === 'GET')
+    return send(res, 200, {
+      reviewers: db
+        .prepare('SELECT u.name,u.email,r.added_at FROM reviewers r JOIN users u ON u.id=r.user_id ORDER BY r.added_at')
+        .all(),
+    });
+  if (method !== 'POST' && method !== 'DELETE') return error(res, 405, 'Method not allowed.');
+  const d = await body(req),
+    email = String(d.email || '').trim().toLowerCase(),
+    row = db.prepare('SELECT id FROM users WHERE email=?').get(email);
+  if (!row) return error(res, 404, 'No account with that email.');
+  if (method === 'POST')
+    db.prepare('INSERT OR IGNORE INTO reviewers(user_id,added_at) VALUES(?,?)').run(row.id, new Date().toISOString());
+  else db.prepare('DELETE FROM reviewers WHERE user_id=?').run(row.id);
+  return send(res, 200, { ok: true });
+}
+// a reviewer loads a tractate's draft ranges here, the dev server reads the repo's annotations folder, the public pages never carry drafts
+function readDraft(res, u, name) {
+  if (!isReviewer(u.id)) return error(res, 403, 'This account is not on the reviewer list.');
+  if (!reviewAccess.isDraftFile(name)) return error(res, 404, 'No draft file with that name.');
+  const file = path.join(root, 'annotations', name);
+  if (!fs.existsSync(file)) return error(res, 404, 'No draft file with that name.');
+  res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store' });
+  return res.end(fs.readFileSync(file));
+}
+
 async function moderateSheet(req, res, id) {
   if (!adminOk(req)) return error(res, 404, 'API route not found.');
   const d = await body(req),
@@ -679,6 +727,11 @@ async function deleteAccount(req, res, u) {
     return error(res, 401, 'Password is incorrect.');
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
+    // their reports go too, and the reported sheets get their count back
+    const reported = db.prepare('SELECT sheet_id FROM sheet_reports WHERE reporter=?').all('u:' + u.id);
+    db.prepare('DELETE FROM sheet_reports WHERE reporter=?').run('u:' + u.id);
+    for (const x of reported)
+      db.prepare('UPDATE sheets SET report_count=(SELECT COUNT(*) FROM sheet_reports WHERE sheet_id=?1) WHERE id=?1').run(x.sheet_id);
     db.prepare('DELETE FROM messages WHERE user_id=?').run(u.id);
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
@@ -865,6 +918,13 @@ async function saveState(req, res, u) {
     key = d?.key;
   if (!isSyncKey(key)) return error(res, 400, 'Invalid state key.');
   if (JSON.stringify(d.value) === undefined) return error(res, 400, 'State item is too large.');
+  if (!limiter('state:' + u.id, stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW))
+    return error(res, 429, 'Syncing too often. Try again in a few minutes.');
+  const usage = db
+    .prepare('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(value)),0) AS bytes FROM user_state WHERE user_id=? AND key<>?')
+    .get(u.id, key);
+  const full = overQuota(usage || {}, JSON.stringify(d.value).length);
+  if (full) return error(res, 413, full);
   // progress gets merged with the saved copy (see progress.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
     merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
@@ -908,6 +968,9 @@ async function createRoom(req, res, u) {
 }
 
 async function joinRoom(req, res, u) {
+  // invite codes are short, so trying codes is limited per account
+  if (!limiter('join:' + u.id, 20, 600e3))
+    return error(res, 429, 'Too many tries. Wait a few minutes and check the invite code.');
   const d = await body(req),
     room = db.prepare('SELECT * FROM rooms WHERE code=?').get(String(d.code || '').trim());
   if (!room) return error(res, 404, 'Invite code not found.');
@@ -1254,6 +1317,9 @@ async function shiurRoute(req, res, u, method, match) {
 
 // tells everyone in the group which passage a member is reading
 async function shareLive(req, res, u, rid) {
+  // in a closed class only a teacher leads, a student's position would carry their name to every classmate and move anyone following
+  if (roomMode(rid) === 'class' && !roomTeacher(rid, u.id))
+    return error(res, 403, 'Only the teacher can share the place in a class.');
   const d = await body(req),
     position = passagePosition(d);
   if (!position) return error(res, 400, 'Invalid passage.');

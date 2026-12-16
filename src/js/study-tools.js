@@ -257,10 +257,13 @@
     paragraph('Choose how to display the available argument ranges, or highlight your own words.'); 
     var heading=node('h3',null,'Argument display');content.appendChild(heading);
     var modes=row();modes.classList.add('study-mark-choices');
+    // with no argument map on this amud the reader shows a line in place of the modes, so this panel says the same
+    if($('mbModes')&&$('mbModes').hidden){paragraph($('mbEmpty')?$('mbEmpty').textContent+'.':'No reviewed argument map for this amud yet.');}
     ['All','Single','Multiple'].forEach(function(label){
       var original=$('mbModes')?.querySelector('[data-mode="'+label.toLowerCase()+'"]');
       if(!original)return;
       var b=button(modes,label,function(){original.click();modes.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+      if($('mbModes').hidden)b.hidden=true;
       b.setAttribute('aria-pressed',String(original.classList.contains('active')));
     });
     var highlightHeading=node('h3',null,'Personal highlights');content.appendChild(highlightHeading);
