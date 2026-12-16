@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 
 const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
-// a secret put just before the upload can take a few seconds to reach every edge, until then the worker answers 404, so the first call waits for it
+// a secret put just before the upload can take a few seconds to reach every edge, and until it has the worker answers 404 to any release call, even after an earlier call was let in, so every call waits for it, the release route gives 404 for nothing else
 const SECRET_WAIT_ATTEMPTS = 8;
 export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
   async function call(op, params = {}, method = 'GET', body) {
@@ -18,7 +18,7 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
         if (attempt >= 4) throw e;
       }
       if (response?.ok) return response.json();
-      const secretPending = op === 'active' && response?.status === 404 && attempt < SECRET_WAIT_ATTEMPTS;
+      const secretPending = response?.status === 404 && attempt < SECRET_WAIT_ATTEMPTS;
       if (response && !secretPending && ((response.status !== 429 && response.status < 500) || attempt >= 4))
         throw Error('Release ' + op + ': HTTP ' + response.status);
       if (secretPending) log('upload key not active yet, waiting');
