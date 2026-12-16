@@ -806,6 +806,16 @@ try {
     ok('and a book opened after it takes its place', /^book\.html\?name=Genesis/.test((await card.getAttribute('href')) || ''), await card.getAttribute('href'));
     await context.close();
   }
+  // a book link with no category (old note links said tanach) is recorded under the title's own catalog place
+  console.log('A link without a category records the right kind of book');
+  {
+    const { context, page } = await newPage();
+    await page.goto(BASE + '/book.html?name=' + encodeURIComponent('Mishneh Torah, Repentance') + '&ref=1');
+    await page.waitForFunction(() => window.IYUN_PROGRESS?.history?.()[0]?.kind === 'book', null, { timeout: 20000 });
+    const h = await page.evaluate(() => window.IYUN_PROGRESS.history()[0]);
+    ok('mishneh torah, repentance is recorded as halacha, not tanach', h.category === 'Halacha', h.category);
+    await context.close();
+  }
   ok('no script errors on any page', errors.length === 0, errors.join(' | '));
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);

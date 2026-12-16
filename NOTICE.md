@@ -14,6 +14,7 @@ The license covers the **code** only. Texts, translations, fonts, and annotation
 - Rashi and Tosafot English: Sefaria Community Translation (CC0), and a Tosafot 2a translation by Jan Buckler (CC BY).
 - A. Cohen's 1921 _Berakoth_ (public domain), via Sefaria-Export.
 - William Davidson English Talmud (CC-BY-NC), via Sefaria-Export, labeled "non-commercial use only".
+- Pesach Haggadah English: the 1897 translation that Sefaria-Export records as "Green, 1897", marked Public Domain in that record. The record gives no source link, so the reader names the edition and its status only. The Hebrew is the public-domain text from daat.ac.il.
 
 ## Fonts (SIL Open Font License 1.1), in `fonts/`
 

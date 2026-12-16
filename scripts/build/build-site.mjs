@@ -219,7 +219,11 @@ function applyRights() {
     for (const [t, s] of Object.entries(n.books || {})) if (gone.has(s)) goneTitles.add(t);
     for (const t of goneTitles) delete n.books[t];
     for (const [a, s] of Object.entries(n.aliases || {})) if (gone.has(s)) delete n.aliases[a];
-    for (const [k, v] of Object.entries(n.names || {})) if (goneTitles.has(v.title) || goneTitles.has(v.ref)) delete n.names[k];
+    for (const [k, v] of Object.entries(n.names || {})) {
+      if (goneTitles.has(v.title) || goneTitles.has(v.ref)) delete n.names[k];
+      // a shelf of several books loses only the withheld ones, so no shelf still leads to them
+      else if (Array.isArray(v.children)) v.children = v.children.filter((t) => !goneTitles.has(t));
+    }
     for (const [k, list] of Object.entries(n.commentaries || {}))
       n.commentaries[k] = list.filter((t) => !goneTitles.has(t));
     writeDist(nf, JSON.stringify(n));

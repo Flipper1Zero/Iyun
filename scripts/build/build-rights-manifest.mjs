@@ -88,7 +88,7 @@ export function buildManifest(
       const edition = { ...rec, he, en: rec.hasEn ? en : null };
       d = decideBook(edition, slug, policy, overrides);
     }
-    books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en };
+    books[slug] = { title: d.title, action: d.action, he: d.he, en: d.en, held: d.held };
     counts[d.action]++;
   }
   for (const [part, parent] of owners) {

@@ -1,5 +1,8 @@
 // fnd-03: rights decisions, run: node tests/unit/rights-lib-test.mjs
-import { classify, policyAllows, decideBook, editionDigest } from '../../scripts/lib/rights-lib.mjs';
+import { classify, policyAllows, decideBook, editionDigest, loadOverrides } from '../../scripts/lib/rights-lib.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 let failed = 0,
   total = 0;
 const ok = (n, c) => {
@@ -142,5 +145,24 @@ ok(
       gemara: { license: 'open', sentence: 'Other', sha256: editionDigest(dr.dapim) },
     }).action === 'withhold'
 );
+// project holds: a book the project keeps back is withheld or loses its english whatever its license says
+{
+  const holds = (h) => Object.defineProperty({}, '__holds', { value: h, enumerable: false });
+  const open = rec('CC0', 'CC-BY');
+  ok('a withhold hold withholds an open book', decideBook(open, 's', 'allow-nc', holds({ T: { action: 'withhold', reason: 'r' } })).action === 'withhold');
+  ok('and says why', decideBook(open, 's', 'allow-nc', holds({ T: { action: 'withhold', reason: 'r' } })).held === 'r');
+  ok('a strip-en hold keeps the Hebrew and drops the English', decideBook(open, 's', 'allow-nc', holds({ T: { action: 'strip-en', reason: 'r' } })).action === 'strip-en');
+  const enOnly = { title: 'T', en: ['y'], enV: { title: 'E', license: 'CC-BY' } };
+  ok('an English-only book with its English held is withheld', decideBook(enOnly, 's', 'allow-nc', holds({ T: { action: 'strip-en', reason: 'r' } })).action === 'withhold');
+  ok('a hold never loosens a decision', decideBook(rec('unknown', 'CC0'), 's', 'allow-nc', holds({ T: { action: 'strip-en', reason: 'r' } })).action === 'withhold');
+  ok('a hold on another title changes nothing', decideBook(open, 's', 'allow-nc', holds({ U: { action: 'withhold', reason: 'r' } })).action === 'ship');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holds-'));
+  fs.mkdirSync(path.join(dir, 'scripts'));
+  fs.writeFileSync(path.join(dir, 'scripts', 'rights-holds.json'), JSON.stringify({ titles: { T: { action: 'withhold', reason: 'r' }, U: { action: 'withhold' }, V: { action: 'ship', reason: 'r' } } }));
+  const ov = loadOverrides(dir);
+  ok('holds need a reason and a known action', Object.keys(ov.__holds).join() === 'T');
+  ok('holds are not mistaken for a slug clearance', !Object.keys(ov).includes('__holds'));
+  ok('the repository holds load and keep Kol Dodi Dofek out', loadOverrides(path.resolve('.')).__holds['Kol Dodi Dofek']?.action === 'withhold');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

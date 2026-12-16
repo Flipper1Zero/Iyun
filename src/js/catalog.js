@@ -1326,7 +1326,14 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
   ["Hilchos Sanhedrin v'HaOnashin HaMesurin Lahem","Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction"],
   ["Hilchos Eidus","Mishneh Torah, Testimony"],
   ["Hilchos Mamrim","Mishneh Torah, Rebels"],
-  ["Hilchos Aveilus","Mishneh Torah, Mourning"]
+  ["Hilchos Aveilus","Mishneh Torah, Mourning"],
+  // search names for works people call by another name (ml-24), the first name stays the one shown
+  ["Likutei Amarim","Tanya","Likkutei Amarim","תניא","ליקוטי אמרים"],
+  ["Shulchan Arukh","שולחן ערוך"],
+  ["Shulchan Arukh, Orach Chayim","Shulchan Aruch OC","Shulchan Arukh OC","Orach Chayim","Orach Chaim","Shulchan Aruch Orach Chaim","Shulchan Arukh Orach Chayim","OC","אורח חיים","שולחן ערוך אורח חיים"],
+  ["Shulchan Arukh, Yoreh De'ah","Shulchan Aruch YD","Shulchan Arukh YD","Yoreh Deah","Yoreh De'ah","Shulchan Aruch Yoreh Deah","YD","יורה דעה","שולחן ערוך יורה דעה"],
+  ["Shulchan Arukh, Even HaEzer","Shulchan Aruch EH","Shulchan Arukh EH","Even HaEzer","Even Haezer","Shulchan Aruch Even Haezer","EH","אבן העזר","שולחן ערוך אבן העזר"],
+  ["Shulchan Arukh, Choshen Mishpat","Shulchan Aruch CM","Shulchan Arukh CM","Choshen Mishpat","Chosen Mishpat","Shulchan Aruch Choshen Mishpat","CM","חושן משפט","שולחן ערוך חושן משפט"]
 ];
   var exact = Object.create(null), aliases = Object.create(null);
   function key(s) { return String(s || '').trim().toLowerCase(); }
@@ -1334,6 +1341,8 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     // Rambam is an explicit search alias, not a new edition or stored identifier.
     if (g.some(function (n) { return /^Mishneh Torah, /.test(n); })) {
       g = g.concat(['Rambam ' + g[0], 'Mishneh Torah, ' + g[0]]);
+      // people also say rambam teshuvah without the word hilchos
+      if (/^Hilchos /.test(g[0])) g = g.concat(['Rambam ' + g[0].slice(8)]);
     }
     g.forEach(function (n) { exact[key(n)] = g[0]; aliases[key(n)] = g; });
   });

@@ -1775,6 +1775,22 @@ body.control-hidden .control {
   .mb-cat.is-current {
     display: inline-flex;
   }
+  /* opened with Highlight, the legend shows all six roles on its own wrapping rows, so no label is cut off on a phone, and the bar grows to fit them (gemara.js measures it into --mb-h so the strip and page move up too) (cx-05) */
+  body.mb-expanded .markbar {
+    height: auto;
+  }
+  body.mb-expanded .markbar .mb-cats {
+    order: 4;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 6px;
+    overflow: visible;
+    padding-right: 0;
+  }
+  body.mb-expanded .markbar .mb-cat {
+    display: inline-flex;
+  }
   .xlation {
     bottom: calc(45px + var(--mb-h));
   }

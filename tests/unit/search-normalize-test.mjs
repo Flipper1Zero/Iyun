@@ -71,5 +71,31 @@ eq(
   await mk({ normalizer: S.NORMALIZER_VERSION + 1, dir: '' }).stale(),
   true
 );
+// ml-51: english snippets are cut from the passage as shown, so hyphens and capitals stay (L-rd, G-d), the match itself is still found in the normalized text
+const E = S.LANGS.en;
+eq('english display text keeps hyphens and capitals', E.display('<b>Blessed</b> is the L-rd,&amp; our G-d'), 'Blessed is the L-rd, our G-d');
+eq('the normalized form of the display text is unchanged', E.normalize(E.display('<i>Rabbi Akiva\'s</i> G-d')), E.normalize('<i>Rabbi Akiva\'s</i> G-d'));
+const mapped = E.normalizeMap('Rabbi Akiva\'s view: the L-rd is One.');
+eq('normalizing with a map gives the plain normalized text', mapped.text, E.normalize('Rabbi Akiva\'s view: the L-rd is One.'));
+eq('each normalized letter knows where it stands in the shown text', 'Rabbi Akiva\'s view: the L-rd is One.'.charAt(mapped.map[mapped.text.indexOf('rd')]), 'r');
+eq('an already normalized passage maps to itself', E.normalizeMap('the l rd is one').map.join(','), '0,1,2,3,4,5,6,7,8,9,10,11,12,13,14');
+{
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const { buildIndex, writeIndex } = await import('../../scripts/build/build-search-index.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-en-'));
+  const tractates = [{ title: 'Test', he: '', dapim: [{ dafEn: '2a', translations: [{ en: 'And they said: <b>Blessed</b> be the L-rd, our G-d, King of the world.' }], rashi: [], tosafot: [] }] }];
+  writeIndex(buildIndex(tractates, { lang: 'en' }), dir);
+  const read = async (u) => JSON.parse(fs.readFileSync(path.join(dir, u.replace(/^x\//, '')), 'utf8'));
+  const result = await S.createSearch('x/', read, 'en').search('blessed lord');
+  let hits = await result.more(5);
+  eq('"blessed lord" is not a match, l-rd is two words', hits.length, 0);
+  hits = await (await S.createSearch('x/', read, 'en').search('blessed rd')).more(5);
+  const snip = hits[0] ? hits[0].snippet.before + '[' + hits[0].snippet.match + ']' + hits[0].snippet.after : '';
+  eq('an english snippet keeps the hyphen and capitals of the text', /L-rd, our G-d, King/.test(snip) && /\[Blessed\]/.test(snip), true);
+  const phrase = await (await S.createSearch('x/', read, 'en').search('"our g d"')).more(5);
+  eq('a quoted phrase is cut from the shown text', phrase[0] && phrase[0].snippet.match, 'our G-d');
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

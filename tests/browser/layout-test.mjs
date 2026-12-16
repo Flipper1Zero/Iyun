@@ -236,12 +236,45 @@ try {
     ok('the daf search box shows a focus ring', /solid [1-9]/.test(ring), ring);
     await ctx.close();
   }
-  // the private contact form on the privacy page sends and says so
+  // small accessibility items: a skip link on home, an h1 on the sheet writer, a name on the daf notes box, no real headings in decorative previews
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/index.html');
+    ok('home has a skip link to its main content', (await page.locator('a.skip-link[href="#homePage"]').count()) === 1);
+    ok('the decorative Hebrew previews on home are not headings', (await page.locator('.mini-preview h3').count()) === 0);
+    await page.goto(BASE + '/write.html');
+    ok('the sheet writer has a page heading', (await page.locator('h1').count()) === 1);
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page.waitForSelector('#notes', { state: 'attached', timeout: 15000 });
+    ok('the daf notes box has a name', await page.$eval('#notes', (e) => !!e.getAttribute('aria-labelledby') && !!document.getElementById(e.getAttribute('aria-labelledby'))?.textContent.trim()));
+    await ctx.close();
+  }
+  // the home search box shows a ring when the keyboard reaches it
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/index.html');
+    await page.waitForSelector('#heroSearch input');
+    await page.focus('#heroSearch input');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => {
+      const w = document.getElementById('heroSearch');
+      return document.activeElement?.closest('#heroSearch') ? getComputedStyle(w).outlineStyle + ' ' + getComputedStyle(w).outlineWidth : 'not focused';
+    });
+    ok('the home search box shows a focus ring', /solid [1-9]/.test(ring), ring);
+    await ctx.close();
+  }
+  // the privacy page sends people to the one contact form, which opens with the kind they picked
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const page = await ctx.newPage();
     await page.goto(BASE + '/privacy.html');
-    await page.selectOption('#contactKind', 'parent-school');
+    ok('the privacy page has no second contact form', (await page.locator('#contactForm').count()) === 0);
+    await page.click('a[href="contact.html?kind=parent-school"]');
+    await page.waitForSelector('#contactForm');
+    ok('the contact page opens on a parent or school request', (await page.inputValue('#contactKind')) === 'parent-school', await page.inputValue('#contactKind'));
     await page.fill('#contactMsg', 'Please tell me what is stored about my child.');
     await page.click('#contactSend');
     await page
