@@ -705,9 +705,10 @@
       lib = window.IYUN_LIB;
     if (!m || !R?.verify || !lib || !searchIndex) return;
     const key = looseKey(m[1]);
-    const exact = findBooks(m[1]).filter((x) => rankTier(x, key) === 0);
-    // one book, or the same name in several places, has to be meant, anything looser is left to the book list
-    const names = [...new Set(exact.map((x) => x.name))];
+    const found = findBooks(m[1]);
+    // one book, or the same name in several places, has to be meant: an exact name first, else a name that only one book starts with (rambam teshuva for rambam teshuvah), anything looser is left to the book list
+    let names = [...new Set(found.filter((x) => rankTier(x, key) === 0).map((x) => x.name))];
+    if (!names.length) names = [...new Set(found.filter((x) => rankTier(x, key) === 1).map((x) => x.name))];
     if (names.length !== 1) return;
     R.verify(names[0] + ' ' + m[2] + (m[3] ? ':' + m[3] : ''), { catalog, library: lib })
       .then((r) => {
@@ -756,7 +757,10 @@
       // several books can share a name (brachot is a mishnah, a talmud, a tosefta and a yerushalmi), so say which one in the title
       const seen = {};
       hits.forEach((x) => (seen[x.name] = (seen[x.name] || 0) + 1));
-      hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1)));
+      // the group is only added when the category alone still leaves two hits looking the same
+      const sameCat = {};
+      hits.forEach((x) => (sameCat[x.name + '|' + x.cat] = (sameCat[x.name + '|' + x.cat] || 0) + 1));
+      hits.forEach((x) => books.append(bookHitLink(x, seen[x.name] > 1, sameCat[x.name + '|' + x.cat] > 1)));
       root.append(books);
     }
     if(scope==='books'){resultsList?.reset();return;}
@@ -870,13 +874,13 @@
     a.append(strong, snip, small);
     return a;
   }
-  function bookHitLink(x, shared) {
+  function bookHitLink(x, shared, sameCat) {
     const a = document.createElement('a');
     a.setAttribute('role', 'option');
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
     // the same name can sit in two groups of one category (ramban on tanach and ramban on the talmud), the group then tells them apart
-    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + (x.group ? ', ' + x.group : '') + ')' : showTitle(x.name);
+    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + (sameCat && x.group ? ', ' + x.group : '') + ')' : showTitle(x.name);
     const small = document.createElement('small');
     small.textContent = shared ? x.he || '' : (x.parent ? showTitle(x.parent) : x.cat) + (x.he ? ' · ' + x.he : '');
     a.append(strong, small);

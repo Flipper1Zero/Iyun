@@ -1341,6 +1341,8 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     // Rambam is an explicit search alias, not a new edition or stored identifier.
     if (g.some(function (n) { return /^Mishneh Torah, /.test(n); })) {
       g = g.concat(['Rambam ' + g[0], 'Mishneh Torah, ' + g[0]]);
+      // people also say rambam teshuvah without the word hilchos
+      if (/^Hilchos /.test(g[0])) g = g.concat(['Rambam ' + g[0].slice(8)]);
     }
     g.forEach(function (n) { exact[key(n)] = g[0]; aliases[key(n)] = g; });
   });
