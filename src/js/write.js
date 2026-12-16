@@ -53,6 +53,9 @@
           ref: String(b.ref || '').slice(0, 160),
           he: String(b.he || '').slice(0, 4000),
           en: String(b.en || '').slice(0, 4000),
+          // a passage may only link to our own reader pages, the same rule the server keeps for published sheets
+          url: /^(book|gemara)\.html\?/.test(String(b.url || '')) ? String(b.url).slice(0, 400) : '',
+          license: String(b.license || '').slice(0, 240),
         });
         return;
       }
@@ -195,13 +198,20 @@
       row.appendChild(del);
     } else if (b.type === 'passage') {
       var box = el('div', 'wr-passage');
-      box.appendChild(el('div', 'ref', b.ref));
+      var refLine = el('div', 'ref');
+      if (b.url) {
+        var go = el('a', null, b.ref);
+        go.href = b.url;
+        refLine.appendChild(go);
+      } else refLine.textContent = b.ref;
+      box.appendChild(refLine);
       if (b.he) {
         var he = el('div', 'he', b.he);
         he.lang = 'he';
         box.appendChild(he);
       }
       if (b.en) box.appendChild(el('div', 'en', b.en));
+      if (b.license) box.appendChild(el('div', 'lic', b.license));
       row.appendChild(box);
       var rm = el('button', 'wr-handle', '✕');
       rm.type = 'button';
@@ -492,7 +502,7 @@
       return b && b.type === 'passage';
     });
     if (!passages.length) {
-      status('No collected passages yet. Use “Add to sheet” while reading.');
+      status('No collected passages yet. Use + Sheet while reading, or add a source by its reference above.');
       return;
     }
     var have = doc.blocks.filter(function (b) {
@@ -505,7 +515,8 @@
       });
       if (dup || doc.blocks.length >= MAX_BLOCKS) return;
       var last = doc.blocks[doc.blocks.length - 1];
-      var nb = { id: newId(), type: 'passage', ref: p.ref, he: p.he || '', en: p.en || '' };
+      var nb = clean({ blocks: [p] }).blocks[0];
+      if (nb.type !== 'passage') return;
       if (last && last.type === 'p' && !last.text) doc.blocks.splice(doc.blocks.length - 1, 0, nb);
       else doc.blocks.push(nb);
       added += 1;
@@ -513,6 +524,159 @@
     render();
     commit(true);
     status(added ? 'Added ' + added + ' passage' + (added === 1 ? '' : 's') : 'Already in the sheet');
+  });
+
+  // a source typed by its reference, the parsers and the library load on first use so the editor stays light, only an exact match adds text, anything less says why and adds nothing
+  var citeLoad = null;
+  function loadCiteTools() {
+    if (window.IYUN_REF && window.IYUN_LIB) return Promise.resolve();
+    if (citeLoad) return citeLoad;
+    var files = ['catalog.js', 'catalog-directories.js', 'daf-jump.js', 'book-cite.js', 'library.js', 'ref-resolver.js'];
+    citeLoad = files.reduce(function (p, src) {
+      return p.then(function () {
+        return new Promise(function (ok, fail) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = ok;
+          s.onerror = function () {
+            fail(new Error(src));
+          };
+          document.head.appendChild(s);
+        });
+      });
+    }, Promise.resolve());
+    citeLoad.catch(function () {
+      citeLoad = null;
+    });
+    return citeLoad;
+  }
+  function plain(html) {
+    var d = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html');
+    // footnotes stay with the reader, the sheet keeps the line itself
+    d.body.querySelectorAll('.footnote, .footnote-marker, sup').forEach(function (n) {
+      n.remove();
+    });
+    return (d.body.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function lines(list, seg) {
+    var picked = seg ? [list[seg - 1]] : list;
+    return picked.map(plain).filter(Boolean).join(' ').slice(0, 4000);
+  }
+  async function citeText(c) {
+    // a daf is laid out by the gemara page, so only its reference is added here
+    if (!c.edition) return { he: '', en: '', license: '' };
+    var lib = window.IYUN_LIB,
+      record = await lib.book(c.edition),
+      item = (record.outline || []).find(function (o) {
+        return String(o.id) === c.section;
+      });
+    if (!item) return { he: '', en: '', license: '' };
+    var s = await lib.section(record, item),
+      he = lines(s.he || [], c.segment),
+      en = lines(s.en || [], c.segment),
+      license = [he && record.heV ? 'Hebrew: ' + lib.licenseText(record.heV) : '', en && record.enV ? 'English: ' + lib.licenseText(record.enV) : '']
+        .filter(Boolean)
+        .join('. ');
+    return { he: he, en: en, license: license };
+  }
+  var citeBusy = false;
+  $('wrCite').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var input = $('wrCiteInput'),
+      note = $('wrCiteNote'),
+      text = input.value.trim();
+    if (!text) {
+      note.textContent = 'Type a reference first, like Bereishit 1:1 or Berakhot 2a.';
+      input.focus();
+      return;
+    }
+    if (citeBusy) return;
+    citeBusy = true;
+    note.textContent = 'Looking it up…';
+    try {
+      await loadCiteTools();
+      var R = window.IYUN_REF,
+        r = R.resolve(text);
+      if (r.status === 'unverified' || r.status === 'unavailable') r = await R.verify(text);
+      if (r.status !== 'exact') {
+        note.textContent =
+          r.status === 'ambiguous'
+            ? 'More than one text matches. Add the book or tractate name.'
+            : r.status === 'section'
+              ? 'Add a daf with its side, or a chapter and verse, to pick one passage.'
+              : 'Nothing was added. ' + (r.message || 'It does not match a text in the library.');
+        return;
+      }
+      var c = r.candidates[0];
+      if (doc.blocks.length >= MAX_BLOCKS) {
+        note.textContent = 'This sheet is full.';
+        return;
+      }
+      var words = await citeText(c);
+      var dup = doc.blocks.some(function (b) {
+        return b.type === 'passage' && b.ref === c.ref && b.he === words.he && b.en === words.en;
+      });
+      if (dup) {
+        note.textContent = c.ref + ' is already in the sheet.';
+        return;
+      }
+      var last = doc.blocks[doc.blocks.length - 1];
+      var nb = clean({ blocks: [{ type: 'passage', ref: c.ref, he: words.he, en: words.en, url: c.url, license: words.license }] }).blocks[0];
+      if (last && last.type === 'p' && !last.text) doc.blocks.splice(doc.blocks.length - 1, 0, nb);
+      else doc.blocks.push(nb);
+      render();
+      commit(true);
+      input.value = '';
+      note.textContent =
+        words.he || words.en
+          ? 'Added ' + c.ref + '.'
+          : 'Added the reference ' + c.ref + '. To bring its words, select them on the daf and choose Add to sheet.';
+    } catch (err) {
+      note.textContent = 'The library could not be reached. Try again when you are online.';
+    } finally {
+      citeBusy = false;
+    }
+  });
+
+  // publishing a public link happens on the notes page, so the editor hands its blocks to that draft, added after what is already there so nothing collected earlier is lost
+  var NOTE_TEXT = { h1: '', h2: '', bullet: '• ', quote: '“' };
+  function draftBlocks() {
+    var out = [];
+    doc.blocks.forEach(function (b) {
+      if (b.type === 'passage') {
+        if (b.he || b.en) out.push({ type: 'passage', ref: b.ref, he: b.he, en: b.en, url: b.url || '', license: b.license || '' });
+        else if (b.ref) out.push({ type: 'note', text: b.ref });
+        return;
+      }
+      var text = String(b.text || '').trim();
+      if (!text || b.type === 'divider') return;
+      out.push({ type: 'note', text: ((NOTE_TEXT[b.type] || '') + text + (b.type === 'quote' ? '”' : '')).slice(0, 4000) });
+    });
+    return out;
+  }
+  $('wrPublish').addEventListener('click', function () {
+    var D = window.IYUN_SHEET_DRAFT;
+    if (!D) return status('Publishing is not available on this page.');
+    var mine = draftBlocks();
+    if (!mine.length) return status('Write something or add a source first.');
+    var st = D.readStatus();
+    if (!st.ok) return status('The publish draft on the Notes page is damaged. Open Notes to recover it first.');
+    var have = st.blocks;
+    var fresh = mine.filter(function (b) {
+      return !have.some(function (h) {
+        return h.type === b.type && (b.type === 'note' ? h.text === b.text : h.ref === b.ref && h.he === b.he && h.en === b.en);
+      });
+    });
+    if (have.length + fresh.length > D.maxBlocks)
+      return status('A published sheet holds up to ' + D.maxBlocks + ' blocks. This sheet and the Notes draft together have ' + (have.length + fresh.length) + '.');
+    if (fresh.length && !D.write(have.concat(fresh))) return status('Could not save to the publish draft.');
+    try {
+      if (doc.title && store && !JSON.parse(store.getItem('iyun.sheet.title') || '""')) store.setItem('iyun.sheet.title', JSON.stringify(doc.title));
+    } catch (e) {
+      /* the title can still be typed on the notes page */
+    }
+    commit(true);
+    location.href = 'notes.html#sheet';
   });
 
   // save and open files

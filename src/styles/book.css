@@ -156,7 +156,7 @@ button {
   max-width: 1700px;
   margin: auto;
   min-height: calc(100vh - var(--top-h));
-  padding-bottom: 120px;
+  padding-bottom: max(120px, var(--strip-space, 0px));
 }
 .sections,
 .controls {
@@ -338,6 +338,15 @@ button {
   font-size: 17px;
   font-weight: 600;
 }
+/* the fold button only shows on a phone */
+.translation-strip .strip-fold {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
 /* apps button and the drawer / tool panel it opens */
 .apps-fab {
   position: fixed;
@@ -499,6 +508,30 @@ button {
   .translation-strip {
     width: calc(100% - 35px);
     bottom: 66px;
+    min-height: 0;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  /* a long verse shows two lines on a phone instead of covering the page */
+  .translation-strip > div {
+    font-size: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .translation-strip .strip-fold {
+    display: inline-flex;
+  }
+  .translation-strip.folded {
+    width: auto;
+    left: auto;
+    right: 12px;
+    transform: none;
+    padding: 0 4px;
+  }
+  .translation-strip.folded > :not(.strip-fold) {
+    display: none;
   }
   .apps-fab {
     bottom: 12px;

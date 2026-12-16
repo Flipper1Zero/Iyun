@@ -150,6 +150,52 @@ try {
     );
     await ctx.close();
   }
+  // the shulchan arukh is numbered by siman too (ml-63), while a chumash commentary keeps פרק
+  {
+    const { page, ctx } = await open('Shulchan Arukh, Orach Chayim', 'Halakhah');
+    const title = await page.evaluate(() => document.querySelector('.bk-title-he').textContent);
+    ok('a Shulchan Arukh section is titled סימן, not פרק', /סימן/.test(title) && !/פרק/.test(title), title);
+    await ctx.close();
+  }
+  // on a phone the phrase bar never hides the last lines and can be folded down (ml-61)
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 500, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=44');
+    await page.waitForSelector('.bk-row', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const room = await page.evaluate(() => {
+      const strip = document.querySelector('.translation-strip').getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(document.querySelector('.book-shell')).paddingBottom);
+      return { covered: Math.ceil(window.innerHeight - strip.top), pad, h: Math.round(strip.height) };
+    });
+    ok('the page keeps room under the last line for the phrase bar', room.pad >= room.covered, JSON.stringify(room));
+    ok('a long verse takes at most about two lines of the phrase bar', room.h <= 70, JSON.stringify(room));
+    await page.click('#phraseFold');
+    const folded = await page.evaluate(() => ({ w: Math.round(document.querySelector('.translation-strip').getBoundingClientRect().width), text: getComputedStyle(document.getElementById('phraseText')).display, label: document.getElementById('phraseFold').getAttribute('aria-expanded') }));
+    ok('the phrase bar folds down to one small button', folded.w <= 70 && folded.text === 'none' && folded.label === 'false', JSON.stringify(folded));
+    await page.reload();
+    await page.waitForSelector('.bk-row', { timeout: 15000 });
+    ok('the fold is remembered', await page.evaluate(() => document.querySelector('.translation-strip').classList.contains('folded')));
+    await ctx.close();
+  }
+  // nothing looks picked until the reader picks a line, and a tap on the english side picks that line for + Sheet (ml-64)
+  {
+    const { page, ctx } = await open('Mesilat Yesharim', 'Musar');
+    ok('no line is highlighted before the reader picks one', (await page.locator('.bk-row.active').count()) === 0);
+    await page.click('#sheetBtn');
+    ok('+ Sheet with nothing picked asks for a line', /Select a line first/.test(await page.textContent('#toast')));
+    const rows = page.locator('.bk-row');
+    const target = (await rows.count()) > 1 ? rows.nth(1) : rows.first();
+    const seg = await target.getAttribute('data-segment');
+    const enCell = target.locator('.bk-en');
+    await ((await enCell.count()) ? enCell.first() : target).click({ position: { x: 4, y: 4 } });
+    ok('a tap on a line marks that line', (await page.locator('.bk-row.active').getAttribute('data-segment')) === seg);
+    await page.click('#sheetBtn');
+    await page.waitForTimeout(200);
+    ok('+ Sheet then adds the line that is marked', /Added to your sheet draft/.test(await page.textContent('#toast')), await page.textContent('#toast'));
+    await ctx.close();
+  }
   // tosefta rows are halachot (mishnah rows are mishnayot)
   {
     const toseftaName = Object.keys(names).find((n) => /^Tosefta /.test(n));

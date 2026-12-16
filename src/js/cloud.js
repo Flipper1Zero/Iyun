@@ -19,6 +19,67 @@
   const PROBE_KEY = 'iyun.cloud.probe';
   // the raw localStorage text we last saw on the server for each key, push() compares against it, so only changed keys are sent
   const snapshots = new Map();
+  // a short fingerprint of what this device last saw on the server for each key, kept in localStorage so a reload still knows which local values changed after the last sync, a note deleted or a draft cleared just before a reload is sent up instead of being replaced by the older server copy (X04)
+  const SYNCED_KEY = 'iyun.cloud.synced';
+  // when this device and the server both changed a key, the server copy wins as before and this device's version is kept here so it is not lost
+  const KEPT_KEY = 'iyun.cloud.kept';
+  let syncedDirty = false;
+  function fingerprint(raw) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return raw.length + ':' + h.toString(36);
+  }
+  // the same value can be stored as raw text here and as parsed json on the server, so both sides are compared in the form the server gives back
+  function canonical(raw) {
+    try {
+      return JSON.stringify(JSON.parse(raw));
+    } catch {
+      return JSON.stringify(raw);
+    }
+  }
+  function loadSynced(owner) {
+    try {
+      const data = JSON.parse(localStorage.getItem(SYNCED_KEY));
+      return data && data.owner === owner && data.keys && typeof data.keys === 'object' ? data.keys : {};
+    } catch {
+      return {};
+    }
+  }
+  function saveSynced() {
+    syncedDirty = false;
+    let owner = null;
+    try {
+      owner = localStorage.getItem('iyun.cloud.owner');
+    } catch {}
+    if (!owner || !snapshots.size) return;
+    const keys = loadSynced(owner);
+    for (const [k, raw] of snapshots) if (typeof raw === 'string') keys[k] = fingerprint(canonical(raw));
+    try {
+      localStorage.setItem(SYNCED_KEY, JSON.stringify({ owner, keys }));
+    } catch {}
+  }
+  function setSnapshot(key, raw) {
+    snapshots.set(key, raw);
+    if (!syncedDirty) {
+      syncedDirty = true;
+      Promise.resolve().then(saveSynced);
+    }
+  }
+  function keepLocalCopy(key, raw) {
+    let kept = {};
+    try {
+      kept = JSON.parse(localStorage.getItem(KEPT_KEY)) || {};
+    } catch {}
+    kept[key] = { raw, at: Date.now() };
+    const newest = Object.entries(kept).sort((a, b) => b[1].at - a[1].at).slice(0, 20);
+    try {
+      localStorage.setItem(KEPT_KEY, JSON.stringify(Object.fromEntries(newest)));
+    } catch {}
+    console.warn('Iyun kept this device\'s copy of ' + key + ' because the account copy also changed.');
+  }
   let probeInFlight = null, retryProbe = false, authBusy = false, timerStarted = false;
   function startSyncTimer() {
     if (timerStarted) return;
@@ -28,6 +89,10 @@
       if (retryProbe) probeConnection().catch(() => {});
       else if (cloud.user) cloud.sync().catch(() => {});
     }, SYNC_INTERVAL_MS);
+    // a change made just before the tab is hidden or closed goes up right away instead of waiting for the next round
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && cloud.user && !authBusy && !cloud.storageBlocked) push().catch(() => {});
+    });
   }
   async function duringAuth(fn) {
     if (authBusy) throw Error('An account change is already in progress.');
@@ -310,7 +375,7 @@
       adoptProgress(key, saved.value);
       return saved.value;
     }
-    snapshots.set(key, raw);
+    setSnapshot(key, raw);
     return value;
   }
   // sends every key whose local value differs from the last snapshot
@@ -329,7 +394,7 @@
     const raw = JSON.stringify(value);
     const changed = localStorage.getItem(key) !== raw;
     if (changed) localStorage.setItem(key, raw);
-    snapshots.set(key, raw);
+    setSnapshot(key, raw);
     return changed;
   }
   // a progress value from the server gets merged into the local copy instead of replacing it, b/c the reader may have marked an amud while the request was out, the snapshot stays at the server's value so a mark it has not seen yet goes up on the next push
@@ -343,7 +408,7 @@
     const raw = JSON.stringify(merged);
     const changed = localStorage.getItem(key) !== raw;
     if (changed) localStorage.setItem(key, raw);
-    snapshots.set(key, JSON.stringify(value));
+    setSnapshot(key, JSON.stringify(value));
     return changed;
   }
   // downloads the account's state, with reload set, the page reloads when something changed so the open page shows the new data
@@ -384,10 +449,19 @@
     const { items } = await request('state');
     assertSyncOwner(user);
     const remote = new Map(items.filter((x) => canSyncKey(x.key)).map((x) => [x.key, x.value]));
+    const synced = loadSynced(user.id);
     for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
-      if (isProgressKey(k)) remote.set(k, await putState(k, localStorage.getItem(k), user));
-      else if (!remote.has(k)) await putState(k, localStorage.getItem(k), user);
+      const raw = localStorage.getItem(k);
+      if (isProgressKey(k)) remote.set(k, await putState(k, raw, user));
+      else if (!remote.has(k)) await putState(k, raw, user);
+      else if (synced[k] && fingerprint(canonical(raw)) !== synced[k]) {
+        // changed on this device after its last sync: if the server still holds what this device last saw, the local change goes up, otherwise both changed, the server copy wins and this device's version is kept aside
+        if (fingerprint(JSON.stringify(remote.get(k))) === synced[k]) {
+          await putState(k, raw, user);
+          remote.delete(k);
+        } else keepLocalCopy(k, raw);
+      }
     }
     assertSyncOwner(user);
     let changed = false;

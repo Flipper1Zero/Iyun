@@ -264,7 +264,35 @@ const FIX = {
   "Me'ilah": 'Meilah',
   "Tosefta Ma'aserot": 'Tosefta Maasrot',
   'Tosefta Keilim Metzia': 'Tosefta Kelim Metzia',
+  // the lookup returned a mixed list (Sefer HaMitzvot, Etz Chaim) instead of the one edition (ml-66)
+  'Sefer Yetzirah (Gra Version)': 'Sefer Yetzirah Gra Version',
+  // these too came back as lists that mixed in unrelated books (Me'or Einayim, Midrash Shmuel, Aderet Eliyahu, Seder Olam Rabbah) while the dataset spells the one book differently
+  'Ein HaTechelet': 'Ein HaTekhelet',
+  'Midrash Tanchuma (Buber Edition)': 'Midrash Tanchuma Buber',
+  'Tanna DeVei Eliyahu Rabbah': 'Tanna DeBei Eliyahu Rabbah',
+  'Be’ur Eser Sefirot': 'Beur Eser Sefirot',
+  'Linear Selichot Nusach Lita': 'Selichot Nusach Lita Linear',
+  'Darchei Yesharim': 'Darkhei Yesharim',
+  'Lecha Dodi': 'Lekha Dodi',
+  'Maharam MiRothenburg': 'Teshuvot Maharam',
+  'Rabbeinu Shemaiah on Mishnah Middot': "R' Shemaiah on Mishnah Middot",
+  'Buber footnotes': 'Buber footnotes on Midrash Mishlei',
+  'Meir Ayin': 'Meir Ayin on Seder Olam Rabbah',
+  'Yaakov Emden': 'Yaakov Emden on Seder Olam Rabbah',
+  'Pri Yitzhak': 'Pri Yitzhak on Sefer Yetzirah Gra Version',
+  'Yaakov Lorberbaum': "Nachalat Ya'akov",
 };
+// menu names with no book of that name in the dataset, whose lookup only offered look-alikes (Iggeret HaRamban for Iggeret HaShabbat), so the shelf says the book isn't in the library yet rather than open the wrong one
+const ABSENT = [
+  'Iggeret Hashabbat',
+  'Kochvei Ohr',
+  'Shuvah Yisrael',
+  'Toras Habayis',
+  'Kitzur Shulchan Aruch Yalkut Yosef',
+  'Maadanei Yom Tov',
+  'Lev Hachamim',
+];
+for (const q of ABSENT) if (q in names) names[q] = { missing: true };
 for (const [q, t] of Object.entries(FIX)) {
   if (q in names) {
     if (!byTitle.has(t)) throw Error('FIX target missing: ' + t);

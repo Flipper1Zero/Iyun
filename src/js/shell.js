@@ -797,6 +797,16 @@
   }
 
   window.IYUN_SHELL = {
+    // a closed panel gives focus back to the control that opened it (or the fallback when that control is gone or hidden), otherwise keyboard and screen reader users land at the top of the page, nothing moves when focus already sits somewhere else outside the panel
+    focusBack: function (panel, opener, fallback) {
+      var a = document.activeElement;
+      if (a && a !== document.body && !(panel && panel.contains(a))) return;
+      [opener, fallback].some(function (el) {
+        if (!el || el === document.body || !el.isConnected || !el.focus || !el.getClientRects().length || (panel && panel.contains(el))) return false;
+        el.focus();
+        return true;
+      });
+    },
     prefs: function () {
       return JSON.parse(JSON.stringify(prefs));
     },
