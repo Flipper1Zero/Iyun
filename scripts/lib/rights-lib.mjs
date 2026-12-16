@@ -28,8 +28,7 @@ export function policyAllows(cls, policy) {
 // an override is the owners or a named reviewers written clearance of one edition, { '<slug>': { he?: 'open', en?: 'open', reason, approvedBy, date } }, it only counts with a reason and a name
 export function loadOverrides(root) {
   const f = path.join(root, 'scripts', 'rights-overrides.json');
-  if (!fs.existsSync(f)) return {};
-  const all = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const all = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
   const ok = {};
   for (const [k, v] of Object.entries(all))
     if (
@@ -40,6 +39,18 @@ export function loadOverrides(root) {
       v.approvedBy.trim()
     )
       ok[k] = v;
+  // project holds (scripts/rights-holds.json) ride along under a key no slug can take, b/c every caller already passes overrides through to decideBook
+  Object.defineProperty(ok, '__holds', { value: loadHolds(root), enumerable: false });
+  return ok;
+}
+// a hold is the projects own decision to keep a book or its english out of the public build, { titles: { '<exact title>': { action: 'withhold'|'strip-en', reason } } }, it only ever removes text so it needs a reason but no clearance, an entry without a reason or with another action is ignored
+export function loadHolds(root) {
+  const f = path.join(root, 'scripts', 'rights-holds.json');
+  if (!fs.existsSync(f)) return {};
+  const all = JSON.parse(fs.readFileSync(f, 'utf8')).titles || {};
+  const ok = {};
+  for (const [t, v] of Object.entries(all))
+    if (v && /^(withhold|strip-en)$/.test(v.action) && typeof v.reason === 'string' && v.reason.trim()) ok[t] = v;
   return ok;
 }
 // the identity of one edition text, its exact title plus a digest of the stored text, so a clearance given for one revision never covers a re-imported or edited one
@@ -88,7 +99,13 @@ export function decideBook(rec, slug, policy = 'allow-nc', overrides = {}) {
   let action = 'ship';
   if (he.present && !he.allowed) action = 'withhold';
   else if (en.present && !en.allowed) action = 'strip-en';
-  return { slug, title: rec.title || slug, action, he, en };
+  // a hold can only make the decision stricter, never looser
+  const hold = overrides.__holds?.[rec.title];
+  if (hold?.action === 'withhold') action = 'withhold';
+  // an english-only book with its english held has nothing left to show
+  else if (hold?.action === 'strip-en' && action === 'ship' && en.present) action = he.present ? 'strip-en' : 'withhold';
+  const held = hold && action !== 'ship' ? hold.reason : undefined;
+  return { slug, title: rec.title || slug, action, he, en, held };
 }
 
 // the gemara daf files (texts/daf/<file>.json) carry their editions as one sentence per layer in sources, for example 'vilna talmud (public domain), digitized on hebrew wikisource (cc-by-sa), ...', so the class of a layer is that of its most restricted named license, and a layer that names none is unknown

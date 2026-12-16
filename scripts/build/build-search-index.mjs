@@ -42,9 +42,9 @@ function sourcesOf(daf, lang = 'he') {
     // the english translations, the strip under the page (gemara with its mishnah), then english rashi, then english tosafot
     const en = (list) => (list || []).map((c) => c.en || '').join(' ');
     return [
-      S.normalizeEn(en(daf.translations)),
-      S.normalizeEn(en(daf.rashi)),
-      S.normalizeEn(en(daf.tosafot)),
+      S.LANGS.en.display(en(daf.translations)),
+      S.LANGS.en.display(en(daf.rashi)),
+      S.LANGS.en.display(en(daf.tosafot)),
     ];
   }
   const comments = (list) => (list || []).map((c) => c.dh + ' ' + c.text).join(' ');
@@ -83,8 +83,10 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
       const sources = sourcesOf(daf, lang);
       const chunk = Math.floor(place / CHUNK_SIZE);
       chunks[chunk] ||= [[], [], []];
-      sources.forEach((text, source) => {
-        chunks[chunk][source][place % CHUNK_SIZE] = text;
+      sources.forEach((shown, source) => {
+        // english is stored as shown and listed by its normalized words, hebrew is stored normalized
+        chunks[chunk][source][place % CHUNK_SIZE] = shown;
+        const text = lang === 'en' ? S.LANGS.en.normalize(shown) : shown;
         const posting = place * 4 + source;
         if (text) texts.push([posting, text]);
         for (const word of text ? text.split(' ') : []) {

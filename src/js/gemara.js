@@ -950,7 +950,17 @@
       var on = !document.body.classList.contains('mb-expanded');
       document.body.classList.toggle('mb-expanded', on);
       mbMore.setAttribute('aria-expanded', on ? 'true' : 'false');
+      fitMarkbar();
     });
+  // the opened bar on a phone wraps to however many rows the legend needs, so its real height goes into --mb-h for the strip and page padding that sit above it
+  function fitMarkbar() {
+    var body = document.body;
+    body.style.removeProperty('--mb-h');
+    if (!body.classList.contains('mb-expanded') || body.classList.contains('mb-collapsed') || !window.matchMedia('(max-width: 600px)').matches) return;
+    var bar = document.querySelector('.markbar');
+    if (bar && bar.offsetHeight) body.style.setProperty('--mb-h', bar.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', fitMarkbar);
   R.fabAnnotate.addEventListener('click', function () {
     toggleMarkbar(!prefs.markbarOpen);
   });
@@ -987,6 +997,7 @@
     document.body.classList.toggle('svt-off', !prefs.markbarOpen);
     R.showMarkbar.checked = prefs.markbarOpen; // the toolbar's own close button and this switch stay in step
     fitStrip();
+    fitMarkbar();
   }
   R.showMarkbar.addEventListener('change', function () {
     toggleMarkbar(R.showMarkbar.checked);

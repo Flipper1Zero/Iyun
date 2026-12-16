@@ -8,10 +8,22 @@
       : 'smooth';
   }
   const $ = (id) => document.getElementById(id);
+  // a link that names the wrong category, like an old note link that always said tanach, takes the title's catalog place, so recent reading and links show the right kind of book
+  function catalogPlace(name, cat, grp) {
+    const catalog = window.IYUN_CATALOG || {};
+    const dirs = Object.entries(window.IYUN_DIRECTORIES || {});
+    const found = [];
+    for (const c in catalog) for (const g of catalog[c]) if (g.books.includes(name)) found.push({ category: c, group: g.group });
+    // a volume listed under a collection, like mishneh torah, repentance, takes the collection's place
+    for (const [key, kids] of dirs) if (kids.includes(name)) found.push({ category: key.split('|')[0], group: key.split('|')[1] });
+    if (!catalog[cat] || !found.length || found.some((f) => f.category === cat)) return { category: cat, group: grp };
+    return found[0];
+  }
   const params = new URLSearchParams(location.search),
     displayName = params.get('name') || 'Bereishit',
-    category = params.get('category') || 'Tanach',
-    group = params.get('group') || '';
+    place = catalogPlace(displayName, params.get('category') || 'Tanach', params.get('group') || ''),
+    category = place.category,
+    group = place.group;
   const cloud = window.IYUN_CLOUD;
   let section = params.get('ref') || (category === 'Talmud' ? '2a' : '1'),
     canonical = '',
@@ -119,6 +131,9 @@
       outline = rec.outline || [];
       complex = outline.some((o) => o.pk);
       if (!outline.length) throw Error('No text in this book');
+      // some commentaries name their chapters "Text, 1", "Text, 2", so a link to chapter 1 opens "Text, 1"
+      if (!outline.some((o) => o.id === section) && outline.some((o) => o.id === 'Text, ' + section))
+        section = 'Text, ' + section;
       const missingRef =
         params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))

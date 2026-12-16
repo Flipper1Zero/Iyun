@@ -191,26 +191,14 @@
 
       <h2 id="contact">Contact us privately</h2>
       <p>
-        Use this for a safety report or a request from a parent or school. You do not need an
+        Use the contact page for a safety report or a request from a parent or school. You do not need an
         account. Only the site operator can read what you send. Leave a way to reach you if you want
         a reply; it is optional and is kept with the message.
       </p>
-      <form class="card" id="contactForm">
-        <label for="contactKind">What is this about?</label>
-        <select id="contactKind">
-          <option value="safety">A safety report</option>
-          <option value="parent-school">A parent or school request (review or deletion)</option>
-          <option value="other">Something else</option>
-        </select>
-        <label for="contactMsg">Message</label>
-        <textarea id="contactMsg" rows="5" maxlength="3000" required></textarea>
-        <label for="contactReply">How can we reach you? (optional)</label>
-        <input id="contactReply" type="text" maxlength="200" autocomplete="off" />
-        <p>
-          <button class="btn" id="contactSend" type="submit">Send</button>
-          <span id="contactStatus" role="status" class="small"></span>
-        </p>
-      </form>
+      <p>
+        <a class="btn" href="contact.html?kind=safety">Send a safety report</a>
+        <a class="btn" href="contact.html?kind=parent-school">Send a parent or school request</a>
+      </p>
 
       <h2 id="delete">Deleting your data</h2>
       <ul>
@@ -261,7 +249,6 @@
     <script src="progress.js"></script>
     <script src="cloud.js"></script>
     <script src="privacy-delete.js"></script>
-    <script src="contact-form.js"></script>
     <script src="pwa.js"></script>
   </body>
 </html>

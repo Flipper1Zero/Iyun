@@ -48,14 +48,32 @@ if (cmd === 'signoff') {
     sourceDigest: sourceDigest(lt.dapim),
   };
   delete next.signature;
+  delete next.approvals;
   next.reviewedChecksum = recordChecksum(next);
-  next.signature = signRecord(next, fs.readFileSync(key, 'utf8'), {
+  const scope = {
     type: TYPE,
     tractate: next.tractate,
     daf: '',
     edition: lt.edition,
     sourceDigest: next.sourceDigest,
-  });
+  };
+  const pem = fs.readFileSync(key, 'utf8');
+  // the same content already signed by someone else: this is the second, independent sign-off the build needs, kept beside the first
+  if (data.reviewed === true && data.reviewedChecksum === next.reviewedChecksum && data.signature) {
+    const signers = [data.reviewer, ...(data.approvals || []).map((a) => a.reviewer)];
+    if (signers.includes(reviewer)) {
+      console.error(reviewer + ' already signed this version, a different reviewer has to give the second sign-off');
+      process.exit(2);
+    }
+    const approval = { reviewer, reviewedAt: date };
+    approval.signature = signRecord({ ...data, ...approval }, pem, scope);
+    Object.assign(next, {
+      reviewer: data.reviewer,
+      reviewedAt: data.reviewedAt,
+      signature: data.signature,
+      approvals: [...(data.approvals || []), approval],
+    });
+  } else next.signature = signRecord(next, pem, scope);
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
   appendEvent({
     kind: 'human-signoff',
@@ -64,10 +82,11 @@ if (cmd === 'signoff') {
     reviewer,
     checksum: next.reviewedChecksum,
   });
-  console.log('signed off', slug, 'by', reviewer);
+  const count = 1 + (next.approvals || []).length;
+  console.log('signed off', slug, 'by', reviewer, '(' + count + ' of 2 sign-offs' + (count < 2 ? ', it ships after a second, independent reviewer signs' : '') + ')');
 } else {
   const next = { ...data, reviewed: false };
-  for (const k of ['reviewer', 'reviewedAt', 'reviewedChecksum', 'signature']) delete next[k];
+  for (const k of ['reviewer', 'reviewedAt', 'reviewedChecksum', 'signature', 'approvals']) delete next[k];
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
   appendEvent({
     kind: 'revoked',

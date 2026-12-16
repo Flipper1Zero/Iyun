@@ -207,6 +207,51 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
+  // english passages are stored as shown, tags and entities taken out and spaces closed up, so a snippet keeps its capitals and hyphens (L-rd, G-d), normalizeEn of this is the same as normalizeEn of the source
+  function displayEn(text) {
+    return String(text || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&[a-z]+;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  // normalizeEn letter by letter, with where each kept letter stands in the shown text, so a match found in the normalized text can be cut from the shown one, an already normalized passage (older index) maps to itself
+  function normalizeEnMap(shown) {
+    var out = '',
+      map = [];
+    var parts = [],
+      space = true;
+    for (var i = 0; i < shown.length; i++) {
+      var code = shown.charCodeAt(i);
+      // apostrophes are dropped, as in normalizeEn (‘ ’ ʼ ` ')
+      if (code === 0x2018 || code === 0x2019 || code === 0x2bc || code === 0x60 || code === 0x27) continue;
+      if (code >= 65 && code <= 90) code += 32;
+      // the kelvin sign and dotted capital i lower to a plain letter in normalizeEn
+      else if (code === 0x212a) code = 107;
+      else if (code === 0x130) {
+        // lowers to i plus a combining dot, which normalizeEn turns into a space
+        parts.push('i', ' ');
+        map.push(i, i);
+        space = true;
+        continue;
+      }
+      if ((code >= 97 && code <= 122) || (code >= 48 && code <= 57)) {
+        parts.push(String.fromCharCode(code));
+        map.push(i);
+        space = false;
+      } else if (!space) {
+        parts.push(' ');
+        map.push(i);
+        space = true;
+      }
+    }
+    out = parts.join('');
+    if (out.charAt(out.length - 1) === ' ') {
+      out = out.slice(0, -1);
+      map.pop();
+    }
+    return { text: out, map: map };
+  }
   function wordsOfEn(text) {
     var n = normalizeEn(text);
     return n ? n.split(' ') : [];
@@ -264,6 +309,8 @@
     },
     en: {
       normalize: normalizeEn,
+      display: displayEn,
+      normalizeMap: normalizeEnMap,
       wordsOf: wordsOfEn,
       queryWords: queryWordsEn,
       shardKey: shardKeyEn,
@@ -469,10 +516,19 @@
             checked++;
             return loadText(fileOf(m, posting)).then(function (chunk) {
               if (cancelled) return step();
-              var text = chunk[place % m.chunkSize] || '',
+              var shown = chunk[place % m.chunkSize] || '',
+                aligned = L.normalizeMap ? L.normalizeMap(shown) : null,
+                text = aligned ? aligned.text : shown,
                 found = anyOrder ? L.findAllWords(text, anyOrder) : null,
                 at = anyOrder ? (found ? found.at : -1) : L.findPhrase(text, phrase),
                 len = anyOrder && found ? found.len : phrase.length;
+              // english matches are found in the normalized text and cut from the shown text
+              if (at >= 0 && aligned) {
+                var end = aligned.map[at + len - 1] + 1;
+                at = aligned.map[at];
+                len = end - at;
+                text = shown;
+              }
               if (at >= 0) {
                 var where = locate(m, place);
                 hits.push({

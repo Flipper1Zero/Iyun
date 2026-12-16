@@ -141,6 +141,90 @@ try {
     JSON.stringify(sam[0])
   );
 
+  console.log('a commentator before the cite (ml-49) and one answer per place (ml-50)');
+  const tos = await search('tosafot berakhot 2a');
+  ok(
+    '"tosafot berakhot 2a" opens Berakhot 2a, where Tosafot is printed',
+    tos[0]?.href === 'gemara.html?tractate=Berakhot&daf=2a' && /Tosafot/.test(tos[0]?.text || ''),
+    JSON.stringify(tos[0])
+  );
+  const rgen = await search('rashi bereishit 1');
+  ok(
+    '"rashi bereishit 1" offers Rashi on Genesis 1 first',
+    rgen[0]?.href === 'book.html?name=Rashi%20on%20Genesis&category=Library&ref=1',
+    JSON.stringify(rgen[0])
+  );
+  await page.click('#searchResults [role=option]');
+  await page.waitForSelector('.verse', { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(600);
+  const side = await page.textContent('#sideTitle').catch(() => '');
+  ok(
+    'and that link opens Rashi on Genesis with its text and no missing-section notice',
+    /Rashi/.test(side) && (await page.$$('.verse')).length > 0 && !(await page.$('#refNotice')),
+    side
+  );
+  await search('ramban bereishit 1');
+  await page.click('#searchResults [role=option]');
+  await page.waitForTimeout(1500);
+  ok(
+    '"ramban bereishit 1" opens chapter 1, not the introduction',
+    !(await page.$('#refNotice')) && /ref=Text|ref=1/.test(page.url()),
+    page.url()
+  );
+  await search('berachos 2a');
+  await page.waitForTimeout(1500);
+  ok(
+    'a cite with a Go to does not also print an empty text search',
+    !/No matches in the Talmud text|Searching the English translations/.test(await page.textContent('#searchResults'))
+  );
+  const ram = await search('ramban');
+  const ramRows = ram.filter((x) => /^Ramban \(/.test(x.text)).map((x) => x.text.split('\n')[0]);
+  ok(
+    'two Ramban rows in one category say which group each is',
+    ramRows.length < 2 || new Set(ramRows).size === ramRows.length,
+    JSON.stringify(ramRows)
+  );
+
+  console.log('works found by the names people use (ml-24)');
+  const firstBook = async (q) => {
+    await search(q);
+    await page.waitForTimeout(1500);
+    return page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
+  };
+  ok('"tanya" puts Likutei Amarim first', (await firstBook('tanya'))[0] === 'Likutei Amarim');
+  ok('"hilchos shabbos" puts the Mishneh Torah laws of Shabbos first', (await firstBook('hilchos shabbos'))[0] === 'Hilchos Shabbos');
+  ok('"orach chaim" puts the Shulchan Arukh volume first', /Orach Chayim/.test((await firstBook('orach chaim'))[0] || ''));
+  ok('"שולחן ערוך" puts the Shulchan Arukh first', (await firstBook('שולחן ערוך'))[0] === 'Shulchan Arukh');
+  const chumash = await firstBook('chumash');
+  // rows show the reader's display names (bereishis, shemos), the catalog keys stay bereishit, shemot
+  ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishis', 'Shemos', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
+  ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishis');
+  // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
+  for (const q of ['chovos halevavos', 'chofetz chaim']) {
+    await search(q);
+    await page.waitForTimeout(1500);
+    const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
+    ok('"' + q + '" says it is not in the library yet', /not in the library yet/.test(line), line);
+    const rows = await page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
+    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot/.test(t)), JSON.stringify(rows));
+  }
+  for (const [q, href] of [
+    ['rambam teshuva 3', 'book.html?name=Mishneh%20Torah%2C%20Repentance&category=Library&group=&ref=3'],
+    ['orach chaim 1', 'book.html?name=Shulchan%20Arukh%2C%20Orach%20Chayim&category=Library&group=&ref=1'],
+    ['shulchan aruch oc 1', 'book.html?name=Shulchan%20Arukh%2C%20Orach%20Chayim&category=Library&group=&ref=1'],
+    // a weekly portion opens the chumash where it starts
+    ['vayigash', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=44&seg=18'],
+    ['פרשת לך לך', 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=12&seg=1'],
+  ]) {
+    await search(q);
+    await page.waitForTimeout(2500);
+    const go = await page.$$eval('#searchResults [role=group][aria-label="Go to"] [role=option]', (a) => a.map((x) => x.getAttribute('href')));
+    ok('"' + q + '" offers a checked Go to', go[0] === href, JSON.stringify(go));
+  }
+  await search('rambam teshuva 99');
+  await page.waitForTimeout(2500);
+  ok('a section the edition does not have gets no Go to', !(await page.$('#searchResults [role=group][aria-label="Go to"]')));
+
   const hd = await search('ברכות מו');
   ok(
     '"ברכות מו" is daf 46a, not a Mishnah chapter 46',

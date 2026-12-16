@@ -1,7 +1,17 @@
-// the contact form on contact.html and privacy.html, messages go to /api/contact where only the admin key can read them
+// the contact form on contact.html, messages go to /api/contact where only the admin key can read them
 (function () {
   var form = document.getElementById('contactForm');
   if (!form) return;
+  // a link like contact.html?kind=safety opens with that kind chosen, unknown kinds are ignored
+  var kindBox = document.getElementById('contactKind');
+  var wanted = new URLSearchParams(location.search).get('kind');
+  if (
+    wanted &&
+    Array.prototype.some.call(kindBox.options, function (o) {
+      return o.value === wanted;
+    })
+  )
+    kindBox.value = wanted;
   var status = document.getElementById('contactStatus');
   form.addEventListener('submit', function (e) {
     e.preventDefault();

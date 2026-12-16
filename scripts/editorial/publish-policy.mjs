@@ -7,7 +7,10 @@ const SIGNOFF_FIELDS = [
   'reviewedChecksum',
   'reviewed',
   'signature',
+  'approvals',
 ];
+// how many independent people must sign the same version before it ships, each with their own registered key, b/c one person can misread a sugya and a second reader catches it (master plan x08)
+export const REQUIRED_REVIEWERS = 2;
 function canonical(v) {
   if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
   if (v && typeof v === 'object')
@@ -44,13 +47,13 @@ export function annotationPublishable(rec, ctx) {
     if (typeof ctx.dafDigest !== 'string' || rec.sourceDigest !== ctx.dafDigest) return false;
     if (typeof ctx.tractate !== 'string' || typeof ctx.daf !== 'string') return false;
     if (
-      !reviewerAuthentic(rec, ctx, {
+      independentApprovals(rec, ctx, {
         type: 'annotation',
         tractate: ctx.tractate,
         daf: ctx.daf,
         edition: ctx.edition || '',
         sourceDigest: ctx.dafDigest,
-      })
+      }) < REQUIRED_REVIEWERS
     )
       return false;
   }
@@ -132,6 +135,31 @@ export function reviewerAuthentic(rec, ctx, scope = {}) {
     return false;
   }
 }
+// every sign-off on a record, the first in its own fields and the rest in approvals: [{ reviewer, reviewedAt, signature }], each signed over the same checksum and scope
+export function approvalsOf(rec) {
+  const list = [{ reviewer: rec.reviewer, reviewedAt: rec.reviewedAt, signature: rec.signature }];
+  if (Array.isArray(rec.approvals))
+    for (const a of rec.approvals)
+      if (a && typeof a === 'object')
+        list.push({ reviewer: a.reviewer, reviewedAt: a.reviewedAt, signature: a.signature });
+  return list;
+}
+// how many different registered people validly signed this exact record and scope, the same name twice, two names on one key or a revoked key count once or not at all
+export function independentApprovals(rec, ctx, scope = {}) {
+  if (!ctx || !Array.isArray(ctx.reviewers)) return 0;
+  const people = new Set(),
+    keys = new Set();
+  for (const a of approvalsOf(rec)) {
+    if (typeof a.reviewer !== 'string' || a.reviewer.trim().length < 2) continue;
+    if (!reviewerAuthentic({ ...rec, ...a }, ctx, scope)) continue;
+    const entry = ctx.reviewers.find((r) => r && r.name === a.reviewer);
+    const person = String(entry.id || entry.name);
+    if (people.has(person) || keys.has(entry.publicKey)) continue;
+    people.add(person);
+    keys.add(entry.publicKey);
+  }
+  return people.size;
+}
 // a ledger that is present must be { events: [...] }, anything else fails closed
 function ledgerEvents(ctx) {
   if (!ctx || !('ledger' in ctx)) return null;
@@ -171,13 +199,13 @@ function layerPublishable(data, ctx, type) {
       return false;
     if (typeof ctx.tractate !== 'string' || data.tractate !== ctx.tractate) return false;
     if (
-      !reviewerAuthentic(data, ctx, {
+      independentApprovals(data, ctx, {
         type: type,
         tractate: ctx.tractate,
         daf: '',
         edition: ctx.edition || '',
         sourceDigest: ctx.sourceDigest,
-      })
+      }) < REQUIRED_REVIEWERS
     )
       return false;
   } else if (typeof ctx.sourceDigest === 'string' && data.sourceDigest !== ctx.sourceDigest)
