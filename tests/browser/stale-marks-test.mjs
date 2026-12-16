@@ -88,6 +88,26 @@ try {
     ok('a second reload changes nothing', JSON.stringify(again) === JSON.stringify(m), JSON.stringify(again));
   }
 
+  // the band is rounded like a marker pen at its ends and trimmed top and bottom so wrapped lines show a gap, none of it moves the text
+  const band = await page.evaluate(() => {
+    // the bands only paint in the all-marks mode, so show them for the check and put the page back
+    const was = document.body.className;
+    document.body.classList.remove('svt-off', 'mode-single', 'mode-multiple');
+    const w = [...document.querySelectorAll('#colMain .w[data-cat][data-edge]')].find((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)');
+    if (!w) { document.body.className = was; return null; }
+    const cs = getComputedStyle(w);
+    const out = {
+      clip: cs.backgroundClip,
+      trim: parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor === 'rgba(0, 0, 0, 0)',
+      round: Math.max(...['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].map((k) => parseFloat(cs[k]))),
+      font: parseFloat(cs.fontSize),
+    };
+    document.body.className = was;
+    return out;
+  });
+  ok('a marked range is rounded at its end, more than the old 7px', !!band && band.round >= Math.max(8, band.font * 0.5), JSON.stringify(band));
+  ok('and trimmed top and bottom with a see-through border', !!band && band.clip === 'padding-box' && band.trim, JSON.stringify(band));
+
   const opener = await page.evaluate(() => {
     const o = document.querySelector('#colMain .pk-opener');
     const perek = document.querySelector('#colMain .perek');
