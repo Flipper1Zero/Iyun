@@ -121,7 +121,7 @@ try {
     ns.map((n) => ({ ref: n.querySelector('.ref')?.textContent, he: n.querySelector('.he')?.textContent || '', en: n.querySelector('.en')?.textContent || '' }))
   );
   const gen = cited.find((c) => c.ref === 'Bereishit 1:1');
-  ok('Bereishit 1:1 is added with its Hebrew and English', !!gen && /בְּרֵאשִׁ/.test(gen.he) && /beginning/i.test(gen.en), JSON.stringify(cited).slice(0, 300) + ' ' + (await note()));
+  ok('Bereishit 1:1 is added with its Hebrew and English', !!gen && gen.he.replace(/[\u0591-\u05C7]/g, '').startsWith('בראשית ברא') && /beginning/i.test(gen.en), JSON.stringify(cited).slice(0, 300) + ' ' + (await note()));
   ok('the box clears after adding', (await page.inputValue('#wrCiteInput')) === '');
   await page.fill('#wrCiteInput', 'Bereishit 1:1');
   await page.press('#wrCiteInput', 'Enter');

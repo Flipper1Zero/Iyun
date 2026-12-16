@@ -428,7 +428,12 @@
     $('phraseFold').setAttribute('aria-label', folded ? 'Show the phrase bar' : 'Hide the phrase bar');
     $('phraseFold').textContent = folded ? '⌃' : '⌄';
   }
-  setFolded(localStorage.getItem(FOLD_KEY) === '1');
+  // reading storage throws when the browser blocks it, the strip then simply starts open
+  let foldedBefore = false;
+  try {
+    foldedBefore = localStorage.getItem(FOLD_KEY) === '1';
+  } catch {}
+  setFolded(foldedBefore);
   $('phraseFold').onclick = () => {
     const folded = !strip.classList.contains('folded');
     setFolded(folded);

@@ -50,7 +50,10 @@
   }
   function saveSynced() {
     syncedDirty = false;
-    const owner = localStorage.getItem('iyun.cloud.owner');
+    let owner = null;
+    try {
+      owner = localStorage.getItem('iyun.cloud.owner');
+    } catch {}
     if (!owner || !snapshots.size) return;
     const keys = loadSynced(owner);
     for (const [k, raw] of snapshots) if (typeof raw === 'string') keys[k] = fingerprint(canonical(raw));

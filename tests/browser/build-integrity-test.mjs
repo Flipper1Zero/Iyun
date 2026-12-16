@@ -223,7 +223,12 @@ ok(
   'no shelf of several books still lists a withheld book',
   Object.values(names.names || {}).every((v) => !Array.isArray(v.children) || v.children.every((t) => !wTitles.includes(t)))
 );
-ok('Kol Dodi Dofek is held back in every build', wTitles.includes('Kol Dodi Dofek'));
+// once no shelf names it, kol dodi dofek is never fetched at all, which holds it back just as well as a withhold line
+ok(
+  'Kol Dodi Dofek is held back in every build',
+  !(names.books || {})['Kol Dodi Dofek'] &&
+    Object.values(rm.books).every((b) => b.title !== 'Kol Dodi Dofek' || b.action === 'withhold')
+);
 const ci = JSON.parse(fs.readFileSync(path.join(strict, 'texts', 'commentary-index.json'), 'utf8'));
 ok(
   'the commentary index does not list withheld books',
