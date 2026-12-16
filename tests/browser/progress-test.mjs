@@ -596,6 +596,34 @@ try {
       'the Talmud tab has a continue link',
       (await page.textContent('#libraryBody .resume-row')).includes('Shabbos 10b')
     );
+    await page.click('.library-subtabs button:text-is("Yerushalmi")');
+    ok('the Yerushalmi switch has no continue link before a Yerushalmi page was opened', (await page.locator('#libraryBody .resume-row').count()) === 0);
+    // a yerushalmi page opened last must not take over the bavli row
+    await page.evaluate(() => {
+      const key = 'iyun.reading-history.v1';
+      const h = JSON.parse(localStorage.getItem(key) || '[]');
+      h.unshift({ kind: 'book', title: 'Jerusalem Talmud Berakhot', ref: '1', at: Date.now() + 1000, category: 'Talmud Yerushalmi', group: 'Seder Zeraim', segment: 0 });
+      localStorage.setItem(key, JSON.stringify(h));
+    });
+    await page.goto(BASE + '/index.html');
+    await page.click('#menuToggle');
+    await page.evaluate(() => [...document.querySelectorAll('#libraryTabs button')].find((b) => b.textContent.includes('Talmud')).click());
+    await page.waitForSelector('#libraryBody .resume-row');
+    ok('with a Yerushalmi page opened last, the Bavli switch still continues at the daf', (await page.textContent('#libraryBody .resume-row')).includes('Shabbos 10b'));
+    await page.click('.library-subtabs button:text-is("Yerushalmi")');
+    const yerRow = await page.locator('#libraryBody .resume-row').allTextContents();
+    ok('the Yerushalmi switch continues at the Yerushalmi page', /Yerushalmi Berach/.test(yerRow.join()), JSON.stringify(yerRow));
+    await page.waitForTimeout(500);
+    ok('the sliding pill sits behind the active switch', await page.evaluate(() => {
+      const a = document.querySelector('.library-subtabs button.active'), t = document.querySelector('.library-subtabs .thumb');
+      return !!t && Math.abs(t.getBoundingClientRect().left - a.getBoundingClientRect().left) < 2 && Math.abs(t.getBoundingClientRect().width - a.getBoundingClientRect().width) < 2;
+    }));
+    await page.click('.library-subtabs button:text-is("Bavli")');
+    // put the history back as it was for the checks below
+    await page.evaluate(() => {
+      const key = 'iyun.reading-history.v1';
+      localStorage.setItem(key, JSON.stringify(JSON.parse(localStorage.getItem(key)).filter((r) => r.category !== 'Talmud Yerushalmi')));
+    });
     await page.evaluate(() =>
       [...document.querySelectorAll('.book-button')]
         .find((b) => b.textContent.startsWith('Shabbos'))

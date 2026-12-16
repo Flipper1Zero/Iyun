@@ -42,8 +42,11 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE + '/');
   await page.waitForFunction(() => document.querySelector('.stack-card [data-preview].is-ready'));
-  ok('first visit offers onboarding without blocking the site', await page.locator('#tourWelcome').isVisible());
-  await page.locator('#tourWelcome').getByRole('button',{name:'Start guided tour'}).click();
+  ok('the skip link is off the page until a key reaches it', await page.locator('.skip-link').evaluate((a) => a.getBoundingClientRect().bottom <= 0));
+  await page.keyboard.press('Tab');
+  ok('and it shows when keyboard focus lands on it', await page.locator('.skip-link').evaluate((a) => document.activeElement === a && a.getBoundingClientRect().top >= 0));
+  ok('first visit shows no tour card and no Take a tour button while the tour is unfinished', await page.locator('#tourWelcome').count() === 0 && !(await page.locator('#startTour').isVisible()));
+  await page.goto(BASE + '/index.html?tour=1');
   await page.locator('input[name="tour-role"][value="rebbe"]').check();
   ok('tour opens with role choice', await page.locator('#iyunTour').isVisible());
   await page.locator('#iyunTour .tour-next').click();
@@ -52,8 +55,8 @@ try {
   ok('tour back retains role', await page.locator('input[name="tour-role"][value="rebbe"]').isChecked());
   await page.locator('#iyunTour').getByRole('button',{name:'Skip tour'}).click();
   ok('tour skip restores home', await page.locator('#iyunTour').count() === 0 && await page.locator('#homePage').evaluate(n=>!n.inert));
-  await page.reload();
-  ok('first-visit offer stays dismissed after reload', await page.locator('#tourWelcome').count() === 0);
+  await page.goto(BASE + '/');
+  ok('the tour card stays off after the tour was skipped', await page.locator('#tourWelcome').count() === 0);
   const desktop = await ctx.newPage();
   await desktop.goto(BASE + '/index.html?tour=1&role=student');
   await desktop.locator('#iyunTour .tour-next').click();

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   const params = new URLSearchParams(location.search);
+  // the home page offers the tour (button and first visit card) again once it is finished, ?tour=1 still opens it
+  const OFFER_TOUR = false;
   const demo = /\/gemara\.html$/.test(location.pathname) && params.get('tour') === '1';
   const roles = ['student', 'rebbe', 'learner'];
   const valid = r => roles.includes(r) ? r : 'learner';
@@ -320,7 +322,7 @@
     } else {
       let seen = true;
       try { seen = !!localStorage.getItem(seenKey); } catch {}
-      if (!seen && !location.hash) {
+      if (OFFER_TOUR && !seen && !location.hash) {
         welcome = node('aside', '', 'tour-welcome');
         welcome.id = 'tourWelcome';
         welcome.setAttribute('aria-label','Welcome to Iyun');
