@@ -146,11 +146,13 @@
         return { title: book, edition: 'BOOK LIBRARY', unavailable: 'not-in-dataset', groups: [] };
       if (info.collection) {
         const children = window.IYUN_DIRECTORIES?.[key] || info.children || [];
+        const parts = (await folderParts())[key];
         return {
           title: book,
           edition: 'BOOK LIBRARY',
           directory: true,
-          groups: [{ name: 'Contents', refs: children }],
+          groups: parts ? parts.groups : [{ name: 'Contents', refs: children }],
+          he: parts ? parts.he : {},
         };
       }
       const rec = await lib.book(info.title),
@@ -175,7 +177,35 @@
       throw e;
     }
   }
-  window.IYUN_NAV = { href, detail, perekGroupsFromDapim };
+  // folder books split into the parts of the work (texts/sections.json, built by build-titles.mjs), fetched once, an empty map when it can't be read so the folder falls back to one list
+  let sectionsLoad = null;
+  function folderParts() {
+    if (!sectionsLoad)
+      sectionsLoad = fetch('texts/sections.json')
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    return sectionsLoad;
+  }
+  // a volume in a folder is shown without the folder's name in front ("Repentance", not "Mishneh Torah, Repentance") with its hebrew title beside it when the build has one, the full name stays as the link's accessible name
+  function fillVolume(el, ref, parent, he) {
+    const prefix = parent + ', ';
+    const short = ref.startsWith(prefix) ? ref.slice(prefix.length) : ref;
+    const heb = he && he[ref] ? (ref.startsWith(prefix) ? he[ref].replace(/^[^,]+,\s*/, '') : he[ref]) : '';
+    el.textContent = '';
+    const en = document.createElement('span');
+    en.textContent = short;
+    el.append(en);
+    if (heb) {
+      const h = document.createElement('span');
+      h.className = 'volume-he';
+      h.lang = 'he';
+      h.dir = 'rtl';
+      h.textContent = heb;
+      el.append(h);
+    }
+    if (short !== ref) el.setAttribute('aria-label', ref + (heb ? ', ' + heb : ''));
+  }
+  window.IYUN_NAV = { href, detail, perekGroupsFromDapim, fillVolume };
   // progress.js loads before this file on pages that show progress
   const progress = window.IYUN_PROGRESS;
   const toggle = document.getElementById('readerMenuToggle');
@@ -328,12 +358,13 @@
         }
         block.append(h);
         const grid = document.createElement('div');
-        grid.className = 'reader-library-grid';
+        grid.className = 'reader-library-grid' + (result.directory ? ' volumes' : '');
         const tractate =
           category === 'Talmud' && !result.directory && progress ? progress.titleFor(book) : null;
         part.refs.forEach((ref) => {
           const a = document.createElement('a');
-          a.textContent = ref;
+          if (result.directory) fillVolume(a, ref, book, result.he);
+          else a.textContent = ref;
           a.href = result.directory
             ? href(ref, category, null, group)
             : href(book, category, ref, group);

@@ -286,6 +286,23 @@ try {
   await page.click('#readerMenuToggle');
   await page.waitForSelector('.reader-library:not([hidden])');
   ok('in the Gemara reader the library opens on Talmud', (await readerTab()) === 'Talmud', await readerTab());
+  // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(BASE + '/index.html#library=Halacha');
+  await page.waitForSelector('.book-button');
+  await page.evaluate(() => [...document.querySelectorAll('.book-button')].find((b) => b.textContent.trim().startsWith('Mishneh Torah')).click());
+  await page.waitForSelector('.detail-grid.volumes a');
+  const mt = await page.evaluate(() => ({
+    heads: [...document.querySelectorAll('.detail-section h3')].map((h) => h.textContent),
+    first: document.querySelector('.detail-grid.volumes a span')?.textContent,
+    teshuvah: [...document.querySelectorAll('.detail-grid.volumes a')].some((a) => a.firstChild.textContent === 'Repentance'),
+    he: !!document.querySelector('.detail-grid.volumes .volume-he[lang="he"]'),
+    spill: [...document.querySelectorAll('.detail-grid.volumes a')].filter((a) => a.scrollWidth > a.clientWidth + 1).length,
+  }));
+  ok('the Mishneh Torah folder is split into its books', mt.heads.length >= 14 && mt.heads.includes('Sefer Madda') && mt.heads.includes('Sefer Shoftim'), mt.heads.join());
+  ok('its volumes drop the repeated "Mishneh Torah," in front', !!mt.teshuvah && !/^Mishneh Torah/.test(mt.first || ''), mt.first);
+  ok('its volumes show their Hebrew titles', mt.he);
+  ok('no volume name spills out of its tile on a phone', mt.spill === 0, String(mt.spill));
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 } finally {
