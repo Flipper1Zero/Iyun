@@ -19,6 +19,7 @@ delete record.reviewer;
 delete record.reviewedChecksum;
 delete record.reviewedAt;
 delete record.signature;
+delete record.approvals;
 delete record.sourceDigest;
 record.version = (record.version || 1) + 1;
 record.source = 'Previously reviewed, reopened: ' + reason;

@@ -1,5 +1,6 @@
 // tests the review scripts on a temp copy of the annotations (the real ones are never touched), run: node tests/integration/review-test.mjs
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,18 +12,18 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-review-'));
 fs.copyFileSync(path.join(root, 'annotations/berakhot.json'), path.join(tmp, 'berakhot.json'));
 const env = { ...process.env, IYUN_ANNOTATIONS_DIR: tmp };
 
-function run(script, payload) {
+function run(script, payload, extra = []) {
   const file = path.join(tmp, 'in.json');
   fs.writeFileSync(file, JSON.stringify(payload));
-  return execFileSync(process.execPath, [path.join(root, 'scripts', 'editorial', script), file], {
+  return execFileSync(process.execPath, [path.join(root, 'scripts', 'editorial', script), file, ...extra], {
     env,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 }
-function fails(script, payload, part) {
+function fails(script, payload, part, extra) {
   try {
-    run(script, payload);
+    run(script, payload, extra);
   } catch (e) {
     assert.match(String(e.stderr), new RegExp(part), 'wrong error: ' + e.stderr);
     return;
@@ -109,17 +110,27 @@ assert.equal(rec().status, 'reviewed');
 assert.equal(rec().reviewer, 'Dana Reviewer');
 assert.equal(events().at(-1).kind, 'human-signoff');
 
-// reviewed dapim can't be ai checked again or signed off twice
+// reviewed dapim can't be ai checked again
 fails(
   'review-record.mjs',
   { kind: 'ai-check', tractate: 'Berakhot', daf: '2a', actor: 'ChatGPT', verdict: 'agrees' },
   'only drafts'
 );
-fails(
-  'review-signoff.mjs',
-  { tractate: 'Berakhot', daf: '2a', reviewer: 'Someone Else' },
-  'not a draft'
-);
+// x08: a second, different reviewer adds an independent signed sign-off to the same version, the first reviewer cannot count twice and an unsigned second sign-off is refused
+const keyFile = path.join(tmp, 'second.pem');
+fs.writeFileSync(keyFile, crypto.generateKeyPairSync('ed25519').privateKey.export({ type: 'pkcs8', format: 'pem' }));
+const before = rec();
+fails('review-signoff.mjs', { tractate: 'Berakhot', daf: '2a', reviewer: 'Someone Else' }, 'needs --key');
+fails('review-signoff.mjs', { tractate: 'Berakhot', daf: '2a', reviewer: 'Dana Reviewer' }, 'already signed', ['--key', keyFile]);
+run('review-signoff.mjs', { tractate: 'Berakhot', daf: '2a', reviewer: 'Someone Else', reviewedAt: '2026-12-02' }, ['--key', keyFile]);
+assert.equal(rec().approvals.length, 1);
+assert.equal(rec().approvals[0].reviewer, 'Someone Else');
+assert.ok(rec().approvals[0].signature, 'the second sign-off is signed');
+assert.equal(rec().reviewer, 'Dana Reviewer', 'the first sign-off stays as it was');
+assert.equal(rec().version, before.version, 'a second sign-off does not change the version');
+assert.equal(rec().reviewedChecksum, before.reviewedChecksum, 'or what was approved');
+assert.equal(events().at(-1).actor, 'Someone Else');
+fails('review-signoff.mjs', { tractate: 'Berakhot', daf: '2a', reviewer: 'Someone Else' }, 'already signed', ['--key', keyFile]);
 
 // a review can be undone, with a reason, and the history stays
 fails(
@@ -135,6 +146,7 @@ run('review-revoke.mjs', {
 });
 assert.equal(rec().status, 'draft');
 assert.equal(rec().reviewer, undefined);
+assert.equal(rec().approvals, undefined, 'a revoke takes the second sign-off away too');
 assert.equal(events().at(-1).kind, 'revoked');
 assert.equal(events().at(-1).previousReview.reviewer, 'Dana Reviewer');
 assert.ok(

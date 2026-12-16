@@ -109,9 +109,18 @@ ok(
 // a valid checksum is not proof b/c anyone can compute one, so the reviewer signature, the scope and the source text are checked as well
 {
   const kp = crypto.generateKeyPairSync('ed25519'),
+    kp2 = crypto.generateKeyPairSync('ed25519'),
     other = crypto.generateKeyPairSync('ed25519');
   const pub = (k) => k.publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
-  const reviewers = [{ id: 'r1', name: 'R. Levi', publicKey: pub(kp) }];
+  // x08: a record ships only with two independent registered reviewers, so every fixture that should ship carries a second sign-off by R. Katz
+  const reviewers = [
+    { id: 'r1', name: 'R. Levi', publicKey: pub(kp) },
+    { id: 'r2', name: 'R. Katz', publicKey: pub(kp2) },
+  ];
+  const second = (r, scope, key = kp2, who = 'R. Katz', at = '2026-12-02') => ({
+    ...r,
+    approvals: [{ reviewer: who, reviewedAt: at, signature: signRecord({ ...r, reviewer: who, reviewedAt: at }, key.privateKey, scope) }],
+  });
   const text = [{ dafEn: '2a', mishnah: 'm', gemara: 'g' }];
   const dig = sourceDigest(text),
     ddig = dafDigest(text[0]),
@@ -135,7 +144,7 @@ ok(
     };
     r.reviewedChecksum = recordChecksum(r);
     r.signature = signRecord(r, key.privateKey, scope);
-    return r;
+    return second(r, scope);
   };
   const led = (kind, rec, extra = {}) => ({
     kind,
@@ -169,8 +178,8 @@ ok(
   );
   ok(
     'a reviewer revoked before the sign-off date cannot sign, one revoked afterwards leaves earlier sign-offs valid',
-    !p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2026-11-01' }] })) &&
-      p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2027-01-01' }] }))
+    !p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2026-11-01' }, reviewers[1]] })) &&
+      p(rec, cx({ reviewers: [{ ...reviewers[0], revokedAt: '2027-01-01' }, reviewers[1]] }))
   );
   ok(
     'a changed canonical text (source digest) withdraws the review',
@@ -255,7 +264,7 @@ ok(
     edition: EDN,
     sourceDigest: ddig,
   };
-  const ann = { ...ar, signature: signRecord(ar, kp.privateKey, ascope) };
+  const ann = second({ ...ar, signature: signRecord(ar, kp.privateKey, ascope) }, ascope);
   const aev = (kind, extra = {}) => ({
     kind,
     tractate: 'Berakhot',
@@ -278,6 +287,20 @@ ok(
     a(ann, ax())
   );
   ok('annotation: unsigned does not ship', !a(ar, ax()));
+  // x08: one reviewer is not enough, and the second must be a different registered person with their own key
+  const solo = { ...ar, signature: signRecord(ar, kp.privateKey, ascope) };
+  ok('annotation: one valid signature alone does not ship', !a(solo, ax()));
+  ok('review index keeps a once-signed record in the queue', annotationReviewStatus(solo, ax()) === 'draft');
+  ok('annotation: the same reviewer signing twice counts once', !a(second(solo, ascope, kp, 'R. Levi'), ax()));
+  ok(
+    'annotation: two registered names sharing one key count once',
+    !a(second(solo, ascope, kp, 'R. Katz'), ax({ reviewers: [reviewers[0], { id: 'r2', name: 'R. Katz', publicKey: reviewers[0].publicKey }] }))
+  );
+  ok('annotation: a second sign-off by an unregistered name does not count', !a(second(solo, ascope, other, 'Someone Else'), ax()));
+  ok('annotation: a second signature over another daf does not count', !a(second(solo, { ...ascope, daf: '2b' }), ax()));
+  ok('annotation: a second reviewer revoked before signing does not count', !a(ann, ax({ reviewers: [reviewers[0], { ...reviewers[1], revokedAt: '2026-12-01' }] })));
+  ok('annotation: adding the second sign-off does not change what was approved', recordChecksum(ann) === ar.reviewedChecksum);
+  ok('punctuation: one valid signature alone does not ship', !p({ ...rec, approvals: undefined }, cx()));
   ok('review index counts a valid signed approval', annotationReviewStatus(ann, ax()) === 'reviewed');
   ok(
     'review index keeps unsigned, revoked or stale records in the queue',
@@ -408,7 +431,7 @@ ok(
     };
     r.reviewedChecksum = recordChecksum(r);
     r.signature = signRecord(r, kp.privateKey, nscope);
-    return r;
+    return second(r, nscope);
   })();
   const nled = (kind) => ({
     kind,
