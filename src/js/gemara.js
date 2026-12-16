@@ -245,8 +245,17 @@
 
   function seedDefaultMarks() {
     var defaults = DEFMARKS[D.id];
-    if (!defaults) return;
     var mk = currentMarks();
+    if (!defaults) {
+      if (!mk.__seeded && !Object.prototype.hasOwnProperty.call(mk, '__seedVersion')) return;
+      Object.keys(mk.__seeded || {}).forEach(function (key) {
+        if (mk[key] === mk.__seeded[key]) delete mk[key];
+      });
+      delete mk.__seeded;
+      delete mk.__seedVersion;
+      saveMarks();
+      return;
+    }
     if (mk.__seedVersion === defaults.version) return;
     var suggested = {};
     tokens.forEach(function (tk) {
