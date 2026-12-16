@@ -5,11 +5,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import worker from '../../worker/index.js';
-import { uploadRelease } from '../../scripts/release/upload-release.mjs';
+import { uploadRelease, releaseClient } from '../../scripts/release/upload-release.mjs';
 import { validateRelease, stageManifest, stageFile, activateRelease, activeRelease, releaseFile, readReleaseBody } from '../../worker/release-store.js';
 
 const enc = new TextEncoder();
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const notFound = () => new Response('Not found', { status: 404 });
 const keys = ['book.html', 'gemara.html', 'index.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
 
 function fixture(label, extra = [], overrides = {}) {
@@ -138,13 +139,13 @@ const secondRelease = fixture('second', [], {
 });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-stage-'));
 try {
-  async function upload(f) {
+  async function upload(f, extra = {}) {
     for (const [key, bytes] of f.contents) {
       const file = path.join(tmp, key);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, bytes);
     }
-    await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: f.manifest, fetcher: request, log() {} });
+    await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: f.manifest, fetcher: request, log() {}, ...extra });
   }
   await upload(firstRelease);
   assert.equal((await page('/legacy-only.html')).status, 404);
@@ -165,15 +166,105 @@ try {
     method: 'PUT', headers: { authorization: 'Bearer fixture-key', 'content-length': String(64*1024*1024) }, body: 'short'
   });
   assert.equal(oversized.status, 413);
-  // the upload secret can reach the Worker a moment late, so the first call waits out a 404 but a key that stays wrong still fails
-  let lateCalls = 0;
-  const late = async (url, init) => (++lateCalls < 3 ? new Response('Not found', { status: 404 }) : request(url, init));
-  await uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: secondRelease.manifest, fetcher: late, log() {}, keyWaitMs: 1 });
-  assert.ok(lateCalls > 3);
-  await assert.rejects(
-    uploadRelease({ base: host, key: 'fixture-key', dist: tmp, release: secondRelease.manifest, fetcher: async () => new Response('Not found', { status: 404 }), log() {}, keyWaitMs: 1 }),
-    /HTTP 404/
-  );
+  // the secret reaches the worker instances a bit at a time, so any call of the upload can get a bare 404 first, those never reach the bucket (the key check is the first thing the route does) so a retry cant run an op twice
+  const slept = [], reached = [];
+  const sleep = async (ms) => { slept.push(ms); };
+  const counted = (url, init) => { reached.push(new URL(url).searchParams.get('op')); return request(url, init); };
+  const rejecting = (op, times, status = 404) => {
+    let left = times;
+    return async (url, init) => (new URL(url).searchParams.get('op') === op && left-- > 0 ? new Response('Not found', { status }) : counted(url, init));
+  };
+  const plain = { 'texts/names.json': JSON.stringify({ books: {}, aliases: {} }), 'texts/rights-manifest.json': JSON.stringify({ production: true, policy: 'open' }) };
+  const stages = ['active', 'manifest', 'file', 'activate'];
+  for (const op of stages) {
+    const rel = fixture('late-' + op, [], plain);
+    reached.length = slept.length = 0;
+    await upload(rel, { fetcher: rejecting(op, 3), sleep });
+    assert.equal((await activeRelease(live)).manifest.release, id(rel), 'late key at ' + op);
+    assert.equal(slept.length, 3, 'waits at ' + op);
+    assert.ok(slept.every((ms) => ms <= 5000));
+    assert.equal(reached.filter((o) => o === 'activate').length, 1, 'activated once, ' + op);
+    assert.equal(reached.filter((o) => o === 'manifest').length, 1, 'staged once, ' + op);
+  }
+  // a key that never gets accepted fails at every stage w/ the 404 inside the limits, and nothing gets activated
+  for (const op of stages) {
+    const before = (await activeRelease(live)).manifest.release;
+    slept.length = 0;
+    await assert.rejects(upload(fixture('dead-' + op, [], plain), { fetcher: rejecting(op, Infinity), sleep }), /HTTP 404/, op);
+    assert.equal((await activeRelease(live)).manifest.release, before, 'still the old release, ' + op);
+    assert.ok(slept.length > 0 && slept.reduce((a, b) => a + b, 0) <= 180000);
+  }
+  {
+    slept.length = 0;
+    const wrong = releaseClient({ base: host, key: 'not-the-key', fetcher: request, sleep });
+    await assert.rejects(wrong('active'), /HTTP 404.*wrong upload key/);
+    assert.ok(slept.reduce((a, b) => a + b, 0) <= 60000);
+  }
+  // a big release w/ 404s all over it still goes up, b/c the wait is per call and 2 files go at once, adding every wait together would run out long before anything is actually wrong
+  {
+    const extra = Array.from({ length: 600 }, (_, n) => 'extra/file-' + n + '.txt');
+    const big = fixture('big', extra, plain);
+    reached.length = slept.length = 0;
+    let n = 0;
+    await upload(big, { sleep, fetcher: async (url, init) => (n++ % 3 === 2 ? notFound() : counted(url, init)) });
+    assert.equal((await activeRelease(live)).manifest.release, id(big));
+    assert.ok(slept.reduce((a, b) => a + b, 0) > 180000, 'more waiting than any one cap');
+    assert.equal(reached.filter((o) => o === 'activate').length, 1);
+  }
+  // the whole upload has a deadline, and a request that hangs gets cut at what is left of it
+  {
+    let t = 0;
+    const calls = [];
+    const failing = releaseClient({ base: host, key: 'fixture-key', fetcher: async () => { calls.push(t); return new Response('no', { status: 500 }); }, sleep: async (ms) => { t += ms; }, now: () => t, deadlineMs: 5000 });
+    await assert.rejects(failing('active'), /deadline passed/);
+    assert.ok(calls.length < 5, 'stops retrying at the deadline');
+    // a timeout signal alone doesnt keep node running, a real socket would
+    const keepAlive = setInterval(() => {}, 50);
+    const started = Date.now();
+    const hung = releaseClient({ base: host, key: 'fixture-key', deadlineMs: 300, fetcher: (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason))) });
+    await assert.rejects(hung('active'), /deadline passed/);
+    clearInterval(keepAlive);
+    assert.ok(Date.now() - started < 3000, 'a hung request is cut at the deadline');
+  }
+  // real errors arent hidden: a 400 fails on the first try, a 500 only gets the usual few retries, and a 429 or a dropped connection does get retried
+  {
+    let calls = 0;
+    slept.length = 0;
+    const bad = releaseClient({ base: host, key: 'fixture-key', fetcher: (url, init) => { calls++; return request(url, init); }, sleep });
+    await assert.rejects(bad('review', { key: 'Not A Draft.json' }, 'PUT', 'x'), /HTTP 400/);
+    assert.equal(calls, 1);
+    assert.equal(slept.length, 0);
+    calls = 0;
+    const broken = releaseClient({ base: host, key: 'fixture-key', fetcher: async () => { calls++; return new Response('no', { status: 500 }); }, sleep });
+    await assert.rejects(broken('active'), /HTTP 500/);
+    assert.equal(calls, 5);
+    assert.deepEqual(slept, [1000, 2000, 3000, 4000]);
+    const limited = releaseClient({ base: host, key: 'fixture-key', fetcher: rejecting('active', 2, 429), sleep });
+    assert.equal((await limited('active')).release, (await activeRelease(live)).manifest.release);
+    let dropped = 0;
+    const flaky = releaseClient({ base: host, key: 'fixture-key', fetcher: (url, init) => { if (!dropped++) throw new TypeError('fetch failed'); return request(url, init); }, sleep });
+    assert.ok((await flaky('active')).release);
+  }
+  // the answer to the activate gets lost after the worker already did it, the retry has to come back ok and not activate twice or fail the deploy
+  {
+    const rel = fixture('lost-answer', [], plain);
+    let lost = false;
+    await upload(rel, { sleep, fetcher: async (url, init) => {
+      const res = await request(url, init);
+      if (new URL(url).searchParams.get('op') === 'activate' && !lost) { lost = true; throw new TypeError('fetch failed'); }
+      return res;
+    } });
+    assert.ok(lost);
+    assert.equal((await activeRelease(live)).manifest.release, id(rel));
+  }
+  // the private review copy goes through the same client
+  {
+    reached.length = slept.length = 0;
+    const review = releaseClient({ base: host, key: 'fixture-key', fetcher: rejecting('review', 3), sleep });
+    await review('review', { key: 'late-draft.json' }, 'PUT', '{"dapim":{}}');
+    assert.equal(slept.length, 3);
+    assert.ok(await live.get('private/review/annotations/late-draft.json'));
+  }
   live.objects.delete('__release/active.json');
   assert.equal((await page('/legacy-only.html')).status, 500);
   assert.equal((await request(host + '/__upload?key=index.html', { headers: { authorization: 'Bearer fixture-key' } })).status, 500);
