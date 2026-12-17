@@ -471,6 +471,32 @@ try {
     ok('no script errors after a failed dictionary load', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+  // 2c) a spelling with more than one entry lists each one with its own save button and no explainer line
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.route('**/texts/names.json', async (route) => {
+      const res = await route.fetch();
+      const j = await res.json();
+      j.lexicon = { name: 'Fixture Dictionary', license: 'Test only', count: 2 };
+      await route.fulfill({ response: res, json: j });
+    });
+    await page.route('**/texts/lexicon/*.json', async (route) => {
+      const key = await page.evaluate(() => window.__fixKey);
+      await route.fulfill({ json: { [key]: [{ h: 'FIXONE', d: 'first meaning' }, { h: 'FIXTWO', d: 'second meaning' }] } });
+    });
+    await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+    await page.waitForSelector('#colMain .w', { timeout: 20000 });
+    await page.evaluate(() => {
+      window.__fixKey = window.IYUN_LEX.keyNorm(document.querySelectorAll('#colMain .w')[3].textContent);
+    });
+    await page.click('#colMain .w >> nth=3');
+    await page.waitForSelector('.lex-card:not([hidden]) .lex-def', { timeout: 8000 });
+    const two = await page.$eval('.lex-card', (c) => ({ saves: c.querySelectorAll('.lex-save').length, text: c.innerText }));
+    ok('two entries each get their own save button', two.saves === 2 && /FIXONE/.test(two.text) && /FIXTWO/.test(two.text), JSON.stringify(two));
+    ok('the card has no "more than one entry" explainer line', !/more than one entry/.test(two.text) && (await page.$('.lex-card .lex-note')) === null, two.text);
+    await ctx.close();
+  }
   // 3) the book reader: same card on tapping a hebrew word in a row
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });

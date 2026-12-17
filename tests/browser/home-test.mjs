@@ -218,6 +218,12 @@ try {
   ok('closing the search puts focus back in the home box', (await page.evaluate(() => document.activeElement?.id)) === 'heroInput', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
+  const wasSize = page.viewportSize();
+  await page.setViewportSize({ width: 2000, height: 900 });
+  await page.waitForTimeout(200);
+  const strip = await page.evaluate(() => { const t = document.getElementById('libraryTabs'); return { scroll: t.scrollWidth, client: t.clientWidth }; });
+  ok('library tabs are not cut off when the screen is wide', strip.scroll <= strip.client, JSON.stringify(strip));
+  await page.setViewportSize(wasSize);
   await page.click('#libraryTabs button:has-text("Tanach")');
   await page.waitForTimeout(300);
   const groupNames = await page.$$eval('#library .book-group h2', (e) => e.map((x) => x.textContent));
@@ -322,8 +328,9 @@ try {
   await chap.goto(BASE + '/book.html?name=Mesillat%20Yesharim&category=Musar&ref=3');
   await chap.waitForSelector('#sectionsList a');
   await chap.waitForFunction(() => /Chapter 3/.test(document.title));
+  ok('Mesillat Yesharim chapters carry their titles', (await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent.trim()))).includes("Chapter 1: Man's Duty in the World") && /Chapter 3: The Divisions of Watchfulness/.test(await chap.title()), await chap.title());
   const chapNames = await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent));
-  ok('chapters are listed as Chapter 1, Chapter 2 and so on', chapNames.includes('Chapter 1') && !chapNames.some((n) => /^Text, /.test(n)), chapNames.slice(0, 4).join('|'));
+  ok('chapters are listed as Chapter 1, Chapter 2 and so on', chapNames.some((n) => /^Chapter 1\b/.test(n)) && !chapNames.some((n) => /^Text, /.test(n)), chapNames.slice(0, 4).join('|'));
   ok('the reference line and the tab title use the same name', /Chapter 3/.test(await chap.$eval('#reference', (e) => e.textContent)) && /Chapter 3/.test(await chap.title()) && !/Text, 3/.test(await chap.title()), await chap.title());
   // if-036: the book reader's language button says עב like the home page, not the globe glyph the chaburahs icon also used, and the size slider's markup default matches what it shows
   const langText = (await chap.$eval('#langToggle', (e) => e.textContent)).trim();

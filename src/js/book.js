@@ -89,9 +89,42 @@
     );
   }
   // some books name their chapters "Text, 1", "Text, 2" in the data, which reads as a leftover label, so show "Chapter 1" (the id stays as it is for links)
+  // chapter titles for the books whose data only numbers them, taken from sefaria's own chapter labels for the book (editorial labels, not the printed headings, if-035)
+  const CHAPTER_TITLES = {
+    'Mesillat Yesharim': [
+      "Man's Duty in the World",
+      'The Trait of Watchfulness',
+      'The Divisions of Watchfulness',
+      'Acquiring Watchfulness',
+      'Detriments of Watchfulness',
+      'The Trait of Zeal',
+      'Divisions of Zeal',
+      'Acquiring Zeal',
+      'Detriments of Zeal',
+      'The Trait of Cleanliness',
+      'Particulars of Cleanliness',
+      'Acquiring Cleanliness',
+      'The Trait of Separation',
+      'The Divisions of Separation',
+      'Acquiring Separation',
+      'The Trait of Purity',
+      'Acquiring Purity',
+      'The Trait of Piety',
+      'Divisions of Piety',
+      'Weighing of Piety',
+      'Acquiring Piety',
+      'The Trait of Humility',
+      'Acquiring Humility',
+      'The Trait of Fear of Sin',
+      'Acquiring Fear of Sin',
+      'The Trait of Holiness',
+    ],
+  };
   function sectionName(id) {
     const m = /^Text, (\d+)$/.exec(String(id));
-    return m ? 'Chapter ' + m[1] : id;
+    if (!m) return id;
+    const title = (CHAPTER_TITLES[displayName] || [])[m[1] - 1];
+    return 'Chapter ' + m[1] + (title ? ': ' + title : '');
   }
   function sectionList() {
     const root = $('sectionsList');
