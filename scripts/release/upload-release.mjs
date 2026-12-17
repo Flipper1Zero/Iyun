@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { blobName } from '../../worker/release-store.js';
 
 const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
 
@@ -62,13 +63,33 @@ export function releaseClient({ base, key, fetcher = fetch, log = () => {}, slee
 
 export async function uploadRelease({ base, key, dist, release, fetcher = fetch, log = console.log, concurrency = CONCURRENCY, ...timing }) {
   const call = releaseClient({ base, key, fetcher, log, ...timing });
-  const current = (await call('active')).release;
+  const live = await call('active'), current = live.release;
   const id = release.release;
   if ((await call('manifest', {}, 'POST', JSON.stringify(release))).release !== id)
     throw Error('Staged manifest id mismatch');
+  // a content-addressed release (schema 2) keeps every file once under its checksum, so what the bucket already holds, from any earlier release, is never sent or copied again, only the files it has no object for are left
+  let files = release.files;
+  if (release.schema === 2) {
+    const have = new Set();
+    for (let cursor = ''; cursor !== null;) {
+      const page = await call('blobs', cursor ? { cursor } : {});
+      for (const name of page.names) have.add(name);
+      cursor = page.cursor;
+    }
+    const seen = new Set();
+    files = files.filter((f) => {
+      const name = blobName(f.sha256, f.path).slice('__release/blobs/'.length);
+      // two paths w/ the same bytes and extension are the same object
+      if (have.has(name) || seen.has(name)) return false;
+      seen.add(name);
+      return true;
+    });
+    log('bucket already holds ' + (release.files.length - files.length) + ' of ' + release.files.length + ' files, ' + files.length + ' to add');
+  }
   // most files dont change between deploys, so the worker copies those from the live release inside the bucket and only the rest are sent, with nothing live yet there is nothing to copy from
-  let carried = 0, files = release.files;
-  if (current) {
+  let carried = 0;
+  // a live release that already keeps its files by checksum has nothing the bucket doesnt hold, so copying from it can only come back empty
+  if (current && !live.blobs && files.length) {
     const batches = [], left = [];
     for (let i = 0; i < files.length; i += CARRY_BATCH) batches.push(files.slice(i, i + CARRY_BATCH).map((f) => f.path));
     let at = 0;
@@ -81,7 +102,7 @@ export async function uploadRelease({ base, key, dist, release, fetcher = fetch,
     }));
     const need = new Set(left);
     files = files.filter((f) => need.has(f.path));
-    log('carried ' + carried + ' of ' + release.files.length + ' files from the live release, ' + files.length + ' to send');
+    log('carried ' + carried + ' of ' + (carried + left.length) + ' files from the live release, ' + files.length + ' to send');
   }
   let next = 0, sent = 0, skipped = 0, bytes = 0;
   await Promise.all(Array.from({ length: concurrency }, async () => {

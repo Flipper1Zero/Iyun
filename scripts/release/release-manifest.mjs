@@ -20,7 +20,7 @@ function readFile(dir, key) {
 }
 
 // keep the manifest outside dist so it doesnt become part of the release it describes
-export function buildReleaseManifest(dir) {
+export function buildReleaseManifest(dir, schema = 1) {
   if (!fs.lstatSync(dir).isDirectory()) throw Error('Release root must be a real directory');
   const entries = [];
   function walk(rel = '') {
@@ -44,13 +44,14 @@ export function buildReleaseManifest(dir) {
   const rights = JSON.parse(readFile(dir, 'texts/rights-manifest.json'));
   if (rights.production !== true || !['allow-nc', 'open'].includes(rights.policy))
     throw Error('Release requires a production rights manifest');
-  const body = { schema: 1, policy: rights.policy, files: entries };
+  if (![1, 2].includes(schema)) throw Error('Unknown release schema');
+  const body = { schema, policy: rights.policy, files: entries };
   return { ...body, release: sha(JSON.stringify(body)) };
 }
 
 export function verifyReleaseManifest(dir, manifest) {
-  if (!manifest || manifest.schema !== 1 || !Array.isArray(manifest.files)) throw Error('Invalid release manifest');
-  const current = buildReleaseManifest(dir);
+  if (!manifest || ![1, 2].includes(manifest.schema) || !Array.isArray(manifest.files)) throw Error('Invalid release manifest');
+  const current = buildReleaseManifest(dir, manifest.schema);
   if (JSON.stringify(current) !== JSON.stringify(manifest)) throw Error('Release manifest mismatch');
   return current;
 }
@@ -63,7 +64,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const relative = path.relative(dir, target);
   if (!relative || (!relative.startsWith('..' + path.sep) && relative !== '..' && !path.isAbsolute(relative)))
     throw Error('Manifest must be outside dist');
-  const manifest = mode === 'build' ? buildReleaseManifest(dir) : verifyReleaseManifest(dir, JSON.parse(fs.readFileSync(target, 'utf8')));
+  const manifest = mode === 'build' ? buildReleaseManifest(dir, Number(process.env.IYUN_RELEASE_SCHEMA || 1)) : verifyReleaseManifest(dir, JSON.parse(fs.readFileSync(target, 'utf8')));
   if (mode === 'build') fs.writeFileSync(target, JSON.stringify(manifest) + '\n');
   console.log('Release', manifest.release, manifest.files.length, 'files, rights:', manifest.policy);
 }
