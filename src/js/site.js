@@ -665,6 +665,8 @@
     return 2;
   }
   function findBooks(q) {
+    // quote marks only mean "exact words" to the text search, left in they made the query long enough for typo matching and "Shema" in quotes listed Shem MiShmuel (if-033)
+    q = q.replace(/["\u201c\u201d\u201e]/g, '').trim();
     if (searchIndex) {
       // typo tolerance only for longer words: on a 3-4 letter hebrew word one wrong letter is a different word (גמרא vs גמא), a volume inside a folder book ranks a little below a book of its own
       const opt = {
