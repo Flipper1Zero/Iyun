@@ -210,7 +210,9 @@
         bar.append(b);
         return b;
       }
-      var addBtn = tool('Add this passage', function () {
+      // the full flowcharts page has no reader, so there a step is only added, the link to a passage is made in the reader
+      var addLabel = opts.linksToPassage === false ? 'Add a step' : 'Add this passage';
+      var addBtn = tool(addLabel, function () {
         if (nodes.length >= MAX_STEPS) {
           status.textContent = 'A chart can have up to ' + MAX_STEPS + ' steps.';
           return;
@@ -577,7 +579,7 @@
         drawGraph();
         drawInspector();
         if (!nodes.length) {
-          status.textContent = status.textContent || 'No steps yet. Move to a passage and choose “Add this passage”.';
+          status.textContent = status.textContent || (opts.linksToPassage === false ? 'No steps yet. Type a name and choose “Add a step”.' : 'No steps yet. Move to a passage and choose “Add this passage”.');
         }
       }
 

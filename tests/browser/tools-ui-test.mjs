@@ -57,6 +57,15 @@ ok(
 );
 ok('and goes to the tools page', (await link.getAttribute('href')) === 'tools.html');
 await page.goto(base + '/tools.html');
+// IF-040: the tools page has a skip link, and it is the first thing a keyboard reaches and it is hidden until then
+await page.keyboard.press('Tab');
+ok(
+  'the tools page has a skip link to the main part that shows on the first Tab',
+  await page.evaluate(() => {
+    const a = document.activeElement;
+    return !!a && a.classList.contains('skip-link') && a.getAttribute('href') === '#main' && a.getBoundingClientRect().top >= 0;
+  })
+);
 const hrefs = await page.$$eval('main a.tool', (as) => as.map((a) => a.getAttribute('href')));
 const toolIcons = await page.$$eval('main a.tool', (as) => as.map((a) => a.querySelector('use')?.getAttribute('href') + ' ' + a.querySelector('strong').textContent.trim()));
 const iconUsers = {};
@@ -72,6 +81,13 @@ ok(
   'the newer tools are listed',
   ['flowchart.html', 'journal.html', 'bechina.html', 'board.html'].every((h) => hrefs.includes(h))
 );
+// IF-049: the markup page's control centre button is a symbol, so it needs a real name
+await page.goto(base + '/markup.html');
+ok(
+  'the markup page names its settings button',
+  (await page.locator('#controlToggle').getAttribute('aria-label')) === 'Control Center'
+);
+await page.goto(base + '/tools.html');
 const broken = [];
 for (const h of new Set(hrefs.map((x) => x.split(/[?#]/)[0]))) {
   const r = await page.request.get(base + '/' + h);
