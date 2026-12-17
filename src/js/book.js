@@ -88,16 +88,21 @@
       encodeURIComponent(s)
     );
   }
+  // some books name their chapters "Text, 1", "Text, 2" in the data, which reads as a leftover label, so show "Chapter 1" (the id stays as it is for links)
+  function sectionName(id) {
+    const m = /^Text, (\d+)$/.exec(String(id));
+    return m ? 'Chapter ' + m[1] : id;
+  }
   function sectionList() {
     const root = $('sectionsList');
     root.replaceChildren();
     outline.forEach((o) => {
       const a = document.createElement('a');
       a.href = sectionHref(o.id);
-      a.textContent = o.id;
+      a.textContent = sectionName(o.id);
       a.className = o.id === section ? 'current' : '';
       // bare "1", "2" mean nothing to a screen reader out of context
-      a.setAttribute('aria-label', showTitle(displayName) + ' ' + o.id);
+      a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(o.id));
       if (o.id === section) a.setAttribute('aria-current', 'location');
       root.append(a);
     });
@@ -217,8 +222,8 @@
     if ($('topRefName')) $('topRefName').textContent = text;
   }
   async function loadSection() {
-    setReference(showTitle(displayName) + ' ' + section);
-    $('bookTitle').textContent = showTitle(displayName) + ' ' + section;
+    setReference(showTitle(displayName) + ' ' + sectionName(section));
+    $('bookTitle').textContent = showTitle(displayName) + ' ' + sectionName(section);
     $('bookText').textContent = 'Loading text…';
     try {
       const item = outline.find((o) => o.id === section);
@@ -246,7 +251,7 @@
       $('notes').value = read(key('notes'), '');
       updateBookmark();
       sectionList();
-      document.title = showTitle(displayName) + ' ' + section + ' · Iyun';
+      document.title = showTitle(displayName) + ' ' + sectionName(section) + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (Number.isInteger(seg) && seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
       else if (params.has('seg') && params.get('seg') !== '0') {

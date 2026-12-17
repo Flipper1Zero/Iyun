@@ -56,6 +56,11 @@ ok(
   (await link.textContent()).trim().startsWith('All study tools')
 );
 ok('and goes to the tools page', (await link.getAttribute('href')) === 'tools.html');
+// if-040: the header's Study tools link goes straight to the tools page, not to a second hub on the home page
+ok(
+  'the header Study tools link goes to the tools page',
+  (await page.locator('nav.nav a[data-i18n="nav.tools"]').getAttribute('href')) === 'tools.html'
+);
 await page.goto(base + '/tools.html');
 // the tools page moves like the home page, and only when motion is allowed (system setting and the site's own switch)
 {
@@ -107,6 +112,17 @@ ok(
   'the markup page names its settings button',
   (await page.locator('#controlToggle').getAttribute('aria-label')) === 'Control Center'
 );
+// IF-049: words can be marked from the keyboard, one tab stop for the text, arrows between words
+await page.waitForSelector('#text .w');
+ok('the text has one tab stop', (await page.locator('#text .w[tabindex="0"]').count()) === 1);
+await page.locator('#text .w[tabindex="0"]').focus();
+await page.keyboard.press('1');
+await page.keyboard.press('ArrowLeft');
+const second = await page.evaluate(() => document.activeElement.dataset.key);
+ok('the left arrow moves to the next word', second === 'v1w1', second);
+await page.keyboard.press('Enter');
+ok('Enter marks the word with the chosen color', (await page.locator('#text .w[data-key="v1w1"]').getAttribute('data-cat')) !== null);
+ok('the page no longer calls itself a prototype', !/prototype/i.test(await page.locator('.page-foot').textContent()));
 await page.goto(base + '/tools.html');
 const broken = [];
 for (const h of new Set(hrefs.map((x) => x.split(/[?#]/)[0]))) {
