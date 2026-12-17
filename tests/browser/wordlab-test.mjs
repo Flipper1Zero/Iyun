@@ -128,8 +128,16 @@ ok(
   /Dictionary: /.test(await page.textContent('#wl-list')) &&
     /My meaning: a court ruling/.test(await page.textContent('#wl-list'))
 );
+// WCAG 2.5.3: a button's name has to start with the text it shows, so voice control users can say what they see
+{
+  const mismatched = await page.evaluate(() =>
+    [...document.querySelectorAll('#wl-list button[aria-label]')]
+      .filter((b) => b.textContent.trim() && !b.getAttribute('aria-label').toLowerCase().startsWith(b.textContent.trim().toLowerCase()))
+      .map((b) => b.textContent.trim() + ' | ' + b.getAttribute('aria-label')));
+  ok('buttons in the word list are named from the text they show', mismatched.length === 0, mismatched.slice(0, 3).join('; '));
+}
 // cards
-await page.click('button[aria-label="Make forward and reverse cards for דין"] >> nth=0');
+await page.click('button[aria-label="Practise both ways, make forward and reverse cards for דין"] >> nth=0');
 let chz = await page.evaluate(() =>
   Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards)
 );
@@ -144,7 +152,7 @@ ok(
   'the word now says it is in Chazarah and cannot be made twice',
   /In Chazarah: 2 cards/.test(await page.textContent('#wl-list'))
 );
-await page.click('button[aria-label="Make a card for דין"] >> nth=0');
+await page.click('button[aria-label="Practise, make a card for דין"] >> nth=0');
 chz = await page.evaluate(() =>
   Object.values(JSON.parse(localStorage.getItem('iyun.chazarah.v1')).cards)
 );
