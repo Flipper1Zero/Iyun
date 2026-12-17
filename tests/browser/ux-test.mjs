@@ -370,6 +370,18 @@ try {
     );
     await page.waitForTimeout(2300);
     ok('and goes back to Cite', /^\s*.?\s*Cite\s*$/.test(await page.textContent('#citeBtn')));
+    // with no share sheet (most desktops) Share copies the words, the link and the edition credit, not only the link
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+      navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); };
+    });
+    await page.click('#shareBtn');
+    const copied = await page.evaluate(() => window.__copied || '');
+    ok(
+      'Share without a share sheet copies the words, the link and the credit',
+      /Genesis 1/.test(copied) && /https?:\/\/\S+seg=/.test(copied) && /(Hebrew|English): /.test(copied),
+      copied.slice(0, 200)
+    );
     await ctx.close();
   }
 

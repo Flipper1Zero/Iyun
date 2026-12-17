@@ -129,8 +129,9 @@
           /* user cancelled */
         });
       else {
-        copy(verseUrl(), 'Link copied');
-        flash($('shareBtn'), 'Link copied');
+        // no share sheet here, so copy the same text the share sheet would get (words, link and edition credit), not just the bare link
+        copy(citeText(), 'Copied with its source');
+        flash($('shareBtn'), 'Copied');
       }
     });
   if ($('printBtn'))
