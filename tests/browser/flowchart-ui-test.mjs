@@ -69,6 +69,13 @@ ok('summary counts one chart', /1 chart saved/.test(await page.textContent('#fc-
 ok('work area starts hidden', await page.locator('#fc-work').isHidden());
 await page.click('#fc-list button');
 ok('editor mounts', (await page.locator('#fc-editor .pflow-canvas').count()) === 1);
+// the canvas must fill its box, an icon rule once shrank it to 20px so only a sliver of a step showed
+const boxes = await page.evaluate(() => {
+  const c = document.querySelector('#fc-editor .pflow-canvas').getBoundingClientRect();
+  const f = document.querySelector('#fc-editor .pflow-frame').getBoundingClientRect();
+  return { cw: Math.round(c.width), fw: Math.round(f.width), ch: Math.round(c.height) };
+});
+ok('chart canvas fills its frame', boxes.cw >= boxes.fw - 2 && boxes.cw > 300 && boxes.ch > 300, JSON.stringify(boxes));
 // IF-048: the full page has no reader to pick a passage from, so its button must not say "Add this passage"
 ok(
   'the full page offers "Add a step", not "Add this passage"',
