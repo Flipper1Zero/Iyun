@@ -312,6 +312,15 @@ try {
   ok('its volumes show their Hebrew titles', mt.he);
   ok('no volume name spills out of its tile on a phone', mt.spill === 0, String(mt.spill));
   ok('no script errors', errors.length === 0, errors.join(' | '));
+  // if-035: a book whose chapters are named "Text, 1" in the data shows "Chapter 1", not the raw label
+  const chap = await ctx.newPage();
+  await chap.goto(BASE + '/book.html?name=Mesillat%20Yesharim&category=Musar&ref=3');
+  await chap.waitForSelector('#sectionsList a');
+  await chap.waitForFunction(() => /Chapter 3/.test(document.title));
+  const chapNames = await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent));
+  ok('chapters are listed as Chapter 1, Chapter 2 and so on', chapNames.includes('Chapter 1') && !chapNames.some((n) => /^Text, /.test(n)), chapNames.slice(0, 4).join('|'));
+  ok('the reference line and the tab title use the same name', /Chapter 3/.test(await chap.$eval('#reference', (e) => e.textContent)) && /Chapter 3/.test(await chap.title()) && !/Text, 3/.test(await chap.title()), await chap.title());
+  await chap.close();
   await ctx.close();
 } finally {
   await browser.close();
