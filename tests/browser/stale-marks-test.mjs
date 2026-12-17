@@ -136,14 +136,16 @@ try {
     if (opener.active)
       ok('the reading position on the opener is an underline in the interface blue', opener.deco.includes('underline') && opener.decoColor !== 'rgb(63, 171, 255)', JSON.stringify(opener));
   }
-  // cx-07: the edition shows once as a short link to the credits, english reads from the left, three lines until More
+  // cx-07: the strip carries no edition pill (the credit is on the about page), english reads from the left, three lines until More
   const strip = await page.evaluate(() => {
     const t = document.getElementById('xlText');
     const en = t.querySelector('.xl-en');
     const src = [...t.querySelectorAll('.xl-source')];
+    const edition = [...t.querySelectorAll('.xl-meta *')].filter((x) => /^English ·/.test(x.textContent.trim())).length;
     const line = en ? parseFloat(getComputedStyle(en).lineHeight) || 22 : 22;
     return {
       sources: src.length,
+      edition,
       pills: t.querySelectorAll('.xl-prov').length,
       href: src[0]?.getAttribute('href') || null,
       text: src[0]?.textContent || '',
@@ -157,8 +159,7 @@ try {
   });
   if (!strip.hasEn) console.log('  - the first phrase has no english here, the credit line is not exercised');
   else {
-    ok('the strip names its source once', strip.pills === 1 && strip.sources <= 1, JSON.stringify(strip));
-    if (strip.sources) ok('the source is a short link to the credits with the full credit as its title', strip.href === 'about.html#credits' && strip.text.length < strip.full.length + 10 && !/·.*·/.test(strip.text), JSON.stringify(strip));
+    ok('the strip has no edition pill', strip.sources === 0 && strip.edition === 0, JSON.stringify(strip));
     ok('the english is left aligned', strip.align === 'start' || strip.align === 'left', strip.align);
     ok('the strip shows at most three lines', strip.lines <= 3.6, JSON.stringify(strip));
     ok('More shows exactly when there is more to read', strip.more === strip.over, JSON.stringify(strip));
@@ -212,6 +213,21 @@ try {
   await page.waitForTimeout(200);
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
+
+  // the english strip carries no edition pill on a daf with no map (the public build), the credit lives on the about page, the old pill read "English · William Davidson Edition"
+  {
+    const ctx3 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+    await ctx3.route('**/annotations/kiddushin*.json', (route) => route.abort());
+    const p3 = await ctx3.newPage();
+    await p3.goto(BASE + '/gemara.html?tractate=Kiddushin&daf=9b');
+    await p3.waitForSelector('#colMain .w', { timeout: 40000 });
+    await p3.click('#colMain .w >> nth=3');
+    await p3.waitForTimeout(500);
+    const meta = await p3.evaluate(() => [...document.querySelectorAll('#xlText .xl-meta > *')].map((x) => x.className + ':' + x.textContent.trim()));
+    ok('the strip shows its english', meta.some((x) => /^xl-label:GEMARA/.test(x)) && !!(await p3.$('#xlText .xl-en')), meta.join('|'));
+    ok('and carries no edition pill', !meta.some((x) => /English ·/.test(x)), meta.join('|'));
+    await ctx3.close();
+  }
 
   // with a map loaded (the test library has drafts) the modes are one radio group with one checked choice
   const ctx2 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
