@@ -230,7 +230,9 @@
   border: 0;
   background: none;
   color: #7a8596;
-  font-size: 24px;
+  /* it holds the two letters עב now, so it is smaller than the old globe glyph to leave the wordmark room on a phone */
+  font-size: 17px;
+  padding-inline: 6px;
   cursor: pointer;
 }
 .topbar .wordmark {
