@@ -855,8 +855,8 @@ try {
       await ctx.close();
     }
     for (const [url, sel] of [
-      [DAF, '#libToggle, button[aria-label="Open book browser"]'],
-      ['/book.html?name=Genesis&category=Tanakh&ref=1', 'button[aria-label="Open book browser"]'],
+      [DAF, '#readerMenuToggle'],
+      ['/book.html?name=Genesis&category=Tanakh&ref=1', '#readerMenuToggle'],
     ]) {
       const { page, ctx } = await open(url, 1280, 800);
       const r = await page.evaluate((s) => {

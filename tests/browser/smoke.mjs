@@ -372,16 +372,12 @@ try {
   );
   await wait(1200);
   ok('Torah verses show Targum beneath', await p.isVisible('.bk-comm.tg'));
+  // the books button goes to the home page library (home-test checks which section it opens on)
   await p.click('#readerMenuToggle');
-  await wait(200);
-  ok('book reader opens the library', await p.isVisible('.reader-library'));
-  await p.click('.reader-library-group button:text-is("Bereishis")');
-  await wait(350);
-  ok(
-    'Bereishit is grouped by parasha',
-    (await p.$$eval('.reader-library-section', (x) => x.length)) === 12
-  );
-  await p.click('.reader-library-close');
+  await p.waitForSelector('#library:not([hidden])');
+  ok('book reader opens the home library', (await p.url()).includes('index.html#library'));
+  await p.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
+  await wait(1500);
   ok('commentary button appears for Bereishit', await p.isVisible('#commentToggle'));
   await p.click('#commentToggle');
   await wait(900);
