@@ -280,18 +280,18 @@ try {
   await page.click('#menuClose');
   const tileNames = await page.$$eval('.category strong', (ss) => ss.map((s) => s.textContent.trim()));
   ok('every shelf on the home page has a library tab spelled the same', tileNames.every((n) => tabNames.includes(n)), tileNames.join() + ' | ' + tabNames.join());
-  // in a reader the library opens on the section of the book being read
+  // in a reader the books button goes to the same library page as Library on the home page, opened on the section being read, the reader has no library page of its own anymore
   await page.goto(BASE + '/book.html?name=Baal%20Shem%20Tov%20Al%20Hatorah&category=Chasidut');
   await page.waitForSelector('#readerMenuToggle');
+  ok('a book reader has no library page of its own', (await page.locator('.reader-library').count()) === 0);
   await page.click('#readerMenuToggle');
-  await page.waitForSelector('.reader-library:not([hidden])');
-  const readerTab = () => page.evaluate(() => document.querySelector('.reader-library-tabs button.active')?.textContent.trim());
-  ok('in a Chassidus book the library opens on Chassidus', /Chasi?dut|Chassidus/.test(await readerTab()), await readerTab());
+  await page.waitForSelector('#library:not([hidden])');
+  ok('in a Chassidus book the books button opens the home library on Chassidus', (await activeTab()) === 'Chassidus', await activeTab());
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
   await page.waitForSelector('#readerMenuToggle');
   await page.click('#readerMenuToggle');
-  await page.waitForSelector('.reader-library:not([hidden])');
-  ok('in the Gemara reader the library opens on Talmud', (await readerTab()) === 'Talmud', await readerTab());
+  await page.waitForSelector('#library:not([hidden])');
+  ok('in the Gemara reader the books button opens the home library on Talmud', (await activeTab()) === 'Talmud', await activeTab());
   // ml-62: the mishneh torah folder lists its volumes under the fourteen books, by their own names with the hebrew beside them, and none spills out of its tile on a phone
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(BASE + '/index.html#library=Halacha');
