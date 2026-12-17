@@ -73,6 +73,7 @@
     FLOW.mount($('fc-editor'), {
       key: F.KEY,
       ref: ref,
+      linksToPassage: false,
       // the page has no reader, so a step is not linked to a passage from here, the link is made in the reader
       current: function () {
         return -1;
