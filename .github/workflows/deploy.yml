@@ -70,6 +70,9 @@ jobs:
           IYUN_RELEASE_MAX_BYTES: ${{ vars.IYUN_RELEASE_MAX_BYTES || '536870912' }}
         run: node scripts/release/release-capacity.mjs
       - name: Record production distribution checksums
+        env:
+          # 2 = every file is stored once under its checksum, so a deploy only adds the files the bucket has never held
+          IYUN_RELEASE_SCHEMA: '2'
         run: node scripts/release/release-manifest.mjs build dist "$RUNNER_TEMP/release-manifest.json"
       - name: Apply database migrations
         env:

@@ -2,6 +2,7 @@
 const ACTIVE = '__release/active.json';
 const MIGRATION = '__release/migration.json';
 const prefix = (id) => '__release/' + id + '/';
+const BLOBS = '__release/blobs/';
 const digestPattern = /^[a-f0-9]{64}$/;
 const required = ['index.html', 'gemara.html', 'book.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
 const privateFiles = new Set(['server.js', 'annotations/reviewers.json', 'annotations/review-ledger.json']);
@@ -65,7 +66,8 @@ async function sha256(bytes) {
 }
 
 export async function validateRelease(manifest) {
-  if (!manifest || manifest.schema !== 1 || !['open', 'allow-nc'].includes(manifest.policy) ||
+  // schema 2 stores each file once under its checksum (see blobName) so a deploy only sends what is new, schema 1 keeps a full copy per release
+  if (!manifest || ![1, 2].includes(manifest.schema) || !['open', 'allow-nc'].includes(manifest.policy) ||
       !Array.isArray(manifest.files) || typeof manifest.release !== 'string' || !digestPattern.test(manifest.release))
     throw Error('Invalid release manifest');
   const files = new Map();
@@ -80,10 +82,22 @@ export async function validateRelease(manifest) {
     previous = file.path;
   }
   for (const key of required) if (!files.has(key)) throw Error('Missing release file: ' + key);
-  const body = { schema: 1, policy: manifest.policy, files: [...files.values()] };
+  const body = { schema: manifest.schema, policy: manifest.policy, files: [...files.values()] };
   if (await sha256(new TextEncoder().encode(JSON.stringify(body))) !== manifest.release)
     throw Error('Release digest mismatch');
-  return { manifest: { ...body, release: manifest.release }, files };
+  return { manifest: { ...body, release: manifest.release }, files, blobs: manifest.schema === 2 };
+}
+
+// a file's name inside a content-addressed release is its checksum plus its extension, the extension is there b/c the content type and the gzip choice both come from it, so the same bytes under the same extension are one object for every release
+export function blobName(sha, key) {
+  const ext = /\.([a-z0-9]{1,12})$/i.exec(key);
+  return BLOBS + sha + '.' + (ext ? ext[1].toLowerCase() : 'bin');
+}
+
+// where a release keeps one of its files
+export function releaseObjectKey(release, key) {
+  const entry = release.files.get(key);
+  return release.blobs ? blobName(entry.sha256, key) : prefix(release.manifest.release) + 'files/' + key;
 }
 
 async function loadRelease(bucket, id) {
@@ -127,10 +141,10 @@ function matches(obj, entry) {
 }
 
 export async function stagedFilePresent(bucket, id, key) {
-  const { files } = await loadRelease(bucket, id);
-  const entry = files.get(key);
+  const release = await loadRelease(bucket, id);
+  const entry = release.files.get(key);
   if (!entry) throw Error('File is not in the release');
-  return matches(await bucket.head(prefix(id) + 'files/' + key), entry);
+  return matches(await bucket.head(releaseObjectKey(release, key)), entry);
 }
 
 // bound decompressed size to the manifest before hashing raw bytes
@@ -161,13 +175,13 @@ async function rawBytes(bytes, entry, encoding) {
 }
 
 export async function stageFile(bucket, id, key, bytes, contentType, encoding) {
-  const { files } = await loadRelease(bucket, id);
-  const entry = files.get(key);
+  const release = await loadRelease(bucket, id);
+  const entry = release.files.get(key);
   if (!entry) throw Error('Release file checksum mismatch');
   const raw = await rawBytes(bytes, entry, encoding);
   if (raw.byteLength !== entry.bytes || await sha256(raw) !== entry.sha256)
     throw Error('Release file checksum mismatch');
-  const name = prefix(id) + 'files/' + key;
+  const name = releaseObjectKey(release, key);
   const saved = await bucket.put(name, bytes, {
     onlyIf: absent,
     sha256: encoding ? await sha256(bytes) : entry.sha256,
@@ -191,10 +205,10 @@ export async function carryFiles(bucket, id, from, keys) {
     if (!entry) throw bad('File is not in the release.');
     const before = old.files.get(key);
     if (!before || before.sha256 !== entry.sha256 || before.bytes !== entry.bytes) { missing.push(key); continue; }
-    const name = prefix(id) + 'files/' + key;
+    const name = releaseObjectKey(next, key);
     // a repeated call (or an upload that got there first) has nothing left to copy
     if (matches(await bucket.head(name), entry)) { carried.push(key); continue; }
-    const source = await bucket.get(prefix(from) + 'files/' + key);
+    const source = await bucket.get(releaseObjectKey(old, key));
     if (!matches(source, before)) { missing.push(key); continue; }
     const bytes = new Uint8Array(await source.arrayBuffer());
     const encoding = source.httpMetadata?.contentEncoding || undefined;
@@ -231,7 +245,25 @@ async function pointer(bucket) {
 }
 
 // list every staged object, including extra or missing keys, before changing the pointer
-async function verifyStaged(bucket, id, files) {
+async function verifyStaged(bucket, id, release) {
+  const { files } = release;
+  // a content-addressed release shares its objects w/ every other release, so the listing only has to hold every file it needs and each one has to match, other releases' objects are fine
+  if (release.blobs) {
+    const have = new Map();
+    let cursor;
+    const cursors = new Set();
+    do {
+      const page = await bucket.list({ prefix: BLOBS, include: ['customMetadata'], limit: 1000, ...(cursor ? { cursor } : {}) });
+      for (const obj of page.objects) have.set(obj.key, obj);
+      if (!page.truncated) break;
+      if (!page.cursor || cursors.has(page.cursor)) throw Error('Invalid release listing cursor');
+      cursor = page.cursor;
+      cursors.add(cursor);
+    } while (true);
+    for (const [key, entry] of files)
+      if (!matches(have.get(blobName(entry.sha256, key)), entry)) throw Error('Release is incomplete: ' + key);
+    return;
+  }
   const root = prefix(id) + 'files/';
   const seen = new Set(), cursors = new Set();
   let cursor;
@@ -251,12 +283,22 @@ async function verifyStaged(bucket, id, files) {
   if (seen.size !== files.size) throw Error('Release is incomplete');
 }
 
+// the objects a content-addressed release can reuse, one page of names per call (the uploader asks for pages until the cursor is null), only objects whose recorded checksum and size agree w/ their name are offered
+export async function listBlobs(bucket, cursor) {
+  const page = await bucket.list({ prefix: BLOBS, include: ['customMetadata'], limit: 1000, ...(cursor ? { cursor } : {}) });
+  const names = [];
+  for (const obj of page.objects) {
+    const name = obj.key.slice(BLOBS.length), m = /^([a-f0-9]{64})\.[a-z0-9]{1,12}$/.exec(name);
+    if (m && obj.customMetadata?.sha256 === m[1] && obj.customMetadata?.storedBytes === String(obj.size)) names.push(name);
+  }
+  return { names, cursor: page.truncated ? page.cursor : null };
+}
+
 export async function activateRelease(bucket, id, expectedCurrent) {
   const current = await pointer(bucket);
   if (current?.release === id) return id;
   if ((current?.release ?? null) !== expectedCurrent) throw Error('Active release changed');
-  const { files } = await loadRelease(bucket, id);
-  await verifyStaged(bucket, id, files);
+  await verifyStaged(bucket, id, await loadRelease(bucket, id));
   // Record the one-way migration before the first pointer write. If that write is
   // interrupted, public routing and subsequent activation fail closed; recovery
   // requires an operator, rather than guessing whether a pointer was deleted.
@@ -289,5 +331,5 @@ export async function activeRelease(bucket) {
 
 export async function releaseFile(bucket, release, key, options) {
   if (!release || !release.files.has(key)) return null;
-  return bucket.get(prefix(release.manifest.release) + 'files/' + key, options);
+  return bucket.get(releaseObjectKey(release, key), options);
 }

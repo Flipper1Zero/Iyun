@@ -1,3 +1,4 @@
+import { releaseObjectKey } from './release-store.js';
 // Cache bodies, never release selection. The active manifest must authorize every lookup.
 const MAX_RAW = 1024 * 1024;
 const TTL = 86400;
@@ -24,7 +25,7 @@ export function edgePlan(req, env, ctx, release, key) {
     url.search = '';
     url.hash = '';
     const cacheKey = new Request(url, {headers:{'accept-encoding':'identity'}});
-    return {cache,cacheKey,ctx,entry,objectKey:'__release/'+release.manifest.release+'/files/'+key};
+    return {cache,cacheKey,ctx,entry,objectKey:releaseObjectKey(release,key)};
   } catch { return null; }
 }
 

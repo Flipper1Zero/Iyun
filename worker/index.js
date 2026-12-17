@@ -4,7 +4,7 @@ import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
 import reviewAccess from './review-access.js';
-import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, carryFiles, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
+import { activeRelease, activeReleaseId, releaseFile, stageManifest, stageFile, stagedFilePresent, carryFiles, listBlobs, activateRelease, readReleaseBody, readReleaseJSON } from './release-store.js';
 import { edgePlan, readEdge, writeEdge } from './release-edge.js';
 const { isSyncKey } = stateKeys;
 import shiur from '../src/js/shiur.js';
@@ -1655,10 +1655,16 @@ async function releaseUpload(req, env) {
     return new Response('Not found', { status: 404 });
   const params = new URL(req.url).searchParams;
   const op = params.get('op'), id = params.get('release'), key = params.get('key');
-  if (op === 'active' && req.method === 'GET')
-    return json(200, { release: await activeReleaseId(env.SITE) });
+  if (op === 'active' && req.method === 'GET') {
+    // blobs says whether the live release already keeps its files by checksum (nothing to copy from it then)
+    const live = await activeRelease(env.SITE);
+    return json(200, { release: live ? live.manifest.release : null, blobs: !!live?.blobs });
+  }
   if (op === 'manifest' && req.method === 'POST')
     return json(200, { release: await stageManifest(env.SITE, await readReleaseJSON(req)) });
+  // the objects a content-addressed release can already reuse, a page at a time
+  if (op === 'blobs' && req.method === 'GET')
+    return json(200, await listBlobs(env.SITE, params.get('cursor') || undefined));
   if (op === 'file' && req.method === 'GET')
     return json(200, { present: await stagedFilePresent(env.SITE, id, key) });
   if (op === 'file' && req.method === 'PUT') {
