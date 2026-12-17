@@ -13,9 +13,9 @@ const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const notFound = () => new Response('Not found', { status: 404 });
 const keys = ['book.html', 'gemara.html', 'index.html', 'sw.js', 'texts/names.json', 'texts/rights-manifest.json'];
 
-function fixture(label, extra = [], overrides = {}) {
+function fixture(label, extra = [], overrides = {}, schema = 1) {
   const contents = new Map([...keys, ...extra].sort().map((key) => [key, enc.encode(overrides[key] ?? (label + ':' + key))]));
-  const body = { schema: 1, policy: 'open', files: [...contents].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: hash(bytes) })) };
+  const body = { schema, policy: 'open', files: [...contents].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: hash(bytes) })) };
   return { contents, manifest: { ...body, release: hash(JSON.stringify(body)) } };
 }
 
@@ -386,6 +386,119 @@ try {
     slept.length = 0;
     await upload(broken, { sleep, fetcher: rejecting('carry', 3) });
     assert.equal((await activeRelease(live)).manifest.release, id(broken));
+    assert.equal(slept.length, 3);
+  }
+  // content-addressed releases (schema 2): every file is stored once under its checksum, so a deploy only adds files the bucket has never held, the first one copies what the live per-release layout has and every one after sends just what changed
+  {
+    const extra = Array.from({ length: 25 }, (_, n) => 'texts/b/blob-' + n + '.json');
+    const v2 = (over = {}, more = []) => fixture('blob', [...extra, ...more], { ...plain, ...over }, 2);
+    const blobKeys = () => [...live.objects.keys()].filter((k) => k.startsWith('__release/blobs/'));
+    const watch = () => {
+      const seen = { puts: [], carries: 0, blobs: 0, files: [], lines: [] };
+      seen.fetcher = async (url, init) => {
+        const q = new URL(url).searchParams;
+        if (q.get('op') === 'file' && init?.method === 'PUT') seen.puts.push(q.get('key'));
+        if (q.get('op') === 'file' && init?.method !== 'PUT') seen.files.push(q.get('key'));
+        if (q.get('op') === 'carry') seen.carries++;
+        if (q.get('op') === 'blobs') seen.blobs++;
+        return request(url, init);
+      };
+      seen.log = (m) => seen.lines.push(m);
+      return seen;
+    };
+    // first one: the live release (per-release layout) is the only copy there is, so every file is carried across, nothing sent
+    await upload(fixture('blob', extra, plain));
+    const one = v2();
+    const first2 = watch();
+    await upload(one, { fetcher: first2.fetcher, log: first2.log });
+    assert.equal((await activeRelease(live)).manifest.release, id(one));
+    assert.equal((await activeRelease(live)).blobs, true);
+    assert.deepEqual(first2.puts, [], 'first content-addressed release only copies');
+    assert.ok(first2.carries > 0);
+    assert.ok(first2.lines.some((m) => /^bucket already holds 0 of \d+ files/.test(m)), first2.lines.join('|'));
+    assert.equal(blobKeys().length, one.manifest.files.length, 'one object per file');
+    assert.ok(!live.objects.has('__release/' + id(one) + '/files/index.html'), 'no per-release copy');
+    // served the same as before, still gzip, right type
+    const home = await page('/index.html');
+    assert.equal(home.status, 200);
+    assert.equal(home.headers.get('content-encoding'), 'gzip');
+    assert.match(home.headers.get('content-type'), /text\/html/);
+    assert.equal(gunzipSync(Buffer.from(await home.arrayBuffer())).toString(), 'blob:index.html');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/texts/b/blob-3.json')).arrayBuffer())).toString(), 'blob:texts/b/blob-3.json');
+    assert.equal((await page('/__release/blobs/' + hash(enc.encode('blob:index.html')) + '.html')).status, 404, 'objects are not public');
+
+    // one file changed: one file is sent, nothing is copied or even asked about per file
+    const two = v2({ 'index.html': 'a new blob home page' });
+    const second2 = watch();
+    await upload(two, { fetcher: second2.fetcher, log: second2.log });
+    assert.deepEqual(second2.puts, ['index.html']);
+    assert.equal(second2.carries, 0, 'no copy calls when the bucket already holds the rest');
+    assert.deepEqual(second2.files, ['index.html'], 'one presence check, for the one new file');
+    assert.ok(second2.lines.some((m) => new RegExp('^bucket already holds ' + (two.manifest.files.length - 1) + ' of ' + two.manifest.files.length + ' files, 1 to add$').test(m)), second2.lines.join('|'));
+    assert.equal(blobKeys().length, one.manifest.files.length + 1, 'only the new file added an object');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/index.html')).arrayBuffer())).toString(), 'a new blob home page');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/sw.js')).arrayBuffer())).toString(), 'blob:sw.js');
+
+    // going back to content the bucket already holds adds nothing at all
+    const back = v2({ 'index.html': 'blob:index.html', 'sw.js': 'blob:sw.js' }, ['extra-new.txt']);
+    const third2 = watch();
+    await upload(back, { fetcher: third2.fetcher, log: third2.log });
+    assert.deepEqual(third2.puts, ['extra-new.txt']);
+    assert.equal(gunzipSync(Buffer.from(await (await page('/index.html')).arrayBuffer())).toString(), 'blob:index.html');
+
+    // same bytes under two paths with the same extension are one object, a different extension is its own (type + gzip come from it)
+    const same = v2({ 'a/dup-1.txt': 'twin', 'a/dup-2.txt': 'twin', 'a/dup-3.json': 'twin' }, ['a/dup-1.txt', 'a/dup-2.txt', 'a/dup-3.json']);
+    const dups = watch();
+    await upload(same, { fetcher: dups.fetcher, log: dups.log });
+    assert.deepEqual(dups.puts.sort(), ['a/dup-1.txt', 'a/dup-3.json'].sort(), 'the twin txt is sent once');
+    assert.equal((await page('/a/dup-2.txt')).headers.get('content-type').split(';')[0], 'text/plain');
+    assert.equal((await page('/a/dup-3.json')).headers.get('content-type').split(';')[0], 'application/json');
+    assert.equal(gunzipSync(Buffer.from(await (await page('/a/dup-2.txt')).arrayBuffer())).toString(), 'twin');
+
+    // the blobs listing is paged, only whole objects are offered, and the route needs the key
+    const names = [];
+    for (let cursor = ''; cursor !== null;) {
+      const res = await request(host + '/__release?op=blobs' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''), { headers: { authorization: 'Bearer fixture-key' } });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      names.push(...body.names);
+      cursor = body.cursor;
+    }
+    assert.equal(names.length, blobKeys().length);
+    assert.ok(names.every((n) => /^[a-f0-9]{64}\.[a-z0-9]+$/.test(n)));
+    assert.equal((await request(host + '/__release?op=blobs', { headers: { authorization: 'Bearer wrong' } })).status, 404);
+
+    // a release that is missing an object can not go live, an object that is damaged is never offered and a new upload of it fails loudly instead of replacing it
+    const holes = v2({ 'sw.js': 'needs its own object' });
+    await stageManifest(live, holes.manifest);
+    const before = (await activeRelease(live)).manifest.release;
+    await assert.rejects(activateRelease(live, id(holes), before), /incomplete/);
+    assert.equal((await activeRelease(live)).manifest.release, before);
+    const swName = '__release/blobs/' + hash(enc.encode('blob:sw.js')) + '.js';
+    const damaged = live.objects.get(swName);
+    live.objects.set(swName, { ...damaged, customMetadata: { ...damaged.customMetadata, sha256: '0'.repeat(64) } });
+    const ids = await (await request(host + '/__release?op=blobs', { headers: { authorization: 'Bearer fixture-key' } })).json();
+    assert.ok(!ids.names.includes(swName.slice('__release/blobs/'.length)), 'a damaged object is not offered');
+    await assert.rejects(upload(v2({ 'sw.js': 'blob:sw.js', 'index.html': 'for the damaged one' }), { sleep }), /HTTP 500/);
+    assert.equal((await activeRelease(live)).manifest.release, before, 'nothing went live');
+    live.objects.set(swName, damaged);
+
+    // a first content-addressed release with nothing live sends every file
+    const ops = [];
+    const stub = async (url, init) => {
+      const op = new URL(url).searchParams.get('op');
+      ops.push(op);
+      if (op === 'active') return Response.json({ release: null });
+      if (op === 'blobs') return Response.json({ names: [], cursor: null });
+      if (op === 'manifest' || op === 'activate') return Response.json({ release: id(one) });
+      return Response.json(init?.method === 'PUT' ? { ok: true } : { present: false });
+    };
+    await uploadRelease({ base: host, key: 'k', dist: tmp, release: one.manifest, fetcher: stub, log() {} });
+    assert.ok(!ops.includes('carry'), ops.join());
+    assert.equal(ops.filter((o) => o === 'file').length, 2 * one.manifest.files.length);
+    // a late upload key on the new listing is waited out like every other call
+    slept.length = 0;
+    await upload(v2({ 'index.html': 'late key on blobs' }), { sleep, fetcher: rejecting('blobs', 3) });
     assert.equal(slept.length, 3);
   }
   live.objects.delete('__release/active.json');

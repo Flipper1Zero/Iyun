@@ -22,6 +22,14 @@ try {
   assert.match(baseline.release, /^[a-f0-9]{64}$/);
   assert.deepEqual(buildReleaseManifest(dir), baseline);
   assert.deepEqual(verifyReleaseManifest(dir, baseline), baseline);
+  // schema 2 (files kept by checksum) is the same file list under its own id, and verify follows whatever schema the manifest names
+  const v2 = buildReleaseManifest(dir, 2);
+  assert.equal(v2.schema, 2);
+  assert.deepEqual(v2.files, baseline.files);
+  assert.notEqual(v2.release, baseline.release);
+  assert.deepEqual(verifyReleaseManifest(dir, v2), v2);
+  assert.throws(() => verifyReleaseManifest(dir, { ...v2, schema: 3 }), /Invalid release manifest/);
+  assert.throws(() => buildReleaseManifest(dir, 3), /Unknown release schema/);
   put('index.html', 'changed');
   assert.throws(() => verifyReleaseManifest(dir, baseline), /mismatch/);
   put('index.html', 'index.html');
