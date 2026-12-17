@@ -115,6 +115,7 @@ const jsFiles = Object.freeze([
   'glossary-quiz.js',
   'glossary.js',
   'chipus-log.js',
+  'comment-compare.js',
   'home.js',
   'i18n.js',
   'jewish-calendar.js',
