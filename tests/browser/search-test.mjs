@@ -394,6 +394,12 @@ try {
         (await page.getAttribute('#searchInput', 'aria-controls')) === 'searchList'
     );
     ok('the results are a listbox', (await page.getAttribute('#searchList', 'role')) === 'listbox');
+    // IF-028: the reader search reads the Hebrew text, so an English word with no match has to say so instead of a bare "No matches."
+    await page.fill('#searchInput', 'qqzzxx');
+    await page.waitForFunction(() => /No matches/.test(document.querySelector('#searchStatus').textContent));
+    const hebrewOnly = await page.textContent('#searchStatus');
+    ok('an English query with no match says the search reads Hebrew', /Hebrew/.test(hebrewOnly), hebrewOnly);
+    await page.fill('#searchInput', '');
     await page.keyboard.type('שבת');
     await page.waitForSelector('#searchList [role="option"]');
     await page.keyboard.press('ArrowDown');

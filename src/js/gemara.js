@@ -2072,7 +2072,9 @@
     searchList.innerHTML = '';
     searchStatus.textContent = hits.length
       ? hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
-      : 'No matches.';
+      : /[A-Za-z]/.test(searchBoxText()) && !/[\u0590-\u05FF]/.test(searchBoxText())
+        ? 'No matches. This search reads the Hebrew text (Gemara, Rashi, Tosafos), so try Hebrew letters. The search on the home page also reads the English.'
+        : 'No matches.';
     var frag = document.createDocumentFragment();
     hits.forEach(function (h) {
       var s = Math.max(0, h.idx - 28),

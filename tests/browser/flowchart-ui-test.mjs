@@ -69,6 +69,12 @@ ok('summary counts one chart', /1 chart saved/.test(await page.textContent('#fc-
 ok('work area starts hidden', await page.locator('#fc-work').isHidden());
 await page.click('#fc-list button');
 ok('editor mounts', (await page.locator('#fc-editor .pflow-canvas').count()) === 1);
+// IF-048: the full page has no reader to pick a passage from, so its button must not say "Add this passage"
+ok(
+  'the full page offers "Add a step", not "Add this passage"',
+  (await page.locator('#fc-editor button:text-is("Add a step")').count()) === 1 &&
+    (await page.locator('#fc-editor button:text-is("Add this passage")').count()) === 0
+);
 const outline = await page.textContent('#fc-outline');
 ok(
   'outline lists every step in order',
