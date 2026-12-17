@@ -325,6 +325,10 @@ try {
   const chapNames = await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent));
   ok('chapters are listed as Chapter 1, Chapter 2 and so on', chapNames.includes('Chapter 1') && !chapNames.some((n) => /^Text, /.test(n)), chapNames.slice(0, 4).join('|'));
   ok('the reference line and the tab title use the same name', /Chapter 3/.test(await chap.$eval('#reference', (e) => e.textContent)) && /Chapter 3/.test(await chap.title()) && !/Text, 3/.test(await chap.title()), await chap.title());
+  // if-036: the book reader's language button says עב like the home page, not the globe glyph the chaburahs icon also used, and the size slider's markup default matches what it shows
+  const langText = (await chap.$eval('#langToggle', (e) => e.textContent)).trim();
+  ok('the book reader language button reads עב or EN, like the home page', langText === 'עב' || langText === 'EN', langText);
+  ok('the Hebrew size slider and its number agree', (await chap.$eval('#size', (e) => e.value)) === (await chap.$eval('#sizeValue', (e) => e.textContent.trim())));
   await chap.close();
   await ctx.close();
 } finally {
