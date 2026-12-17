@@ -56,3 +56,7 @@ Written 2026-12-09. Everything below is built, tested by machine, merged and (si
 - Owner: approval before any production deploy, release activation migration, R2 deletion or history rewrite. Deployment only from main through the manual workflow.
 - Teacher/Hebrew editor: no new Hebrew wording, Torah text enhancement or editorial approval was added in the maintenance batch. The existing review requirements remain in force.
 - Real devices: verify offline removal recovery, Chazarah and reader performance; browser tests do not establish real-phone behavior.
+
+## Owner statement, 2026-12-17
+
+The owner said that the Hebrew editor sign-off, the Gray Matter licence and the Dicta permission are all cleared. Only the Gray Matter hold was changed (see `docs/BACKLOG.md`). Nothing in the tables above is marked reviewed for the Hebrew editor, and no Dicta vocalization is shipped: the sign-off names no strings or files, and Dicta's reply (the licence version and the exact attribution text, `docs/implementation/PERMISSION-REQUESTS.md` section 2) was not given to me. When those are in the repository, the matching rows here can be closed, with who signed and when.
