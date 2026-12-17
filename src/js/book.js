@@ -572,6 +572,7 @@
     ['media', 'Media', '▶'],
     ['live', 'Live', '●'],
     ['networks', 'Chaburahs', '◎'],
+    ['ask', 'Ask', '✦'],
     ['chipus', 'Search', '⌕'],
   ];
   apps.forEach(([id, label, icon]) => {
@@ -688,6 +689,34 @@
       paragraph(root, 'Private notes for this section.');
       const draft = area(root, 'Write a draft…', read(dataKey, ''));
       draft.oninput = () => write(dataKey, draft.value);
+    },
+
+    // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
+    ask(root) {
+      paragraph(root, 'Ask a question about this section.');
+      const unavailable = (text) => {
+        const q = input(root, 'Ask a question');
+        q.disabled = true;
+        q.setAttribute('aria-label', 'Ask a question');
+        const go = button(root, 'Ask', () => {});
+        go.disabled = true;
+        const note = node('p', text);
+        note.setAttribute('role', 'status');
+        root.append(note);
+      };
+      const off = 'The question helper is not connected on this site yet, so it cannot answer. Search and the other tools still work.';
+      if (!cloud) return unavailable(off);
+      cloud.ready.then(() => {
+        if (tool !== 'ask') return;
+        if (!cloud.ai) return unavailable(off);
+        if (!cloud.user) return paragraph(root, 'Sign in to ask a question.');
+        window.IYUN_CHIPUS.mount(root, {
+          cloud,
+          ref: 'book:' + sectionRef(),
+          label: sectionRef(),
+          passage: () => segments.map((s) => s.he + ' ' + s.en).join(' '),
+        });
+      });
     },
 
     chipus(root) {
