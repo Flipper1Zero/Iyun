@@ -102,13 +102,13 @@
       var row = el('p');
       if (z && !mine.length && (w.gloss || w.def)) {
         row.append(
-          btn('Practise', 'Make a card for ' + w.head, function () {
+          btn('Practise', 'Practise, make a card for ' + w.head, function () {
             make(w, false);
           })
         );
         row.append(' ');
         row.append(
-          btn('Practise both ways', 'Make forward and reverse cards for ' + w.head, function () {
+          btn('Practise both ways', 'Practise both ways, make forward and reverse cards for ' + w.head, function () {
             make(w, true);
           })
         );
@@ -189,7 +189,7 @@
       if (have[e.he]) li.append(el('small', 'muted', '(in Chazarah)'));
       else
         li.append(
-          btn('Practise', 'Make a card for ' + e.he, function () {
+          btn('Practise', 'Practise, make a card for ' + e.he, function () {
             try {
               z.addManual(e.he, e.en, {
                 ref: 'glossary',
