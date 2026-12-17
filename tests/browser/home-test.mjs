@@ -42,6 +42,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE + '/');
   await page.waitForFunction(() => document.querySelector('.stack-card [data-preview].is-ready'));
+  ok('the tab title is just Iyun', (await page.title()) === 'Iyun', await page.title());
   ok('the skip link is off the page until a key reaches it', await page.locator('.skip-link').evaluate((a) => a.getBoundingClientRect().bottom <= 0));
   await page.keyboard.press('Tab');
   ok('and it shows when keyboard focus lands on it', await page.locator('.skip-link').evaluate((a) => document.activeElement === a && a.getBoundingClientRect().top >= 0));
@@ -217,6 +218,10 @@ try {
   ok('closing the search puts focus back in the home box', (await page.evaluate(() => document.activeElement?.id)) === 'heroInput', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
+  await page.click('#libraryTabs button:has-text("Tanach")');
+  await page.waitForTimeout(300);
+  const groupNames = await page.$$eval('#library .book-group h2', (e) => e.map((x) => x.textContent));
+  ok('the first group of Tanach is called Chumash', groupNames[0] === 'Chumash' && !groupNames.includes('Torah'), groupNames.join(','));
   for (const tab of ['Tanach', 'Talmud', 'Halacha']) {
     await page.click('#libraryTabs button:has-text("' + tab + '")');
     await page.waitForTimeout(300);
