@@ -280,6 +280,10 @@ try {
   ok('Forward goes to 46a', (await where()) === 'Berakhot 46a');
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=99a');
   await page.waitForSelector('#colMain .w');
+  // the notice comes from a timer after the page starts, so wait for it instead of reading it the moment the text is there
+  await page
+    .waitForFunction(() => /99a is not in this edition/.test(document.getElementById('toast').textContent), null, { timeout: 5000 })
+    .catch(() => {});
   ok(
     'a daf link out of range says so instead of silently opening another',
     /99a is not in this edition/.test(await page.textContent('#toast'))

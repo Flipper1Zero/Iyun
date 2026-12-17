@@ -511,12 +511,23 @@
   function fillColumn(colEl, nodes, maxH) {
     colEl.innerHTML = '';
     for (var i = 0; i < nodes.length; i++) colEl.appendChild(nodes[i]);
-    var over = [];
-    while (maxH > 0 && colEl.offsetHeight > maxH && colEl.lastChild) {
-      over.unshift(colEl.lastChild);
-      colEl.removeChild(colEl.lastChild);
+    if (!(maxH > 0) || colEl.offsetHeight <= maxH) return [];
+    // the column only gets taller as words are added, so bisect on how many fit, measuring one word at a time forced a full layout per word (about 2 secs on a long daf)
+    var shown = nodes.length;
+    function show(count) {
+      for (; shown > count; shown--) colEl.removeChild(nodes[shown - 1]);
+      for (; shown < count; shown++) colEl.appendChild(nodes[shown]);
     }
-    return over;
+    var fit = 0,
+      over = nodes.length;
+    while (over - fit > 1) {
+      var mid = (fit + over) >> 1;
+      show(mid);
+      if (colEl.offsetHeight <= maxH) fit = mid;
+      else over = mid;
+    }
+    show(fit);
+    return nodes.slice(fit);
   }
   // like the printed vilna page, rashi and tosafot that run longer than the gemara continue in a full-width band at the bottom
   function renderBand(rOver, tOver) {

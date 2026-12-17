@@ -52,6 +52,13 @@ try {
   ]) {
     const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const page = await ctx.newPage();
+    // a long task blocks the page whatever the network does (laying the commentary columns out once took about 2 secs), so it is measured on its own
+    await page.addInitScript(() => {
+      window.__longest = 0;
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__longest = Math.max(window.__longest, e.duration)))).observe({
+        entryTypes: ['longtask'],
+      });
+    });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('request', (r) => {
@@ -77,6 +84,8 @@ try {
       took < LIMIT,
       took + ' ms'
     );
+    const longest = await page.evaluate(() => Math.round(window.__longest));
+    ok(name + ' never blocks the page for more than 600 ms in one go', longest < 600, longest + ' ms');
     counts[name] = await page.evaluate(
       () => Object.keys(window.IYUN_ANNOTATION_STATUS || {}).length
     );
