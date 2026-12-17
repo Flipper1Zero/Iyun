@@ -9,7 +9,7 @@ const NAME = 'Iyun · Torah study';
 const UNOFFICIAL = ' Free and open-source.';
 const pages = {
   'index.html': {
-    title: 'Iyun · Tanakh, Mishnah, Talmud and more',
+    title: 'Iyun',
     desc:
       'Read Tanakh, Mishnah, Talmud, Midrash and halacha in Hebrew with openly licensed translations, commentary and the traditional Vilna daf layout. Notes, study groups and source sheets.' +
       UNOFFICIAL,
