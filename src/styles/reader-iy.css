@@ -159,6 +159,12 @@ textarea.ws-field {
   margin: 6px 0 10px;
 }
 
+/* body.iy svg (icon rule) is 20x20 w/ a stroke, so beat it or the chart shrinks to a sliver and the text gets outlined */
+body.iy .pflow-canvas {
+  width: 100%;
+  stroke: none;
+}
+
 .pflow-canvas {
   display: block;
   width: 100%;
