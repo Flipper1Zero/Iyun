@@ -350,6 +350,15 @@ try {
       /not in the library/.test(await page.textContent('#pickMsg')) &&
         (await page.textContent('h1')) === 'Compare sefarim'
     );
+    // IF-044: the tool had two names, the reference page called it "Compare texts" while the page itself says "Compare sefarim"
+    {
+      const ref = await ctx.newPage();
+      await ref.goto(BASE + '/reference.html');
+      const label = await ref.$eval('a[href="compare.html"]', (a) => a.textContent);
+      const title = await page.$eval('h1', (h) => h.textContent.trim());
+      ok('the reference page names the tool the way the page does', label.startsWith(title), label + ' vs ' + title);
+      await ref.close();
+    }
     ok('no script errors', errors.length === 0, errors.join('; '));
     await ctx.close();
   }
