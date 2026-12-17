@@ -85,6 +85,7 @@ try {
     ['notes', '/notes.html'],
     ['about', '/about.html'],
     ['verb practice', '/verbs.html'],
+    ['study sets', '/sets.html'],
   ];
   for (const [name, url] of pages) {
     const bad = [];
@@ -1031,13 +1032,13 @@ try {
   {
     const { page, ctx } = await open(DAF, 1280, 800);
     await page.waitForTimeout(600);
-    await page.click('#golemFab');
+    await page.click('#chipusFab');
     const open1 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
-    const pressed = await page.getAttribute('#golemFab', 'aria-pressed');
-    await page.click('#golemFab');
+    const pressed = await page.getAttribute('#chipusFab', 'aria-pressed');
+    await page.click('#chipusFab');
     const open2 = await page.evaluate(() => !document.getElementById('toolPanel').hidden);
     const box = await page.evaluate(() => {
-      const a = document.querySelector('.golem-fab').getBoundingClientRect();
+      const a = document.querySelector('.chipus-fab').getBoundingClientRect();
       const b = document.querySelector('.fab-apps').getBoundingClientRect();
       return { left: a.left, apps: b.left, right: a.right, bottom: a.bottom, apBottom: b.bottom };
     });
@@ -1050,7 +1051,7 @@ try {
   for (const w of [390, 600]) {
     const { page, ctx } = await open(DAF, w, 844);
     const r = await page.evaluate(() => {
-      const fab = document.querySelector('.golem-fab').getBoundingClientRect();
+      const fab = document.querySelector('.chipus-fab').getBoundingClientRect();
       const t = document.querySelector('.xl-text');
       const range = document.createRange();
       range.selectNodeContents(t);
@@ -1069,7 +1070,7 @@ try {
       return { hit, fab: [fab.left, fab.top, fab.right, fab.bottom].map(Math.round) };
     });
     ok(
-      'the Golem button does not cover the caption text at ' + w + ' px',
+      'the Chipus button does not cover the caption text at ' + w + ' px',
       r.hit === 0,
       JSON.stringify(r)
     );

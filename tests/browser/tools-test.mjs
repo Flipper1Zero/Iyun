@@ -202,7 +202,7 @@ try {
   {
     const { ctx, page, errors } = await openDaf('markup');
     // The conversation module is deliberately loaded on demand.
-    await page.evaluate(() => window.IYUN_LOAD_STUDY_MODULE('golem'));
+    await page.evaluate(() => window.IYUN_LOAD_STUDY_MODULE('chipus'));
     await page.evaluate(() => {
       window.__calls = [];
       window.__fakeCloud = {
@@ -215,41 +215,41 @@ try {
         },
       };
       const host = document.createElement('div');
-      host.id = 'golemHost';
+      host.id = 'chipusHost';
       document.body.append(host);
-      window.IYUN_GOLEM.mount(host, { cloud: window.__fakeCloud, ref: 'daf:Berakhot:2a', label: 'Berakhot 2a', passage: () => 'מאימתי קורין את שמע בערבין' });
+      window.IYUN_CHIPUS.mount(host, { cloud: window.__fakeCloud, ref: 'daf:Berakhot:2a', label: 'Berakhot 2a', passage: () => 'מאימתי קורין את שמע בערבין' });
     });
     const ask = async (q) => {
-      await page.fill('#golemHost textarea', q);
-      await page.click('#golemHost button:has-text("Ask")');
+      await page.fill('#chipusHost textarea', q);
+      await page.click('#chipusHost button:has-text("Ask")');
     };
     await ask('Who is the first speaker?');
-    await page.waitForSelector('#golemHost .golem-a');
-    ok('an answer is shown and labelled as AI-assisted', /AI-assisted/.test(await page.locator('#golemHost .golem-a small').first().textContent()));
+    await page.waitForSelector('#chipusHost .chipus-a');
+    ok('an answer is shown and labelled as AI-assisted', /AI-assisted/.test(await page.locator('#chipusHost .chipus-a small').first().textContent()));
     await ask('And the second?');
-    await page.waitForFunction(() => document.querySelectorAll('#golemHost .golem-turn').length === 2);
+    await page.waitForFunction(() => document.querySelectorAll('#chipusHost .chipus-turn').length === 2);
     const second = await page.evaluate(() => window.__calls[1].passage);
     ok('a follow-up carries the earlier turn with it', /Earlier question: Who is the first speaker\?/.test(second) && second.length <= 12000);
     await ask('slow one');
-    await page.waitForSelector('#golemHost button:has-text("Cancel"):not([hidden])');
-    await page.click('#golemHost button:has-text("Cancel")');
-    await page.waitForFunction(() => /Cancelled/.test(document.querySelector('#golemHost .ws-status').textContent));
-    ok('a slow question can be cancelled, and is not saved', (await page.locator('#golemHost .golem-turn').count()) === 2);
+    await page.waitForSelector('#chipusHost button:has-text("Cancel"):not([hidden])');
+    await page.click('#chipusHost button:has-text("Cancel")');
+    await page.waitForFunction(() => /Cancelled/.test(document.querySelector('#chipusHost .ws-status').textContent));
+    ok('a slow question can be cancelled, and is not saved', (await page.locator('#chipusHost .chipus-turn').count()) === 2);
     await ask('fail please');
-    await page.waitForFunction(() => /unavailable/.test(document.querySelector('#golemHost .ws-status').textContent));
+    await page.waitForFunction(() => /unavailable/.test(document.querySelector('#chipusHost .ws-status').textContent));
     ok('an error is shown in words', true);
     const stored = JSON.stringify(await saved(page, 'iyun.golem.v1'));
     ok('the conversation is saved on this device', stored.includes('Answer to: Who is the first speaker?'));
     await page.evaluate(() => {
-      document.getElementById('golemHost').remove();
+      document.getElementById('chipusHost').remove();
       const host = document.createElement('div');
-      host.id = 'golemHost';
+      host.id = 'chipusHost';
       document.body.append(host);
-      window.IYUN_GOLEM.mount(host, { cloud: window.__fakeCloud, ref: 'daf:Berakhot:2a', label: 'Berakhot 2a', passage: () => 'x' });
+      window.IYUN_CHIPUS.mount(host, { cloud: window.__fakeCloud, ref: 'daf:Berakhot:2a', label: 'Berakhot 2a', passage: () => 'x' });
     });
-    ok('it comes back when the tool is opened again', (await page.locator('#golemHost .golem-turn').count()) === 2);
-    await page.click('#golemHost button:has-text("Delete")');
-    ok('a conversation can be deleted', (await page.locator('#golemHost .golem-turn').count()) === 0);
+    ok('it comes back when the tool is opened again', (await page.locator('#chipusHost .chipus-turn').count()) === 2);
+    await page.click('#chipusHost button:has-text("Delete")');
+    ok('a conversation can be deleted', (await page.locator('#chipusHost .chipus-turn').count()) === 0);
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }

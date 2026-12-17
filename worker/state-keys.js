@@ -3,6 +3,7 @@
 // the browser keeps these keys on this device, the server must refuse them too, b/c an old or faulty client could otherwise upload them and another device would pull them into live storage
 const LOCAL_ONLY = new Set([
   'iyun.golem.v1',
+  'iyun.sets.v1',
   'iyun.recent.clearedAt',
   'iyun.words.v1',
   'iyun.verbs.score.v1',

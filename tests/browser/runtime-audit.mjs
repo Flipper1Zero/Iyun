@@ -138,7 +138,7 @@ try {
               largestResources:resources.filter(r=>r.name.startsWith(location.origin+'/')).sort((a,b)=>b.transferSize-a.transferSize).slice(0,10).map(r=>({path:new URL(r.name).pathname,transferBytes:r.transferSize,decodedBytes:r.decodedBodySize,duration:r.duration}))};
           });
           if(name==='gemara.html'){
-            const eager=await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/\/(personal-flow|audio-sync|media-manager|golem-log)\.js$/.test(new URL(r.name).pathname)).map(r=>r.name));
+            const eager=await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/\/(personal-flow|audio-sync|media-manager|chipus-log)\.js$/.test(new URL(r.name).pathname)).map(r=>r.name));
             if(eager.length) throw Error('Optional tools loaded eagerly: '+eager.join(','));
           }
           if(name==='book.html' && await page.locator('#bookText .retry').count()) throw Error('Book did not load: '+route);

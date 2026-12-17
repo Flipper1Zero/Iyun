@@ -58,6 +58,7 @@ const PAGES = [
   'letters.html',
   'glossary.html',
   'verbs.html',
+  'sets.html',
   'chazarah.html',
   'wordlab.html',
   'plans.html',
@@ -134,7 +135,7 @@ try {
       const daf = document.querySelector('.daf').getBoundingClientRect();
       return {
         floating: shown(
-          '.markbar,.xlation,.page-rail,.golem-fab,.fab-apps,.quick-toggle,#mobilePrev,#mobileNext,.pane-tabs,.mobile-amud'
+          '.markbar,.xlation,.page-rail,.chipus-fab,.fab-apps,.quick-toggle,#mobilePrev,#mobileNext,.pane-tabs,.mobile-amud'
         ),
         words: shown('.w'),
         width: Math.round(daf.width),

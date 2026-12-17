@@ -181,7 +181,7 @@ ok(
   await c.signIn('x', 'y');
   await c.signOut();
   ok(
-    'Golem history is gone from the browser after sign-out',
+    'Chipus history is gone from the browser after sign-out',
     st['iyun.golem.v1'] === undefined && st['iyun.recent.clearedAt'] === undefined
   );
   ok(
@@ -190,7 +190,7 @@ ok(
   );
   b.setMe(B);
   await c.signIn('x', 'y');
-  ok('another account sees no Golem history', st['iyun.golem.v1'] === undefined);
+  ok('another account sees no Chipus history', st['iyun.golem.v1'] === undefined);
   b.setMe(A);
   await c.signIn('x', 'y');
   ok(
@@ -323,7 +323,7 @@ ok(
   const b2 = browser(st, { withServer: true });
   await b2.cloud().ready;
   ok(
-    'expired session: the next visitor does not see A synced notes, cards, words or Golem chats',
+    'expired session: the next visitor does not see A synced notes, cards, words or Chipus chats',
     st['iyun.daf.notes'] === undefined &&
       st['iyun.chazarah.v1'] === undefined &&
       st['iyun.words.v1'] === undefined &&
@@ -371,7 +371,7 @@ for (const agree of [true, false]) {
     );
 }
 {
-  // golem history from a guest joins the set-aside history by id and stays inside the 30 conversations x 40 turns bounds
+  // chipus history from a guest joins the set-aside history by id and stays inside the 30 conversations x 40 turns bounds
   const conv = (id, created, n) => ({
     id,
     ref: 'r',
@@ -394,13 +394,13 @@ for (const agree of [true, false]) {
   await b.cloud().signIn('x', 'y');
   const out = JSON.parse(st['iyun.golem.v1']);
   ok(
-    'Golem merge: capped at 30 conversations, no duplicate ids, newest first',
+    'Chipus merge: capped at 30 conversations, no duplicate ids, newest first',
     out.conversations.length === 30 &&
       new Set(out.conversations.map((c) => c.id)).size === 30 &&
       out.conversations[0].created >= out.conversations[29].created
   );
   ok(
-    'Golem merge: turns capped at 40',
+    'Chipus merge: turns capped at 40',
     out.conversations.every((c) => c.turns.length <= 40)
   );
 }

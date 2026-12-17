@@ -1349,3 +1349,55 @@ body.iy.page .quiz-own {
     border: 0;
   }
 }
+
+/* study sets (sets.html) */
+body.iy .ss-flash {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  padding: 24px;
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--pg-ink, inherit);
+  background: var(--pg-card, #fff);
+  border: 1px solid var(--pg-line, #c3d0e2);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ss-prompt {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.ss-options {
+  display: grid;
+  gap: 8px;
+}
+.ss-options .btn {
+  text-align: start;
+  white-space: normal;
+}
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.ss-tile {
+  min-height: 64px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ss-tile[aria-pressed='true'] {
+  outline: 2px solid var(--pg-accent, #175d98);
+}
+.ss-tile.ss-found {
+  opacity: 0.55;
+}
+#ss-modes .btn[aria-pressed='true'] {
+  outline: 2px solid var(--pg-accent, #175d98);
+}
+.sets-page fieldset {
+  margin: 0 0 12px;
+}

@@ -13,7 +13,7 @@ for (const [id, name] of [
   ['langToggle', 'Switch interface language'],
   ['appsToggle', 'Apps'],
   ['fabAnnotate', 'Argument map'],
-  ['golemFab', 'Search this daf'],
+  ['chipusFab', 'Search this daf'],
 ])
   ok(id + ' is named "' + name + '"', tag(id).includes('aria-label="' + name + '"'));
 console.log(failed ? failed + ' failed' : 'all passed');

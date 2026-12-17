@@ -76,6 +76,12 @@ const pages = {
       'A starter list of the words and phrases that come back on almost every page of the Gemara, with short meanings.' +
       UNOFFICIAL,
   },
+  'sets.html': {
+    title: 'Study sets · Iyun',
+    desc:
+      'Make flashcards from your own list of terms: study them as cards, a learn session, a test or a matching game. Kept in your browser.' +
+      UNOFFICIAL,
+  },
   'verbs.html': {
     title: 'Verb stems practice · Iyun',
     desc:
