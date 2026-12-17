@@ -253,12 +253,6 @@
         });
       else shown = r.entries.slice(0, 5);
       // each meaning has its own save button: when a word has more than one entry the learner chooses which one to keep, the first is never picked for them
-      if (shown.length > 1) {
-        var amb = document.createElement('p');
-        amb.className = 'lex-note';
-        amb.textContent = 'This spelling has more than one entry. Save the meaning that fits.';
-        c.appendChild(amb);
-      }
       shown.forEach(function (e) {
         var entry = document.createElement('div');
         entry.className = 'lex-entry';

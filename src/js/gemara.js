@@ -1041,13 +1041,6 @@
     var meta = el('div', 'xl-meta');
     meta.appendChild(el('span', 'xl-label', label));
     if (countText) meta.appendChild(el('span', 'xl-count', countText));
-    // cx-07: the edition once, as a short link to the credits, the full attribution sits on the about page and in the tooltip
-    if (credit) {
-      var src = el('a', 'xl-source xl-prov', 'English · ' + shortCredit(credit));
-      src.href = 'about.html#credits';
-      src.title = String(credit);
-      meta.appendChild(src);
-    }
     (categories || []).forEach(function (cat) {
       var badge = el('span', 'xl-category', cat.label);
       badge.style.setProperty('--c', cat.color);
@@ -1076,11 +1069,6 @@
     }
     R.xlText.scrollTop = 0;
     fitStrip();
-  }
-  function shortCredit(credit) {
-    return String(credit)
-      .split(' · ')[0]
-      .replace(/ - English$/, '');
   }
   // the strip shows three lines, More opens the rest, so a long passage never covers the daf
   function fitStrip() {
@@ -1115,16 +1103,9 @@
           'Machine-assisted wording that goes with the markup. Nobody has checked it against the Hebrew yet.';
         cls = 'xl-prov xl-prov-draft';
       }
-    } else if (credit) {
-      // the strip already shows the edition as a link
-      if (meta.querySelector('.xl-source')) return;
-      text = 'English · ' + shortCredit(credit);
-      title = credit;
-      cls = 'xl-prov';
     } else {
-      text = 'English · open translation';
-      title = 'From the open translation this site is built with (see the credits).';
-      cls = 'xl-prov';
+      // the edition credit lives on the about page and in the daf footer, the strip only says what the wording is
+      return;
     }
     var b = el('span', cls, text);
     b.title = title;
