@@ -12,6 +12,8 @@ Where each parent group of the December 15–16 cross-audit register stands agai
 | X13 accessibility | IF-051 | Fixed in Flipper1Zero/Iyun#199 | Word Lab buttons named from the text they show; `wordlab-test` |
 | X14 design/terminology | IF-044 (name only) | Partly fixed in Flipper1Zero/Iyun#202 | "Compare sefarim" on both pages; the default Bereishit left pane, the phrase pill over the Onkelos column and the empty right pane are not re-checked |
 | X16 performance | none of the register rows | Not an audit row, found while checking | A 1.9 s main-thread freeze in the daf layout, fixed in Flipper1Zero/Iyun#203 |
+| X13 / X14 (partly) | ML-75, ML-60, ML-67, ML-53 | Fixed on main | Playwright is pinned to an exact version (`package.json`, 1.66.0); the home search box is empty when reopened; the home search input has a 2px solid focus outline; an unknown page answers with the designed navy 404 page (`NOT_FOUND_PAGE` in the Worker) when the browser asks for HTML. Checked locally in a browser on 2026-12-17 |
+| X13 (sepia contrast) | ML-68 | Reader fine, home page not conclusive | In the sepia theme all 981 text elements measured on the daf reader pass AA. On the home page 12 small labels inside the featured book cards (10 to 11 px) measure 2.75:1 against the page behind them, but they sit on the card's own background, so the measure may be wrong, and it needs a look at the real card colours before changing anything |
 | X05 rights | Gray Matter I and II | Hold removed on the owner's statement (Flipper1Zero/Iyun#200) | Licence text not seen; attribution unchanged. Kol Dodi Dofek and Derekh Eretz Rabbah stay held. Waxman and Dicta are open and owner-only |
 
 ## Open rows found so far
