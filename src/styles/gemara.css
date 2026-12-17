@@ -2476,7 +2476,7 @@ body.is-highlighting .col-main .w {
   }
 }
 
-/* on a phone the round golem button floats at the left edge over the caption strip and covered the first letters of the caption, so the caption starts to the right of it */
+/* on a phone the round chipus button floats at the left edge over the caption strip and covered the first letters of the caption, so the caption starts to the right of it */
 @media (max-width: 700px) {
   .xlation .xl-text {
     padding-left: 26px;
@@ -2528,7 +2528,7 @@ body.is-highlighting .col-main .w {
   .sheet-menu,
   .control,
   #controlCenter,
-  .golem-fab,
+  .chipus-fab,
   .fab-apps,
   .apps-fab,
   .quick-toggle,
@@ -2611,7 +2611,7 @@ body.is-highlighting .col-main .w {
   border-style: dashed;
 }
 
-/* the translation strip and the markup bar float over the bottom of the page (about 70 + 88 + 66 pixels), so the footer links get room above them and, on a phone, the floating golem button sits above them too: a control that has keyboard focus must not be completely hidden behind a bar (wcag 2.4.11) */
+/* the translation strip and the markup bar float over the bottom of the page (about 70 + 88 + 66 pixels), so the footer links get room above them and, on a phone, the floating chipus button sits above them too: a control that has keyboard focus must not be completely hidden behind a bar (wcag 2.4.11) */
 body .site-footer {
   padding-bottom: calc(var(--mb-h, 88px) + 176px);
 }
@@ -2704,7 +2704,7 @@ body.mb-collapsed .markbar {
 }
 
 /* the search button sits beside the apps button, in the same style, and no longer floats over the commentary at the left edge */
-body .golem-fab {
+body .chipus-fab {
   left: auto;
   top: auto;
   bottom: 8px;
@@ -2716,31 +2716,31 @@ body .golem-fab {
   border: 1px solid var(--rule, #d8d0bd);
   box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
 }
-body .golem-fab[aria-pressed='true'] {
+body .chipus-fab[aria-pressed='true'] {
   outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 @media (min-width: 901px) {
-  body:not(.control-hidden) .golem-fab {
+  body:not(.control-hidden) .chipus-fab {
     right: calc(var(--control-w, 300px) + 64px);
   }
 }
 @media (max-width: 900px) {
-  body .golem-fab {
+  body .chipus-fab {
     right: 73px;
     bottom: 6px;
     width: 36px;
     height: 36px;
     opacity: 0.6;
   }
-  body .golem-fab:hover,
-  body .golem-fab:focus-visible,
-  body .golem-fab[aria-pressed='true'] {
+  body .chipus-fab:hover,
+  body .chipus-fab:focus-visible,
+  body .chipus-fab[aria-pressed='true'] {
     opacity: 1;
   }
 }
 /* while its panel is open the search button moves to the panel's left edge, above it, so a second press can close it */
 @media (min-width: 901px) {
-  body .golem-fab[aria-pressed='true'] {
+  body .chipus-fab[aria-pressed='true'] {
     z-index: 60;
     right: calc(min(420px, 100vw - 30px) + 24px);
   }

@@ -572,7 +572,7 @@
     ['media', 'Media', '▶'],
     ['live', 'Live', '●'],
     ['networks', 'Chaburahs', '◎'],
-    ['golem', 'Search', '⌕'],
+    ['chipus', 'Search', '⌕'],
   ];
   apps.forEach(([id, label, icon]) => {
     const b = document.createElement('button');
@@ -690,7 +690,7 @@
       draft.oninput = () => write(dataKey, draft.value);
     },
 
-    golem(root) {
+    chipus(root) {
       paragraph(
         root,
         'Find a word in the loaded section. Asking an AI question is available when you are signed in and the site has it turned on.'
@@ -710,9 +710,9 @@
       if (!cloud) return;
       cloud.ready.then(() => {
         // the panel may have been closed or switched while the account state loaded
-        if (tool !== 'golem' || !cloud.ai || !cloud.user) return;
-        // the conversation (history, follow-ups, cancel) is in golem-log.js
-        window.IYUN_GOLEM.mount(root, {
+        if (tool !== 'chipus' || !cloud.ai || !cloud.user) return;
+        // the conversation (history, follow-ups, cancel) is in chipus-log.js
+        window.IYUN_CHIPUS.mount(root, {
           cloud,
           ref: 'book:' + sectionRef(),
           label: sectionRef(),

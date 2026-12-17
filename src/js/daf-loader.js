@@ -22,7 +22,7 @@
     flowcharts: ['personal-flow.js', 'IYUN_PERSONAL_FLOW'],
     sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC'],
     media: ['media-manager.js', 'IYUN_MEDIA'],
-    golem: ['golem-log.js', 'IYUN_GOLEM']
+    chipus: ['chipus-log.js', 'IYUN_CHIPUS']
   }, studyRequests = new Map();
   window.IYUN_LOAD_STUDY_MODULE = function (id) {
     var spec = studyModules[id];

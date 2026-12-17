@@ -9,7 +9,7 @@
     return document.getElementById(id);
   };
   var apps = [
-    ['golem', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
+    ['chipus', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
     ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
@@ -24,7 +24,7 @@
   ];
   // line icons for the drawer, the descriptions above describe what each tool does in this browser, since none of them needs the server to work
   var appIcons = {
-    golem:
+    chipus:
       '<rect x="5" y="8" width="30" height="23" rx="11" fill="white"/><circle cx="14" cy="19" r="3" fill="#13bf78"/><circle cx="26" cy="19" r="3" fill="#13bf78"/><path d="M14 31l6 5 6-5" fill="white"/>',
     writer: '<path d="M7 30L28 9l5 5-21 21-7 2zM25 12l5 5M4 37h32"/>',
     punctuate:
@@ -114,7 +114,7 @@
     }
     panel.hidden = true;
     currentTool = null;
-    if ($('golemFab')) $('golemFab').setAttribute('aria-pressed', 'false');
+    if ($('chipusFab')) $('chipusFab').setAttribute('aria-pressed', 'false');
     window.IYUN_PUNCTUATE_CHAR = undefined;
     if (wasOpen && returnFocus === true) $('appsToggle').focus();
   }
@@ -148,7 +148,7 @@
     closeDrawer();
     currentTool = id;
     panel.dataset.studyTool = id;
-    if ($('golemFab')) $('golemFab').setAttribute('aria-pressed', id === 'golem' ? 'true' : 'false');
+    if ($('chipusFab')) $('chipusFab').setAttribute('aria-pressed', id === 'chipus' ? 'true' : 'false');
     var app = apps.filter(function (item) {
       return item[0] === id;
     })[0];
@@ -166,7 +166,7 @@
       reader.goSegment(currentSegment() + 1);
     });
     var generation = toolGeneration;
-    if (['flowcharts','sync','media','golem'].includes(id)) {
+    if (['flowcharts','sync','media','chipus'].includes(id)) {
       var loading = node('p', null, 'Loading study tool…');
       loading.setAttribute('role','status');
       content.appendChild(loading);
@@ -193,15 +193,15 @@
     else if (id === 'collections') renderCollections();
     else if (id === 'chavruta') renderChavruta();
     else if (id === 'media') renderMedia();
-    else if (id === 'golem') renderGolem();
+    else if (id === 'chipus') renderChipus();
     else if (id === 'live') renderLive();
     else if (id === 'networks') renderNetworks();
   }
   window.IYUN_OPEN_TOOL = openTool;
-  $('golemFab')?.addEventListener('click', function () {
+  $('chipusFab')?.addEventListener('click', function () {
     // a second press closes the search again
-    if (currentTool === 'golem' && !panel.hidden) closeTool(false);
-    else openTool('golem');
+    if (currentTool === 'chipus' && !panel.hidden) closeTool(false);
+    else openTool('chipus');
   });
   // ?tool=<id> lets the home page and book browser open a specific tool directly
   var requestedTool = new URLSearchParams(window.location.search).get('tool');
@@ -597,7 +597,7 @@
   }
 
   // search for passages on this daf, the ai question is added later, once cloud.js reports whether this user can ask it
-  function renderGolem() {
+  function renderChipus() {
     paragraph(
       'Search this daf for a word or phrase. Asking an AI question is available only where the site has it turned on.'
     );
@@ -626,7 +626,7 @@
     var generation = toolGeneration;
     if (cloud)
       cloud.ready.then(function () {
-        if (currentTool !== 'golem' || generation !== toolGeneration) return;
+        if (currentTool !== 'chipus' || generation !== toolGeneration) return;
         if (!cloud.ai) {
           paragraph(
             'AI questions are not turned on for this site. Passage search above still works.'
@@ -643,9 +643,9 @@
       });
   }
 
-  // the conversation itself (history, follow-ups, cancel) is in golem-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
+  // the conversation itself (history, follow-ups, cancel) is in chipus-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
   function mountAsk() {
-    window.IYUN_GOLEM.mount(content, {
+    window.IYUN_CHIPUS.mount(content, {
       cloud: cloud,
       ref: 'daf:' + String(window.IYUN_TRACTATE || 'Berakhot') + ':' + currentId(),
       label: String(window.IYUN_TRACTATE || 'Berakhot') + ' ' + currentId(),

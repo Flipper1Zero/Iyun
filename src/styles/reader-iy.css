@@ -336,7 +336,7 @@ body.iy .pflow-canvas {
   text-align: center;
 }
 
-.golem-history {
+.chipus-history {
   max-height: 340px;
   overflow: auto;
   border: 1px solid var(--t-line);
@@ -345,20 +345,20 @@ body.iy .pflow-canvas {
   margin: 8px 0;
 }
 
-.golem-turn {
+.chipus-turn {
   padding: 10px 0;
   border-bottom: 1px solid var(--t-line);
 }
 
-.golem-turn:last-child {
+.chipus-turn:last-child {
   border-bottom: 0;
 }
 
-.golem-q {
+.chipus-q {
   margin: 0 0 8px;
 }
 
-.golem-q strong {
+.chipus-q strong {
   display: block;
   font-size: 11px;
   letter-spacing: 1.2px;
@@ -366,13 +366,13 @@ body.iy .pflow-canvas {
   color: var(--t-muted);
 }
 
-.golem-a {
+.chipus-a {
   border-inline-start: 3px solid var(--t-accent);
   padding: 2px 0 2px 12px;
   background: color-mix(in srgb, var(--t-accent) 6%, transparent);
 }
 
-.golem-a p {
+.chipus-a p {
   margin: 4px 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -386,17 +386,17 @@ body.iy .pflow-canvas {
   margin: 4px 0;
 }
 
-.golem-source {
+.chipus-source {
   margin: 8px 0;
   font-size: 13px;
 }
 
-.golem-source summary {
+.chipus-source summary {
   cursor: pointer;
   color: var(--t-muted);
 }
 
-.golem-source-text {
+.chipus-source-text {
   font: 17px/1.6 'Times New Roman', serif;
   margin-top: 6px;
   padding: 8px 10px;
