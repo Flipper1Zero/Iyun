@@ -9,6 +9,7 @@
     return document.getElementById(id);
   };
   var apps = [
+    ['ask', 'Ask a question', 'Ask about this passage (not connected on this site yet)', '#6b5bd2', '✦'],
     ['chipus', 'Search', 'Search this daf for a word or phrase', '#13bf78', '⌕'],
     ['writer', 'Writer', 'Write notes and a source sheet', '#ffbd00', '✎'],
     ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
@@ -167,7 +168,7 @@
       reader.goSegment(currentSegment() + 1);
     });
     var generation = toolGeneration;
-    if (['flowcharts','sync','media','chipus','rashitos'].includes(id)) {
+    if (['flowcharts','sync','media','chipus','ask','rashitos'].includes(id)) {
       var loading = node('p', null, 'Loading study tool…');
       loading.setAttribute('role','status');
       content.appendChild(loading);
@@ -195,6 +196,7 @@
     else if (id === 'chavruta') renderChavruta();
     else if (id === 'media') renderMedia();
     else if (id === 'chipus') renderChipus();
+    else if (id === 'ask') renderAsk();
     else if (id === 'rashitos') renderRashitos();
     else if (id === 'live') renderLive();
     else if (id === 'networks') renderNetworks();
@@ -701,6 +703,33 @@
   }
 
   // the conversation itself (history, follow-ups, cancel) is in chipus-log.js, the question sent to the server is grounded in this daf's mishnah and gemara text
+  // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
+  function renderAsk() {
+    paragraph('Ask a question about the passage on screen.');
+    var generation = toolGeneration;
+    function unavailable(text) {
+      var q = node('input');
+      q.type = 'text';
+      q.placeholder = 'Ask a question';
+      q.setAttribute('aria-label', 'Ask a question');
+      q.disabled = true;
+      content.appendChild(q);
+      var go = button(row(), 'Ask', function () {});
+      go.disabled = true;
+      var note = node('p', null, text);
+      note.setAttribute('role', 'status');
+      content.appendChild(note);
+    }
+    if (!cloud) return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+    cloud.ready.then(function () {
+      if (currentTool !== 'ask' || generation !== toolGeneration) return;
+      if (!cloud.ai)
+        return unavailable('The question helper is not connected on this site yet, so it cannot answer. Search this daf and the other tools still work.');
+      if (!cloud.user) return paragraph('Sign in to ask a question.');
+      mountAsk();
+    });
+  }
+
   function mountAsk() {
     window.IYUN_CHIPUS.mount(content, {
       cloud: cloud,

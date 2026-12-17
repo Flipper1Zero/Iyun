@@ -355,6 +355,31 @@ try {
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+
+  console.log('Ask a question (helper not connected)');
+  {
+    const { ctx, page, errors } = await openDaf('ask');
+    await page.waitForSelector('#toolContent input[aria-label="Ask a question"]');
+    ok('the helper is in the daf reader tools', (await page.locator('#toolContent input[aria-label="Ask a question"]').count()) === 1);
+    ok('its box and button are switched off while it is not connected', (await page.locator('#toolContent input[aria-label="Ask a question"]').isDisabled()) && (await page.locator('#toolContent button:text-is("Ask")').isDisabled()));
+    ok('it says plainly that it cannot answer yet', /not connected on this site yet/.test(await page.textContent('#toolContent')));
+    ok('no answer is shown', (await page.locator('#toolContent .chipus-a, #toolContent .chipus-turn').count()) === 0);
+    ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=1');
+    await page.click('#appsToggle');
+    await page.click('#appsList button:has-text("Ask")');
+    await page.waitForSelector('#toolBody input[aria-label="Ask a question"]');
+    ok('the helper is in the book reader tools too, switched off and honest', (await page.locator('#toolBody input[aria-label="Ask a question"]').isDisabled()) && /not connected on this site yet/.test(await page.textContent('#toolBody')));
+    ok('no script errors in the book reader', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.kill();
