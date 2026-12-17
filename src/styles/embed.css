@@ -13,7 +13,10 @@
 .is-embed .topbar #shareDaf,
 .is-embed .topbar #bookmarkBtn,
 .is-embed #compareBtn,
-.is-embed .topbar .reader-globe {
+.is-embed .topbar .reader-globe,
+/* the compare page has its own place for the account, a second sign in inside each half is a header style too many */
+.is-embed .topbar .reader-account,
+.is-embed .topbar .reader-divider {
   display: none;
 }
 .is-embed body {
