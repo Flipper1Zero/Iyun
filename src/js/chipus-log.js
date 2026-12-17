@@ -1,6 +1,7 @@
 // the ask panel keeps a conversation about the passage being studied, questions use the existing cloud.askAI route with its sign-in and rate limit, and earlier turns travel inside the passage field so a follow-up knows what came before while the total stays under the server's 12,000 character cap; conversations stay in this browser and an answer is always labelled as ai output and shown apart from the text it was about; mount(root, { ref, label, passage, goTo, cloud })
 (function () {
   'use strict';
+  // old name of this tool, the key stays so saved history and cloud sync keep working
   var KEY = 'iyun.golem.v1';
   var MAX_CONVERSATIONS = 30,
     MAX_TURNS = 40,
@@ -60,12 +61,12 @@
     return t.length > 48 ? t.slice(0, 47) + '…' : t;
   }
 
-  window.IYUN_GOLEM = {
+  window.IYUN_CHIPUS = {
     mount: function (root, opts) {
       var cloud = opts.cloud;
       var all = load();
       var current = null; // the open conversation, or null for a fresh one not yet saved
-      var section = el('section', 'golem');
+      var section = el('section', 'chipus');
       root.append(section);
 
       var note = el('p', 'study-answer-label', 'AI-assisted explanation · check it against the original text');
@@ -110,10 +111,10 @@
         }, 1000);
       });
 
-      var log = el('div', 'golem-history');
+      var log = el('div', 'chipus-history');
       log.setAttribute('role', 'log');
       log.setAttribute('aria-label', 'Questions and answers');
-      var form = el('form', 'golem-form');
+      var form = el('form', 'chipus-form');
       var field = el('textarea', 'ws-field');
       field.rows = 3;
       field.maxLength = MAX_QUESTION;
@@ -130,9 +131,9 @@
       form.append(field, row);
       var status = el('p', 'ws-status');
       status.setAttribute('role', 'status');
-      var sourceBox = el('details', 'golem-source');
+      var sourceBox = el('details', 'chipus-source');
       var sum = el('summary', null, 'Original text this answer is based on');
-      var sourceText = el('div', 'golem-source-text');
+      var sourceText = el('div', 'chipus-source-text');
       sourceText.dir = 'auto';
       sourceBox.append(sum, sourceText);
       section.append(note, picker, bar, log, form, status, sourceBox);
@@ -175,10 +176,10 @@
         var turns = current ? current.turns : [];
         if (!turns.length) log.append(el('p', 'ws-mini', 'Ask a question about this passage. Follow-up questions remember what you asked before in this conversation.'));
         turns.forEach(function (t) {
-          var item = el('article', 'golem-turn');
-          var q = el('p', 'golem-q');
+          var item = el('article', 'chipus-turn');
+          var q = el('p', 'chipus-q');
           q.append(el('strong', null, 'You asked'), document.createTextNode(' ' + t.q));
-          var a = el('div', 'golem-a');
+          var a = el('div', 'chipus-a');
           a.append(el('small', 'study-answer-label', 'AI-assisted explanation'), el('p', null, t.a));
           item.append(q, a);
           log.append(item);

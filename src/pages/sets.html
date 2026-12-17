@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Study sets · Iyun</title>
+    <!--meta:start-->
+  <meta name="description" content="Make flashcards from your own list of terms: study them as cards, a learn session, a test or a matching game. Kept in your browser. Free and open-source.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#050a31">
+  <link rel="canonical" href="https://orbitdodge.com/sets.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iyun">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Iyun · Torah study">
+  <meta property="og:title" content="Study sets · Iyun"><meta property="og:description" content="Make flashcards from your own list of terms: study them as cards, a learn session, a test or a matching game. Kept in your browser. Free and open-source.">
+  <meta property="og:url" content="https://orbitdodge.com/sets.html"><meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://orbitdodge.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Torah study: an open book under a star on a night sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Study sets · Iyun"><meta name="twitter:description" content="Make flashcards from your own list of terms: study them as cards, a learn session, a test or a matching game. Kept in your browser. Free and open-source.">
+  <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
+  <!--meta:end-->
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="iyun.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="iy page" data-theme="blue">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <script src="shell.js"></script>
+    <main id="main" class="page-main sets-page">
+      <h1>Study sets</h1>
+      <p>
+        Paste or upload your own list of terms and meanings, then study it as flashcards, a learn session, a test or a
+        matching game. Sets stay in this browser, they are not uploaded, and nobody else sees them. Your answers are
+        not a grade. To move a set in or out, use the text or CSV import and export below.
+      </p>
+      <div id="ss-list-view">
+        <section aria-labelledby="ss-new-h">
+          <h2 id="ss-new-h">New set</h2>
+          <p>
+            <label for="ss-title">Name</label><br />
+            <input id="ss-title" type="text" maxlength="120" dir="auto" style="width:100%" />
+          </p>
+          <p>
+            <label for="ss-text">Terms</label><br />
+            <textarea id="ss-text" rows="8" dir="auto" style="width:100%" aria-describedby="ss-help"></textarea>
+          </p>
+          <p id="ss-help" class="small muted">
+            One card per line, with a tab between the term and its meaning (what you get when you copy two columns from
+            a spreadsheet). A comma, a semicolon or " | " also works when every line has one.
+          </p>
+          <p>
+            <label for="ss-file">Or choose a .csv or .txt file</label><br />
+            <input id="ss-file" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" />
+          </p>
+          <p><button type="button" class="btn" id="ss-create">Make the set</button> <span id="ss-msg" role="status"></span></p>
+        </section>
+        <section aria-labelledby="ss-sets-h">
+          <h2 id="ss-sets-h">Your sets</h2>
+          <p id="ss-empty" class="muted">No sets yet. Make one above.</p>
+          <ul id="ss-sets"></ul>
+        </section>
+      </div>
+      <div id="ss-set-view" hidden>
+        <p><button type="button" class="btn" id="ss-back">All sets</button></p>
+        <h2 id="ss-set-title" tabindex="-1"></h2>
+        <p class="small muted" id="ss-set-count"></p>
+        <div role="group" aria-label="How to study" id="ss-modes"></div>
+        <div id="ss-stage" aria-live="polite"></div>
+      </div>
+    </main>
+    <div data-iy-footer></div>
+    <script src="progress.js"></script>
+    <script src="cloud.js"></script>
+    <script src="words.js"></script>
+    <script src="vendor/ts-fsrs.umd.js"></script>
+    <script src="chazarah.js"></script>
+    <script src="study-sets.js"></script>
+    <script src="study-sets-page.js"></script>
+    <script src="i18n.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

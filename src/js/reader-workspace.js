@@ -14,7 +14,7 @@
     sync: 'Audio sync',
     punctuate: 'Punctuation',
     writer: 'Writer',
-    golem: 'Search',
+    chipus: 'Search',
     touchquiz: 'TouchQuiz',
     collections: 'Collections',
     media: 'Media',
