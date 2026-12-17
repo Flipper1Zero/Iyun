@@ -52,6 +52,9 @@ try {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(URL);
   await ready(page);
+  // the light theme has no grey around the daf, the page behind it is the same white
+  const light = await page.evaluate(() => document.documentElement.dataset.theme === 'light' && [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector('.daf')).backgroundColor]);
+  ok('light theme: the page behind the daf is the same white as the daf', !!light && light[0] === light[1] && light[0] === 'rgb(255, 255, 255)');
   const reviewed = await page.evaluate(() => !!(window.IYUN_DEFAULT_MARKS || {})['2a']);
   ok('with the annotation files left out 2a has no argument map', !reviewed);
   // an older build seeded g3 and g5, the learner then changed g5 and marked g7 by hand
