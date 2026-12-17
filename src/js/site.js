@@ -5,6 +5,8 @@
   const catalog = window.IYUN_CATALOG || {};
   const showTitle = window.IYUN_DISPLAY?.title || (s => s);
   const titleTerms = window.IYUN_DISPLAY?.terms || (s => s);
+  // the five books are called chumash on screen, but the stored group name stays Torah so saved places and old links keep working
+  const showGroup = (cat, g) => (cat === 'Tanach' && g === 'Torah' ? 'Chumash' : showTitle(g));
   const showRef = window.IYUN_DISPLAY?.ref || (s => s);
   // learning progress from progress.js home page offers to continue where the reader stopped, talmud tab shows how far each tractate has gone
   const progress = window.IYUN_PROGRESS;
@@ -280,7 +282,7 @@
       const col = document.createElement('div');
       col.className = 'book-group';
       const h = document.createElement('h2');
-      h.textContent = showTitle(group.group);
+      h.textContent = showGroup(category, group.group);
       const list = document.createElement('div');
       list.className = 'book-list' + (group.books.length > 12 && width / count >= 340 ? ' multi' : '');
       group.books.forEach((book) => list.append(bookButton(book, group.group)));
@@ -983,7 +985,7 @@
     a.href = bookTarget(x.name, x.cat, null, x.group);
     const strong = document.createElement('strong');
     // the same name can sit in two groups of one category (ramban on tanach and ramban on the talmud), the group then tells them apart
-    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + (sameCat && x.group ? ', ' + x.group : '') + ')' : showTitle(x.name);
+    strong.textContent = shared ? showTitle(x.name) + ' (' + x.cat + (sameCat && x.group ? ', ' + showGroup(x.cat, x.group) : '') + ')' : showTitle(x.name);
     const small = document.createElement('small');
     small.textContent = shared ? x.he || '' : (x.parent ? showTitle(x.parent) : x.cat) + (x.he ? ' · ' + x.he : '');
     a.append(strong, small);
