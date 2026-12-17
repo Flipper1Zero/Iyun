@@ -52,6 +52,19 @@ async function go(q) {
 }
 const note = () =>
   page.$$eval('#searchResults .site-search-wait', (l) => l.map((x) => x.textContent).join('|'));
+// if-033: quote marks do not make the book list looser
+{
+  const books = async (q) => {
+    await go(q);
+    return page.$$eval('#searchResults [role=group]', (gs) =>
+      gs.filter((g) => /Books/.test(g.getAttribute('aria-label') || '')).flatMap((g) => [...g.querySelectorAll('a[role=option] strong')].map((s) => s.textContent))
+    );
+  };
+  const plain = await books('Shema'),
+    quoted = await books('"Shema"');
+  ok('a quoted word lists the same books as the plain word', JSON.stringify(plain) === JSON.stringify(quoted), plain.join('|') + ' vs ' + quoted.join('|'));
+  ok('and the plain word finds Hilchos Krias Shema', plain.some((n) => /Krias Shema/.test(n)), plain.join('|'));
+}
 let r = await go('Shabbat 10a');
 ok(
   'exact daf: one link to that daf',

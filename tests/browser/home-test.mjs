@@ -218,6 +218,12 @@ try {
   ok('closing the search puts focus back in the home box', (await page.evaluate(() => document.activeElement?.id)) === 'heroInput', await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await page.click('#browseAll');
   await page.waitForSelector('#library:not([hidden])');
+  const wasSize = page.viewportSize();
+  await page.setViewportSize({ width: 2000, height: 900 });
+  await page.waitForTimeout(200);
+  const strip = await page.evaluate(() => { const t = document.getElementById('libraryTabs'); return { scroll: t.scrollWidth, client: t.clientWidth }; });
+  ok('library tabs are not cut off when the screen is wide', strip.scroll <= strip.client, JSON.stringify(strip));
+  await page.setViewportSize(wasSize);
   await page.click('#libraryTabs button:has-text("Tanach")');
   await page.waitForTimeout(300);
   const groupNames = await page.$$eval('#library .book-group h2', (e) => e.map((x) => x.textContent));

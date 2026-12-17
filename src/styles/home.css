@@ -111,7 +111,8 @@ body.iy .library-head {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 max(18px, calc((100vw - 1240px) / 2));
+  /* full width bc the tab strip was squeezed into the 1240 column on a wide screen and cut off the last tabs w/ empty space either side */
+  padding: 0 18px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
