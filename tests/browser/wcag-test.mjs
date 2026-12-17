@@ -45,6 +45,7 @@ const PAGES = [
   ['about', '/about.html'],
   ['glossary', '/glossary.html'],
   ['verb practice', '/verbs.html'],
+  ['study sets', '/sets.html'],
   ['letters', '/letters.html'],
   ['compare', '/compare.html'],
   ['chavruta', '/chavruta.html'],

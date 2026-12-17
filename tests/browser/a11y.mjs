@@ -40,6 +40,7 @@ const pages = [
   '/letters.html',
   '/glossary.html',
   '/verbs.html',
+  '/sets.html',
   '/chazarah.html',
   '/wordlab.html',
   '/plans.html',
