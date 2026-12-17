@@ -2836,3 +2836,24 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   body[data-reader-loading].reading-mode:not(.loading-bar-closed) .xlation { min-height: 145px; }
   body[data-reader-loading].loading-bar-closed .xlation { display:none; }
 }
+
+/* rashi and tosafot side by side in the study tools drawer */
+.rt-pair {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line, rgba(127, 127, 127, 0.3));
+}
+.rt-dh {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+.rt-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.rt-col p {
+  margin: 4px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

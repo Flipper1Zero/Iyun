@@ -15,6 +15,7 @@
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
     ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
     ['sync', 'Audio sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
+    ['rashitos', 'Rashi & Tosafot', 'Rashi and Tosafot that open on the same words', '#0f8a8a', '⇄'],
     ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
     ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
     ['chavruta', 'Chavruta', 'Private discussion draft', '#8646c7', '☷'],
@@ -166,7 +167,7 @@
       reader.goSegment(currentSegment() + 1);
     });
     var generation = toolGeneration;
-    if (['flowcharts','sync','media','chipus'].includes(id)) {
+    if (['flowcharts','sync','media','chipus','rashitos'].includes(id)) {
       var loading = node('p', null, 'Loading study tool…');
       loading.setAttribute('role','status');
       content.appendChild(loading);
@@ -194,6 +195,7 @@
     else if (id === 'chavruta') renderChavruta();
     else if (id === 'media') renderMedia();
     else if (id === 'chipus') renderChipus();
+    else if (id === 'rashitos') renderRashitos();
     else if (id === 'live') renderLive();
     else if (id === 'networks') renderNetworks();
   }
@@ -465,9 +467,27 @@
     var msg = node('p', 'small muted');
     msg.setAttribute('role', 'status');
     var list = node('div', 'tool-list');
+    // the hebrew of the passage on screen goes in as the question, the answer is left for the learner (the english here can be an unchecked draft so it is not copied into a card)
+    button(row(), 'Use this passage as the question', function () {
+      var seg = reader.daf().translations[currentSegment()];
+      if (!seg || !seg.he) {
+        msg.textContent = 'There is no text for this passage.';
+        return;
+      }
+      question.value = seg.he.slice(0, 600);
+      msg.textContent = 'The Hebrew is in the question. Type your answer, then save the card.';
+      answer.focus();
+    });
     button(row(), 'Save card', function () {
       try {
-        var r = Z.addManual(question.value, answer.value, { ref: id, segment: String(currentSegment()) });
+        // label and link let Chazarah say where the card came from and open that daf
+        var seg = currentSegment();
+        var r = Z.addManual(question.value, answer.value, {
+          ref: id,
+          segment: String(seg),
+          label: dafRef(id) + ', passage ' + (seg + 1),
+          url: dafLiveUrl(),
+        });
         msg.textContent = r.added ? 'Saved.' : 'You already have this card.';
         if (r.added) {
           question.value = '';
@@ -499,6 +519,43 @@
       list.appendChild(link);
     }
     show();
+  }
+
+  // rashi and tosafot comments on this daf that open on the same words, side by side, matched only by those opening words so each pair still has to be read against the page
+  function renderRashitos() {
+    var C = window.IYUN_COMMENT_COMPARE, d = reader.daf();
+    paragraph(
+      'Rashi and Tosafot comments on this daf that open on the same words, side by side. They are matched only by their opening words, so read each pair against the page.'
+    );
+    var found = C ? C.pairs(d.rashi, d.tosafot) : [];
+    if (!found.length) return paragraph('No Rashi and Tosafot comment on this daf opens on the same words.');
+    var count = node('p', 'small muted', found.length + (found.length === 1 ? ' pair' : ' pairs'));
+    count.setAttribute('role', 'status');
+    content.appendChild(count);
+    found.forEach(function (pair) {
+      var box = node('section', 'rt-pair');
+      var h = node('h3', 'rt-dh', pair.dh);
+      h.setAttribute('dir', 'rtl');
+      h.setAttribute('lang', 'he');
+      box.appendChild(h);
+      function col(title, text) {
+        var c = node('div', 'rt-col');
+        c.appendChild(node('strong', null, title));
+        var p = node('p', null, text);
+        p.setAttribute('dir', 'rtl');
+        p.setAttribute('lang', 'he');
+        c.appendChild(p);
+        return c;
+      }
+      var cols = node('div', 'rt-cols');
+      cols.appendChild(col('Rashi', pair.rashi.text));
+      pair.tosafot.forEach(function (t) {
+        cols.appendChild(col('Tosafot', t.text));
+      });
+      box.appendChild(cols);
+      content.appendChild(box);
+    });
+    paragraph('The texts are the ones in the daf reader. Credits are at the bottom of the page.');
   }
 
   function renderCollections() {
