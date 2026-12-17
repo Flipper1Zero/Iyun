@@ -67,6 +67,21 @@ try {
       fb = await pane(page, 'frameB');
     await fa.waitForSelector('.bk-row', { timeout: 20000 });
     await fb.waitForSelector('#colMain .w', { timeout: 20000 });
+    // IF-044: each half used to carry its own Sign in | Sign up, another header style next to the compare page's own (a book that opens the reader, the first one lands on a book list that has no account links)
+    {
+      const q = await open('/compare.html?a=' + enc('book.html?name=Bereishit&category=Tanach') + '&b=' + enc(B));
+      const qa = await pane(q.page, 'frameA'),
+        qb = await pane(q.page, 'frameB');
+      // each half is wide enough at this size that the account links are not already hidden by the narrow layout
+      await q.page.setViewportSize({ width: 1440, height: 900 });
+      await qa.waitForSelector('.reader-account', { state: 'attached', timeout: 20000 });
+      await qb.waitForSelector('#colMain .w', { timeout: 20000 });
+      // the links only show once the sign in check has answered, so wait for it or a pass here means nothing
+      await q.page.waitForTimeout(2500);
+      const shown = (f) => f.evaluate(() => [...document.querySelectorAll('.reader-account')].filter((e) => e.offsetParent !== null).length);
+      ok('neither half shows its own Sign in or Sign up', (await shown(qa)) === 0 && (await shown(qb)) === 0);
+      await q.ctx.close();
+    }
     ok(
       'the left pane shows the first text',
       /Bereishis/.test(
