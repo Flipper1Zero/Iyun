@@ -59,7 +59,14 @@
     $('chz-front').textContent = c.front;
     $('chz-back').textContent = c.back;
     $('chz-back').hidden = true;
-    $('chz-source').textContent = c.source && c.source.label ? 'From ' + c.source.label : '';
+    var srcBox = $('chz-source');
+    srcBox.textContent = c.source && c.source.label ? 'From ' + c.source.label : '';
+    // a card made in the daf reader keeps the address of its daf, only our own reader address is turned into a link
+    if (c.source && c.source.label && /^gemara\.html\?tractate=[A-Za-z0-9%_.-]+&daf=[A-Za-z0-9%]+$/.test(c.source.url || '')) {
+      var open = el('a', null, 'Open this daf');
+      open.href = c.source.url;
+      srcBox.append(' · ', open);
+    }
     var actions = $('chz-actions');
     actions.replaceChildren();
     var show = el('button', 'btn', 'Show answer');

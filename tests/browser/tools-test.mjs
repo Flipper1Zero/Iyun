@@ -323,6 +323,38 @@ try {
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+
+  console.log('Cards from a passage');
+  {
+    const { ctx, page, errors } = await openDaf('touchquiz');
+    await page.click('#toolContent button:has-text("Use this passage as the question")');
+    const q = await page.inputValue('#toolContent input[placeholder="Question"]');
+    ok('the Hebrew of the passage becomes the question', /[\u05d0-\u05ea]/.test(q), q);
+    ok('the answer is left empty for the learner', (await page.inputValue('#toolContent textarea[placeholder="Answer"]')) === '');
+    await page.fill('#toolContent textarea[placeholder="Answer"]', 'my own answer');
+    await page.click('#toolContent button:has-text("Save card")');
+    const store = await saved(page, 'iyun.chazarah.v1');
+    const card = Object.values(store.cards)[0];
+    ok('the saved card remembers its daf and passage', card && /passage \d+$/.test(card.source.label) && /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(card.source.url), JSON.stringify(card && card.source));
+    await page.goto(BASE + '/chazarah.html');
+    await page.click('#chz-start');
+    const link = page.locator('#chz-source a');
+    ok('Chazarah offers a link back to the daf', (await link.count()) === 1 && /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(await link.getAttribute('href')));
+    ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('Rashi and Tosafot side by side');
+  {
+    const { ctx, page, errors } = await openDaf('rashitos');
+    await page.waitForSelector('#toolContent .rt-pair, #toolContent p:has-text("No Rashi and Tosafot")');
+    const pairs = await page.locator('#toolContent .rt-pair').count();
+    ok('pairs are listed with a Rashi and a Tosafot side', pairs > 0 && (await page.locator('#toolContent .rt-pair').first().locator('.rt-col').count()) >= 2, String(pairs));
+    ok('the headword and texts are Hebrew right to left', (await page.locator('#toolContent .rt-pair p').first().getAttribute('dir')) === 'rtl');
+    ok('the tool says it matches by opening words only', /opening words/.test(await page.textContent('#toolContent')));
+    ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.kill();

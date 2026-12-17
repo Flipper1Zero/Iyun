@@ -25,7 +25,7 @@ export function readerFiles(rootDir = root) {
     .filter((f) => /^(frank-ruhl-libre|noto-rashi-hebrew|open-sans)-.*\.woff2$/.test(f))
     .map((f) => 'fonts/' + f);
   // Optional tools are loaded through a table, not literal load() calls.
-  const optional = ['personal-flow.js', 'audio-sync.js', 'media-manager.js', 'chipus-log.js'];
+  const optional = ['personal-flow.js', 'audio-sync.js', 'media-manager.js', 'chipus-log.js', 'comment-compare.js'];
   return [...new Set(['gemara.html', 'texts/names.json', ...linked, ...loaded, ...optional, ...fonts])];
 }
 
