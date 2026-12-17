@@ -217,8 +217,13 @@ body {
     box-shadow 0.1s;
   text-align: center;
 }
-.w:hover {
+.w:hover,
+.w:focus-visible {
   box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.w:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .w .gloss {
   display: none;

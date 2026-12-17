@@ -102,6 +102,10 @@
       var key = 'v' + verse.n + 'w' + wi;
       var w = el('span', 'w');
       w.dataset.key = key;
+      // words are buttons for the keyboard too: one tab stop for the text, arrows move between words, Enter or Space marks (if-049)
+      w.setAttribute('role', 'button');
+      w.tabIndex = -1;
+      w.setAttribute('aria-label', word.h.replace(NIKUD_RE, '') + (word.en ? ', ' + word.en : ''));
 
       var heb = el('span', 'heb');
       heb.textContent = state.prefs.nikud ? word.h : word.h.replace(NIKUD_RE, '');
@@ -136,6 +140,8 @@
       refs.text.appendChild(renderVerse(verse, marks));
       refs.text.appendChild(document.createTextNode(' '));
     });
+    var first = refs.text.querySelector('.w');
+    if (first) first.tabIndex = 0;
   }
 
   // palette picker: one button per palette, picking one clears the armed color and the eraser
@@ -258,6 +264,25 @@
   refs.text.addEventListener('click', function (e) {
     var w = e.target.closest ? e.target.closest('.w') : null;
     if (w) applyToWord(w);
+  });
+
+  // the text is right to left, so the left arrow goes on to the next word
+  refs.text.addEventListener('keydown', function (e) {
+    var w = e.target.closest ? e.target.closest('.w') : null;
+    if (!w) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      applyToWord(w);
+      return;
+    }
+    var words = Array.prototype.slice.call(refs.text.querySelectorAll('.w'));
+    var i = words.indexOf(w);
+    var to = { ArrowLeft: i + 1, ArrowRight: i - 1, Home: 0, End: words.length - 1 }[e.key];
+    if (to === undefined || !words[to]) return;
+    e.preventDefault();
+    w.tabIndex = -1;
+    words[to].tabIndex = 0;
+    words[to].focus();
   });
 
   // view modes switch a body class; css decides how each one looks

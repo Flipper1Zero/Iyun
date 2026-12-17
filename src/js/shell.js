@@ -216,7 +216,7 @@
 
   var NAV = [
     ['index.html#library', 'nav.library', 'Library'],
-    ['index.html#tools', 'nav.tools', 'Study tools'],
+    ['tools.html', 'nav.tools', 'Study tools'],
     ['notes.html', 'nav.notes', 'Notes'],
   ];
   var ICON = function (name) {
