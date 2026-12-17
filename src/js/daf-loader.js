@@ -23,6 +23,7 @@
     sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC'],
     media: ['media-manager.js', 'IYUN_MEDIA'],
     chipus: ['chipus-log.js', 'IYUN_CHIPUS'],
+    ask: ['chipus-log.js', 'IYUN_CHIPUS'],
     rashitos: ['comment-compare.js', 'IYUN_COMMENT_COMPARE']
   }, studyRequests = new Map();
   window.IYUN_LOAD_STUDY_MODULE = function (id) {
