@@ -151,6 +151,8 @@ jobs:
         run: npm run test:ref-resolver
       - name: Library retries and request deduplication
         run: node tests/unit/library-cache-test.mjs
+      - name: Hebrew and english are paired by slot
+        run: node tests/unit/section-pairing-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
@@ -470,6 +472,8 @@ jobs:
         run: npm run test:daf-typography
       - name: The opt-in traditional layout keeps every word and is off by default
         run: npm run test:traditional-band
+      - name: A verse missing on one side does not shift the other side
+        run: npm run test:section-pairing
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

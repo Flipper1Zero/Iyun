@@ -261,11 +261,11 @@
     try {
       const item = outline.find((o) => o.id === section);
       if (!item) throw Error('Section not found');
-      const { he, en } = await lib.section(rec, item);
+      const { he, en, pairs } = await lib.section(rec, item);
       if (!he.length && !en.length) throw Error('No text in this section');
       const openEnglish = en.length > 0;
-      segments = he.map((h, i) => ({ he: h, en: openEnglish ? en[i] || '' : '' }));
-      if (!segments.length) segments = en.map((x) => ({ he: '', en: x }));
+      // paired by slot, so a line missing on one side no longer moves the english of every line after it
+      segments = pairs.map((p) => ({ he: p.he, en: openEnglish ? p.en : '' })).filter((p) => p.he || p.en);
       active = 0;
       picked = false;
       // a text with no english cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
