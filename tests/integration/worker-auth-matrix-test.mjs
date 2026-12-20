@@ -143,9 +143,14 @@ async function run(label, vars) {
     } else {
       ok('with grades off, setting a grade is refused', put.status === 403 && /not switched on/.test(put.json.error || put.json.message || JSON.stringify(put.json)), 'got ' + put.status + ' ' + JSON.stringify(put.json));
       ok('with grades off, no grade was stored', ((await T.call('GET', A + '/grades')).json.grades || []).length === 0);
-      // known gap IY-T010: the DELETE route has no flag check (PUT has one), so a teacher can still clear a grade with grades off, this pins what the worker does today so a fix has to change this line on purpose
+      // IY-T010: the DELETE route used to skip the flag check PUT had, now both are refused, and a grade recorded earlier is left alone
+      const seed = spawnSync(wrangler, ['d1', 'execute', 'DB', '--local', '--persist-to', dir, '--command', `INSERT INTO assignment_grades(assignment_id,user_id,room_id,grade,comment,graded_at) VALUES('${asg.id}','${S1.id}','${room.id}','88','earlier','2026-01-01T00:00:00.000Z')`], { cwd: root });
+      ok('a grade recorded earlier is put in the local database', seed.status === 0, String(seed.stderr || seed.stdout).slice(-200));
       const del = await T.call('DELETE', A + '/grades/' + S1.id);
-      ok('KNOWN GAP IY-T010: with grades off, a teacher DELETE is still answered 200 (it should be 403 like PUT)', del.status === 200, 'got ' + del.status);
+      ok('with grades off, a teacher DELETE is refused like PUT', del.status === 403 && /not switched on/.test(del.json.error || del.json.message || JSON.stringify(del.json)), 'got ' + del.status + ' ' + JSON.stringify(del.json));
+      ok('with grades off, a student DELETE is refused', (await S1.call('DELETE', A + '/grades/' + S1.id)).status === 403);
+      ok('with grades off, the grade recorded earlier is still there for the teacher', ((await T.call('GET', A + '/grades')).json.grades || []).some((g) => g.userId === S1.id && g.grade === '88'));
+      ok('with grades off, the student still sees their own grade', ((await S1.call('GET', A + '/grades')).json.grades || []).some((g) => g.grade === '88'));
     }
 
     // co-teachers

@@ -1184,7 +1184,8 @@ async function api(req, env) {
         return json(200, { grades: owner ? rows : rows.filter((g) => g.userId === u.id) });
       }
       if (!owner) return only();
-      if (env.GRADES_ENABLED !== '1' && m === 'PUT')
+      // grades off blocks every write, a delete included, and leaves the ones already recorded where they are
+      if (env.GRADES_ENABLED !== '1')
         return fail(403, 'Grades are not switched on for this site.');
       if (!classRoom) return fail(400, 'Grades are for closed classrooms.');
       if (!target || !(await isMember(env, rid, target)) || (await isTeacher(env, rid, target)))

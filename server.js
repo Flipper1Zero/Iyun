@@ -1327,7 +1327,8 @@ async function shiurRoute(req, res, u, method, match) {
       return send(res, 200, { grades: owner ? rows : rows.filter((g) => g.userId === u.id) });
     }
     if (!owner) return only();
-    if (!gradesEnabled() && method === 'PUT')
+    // grades off blocks every write, a delete included, and leaves the ones already recorded where they are
+    if (!gradesEnabled())
       return error(res, 403, 'Grades are not switched on for this site.');
     if (roomMode(rid) !== 'class') return error(res, 400, 'Grades are for closed classrooms.');
     if (!target || !roomMember(rid, target) || roomTeacher(rid, target))
