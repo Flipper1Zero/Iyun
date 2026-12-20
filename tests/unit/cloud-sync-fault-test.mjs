@@ -167,6 +167,18 @@ console.log('a bad connection still stops the round');
     threw = true;
   }
   ok('a server error (503) is reported as a failed sync and is retried later', threw && !(b.cloud().syncProblems || []).length);
+  // the server says this browser is another account now: that stops the round, it is never filed as a refused item
+  const st2 = {};
+  const b2 = await signedIn(st2);
+  st2['iyun.daf.notes'] = '{"n":2}';
+  b2.rule(() => 409);
+  let threw2 = false;
+  try {
+    await b2.cloud().sync();
+  } catch {
+    threw2 = true;
+  }
+  ok('an account mismatch (409) stops the sync instead of being set aside', threw2 && !(b2.cloud().syncProblems || []).length);
 }
 console.log('sign-out keeps what could not be saved');
 {
