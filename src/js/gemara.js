@@ -1129,6 +1129,12 @@
       var firstRangeWord = R.colMain.querySelector('.w[data-range="' + activeRangeId + '"]');
       if (firstRangeWord && scroll)
         firstRangeWord.scrollIntoView({ block: 'center', behavior: smoothScroll() });
+      // map is off so no phrase colouring, but the reader still needs to see where the strip is pointing
+      var offSeg = D.translations[i];
+      if (offSeg && offSeg._range) {
+        var offW = R.colMain.querySelector('.w[data-key="' + tokens[offSeg._range[0]].key + '"]');
+        if (offW) offW.classList.add('xl-active');
+      }
       return;
     }
     var seg = D.translations[i];
@@ -2232,6 +2238,16 @@
     if (first && !keepScroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
   }
 
+  function syncBookmarks() {
+    var s = readStored(LS_BM);
+    if (Array.isArray(s)) bookmarks = s;
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== LS_BM) return;
+    syncBookmarks();
+    renderBookmarks();
+    updateBookmarkBtn();
+  });
   function isBookmarked() {
     return bookmarks.indexOf(D.id) >= 0;
   }
@@ -2240,6 +2256,8 @@
     $('qsBookmark').classList.toggle('active', isBookmarked());
   }
   function toggleBookmark() {
+    // other tabs may have added bookmarks since this one loaded, so merge from storage first
+    syncBookmarks();
     var i = bookmarks.indexOf(D.id);
     if (i >= 0) bookmarks.splice(i, 1);
     else bookmarks.push(D.id);
@@ -2287,6 +2305,7 @@
       var del = el('button', 'bm-del', '✕');
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        syncBookmarks();
         var i = bookmarks.indexOf(id);
         if (i >= 0) {
           bookmarks.splice(i, 1);
