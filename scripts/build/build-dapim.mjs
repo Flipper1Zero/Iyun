@@ -285,19 +285,18 @@ for (const [title, menuName] of tractates) {
     const label = Math.floor(i / 2) + 1,
       amud = i % 2 ? 'b' : 'a',
       dafEn = label + amud;
-    const split = splitMishnahAndGemara(segs);
-    const { mish, gm } = split;
-    let firstWord = split.opening;
-    // a chapter the source does not mark in bold comes from the reviewed list, and only when the amud's own text begins with that word
+    const { opening: firstWord, mish, gm } = splitMishnahAndGemara(segs);
+    // a chapter the source does not mark in bold comes from the reviewed list, and only when the amud's own text begins with that word. it counts for the chapter number and the running head but is NOT perekFirstWord, because that field takes the word out of the word keys and would shift every key (and so every mark and draft annotation) on the amud
     const forced = chapterOverrides.chapters?.[title]?.[dafEn];
+    let perekOpening = '';
     if (!firstWord && forced) {
       const begin = (mish.join(' ') || gm.join(' ')).trim().split(/\s+/)[0].replace(/[֑-ׇ]/g, '');
       if (begin !== forced) throw new Error('chapter override ' + title + ' ' + dafEn + ': the text begins with "' + begin + '", not "' + forced + '"');
-      firstWord = forced;
+      perekOpening = forced;
     }
-    if (firstWord) {
+    if (firstWord || perekOpening) {
       perek++;
-      running = firstWord + ' פרק ' + perekName(perek) + ' ' + heName;
+      running = (firstWord || perekOpening) + ' פרק ' + perekName(perek) + ' ' + heName;
     }
     const translations = dafTranslations(main?.he, main?.en, i, main?.enV);
     let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV),
@@ -317,6 +316,7 @@ for (const [title, menuName] of tractates) {
       amud: amud === 'a' ? 'א' : 'ב',
       dafEn,
       perekFirstWord: firstWord,
+      ...(perekOpening ? { perekOpening } : {}),
       runningHead: perek ? running : heName,
       mishnah: mish.join(' '),
       gemara: gm.join(' '),

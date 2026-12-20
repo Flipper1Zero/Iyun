@@ -221,7 +221,7 @@ for (const [t, f] of Object.entries(namesIndex.dafs || {})) {
     if (mk) {
       try {
         const mish = JSON.parse(fs.readFileSync(path.join(textDir, 'b', mk + '.json'), 'utf8'));
-        const found = d.dapim.filter((x) => x.perekFirstWord).length;
+        const found = d.dapim.filter((x) => x.perekFirstWord || x.perekOpening).length;
         if (Array.isArray(mish.he) && mish.he.length !== found)
           bad(t + ': the daf data has ' + found + ' chapter openings but the mishnah has ' + mish.he.length + ' chapters');
       } catch {}
