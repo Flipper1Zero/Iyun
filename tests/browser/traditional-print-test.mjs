@@ -1,4 +1,4 @@
-// the opt-in traditional layout (Rashi and Tosafot side by side under the gemara) must print: both columns side by side, every word, no extra page. needs the built library (texts/daf), skipped without it
+// the opt-in traditional layout (gemara in the middle, rashi and tosafot wrapped around it) must print: every word, nothing over the gemara, no extra page. needs the built library (texts/daf), skipped without it
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,12 +53,17 @@ try {
     };
     const measure = () =>
       page.evaluate(() => {
-        const band = document.getElementById('dafBottom');
-        const cols = [...band.querySelectorAll('.band-col')].map((c) => c.getBoundingClientRect().toJSON());
+        const m = document.getElementById('colMain').getBoundingClientRect();
+        const over = [...document.querySelectorAll('.cw')].filter((e) => {
+          const w = e.getBoundingClientRect();
+          return w.right > m.left + 1 && w.left < m.right - 1 && w.bottom > m.top + 1 && w.top < m.bottom - 1;
+        }).length;
         return {
           words: document.querySelectorAll('.cw').length,
-          cols,
-          shown: getComputedStyle(band).display !== 'none',
+          tw: document.getElementById('dafGrid').classList.contains('tw'),
+          over,
+          mainW: m.width,
+          gridW: document.getElementById('dafGrid').getBoundingClientRect().width,
         };
       });
     await open('&traditional=0');
@@ -72,16 +77,15 @@ try {
     const tradPages = pages(await page.pdf({ format: 'Letter', printBackground: true }));
     const label = tr + ' ' + daf;
     ok(label + ': every commentary word is still there when printed', trad.words === plain.words, plain.words + ' vs ' + trad.words);
-    if (trad.cols.length === 2) {
+    if (trad.tw) {
       withColumns++;
-      const [x, y] = trad.cols;
-      ok(label + ': the two columns print side by side', x.right <= y.left + 1 || y.right <= x.left + 1, JSON.stringify([x.left, x.right, y.left, y.right]));
-      ok(label + ': the columns are not clipped by the page', Math.min(x.left, y.left) >= 0 && trad.shown);
+      ok(label + ': nothing is printed over the gemara', trad.over === 0, trad.over + ' words overlap');
+      ok(label + ': the gemara keeps about a third of the printed width', trad.mainW > trad.gridW * 0.28 && trad.mainW < trad.gridW * 0.36, trad.mainW + ' of ' + trad.gridW);
     }
     ok(label + ': no more pages than the plain layout', tradPages > 0 && tradPages <= plainPages, plainPages + ' vs ' + tradPages);
     await ctx.close();
   }
-  ok('the traditional columns were printed on at least one daf', withColumns > 0, 'none of the dapim used the columns');
+  ok('the wrapped layout was printed on at least one daf', withColumns > 0, 'none of the dapim used the wrapped layout');
 } finally {
   await b.close();
   srv.kill();

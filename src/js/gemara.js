@@ -529,7 +529,9 @@
   }
   // add nodes to a column until it reaches maxH and hand back whatever didn't fit
   function fillColumn(colEl, nodes, maxH) {
+    var keep = colEl.querySelector('.tw-spacer'); // the wrapped layout keeps its spacer float at the start of the column
     colEl.innerHTML = '';
+    if (keep) colEl.appendChild(keep);
     for (var i = 0; i < nodes.length; i++) colEl.appendChild(nodes[i]);
     if (!(maxH > 0) || colEl.offsetHeight <= maxH) return [];
     // the column only gets taller as words are added, so bisect on how many fit, measuring one word at a time forced a full layout per word (about 2 secs on a long daf)
@@ -610,9 +612,97 @@
       R.dafBottom.appendChild(rest);
     }
   }
+  // wrapped traditional layout (labs): the gemara sits in the middle with rashi and tosafot running beside it and then widening underneath it, like the printed vilna page, the words stay the live nodes (same keys, same handlers) so only where they sit changes
+  var TW_GEMARA = 0.32; // share of the page width the gemara takes, the printed page is about 30%
+  var TW_GAP = 29;
+  var TW_TOP_LINES = 4;
+  function twReset() {
+    R.grid.classList.remove('tw');
+    R.grid.style.minHeight = '';
+    R.colMain.style.cssText = '';
+    [R.colRashi, R.colTosafot].forEach(function (c) {
+      var sp = c.querySelector('.tw-spacer');
+      if (sp) sp.remove();
+    });
+    R.dafBottom.classList.remove('tw-tail');
+  }
+  function twWanted() {
+    if (!traditionalOn() || isReadingMode() || !prefs.showRashi || !prefs.showTosafot) return false;
+    if (document.body.classList.contains('show-margins') || document.body.classList.contains('full-daf-view')) return false;
+    // a daf that is mostly commentary leaves the gemara a sliver in the middle, those keep the usual layout
+    var gem = 0,
+      com = 0;
+    gem = ((D.mishnah || '') + ' ' + (D.gemara || '')).trim().split(/\s+/).length;
+    [D.rashi, D.tosafot].forEach(function (list) {
+      (list || []).forEach(function (it) {
+        com += ((it.dh || '') + ' ' + (it.text || '')).split(/\s+/).length;
+      });
+    });
+    return !(com > 0 && gem / (gem + com) < 0.05);
+  }
+  function renderWrapped(rNodes, tNodes) {
+    var W = R.grid.clientWidth;
+    var gemW = Math.round(W * TW_GEMARA);
+    var cs = window.getComputedStyle(R.colRashi),
+      lh = parseFloat(cs.lineHeight);
+    if (!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize) || 20) * 1.35;
+    var top = Math.round(lh * TW_TOP_LINES);
+    R.grid.classList.add('tw');
+    R.colMain.style.width = gemW + 'px';
+    R.colMain.style.insetInlineStart = '';
+    R.colMain.style.left = Math.round((W - gemW) / 2) + 'px';
+    R.colMain.style.top = top + 'px';
+    var gemH = R.colMain.offsetHeight;
+    var spacerW = Math.round((gemW + TW_GAP) / 2);
+    var spacerH = top + gemH + Math.round(lh);
+    R.grid.style.minHeight = top + gemH + 'px';
+    var amudB = /b$/.test(D.dafEn || '');
+    // the grid runs right to left: rashi is the right column on amud a and the left column on amud b, so its spacer floats toward the middle
+    [
+      [R.colRashi, rNodes, amudB ? 'right' : 'left'],
+      [R.colTosafot, tNodes, amudB ? 'left' : 'right']
+    ].forEach(function (c) {
+      var sp = el('span', 'tw-spacer');
+      sp.setAttribute('aria-hidden', 'true');
+      sp.style.cssText =
+        'float:' + c[2] + ';width:' + spacerW + 'px;height:' + spacerH + 'px;shape-outside:inset(' + top + 'px 0 0 0)';
+      c[0].innerHTML = '';
+      c[0].appendChild(sp);
+      c[1].forEach(function (n) {
+        c[0].appendChild(n);
+      });
+    });
+    // once the shorter commentary ends the longer one runs on across the full width, as on the printed page
+    var rH = R.colRashi.offsetHeight,
+      tH = R.colTosafot.offsetHeight;
+    if (Math.abs(rH - tH) >= lh * 2) {
+      var longR = rH > tH;
+      var tail = fillColumn(longR ? R.colRashi : R.colTosafot, longR ? rNodes : tNodes, Math.min(rH, tH));
+      if (tail.length) {
+        R.dafBottom.classList.add('tw-tail');
+        R.dafBottom.style.display = '';
+        tail.forEach(function (n) {
+          R.dafBottom.appendChild(n);
+        });
+      }
+    }
+  }
   function renderDaf() {
     layoutColumns();
+    twReset();
     renderMain(); // the gemara column sets the height
+    if (twWanted()) {
+      R.dafTop.hidden = true;
+      R.topRashi.innerHTML = '';
+      R.topTosafot.innerHTML = '';
+      renderBand([], []);
+      renderWrapped(buildWordNodes(D.rashi, 'rashi'), buildWordNodes(D.tosafot, 'tosafot'));
+      renderMargins();
+      var nw = (D.translations || []).length;
+      if (nw) highlightSegment(((prefs.xi % nw) + nw) % nw, false);
+      if (hitQuery) applySearchHits(hitQuery, true);
+      return;
+    }
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
     var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
