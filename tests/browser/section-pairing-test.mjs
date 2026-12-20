@@ -60,6 +60,10 @@ const before = find(heSlot[54].slice(0, 8));
 ok('the verse before the gap is unchanged', before && before.en.replace(/\s+/g, ' ').startsWith(head(enSlot[54])), before && before.en.slice(0, 40));
 const last = rows[rows.length - 1];
 ok('the last verse still has its own english', last.en.replace(/\s+/g, ' ').startsWith(head(enSlot[enSlot.length - 1])), last.en.slice(0, 40));
+// IY-T033: a Mishnah link for Berakhot opens the Mishnah (chapter 1), not the Bavli (daf 2a)
+await page.goto('http://127.0.0.1:' + srv.address().port + '/book.html?name=Berakhot&ref=1&category=Mishnah');
+await page.waitForSelector('.bk-row');
+ok('a Mishnah link for Berakhot opens the Mishnah, not the Bavli', /[?&]ref=1(&|$)/.test(page.url()) && /Berachos 1\b/.test(await page.title()), page.url() + ' ' + (await page.title()));
 ok('no script errors', errs.length === 0, errs.join(';'));
 await b.close();
 srv.close();
