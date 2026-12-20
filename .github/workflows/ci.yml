@@ -476,6 +476,8 @@ jobs:
         run: npm run test:traditional-band
       - name: A verse missing on one side does not shift the other side
         run: npm run test:section-pairing
+      - name: The opt-in traditional layout prints side by side with every word
+        run: npm run test:traditional-print
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader
