@@ -105,7 +105,7 @@
   }
 
   // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
-  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1'];
+  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1', 'iyun.notesync.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
@@ -333,7 +333,7 @@
     const r = await fetch('/api/' + route, {
       credentials: 'same-origin',
       // state requests say which account this tab believes it is, so a tab that was signed in as one account cannot write its data into another account after the other account signed in from a different tab (the server refuses a mismatch)
-      headers: { 'content-type': 'application/json', ...(route.startsWith('state') && cloud.user ? { 'x-iyun-owner': cloud.user.id } : {}), ...(options.headers || {}) },
+      headers: { 'content-type': 'application/json', ...((route.startsWith('state') || route.startsWith('notes')) && cloud.user ? { 'x-iyun-owner': cloud.user.id } : {}), ...(options.headers || {}) },
       ...options,
     });
     let data = {};
@@ -345,6 +345,8 @@
   }
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
   function canSyncKey(k) {
+    // notes sync one by one (notes-sync.js), not as whole stored values
+    if (window.IYUN_NOTE_ITEMS && window.IYUN_NOTE_ITEMS.isNoteKey(k)) return false;
     return typeof k === 'string' && k.startsWith('iyun.') && k.length > 5 && k.length <= 150 &&
       !/[\x00-\x1f]/.test(k) && k !== 'iyun.stash' && !k.startsWith(STASH) &&
       k !== 'iyun.cloud' && !k.startsWith('iyun.cloud.') && !LOCAL_PRIVATE.includes(k) &&
@@ -378,6 +380,35 @@
     setSnapshot(key, raw);
     return value;
   }
+  // notes: one by one, with both versions kept when two devices changed the same note (notes-sync.js, docs/NOTES-SYNC.md)
+  let notesEngine = null,
+    notesUser = null;
+  function notes(user) {
+    if (!window.IYUN_NOTES_SYNC || !window.IYUN_NOTE_ITEMS) return null;
+    if (!notesEngine || notesUser !== user) {
+      notesUser = user;
+      notesEngine = window.IYUN_NOTES_SYNC.create({
+        storage: localStorage,
+        request,
+        assertOwner: () => assertSyncOwner(user),
+        locks: navigator.locks,
+        editing: () => {
+          const a = document.activeElement;
+          return !!a && (/^(textarea|input)$/i.test(a.tagName || '') || a.isContentEditable === true);
+        },
+      });
+    }
+    return notesEngine;
+  }
+  async function syncNotes(user) {
+    const engine = notes(user);
+    return engine ? engine.sync() : { changed: false };
+  }
+  cloud.noteConflicts = () => (cloud.user && notes(cloud.user) ? notes(cloud.user).conflicts() : []);
+  cloud.resolveNote = async (id, choice) => {
+    if (!cloud.user || !notes(cloud.user)) throw Error('Sign in to settle a note.');
+    return notes(cloud.user).resolve(id, choice);
+  };
   // keys the server refused for good (too big, not allowed), key -> the raw value it refused, they are skipped until the value changes so one bad key does not retry every round and does not hold up the others
   const rejected = new Map();
   function setProblems() {
@@ -386,8 +417,8 @@
       window.dispatchEvent(new CustomEvent('iyun:syncproblems', { detail: { keys: cloud.syncProblems } }));
     } catch {}
   }
-  // a refusal that retrying cannot fix: 4xx except 429 (slow down) and 408, anything else (no status, 5xx, 429) is a bad connection or a busy server and is worth another go
-  const refusedForGood = (e) => !!e && e.status >= 400 && e.status < 500 && e.status !== 429 && e.status !== 408;
+  // a refusal that retrying cannot fix: 4xx except 429 (slow down), 408 and 409 (this browser is another account now, that must stop the round, not be set aside), anything else (no status, 5xx, 429) is a bad connection or a busy server and is worth another go
+  const refusedForGood = (e) => !!e && e.status >= 400 && e.status < 500 && e.status !== 429 && e.status !== 408 && e.status !== 409;
   // sends every key whose local value differs from the last snapshot, a key the server refuses for good is set aside and the rest still go up, a bad connection stops the round and throws like before
   async function push(user = cloud.user) {
     if (!user) return;
@@ -414,7 +445,11 @@
     // keys that were deleted locally are no longer stuck
     for (const k of [...rejected.keys()]) if (localStorage.getItem(k) == null) rejected.delete(k);
     if (rejected.size || before) setProblems();
+    // a note refused or still being decided never holds the rest back, but a network failure stops here like any other so sign-out waits for it
+    const n = await syncNotes(user);
+    if (n && n.changed) notesChanged = true;
   }
+  let notesChanged = false;
   // writes one server value into localStorage, returns true when the local copy changed
   function adoptRemote(key, value) {
     const raw = JSON.stringify(value);
@@ -457,6 +492,10 @@
     }
     if (reconcileBookmarks()) changed = true;
     if (progressChanged) window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
+    if (notesChanged) {
+      notesChanged = false;
+      changed = true;
+    }
     if (reload && changed) location.reload();
   }
   // the first sync after sign-in uploads keys the server has never seen, then the server wins for the rest, after that, every few seconds we push our changes and pull anyone else's
@@ -472,6 +511,7 @@
   async function firstSync(user) {
     assertSyncOwner(user);
     reconcileBookmarks();
+    const firstNotes = await syncNotes(user);
     const { items } = await request('state');
     assertSyncOwner(user);
     const remote = new Map(items.filter((x) => canSyncKey(x.key)).map((x) => [x.key, x.value]));
@@ -496,6 +536,7 @@
       else if (adoptRemote(k, v)) changed = true;
     }
     if (reconcileBookmarks()) changed = true;
+    if (firstNotes && firstNotes.changed) changed = true;
     window.dispatchEvent(new CustomEvent('iyun:progress', { detail: {} }));
     // reload once so the page picks up the pulled data, the flag in sessionStorage stops a reload loop
     if (changed && sessionStorage.getItem('iyun.cloud.reloaded') !== '1') {

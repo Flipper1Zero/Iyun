@@ -1224,6 +1224,55 @@ try {
     const g = await B.call('GET', 'state', undefined, hdr);
     ok('and so is a read', g.status === 409);
   }
+  console.log('Notes sync (one note at a time)');
+  {
+    const post = (u, ops, hdr) => u.call('POST', 'notes', { ops }, hdr);
+    const list = async (u) => (await u.call('GET', 'notes')).json.items;
+    const ID = 'daf:2a';
+    ok('notes need a sign-in', (await new User('anon-notes').call('GET', 'notes')).status === 401);
+    ok('a new account has no notes', (await list(C)).length === 0);
+    const made = await post(C, [{ id: ID, base: 0, value: 'first', writer: 'dev1' }]);
+    ok('a note is created at revision 1', made.status === 200 && made.json.results[0].status === 'ok' && made.json.results[0].item.rev === 1, JSON.stringify(made.json));
+    const edit = await post(C, [{ id: ID, base: 1, value: 'second', writer: 'dev1' }]);
+    ok('an edit built on the saved revision moves it to 2', edit.json.results[0].item.rev === 2);
+    const stale = await post(C, [{ id: ID, base: 1, value: 'other device', writer: 'dev2' }]);
+    ok('a stale edit is kept beside the saved note', stale.json.results[0].status === 'conflict' && stale.json.results[0].item.value === 'second' && stale.json.results[0].item.alts[0].value === 'other device', JSON.stringify(stale.json));
+    ok('the saved note did not change', (await list(C))[0].value === 'second');
+    const replay = await post(C, [{ id: ID, base: 1, value: 'other device', writer: 'dev2' }]);
+    ok('replaying that write adds nothing', replay.json.results[0].status === 'noop' && (await list(C))[0].alts.length === 1);
+    const old = await post(C, [{ id: ID, base: 2, value: 'settled', resolve: true }]);
+    ok('a resolution against an old revision is refused', old.json.results[0].status === 'stale' && (await list(C))[0].alts.length === 1);
+    const cur = (await list(C))[0];
+    const fixed = await post(C, [{ id: ID, base: cur.rev, value: 'settled', resolve: true }]);
+    ok('a resolution on the current revision settles it', fixed.json.results[0].status === 'ok' && (await list(C))[0].alts.length === 0 && (await list(C))[0].value === 'settled');
+    const gone = await post(C, [{ id: ID, base: (await list(C))[0].rev, deleted: true }]);
+    ok('a deletion leaves a marker, not a hole', gone.json.results[0].status === 'ok' && (await list(C))[0].deleted === true);
+    const back = await post(C, [{ id: ID, base: 1, value: 'zombie', writer: 'dev3' }]);
+    ok('a device that never saw the deletion cannot bring the note back', back.json.results[0].status === 'conflict' && (await list(C))[0].deleted === true);
+    ok('a bad id is refused for that note only', (await post(C, [{ id: 'nope', base: 0, value: 'x' }, { id: 'daf:9a', base: 0, value: 'fine' }])).json.results.map((r) => r.status).join() === 'invalid,ok');
+    ok('a phrase note must match its id', (await post(C, [{ id: 'pn:a', base: 0, value: { id: 'b', dafId: '2a' } }])).json.results[0].status === 'invalid');
+    ok('too many at once is refused', (await post(C, Array.from({ length: 51 }, (_, i) => ({ id: 'daf:' + i + 'a', base: 0, value: 'x' })))).status === 400);
+    ok('an empty batch is refused', (await post(C, [])).status === 400);
+    ok('another account sees none of it', (await list(A)).every((i) => i.id !== ID && i.id !== 'daf:9a'));
+    ok('a tab for a different account is refused', (await C.call('GET', 'notes', undefined, { 'x-iyun-owner': 'someone-else' })).status === 409 && (await post(C, [{ id: 'daf:5a', base: 0, value: 'x' }], { 'x-iyun-owner': 'someone-else' })).status === 409);
+    // the old routes: a page from before per-note sync keeps working and nothing is lost either way
+    const PNK = 'iyun.daf.pnotes.v1';
+    await C.call('PUT', 'state', { key: PNK, value: { '2a': [{ id: 'old1', dafId: '2a', text: 'from an old page', created: 1, updated: 1 }] } });
+    ok('a note saved through the old route appears as a note', (await list(C)).some((i) => i.id === 'pn:old1' && i.value.text === 'from an old page'));
+    const legacy = (await C.call('GET', 'state')).json.items.find((i) => i.key === 'iyun.daf.notes');
+    ok('and the old route still shows notes saved the new way', legacy && legacy.value['2a'] === undefined && legacy.value['9a'] === 'fine', JSON.stringify(legacy));
+    await post(C, [{ id: 'bk:iyun.book.Genesis.1.notes', base: 0, value: 'a book note' }]);
+    const bk = (await C.call('GET', 'state')).json.items.find((i) => i.key === 'iyun.book.Genesis.1.notes');
+    ok('a book note is mirrored under its own key', bk && bk.value === 'a book note');
+    const exp = await C.call('GET', 'account/export');
+    ok('the account export includes the notes and their open versions', exp.status === 200 && Array.isArray(exp.json.notes) && exp.json.notes.some((n) => n.id === 'pn:old1'));
+    // six writes at once on one note leave one row with every different version kept
+    await post(C, [{ id: 'daf:race', base: 0, value: 'seed', writer: 'seed' }]);
+    await Promise.all(Array.from({ length: 6 }, (_, i) => post(C, [{ id: 'daf:race', base: 1, value: 'racer ' + i, writer: 'r' + i }])));
+    const race = (await list(C)).filter((i) => i.id === 'daf:race');
+    ok('simultaneous saves on one note never lose a version', race.length === 1 && [race[0].value, ...race[0].alts.map((x) => x.value)].filter((v) => /^racer/.test(v)).sort().join() === [0, 1, 2, 3, 4, 5].map((i) => 'racer ' + i).join(), JSON.stringify(race[0]).slice(0, 200));
+    ok('notes are not in the plain state list twice over', (await C.call('GET', 'state')).json.items.every((i) => !String(i.key).startsWith('~')));
+  }
   console.log('Device-only state keys');
   {
     const source = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');

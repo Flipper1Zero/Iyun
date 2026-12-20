@@ -64,6 +64,11 @@
           </form>
           <p class="small">Changing it signs you out on your other devices.</p>
         </section>
+        <section class="acct-card" id="acctNotesCard" hidden>
+          <h2>Notes that need a decision</h2>
+          <p class="small" id="acctNotesMsg" role="status"></p>
+          <p><a class="btn secondary" href="notes.html#noteConflicts">Compare and choose</a></p>
+        </section>
         <section class="acct-card" aria-labelledby="acct-data">
           <h2 id="acct-data">Your data</h2>
           <p class="small">Everything the site holds about you, as one file. It does not include your password.</p>
@@ -85,6 +90,8 @@
     <div data-iy-footer></div>
     <script src="i18n.js"></script>
     <script src="progress.js"></script>
+    <script src="notes-items.js"></script>
+    <script src="notes-sync.js"></script>
     <script src="cloud.js"></script>
     <script src="privacy-delete.js"></script>
     <script src="account.js"></script>

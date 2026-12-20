@@ -11,6 +11,7 @@ const { mergeStateValue } = require('./src/js/progress.js');
 const budget = require('./worker/ai-budget.js');
 const stateKeys = require('./worker/state-keys.js');
 const { isSyncKey, overQuota } = stateKeys;
+const notesStore = require('./worker/notes-store.js');
 const reviewAccess = require('./worker/review-access.js');
 const { clientPath } = require('./scripts/lib/client-paths.cjs');
 const shiur = require('./src/js/shiur.js');
@@ -35,6 +36,7 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
   'CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,created_at TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS user_state(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,key TEXT NOT NULL,value TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY(user_id,key))',
+  "CREATE TABLE IF NOT EXISTS user_notes(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,id TEXT NOT NULL,rev INTEGER NOT NULL,value TEXT,deleted INTEGER NOT NULL DEFAULT 0,alts TEXT NOT NULL DEFAULT '[]',writer TEXT NOT NULL DEFAULT '',wbase INTEGER NOT NULL DEFAULT 0,updated_at INTEGER NOT NULL,PRIMARY KEY(user_id,id))",
   'CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,owner_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS room_members(room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,PRIMARY KEY(room_id,user_id))',
   'CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY,room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id),ref TEXT NOT NULL,body TEXT NOT NULL,created_at TEXT NOT NULL)',
@@ -414,9 +416,11 @@ async function api(req, res, url) {
   if (sheetQ) return sheetQuestions(req, res, u, method, sheetQ[1], sheetQ[2], !!sheetQ[3]);
   const ownSheetRoute = /^\/api\/sheets\/([0-9a-f]{12,40})$/.exec(pathname);
   if (ownSheetRoute && method === 'DELETE') return deleteMySheet(res, u, ownSheetRoute[1]);
-  if (pathname === '/api/state' && u && req.headers['x-iyun-owner'] && req.headers['x-iyun-owner'] !== u.id)
+  if ((pathname === '/api/state' || pathname === '/api/notes') && u && req.headers['x-iyun-owner'] && req.headers['x-iyun-owner'] !== u.id)
     return error(res, 409, 'This browser is signed in as a different account now. Reload the page.');
   if (pathname === '/api/state' && method === 'GET') return listState(res, u);
+  if (pathname === '/api/notes' && method === 'GET') return listNotes(res, u);
+  if (pathname === '/api/notes' && method === 'POST') return saveNotes(req, res, u);
   if (pathname === '/api/state' && method === 'PUT') return saveState(req, res, u);
   if (pathname === '/api/rooms' && method === 'GET')
     return send(res, 200, { rooms: roomList(u.id) });
@@ -747,6 +751,7 @@ function exportAccount(res, u) {
     exportedAt: new Date().toISOString(),
     account: { email: acct.email, name: acct.name, createdAt: acct.created_at },
     synced: q('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
+    notes: q("SELECT id,rev,value,deleted,alts,updated_at FROM user_notes WHERE user_id=? AND id NOT LIKE '~%'"),
     sheets: q('SELECT id,title,body,created_at,hidden,dedication,room_id,allow_questions,report_count FROM sheets WHERE user_id=?'),
     groups: q(
       "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
@@ -911,6 +916,50 @@ function listState(res, u) {
       .filter((x) => isSyncKey(x.key))
       .map((x) => ({ key: x.key, value: JSON.parse(x.value), updatedAt: x.updated_at })),
   });
+}
+
+// notes, one row per note (worker/notes-store.js has the rules), this is the sqlite side of them
+const noteDb = {
+  get: (uid, id) => db.prepare('SELECT * FROM user_notes WHERE user_id=? AND id=?').get(uid, id) || null,
+  all: (uid) => db.prepare('SELECT * FROM user_notes WHERE user_id=?').all(uid),
+  count: (uid) => db.prepare("SELECT COUNT(*) AS n FROM user_notes WHERE user_id=? AND id NOT LIKE '~%'").get(uid).n,
+  family: (uid, prefix, exact) =>
+    exact
+      ? db.prepare('SELECT * FROM user_notes WHERE user_id=? AND id=?').all(uid, prefix)
+      : db.prepare('SELECT * FROM user_notes WHERE user_id=? AND id LIKE ?').all(uid, prefix + '%'),
+  insert: (uid, r) =>
+    db
+      .prepare('INSERT INTO user_notes(user_id,id,rev,value,deleted,alts,writer,wbase,updated_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,id) DO NOTHING')
+      .run(uid, r.id, r.rev, r.value, r.deleted, r.alts, r.writer, r.wbase, r.updated_at).changes === 1,
+  cas: (uid, r, expect) =>
+    db
+      .prepare('UPDATE user_notes SET rev=?,value=?,deleted=?,alts=?,writer=?,wbase=?,updated_at=? WHERE user_id=? AND id=? AND rev=?')
+      .run(r.rev, r.value, r.deleted, r.alts, r.writer, r.wbase, r.updated_at, uid, r.id, expect).changes === 1,
+  legacyRows: (uid) =>
+    db.prepare("SELECT key,value,updated_at FROM user_state WHERE user_id=? AND (key IN ('iyun.daf.notes','iyun.daf.pnotes.v1') OR key LIKE 'iyun.book.%')").all(uid),
+  setLegacy: (uid, key, value) => {
+    if (value == null) {
+      db.prepare('DELETE FROM user_state WHERE user_id=? AND key=?').run(uid, key);
+      return 0;
+    }
+    const prev = db.prepare('SELECT updated_at FROM user_state WHERE user_id=? AND key=?').get(uid, key),
+      now = Math.max(Date.now(), prev ? prev.updated_at + 1 : 0);
+    db.prepare('INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at').run(uid, key, value, now);
+    return now;
+  },
+  getMark: (uid, id) => (db.prepare('SELECT value FROM user_notes WHERE user_id=? AND id=?').get(uid, id) || {}).value || null,
+  setMark: (uid, id, value) =>
+    db.prepare("INSERT INTO user_notes(user_id,id,rev,value,updated_at) VALUES(?,?,1,?,?) ON CONFLICT(user_id,id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").run(uid, id, value, Date.now()),
+};
+function listNotes(res, u) {
+  return notesStore.list(noteDb, u.id).then((items) => send(res, 200, { items }));
+}
+async function saveNotes(req, res, u) {
+  const d = await body(req),
+    ops = Array.isArray(d?.ops) ? d.ops : null;
+  if (!ops || !ops.length || ops.length > notesStore.MAX_OPS) return error(res, 400, 'Send between 1 and ' + notesStore.MAX_OPS + ' notes at a time.');
+  if (!limiter('state:' + u.id, stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW)) return error(res, 429, 'Syncing too often. Try again in a few minutes.');
+  return send(res, 200, { results: await notesStore.apply(noteDb, u.id, ops) });
 }
 
 async function saveState(req, res, u) {

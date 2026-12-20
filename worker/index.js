@@ -1,5 +1,6 @@
 // cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in d1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the r2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../src/js/progress.js';
+import notesStore from './notes-store.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
@@ -239,6 +240,50 @@ async function saveMerged(env, userId, key, incoming) {
     await new Promise((r) => setTimeout(r, 5 + Math.random() * Math.min(100, 15 * (attempt + 1))));
   }
   return { status: 503, error: 'Too many saves at once. Please try again.' };
+}
+
+// notes, one row per note (notes-store.js has the rules), this is the d1 side of them
+function noteDb(env) {
+  const D = env.DB;
+  return {
+    get: (uid, id) => D.prepare('SELECT * FROM user_notes WHERE user_id=? AND id=?').bind(uid, id).first(),
+    all: async (uid) => (await D.prepare('SELECT * FROM user_notes WHERE user_id=?').bind(uid).all()).results,
+    count: async (uid) => (await D.prepare("SELECT COUNT(*) AS n FROM user_notes WHERE user_id=? AND id NOT LIKE '~%'").bind(uid).first()).n,
+    family: async (uid, prefix, exact) =>
+      (exact
+        ? await D.prepare('SELECT * FROM user_notes WHERE user_id=? AND id=?').bind(uid, prefix).all()
+        : await D.prepare('SELECT * FROM user_notes WHERE user_id=? AND id LIKE ?').bind(uid, prefix + '%').all()
+      ).results,
+    insert: async (uid, r) =>
+      (
+        await D.prepare('INSERT INTO user_notes(user_id,id,rev,value,deleted,alts,writer,wbase,updated_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,id) DO NOTHING')
+          .bind(uid, r.id, r.rev, r.value, r.deleted, r.alts, r.writer, r.wbase, r.updated_at)
+          .run()
+      ).meta.changes === 1,
+    cas: async (uid, r, expect) =>
+      (
+        await D.prepare('UPDATE user_notes SET rev=?,value=?,deleted=?,alts=?,writer=?,wbase=?,updated_at=? WHERE user_id=? AND id=? AND rev=?')
+          .bind(r.rev, r.value, r.deleted, r.alts, r.writer, r.wbase, r.updated_at, uid, r.id, expect)
+          .run()
+      ).meta.changes === 1,
+    legacyRows: async (uid) =>
+      (
+        await D.prepare("SELECT key,value,updated_at FROM user_state WHERE user_id=? AND (key IN ('iyun.daf.notes','iyun.daf.pnotes.v1') OR key LIKE 'iyun.book.%')").bind(uid).all()
+      ).results,
+    setLegacy: async (uid, key, value) => {
+      if (value == null) {
+        await D.prepare('DELETE FROM user_state WHERE user_id=? AND key=?').bind(uid, key).run();
+        return 0;
+      }
+      const prev = await D.prepare('SELECT updated_at FROM user_state WHERE user_id=? AND key=?').bind(uid, key).first(),
+        now = Math.max(Date.now(), prev ? prev.updated_at + 1 : 0);
+      await D.prepare('INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at').bind(uid, key, value, now).run();
+      return now;
+    },
+    getMark: async (uid, id) => ((await D.prepare('SELECT value FROM user_notes WHERE user_id=? AND id=?').bind(uid, id).first()) || {}).value || null,
+    setMark: (uid, id, value) =>
+      D.prepare('INSERT INTO user_notes(user_id,id,rev,value,updated_at) VALUES(?,?,1,?,?) ON CONFLICT(user_id,id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at').bind(uid, id, value, Date.now()).run(),
+  };
 }
 
 // handles /api/* requests, each route is matched by path and method, in the order below
@@ -551,6 +596,7 @@ async function api(req, env) {
         exportedAt: new Date().toISOString(),
         account: { email: acct.email, name: acct.name, createdAt: acct.created_at },
         synced: await all('SELECT key,value,updated_at FROM user_state WHERE user_id=?'),
+        notes: await all("SELECT id,rev,value,deleted,alts,updated_at FROM user_notes WHERE user_id=? AND id NOT LIKE '~%'"),
         sheets: await all('SELECT id,title,body,created_at,hidden,dedication,room_id,allow_questions,report_count FROM sheets WHERE user_id=?'),
         groups: await all(
           "SELECT r.id,r.name,r.mode,r.created_at,CASE WHEN r.owner_id=m.user_id THEN 'owner' WHEN m.role='coteacher' THEN 'coteacher' ELSE 'member' END AS role FROM room_members m JOIN rooms r ON r.id=m.room_id WHERE m.user_id=?"
@@ -807,6 +853,21 @@ async function api(req, env) {
         .filter((x) => isSyncKey(x.key))
         .map((x) => ({ key: x.key, value: JSON.parse(x.value), updatedAt: x.updated_at })),
     });
+  }
+  if (p === '/api/notes' && m === 'GET') {
+    if (req.headers.get('x-iyun-owner') && req.headers.get('x-iyun-owner') !== u.id)
+      return fail(409, 'This browser is signed in as a different account now. Reload the page.');
+    return json(200, { items: await notesStore.list(noteDb(env), u.id) });
+  }
+  if (p === '/api/notes' && m === 'POST') {
+    if (req.headers.get('x-iyun-owner') && req.headers.get('x-iyun-owner') !== u.id)
+      return fail(409, 'This browser is signed in as a different account now. Reload the page.');
+    const d = await body(req),
+      ops = Array.isArray(d?.ops) ? d.ops : null;
+    if (!ops || !ops.length || ops.length > notesStore.MAX_OPS) return fail(400, 'Send between 1 and ' + notesStore.MAX_OPS + ' notes at a time.');
+    if (await limited(env, req, 'state', stateKeys.MAX_SAVES, stateKeys.SAVE_WINDOW, u.id))
+      return fail(429, 'Syncing too often. Try again in a few minutes.');
+    return json(200, { results: await notesStore.apply(noteDb(env), u.id, ops) });
   }
   if (p === '/api/state' && m === 'PUT') {
     const d = await body(req),
