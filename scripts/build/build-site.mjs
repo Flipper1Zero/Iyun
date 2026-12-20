@@ -351,6 +351,9 @@ fs.rmSync(path.join(dist,'texts','daf-shards'),{recursive:true,force:true});
   const html = fs.readFileSync(reader,'utf8');
   if (!html.includes('</head>')) throw Error('Missing reader head');
   writeDist(reader,html.replace('</head>','<meta name="iyun-annotation-manifest" content="1">\n</head>'));
+  // the offline pack list holds a checksum of every reader file, so it is rebuilt after the page changes
+  const packsFile = path.join(dist,'texts','packs.json');
+  if (fs.existsSync(packsFile)) writeDist(packsFile,JSON.stringify(buildPackList(dist)));
 }
 if (['1','all'].includes(process.env.IYUN_DAF_SHARDS)) {
   if (!PRODUCTION || !rights) throw Error('Daf shards require a production rights-filtered build');
