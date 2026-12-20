@@ -460,6 +460,8 @@ jobs:
         run: npm run test:notes-sync-ui
       - name: Reference resolver in the site search
         run: npm run test:ref-nav
+      - name: Reader opens offline on a first visit
+        run: npm run test:offline-cold-open
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader
