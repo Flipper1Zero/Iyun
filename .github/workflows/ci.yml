@@ -468,6 +468,8 @@ jobs:
         run: npm run test:print-controls
       - name: The daf keeps tight word spacing and a small opening word
         run: npm run test:daf-typography
+      - name: The opt-in traditional layout keeps every word and is off by default
+        run: npm run test:traditional-band
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

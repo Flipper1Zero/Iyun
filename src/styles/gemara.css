@@ -469,6 +469,21 @@ body.show-margins .col-margin {
   font-family: 'Frank Ruhl Libre', serif;
   font-weight: 700;
 }
+/* traditional layout (labs): rashi and tosafot stay in two columns under the gemara and the longer one finishes across the full width */
+.daf-bottom.trad .band-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 29px;
+  align-items: start;
+}
+.daf-bottom.trad .band-col {
+  min-width: 0;
+  text-align: justify;
+  text-align-last: right;
+}
+.daf-bottom.trad .band-tail {
+  margin-top: 0;
+}
 .daf-bottom .band-gap {
   display: block;
   width: 100%;
