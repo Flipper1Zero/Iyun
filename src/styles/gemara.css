@@ -441,7 +441,7 @@ body.show-margins .col-margin {
   line-height: 1.3;
   text-align: justify;
   text-align-last: justify;
-  word-spacing: 6px;
+  word-spacing: 2px; /* 6px stretched every line of the narrow gemara column, 2px is what reading mode already uses */
   color: var(--ink);
 }
 .col-main .seg:last-child {
@@ -575,7 +575,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 .pk-frame {
   position: relative;
   display: inline-block;
-  width: min(440px, 100%);
+  width: min(300px, 100%); /* the printed page keeps the opening word small, the same 300px and 28px as reading mode */
   color: var(--ink);
 }
 .pk-frame svg {
@@ -593,7 +593,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 .pk-opener {
   font-family: 'Frank Ruhl Libre', serif;
   font-weight: 900;
-  font-size: 38px;
+  font-size: 28px;
   color: var(--ink);
   padding: 1px 12px;
   transform: scaleY(1.18);
