@@ -131,6 +131,10 @@ jobs:
         run: npm run test:worker-ai
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
+      - name: Notes sync rules and engine
+        run: npm run test:notes-sync
+      - name: Notes sync on the worker
+        run: npm run test:worker-notes
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
@@ -439,6 +443,8 @@ jobs:
         run: npm run test:letters
       - name: Account dialog and page, contact page
         run: npm run test:account
+      - name: Notes sync between devices and tabs
+        run: npm run test:notes-sync-ui
       - name: Reference resolver in the site search
         run: npm run test:ref-nav
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)

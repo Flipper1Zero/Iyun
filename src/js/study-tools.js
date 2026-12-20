@@ -423,6 +423,7 @@
     area.value = notes[currentId()] || '';
     area.placeholder = 'Write notes or a sourcesheet draft…';
     area.addEventListener('input', function () {
+      notes = read('iyun.daf.notes', {});
       notes[currentId()] = area.value;
       write('iyun.daf.notes', notes);
       $('notes').value = area.value;
