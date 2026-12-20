@@ -2919,3 +2919,10 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   text-align: justify;
   text-align-last: right;
 }
+
+/* a chapter opening the source does not mark: the word stays in the text (and in its word key), only drawn larger */
+.w.pk-kept {
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1;
+}

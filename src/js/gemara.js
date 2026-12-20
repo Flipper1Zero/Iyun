@@ -430,6 +430,8 @@
       }
       var w = el('span', 'w');
       w.dataset.key = tk.key;
+      // a chapter the source does not mark (perekOpening) keeps its first word in the word keys, so it is styled as the opener instead of being taken out
+      if (D.perekOpening && tk.key === (D.perekOpeningKey || 'm0')) w.classList.add('pk-kept');
       if (rangeByKey[tk.key] !== undefined) w.dataset.range = rangeByKey[tk.key];
       var displayHebrew = prefs.nikud ? tk.h : strip(tk.h);
       if (layer && layer.dafim[D.dafEn]) {
@@ -1878,7 +1880,7 @@
   if (R.dafPicker) {
     DAFS.forEach(function (d) {
       // a daf that opens a chapter says so, from the daf's own perek data (not every tractate has it filled in yet)
-      var opens = d.perekFirstWord ? ' · new chapter: ' + strip(d.perekFirstWord) : '';
+      var opens = d.perekFirstWord || d.perekOpening ? ' · new chapter: ' + strip(d.perekFirstWord || d.perekOpening) : '';
       var o = el('option', null, D.masechetEn + ' ' + d.dafEn + opens);
       o.value = d.id;
       R.dafPicker.appendChild(o);
