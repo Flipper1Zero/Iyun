@@ -183,6 +183,8 @@ jobs:
         run: npm run test:jump
       - name: Source sheet draft tests
         run: npm run test:sheet-draft
+      - name: Argument palette colours
+        run: npm run test:daf-palette
       - name: Translation strip typography tests
         run: npm run test:typography
       - name: The public build ships no draft annotations
@@ -339,6 +341,9 @@ jobs:
       - name: Two tabs, session changes and storage pressure in a real browser
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:multitab
+      - name: Phrase position marker and bookmarks across tabs
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:reader-position
       - name: Build integrity (sources untouched, checksums, no rights leaks)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
