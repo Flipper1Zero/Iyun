@@ -76,14 +76,34 @@
   if (requestedDaf && D.id !== requestedDaf) {
     var missingDaf = requestedDaf.replace(/^.*:/, '');
     setTimeout(function () {
-      showToast(
-        'Daf ' +
-          missingDaf +
-          ' is not in this edition. Showing ' +
-          D.id.replace(/^.*:/, '') +
-          ' instead.'
-      );
+      showToast('Daf ' + missingDaf + ' is not in this edition. Showing ' + D.id.replace(/^.*:/, '') + ' instead.');
     }, 400);
+    // a toast was gone in 2.6s so a reader could miss that the page was a different one, this stays until dismissed
+    var dafEl = document.getElementById('daf');
+    if (dafEl && dafEl.parentNode) {
+      var note = document.createElement('div');
+      note.className = 'daf-missing-note';
+      note.id = 'dafMissingNote';
+      note.setAttribute('role', 'status');
+      note.lang = 'en';
+      note.dir = 'ltr';
+      var msg = document.createElement('span');
+      msg.textContent =
+        'Daf ' +
+        missingDaf +
+        ' is not in this edition. You are reading ' +
+        D.id.replace(/^.*:/, '') +
+        ' instead.';
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = 'Dismiss';
+      x.addEventListener('click', function () {
+        note.remove();
+      });
+      note.appendChild(msg);
+      note.appendChild(x);
+      dafEl.parentNode.insertBefore(note, dafEl);
+    }
   }
   // other tractates use ids like "shabbat-59b49f:2a", berakhot just uses "2a"
   function dafLabel(id) {
