@@ -125,6 +125,8 @@ jobs:
         run: npm run test:api
       - name: Account isolation (FND-01)
         run: npm run test:isolation
+      - name: One refused key does not stop the sync, and sign-out keeps what could not be saved
+        run: npm run test:sync-fault
       - name: AI budget and atomic limits (FND-02)
         run: npm run test:ai-budget
       - name: AI limits on the real Worker (wrangler local D1)
