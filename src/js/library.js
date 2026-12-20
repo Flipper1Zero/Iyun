@@ -53,6 +53,9 @@
     const s = await lib.load(),
       hit = s.names[lib.queryFor(category, name)];
     if (hit && !hit.missing) return hit;
+    // "Mishnah Berakhot" is only a book title (the names list has "Mishnah Brachot"), so try the category's own title before the bare name, which for Berakhot is the Bavli
+    const own = lib.queryFor(category, name);
+    if (own !== name && s.books[own]) return { title: own };
     if (s.books[name]) return { title: name };
     return null;
   };

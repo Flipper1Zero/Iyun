@@ -155,6 +155,8 @@ jobs:
         run: node tests/unit/section-pairing-test.mjs
       - name: Berakhot hand-built daf data (continuity, fields, pinned word counts)
         run: node tests/unit/berakhot-data-test.mjs
+      - name: Mishnah links open the Mishnah, not the Bavli of the same name
+        run: node tests/unit/library-resolve-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
