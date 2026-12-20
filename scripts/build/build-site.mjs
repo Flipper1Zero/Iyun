@@ -345,6 +345,13 @@ if (rights) {
 }
 // Keep experimental output out of ordinary releases and source copies.
 fs.rmSync(path.join(dist,'texts','daf-shards'),{recursive:true,force:true});
+// the reader only asks for annotations/published.json when its page says the build wrote one, so a source checkout never logs a failed request for it
+{
+  const reader = path.join(dist,'gemara.html');
+  const html = fs.readFileSync(reader,'utf8');
+  if (!html.includes('</head>')) throw Error('Missing reader head');
+  writeDist(reader,html.replace('</head>','<meta name="iyun-annotation-manifest" content="1">\n</head>'));
+}
 if (['1','all'].includes(process.env.IYUN_DAF_SHARDS)) {
   if (!PRODUCTION || !rights) throw Error('Daf shards require a production rights-filtered build');
   const all = process.env.IYUN_DAF_SHARDS === 'all';

@@ -197,10 +197,12 @@
     var pNames = json('texts/names.json').catch(function () {
       return null; // without the built library only berakhot is available
     });
-    // a built site lists the annotation files it really has, so a tractate without one is never requested (no 404 per daf); a source checkout has no list and asks as before
-    var pPublished = json('annotations/published.json').catch(function () {
-      return null;
-    });
+    // a built site lists the annotation files it really has, so a tractate without one is never requested (no 404 per daf); a source checkout has no list (the page carries no meta tag) and asks as before
+    var pPublished = document.querySelector('meta[name="iyun-annotation-manifest"]')
+      ? json('annotations/published.json').catch(function () {
+          return null;
+        })
+      : Promise.resolve(null);
     var annotationFile = function (slug) {
       return pPublished.then(function (m) {
         if (m && Array.isArray(m.tractates) && m.tractates.indexOf(slug) < 0) return null;

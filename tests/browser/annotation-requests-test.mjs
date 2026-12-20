@@ -19,7 +19,13 @@ const PORT = await freePort(),
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'annreq-'));
 const srv = spawn(process.execPath, ['server.js'], {
   cwd: root,
-  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data, IYUN_SERVE_DIST: '1' },
+  env: {
+    ...process.env,
+    PORT: String(PORT),
+    HOST: '127.0.0.1',
+    IYUN_DATA_DIR: data,
+    IYUN_SERVE_DIST: '1',
+  },
   stdio: 'ignore',
 });
 for (let i = 0; i < 50; i++) {
@@ -79,6 +85,35 @@ try {
       asked.join()
     );
     await ctx.close();
+  }
+  // a source checkout has no manifest and the page does not ask for one, so nothing fails there either
+  {
+    const SP = await freePort(),
+      src = spawn(process.execPath, ['server.js'], {
+        cwd: root,
+        env: { ...process.env, PORT: String(SP), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+        stdio: 'ignore',
+      });
+    for (let i = 0; i < 50; i++) {
+      try {
+        if ((await fetch('http://127.0.0.1:' + SP + '/api/status')).ok) break;
+      } catch {}
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    try {
+      const ctx = await browser.newContext({ serviceWorkers: 'block' });
+      const p = await ctx.newPage();
+      const bad = [];
+      p.on('response', (r) => {
+        if (r.url().includes('/annotations/published.json')) bad.push('asked for published.json');
+      });
+      await p.goto('http://127.0.0.1:' + SP + '/gemara.html?tractate=Shabbat&daf=10b');
+      await p.waitForSelector('#colMain .w');
+      ok('source mode does not request annotations/published.json', bad.length === 0, bad.join());
+      await ctx.close();
+    } finally {
+      src.kill();
+    }
   }
 } finally {
   await browser.close();
