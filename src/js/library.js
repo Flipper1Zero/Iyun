@@ -126,18 +126,7 @@
   }
   // -> {he:[strings], en:[strings]} for one outline item
   lib.section = async function (rec, item) {
-    async function side(lang) {
-      let root = rec[lang];
-      if (item.pk && rec.parts) {
-        const p = await part(rec.parts[item.pk[0]]);
-        root = p[lang];
-      }
-      if (root == null) return [];
-      let node = item.all ? root : item.pk ? at(root, item.pk) : root;
-      if (item.i != null) node = node?.[item.i];
-      return flat(node);
-    }
-    // `side` drops empty slots, so a verse missing on one side slid every later english line up against the wrong hebrew, `pairs` keeps the slots
+    // flattening each side dropped empty slots, so a verse missing on one side slid every later english line up against the wrong hebrew, `pairs` keeps the slots
     async function node(lang) {
       let root = rec[lang];
       if (item.pk && rec.parts) {
@@ -149,8 +138,11 @@
       if (item.i != null) n = n?.[item.i];
       return n;
     }
-    const [he, en, hn, en2] = [await side('he'), await side('en'), await node('he'), await node('en')];
-    return { he, en, pairs: lib.pair(hn, en2) };
+    const pairs = lib.pair(await node('he'), await node('en'));
+    // he and en follow the same slots as pairs, so line N is the same line for the reader, a cite, a reference check and a preview. a side with no text at all stays empty
+    const he = pairs.some((p) => p.he) ? pairs.map((p) => p.he) : [],
+      en = pairs.some((p) => p.en) ? pairs.map((p) => p.en) : [];
+    return { he, en, pairs };
   };
   // lines of the two sides paired by their place in the source, a slot empty on one side is paired with the other side's line instead of shifting everything after it, slots empty on both sides are dropped
   lib.pair = function (h, e, out = []) {
