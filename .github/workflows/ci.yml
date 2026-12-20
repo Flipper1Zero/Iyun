@@ -153,6 +153,8 @@ jobs:
         run: node tests/unit/library-cache-test.mjs
       - name: Hebrew and english are paired by slot
         run: node tests/unit/section-pairing-test.mjs
+      - name: Berakhot hand-built daf data (continuity, fields, pinned word counts)
+        run: node tests/unit/berakhot-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
