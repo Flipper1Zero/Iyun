@@ -187,6 +187,7 @@ for (const [t, f] of Object.entries(namesIndex.books)) {
     }
 }
 if (big.length) bad('files over 24 MiB: ' + big.join(', '));
+const dafGapExceptions = JSON.parse(fs.readFileSync(new URL('../daf-gap-exceptions.json', import.meta.url), 'utf8'));
 // daf reader data: every bavli tractate in the menu must have it (shekalim is the yerushalmi text and opens in the book reader)
 let dafs = 0;
 for (const [t, f] of Object.entries(namesIndex.dafs || {})) {
@@ -199,6 +200,33 @@ for (const [t, f] of Object.entries(namesIndex.dafs || {})) {
   try {
     const d = JSON.parse(fs.readFileSync(p, 'utf8'));
     if (!d.dapim?.length) bad('no dapim in ' + t);
+    // the amudim between the first and the last must all be there, the known source gaps are listed in scripts/daf-gap-exceptions.json
+    const seq = d.dapim.map((x) => {
+      const m = /(\d+)([ab])$/.exec(x.id);
+      return m ? Number(m[1]) * 2 + (m[2] === 'b' ? 1 : 0) : NaN;
+    });
+    if (seq.some(Number.isNaN)) bad('unreadable daf id in ' + t);
+    const have = new Set(seq);
+    const allowed = new Set(dafGapExceptions.gaps?.[d.menuName || t] || dafGapExceptions.gaps?.[t] || []);
+    const lo = Math.min(...seq),
+      hi = Math.max(...seq);
+    const unexpected = [];
+    for (let k = lo; k <= hi; k++) {
+      const label = (k >> 1) + (k % 2 ? 'b' : 'a');
+      if (!have.has(k) && !allowed.has(label)) unexpected.push(label);
+      if (have.has(k) && allowed.has(label)) bad('daf gap exception ' + label + ' for ' + t + ' is now present, remove it from scripts/daf-gap-exceptions.json');
+    }
+    // the chapters found in the daf data must match the chapters of the tractate's mishnah (this caught sanhedrin, where one chapter opening was not marked in the source)
+    const mk = namesIndex.books?.['Mishnah ' + t];
+    if (mk) {
+      try {
+        const mish = JSON.parse(fs.readFileSync(path.join(textDir, 'b', mk + '.json'), 'utf8'));
+        const found = d.dapim.filter((x) => x.perekFirstWord || x.perekOpening).length;
+        if (Array.isArray(mish.he) && mish.he.length !== found)
+          bad(t + ': the daf data has ' + found + ' chapter openings but the mishnah has ' + mish.he.length + ' chapters');
+      } catch {}
+    }
+    if (unexpected.length) bad(t + ' is missing amudim ' + unexpected.join(', ') + ' (a hole in the daf data, or add it to scripts/daf-gap-exceptions.json after review)');
   } catch (e) {
     bad('bad daf JSON ' + t);
   }

@@ -164,6 +164,7 @@ for (const g of catalog.Talmud)
     tractates.set(t, n);
   }
 tractates.set('Tamid', 'Tamid'); // not in the menu; referenced by the Daf Yomi calendar
+const chapterOverrides = JSON.parse(fs.readFileSync(new URL('./chapter-start-overrides.json', import.meta.url), 'utf8'));
 // big bold text in the wikisource gemara marks section labels (מתני׳ / גמ׳ / הדרן) as well as a chapter's opening word, returns that opening word, or null when the segment has none
 function chapterOpening(raw) {
   for (const m of raw.matchAll(/<big>\s*<strong>([^<]+)<\/strong>\s*<\/big>/g)) {
@@ -285,9 +286,17 @@ for (const [title, menuName] of tractates) {
       amud = i % 2 ? 'b' : 'a',
       dafEn = label + amud;
     const { opening: firstWord, mish, gm } = splitMishnahAndGemara(segs);
-    if (firstWord) {
+    // a chapter the source does not mark in bold comes from the reviewed list, and only when the amud's own text begins with that word. it counts for the chapter number and the running head but is NOT perekFirstWord, because that field takes the word out of the word keys and would shift every key (and so every mark and draft annotation) on the amud
+    const forced = chapterOverrides.chapters?.[title]?.[dafEn];
+    let perekOpening = '';
+    if (!firstWord && forced) {
+      const begin = (mish.join(' ') || gm.join(' ')).trim().split(/\s+/)[0].replace(/[֑-ׇ]/g, '');
+      if (begin !== forced) throw new Error('chapter override ' + title + ' ' + dafEn + ': the text begins with "' + begin + '", not "' + forced + '"');
+      perekOpening = forced;
+    }
+    if (firstWord || perekOpening) {
       perek++;
-      running = firstWord + ' פרק ' + perekName(perek) + ' ' + heName;
+      running = (firstWord || perekOpening) + ' פרק ' + perekName(perek) + ' ' + heName;
     }
     const translations = dafTranslations(main?.he, main?.en, i, main?.enV);
     let rashiList = dafComments(rashiBook?.he, rashiBook?.en, i, rashiBook?.enV),
@@ -307,6 +316,7 @@ for (const [title, menuName] of tractates) {
       amud: amud === 'a' ? 'א' : 'ב',
       dafEn,
       perekFirstWord: firstWord,
+      ...(perekOpening ? { perekOpening } : {}),
       runningHead: perek ? running : heName,
       mishnah: mish.join(' '),
       gemara: gm.join(' '),
