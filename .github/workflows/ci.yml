@@ -137,6 +137,8 @@ jobs:
         run: npm run test:notes-sync
       - name: Notes sync on the worker
         run: npm run test:worker-notes
+      - name: Existing notes move to per-note sync and back (node and worker)
+        run: npm run test:notes-migration
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)

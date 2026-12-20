@@ -19,6 +19,9 @@ const ok = (n, c, d = '') => {
   console.log((c ? '  ✓ ' : '  ✗ ') + n + (!c && d ? ' → ' + d : ''));
 };
 const srv = makeServer();
+const stateKeys = require(path.join(root, 'worker/state-keys.js'));
+// every key a page tried to upload through the plain state route, the real server refuses the keys that are not synced ones
+const uploads = [];
 function browser(ls0 = {}) {
   const mem = { ...ls0 };
   const ls = {
@@ -52,6 +55,11 @@ function browser(ls0 = {}) {
       if ((o.headers || {})['x-iyun-owner'] && o.headers['x-iyun-owner'] !== me.id) return reply(409, { error: 'different account' });
       if (o.method === 'POST') return reply(200, { results: JSON.parse(JSON.stringify(await store.apply(srv.db, me.id, JSON.parse(o.body).ops))) });
       return reply(200, { items: JSON.parse(JSON.stringify(await store.list(srv.db, me.id))) });
+    }
+    if (route.startsWith('state') && o.method === 'PUT') {
+      const key = JSON.parse(o.body).key;
+      uploads.push(key);
+      if (!stateKeys.isSyncKey(key)) return reply(400, { error: 'Invalid state key.' });
     }
     if (route.startsWith('state')) return reply(200, { items: [], value: o.method === 'PUT' ? JSON.parse(o.body).value : null, ok: true });
     return reply(200, {});
@@ -109,6 +117,10 @@ await signIn(A);
 ok('back as A the conflict is still waiting', cloud.noteConflicts().length === 1);
 ok('and A local text is back', JSON.parse(br.mem[DAF])['2a'] === 'typed as a guest on this browser');
 ok('without any of B', !/bob note/.test(br.mem[DAF]));
+
+ok('the bookkeeping key was never uploaded and no note went up whole', !uploads.some((k) => k === 'iyun.notesync.v1' || k === DAF || k === 'iyun.daf.pnotes.v1' || k.startsWith('iyun.book.')), uploads.join());
+// the server refuses the bookkeeping key outright, so a page that tried would be told no
+ok('and the server would refuse it if a page did', !stateKeys.isSyncKey('iyun.notesync.v1'));
 
 console.log('settling it');
 await cloud.resolveNote('daf:2a', { value: 'both, joined' });
