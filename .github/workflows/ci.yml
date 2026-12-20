@@ -137,6 +137,8 @@ jobs:
         run: npm run test:notes-sync
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
+      - name: Who may do what on the worker, signed out, outsider, student, teacher
+        run: npm run test:worker-auth
       - name: Notes sync on the worker
         run: npm run test:worker-notes
       - name: Existing notes move to per-note sync and back (node and worker)
