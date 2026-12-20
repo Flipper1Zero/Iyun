@@ -268,6 +268,8 @@ jobs:
         run: node scripts/maintenance/daf-shard-pilot.mjs --self-test && node scripts/maintenance/daf-shard-pilot.mjs dist --all
       - name: Per-daf runtime pilot (production build)
         run: node tests/browser/daf-shards-test.mjs
+      - name: No failing annotation requests from the reader (production build)
+        run: npm run test:annotation-requests
       - name: Per-daf printing and authenticated live-follow regression
         env:
           IYUN_SERVE_DIST: '1'
@@ -336,9 +338,6 @@ jobs:
       - name: Reader display layers (nikud edition, punctuation parts)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:layers-ui
-      - name: No failing annotation requests from the reader
-        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
-        run: npm run test:annotation-requests
       - name: Two tabs, session changes and storage pressure in a real browser
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:multitab
