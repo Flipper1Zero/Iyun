@@ -137,7 +137,39 @@
       if (item.i != null) node = node?.[item.i];
       return flat(node);
     }
-    return { he: await side('he'), en: await side('en') };
+    // `side` drops empty slots, so a verse missing on one side slid every later english line up against the wrong hebrew, `pairs` keeps the slots
+    async function node(lang) {
+      let root = rec[lang];
+      if (item.pk && rec.parts) {
+        const p = await part(rec.parts[item.pk[0]]);
+        root = p[lang];
+      }
+      if (root == null) return undefined;
+      let n = item.all ? root : item.pk ? at(root, item.pk) : root;
+      if (item.i != null) n = n?.[item.i];
+      return n;
+    }
+    const [he, en, hn, en2] = [await side('he'), await side('en'), await node('he'), await node('en')];
+    return { he, en, pairs: lib.pair(hn, en2) };
+  };
+  // lines of the two sides paired by their place in the source, a slot empty on one side is paired with the other side's line instead of shifting everything after it, slots empty on both sides are dropped
+  lib.pair = function (h, e, out = []) {
+    const ha = Array.isArray(h),
+      ea = Array.isArray(e);
+    if (ha && ea) {
+      const n = Math.max(h.length, e.length);
+      for (let i = 0; i < n; i++) lib.pair(h[i], e[i], out);
+    } else if (ha || ea) {
+      const hs = flat(h),
+        es = flat(e),
+        n = Math.max(hs.length, es.length);
+      for (let i = 0; i < n; i++) out.push({ he: hs[i] || '', en: es[i] || '' });
+    } else {
+      const hs = typeof h === 'string' ? h : '',
+        es = typeof e === 'string' ? e : '';
+      if (hs || es) out.push({ he: hs, en: es });
+    }
+    return out;
   };
   lib.licenseText = function (v, fallback) {
     if (!v) return fallback;
