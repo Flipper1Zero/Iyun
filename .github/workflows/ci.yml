@@ -464,6 +464,8 @@ jobs:
         run: npm run test:offline-cold-open
       - name: The reader's floating buttons stay off paper
         run: npm run test:print-controls
+      - name: The daf keeps tight word spacing and a small opening word
+        run: npm run test:daf-typography
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader
