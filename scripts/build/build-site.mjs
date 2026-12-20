@@ -89,6 +89,8 @@ if (!Array.isArray(reviewers)) { console.error('The reviewer registry has no `re
 const tractateName = (t) => (/^bera[ck]h?ot$/i.test(t) ? 'Berakhot' : t);
 const loaded = new Map();
 const loadedTractate = (t) => { const n = tractateName(t); if (!loaded.has(n)) { try { loaded.set(n, loadTractate(n)); } catch { loaded.set(n, null); } } return loaded.get(n); };
+// the tractate files that shipped, written to annotations/published.json so the reader asks only for files that exist instead of a 404 per daf
+const publishedAnnotations = [];
 function putAnnotations() {
   const dir = path.join(root, 'annotations');
   if (!fs.existsSync(dir)) return 0;
@@ -109,6 +111,7 @@ function putAnnotations() {
     }
     if (includeDrafts) {
       put(rel);
+      publishedAnnotations.push(f.replace(/\.json$/, ''));
       n++;
       continue;
     }
@@ -124,8 +127,13 @@ function putAnnotations() {
     const to = path.join(dist, rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     writeDist(to, JSON.stringify({ ...data, dapim: kept }));
+    publishedAnnotations.push(f.replace(/\.json$/, ''));
     n++;
   }
+  const manifest = path.join(dist, 'annotations', 'published.json');
+  fs.mkdirSync(path.dirname(manifest), { recursive: true });
+  writeDist(manifest, JSON.stringify({ tractates: publishedAnnotations.sort() }) + '\n');
+  n++;
   return n;
 }
 // suggested punctuation is machine made, so like the draft annotations a tractate file only ships once it says reviewed, the index lists what shipped and the reader hides the switch when the list is empty

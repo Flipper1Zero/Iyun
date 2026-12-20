@@ -197,13 +197,23 @@
     var pNames = json('texts/names.json').catch(function () {
       return null; // without the built library only berakhot is available
     });
+    // a built site lists the annotation files it really has, so a tractate without one is never requested (no 404 per daf); a source checkout has no list and asks as before
+    var pPublished = json('annotations/published.json').catch(function () {
+      return null;
+    });
+    var annotationFile = function (slug) {
+      return pPublished.then(function (m) {
+        if (m && Array.isArray(m.tractates) && m.tractates.indexOf(slug) < 0) return null;
+        return json('annotations/' + slug + '.json').catch(function () {
+          return null; // most tractates have no annotated daf yet
+        });
+      });
+    };
     var pChecks = json('annotations/review-state.json').catch(function () {
       return null; // no checks recorded
     });
     var pAnnotations = isBerakhot(want)
-      ? json('annotations/berakhot.json').catch(function () {
-          return null;
-        })
+      ? annotationFile('berakhot')
       : null;
     // berakhot's own data file also carries the palette; every other tractate only needs the palette, which is a small file of its own
     var hasBerakhot = isBerakhot(want), mode = params.get('dafShards');
@@ -233,9 +243,7 @@
       }
       if (!window.IYUN_DAF_STORE && (!hasBerakhot || pilot)) await load('daf-data.js');
       if (!pAnnotations)
-        pAnnotations = json('annotations/berakhot.json').catch(function () {
-          return null;
-        });
+        pAnnotations = annotationFile('berakhot');
       if (!window.IYUN_DAF_STORE) await fillBerakhotEnglish(names);
     } else {
       if (!names) {
@@ -256,9 +264,7 @@
         return;
       }
       // the annotations do not depend on the tractate text, so they are requested at the same time
-      pAnnotations = json('annotations/' + file + '.json').catch(function () {
-        return null; // most tractates have no annotated daf yet
-      });
+      pAnnotations = annotationFile(file);
       try {
         var doc;
         if (pilot) {

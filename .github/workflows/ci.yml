@@ -336,6 +336,9 @@ jobs:
       - name: Reader display layers (nikud edition, punctuation parts)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:layers-ui
+      - name: No failing annotation requests from the reader
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:annotation-requests
       - name: Two tabs, session changes and storage pressure in a real browser
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:multitab
