@@ -350,7 +350,10 @@
     window.dispatchEvent(new Event('iyun:tour-ready'));
   }
   main().catch(function (e) {
-    fail(String(e.message || e));
+    // offline and a script was never saved: say so instead of naming a file
+    if (navigator.onLine === false)
+      fail('You are offline, and this reader has not been saved on this device yet. Reconnect and open it once, then it will open without a connection.');
+    else fail(String(e.message || e));
     window.dispatchEvent(new Event('iyun:tour-ready'));
   });
 })();
