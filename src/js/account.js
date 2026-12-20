@@ -34,6 +34,26 @@
       return;
     }
     $('acctSignedIn').hidden = false;
+    // a saved item the server refused for good stays on this device and is listed here, the rest of the account still syncs
+    function syncProblems(keys) {
+      var list = keys || c.syncProblems || [];
+      $('acctSyncCard').hidden = !list.length;
+      say(
+        'acctSyncMsg',
+        list.length
+          ? list.length +
+              (list.length === 1 ? ' item is' : ' items are') +
+              ' too large or not accepted, so ' +
+              (list.length === 1 ? 'it is' : 'they are') +
+              ' kept only on this device. Everything else is saved. Shorten or remove it to sync again.'
+          : '',
+        list.length > 0
+      );
+    }
+    window.addEventListener('iyun:syncproblems', function (e) {
+      syncProblems(e.detail && e.detail.keys);
+    });
+    syncProblems();
     $('acctName').value = c.user.name || '';
     $('acctEmail').textContent = c.user.email || '';
 
