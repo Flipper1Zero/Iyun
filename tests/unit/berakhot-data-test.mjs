@@ -23,10 +23,21 @@ for (const d of dapim) {
   assert.ok(Array.isArray(d.translations), d.id + ': translations is not a list');
   assert.ok(d.runningHead, d.id + ': no running head');
 }
-// chapters: only the first chapter is marked in this hand-built data (the other eight openings, and the running head from 4a on, are missing, found 2026-12-20, ledger IY-T229). The test keeps what is true now and says so, it does not pin the gap as correct
-const openers = dapim.filter((d) => d.perekFirstWord);
-assert.equal(openers[0].id, '2a', 'chapter 1 opens at 2a');
-if (openers.length !== 9) console.log('note: ' + openers.length + ' of the 9 chapter openings of Berakhot are marked in daf-data.js (known gap, IY-T229)');
+// nine chapters: 2a keeps the old perekFirstWord opener, the other eight are perekOpening (key-preserving: the word stays in the word keys, see OD-30). The opening word must sit at its key, the running head must change exactly at each opening
+const openers = dapim.filter((d) => d.perekFirstWord || d.perekOpening);
+assert.equal(openers.length, 9, 'Berakhot has nine chapters, found ' + openers.length);
+assert.deepEqual(openers.map((d) => d.id), ['2a', '13a', '17b', '26a', '30b', '35a', '45a', '51b', '54a']);
+const strip = (w) => w.replace(/[֑-ׇ]/g, '').replace(/[.,:?;]/g, '');
+for (const d of dapim.filter((x) => x.perekOpening)) {
+  const m = (d.mishnah || '').trim() ? d.mishnah.trim().split(/\s+/) : [];
+  const toks = Object.fromEntries(m.map((w, i) => ['m' + i, w]).concat(d.gemara.trim().split(/\s+/).map((w, i) => ['g' + i, w])));
+  assert.ok(d.perekOpeningKey in toks, d.id + ': opening key is not a word of the amud');
+  assert.equal(strip(toks[d.perekOpeningKey]), strip(d.perekOpening), d.id + ': the word at the opening key is not the opening word');
+}
+for (let i = 1; i < dapim.length; i++) {
+  const opens = !!(dapim[i].perekFirstWord || dapim[i].perekOpening);
+  assert.equal(dapim[i].runningHead !== dapim[i - 1].runningHead, opens, dapim[i].id + ': running head must change exactly at a chapter opening');
+}
 // word counts pinned: a change moves the word keys of every mark and annotation on that amud
 const pinned = JSON.parse(fs.readFileSync(new URL('./fixtures/berakhot-word-counts.json', import.meta.url), 'utf8')).dapim;
 const cnt = (s) => (s || '').trim().split(/\s+/).filter(Boolean).length;
@@ -38,4 +49,4 @@ for (const d of dapim) {
 }
 assert.deepEqual(moved, [], 'canonical word counts changed (word keys move with them), update tests/unit/fixtures/berakhot-word-counts.json only on purpose:\n' + moved.join('\n'));
 assert.equal(Object.keys(pinned).length, dapim.length);
-console.log('Berakhot data: ' + dapim.length + ' amudim, fields present, word counts pinned');
+console.log('Berakhot data: ' + dapim.length + ' amudim, nine chapters, fields present, word counts pinned');

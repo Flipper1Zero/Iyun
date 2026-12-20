@@ -72,10 +72,10 @@
     const groups = [];
     let current = null;
     (dapim || []).forEach((d) => {
-      if (d.perekFirstWord) {
+      if (d.perekFirstWord || d.perekOpening) {
         if (current && current.refs.length) groups.push(current);
         current = {
-          name: d.runningHead || d.perekFirstWord + ' פרק',
+          name: d.runningHead || (d.perekFirstWord || d.perekOpening) + ' פרק',
           refs: [],
         };
       }
