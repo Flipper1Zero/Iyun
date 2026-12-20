@@ -1142,6 +1142,58 @@ try {
     } catch {}
   }
 
+  if (!args.base) {
+    // IY-T010: classrooms on and grades off, a teacher can neither set nor clear a grade, and a grade recorded earlier is left alone
+    console.log('Grades off, the local server');
+    const p3 = await freePort(),
+      d3 = fs.mkdtempSync(path.join(os.tmpdir(), 'api-grades-off-')),
+      env3 = { ...process.env, PORT: String(p3), HOST: '127.0.0.1', IYUN_DATA_DIR: d3, CLASSROOMS_ENABLED: '1' };
+    delete env3.GRADES_ENABLED;
+    const gOff = spawn(process.execPath, ['server.js'], { cwd: root, env: env3, stdio: 'ignore' });
+    const b3 = 'http://127.0.0.1:' + p3;
+    for (let i = 0; i < 50; i++) {
+      try {
+        if ((await fetch(b3 + '/api/status')).ok) break;
+      } catch {}
+      await wait(200);
+    }
+    const who = async (tag) => {
+      const r = await fetch(b3 + '/api/auth/signup', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: tag, email: tag + Date.now() + '@example.com', password: 'password-' + tag + '1', ageConfirmed: true }),
+      });
+      const cookie = 'iyun_session=' + /iyun_session=([^;]*)/.exec(r.headers.get('set-cookie') || '')[1];
+      const call = async (m, route, body) => {
+        const x = await fetch(b3 + '/api/' + route, { method: m, headers: { 'content-type': 'application/json', cookie }, body: body === undefined ? undefined : JSON.stringify(body) });
+        return { status: x.status, json: await x.json().catch(() => ({})) };
+      };
+      return { call, id: (await call('GET', 'auth/me')).json.user.id };
+    };
+    const gT = await who('gteach'),
+      gS = await who('gstud');
+    const gRoom = (await gT.call('POST', 'rooms', { name: 'Class', mode: 'class' })).json.room;
+    await gS.call('POST', 'rooms/join', { code: gRoom.code });
+    const gA = (await gT.call('POST', 'rooms/' + gRoom.id + '/assignments', { ref: 'Berakhot.4a' })).json.assignment;
+    const gPath = 'rooms/' + gRoom.id + '/assignments/' + gA.id + '/grades/';
+    ok('the status says grades are off', (await (await fetch(b3 + '/api/status')).json()).grades === false);
+    ok('with grades off, setting a grade is refused', (await gT.call('PUT', gPath + gS.id, { grade: '90' })).status === 403);
+    // a grade recorded while grades were on, put in directly because the switch is off here
+    const gdb = new DatabaseSync(path.join(d3, 'iyun.sqlite'));
+    gdb.prepare('INSERT INTO assignment_grades(assignment_id,user_id,room_id,grade,comment,graded_at) VALUES(?,?,?,?,?,?)').run(gA.id, gS.id, gRoom.id, '88', 'earlier', new Date().toISOString());
+    const del = await gT.call('DELETE', gPath + gS.id);
+    ok('with grades off, clearing a grade is refused like setting one', del.status === 403 && /not switched on/.test(del.json.error || ''), JSON.stringify(del));
+    ok('the grade recorded earlier is still stored', gdb.prepare('SELECT grade FROM assignment_grades WHERE assignment_id=? AND user_id=?').get(gA.id, gS.id)?.grade === '88');
+    ok('the student still sees their own grade', ((await gS.call('GET', 'rooms/' + gRoom.id + '/assignments/' + gA.id + '/grades')).json.grades || [])[0]?.grade === '88');
+    ok('the teacher still reads grades with grades off', ((await gT.call('GET', 'rooms/' + gRoom.id + '/assignments/' + gA.id + '/grades')).json.grades || []).length === 1);
+    ok('a student cannot clear a grade either', (await gS.call('DELETE', gPath + gS.id)).status === 403);
+    gdb.close();
+    gOff.kill();
+    try {
+      fs.rmSync(d3, { recursive: true, force: true });
+    } catch {}
+  }
+
   console.log('Age statement at sign-up');
   {
     // one call only: sign-ups and wrong passwords share one small rate limit, and every other sign-up in this file sends the statement
