@@ -824,13 +824,15 @@ async function sheetQuestions(req, res, u, method, sheetId, qid, isReply) {
   // a class-only sheet is only open to its author and class members, so only they can ask
   if (sheet.room_id && !author && !roomMember(sheet.room_id, u.id))
     return error(res, 403, 'This sheet is shared with a class you are not in.');
+  // a student who wrote a class sheet must not learn their classmates' names from the questions (privacy page: students do not see each other's names), only a sheet outside a class, or one by a teacher of its class, shows them
+  const showNames = author && (!sheet.room_id || !!roomTeacher(sheet.room_id, u.id));
   const shape = (r) => ({
     id: r.id,
     body: r.body,
     created_at: r.created_at,
     reply: r.reply,
     replied_at: r.replied_at,
-    name: author ? r.name : undefined,
+    name: showNames ? r.name : undefined,
     mine: r.user_id === u.id,
   });
   if (!qid && method === 'GET') {
