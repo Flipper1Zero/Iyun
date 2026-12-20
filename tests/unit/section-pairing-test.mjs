@@ -38,3 +38,17 @@ assert.deepEqual(P([['a1', 'a2'], [], ['c']], [['A1', 'A2'], ['B'], ['C']]), [
 const he = ['x', 'y', 'z'], en = ['X', 'Y', 'Z'];
 assert.deepEqual(P(he, en).map((p) => [p.he, p.en]), he.map((h, i) => [h, en[i]]));
 console.log('section pairing ok');
+// lib.section hands every caller the same slots, so a line number means the same line in the reader, a cite and a reference check
+const sec = async (he, en) => JSON.parse(JSON.stringify(await lib.section({ he: [he], en: [en] }, { id: '1', i: 0 })));
+let s = await sec(['a', '', 'c'], ['A', 'B', 'C']);
+assert.deepEqual(s.he, ['a', '', 'c']);
+assert.deepEqual(s.en, ['A', 'B', 'C']);
+s = await sec(['a', 'b'], ['', '']);
+assert.deepEqual(s.en, [], 'a side with no text stays empty');
+assert.deepEqual(s.he, ['a', 'b']);
+s = await sec(['', ''], ['A', 'B']);
+assert.deepEqual(s.he, []);
+assert.deepEqual(s.en, ['A', 'B']);
+s = await sec(['a', 'b', 'c'], ['A', 'B', 'C']);
+assert.equal(s.he.length, 3, 'aligned text is unchanged');
+console.log('section slots ok');
