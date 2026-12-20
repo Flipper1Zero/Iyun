@@ -722,6 +722,21 @@ try {
     S1.stream();
     S2.stream();
     await wait(400);
+    // questions on a class sheet: the person who wrote it learns the class's names only when they teach the class
+    {
+      const blocks = [{ type: 'note', text: 'x' }];
+      const studentSheet = (await S1.call('POST', 'sheets', { title: 'Student sheet', blocks, roomId: cr.json.room.id, allowQuestions: true })).json.id,
+        teacherSheet = (await T.call('POST', 'sheets', { title: 'Teacher sheet', blocks, roomId: cr.json.room.id, allowQuestions: true })).json.id;
+      const q = (u, id, body) => u.call('POST', 'sheets/' + id + '/questions', { body });
+      ok('a classmate can ask on a student-written class sheet', (await q(S2, studentSheet, 'why?')).status === 201);
+      ok('a student can ask on a teacher-written class sheet', (await q(S1, teacherSheet, 'and this?')).status === 201);
+      const seen = (await S1.call('GET', 'sheets/' + studentSheet + '/questions')).json.questions;
+      ok('the student who wrote the sheet sees the question but not the classmate name', seen.length === 1 && seen[0].name === undefined && seen[0].mine === false, JSON.stringify(seen));
+      ok('their response holds no name anywhere', !JSON.stringify(seen).includes('stu2') && !JSON.stringify(seen).includes(S2.id));
+      const tview = (await T.call('GET', 'sheets/' + teacherSheet + '/questions')).json.questions;
+      ok('the teacher who wrote a class sheet still sees who asked', tview.length === 1 && !!tview[0].name);
+      ok('the asker still sees their own question without a name', (await S2.call('GET', 'sheets/' + studentSheet + '/questions')).json.questions[0].mine === true);
+    }
     const tm = (await T.call('GET', CR + 'members')).json;
     ok('the teacher sees every member', tm.members.length === 3 && tm.count === 3);
     const sm = (await S1.call('GET', CR + 'members')).json;
