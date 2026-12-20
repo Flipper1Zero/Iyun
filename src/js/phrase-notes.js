@@ -98,7 +98,30 @@
     });
     updateCount();
   }
+  // ids this tab deleted, so the merge below does not bring them back from what another tab stored
+  var gone = {};
+  // another tab may have added or changed notes since this one loaded: fold what is stored right now into this tab's notes before writing, so saving here never throws theirs away (a note this tab deleted stays deleted)
+  function fold() {
+    var fresh = read();
+    Object.keys(fresh).forEach(function (d) {
+      var mineList = (all[d] = all[d] || []),
+        byId = {};
+      mineList.forEach(function (n) {
+        byId[n.id] = n;
+      });
+      (Array.isArray(fresh[d]) ? fresh[d] : []).forEach(function (f) {
+        if (!f || typeof f.id !== 'string' || gone[f.id]) return;
+        var m = byId[f.id];
+        if (!m) mineList.push(f);
+        else if ((f.updated || 0) > (m.updated || 0)) {
+          m.text = f.text;
+          m.updated = f.updated;
+        }
+      });
+    });
+  }
   function persist() {
+    fold();
     var clean = {};
     Object.keys(all).forEach(function (d) {
       if (!all[d].length) return;
@@ -253,6 +276,7 @@
       });
       db.addEventListener('click', function () {
         if (!confirm('Delete this note?')) return;
+        gone[n.id] = 1;
         all[dafId] = all[dafId].filter(function (m) {
           return m.id !== n.id;
         });

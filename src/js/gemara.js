@@ -2329,6 +2329,8 @@
   if (sEl.bmBtn) sEl.bmBtn.addEventListener('click', toggleBookmark);
   if (sEl.notes)
     sEl.notes.addEventListener('input', function () {
+      // read the stored notes again first, another tab may have written other dafs since this page loaded
+      notesMap = readStored(LS_NOTES) || {};
       notesMap[D.id] = sEl.notes.value;
       writeStored(LS_NOTES, notesMap);
     });

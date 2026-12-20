@@ -34,6 +34,17 @@
       return;
     }
     $('acctSignedIn').hidden = false;
+    // notes two devices changed at once wait for a decision on the notes page, the count shows here too
+    function noteCount() {
+      var n = 0;
+      try {
+        n = c.noteConflicts().length;
+      } catch (x) {}
+      $('acctNotesCard').hidden = !n;
+      $('acctNotesMsg').textContent = n + (n === 1 ? ' note was' : ' notes were') + ' changed on two devices at the same time. Both versions are kept until you choose.';
+    }
+    noteCount();
+    window.addEventListener('iyun:notesconflicts', noteCount);
     // a saved item the server refused for good stays on this device and is listed here, the rest of the account still syncs
     function syncProblems(keys) {
       var list = keys || c.syncProblems || [];
