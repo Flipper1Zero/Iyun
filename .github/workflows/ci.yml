@@ -270,6 +270,8 @@ jobs:
         run: node scripts/maintenance/daf-shard-pilot.mjs --self-test && node scripts/maintenance/daf-shard-pilot.mjs dist --all
       - name: Per-daf runtime pilot (production build)
         run: node tests/browser/daf-shards-test.mjs
+      - name: No failing annotation requests from the reader (production build)
+        run: npm run test:annotation-requests
       - name: Per-daf printing and authenticated live-follow regression
         env:
           IYUN_SERVE_DIST: '1'
