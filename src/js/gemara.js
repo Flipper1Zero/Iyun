@@ -549,15 +549,30 @@
     show(fit);
     return nodes.slice(fit);
   }
+  // opt-in labs switch for the traditional daf layout, it is off for everyone until it is asked for with ?traditional=1 (remembered on this device) and ?traditional=0 turns it off again, nothing in the settings panel shows it yet
+  var LS_TRAD = 'iyun.labs.traditionalDaf';
+  function traditionalOn() {
+    try {
+      var q = new URLSearchParams(location.search).get('traditional');
+      if (q === '1') localStorage.setItem(LS_TRAD, '1');
+      else if (q === '0') localStorage.removeItem(LS_TRAD);
+      return localStorage.getItem(LS_TRAD) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
   // like the printed vilna page, rashi and tosafot that run longer than the gemara continue in a full-width band at the bottom
   function renderBand(rOver, tOver) {
     if (!R.dafBottom) return;
     R.dafBottom.innerHTML = '';
+    R.dafBottom.classList.remove('trad');
+    var trad = traditionalOn(); // read first so ?traditional=1 or =0 is applied on every daf, not only the ones that need two columns
     if (!rOver.length && !tOver.length) {
       R.dafBottom.style.display = 'none';
       return;
     }
     R.dafBottom.style.display = '';
+    if (rOver.length && tOver.length && trad) return renderBandTraditional(rOver, tOver);
     rOver.forEach(function (n) {
       R.dafBottom.appendChild(n);
     });
@@ -565,6 +580,35 @@
     tOver.forEach(function (n) {
       R.dafBottom.appendChild(n);
     });
+  }
+  // the printed page keeps rashi and tosafot side by side under the gemara, each on its own side of the page, and only when the shorter one ends does the longer one run across the full width
+  function renderBandTraditional(rOver, tOver) {
+    var amudB = /b$/.test(D.dafEn || '');
+    R.dafBottom.classList.add('trad');
+    var cols = el('div', 'band-cols');
+    var rCol = el('div', 'band-col'),
+      tCol = el('div', 'band-col');
+    // the band is right to left, so the first column sits on the right: rashi toward the binding (right on amud a, left on amud b)
+    (amudB ? [tCol, rCol] : [rCol, tCol]).forEach(function (c) {
+      cols.appendChild(c);
+    });
+    R.dafBottom.appendChild(cols);
+    rOver.forEach(function (n) {
+      rCol.appendChild(n);
+    });
+    tOver.forEach(function (n) {
+      tCol.appendChild(n);
+    });
+    var shorter = Math.min(rCol.offsetHeight, tCol.offsetHeight);
+    var longerIsR = rCol.offsetHeight > tCol.offsetHeight;
+    var tail = fillColumn(longerIsR ? rCol : tCol, longerIsR ? rOver : tOver, shorter);
+    if (tail.length) {
+      var rest = el('div', 'band-tail');
+      tail.forEach(function (n) {
+        rest.appendChild(n);
+      });
+      R.dafBottom.appendChild(rest);
+    }
   }
   function renderDaf() {
     layoutColumns();
