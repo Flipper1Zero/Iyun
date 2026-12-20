@@ -340,7 +340,7 @@
     try {
       data = await r.json();
     } catch {}
-    if (!r.ok) throw Error(data.error || 'Request failed.');
+    if (!r.ok) throw Object.assign(Error(data.error || 'Request failed.'), { status: r.status });
     return data;
   }
   // progress (iyun.progress.*) gets merged by the server instead of replaced, so these keys always upload on the first sync and changes never need a reload b/c the pages read progress straight from storage
@@ -378,16 +378,42 @@
     setSnapshot(key, raw);
     return value;
   }
-  // sends every key whose local value differs from the last snapshot
+  // keys the server refused for good (too big, not allowed), key -> the raw value it refused, they are skipped until the value changes so one bad key does not retry every round and does not hold up the others
+  const rejected = new Map();
+  function setProblems() {
+    cloud.syncProblems = [...rejected.keys()];
+    try {
+      window.dispatchEvent(new CustomEvent('iyun:syncproblems', { detail: { keys: cloud.syncProblems } }));
+    } catch {}
+  }
+  // a refusal that retrying cannot fix: 4xx except 429 (slow down) and 408, anything else (no status, 5xx, 429) is a bad connection or a busy server and is worth another go
+  const refusedForGood = (e) => !!e && e.status >= 400 && e.status < 500 && e.status !== 429 && e.status !== 408;
+  // sends every key whose local value differs from the last snapshot, a key the server refuses for good is set aside and the rest still go up, a bad connection stops the round and throws like before
   async function push(user = cloud.user) {
     if (!user) return;
     assertSyncOwner(user);
     reconcileBookmarks();
+    const before = rejected.size;
     for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       const raw = localStorage.getItem(k);
-      if (snapshots.get(k) !== raw) await putState(k, raw, user);
+      if (snapshots.get(k) === raw) {
+        rejected.delete(k);
+        continue;
+      }
+      if (rejected.get(k) === raw) continue;
+      try {
+        await putState(k, raw, user);
+        rejected.delete(k);
+      } catch (e) {
+        if (!refusedForGood(e)) throw e;
+        rejected.set(k, raw);
+        console.warn('Iyun could not sync ' + k + ': ' + e.message);
+      }
     }
+    // keys that were deleted locally are no longer stuck
+    for (const k of [...rejected.keys()]) if (localStorage.getItem(k) == null) rejected.delete(k);
+    if (rejected.size || before) setProblems();
   }
   // writes one server value into localStorage, returns true when the local copy changed
   function adoptRemote(key, value) {
@@ -624,6 +650,10 @@
     cloud.events = null;
     retryProbe = false;
     if (owner && !stashPrivate(owner)) throw storageError();
+    // a key the server refused for good was never saved to the account, so it goes in the stash with the private keys and the same account finds it again, it is not wiped with the rest
+    const stuck = [...rejected.keys()].filter((k) => localStorage.getItem(k) != null);
+    if (owner && stuck.length && !stashKeys(owner, stuck)) throw storageError();
+    rejected.clear();
     keys().forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('iyun.cloud.owner');
     restoreGuest();
