@@ -2873,3 +2873,28 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
+
+/* shown when a link asks for a daf this edition doesn't have */
+.daf-missing-note {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #c9b98f);
+  border-radius: 6px;
+  background: var(--card, #fbf6e6);
+  color: var(--ink, #2b2417);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+.daf-missing-note button {
+  font: inherit;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+@media print {
+  .daf-missing-note {
+    display: none;
+  }
+}

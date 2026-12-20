@@ -173,8 +173,15 @@ try {
   await bp.waitForTimeout(1000);
   const bt = await bp.evaluate(() => document.getElementById('toast').textContent);
   ok('a missing daf link shows a notice', /999b is not in this edition/.test(bt), bt);
+  // the toast fades, so the same words also stay on the page until dismissed
+  await bp.waitForTimeout(3500);
+  const pn = await bp.evaluate(() => (document.getElementById('dafMissingNote') || {}).textContent || '');
+  ok('the missing-daf notice stays after the toast is gone', /999b is not in this edition/.test(pn), pn);
+  await bp.click('#dafMissingNote button');
+  ok('the notice can be dismissed', (await bp.$('#dafMissingNote')) === null);
   await bp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=3a');
   await bp.waitForTimeout(1000);
+  ok('a valid daf link has no persistent notice', (await bp.$('#dafMissingNote')) === null);
   ok(
     'a valid daf link shows no notice',
     (await bp.evaluate(() => document.getElementById('toast').textContent)) === ''
