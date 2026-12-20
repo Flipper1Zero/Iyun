@@ -164,6 +164,7 @@ for (const g of catalog.Talmud)
     tractates.set(t, n);
   }
 tractates.set('Tamid', 'Tamid'); // not in the menu; referenced by the Daf Yomi calendar
+const chapterOverrides = JSON.parse(fs.readFileSync(new URL('./chapter-start-overrides.json', import.meta.url), 'utf8'));
 // big bold text in the wikisource gemara marks section labels (מתני׳ / גמ׳ / הדרן) as well as a chapter's opening word, returns that opening word, or null when the segment has none
 function chapterOpening(raw) {
   for (const m of raw.matchAll(/<big>\s*<strong>([^<]+)<\/strong>\s*<\/big>/g)) {
@@ -284,7 +285,16 @@ for (const [title, menuName] of tractates) {
     const label = Math.floor(i / 2) + 1,
       amud = i % 2 ? 'b' : 'a',
       dafEn = label + amud;
-    const { opening: firstWord, mish, gm } = splitMishnahAndGemara(segs);
+    const split = splitMishnahAndGemara(segs);
+    const { mish, gm } = split;
+    let firstWord = split.opening;
+    // a chapter the source does not mark in bold comes from the reviewed list, and only when the amud's own text begins with that word
+    const forced = chapterOverrides.chapters?.[title]?.[dafEn];
+    if (!firstWord && forced) {
+      const begin = (mish.join(' ') || gm.join(' ')).trim().split(/\s+/)[0].replace(/[֑-ׇ]/g, '');
+      if (begin !== forced) throw new Error('chapter override ' + title + ' ' + dafEn + ': the text begins with "' + begin + '", not "' + forced + '"');
+      firstWord = forced;
+    }
     if (firstWord) {
       perek++;
       running = firstWord + ' פרק ' + perekName(perek) + ' ' + heName;

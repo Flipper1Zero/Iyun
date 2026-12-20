@@ -216,6 +216,16 @@ for (const [t, f] of Object.entries(namesIndex.dafs || {})) {
       if (!have.has(k) && !allowed.has(label)) unexpected.push(label);
       if (have.has(k) && allowed.has(label)) bad('daf gap exception ' + label + ' for ' + t + ' is now present, remove it from scripts/daf-gap-exceptions.json');
     }
+    // the chapters found in the daf data must match the chapters of the tractate's mishnah (this caught sanhedrin, where one chapter opening was not marked in the source)
+    const mk = namesIndex.books?.['Mishnah ' + t];
+    if (mk) {
+      try {
+        const mish = JSON.parse(fs.readFileSync(path.join(textDir, 'b', mk + '.json'), 'utf8'));
+        const found = d.dapim.filter((x) => x.perekFirstWord).length;
+        if (Array.isArray(mish.he) && mish.he.length !== found)
+          bad(t + ': the daf data has ' + found + ' chapter openings but the mishnah has ' + mish.he.length + ' chapters');
+      } catch {}
+    }
     if (unexpected.length) bad(t + ' is missing amudim ' + unexpected.join(', ') + ' (a hole in the daf data, or add it to scripts/daf-gap-exceptions.json after review)');
   } catch (e) {
     bad('bad daf JSON ' + t);
