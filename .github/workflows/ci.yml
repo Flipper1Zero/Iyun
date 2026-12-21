@@ -167,6 +167,8 @@ jobs:
         run: node tests/unit/text-residue-test.mjs
       - name: A named speaker after the "Master said" cue turns the cue off
         run: node tests/unit/argument-cues-test.mjs
+      - name: Ein Mishpat margin data
+        run: node tests/unit/ein-mishpat-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)

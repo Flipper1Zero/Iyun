@@ -131,6 +131,22 @@ try {
     ok('Berakhot 10b: every marker has its note', r.n >= 5 && r.n === r.notes, JSON.stringify(r));
     await ctx.close();
   }
+  // a second tractate from the all-tractate import: Shabbat 41a has four markers, א before כל (the Rambam note on prohibited relations, כל האוחז באמה), ב before כל (כל העולה מבבל, kings), ג before אכל (ate and did not drink, character traits)
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
+    await ctx.route('**/texts/commentary-index.json', (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
+    const page = await ctx.newPage();
+    await page.goto(base + '/gemara.html?tractate=Shabbat&daf=41a&traditional=1');
+    await page.waitForSelector('#colMain .tw-ref', { timeout: 20000 });
+    const r = await page.evaluate(() => {
+      const refs = [...document.querySelectorAll('#colMain .tw-ref')];
+      const word = (e) => e.dataset.ref + ':' + e.nextElementSibling.textContent.replace(/[^\u05D0-\u05EA]/g, '');
+      return { words: refs.slice(0, 3).map(word), n: refs.length, notes: document.querySelectorAll('.tw-margin-ein p').length };
+    });
+    ok('Shabbat 41a: markers א, ב and ג stand before כל, כל and אכל', r.words.join() === 'א:כל,ב:כל,ג:אכל', JSON.stringify(r));
+    ok('Shabbat 41a: four markers, each with its note', r.n === 4 && r.notes === 4, JSON.stringify(r));
+    await ctx.close();
+  }
 } finally {
   await b.close();
   srv.close();
