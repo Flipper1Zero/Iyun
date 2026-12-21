@@ -84,7 +84,8 @@
     { words: ['שמע', 'מינה'], role: null, meaning: 'Learn or infer from it' },
     { words: ['הכא', 'במאי', 'עסקינן'], role: null, meaning: 'What case is being discussed here?' },
     { words: ['תנו', 'רבנן'], role: null, meaning: 'The Sages taught' },
-    { words: ['אמר', 'מר'], role: null, meaning: 'The Master said' },
+    // "אמר מר עוקבא" is Mar Ukva speaking by name, not the unnamed Master, so a name straight after the phrase turns the label off (a wrong speaker is worse than none)
+    { words: ['אמר', 'מר'], role: null, meaning: 'The Master said', notBefore: ['עוקבא', 'זוטרא', 'בריה', 'בר', 'ינאי', 'יהודה', 'שמואל', 'רב'] },
     { words: ['תניא'], role: null, meaning: 'A baraita was taught' },
     { words: ['דתניא'], role: null, meaning: 'As a baraita teaches' },
     { words: ['תנן'], role: null, meaning: 'The Mishnah teaches' },
@@ -107,6 +108,7 @@
           })
         )
           continue;
+        if (formula.notBefore && formula.notBefore.indexOf(normalized[i + formula.words.length]) >= 0) continue;
         for (var k = 0; k < formula.words.length; k++) found[tokens[i + k].key] = formula;
         i += formula.words.length - 1;
         break;
