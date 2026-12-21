@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
-import { stripHtmlResidue } from '../lib/text-residue.mjs';
+import { stripHtmlResidue, stripFootnotes } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -103,9 +103,7 @@ function clean(s) {
     tidyEnglish(
       stripHtmlResidue(
         entities(
-          s
-            .replace(/<i class="footnote[^"]*">[\s\S]*?<\/i>/g, '')
-            .replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '')
+          stripFootnotes(s)
             .replace(/<br\s*\/?>/g, ' ')
             .replace(/<[^>]+>/g, '')
         )
