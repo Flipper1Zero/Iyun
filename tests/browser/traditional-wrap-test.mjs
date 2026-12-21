@@ -49,6 +49,8 @@ const snap = () => {
     stored: localStorage.getItem('iyun.labs.traditionalDaf'),
     tw: grid.classList.contains('tw'),
     grid: R(grid),
+    padL: parseFloat(getComputedStyle(grid).paddingLeft) || 0,
+    padR: parseFloat(getComputedStyle(grid).paddingRight) || 0,
     main,
     rCol: R(document.getElementById('colRashi')),
     tCol: R(document.getElementById('colTosafot')),
@@ -84,8 +86,10 @@ try {
     if (on.tw) {
       wrapped++;
       const m = on.main, g = on.grid;
-      ok(name + ': the gemara is centred', Math.abs(m.left + m.width / 2 - (g.left + g.width / 2)) < 2, JSON.stringify([m.left, m.width, g.left, g.width]));
-      ok(name + ': the gemara takes about a third of the width', m.width > g.width * 0.28 && m.width < g.width * 0.36, m.width + ' of ' + g.width);
+      // a Gilyon HaShas margin (where the library has notes for the amud) takes its width off one side, the daf is laid out in what is left
+      const cl = g.left + on.padL, cw = g.width - on.padL - on.padR;
+      ok(name + ': the gemara is centred', Math.abs(m.left + m.width / 2 - (cl + cw / 2)) < 2, JSON.stringify([m.left, m.width, cl, cw]));
+      ok(name + ': the gemara takes about a third of the width', m.width > cw * 0.28 && m.width < cw * 0.36, m.width + ' of ' + cw);
       ok(name + ': the gemara type is clearly larger than the commentary, as on the printed page', on.gemSize >= on.comSize * 1.3, on.gemSize + ' against ' + on.comSize);
       const amudB = /b$/.test(daf);
       const rashiRight = on.rCol.left > on.tCol.left;

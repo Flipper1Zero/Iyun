@@ -620,8 +620,28 @@
   var TW_TOP_LINES = 4;
   var TW_MAIN_SCALE = 1.05; // the printed gemara type is about 1.5x the commentary, so the wrapped layout sets the gemara a little larger and the commentary smaller than the chosen sizes
   var TW_COMM_SCALE = 0.85;
+  var TW_MARGIN = 0.115; // the printed outer margin columns are about 11% of the page width
+  var gilyon = { key: '', items: null };
+  // the Gilyon HaShas notes for this amud, [] while they load (the layout is drawn again when they arrive) and when there are none
+  function twMarginNotes() {
+    var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
+    var key = name + ' ' + D.dafEn;
+    if (gilyon.key === key) return gilyon.items || [];
+    gilyon.key = key;
+    gilyon.items = null;
+    if (window.IYUN_GILYON)
+      window.IYUN_GILYON.load(name, D.dafEn).then(function (items) {
+        if (gilyon.key !== key) return;
+        gilyon.items = items;
+        if (items.length && twWanted()) renderDaf();
+      });
+    return [];
+  }
   function twReset() {
     R.grid.classList.remove('tw');
+    R.grid.style.paddingLeft = R.grid.style.paddingRight = '';
+    var oldMargin = R.grid.querySelector('.tw-margin');
+    if (oldMargin) oldMargin.remove();
     R.grid.style.minHeight = '';
     // only the position is cleared, the text size the reader chose stays
     ['width', 'left', 'top', 'insetInlineStart'].forEach(function (k) {
@@ -651,7 +671,14 @@
   function renderWrapped(rNodes, tNodes) {
     R.colMain.style.fontSize = Math.round(prefs.mainSize * TW_MAIN_SCALE) + 'px';
     R.colRashi.style.fontSize = R.colTosafot.style.fontSize = Math.round(prefs.commSize * TW_COMM_SCALE) + 'px';
-    var W = R.grid.clientWidth;
+    var amudB = /b$/.test(D.dafEn || '');
+    var notes = twMarginNotes();
+    var W0 = R.grid.clientWidth;
+    var mW = notes.length ? Math.round(W0 * TW_MARGIN) : 0;
+    // the margin sits on the outer edge: right on amud a, left on amud b, and the daf is laid out in what is left
+    var mSide = amudB ? 'left' : 'right';
+    if (mW) R.grid.style[mSide === 'left' ? 'paddingLeft' : 'paddingRight'] = mW + 'px';
+    var W = W0 - mW;
     var gemW = Math.round(W * TW_GEMARA);
     var cs = window.getComputedStyle(R.colRashi),
       lh = parseFloat(cs.lineHeight);
@@ -660,13 +687,12 @@
     R.grid.classList.add('tw');
     R.colMain.style.width = gemW + 'px';
     R.colMain.style.insetInlineStart = '';
-    R.colMain.style.left = Math.round((W - gemW) / 2) + 'px';
+    R.colMain.style.left = Math.round((W - gemW) / 2) + (mSide === 'left' ? mW : 0) + 'px';
     R.colMain.style.top = top + 'px';
     var gemH = R.colMain.offsetHeight;
     var spacerW = Math.round((gemW + TW_GAP) / 2);
     var spacerH = top + gemH + Math.round(lh);
     R.grid.style.minHeight = top + gemH + 'px';
-    var amudB = /b$/.test(D.dafEn || '');
     // the grid runs right to left: rashi is the right column on amud a and the left column on amud b, so its spacer floats toward the middle
     [
       [R.colRashi, rNodes, amudB ? 'right' : 'left'],
@@ -695,6 +721,20 @@
           R.dafBottom.appendChild(n);
         });
       }
+    }
+    if (mW) {
+      var m = el('aside', 'tw-margin');
+      m.lang = 'he';
+      m.dir = 'rtl';
+      m.setAttribute('aria-label', 'Gilyon HaShas');
+      m.style[mSide] = '0';
+      m.style.width = mW - 12 + 'px';
+      m.appendChild(el('div', 'tw-margin-h', 'גליון הש"ס'));
+      notes.forEach(function (t) {
+        m.appendChild(el('p', null, t));
+      });
+      R.grid.appendChild(m);
+      if (m.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = m.offsetHeight + 'px';
     }
   }
   function renderDaf() {
