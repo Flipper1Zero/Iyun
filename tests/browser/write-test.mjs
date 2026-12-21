@@ -41,7 +41,7 @@ try {
   const ctx = await browser.newContext({
     viewport: { width: 1100, height: 800 },
     acceptDownloads: true,
-    permissions: ['clipboard-read', 'clipboard-write'],
+    permissions: browser.browserType().name() === 'chromium' ? ['clipboard-read', 'clipboard-write'] : [], // other engines reject clipboard-read as a permission name
     reducedMotion: 'reduce',
   });
   const page = await ctx.newPage();
