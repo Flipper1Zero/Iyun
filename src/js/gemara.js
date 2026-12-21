@@ -1397,8 +1397,9 @@
     [R.colMain, R.colRashi, R.colTosafot, R.dafBottom, R.topRashi, R.topTosafot].forEach(
       function (col) {
         if (col)
-          Array.prototype.forEach.call(col.querySelectorAll('.xl-active'), function (w) {
+          Array.prototype.forEach.call(col.querySelectorAll('.xl-active, .xl-arg'), function (w) {
             w.classList.remove('xl-active');
+            w.classList.remove('xl-arg');
           });
       }
     );
@@ -1494,6 +1495,22 @@
       'Only the printed discourse formula is identified; the full argument span still needs review.';
     R.xlText.querySelector('.xl-meta').appendChild(badge);
   }
+  // the phrases of the same argument as the one being read get a lighter tint, only where a reviewed preset names the argument (optional arg on its ranges), so nothing is guessed
+  function tintArgument() {
+    var defaults = DEFMARKS[D.id];
+    var ranges = defaults && defaults.ranges;
+    var cur = ranges && activeRangeId !== null ? ranges[activeRangeId] : null;
+    if (!cur || cur.arg === undefined || cur.arg === null) return;
+    ranges.forEach(function (range, ri) {
+      if (range.arg !== cur.arg) return;
+      Array.prototype.forEach.call(
+        R.colMain.querySelectorAll('.w[data-range="' + ri + '"]'),
+        function (w) {
+          if (!w.classList.contains('xl-active')) w.classList.add('xl-arg');
+        }
+      );
+    });
+  }
   function highlightSegment(i, scroll) {
     clearXlHighlight();
     if (DEFMARKS[D.id] && activeRangeId !== null) {
@@ -1506,6 +1523,7 @@
         var offW = R.colMain.querySelector('.w[data-key="' + tokens[offSeg._range[0]].key + '"]');
         if (offW) offW.classList.add('xl-active');
       }
+      tintArgument();
       return;
     }
     var seg = D.translations[i];
@@ -1523,6 +1541,7 @@
       }
     }
     if (first && scroll) first.scrollIntoView({ block: 'center', behavior: smoothScroll() });
+    tintArgument();
   }
   // tracks what the strip shows, so the arrow buttons step through the right list
   var curView = { type: 'gemara', idx: 0 };
@@ -1682,6 +1701,7 @@
       w.classList.add('xl-active');
       if (scroll) w.scrollIntoView({ block: 'center', behavior: smoothScroll() });
     }
+    tintArgument();
   }
   // show the translation for a rashi or tosafot comment and highlight it
   function showComment(src, ci, scroll) {

@@ -591,6 +591,8 @@ jobs:
         run: npm run test:dafload
       - name: Stale seeded marks go, learner marks stay, the opener is clean
         run: npm run test:stale-marks
+      - name: The rest of the argument being read gets a lighter tint, and none when the map is off
+        run: npm run test:arg-tint
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional
