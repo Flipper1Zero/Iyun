@@ -2602,7 +2602,7 @@ body.is-highlighting .col-main .w {
     text-decoration: none !important;
     outline: none !important;
   }
-  .daf-grid {
+  .daf-grid:not(.tw) {
     min-height: 0 !important;
   }
 }
@@ -2897,6 +2897,27 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   .daf-missing-note {
     display: none;
   }
+}
+
+/* wrapped traditional layout (labs): gemara in the middle, rashi and tosafot beside it and then widening below it */
+.daf-grid.tw {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+}
+.daf-grid.tw .col-main {
+  position: absolute;
+  z-index: 1;
+}
+.daf-grid.tw .col-commentary {
+  display: block;
+  font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  text-align: justify;
+  text-align-last: right;
+}
+.daf-bottom.tw-tail {
+  margin-top: 0;
+  text-align: justify;
+  text-align-last: right;
 }
 
 /* a chapter opening the source does not mark: the word stays in the text (and in its word key), only drawn larger */
