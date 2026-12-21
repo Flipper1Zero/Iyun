@@ -80,6 +80,10 @@ jobs:
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
       - name: Verify every catalog title opens or is marked unavailable
         run: npm run verify
+      - name: No book gets worse Hebrew and English alignment than the baseline
+        run: npm run check:alignment
+      - name: No built text has a doubled Hebrew mark or a leftover tag
+        run: npm run check:marks
       - name: Verify Shakla v'Tarya annotations
         run: npm run verify:annotations
       - name: Assemble the deployable site
@@ -157,6 +161,10 @@ jobs:
         run: node tests/unit/berakhot-data-test.mjs
       - name: Mishnah links open the Mishnah, not the Bavli of the same name
         run: node tests/unit/library-resolve-test.mjs
+      - name: Repeated Hebrew marks are collapsed and nothing else changes
+        run: node tests/unit/hebrew-marks-test.mjs
+      - name: Escaped html that decodes into tags is stripped, text brackets are kept
+        run: node tests/unit/text-residue-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
