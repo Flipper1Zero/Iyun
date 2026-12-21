@@ -64,6 +64,7 @@ const pages = [
   '/notes.html',
   '/write.html',
   '/daf-yomi.html',
+  '/limud-yomi.html',
   '/chavruta.html',
   '/sheet.html',
   '/markup.html',

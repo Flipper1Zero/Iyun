@@ -299,7 +299,26 @@
     true
   );
 
-  fill(0);
+  // the featured card grows when its real text arrives and the next ones differ a little in height, so the page under the deck used to jump when a card came forward: once the first card has its text, every card's body is held to that height (the text is clipped, never the page moved)
+  let pinning = 0;
+  function pinHeight() {
+    cancelAnimationFrame(pinning);
+    pinning = requestAnimationFrame(() => {
+      stack.style.removeProperty('--stack-body-h');
+      const body = cards[0].querySelector('.book-body');
+      if (!body) return;
+      // the other cards' text is not fetched until they come forward, so the height they will need is reserved by the card width (measured with the text loaded: about 270px at 450px and wider, 320px from 305px, 345px under that), never less than the first card now needs
+      const w = cards[0].getBoundingClientRect().width,
+        reserve = w >= 440 ? 272 : w >= 305 ? 322 : 348;
+      stack.style.setProperty('--stack-body-h', Math.max(reserve, Math.ceil(body.getBoundingClientRect().height)) + 'px');
+    });
+  }
+  // the first card's text keeps arriving after fill() returns (the lower columns, the web fonts), so the height is taken again whenever its content changes size
+  const firstContent = cards[0].querySelector('.book-body > *');
+  if (firstContent && window.ResizeObserver) new ResizeObserver(pinHeight).observe(firstContent);
+  fill(0).then(pinHeight, pinHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pinHeight);
+  window.addEventListener('resize', pinHeight);
   // if the library is slow or missing, the opening text already on the page is shown anyway
   setTimeout(() => stack.querySelectorAll('[data-preview]').forEach((h) => h.classList.add('is-ready')), 2500);
   // Each card already has its opening excerpt. Fetch the full book only when

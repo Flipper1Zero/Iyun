@@ -2743,3 +2743,6 @@ body.iy ul.full-rows {
   margin: 0;
   padding: 0;
 }
+
+/* the deck holds one body height (set by home.js once the first card has its text) so bringing the next sefer forward never moves the page under it */
+body.iy .book-stack .book-body { flex: 1 0 var(--stack-body-h, auto); max-height: var(--stack-body-h, none); overflow: hidden; }
