@@ -637,6 +637,22 @@
       });
     return [];
   }
+  var rish = { key: '', items: [] };
+  // Rabbeinu Chananel and Rav Nissim Gaon for this amud (the printed margin beside Ein Mishpat), [] while they load (the layout is drawn again when they arrive) and when there are none
+  function twRishonim() {
+    var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
+    var key = name + ' ' + D.dafEn;
+    if (rish.key === key) return rish.items;
+    rish.key = key;
+    rish.items = [];
+    if (window.IYUN_GILYON && window.IYUN_GILYON.loadRishonim)
+      window.IYUN_GILYON.loadRishonim(name, D.dafEn).then(function (items) {
+        if (rish.key !== key || !items.length) return;
+        rish.items = items;
+        if (twWanted()) renderDaf();
+      });
+    return [];
+  }
   var ein = { key: '', data: null };
   // the Ein Mishpat notes and their markers for this amud, null while they load (the layout is drawn again when they arrive) and when there are none
   function twEin() {
@@ -778,13 +794,14 @@
     // a note whose marker could not be placed is not shown, it would point at nothing
     var einDrawn = twMarkers(einData);
     if (!einDrawn.length) einData = null;
+    var rishItems = twRishonim();
     twLinkHandlers();
     var W0 = R.grid.clientWidth;
     var mW = Math.round(W0 * TW_MARGIN);
     // Gilyon HaShas sits on the outer edge, right on amud a and left on amud b, Ein Mishpat on the other edge, as on the printed page
     var mSide = amudB ? 'left' : 'right';
     var gW = notes.length ? mW : 0,
-      eW = einData ? mW : 0;
+      eW = einData || rishItems.length ? mW : 0;
     var padL = mSide === 'left' ? gW : eW,
       padR = mSide === 'left' ? eW : gW;
     if (padL) R.grid.style.paddingLeft = padL + 'px';
@@ -851,20 +868,39 @@
       var em = el('aside', 'tw-margin tw-margin-ein');
       em.lang = 'he';
       em.dir = 'rtl';
-      em.setAttribute('aria-label', 'Ein Mishpat Ner Mitzvah');
+      em.setAttribute(
+        'aria-label',
+        [einData ? 'Ein Mishpat Ner Mitzvah' : ''].concat(rishItems.map(function (x) { return x.he; })).filter(Boolean).join(', ')
+      );
       em.style[mSide === 'left' ? 'right' : 'left'] = '0';
       em.style.width = mW - 12 + 'px';
-      em.appendChild(el('div', 'tw-margin-h', 'עין משפט נר מצוה'));
-      einData.refs.forEach(function (r) {
-        if (einDrawn.indexOf(r.m) < 0) return;
-        var p = el('p', null);
-        p.dataset.ref = r.m;
-        p.appendChild(el('b', 'tw-ref-n', r.m + ' '));
-        p.appendChild(document.createTextNode(einData.notes[r.m]));
-        em.appendChild(p);
+      if (einData) {
+        em.appendChild(el('div', 'tw-margin-h', 'עין משפט נר מצוה'));
+        einData.refs.forEach(function (r) {
+          if (einDrawn.indexOf(r.m) < 0) return;
+          var p = el('p', null);
+          p.dataset.ref = r.m;
+          p.appendChild(el('b', 'tw-ref-n', r.m + ' '));
+          p.appendChild(document.createTextNode(einData.notes[r.m]));
+          em.appendChild(p);
+        });
+      }
+      rishItems.forEach(function (sec) {
+        em.appendChild(el('div', 'tw-margin-h', sec.he));
+        sec.notes.forEach(function (t) {
+          em.appendChild(el('p', null, t));
+        });
       });
+      // the long Rishonim texts stay inside the height of the page, the margin scrolls (a labelled region the keyboard can reach) instead of making the page taller than the printed one
+      var pageH = Math.max(R.grid.offsetHeight, 420);
+      em.style.maxHeight = pageH + 'px';
+      if (rishItems.length) {
+        em.style.overflowY = 'auto';
+        em.tabIndex = 0;
+        em.setAttribute('role', 'region');
+      }
       R.grid.appendChild(em);
-      if (em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
+      if (!rishItems.length && em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
     }
     twCatchword();
   }

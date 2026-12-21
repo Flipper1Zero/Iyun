@@ -491,6 +491,8 @@ jobs:
         run: npm run test:traditional-gilyon
       - name: The traditional layout draws lettered reference markers and the Ein Mishpat margin, each marker linked to its note
         run: npm run test:traditional-ein-mishpat
+      - name: The traditional layout draws Rabbeinu Chananel and Rav Nissim Gaon beside the Ein Mishpat margin only where licensed
+        run: npm run test:traditional-rishonim
       - name: A verse missing on one side does not shift the other side
         run: npm run test:section-pairing
       - name: The opt-in traditional layout prints side by side with every word
