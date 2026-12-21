@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v339-phrase-range';
+var VERSION = 'v340-unreviewed-channel';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -202,11 +202,12 @@ var PRECACHE = [
   'daf-gilyon.js',
   'daf-data.js',
   'annotations/published.json',
+  'annotations/unreviewed/published.json',
   'annotations/review-state.json',
   'texts/names.json',
 ];
 // only exist after a build or are large, a failed fetch of these must not stop the shell from installing
-var OPTIONAL = ['texts/names.json', 'daf-data.js', 'annotations/published.json', 'annotations/review-state.json'];
+var OPTIONAL = ['texts/names.json', 'daf-data.js', 'annotations/published.json', 'annotations/unreviewed/published.json', 'annotations/review-state.json'];
 var OFFLINE =
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font:16px system-ui;background:#050a31;color:#e8ecff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px"><main><h1 style="font-weight:400">You are offline</h1><p>This page has not been opened on this device yet. Texts you have already read are still available.</p><p><a style="color:#8fc4ff" href="/">Back to the library</a></p></main>';
 
