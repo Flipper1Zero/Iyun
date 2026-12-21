@@ -47,6 +47,8 @@
       var start = keys.indexOf(range.start),
         end = keys.indexOf(range.end);
       if (!categories.includes(range.cat)) errors.push('range ' + i + ': invalid category');
+      if (range.arg !== undefined && (typeof range.arg !== 'string' || !range.arg || range.arg.length > 40))
+        errors.push('range ' + i + ': arg must be a short label');
       if (start < 0 || end < start) {
         errors.push('range ' + i + ': invalid token boundary');
         return;

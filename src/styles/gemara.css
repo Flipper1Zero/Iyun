@@ -580,6 +580,22 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 :root[data-theme='night'] .cw.xl-active {
   background: color-mix(in srgb, #ffe94d 45%, #1a2038);
 }
+/* the rest of the argument being read: the same highlight, much lighter, under the strong one on the phrase itself */
+.w.xl-arg {
+  background: color-mix(in srgb, #ffe94d 26%, transparent);
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+:root[data-theme='sepia'] .w.xl-arg {
+  background: color-mix(in srgb, #ffe94d 24%, #f5eed8);
+}
+:root[data-theme='night'] .w.xl-arg {
+  background: color-mix(in srgb, #ffe94d 16%, #1a2038);
+}
+body.svt-off .w.xl-arg {
+  background: transparent;
+}
 
 /* ornament at the start of a perek */
 .perek {
