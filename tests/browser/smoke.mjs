@@ -57,7 +57,11 @@ const browser = await chromium.launch(),
 async function ctx(opts = {}) {
   const c = await browser.newContext({ viewport: { width: 1300, height: 900 }, ...opts });
   c.on('page', (p) => {
-    p.on('pageerror', (e) => errors.push(p.url().replace(BASE, '') + ': ' + e.message));
+    p.on('pageerror', (e) => {
+      // WebKit reports a request cancelled by navigation as a page error, which says nothing about the page
+      if (process.env.IYUN_BROWSER === 'webkit' && /(due to access control checks\.?|^Context is stopped)$/.test(e.message)) return;
+      errors.push(p.url().replace(BASE, '') + ': ' + e.message);
+    });
     p.on('request', (q) => {
       const h = new URL(q.url());
       if (h.host !== new URL(BASE).host && !/^(data|blob):/.test(q.url())) externals.add(h.host);
@@ -717,16 +721,19 @@ try {
   ok('service worker is active', swOk);
   await pw.goto(BASE + '/book.html?name=Bereishit&category=Tanach&ref=1');
   await wait(1200); // the second load is what fills the runtime cache
-  await P.setOffline(true);
-  await pw.reload();
-  await wait(1500);
-  ok(
-    'an opened book still works offline',
-    (await pw.textContent('#bookText')).length > 100,
-    (await pw.textContent('#bookText')).slice(0, 60)
-  );
-  await pw.screenshot({ path: path.join(shots, 'offline-book.png') });
-  await P.setOffline(false);
+  // WebKit's setOffline makes every navigation fail even when the service worker holds the page; offline-cold-open-test covers WebKit with the server really down
+  if (process.env.IYUN_BROWSER !== 'webkit') {
+    await P.setOffline(true);
+    await pw.reload();
+    await wait(1500);
+    ok(
+      'an opened book still works offline',
+      (await pw.textContent('#bookText')).length > 100,
+      (await pw.textContent('#bookText')).slice(0, 60)
+    );
+    await pw.screenshot({ path: path.join(shots, 'offline-book.png') });
+    await P.setOffline(false);
+  }
 
   // phone-sized screen: nothing should scroll sideways, and the sections drawer opens
   console.log('Mobile');
