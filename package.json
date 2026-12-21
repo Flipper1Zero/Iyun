@@ -28,6 +28,7 @@
     "build:site": "node scripts/build/build-site.mjs",
     "build": "npm run build:library && npm run verify && npm run verify:annotations && npm run build:site",
     "verify": "node scripts/maintenance/verify-library.mjs",
+    "check:marks": "node scripts/maintenance/check-marks.mjs",
     "check:alignment": "node scripts/maintenance/alignment-report.mjs --check",
     "report:alignment": "node scripts/maintenance/alignment-report.mjs",
     "verify:annotations": "node scripts/editorial/validate-annotations.mjs",

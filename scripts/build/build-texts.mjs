@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
+import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -97,16 +98,18 @@ function entities(s) {
 // turns a sefaria html string into plain text, footnotes dropped, tags stripped, whitespace collapsed
 function clean(s) {
   if (typeof s !== 'string') return '';
-  return tidyEnglish(
-    entities(
-      s
-        .replace(/<i class="footnote[^"]*">[\s\S]*?<\/i>/g, '')
-        .replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '')
-        .replace(/<br\s*\/?>/g, ' ')
-        .replace(/<[^>]+>/g, '')
+  return collapseRepeatedMarks(
+    tidyEnglish(
+      entities(
+        s
+          .replace(/<i class="footnote[^"]*">[\s\S]*?<\/i>/g, '')
+          .replace(/<sup class="footnote-marker">[\s\S]*?<\/sup>/g, '')
+          .replace(/<br\s*\/?>/g, ' ')
+          .replace(/<[^>]+>/g, '')
+      )
+        .replace(/\s+/g, ' ')
+        .trim()
     )
-      .replace(/\s+/g, ' ')
-      .trim()
   );
 }
 // cleans every string in a nested text structure, keeping its shape

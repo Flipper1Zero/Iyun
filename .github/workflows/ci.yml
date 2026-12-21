@@ -82,6 +82,8 @@ jobs:
         run: npm run verify
       - name: No book gets worse Hebrew and English alignment than the baseline
         run: npm run check:alignment
+      - name: No built text has the same Hebrew mark twice in a row
+        run: npm run check:marks
       - name: Verify Shakla v'Tarya annotations
         run: npm run verify:annotations
       - name: Assemble the deployable site
@@ -159,6 +161,8 @@ jobs:
         run: node tests/unit/berakhot-data-test.mjs
       - name: Mishnah links open the Mishnah, not the Bavli of the same name
         run: node tests/unit/library-resolve-test.mjs
+      - name: Repeated Hebrew marks are collapsed and nothing else changes
+        run: node tests/unit/hebrew-marks-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
