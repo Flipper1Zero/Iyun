@@ -48,7 +48,8 @@ try {
   });
   ok('word spacing in the gemara column is 2px or less', m.spacing <= 2, JSON.stringify(m));
   ok('the opening-word ornament is at most 300px wide', m.frame !== null && m.frame <= 300.5, JSON.stringify(m));
-  ok('the opening word is at most 28px', m.opener !== null && m.opener <= 28, JSON.stringify(m));
+  // Firefox measures the same word as 28.0032px, so there is 0.05px of room
+  ok('the opening word is at most 28px', m.opener !== null && m.opener <= 28.05, JSON.stringify(m));
 } finally {
   await b.close();
   srv.close();
