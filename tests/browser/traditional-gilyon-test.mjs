@@ -75,7 +75,7 @@ const snap = () => {
 };
 try {
   for (const [daf, side] of [['2a', 'right'], ['2b', 'left']]) {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await mock(ctx, true);
     const page = await ctx.newPage();
     const open = async (qs) => {
@@ -106,7 +106,7 @@ try {
   }
   // an amud the library has no notes for gets no margin and the daf keeps its full width
   {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await mock(ctx, false);
     const page = await ctx.newPage();
     await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a&traditional=1');

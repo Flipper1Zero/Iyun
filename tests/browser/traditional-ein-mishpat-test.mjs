@@ -60,7 +60,7 @@ const snap = () => {
 };
 try {
   for (const [daf, side] of [['2a', 'left'], ['2b', 'right']]) {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await mock(ctx, true);
     const page = await ctx.newPage();
     const open = async (qs) => {
@@ -104,7 +104,7 @@ try {
   }
   // no data: nothing is drawn and the daf keeps its full width
   {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await mock(ctx, false);
     const page = await ctx.newPage();
     await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a&traditional=1');
@@ -117,7 +117,7 @@ try {
   }
   // the shipped data for Berakhot 2a: the first marker stands right before the word the printed page puts it at ("משעה"), and nothing in the gemara text changes
   {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await ctx.route('**/texts/commentary-index.json', (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
     const page = await ctx.newPage();
     await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a&traditional=1');

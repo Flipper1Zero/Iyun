@@ -114,6 +114,25 @@ try {
   }
   ok('at least three dapim got the wrapped layout', wrapped >= 3, 'got ' + wrapped);
   ok('at least one daf has commentary widening under the gemara', below >= 1, 'got ' + below);
+  // the catchword: the first word of the next amud under the page, display only
+  for (const [daf, word] of [['2a', 'דילמא'], ['2b', 'קשיא']]) {
+    const cctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+    const cp = await cctx.newPage();
+    const count = () => cp.evaluate(() => ({ w: document.querySelectorAll('#colMain .w').length, keys: [...document.querySelectorAll('#colMain .w')].map((e) => e.dataset.key).join(','), c: [...document.querySelectorAll('.tw-catchword')].map((e) => ({ t: e.textContent, hidden: e.getAttribute('aria-hidden'), inMain: !!e.closest('#colMain'), keyed: !!e.dataset.key })) }));
+    await cp.goto(base + '/gemara.html?tractate=Berakhot&daf=' + daf);
+    await cp.waitForSelector('#colMain .w', { timeout: 20000 });
+    await cp.waitForTimeout(800);
+    const plain = await count();
+    await cp.goto(base + '/gemara.html?tractate=Berakhot&daf=' + daf + '&traditional=1');
+    await cp.waitForSelector('#colMain .w', { timeout: 20000 });
+    await cp.waitForTimeout(1500);
+    const on = await count();
+    ok(daf + ': the usual layout has no catchword', plain.c.length === 0);
+    ok(daf + ': the traditional page ends with the next amud\'s first word', on.c.length === 1 && on.c[0].t === word, JSON.stringify(on.c));
+    ok(daf + ': the catchword is hidden from screen readers and is no word of the daf', on.c[0] && on.c[0].hidden === 'true' && !on.c[0].inMain && !on.c[0].keyed);
+    ok(daf + ': the daf words and their keys are the same with it', on.w === plain.w && on.keys === plain.keys, on.w + ' vs ' + plain.w);
+    await cctx.close();
+  }
   // a phone-sized window keeps the reading layout
   const mctx = await b.newContext({ viewport: { width: 390, height: 800 } });
   const mp = await mctx.newPage();
