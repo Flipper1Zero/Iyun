@@ -292,6 +292,8 @@ jobs:
         run: node tests/browser/daf-shards-test.mjs
       - name: No failing annotation requests from the reader (production build)
         run: npm run test:annotation-requests
+      - name: Unreviewed drafts reach the reader labelled, map, modes and phrase translation work (production build)
+        run: npm run test:unreviewed-channel
       - name: Per-daf printing and authenticated live-follow regression
         env:
           IYUN_SERVE_DIST: '1'
