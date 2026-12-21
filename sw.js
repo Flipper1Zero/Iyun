@@ -349,8 +349,8 @@ function staleWhileRevalidate(req, cacheName, limit) {
           return res;
         })
         .catch(function () {
-          // offline w/ nothing cached: a saved pack may still have it
-          return hit || fromPack(req);
+          // offline w/ nothing cached: a saved pack may still have it, and when it has not respondWith must still get a response (a null one is a TypeError that WebKit reports as a page error), so the miss is a plain network error
+          return hit || fromPack(req).then(function (p) { return p || Response.error(); }, function () { return Response.error(); });
         });
       return hit || net;
     });
