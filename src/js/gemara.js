@@ -1262,8 +1262,7 @@
       markWord(w);
       return;
     }
-    // dictionary card (does nothing when the library has no dictionary)
-    if (window.IYUN_LEX) window.IYUN_LEX.show(w);
+    // no dictionary card pops up in the daf reader any more: the translation strip below already says what the phrase means
     // no marker is picked, so show the translation of the phrase this word is in
     var idx = tokens.findIndex(function (tk) {
       return tk.key === key;
@@ -2818,14 +2817,6 @@
     else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       toggleMarkbar(!prefs.markbarOpen, true);
-    }
-    else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      // keyboard route to the dictionary: the first word of the phrase being read
-      var word = R.colMain && R.colMain.querySelector('.w[data-cat-active], .w.xl-active');
-      if (word && window.IYUN_LEX) {
-        e.preventDefault();
-        window.IYUN_LEX.show(word);
-      }
     }
   });
 
