@@ -23,7 +23,7 @@
   const daf = [
     ['#colMain', 'The daf', 'Read the Gemara in its traditional layout. Reading mode makes the text larger on a phone.'],
     ['#colRashi, #readModeBtn', 'Rashi and Tosafot', 'Read commentary alongside the Gemara, or switch reading modes.'],
-    ['#xlation', 'Translation and dictionary', 'Select a phrase for its available translation. Tap a word in the regular reader to look it up.'],
+    ['#xlation', 'Translation', 'Select a phrase for its available translation.'],
     ['#fabAnnotate, #markbar', 'Shakla v’Tarya', 'Markup distinguishes questions, answers and other moves in the argument. Reviewed material is labeled separately from drafts.'],
     ['#appsToggle', 'Flowcharts and notes', 'Open Apps to draw the argument, write notes or add a passage to your Chazarah cards.'],
     ['#controlToggle', 'Make the reader yours', 'Open controls for text size, commentary, punctuation and learning progress.']

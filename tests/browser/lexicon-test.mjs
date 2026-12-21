@@ -253,6 +253,12 @@ try {
       return w.textContent;
     });
     await page.click('#colMain .w >> nth=3');
+    await page.waitForTimeout(500);
+    ok(
+      'tapping a word in the daf reader opens no dictionary card (the translation strip says what it means)',
+      (await page.$('.lex-card:not([hidden])')) === null
+    );
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[3])); // the card itself is still tested through show()
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     const card = await page.$eval('.lex-card', (c) => c.innerText);
     ok(
@@ -296,9 +302,15 @@ try {
       );
     });
     await page.keyboard.press('d');
+    await page.waitForTimeout(400);
+    ok(
+      'the d key no longer opens a dictionary card in the daf reader',
+      (await page.$('.lex-card:not([hidden])')) === null
+    );
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelector('#colMain .w[data-cat-active]')));
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     ok(
-      'the d key opens the dictionary for the phrase being read (no tap needed)',
+      'the dictionary card still answers when asked for directly (book reader and tour use it)',
       /FIXTURE/.test(await page.$eval('.lex-card', (c) => c.innerText))
     );
     await page.keyboard.press('Escape');
@@ -311,7 +323,7 @@ try {
     await page.evaluate(() => {
       window.__fixKey = 'zzzz';
     });
-    await page.click('#colMain .w >> nth=5');
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[5])); // the daf reader no longer opens the card on a tap: the card itself is still tested through show()
     await page.waitForTimeout(500);
     ok(
       'a word with no entry says so (not silence) and takes no definition',
@@ -334,7 +346,7 @@ try {
     });
     ok('the daf has a plural word to test with', inflected !== null);
     if (inflected !== null) {
-      await page.evaluate((i) => document.querySelectorAll('#colMain .w')[i].click(), inflected);
+      await page.evaluate((i) => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[i]), inflected);
       await page.waitForFunction(() => document.querySelector('.lex-card .lex-def'), null, {
         timeout: 8000,
       });
@@ -451,7 +463,7 @@ try {
       const w = document.querySelectorAll('#colMain .w')[3];
       window.__fixKey = window.IYUN_LEX.keyNorm(w.textContent);
     });
-    await page.click('#colMain .w >> nth=3');
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[3])); // the daf reader no longer opens the card on a tap: the card itself is still tested through show()
     await page.waitForSelector('.lex-card:not([hidden])', { timeout: 8000 });
     const failedCard = await page.$eval('.lex-card', (c) => c.innerText);
     ok(
@@ -460,7 +472,7 @@ try {
       failedCard
     );
     broken = false;
-    await page.click('#colMain .w >> nth=3');
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[3])); // the daf reader no longer opens the card on a tap: the card itself is still tested through show()
     await page.waitForFunction(() => document.querySelector('.lex-card .lex-def'), null, {
       timeout: 8000,
     });
@@ -490,7 +502,7 @@ try {
     await page.evaluate(() => {
       window.__fixKey = window.IYUN_LEX.keyNorm(document.querySelectorAll('#colMain .w')[3].textContent);
     });
-    await page.click('#colMain .w >> nth=3');
+    await page.evaluate(() => window.IYUN_LEX.show(document.querySelectorAll('#colMain .w')[3])); // the daf reader no longer opens the card on a tap: the card itself is still tested through show()
     await page.waitForSelector('.lex-card:not([hidden]) .lex-def', { timeout: 8000 });
     const two = await page.$eval('.lex-card', (c) => ({ saves: c.querySelectorAll('.lex-save').length, text: c.innerText }));
     ok('two entries each get their own save button', two.saves === 2 && /FIXONE/.test(two.text) && /FIXTWO/.test(two.text), JSON.stringify(two));
