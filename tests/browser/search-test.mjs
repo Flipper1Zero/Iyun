@@ -338,6 +338,13 @@ if (!fs.existsSync(path.join(realDir, 'manifest.json'))) {
   console.error('The search index is missing. Run: npm run build:search');
   process.exit(1);
 }
+// WebKit reports a request cancelled by navigation as a page error, which says nothing about the page
+const webkitCancelled = /(due to access control checks\.?|^Context is stopped)$/;
+function noteError(list, message) {
+  if (process.env.IYUN_BROWSER === 'webkit' && webkitCancelled.test(message)) return;
+  list.push(message);
+}
+
 const PORT = await freePort(),
   BASE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'search-'));
@@ -376,7 +383,7 @@ try {
       serviceWorkers: 'block',
     });
     const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => noteError(errors, e.message));
     const indexRequests = [];
     page.on('request', (r) => {
       if (r.url().includes('/texts/search/') || r.url().endsWith('/daf-search.js'))
@@ -480,7 +487,7 @@ try {
       serviceWorkers: 'block',
     });
     const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => noteError(errors, e.message));
     await page.goto(BASE + '/index.html');
     await page.click('#searchToggle');
     await page.fill('#searchInput', 'ברכות');
@@ -526,7 +533,7 @@ try {
       viewport: { width: 1300, height: 900 },
     });
     const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => noteError(errors, e.message));
     await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
@@ -578,7 +585,7 @@ try {
       serviceWorkers: 'block',
     });
     const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => noteError(errors, e.message));
     await page.goto(BASE + '/index.html');
     await page.keyboard.press('Control+k');
     await page.keyboard.type('מאימתי קורין');
@@ -665,7 +672,7 @@ try {
       serviceWorkers: 'block',
     });
     const page = await context.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => noteError(errors, e.message));
     await page.goto(
       BASE +
         '/gemara.html?tractate=Shabbat&daf=10a&search=' +
