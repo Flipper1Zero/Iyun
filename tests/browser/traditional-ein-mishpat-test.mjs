@@ -115,19 +115,20 @@ try {
     ok('no data: the gemara stays centred on the full page', Math.abs(r.main.left + r.main.width / 2 - (r.grid.left + r.grid.width / 2)) < 2);
     await ctx.close();
   }
-  // the shipped data for Berakhot 2a: the first marker stands right before the word the printed page puts it at ("משעה"), and nothing in the gemara text changes
+  // the shipped data for Berakhot 10b: marker א stands right before אל (אל יעמוד אדם, the Rambam note on standing for prayer) and marker ב before המתפלל, and nothing in the gemara text changes
   {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 }, serviceWorkers: 'block' });
     await ctx.route('**/texts/commentary-index.json', (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
     const page = await ctx.newPage();
-    await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a&traditional=1');
+    await page.goto(base + '/gemara.html?tractate=Berakhot&daf=10b&traditional=1');
     await page.waitForSelector('#colMain .tw-ref', { timeout: 20000 });
     const r = await page.evaluate(() => {
-      const first = document.querySelector('#colMain .tw-ref');
-      return { m: first.dataset.ref, word: first.nextElementSibling.textContent.replace(/[\u0591-\u05C7\s]/g, ''), n: document.querySelectorAll('#colMain .tw-ref').length, notes: document.querySelectorAll('.tw-margin-ein p').length };
+      const refs = [...document.querySelectorAll('#colMain .tw-ref')];
+      const word = (e) => e.nextElementSibling.textContent.replace(/[^\u05D0-\u05EA]/g, '');
+      return { first: refs[0].dataset.ref + ':' + word(refs[0]), second: refs[1].dataset.ref + ':' + word(refs[1]), n: refs.length, notes: document.querySelectorAll('.tw-margin-ein p').length };
     });
-    ok('Berakhot 2a: marker א stands before משעה', r.m === 'א' && r.word.replace(/[^\u05D0-\u05EA]/g, '') === 'משעה', JSON.stringify(r));
-    ok('Berakhot 2a: every marker has its note', r.n >= 5 && r.n === r.notes, JSON.stringify(r));
+    ok('Berakhot 10b: marker א stands before אל and ב before המתפלל', r.first === 'א:אל' && r.second === 'ב:המתפלל', JSON.stringify(r));
+    ok('Berakhot 10b: every marker has its note', r.n >= 5 && r.n === r.notes, JSON.stringify(r));
     await ctx.close();
   }
 } finally {
