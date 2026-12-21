@@ -241,9 +241,9 @@ try {
   else {
     // cx-04: the map switch is a named toggle, off by default for a new reader, and off leaves no role colour on the daf
     const filled = () =>
-      // the phrase being read is yellow (the strong highlight sits on its role colour) but keeps its role line, so it counts by that line
+      // the phrase being read is a stronger shade of its role colour and is the whole coloured range in a one-phrase mode, so it counts too
       p2.$$eval('#colMain .w[data-cat]', (ws) =>
-        ws.filter((w) => (!w.classList.contains('xl-active') && !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(w).backgroundColor)) || getComputedStyle(w).textDecorationLine !== 'none').length
+        ws.filter((w) => (w.classList.contains('xl-active') ? !document.body.classList.contains('svt-off') && w.hasAttribute('data-cat-active') : !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(w).backgroundColor)) || getComputedStyle(w).textDecorationLine !== 'none').length
       );
     const toggle = await p2.evaluate(() => {
       const b = document.getElementById('fabAnnotate');
