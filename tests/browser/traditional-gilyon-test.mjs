@@ -39,6 +39,8 @@ const NOTES = [
 ];
 const b = await chromium.launch();
 const mock = async (ctx, withNotes) => {
+  // the Ein Mishpat data has its own test, this one is about the Gilyon margin alone
+  await ctx.route('**/margins/ein-mishpat/*.json', (route) => route.fulfill({ status: 404, body: '' }));
   await ctx.route('**/texts/commentary-index.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: JSON.stringify(withNotes ? { Berakhot: [{ t: 'Gilyon HaShas on Berakhot', h: 'x', a: '2a,2b' }] } : {}) })
   );
@@ -58,7 +60,7 @@ const mock = async (ctx, withNotes) => {
 };
 const snap = () => {
   const R = (e) => e.getBoundingClientRect().toJSON();
-  const m = document.querySelector('.tw-margin');
+  const m = document.querySelector('.tw-margin:not(.tw-margin-ein)');
   const g = R(document.getElementById('dafGrid'));
   return {
     tw: document.getElementById('dafGrid').classList.contains('tw'),

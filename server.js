@@ -1610,7 +1610,7 @@ function isBlockedPath(decoded) {
   if (decoded.includes('\0') || decoded.includes('\\') ||
       decoded.split('/').some((x) => x.startsWith('.'))) return true;
   if (/^\/annotations\/(reviewers|review-ledger)\.json$/.test(decoded)) return true;
-  if (/^\/(fonts|icons|vendor|texts|annotations|punctuation|nikud)\//.test(decoded))
+  if (/^\/(fonts|icons|vendor|texts|annotations|punctuation|nikud|margins)\//.test(decoded))
     return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml)$/.test(decoded);
   return decoded === '/server.js' ||
     !/^\/[^/]+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/.test(decoded);

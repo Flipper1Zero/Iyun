@@ -637,11 +637,87 @@
       });
     return [];
   }
+  var ein = { key: '', data: null };
+  // the Ein Mishpat notes and their markers for this amud, null while they load (the layout is drawn again when they arrive) and when there are none
+  function twEin() {
+    var name = D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn;
+    var key = name + ' ' + D.dafEn;
+    if (ein.key === key) return ein.data;
+    ein.key = key;
+    ein.data = null;
+    if (window.IYUN_EIN_MISHPAT)
+      window.IYUN_EIN_MISHPAT.load(name, D.dafEn).then(function (data) {
+        if (ein.key !== key || !data) return;
+        ein.data = data;
+        if (twWanted()) renderDaf();
+      });
+    return null;
+  }
+  // the small lettered marker goes just before its word as a sibling, so the word's own text and key stay exactly as they are
+  function twMarkers(data) {
+    var drawn = [];
+    if (!data) return drawn;
+    var seg = R.colMain.querySelector('.seg');
+    if (!seg) return drawn;
+    data.refs.forEach(function (r) {
+      var w = seg.querySelector('.w[data-key="' + r.k + '"]');
+      if (!w || !data.notes[r.m]) return;
+      var sup = el('sup', 'tw-ref', r.m);
+      sup.dataset.ref = r.m;
+      sup.tabIndex = 0;
+      sup.setAttribute('role', 'button');
+      sup.setAttribute('aria-label', 'Ein Mishpat Ner Mitzvah, note ' + r.m);
+      seg.insertBefore(sup, w);
+      drawn.push(r.m);
+    });
+    return drawn;
+  }
+  // hover, focus or a tap on a marker lights its note in the margin (and the other way round), the link between the word and the note
+  function twLink(letter, on) {
+    R.grid.querySelectorAll('[data-ref="' + letter + '"]').forEach(function (n) {
+      n.classList.toggle('tw-hot', on);
+    });
+  }
+  function twLinkHandlers() {
+    if (R.grid.dataset.twLinks) return;
+    R.grid.dataset.twLinks = '1';
+    function target(e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-ref]') : null;
+      return t && R.grid.contains(t) ? t : null;
+    }
+    ['mouseover', 'focusin'].forEach(function (n) {
+      R.grid.addEventListener(n, function (e) {
+        var t = target(e);
+        if (t) twLink(t.dataset.ref, true);
+      });
+    });
+    ['mouseout', 'focusout'].forEach(function (n) {
+      R.grid.addEventListener(n, function (e) {
+        var t = target(e);
+        if (t) twLink(t.dataset.ref, false);
+      });
+    });
+    R.grid.addEventListener('click', function (e) {
+      var t = target(e);
+      if (!t) return;
+      var note = R.grid.querySelector('.tw-margin-ein p[data-ref="' + t.dataset.ref + '"]');
+      if (note && note.scrollIntoView) note.scrollIntoView({ block: 'nearest' });
+      twLink(t.dataset.ref, true);
+    });
+    R.grid.addEventListener('keydown', function (e) {
+      var t = target(e);
+      if ((e.key === 'Enter' || e.key === ' ') && t && t.classList.contains('tw-ref')) {
+        e.preventDefault();
+        t.click();
+      }
+    });
+  }
   function twReset() {
     R.grid.classList.remove('tw');
     R.grid.style.paddingLeft = R.grid.style.paddingRight = '';
-    var oldMargin = R.grid.querySelector('.tw-margin');
-    if (oldMargin) oldMargin.remove();
+    R.grid.querySelectorAll('.tw-margin').forEach(function (m) {
+      m.remove();
+    });
     R.grid.style.minHeight = '';
     // only the position is cleared, the text size the reader chose stays
     ['width', 'left', 'top', 'insetInlineStart'].forEach(function (k) {
@@ -673,12 +749,22 @@
     R.colRashi.style.fontSize = R.colTosafot.style.fontSize = Math.round(prefs.commSize * TW_COMM_SCALE) + 'px';
     var amudB = /b$/.test(D.dafEn || '');
     var notes = twMarginNotes();
+    var einData = twEin();
+    // a note whose marker could not be placed is not shown, it would point at nothing
+    var einDrawn = twMarkers(einData);
+    if (!einDrawn.length) einData = null;
+    twLinkHandlers();
     var W0 = R.grid.clientWidth;
-    var mW = notes.length ? Math.round(W0 * TW_MARGIN) : 0;
-    // the margin sits on the outer edge: right on amud a, left on amud b, and the daf is laid out in what is left
+    var mW = Math.round(W0 * TW_MARGIN);
+    // Gilyon HaShas sits on the outer edge, right on amud a and left on amud b, Ein Mishpat on the other edge, as on the printed page
     var mSide = amudB ? 'left' : 'right';
-    if (mW) R.grid.style[mSide === 'left' ? 'paddingLeft' : 'paddingRight'] = mW + 'px';
-    var W = W0 - mW;
+    var gW = notes.length ? mW : 0,
+      eW = einData ? mW : 0;
+    var padL = mSide === 'left' ? gW : eW,
+      padR = mSide === 'left' ? eW : gW;
+    if (padL) R.grid.style.paddingLeft = padL + 'px';
+    if (padR) R.grid.style.paddingRight = padR + 'px';
+    var W = W0 - padL - padR;
     var gemW = Math.round(W * TW_GEMARA);
     var cs = window.getComputedStyle(R.colRashi),
       lh = parseFloat(cs.lineHeight);
@@ -687,7 +773,7 @@
     R.grid.classList.add('tw');
     R.colMain.style.width = gemW + 'px';
     R.colMain.style.insetInlineStart = '';
-    R.colMain.style.left = Math.round((W - gemW) / 2) + (mSide === 'left' ? mW : 0) + 'px';
+    R.colMain.style.left = Math.round((W - gemW) / 2) + padL + 'px';
     R.colMain.style.top = top + 'px';
     var gemH = R.colMain.offsetHeight;
     var spacerW = Math.round((gemW + TW_GAP) / 2);
@@ -722,7 +808,7 @@
         });
       }
     }
-    if (mW) {
+    if (gW) {
       var m = el('aside', 'tw-margin');
       m.lang = 'he';
       m.dir = 'rtl';
@@ -735,6 +821,25 @@
       });
       R.grid.appendChild(m);
       if (m.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = m.offsetHeight + 'px';
+    }
+    if (eW) {
+      var em = el('aside', 'tw-margin tw-margin-ein');
+      em.lang = 'he';
+      em.dir = 'rtl';
+      em.setAttribute('aria-label', 'Ein Mishpat Ner Mitzvah');
+      em.style[mSide === 'left' ? 'right' : 'left'] = '0';
+      em.style.width = mW - 12 + 'px';
+      em.appendChild(el('div', 'tw-margin-h', 'עין משפט נר מצוה'));
+      einData.refs.forEach(function (r) {
+        if (einDrawn.indexOf(r.m) < 0) return;
+        var p = el('p', null);
+        p.dataset.ref = r.m;
+        p.appendChild(el('b', 'tw-ref-n', r.m + ' '));
+        p.appendChild(document.createTextNode(einData.notes[r.m]));
+        em.appendChild(p);
+      });
+      R.grid.appendChild(em);
+      if (em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
     }
   }
   function renderDaf() {

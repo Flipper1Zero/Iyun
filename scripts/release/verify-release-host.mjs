@@ -6,7 +6,7 @@ import { verifyReleaseManifest } from './release-manifest.mjs';
 
 const critical = new Set(['index.html', 'gemara.html', 'book.html', 'texts/names.json', 'texts/rights-manifest.json', 'texts/packs.json', 'sw.js']);
 const criticalPath = key => critical.has(key) || /^texts\/daf-shards\/[a-z0-9_-]+\/index\.json$/i.test(key);
-const knownText = /^(texts\/(b|daf|daf-shards|chapters|related|lexicon|search|search-en)\/|annotations\/|punctuation\/|nikud\/).+\.json$/;
+const knownText = /^(texts\/(b|daf|daf-shards|chapters|related|lexicon|search|search-en)\/|annotations\/|punctuation\/|nikud\/|margins\/).+\.json$/;
 
 // check the built release, not the unfiltered source catalog
 export function releaseChecks(manifest, sourceKeys) {
@@ -51,7 +51,7 @@ function sourceKeys(root) {
       else if (e.isFile() && knownText.test(key)) keys.push(key);
     }
   }
-  for (const dir of ['texts', 'annotations', 'punctuation', 'nikud']) walk(dir);
+  for (const dir of ['texts', 'annotations', 'punctuation', 'nikud', 'margins']) walk(dir);
   return keys;
 }
 
