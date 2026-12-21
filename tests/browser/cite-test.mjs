@@ -316,14 +316,12 @@ try {
   await page.waitForTimeout(400);
   const tapped = await page.evaluate(() => new URLSearchParams(location.search).get('phrase'));
   ok('tapping another phrase puts its number in the address', tapped === '4', tapped);
+  const tappedText = await strip();
   await page.reload();
   await page.waitForSelector('#colMain .w');
   await page.waitForTimeout(1000);
-  ok(
-    'a reload keeps that phrase',
-    /Yohanan says the host breaks bread/.test(await strip()),
-    await strip()
-  );
+  // the same phrase, whatever the draft explanation says today (the wording of the drafts changes as they are revised)
+  ok('a reload keeps that phrase', (await strip()) === tappedText && /Yohanan/.test(await strip()), await strip());
   await page.click('#railNext');
   await page.waitForTimeout(600);
   ok(

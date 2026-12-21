@@ -1517,11 +1517,30 @@
       var firstRangeWord = R.colMain.querySelector('.w[data-range="' + activeRangeId + '"]');
       if (firstRangeWord && scroll)
         firstRangeWord.scrollIntoView({ block: 'center', behavior: smoothScroll() });
-      // map is off so no phrase colouring, but the reader still needs to see where the strip is pointing
-      var offSeg = D.translations[i];
-      if (offSeg && offSeg._range) {
-        var offW = R.colMain.querySelector('.w[data-key="' + tokens[offSeg._range[0]].key + '"]');
-        if (offW) offW.classList.add('xl-active');
+      // the strip shows this range, so the strong highlight covers exactly its words (not only the first one), whatever the map is doing
+      var litRange = DEFMARKS[D.id].ranges && DEFMARKS[D.id].ranges[activeRangeId];
+      var litFrom = litRange
+          ? tokens.findIndex(function (tk) {
+              return tk.key === litRange.start;
+            })
+          : -1,
+        litTo = litRange
+          ? tokens.findIndex(function (tk) {
+              return tk.key === litRange.end;
+            })
+          : -1;
+      if (litFrom >= 0 && litTo >= litFrom) {
+        for (var lk = litFrom; lk <= litTo; lk++) {
+          if (excludedKeys[tokens[lk].key]) continue;
+          var litW = R.colMain.querySelector('.w[data-key="' + tokens[lk].key + '"]');
+          if (litW) litW.classList.add('xl-active');
+        }
+      } else {
+        var offSeg = D.translations[i];
+        if (offSeg && offSeg._range) {
+          var offW = R.colMain.querySelector('.w[data-key="' + tokens[offSeg._range[0]].key + '"]');
+          if (offW) offW.classList.add('xl-active');
+        }
       }
       tintArgument();
       return;
@@ -1853,8 +1872,16 @@
   function syncPhraseUrl(num) {
     if (!window.history || !history.replaceState || urlMode === 'none' || !(num > 0)) return;
     var u = new URL(window.location.href);
-    if (u.searchParams.get('phrase') === String(num)) return;
+    // a daf with a draft map has two numberings: the phrase is the translation segment (what everyone gets), the range is the draft map's own range, kept so a reload lights the same words
+    var rangeNum = DEFMARKS[D.id] && activeRangeId !== null ? String(activeRangeId + 1) : null;
+    if (
+      u.searchParams.get('phrase') === String(num) &&
+      u.searchParams.get('range') === rangeNum
+    )
+      return;
     u.searchParams.set('phrase', String(num));
+    if (rangeNum) u.searchParams.set('range', rangeNum);
+    else u.searchParams.delete('range');
     history.replaceState(null, '', u);
   }
   function syncUrl() {
@@ -1866,6 +1893,7 @@
     u.searchParams.set('tractate', now.name);
     u.searchParams.set('daf', now.daf);
     u.searchParams.delete('phrase'); // a phrase number only means something on its own daf
+    u.searchParams.delete('range');
     if (urlMode === 'push') history.pushState(null, '', u);
     else history.replaceState(null, '', u);
   }
@@ -2830,8 +2858,16 @@
       D.translations.length ||
       (DEFMARKS[D.id] && DEFMARKS[D.id].ranges ? DEFMARKS[D.id].ranges.length : 0);
     if (sharedPhrase <= phraseCount) {
-      if (D.translations.length) prefs.xi = sharedPhrase - 1;
-      else {
+      var sharedRange = Number(params.get('range')),
+        draftRanges = DEFMARKS[D.id] && DEFMARKS[D.id].ranges;
+      if (D.translations.length) {
+        prefs.xi = sharedPhrase - 1;
+        if (draftRanges && sharedRange > 0 && sharedRange <= draftRanges.length) {
+          activeRangeId = sharedRange - 1;
+          selectedRangeIds = [activeRangeId];
+          focusedWord = draftRanges[activeRangeId].start;
+        }
+      } else {
         activeRangeId = sharedPhrase - 1;
         selectedRangeIds = [activeRangeId];
       }
