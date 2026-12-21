@@ -68,7 +68,7 @@ try {
           tw: document.getElementById('dafGrid').classList.contains('tw'),
           over,
           mainW: m.width,
-          gridW: document.getElementById('dafGrid').getBoundingClientRect().width,
+          gridW: (() => { const g = document.getElementById('dafGrid'), cs = getComputedStyle(g); return g.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); })(),
         };
       });
     await open('&traditional=0');
@@ -85,7 +85,7 @@ try {
     if (trad.tw) {
       withColumns++;
       ok(label + ': nothing is printed over the gemara', trad.over === 0, trad.over + ' words overlap');
-      ok(label + ': the gemara keeps about a third of the printed width', trad.mainW > trad.gridW * 0.28 && trad.mainW < trad.gridW * 0.36, trad.mainW + ' of ' + trad.gridW);
+      ok(label + ': the gemara keeps about a third of the printed width (inside the margin columns)', trad.mainW > trad.gridW * 0.28 && trad.mainW < trad.gridW * 0.36, trad.mainW + ' of ' + trad.gridW);
     }
     ok(label + ': no more pages than the plain layout', tradPages > 0 && tradPages <= plainPages, plainPages + ' vs ' + tradPages);
     await ctx.close();
