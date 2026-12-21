@@ -21,8 +21,8 @@ const fail = (m) => {
   console.log('  ✗ ' + m);
 };
 for (const f of list) {
-  // texts/names.json and annotations/published.json only exist after the build, the rest are in the repo
-  if (f === './' || f.startsWith('texts/') || f === 'annotations/published.json') continue;
+  // texts/names.json and annotations/published.json and annotations/unreviewed/published.json only exist after the build, the rest are in the repo
+  if (f === './' || f.startsWith('texts/') || f === 'annotations/published.json' || f === 'annotations/unreviewed/published.json') continue;
   if (!fs.existsSync(clientPath(root, f))) fail('precache lists a file that does not exist: ' + f);
 }
 const dup = list.filter((x, i) => list.indexOf(x) !== i);

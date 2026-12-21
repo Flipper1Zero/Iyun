@@ -313,11 +313,21 @@
     await load('annotation-data.js');
     await load('argument-cues.js');
     var annotations = pAnnotations ? await pAnnotations : null;
-    if (annotations && annotations.schema === 1) window.IYUN_ANNOTATION_STATUS = {};
+    // machine-assisted drafts come in a separate folder of a built site and fill only the dapim that have no reviewed record, they keep status draft so every daf shows the unreviewed badge
+    var unreviewed = null;
+    if (document.querySelector('meta[name="iyun-unreviewed-manifest"]')) {
+      var uSlug = isBerakhot(window.IYUN_TRACTATE) ? 'berakhot' : file;
+      var uList = await json('annotations/unreviewed/published.json').catch(function () { return null; });
+      if (uSlug && uList && Array.isArray(uList.tractates) && uList.tractates.indexOf(uSlug) >= 0)
+        unreviewed = await json('annotations/unreviewed/' + uSlug + '.json').catch(function () { return null; });
+      if (unreviewed && (unreviewed.schema !== 1 || !unreviewed.dapim)) unreviewed = null;
+    }
+    if ((annotations && annotations.schema === 1) || unreviewed) window.IYUN_ANNOTATION_STATUS = {};
     window.IYUN_AI_CHECK = {};
     var checks = await pChecks, mine = checks && checks[window.IYUN_TRACTATE] || {};
     function prepareDaf(daf) {
       var record = annotations && annotations.schema === 1 && annotations.dapim && annotations.dapim[daf.dafEn];
+      if (!record && unreviewed) record = unreviewed.dapim[daf.dafEn];
       if (!record) return;
       var check = window.IYUN_ANNOTATION.validate(daf, record);
       if (check.errors.length) {

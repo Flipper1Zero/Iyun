@@ -578,7 +578,7 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 }
 :root[data-theme='night'] .w.xl-active,
 :root[data-theme='night'] .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 45%, #1a2038);
+  background: color-mix(in srgb, #ffe94d 30%, #1a2038);
 }
 /* the rest of the argument being read: the same highlight, much lighter, under the strong one on the phrase itself */
 .w.xl-arg {
@@ -2861,6 +2861,10 @@ body .chipus-fab[aria-pressed='true'] {
 }
 body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   background: color-mix(in srgb, var(--c) 48%, var(--panel));
+}
+/* night: the same phrase on a yellow role colour (question) needs a lighter mix, the light text on it stays at 4.5 or better */
+:root[data-theme='night'] body:has(.daf-head) .col-main .w.xl-active[data-cat] {
+  background: color-mix(in srgb, var(--c) 36%, var(--panel));
 }
 
 /* Reserve the mobile phrase strip while the text loads. */

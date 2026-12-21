@@ -159,6 +159,8 @@ jobs:
         run: node tests/unit/section-pairing-test.mjs
       - name: Berakhot hand-built daf data (continuity, fields, pinned word counts)
         run: node tests/unit/berakhot-data-test.mjs
+      - name: The derived argument labels follow their rule and stay drafts
+        run: node tests/unit/argument-groups-test.mjs
       - name: Mishnah links open the Mishnah, not the Bavli of the same name
         run: node tests/unit/library-resolve-test.mjs
       - name: Repeated Hebrew marks are collapsed and nothing else changes
@@ -167,6 +169,8 @@ jobs:
         run: node tests/unit/text-residue-test.mjs
       - name: A named speaker after the "Master said" cue turns the cue off
         run: node tests/unit/argument-cues-test.mjs
+      - name: Ein Mishpat margin data
+        run: node tests/unit/ein-mishpat-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
@@ -290,6 +294,8 @@ jobs:
         run: node tests/browser/daf-shards-test.mjs
       - name: No failing annotation requests from the reader (production build)
         run: npm run test:annotation-requests
+      - name: Unreviewed drafts reach the reader labelled, map, modes and phrase translation work (production build)
+        run: npm run test:unreviewed-channel
       - name: Per-daf printing and authenticated live-follow regression
         env:
           IYUN_SERVE_DIST: '1'
@@ -593,6 +599,10 @@ jobs:
         run: npm run test:stale-marks
       - name: The rest of the argument being read gets a lighter tint, and none when the map is off
         run: npm run test:arg-tint
+      - name: Phrase by phrase translation, click, next and previous, arrow keys, exact range, reload, attribution
+        run: npm run test:phrase-translation
+      - name: Real draft corpus on six dapim, strong and light highlights, off keeps the reading position
+        run: npm run test:shakla-corpus
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional
