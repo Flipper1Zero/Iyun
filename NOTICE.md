@@ -28,7 +28,7 @@ Open Sans, Frank Ruhl Libre, Noto Rashi Hebrew, and Assistant. Each font's licen
 
 ## Annotations (`annotations/`)
 
-The Shakla v'Tarya (argument-structure) annotations are **drafts**. They were produced with machine help for this project. The reader labels them "Draft · awaiting review". No person has reviewed them yet. A draft stays a draft until a named reviewer signs it off. Please check them against a trusted edition before you rely on them. While drafting, the English translations in the text library were used as context, and some of those editions are licensed CC-BY-NC.
+The Shakla v'Tarya (argument-structure) annotations are **drafts**. They were produced with machine help for this project. The reader labels them "Draft · not reviewed". No person has reviewed them yet. A draft stays a draft until a named reviewer signs it off. Please check them against a trusted edition before you rely on them. While drafting, the English translations in the text library were used as context, and some of those editions are licensed CC-BY-NC.
 
 They are offered under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because the Hebrew text they annotate is itself CC BY-SA on Wikisource.
 

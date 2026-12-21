@@ -18,7 +18,7 @@ The branch `codex/shakla-quality-review` (pull request 1, an unrelated history, 
 
 | What | Dapim |
 | ---- | ----: |
-| Taken from the review uploads (versions 2 to 4) | 5,223 |
+| Taken from the review uploads (versions 2 to 5) | 5,223 |
 | Taken from the branch's own annotation files (no upload for that daf) | 7 |
 | Kept as on main (no newer version exists) | 119 |
 
