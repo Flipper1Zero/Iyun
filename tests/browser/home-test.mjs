@@ -34,12 +34,15 @@ function ok(name, cond, detail = '') {
     console.log('  ✗ ' + name + (detail ? ' :: ' + detail : ''));
   }
 }
+// WebKit reports a request cancelled by navigation as a page error, which says nothing about the page
+const webkitCancelled = /(due to access control checks\.?|^Context is stopped)$/;
+const keepError = (m) => !(process.env.IYUN_BROWSER === 'webkit' && webkitCancelled.test(m));
 const browser = await chromium.launch();
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('pageerror', (e) => keepError(e.message) && errors.push(e.message));
   await page.goto(BASE + '/');
   await page.waitForFunction(() => document.querySelector('.stack-card [data-preview].is-ready'));
   ok('the tab title is just Iyun', (await page.title()) === 'Iyun', await page.title());
@@ -83,7 +86,7 @@ try {
   const demo = await ctx.newPage();
   await demo.setViewportSize({width:390,height:844});
   const demoErrors = [];
-  demo.on('pageerror', e=>demoErrors.push(e.message));
+  demo.on('pageerror', e=>keepError(e.message) && demoErrors.push(e.message));
   const snapshot = () => demo.evaluate(() => Object.entries(localStorage).filter(([k])=>/^iyun\.(progress\.|recent|history|reader\.pos|reader\.pane|daf\.(prefs|notes|highlights|marks)|workspace\.flow|chazarah)/.test(k)).sort());
   await demo.goto(BASE + '/index.html?tour=1&step=5&role=rebbe');
   const before = await snapshot();
