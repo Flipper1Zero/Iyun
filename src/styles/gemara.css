@@ -2897,6 +2897,10 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   .daf-missing-note {
     display: none;
   }
+  .daf-grid.tw .tw-margin-ein {
+    max-height: none !important;
+    overflow: visible !important;
+  }
 }
 
 /* wrapped traditional layout (labs): gemara in the middle, rashi and tosafot beside it and then widening below it */
@@ -2922,6 +2926,10 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   line-height: 1.3;
   text-align: justify;
   color: var(--ink);
+}
+.daf-grid.tw .tw-margin-ein:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .daf-grid.tw .tw-margin p {
   margin: 0 0 6px;
