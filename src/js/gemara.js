@@ -618,8 +618,8 @@
   var TW_GEMARA = 0.32; // share of the page width the gemara takes, the printed page is about 30%
   var TW_GAP = 29;
   var TW_TOP_LINES = 4;
-  var TW_MAIN_SCALE = 1.05; // the printed gemara type is about 1.5x the commentary, so the wrapped layout sets the gemara a little larger and the commentary smaller than the chosen sizes
-  var TW_COMM_SCALE = 0.85;
+  var TW_MAIN_SCALE = 0.95; // the printed type is small against the page width and the gemara is about 1.5x the commentary, so the wrapped layout sets both a little under the chosen sizes, the commentary more
+  var TW_COMM_SCALE = 0.78;
   var TW_MARGIN = 0.115; // the printed outer margin columns are about 11% of the page width
   var gilyon = { key: '', items: null };
   // the Gilyon HaShas notes for this amud, [] while they load (the layout is drawn again when they arrive) and when there are none
