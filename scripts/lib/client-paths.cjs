@@ -100,6 +100,7 @@ const jsFiles = Object.freeze([
   'compare.js',
   'contact-form.js',
   'daf-data.js',
+  'daf-ein-mishpat.js',
   'daf-gilyon.js',
   'daf-jump.js',
   'daf-live.js',

@@ -10,7 +10,7 @@ The license covers the **code** only. Texts, translations, fonts, and annotation
 
 **Some included editions are CC-BY-NC, so a site built from this repository is for non-commercial study unless you remove the NC texts.** See `scripts/build/build-texts.mjs`. Texts are never committed to this repository.
 
-- Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA). Rashi, Rashbam, and Tosafot, Vilna edition (public domain).
+- Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA). The Ein Mishpat Ner Mitzvah notes and the reference markers in margins/ein-mishpat/ are taken from the same Hebrew Wikisource digitization (CC BY-SA 4.0, attribution: Hebrew Wikisource contributors; share-alike applies to these files). Rashi, Rashbam, and Tosafot, Vilna edition (public domain).
 - Rashi and Tosafot English: Sefaria Community Translation (CC0), and a Tosafot 2a translation by Jan Buckler (CC BY).
 - A. Cohen's 1921 _Berakoth_ (public domain), via Sefaria-Export.
 - William Davidson English Talmud (CC-BY-NC), via Sefaria-Export, labeled "non-commercial use only".
