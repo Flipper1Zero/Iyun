@@ -593,6 +593,8 @@ jobs:
         run: npm run test:stale-marks
       - name: The rest of the argument being read gets a lighter tint, and none when the map is off
         run: npm run test:arg-tint
+      - name: Phrase by phrase translation, click, next and previous, arrow keys, exact range, reload, attribution
+        run: npm run test:phrase-translation
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional
