@@ -43,6 +43,12 @@ const pages = {
       'Today\u2019s Daf Yomi, the coming week, and what you have and have not learned recently.' +
       UNOFFICIAL,
   },
+  'limud-yomi.html': {
+    title: 'Limud Yomi · Iyun',
+    desc:
+      'Every daily learning cycle in one place: Daf Yomi, Mishnah Yomi, Rambam, Tehillim, Tanya, Tanakh and more, with the portion for the day and a link into the text.' +
+      UNOFFICIAL,
+  },
   'write.html': {
     title: 'Write a sheet · Iyun',
     desc: 'Write a source sheet with blocks, headings, lists and quoted passages. Saved in your browser, shared by link, printable.',

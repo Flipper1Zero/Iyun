@@ -210,6 +210,21 @@ try {
   await page.click('.stack-card[data-depth="0"] .stack-hit');
   await page.waitForTimeout(700);
   ok('the Rambam card shows the book, chapter and lettered halachot', (await page.locator('.rambam-head .mini-title').count()) === 1 && (await page.locator('.rambam-list li').count()) >= 2);
+  // clicking through the deck used to move the page: the text of the next card arrived after it came forward and made the deck taller
+  {
+    const jump = await ctx.newPage();
+    await jump.goto(BASE + '/index.html');
+    await jump.waitForFunction(() => document.querySelector('.daf-gem p').textContent.length > 120);
+    await jump.waitForTimeout(800);
+    const tops = [];
+    for (let i = 0; i < 4; i++) {
+      tops.push(await jump.evaluate(() => Math.round(document.getElementById('daily').getBoundingClientRect().top + scrollY)));
+      await jump.click('.stack-card[data-depth="0"] .stack-hit');
+      await jump.waitForTimeout(900);
+    }
+    ok('clicking through the featured cards does not move the page below them', tops.every((t) => Math.abs(t - tops[0]) <= 1), tops.join());
+    await jump.close();
+  }
   ok('the search box has no explanation text under it', (await page.evaluate(() => { document.getElementById('heroInput').value = ''; window.IYUN_OPEN_SEARCH(''); return document.getElementById('searchHint').textContent; })) === '');
   await page.keyboard.press('Escape');
   await page.fill('#heroInput', 'Berakhot');

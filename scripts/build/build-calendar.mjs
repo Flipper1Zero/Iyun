@@ -26,7 +26,17 @@ for (
 const iso = (d) => d.toISOString().slice(0, 10),
   daf = new Array(days.length).fill(''),
   // the other daily cycles sefaria's calendar publishes, one reference per day (empty when the source has none)
-  CYCLES = { mishnah: 'Daily Mishnah', yerushalmi: 'Yerushalmi Yomi', tanakh: 'Tanakh Yomi' },
+  CYCLES = {
+    mishnah: 'Daily Mishnah',
+    yerushalmi: 'Yerushalmi Yomi',
+    tanakh: 'Tanakh Yomi',
+    rambam: 'Daily Rambam',
+    rambam3: 'Daily Rambam (3 Chapters)',
+    dafWeek: 'Daf a Week',
+    halakhahYomit: 'Halakhah Yomit',
+    arukhHaShulchan: 'Arukh HaShulchan Yomi',
+    tanya: 'Tanya Yomi',
+  },
   cycles = Object.fromEntries(Object.keys(CYCLES).map((k) => [k, new Array(days.length).fill('')])),
   parasha = {};
 let i = 0,
@@ -39,7 +49,7 @@ async function one(k) {
   if (fs.existsSync(cacheFile)) {
     const c = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
     // older cache files predate the other cycles, those days are fetched again
-    if (c.cycles) {
+    if (c.cycles && Object.keys(CYCLES).every((n) => n in c.cycles)) {
       daf[k] = c.daf;
       for (const name of Object.keys(CYCLES)) cycles[name][k] = c.cycles[name] || '';
       if (c.parasha) parasha[iso(d)] = c.parasha;
