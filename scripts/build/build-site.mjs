@@ -10,6 +10,7 @@ import { buildManifest } from './build-rights-manifest.mjs';
 import { loadTractates, buildIndex, writeIndex } from './build-search-index.mjs';
 import { buildPackList } from './build-pack-list.mjs';
 import { loadTractate } from '../editorial/review-lib.mjs';
+import vm from 'node:vm';
 import { buildCommentaryChapters } from './build-commentary-chapters.mjs';
 import { buildDafShards } from '../maintenance/daf-shard-pilot.mjs';
 import { homePreviews, embedHomePreviews } from './build-home-previews.mjs';
@@ -91,6 +92,47 @@ const loaded = new Map();
 const loadedTractate = (t) => { const n = tractateName(t); if (!loaded.has(n)) { try { loaded.set(n, loadTractate(n)); } catch { loaded.set(n, null); } } return loaded.get(n); };
 // the tractate files that shipped, written to annotations/published.json so the reader asks only for files that exist instead of a 404 per daf
 const publishedAnnotations = [];
+// the unreviewed channel: machine-assisted drafts ship in their own folder (annotations/unreviewed/), never mixed into the reviewed files above, so the reader can label them as unreviewed and the reviewed-only gate (status, reviewer, checksum, two sign-offs) stays exactly as it was. a record goes in only when it is still a draft with no sign-off fields and it validates against the canonical text of this build, set IYUN_UNREVIEWED_ANNOTATIONS=0 to leave the channel out (kill switch)
+const unreviewedOn = process.env.IYUN_UNREVIEWED_ANNOTATIONS !== '0';
+const unreviewedTractates = [];
+let unreviewedKept = 0;
+const SIGNOFF_KEYS = ['reviewer', 'reviewedAt', 'reviewedChecksum', 'reviewed', 'signature', 'approvals'];
+function putUnreviewed() {
+  if (!unreviewedOn || includeDrafts) return 0;
+  const dir = path.join(root, 'annotations');
+  const api = {};
+  vm.runInNewContext(fs.readFileSync(clientPath(root, 'annotation-data.js'), 'utf8'), api);
+  const A = api.IYUN_ANNOTATION;
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.json') || f === 'review-ledger.json' || f === 'reviewers.json' || ANNOTATION_META.has(f)) continue;
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (!data || !data.dapim || typeof data.dapim !== 'object' || Array.isArray(data.dapim)) continue;
+    const lt = loadedTractate(data.tractate);
+    if (!lt) continue;
+    const kept = {};
+    for (const [daf, rec] of Object.entries(data.dapim)) {
+      const cd = lt.dapim.find((d) => d.dafEn === daf);
+      if (!cd || !rec || rec.status !== 'draft' || SIGNOFF_KEYS.some((k) => k in rec)) continue;
+      if (A.validate(cd, rec).errors.length) continue;
+      kept[daf] = rec;
+    }
+    if (!Object.keys(kept).length) continue;
+    const slug = f.replace(/\.json$/, '');
+    const to = path.join(dist, 'annotations', 'unreviewed', f);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    writeDist(to, JSON.stringify({ schema: 1, channel: 'unreviewed', tractate: data.tractate, dapim: kept }));
+    unreviewedTractates.push(slug);
+    unreviewedKept += Object.keys(kept).length;
+    n++;
+  }
+  if (n) {
+    writeDist(path.join(dist, 'annotations', 'unreviewed', 'published.json'), JSON.stringify({ channel: 'unreviewed', tractates: unreviewedTractates.sort() }) + '\n');
+    n++;
+    console.log('Unreviewed annotation channel:', unreviewedKept, 'dapim in', unreviewedTractates.length, 'tractate files');
+  }
+  return n;
+}
 function putAnnotations() {
   const dir = path.join(root, 'annotations');
   if (!fs.existsSync(dir)) return 0;
@@ -134,6 +176,7 @@ function putAnnotations() {
   fs.mkdirSync(path.dirname(manifest), { recursive: true });
   writeDist(manifest, JSON.stringify({ tractates: publishedAnnotations.sort() }) + '\n');
   n++;
+  n += putUnreviewed();
   return n;
 }
 // suggested punctuation is machine made, so like the draft annotations a tractate file only ships once it says reviewed, the index lists what shipped and the reader hides the switch when the list is empty
@@ -351,7 +394,7 @@ fs.rmSync(path.join(dist,'texts','daf-shards'),{recursive:true,force:true});
   const reader = path.join(dist,'gemara.html');
   const html = fs.readFileSync(reader,'utf8');
   if (!html.includes('</head>')) throw Error('Missing reader head');
-  writeDist(reader,html.replace('</head>','<meta name="iyun-annotation-manifest" content="1">\n</head>'));
+  writeDist(reader,html.replace('</head>','<meta name="iyun-annotation-manifest" content="1">\n' + (unreviewedTractates.length ? '<meta name="iyun-unreviewed-manifest" content="1">\n' : '') + '</head>'));
   // the offline pack list holds a checksum of every reader file, so it is rebuilt after the page changes
   const packsFile = path.join(dist,'texts','packs.json');
   if (fs.existsSync(packsFile)) writeDist(packsFile,JSON.stringify(buildPackList(dist)));
@@ -382,7 +425,7 @@ console.log(
   texts,
   'text files,',
   annotations,
-  'annotation files' + (withheld ? ' (' + withheld + ' draft dapim withheld)' : ''),
+  'annotation files' + (withheld ? ' (' + withheld + ' draft dapim kept out of the reviewed files' + (unreviewedKept ? ', ' + unreviewedKept + ' of them in the labelled unreviewed channel' : '') + ')' : ''),
   punctuation,
   'punctuation files,',
   margins,
