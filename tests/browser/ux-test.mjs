@@ -663,7 +663,7 @@ try {
     const c = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       serviceWorkers: 'block',
-      permissions: ['clipboard-read', 'clipboard-write'],
+      permissions: browser.browserType().name() === 'chromium' ? ['clipboard-read', 'clipboard-write'] : [], // other engines reject clipboard-read as a permission name
     });
     await c.addInitScript(
       'window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()};'

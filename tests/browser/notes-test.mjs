@@ -62,7 +62,7 @@ try {
   await first.locator('input[placeholder="Folder"]').fill('Berakhot');
   await first.locator('input[placeholder^="Tags"]').fill('shema, zman');
   await first.locator('button:has-text("Save organization")').click();
-  ok('a note can be filed in a folder with tags', /Berakhot/.test(await page.locator('#noteFolder').innerText()) && /shema/.test(await page.locator('#noteTag').innerText()));
+  ok('a note can be filed in a folder with tags', /Berakhot/.test(await page.locator('#noteFolder').textContent()) && /shema/.test(await page.locator('#noteTag').textContent()));
   await page.selectOption('#noteFolder', 'Berakhot');
   ok('filtering by folder shows only that folder', (await count()) === 1);
   await page.selectOption('#noteFolder', '');
@@ -86,10 +86,10 @@ try {
   const other = await ctx2.newPage();
   await other.goto(BASE + '/notes.html');
   await other.waitForSelector('#list details.note-organization');
-  ok('the second device starts with no folders', !/Berakhot/.test(await other.locator('#noteFolder').innerText()));
+  ok('the second device starts with no folders', !/Berakhot/.test(await other.locator('#noteFolder').textContent()));
   await other.setInputFiles('#importFile', file);
-  await other.waitForFunction(() => /Berakhot/.test(document.getElementById('noteFolder').innerText));
-  ok('importing brings the folder and tags even though the text was already there', /shema/.test(await other.locator('#noteTag').innerText()));
+  await other.waitForFunction(() => /Berakhot/.test(document.getElementById('noteFolder').textContent));
+  ok('importing brings the folder and tags even though the text was already there', /shema/.test(await other.locator('#noteTag').textContent()));
   // a note whose folder is already set here is left as the person arranged it
   await other.locator('#list details.note-organization').first().locator('summary').click();
   ok('no script errors', errors.length === 0, errors.join(' | '));

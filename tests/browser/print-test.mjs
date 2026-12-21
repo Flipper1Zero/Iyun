@@ -42,6 +42,11 @@ const pages = (pdf) => {
   return m ? Number(m[1]) : -1;
 };
 const browser = await chromium.launch();
+if (browser.browserType().name() !== 'chromium') {
+  console.log('skipped: page.pdf is only available in Chromium, print output of other engines is checked by hand');
+  await browser.close();
+  process.exit(0);
+}
 try {
   const ctx = await browser.newContext({
     viewport: { width: 1280, height: 900 },

@@ -40,6 +40,11 @@ const pages = (pdf) => {
   return m ? Number(m[1]) : -1;
 };
 const b = await chromium.launch();
+if (b.browserType().name() !== 'chromium') {
+  console.log('skipped: page.pdf is only available in Chromium, print output of other engines is checked by hand');
+  await b.close();
+  process.exit(0);
+}
 try {
   let withColumns = 0;
   for (const [tr, daf] of [['Shabbat', '3a'], ['Shabbat', '2a'], ['Nazir', '26b']]) {

@@ -55,9 +55,19 @@ async function sync(p) {
   } catch (e) {
     if (!/context was destroyed|navigation/i.test(String(e))) throw e;
   }
-  await p.waitForLoadState('load');
-  await p.waitForFunction(() => window.IYUN_CLOUD && window.IYUN_CLOUD.ready);
-  await p.evaluate(() => window.IYUN_CLOUD.ready);
+  // the reload can start a moment after the evaluate returns (Firefox is slower to begin it), so wait out a short quiet period and start again if the page navigates meanwhile
+  for (let i = 0; i < 20; i++) {
+    try {
+      await p.waitForLoadState('load');
+      await p.waitForFunction(() => window.IYUN_CLOUD && window.IYUN_CLOUD.ready);
+      await p.evaluate(() => window.IYUN_CLOUD.ready);
+      await p.waitForTimeout(400);
+      await p.evaluate(() => 1);
+      return;
+    } catch (e) {
+      if (!/context was destroyed|navigation/i.test(String(e))) throw e;
+    }
+  }
 }
 const notes = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}'), DAF);
 const setNotes = (p, v) => p.evaluate(([k, x]) => localStorage.setItem(k, JSON.stringify(x)), [DAF, v]);
