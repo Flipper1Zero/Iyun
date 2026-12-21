@@ -159,6 +159,8 @@ jobs:
         run: node tests/unit/section-pairing-test.mjs
       - name: Berakhot hand-built daf data (continuity, fields, pinned word counts)
         run: node tests/unit/berakhot-data-test.mjs
+      - name: The derived argument labels follow their rule and stay drafts
+        run: node tests/unit/argument-groups-test.mjs
       - name: Mishnah links open the Mishnah, not the Bavli of the same name
         run: node tests/unit/library-resolve-test.mjs
       - name: Repeated Hebrew marks are collapsed and nothing else changes
@@ -599,6 +601,8 @@ jobs:
         run: npm run test:arg-tint
       - name: Phrase by phrase translation, click, next and previous, arrow keys, exact range, reload, attribution
         run: npm run test:phrase-translation
+      - name: Real draft corpus on six dapim, strong and light highlights, off keeps the reading position
+        run: npm run test:shakla-corpus
       - name: The sheet editor writes, moves, undoes, saves and shares
         run: npm run test:write
       - name: Motion is quick, light and optional

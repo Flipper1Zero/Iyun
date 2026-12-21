@@ -2862,6 +2862,10 @@ body .chipus-fab[aria-pressed='true'] {
 body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   background: color-mix(in srgb, var(--c) 48%, var(--panel));
 }
+/* night: the same phrase on a yellow role colour (question) needs a lighter mix, the light text on it stays at 4.5 or better */
+:root[data-theme='night'] body:has(.daf-head) .col-main .w.xl-active[data-cat] {
+  background: color-mix(in srgb, var(--c) 36%, var(--panel));
+}
 
 /* Reserve the mobile phrase strip while the text loads. */
 @media (max-width:900px) {
