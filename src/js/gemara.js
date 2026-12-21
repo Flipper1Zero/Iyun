@@ -618,8 +618,8 @@
   var TW_GEMARA = 0.32; // share of the page width the gemara takes, the printed page is about 30%
   var TW_GAP = 29;
   var TW_TOP_LINES = 4;
-  var TW_MAIN_SCALE = 1.05; // the printed gemara type is about 1.5x the commentary, so the wrapped layout sets the gemara a little larger and the commentary smaller than the chosen sizes
-  var TW_COMM_SCALE = 0.85;
+  var TW_MAIN_SCALE = 0.95; // the printed type is small against the page width and the gemara is about 1.5x the commentary, so the wrapped layout sets both a little under the chosen sizes, the commentary more
+  var TW_COMM_SCALE = 0.78;
   var TW_MARGIN = 0.115; // the printed outer margin columns are about 11% of the page width
   var gilyon = { key: '', items: null };
   // the Gilyon HaShas notes for this amud, [] while they load (the layout is drawn again when they arrive) and when there are none
@@ -712,7 +712,32 @@
       }
     });
   }
+  // the printed page ends with the first word of the next amud under its last line, drawn here from the next amud's own text, display only: it is not a word of this daf, has no word key and the screen reader skips it
+  function twCatchword() {
+    var old = document.querySelector('.tw-catchword');
+    if (old) old.remove();
+    var idx = curIdx,
+      me = D;
+    var next = DAFS[idx + 1];
+    if (!next || next.masechetEn !== D.masechetEn) return;
+    function put() {
+      if (D !== me || !R.grid.classList.contains('tw') || document.querySelector('.tw-catchword')) return;
+      var text = (next.mishnah || '').trim() || (next.gemara || '').trim();
+      var first = text.split(/\s+/)[0] || '';
+      first = first.replace(/[.,:;?!]+$/, '');
+      if (!first) return;
+      var c = el('div', 'tw-catchword', first);
+      c.setAttribute('aria-hidden', 'true');
+      c.lang = 'he';
+      c.dir = 'rtl';
+      R.dafBottom.parentNode.insertBefore(c, R.dafBottom.nextSibling);
+    }
+    if (!dafStore || dafStore.isLoaded(idx + 1)) put();
+    else dafStore.ensure(idx + 1).then(put, function () {});
+  }
   function twReset() {
+    var oldCatch = document.querySelector('.tw-catchword');
+    if (oldCatch) oldCatch.remove();
     R.grid.classList.remove('tw');
     R.grid.style.paddingLeft = R.grid.style.paddingRight = '';
     R.grid.querySelectorAll('.tw-margin').forEach(function (m) {
@@ -841,6 +866,7 @@
       R.grid.appendChild(em);
       if (em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
     }
+    twCatchword();
   }
   function renderDaf() {
     layoutColumns();

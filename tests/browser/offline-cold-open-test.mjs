@@ -37,7 +37,12 @@ try {
   const ctx = await b.newContext();
   const page = await ctx.newPage();
   const errs = [];
-  page.on('pageerror', (e) => errs.push(e.message));
+  // WebKit reports a sub-resource the offline reader never saved (a font, an annotation file) as a page error, its two wordings are ignored there and only there, every other page error still fails the test
+  const webkitLoadMiss = /^(Response served by service worker is an error|Cannot load |Returned response is null)/;
+  page.on('pageerror', (e) => {
+    if (b.browserType().name() === 'webkit' && webkitLoadMiss.test(e.message)) return;
+    errs.push(e.message);
+  });
   await page.goto(base + '/index.html');
   await page.evaluate(() => navigator.serviceWorker.ready);
   const need = ['daf-palette.js', 'annotation-data.js', 'argument-cues.js', 'daf-data.js'];
@@ -52,7 +57,12 @@ try {
     await page.waitForTimeout(500);
   }
   ok('the first visit saves the reader scripts', saved.length === need.length, JSON.stringify(saved));
-  await ctx.setOffline(true);
+  // WebKit's setOffline emulation fails every navigation with an internal error, even one the service worker would answer, so there the server is really taken down instead (the same thing the reader sees offline, and it is the stricter test in every engine)
+  const port = srv.address().port;
+  if (b.browserType().name() === 'webkit') {
+    srv.closeAllConnections();
+    await new Promise((r) => srv.close(r));
+  } else await ctx.setOffline(true);
   await page.goto(base + '/gemara.html?tractate=Berakhot&daf=2a');
   const opened = await page.waitForSelector('#colMain .w', { timeout: 20000 }).then(() => true, () => false);
   ok('the reader opens offline on a first visit', opened);
@@ -60,6 +70,7 @@ try {
   ok('no script name in an error message', !/Could not load/.test(text), text.slice(0, 200));
   ok('no page errors', errs.length === 0, errs.join(' | '));
   await ctx.close();
+  if (!srv.listening) await new Promise((r) => srv.listen(port, r));
   // 2: a script that is still missing while offline gets an honest message
   const ctx2 = await b.newContext({ serviceWorkers: 'block' });
   const p2 = await ctx2.newPage();

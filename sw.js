@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v334-ein-mishpat';
+var VERSION = 'v335-daf-type-scale';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -349,8 +349,8 @@ function staleWhileRevalidate(req, cacheName, limit) {
           return res;
         })
         .catch(function () {
-          // offline w/ nothing cached: a saved pack may still have it
-          return hit || fromPack(req);
+          // offline w/ nothing cached: a saved pack may still have it, and when it has not respondWith must still get a response (a null one is a TypeError that WebKit reports as a page error), so the miss is a plain network error
+          return hit || fromPack(req).then(function (p) { return p || Response.error(); }, function () { return Response.error(); });
         });
       return hit || net;
     });
