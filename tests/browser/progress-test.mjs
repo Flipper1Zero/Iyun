@@ -444,7 +444,11 @@ async function newPage(opts = {}) {
     ...opts,
   });
   const page = await context.newPage();
-  page.on('pageerror', (e) => errors.push(e.message));
+  // WebKit lists a fetch the page cancelled itself (the tab is hidden or closing while a save is in flight, the code catches it) as a page error, so its two wordings for that are ignored in WebKit only, any other page error still fails
+  page.on('pageerror', (e) => {
+    if (browser.browserType().name() === 'webkit' && /(due to access control checks\.?|^Context is stopped)$/.test(e.message)) return;
+    errors.push(e.message);
+  });
   // signing in with progress made as a guest asks before adding it to the account, so these tests agree
   page.on('dialog', (d) => d.accept());
   return { context, page };

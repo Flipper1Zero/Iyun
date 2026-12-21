@@ -39,7 +39,9 @@ try {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1100, height: 800 } });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => { errors.push(e.message); console.log('    [pageerror at step ' + total + '] ' + e.message); });
+  // WebKit lists a fetch the page cancelled itself (the tab is hidden or closing while a save is in flight, the code catches it) as a page error, so its two wordings for that are ignored in WebKit only, any other page error still fails
+  const webkitCancelled = /(due to access control checks\.?|^Context is stopped)$/;
+  page.on('pageerror', (e) => { if (browser.browserType().name() === 'webkit' && webkitCancelled.test(e.message)) return; errors.push(e.message); console.log('    [pageerror at step ' + total + '] ' + e.message); });
   const shown = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null && !e.closest('[hidden]'); }, sel);
   await page.goto(BASE + '/#signin');
   await page.waitForSelector('#accountDialog:not([hidden])');

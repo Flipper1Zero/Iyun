@@ -248,6 +248,12 @@ for (const D of dapim) {
   // the markers have to run א, ב, ג ... without a gap, a page that does not is withheld whole
   const order = g ? g.toks.flatMap((tk) => tk.marks) : [];
   const regular = order.every((m, i) => gem(m) === i + 1);
+  // and there has to be exactly one note for each marker, a page where the numbers differ has a note missing somewhere we cannot see, so every later marker could point at the wrong note, it is withheld whole
+  if (regular && order.length && (!notes || notes.length !== order.length)) {
+    report.countMismatch = (report.countMismatch || 0) + 1;
+    report.markers += order.length;
+    continue;
+  }
   if (!regular) {
     report.irregular = (report.irregular || 0) + 1;
     report.markers += order.length;
