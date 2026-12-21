@@ -16,6 +16,8 @@ export function buildIndex(names, readBook) {
       const book = readBook(slug);
       const ids = ((book && book.outline) || []).map((o) => o && o.id).filter((id) => /^\d{1,3}[ab]$/.test(id || ''));
       if (!ids.length) continue;
+      // a commentary arranged by chapter (Rosh, Yerushalmi-style) got its chapters labelled 1a, 1b, 2a... by the outline builder, and there is no daf 1a in the Bavli, so those labels are not amudim: linking them would open a chapter at the wrong daf, so the commentary is left out of the daf links until chapters can be mapped to dapim (IY-T030)
+      if (ids.includes('1a')) continue;
       list.push({ t: title, h: String((book && book.heTitle) || '').replace(/[֑-ׇ]/g, ''), a: ids.join(',') });
     }
     if (list.length) out[tractate] = list;
