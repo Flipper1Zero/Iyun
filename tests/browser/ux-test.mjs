@@ -668,6 +668,13 @@ try {
     await c.addInitScript(
       'window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()};'
     );
+    // webkit has no permission that lets a page read the clipboard back, so outside chromium the test records what the page writes and reads that, the text the page puts on the clipboard is the same
+    const realClipboard = browser.browserType().name() === 'chromium';
+    if (!realClipboard)
+      await c.addInitScript(
+        'window.__clip=null;(function(){var w=navigator.clipboard&&navigator.clipboard.writeText;if(!w)return;var orig=w.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){window.__clip=t;return orig(t).catch(function(){})}})();'
+      );
+    const readClip = (pg) => pg.evaluate((real) => (real ? navigator.clipboard.readText() : window.__clip), realClipboard);
     const page = await c.newPage();
     await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
     await page.waitForFunction(
@@ -726,7 +733,7 @@ try {
       await page.evaluate(() => document.activeElement.textContent.trim() === 'Copy translation')
     );
     await page.click('text=Copy both');
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    const clip = await readClip(page);
     ok(
       'Copy both puts the Hebrew, the English and where they are from on the clipboard',
       /[\u05d0-\u05ea]/.test(clip) &&
@@ -737,7 +744,7 @@ try {
     await select();
     await page.waitForSelector('.sheet-menu');
     await page.click('text=Copy selection');
-    const heOnly = await page.evaluate(() => navigator.clipboard.readText());
+    const heOnly = await readClip(page);
     ok(
       'Copy selection gives the Hebrew and its source only',
       !/[A-Za-z]{5}/.test(heOnly.split('— ')[0]) && /— /.test(heOnly),

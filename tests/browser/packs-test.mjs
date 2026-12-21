@@ -406,17 +406,22 @@ if (!fs.existsSync(path.join(root, 'texts', 'packs.json'))) {
 const PORT = await freePort(),
   SITE = 'http://127.0.0.1:' + PORT,
   data = fs.mkdtempSync(path.join(os.tmpdir(), 'packs-'));
-const srv = spawn(process.execPath, ['server.js'], {
-  cwd: root,
-  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
-  stdio: 'ignore',
-});
-for (let i = 0; i < 50; i++) {
-  try {
-    if ((await fetch(SITE + '/api/status')).ok) break;
-  } catch {}
-  await new Promise((r) => setTimeout(r, 200));
-}
+const startServer = () =>
+  spawn(process.execPath, ['server.js'], {
+    cwd: root,
+    env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', IYUN_DATA_DIR: data },
+    stdio: 'ignore',
+  });
+const waitForServer = async () => {
+  for (let i = 0; i < 50; i++) {
+    try {
+      if ((await fetch(SITE + '/api/status')).ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 200));
+  }
+};
+let srv = startServer();
+await waitForServer();
 const browser = await chromium.launch();
 const errors = [];
 // serious and critical wcag a and aa problems inside one part of the page
@@ -439,7 +444,12 @@ try {
     viewport: { width: 1300, height: 900 },
   });
   const page = await context.newPage();
-  page.on('pageerror', (e) => errors.push(e.message));
+  // webkit reports requests that failed while the connection was cut (a cancelled load, a service worker answering with a network error) as page errors, they are the expected result of going offline here
+  const webkitOffline = /(due to access control checks\.?|^Context is stopped|Response served by service worker is an error|^Cannot load )/;
+  page.on('pageerror', (e) => {
+    if (browser.browserType().name() === 'webkit' && webkitOffline.test(e.message)) return;
+    errors.push(e.message);
+  });
   await page.goto(SITE + '/gemara.html?tractate=Tamid&daf=25b');
   await page.evaluate(() => navigator.serviceWorker.ready);
   if (!(await page.evaluate(() => !!navigator.serviceWorker.controller))) await page.reload();
@@ -506,7 +516,19 @@ try {
   await page.evaluate(async () => {
     for (const k of await caches.keys()) if (k !== 'iyun-packs') await caches.delete(k);
   });
-  await context.setOffline(true);
+  // webkit fails every navigation under setOffline (an emulation limit, not the app), so outside chromium the connection is really cut by stopping the server, which is what a reader going offline looks like to the page
+  const offlineViaServer = browser.browserType().name() !== 'chromium';
+  const goOffline = async () => {
+    if (!offlineViaServer) return context.setOffline(true);
+    srv.kill();
+    await new Promise((r) => srv.once('exit', r));
+  };
+  const goOnline = async () => {
+    if (!offlineViaServer) return context.setOffline(false);
+    srv = startServer();
+    await waitForServer();
+  };
+  await goOffline();
   await page.goto(SITE + '/gemara.html?tractate=Tamid&daf=26a');
   await page
     .waitForFunction(
@@ -527,7 +549,7 @@ try {
     'offline, a tractate that is not saved says it could not load',
     /could not be loaded/.test(await page.textContent('#dafGrid'))
   );
-  await context.setOffline(false);
+  await goOnline();
 
   await page.goto(SITE + '/gemara.html?tractate=Tamid&daf=25b');
   await page.waitForFunction(() =>
