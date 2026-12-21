@@ -84,7 +84,7 @@
       'home.sefarim': 'ספרים',
       'home.tools': 'כלי לימוד',
       'home.reference': 'כלי עזר',
-      'home.shnayim': 'שניים מקרא',
+      'home.shnayim': 'פרשת השבוע',
       'home.mishnah': 'משנה יומית',
       'chav.groups': 'חבורות',
       'cc.title': 'מרכז הבקרה',
