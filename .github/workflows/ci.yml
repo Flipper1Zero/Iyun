@@ -80,6 +80,8 @@ jobs:
           key: library-${{ hashFiles('scripts/build/*.mjs', 'scripts/editorial/*.mjs', 'scripts/lib/*.mjs', 'scripts/lib/*.cjs', 'src/js/catalog*.js') }}-${{ github.run_id }}
       - name: Verify every catalog title opens or is marked unavailable
         run: npm run verify
+      - name: No book gets worse Hebrew and English alignment than the baseline
+        run: npm run check:alignment
       - name: Verify Shakla v'Tarya annotations
         run: npm run verify:annotations
       - name: Assemble the deployable site
