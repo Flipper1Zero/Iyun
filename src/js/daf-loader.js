@@ -343,6 +343,7 @@
       packSlot.appendChild(window.IYUN_PACKS.control(window.IYUN_TRACTATE));
     await load('text-layers.js');
     await load('daf-gilyon.js');
+    await load('daf-ein-mishpat.js');
     await load('gemara.js');
     await load('reading-progress.js');
     // the reader only makes cards, the review page loads the full scheduler when its needed

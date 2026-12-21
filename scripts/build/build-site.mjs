@@ -307,6 +307,7 @@ function putNikud() {
 }
 const fonts = putDir('fonts') + putDir('icons') + putDir('vendor'),
   texts = putDir('texts'),
+  margins = putDir('margins'),
   annotations = putAnnotations(),
   punctuation = putPunctuation(),
   nikudLayers = putNikud();
@@ -383,5 +384,7 @@ console.log(
   annotations,
   'annotation files' + (withheld ? ' (' + withheld + ' draft dapim withheld)' : ''),
   punctuation,
-  'punctuation files'
+  'punctuation files,',
+  margins,
+  'margin files'
 );

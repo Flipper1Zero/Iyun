@@ -2935,6 +2935,30 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
 }
+.daf-grid.tw .tw-ref {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 0.66em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  margin-inline: 0 1px;
+  padding: 0 1px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 2px;
+}
+.daf-grid.tw .tw-ref:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.daf-grid.tw .tw-ref.tw-hot,
+.daf-grid.tw .tw-margin-ein p.tw-hot {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.daf-grid.tw .tw-ref-n {
+  color: var(--accent);
+}
 .daf-bottom.tw-tail {
   margin-top: 0;
   text-align: justify;
