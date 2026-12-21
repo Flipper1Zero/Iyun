@@ -157,6 +157,8 @@ jobs:
         run: node tests/unit/berakhot-data-test.mjs
       - name: Mishnah links open the Mishnah, not the Bavli of the same name
         run: node tests/unit/library-resolve-test.mjs
+      - name: A named speaker after the "Master said" cue turns the cue off
+        run: node tests/unit/argument-cues-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
         run: npm run test:punct
       - name: Display layers (anchors, toggles, nikud edition model)
