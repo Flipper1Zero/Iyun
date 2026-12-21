@@ -618,10 +618,16 @@
   var TW_GEMARA = 0.32; // share of the page width the gemara takes, the printed page is about 30%
   var TW_GAP = 29;
   var TW_TOP_LINES = 4;
+  var TW_MAIN_SCALE = 1.05; // the printed gemara type is about 1.5x the commentary, so the wrapped layout sets the gemara a little larger and the commentary smaller than the chosen sizes
+  var TW_COMM_SCALE = 0.85;
   function twReset() {
     R.grid.classList.remove('tw');
     R.grid.style.minHeight = '';
-    R.colMain.style.cssText = '';
+    // only the position is cleared, the text size the reader chose stays
+    ['width', 'left', 'top', 'insetInlineStart'].forEach(function (k) {
+      R.colMain.style[k] = '';
+    });
+    applyTextSizes();
     [R.colRashi, R.colTosafot].forEach(function (c) {
       var sp = c.querySelector('.tw-spacer');
       if (sp) sp.remove();
@@ -643,6 +649,8 @@
     return !(com > 0 && gem / (gem + com) < 0.05);
   }
   function renderWrapped(rNodes, tNodes) {
+    R.colMain.style.fontSize = Math.round(prefs.mainSize * TW_MAIN_SCALE) + 'px';
+    R.colRashi.style.fontSize = R.colTosafot.style.fontSize = Math.round(prefs.commSize * TW_COMM_SCALE) + 'px';
     var W = R.grid.clientWidth;
     var gemW = Math.round(W * TW_GEMARA);
     var cs = window.getComputedStyle(R.colRashi),

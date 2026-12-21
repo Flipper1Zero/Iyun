@@ -54,6 +54,8 @@ const snap = () => {
     tCol: R(document.getElementById('colTosafot')),
     cw,
     lh,
+    gemSize: parseFloat(getComputedStyle(document.getElementById('colMain')).fontSize),
+    comSize: parseFloat(getComputedStyle(document.getElementById('colRashi')).fontSize),
     tail: document.getElementById('dafBottom').classList.contains('tw-tail') ? R(document.getElementById('dafBottom')) : null,
     topShown: !document.getElementById('dafTop').hidden,
   };
@@ -73,6 +75,7 @@ try {
     const name = tr + ' ' + daf;
     const def = await open('');
     ok(name + ': the switch is off by default and nothing is stored', def.stored === null && !def.tw, JSON.stringify({ s: def.stored, t: def.tw }));
+    ok(name + ': the usual layout keeps the gemara size the reader chose (not reset by the wrapped layout code)', def.gemSize === 23, String(def.gemSize));
     const on = await open('&traditional=1');
     ok(name + ': ?traditional=1 is remembered on this device', on.stored === '1');
     ok(name + ': no rashi word is lost, added or reordered', JSON.stringify(on.rashi) === JSON.stringify(def.rashi) && on.rashi.length > 0, on.rashi.length + ' vs ' + def.rashi.length);
@@ -83,6 +86,7 @@ try {
       const m = on.main, g = on.grid;
       ok(name + ': the gemara is centred', Math.abs(m.left + m.width / 2 - (g.left + g.width / 2)) < 2, JSON.stringify([m.left, m.width, g.left, g.width]));
       ok(name + ': the gemara takes about a third of the width', m.width > g.width * 0.28 && m.width < g.width * 0.36, m.width + ' of ' + g.width);
+      ok(name + ': the gemara type is clearly larger than the commentary, as on the printed page', on.gemSize >= on.comSize * 1.3, on.gemSize + ' against ' + on.comSize);
       const amudB = /b$/.test(daf);
       const rashiRight = on.rCol.left > on.tCol.left;
       ok(name + ': rashi sits toward the binding (' + (amudB ? 'left' : 'right') + ' on amud ' + (amudB ? 'b' : 'a') + ')', amudB ? !rashiRight : rashiRight);
