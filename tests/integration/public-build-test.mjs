@@ -52,6 +52,32 @@ try {
 }
 ok('the build runs', pub.status === 0, pub.stderr);
 ok('no draft dapim in dist/annotations', draftsIn() === 0, String(draftsIn()));
+// the unreviewed channel: drafts only, in their own folder, no sign-off fields, status draft, the kill switch removes it
+const unrevDir = path.join(root, 'dist/annotations/unreviewed');
+const unrev = () => {
+  let files = 0, recs = 0, bad = 0;
+  if (!fs.existsSync(unrevDir)) return { files, recs, bad };
+  for (const f of fs.readdirSync(unrevDir)) {
+    if (f === 'published.json' || !f.endsWith('.json')) continue;
+    const d = JSON.parse(fs.readFileSync(path.join(unrevDir, f), 'utf8'));
+    files++;
+    if (d.channel !== 'unreviewed') bad++;
+    for (const rec of Object.values(d.dapim || {})) {
+      recs++;
+      if (rec.status !== 'draft' || ['reviewer', 'reviewedAt', 'reviewedChecksum', 'reviewed', 'signature', 'approvals'].some((k) => k in rec)) bad++;
+    }
+  }
+  return { files, recs, bad };
+};
+if (hasDrafts) {
+  const u = unrev();
+  ok('drafts ship only in the labelled unreviewed folder', u.files > 0 && u.recs > 0, JSON.stringify(u));
+  ok('every unreviewed record is a draft with no sign-off field', u.bad === 0, String(u.bad));
+  ok('the reader page announces the unreviewed channel', /iyun-unreviewed-manifest/.test(fs.readFileSync(path.join(root, 'dist/gemara.html'), 'utf8')));
+  const off = build({ IYUN_UNREVIEWED_ANNOTATIONS: '0', IYUN_INCLUDE_DRAFTS: '' });
+  ok('the kill switch leaves the channel out', off.status === 0 && unrev().files === 0 && !/iyun-unreviewed-manifest/.test(fs.readFileSync(path.join(root, 'dist/gemara.html'), 'utf8')));
+  build({ IYUN_INCLUDE_DRAFTS: '' });
+}
 ok(
   'internal notes are not shipped',
   !fs.existsSync(path.join(root, 'dist/annotations/DRAFTING_BRIEF.md'))
