@@ -1293,6 +1293,14 @@
       renderXlation(false);
     }
   });
+  // words are not tab stops (a daf has hundreds), so in words mode the arrows pick the word and enter does what a tap on it does: mark it, highlight it or show its phrase
+  R.colMain.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target !== R.colMain || prefs.navMode !== 'words') return;
+    var w = R.colMain.querySelector('.w.xl-active');
+    if (!w) return;
+    e.preventDefault();
+    w.click();
+  });
   function chooseMode(mode) {
     prefs.mode = mode;
     savePrefs();
@@ -2773,7 +2781,7 @@
     });
 
   document.addEventListener('keydown', function (e) {
-    var typing = /input|textarea|select/i.test(e.target.tagName || '');
+    var typing = /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       openSearch();
@@ -2798,7 +2806,9 @@
         return;
       }
     }
-    if (typing) return;
+    // alt+left is the browser's back, ctrl+b its bookmarks and so on, so a held modifier is never a reader key, and nothing behind an open modal dialog moves
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
       if (R.dafJump) {
         e.preventDefault();
@@ -2814,7 +2824,7 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
-    else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    else if (e.key === 's' || e.key === 'S') {
       e.preventDefault();
       toggleMarkbar(!prefs.markbarOpen, true);
     }

@@ -537,9 +537,11 @@
     // the floating apps button moves out from in front of the panel while it is open (see book.css)
     document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
-  $('settingsToggle').onclick = () => {
+  $('settingsToggle').onclick = (e) => {
     $('controls').hidden = !$('controls').hidden;
     syncSettingsButton();
+    // opened from the keyboard (a click with no pointer): go into the panel, it sits far down the tab order
+    if (e.detail === 0 && !$('controls').hidden) $('controlsClose').focus();
   };
   syncSettingsButton();
   // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
@@ -948,16 +950,36 @@
   // keys are ignored while typing in a field, and while ctrl, alt or cmd is held
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (/input|textarea|select/i.test(e.target.tagName)) {
+    if ($('helpDialog') && !$('helpDialog').hidden) return; // the help dialog is modal, reader-extras.js handles its keys
+    if (/input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) {
       if (e.key === 'Escape') e.target.blur();
       return;
     }
     if (e.key === 'ArrowLeft') goSegment(active + 1);
     if (e.key === 'ArrowRight') goSegment(active - 1);
-    if (e.key === '[' || e.key === 'PageUp') shiftSection(-1);
-    if (e.key === ']' || e.key === 'PageDown') shiftSection(1);
-    if (e.key === 'Escape') closeTool();
+    // page up and page down are left to the browser, they scroll
+    if (e.key === '[') shiftSection(-1);
+    if (e.key === ']') shiftSection(1);
+    if (e.key === 'Escape') closePanels();
   });
+  // escape closes the open tool or drawer and gives focus back to its button
+  function closePanels() {
+    if (!$('toolPanel').hidden) return closeTool();
+    if (!$('appsDrawer').hidden) {
+      $('appsClose').click();
+      $('appsToggle').focus();
+    } else if ($('sectionsPane').classList.contains('open')) {
+      $('sectionsToggle').click();
+      $('sectionsToggle').focus();
+    } else if (
+      // the control center only floats over the text on narrower screens, beside it there is nothing to get out of the way
+      !$('controls').hidden &&
+      window.matchMedia('(max-width: 1150px)').matches &&
+      ($('controls').contains(document.activeElement) || document.activeElement === $('settingsToggle'))
+    ) {
+      $('controlsClose').click();
+    }
+  }
 
   // read-only view for reader-extras.js (commentary, find, cite and share), so that file does not need access to this closure
   window.IYUN_BOOK = {

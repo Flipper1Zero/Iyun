@@ -389,11 +389,16 @@
   window.addEventListener('iyun:book-segment', renderComments);
 
   // keyboard help dialog and single-key shortcuts
+  var helpOpener = null;
   function toggleHelp(open) {
     var h = $('helpDialog');
     if (!h) return;
-    h.hidden = open === undefined ? !h.hidden : !open;
-    if (!h.hidden) $('helpClose').focus();
+    var wasOpen = !h.hidden;
+    h.hidden = open === undefined ? wasOpen : !open;
+    if (!h.hidden) {
+      if (!wasOpen) helpOpener = document.activeElement;
+      $('helpClose').focus();
+    } else if (wasOpen && window.IYUN_SHELL) window.IYUN_SHELL.focusBack(h, helpOpener, $('helpBtn'));
   }
   if ($('helpBtn'))
     $('helpBtn').addEventListener('click', function () {
@@ -406,9 +411,18 @@
   document.addEventListener('keydown', function (e) {
     // leave browser and os shortcuts alone
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // the help dialog is modal: its one control keeps focus and only closing keys work
+    if ($('helpDialog') && !$('helpDialog').hidden) {
+      if (e.key === 'Escape' || e.key === '?') toggleHelp(false);
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        $('helpClose').focus();
+      }
+      return;
+    }
     // typing in a field must not trigger these keys
     var t = e.target && e.target.tagName;
-    if (/input|textarea|select/i.test(t || '')) return;
+    if (/input|textarea|select/i.test(t || '') || e.target.isContentEditable) return;
     if (e.key === '/') {
       e.preventDefault();
       openFind();
@@ -422,7 +436,6 @@
       e.preventDefault();
     } else if (e.key === '?') toggleHelp();
     else if (e.key === 'Escape') {
-      toggleHelp(false);
       if (!$('commentPanel').hidden) closeComments();
       if ($('findBar') && !$('findBar').hidden) closeFind();
     }
@@ -495,12 +508,16 @@
 
   // sections drawer for small screens, picking a section closes it
   if ($('sectionsToggle')) {
-    $('sectionsToggle').addEventListener('click', function () {
+    $('sectionsToggle').addEventListener('click', function (e) {
       var open = $('sectionsPane').classList.toggle('open');
       this.setAttribute('aria-expanded', String(open));
+      // opened from the keyboard: go to the current section, the list sits far down the tab order
+      var current = $('sectionsList').querySelector('.current') || $('sectionsList').querySelector('a');
+      if (open && e.detail === 0 && current) current.focus();
     });
     $('sectionsList').addEventListener('click', function () {
       $('sectionsPane').classList.remove('open');
+      $('sectionsToggle').setAttribute('aria-expanded', 'false');
     });
   }
   refreshCommentators();

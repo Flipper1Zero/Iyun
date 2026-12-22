@@ -370,6 +370,9 @@ jobs:
       - name: Phrase position marker and bookmarks across tabs
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:reader-position
+      - name: Keyboard controls in the daf and book readers
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:reader-keys
       - name: Build integrity (sources untouched, checksums, no rights leaks)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
