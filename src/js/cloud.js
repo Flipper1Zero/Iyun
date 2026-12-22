@@ -80,6 +80,159 @@
     } catch {}
     console.warn('Iyun kept this device\'s copy of ' + key + ' because the account copy also changed.');
   }
+  // stored values that hold many small things (marks, collections, the sheet draft) are joined item by item (item-merge.js, docs/NOTES-SYNC.md): for each such key this device remembers the items it last saw on the server (b) and, while a save is out, the items it sent (s), so it can tell what changed here from what changed elsewhere
+  const BASE_KEY = 'iyun.cloud.base';
+  // items changed on two devices at once: [{ key, id, kept, other, at }], the version not used waits here until the reader has looked at it
+  const CLASH_KEY = 'iyun.clashes.v1',
+    MAX_CLASHES = 500;
+  const M = () => window.IYUN_ITEMS;
+  function itemValue(key, raw) {
+    if (raw == null || !M() || !M().shapeOf(key)) return undefined;
+    let v;
+    try {
+      v = JSON.parse(raw);
+    } catch {
+      return undefined;
+    }
+    return M().valid(key, v) ? v : undefined;
+  }
+  function loadBases() {
+    try {
+      const d = JSON.parse(localStorage.getItem(BASE_KEY));
+      if (d && d.owner === localStorage.getItem('iyun.cloud.owner') && d.keys && typeof d.keys === 'object') return d.keys;
+    } catch {}
+    return {};
+  }
+  function setBase(key, entry) {
+    const all = loadBases();
+    if (JSON.stringify(all[key]) === JSON.stringify(entry)) return;
+    all[key] = entry;
+    try {
+      localStorage.setItem(BASE_KEY, JSON.stringify({ owner: localStorage.getItem('iyun.cloud.owner'), keys: all }));
+    } catch {
+      // storage is full: an old record would make items that are new since then look untouched, no record at all only means both copies are joined
+      try {
+        delete all[key];
+        localStorage.setItem(BASE_KEY, JSON.stringify({ owner: localStorage.getItem('iyun.cloud.owner'), keys: all }));
+      } catch {
+        localStorage.removeItem(BASE_KEY);
+      }
+    }
+  }
+  function loadClashes() {
+    try {
+      const l = JSON.parse(localStorage.getItem(CLASH_KEY));
+      return Array.isArray(l) ? l.filter((c) => c && typeof c.key === 'string' && typeof c.id === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveClashes(list) {
+    if (list.length) localStorage.setItem(CLASH_KEY, JSON.stringify(list.slice(-MAX_CLASHES)));
+    else localStorage.removeItem(CLASH_KEY);
+    try {
+      window.dispatchEvent(new CustomEvent('iyun:notesconflicts', { detail: {} }));
+    } catch {}
+  }
+  // kept before anything on this device is replaced, so a full browser stops the merge instead of dropping a version
+  function addClashes(key, found) {
+    if (!found || !found.length) return;
+    const list = loadClashes(),
+      name = (c) => c.key + '\n' + c.id + '\n' + M().canon(c.other === undefined ? ['removed'] : c.other),
+      have = new Set(list.map(name));
+    for (const f of found) {
+      const c = { key, id: f.id, kept: f.kept, at: Date.now() };
+      if (f.other !== undefined) c.other = f.other;
+      if (!have.has(name(c))) list.push(c);
+      have.add(name(c));
+    }
+    saveClashes(list);
+  }
+  cloud.itemClashes = loadClashes;
+  // the reader looked at a clash: take the version that was not used, or leave things as they are
+  cloud.settleClash = async (shown, useOther) => {
+    // found by what it is and not by its place, another tab may have settled one meanwhile
+    const list = loadClashes(),
+      index = list.findIndex((x) => JSON.stringify(x) === JSON.stringify(shown)),
+      c = list[index];
+    if (!c) return;
+    if (useOther) {
+      const now = itemValue(c.key, localStorage.getItem(c.key));
+      if (now === undefined) throw Error('This item is no longer on this device.');
+      localStorage.setItem(c.key, JSON.stringify(M().put(c.key, now, c.id, c.other)));
+      M().changed(c.key);
+    }
+    list.splice(index, 1);
+    saveClashes(list);
+    if (useOther && cloud.user) await cloud.sync();
+  };
+  // joins the server's copy into this device's, base is what this device last saw of it, returns true when the local copy changed
+  function adoptItems(key, remote, base) {
+    const raw = localStorage.getItem(key),
+      local = itemValue(key, raw);
+    if (raw != null && local === undefined) return false; // damaged here, the page that owns it offers a way out
+    const m = raw == null ? { value: remote, clashes: [] } : M().merge(key, remote, local, base);
+    const changed = raw == null || M().canon(m.value) !== M().canon(local);
+    addClashes(key, m.clashes);
+    if (changed) localStorage.setItem(key, JSON.stringify(m.value));
+    setBase(key, { b: M().slim(key, remote) });
+    setSnapshot(key, JSON.stringify(remote));
+    if (changed) M().changed(key);
+    return changed;
+  }
+  // a browser that synced before items were remembered: its old fingerprint still tells whether this copy or the server's is the one both started from
+  function firstBase(key, raw, remote, user) {
+    const last = loadSynced(user.id)[key];
+    if (!last) return null;
+    if (fingerprint(canonical(raw)) === last) return M().slim(key, itemValue(key, raw));
+    if (remote !== undefined && fingerprint(JSON.stringify(remote)) === last) return M().slim(key, remote);
+    return null;
+  }
+  const baseFor = (key, raw, remote, user) => {
+    const ent = loadBases()[key];
+    return ent ? M().settle(ent, M().slim(key, remote)) : firstBase(key, raw, remote, user);
+  };
+  // sends one such value with what changed in it, the server joins it with the saved copy and answers with the result, returns true when that brought something new here
+  async function putItems(key, raw, user) {
+    const value = itemValue(key, raw),
+      ent = loadBases()[key],
+      base = ent ? ent.b : firstBase(key, raw, undefined, user),
+      delta = M().delta(key, value, base);
+    if (!delta) {
+      if (!ent) setBase(key, { b: base });
+      return false;
+    }
+    assertSyncOwner(user);
+    const sent = M().slim(key, value);
+    setBase(key, { b: base, s: sent });
+    const saved = await request('state', { method: 'PUT', body: JSON.stringify({ key, value, delta }) });
+    assertSyncOwner(user);
+    if (!saved || !saved.merged) {
+      // a server from before this: it replaced its copy with this one
+      setBase(key, { b: sent });
+      setSnapshot(key, raw);
+      return false;
+    }
+    addClashes(key, saved.clashes);
+    return adoptItems(key, saved.value, sent);
+  }
+  // a save whose answer was lost (the connection dropped, the tab closed): look at what the server holds before sending more
+  async function settlePending(user) {
+    const waiting = Object.entries(loadBases()).filter(([, e]) => e && e.s);
+    if (!waiting.length) return;
+    const { items } = await request('state');
+    assertSyncOwner(user);
+    const remote = new Map(items.map((x) => [x.key, x.value]));
+    for (const [k, e] of waiting) {
+      const now = loadBases()[k];
+      if (!now || JSON.stringify(now) !== JSON.stringify(e)) continue; // another tab has its answer by now
+      const v = remote.get(k),
+        raw = localStorage.getItem(k);
+      if (v === undefined || !M() || !M().valid(k, v) || itemValue(k, raw) === undefined) setBase(k, { b: v === undefined ? null : e.b });
+      else if (adoptItems(k, v, baseFor(k, raw, v, user))) stateChanged = true;
+    }
+  }
+  let stateChanged = false;
   let probeInFlight = null, retryProbe = false, authBusy = false, timerStarted = false;
   function startSyncTimer() {
     if (timerStarted) return;
@@ -105,7 +258,7 @@
   }
 
   // personal content kept on this device and never uploaded (ai conversations can be long and are private, words and scores are a learner's own), it belongs to one account, on sign-out or account change it is set aside under that account id (iyun.stash.<id>.<key>) and put back when the same account signs in again, nothing is lost and the next person on this browser never sees it (fnd-01)
-  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1', 'iyun.notesync.v1'];
+  const LOCAL_PRIVATE = ['iyun.golem.v1', 'iyun.sets.v1', 'iyun.recent.clearedAt', 'iyun.words.v1', 'iyun.verbs.score.v1', 'iyun.plans.v1', 'iyun.chiddush.v1', 'iyun.tests.v1', 'iyun.worksheets.v1', 'iyun.lessons.v1', 'iyun.journal.v1', 'iyun.board.v1', 'iyun.board.sources.v1', 'iyun.bechina.v1', 'iyun.workspace.flow.v1', 'iyun.notesync.v1', 'iyun.clashes.v1'];
   const STASH = 'iyun.stash.';
   // every synced localStorage key, the local profile and the owner marker stay on this device
   function keys() {
@@ -408,6 +561,12 @@
     setSnapshot(key, raw);
     return value;
   }
+  // true while the reader is typing or has an unsaved phrase note open, nothing reloads the page under them
+  function editing() {
+    const a = document.activeElement;
+    if (a && (/^textarea$/i.test(a.tagName || '') || (/^input$/i.test(a.tagName || '') && !/^(checkbox|radio|button|submit|range|color|file)$/i.test(a.type || '')) || a.isContentEditable === true)) return true;
+    return !!(document.querySelector && document.querySelector('.pn-card .pn-text'));
+  }
   // notes: one by one, with both versions kept when two devices changed the same note (notes-sync.js, docs/NOTES-SYNC.md)
   let notesEngine = null,
     notesUser = null;
@@ -420,10 +579,7 @@
         request,
         assertOwner: () => assertSyncOwner(user),
         locks: navigator.locks,
-        editing: () => {
-          const a = document.activeElement;
-          return !!a && (/^(textarea|input)$/i.test(a.tagName || '') || a.isContentEditable === true);
-        },
+        editing,
       });
     }
     return notesEngine;
@@ -452,17 +608,20 @@
     if (!user) return;
     assertSyncOwner(user);
     reconcileBookmarks();
+    await settlePending(user);
     const before = rejected.size;
     for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
-      const raw = localStorage.getItem(k);
-      if (snapshots.get(k) === raw) {
+      const raw = localStorage.getItem(k),
+        byItem = itemValue(k, raw) !== undefined;
+      if (!byItem && snapshots.get(k) === raw) {
         rejected.delete(k);
         continue;
       }
       if (rejected.get(k) === raw) continue;
       try {
-        await putState(k, raw, user);
+        if (!byItem) await putState(k, raw, user);
+        else if (await putItems(k, raw, user)) stateChanged = true;
         rejected.delete(k);
       } catch (e) {
         if (!refusedForGood(e)) throw e;
@@ -503,6 +662,7 @@
   // downloads the account's state, with reload set, the page reloads when something changed so the open page shows the new data
   async function pull(reload, user) {
     assertSyncOwner(user);
+    const basesBefore = loadBases();
     const { items } = await request('state');
     assertSyncOwner(user);
     let changed = false,
@@ -513,6 +673,12 @@
         if (adoptProgress(item.key, item.value)) progressChanged = true;
       } else {
         const local = localStorage.getItem(item.key);
+        if (M() && M().valid(item.key, item.value) && itemValue(item.key, local) !== undefined) {
+          // another tab synced this key while the answer was on its way, so the answer may be the older one, the next round has it
+          if (JSON.stringify(loadBases()[item.key]) !== JSON.stringify(basesBefore[item.key])) continue;
+          if (adoptItems(item.key, item.value, baseFor(item.key, local, item.value, user))) changed = true;
+          continue;
+        }
         // A local edit made while the pull was in flight belongs to the next push.
         if ((snapshots.has(item.key) && local !== snapshots.get(item.key)) || (!snapshots.has(item.key) && local != null)) continue;
         if (adoptRemote(item.key, item.value)) changed = true;
@@ -524,8 +690,18 @@
       notesChanged = false;
       changed = true;
     }
-    if (reload && changed) location.reload();
+    if (stateChanged) {
+      stateChanged = false;
+      changed = true;
+    }
+    if (changed) reloadDue = true;
+    // the page reloads to show what came in, but not under someone who is typing, then it waits for a later round
+    if (reload && reloadDue && !editing()) {
+      reloadDue = false;
+      location.reload();
+    }
   }
+  let reloadDue = false;
   // the first sync after sign-in uploads keys the server has never seen, then the server wins for the rest, after that, every few seconds we push our changes and pull anyone else's
   async function sync(initial) {
     const user = cloud.user;
@@ -544,10 +720,23 @@
     assertSyncOwner(user);
     const remote = new Map(items.filter((x) => canSyncKey(x.key)).map((x) => [x.key, x.value]));
     const synced = loadSynced(user.id);
+    let changed = false;
     for (const k of keys().filter(canSyncKey)) {
       assertSyncOwner(user);
       const raw = localStorage.getItem(k);
-      if (isProgressKey(k)) remote.set(k, await putState(k, raw, user));
+      if (itemValue(k, raw) !== undefined && (!remote.has(k) || M().valid(k, remote.get(k)))) {
+        if (remote.has(k)) {
+          if (adoptItems(k, remote.get(k), baseFor(k, raw, remote.get(k), user))) changed = true;
+          remote.delete(k);
+        } else setBase(k, { b: null });
+        try {
+          if (await putItems(k, localStorage.getItem(k), user)) changed = true;
+        } catch (e) {
+          if (!refusedForGood(e)) throw e;
+          rejected.set(k, localStorage.getItem(k));
+          setProblems();
+        }
+      } else if (isProgressKey(k)) remote.set(k, await putState(k, raw, user));
       else if (!remote.has(k)) await putState(k, raw, user);
       else if (synced[k] && fingerprint(canonical(raw)) !== synced[k]) {
         // changed on this device after its last sync: if the server still holds what this device last saw, the local change goes up, otherwise both changed, the server copy wins and this device's version is kept aside
@@ -558,10 +747,12 @@
       }
     }
     assertSyncOwner(user);
-    let changed = false;
     for (const [k, v] of remote) {
       if (isProgressKey(k)) adoptProgress(k, v);
-      else if (adoptRemote(k, v)) changed = true;
+      else {
+        if (adoptRemote(k, v)) changed = true;
+        if (M() && M().valid(k, v)) setBase(k, { b: M().slim(k, v) });
+      }
     }
     if (reconcileBookmarks()) changed = true;
     if (firstNotes && firstNotes.changed) changed = true;
@@ -723,6 +914,8 @@
     const stuck = [...rejected.keys()].filter((k) => localStorage.getItem(k) != null);
     if (owner && stuck.length && !stashKeys(owner, stuck)) throw storageError();
     rejected.clear();
+    // what was last synced goes before the data itself, or a half-cleared browser would look like one where everything was deleted
+    localStorage.removeItem(BASE_KEY);
     keys().forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('iyun.cloud.owner');
     restoreGuest();

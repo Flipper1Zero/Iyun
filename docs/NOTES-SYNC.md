@@ -59,7 +59,43 @@ Existing notes need no migration step: the first notes request for an account im
 
 Rollback: the new table is additive and old code ignores it. Roll back and old pages keep working on the mirrored rows. After rolling forward again the next notes request imports whatever old pages wrote in the meantime, keeping both versions where they clash.
 
+## Marks, highlights, collections and the sheet draft
+
+These are still saved as one value per key through `/api/state`, but they are joined item by item. There is no new table and no migration. `src/js/item-merge.js` holds the rules and is used by the pages, `server.js` and the Worker.
+
+| Key | One item is |
+| --- | --- |
+| `iyun.daf.highlights.v1`, `iyun.daf.marks.v4`, `iyun.daf.punctuation.v1`, `iyun.marks.v1` | one word |
+| `iyun.book.*.marks`, `iyun.book.*.punctuation` | one word |
+| `iyun.daf.collections.v1`, `iyun.daf.media.v1`, `iyun.book.*.collections`, `.media`, `.networks` | one entry, known by its content |
+| `iyun.daf.threads.v1`, `iyun.daf.networks.v1` | one entry in one group |
+| `iyun.sheet.draft` | one block, known by its content |
+| `iyun.notes.organize.v1` | the folder and tags of one note |
+| `iyun.sheet.title`, `iyun.book.*.chavruta`, `iyun.write.doc` | the whole value |
+
+* The device keeps `iyun.cloud.base`: a short print of every item it last saw on the server. That tells a removal from an item it has never seen, so no tombstones are needed.
+* `PUT /api/state` takes an extra `delta`: what this device changed since then. The server joins the change with the saved copy and answers `{ merged: true, value, clashes }`. A save without `delta` (an older page) replaces the value, as before. An older server ignores `delta`, and the page then treats the save as a plain one.
+* An item only one side touched takes that side. When both changed it differently, the saved one stays in use and the other goes to `iyun.clashes.v1` on the device that sent it. The notes page shows both and the reader picks. An edit beats a removal, and the removal is listed the same way.
+* Lists have no clashes: a sheet block edited on two devices leaves both texts in the draft. If both devices changed the order, the saved order stays.
+* If the answer to a save is lost, the device looks at what the server holds before it sends more.
+* A draft that two devices filled past 60 blocks keeps all of them. It cannot grow until it is under the limit.
+
+## Two tabs
+
+Every write reads what is stored first, and open tabs follow the `storage` event.
+
+* A note box shows what another tab typed and keeps the cursor. If both tabs change the same words in the same moment, both texts stay in the note, one under the other.
+* A phrase note edited in two tabs becomes two notes on the same words. One deleted in another tab stays deleted.
+* Bookmarks, highlights, marks and punctuation show in the other tab without a reload.
+* On the notes page the sheet draft is redrawn when the reader leaves the box they are typing in.
+* A sync that brings something in does not reload the page while a field has the focus or a phrase note is open.
+
 ## Known limits
+
+* An older page still replaces a whole key of marks or collections when it saves.
+* Clashes in marks are listed only on the device that found them.
+* Recording times (`iyun.daf.audio-cues.v1`, `iyun.book.*.sync`) still sync as whole values.
+* Data that never leaves the device (word lists, plans, journal, boards and the like) is read again before each write, but the same item edited in two tabs keeps the later save.
 
 * Every sync downloads all of an account's notes (like `/api/state` does).
 * A deleted note's tombstone is kept for good (it is a few bytes).
