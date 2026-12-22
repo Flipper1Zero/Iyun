@@ -40,6 +40,8 @@
   var GROUPS = [
     {
       id: 'gemara',
+      icon: 'gemara',
+      kicker: 'Gemara',
       title: 'Gemara',
       rows: [
         ['Daf Yomi', 'One daf a day through the Bavli', function (c) {
@@ -69,11 +71,15 @@
     },
     {
       id: 'mishnah',
+      icon: 'mishnah',
+      kicker: 'Mishnah',
       title: 'Mishnah',
       rows: [['Mishnah Yomi', 'Two mishnayos a day, the whole Mishnah in about six years', fromCal('mishnah')]],
     },
     {
       id: 'tanakh',
+      icon: 'torah',
+      kicker: 'Tanakh',
       title: 'Tanakh',
       rows: [
         ['Parashat Hashavua', 'The weekly Torah portion (the coming Shabbat)', function (c) {
@@ -99,6 +105,8 @@
     },
     {
       id: 'halakhah',
+      icon: 'mishnah',
+      kicker: 'Halakhah',
       title: 'Halakhah and Rambam',
       rows: [
         ['Daily Rambam (one chapter)', 'Mishneh Torah, one chapter a day', fromCal('rambam')],
@@ -109,6 +117,8 @@
     },
     {
       id: 'chassidus',
+      icon: 'torah',
+      kicker: 'Chassidus',
       title: 'Chassidus',
       rows: [['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', fromCal('tanya')]],
     },
@@ -125,60 +135,61 @@
       d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) +
       (hd ? ' · ' + hd.day + ' ' + hd.month + ' ' + hd.year : '');
     var box = $('ldGroups'),
-      side = $('ldSide'),
       shown = 0,
       missing = 0;
     box.replaceChildren();
-    side.replaceChildren();
     GROUPS.forEach(function (g) {
-      var sec = el('section', 'card limud-group');
+      var sec = el('section', 'section limud-group');
       sec.id = 'ld-' + g.id;
       var h2 = el('h2', null, g.title);
       h2.id = 'ldh-' + g.id;
-      h2.style.marginTop = '0';
       sec.setAttribute('aria-labelledby', h2.id);
-      sec.appendChild(h2);
-      var ul = el('ul', 'dy-list');
+      var head = el('div', 'section-head');
+      head.appendChild(h2);
+      sec.appendChild(head);
+      // each cycle is a card like the ones on the home page: the kind of text, the cycle, today's portion and an arrow when it opens
+      var grid = el('div', 'limud-grid');
       g.rows.forEach(function (r) {
         var got = null;
         try {
           got = r[2](ctx);
         } catch (e) {}
-        var li = el('li', 'limud-row');
-        var name = el('span', 'limud-name');
-        name.appendChild(el('strong', null, r[0]));
-        name.appendChild(el('span', 'small muted', r[1]));
-        li.appendChild(name);
+        var card = el(got && got.url ? 'a' : 'div', 'daily-item limud-card');
+        if (got && got.url) card.href = got.url;
+        var meta = el('div', 'meta');
+        var icon = el('span', 'meta-icon');
+        icon.setAttribute('data-icon', g.icon);
+        icon.setAttribute('aria-hidden', 'true');
+        meta.appendChild(icon);
+        meta.appendChild(el('span', null, g.kicker || g.title));
+        card.appendChild(meta);
+        card.appendChild(el('h3', null, r[0]));
         if (got) {
           shown++;
-          if (got.url) {
-            var a = el('a', 'limud-ref', got.text);
-            a.href = got.url;
-            li.appendChild(a);
-          } else li.appendChild(el('span', 'limud-ref', got.text));
+          card.appendChild(el('p', 'limud-ref', got.text));
         } else {
           missing++;
-          li.appendChild(el('span', 'limud-ref small muted', 'Not published for this day'));
+          card.appendChild(el('p', 'limud-ref muted', 'Not published for this day'));
         }
-        ul.appendChild(li);
+        card.title = r[1];
+        if (got && got.url) {
+          var arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          arrow.setAttribute('class', 'arrow');
+          arrow.setAttribute('aria-hidden', 'true');
+          var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+          use.setAttribute('href', '#icon-arrow');
+          arrow.appendChild(use);
+          card.appendChild(arrow);
+        }
+        grid.appendChild(card);
       });
-      sec.appendChild(ul);
+      sec.appendChild(grid);
       box.appendChild(sec);
-      var sli = el('li'),
-        sa = el('a', null, g.title);
-      sa.href = '#' + sec.id;
-      sli.appendChild(sa);
-      side.appendChild(sli);
     });
-    var cs = el('li'),
-      ca = el('a', null, 'Chitas and Chabad');
-    ca.href = '#ldChabad';
-    cs.appendChild(ca);
-    side.appendChild(cs);
     var st = $('ldStatus');
     st.removeAttribute('data-loading');
     st.textContent = cal
-      ? shown + ' readings for this day.' + (missing ? ' ' + missing + ' cycles have no published reading for it.' : '')
+      ? shown + ' readings' + (missing ? ' · ' + missing + ' with no published reading for this day' : '')
       : 'The calendar did not load, so only the cycles worked out on this device are shown.';
   }
   function go(n) {

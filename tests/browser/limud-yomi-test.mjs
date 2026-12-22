@@ -57,14 +57,17 @@ async function open(day) {
   return { ctx, page, errors };
 }
 const rows = (page) =>
-  page.$$eval('.limud-row', (rs) =>
+  page.$$eval('#ldGroups .limud-card', (rs) =>
     Object.fromEntries(
-      rs.map((r) => [r.querySelector('strong').textContent, { text: r.querySelector('.limud-ref').textContent, href: r.querySelector('a.limud-ref')?.getAttribute('href') || '' }])
+      rs.map((r) => [r.querySelector('h3').textContent, { text: r.querySelector('.limud-ref').textContent, href: r.tagName === 'A' ? r.getAttribute('href') || '' : '' }])
     )
   );
 try {
   const { ctx, page, errors } = await open(DAY);
   let r = await rows(page);
+  // the readings are the home page's cards (icon, kind of text, cycle, portion), not a list
+  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 14 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta .meta-icon') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
+  ok('a card that opens shows the arrow and one that does not has none', await page.$$eval('#ldGroups .limud-card', (cs) => cs.every((c) => (c.tagName === 'A') === !!c.querySelector('svg.arrow'))));
   ok('every cycle has a row', Object.keys(r).length === 14, Object.keys(r).join(', '));
   ok('the date shows the civil and the Hebrew date', /Monday, December 21, 2026 · 11 Tevet 5787/.test(await page.textContent('#ldDate')), await page.textContent('#ldDate'));
   ok('Daf Yomi is the calendar daf and opens it in the reader', r['Daf Yomi'].text === cal.daf[idx] && r['Daf Yomi'].href.startsWith('gemara.html?tractate=') && /daf=\d+a$/.test(r['Daf Yomi'].href), JSON.stringify(r['Daf Yomi']));
@@ -74,7 +77,8 @@ try {
   for (const [name, key] of [['Daf a Week', 'dafWeek'], ['Yerushalmi Yomi', 'yerushalmi'], ['Tanakh Yomi', 'tanakh'], ['Daily Rambam (one chapter)', 'rambam'], ['Daily Rambam (three chapters)', 'rambam3'], ['Halakhah Yomit', 'halakhahYomit'], ['Arukh HaShulchan Yomi', 'arukhHaShulchan'], ['Tanya Yomi', 'tanya']])
     ok(name + ' shows the calendar reading for the day', !!cal[key] && !!cal[key][idx] && r[name].text === cal[key][idx], JSON.stringify([key, cal[key] && cal[key][idx], r[name]]));
   ok('the weekly parasha is the coming Shabbat', /Vayechi/.test(r['Parashat Hashavua'].text), JSON.stringify(r['Parashat Hashavua']));
-  ok('the side list names every group and links to it', (await page.$$eval('#ldSide a', (a) => a.map((x) => x.getAttribute('href')))).join() === '#ld-gemara,#ld-mishnah,#ld-tanakh,#ld-halakhah,#ld-chassidus,#ldChabad');
+  ok('the kinds of text run in order, then Chabad, each under a heading like the study tools page', (await page.$$eval('#ldGroups section.section h2, #ldChabad h2', (h) => h.map((x) => x.textContent))).join() === 'Gemara,Mishnah,Tanakh,Halakhah and Rambam,Chassidus,Chitas and Chabad');
+  ok('the page uses the study tools page frame (hero band, shell) and has no side list', await page.evaluate(() => !!document.querySelector('body.tools-page header.tools-hero h1') && !!document.querySelector('main > .shell') && !document.getElementById('ldSide')));
   ok('Chabad daily study is a link out, not copied text', (await page.$$eval('#ldChabadList a', (a) => a.every((x) => /^https:\/\/www\.chabad\.org\//.test(x.href) && /noopener/.test(x.rel)))));
   await page.click('#ldNext');
   r = await rows(page);
@@ -101,7 +105,7 @@ try {
   await p2.goto(BASE + '/index.html');
   ok('the home Limud Yomi header links here', (await p2.getAttribute('#daily .section-head a', 'href')) === 'limud-yomi.html');
   await p2.goto(BASE + '/limud-yomi.html');
-  await p2.waitForSelector('.limud-row');
+  await p2.waitForSelector('.limud-card');
   ok('on a phone nothing overflows sideways', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await ctx2.close();
 } catch (e) {
