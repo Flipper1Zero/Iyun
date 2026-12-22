@@ -64,9 +64,13 @@
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
+  // without a daf in the link, open this tractate where it was left (reader-keep-place.js keeps it per tractate)
+  var placeId = 'daf:' + (window.IYUN_TRACTATE || 'Berakhot');
+  var savedPlace = !requestedDaf && window.IYUN_PLACE ? window.IYUN_PLACE.get(placeId) : null;
+  var wantDaf = requestedDaf || (savedPlace ? (window.IYUN_DAF_PREFIX || '') + savedPlace.ref : prefs.curDaf);
   var curIdx = 0;
   for (var _i = 0; _i < DAFS.length; _i++) {
-    if (DAFS[_i].id === (requestedDaf || prefs.curDaf)) {
+    if (DAFS[_i].id === wantDaf) {
       curIdx = _i;
       break;
     }
@@ -136,11 +140,19 @@
     }
   }
   // storage can throw (private mode, quota), and the reader works fine without it
+  var unstored = {}; // keys whose last write failed, what is in memory is then the newest copy
   function writeStored(k, v) {
     if (new URLSearchParams(location.search).get('tour') === '1') return;
     try {
       localStorage.setItem(k, JSON.stringify(v));
-    } catch (e) {}
+      delete unstored[k];
+    } catch (e) {
+      unstored[k] = true;
+    }
+  }
+  // what is stored right now, so a change here is added to what another tab saved instead of replacing it with this tab's older copy
+  function freshStored(k, mem) {
+    return (!unstored[k] && readStored(k)) || mem;
   }
   function savePrefs() {
     writeStored(LS_PREF, prefs);
@@ -284,6 +296,7 @@
 
   function seedDefaultMarks() {
     var defaults = DEFMARKS[D.id];
+    allMarks = freshStored(LS_MARK, allMarks);
     var mk = currentMarks();
     if (!defaults) {
       if (!mk.__seeded && !Object.prototype.hasOwnProperty.call(mk, '__seedVersion')) return;
@@ -1288,6 +1301,7 @@
   }
   // personal highlighter (4 colors), tap a word to color it and tap again w/ the same color to clear
   function highlightWord(w) {
+    allHl = freshStored(LS_HL, allHl);
     var d = (allHl[D.id] = allHl[D.id] || {}),
       key = w.dataset.key;
     if (d[key] === activeHl) {
@@ -1315,6 +1329,7 @@
   if ($('hlClear'))
     $('hlClear').addEventListener('click', function () {
       if (!allHl[D.id] || !window.confirm('Clear all highlights on this daf?')) return;
+      allHl = freshStored(LS_HL, allHl);
       delete allHl[D.id];
       writeStored(LS_HL, allHl);
       Array.prototype.forEach.call(R.colMain.querySelectorAll('.w[data-hl]'), function (w) {
@@ -1324,6 +1339,7 @@
   function markWord(w) {
     var key = w.dataset.key;
     if (!prefs.activeCat) return;
+    allMarks = freshStored(LS_MARK, allMarks);
     var mk = currentMarks();
     if (mk[key] === prefs.activeCat) {
       mk[key] = null;
@@ -1493,6 +1509,14 @@
       focusedWord = key;
       renderXlation(false);
     }
+  });
+  // words are not tab stops (a daf has hundreds), so in words mode the arrows pick the word and enter does what a tap on it does: mark it, highlight it or show its phrase
+  R.colMain.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target !== R.colMain || prefs.navMode !== 'words') return;
+    var w = R.colMain.querySelector('.w.xl-active');
+    if (!w) return;
+    e.preventDefault();
+    w.click();
   });
   function chooseMode(mode) {
     prefs.mode = mode;
@@ -2554,7 +2578,7 @@
   var LS_BM = 'iyun.daf.bm',
     LS_NOTES = 'iyun.daf.notes';
   var bookmarks = readStored(LS_BM) || [];
-  var notesMap = readStored(LS_NOTES) || {};
+  var noteField = null;
   var sEl = {
     btn: $('searchBtn'),
     overlay: $('searchOverlay'),
@@ -2861,12 +2885,58 @@
     var s = readStored(LS_BM);
     if (Array.isArray(s)) bookmarks = s;
   }
-  window.addEventListener('storage', function (ev) {
-    if (ev.key !== LS_BM) return;
+  function showStoredBookmarks() {
     syncBookmarks();
     renderBookmarks();
     updateBookmarkBtn();
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === LS_BM) showStoredBookmarks();
+    // highlights and marks made in another tab show here too
+    else if (ev.key === LS_HL) {
+      allHl = readStored(LS_HL) || {};
+      paintHighlights();
+    } else if (ev.key === LS_MARK) {
+      allMarks = readStored(LS_MARK) || {};
+      paintMarks();
+    }
   });
+  // a page brought back by the back button got no storage events while it was away
+  window.addEventListener('pageshow', function (ev) {
+    if (!ev.persisted) return;
+    allHl = readStored(LS_HL) || {};
+    allMarks = readStored(LS_MARK) || {};
+    showStoredBookmarks();
+    paintHighlights();
+    paintMarks();
+  });
+  function paintHighlights() {
+    var d = allHl[D.id] || {};
+    Array.prototype.forEach.call(R.colMain.querySelectorAll('.w'), function (w) {
+      if (d[w.dataset.key]) w.dataset.hl = d[w.dataset.key];
+      else delete w.dataset.hl;
+    });
+  }
+  // recolours the words on screen, nothing is redrawn so the reader stays where they are and an open note stays open
+  function paintMarks() {
+    var mk = currentMarks();
+    Array.prototype.forEach.call(R.colMain.querySelectorAll('.w'), function (w) {
+      var cat = catById(mk[w.dataset.key]);
+      if (cat) {
+        w.dataset.cat = mk[w.dataset.key];
+        w.style.setProperty('--c', cat.color);
+        w.style.setProperty('--fill', cat.fill || cat.color);
+        w.title = cat.label;
+      } else if (w.dataset.cat) {
+        delete w.dataset.cat;
+        w.style.removeProperty('--c');
+        w.style.removeProperty('--fill');
+        w.removeAttribute('title');
+      }
+    });
+    markEdges();
+    applyMode();
+  }
   function isBookmarked() {
     return bookmarks.indexOf(D.id) >= 0;
   }
@@ -2942,7 +3012,7 @@
   }
 
   function loadNotes() {
-    if (sEl.notes) sEl.notes.value = notesMap[D.id] || '';
+    if (noteField) noteField.load();
   }
 
   if ($('scopeHere'))
@@ -2966,15 +3036,19 @@
     });
   if (sEl.bmBtn) sEl.bmBtn.addEventListener('click', toggleBookmark);
   if (sEl.notes)
-    sEl.notes.addEventListener('input', function () {
-      // read the stored notes again first, another tab may have written other dafs since this page loaded
-      notesMap = readStored(LS_NOTES) || {};
-      notesMap[D.id] = sEl.notes.value;
-      writeStored(LS_NOTES, notesMap);
+    // the stored notes are read again before every write, another tab may have written since, and the box follows this daf's note when it changes in another tab (item-merge.js)
+    noteField = window.IYUN_ITEMS.field(sEl.notes, {
+      key: function () { return LS_NOTES; },
+      get: function () { return (readStored(LS_NOTES) || {})[D.id] || ''; },
+      set: function (text) {
+        var all = readStored(LS_NOTES) || {};
+        all[D.id] = text;
+        writeStored(LS_NOTES, all);
+      },
     });
 
   document.addEventListener('keydown', function (e) {
-    var typing = /input|textarea|select/i.test(e.target.tagName || '');
+    var typing = /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       openSearch();
@@ -2999,7 +3073,9 @@
         return;
       }
     }
-    if (typing) return;
+    // alt+left is the browser's back, ctrl+b its bookmarks and so on, so a held modifier is never a reader key, and nothing behind an open modal dialog moves
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
       if (R.dafJump) {
         e.preventDefault();
@@ -3015,7 +3091,7 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
-    else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    else if (e.key === 's' || e.key === 'S') {
       e.preventDefault();
       toggleMarkbar(!prefs.markbarOpen, true);
     }
@@ -3088,6 +3164,24 @@
       renderDaf();
     });
   }
+  if (window.IYUN_PLACE) {
+    window.IYUN_PLACE.track(function () {
+      return { id: placeId, ref: D.dafEn, seg: prefs.xi };
+    });
+    var back =
+      savedPlace && savedPlace.ref === D.dafEn && !(sharedPhrase > 0) && !requestedSearch && !requestedFind
+        ? savedPlace
+        : null;
+    if (back && back.seg > 0 && back.seg < D.translations.length) {
+      prefs.xi = back.seg;
+      renderXlation(!back.word);
+    }
+    window.IYUN_PLACE.settle(back && back.word);
+    window.addEventListener('iyun:daf', window.IYUN_PLACE.changed);
+    R.xlation.addEventListener('click', window.IYUN_PLACE.changed);
+    R.colMain.addEventListener('click', window.IYUN_PLACE.changed);
+    document.addEventListener('keydown', window.IYUN_PLACE.changed);
+  }
   window.IYUN_READER = {
     daf: function () {
       return D;
@@ -3147,6 +3241,10 @@
       savePrefs();
       updateQuickSettings();
       renderXlation(true);
+    },
+    // the gemara column again, without moving the reader or closing what is open
+    redraw: function () {
+      renderMain();
     },
     refresh: function () {
       renderDaf();
@@ -3380,6 +3478,7 @@
         return range.intersectsNode(w);
       });
     if (!words.length) return 0;
+    allHl = freshStored(LS_HL, allHl);
     var d = (allHl[D.id] = allHl[D.id] || {}),
       color = HL_COLORS[0],
       allOn = words.every(function (w) {

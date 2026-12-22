@@ -565,7 +565,8 @@
           <p>
             <strong>Shortcuts:</strong> <kbd>←</kbd>/<kbd>→</kbd> step translation ·
             <kbd>[</kbd>/<kbd>]</kbd> prev/next daf · <kbd>/</kbd> search · <kbd>j</kbd> jump to daf
-            · <kbd>b</kbd> bookmark · <kbd>s</kbd> argument map on or off · <kbd>l</kbd> mark the amud learned
+            · <kbd>b</kbd> bookmark · <kbd>s</kbd> argument map on or off · <kbd>l</kbd> mark the amud learned ·
+            <kbd>Enter</kbd> tap the lit word (Words mode, Gemara focused)
           </p>
         </section>
       </aside>
@@ -694,8 +695,8 @@
       <div class="qs-group">
         <span>Page Display</span>
         <div>
-          <button id="qsSmaller" title="Decrease page size">−</button
-          ><button id="qsLarger" title="Increase page size">+</button>
+          <button id="qsSmaller" title="Decrease page size" aria-label="Decrease page size">−</button
+          ><button id="qsLarger" title="Increase page size" aria-label="Increase page size">+</button>
           <button id="qsDafView" class="active">Daf</button><button id="qsFullView">Full</button
           ><button id="qsReading">Read</button>
         </div>
@@ -703,8 +704,8 @@
       <div class="qs-group">
         <span>Translation &amp; Explanation</span>
         <div>
-          <button id="qsTextSmaller" title="Decrease translation size">A−</button
-          ><button id="qsTextLarger" title="Increase translation size">A+</button>
+          <button id="qsTextSmaller" title="Decrease translation size" aria-label="Decrease translation size">A−</button
+          ><button id="qsTextLarger" title="Increase translation size" aria-label="Increase translation size">A+</button>
           <button id="qsEnglish" class="active">En</button><button id="qsHebrew">He</button>
         </div>
       </div>
@@ -757,6 +758,7 @@
     <script src="progress.js"></script>
     <script src="reader-library.js"></script>
     <script src="notes-items.js"></script>
+    <script src="item-merge.js"></script>
     <script src="notes-sync.js"></script>
     <script src="cloud.js"></script>
     <script src="daf-jump.js"></script>
@@ -766,6 +768,7 @@
     <script src="offline-packs.js"></script>
     <script src="daf-live.js"></script>
     <script src="reader-workspace.js"></script>
+    <script src="reader-keep-place.js"></script>
     <script src="daf-loader.js"></script>
     <script src="glossary.js"></script>
     <script src="words.js"></script>
@@ -775,7 +778,6 @@
     <script src="phrase-notes.js"></script>
     <script src="reader-panes.js"></script>
     <script src="review-chip.js"></script>
-    <script src="reader-keep-place.js"></script>
     <script src="reader-more-commentaries.js"></script>
     <script src="pwa.js"></script>
     <script src="share-daf.js"></script>

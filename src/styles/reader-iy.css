@@ -618,10 +618,10 @@ body .shiur-marks .is-read { background: var(--t-accent); }
 body .shiur-marks .is-skip { background: repeating-linear-gradient(90deg, var(--t-line) 0 2px, transparent 2px 4px); }
 body .shiur-say { color: var(--t-muted); font-size: 13px; }
 body .shiur-say:empty { display: none; }
-.w.shiur-line { box-shadow: inset 0 -0.12em 0 var(--accent, #175d98); }
-.w.shiur-now { background: #ffd76a !important; color: #1c1c1c !important; border-radius: 4px; box-shadow: 0 0 0 2px #ffd76a; }
-body.shiur-tapping .w { cursor: pointer; }
-body.shiur-tapping .w:hover { outline: 2px solid var(--accent, #175d98); }
+:is(.w, .word).shiur-line { box-shadow: inset 0 -0.12em 0 var(--accent, #175d98); }
+:is(.w, .word).shiur-now { background: #ffd76a !important; color: #1c1c1c !important; border-radius: 4px; box-shadow: 0 0 0 2px #ffd76a; }
+body.shiur-tapping :is(.w, .word) { cursor: pointer; }
+body.shiur-tapping :is(.w, .word):hover { outline: 2px solid var(--accent, #175d98); }
 .shiur-panel .shiur-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .shiur-panel .ws-row { flex-wrap: wrap; }
 .shiur-panel .ws-row strong { overflow-wrap: anywhere; }
@@ -642,3 +642,6 @@ body .shiur-mend { border-top: 1px solid var(--t-line); padding-top: 6px; }
 }
 @media print { .shiur-hold { display: none; } }
 @media (max-width: 900px) { body.has-shiur .pane-tabs { top: var(--shiur-bottom, 50px) !important; } }
+/* the book reader's side panels start under the header, so with the player open they start under the player */
+body.has-shiur:has(#bookText) :is(#sectionsPane, #controls, #commentPanel, #appsDrawer, #toolPanel) { top: var(--shiur-bottom, 50px); }
+body.has-shiur:has(#bookText) :is(#sectionsPane, #controls) { max-height: calc(100dvh - var(--shiur-bottom, 50px)); }
