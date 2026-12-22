@@ -121,10 +121,47 @@
       $('wrStatus').textContent = '';
     }, 2500);
   }
+  // what this tab last read or saved, anything else found in storage came from another tab
+  var seenRaw = null;
+  function banner(text, label) {
+    $('wrBanner').firstChild.nodeValue = text + ' ';
+    $('wrRestore').textContent = label;
+    $('wrBanner').hidden = false;
+  }
+  // another tab saved the sheet: with nothing unsaved here this tab shows it (undo goes back), otherwise the next save keeps both
+  function fromOtherTab() {
+    var raw = store && store.getItem(KEY);
+    if (!raw || raw === seenRaw || snapshot() !== lastSnap) return;
+    try {
+      doc = clean(JSON.parse(raw));
+    } catch (e) {
+      return;
+    }
+    seenRaw = raw;
+    past.push(lastSnap);
+    future = [];
+    lastSnap = snapshot();
+    render();
+    updateButtons();
+    status('Updated from another tab');
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) fromOtherTab();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) fromOtherTab();
+  });
   function persist() {
     if (!store) return;
     try {
-      store.setItem(KEY, snapshot());
+      var now = snapshot(),
+        there = store.getItem(KEY);
+      if (there && there !== seenRaw && there !== now) {
+        store.setItem(BACKUP, there);
+        banner('This sheet was also changed in another tab. That version is kept.', 'Open that version');
+      }
+      store.setItem(KEY, now);
+      seenRaw = now;
       status('Saved in this browser');
     } catch (e) {
       status('Could not save in this browser (storage is full or blocked). Use Save file.');
@@ -811,7 +848,8 @@
   function start() {
     var saved = null;
     try {
-      saved = store && JSON.parse(store.getItem(KEY));
+      seenRaw = store && store.getItem(KEY);
+      saved = store && JSON.parse(seenRaw);
     } catch (e) {
       saved = null;
     }
@@ -824,7 +862,7 @@
           if (store && saved && (saved.title || (saved.blocks || []).some(function (b) { return b.text || b.ref; }))) {
             try {
               store.setItem(BACKUP, JSON.stringify(saved));
-              $('wrBanner').hidden = false;
+              banner('This sheet was opened from a link.', 'Back to my own sheet');
             } catch (e) {
               /* the banner stays hidden when the old sheet could not be kept */
             }

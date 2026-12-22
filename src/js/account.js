@@ -38,10 +38,10 @@
     function noteCount() {
       var n = 0;
       try {
-        n = c.noteConflicts().length;
+        n = c.noteConflicts().length + c.itemClashes().length;
       } catch (x) {}
       $('acctNotesCard').hidden = !n;
-      $('acctNotesMsg').textContent = n + (n === 1 ? ' note was' : ' notes were') + ' changed on two devices at the same time. Both versions are kept until you choose.';
+      $('acctNotesMsg').textContent = n + (n === 1 ? ' note or mark was' : ' notes or marks were') + ' changed on two devices at the same time. Both versions are kept until you choose.';
     }
     noteCount();
     window.addEventListener('iyun:notesconflicts', noteCount);
