@@ -56,20 +56,3 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |
-
-## 2026-12-21 test assertions (no built texts/ library)
-
-| Command | Result | Notes |
-|---|---|---|
-| `node tests/browser/classroom-test.mjs` | 19/19 pass | Chromium; changed co-teacher member-list assertion reached and passed |
-| `node tests/browser/account-test.mjs` | 37/37 pass | Chromium; 3 changed assertions reached and passed |
-| `node tests/integration/notes-migration-test.mjs` | 46/46 pass | sqlite and wrangler local D1; changed old-state worker assertion passed |
-| `node tests/integration/worker-ai-test.mjs` | 18/18 pass | wrangler local D1 with stub provider; migration check now requires status 0 and 0011_ai_spend |
-| `node tests/browser/build-integrity-test.mjs` | skipped | exits with SKIP because `texts/` is not built; strict-build filter check changed to strictBooks < srcFiles |
-| `node tests/browser/tools-test.mjs` | 65/69 pass | Chromium; all 5 changed assertions reached and passed; 4 pre-existing failures need built text data |
-| `node tests/browser/punctuation-test.mjs` | changed checks pass, then blocked | Chromium; both changed assertions passed; later Shabbat step timed out on missing `#colMain .w` (no library) |
-| `node tests/browser/shiur-test.mjs` | not run | exits because `texts/names.json` is missing |
-| `node tests/browser/home-test.mjs` | blocked | Chromium; changed daf assertion not reached because waiting for `.daf-gem p` timed out without library |
-| `node tests/browser/packs-test.mjs` | blocked | exits at built pack list because `texts/packs.json` is missing |
-| `node tests/browser/packs-ui-test.mjs` | blocked | throws ENOENT for `texts/packs.json` |
-| `node tests/browser/verbs-test.mjs` | blocked | data-mode fixture step needs built library text; changed missing-data assertion not reached |
