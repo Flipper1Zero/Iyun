@@ -20,7 +20,7 @@
   // Load optional tools on first use; they remain in the offline shell cache.
   var studyModules = {
     flowcharts: ['personal-flow.js', 'IYUN_PERSONAL_FLOW'],
-    sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC'],
+    sync: ['audio-sync.js', 'IYUN_AUDIO_SYNC', ['shiur-match.js', 'shiur-sync.js']],
     media: ['media-manager.js', 'IYUN_MEDIA'],
     chipus: ['chipus-log.js', 'IYUN_CHIPUS'],
     ask: ['chipus-log.js', 'IYUN_CHIPUS'],
@@ -30,7 +30,9 @@
     var spec = studyModules[id];
     if (!spec || window[spec[1]]) return Promise.resolve();
     if (!studyRequests.has(id)) {
-      var pending = load(spec[0]).then(function () {
+      var pending = (spec[2] || []).reduce(function (before, file) {
+        return before.then(function () { return load(file); });
+      }, Promise.resolve()).then(function () { return load(spec[0]); }).then(function () {
         if (!window[spec[1]]) throw Error('Study tool did not initialize');
       }).catch(function (error) {
         studyRequests.delete(id);
