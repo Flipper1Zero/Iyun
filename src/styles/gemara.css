@@ -2953,6 +2953,15 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 .daf-grid.tw .col-main.tw-wide :is(.w, .tw-ref) {
   pointer-events: auto;
 }
+/* the lines must break in the same places at every zoom (a smaller window, paper), the columns are measured once */
+.daf.tw-page {
+  text-rendering: geometricPrecision;
+}
+/* and every line has the height of its column, a bold word or a small letter does not push its line apart */
+.tw-page :is(.cw, .lead, .tw-ref),
+.tw-page .seg .w {
+  line-height: 0;
+}
 /* the first word of each Tosafos comment, larger as in print, without opening up its line */
 .tw-page .dh1 {
   font-size: 1.4em;
@@ -3003,7 +3012,46 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 .daf.tw-narrow {
   width: 860px;
 }
+/* the part of a long margin text that does not fit beside the daf, for paper only (daf-print.js measures the page with it) */
+.tw-foot {
+  display: none;
+}
+.tw-fit .tw-foot {
+  display: block;
+  columns: 3;
+  column-gap: 20px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid currentColor;
+  font: 13px/1.3 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  text-align: justify;
+}
+.tw-foot p {
+  margin: 0 0 6px;
+}
+.tw-foot .tw-margin-h {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 700;
+  text-align: center;
+}
 @media print {
+  .tw-foot {
+    display: block;
+    columns: 3;
+    column-gap: 20px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid currentColor;
+    font: 13px/1.3 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+    text-align: justify;
+  }
+  .tw-over {
+    display: none;
+  }
+  /* the underlines of the argument map are markup too, and paper has no room for the label that says it is a draft */
+  .daf-grid.tw .col-main .w {
+    border-color: transparent !important;
+  }
   .daf.tw-narrow {
     width: 860px !important;
   }

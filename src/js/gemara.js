@@ -627,7 +627,7 @@
   // share of the page width the gemara takes: about a third, and more only on a page whose gemara would otherwise run on far below both commentaries
   var TW_SHARES = [0.345, 0.42, 0.5, 0.58];
   var TW_SHARES_ONE = [0.46, 0.56, 0.66]; // a page with only one commentary has two columns, not three
-  var TW_SHARE_ALONE = 0.66; // no commentary at all (most of Tamid)
+  var TW_SHARE_ALONE = 0.72; // no commentary at all (most of Tamid)
   var TW_SHEET = 1080;
   var TW_SHEET_TABLET = 860;
   var TW_GAP = 29;
@@ -766,6 +766,8 @@
   function twReset() {
     var oldCatch = document.querySelector('.tw-catchword');
     if (oldCatch) oldCatch.remove();
+    var oldFoot = document.querySelector('#daf > .tw-foot');
+    if (oldFoot) oldFoot.remove();
     R.grid.classList.remove('tw');
     R.grid.style.paddingLeft = R.grid.style.paddingRight = '';
     R.grid.querySelectorAll('.tw-margin').forEach(function (m) {
@@ -848,6 +850,36 @@
     ws.slice(at, at + want.length).forEach(function (w) {
       hold.appendChild(w);
     });
+  }
+  // paper does not scroll: what does not fit in the margin is marked here, and printed under the daf in small columns instead, where the printed page puts its long Rishonim too. on screen the margin is as before and the foot is not drawn
+  function twFoot(margin) {
+    if (margin.scrollHeight <= margin.clientHeight + 2) return;
+    var limit = margin.getBoundingClientRect().bottom - 2;
+    var foot = el('div', 'tw-foot');
+    foot.lang = 'he';
+    foot.dir = 'rtl';
+    Array.prototype.slice.call(margin.children).forEach(function (n) {
+      if (n.getBoundingClientRect().bottom <= limit) return;
+      var text = n.textContent,
+        cut = 0;
+      if (n.tagName === 'P' && !n.dataset.ref && n.firstChild) {
+        var range = document.createRange(),
+          over = text.length;
+        range.setStart(n.firstChild, 0);
+        while (over - cut > 1) {
+          var mid = (cut + over) >> 1;
+          range.setEnd(n.firstChild, mid);
+          if (range.getBoundingClientRect().bottom <= limit) cut = mid;
+          else over = mid;
+        }
+        cut = text.lastIndexOf(' ', cut) + 1;
+      }
+      foot.appendChild(el(n.tagName, n.className, text.slice(cut)));
+      if (!cut) return n.classList.add('tw-over');
+      n.textContent = text.slice(0, cut);
+      n.appendChild(el('span', 'tw-over', text.slice(cut)));
+    });
+    $('daf').appendChild(foot);
   }
   function renderWrapped(rNodes, tNodes) {
     R.colMain.style.fontSize = Math.round(prefs.mainSize * TW_MAIN_SCALE) + 'px';
@@ -933,6 +965,8 @@
       var seg = R.colMain.querySelector('.seg');
       seg.style['margin-' + side] = -by + 'px';
       R.colMain.classList.add('tw-wide');
+      var frame = R.colMain.querySelector(':scope > .perek');
+      if (frame && height < 12) frame.style['margin-' + side] = -by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
       height -= seg.offsetTop; // the opening-word frame may stand above the text
       if (height <= 0) return;
       var f = el('span', 'tw-ext');
@@ -947,7 +981,9 @@
       R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
         f.remove();
       });
-      R.colMain.querySelector('.seg').style.margin = '';
+      R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
+        e.style.margin = '';
+      });
       R.colMain.classList.remove('tw-wide');
       R.colMain.style.width = gemW + 'px';
       R.colMain.style.left = padL + (one ? (sides[0].side === 'right' ? 0 : W - gemW) : Math.round((W - gemW) / 2)) + 'px';
@@ -974,7 +1010,7 @@
         })
         .forEach(function (c) {
           if (gemBottom - c.end < gl) return;
-          widen(c.side, free, Math.max(0, c.end + 4 - top));
+          widen(c.side, free, Math.max(0, c.end + 6 - top));
           c.short = true;
           gemBottom = top + R.colMain.offsetHeight;
           run = gemBottom - c.end;
@@ -992,7 +1028,7 @@
     if (!sides.length) setPage(TW_SHARE_ALONE);
     else
       (one ? TW_SHARES_ONE : TW_SHARES).some(function (share) {
-        return setPage(share) <= 0.22;
+        return setPage(share) <= 0.3;
       });
     R.grid.style.minHeight = gemBottom + 'px';
     // once the shorter commentary has ended the longer one runs on across the full width, as on the printed page
@@ -1057,12 +1093,13 @@
       // the long Rishonim texts stay inside the height of the page, the margin scrolls (a labelled region the keyboard can reach) instead of making the page taller than the printed one
       var pageH = Math.max(R.grid.offsetHeight, 420);
       em.style.maxHeight = pageH + 'px';
+      R.grid.appendChild(em);
+      if (rishItems.length) twFoot(em);
       if (rishItems.length) {
         em.style.overflowY = 'auto';
         em.tabIndex = 0;
         em.setAttribute('role', 'region');
       }
-      R.grid.appendChild(em);
       if (!rishItems.length && em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
     }
     twCatchword();

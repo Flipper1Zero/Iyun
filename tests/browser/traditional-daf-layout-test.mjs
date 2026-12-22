@@ -149,11 +149,29 @@ try {
     });
     ok(name + ': every sampled word takes the pointer', missed.length === 0, missed.slice(0, 5).join(' '));
     ok(name + ': no script error', errors.length === 0, errors.join(' | '));
+    const margin = await page.evaluate(() => {
+      const m = document.querySelector('.tw-margin-ein'),
+        foot = document.querySelector('.tw-foot');
+      if (!foot) return null;
+      const words = (s) => s.split(/\s+/).filter(Boolean).join(' ');
+      const all = (e) => [...e.children].map((c) => c.textContent).join(' ');
+      const kept = m.cloneNode(true);
+      kept.querySelectorAll('.tw-over').forEach((x) => x.remove());
+      return { screen: words(all(m)), print: words(all(kept) + ' ' + all(foot)), hidden: getComputedStyle(foot).display };
+    });
+    if (margin) ok(name + ': the long margin text is whole on screen, and whole on paper between the margin and the foot', margin.print === margin.screen && margin.hidden === 'none', margin.print.length + ' vs ' + margin.screen.length);
+    await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => window.IYUN_PRINT.prepare());
+    const paper = await page.evaluate(read);
+    ok(name + ': at the size it is printed no text lies over another and no word is lost', paper.overlap === 0 && paper.inMargin === 0 && paper.n >= t.n - 5, JSON.stringify([paper.overlap, paper.inMargin, paper.n, t.n]));
+    await page.emulateMedia({ media: null });
     if (engine === 'chromium')
       for (const format of ['Letter', 'A4']) {
         const pdf = (await page.pdf({ format, printBackground: true })).toString('latin1');
         const m = pdf.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/);
-        ok(name + ': one ' + format + ' page', m && m[1] === '1', m && m[1]);
+        // a Rishonim text too long for the margin may need a second page, the daf itself is always on one
+        const foot = await page.evaluate(() => !!document.querySelector('.tw-foot'));
+        ok(name + ': one ' + format + ' page' + (foot ? ', or two with the long margin text' : ''), m && Number(m[1]) <= (foot ? 2 : 1), m && m[1]);
       }
     await ctx.close();
   }
