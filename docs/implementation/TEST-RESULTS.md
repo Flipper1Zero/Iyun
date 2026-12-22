@@ -56,3 +56,4 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |
+| 2026-12-21 | `npm run test:board` / `test:board-ui` (Chromium 375px) | 34/34, 27/27 | TCH-03 multiple saved boards and legacy single-board/source migration |
