@@ -61,23 +61,3 @@
     height: 409px;
   }
 }
-
-/* limud yomi page: a list of the groups on the side of a wide screen, the readings in cards beside it */
-.limud-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin-block: 16px 24px; }
-.limud-side { position: sticky; top: 16px; }
-.limud-side ul { list-style: none; padding: 0; margin: 0; }
-.limud-side li { padding: 6px 0; }
-.limud-side a { text-decoration: none; }
-.limud-side a:hover, .limud-side a:focus-visible { text-decoration: underline; }
-.limud-group { margin-bottom: 18px; }
-.limud-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 6px 16px; }
-.limud-name { display: grid; gap: 2px; }
-.limud-ref { font-size: 1.05em; }
-.limud-day { align-items: center; gap: 12px; margin: 12px 0; }
-@media (max-width: 760px) {
-  .limud-layout { grid-template-columns: 1fr; }
-  .limud-side { position: static; }
-  .limud-side ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .limud-row { grid-template-columns: 1fr; }
-}
-.limud-side h2 { font-size: 16px; margin: 0 0 8px; }
