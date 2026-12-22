@@ -306,6 +306,15 @@ try {
     const body = (await p.textContent('#bookText')).replace(/\s+/g, ' ');
     ok('book: ' + n, body.length > 40 && !/could not be loaded/.test(body), body.slice(0, 60));
   }
+  // a title the site does not carry is not a connection problem: no "check your connection" and no retry button
+  await p.goto(BASE + '/book.html?name=' + encodeURIComponent('No Such Withheld Book') + '&category=Liturgy');
+  await p.waitForFunction(() => /Text unavailable/.test(document.getElementById('bookTitle').textContent), null, { timeout: 15000 }).catch(() => {});
+  const gone = (await p.textContent('#bookText')).replace(/\s+/g, ' ');
+  ok(
+    'book not carried: says so, not a connection error, no retry',
+    /not in the open text library/.test(gone) && !/Check your connection/.test(gone) && !(await p.$('#bookText button.retry')),
+    gone.slice(0, 80)
+  );
   for (const [t, d] of [
     ["Me'ilah", '3a'],
     ['Zevahim', '2a'],
