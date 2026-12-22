@@ -490,6 +490,7 @@
     let targum = null;
     try { targum = await lib.book('Onkelos '+range.book); } catch {}
     const all = [];
+    let rashiCredit = '';
     for (let ch=range.first; ch<=range.last; ch++) {
       const t=torah.outline.find(o=>String(o.id)===String(ch));
       if (!t) throw Error('Missing Torah chapter');
@@ -506,7 +507,14 @@
       if(from<1||to<from||to>tv.length||tv.slice(from-1,to).some(v=>!v.trim()))throw Error('Incomplete Torah range');
       // do not guess at the alignment of incomplete commentary chapters
       const aligned=ov.length===tv.length;
-      all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:''}))});
+      // rashi comes verse by verse; a chapter with more entries than the torah has verses is not trusted
+      let rashi=[];
+      try {
+        const r=await lib.commentaryChapter('Rashi on '+range.book,t.i);
+        if(Array.isArray(r.he)&&r.he.length<=tv.length){rashi=r.he;rashiCredit=lib.licenseText(r.heV,'edition not stated');}
+      } catch {}
+      const comments=i=>[rashi[i]].flat(3).filter(x=>typeof x==='string'&&x.trim());
+      all.push({chapter:ch,verses:tv.slice(from-1,to).map((he,i)=>({number:from+i,he,onkelos:aligned?ov[from+i-1]:'',rashi:comments(from+i-1)}))});
     }
     $('shnayimStatus').textContent=(parasha.name||range.book)+' · '+parasha.ref;
     let note=$('shnayimNote');
@@ -519,7 +527,7 @@
     }else if(weekOverride){
       const b=el('button','Back to this week','text-button');b.type='button';b.onclick=()=>{$('shnayimWorkspace').hidden=true;load().catch(()=>fail('The weekly text could not be loaded.'));};note.append(b);
     }
-    $('shnayimSources').textContent='Sources: '+range.book+' and '+(targum?'Onkelos '+range.book:'Onkelos unavailable')+'. See library editions for licensing.';
+    $('shnayimSources').textContent='Sources: '+range.book+' and '+(targum?'Onkelos '+range.book:'Onkelos unavailable')+(rashiCredit?' and Rashi ('+rashiCredit+')':'')+'. See library editions for licensing.';
     const select=$('shnayimChapter');
     select.replaceChildren(...all.map(c=>{const o=el('option','Chapter '+c.chapter);o.value=c.chapter;return o;}));
     const prefix=week+'|'+parasha.ref+'|';
@@ -550,11 +558,18 @@
           txt.lang=missing?'en':i===2?'arc':'he';txt.dir=missing?'ltr':'rtl';
           row.append(lab,txt);article.append(row);
         });
+        if(v.rashi.length){
+          const d=el('details',null,'shnayim-rashi');
+          d.append(el('summary','Rashi'),...v.rashi.map(x=>{const q=el('p',x,'he-text');q.lang='he';q.dir='rtl';return q;}));
+          article.append(d);
+        }
         return article;
       }));
       updateProgress();
     }
     select.onchange=draw;draw();$('shnayimWorkspace').hidden=false;
   }
-  load().catch(()=>fail('The weekly text could not be loaded. Open the library while online and try again.'));
+  // a link from daily learning names the week it was showing
+  const asked = new URLSearchParams(location.search).get('week');
+  load(/^\d{4}-\d\d-\d\d$/.test(asked || '') ? asked : undefined).catch(()=>fail('The weekly text could not be loaded. Open the library while online and try again.'));
 })();
