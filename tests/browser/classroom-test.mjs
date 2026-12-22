@@ -209,7 +209,10 @@ try {
     null,
     { timeout: 15000 }
   );
-  ok('the member list now says co-teacher', true);
+  ok(
+    'the member list now says co-teacher',
+    /co-teacher\)/.test(await T.page.textContent('#members'))
+  );
   await S.page.reload();
   await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
   ok(

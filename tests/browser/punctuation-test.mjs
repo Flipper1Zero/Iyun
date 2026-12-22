@@ -51,7 +51,10 @@ try {
   await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2b');
   await page.waitForSelector('#colMain .w');
   await page.waitForFunction(() => !document.getElementById('suggestRow').hidden);
-  ok('the switch shows for a tractate that has a file', true);
+  ok(
+    'the switch shows for a tractate that has a file',
+    !(await page.evaluate(() => document.getElementById('suggestRow').hidden))
+  );
   ok('it starts off', !(await page.evaluate(() => document.getElementById('suggest').checked)));
   const plain = await text();
   ok('with it off there are no question marks or quotation marks on the page', !/[?״]/.test(plain));
@@ -74,7 +77,10 @@ try {
     c.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await page.waitForFunction(() => !/״/.test(document.getElementById('colMain').textContent));
-  ok('turning it off takes the marks away again', true);
+  ok(
+    'turning it off takes the marks away again',
+    !/[?״]/.test(await text()) && !(await page.evaluate(() => document.getElementById('suggest').checked))
+  );
 
   // a tractate without a file has no switch
   await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');

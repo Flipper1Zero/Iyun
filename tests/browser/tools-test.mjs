@@ -136,9 +136,21 @@ try {
       const a = document.querySelector('.audio-sync audio');
       return a && a.readyState >= 1 && a.duration > 1;
     });
-    ok('a recording from disk loads (blob playback is allowed)', true);
+    const loaded = await page.evaluate(() => {
+      const a = document.querySelector('.audio-sync audio');
+      return a ? { ready: a.readyState, duration: a.duration } : null;
+    });
+    ok(
+      'a recording from disk loads (blob playback is allowed)',
+      loaded && loaded.ready >= 1 && loaded.duration > 1,
+      JSON.stringify(loaded)
+    );
     await page.waitForFunction(() => /Waveform ready/.test(document.querySelector('.audio-sync .ws-status').textContent));
-    ok('its waveform is drawn locally', true);
+    ok(
+      'its waveform is drawn locally',
+      /Waveform ready/.test(await page.textContent('.audio-sync .ws-status')) &&
+        (await page.locator('.audio-sync canvas').count()) === 1
+    );
     await page.evaluate(() => { document.querySelector('.audio-sync audio').currentTime = 0.5; });
     await page.click('.audio-sync button:has-text("Link this passage here")');
     let cues = Object.values(await saved(page, 'iyun.daf.audio-cues.v1'))[0];
@@ -170,7 +182,12 @@ try {
     fs.writeFileSync(bad, 'not audio');
     await page.setInputFiles('.audio-sync input[type=file]', bad);
     await page.waitForFunction(() => /does not look like an audio file|cannot play/.test(document.querySelector('.audio-sync .ws-status').textContent));
-    ok('a file that is not audio is explained', true);
+    ok(
+      'a file that is not audio is explained',
+      /does not look like an audio file|cannot play/.test(
+        await page.textContent('.audio-sync .ws-status')
+      )
+    );
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
@@ -237,7 +254,10 @@ try {
     ok('a slow question can be cancelled, and is not saved', (await page.locator('#chipusHost .chipus-turn').count()) === 2);
     await ask('fail please');
     await page.waitForFunction(() => /unavailable/.test(document.querySelector('#chipusHost .ws-status').textContent));
-    ok('an error is shown in words', true);
+    ok(
+      'an error is shown in words',
+      /unavailable/.test(await page.textContent('#chipusHost .ws-status'))
+    );
     const stored = JSON.stringify(await saved(page, 'iyun.golem.v1'));
     ok('the conversation is saved on this device', stored.includes('Answer to: Who is the first speaker?'));
     await page.evaluate(() => {
@@ -314,7 +334,10 @@ try {
     fs.writeFileSync(bad, JSON.stringify({ app: 'something-else' }));
     await page.setInputFiles(section + ' input[type=file]', bad);
     await page.waitForFunction(() => /not an Iyun layout/.test(document.querySelector('.reader-workspace-settings .ws-status').textContent));
-    ok('a file that is not a layout is refused', true);
+    ok(
+      'a file that is not a layout is refused',
+      /not an Iyun layout/.test(await page.textContent('.reader-workspace-settings .ws-status'))
+    );
     fs.writeFileSync(bad, JSON.stringify({ app: 'iyun-workspace', version: 1, settings: { width: 99999, side: 'left', pins: ['nope', 'markup'], shortcuts: { markup: '!!' } } }));
     await page.setInputFiles(section + ' input[type=file]', bad);
     await page.waitForFunction(() => /imported/.test(document.querySelector('.reader-workspace-settings .ws-status').textContent));

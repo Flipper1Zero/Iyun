@@ -201,9 +201,13 @@ try {
   await idle.click('.stack-card[data-depth="0"] .stack-hit');
   await idle.waitForFunction(() => window.IYUN_LIB.books.has('Genesis'));
   await idle.waitForFunction(() => document.querySelectorAll('.chumash-he .vnum').length >= 3);
-  ok('selected preview still loads real Chumash text',true);
+  ok(
+    'selected preview still loads real Chumash text',
+    (await idle.locator('.chumash-he .vnum').count()) >= 3 &&
+      (await idle.textContent('.chumash-he')).length > 30
+  );
   await idle.close();
-  ok('the daf shows real text from the library', true);
+  ok('the daf shows real text from the library', (await page.textContent('.daf-gem p')).length > 120);
   await page.click('.stack-card[data-depth="0"] .stack-hit');
   await page.waitForTimeout(700);
   ok('the Chumash card shows Hebrew with verse numbers beside the translation', (await page.locator('.chumash-he .vnum').count()) >= 3 && (await page.locator('.chumash-en p').count()) >= 3);
@@ -270,7 +274,7 @@ try {
   const leaving = await page.evaluate(() => { const d = document.getElementById('settingsDialog'); return d.open && d.classList.contains('closing') && d.getAnimations().length > 0; });
   ok('pressing X slides it out first, it is still on screen for a moment', leaving);
   await page.waitForFunction(() => !document.getElementById('settingsDialog').open, null, { timeout: 3000 });
-  ok('and then it is closed', true);
+  ok('and then it is closed', !(await page.evaluate(() => document.getElementById('settingsDialog').open)));
   await page.click('.foot [data-iy-appearance]');
   await page.waitForSelector('#settingsDialog[open]');
   await page.waitForTimeout(600);

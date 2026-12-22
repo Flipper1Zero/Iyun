@@ -164,7 +164,14 @@ else {
     const u = await signup(base, 'wmig');
     await populate(u);
     const before = await u.call('GET', 'notes');
-    ok('worker: the old worker code path works without the table for plain state saves', true);
+    const oldState = await stateOf(u);
+    ok(
+      'worker: the old worker code path works without the table for plain state saves',
+      JSON.stringify(oldState[DAF]) === JSON.stringify(legacy[DAF]) &&
+        oldState[BK] === legacy[BK] &&
+        oldState[BKW] === legacy[BKW] &&
+        oldState[PN]['2a'].length === 2
+    );
     ok('worker: asking for notes before the migration fails loudly, not with empty data', before.status >= 500 || (before.json.items || []).length === 7);
     r = run(['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', dir]);
     ok('worker: 0013 applies to the populated database', r.status === 0 && /0013_user_notes/.test(r.stdout + r.stderr), (r.stdout + r.stderr).slice(-200));

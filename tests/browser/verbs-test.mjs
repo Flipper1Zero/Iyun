@@ -68,7 +68,11 @@ try {
         null,
         { timeout: 15000 }
       );
-      ok('a book without grammar data says so instead of showing nothing', true);
+      ok(
+        'a book without grammar data says so instead of showing nothing',
+        /not available/.test(await page.textContent('#drill-status')) &&
+          (await page.locator('.drill-choice').count()) === 0
+      );
       ok('no script errors when the data is missing', errors.length === 0, errors.join(' | '));
       await ctx.close();
       continue;
