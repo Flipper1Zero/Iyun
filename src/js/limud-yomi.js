@@ -62,6 +62,10 @@
     var m = /^(.*?)\s+(\d+)[ab]?$/.exec(ref);
     return m ? 'gemara.html?tractate=' + encodeURIComponent(m[1]) + '&daf=' + m[2] + 'a' : '';
   }
+  function parsha(c) {
+    var s = new Date(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + ((6 - c.date.getDay() + 7) % 7));
+    return c.cal && c.cal.parasha && c.cal.parasha[iso(s)];
+  }
   var ROWS = [
     ['Daf Yomi', 'One daf a day through the Bavli', 'daf', 'Daily', function (c) {
       var ref = c.cal && c.cal.daf && c.cal.daf[c.index];
@@ -112,11 +116,15 @@
     ['Halacha Yomit', 'Shulchan Arukh, a few sif’im a day', 'scale', 'Daily', fromCal('halakhahYomit')],
     ['Aruch HaShulchan Yomi', 'Aruch HaShulchan, a section a day', 'table', 'Daily', fromCal('arukhHaShulchan')],
     ['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', 'candle', 'Daily', fromCal('tanya')],
-  ];
-  // Chabad's own study pages are links out: Iyun does not copy their texts
-  var CHABAD = [
-    ['Chabad Daily Study', 'On Chabad.org ↗', 'menorah', 'Daily', 'https://www.chabad.org/dailystudy/default.asp'],
-    ['What is Chitas?', 'On Chabad.org ↗', 'question', 'Guide', 'https://www.chabad.org/library/article_cdo/aid/6031317/jewish/What-Is-Chitas-The-Daily-Study-Program.htm'],
+    ['Rashi on the Parsha', 'Chumash with Rashi: Rashi on the weekly portion, from its first chapter', 'rashi', 'Weekly', function (c) {
+      var p = parsha(c),
+        m = p && /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):/.exec(p.ref || '');
+      return m ? { text: 'Rashi on ' + (p.name || m[1]), url: reader('Rashi on ' + m[1], 'Commentaries', 'Tanach', m[2]) } : null;
+    }],
+    ['Shnayim Mikra', 'The weekly portion twice, with Onkelos once', 'twice', 'Weekly', function (c) {
+      var p = parsha(c);
+      return p ? { text: p.name || p.ref, url: 'daf-yomi.html#shnayimMikra' } : null;
+    }],
   ];
   function svg(cls, id) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -166,12 +174,6 @@
       var c = card(r[0], r[2], r[3], got && spell(got.text) + (away ? ' · on Sefaria ↗' : ''), got && got.url, i);
       if (away) c.rel = 'noopener';
       c.title = r[1];
-      grid.appendChild(c);
-    });
-    CHABAD.forEach(function (r, i) {
-      var c = card(r[0], r[2], r[3], r[1], r[4], ROWS.length + i);
-      c.classList.add('limud-out');
-      c.rel = 'noopener';
       grid.appendChild(c);
     });
     // the count is read out to a screen reader, and is only shown when something is wrong

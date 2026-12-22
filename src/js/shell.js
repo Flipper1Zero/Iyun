@@ -240,8 +240,10 @@
     '<symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>' +
     '<symbol id="icon-table" viewBox="0 0 24 24"><path d="M2 11h20M4 11v10M20 11v10M4 15h16M8 11V8a2 2 0 0 1 4 0v3M15 11V6M13.500 6h3"/></symbol>' +
     '<symbol id="icon-candle" viewBox="0 0 24 24"><path d="M12 2c2 2.500 3 4 3 5.500a3 3 0 0 1-6 0C9 6 10 4.500 12 2zM12 10.500V12M9 12h6v9H9zM6 21h12"/></symbol>' +
-    '<symbol id="icon-menorah" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M12 17 3 6M12 17l9-11M12 14 6 6M12 14l6-8M12 11 9 6M12 11l3-5"/></symbol>' +
-    '<symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700M12 16.500v.500"/></symbol>' +
+    // a verse with the commentary beneath it
+    '<symbol id="icon-rashi" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 7.500h10M7 11h10M4 13.500h16M7 16h4M13 16h4M7 18.500h4M13 18.500h4"/></symbol>' +
+    // two readings and one
+    '<symbol id="icon-twice" viewBox="0 0 24 24"><path d="M3 5h6v14H3zM9 5h6v14H9zM17 8h4v8h-4zM5 9h2M5 12h2M11 9h2M11 12h2"/></symbol>' +
     '<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
     '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
     '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
