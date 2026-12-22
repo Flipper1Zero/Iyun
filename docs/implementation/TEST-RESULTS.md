@@ -56,3 +56,4 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |
+| 2026-12-21 | `npm run test:api` (Node server) / `test:isolation` / `test:chazarah` / `test:tools` new group checks | 236/236, 87/87, 57/57, 5/5 new (tools 71/75 overall) | HANDOFF bug sweep: account deletion events, `.guest` spill restore, local group daf id; tools-test's 4 failures are old ones needing built library text data |

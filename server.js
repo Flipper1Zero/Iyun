@@ -729,6 +729,23 @@ async function deleteAccount(req, res, u) {
     actual = (await scrypt(String(d.password || ''), row.salt, 64)).toString('hex');
   if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(row.hash, 'hex')))
     return error(res, 401, 'Password is incorrect.');
+  // find who to tell before the rows go: owned groups are removed, and groups the account joined lose a member
+  const owned = db.prepare('SELECT id FROM rooms WHERE owner_id=?').all(u.id).map((x) => x.id),
+    ownedMates = [],
+    leftMates = [];
+  owned.forEach((rid) =>
+    roomUsers(rid).forEach((x) => {
+      if (x !== u.id) ownedMates.push([x, rid]);
+    })
+  );
+  db.prepare('SELECT room_id FROM room_members WHERE user_id=?').all(u.id)
+    .map((x) => x.room_id)
+    .filter((rid) => !owned.includes(rid))
+    .forEach((rid) =>
+      roomUsers(rid).forEach((x) => {
+        if (x !== u.id) leftMates.push([x, rid]);
+      })
+    );
   // messages and owned groups do not cascade from the user row, so remove them by hand
   inTransaction(() => {
     // their reports go too, and the reported sheets get their count back
@@ -740,6 +757,8 @@ async function deleteAccount(req, res, u) {
     db.prepare('DELETE FROM rooms WHERE owner_id=?').run(u.id);
     db.prepare('DELETE FROM users WHERE id=?').run(u.id);
   });
+  ownedMates.forEach(([x, rid]) => emit(x, 'roomgone', { roomId: rid }));
+  leftMates.forEach(([x, rid]) => emit(x, 'roomchange', { roomId: rid }));
   return send(res, 200, { ok: true }, { 'set-cookie': CLEAR_SESSION_COOKIE });
 }
 
