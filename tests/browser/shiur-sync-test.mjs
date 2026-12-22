@@ -37,7 +37,8 @@ t += 6; const second = t; read(B, 14, 30);
 const LENGTH = Math.ceil(t) + 3, shiur = wav(LENGTH), transcript = path.join(data, 'words.json');
 fs.writeFileSync(transcript, JSON.stringify({ words: heard }));
 
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+// a Chromium switch; WebKit refuses to start when given it
+const browser = await chromium.launch({ args: chromium.name() === 'webkit' ? [] : ['--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
 async function open(ctx, daf = '14b') {
   const page = await ctx.newPage();
