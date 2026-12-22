@@ -227,6 +227,14 @@
     '<symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
     '<symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
     '<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
+    '<symbol id="icon-daf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 18h4"/></symbol>' +
+    '<symbol id="icon-amud" viewBox="0 0 24 24"><path d="M8 3h8v18H8zM10.5 7h3M10.5 11h3M10.5 15h3"/></symbol>' +
+    '<symbol id="icon-arch" viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M2 21h20M9 21v-6a3 3 0 0 1 6 0v6"/></symbol>' +
+    '<symbol id="icon-lyre" viewBox="0 0 24 24"><path d="M6 4c0 8 2 12 6 12s6-4 6-12M12 4v12M9 4v10M15 4v10M12 16v5M9 21h6"/></symbol>' +
+    '<symbol id="icon-tablet" viewBox="0 0 24 24"><path d="M5 5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2v16H5zM9 9h6M9 13h6M9 17h6"/></symbol>' +
+    '<symbol id="icon-tablet1" viewBox="0 0 24 24"><path d="M5 5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2v16H5zM10 10l2-2v9"/></symbol>' +
+    '<symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>' +
+    '<symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>' +
     '<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
     '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
     '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +
