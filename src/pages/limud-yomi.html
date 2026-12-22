@@ -33,36 +33,17 @@
       <header class="tools-hero">
         <div class="shell">
           <h1>Limud Yomi</h1>
-          <p>Every daily learning cycle in one place, for the day you choose. Where Iyun has the text, the portion opens in the reader.</p>
         </div>
       </header>
       <div class="shell">
         <div class="limud-day">
-          <button class="btn secondary" id="ldPrev" type="button" aria-label="Previous day">←</button>
-          <strong id="ldDate" aria-live="polite"></strong>
-          <button class="btn secondary" id="ldNext" type="button" aria-label="Next day">→</button>
-          <button class="btn secondary" id="ldToday" type="button">Today</button>
-          <span id="ldStatus" class="small muted" role="status" aria-live="polite" data-loading>Loading the calendar…</span>
+          <button class="limud-step" id="ldPrev" type="button" aria-label="Previous day"><svg aria-hidden="true" class="back"><use href="#icon-chev" /></svg></button>
+          <div id="ldDate" class="limud-date" aria-live="polite"><strong id="ldDay"></strong><span id="ldHebrew"></span></div>
+          <button class="limud-step" id="ldNext" type="button" aria-label="Next day"><svg aria-hidden="true"><use href="#icon-chev" /></svg></button>
+          <button class="limud-today" id="ldToday" type="button">Today</button>
         </div>
-        <div id="ldGroups"></div>
-        <section class="section limud-group" id="ldChabad" aria-labelledby="ldChabadH">
-          <div class="section-head"><h2 id="ldChabadH">Chitas and Chabad</h2></div>
-          <p class="tools-lead">Chabad.org holds the texts and the day-by-day assignments, so Iyun links to them and does not copy them.</p>
-          <div class="limud-grid" id="ldChabadList">
-            <a class="daily-item limud-card" href="https://www.chabad.org/dailystudy/default.asp" rel="noopener">
-              <div class="meta"><svg class="cycle-icon" aria-hidden="true"><use href="#icon-globe" /></svg><span>Chabad.org</span></div>
-              <h3>Daily study</h3>
-              <p class="limud-ref">Chumash with Rashi, Tehillim, Tanya and Rambam</p>
-              <svg class="arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
-            </a>
-            <a class="daily-item limud-card" href="https://www.chabad.org/library/article_cdo/aid/6031317/jewish/What-Is-Chitas-The-Daily-Study-Program.htm" rel="noopener">
-              <div class="meta"><svg class="cycle-icon" aria-hidden="true"><use href="#icon-flame" /></svg><span>Chabad.org</span></div>
-              <h3>What is Chitas?</h3>
-              <p class="limud-ref">The daily study program, explained</p>
-              <svg class="arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
-            </a>
-          </div>
-        </section>
+        <p id="ldStatus" class="visually-hidden" role="status" aria-live="polite" data-loading>Loading the calendar…</p>
+        <div class="limud-grid" id="ldGroups"></div>
         <p class="small muted limud-sources">
           Sources: <a href="https://developers.sefaria.org/reference/get-calendars" rel="noopener">Sefaria calendar</a>
           for the cycles it publishes; Nach Yomi, Amud Yomi and monthly Tehillim are worked out here
