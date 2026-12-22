@@ -193,12 +193,23 @@
       }
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
-      $('bookText').textContent =
-        navigator.onLine === false
+      // a title the site does not carry (withheld for rights, or not in the open library) is not a connection problem, so it says so and offers no retry
+      const notCarried = e && e.message === NOT_IN_LIBRARY;
+      $('bookText').textContent = notCarried
+        ? NOT_IN_LIBRARY + ' Nothing is wrong with your connection.'
+        : navigator.onLine === false
           ? 'You are offline and this book is not saved on this device yet. When you are back online, open it once and it will work offline from then on.'
           : 'This book could not be loaded. Check your connection and try again.';
       $('sourceInfo').textContent = '';
       $('reference').textContent = '';
+      if (notCarried) {
+        const back = document.createElement('a');
+        back.href = 'index.html';
+        back.textContent = ' Back to the library.';
+        $('bookText').append(back);
+        console.warn('book load failed:', e.message);
+        return;
+      }
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.className = 'retry';
