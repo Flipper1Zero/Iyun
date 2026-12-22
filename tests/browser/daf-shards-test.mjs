@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {freePort} from '../../scripts/lib/free-port.mjs';
+// loaded with require, so scripts/maintenance/use-browser.cjs can swap the engine (it cannot reach a static import)
+const {chromium}=createRequire(import.meta.url)('playwright');
 const port=await freePort(), base='http://127.0.0.1:'+port;
 const data=fs.mkdtempSync(path.join(os.tmpdir(),'iyun-shards-'));
 const server=spawn(process.execPath,['server.js'],{env:{...process.env,PORT:String(port),HOST:'127.0.0.1',IYUN_SERVE_DIST:'1',IYUN_DATA_DIR:data},stdio:'ignore'});
