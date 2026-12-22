@@ -3,6 +3,7 @@ import progress from '../src/js/progress.js';
 import itemMerge from '../src/js/item-merge.js';
 import notesStore from './notes-store.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
+import { listenStatus, listen } from './listen.js';
 import budget from './ai-budget.js';
 import stateKeys from './state-keys.js';
 import reviewAccess from './review-access.js';
@@ -303,6 +304,7 @@ async function api(req, env) {
       coTeachers: env.CO_TEACHERS_ENABLED === '1',
       grades: env.GRADES_ENABLED === '1',
     });
+  if (p === '/api/listen' && m === 'GET') return json(200, { enabled: listenStatus(env) });
   if (p === '/api/auth/me' && m === 'GET') return json(200, { user: await currentUser(env, req) });
   if (p === '/api/auth/signup' && m === 'POST') {
     if (await limited(env, req, 'auth')) return fail(429, 'Try again shortly.');
@@ -1446,6 +1448,11 @@ async function api(req, env) {
       return fail(400, 'Invalid passage.');
     await emit(env, u.id, 'live', { ref, segment });
     return json(200, { ok: true });
+  }
+  // turns a short piece of a shiur into timed words, off unless LISTEN_ENABLED is 1 and the AI binding exists
+  if (p === '/api/listen' && m === 'POST') {
+    const r = await listen(env, req, u.id);
+    return r.words ? json(200, { words: r.words }) : fail(r.status, r.message);
   }
   // optional ai answer about a passage, off unless OPENAI_API_KEY is set
   if (p === '/api/ai' && m === 'POST') {

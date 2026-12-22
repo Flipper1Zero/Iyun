@@ -64,9 +64,13 @@
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
+  // without a daf in the link, open this tractate where it was left (reader-keep-place.js keeps it per tractate)
+  var placeId = 'daf:' + (window.IYUN_TRACTATE || 'Berakhot');
+  var savedPlace = !requestedDaf && window.IYUN_PLACE ? window.IYUN_PLACE.get(placeId) : null;
+  var wantDaf = requestedDaf || (savedPlace ? (window.IYUN_DAF_PREFIX || '') + savedPlace.ref : prefs.curDaf);
   var curIdx = 0;
   for (var _i = 0; _i < DAFS.length; _i++) {
-    if (DAFS[_i].id === (requestedDaf || prefs.curDaf)) {
+    if (DAFS[_i].id === wantDaf) {
       curIdx = _i;
       break;
     }
@@ -244,20 +248,24 @@
   var excludedKeys = {}; // words a preset range leaves out of the displayed text
   var activeRangeId = null;
   var selectedRangeIds = [];
-  function tokenize() {
-    tokens = [];
-    var m = (D.mishnah || '').trim() ? D.mishnah.trim().split(/\s+/) : [];
-    var fw = D.perekFirstWord ? strip(D.perekFirstWord) : null;
+  function tokensOf(d) {
+    var list = [];
+    var m = (d.mishnah || '').trim() ? d.mishnah.trim().split(/\s+/) : [];
+    var fw = d.perekFirstWord ? strip(d.perekFirstWord) : null;
     if (fw && m.length && strip(m[0]).replace(/[.?,:]/g, '') === fw) m = m.slice(1); // the ornament already shows this word
     m.forEach(function (w, i) {
-      tokens.push({ key: 'm' + i, h: w, seg: 'm' });
+      list.push({ key: 'm' + i, h: w, seg: 'm' });
     });
-    D.gemara
+    d.gemara
       .trim()
       .split(/\s+/)
       .forEach(function (w, i) {
-        tokens.push({ key: 'g' + i, h: w, seg: 'g' });
+        list.push({ key: 'g' + i, h: w, seg: 'g' });
       });
+    return list;
+  }
+  function tokenize() {
+    tokens = tokensOf(D);
   }
 
   function buildRangeLookup() {
@@ -1304,6 +1312,14 @@
       focusedWord = key;
       renderXlation(false);
     }
+  });
+  // words are not tab stops (a daf has hundreds), so in words mode the arrows pick the word and enter does what a tap on it does: mark it, highlight it or show its phrase
+  R.colMain.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target !== R.colMain || prefs.navMode !== 'words') return;
+    var w = R.colMain.querySelector('.w.xl-active');
+    if (!w) return;
+    e.preventDefault();
+    w.click();
   });
   function chooseMode(mode) {
     prefs.mode = mode;
@@ -2835,7 +2851,7 @@
     });
 
   document.addEventListener('keydown', function (e) {
-    var typing = /input|textarea|select/i.test(e.target.tagName || '');
+    var typing = /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       openSearch();
@@ -2860,7 +2876,9 @@
         return;
       }
     }
-    if (typing) return;
+    // alt+left is the browser's back, ctrl+b its bookmarks and so on, so a held modifier is never a reader key, and nothing behind an open modal dialog moves
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
       if (R.dafJump) {
         e.preventDefault();
@@ -2876,7 +2894,7 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
-    else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    else if (e.key === 's' || e.key === 'S') {
       e.preventDefault();
       toggleMarkbar(!prefs.markbarOpen, true);
     }
@@ -2949,6 +2967,24 @@
       renderDaf();
     });
   }
+  if (window.IYUN_PLACE) {
+    window.IYUN_PLACE.track(function () {
+      return { id: placeId, ref: D.dafEn, seg: prefs.xi };
+    });
+    var back =
+      savedPlace && savedPlace.ref === D.dafEn && !(sharedPhrase > 0) && !requestedSearch && !requestedFind
+        ? savedPlace
+        : null;
+    if (back && back.seg > 0 && back.seg < D.translations.length) {
+      prefs.xi = back.seg;
+      renderXlation(!back.word);
+    }
+    window.IYUN_PLACE.settle(back && back.word);
+    window.addEventListener('iyun:daf', window.IYUN_PLACE.changed);
+    R.xlation.addEventListener('click', window.IYUN_PLACE.changed);
+    R.colMain.addEventListener('click', window.IYUN_PLACE.changed);
+    document.addEventListener('keydown', window.IYUN_PLACE.changed);
+  }
   window.IYUN_READER = {
     daf: function () {
       return D;
@@ -2965,6 +3001,29 @@
         tokens.filter(function (tk) {
           return tk.key === key;
         })[0] || null
+      );
+    },
+    // every amud in this tractate, and the words of one of them whether or not it is the one on screen
+    dapim: function () {
+      return DAFS.map(function (d) {
+        return d.dafEn;
+      });
+    },
+    words: function (dafEn) {
+      var n = DAFS.findIndex(function (d) {
+        return d.dafEn === dafEn;
+      });
+      if (n < 0) return Promise.reject(new Error('No such daf'));
+      return Promise.resolve(dafStore ? dafStore.ensure(n) : null).then(function () {
+        return tokensOf(DAFS[n]);
+      });
+    },
+    // the phrase a word belongs to, -1 when it has none
+    phraseOf: function (key) {
+      return translationIndexAt(
+        tokens.findIndex(function (tk) {
+          return tk.key === key;
+        })
       );
     },
     // resolves true after opening the daf; false when missing or superseded

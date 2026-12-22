@@ -174,6 +174,8 @@ const jsFiles = Object.freeze([
   'shell.js',
   'shiur-pointer.js',
   'shiur-room.js',
+  'shiur-match.js',
+  'shiur-sync.js',
   'shiur.js',
   'site.js',
   'study-tools.js',
