@@ -8,6 +8,7 @@ const http = require('node:http'),
 const { promisify } = require('node:util'),
   { DatabaseSync } = require('node:sqlite');
 const { mergeStateValue } = require('./src/js/progress.js');
+const { mergeSave } = require('./src/js/item-merge.js');
 const budget = require('./worker/ai-budget.js');
 const stateKeys = require('./worker/state-keys.js');
 const { isSyncKey, overQuota } = stateKeys;
@@ -997,9 +998,11 @@ async function saveState(req, res, u) {
     .get(u.id, key);
   const full = overQuota(usage || {}, JSON.stringify(d.value).length);
   if (full) return error(res, 413, full);
-  // progress gets merged with the saved copy (see progress.js), everything else is replaced
+  // progress gets merged with the saved copy (see progress.js), marks, collections and the like are joined item by item when the page says what it changed (see item-merge.js), everything else is replaced
   const row = db.prepare('SELECT value FROM user_state WHERE user_id=? AND key=?').get(u.id, key),
-    merged = mergeStateValue(key, row ? JSON.parse(row.value) : null, d.value),
+    saved = row ? JSON.parse(row.value) : null,
+    joined = mergeSave(key, saved, d.value, d.delta),
+    merged = joined ? joined.value : mergeStateValue(key, saved, d.value),
     value = JSON.stringify(merged);
   if (value === undefined || value.length > 150000)
     return error(res, 400, 'State item is too large.');
@@ -1007,7 +1010,7 @@ async function saveState(req, res, u) {
   db.prepare(
     'INSERT INTO user_state(user_id,key,value,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at'
   ).run(u.id, key, value, now);
-  return send(res, 200, { ok: true, updatedAt: now, value: merged });
+  return send(res, 200, { ok: true, updatedAt: now, value: merged, ...(joined ? { merged: true, clashes: joined.clashes } : {}) });
 }
 
 async function createRoom(req, res, u) {
