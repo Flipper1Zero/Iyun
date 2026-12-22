@@ -64,9 +64,13 @@
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
+  // without a daf in the link, open this tractate where it was left (reader-keep-place.js keeps it per tractate)
+  var placeId = 'daf:' + (window.IYUN_TRACTATE || 'Berakhot');
+  var savedPlace = !requestedDaf && window.IYUN_PLACE ? window.IYUN_PLACE.get(placeId) : null;
+  var wantDaf = requestedDaf || (savedPlace ? (window.IYUN_DAF_PREFIX || '') + savedPlace.ref : prefs.curDaf);
   var curIdx = 0;
   for (var _i = 0; _i < DAFS.length; _i++) {
-    if (DAFS[_i].id === (requestedDaf || prefs.curDaf)) {
+    if (DAFS[_i].id === wantDaf) {
       curIdx = _i;
       break;
     }
@@ -2896,6 +2900,24 @@
     document.fonts.ready.then(function () {
       renderDaf();
     });
+  }
+  if (window.IYUN_PLACE) {
+    window.IYUN_PLACE.track(function () {
+      return { id: placeId, ref: D.dafEn, seg: prefs.xi };
+    });
+    var back =
+      savedPlace && savedPlace.ref === D.dafEn && !(sharedPhrase > 0) && !requestedSearch && !requestedFind
+        ? savedPlace
+        : null;
+    if (back && back.seg > 0 && back.seg < D.translations.length) {
+      prefs.xi = back.seg;
+      renderXlation(!back.word);
+    }
+    window.IYUN_PLACE.settle(back && back.word);
+    window.addEventListener('iyun:daf', window.IYUN_PLACE.changed);
+    R.xlation.addEventListener('click', window.IYUN_PLACE.changed);
+    R.colMain.addEventListener('click', window.IYUN_PLACE.changed);
+    document.addEventListener('keydown', window.IYUN_PLACE.changed);
   }
   window.IYUN_READER = {
     daf: function () {

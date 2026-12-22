@@ -373,6 +373,9 @@ jobs:
       - name: Keyboard controls in the daf and book readers
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:reader-keys
+      - name: Each book reopens where it was left
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:reader-place
       - name: Build integrity (sources untouched, checksums, no rights leaks)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
