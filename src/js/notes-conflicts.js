@@ -54,7 +54,7 @@
     if (!list.length) return;
     host.appendChild(el('h2', null, 'Changed on two devices'));
     host.appendChild(el('p', 'small', 'These were changed in different ways on two devices. One version is in use and the other is kept here until you choose.'));
-    list.forEach(function (c, i) {
+    list.forEach(function (c) {
       var card = el('section', 'acct-card nc-clash'),
         status = el('p', 'small'),
         row = el('div', 'nc-versions');
@@ -74,7 +74,7 @@
         var b = el('button', 'btn secondary', button);
         b.type = 'button';
         b.addEventListener('click', function () {
-          C.settleClash(i, use).then(render, function (e) {
+          C.settleClash(c, use).then(render, function (e) {
             say(status, (e && e.message) || 'Could not save.', true);
           });
         });

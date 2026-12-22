@@ -42,7 +42,8 @@ const HL = 'iyun.daf.highlights.v1',
 const context = () => browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
 async function open(ctx, url) {
   const p = await ctx.newPage();
-  p.on('pageerror', (e) => errors.push(url + ': ' + e.message));
+  // WebKit reports a request cut off on purpose (the lost answer below) or by a reload as a page error, that is not a script error
+  p.on('pageerror', (e) => /due to access control checks/.test(e.message) || errors.push(url + ': ' + e.message));
   p.on('dialog', (d) => d.accept());
   await p.goto(BASE + url);
   if (url === DAF) await p.waitForSelector('#colMain .w', { state: 'attached', timeout: 30000 });
@@ -50,7 +51,11 @@ async function open(ctx, url) {
   await p.evaluate(() => window.IYUN_CLOUD && window.IYUN_CLOUD.ready);
   return p;
 }
-const get = (p, k) => p.evaluate((x) => JSON.parse(localStorage.getItem(x) || 'null'), k);
+// Firefox and WebKit show one tab's write to another a moment later, so a value is read after a short pause
+const get = async (p, k) => {
+  await p.waitForTimeout(120);
+  return p.evaluate((x) => JSON.parse(localStorage.getItem(x) || 'null'), k);
+};
 const type = (p, sel, text) => p.evaluate(([s, t]) => {
   const e = typeof s === 'string' ? document.querySelector(s) : null;
   e.value = t;
@@ -172,14 +177,19 @@ try {
     await pause(a);
     ok('words highlighted in two tabs are both kept', !!(await get(a, HL))['2a'][await key(1)] && !!(await get(a, HL))['2a'][await key(4)], JSON.stringify(await get(a, HL)));
     ok('and both show in the first tab', await a.evaluate(() => { const w = document.querySelectorAll('#colMain .w'); return !!w[1].dataset.hl && !!w[4].dataset.hl; }));
+    // a category neither word has from the daf's own markup, so a mark can only come from these taps
+    const seeded = (await get(a, MK) || {})['2a'] || {},
+      had = [seeded[await key(6)], seeded[await key(8)]];
+    const cat = await a.evaluate((l) => [...document.querySelectorAll('.mb-cat')].map((c) => c.dataset.cat).reverse().find((c) => !l.includes(c)) || '', had);
+    ok('a mark category these words do not have is there to test with', !!cat);
     for (const p of [a, b]) {
       await click(p, '#hlBar .hl-btn');
-      await p.evaluate(() => document.querySelector('.mb-cat').click());
+      await click(p, '.mb-cat[data-cat="' + cat + '"]');
     }
     await word(a, 6);
     await word(b, 8);
     const mk = (await get(a, MK) || {})['2a'] || {};
-    ok('words marked in two tabs are both kept', !!mk[await key(6)] && !!mk[await key(8)], JSON.stringify(mk).slice(0, 200));
+    ok('words marked in two tabs are both kept', mk[await key(6)] === cat && mk[await key(8)] === cat, cat + ' ' + mk[await key(6)] + ' ' + mk[await key(8)]);
     const tool = (p) => p.evaluate(() => document.querySelector('[data-workspace-tool="collections"]').click());
     const save = (p, n) => p.evaluate((x) => {
       const box = document.querySelector('#toolContent');

@@ -138,13 +138,13 @@ jobs:
       - name: Local Worker and R2 release checks
         run: node tests/integration/worker-release-test.mjs
       - name: Notes sync rules and engine
-        run: npm run test:notes-sync
+        run: npm run test:notes-sync && npm run test:item-merge
       - name: Sheet question names on the worker
         run: npm run test:worker-sheet-questions
       - name: Who may do what on the worker, signed out, outsider, student, teacher
         run: npm run test:worker-auth
       - name: Notes sync on the worker
-        run: npm run test:worker-notes
+        run: npm run test:worker-notes && npm run test:state-merge
       - name: Existing notes move to per-note sync and back (node and worker)
         run: npm run test:notes-migration
       - name: Related sources (links to shards)
@@ -481,7 +481,7 @@ jobs:
       - name: Account dialog and page, contact page
         run: npm run test:account
       - name: Notes sync between devices and tabs
-        run: npm run test:notes-sync-ui
+        run: npm run test:notes-sync-ui && npm run test:sync-merge
       - name: Reference resolver in the site search
         run: npm run test:ref-nav
       - name: Reader opens offline on a first visit

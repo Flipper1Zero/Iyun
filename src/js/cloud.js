@@ -150,8 +150,10 @@
   }
   cloud.itemClashes = loadClashes;
   // the reader looked at a clash: take the version that was not used, or leave things as they are
-  cloud.settleClash = async (index, useOther) => {
+  cloud.settleClash = async (shown, useOther) => {
+    // found by what it is and not by its place, another tab may have settled one meanwhile
     const list = loadClashes(),
+      index = list.findIndex((x) => JSON.stringify(x) === JSON.stringify(shown)),
       c = list[index];
     if (!c) return;
     if (useOther) {
