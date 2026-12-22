@@ -57,6 +57,18 @@
       return c.id === id;
     })[0];
   }
+  // marks saved by another tab are read again before a change here, so neither tab replaces the other's
+  function freshMarks() {
+    state.marks = load(LS_MARKS, state.marks) || state.marks;
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== LS_MARKS) return;
+    state.marks = load(LS_MARKS, {}) || {};
+    renderText();
+    setViz(state.viz);
+    renderSwatches();
+    renderMap();
+  });
   function marksForPalette() {
     if (!state.marks[state.paletteId]) state.marks[state.paletteId] = {};
     return state.marks[state.paletteId];
@@ -232,6 +244,7 @@
   // clicking a word applies the armed color or the eraser, clicking it again with the same color removes it
   function applyToWord(w) {
     var key = w.dataset.key;
+    freshMarks();
     var marks = marksForPalette();
     if (state.eraser) {
       delete marks[key];
@@ -352,6 +365,7 @@
   });
   refs.clearBtn.addEventListener('click', function () {
     if (!confirm('Clear all marks for the "' + palette().name + '" palette?')) return;
+    freshMarks();
     state.marks[state.paletteId] = {};
     save(LS_MARKS, state.marks);
     renderText();

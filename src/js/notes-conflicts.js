@@ -31,13 +31,77 @@
     node.textContent = msg;
     node.classList.toggle('is-bad', !!bad);
   }
+  // what a mark, highlight or other small item is, in words
+  var KINDS = {
+    'iyun.daf.highlights.v1': 'Highlight', 'iyun.daf.marks.v4': 'Mark', 'iyun.daf.punctuation.v1': 'Punctuation', 'iyun.marks.v1': 'Mark', 'iyun.notes.organize.v1': 'Folder and tags',
+    'iyun.sheet.title': 'Sheet draft title', 'iyun.write.doc': 'Sheet in the writing page',
+  };
+  var BOOK_KINDS = { marks: 'Mark', punctuation: 'Punctuation', chavruta: 'Chavruta draft' };
+  function clashTitle(c) {
+    var b = /^iyun\.book\.(.+)\.([^.]+)\.([a-z]+)$/.exec(c.key);
+    if (b) return (BOOK_KINDS[b[3]] || 'Saved item') + ', ' + b[1] + ' ' + b[2] + (c.id ? ', line ' + (Number(c.id.split(':')[0]) + 1) + ' word ' + (Number(c.id.split(':')[1]) + 1) : '');
+    var where = c.id.split('\n');
+    if (/^iyun\.daf\./.test(c.key)) return (KINDS[c.key] || 'Saved item') + ', ' + title({ id: 'daf:' + where[0] }, []).replace('Daf note, ', '') + (where[1] ? ', word ' + (Number(where[1].slice(1)) + 1) : '');
+    return (KINDS[c.key] || 'Saved item') + (c.id ? ', ' + c.id.replace(/^iyun\.(book|daf)\./, '').replace(/[\n#]/g, ' ') : '');
+  }
+  function clashText(v) {
+    if (typeof v === 'string') return v;
+    if (v && typeof v === 'object' && Array.isArray(v.blocks)) return [v.title].concat(v.blocks.map(function (b) { return b && (b.text || b.ref || b.he || ''); })).filter(Boolean).join('\n');
+    if (v && typeof v === 'object' && Array.isArray(v.tags)) return [v.folder].concat(v.tags).filter(Boolean).join(', ') || '(none)';
+    return v == null ? '(cleared)' : JSON.stringify(v);
+  }
+  function renderClashes(list) {
+    if (!list.length) return;
+    host.appendChild(el('h2', null, 'Changed on two devices'));
+    host.appendChild(el('p', 'small', 'These were changed in different ways on two devices. One version is in use and the other is kept here until you choose.'));
+    list.forEach(function (c) {
+      var card = el('section', 'acct-card nc-clash'),
+        status = el('p', 'small'),
+        row = el('div', 'nc-versions');
+      status.setAttribute('role', 'status');
+      card.appendChild(el('h3', null, clashTitle(c)));
+      function version(label, gone, value, button, use) {
+        var box = el('div', 'nc-version');
+        box.appendChild(el('h4', null, label));
+        var text = gone ? 'Removed.' : clashText(value),
+          show = el(text.length > 60 || text.indexOf('\n') >= 0 ? 'textarea' : 'p', null, text);
+        if (show.tagName === 'TEXTAREA') {
+          show.readOnly = true;
+          show.rows = 6;
+          show.setAttribute('aria-label', label);
+        } else show.dir = 'auto';
+        box.appendChild(show);
+        var b = el('button', 'btn secondary', button);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          C.settleClash(c, use).then(render, function (e) {
+            say(status, (e && e.message) || 'Could not save.', true);
+          });
+        });
+        box.appendChild(b);
+        row.appendChild(box);
+      }
+      version('In use', false, c.kept, 'Keep this one', false);
+      version('The other version', !('other' in c), c.other, 'other' in c ? 'Use this one instead' : 'Remove it', true);
+      card.append(row, status);
+      host.appendChild(card);
+    });
+  }
   function render() {
-    var list = [];
+    var list = [],
+      clashes = [];
     try {
       list = C.noteConflicts();
     } catch (e) {}
+    try {
+      clashes = C.itemClashes();
+    } catch (e) {}
     host.textContent = '';
-    host.hidden = !list.length;
+    host.hidden = !list.length && !clashes.length;
+    renderNoteConflicts(list);
+    renderClashes(clashes);
+  }
+  function renderNoteConflicts(list) {
     if (!list.length) return;
     host.appendChild(el('h2', null, 'Notes that need a decision'));
     host.appendChild(el('p', 'small', 'These notes were changed on two devices at the same time. Both versions are kept until you choose. Nothing is lost while you decide.'));
