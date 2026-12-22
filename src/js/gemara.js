@@ -236,20 +236,24 @@
   var excludedKeys = {}; // words a preset range leaves out of the displayed text
   var activeRangeId = null;
   var selectedRangeIds = [];
-  function tokenize() {
-    tokens = [];
-    var m = (D.mishnah || '').trim() ? D.mishnah.trim().split(/\s+/) : [];
-    var fw = D.perekFirstWord ? strip(D.perekFirstWord) : null;
+  function tokensOf(d) {
+    var list = [];
+    var m = (d.mishnah || '').trim() ? d.mishnah.trim().split(/\s+/) : [];
+    var fw = d.perekFirstWord ? strip(d.perekFirstWord) : null;
     if (fw && m.length && strip(m[0]).replace(/[.?,:]/g, '') === fw) m = m.slice(1); // the ornament already shows this word
     m.forEach(function (w, i) {
-      tokens.push({ key: 'm' + i, h: w, seg: 'm' });
+      list.push({ key: 'm' + i, h: w, seg: 'm' });
     });
-    D.gemara
+    d.gemara
       .trim()
       .split(/\s+/)
       .forEach(function (w, i) {
-        tokens.push({ key: 'g' + i, h: w, seg: 'g' });
+        list.push({ key: 'g' + i, h: w, seg: 'g' });
       });
+    return list;
+  }
+  function tokenize() {
+    tokens = tokensOf(D);
   }
 
   function buildRangeLookup() {
@@ -2903,6 +2907,29 @@
         tokens.filter(function (tk) {
           return tk.key === key;
         })[0] || null
+      );
+    },
+    // every amud in this tractate, and the words of one of them whether or not it is the one on screen
+    dapim: function () {
+      return DAFS.map(function (d) {
+        return d.dafEn;
+      });
+    },
+    words: function (dafEn) {
+      var n = DAFS.findIndex(function (d) {
+        return d.dafEn === dafEn;
+      });
+      if (n < 0) return Promise.reject(new Error('No such daf'));
+      return Promise.resolve(dafStore ? dafStore.ensure(n) : null).then(function () {
+        return tokensOf(DAFS[n]);
+      });
+    },
+    // the phrase a word belongs to, -1 when it has none
+    phraseOf: function (key) {
+      return translationIndexAt(
+        tokens.findIndex(function (tk) {
+          return tk.key === key;
+        })
       );
     },
     // resolves true after opening the daf; false when missing or superseded
