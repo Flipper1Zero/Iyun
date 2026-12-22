@@ -2937,6 +2937,76 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
   text-align: justify;
   text-align-last: right;
+  line-height: 1.28;
+  grid-row: 1;
+}
+/* the column whose text continues in the full-width lines below ends on a full line */
+.daf-grid.tw .col-commentary.tw-runs-on {
+  text-align-last: justify;
+}
+/* where the gemara has widened under a commentary its box lies over that commentary, only the words take the pointer */
+.daf-grid.tw .col-main.tw-wide,
+.daf-grid.tw .col-main.tw-wide .seg,
+.daf-grid.tw .tw-ext {
+  pointer-events: none;
+}
+.daf-grid.tw .col-main.tw-wide :is(.w, .tw-ref) {
+  pointer-events: auto;
+}
+/* the first word of each Tosafos comment, larger as in print, without opening up its line */
+.tw-page .dh1 {
+  font-size: 1.4em;
+  line-height: 0;
+}
+.daf-grid.tw .lead,
+.daf-grid.tw .tw-matni {
+  font-size: 1.15em;
+  font-weight: 900;
+  line-height: 1;
+}
+/* a chapter that ends and another that opens in the middle of the amud */
+.tw-hadran {
+  margin-top: 0.5em;
+  text-align: center;
+  text-align-last: center;
+  font-weight: 700;
+}
+.daf-grid.tw .perek {
+  margin: 0 0 0.6em;
+}
+.daf-grid.tw .tw-hadran + .perek {
+  margin-top: 0.4em;
+}
+.daf-grid.tw .pk-frame {
+  width: min(250px, 90%);
+}
+.tw-opener {
+  font-size: 1.35em;
+  font-weight: 900;
+  text-align-last: center;
+}
+.tw-opener .w.pk-kept {
+  font-size: 1em;
+}
+/* amud b mirrors amud a: the folio stays on the outer edge */
+.daf.tw-b .daf-head .dh-side:first-child {
+  order: 3;
+  text-align: left;
+}
+.daf.tw-b .daf-head .dh-running {
+  order: 2;
+}
+.daf.tw-b .daf-head .dh-side:last-child {
+  order: 1;
+  text-align: right;
+}
+.daf.tw-narrow {
+  width: 860px;
+}
+@media print {
+  .daf.tw-narrow {
+    width: 860px !important;
+  }
 }
 .daf-grid.tw .tw-margin {
   position: absolute;
@@ -2999,6 +3069,8 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 }
 .daf-bottom.tw-tail {
   margin-top: 0;
+  padding-top: 0;
+  line-height: 1.28;
   text-align: justify;
   text-align-last: right;
 }
