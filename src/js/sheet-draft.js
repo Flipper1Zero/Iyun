@@ -31,8 +31,11 @@
   function readDraft() {
     return readStatus().blocks;
   }
-  function writeDraft(blocks) {
-    if (!store || !validBlocks(blocks) || !readStatus().ok || blocks.length > MAX_BLOCKS) return false;
+  // base is the draft as the caller last read or wrote it: when another tab has changed the stored draft since, both tabs' blocks are kept (item-merge.js), a draft that two devices filled past the limit can still be edited down, it just cannot grow
+  function writeDraft(blocks, base) {
+    var status = readStatus(), items = root.IYUN_ITEMS;
+    if (!store || !validBlocks(blocks) || !status.ok || (blocks.length > MAX_BLOCKS && blocks.length > status.blocks.length)) return false;
+    if (base && items) blocks = items.merge(DRAFT_KEY, status.blocks, blocks, items.slim(DRAFT_KEY, base), { mine: true }).value;
     try {
       store.setItem(DRAFT_KEY, JSON.stringify(blocks));
       return true;
