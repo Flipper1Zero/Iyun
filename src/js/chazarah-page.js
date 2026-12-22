@@ -52,6 +52,12 @@
       lists();
       return;
     }
+    // a card deleted since the review began (here or in another tab) is skipped, so it is never shown and never rated
+    var alive = z.load().cards;
+    while (index < session.length && !alive[session[index].id]) {
+      session.splice(index, 1);
+    }
+    if (index >= session.length) return drawCard();
     var c = session[index];
     box.hidden = false;
     shown = false;
@@ -205,6 +211,15 @@
       ul.append(li);
     });
   }
+  // another tab changed the cards (a delete, a new card, a review): redraw the list and skip dropped cards in a review under way
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key !== 'iyun.chazarah.v1') return;
+    lists();
+    if (session.length && !$('chz-card').hidden) {
+      var open = session[index] && z.load().cards[session[index].id];
+      if (!open) drawCard();
+    }
+  });
   $('chz-start').onclick = start;
   $('chz-save').onclick = function () {
     var msg = $('chz-add-msg');
