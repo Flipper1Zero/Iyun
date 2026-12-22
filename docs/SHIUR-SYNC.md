@@ -22,6 +22,6 @@ The recording, the match and the corrections are in IndexedDB (`iyun-shiurim`) o
 
 ## Turning on automatic listening (owner decision)
 
-It needs a Workers AI binding named `AI` in `wrangler.jsonc` and `LISTEN_ENABLED=1`. Listed price: $0.000513 a minute of sound, about 3 cents an hour. Limits per day: `LISTEN_PER_USER_DAY` (240 pieces, about 3½ hours) and `LISTEN_PER_DAY` (2000 pieces, at most about $0.95). Before turning it on, make one test call to confirm that the service returns word times. If it only returns sentence times, words share the sentence evenly and the light is less exact.
+It needs a Workers AI binding named `AI` in `wrangler.jsonc` and `LISTEN_ENABLED=1`. Listed price: $0.000513 a minute of sound, about 3 cents an hour. Limits per day: `LISTEN_PER_USER_DAY` (240 pieces, about 3½ hours) and `LISTEN_PER_DAY` (2000 pieces, at most about $0.95). One 55-second English test on 2026-12-22 gave a time for every word and cost 42.7 neurons, under a twentieth of a cent. Hebrew and Yiddish have not been tried on the service. If a reply has only sentence times, words share the sentence evenly and the light is less exact.
 
 Without it, a transcript with times (SRT, VTT or Whisper JSON) from any other program works.

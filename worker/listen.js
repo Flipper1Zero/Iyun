@@ -12,7 +12,15 @@ export function wordsOf(out) {
   const words = [];
   for (const s of (out && out.segments) || []) {
     if (Array.isArray(s.words) && s.words.length) {
-      for (const w of s.words) words.push([String(w.word || '').trim().slice(0, 80), Number(w.start), Number(w.end)]);
+      s.words.forEach((w, i) => {
+        const word = String(w.word || ''),
+          last = words[words.length - 1];
+        // one word can come in parts (" B", "'di", "'avad"): only the first part of a word starts with a space
+        if (i && last[0] && word && !/^\s/.test(word) && /^\s/.test(String(s.words[0].word))) {
+          last[0] = (last[0] + word.trim()).slice(0, 80);
+          last[2] = Number(w.end);
+        } else words.push([word.trim().slice(0, 80), Number(w.start), Number(w.end)]);
+      });
       continue;
     }
     const list = String(s.text || '').split(/\s+/).filter(Boolean),
