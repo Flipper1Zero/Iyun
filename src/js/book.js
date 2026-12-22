@@ -139,6 +139,11 @@
       // bare "1", "2" mean nothing to a screen reader out of context
       a.setAttribute('aria-label', showTitle(displayName) + ' ' + sectionName(o.id));
       if (o.id === section) a.setAttribute('aria-current', 'location');
+      a.onclick = (e) => {
+        if (!playing() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openSection(o.id);
+      };
       root.append(a);
     });
     root.classList.toggle(
@@ -291,6 +296,23 @@
     $('reference').textContent = text;
     if ($('topRefName')) $('topRefName').textContent = text;
   }
+  // the lines of one section, on screen or not, paired by slot, so a line missing on one side does not move the english of every line after it
+  async function linesOf(id) {
+    const { pairs } = await lib.section(rec, outline.find((o) => o.id === id));
+    return pairs.map((p) => ({ he: p.he, en: p.en || '' })).filter((p) => p.he || p.en);
+  }
+  // another section without leaving the page, so a shiur that is playing goes on
+  async function openSection(id) {
+    if (id === section || !outline.some((o) => o.id === id)) return;
+    if (tool && tool !== 'sync') closeTool();
+    section = id;
+    const url = new URL(location.href);
+    ['seg', 'com', 'find'].forEach((p) => (params.delete(p), url.searchParams.delete(p)));
+    url.searchParams.set('ref', id);
+    history.replaceState(null, '', url);
+    await loadSection();
+  }
+  const playing = () => !!window.IYUN_SHIUR?.player();
   async function loadSection() {
     setReference(showTitle(displayName) + ' ' + sectionName(section));
     $('bookTitle').textContent = showTitle(displayName) + ' ' + sectionName(section);
@@ -298,11 +320,11 @@
     try {
       const item = outline.find((o) => o.id === section);
       if (!item) throw Error('Section not found');
-      const { he, en, pairs } = await lib.section(rec, item);
-      if (!he.length && !en.length) throw Error('No text in this section');
-      const openEnglish = en.length > 0;
-      // paired by slot, so a line missing on one side no longer moves the english of every line after it
-      segments = pairs.map((p) => ({ he: p.he, en: openEnglish ? p.en : '' })).filter((p) => p.he || p.en);
+      const lines = await linesOf(section);
+      if (item.id !== section) return; // another section was opened while this one loaded
+      if (!lines.length) throw Error('No text in this section');
+      segments = lines;
+      const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;
       // a text with no english cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
@@ -490,7 +512,9 @@
     const ids = outline.map((o) => o.id),
       i = ids.indexOf(section),
       next = ids[Math.max(0, Math.min(ids.length - 1, i + dir))];
-    if (next !== undefined && next !== section) location.href = sectionHref(next);
+    if (next === undefined || next === section) return;
+    if (playing()) openSection(next).then(() => window.scrollTo(0, 0));
+    else location.href = sectionHref(next);
   }
 
   $('prev').onclick = () => shiftSection(-1);
@@ -654,6 +678,18 @@
     // the tool panel is emptied on the next open, which also stops audio sync and frees its file
     $('toolBody').replaceChildren();
   }
+  function loadScript(src) {
+    return new Promise((yes, no) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = yes;
+      s.onerror = () => {
+        s.remove();
+        no(Error(src));
+      };
+      document.head.append(s);
+    });
+  }
   function node(tag, text) {
     const n = document.createElement(tag);
     if (text !== undefined) n.textContent = text;
@@ -801,15 +837,41 @@
       });
     },
 
-    sync(root, dataKey) {
-      // the recording, waveform and cue editor are in audio-sync.js; this supplies this section's cues
-      window.IYUN_AUDIO_SYNC.mount(root, {
-        get: () => read(dataKey, []),
-        set: (list) => write(dataKey, list),
-        current: () => active,
-        text: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
-        goTo: goSegment,
-      });
+    async sync(root) {
+      paragraph(root, 'Loading…');
+      try {
+        if (!window.IYUN_SHIUR) for (const file of ['shiur-match.js', 'shiur-sync.js']) await loadScript(file);
+      } catch {
+        if (tool === 'sync' && root.isConnected) root.firstChild.textContent = 'Audio sync could not be loaded. Check your connection and open it again.';
+        return;
+      }
+      if (tool !== 'sync' || root.childElementCount !== 1) return; // closed or opened again meanwhile
+      root.replaceChildren();
+      window.IYUN_SHIUR.mount(root);
+      const hand = node('details'),
+        body = node('div');
+      hand.className = 'sync-by-hand';
+      hand.append(node('summary', 'Link lines by hand'), body);
+      root.append(hand);
+      // the recording, waveform and cue editor are in audio-sync.js; this supplies the cues of the section on screen
+      let shown = '';
+      const show = () => {
+        if (shown === section) return;
+        shown = section;
+        const cues = key('sync');
+        body.querySelectorAll('*').forEach((x) => x._cleanup?.());
+        body.replaceChildren();
+        window.IYUN_AUDIO_SYNC.mount(body, {
+          get: () => read(cues, []),
+          set: (list) => write(cues, list),
+          current: () => active,
+          text: (i) => (segments[i]?.he || segments[i]?.en || '').slice(0, 100),
+          goTo: goSegment,
+        });
+      };
+      show();
+      window.addEventListener('iyun:book-loaded', show);
+      hand._cleanup = () => window.removeEventListener('iyun:book-loaded', show);
     },
 
     live(root) {
@@ -1050,6 +1112,9 @@
       return category;
     },
     goSegment,
+    linesOf,
+    openSection,
+    sectionName,
     sectionRef,
     sectionHref,
     shiftSection,
