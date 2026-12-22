@@ -56,3 +56,4 @@ test:build-integrity 15, publish-policy 41, rights 39, isolation 38, punctuation
 
 
 | 2026-12-14 | Review index generator fixtures | 9/9 pass | Executed old and proposed generator with synthetic records and an explicit signed-gate test double. Old counted three recorded sign-offs; new counted one accepted fixture and kept two in the queue. Four real-signature assertions added to test:publish-policy; not run locally. |
+| 2026-12-21 | `npm run test:journal` / `test:journal-ui` (Chromium 375px); axe on `/journal.html` | 29/29, 22/22, serious/critical 0 | LRN-11 visual knowledge map; full `test:a11y` stops later at search setup because no library index exists in this environment |

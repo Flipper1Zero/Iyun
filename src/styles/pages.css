@@ -1329,6 +1329,14 @@ body.iy.page .quiz-own {
 @media (prefers-reduced-motion: no-preference) { .pr-new { animation: pr-in 0.25s ease-out; } }
 @keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* learning journal: the knowledge map is drawn as a responsive svg, with the linked text list as the text form */
+.jr-map-visual { max-width: 720px; margin: 0.5em 0 1em; }
+.jr-map-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jr-map-edge { stroke: var(--muted, #626970); stroke-width: 1.5; opacity: 0.55; }
+.jr-map-node circle { fill: var(--accent, #175d98); stroke: var(--bg, #f8f6f0); stroke-width: 2; }
+.jr-map-node text { fill: var(--ink, #222b35); font-size: 14px; }
+.jr-map-node .jr-map-count { fill: var(--muted, #626970); font-size: 12px; }
+
 /* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
 .bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; }
 .bd-wrap { max-width: 100%; background: #0b1448; }
