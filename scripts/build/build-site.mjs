@@ -278,6 +278,20 @@ function applyRights() {
     for (const [k, list] of Object.entries(n.commentaries || {}))
       n.commentaries[k] = list.filter((t) => !goneTitles.has(t));
     writeDist(nf, JSON.stringify(n));
+    // the in-page catalog feeds the search box and the shelves, so a withheld title is taken out of it too, or search would list a book the site does not carry (IY-T017)
+    const catf = path.join(dist, 'catalog.js');
+    if (fs.existsSync(catf)) {
+      let cat = fs.readFileSync(catf, 'utf8'),
+        removed = 0;
+      for (const t of goneTitles) {
+        const q = JSON.stringify(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // a line that is only the title, or an alias row that starts with it (the rows the reference resolver reads)
+        const line = new RegExp('^[ \\t]*(?:' + q + '|\\[' + q + ',.*\\]),?[ \\t]*\\r?\\n', 'gm');
+        cat = cat.replace(line, () => (removed++, ''));
+      }
+      writeDist(catf, cat);
+      console.log('catalog: ' + removed + ' withheld title entries taken out of catalog.js');
+    }
     const cf = path.join(tdir, 'commentary-index.json');
     if (fs.existsSync(cf)) {
       const ci = JSON.parse(fs.readFileSync(cf, 'utf8'));

@@ -87,5 +87,19 @@ if (hasDrafts) {
   ok('the preview build (IYUN_INCLUDE_DRAFTS=1) keeps them', prev.status === 0 && draftsIn() > 0);
   build({ IYUN_INCLUDE_DRAFTS: '' });
 }
+// a book withheld for rights must not stay in the in-page catalog: search and the reference resolver read it, and would offer a book the site does not carry (IY-T017)
+{
+  const prod = build({ IYUN_PRODUCTION: '1', IYUN_RIGHTS_POLICY: 'allow-nc', IYUN_INCLUDE_DRAFTS: '' });
+  const mf = path.join(root, 'dist/texts/rights-manifest.json');
+  const withheld = fs.existsSync(mf)
+    ? Object.values(JSON.parse(fs.readFileSync(mf, 'utf8')).books).filter((b) => b.action === 'withhold').map((b) => b.title)
+    : [];
+  const cat = fs.readFileSync(path.join(root, 'dist/catalog.js'), 'utf8');
+  ok('production build runs and withholds some books', prod.status === 0 && withheld.length > 0, String(prod.stderr || '').slice(0, 200));
+  const leaked = withheld.filter((t) => cat.includes(JSON.stringify(t)));
+  ok('no withheld title is left in the in-page catalog', leaked.length === 0, leaked.slice(0, 3).join('; '));
+  ok('the catalog still parses after the withheld titles are taken out', (() => { try { new Function('window', cat)({}); return true; } catch { return false; } })());
+  build({ IYUN_INCLUDE_DRAFTS: '' });
+}
 console.log(failed ? `\n${failed} check(s) failed` : '\nAll checks passed');
 process.exit(failed ? 1 : 0);
