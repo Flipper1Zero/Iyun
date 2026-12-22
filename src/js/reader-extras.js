@@ -230,6 +230,7 @@
   } catch (e) {
     /* storage unavailable */
   }
+  var asked = false;
   function commentatorName(title) {
     return title.replace(/ on .*$/, '');
   }
@@ -274,6 +275,18 @@
       })[0] || list[0];
     if (keep) sel.value = keep;
     if (!list.length) closeComments();
+    // a link can ask for a commentary to be open (the daily learning parsha card asks for rashi)
+    var want = new URLSearchParams(location.search).get('com');
+    if (want && !asked) {
+      var found = list.filter(function (t) {
+        return commentatorName(t) === want;
+      })[0];
+      if (found) {
+        asked = true;
+        sel.value = found;
+        openComments();
+      }
+    }
   }
   // hebrew paragraphs show their english beside them, where there is no hebrew, english is listed alone
   function appendCommentItems(body, he, en) {
