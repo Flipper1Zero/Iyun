@@ -89,7 +89,7 @@ const DB = { prepare: (sql) => ({ bind: (...a) => ({ run: async () => {
   return { meta: { changes: 0 } };
 } }) }) };
 let asked = [];
-const AI = { run: async (model, input) => { asked.push(input); return { segments: [{ start: 0, end: 2, text: 'ab cdef', words: [{ word: ' ab', start: 0.1, end: 0.5 }, { word: 'cdef', start: 0.6, end: 1 }] }] }; } };
+const AI = { run: async (model, input) => { asked.push(input); return { segments: [{ start: 0, end: 2, text: 'ab cdef', words: [{ word: ' ab', start: 0.1, end: 0.5 }, { word: ' cdef', start: 0.6, end: 1 }] }] }; } };
 const sound = new Uint8Array(40001); sound.set([...'RIFF'].map((c) => c.charCodeAt(0))); sound.set([...'WAVE'].map((c) => c.charCodeAt(0)), 8); sound[40000] = 7;
 const req = (body = sound, q = 'language=en') => new Request('https://x.test/api/listen?' + q, { method: 'POST', body });
 const on = { LISTEN_ENABLED: '1', AI, DB };
@@ -98,6 +98,8 @@ ok('while off nothing is sent', (await listen({ AI, DB }, req(), 'u')).status ==
 ok('the words come back with their times', JSON.stringify((await listen(on, req(), 'u')).words) === '[["ab",0.1,0.5],["cdef",0.6,1]]');
 ok('the sound arrives whole', Buffer.from(asked[0].audio, 'base64').equals(Buffer.from(sound)));
 ok('sentence times are shared among the words', JSON.stringify(wordsOf({ segments: [{ start: 0, end: 3, text: 'a bb' }] })) === '[["a",0,1],["bb",1,3]]');
+// the shape the real service answered with on 2026-12-22
+ok('a word that comes in parts is put back together', JSON.stringify(wordsOf({ segments: [{ words: [{ word: ' ab', start: 0, end: 1 }, { word: ' c', start: 1, end: 1.2 }, { word: "'de", start: 1.2, end: 1.4 }, { word: "'fg,", start: 1.4, end: 1.8 }, { word: ' h', start: 2, end: 2.5 }] }, { words: [{ word: ' ij', start: 3, end: 4 }] }] })) === `[["ab",0,1],["c'de'fg,",1,1.8],["h",2,2.5],["ij",3,4]]`);
 asked = [];
 ok('a file that is not our sound is refused', (await listen(on, req(new Uint8Array(5000)), 'u')).status === 400);
 ok('an unknown language is refused', (await listen(on, req(sound, 'language=xx'), 'u')).status === 400);
