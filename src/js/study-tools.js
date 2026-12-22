@@ -15,7 +15,7 @@
     ['punctuate', 'Punctuation', 'Add your own punctuation to the text', '#ff5d15', '،'],
     ['markup', 'Markup', 'See the argument markup (Shakla v’Tarya)', '#2685ee', 'A'],
     ['flowcharts', 'Flowcharts', 'Draw the argument as a chart', '#ffb824', '◇'],
-    ['sync', 'Audio sync', 'Link an audio file on your device to phrases', '#f72485', '▷'],
+    ['sync', 'Audio sync', 'Follow a recorded shiur word by word on the daf', '#f72485', '▷'],
     ['rashitos', 'Rashi & Tosafot', 'Rashi and Tosafot that open on the same words', '#0f8a8a', '⇄'],
     ['touchquiz', 'TouchQuiz', 'Make flash cards from this daf', '#00acd6', '?'],
     ['collections', 'Collections', 'Save passages into lists', '#ef003b', '▤'],
@@ -435,7 +435,12 @@
 
   // the recording, its waveform and the cue editor live in audio-sync.js; this only supplies this daf's cues
   function renderSync() {
-    window.IYUN_AUDIO_SYNC.mount(content, {
+    window.IYUN_SHIUR.mount(content);
+    // linking by hand is still here for a recording the match cannot follow
+    var hand = node('details', 'sync-by-hand');
+    hand.append(node('summary', null, 'Link passages by hand'));
+    content.appendChild(hand);
+    window.IYUN_AUDIO_SYNC.mount(hand, {
       get: function () {
         return read('iyun.daf.audio-cues.v1', {})[currentId()] || [];
       },
