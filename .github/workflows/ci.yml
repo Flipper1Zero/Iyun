@@ -147,6 +147,8 @@ jobs:
         run: npm run test:worker-notes
       - name: Existing notes move to per-note sync and back (node and worker)
         run: npm run test:notes-migration
+      - name: Database backup and restore (every table, made-up data, local D1)
+        run: npm run test:db-backup
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
