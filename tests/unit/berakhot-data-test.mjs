@@ -49,4 +49,10 @@ for (const d of dapim) {
 }
 assert.deepEqual(moved, [], 'canonical word counts changed (word keys move with them), update tests/unit/fixtures/berakhot-word-counts.json only on purpose:\n' + moved.join('\n'));
 assert.equal(Object.keys(pinned).length, dapim.length);
+// every seeded English line of Rashi or Tosafot names its source, or says its source is not yet verified, so the strip never shows a translation with no credit (IY-T041)
+const noCredit = [];
+for (const d of dapim)
+  for (const kind of ['rashi', 'tosafot'])
+    for (const c of d[kind]) if (c.en && !(typeof c.enCredit === 'string' && c.enCredit.trim())) noCredit.push(d.id + ' ' + kind + ' ' + String(c.dh).slice(0, 20));
+assert.deepEqual(noCredit, [], 'seeded English with no credit: ' + noCredit.slice(0, 5).join('; '));
 console.log('Berakhot data: ' + dapim.length + ' amudim, nine chapters, fields present, word counts pinned');
