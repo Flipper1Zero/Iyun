@@ -40,6 +40,9 @@ fs.writeFileSync(transcript, JSON.stringify({ words: heard }));
 // a Chromium switch; WebKit refuses to start when given it
 const browser = await chromium.launch({ args: chromium.name() === 'webkit' ? [] : ['--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
+// the recording is kept in IndexedDB as a file. WebKit refuses to store a file there in a throwaway context (like private browsing), so it gets a profile on disk; the others keep the throwaway one
+let profiles = 0;
+const newContext = (options) => chromium.name() === 'webkit' ? chromium.launchPersistentContext(path.join(data, 'profile-' + ++profiles), options) : browser.newContext(options);
 async function open(ctx, daf = '14b') {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
@@ -54,7 +57,7 @@ const lit = (page) => page.evaluate(() => ({ daf: window.IYUN_READER.daf().dafEn
 const offset = (daf) => (globalThis.window.IYUN_DAFS.find((x) => x.dafEn === daf).mishnah.trim() ? globalThis.window.IYUN_DAFS.find((x) => x.dafEn === daf).mishnah.trim().split(/\s+/).length : 0);
 const key = (daf, i) => 'g' + (i - offset(daf));
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 850 } });
+  const ctx = await newContext({ viewport: { width: 1280, height: 850 } });
   let page = await open(ctx);
   console.log('With a transcript');
   await page.setInputFiles('.shiur-list input[type=file]', shiur);
@@ -134,7 +137,7 @@ try {
   await ctx.close();
 
   console.log('With automatic listening');
-  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx2 = await newContext({ viewport: { width: 390, height: 844 } });
   let pieces = 0, fail = true, bytes = 0;
   await ctx2.route('**/api/listen**', async (route) => {
     const q = route.request();

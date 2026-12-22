@@ -89,7 +89,9 @@ try {
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller&&!!window.IYUN_READER&&!!window.IYUN_PACKS?.download);
     await page.evaluate(()=>window.IYUN_PACKS.download('Shabbat'));
     assert.ok((await page.evaluate(()=>window.IYUN_PACKS.verify('Shabbat'))).ok,'saved pack verifies');
-    await offline.setOffline(true);
+    // WebKit's offline emulation fails every navigation, even one the service worker would answer, so there the server is really stopped instead (as in offline-cold-open-test.mjs)
+    if(browser.browserType().name()==='webkit'){const gone=new Promise(r=>server.once('exit',r));server.kill('SIGKILL');await gone;}
+    else await offline.setOffline(true);
     await page.reload();
     await page.waitForFunction(()=>window.IYUN_READER?.daf().dafEn==='10b'&&!!document.querySelector('#colMain .w'));
     assert.equal(await page.evaluate(()=>window.IYUN_READER.openDaf('11a')),true);
