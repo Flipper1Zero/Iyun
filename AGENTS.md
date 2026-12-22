@@ -13,13 +13,12 @@ These adaptations override the rulebook where they conflict.
 5. Follow the exact commit author and writing style in Part B. No AI attribution in commits or pull requests.
 6. Do not download and execute third-party package code. Use the available trusted project tooling. Report missing dependencies instead of silently bypassing this restriction.
 7. Work autonomously within these rules. Do not repeatedly ask the owner about ordinary implementation decisions.
-8. Where the rulebook names `scripts/precache-check.mjs`, the script is at `scripts/maintenance/precache-check.mjs` in this repository.
 
 ---
 
 # Iyun: full rules and writing style
 
-Project: **Iyun**, a free, open-source (GPL-3.0) Torah study site. Static vanilla JavaScript front end, a Node server (`server.js`) for local use, a Cloudflare Worker (`worker/index.js`) in production, a service worker (`sw.js`), and a site build (`scripts/build-site.mjs`). Repo `Flipper1Zero/Iyun`, live at orbitdodge.com.
+Project: **Iyun**, a free, open-source (GPL-3.0) Torah study site. Static vanilla JavaScript front end, a Node server (`server.js`) for local use, a Cloudflare Worker (`worker/index.js`) in production, a service worker (`sw.js`), and a site build (`scripts/build/build-site.mjs`). Repo `Flipper1Zero/Iyun`, live at orbitdodge.com.
 
 This file has two parts: Part A is the rules, Part B is the writing style, Part C is the technical know-how that keeps work from breaking.
 
@@ -247,12 +246,12 @@ License report for every book in the library
 # PART C: TECHNICAL KNOW-HOW
 
 ## C1. Service worker guard
-- Any change to a precached file needs a `sw.js` `VERSION` bump (for example `v133`), then `node scripts/precache-check.mjs --write`, which updates `scripts/sw-version.json`.
+- Any change to a precached file needs a `sw.js` `VERSION` bump (for example `v133`), then `node scripts/maintenance/precache-check.mjs --write`, which updates `scripts/sw-version.json`.
 - `--write` refuses if the hash changed without a bump. If you edit a precached file after running it, bump to a new version and run it again.
 - A brand-new precached file must also be added to the `PRECACHE` list in `sw.js` (for example `daf-print.js`, `book-quote.js`, `write.html`, `write.js`, `write.css`).
 
 ## C2. Generated page meta
-- Each page has a generated meta block between `<!--meta:start-->` and `<!--meta:end-->`, written by `scripts/apply-meta.mjs` (check with `npm run -s meta:check`). A new page needs an entry in `apply-meta.mjs`.
+- Each page has a generated meta block between `<!--meta:start-->` and `<!--meta:end-->`, written by `scripts/build/apply-meta.mjs` (check with `npm run -s meta:check`). A new page needs an entry in `apply-meta.mjs`.
 - Do not run Prettier on those HTML pages without checking; it can break the blocks. `gemara.html` and `chavruta.html` already fail `prettier --check` at baseline and that is not enforced.
 - Run Prettier on new JS/MJS files (`npx prettier --write file`).
 
@@ -265,9 +264,9 @@ License report for every book in the library
 - When counting PDF pages, read `/Type /Pages ... /Count N`; reset media with `emulateMedia({ media: null })` before `page.pdf()`.
 
 ## C4. Merge-conflict pattern (when several PRs touch the same files)
-- Files that conflict: `sw.js`, `scripts/sw-version.json`, `docs/BACKLOG.md`, `scripts/ux-test.mjs`.
-- Resolve: keep both sides for BACKLOG and ux-test; in `sw.js` keep main's side but make sure your own `PRECACHE` additions survive; set `VERSION` to a unique higher number; `echo '{}' > scripts/sw-version.json`; `node scripts/precache-check.mjs --write`.
-- ux-test glue bug: keep-both can glue two blocks together; fix with the regex `(    await [\w.]*close\(\);)\n(  console\.log\()` and insert `\n  }\n\n` between; always `node --check scripts/ux-test.mjs` before pushing.
+- Files that conflict: `sw.js`, `scripts/sw-version.json`, `docs/BACKLOG.md`, `tests/browser/ux-test.mjs`.
+- Resolve: keep both sides for BACKLOG and ux-test; in `sw.js` keep main's side but make sure your own `PRECACHE` additions survive; set `VERSION` to a unique higher number; `echo '{}' > scripts/sw-version.json`; `node scripts/maintenance/precache-check.mjs --write`.
+- ux-test glue bug: keep-both can glue two blocks together; fix with the regex `(    await [\w.]*close\(\);)\n(  console\.log\()` and insert `\n  }\n\n` between; always `node --check tests/browser/ux-test.mjs` before pushing.
 - Merge PRs one at a time; each merge to `main` makes the other open PRs conflict on `sw.js` and BACKLOG again.
 
 ## C5. Layout and CSS notes
@@ -277,17 +276,17 @@ License report for every book in the library
 - Motion lives in one block in `common.css` inside `@media (prefers-reduced-motion: no-preference)`; keep animations quick (0.3 s or less) and never animate the daf text itself.
 
 ## C6. Deploy details
-- The deploy removes stale draft annotation files through the Worker route `DELETE /__upload?key=annotations/...` (only `annotations/` keys), called by `scripts/upload-site.mjs`.
+- The deploy removes stale draft annotation files through the Worker route `DELETE /__upload?key=annotations/...` (only `annotations/` keys), called by `scripts/release/upload-site.mjs`.
 - The public build must not contain draft markup text.
 - Python `urllib` gets 403 from the proxy against the live site; use `curl`.
 
 ## C7. Useful commands
 ```bash
-node scripts/precache-check.mjs --write
+node scripts/maintenance/precache-check.mjs --write
 npm run -s meta:check
-node scripts/ux-test.mjs
-node scripts/verify-library.mjs
-node scripts/license-report.mjs --write
+node tests/browser/ux-test.mjs
+node scripts/maintenance/verify-library.mjs
+node scripts/maintenance/license-report.mjs --write
 ```
 
 ---
