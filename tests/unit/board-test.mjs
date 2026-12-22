@@ -1,6 +1,7 @@
 // board logic: cleaning, limits, undo, thinning, run: node tests/unit/board-test.mjs
 import { createRequire } from 'node:module';
 const B = createRequire(import.meta.url)('../../src/js/board.js');
+const SKEY = B.SKEY;
 let fail = 0;
 const ok = (n, c) => {
   console.log((c ? 'ok   ' : 'FAIL ') + n);
@@ -84,7 +85,94 @@ ok(
 );
 B.saveSources(st, sm);
 ok('sources save and load back', B.loadSources(st).length === 1);
-m[B.SKEY] = '{bad';
-ok('bad sources json loads empty', B.loadSources(st).length === 0);
+const badSrc = {};
+badSrc[SKEY] = '{bad';
+ok('bad legacy sources json loads empty', B.loadSources({ getItem: (k) => badSrc[k] ?? null, setItem() {} }).length === 0);
+
+// legacy single-board data and pinned sources migrate into a v2 store without loss
+const leg = {};
+const legStore = {
+  getItem: (k) => leg[k] ?? null,
+  setItem: (k, v) => (leg[k] = String(v)),
+  removeItem: (k) => delete leg[k],
+};
+leg[B.KEY] = JSON.stringify([stroke, { type: 'label', text: 'Old label', x: 10, y: 20 }]);
+leg[SKEY] = JSON.stringify([{ label: 'Berakhot 2a', url: 'gemara.html?tractate=Berakhot&daf=2a' }]);
+const migrated = B.migrate(legStore);
+const vm = JSON.parse(leg[B.KEY]);
+ok(
+  'legacy board array migrates to a named v2 board',
+  vm.v === 2 && vm.activeId === B.DEFAULT_ID && vm.boards.length === 1 &&
+    vm.boards[0].name === B.DEFAULT_NAME && vm.boards[0].items.length === 2
+);
+ok(
+  'legacy pinned sources move to the first board and the old key is removed',
+  vm.boards[0].sources.length === 1 && vm.boards[0].sources[0].label === 'Berakhot 2a' &&
+    leg[SKEY] === undefined && migrated.activeId === B.DEFAULT_ID
+);
+ok('loading the same migrated store twice changes nothing', JSON.stringify(B.migrate(legStore)) === JSON.stringify(vm));
+// multiple saved boards: create, fill separately, switch, rename, persist and delete
+let state = B.loadStore(legStore);
+const added = B.addBoard(state, 'Chazarah board', 'b-second', 123);
+state = added.state;
+ok(
+  'a new board is added and opened empty',
+  added.board && added.board.id === 'b-second' && state.boards.length === 2 &&
+    state.activeId === 'b-second' && B.activeBoard(state).items.length === 0 &&
+    added.board.name === 'Chazarah board'
+);
+state = B.setItems(state, 'b-second', [stroke, { type: 'label', text: 'Second', x: 3, y: 4 }]);
+state = B.setSources(state, 'b-second', [{ label: 'Shabbat 3a', url: 'gemara.html?tractate=Shabbat&daf=3a' }]);
+state = B.setActive(state, B.DEFAULT_ID);
+ok(
+  'each board keeps its own drawing and sources',
+  B.activeBoard(state).items.length === 2 &&
+    B.activeBoard(state).sources.length === 1 &&
+    state.boards.find((b) => b.id === 'b-second').items.length === 2 &&
+    state.boards.find((b) => b.id === 'b-second').sources[0].label === 'Shabbat 3a' &&
+    state.boards.find((b) => b.id === B.DEFAULT_ID).items.length === 2 &&
+    state.boards.find((b) => b.id === B.DEFAULT_ID).sources[0].label === 'Berakhot 2a'
+);
+const savedState = B.saveStore(legStore, state);
+ok(
+  'all boards survive a save and load round trip',
+  B.loadStore(legStore).boards.length === 2 &&
+    B.loadStore(legStore).activeId === B.DEFAULT_ID &&
+    B.loadStore(legStore).boards.find((b) => b.id === 'b-second').name === 'Chazarah board' &&
+    JSON.stringify(savedState) === leg[B.KEY]
+);
+state = B.renameBoard(state, 'b-second', '  Big   ideas ');
+ok('rename trims and keeps the active board', state.boards.find((b) => b.id === 'b-second').name === 'Big ideas' && state.activeId === B.DEFAULT_ID);
+ok('blank rename keeps the old name', B.renameBoard(state, 'b-second', '   ').boards.find((b) => b.id === 'b-second').name === 'Big ideas');
+state = B.setActive(state, 'b-second');
+const deleted = B.deleteBoard(state, 'b-second');
+ok(
+  'deleting the active board opens its neighbour',
+  deleted.boards.length === 1 && deleted.activeId === B.DEFAULT_ID && B.activeBoard(deleted).items.length === 2
+);
+ok('the last board cannot be deleted', B.deleteBoard(deleted, B.DEFAULT_ID).boards.length === 1);
+let full = deleted;
+for (let i = 0; i < B.MAX_BOARDS + 3; i++) full = B.addBoard(full, 'Board ' + i, 'x' + i).state;
+ok('the board count is capped', full.boards.length === B.MAX_BOARDS);
+ok('a full store refuses a new board', B.addBoard(full, 'One more', 'x-extra').board === null && B.addBoard(full, 'One more', 'x-extra').state.boards.length === B.MAX_BOARDS);
+ok(
+  'bad board store loads a clean default board',
+  B.loadStore({ getItem: () => '{"v":2,"boards":[]}' }).boards.length === 1 &&
+    B.loadStore({ getItem: () => '{"v":2,"boards":[]}' }).activeId === B.DEFAULT_ID
+);
+const dup = {
+  v: 2,
+  activeId: 'missing',
+  boards: [
+    { id: 'a', name: 'A', items: [{ type: 'label', text: 'one' }] },
+    { id: 'a', name: 'A again', items: [{ type: 'label', text: 'two' }] },
+    { id: 'b', name: '', items: [] },
+  ],
+};
+const cleaned = B.loadStore({ getItem: () => JSON.stringify(dup) });
+ok(
+  'store cleaning drops duplicate ids, fixes the active id and names a blank board',
+  cleaned.boards.length === 2 && cleaned.activeId === 'a' && cleaned.boards[1].name === 'Board 2'
+);
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);
