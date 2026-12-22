@@ -19,11 +19,6 @@
       return {};
     }
   }
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(all));
-    } catch (e) {}
-  }
   function words() {
     return Array.prototype.slice.call(document.querySelectorAll('#colMain .w'));
   }
@@ -100,9 +95,36 @@
   }
   // ids this tab deleted, so the merge below does not bring them back from what another tab stored
   var gone = {};
-  // another tab may have added or changed notes since this one loaded: fold what is stored right now into this tab's notes before writing, so saving here never throws theirs away (a note this tab deleted stays deleted)
-  function fold() {
-    var fresh = read();
+  // ids that were stored when this tab last looked, one that is missing now was deleted in another tab
+  var stored = idsOf(all);
+  function idsOf(map) {
+    var out = {};
+    Object.keys(map).forEach(function (d) {
+      (Array.isArray(map[d]) ? map[d] : []).forEach(function (n) {
+        if (n && n.id) out[n.id] = 1;
+      });
+    });
+    return out;
+  }
+  function storedNote(id) {
+    var fresh = read(), found = null;
+    Object.keys(fresh).forEach(function (d) {
+      (Array.isArray(fresh[d]) ? fresh[d] : []).forEach(function (n) {
+        if (n && n.id === id) found = n;
+      });
+    });
+    return found;
+  }
+  // another tab may have added, changed or deleted notes since this one loaded: fold what is stored right now into this tab's notes before writing, so saving here never throws theirs away (a note this tab deleted stays deleted, and so does one deleted there), keep is the id being saved now
+  function fold(keep) {
+    var fresh = read(),
+      there = idsOf(fresh);
+    Object.keys(all).forEach(function (d) {
+      if (!Array.isArray(all[d])) return void delete all[d];
+      all[d] = all[d].filter(function (n) {
+        return n.id === keep || there[n.id] || !stored[n.id];
+      });
+    });
     Object.keys(fresh).forEach(function (d) {
       var mineList = (all[d] = all[d] || []),
         byId = {};
@@ -120,8 +142,8 @@
       });
     });
   }
-  function persist() {
-    fold();
+  function persist(keep) {
+    fold(keep);
     var clean = {};
     Object.keys(all).forEach(function (d) {
       if (!all[d].length) return;
@@ -140,6 +162,7 @@
     });
     try {
       localStorage.setItem(KEY, JSON.stringify(clean));
+      stored = idsOf(clean);
       return true;
     } catch (e) {
       return false;
@@ -169,6 +192,7 @@
   // editor for a new note (n.id missing) or an existing one
   function edit(n, quote) {
     closeCards();
+    var opened = n.text || '';
     card = el('div', 'pn-card');
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'Phrase note');
@@ -190,8 +214,20 @@
       if (!text) return;
       var now = Date.now();
       var prev = { text: n.text, updated: n.updated },
-        added = false;
+        added = false,
+        theirs = n.id && storedNote(n.id);
+      if (theirs && theirs.text !== opened && theirs.text !== text) {
+        // the note was changed in another tab while this card was open: that version stays and this one is saved beside it as a note of its own on the same words
+        n.text = theirs.text;
+        n.updated = theirs.updated;
+        n = { dafId: n.dafId, start: n.start, end: n.end, quote: n.quote };
+        prev = {};
+      }
       if (n.id) {
+        // this tab may have read the notes again while the card was open, so the change goes to the copy in the list
+        var live = mine().filter(function (m) { return m.id === n.id; })[0];
+        if (live) n = live;
+        else mine().push(n);
         n.text = text;
         n.updated = now;
       } else {
@@ -205,7 +241,7 @@
         mine().push(n);
         added = true;
       }
-      if (!persist()) {
+      if (!persist(n.id)) {
         // storage is full or blocked: undo, keep the card open w/ the text so nothing typed is lost
         if (added) {
           all[dafId] = mine().filter(function (m) {
@@ -354,9 +390,23 @@
       });
     if (l) l.addEventListener('click', showList);
   }
+  function reread() {
+    all = read();
+    stored = idsOf(all);
+    decorate();
+    if (listCard) showList();
+  }
+  // notes another tab saved show here, a note being written stays as it is until it is saved
+  window.addEventListener('storage', function (e) {
+    if (dafId && (e.key === KEY || e.key === null)) reread();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (dafId && e.persisted) reread();
+  });
   window.addEventListener('iyun:daf', function (e) {
     dafId = e.detail && e.detail.id;
     all = read();
+    stored = idsOf(all);
     setMode(false);
     closeCards();
     decorate();
