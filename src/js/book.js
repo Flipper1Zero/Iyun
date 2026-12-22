@@ -30,6 +30,7 @@
     rec = null,
     outline = [],
     complex = false,
+    resume = null, // the saved place in this book, used once by the first load
     segments = [],
     active = 0,
     picked = false, // true once the reader picks a line, so + sheet never adds line 1 by default
@@ -40,6 +41,7 @@
   const NOT_IN_LIBRARY =
     'This title is in the catalog menu but is not in the open text library, so this site cannot show it.';
 
+  const placeId = 'book:' + category + '|' + displayName;
   // storage is per book and per section, so notes and marks do not mix between passages
   const key = (suffix) => 'iyun.book.' + canonical + '.' + section + '.' + suffix;
 
@@ -176,8 +178,32 @@
         params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))
         section = (outline.find((o) => o.id === '2a') || outline[0]).id;
+      const place = window.IYUN_PLACE,
+        saved = place?.get(placeId);
+      if (saved) {
+        // how the book was shown comes back with any link; where to open comes back only when the link names no spot
+        if ($('vowels') && typeof saved.v === 'boolean') $('vowels').checked = saved.v;
+        if ($('translation') && typeof saved.t === 'boolean') $('translation').checked = saved.t;
+        if (!['ref', 'seg', 'com'].some((p) => params.has(p)) && outline.some((o) => o.id === saved.ref)) {
+          section = saved.ref;
+          resume = saved;
+        }
+      }
       sectionList();
       await loadSection();
+      if (place && segments.length) {
+        const box = $('translation');
+        place.track(() => ({
+          id: placeId,
+          ref: section,
+          seg: picked ? active + 1 : 0,
+          v: !!$('vowels')?.checked,
+          t: box ? (box.dataset.want === undefined ? box.checked : box.dataset.want === '1') : false,
+        }));
+        place.settle(resume?.word);
+        ['change', 'iyun:book-segment'].forEach((n) => window.addEventListener(n, place.changed));
+        resume = null;
+      }
       // a link to a section this book does not have used to open the first one without saying so
       if (missingRef) {
         const note = document.createElement('p');
@@ -298,6 +324,7 @@
       document.title = showTitle(displayName) + ' ' + sectionName(section) + ' · Iyun';
       const seg = Number(params.get('seg'));
       if (Number.isInteger(seg) && seg > 0 && seg <= segments.length) goSegment(seg - 1, false); // deep link to one verse or line
+      else if (resume && resume.seg > 0 && resume.seg <= segments.length) goSegment(resume.seg - 1, false);
       else if (params.has('seg') && params.get('seg') !== '0') {
         const notice = document.createElement('p');
         notice.className = 'ref-notice'; notice.setAttribute('role', 'status');
@@ -306,7 +333,7 @@
         params.delete('seg');
         const url = new URL(location.href); url.searchParams.delete('seg'); history.replaceState(null, '', url);
       }
-      recordBookVisit(seg > 0 && seg <= segments.length ? seg : 0);
+      recordBookVisit(seg > 0 && seg <= segments.length ? seg : picked ? active + 1 : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
     } catch (e) {
       showSectionError(e);
@@ -537,9 +564,11 @@
     // the floating apps button moves out from in front of the panel while it is open (see book.css)
     document.body.classList.toggle('controls-open', !$('controls').hidden);
   }
-  $('settingsToggle').onclick = () => {
+  $('settingsToggle').onclick = (e) => {
     $('controls').hidden = !$('controls').hidden;
     syncSettingsButton();
+    // opened from the keyboard (a click with no pointer): go into the panel, it sits far down the tab order
+    if (e.detail === 0 && !$('controls').hidden) $('controlsClose').focus();
   };
   syncSettingsButton();
   // the pill in the header opens the sections list (drawer on a phone, side list otherwise)
@@ -948,16 +977,36 @@
   // keys are ignored while typing in a field, and while ctrl, alt or cmd is held
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (/input|textarea|select/i.test(e.target.tagName)) {
+    if ($('helpDialog') && !$('helpDialog').hidden) return; // the help dialog is modal, reader-extras.js handles its keys
+    if (/input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) {
       if (e.key === 'Escape') e.target.blur();
       return;
     }
     if (e.key === 'ArrowLeft') goSegment(active + 1);
     if (e.key === 'ArrowRight') goSegment(active - 1);
-    if (e.key === '[' || e.key === 'PageUp') shiftSection(-1);
-    if (e.key === ']' || e.key === 'PageDown') shiftSection(1);
-    if (e.key === 'Escape') closeTool();
+    // page up and page down are left to the browser, they scroll
+    if (e.key === '[') shiftSection(-1);
+    if (e.key === ']') shiftSection(1);
+    if (e.key === 'Escape') closePanels();
   });
+  // escape closes the open tool or drawer and gives focus back to its button
+  function closePanels() {
+    if (!$('toolPanel').hidden) return closeTool();
+    if (!$('appsDrawer').hidden) {
+      $('appsClose').click();
+      $('appsToggle').focus();
+    } else if ($('sectionsPane').classList.contains('open')) {
+      $('sectionsToggle').click();
+      $('sectionsToggle').focus();
+    } else if (
+      // the control center only floats over the text on narrower screens, beside it there is nothing to get out of the way
+      !$('controls').hidden &&
+      window.matchMedia('(max-width: 1150px)').matches &&
+      ($('controls').contains(document.activeElement) || document.activeElement === $('settingsToggle'))
+    ) {
+      $('controlsClose').click();
+    }
+  }
 
   // read-only view for reader-extras.js (commentary, find, cite and share), so that file does not need access to this closure
   window.IYUN_BOOK = {
