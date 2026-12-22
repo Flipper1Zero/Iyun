@@ -193,6 +193,17 @@
       write(DAF_NOTES_KEY, dafNotes);
     } else write(note.key, text);
   }
+  // where a note is stored and what is stored there now, another tab may have changed it
+  function storageKey(note) {
+    return note.phraseId ? PNOTES_KEY : note.dafId ? DAF_NOTES_KEY : note.key;
+  }
+  function storedText(note) {
+    if (note.phraseId) {
+      var at = findPhrase(read(PNOTES_KEY, {}), note);
+      return at ? String(at.list[at.index].text || '') : '';
+    }
+    return String((note.dafId ? read(DAF_NOTES_KEY, {})[note.dafId] : read(note.key, '')) || '');
+  }
   function removeNote(note) {
     if (note.phraseId) {
       var all = read(PNOTES_KEY, {}),
@@ -264,13 +275,17 @@
     });
     head.append(pick, title, del);
     var area = el('textarea');
-    area.value = note.text;
     area.rows = Math.min(10, Math.max(3, note.text.split('\n').length + 1));
     area.setAttribute('aria-label', 'Note for ' + note.label);
     area.style.marginTop = '8px';
     // saves on every keystroke, so closing the tab never loses text
-    area.addEventListener('input', function () {
-      saveNote(note, area.value);
+    window.IYUN_ITEMS.field(area, {
+      key: function () { return storageKey(note); },
+      get: function () { return storedText(note); },
+      set: function (text) { saveNote(note, text); },
+    });
+    area.addEventListener('blur', function () {
+      if (listStale) renderNotes();
     });
     var meta=metadata(note), details=el('details','note-organization'), summary=el('summary',null,[meta.folder,...meta.tags].filter(Boolean).join(' · ')||'Organize note');
     var folder=el('input'),tags=el('input');folder.value=meta.folder;folder.maxLength=60;folder.placeholder='Folder';folder.setAttribute('aria-label','Folder for '+note.label);tags.value=meta.tags.join(', ');tags.maxLength=500;tags.placeholder='Tags separated by commas';tags.setAttribute('aria-label','Tags for '+note.label);
@@ -286,7 +301,9 @@
       note.text.toLowerCase().indexOf(query) >= 0
     );
   }
+  var listStale = false;
   function renderNotes() {
+    listStale = false;
     notes = collectNotes();
     var query = $('q').value.trim().toLowerCase(),
       list = $('list');
@@ -449,6 +466,13 @@
   function readDraft() {
     return window.IYUN_SHEET_DRAFT.read();
   }
+  // the draft as the cards on screen show it, another tab may add blocks meanwhile, a write from here then keeps them
+  var shown = [],
+    draftStale = false;
+  function writeBlocks(blocks) {
+    if (window.IYUN_SHEET_DRAFT.write(blocks, shown)) shown = JSON.parse(JSON.stringify(blocks));
+    else toast('Could not save the draft. Check its size or recover damaged draft data below.');
+  }
   // step is -1 to move a block up, or 1 to move it down
   function moveButton(blocks, index, step) {
     var btn = el('button', 'btn secondary', step < 0 ? '↑' : '↓');
@@ -459,7 +483,7 @@
       var moved = blocks[index];
       blocks[index] = blocks[index + step];
       blocks[index + step] = moved;
-      write(SHEET_DRAFT_KEY, blocks);
+      writeBlocks(blocks);
       renderDraft();
     });
     return btn;
@@ -480,7 +504,10 @@
     area.setAttribute('aria-label', 'Text block');
     area.addEventListener('input', function () {
       blocks[index].text = area.value;
-      write(SHEET_DRAFT_KEY, blocks);
+      writeBlocks(blocks);
+    });
+    area.addEventListener('blur', function () {
+      if (draftStale) renderDraft();
     });
     return area;
   }
@@ -491,7 +518,7 @@
     var drag=el('button','sheet-drag','↕');drag.type='button';drag.draggable=true;drag.setAttribute('aria-label','Drag block '+(index+1)+' to reorder; arrow buttons also available');
     drag.ondragstart=e=>{e.dataTransfer.setData('application/x-iyun-sheet-index',String(index));e.dataTransfer.effectAllowed='move';};
     card.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-iyun-sheet-index'))e.preventDefault();};
-    card.ondrop=e=>{if(!e.dataTransfer.types.includes('application/x-iyun-sheet-index'))return;e.preventDefault();var raw=e.dataTransfer.getData('application/x-iyun-sheet-index'),from=Number(raw);if(!raw||!Number.isInteger(from)||from<0||from>=blocks.length||from===index)return;blocks.splice(index,0,blocks.splice(from,1)[0]);write(SHEET_DRAFT_KEY,blocks);renderDraft();};
+    card.ondrop=e=>{if(!e.dataTransfer.types.includes('application/x-iyun-sheet-index'))return;e.preventDefault();var raw=e.dataTransfer.getData('application/x-iyun-sheet-index'),from=Number(raw);if(!raw||!Number.isInteger(from)||from<0||from>=blocks.length||from===index)return;blocks.splice(index,0,blocks.splice(from,1)[0]);writeBlocks(blocks);renderDraft();};
     row.append(drag,el('strong', 'grow', block.type === 'passage' ? block.ref : 'Text'));
     row.appendChild(moveButton(blocks, index, -1));
     row.appendChild(moveButton(blocks, index, 1));
@@ -500,7 +527,7 @@
     remove.setAttribute('aria-label', 'Remove block');
     remove.addEventListener('click', function () {
       blocks.splice(index, 1);
-      write(SHEET_DRAFT_KEY, blocks);
+      writeBlocks(blocks);
       renderDraft();
     });
     row.appendChild(remove);
@@ -512,6 +539,8 @@
   function renderDraft() {
     var box = $('blocks'),
       blocks = readDraft();
+    shown = readDraft();
+    draftStale = false;
     box.replaceChildren();$('sheetDraftPreview').replaceChildren();
     $('sheetTitle').value = read(SHEET_TITLE_KEY, '');
     var status = window.IYUN_SHEET_DRAFT.readStatus();
@@ -782,6 +811,19 @@
       if (c.user) renderPublishedSheets();
     });
   window.addEventListener('iyun:lang', renderNotes);
+  // work done in another tab shows here, what is being typed in is redrawn once the reader leaves it (note boxes follow by themselves)
+  function fromOtherTab(key) {
+    if (key === null || key === SHEET_DRAFT_KEY || key === SHEET_TITLE_KEY) {
+      if ($('blocks').contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA') draftStale = true;
+      else if (document.activeElement !== $('sheetTitle')) renderDraft();
+    }
+    if (key === null || key === DAF_NOTES_KEY || key === PNOTES_KEY || key === ORGANIZE_KEY || BOOK_NOTE_KEY.test(key)) {
+      if ($('list').contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) listStale = true;
+      else renderNotes();
+    }
+  }
+  window.addEventListener('storage', function (e) { fromOtherTab(e.key); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) fromOtherTab(null); });
   renderNotes();
   renderDraft();
 })();
