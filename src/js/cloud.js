@@ -288,6 +288,34 @@
         // storage is full: the set-aside copy stays where it is and is tried again at the next sign-in
       }
     });
+    // a copy split off from an earlier conflict: put it back once the live slot is empty, drop it when it is the same copy, or fold it in when the two can merge again; keep both while they still cannot
+    const spills = [];
+    for (let i = 0; i < localStorage.length; i++) spills.push(localStorage.key(i));
+    spills.forEach((s) => {
+      if (!s || !s.startsWith(pre) || !s.endsWith('.guest')) return;
+      const k = s.slice(pre.length, -'.guest'.length);
+      if (!LOCAL_PRIVATE.includes(k)) return;
+      const spilled = localStorage.getItem(s);
+      if (spilled == null) return;
+      const live = localStorage.getItem(k);
+      try {
+        if (live == null) {
+          localStorage.setItem(k, spilled);
+          localStorage.removeItem(s);
+          return;
+        }
+        if (live === spilled) {
+          localStorage.removeItem(s);
+          return;
+        }
+        const m = mergePrivate(k, live, spilled);
+        if (m.spill != null) return;
+        localStorage.setItem(k, m.value);
+        localStorage.removeItem(s);
+      } catch {
+        // storage is full: keep the spilled copy for the next sign-in
+      }
+    });
   }
   function prepareOwner(user) {
     const previous = localStorage.getItem('iyun.cloud.owner');

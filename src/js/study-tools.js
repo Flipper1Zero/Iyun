@@ -256,6 +256,28 @@
     var seg = reader.daf().translations[index];
     return seg ? (seg.he || seg.en || '').slice(0, 70) : '';
   }
+  // a local group passage is stored with the daf it came from; older entries were bare phrase numbers and stay on every daf as before
+  function networkEntry(e) {
+    if (
+      e &&
+      typeof e === 'object' &&
+      !Array.isArray(e) &&
+      typeof e.daf === 'string' &&
+      typeof e.segment === 'number' &&
+      Number.isFinite(e.segment) &&
+      e.segment >= 0
+    )
+      return { daf: e.daf, segment: e.segment };
+    var n = Number(e);
+    return Number.isFinite(n) && n >= 0 ? { daf: '', segment: n } : null;
+  }
+  function networkOnDaf(entries, daf) {
+    return (Array.isArray(entries) ? entries : [])
+      .map(networkEntry)
+      .filter(function (e) {
+        return e && (e.daf === '' || e.daf === daf);
+      });
+  }
 
   function renderMarkup() {
     paragraph('Choose how to display the available argument ranges, or highlight your own words.'); 
@@ -822,11 +844,19 @@
         var heading = node('h3', null, title);
         list.appendChild(heading);
         button(list, 'Add current passage', function () {
-          if (groups[title].indexOf(currentSegment()) < 0) groups[title].push(currentSegment());
+          if (!Array.isArray(groups[title])) groups[title] = [];
+          var on = networkOnDaf(groups[title], currentId());
+          if (
+            !on.some(function (e) {
+              return e.segment === currentSegment();
+            })
+          )
+            groups[title].push({ daf: currentId(), segment: currentSegment() });
           write('iyun.daf.networks.v1', groups);
           show();
         });
-        groups[title].forEach(function (index) {
+        networkOnDaf(groups[title], currentId()).forEach(function (entry) {
+          var index = entry.segment;
           button(list, snippet(index), function () {
             reader.goSegment(index);
             closeTool();

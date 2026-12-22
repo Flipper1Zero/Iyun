@@ -41,3 +41,16 @@ The full list of what is left is in `docs/implementation/TODO.md`.
 - Learning journal (`journal.html`), Teaching board (`board.html`), Test preparation (`bechina.html`) and Monthly Tehillim (`tehillim.html`) are built, tested and in CI, see their tracker rows for what is not built.
 - The monthly Tehillim division in `tehillim.js` was written from memory of the common printed table, a person who knows it needs to confirm it before it is called verified.
 - Not started because they need a checked schedule source, a server, or AI spending that has not been approved: Rambam, Chitas and Tanya cycles, live following on the board, TCH-04 and TCH-05 beyond what exists, research tools RES-02 to RES-08, Golem improvements AI-02 to AI-07, Iyun Studio COL-02, media MED-01 to MED-05.
+
+## HANDOFF findings re-checked (2026-12-21)
+
+- `chazarah.js` migration tombstones: already fixed; `test:chazarah` checks that deleted legacy cards stay deleted and can be added again.
+- `gemara.js` missing `translations`: the loader fills an empty list for records whose English layer is withheld (both the full tractate file and the shard store), so the reader's list access has an array; no change.
+- `build-search-index.mjs` comment: updated to match the code, which removes the whole local output folder before writing the new hashed folder.
+- `offline-packs.js` failed removal: already fixed with a visible error and the retry button re-enabled; `test:packs-ui` covers it.
+- `cloud.js` `.guest` spill from an earlier account conflict: `restorePrivate()` now puts a spill back when the live slot is empty, drops it when it duplicates the live copy, and folds it in when the copies can merge again; both are kept while they still cannot. Four unit checks added in `test:isolation` (87/87).
+- `worker/index.js` grade delete while `GRADES_ENABLED` is off: already gated (delete returns 404 with grades off); no change.
+- `server.js` member count before the closed-classroom filter: intentional per `docs/CLASSROOMS.md`, where a student sees a head count beside the teacher and themself; no change.
+- Always-true assertions: handled in the separate test-assertions branch.
+- `study-tools.js` local group passages: a saved passage now stores its `{ daf, segment }`, so it shows only on its own daf; bare numbers from older saves still show as before. `tools-test` covers storing the daf, the duplicate guard, hiding it on another daf and a legacy numeric entry.
+- Account deletion events: `server.js` now tells mates of deleted owned groups (`roomgone`) and remaining members of groups the account had joined (`roomchange`), matching the Worker, which now also sends `roomchange` to joined groups. The `|| true` API assertion is now a real event check; `test:api` 236/236.

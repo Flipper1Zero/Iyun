@@ -645,6 +645,36 @@ for (const mode of ['pull', 'progress put', 'first sync']) {
   ok('account restore: conflicting synced recovery copy is retained', st['iyun.stash.user-a.iyun.daf.notes']==='{"saved":1}');
 }
 {
+  const st={'iyun.stash.user-a.iyun.golem.v1.guest':'guest text'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  ok('account spill: a kept guest copy returns when the live slot is empty',
+    st['iyun.golem.v1']==='guest text' && st['iyun.stash.user-a.iyun.golem.v1.guest']===undefined);
+}
+{
+  const st={'iyun.words.v1':'[{\"id\":\"a\"}]','iyun.stash.user-a.iyun.words.v1.guest':'[{\"id\":\"b\"}]'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  const merged = JSON.parse(st['iyun.words.v1'] || '[]').map(w=>w.id).sort().join();
+  ok('account spill: a compatible guest copy folds into the live value and leaves',
+    merged==='a,b' && st['iyun.stash.user-a.iyun.words.v1.guest']===undefined);
+}
+{
+  const st={'iyun.golem.v1':'not json','iyun.stash.user-a.iyun.golem.v1.guest':'guest text'};
+  const b=browser(st);
+  await b.cloud().ready;
+  b.setMe(A);
+  await b.cloud().signIn('x','y');
+  ok('account spill: an unmergeable guest copy and live value both stay',
+    st['iyun.golem.v1']==='not json' && st['iyun.stash.user-a.iyun.golem.v1.guest']==='guest text');
+  ok('account spill: the kept copy stays private to that account',
+    !Object.keys(st).some(k=>k.startsWith('iyun.stash.user-b.')));
+}
+{
   const st={'iyun.cloud.owner':A.id,'iyun.words.v1':'[2]','iyun.stash.user-a.iyun.words.v1':'[1]'};
   const b=browser(st,{withServer:true});
   await b.cloud().ready;
