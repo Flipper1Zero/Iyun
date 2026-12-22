@@ -115,6 +115,87 @@
         return b.count - a.count || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0);
       });
   }
+  // the visual knowledge map: one node per linked text, with the learner's own tags, and an edge between two texts that share a tag; nothing is inferred beyond those links
+  function mapGraph(list) {
+    var tags = Object.create(null);
+    list.forEach(function (e) {
+      if (!e.link) return;
+      var own = tags[e.link] || (tags[e.link] = []);
+      e.tags.forEach(function (t) {
+        if (own.indexOf(t) < 0) own.push(t);
+      });
+    });
+    var nodes = textMap(list).map(function (m) {
+      return {
+        url: m.url,
+        label: m.label,
+        count: m.count,
+        last: m.last,
+        tags: (tags[m.url] || []).slice().sort(),
+      };
+    });
+    var edges = [];
+    for (var i = 0; i < nodes.length; i++) {
+      for (var j = i + 1; j < nodes.length; j++) {
+        var shared = nodes[i].tags.filter(function (t) {
+          return nodes[j].tags.indexOf(t) >= 0;
+        });
+        if (shared.length) edges.push({ a: nodes[i].url, b: nodes[j].url, tags: shared });
+      }
+    }
+    return { nodes: nodes, edges: edges };
+  }
+  // deterministic positions for the map: one node in the middle, two side by side, three or more on a ring, sized by how many entries link the text
+  function mapLayout(graph, width, height) {
+    width = width || 720;
+    height = height || 420;
+    var nodes = (graph && graph.nodes) || [],
+      n = nodes.length,
+      cx = width / 2,
+      cy = height / 2,
+      rx = Math.max(80, width * 0.34),
+      ry = Math.max(70, height * 0.32),
+      pos = {};
+    var placed = nodes.map(function (node, i) {
+      var r = Math.round(Math.min(26, 10 + node.count * 3)),
+        x,
+        y;
+      if (n === 1) {
+        x = cx;
+        y = cy;
+      } else if (n === 2) {
+        x = cx + (i ? 1 : -1) * rx * 0.65;
+        y = cy;
+      } else {
+        var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        x = cx + rx * Math.cos(a);
+        y = cy + ry * Math.sin(a);
+      }
+      x = Math.round(x);
+      y = Math.round(y);
+      pos[node.url] = { x: x, y: y, r: r };
+      return {
+        url: node.url,
+        label: node.label,
+        count: node.count,
+        last: node.last,
+        tags: node.tags,
+        x: x,
+        y: y,
+        r: r,
+      };
+    });
+    var edges = ((graph && graph.edges) || [])
+      .map(function (e) {
+        var a = pos[e.a],
+          b = pos[e.b];
+        return a && b
+          ? { a: e.a, b: e.b, tags: e.tags, x1: a.x, y1: a.y, x2: b.x, y2: b.y }
+          : null;
+      })
+      .filter(Boolean);
+    return { width: width, height: height, nodes: placed, edges: edges };
+  }
   function filter(list, opt) {
     var tag = opt && opt.tag,
       q = ((opt && opt.query) || '').trim().toLowerCase();
@@ -170,6 +251,8 @@
     remove: remove,
     tagCounts: tagCounts,
     textMap: textMap,
+    mapGraph: mapGraph,
+    mapLayout: mapLayout,
     filter: filter,
     streak: streak,
     toText: toText,

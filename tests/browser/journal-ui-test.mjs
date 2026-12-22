@@ -95,6 +95,13 @@ ok(
   'the map link opens the daf',
   /^gemara\.html\?tractate=Berakhot&daf=2a$/.test(await page.getAttribute('#jr-map a', 'href'))
 );
+ok(
+  'the visual map draws the linked text as a node',
+  (await page.locator('#jr-map-visual svg').count()) === 1 &&
+    (await page.locator('#jr-map-visual .jr-map-node').count()) === 1 &&
+    /Berakhot 2a/.test(await page.textContent('#jr-map-visual')) &&
+    /Knowledge map: 1 text/.test(await page.getAttribute('#jr-map-visual svg', 'aria-label'))
+);
 ok('the list shows an open link', (await page.locator('#jr-list a').count()) === 1);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -102,6 +109,11 @@ const over = await page.evaluate(
 ok('no sideways scroll at 375px', over <= 0, over + 'px');
 await page.click('#jr-delete');
 ok('delete removes one', /^2 entries/.test(await page.textContent('#jr-summary')));
+ok(
+  'the visual map hides when no linked text is left',
+  await page.locator('#jr-map-visual').evaluate((n) => n.hidden) &&
+    (await page.locator('#jr-map-visual svg').count()) === 0
+);
 ok(
   'stored under the private key',
   await page.evaluate(() => JSON.parse(localStorage.getItem('iyun.journal.v1')).length === 2)
