@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare
+        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -147,6 +147,8 @@ jobs:
         run: npm run test:worker-notes
       - name: Existing notes move to per-note sync and back (node and worker)
         run: npm run test:notes-migration
+      - name: Database backup and restore (every table, made-up data, local D1)
+        run: npm run test:db-backup
       - name: Related sources (links to shards)
         run: npm run test:related
       - name: Search normalization (RDR-04)
@@ -169,6 +171,8 @@ jobs:
         run: node tests/unit/text-residue-test.mjs
       - name: A named speaker after the "Master said" cue turns the cue off
         run: node tests/unit/argument-cues-test.mjs
+      - name: Matching a recorded shiur to the text
+        run: node tests/unit/shiur-match-test.mjs
       - name: Ein Mishpat margin data
         run: node tests/unit/ein-mishpat-data-test.mjs
       - name: Punctuation tools (baseline, agreement, reviewer sheet)
@@ -370,6 +374,12 @@ jobs:
       - name: Phrase position marker and bookmarks across tabs
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:reader-position
+      - name: Keyboard controls in the daf and book readers
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:reader-keys
+      - name: Each book reopens where it was left
+        if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
+        run: npm run test:reader-place
       - name: Build integrity (sources untouched, checksums, no rights leaks)
         if: ${{ !cancelled() && steps.browser2_ready.outcome == 'success' }}
         run: npm run test:build-integrity
@@ -625,6 +635,8 @@ jobs:
         run: npm run test:verbs
       - name: Study tools (flowchart editor, audio sync, media links, conversation, workspace)
         run: npm run test:tools
+      - name: Following a recorded shiur on the daf
+        run: npm run test:shiur-sync
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
