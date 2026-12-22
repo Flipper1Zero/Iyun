@@ -100,3 +100,24 @@ body.limud-page .limud-sources { max-width: 760px; margin: 8px 0 56px; }
 }
 body.limud-page .limud-day .btn { font: inherit; font-size: 14px; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-height: 38px; cursor: pointer; transition: background var(--motion); }
 body.limud-page .limud-day .btn:hover, body.limud-page .limud-day .btn:focus-visible { background: var(--paper); }
+
+/* each cycle has its own symbol, drawn like the study tools' */
+body.iy.limud-page .limud-card .cycle-icon { width: 24px; height: 24px; flex: none; color: var(--accent); }
+body.iy.limud-page .limud-card .meta { display: flex; align-items: center; gap: 10px; }
+/* motion like the tools page: groups and cards arrive in order, the icon tilts under the pointer, a card lifts and its arrow moves on */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ui-motion=on] body.limud-page .limud-day { animation: iy-rise .62s cubic-bezier(.2, .75, .2, 1) .1s backwards; }
+  html[data-ui-motion=on] body.limud-page .limud-group { animation: iy-rise .62s cubic-bezier(.2, .75, .2, 1) backwards; }
+  html[data-ui-motion=on] body.limud-page .limud-card { animation: iy-rise .5s cubic-bezier(.2, .75, .2, 1) backwards; }
+  html[data-ui-motion=on] body.limud-page .limud-card:nth-child(2) { animation-delay: .06s; }
+  html[data-ui-motion=on] body.limud-page .limud-card:nth-child(3) { animation-delay: .12s; }
+  html[data-ui-motion=on] body.limud-page .limud-card:nth-child(n+4) { animation-delay: .18s; }
+  html[data-ui-motion=on] body.limud-page a.limud-card { transition: background var(--motion), transform .3s cubic-bezier(.2, .75, .2, 1); }
+  html[data-ui-motion=on] body.limud-page a.limud-card:hover, html[data-ui-motion=on] body.limud-page a.limud-card:focus-visible { transform: translateY(-2px); }
+  html[data-ui-motion=on] body.limud-page .limud-card .cycle-icon { transition: transform .45s cubic-bezier(.2, .8, .2, 1.25); }
+  html[data-ui-motion=on] body.limud-page a.limud-card:hover .cycle-icon, html[data-ui-motion=on] body.limud-page a.limud-card:focus-visible .cycle-icon { transform: translateY(-2px) scale(1.15) rotate(-6deg); }
+  html[data-ui-motion=on] body.limud-page a.limud-card .arrow { transition: transform .3s cubic-bezier(.2, .75, .2, 1); }
+  html[data-ui-motion=on] body.limud-page a.limud-card:hover .arrow { transform: translateX(4px); }
+  html[data-ui-motion=on] body.limud-page a.limud-card:active { transform: scale(.98); }
+}
+body.limud-page .limud-group .tools-lead { margin: -6px 0 16px; }

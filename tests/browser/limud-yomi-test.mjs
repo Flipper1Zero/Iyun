@@ -66,7 +66,8 @@ try {
   const { ctx, page, errors } = await open(DAY);
   let r = await rows(page);
   // the readings are the home page's cards (icon, kind of text, cycle, portion), not a list
-  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 14 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta .meta-icon') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
+  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 14 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta svg.cycle-icon use') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
+  ok('every cycle has a symbol of its own', await page.$$eval('#ldGroups .limud-card .cycle-icon use', (u) => new Set(u.map((x) => x.getAttribute('href'))).size >= 13 && u.every((x) => document.querySelector(x.getAttribute('href')))));
   ok('a card that opens shows the arrow and one that does not has none', await page.$$eval('#ldGroups .limud-card', (cs) => cs.every((c) => (c.tagName === 'A') === !!c.querySelector('svg.arrow'))));
   ok('every cycle has a row', Object.keys(r).length === 14, Object.keys(r).join(', '));
   ok('the date shows the civil and the Hebrew date', /Monday, December 21, 2026 · 11 Tevet 5787/.test(await page.textContent('#ldDate')), await page.textContent('#ldDate'));

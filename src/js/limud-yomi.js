@@ -37,6 +37,9 @@
       return { text: ctx.show ? ctx.show(ref) : ref, url: link((prefix || '') + plain(ref)) };
     };
   }
+  var ICONS = {'Daf Yomi': 'daf', 'Daf a Week': 'calendar', 'Yerushalmi Yomi': 'arch', 'Amud Yomi': 'amud', 'Mishnah Yomi': 'book', 'Parashat Hashavua': 'torah', 'Tehillim (monthly)': 'lyre', 'Tanakh Yomi': 'bookmark', 'Nach Yomi': 'journal', 'Daily Rambam (one chapter)': 'tablet1', 'Daily Rambam (three chapters)': 'tablet', 'Halakhah Yomit': 'scale', 'Arukh HaShulchan Yomi': 'sheet', 'Tanya Yomi': 'flame'};
+  var EVERY = { 'Daf a Week': 'Weekly', 'Parashat Hashavua': 'Weekly', 'Tehillim (monthly)': 'Monthly' };
+  var LEADS = {'gemara': 'The Talmud, a page at a time.', 'mishnah': 'The whole Mishnah, a little each day.', 'tanakh': 'The weekly portion, Tehillim and the Prophets and Writings.', 'halakhah': 'Rambam and the daily halakhah cycles.', 'chassidus': 'The Tanya, a portion a day.'};
   var GROUPS = [
     {
       id: 'gemara',
@@ -147,6 +150,7 @@
       var head = el('div', 'section-head');
       head.appendChild(h2);
       sec.appendChild(head);
+      if (LEADS[g.id]) sec.appendChild(el('p', 'tools-lead', LEADS[g.id]));
       // each cycle is a card like the ones on the home page: the kind of text, the cycle, today's portion and an arrow when it opens
       var grid = el('div', 'limud-grid');
       g.rows.forEach(function (r) {
@@ -157,11 +161,14 @@
         var card = el(got && got.url ? 'a' : 'div', 'daily-item limud-card');
         if (got && got.url) card.href = got.url;
         var meta = el('div', 'meta');
-        var icon = el('span', 'meta-icon');
-        icon.setAttribute('data-icon', g.icon);
+        var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('class', 'cycle-icon');
         icon.setAttribute('aria-hidden', 'true');
+        var iu = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        iu.setAttribute('href', '#icon-' + (ICONS[r[0]] || 'book'));
+        icon.appendChild(iu);
         meta.appendChild(icon);
-        meta.appendChild(el('span', null, g.kicker || g.title));
+        meta.appendChild(el('span', null, EVERY[r[0]] || 'Daily'));
         card.appendChild(meta);
         card.appendChild(el('h3', null, r[0]));
         if (got) {
