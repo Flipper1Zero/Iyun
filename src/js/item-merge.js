@@ -148,22 +148,28 @@
     return out;
   }
   // puts the kept entries in order: one side's order is the frame and an entry only the other side has goes after the entry it followed there, an edited entry takes the place of the one it was before, entries added on both sides go one after the other
+  // the entries are a chain (each one knows the next), so a very long list does not take the square of its length
   function order(keep, frame, other, base) {
-    var out = frame.slice(), have = new Set(out), theirs = new Set(other), prev = null;
+    var next = new Map(), have = new Set(frame), theirs = new Set(other), first = {}, prev = first, last = first, out = [];
+    frame.forEach(function (id) {
+      next.set(last, id);
+      last = id;
+    });
+    function removed(id) { return id !== undefined && !theirs.has(id) && base[id] !== undefined; }
+    function added(id) { return id !== undefined && !theirs.has(id) && base[id] === undefined; }
     other.forEach(function (id) {
       if (!have.has(id)) {
         if (!keep.has(id)) return;
-        var at = prev === null ? 0 : out.indexOf(prev) + 1,
-          removed = function () { return at < out.length && !theirs.has(out[at]) && base[out[at]] !== undefined; },
-          added = function () { return at < out.length && !theirs.has(out[at]) && base[out[at]] === undefined; };
-        if (removed()) while (removed()) at++;
-        else while (added()) at++;
-        out.splice(at, 0, id);
+        var skip = removed(next.get(prev)) ? removed : added;
+        while (skip(next.get(prev))) prev = next.get(prev);
+        next.set(id, next.get(prev));
+        next.set(prev, id);
         have.add(id);
       }
       prev = id;
     });
-    return out.filter(function (id) { return keep.has(id); });
+    for (var id = next.get(first); id !== undefined; id = next.get(id)) if (keep.has(id)) out.push(id);
+    return out;
   }
   // joins two copies, saved is the one already stored, mine the one being added, base ({ id: fingerprint } or null) what mine started from, an item only one side touched takes that side, when both touched it differently the saved one stays (opts.mine: mine stays), an edit beats a removal, and the version not used is returned in clashes: [{ id, kept, other }], other is missing when that side had removed it
   function merge(key, saved, mine, base, opts) {

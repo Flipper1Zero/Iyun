@@ -130,5 +130,11 @@ console.log('random work on three devices');
   }
   ok('nothing is lost, nothing removed comes back, all devices agree (400 runs)', !bad, bad);
 }
+{
+  // the largest list a save can hold used to take over 15 seconds to join
+  const t = Date.now(),
+    r = M.mergeSave('iyun.daf.collections.v1', Array(74000).fill(1), Array(74000).fill(2), { all: 1 });
+  ok('two very long lists join quickly', r.value.length === 148000 && Date.now() - t < 5000, Date.now() - t + 'ms');
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
