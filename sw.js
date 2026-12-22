@@ -134,6 +134,7 @@ var PRECACHE = [
   'cloud.js',
   'notes-conflicts.js',
   'notes-items.js',
+  'item-merge.js',
   'notes-sync.js',
   'site.js',
   'daf-jump.js',

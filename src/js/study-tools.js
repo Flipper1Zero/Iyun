@@ -72,6 +72,15 @@
   var punctuation = read('iyun.daf.punctuation.v1', {});
   window.IYUN_PUNCTUATION = punctuation;
   reader.refresh();
+  // punctuation another tab saved is read again before a change here and shown when it arrives
+  function freshPunctuation() {
+    punctuation = window.IYUN_PUNCTUATION = read('iyun.daf.punctuation.v1', punctuation);
+  }
+  window.addEventListener('storage', function (event) {
+    if (event.key !== 'iyun.daf.punctuation.v1') return;
+    punctuation = window.IYUN_PUNCTUATION = read('iyun.daf.punctuation.v1', {});
+    reader.redraw();
+  });
 
   apps.forEach(function (app) {
     var button = node('button', 'app-item');
@@ -337,6 +346,7 @@
     if (currentTool !== 'punctuate') return;
     var id = currentId(),
       key = event.detail.key;
+    freshPunctuation();
     if (!punctuation[id]) punctuation[id] = {};
     // an empty mark means "remove", which deletes the saved mark for this word
     if (window.IYUN_PUNCTUATE_CHAR) punctuation[id][key] = window.IYUN_PUNCTUATE_CHAR;
@@ -417,17 +427,20 @@
   // the panel edits the same notes box as the reader, so both stay in sync
   function renderWriter() {
     paragraph('A private draft for this daf, saved in this browser.');
-    var notes = read('iyun.daf.notes', {});
     var area = node('textarea');
     area.rows = 14;
-    area.value = notes[currentId()] || '';
     area.placeholder = 'Write notes or a sourcesheet draft…';
+    window.IYUN_ITEMS.field(area, {
+      key: function () { return 'iyun.daf.notes'; },
+      get: function () { return read('iyun.daf.notes', {})[currentId()] || ''; },
+      set: function (text) {
+        var notes = read('iyun.daf.notes', {});
+        notes[currentId()] = text;
+        write('iyun.daf.notes', notes);
+      },
+    });
     area.addEventListener('input', function () {
-      notes = read('iyun.daf.notes', {});
-      notes[currentId()] = area.value;
-      write('iyun.daf.notes', notes);
-      $('notes').value = area.value;
-      // fire a real input event so listeners on the reader's notes box run too
+      // the reader's box has the new text by now, fire a real input event so listeners on the reader's notes box run too
       $('notes').dispatchEvent(new Event('input', { bubbles: true }));
     });
     content.appendChild(area);
@@ -570,6 +583,7 @@
     saveBar.appendChild(name);
     button(saveBar, 'Save passage', function () {
       var title = name.value.trim() || 'Study list';
+      collections = read('iyun.daf.collections.v1', []); // another tab may have added passages
       collections.push({ name: title, daf: currentId(), segment: currentSegment() });
       write('iyun.daf.collections.v1', collections);
       name.value = '';
@@ -606,6 +620,7 @@
     content.appendChild(message);
     button(row(), 'Add to discussion', function () {
       if (!message.value.trim()) return;
+      threads = read('iyun.daf.threads.v1', threads);
       if (!threads[key]) threads[key] = [];
       threads[key].push(message.value.trim());
       write('iyun.daf.threads.v1', threads);
@@ -810,6 +825,7 @@
     button(createBar, 'Create group', function () {
       var title = name.value.trim();
       if (!title) return;
+      groups = read('iyun.daf.networks.v1', groups);
       if (!groups[title]) groups[title] = [];
       write('iyun.daf.networks.v1', groups);
       name.value = '';
@@ -822,6 +838,8 @@
         var heading = node('h3', null, title);
         list.appendChild(heading);
         button(list, 'Add current passage', function () {
+          groups = read('iyun.daf.networks.v1', groups);
+          if (!groups[title]) groups[title] = [];
           if (groups[title].indexOf(currentSegment()) < 0) groups[title].push(currentSegment());
           write('iyun.daf.networks.v1', groups);
           show();

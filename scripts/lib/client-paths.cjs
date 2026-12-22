@@ -124,6 +124,7 @@ const jsFiles = Object.freeze([
   'comment-compare.js',
   'home.js',
   'i18n.js',
+  'item-merge.js',
   'jewish-calendar.js',
   'journal-page.js',
   'journal.js',

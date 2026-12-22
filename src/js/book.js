@@ -292,7 +292,7 @@
       render();
       renderPhrase();
       $('sourceInfo').textContent = sourceSummary();
-      $('notes').value = read(key('notes'), '');
+      noteField.load();
       updateBookmark();
       sectionList();
       document.title = showTitle(displayName) + ' ' + sectionName(section) + ' · Iyun';
@@ -388,7 +388,7 @@
         const raw = vowels ? token : token.replace(/[\u0591-\u05c7]/g, '');
         w.textContent = raw + (punctuation[si + ':' + wi] || '');
         if (marks[si + ':' + wi]) w.dataset.mark = marks[si + ':' + wi];
-        w.onclick = () => onWordClick(si, wi, marks, punctuation);
+        w.onclick = () => onWordClick(si, wi);
         row.append(w, document.createTextNode(' '));
         words.push(w);
       });
@@ -398,9 +398,10 @@
   }
 
   // with a tool armed, a click edits that word, otherwise the click just moves to its line
-  function onWordClick(si, wi, marks, punctuation) {
+  function onWordClick(si, wi) {
     const k = si + ':' + wi;
     if (armed === 'markup') {
+      const marks = read(key('marks'), {});
       if (!marks[k] || marks[k] !== tool) {
         marks[k] = tool;
       } else delete marks[k];
@@ -409,6 +410,7 @@
       return;
     }
     if (armed === 'punctuate') {
+      const punctuation = read(key('punctuation'), {});
       if (punct) punctuation[k] = punct;
       else delete punctuation[k];
       write(key('punctuation'), punctuation);
@@ -551,7 +553,17 @@
       )?.focus();
   };
   $('findTop').onclick = () => $('findToggle').click();
-  $('notes').oninput = () => write(key('notes'), $('notes').value);
+  // a text box kept in step with other tabs, both versions stay if two tabs change it at once (item-merge.js), where is a function so the box follows the section on screen
+  const textField = (area, where) =>
+    window.IYUN_ITEMS.field(area, { key: where, get: () => String(read(where(), '') || ''), set: (text) => write(where(), text) });
+  const noteField = textField($('notes'), () => key('notes'));
+  // bookmarks and marks changed in another tab show here
+  const fromOtherTab = (k) => {
+    if (k === null || k === 'iyun.book.bookmarks') updateBookmark();
+    if (segments.length && (k === null || k === key('marks') || k === key('punctuation'))) render();
+  };
+  window.addEventListener('storage', (e) => fromOtherTab(e.key));
+  window.addEventListener('pageshow', (e) => e.persisted && fromOtherTab(null));
 
   // bookmarks are one list for all books, keyed by section reference
   $('bookmark').onclick = () => {
@@ -698,8 +710,7 @@
 
     writer(root, dataKey) {
       paragraph(root, 'Private notes for this section.');
-      const draft = area(root, 'Write a draft…', read(dataKey, ''));
-      draft.oninput = () => write(dataKey, draft.value);
+      textField(area(root, 'Write a draft…', ''), () => dataKey);
     },
 
     // the question helper is part of the site but it only answers where the server has it connected, so say plainly when it is not and never show a made up answer
@@ -843,14 +854,15 @@
 
     collections(root, dataKey) {
       paragraph(root, 'Save the current line to your collection.');
-      const items = read(dataKey, []),
-        list = node('div');
+      let items = read(dataKey, []);
+      const list = node('div');
       root.append(list);
       const show = () => {
         list.replaceChildren();
         items.forEach((c) => button(list, c.he.slice(0, 80), () => goSegment(c.segment)));
       };
       button(root, 'Save current line', () => {
+        items = read(dataKey, []); // another tab may have added lines
         items.push({ segment: active, he: segments[active]?.he || '' });
         write(dataKey, items);
         show();
@@ -872,8 +884,7 @@
 
     chavruta(root, dataKey) {
       paragraph(root, 'Keep a private draft or discuss this line with a shared group.');
-      const draft = area(root, 'What would you ask your chavruta?', read(dataKey, ''));
-      draft.oninput = () => write(dataKey, draft.value);
+      textField(area(root, 'What would you ask your chavruta?', ''), () => dataKey);
       if (cloud) {
         const shared = node('div');
         root.append(shared);
@@ -883,8 +894,8 @@
 
     networks(root, dataKey) {
       paragraph(root, 'Name local study groups or create a private shared group.');
-      const groups = read(dataKey, []),
-        nameInput = input(root, 'Local group name'),
+      let groups = read(dataKey, []);
+      const nameInput = input(root, 'Local group name'),
         list = node('div');
       root.append(list);
       const show = () => {
@@ -893,6 +904,7 @@
       };
       button(root, 'Add local group', () => {
         if (!nameInput.value.trim()) return;
+        groups = read(dataKey, []);
         groups.push(nameInput.value.trim());
         write(dataKey, groups);
         nameInput.value = '';

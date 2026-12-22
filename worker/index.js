@@ -1,5 +1,6 @@
 // cloudflare worker for the iyun site, the hosted counterpart of server.js, data lives in d1, live events go through a durable object (hub), and /api/* is the api, every other path is served from the r2 bucket bound as site, keep the api behaviour in step with server.js
 import progress from '../src/js/progress.js';
+import itemMerge from '../src/js/item-merge.js';
 import notesStore from './notes-store.js';
 import { limited, reserveAi, aiEnabled } from './limits.js';
 import budget from './ai-budget.js';
@@ -212,14 +213,16 @@ const roomUsers = async (env, rid) =>
   ).results.map((x) => x.user_id);
 
 // d1 requests from 2 saves can interleave, so the write only lands if updated_at is still what was read, otherwise the merge runs again on the newer copy (node server does not need this b/c it reads and writes in one sync step)
-async function saveMerged(env, userId, key, incoming) {
+async function saveMerged(env, userId, key, incoming, delta) {
   for (let attempt = 0; attempt < 30; attempt++) {
     const row = await env.DB.prepare(
       'SELECT value,updated_at FROM user_state WHERE user_id=? AND key=?'
     )
       .bind(userId, key)
       .first();
-    const merged = progress.mergeStateValue(key, row ? JSON.parse(row.value) : null, incoming),
+    const saved = row ? JSON.parse(row.value) : null,
+      joined = itemMerge.mergeSave(key, saved, incoming, delta),
+      merged = joined ? joined.value : progress.mergeStateValue(key, saved, incoming),
       value = JSON.stringify(merged);
     if (value === undefined || value.length > 150000)
       return { status: 400, error: 'State item is too large.' };
@@ -236,7 +239,7 @@ async function saveMerged(env, userId, key, incoming) {
         )
           .bind(userId, key, value, now)
           .run();
-    if (result.meta && result.meta.changes === 1) return { value: merged, updatedAt: now };
+    if (result.meta && result.meta.changes === 1) return { value: merged, updatedAt: now, ...(joined ? { merged: true, clashes: joined.clashes } : {}) };
     await new Promise((r) => setTimeout(r, 5 + Math.random() * Math.min(100, 15 * (attempt + 1))));
   }
   return { status: 503, error: 'Too many saves at once. Please try again.' };
@@ -885,11 +888,11 @@ async function api(req, env) {
       .first();
     const full = stateKeys.overQuota(usage || {}, JSON.stringify(d.value).length);
     if (full) return fail(413, full);
-    // progress and study cards get merged with the saved copy (see progress.js), everything else is replaced
-    if (progress.isMergedKey(key)) {
-      const saved = await saveMerged(env, u.id, key, d.value);
+    // progress and study cards get merged with the saved copy (see progress.js), marks, collections and the like are joined item by item when the page says what it changed (see item-merge.js), everything else is replaced
+    if (progress.isMergedKey(key) || itemMerge.mergeSave(key, null, d.value, d.delta)) {
+      const saved = await saveMerged(env, u.id, key, d.value, d.delta);
       if (saved.error) return fail(saved.status, saved.error);
-      return json(200, { ok: true, updatedAt: saved.updatedAt, value: saved.value });
+      return json(200, { ok: true, ...saved });
     }
     const merged = d.value,
       value = JSON.stringify(merged);
