@@ -648,6 +648,7 @@
   var TW_MAIN_SCALE = 0.95; // the printed type is small against the page width and the gemara is about 1.5x the commentary, so the wrapped layout sets both a little under the chosen sizes, the commentary more
   var TW_COMM_SCALE = 0.78;
   var TW_MARGIN = 0.115; // the printed outer margin columns are about 11% of the page width
+  var TW_MARGIN_SHORT = 0.09;
   var gilyon = { key: '', items: null };
   // the Gilyon HaShas notes for this amud, [] while they load (the layout is drawn again when they arrive) and when there are none
   function twMarginNotes() {
@@ -916,8 +917,9 @@
     var mW = Math.round(W0 * TW_MARGIN);
     // Gilyon HaShas sits on the outer edge, right on amud a and left on amud b, Ein Mishpat on the other edge, as on the printed page
     var mSide = amudB ? 'left' : 'right';
-    var gW = notes.length ? mW : 0,
-      eW = einData || rishItems.length ? mW : 0;
+    var eW = einData || rishItems.length ? mW : 0;
+    // a few short Gilyon notes take a narrower column when both margins are filled, the daf between them would be squeezed into a strip
+    var gW = !notes.length ? 0 : eW && notes.join('').length <= 500 ? Math.round(W0 * TW_MARGIN_SHORT) : mW;
     var padL = mSide === 'left' ? gW : eW,
       padR = mSide === 'left' ? eW : gW;
     if (padL) R.grid.style.paddingLeft = padL + 'px';
@@ -1068,7 +1070,7 @@
       m.dir = 'rtl';
       m.setAttribute('aria-label', 'Gilyon HaShas');
       m.style[mSide] = '0';
-      m.style.width = mW - 12 + 'px';
+      m.style.width = gW - 12 + 'px';
       m.appendChild(el('div', 'tw-margin-h', 'גליון הש"ס'));
       notes.forEach(function (t) {
         m.appendChild(el('p', null, t));

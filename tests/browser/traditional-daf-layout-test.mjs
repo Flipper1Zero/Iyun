@@ -122,6 +122,8 @@ try {
     ok(name + ': no word leaves the page or runs into a margin column', t.outside === 0 && t.inMargin === 0, JSON.stringify([t.outside, t.inMargin]));
     ok(name + ': no large part of the page is empty', t.empty < (tr === 'Tamid' ? 0.45 : 0.17), (t.empty * 100).toFixed(1) + '% empty');
     ok(name + ': the page has the shape of a page, not of a strip', t.aspect < 1.75, t.aspect.toFixed(2));
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.tw-margin')].filter((m) => m.scrollWidth > m.clientWidth + 1).length);
+    ok(name + ': no margin word is wider than its column', cut === 0, cut + ' columns');
     ok(name + ': the gemara is read before the commentaries', t.order.startsWith('colMain'), t.order);
     if (opener) {
       const o = await page.evaluate(() => {
