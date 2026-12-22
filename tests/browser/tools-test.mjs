@@ -131,6 +131,7 @@ try {
   console.log('Audio Sync');
   {
     const { ctx, page, errors } = await openDaf('sync');
+    await page.click('.sync-by-hand > summary');
     await page.setInputFiles('.audio-sync input[type=file]', wav());
     await page.waitForFunction(() => {
       const a = document.querySelector('.audio-sync audio');
@@ -180,6 +181,7 @@ try {
     const { ctx, page, errors } = await openDaf('sync');
     const bad = path.join(data, 'notes.txt');
     fs.writeFileSync(bad, 'not audio');
+    await page.click('.sync-by-hand > summary');
     await page.setInputFiles('.audio-sync input[type=file]', bad);
     await page.waitForFunction(() => /does not look like an audio file|cannot play/.test(document.querySelector('.audio-sync .ws-status').textContent));
     ok(

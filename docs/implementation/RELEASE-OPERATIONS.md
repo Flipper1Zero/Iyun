@@ -4,6 +4,8 @@
 
 Production is manual; the active release pointer is read from R2 on every public request. Only manifest-listed paths can be served after migration. No cache of the pointer, legacy root, API, auth, user documents or annotations. Do not purge or repoint old release IDs as a shortcut for rights review. A rollback requires a fresh rights-filtered manifest (e.g. build with shards off).
 
+Before any deploy, back up the database and test the restore: [database backup](DATABASE-BACKUP.md).
+
 ## Edge body cache
 
 The opt-out environment setting IYUN_EDGE_CACHE=0 disables the release cache. The checked-in Worker config enables it on newly deployed code, but only after an immutable release exists. The Cache API is local to a Cloudflare location and still invokes the Worker; a hit avoids the file R2 get, not the active pointer read. Cache only exact public JS/CSS/font/icon/vendor/text paths under 1 MiB, no HTML or sw.js. Authorization, range, HEAD, conditional and explicit no-cache requests bypass. Internal synthetic cache keys include the active release SHA-256 and canonical path, and are blocked by the public router. Cache holds opaque bytes so precompressed gzip remains intact, restores content type, etag, security headers and client no-cache on hit, and uses a 24-hour edge TTL. Cache failure falls back to R2. No separate paid cache product enabled.
