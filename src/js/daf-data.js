@@ -59,87 +59,104 @@ window.IYUN_DAFS = [
    {
     "dh": "מאימתי קורין את שמע בערבין. משעה שהכהנים נכנסים לאכול בתרומתן",
     "text": " — כהנים שנטמאו וטבלו והעריב שמשן והגיע עתם לאכול בתרומה:",
-    "en": "From what time do we read the shema at night? From the time that the Kohanim (priests) enter to eat their Trumah (holy food). Kohanim that became defiled, and then immersed (in the mikvah), and the day has become night [resetting their purity], then they are allowed to eat Trumah."
+    "en": "From what time do we read the shema at night? From the time that the Kohanim (priests) enter to eat their Trumah (holy food). Kohanim that became defiled, and then immersed (in the mikvah), and the day has become night [resetting their purity], then they are allowed to eat Trumah.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "עד סוף האשמורה הראשונה",
     "text": " — שליש הלילה כדמפרש בגמרא (דף ג.) ומשם ואילך עבר זמן דלא מקרי תו זמן שכיבה ולא קרינן ביה בשכבך ומקמי הכי נמי לאו זמן שכיבה לפיכך הקורא קודם לכן לא יצא ידי חובתו. אם כן למה קורין אותה בבית הכנסת כדי לעמוד בתפלה מתוך דברי תורה והכי תניא בבריי' בברכות ירושלמי. ולפיכך חובה עלינו לקרותה משתחשך. ובקריאת פרשה ראשונה שאדם קורא על מטתו יצא:",
-    "en": "UNTIL THE END OF THE FIRST WATCH- A third of the night, as will be explained in the Gemara (p. 3a), and from then on the time has passed for it is not the time of lying down, and is not referred to in the words \"Bishachbicha\". Also, before this period is not considered the time for lying down. Therefore, if one read the Shema before, he does not fulfill his obligation. If so, why do we read the Shema in the Synagogue? In order to stand in Tefilah, in connection with words of Torah as is taught in the Briata in the Jerusalem Talmud Berachot. Therefore one would have to read again after it gets dark. [In this case] Reading the first section of the Shema at bed time suffices."
+    "en": "UNTIL THE END OF THE FIRST WATCH- A third of the night, as will be explained in the Gemara (p. 3a), and from then on the time has passed for it is not the time of lying down, and is not referred to in the words \"Bishachbicha\". Also, before this period is not considered the time for lying down. Therefore, if one read the Shema before, he does not fulfill his obligation. If so, why do we read the Shema in the Synagogue? In order to stand in Tefilah, in connection with words of Torah as is taught in the Briata in the Jerusalem Talmud Berachot. Therefore one would have to read again after it gets dark. [In this case] Reading the first section of the Shema at bed time suffices.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "עד שיעלה עמוד השחר",
     "text": " — שכל הלילה קרוי זמן שכיבה:",
-    "en": "Until dawn - The entire night is called the time of laying down."
+    "en": "Until dawn - The entire night is called the time of laying down.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הקטר חלבים ואברים",
     "text": " — של קרבנות שנזרק דמן ביום:",
-    "en": "The Burning of the fats and limbs - Of the sacrifices that their blood is sprinkled during the day."
+    "en": "The Burning of the fats and limbs - Of the sacrifices that their blood is sprinkled during the day.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מצותן",
     "text": " — להעלות כל הלילה ואינן נפסלים בלינה עד שיעלה עמוד השחר והן למטה מן המזבח דכתיב ולא ילין לבקר (שמות ל״ד:כ״ה):",
-    "en": "Their commandment - is to be brought the entire night and they do not become invalidated through \"sleeping\" until the morning star rises"
+    "en": "Their commandment - is to be brought the entire night and they do not become invalidated through \"sleeping\" until the morning star rises",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "חלבים",
     "text": " — של כל קרבנות:",
-    "en": "Fats - of all (types) of sacrifices"
+    "en": "Fats - of all (types) of sacrifices",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אברים",
     "text": " — של עולה:",
-    "en": "Limbs - of a burnt offering"
+    "en": "Limbs - of a burnt offering",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "וכל הנאכלים ליום אחד",
     "text": " — כגון חטאת ואשם וכבשי עצרת ומנחות ותודה:",
-    "en": "And all (offerings) which must be eaten that same day - for example sin offerings and guilt offerings and the lambs of atzeres and meal offerings and thanksgiving offerings"
+    "en": "And all (offerings) which must be eaten that same day - for example sin offerings and guilt offerings and the lambs of atzeres and meal offerings and thanksgiving offerings",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מצותן",
     "text": " — זמן אכילתן:",
-    "en": "Their commandment - ie the allotted time for their being eaten"
+    "en": "Their commandment - ie the allotted time for their being eaten",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "עד שיעלה עמוד השחר",
     "text": " — והוא מביאן להיות נותר דכתיב בתודה לא יניח ממנו עד בקר (ויקרא ז׳:ט״ו) וכלם מתודה ילמדו:",
-    "en": "Until Dawn - And this is what brings them to become Nossar (leftover) as it says with the Todah Sacrifice \"A person should not leave anything over until morning\" and all of this is learnt from the Todah sacrifice."
+    "en": "Until Dawn - And this is what brings them to become Nossar (leftover) as it says with the Todah Sacrifice \"A person should not leave anything over until morning\" and all of this is learnt from the Todah sacrifice.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אם כן למה אמרו חכמים עד חצות",
     "text": " — בקריאת שמע ובאכילת קדשים:",
-    "en": "If so why did the sages say until midnight - This is regarding Kerias Shema and eating Kodshim."
+    "en": "If so why did the sages say until midnight - This is regarding Kerias Shema and eating Kodshim.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כדי להרחיק אדם מן העבירה",
     "text": " — ואסרום באכילה קודם זמנן כדי שלא יבא לאוכלן לאחר עמוד השחר ויתחייב כרת וכן בקריאת שמע לזרז את האדם שלא יאמר יש לי עוד שהות ובתוך כך יעלה עמוד השחר ועבר לו הזמן. והקטר חלבים דקתני הכא לא אמרו בו חכמים עד חצות כלל ולא נקט להו הכא אלא להודיע שכל דבר הנוהג בלילה כשר כל הלילה. והכי נמי תנן בפרק שני דמגילה (דף כ:) כל הלילה כשר לקצירת העומר ולהקטר חלבים ואברים:",
-    "en": "In order to distance a man from sin - And they are forbidden to eat before their time, in order that they should not come to eat them after dawn and therefore he would be liable to Kores. Similarly with reading the Shema, this is to encourage a person, so that he should not say \"I still have time\" and in the meantime it will get dawn and he would have missed the time. The offering of the fats that we learn here the sages did not say until midnight at all, and we did not learn here only to teach us that anything that is applied to at night is valid the entire night. Here also we learnt in a mishnah in the second chapter of Megillah. \"The whole night is valid for reaping the omer and to offer up the fats and the limbs\"."
+    "en": "In order to distance a man from sin - And they are forbidden to eat before their time, in order that they should not come to eat them after dawn and therefore he would be liable to Kores. Similarly with reading the Shema, this is to encourage a person, so that he should not say \"I still have time\" and in the meantime it will get dawn and he would have missed the time. The offering of the fats that we learn here the sages did not say until midnight at all, and we did not learn here only to teach us that anything that is applied to at night is valid the entire night. Here also we learnt in a mishnah in the second chapter of Megillah. \"The whole night is valid for reaping the omer and to offer up the fats and the limbs\".",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "היכא קאי",
     "text": " — מהיכא קא סליק דתנא ביה חובת קריאת שמע שהתחיל לשאול כאן זמן הקריאה:",
-    "en": "How is this possible - From where does the Tanna conclude the obligation to read Kerias Shema, that he began to ask here the time of reading?"
+    "en": "How is this possible - From where does the Tanna conclude the obligation to read Kerias Shema, that he began to ask here the time of reading?",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אקרא קאי",
     "text": " — ושם למד חובת הקריאה:",
-    "en": "On the text it is based - And there you can learn the obligation of reading (Shema)"
+    "en": "On the text it is based - And there you can learn the obligation of reading (Shema)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ואי בעית אימא",
     "text": " — הא דתנא ערבין ברישא יליף מברייתו של עולם:",
-    "en": "If you want I can say - the reason we learn evening first is to learn it from the creation of the world."
+    "en": "If you want I can say - the reason we learn evening first is to learn it from the creation of the world.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "והדר תנא בשחרית",
     "text": " — מאימתי קורין את שמע בשחרית:",
-    "en": "It then taught about the morning - \"From when can we read the shema in the morning\"."
+    "en": "It then taught about the morning - \"From when can we read the shema in the morning\".",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "משעת צאת הכוכבים",
     "text": " — שהוא גמר ביאת השמש כדיליף לקמן (עמוד ב):",
-    "en": "From nightfall - This is when the sun has completely set as we learn later on."
+    "en": "From nightfall - This is when the sun has completely set as we learn later on.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    }
   ],
   "tosafot": [
@@ -152,22 +169,26 @@ window.IYUN_DAFS = [
    {
     "dh": "ליתני דשחרית ברישא",
     "text": " — כדאשכחן בתמיד דכתיב של בקר תחלה:",
-    "en": "as we find bye the tamid, that it writes the morning sacrifice first"
+    "en": "as we find bye the tamid, that it writes the morning sacrifice first",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "אי הכי סיפא דקתני שחרית ברישא",
     "text": " — אי אמרת בשלמא דסמיך אקרא דבשכבך א\"כ אינו מקפיד קרא אלא אק\"ש. אלא א\"א דסמיך אקרא דברייתו של עולם א\"כ קפיד אכל מילי א\"כ סיפא דקתני וכו':",
-    "en": "if you say that we are relying on the pasuk that says \"when you go to sleep\" than the verse is only particular about the reading of the shema, but if you that it is relying on the verse of concerning the creation of the world then it is particular about all things, if so the end of the mishna which says"
+    "en": "if you say that we are relying on the pasuk that says \"when you go to sleep\" than the verse is only particular about the reading of the shema, but if you that it is relying on the verse of concerning the creation of the world then it is particular about all things, if so the end of the mishna which says",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "מברך שתים לפניה וכו'",
     "text": " — (ירושלמי) ושבע ברכות הוי כנגד שבע ביום הללתיך (תהילים קי״ט:קס״ד) ולא קא חשיב יראו עינינו דההיא ברכה תקנו רבנן כדי להמתין לחבריהם בבית הכנסת. ודוקא בבית הכנסת שלהם שהיו עומדים בשדה והם מסוכנים מן המזיקים אבל בבתי כנסיות שלנו אין צריכין להמתין לחבריהם אלא בלילה:",
-    "en": "the seven blessings are corresponding to the phrase \"seven times in the day I praised you\", but it doesn't count the blessing of \"our eyes shall see\", because that blessing the rabbis made so that people should wait for their friends (who were running late) in shul.but this is only true regarding their shuls because they were in the fields and were in danger due to the evil spirits, but in our shuls one must only wait at night,"
+    "en": "the seven blessings are corresponding to the phrase \"seven times in the day I praised you\", but it doesn't count the blessing of \"our eyes shall see\", because that blessing the rabbis made so that people should wait for their friends (who were running late) in shul.but this is only true regarding their shuls because they were in the fields and were in danger due to the evil spirits, but in our shuls one must only wait at night,",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "והא קמ\"ל דכפרה לא מעכבא",
     "text": " — וא\"ת הא תנינא חדא זימנא במס' נגעים (פי\"ד) ומייתי לה בהערל (דף עד:) העריב שמשו אוכל בתרומה וי\"ל דרגילות של משניות לאשמועינן בקוצר אף למה שמפורש כבר:",
-    "en": "and if youll say we already taught this once on the tractate of negaim,and it is also brought in the chapter of hearel \"if the sun sets he may eat teruma?we can awnser that it is normal for mishnayos to tell us something we already know in short"
+    "en": "and if youll say we already taught this once on the tractate of negaim,and it is also brought in the chapter of hearel \"if the sun sets he may eat teruma?we can awnser that it is normal for mishnayos to tell us something we already know in short",
+    "enCredit": "Translation source not yet verified"
    }
   ],
   "translations": []
@@ -187,12 +208,14 @@ window.IYUN_DAFS = [
    {
     "dh": "דילמא ביאת אורו",
     "text": " — שיאור השמש ביום השמיני ויטהר האיש עצמו בהבאת קרבנותיו ואחר יאכל:",
-    "en": "Perhaps it means when the sun rises - the sun should shine on the 8th day and the man should make himself pure by bring his korban and then he can eat."
+    "en": "Perhaps it means when the sun rises - the sun should shine on the 8th day and the man should make himself pure by bring his korban and then he can eat.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אם כן",
     "text": " — דהאי קרא וטהר לשון צווי הוא נימא קרא ויטהר מאי וטהר:",
-    "en": "If so - that the possuk of \"He will come pure\" is a command, the possuk should say \"Veyitoher\", why does it say \"Vetoher\"?"
+    "en": "If so - that the possuk of \"He will come pure\" is a command, the possuk should say \"Veyitoher\", why does it say \"Vetoher\"?",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אדכי",
@@ -275,17 +298,20 @@ window.IYUN_DAFS = [
    {
     "dh": "דילמא ביאת אורו הוא",
     "text": " — פי' רש\"י עד שיזרח אורו של יום השמיני ומאי וטהר טהר גברא שיטהר האיש בהבאת קרבנותיו. ותימא לפירושו לפרוך אההיא דהערל (דף עד:) דהעריב שמשו אוכל בתרומה וכו' מנלן דביאת שמשו הוא. ועוד היכי מצי למימר דמיירי בזריחה דאי בזריחה הוא הוה מצי למכתב בקרא וזרח השמש וטהר כמו ממזרח השמש (במדבר כ״א:י״א) או לשון יציאה כמו השמש יצא על הארץ (בראשית י״ט:כ״ג) ונקט בקרא ובא השמש אלמא דהיינו שקיעת החמה. ועוד דבסמוך קא מבעיא ליה האי ובא השמש אי ביאת אורו הוא ופשיט מברייתא זכר לדבר וכו' תפשוט ממתניתין (דנגעים פי\"ד) העריב שמשו אוכל בתרומה אלמא דהיינו ביאת שמש. וי\"ל דה\"פ ממאי דהאי ובא השמש וטהר ביאת שמש הוא ממש ומאי וטהר טהר יומא דהיינו צאת הכוכבים דילמא ביאת אורו הוא דהיינו תחלתה של שקיעת החמה והוא תחלת הכנסתה ברקיע ועדיין יש שהות ביום חמש מילין עד צאת הכוכבים ומאי וטהר טהר גברא והשתא למתניתין דהערל לא קשה מידי דמצי למימר העריב שמשו דהתם היינו ביאת אורו ואף מהתם לא תפשוט דהיינו צאת הכוכבים. משום הכי איצטריך לאתויי הכא הברייתא דצאת הכוכבים:",
-    "en": "rashi explains until the light of the eighth day comes out, and what does it mean \"cleansed\",that the man cleans himself with the bringing of his sacirfices. and it shocking acc to his explanation the gemera should ask this on the Mishna in hearel, wich says \"if the sun came down for him he can eat terumah\", how do we know this refers to coming down of the sun? and further more, how can we say that this refers to the coming out of the sun?, for if it were referring to coming out it could have just written \"anf the sun came out, why does it say \"and the sun came out\" like a different pasuk that says \"from the coming out of the sun\". or it could have said a language of going out like a different verse says \"the sun came out on the earth\", instead it chose a language of \"coming\" this makes it clear that were talking about the going down of the sun. and further more the gemera asks this \"coming of the sun\" does it refer to the sun coming out and it resolves it from the braisa \"the hint for the matter is\" acc to rashi who says that the question is that it might be referring the coming out of the sun in the morning then we should resolve this from the Mishna in negaim that says clearly that when the sun comes down is the time when we read the shema? we could say that this is the explaniton, the gms question is, how do you know that this \"sun coming\" is referring to the sun coming down, witch would be referring to the stars coming out, maybe its referring to the beginning of the sun setting, and this is when the sun begins to enter the sky, and there is still time to walk 5 mill until the stars come out, and what does it mean \"and he was cleansed\" that the man was cleansed? and by the saying this we no longer have any difficulty because we can say that the Mishna in hearel is referring to the coming of the sun and therefore we cant resolve from there that the \"sun coming \" is acttualy referring to the stars coming out. therefore we nedded to bring the braisa of tzeis hacochavim."
+    "en": "rashi explains until the light of the eighth day comes out, and what does it mean \"cleansed\",that the man cleans himself with the bringing of his sacirfices. and it shocking acc to his explanation the gemera should ask this on the Mishna in hearel, wich says \"if the sun came down for him he can eat terumah\", how do we know this refers to coming down of the sun? and further more, how can we say that this refers to the coming out of the sun?, for if it were referring to coming out it could have just written \"anf the sun came out, why does it say \"and the sun came out\" like a different pasuk that says \"from the coming out of the sun\". or it could have said a language of going out like a different verse says \"the sun came out on the earth\", instead it chose a language of \"coming\" this makes it clear that were talking about the going down of the sun. and further more the gemera asks this \"coming of the sun\" does it refer to the sun coming out and it resolves it from the braisa \"the hint for the matter is\" acc to rashi who says that the question is that it might be referring the coming out of the sun in the morning then we should resolve this from the Mishna in negaim that says clearly that when the sun comes down is the time when we read the shema? we could say that this is the explaniton, the gms question is, how do you know that this \"sun coming\" is referring to the sun coming down, witch would be referring to the stars coming out, maybe its referring to the beginning of the sun setting, and this is when the sun begins to enter the sky, and there is still time to walk 5 mill until the stars come out, and what does it mean \"and he was cleansed\" that the man was cleansed? and by the saying this we no longer have any difficulty because we can say that the Mishna in hearel is referring to the coming of the sun and therefore we cant resolve from there that the \"sun coming \" is acttualy referring to the stars coming out. therefore we nedded to bring the braisa of tzeis hacochavim.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אם כן לימא קרא ויטהר",
     "text": " — אף על גב דבכמה מקומות כתיב וטהר. התם ליכא למיטעי אבל הכא דאיכא למיטעי הוה ליה למכתב ויטהר:",
-    "en": "even thoguo in several places it says only \"becomes clean\" as apposed to \"he cleansed himself\", over there one would not would not make a mistake, but here where one could make a mistake it should have written \"and he cleanses himself\""
+    "en": "even thoguo in several places it says only \"becomes clean\" as apposed to \"he cleansed himself\", over there one would not would not make a mistake, but here where one could make a mistake it should have written \"and he cleanses himself\"",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "משעה שהעני נכנס לאכול פתו במלח",
     "text": " — תימא עני גופיה מתי יתפלל דהא אמרת זמן אכילתו היינו זמן ק\"ש וכיון שבא זמן ק\"ש אסור להתחיל בסעודה עד שיתפלל ברישא כדתניא לקמן (ברכות דף ד:) וקורא ק\"ש ומתפלל ואוכל פתו ומברך וכל העובר על דברי חכמים חייב מיתה ויש לומר דזמן תפלה הוי קודם לזמן סעודה דלאו דוקא משעני נכנס לאכול אלא פורתא מעיקרא קאמר שעד שיכינו לו סעודתו יקרא ויתפלל:",
-    "en": "it is surprising if this is the case when the poor man himself eat? because since you said that the time for eating is the time for krias shema, then as soon as its time to eat he isn't allowed to do so because it is forbidden for one to eat once it is time to recite the shema? as we teach later on: and he reads krias shema and he eats his bread and he blesses, and anyone who disobeys the word of the sages is obligated to be put to death.? and we could that the time for davening is a little bit before the time for eating, witch means that the phrase \"from when the poor person comes in to eat\" isn't particular with its language rather it means a little bit before that time,that while they are getting his meal ready for him he can daven and read krias shema"
+    "en": "it is surprising if this is the case when the poor man himself eat? because since you said that the time for eating is the time for krias shema, then as soon as its time to eat he isn't allowed to do so because it is forbidden for one to eat once it is time to recite the shema? as we teach later on: and he reads krias shema and he eats his bread and he blesses, and anyone who disobeys the word of the sages is obligated to be put to death.? and we could that the time for davening is a little bit before the time for eating, witch means that the phrase \"from when the poor person comes in to eat\" isn't particular with its language rather it means a little bit before that time,that while they are getting his meal ready for him he can daven and read krias shema",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "אע\"פ שאין ראיה לדבר",
@@ -387,17 +413,20 @@ window.IYUN_DAFS = [
    {
     "dh": "קשיא דר' מאיר אדר' מאיר",
     "text": " — דלא מצי למימר בשעה שבני אדם נכנסין וכהן חד שעורא הוא דאם כן רבי מאיר היינו רבי אחאי לפי' רש\"י שפי' שרוב בני אדם נכנסין להסב דהיינו בע\"ש. *[וגם כן] לא מסתברא למימר דבני אדם ממהרין כל כך בערבי שבתות כמו בזמן שהכהנים טובלין דהיינו מבעוד יום קודם הערב שמש: *[גי' מהרש\"ל. ורש\"א גריס אי נמי]",
-    "en": "because we cant say that the time of the day becoming holy and the time in witch the priests come in to eat the tithings is the same because if this were the case then the opinion of r Eliezer would be the same opinion of r yehoshua"
+    "en": "because we cant say that the time of the day becoming holy and the time in witch the priests come in to eat the tithings is the same because if this were the case then the opinion of r Eliezer would be the same opinion of r yehoshua",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "קשיא דרבי אליעזר אדר' אליעזר",
     "text": " — דלא מצי למימר משקדש היום וכהנים נכנסין לאכול בתרומתן חד שעורא הוא דא\"כ ר' אליעזר היינו ר' יהושע :",
-    "en": "And if you'll ask, we know that Rabbi Eliezer holds that in order to read Krias Shema it must be light enough to recognize between blue and green? We can answer that since he knows when the rising of the sun is, by the time he gets up and gets ready it will be the right time."
+    "en": "And if you'll ask, we know that Rabbi Eliezer holds that in order to read Krias Shema it must be light enough to recognize between blue and green? We can answer that since he knows when the rising of the sun is, by the time he gets up and gets ready it will be the right time.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "למאן דגני בבית אפל",
     "text": " — וא\"ת והלא רבי אליעזר בעי (לקמן ברכות ד' ט:) עד שיכיר בין תכלת לכרתי בק\"ש של שחרית. וי\"ל מ\"מ כיון שידע מתי יעלה עמוד השחר. קודם שיקום ויזמן עצמו כבר הגיע אותו עת:",
-    "en": "from he we can go against what the machzor vitrey says, wich is that the phrase of \"let his name be blessed\" is a prayer that gods name should be filled up,"
+    "en": "from he we can go against what the machzor vitrey says, wich is that the phrase of \"let his name be blessed\" is a prayer that gods name should be filled up,",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "היה לך להתפלל תפילה קצרה",
@@ -425,22 +454,26 @@ window.IYUN_DAFS = [
    {
     "dh": "בחדתי",
     "text": " — שנפלה מחדש שהחומה שלה נפלה ועודנה בחזקתה:",
-    "en": "There is no suspicion also- As we learned in a Mishna(Kiddushin 80b): but not with a woman and two men."
+    "en": "There is no suspicion also- As we learned in a Mishna(Kiddushin 80b): but not with a woman and two men.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "חשד נמי ליכא",
     "text": " — דתנן (במסכת קדושין דף פ:) אבל אשה מתיחדת עם שני אנשים:",
-    "en": "With two immoral- And it was taught there only with two who are known to be innocent(not immoral)."
+    "en": "With two immoral- And it was taught there only with two who are known to be innocent(not immoral).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בתרי ופריצי",
     "text": " — דאמרינן התם לא שנו אלא בכשרים:",
-    "en": "In their place- In a place where they appear frequently, we are concerned even with two people."
+    "en": "In their place- In a place where they appear frequently, we are concerned even with two people.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "במקומן חיישינן",
     "text": " — במקום שהם מצויין תדיר חיישינן אפילו בתרי:",
-    "en": "בדברא- in a field"
+    "en": "בדברא- in a field",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בדברא",
@@ -539,12 +572,14 @@ window.IYUN_DAFS = [
    {
     "dh": "אין אומרין בפני המת אלא דבריו של מת",
     "text": " — ופסק רב אלפס משום רב האי דווקא דברי תורה אבל דברים דעלמא לית לן בה. ודווקא בארבע אמות שלו:",
-    "en": "And Rav Alfasi decided in the name of Rav Hai, this only applies with words of Torah. However, other topics are not an issue. Also, it is only within four cubits of the dead."
+    "en": "And Rav Alfasi decided in the name of Rav Hai, this only applies with words of Torah. However, other topics are not an issue. Also, it is only within four cubits of the dead.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "במקומן חיישינן",
     "text": " — פי' שידוע שרגילין שם המזיקין. וההיא דלעיל דבתרי ופריצי ליכא משום מזיקין איירי בסתם שאין רגילין:",
-    "en": "[Never did midnight pass while I was asleep: Seemingly, He (King David) was expressing that it never happened that I was asleep at chatzot, and sometimes I would be up earlier from the neshef (evening)]"
+    "en": "[Never did midnight pass while I was asleep: Seemingly, He (King David) was expressing that it never happened that I was asleep at chatzot, and sometimes I would be up earlier from the neshef (evening)]",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "אין אומרין בפני המת אלא דבריו של מת",
@@ -842,47 +877,56 @@ window.IYUN_DAFS = [
    {
     "dh": "ואם תלמיד חכם הוא",
     "text": " — שרגיל במשנתו לחזור על גרסתו תמיד דיו בכך:",
-    "en": "\"ואם תלמיד חכם הוא\"- That he is consistently in his learning; reviewing his learning always, [then] that is enough."
+    "en": "\"ואם תלמיד חכם הוא\"- That he is consistently in his learning; reviewing his learning always, [then] that is enough.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ירגיז יצר טוב",
     "text": " — שיעשה מלחמה עם יצר הרע:",
-    "en": "\"ירגיז יצר טוב\"- That he makes a war with his Evil Inclination."
+    "en": "\"ירגיז יצר טוב\"- That he makes a war with his Evil Inclination.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ודומו סלה",
     "text": " — יום הדומיה הוא יום המות שהוא דומיה עולמית:",
-    "en": "\"ודומו סלה\"- It is the day of silence, the day of death that is an eternal silence."
+    "en": "\"ודומו סלה\"- It is the day of silence, the day of death that is an eternal silence.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "זה מקרא",
     "text": " — חומש שמצוה לקרות בתורה:",
-    "en": "\"זה מקרא\"- This is Chumash. Which is a Mitzvah to read from the Torah."
+    "en": "\"זה מקרא\"- This is Chumash. Which is a Mitzvah to read from the Torah.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "זו משנה",
     "text": " — שיתעסקו במשנה:",
-    "en": "\"זו משנה\"- That one should be engaged in Mishnah"
+    "en": "\"זו משנה\"- That one should be engaged in Mishnah",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "זה גמרא",
     "text": " — סברת טעמי המשניות שממנו יוצאה הוראה. אבל המורים הוראה מן המשנה נקראו מבלי העולם במס' סוטה (דף כב.):",
-    "en": "\"זה גמרא\"- The reasoning behind the Mishnayos from there comes out [Halachic] rulings. However, one who learns [Halachic] rulings straight from Mishnah is called a ''destroyer of the world'' (Sotah 22a)"
+    "en": "\"זה גמרא\"- The reasoning behind the Mishnayos from there comes out [Halachic] rulings. However, one who learns [Halachic] rulings straight from Mishnah is called a ''destroyer of the world'' (Sotah 22a)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כאלו אוחז חרב של שתי פיות בידו",
     "text": " — להרוג את המזיקין:",
-    "en": "To slay the Damagers."
+    "en": "To slay the Damagers.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מאי משמע",
     "text": " — דבקריאת שמע:",
-    "en": "That it's discussing Krias Shema"
+    "en": "That it's discussing Krias Shema",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובני רשף יגביהו עוף",
     "text": " — העוף מסלקם ממך:",
-    "en": "He examined and did not find - he did not find a transgression that corresponded to all of this suffering."
+    "en": "He examined and did not find - he did not find a transgression that corresponded to all of this suffering.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "התעיף עיניך בו",
@@ -1500,7 +1544,8 @@ window.IYUN_DAFS = [
    {
     "dh": "שאלמלי כעסתי לא נשתייר וכו'",
     "text": " — ואם תאמר מה היה יכול לומר בשעת רגע. יש לומר כלם. אי נמי מאחר שהיה מתחיל קללתו באותה שעה היה מזיק אפילו לאחר כן:",
-    "en": "That Sadducee who was in the neighborhood of Rabbi Joshua ben Levi etc. - it is not the way of the world. Even though the Sadducees etc. \"we lower them down but do not raise them up.\" This refers to being done by a person, but by the hand of Heaven it is not the way of the world to punish them, trouble them, and kill them by the hand of Heaven in an unnatural way unlike how human beings act. And if we read here \"idol worshipper\" it makes sense, as it says there (in Avodah Zarah) regarding an idol worshipper and shepherds of small animals that we do not raise them up nor lower them down."
+    "en": "That Sadducee who was in the neighborhood of Rabbi Joshua ben Levi etc. - it is not the way of the world. Even though the Sadducees etc. \"we lower them down but do not raise them up.\" This refers to being done by a person, but by the hand of Heaven it is not the way of the world to punish them, trouble them, and kill them by the hand of Heaven in an unnatural way unlike how human beings act. And if we read here \"idol worshipper\" it makes sense, as it says there (in Avodah Zarah) regarding an idol worshipper and shepherds of small animals that we do not raise them up nor lower them down.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "ההוא צדוקי דהוה בשבבותיה דריב\"ל כו' לאו אורח ארעא",
@@ -1524,22 +1569,26 @@ window.IYUN_DAFS = [
    {
     "dh": "אדני אלהים",
     "text": " — כתוב באל\"ף דל\"ת:",
-    "en": "This time I will thank G-d -Because she had Ruach Hakodesh(a holy vision) that Yaakov was going to have twelve tribes(through 12 sons), and he has four wives, so when she had her fourth son, she gave thanks because she got a greater portion than the original calculation she expected(on average each wife had three sons, and she had four)."
+    "en": "This time I will thank G-d -Because she had Ruach Hakodesh(a holy vision) that Yaakov was going to have twelve tribes(through 12 sons), and he has four wives, so when she had her fourth son, she gave thanks because she got a greater portion than the original calculation she expected(on average each wife had three sons, and she had four).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הפעם אודה את ה'",
     "text": " — לפי שראתה ברוח הקדש שיעקב מעמיד שנים עשר שבטים ולו ארבע נשים כיון שילדה בן רביעי הודית על חלקה שעלה יותר מן החשבון המגיע לה:",
-    "en": "It is written to afflict them- in the book of Samuel:"
+    "en": "It is written to afflict them- in the book of Samuel:",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ראו מה בין בני לבן חמי",
     "text": " — על שם העתיד קראה שמו כדאמרינן לקמן שמא גרים:",
-    "en": "It is written to destroy them- in the book of Chronicles(Divrei hayamim 1:17):"
+    "en": "It is written to destroy them- in the book of Chronicles(Divrei hayamim 1:17):",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "רות",
     "text": " — המואביה משום דאיירי בפירושי השמות נקט לה:",
-    "en": "I am not able- my strength has been taken away from me:"
+    "en": "I am not able- my strength has been taken away from me:",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "למה רגשו גוים",
@@ -1598,7 +1647,8 @@ window.IYUN_DAFS = [
    {
     "dh": "לא היה אדם שקראו אדון",
     "text": " — וא\"ת והא כתיב ברוך ה' אלהי שם (בראשית ט׳:כ״ו) וי\"ל דהתם אינו באל\"ף דל\"ת שהוא לשון אדנות. וא\"ת אמאי לא מייתי קרא אדני (אלהים) מה תתן לי (שם טו) שהוא כתוב קודם. וי\"ל שהפרשיות לא נאמרו כסדר ואין מוקדם ומאוחר בתורה וזה הפסוק דבין הבתרים היה קודם לכן. וכן צ\"ל ע\"כ שהרי אברהם היה בן שבעים שנה בברית בין הבתרים. ואחר הדברים האלה (שם) נאמר אחר מלחמת המלכים כדפירש רש\"י בפירוש חומש ובמלחמת המלכים היה בן ע\"ג שנים שהרי כל הימים של סדום נ\"ב שנים כדאמרי' בפ\"ק דשבת (דף יא.) צא מהם י\"ב שנים שעבדו את כדרלעומר וי\"ג שנים של מרידה ונשאר מישובה כ\"ו שנים שהיתה בשלוה ובהפיכתה היה אברהם בן צ\"ט שנה שהרי היתה ההפיכה שנה אחת קודם שנולד יצחק צא מהם ששה ועשרים שנה למפרע של שלוה נמצא שבן ע\"ג שנה היה במלחמת המלכים. אם כן היתה פרשת בין הבתרים קודם לפרשת אחר הדברים שלש שנים ואותה פרשה מסיימת ויחשבה לו צדקה ולכך הביא אותו פסוק דבמה אדע שהוא מוקדם. ומזה מיישב רשב\"ם דבמקום אחד משמע שהיה לילה דכתיב וספור הככבי' (בראשי' טו) ובתר הכי כתי' ויהי השמש לבוא משמע שהוא יום. אלא ודאי ש\"מ דשני פרשיות הם ולאו בבת אחת נאמרו ואין מוקדם ומאוחר בתורה:",
-    "en": "It did not state that a person called Him \"Adon\" - But if you would ask, it is written \"Blessed be the L-rd, the G-d of Shem\" (Bereishis 9:26)? It can be answered that there it is not spelled with an Alef and Daled, which is the language of \"mastership\". But if you would ask, why does it not bring the verse \"My L-rd (Adonai with Alef-Daled), what will You give me?\" (Bereishis 15:2) which is written earlier? It can be answered that the portions (of the Torah) were not stated in order, and there is no chronological order in the Torah, and this verse from the Covenant Between the Parts happened earlier. And so it must be, for Avraham was 70 years old at the Covenant Between the Parts. And \"After these events\" (Bereishis 15:1) was said after the war with the kings, as Rashi explains in his Torah commentary... And at the war with the kings he was 73 years old, for the entire duration of Sodom was 52 years, as we say in the first chapter of Shabbat (11a) - subtract 12 years that they served Kedorlaomer and 13 years of rebellion, leaving 26 years that it existed peacefully. And at its overturning, Avraham was 99 years old, for the overturning was one year before Yitzchak was born. Subtract those 26 years of tranquility, and it emerges that he was 73 years old at the war with the kings. If so, the portion of the Covenant Between the Parts was 3 years before the portion of \"After these events,\" and that portion concludes \"And He reckoned it to him as righteousness\" - and therefore it brings that verse of \"How shall I know?\" because it came earlier. And with this, Rashbam reconciles that in one place it implies it was night, as it says \"and count the stars\" (15:5), and after that it says \"and the sun was about to set\" (15:12) implying it was day? Rather, it must be that these are two separate portions that were not said at one time, and \"there is no chronological order in the Torah.\""
+    "en": "It did not state that a person called Him \"Adon\" - But if you would ask, it is written \"Blessed be the L-rd, the G-d of Shem\" (Bereishis 9:26)? It can be answered that there it is not spelled with an Alef and Daled, which is the language of \"mastership\". But if you would ask, why does it not bring the verse \"My L-rd (Adonai with Alef-Daled), what will You give me?\" (Bereishis 15:2) which is written earlier? It can be answered that the portions (of the Torah) were not stated in order, and there is no chronological order in the Torah, and this verse from the Covenant Between the Parts happened earlier. And so it must be, for Avraham was 70 years old at the Covenant Between the Parts. And \"After these events\" (Bereishis 15:1) was said after the war with the kings, as Rashi explains in his Torah commentary... And at the war with the kings he was 73 years old, for the entire duration of Sodom was 52 years, as we say in the first chapter of Shabbat (11a) - subtract 12 years that they served Kedorlaomer and 13 years of rebellion, leaving 26 years that it existed peacefully. And at its overturning, Avraham was 99 years old, for the overturning was one year before Yitzchak was born. Subtract those 26 years of tranquility, and it emerges that he was 73 years old at the war with the kings. If so, the portion of the Covenant Between the Parts was 3 years before the portion of \"After these events,\" and that portion concludes \"And He reckoned it to him as righteousness\" - and therefore it brings that verse of \"How shall I know?\" because it came earlier. And with this, Rashbam reconciles that in one place it implies it was night, as it says \"and count the stars\" (15:5), and after that it says \"and the sun was about to set\" (15:12) implying it was day? Rather, it must be that these are two separate portions that were not said at one time, and \"there is no chronological order in the Torah.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    }
   ],
   "translations": []
@@ -1618,7 +1668,8 @@ window.IYUN_DAFS = [
    {
     "dh": "עת רצון",
     "text": " — אלמא יש שעה שהיא של רצון:",
-    "en": "Complete his portions- of every Sabbath and Sabbath:"
+    "en": "Complete his portions- of every Sabbath and Sabbath:",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כביר לא ימאס",
@@ -1725,12 +1776,14 @@ window.IYUN_DAFS = [
    {
     "dh": "רב ששת מהדר אפיה וגריס",
     "text": " — וא\"ת והא אמרינן בסוטה (פ\"ז ד' לט.) מאי דכתי' וכפתחו עמדו כל העם (נחמיה ח׳:ה׳) כיון שנפתח ספר תורה אסור לספר אפי' בדבר הלכה. ויש לומר התם איירי בקול רם כדי שלא יבטלו קול קריאת התורה והכא איירי בנחת. והאי דקא מהדר אפיה רבותא משמע אע\"ג דמהדר אפיה שנראה כמניח ספר תורה שפיר דמי והאי דאהדר אפיה כדי שיכוון גרסתו. ורב אלפס (מגילה פ\"ד) כתב דה\"ג מפרשי דוקא שיש שם עשרה אחריני אז יכול ללמוד. אבל אין שם עשרה כי אם עמו לא. והכא מיירי שהיו שם עשרה בלא הוא ועוד תירץ האלפסי שאני רב ששת שתורתו אומנתו הוא. ואנן מסתבר לן כי האי תירוצא:",
-    "en": "Rav Sheshet would turn his face away and study - But if you would ask, did we not say in Sotah (39b) - \"What is meant by the verse 'And when it was opened, all the people stood' (Nehemiah 8:5)? Once the Torah scroll is opened, it is forbidden to speak even words of Torah.\" It can be said that there it is referring to speaking out loud, so as not to disturb the reading of the Torah, but here it is referring to learning quietly. And the fact that it states he \"turned his face away\" implies a chiddush (novelty) - even though he turned his face away, appearing like one who puts down the Torah scroll, it is still permitted. And the reason he turned his face away was in order to concentrate properly on his learning. And Rav Alfas (in the 4th chapter of Megillah) wrote that the BaHaG explained it is only when there are 10 others there that one is permitted to study. But if there are not 10 besides him, then no. And here it is discussing where there were 10 besides him. And further, Rav Alfas offered another answer - that Rav Sheshet was different since Torah study was his occupation. And we find this latter answer more satisfactory."
+    "en": "Rav Sheshet would turn his face away and study - But if you would ask, did we not say in Sotah (39b) - \"What is meant by the verse 'And when it was opened, all the people stood' (Nehemiah 8:5)? Once the Torah scroll is opened, it is forbidden to speak even words of Torah.\" It can be said that there it is referring to speaking out loud, so as not to disturb the reading of the Torah, but here it is referring to learning quietly. And the fact that it states he \"turned his face away\" implies a chiddush (novelty) - even though he turned his face away, appearing like one who puts down the Torah scroll, it is still permitted. And the reason he turned his face away was in order to concentrate properly on his learning. And Rav Alfas (in the 4th chapter of Megillah) wrote that the BaHaG explained it is only when there are 10 others there that one is permitted to study. But if there are not 10 besides him, then no. And here it is discussing where there were 10 besides him. And further, Rav Alfas offered another answer - that Rav Sheshet was different since Torah study was his occupation. And we find this latter answer more satisfactory.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "שנים מקרא ואחד תרגום. יש מפרשים והוא הדין ללועזות בלע\"ז שלהן הוי כמו תרגום שמפרש לפעמים. כי כמו שהתרגום מפרש לע\"ה כך הם מבינים מתוך הלע\"ז. ולא נהירא שהרי התרגום מפרש במה שאין ללמוד מן העברי כדאשכחן בכמה דוכתי דאמר רב יוסף (מגילה ד' ג.) אלמלא תרגומא דהאי קרא לא ידענא מאי קאמר ע\"כ אין לומר בשום לשון פעם שלישית כי אם בלשון תרגום",
     "text": "",
-    "en": "Verses twice and translation (Targum, i.e. Aramaic translation) once - Some explain that the requirement [of reading a translation] applies to foreigners in their (native) language, as it is like (Aramaic) Targum that sometimes explains the verses. Because, just as the (Aramaic) Targum explains [the verses] to the Amei Ha'aretz (literally, \"People of the Land\"), so too, foreigners understand [the translation of the verses] through their native tongue. However, this does not appear [to be a correct], since the (Aramaic) Targum explains items that cannot be understood from the Hebrew, as can be found in many places. [For example], Rabbi Yosef said, (Megillah 3a) \"If it were not for the (Aramaic) Targum of this verse, I would not know what it is speaking of.\" Therefore, one should not recite [the translation] in any language the third time (i.e. after the verses are read in Hebrew twice), except for the language of the (Aramaic) Targum."
+    "en": "Verses twice and translation (Targum, i.e. Aramaic translation) once - Some explain that the requirement [of reading a translation] applies to foreigners in their (native) language, as it is like (Aramaic) Targum that sometimes explains the verses. Because, just as the (Aramaic) Targum explains [the verses] to the Amei Ha'aretz (literally, \"People of the Land\"), so too, foreigners understand [the translation of the verses] through their native tongue. However, this does not appear [to be a correct], since the (Aramaic) Targum explains items that cannot be understood from the Hebrew, as can be found in many places. [For example], Rabbi Yosef said, (Megillah 3a) \"If it were not for the (Aramaic) Targum of this verse, I would not know what it is speaking of.\" Therefore, one should not recite [the translation] in any language the third time (i.e. after the verses are read in Hebrew twice), except for the language of the (Aramaic) Targum.",
+    "enCredit": "Translation source not yet verified"
    }
   ],
   "translations": []
@@ -1824,7 +1877,8 @@ window.IYUN_DAFS = [
    {
     "dh": "ואפילו עטרות ודיבון וכו'",
     "text": " — פי' רש\"י אפי' עטרות ודיבון שאין בו תרגום שצריך לקרותו שלשה פעמים בעברי. וקשה אמאי נקט עטרות ודיבון שיש לו מ\"מ תרגום ירושלמי. היה לו לומר ראובן ושמעון או פסוקא אחרינא שאין בו תרגום כלל. ויש לומר משום הכי נקט עטרות ודיבון אע\"ג שאין בו תרגום ידוע אלא תרגום ירושלמי וצריך לקרות ג' פעמים העברי מ\"מ יותר טוב לקרות פעם שלישית בתרגום:",
-    "en": "And even regarding \"Ataros v'Divon\" etc. - Rashi explains that even regarding \"Ataros v'Divon\" which does not have a Targum (Aramaic translation), one also needs to read it three times in Hebrew. And this is difficult - why did it specify \"Ataros v'Divon\" which does have a Targum Yerushalmi (Jerusalem Targum)? It could have said \"Reuven and Shimon\" or another verse that has no Targum at all. It can be said that the reason it specified \"Ataros v'Divon\" is despite the fact that it does not have a well-known Targum except for the Targum Yerushalmi, and one needs to read it three times in Hebrew - nevertheless, it is better to read the third time in the Targum (Yerushalmi)."
+    "en": "And even regarding \"Ataros v'Divon\" etc. - Rashi explains that even regarding \"Ataros v'Divon\" which does not have a Targum (Aramaic translation), one also needs to read it three times in Hebrew. And this is difficult - why did it specify \"Ataros v'Divon\" which does have a Targum Yerushalmi (Jerusalem Targum)? It could have said \"Reuven and Shimon\" or another verse that has no Targum at all. It can be said that the reason it specified \"Ataros v'Divon\" is despite the fact that it does not have a well-known Targum except for the Targum Yerushalmi, and one needs to read it three times in Hebrew - nevertheless, it is better to read the third time in the Targum (Yerushalmi).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כאילו מתענה תשיעי ועשירי",
@@ -2167,7 +2221,8 @@ window.IYUN_DAFS = [
    {
     "dh": "אבי אבא שחפה את ההיכל",
     "text": " — שלמה:",
-    "en": "HE HID THE BOOK OF REMEDIES. So that people would ask for compassion."
+    "en": "HE HID THE BOOK OF REMEDIES. So that people would ask for compassion.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שגנז ספר רפואות",
@@ -2281,47 +2336,56 @@ window.IYUN_DAFS = [
    {
     "dh": "גמ' בשבתך בביתך פרט לעוסק במצוה",
     "text": " — לקמיה מפרש מאי משמע:",
-    "en": "When you sit in your house excludes one who is occupied with a mitzvah - Further below the reason for this is explained"
+    "en": "When you sit in your house excludes one who is occupied with a mitzvah - Further below the reason for this is explained",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובלכתך בדרך פרט לחתן",
     "text": " — ואע\"ג דחתן נמי עוסק במצוה הוא אי לאו קרא יתירה לא נפקא לן מקרא קמא דכיון דעוסק במצוה לא כתיב בקרא בהדיא אלא מיעוטא בעלמא הוא דקא דרשינן מביתך וממעטינן מינה עוסק במלאכת מצוה דאיכא טרדא אבל חתן דטרדא דמחשבה בעלמא הוא שמחשב על עסק בתולים אי לאו קרא יתירה לא אתמעוט:",
-    "en": "And when you walk on the road excludes the bridegroom - Even though the bridegroom is also engaged in a Mitzvah, were it not for an extra verse we would not derive it from the first verse, since \"one who is engaged in a Mitzvah\" is not written in the verse explicitly. Rather, we only derive an exclusion from \"in your house\", and from it we exclude one who is engaged in doing a Mitzvah where there is preoccupation. But a bridegroom , whose distraction is merely a preoccupation of thought, for he is thinking about the consummation of the marriage, if not for the additional verse we would not exclude."
+    "en": "And when you walk on the road excludes the bridegroom - Even though the bridegroom is also engaged in a Mitzvah, were it not for an extra verse we would not derive it from the first verse, since \"one who is engaged in a Mitzvah\" is not written in the verse explicitly. Rather, we only derive an exclusion from \"in your house\", and from it we exclude one who is engaged in doing a Mitzvah where there is preoccupation. But a bridegroom , whose distraction is merely a preoccupation of thought, for he is thinking about the consummation of the marriage, if not for the additional verse we would not exclude.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הכונס את הבתולה פטור",
     "text": " — שטרוד במחשבת בעילת מצוה:",
-    "en": "One who marries a virgin is exempt - For his thoughts are occupied due to the mitzvah"
+    "en": "One who marries a virgin is exempt - For his thoughts are occupied due to the mitzvah",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מאי משמע",
     "text": " — פרט לעוסק במצוה:",
-    "en": "How is this implied - That one who is engaged in a mitzvah is excluded"
+    "en": "How is this implied - That one who is engaged in a mitzvah is excluded",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כי דרך",
     "text": " — בשבתך ובלכתך הוקשו לדרך:",
-    "en": "Like the way - \"During your sitting\" and \"during your going\" are juxtaposed with \"the way\"."
+    "en": "Like the way - \"During your sitting\" and \"during your going\" are juxtaposed with \"the way\".",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מי לא עסקינן כו'",
     "text": " — כלומר מנלן דבדרך רשות לחודא איירי קרא הא קרא דרך סתמא כתיב וממילא משתמע נמי מיניה דרך מצוה ואפילו הכי אמר רחמנא ליקרי:",
-    "en": "Are we not dealing with etc. - That is to say, from where do we know that the verse is dealing with an optional journey exclusively? After all, the verse simply says \"[when you walk on the] way\", and consequently a journey for a mitzvah is also implied by it. Nevertheless the Merciful One says he should recite [the Shema]."
+    "en": "Are we not dealing with etc. - That is to say, from where do we know that the verse is dealing with an optional journey exclusively? After all, the verse simply says \"[when you walk on the] way\", and consequently a journey for a mitzvah is also implied by it. Nevertheless the Merciful One says he should recite [the Shema].",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אי משום טרדא",
     "text": " — דמחשבה פטרת ליה אפילו טבעה ספינתו נמי:",
-    "en": "If it is because of preoccupation - of the mind that exempts him, one whose ship sunk also [should be exempt]"
+    "en": "If it is because of preoccupation - of the mind that exempts him, one whose ship sunk also [should be exempt]",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אלמה אמר רבי אבא",
     "text": " — כמו למה אמר אע\"פ שטרוד בצערו חייב בכל המצות חוץ מן התפילין שנאמר בהם פאר ליחזקאל פארך חבוש עליך וגו' וכיון דבעו פאר ואבל מתגולל בצערו בעפר אין זה פאר:",
-    "en": "Why did Rabbi Abba say - That is, why did he say even though he is preoccupied with this distress he is obligated in all of the mitzvot except from Tefillin, for \"glory\" is said regarding them to Ezekiel [in the verse] \"bind your glory upon yourself etc.\", thus they require glory. And the mourner rolls in his sorrow in dirt; there is no glory there."
+    "en": "Why did Rabbi Abba say - That is, why did he say even though he is preoccupied with this distress he is obligated in all of the mitzvot except from Tefillin, for \"glory\" is said regarding them to Ezekiel [in the verse] \"bind your glory upon yourself etc.\", thus they require glory. And the mourner rolls in his sorrow in dirt; there is no glory there.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "טריד טרדא דמצוה",
     "text": " — וכיון דאנן מיעוט בעלמא דרשינן פרט לחתן מסתייך אם ממעטת מיניה טרדא דמצוה:",
-    "en": "He is preoccupied with a mitzvah - And since we are merely deriving a [specific] exclusion, namely, that a bridegroom is excluded, it is sufficient to exclude [the bridegroom] due to a mitzvah-related preoccupation."
+    "en": "He is preoccupied with a mitzvah - And since we are merely deriving a [specific] exclusion, namely, that a bridegroom is excluded, it is sufficient to exclude [the bridegroom] due to a mitzvah-related preoccupation.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "וב\"ה אמרי לך",
@@ -2509,7 +2573,8 @@ window.IYUN_DAFS = [
    {
     "dh": "ורבנן אמרי אהבת עולם וכו'",
     "text": " — הלכך תקינו לומר בשחרית אהבה רבה ובערבית אהבת עולם:",
-    "en": "“Since he has already fulfilled his obligation through Ahavah Rabbah - until here, therefore let us say all of them. In the Jerusalem Talmud, there is this statement that we say: he has already fulfilled his obligation through Ahavah Rabbah, and that is only if he studied immediately afterward. The meaning is: right away, he learned immediately in that place. Rabbi Yitzchak was asked: In a case like ours, where we do not study immediately after the morning prayer because we are occupied, and we go without studying until the middle of the day or later, why do we not recite the blessing over Torah again when we begin to study? Ri answered that we do not rule in accordance with that Jerusalem Talmud, since our Gemara did not say this, and there is no need to study immediately. Furthermore, even according to the Jerusalem Talmud, this applies specifically to Ahavah Rabbah, which is not primarily a blessing for the blessing over Torah, since the main purpose of Ahavah Rabbah was established for the recitation of Shema. Therefore, through it, one is not exempt from the blessing of Torah unless he studies immediately, and also does not divert his attention. But the blessing of “Who chose us” and the blessing of “to engage in words of Torah,” which are the primary blessings over Torah, exempt him for the entire day. And if you ask: How is this different from sukkah, where one must recite the blessing ‘to sit in the sukkah’ for each and every meal? It may be answered that Torah is different, because a person does not remove his mind from it, since at every moment a person is obligated to study, as it is written, ‘You shall meditate upon it day and night.’ Therefore, it is as though he is sitting all day without interruption. But eating in the sukkah has a fixed time. And if you ask: Why do we not recite a blessing ‘to sleep in the sukkah’? It may be answered that the blessing over eating, in which we recite ‘to sit in the sukkah,’ exempts him. Alternatively, it is because perhaps he will not fall asleep, and it would be a blessing in vain, since it is not in his power to sleep whenever he wishes. And Rabbeinu Tam would say that when a person gets up from his bed at night, in the morning, to study, he does not need to recite the blessing over Torah, because the blessing over Torah from the previous morning exempts him until the next morning. But this does not appear correct. And the French Jews were accustomed to say verses and the Priestly Blessing, and also ‘These are the things that have no fixed measure,’ which is a Mishnah, and ‘These are the things whose fruits a person enjoys…,’ which is a baraita, because of the Jerusalem Talmud, which requires that one study immediately afterward. But this is not necessary, as I have already written.”"
+    "en": "“Since he has already fulfilled his obligation through Ahavah Rabbah - until here, therefore let us say all of them. In the Jerusalem Talmud, there is this statement that we say: he has already fulfilled his obligation through Ahavah Rabbah, and that is only if he studied immediately afterward. The meaning is: right away, he learned immediately in that place. Rabbi Yitzchak was asked: In a case like ours, where we do not study immediately after the morning prayer because we are occupied, and we go without studying until the middle of the day or later, why do we not recite the blessing over Torah again when we begin to study? Ri answered that we do not rule in accordance with that Jerusalem Talmud, since our Gemara did not say this, and there is no need to study immediately. Furthermore, even according to the Jerusalem Talmud, this applies specifically to Ahavah Rabbah, which is not primarily a blessing for the blessing over Torah, since the main purpose of Ahavah Rabbah was established for the recitation of Shema. Therefore, through it, one is not exempt from the blessing of Torah unless he studies immediately, and also does not divert his attention. But the blessing of “Who chose us” and the blessing of “to engage in words of Torah,” which are the primary blessings over Torah, exempt him for the entire day. And if you ask: How is this different from sukkah, where one must recite the blessing ‘to sit in the sukkah’ for each and every meal? It may be answered that Torah is different, because a person does not remove his mind from it, since at every moment a person is obligated to study, as it is written, ‘You shall meditate upon it day and night.’ Therefore, it is as though he is sitting all day without interruption. But eating in the sukkah has a fixed time. And if you ask: Why do we not recite a blessing ‘to sleep in the sukkah’? It may be answered that the blessing over eating, in which we recite ‘to sit in the sukkah,’ exempts him. Alternatively, it is because perhaps he will not fall asleep, and it would be a blessing in vain, since it is not in his power to sleep whenever he wishes. And Rabbeinu Tam would say that when a person gets up from his bed at night, in the morning, to study, he does not need to recite the blessing over Torah, because the blessing over Torah from the previous morning exempts him until the next morning. But this does not appear correct. And the French Jews were accustomed to say verses and the Priestly Blessing, and also ‘These are the things that have no fixed measure,’ which is a Mishnah, and ‘These are the things whose fruits a person enjoys…,’ which is a baraita, because of the Jerusalem Talmud, which requires that one study immediately afterward. But this is not necessary, as I have already written.”",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "שכבר נפטר באהבה רבה",
@@ -2662,37 +2727,44 @@ window.IYUN_DAFS = [
    {
     "dh": "כחיזרא",
     "text": " — שבט ביד אדם וחובטו כלפי מטה בבת אחת:",
-    "en": "Ke'Hizra - [like] a staff in the hand of a person who strikes the staff downward in one motion (i.e. so the staff parallel to the ground)."
+    "en": "Ke'Hizra - [like] a staff in the hand of a person who strikes the staff downward in one motion (i.e. so the staff parallel to the ground).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "זקיף כחיויא",
     "text": " — בנחת ראשו תחלה ואח\"כ גופו שלא תראה כריעתו עליו כמשוי:",
-    "en": "Straightens (from the bow) Ke'Hivya - pleasantly, first his head, and the rest of his body afterwards, so his bow does not appear to be a burden upon him."
+    "en": "Straightens (from the bow) Ke'Hivya - pleasantly, first his head, and the rest of his body afterwards, so his bow does not appear to be a burden upon him.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כחויא",
     "text": " — כנחש הזה כשהוא זוקף עצמו מגביה הראש תחלה ונזקף מעט מעט:",
-    "en": "Ke'Hivya - like a snake that, when he straightens himself, lifts his head first, and then straightens himself gradually."
+    "en": "Ke'Hivya - like a snake that, when he straightens himself, lifts his head first, and then straightens himself gradually.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "המלך הקדוש",
     "text": " — לפי שבימים הללו הוא מראה מלכותו לשפוט את העולם:",
-    "en": "The Holy King - since during these days He shows his kingship to judge the world"
+    "en": "The Holy King - since during these days He shows his kingship to judge the world",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "המלך המשפט",
     "text": " — כמו מלך המשפט. כמו נושאי הארון הברית (יהושע ג׳:י״ד) כמו ארון הברית. וכן המסגרות המכונות (מלכים ב ט״ז:י״ז) שהוא כמו מסגרות המכונות. וכן העמק הפגרים (ירמיהו ל״א:מ׳) כמו עמק הפגרים:",
-    "en": "The king of the Justice - like \"King of Justice\". Just as \"the carriers of the ark of the covenant\" is like \"ark of the covenant\". Another example is \"the insets of the laver stands\" which is like \"insets of the laver stands\". Similarly, \"the valley of the corpses\" is like \"valley of the corpses\"."
+    "en": "The king of the Justice - like \"King of Justice\". Just as \"the carriers of the ark of the covenant\" is like \"ark of the covenant\". Another example is \"the insets of the laver stands\" which is like \"insets of the laver stands\". Similarly, \"the valley of the corpses\" is like \"valley of the corpses\".",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ה\"ג ואם תלמיד חכם הוא וצריך לרחמים צריך שיחלה עצמו עליו",
     "text": " — אם ת\"ח הוא זה שצריך לרחמים צריך שיחלה חבירו עצמו עליו:",
-    "en": "The portion of tzitzit is recited during the recitation of the Shema, and even though the night is not a time for tzitzit, as it is written 'and you shall see it and remember,' we say it at night because of the Exodus from Egypt that occurred at that time."
+    "en": "The portion of tzitzit is recited during the recitation of the Shema, and even though the night is not a time for tzitzit, as it is written 'and you shall see it and remember,' we say it at night because of the Exodus from Egypt that occurred at that time.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בחלותם",
     "text": " — על דואג ואחיתופל הוא אומר שהיו ת\"ח:",
-    "en": "I was appearing old, but I was not actually old, because a sign of gray hair appeared on me, on the day when Rabban Gamliel was removed from his position of leadership and Rabbi Elazar ben Azariah was appointed as the new leader, as is mentioned later in the chapter on the Morning Prayer (Berakhot 28a). On that day, Ben Zoma expounded upon the verse"
+    "en": "I was appearing old, but I was not actually old, because a sign of gray hair appeared on me, on the day when Rabban Gamliel was removed from his position of leadership and Rabbi Elazar ben Azariah was appointed as the new leader, as is mentioned later in the chapter on the Morning Prayer (Berakhot 28a). On that day, Ben Zoma expounded upon the verse",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "למען תזכרי ובושת",
@@ -2784,87 +2856,104 @@ window.IYUN_DAFS = [
    {
     "dh": "לא שיעקר יעקב ממקומו",
     "text": " — שהרי מצינו שקראו הקב\"ה יעקב אחר זאת ברדתו למצרים שנאמר ויאמר אלהים לישראל ויאמר יעקב יעקב ויאמר הנני (בראשית מו):",
-    "en": "Not that Jacob will be uprooted from its place -- Hark! We find that God calls him Jacob after this, on his descent into Egypt, as it says \"God said to Israel . . . he said 'Jacob, Jacob,' and [Jacob] said \"Here I am.\""
+    "en": "Not that Jacob will be uprooted from its place -- Hark! We find that God calls him Jacob after this, on his descent into Egypt, as it says \"God said to Israel . . . he said 'Jacob, Jacob,' and [Jacob] said \"Here I am.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הנני עושה חדשה",
     "text": " — בתר אל תזכרו ראשונות כתיב:",
-    "en": "\"Hark that I will do anew\" -- before this, it is written \"Do not commemorate the originals.\""
+    "en": "\"Hark that I will do anew\" -- before this, it is written \"Do not commemorate the originals.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בתחלה אב לארם",
     "text": " — לאנשי מדינתו שמארץ ארם היה שנאמר בעבר הנהר ישבו אבותיכם (יהושע כד) ואומר אל ארם נהרים אל עיר נחור (בראשית כד):",
-    "en": "At the start he was patriarch to Aram -- to the men of his country, for he was from the land of Aram, as it is said \"Across the river dwelt your forefathers,\" and he said, \"unto Aram Naharayim [lit. Of the Rivers] until the city of Naḥor.\""
+    "en": "At the start he was patriarch to Aram -- to the men of his country, for he was from the land of Aram, as it is said \"Across the river dwelt your forefathers,\" and he said, \"unto Aram Naharayim [lit. Of the Rivers] until the city of Naḥor.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אב לכל העולם",
     "text": " — אב המון גוים (שם יז):",
-    "en": "Patriarch of the whole world -- \"Patriarch of multitudes of nations\""
+    "en": "Patriarch of the whole world -- \"Patriarch of multitudes of nations\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שרי",
     "text": " — לשון יחיד משמע שרתי:",
-    "en": "Sarai -- the singular form is \"sarati\" (Lamentations 1:1)"
+    "en": "Sarai -- the singular form is \"sarati\" (Lamentations 1:1)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מסדר שבחיה",
     "text": " — דמעיקרא אשר בחרת בו בהיות שמו אברם ושמת שמו אברהם:",
-    "en": "delineating his praises -- when he was originally selected, when his name was Abram: \"And gave him his name Abraham.\""
+    "en": "delineating his praises -- when he was originally selected, when his name was Abram: \"And gave him his name Abraham.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הדרן עלך מאימתי",
     "text": "",
-    "en": "Is reading the Law -- the section of K'riyas Sh'ma"
+    "en": "Is reading the Law -- the section of K'riyas Sh'ma",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "היה קורא בתורה",
     "text": " — פרשת ק\"ש:",
-    "en": "And the time of reading arrives -- the time of K'riyas Sh'ma"
+    "en": "And the time of reading arrives -- the time of K'riyas Sh'ma",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "והגיע זמן המקרא",
     "text": " — זמן ק\"ש:",
-    "en": "in chapters -- between the breaks, and vita supra it differentiates in our Mishna between [the break between] the first chapter and the second and that between the second and the Sh'ma, etc."
+    "en": "in chapters -- between the breaks, and vita supra it differentiates in our Mishna between [the break between] the first chapter and the second and that between the second and the Sh'ma, etc.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בפרקים",
     "text": " — בין ההפסקות ולקמן מפרש להו במתניתין בין פרשה ראשונה לשניה בין שניה לשמע כו':",
-    "en": "Queries out of respect -- queries in greeting a man of honor, that it is appropriate to anticipate them in greeting [without first being greeted]."
+    "en": "Queries out of respect -- queries in greeting a man of honor, that it is appropriate to anticipate them in greeting [without first being greeted].",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שואל מפני הכבוד",
     "text": " — שואל בשלום אדם נכבד שראוי להקדים לו שלום:",
-    "en": "And responds -- greeting if he anticipated him, and in the Gemara it explains that if he queries, it is obvious he responds."
+    "en": "And responds -- greeting if he anticipated him, and in the Gemara it explains that if he queries, it is obvious he responds.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ומשיב",
     "text": " — שלום אם הקדימו לו ובגמרא פריך כיון דשואל פשיטא דמשיב:",
-    "en": "And in the middle -- in the middle of the blessing or the paragraph."
+    "en": "And in the middle -- in the middle of the blessing or the paragraph.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובאמצע",
     "text": " — באמצע הברכה או הפרשה:",
-    "en": "Out of fear -- a man who is afraid before them, that they do not kill him, but not on account of honor."
+    "en": "Out of fear -- a man who is afraid before them, that they do not kill him, but not on account of honor.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מפני היראה",
     "text": " — אדם שהוא ירא מפניו שלא יהרגהו אבל מפני הכבוד לא:",
-    "en": "R\"Y -- in the Gemara it is explained their dispute."
+    "en": "R\"Y -- in the Gemara it is explained their dispute.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ר\"י",
     "text": " — בגמרא מפרש פלוגתייהו:",
-    "en": "Between \"He said\" and \"true and stalwart\" do not break -- in the Gemara is explained their reason."
+    "en": "Between \"He said\" and \"true and stalwart\" do not break -- in the Gemara is explained their reason.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בין ויאמר לאמת ויציב לא יפסיק",
     "text": " — בגמרא (ד' יד) מפרש טעמייהו:",
-    "en": "\"And it will be that if you listen\" our practice is both by day and by night -- for it discusses the teaching of Torah, for it is written: \"and you will teach them to your sons.\""
+    "en": "\"And it will be that if you listen\" our practice is both by day and by night -- for it discusses the teaching of Torah, for it is written: \"and you will teach them to your sons.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "והיה אם שמוע נוהג בין ביום בין בלילה",
     "text": " — דמשתעי בתלמוד תורה דכתיב (דברים י״א:י״ט) ולמדתם אותם את בניכם:",
-    "en": "\"he said\" our practice is only by day -- for it discusses the tzitzis, which our practice is only by day, for it is written: \"And you will see them,\" to exclude the cover of night."
+    "en": "\"he said\" our practice is only by day -- for it discusses the tzitzis, which our practice is only by day, for it is written: \"And you will see them,\" to exclude the cover of night.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ויאמר אינו נוהג אלא ביום",
@@ -2911,7 +3000,8 @@ window.IYUN_DAFS = [
    {
     "dh": "היה קורא אם כוון לבו יצא",
     "text": " — בירושלמי אמרינן ברכות אינן מעכבות דאע\"פ שלא אמר שתים לפניה ושתים לאחריה יצא דאם לא כן תקשי מאי מהני אם כוון לבו הרי לא בירך תחלה. וא\"ת הא בפ\"ק (יב א) מסקינן סדר ברכות אין מעכבות הא ברכות מעכבות. וי\"ל דהתם איירי בצבור. דיקא נמי דקתני אמר להם הממונה:",
-    "en": "1 In The Holy Tongue It Is Said - Rashi explains in the second chapter of Tractate Megillah (Page 17 Side 2) [that the word \"Vehayu\" comes to teach us] to read in the Torah. And it's not clear because Ezra decreed the reading of the Torah, and since it was Ezra, why would I need the word \"Vehayu?\" And there is to say that since this is referencing the biblically ordained readings like Parshat Zachor. Alternatively, it could reference the biblical readings like on the first fruits, the tithe confession, and the spurning of the levirate marriage whose recitation is biblical. Even though it was said in every language at Sinai because every utterance from the Mouth of G-d would divide into seventy languages [those readings must be recited in the Holy Tongue]."
+    "en": "1 In The Holy Tongue It Is Said - Rashi explains in the second chapter of Tractate Megillah (Page 17 Side 2) [that the word \"Vehayu\" comes to teach us] to read in the Torah. And it's not clear because Ezra decreed the reading of the Torah, and since it was Ezra, why would I need the word \"Vehayu?\" And there is to say that since this is referencing the biblically ordained readings like Parshat Zachor. Alternatively, it could reference the biblical readings like on the first fruits, the tithe confession, and the spurning of the levirate marriage whose recitation is biblical. Even though it was said in every language at Sinai because every utterance from the Mouth of G-d would divide into seventy languages [those readings must be recited in the Holy Tongue].",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "ובאמצע שואל מפני וכו'",
@@ -3726,7 +3816,8 @@ window.IYUN_DAFS = [
    {
     "dh": "אהלים לנחלים",
     "text": " — פי' הקונטרס דכתיב כנחלים נטיו כאהלים נטע. ולי נראה דאהלים דהאי קרא לאו לשון אהל אלא לשון בשמים אלא נראה מדסמיך מה טובו אוהליך לכנחלים נטיו:",
-    "en": "And he ends with the blessing over the land: Even though it is from Torah writ, the power is in the hands of the sages to uproot something from the Torah, because they are occupied with the work of the Master."
+    "en": "And he ends with the blessing over the land: Even though it is from Torah writ, the power is in the hands of the sages to uproot something from the Torah, because they are occupied with the work of the Master.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "הקורא את שמע ואינו יודע להיכן טעה חוזר לראש",
@@ -3899,7 +3990,8 @@ window.IYUN_DAFS = [
    {
     "dh": "בפמליא של מעלה",
     "text": " — בחבורת שרי האומות שכשהשרים של מעלה יש תגר ביניהם תיכף יש קטטה בין האומות כדכתיב ועתה אשוב להלחם עם שר פרס (דניאל י׳:כ׳):",
-    "en": "In the heavenly entourage — in the cohort of the minister angels of the nations. For when the supernal ministers have a conflict amongst them, there is immediately a dispute amongst the nations, as it is written, but now I must go back to fight the minister [angel] of Persia (Daniel 10:20)."
+    "en": "In the heavenly entourage — in the cohort of the minister angels of the nations. For when the supernal ministers have a conflict amongst them, there is immediately a dispute amongst the nations, as it is written, but now I must go back to fight the minister [angel] of Persia (Daniel 10:20).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובפמליא של מטה",
@@ -4018,7 +4110,8 @@ window.IYUN_DAFS = [
    {
     "dh": "ונפשי כעפר לכל תהיה",
     "text": " — מה עפר אינו מקבל כליה לעולם כן יהי רצון שזרעי לא יכלה לעולם כמו שהוא אומר והיה זרעך כעפר הארץ:",
-    "en": "One who does them not for their own sake, preferable for him had he not been created - What about what the statement of Rav Yehuda in the name of Rav in the perek Makom Sh'Nahugu (Pesachim 50b) \"A person should always do Torah and mitzvot even if he doesn't do them for their own sake, for thought doing them not for their own sake he will come to do them their own sake\"? It is possible to say that over here we are dealing with someone learning only to vex his friends whereas over there it is someone who learns with the motivation that others should honor him."
+    "en": "One who does them not for their own sake, preferable for him had he not been created - What about what the statement of Rav Yehuda in the name of Rav in the perek Makom Sh'Nahugu (Pesachim 50b) \"A person should always do Torah and mitzvot even if he doesn't do them for their own sake, for thought doing them not for their own sake he will come to do them their own sake\"? It is possible to say that over here we are dealing with someone learning only to vex his friends whereas over there it is someone who learns with the motivation that others should honor him.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "אני בריה וחברי בריה",
@@ -4138,12 +4231,14 @@ window.IYUN_DAFS = [
    {
     "dh": "צוחה זה גחזי",
     "text": " — שהיה מצורע וכתיב ביה טמא טמא יקרא והיינו צוחה:",
-    "en": "In the Talmud Yerushalmi the reason is explained: Rabbi Boon said, it says \"in order that you may remember [the day when you came out of the land of Egypt] all the days of your life\" - when you are engaged in life and not days when you are engaged with death. There is also a version which says 'exempt from reading the Shema and from prayer and from T'fillin.\""
+    "en": "In the Talmud Yerushalmi the reason is explained: Rabbi Boon said, it says \"in order that you may remember [the day when you came out of the land of Egypt] all the days of your life\" - when you are engaged in life and not days when you are engaged with death. There is also a version which says 'exempt from reading the Shema and from prayer and from T'fillin.\"",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "והם נזונין בזרוע",
     "text": " — ולכך יש להגיה בתקיעות והם בזרוע עדיך באו ולא גרסינן עדיך לא באו:",
-    "en": "According to Rashi, you do not need to bless. And understand from his explanation that if one wants to bless, it is permitted. However, in the Yerushalmi it says, if you want to be stringent, we don't let him. Therefore, it appears to say, one does not bless and one is not permitted to bless, and the Yerushalmi explains why, and says because of Kavod HaMeit (respect for the dead). Alternatively, because he doesn't have anyone who will carry his burden. We ask a question: but isn't it taught in a Braita: exempt from netilat lulav. And should you think we are dealing with Yom Tov, and there he is not too busy to carry the burden, and we teach that it is referring to Chol, meaning Chol HaMoed [because he could potentially bury on Chol]. But isn't it taught in a Braita: 'Exempt from the blowing of the shofar'. It should have said on a weekday and not on Yom Tov. And that's a question. And we answer: Rav Chanina said, since he needs to prepare the casket and the shrouds [which the dead wear], as it is taught in a Mishnah: \"you may violate the boundary to bring him a casket and shrouds\" its as if he is carrying the burden. Consequently, the implication is that on shabbat and yom tov you are not permitted to make blessings and pray since you are busy violating the boundary to bring him a casket and shrouds. But there is a question from the end where it says \"on shabbat you make blessings and a mezuman."
+    "en": "According to Rashi, you do not need to bless. And understand from his explanation that if one wants to bless, it is permitted. However, in the Yerushalmi it says, if you want to be stringent, we don't let him. Therefore, it appears to say, one does not bless and one is not permitted to bless, and the Yerushalmi explains why, and says because of Kavod HaMeit (respect for the dead). Alternatively, because he doesn't have anyone who will carry his burden. We ask a question: but isn't it taught in a Braita: exempt from netilat lulav. And should you think we are dealing with Yom Tov, and there he is not too busy to carry the burden, and we teach that it is referring to Chol, meaning Chol HaMoed [because he could potentially bury on Chol]. But isn't it taught in a Braita: 'Exempt from the blowing of the shofar'. It should have said on a weekday and not on Yom Tov. And that's a question. And we answer: Rav Chanina said, since he needs to prepare the casket and the shrouds [which the dead wear], as it is taught in a Mishnah: \"you may violate the boundary to bring him a casket and shrouds\" its as if he is carrying the burden. Consequently, the implication is that on shabbat and yom tov you are not permitted to make blessings and pray since you are busy violating the boundary to bring him a casket and shrouds. But there is a question from the end where it says \"on shabbat you make blessings and a mezuman.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "תרי זימני בשתא",
@@ -4825,7 +4920,8 @@ window.IYUN_DAFS = [
    {
     "dh": "זיתים שכבשן בטרפיהן טהורים",
     "text": " — פירש הקונטרס כיון דכבשן בקדרה בטלים מתורת יד להביא טומאה ולא נהירא דא\"כ מאי האי דקאמר עלה שלא נכבשו אלא למראה מה נתינת טעם יש דבטלינהו מתורת יד לכך נראה לפרש דטהורים משום דאותן עלין לא חשיבי אוכל שאינן ראויין לאכילה אלא ע\"י אותה כבישה בקדרה שלא נכבשו אלא למראה כלומר מה שכבש העלין עמהן לא כבשן אלא להראות שהזיתים נאים וחדשים ומשום הכי טהורים. אבל כבשן להיות ראויין לאכילה משעה שיהו מתוקנין לראיית אכילה טמאים:",
-    "en": "Thirteen schools. There are those who explain that they maintained experts [in Okatzin] in thirteen yeshivot; “thirteen” is not to be taken literally, rather it is a common amplification throughout Talmud, e.g. “thirteen coins” (Chulin 44a). Rashi explains it in a different manner."
+    "en": "Thirteen schools. There are those who explain that they maintained experts [in Okatzin] in thirteen yeshivot; “thirteen” is not to be taken literally, rather it is a common amplification throughout Talmud, e.g. “thirteen coins” (Chulin 44a). Rashi explains it in a different manner.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "תליסר מתיבתא",
@@ -4853,17 +4949,20 @@ window.IYUN_DAFS = [
    {
     "dh": "ומן התפלין",
     "text": " — משום דסתם קטן אינו יודע לשמור גופו שלא יפיח בהן:",
-    "en": "consecration of the day … a positive commandment that is time-determined:Remember the Sabbath Day to consecrated it (Exodus): Remember it using wine. (Pesachim 106a)"
+    "en": "consecration of the day … a positive commandment that is time-determined:Remember the Sabbath Day to consecrated it (Exodus): Remember it using wine. (Pesachim 106a)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "וחייבין בתפלה",
     "text": " — דתפלה רחמי היא ומדרבנן היא ותקנוה אף לנשים ולחנוך קטנים:",
-    "en": "in keeping: of do not do labor. (ibid.).."
+    "en": "in keeping: of do not do labor. (ibid.)..",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובמזוזה ובברכת המזון",
     "text": " — מזוזה מצות עשה שלא הזמן גרמא ובגמרא פריך פשיטא:",
-    "en": "and these women, since they are included in keeping: As we learn (Kiddushin 29a): All negative commandments, whether time-determined or not, are obligatory for women, since Scripture equated the woman with the man regarding all Torah punishments."
+    "en": "and these women, since they are included in keeping: As we learn (Kiddushin 29a): All negative commandments, whether time-determined or not, are obligatory for women, since Scripture equated the woman with the man regarding all Torah punishments.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ברכת המזון",
@@ -6655,7 +6754,8 @@ window.IYUN_DAFS = [
    {
     "dh": "טעה ולא התפלל מנחה בע\"ש וכו' טעה ולא התפלל מנחה בשבת מתפלל ערבית שתים",
     "text": " — דהיינו של מוצאי שבת ומבדיל בראשונה וכו'. כתב רבינו יהודה אם טעה ולא הזכיר ר\"ח במנחה לא יתפלל עוד בלילה דלמה יתפלל עוד הרי כבר התפלל כל תפלת המנחה מבעוד יום לבד ר\"ח שלא הזכיר א\"כ אין מרויח כלום אם יחזור ויתפלל במוצאי ר\"ח הרי לא יזכיר עוד תפלת ר\"ח וי\"ח כבר התפלל ולא דמי להא דאמר הכא טעה ולא התפלל מנחה בשבת דמתפלל ערבית בחול שתים פירוש של חול משום שלא התפלל כלל א\"כ ירויח תפלת י\"ח כשמתפלל במ\"ש אע\"פ שלא יזכיר של שבת וא\"ת והלא הוא מתפלל יותר ממה שהוא חייב להתפלל שלא היה לו להתפלל כי אם ז' ברכות והוא מתפלל י\"ח בכך אין לחוש שגם בשבת היה דין שיתפלל כל י\"ח רק שלא הצריכוהו מפני הטורח נמצא שמרויח כל תפלתו אבל כשטעה ולא הזכיר של ר\"ח כבר התפלל א\"כ לא ירויח כלום אם יתפלל במוצאי ר\"ח (דהא) [וה\"ה] נמי אם התפלל במנחה בשבת י\"ח שלמות ולא הזכיר של שבת נראה דלמ\"ש לא יתפלל שתים דכבר התפלל י\"ח ברכות ומיהו ברב אלפס לא משמע כן דאפי' היכא דאינו מרויח כלום מצריך להתפלל פעם אחרת וזה לשונו שכתב אהא דקאמר שמבדיל בראשונה ואינו מבדיל בשניה ואם לא הבדיל בראשונה והבדיל בשניה שניה עלתה לו ראשונה לא עלתה לו דאיבעי ליה לאקדומי תפלת שניה ברישא (דהכי) [דהיא] חובה וכיון דלא אבדיל ברישא ואבדיל בבתרייתא גלי דעתיה דהך בתרייתא היא חובה הלכך בעי למהדר ולצלויי זימנא אחריתי כדי להקדים חובת שעתיה ברישא ואי אבדיל בתרוייהו אע\"ג דלא מיבעי ליה למעבד הכי לא מחוייב לאהדורי ואי לא אבדיל אפילו בחדא מנהון לא מהדרינן ליה דתניא טעה ולא הזכיר הבדלה בחונן הדעת אין מחזירין אותו מפני שיכול לאומרה על הכוס עכ\"ל אלמא דמצריך להתפלל זימנא אחריתי אע\"ג שלא יחזור ויתפלל פעם שניה יותר מבראשונה. כך היה נראה לה\"ר משה מאלאוו\"ר מתוך לשון האלפסי:",
-    "en": "If he erred and did not pray mincha on Friday etc.; He erred and did not pray mincha on shabbat he prays at arbit twice. This is to say, on Saturday night, and he says havdalah in the first, etc. Rabeinu Yehuda wrote that if he erred and did not mention Rosh Chodesh at mincha he should not pray an extra time in the evening, for what will this accomplish? He already prayed mincha, he just forgot to add [yaaleh ve'yavoh for] Rosh Chodesh. If so, he does not gain anything if he prays an extra time in the evening after Rosh Chodesh has ended, since he will not mention Rosh Chodesh [in the extra prayer], and he has already prayed Amida. And this is different than the case here, where one erred and did not pray mincha on shabbat [at all], where in the evening he prays an extra time using the Amida of a regular evening, since here he did not pray at all so at least he gains the extra amida when he prays after shabbat ends in the evening, even though he is not mentioning shabbat. And if you will ask, isn't he praying more than required since on shabbat there were only seven blessings and he will pray 18? There is no reason to worry about this, since even on shabbat it would be appropriate to pray all 18, but this was not required because of the extra effort it would require. We find, then, that he gains the full extra prayer. But when he erred and did not mention Rosh Chodesh, he has already prayed, so praying an additional time on Saturday evening will yield nothing. And similarly, if he prayed a regular weekday amida at mincha on shabbat, and did not mention shabbat, it would seem that he should not pray again Saturday evening since he already said the amida. However, Rav Alfas [the Rif] does not seem to maintain this position, and in this case even though he does not gain anything he requires an extra prayer. To quote him: \"With regard to the statement 'make havdalah in the first one and not in the second one, and if you did not say havdalah in the first one but did say havdalah in the second one, the second counts but the first does not count', since he needed to say the second one first; since he did not say havdalah in the first one but said havdalah in the second one, he has shown his intention that the second one should be his normal prayer. Therefore, he must pray again another time for his make-up prayer so that the obligatory prayer precedes the make-up. And if he said havdalah in both of them, even though he was not required to do so, he does not need to repeat. And if he did not say havdalah in either of them, we do not make him repeat, as we learn in a braita 'if on erred and did not say havdalah in He Who grants us wisdom, we do not make him repeat since he can say havdalah on the cup of wine'\". Therefore, we require him to pray again even though he will not gain anything additional the second time. This is what Rabbi Moshe Malavar concluded from the words of Rabbi Alfas."
+    "en": "If he erred and did not pray mincha on Friday etc.; He erred and did not pray mincha on shabbat he prays at arbit twice. This is to say, on Saturday night, and he says havdalah in the first, etc. Rabeinu Yehuda wrote that if he erred and did not mention Rosh Chodesh at mincha he should not pray an extra time in the evening, for what will this accomplish? He already prayed mincha, he just forgot to add [yaaleh ve'yavoh for] Rosh Chodesh. If so, he does not gain anything if he prays an extra time in the evening after Rosh Chodesh has ended, since he will not mention Rosh Chodesh [in the extra prayer], and he has already prayed Amida. And this is different than the case here, where one erred and did not pray mincha on shabbat [at all], where in the evening he prays an extra time using the Amida of a regular evening, since here he did not pray at all so at least he gains the extra amida when he prays after shabbat ends in the evening, even though he is not mentioning shabbat. And if you will ask, isn't he praying more than required since on shabbat there were only seven blessings and he will pray 18? There is no reason to worry about this, since even on shabbat it would be appropriate to pray all 18, but this was not required because of the extra effort it would require. We find, then, that he gains the full extra prayer. But when he erred and did not mention Rosh Chodesh, he has already prayed, so praying an additional time on Saturday evening will yield nothing. And similarly, if he prayed a regular weekday amida at mincha on shabbat, and did not mention shabbat, it would seem that he should not pray again Saturday evening since he already said the amida. However, Rav Alfas [the Rif] does not seem to maintain this position, and in this case even though he does not gain anything he requires an extra prayer. To quote him: \"With regard to the statement 'make havdalah in the first one and not in the second one, and if you did not say havdalah in the first one but did say havdalah in the second one, the second counts but the first does not count', since he needed to say the second one first; since he did not say havdalah in the first one but said havdalah in the second one, he has shown his intention that the second one should be his normal prayer. Therefore, he must pray again another time for his make-up prayer so that the obligatory prayer precedes the make-up. And if he said havdalah in both of them, even though he was not required to do so, he does not need to repeat. And if he did not say havdalah in either of them, we do not make him repeat, as we learn in a braita 'if on erred and did not say havdalah in He Who grants us wisdom, we do not make him repeat since he can say havdalah on the cup of wine'\". Therefore, we require him to pray again even though he will not gain anything additional the second time. This is what Rabbi Moshe Malavar concluded from the words of Rabbi Alfas.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "קשיא",
@@ -6699,12 +6799,14 @@ window.IYUN_DAFS = [
    {
     "dh": "היינו רבנן",
     "text": " — דקס\"ד רבי יהודה פלג אחרון של מנחה אחרונה קאמר:",
-    "en": "A minor girl who was married off by her mother after her father's death, because from the Torah, her marriage is nothing, because a minor girl is not capable of legal decisions, and her mother does not have from the Torah the power to marry her off, but her father does, as it says \"I have given my daughter to this man\" (Dev. 22). And even so the Rabbis decreed marriage for her which requires refusal, so that he will marry her and she will not go out to immorality. Therefore if she refuses after a time and says \"I cannot have him\", she goes out and is permitted to any man, and does not require a divorce from him. And R' Yehuda ben Bava testified that there are times when it is a Mitzvah for Bais Din to teach her to refuse him, such as two brothers married to two orphaned sisters - one an adult and her marriage is from the Torah, and one a minor whose marriage is only Rabbinic. And the husband of the adult one dies without children, and she falls to her brother for Yibum. And it is found she (the adult sister) is connected to him from the Torah, and this connection forbids his wife (the minor sister) to him, because she is the sister of a woman connected to him (for Yibum), which is like the sister of his wife. And Rabbi Eliezer says in Maseches Yevamos (109a): \"We teach such a minor girl to refuse her husband, and to uproot her marriage all the way back, and to make all her intimacy (with her husband) like immorality - to permit her husband to do Yibum with with her sister,\" as we learned in a Mishnah: \"They may marry (a relative of) a raped or seduced girl\" (Yevamos 97a). And Rabbi Yehuda ben Bava testified on the day Eduyos was taught that the Halacha is like Rabbi Eliezer."
+    "en": "A minor girl who was married off by her mother after her father's death, because from the Torah, her marriage is nothing, because a minor girl is not capable of legal decisions, and her mother does not have from the Torah the power to marry her off, but her father does, as it says \"I have given my daughter to this man\" (Dev. 22). And even so the Rabbis decreed marriage for her which requires refusal, so that he will marry her and she will not go out to immorality. Therefore if she refuses after a time and says \"I cannot have him\", she goes out and is permitted to any man, and does not require a divorce from him. And R' Yehuda ben Bava testified that there are times when it is a Mitzvah for Bais Din to teach her to refuse him, such as two brothers married to two orphaned sisters - one an adult and her marriage is from the Torah, and one a minor whose marriage is only Rabbinic. And the husband of the adult one dies without children, and she falls to her brother for Yibum. And it is found she (the adult sister) is connected to him from the Torah, and this connection forbids his wife (the minor sister) to him, because she is the sister of a woman connected to him (for Yibum), which is like the sister of his wife. And Rabbi Eliezer says in Maseches Yevamos (109a): \"We teach such a minor girl to refuse her husband, and to uproot her marriage all the way back, and to make all her intimacy (with her husband) like immorality - to permit her husband to do Yibum with with her sister,\" as we learned in a Mishnah: \"They may marry (a relative of) a raped or seduced girl\" (Yevamos 97a). And Rabbi Yehuda ben Bava testified on the day Eduyos was taught that the Halacha is like Rabbi Eliezer.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מתפלל של מנחה וכו'",
     "text": " — רבנן לטעמייהו דאמרי תפלת המוספים כל היום כמו של מנחה הלכך תדיר קודם ור' יהודה לטעמיה דאמר מוספין עד שבע שעות ותו לא והויא לה מצוה עוברת ושל מנחה יש לה עוד שהות עד פלג המנחה:",
-    "en": "And he did not interrupt the prayer of - That is to say, he did not make a break between Rabbi Yirmiyah and the wall in order to pass before him and sit in his place, rather he stood at his post."
+    "en": "And he did not interrupt the prayer of - That is to say, he did not make a break between Rabbi Yirmiyah and the wall in order to pass before him and sit in his place, rather he stood at his post.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שתי תפלות בהדי הדדי",
@@ -6818,57 +6920,68 @@ window.IYUN_DAFS = [
    {
     "dh": "כנגד רבו",
     "text": " — אצל רבו ומראה כאילו הם שוים:",
-    "en": "Masters of the shields: Scholars who defeat each other in [questions of] law."
+    "en": "Masters of the shields: Scholars who defeat each other in [questions of] law.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אחורי רבו",
     "text": " — נמי יוהרא הוא:",
-    "en": "How can the living contradict the living: Perforce I need to admit that I said optional to him"
+    "en": "How can the living contradict the living: Perforce I need to admit that I said optional to him",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שלום לרבו",
     "text": " — כשאר כל אדם שלום עליך ולא אמר לו שלום עליך רבי:",
-    "en": "The disseminator: Since he was standing in front of Rabban Gamliel and transmitting the lecture of Rabban Gamliel to the public."
+    "en": "The disseminator: Since he was standing in front of Rabban Gamliel and transmitting the lecture of Rabban Gamliel to the public.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "והיינו דקאמר ליה",
     "text": " — אותו היום שהתפלל רב של שבת בערב שבת אמר ליה רבי ירמיה מי בדלת מן המלאכה הואיל וקבלת עליך שבת בתפלתך:",
-    "en": "Stop (lit., stand): Be quiet."
+    "en": "Stop (lit., stand): Be quiet.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ולא אמר ליה מי בדיל מר",
     "text": " — שמע מינה תלמיד חבר הוי ליה:",
-    "en": "On Rosh HaShanah: In Tractate Rosh Hashanah (25a). As he said to him, \"I decree against you that you shall come to me with your staff and with your money on the day on which Yom Kippur occurs according to your calculation.\""
+    "en": "On Rosh HaShanah: In Tractate Rosh Hashanah (25a). As he said to him, \"I decree against you that you shall come to me with your staff and with your money on the day on which Yom Kippur occurs according to your calculation.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "לבית המרחץ",
     "text": " — סלקא דעתך לאחר שגזרו על הזיעה ועל הרחיצה בשבת כדאמרי' במסכת שבת בפרק כירה שהסיקוה (ד' מ.) אלמא אע\"ג דצלי לא בדיל מאיסורי שבת:",
-    "en": "Eshtakad: Last year."
+    "en": "Eshtakad: Last year.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אמר רבא להזיע",
     "text": " — נכנס להזיע מחמת חום בית המרחץ ולא נתן עליו מים:",
-    "en": "Regarding the firstborn: In Tractate Bekhorot (36a)."
+    "en": "Regarding the firstborn: In Tractate Bekhorot (36a).",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "וקודם גזרה",
     "text": " — עד שלא גזרו על הזיעה ובכל דוכתא דאמרינן כדאמר רבא להזיע כו' מהכא אמרינן:",
-    "en": "With the incident of Rabbi Tzadok: It is in Bekhorot. Rabbi Tzadok had a first born; and Rabban Gamliel said to Rabbi Yehoshua, \"Stand on your feet, etc.,\" like here."
+    "en": "With the incident of Rabbi Tzadok: It is in Bekhorot. Rabbi Tzadok had a first born; and Rabban Gamliel said to Rabbi Yehoshua, \"Stand on your feet, etc.,\" like here.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "לכברויי סלי",
     "text": " — לעשן אותן בגפרית לאחר שהתפלל של שבת בערב שבת:",
-    "en": "Come and let us remove him: Come, and we shall remove him from the office of Nassi."
+    "en": "Come and let us remove him: Come, and we shall remove him from the office of Nassi.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "טעותא הואי",
     "text": " — לא קבל עליו תוספת שבת משעת תפלה מדעת אלא יום המעונן היה וכסבור חשכה ואחר כך זרחה חמה:",
-    "en": "He was party to the incident: So there would be additional pain to Rabban Gamliel."
+    "en": "He was party to the incident: So there would be additional pain to Rabban Gamliel.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הואיל והתפללו התפללו",
     "text": " — ולא הצריכם להתפלל משתחשך אלמא תפלה היא ואע\"פ שלא הותרו במלאכה התם הוא דלא לעבור על ד\"ת אבל לענין תוספת אע\"ג דבטעות הוה תוספת הוא ע\"י תפלה הואיל ואמר תפלה קבלה היא:",
-    "en": "He lacks the merit of ancestors: And perhaps Rabban Gamliel would punish him."
+    "en": "He lacks the merit of ancestors: And perhaps Rabban Gamliel would punish him.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "בעלי תריסין",
@@ -6962,82 +7075,98 @@ window.IYUN_DAFS = [
    {
     "dh": "מעברין לך",
     "text": " — יורידוך מן הנשיאות בשביל אחר:",
-    "en": "They will remove you: They will take you down from the office of Nassi for the sake of another."
+    "en": "They will remove you: They will take you down from the office of Nassi for the sake of another.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ה\"ג דלמא מעברין לך אמר לה יומא חדא בכסא דמוקרא ולמחר ליתבר ול\"ג מעלין בקדש",
     "text": "",
-    "en": "This is what we teach (the correct version): Perhaps they will remove you. He said to her, \"[Let one use] an expensive goblet one day and let it break tomorrow.\" And we do not teach [the version that includes], \"We elevate in sanctity.\""
+    "en": "This is what we teach (the correct version): Perhaps they will remove you. He said to her, \"[Let one use] an expensive goblet one day and let it break tomorrow.\" And we do not teach [the version that includes], \"We elevate in sanctity.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כסא דמוקרא",
     "text": " — כוס זכוכית יקרה שקורין לה בלשון ישמעאל ערקי\"א ואומרים בני אדם במשל הדיוט יום אחד ישתמש בו בעליו ויתכבד בו ואם ישבר ישבר:",
-    "en": "An expensive goblet: An expensive glass cup called, arkia, in the language of Yishmael (Arabic). And people say in a popular parable, one day its owner can use it and be glorified by it; and [then] if it breaks, it breaks."
+    "en": "An expensive goblet: An expensive glass cup called, arkia, in the language of Yishmael (Arabic). And people say in a popular parable, one day its owner can use it and be glorified by it; and [then] if it breaks, it breaks.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "לית לך חיורתא",
     "text": " — אין לך שערות לבנות של זקנה ונאה לדרשן להיות זקן:",
-    "en": "You have no white hair: You don't have white hair from old age, whereas it is becoming for a lecturer to be old."
+    "en": "You have no white hair: You don't have white hair from old age, whereas it is becoming for a lecturer to be old.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "י\"ח דרי חיורתא",
     "text": " — י\"ח שורות של זקנה:",
-    "en": "Eighteen white rows: Eighteen rows of old age."
+    "en": "Eighteen white rows: Eighteen rows of old age.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "קא חלשא דעתיה דר\"ג",
     "text": " — כשראה שנתוספו היום תלמידים רבים והיה דואג שלא יענש במה שמנעם בימיו מלבא:",
-    "en": "Rabban Gamliel was disheartened when he saw many students added that day; and he was worried, lest he be punished for having prevented them from coming in his days."
+    "en": "Rabban Gamliel was disheartened when he saw many students added that day; and he was worried, lest he be punished for having prevented them from coming in his days.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "דמליין קטמא",
     "text": " — כלומר אף אלו אינם ראויים:",
-    "en": "Filled with ashes: Meaning to say, these too are not worthy."
+    "en": "Filled with ashes: Meaning to say, these too are not worthy.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "תלויה",
     "text": " — בספק שלא פירשוה מתוך שרבו התלמידים רב החדוד והפלפול:",
-    "en": "Pending in doubt, that they did not explain. From the increase of the students, the sharpness and analysis [of their study] grew."
+    "en": "Pending in doubt, that they did not explain. From the increase of the students, the sharpness and analysis [of their study] grew.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "לאשיתא דביתיה דמשחרן",
     "text": " — כותלי ביתו של ר' יהושע שהיו שחורות:",
-    "en": "The walls of his house were black: The walls of Rabbi Yehoshua's house were black."
+    "en": "The walls of his house were black: The walls of Rabbi Yehoshua's house were black.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שפחמי אתה",
     "text": " — עושה פחמים וי\"א נפח:",
-    "en": "That you are a pechami: One who makes coals (pechamim); and some say a blacksmith."
+    "en": "That you are a pechami: One who makes coals (pechamim); and some say a blacksmith.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "נעניתי לך",
     "text": " — דברתי למולך יותר מן הראוי:",
-    "en": "I insulted you: I spoke before you more than was appropriate."
+    "en": "I insulted you: I spoke before you more than was appropriate.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "דלביש מדא",
     "text": " — הרגיל ללבוש המעיל ילבש כלומר הרגיל בנשיאות יהיה נשיא:",
-    "en": "The one who wears the uniform: The one who is accustomed to wearing the uniform shall wear the uniform; meaning to say, the one who is accustomed to the office of Nassi shall be Nassi."
+    "en": "The one who wears the uniform: The one who is accustomed to wearing the uniform shall wear the uniform; meaning to say, the one who is accustomed to the office of Nassi shall be Nassi.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מזה בן מזה",
     "text": " — כהן בן כהן יזה את מי חטאת:",
-    "en": "One who sprinkles, son of one who sprinkles: A priest who is a son of a priest shall sprinkle purification waters."
+    "en": "One who sprinkles, son of one who sprinkles: A priest who is a son of a priest shall sprinkle purification waters.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אפר מקלה",
     "text": " — אפר הקלוי בתנורים ובכירות כלומר אפר סתם:",
-    "en": "Burnt ashes: Ashes burnt in ovens and in stoves; meaning to say, regular ashes."
+    "en": "Burnt ashes: Ashes burnt in ovens and in stoves; meaning to say, regular ashes.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שבת של מי היתה",
     "text": " — במסכת חגיגה:",
-    "en": "Whose week was it: In Tractate Chagigah."
+    "en": "Whose week was it: In Tractate Chagigah.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ואותו תלמיד",
     "text": " — ששאל תפלת ערבית רשות או חובה רשב\"י הוא:",
-    "en": "That student, who asked, \"Is the evening prayer optional or mandatory,\" was Rabbi Shimon bar Yochai."
+    "en": "That student, who asked, \"Is the evening prayer optional or mandatory,\" was Rabbi Shimon bar Yochai.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ונקרא פושע",
@@ -7649,22 +7778,26 @@ window.IYUN_DAFS = [
    {
     "dh": "בנהרדעא",
     "text": " — לפי שיש שם צבור והשליח פוטרני:",
-    "en": "Koved Rosh – Lit: to be bent, Practically: “subjugation/humility”"
+    "en": "Koved Rosh – Lit: to be bent, Practically: “subjugation/humility”",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "פולמוסא",
     "text": " — חיל:",
-    "en": "Wait one hour – In the place where they come to pray"
+    "en": "Wait one hour – In the place where they come to pray",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "דצלי והדר צלי",
     "text": " — ולמה ליה ב' תפלות אלא אחת של שחרית ואחת של מוספין ש\"מ לית ליה דראב\"ע:",
-    "en": "He would adorn himself – He would adorn himself with clothes"
+    "en": "He would adorn himself – He would adorn himself with clothes",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ודילמא מעיקרא לא כוון דעתיה",
     "text": " — ותרווייהו דשחרית:",
-    "en": "I have laid tefillin - And they are testimony that I am under my creator's rulership and [in his] service."
+    "en": "I have laid tefillin - And they are testimony that I am under my creator's rulership and [in his] service.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מאן גברא רבא דקמסהיד עליה",
@@ -7794,22 +7927,26 @@ window.IYUN_DAFS = [
    {
     "dh": "כסא דמוקרא",
     "text": " — כוס של זכוכית לבנה:",
-    "en": "An expensive cup – A cup of white/clear crystal"
+    "en": "An expensive cup – A cup of white/clear crystal",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "לישרי לן מר",
     "text": " — שירה:",
-    "en": "... \"Sing for us, sir\" – Singing (as opposed to reading \"לישרי\" as \"Sharei\" \"To permit\")"
+    "en": "... \"Sing for us, sir\" – Singing (as opposed to reading \"לישרי\" as \"Sharei\" \"To permit\")",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הי תורה והי מצוה דמגנו עלן",
     "text": " — היכן התורה שעסקנו והיכן המצות שאנו מקיימין שיגינו עלינו מדינה של גיהנם:",
-    "en": "Where is Torah and where are mitzvot that protect us? – (rhetorical) Where is the Torah that we busied ourselves with, and where are the mitzvot that we upheld that will protect us from the judgement of gehena?? (Did we do all of this for nothing??)"
+    "en": "Where is Torah and where are mitzvot that protect us? – (rhetorical) Where is the Torah that we busied ourselves with, and where are the mitzvot that we upheld that will protect us from the judgement of gehena?? (Did we do all of this for nothing??)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הלכה פסוקה",
     "text": " — שאינה צריכה עיון שלא יהא מהרהר בה בתפלתו:",
-    "en": "You might ask for your needs- for example the brachot of אתה חונן until שומע תפילה and afterwards pray the first three brachot that are praise."
+    "en": "You might ask for your needs- for example the brachot of אתה חונן until שומע תפילה and afterwards pray the first three brachot that are praise.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "יושבת עליה ז' נקיים",
@@ -8021,7 +8158,8 @@ window.IYUN_DAFS = [
    {
     "dh": "גברא בגוברין",
     "text": " — פי' אדם שיהא חשוב לימנות בין אנשים:",
-    "en": "Hence it is deduced that it is forbidden to sit within four cubits of one engaged in prayer – whether in front of them, behind them or on the side of them. The Teshuvat Geonim explain that that this is only if one is sitting idly, but if they are engaged in the recitation of Shema or something similar, even if they are sitting it is okay."
+    "en": "Hence it is deduced that it is forbidden to sit within four cubits of one engaged in prayer – whether in front of them, behind them or on the side of them. The Teshuvat Geonim explain that that this is only if one is sitting idly, but if they are engaged in the recitation of Shema or something similar, even if they are sitting it is okay.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "[עמכה]",
@@ -8057,12 +8195,14 @@ window.IYUN_DAFS = [
    {
     "dh": "דכתיב ואשר הרעותי",
     "text": " — רישא דקרא אוספה הצולעה והנדחה אקבצה ואשר הרעותי אני גרמתי להם שבראתי יצר הרע:",
-    "en": "\"A lion does not roar\" – [unless] it is satisfied [ie full of meat], agitated, and causing harm."
+    "en": "\"A lion does not roar\" – [unless] it is satisfied [ie full of meat], agitated, and causing harm.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אלמלא שלש מקראות הללו",
     "text": " — שמעידין שיש ביד הקדוש ברוך הוא לתקן יצרנו ולהסיר יצר הרע ממנו:",
-    "en": "\"'The filling of his belly [is of] evil kinds' - filling of the belly is among the types of evil sins. 'Kinds' (zanei) is translated [in Aramaic] as 'according to its kind' (leminehu liznohi, Genesis 1)\""
+    "en": "\"'The filling of his belly [is of] evil kinds' - filling of the belly is among the types of evil sins. 'Kinds' (zanei) is translated [in Aramaic] as 'according to its kind' (leminehu liznohi, Genesis 1)\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "נתמוטטו",
@@ -8155,17 +8295,20 @@ window.IYUN_DAFS = [
    {
     "dh": "עלה ראש הפסגה",
     "text": " — בדבר תפלה זו נתרציתי להראותך אותה:",
-    "en": "Need strengthening- That a person should always strengthen them with all his might."
+    "en": "Need strengthening- That a person should always strengthen them with all his might.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ובפרשכם כפיכם",
     "text": " — אי לאו דגדולה תפלה כיון דאמר למה לי רוב זבחיכם למה לי תו ובפרשכם הא אפילו זבחיהם לא ניחא ליה:",
-    "en": "The way of the land- If he is an artist, in his art. If he is a merchant, in his sales, and if he is a warrior, in his wars."
+    "en": "The way of the land- If he is an artist, in his art. If he is a merchant, in his sales, and if he is a warrior, in his wars.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אל תחרש",
     "text": " — מדלא כתיב את דמעתי תראה ש\"מ נראית היא לפניו ואין צריך להתפלל אלא שתתקבל לפניו:",
-    "en": "Olah- Like Olah offerings and sacrifices."
+    "en": "Olah- Like Olah offerings and sacrifices.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ונתתה אותה קיר ברזל",
@@ -8408,22 +8551,26 @@ window.IYUN_DAFS = [
    {
     "dh": "הלכתא מאי",
     "text": " — המבדיל בתפילה צריך שיבדיל על הכוס או לא:",
-    "en": "One who says... in his Tefillah."
+    "en": "One who says... in his Tefillah.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ביום טוב שחל להיות אחר השבת",
     "text": " — שאין מתפללין אתה חונן:",
-    "en": "Your mercy reaches the mother bird... [The Mishnah is referring to] men who present themselves as consciencious in deepening their entreaties to God by saying \"you are merciful so that you even extend your mercy to the mother bird, as you command to send away the mother bird."
+    "en": "Your mercy reaches the mother bird... [The Mishnah is referring to] men who present themselves as consciencious in deepening their entreaties to God by saying \"you are merciful so that you even extend your mercy to the mother bird, as you command to send away the mother bird.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ה\"ג הלכה מכלל דפליגי ולא פליגי והא פליגי רבנן אימר דפליגי רבנן בשאר ימות השנה בי\"ט שחל להיות אחר השבת מי פליגי והא פליג ר\"ע אטו כל השנה מי עבדינן כר\"ע דהשתא נעביד וכו'",
     "text": " — והכי פריך א\"ל רבי זירא הלכה מכלל דפליגי בתמיה ופריך הגמרא ולא פליגי והא פליגי רבנן וכו':",
-    "en": "Promotes jealousy... by saying that God is concerned for these [birds] but not for his other creations."
+    "en": "Promotes jealousy... by saying that God is concerned for these [birds] but not for his other creations.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "והא פליג ר' עקיבא",
     "text": " — לומרה ברכה רביעית לעצמה ואצטרי' למימר הלכה כר\"א לאפוקי מדר\"ע:",
-    "en": "His characteristics... His Mitzvoth. He created his Mitzvoth not out of mercy but to place upon Israel the laws of his ordinances to make known that they are his servants and the keepers of his Mitzvoth and ordinances even in matters that give cause for Satan and idolators to reply to them saying, what need do you have for this Mitzvah."
+    "en": "His characteristics... His Mitzvoth. He created his Mitzvoth not out of mercy but to place upon Israel the laws of his ordinances to make known that they are his servants and the keepers of his Mitzvoth and ordinances even in matters that give cause for Satan and idolators to reply to them saying, what need do you have for this Mitzvah.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אטו כל השנה כולה מי עבדינן כר\"ע דהשתא נעביד כותיה",
@@ -8599,7 +8746,8 @@ window.IYUN_DAFS = [
    {
     "dh": "מהיכן הוא מתחיל מתחלת הברכה שטעה בה",
     "text": " — ירושלמי בטיטי אשתתק באופנים אתון שיילון לר' בון אמר להו בשם ריב\"ל זה שעבר תחתיו יתחיל ממקום שפסק ופריך והתנן מתחיל מתחלת הברכה שטעה בה אמר להו מכיון דעניתון קדושת השם כמי שהוא תחלת הברכה דמי:",
-    "en": "We teach him not to bow. And if you say, he'll bow, and what difference does it make? And it should be said, that he should not go and uproot the words of Sages, so the people won't say, everyone is as stringent as he wishes and there is no Rabbinic decree, and [therefore] we worry about yuhara [showing off]."
+    "en": "We teach him not to bow. And if you say, he'll bow, and what difference does it make? And it should be said, that he should not go and uproot the words of Sages, so the people won't say, everyone is as stringent as he wishes and there is no Rabbinic decree, and [therefore] we worry about yuhara [showing off].",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "לא יענה אמן אחר הכהנים מפני הטרוף",
@@ -8895,12 +9043,14 @@ window.IYUN_DAFS = [
    {
     "dh": "לאחר ברכה",
     "text": " — הרי היא לבני אדם:",
-    "en": "Is called \"olive:\" And this would be \"Who creates the fruit of *the fruit*\" since the fruit is called \"olive\" and this is not a creation of heaven, since it is a creation by man's handiwork. But regarding the \"vine,\" the \"vine\" is the tree and the grapes are the\"fruit of the vine.\""
+    "en": "Is called \"olive:\" And this would be \"Who creates the fruit of *the fruit*\" since the fruit is called \"olive\" and this is not a creation of heaven, since it is a creation by man's handiwork. But regarding the \"vine,\" the \"vine\" is the tree and the grapes are the\"fruit of the vine.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "גוזל להקב\"ה",
     "text": " — את ברכתו:",
-    "en": "And Rav Huna said: What is taught, \"He is permitted water and salt, but forbidden any other food and drink,\" could not be referring to one who says \"Food is forbidden to me\" because \"food \" only refers to the five species of grain: wheat, barley, spelt, oats and rye. Rather it refers to one who says, \"Everything nourishing is forbidden to me,\" and all things, granted they are not called \"food\" but they surely \"nourish,\" except for water and salt. Therefore oil nourishes."
+    "en": "And Rav Huna said: What is taught, \"He is permitted water and salt, but forbidden any other food and drink,\" could not be referring to one who says \"Food is forbidden to me\" because \"food \" only refers to the five species of grain: wheat, barley, spelt, oats and rye. Rather it refers to one who says, \"Everything nourishing is forbidden to me,\" and all things, granted they are not called \"food\" but they surely \"nourish,\" except for water and salt. Therefore oil nourishes.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "וכנסת ישראל",
@@ -9373,7 +9523,8 @@ window.IYUN_DAFS = [
    {
     "dh": "קליפי אגוזים והגרעינין חייבין בערלה",
     "text": " — דפירי נינהו מכאן שיש לברך על הגרעינין של גודגדניות וגרעיני אפרסקין ושל תפוחים וכל מיני גרעינים של פירות בורא פרי העץ:",
-    "en": "Nuts and seeds are subject to the laws of Orlah (the prohibition of consuming the fruit of a tree during its first three years) – they are considered fruit. Therefore, one must recite the blessing \"Borei Pri Ha'etz\" (Who creates the fruit of the tree) on seeds of pomegranates, apricots, apples, and all types of fruit seeds."
+    "en": "Nuts and seeds are subject to the laws of Orlah (the prohibition of consuming the fruit of a tree during its first three years) – they are considered fruit. Therefore, one must recite the blessing \"Borei Pri Ha'etz\" (Who creates the fruit of the tree) on seeds of pomegranates, apricots, apples, and all types of fruit seeds.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "אין קוצצין אילנות בשביעית",
@@ -10361,7 +10512,8 @@ window.IYUN_DAFS = [
    {
     "dh": "הבא מלח כו' צריך לברך",
     "text": " — דהוי היסח הדעת והכי אמרי' בפ\"ג דמנחות (דף לו.) סח בין תפילין לתפילין צריך לברך וכן הלכה אם סח בין ברכת המוציא לאכילה ובין ברכת קידוש לשתיה צריך לחזור ולברך אי לאו מילתא דשייכא לסעודה כמו טול ברוך וכן בשחיטה צריך לחזור ולברך אי לאו ממילתא דשחיטה כמו העוד יותר בהמות ותרנגולים לשחוט או שיאמר אחוז היטב שלא ישמט לך שלא תפסל השחיטה אין זו הפסקה ואנו אין אנו רגילים להביא על השלחן לא מלח ולא לפתן משום דפת שלנו חשוב והרי הוא כי הא דאמר בסמוך לית דין צריך בשש מיהו רבי מנחם היה מדקדק מאד להביא מלח על השלחן כדאיתא במדרש כשישראל יושבין על השלחן וממתינין זה את זה עד שיטלו ידיהם והן בלא מצות השטן מקטרג עליהם וברית מלח מגין עליהם:",
-    "en": "If he says \"Bring salt\", he needs to repeat the blessing. - Because this is a distraction, and as we have learned, one who speaks between putting on the two tefillin needs to say another blessing (Menachot 36a). This is true too if one speaks between saying the blessing of Hamotzi and eating, or between kiddush and drinking, that one needs to repeat the blessing, unless it relates to something in the meal. The same too for ritual slaughter of animals, if one says after the blessing \"are there any more animals to slaughter\" or \"hold this tight\", the blessing does not need to be repeated. We do not have the practice to have salt on the table and no relish either, because our bread is refined, as we see in subsequent section of Talmud. Rabbi Menachem however was very scrupulous to have salt on the table. This relates to the following midrash: when Israel sit at the table and wait for each other to wash hands, Satan accuses them, but the covenant of salt (Leviticus 2:13) protects them."
+    "en": "If he says \"Bring salt\", he needs to repeat the blessing. - Because this is a distraction, and as we have learned, one who speaks between putting on the two tefillin needs to say another blessing (Menachot 36a). This is true too if one speaks between saying the blessing of Hamotzi and eating, or between kiddush and drinking, that one needs to repeat the blessing, unless it relates to something in the meal. The same too for ritual slaughter of animals, if one says after the blessing \"are there any more animals to slaughter\" or \"hold this tight\", the blessing does not need to be repeated. We do not have the practice to have salt on the table and no relish either, because our bread is refined, as we see in subsequent section of Talmud. Rabbi Menachem however was very scrupulous to have salt on the table. This relates to the following midrash: when Israel sit at the table and wait for each other to wash hands, Satan accuses them, but the covenant of salt (Leviticus 2:13) protects them.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "רבי יהודה היא דתנן יבש המעין וכו' -ונראה דהלכה כרבי יהודה דסתם לן תנא כוותיה ואם ברך על פירות האילן בורא פרי האדמה יצא",
@@ -11777,7 +11929,8 @@ window.IYUN_DAFS = [
    {
     "dh": "דניחא להו דמקבע להו בחובה",
     "text": " — דגדול המצווה ועושה:",
-    "en": "But [he who says omein] in \"who builds Yerusholayim\" - which is at the end of the blessings, then it is praiseworthy and so to at the end of the blessings of the recition of the shema, Shacharis and Ma'ariv. And that that the Borayso taught that [to say omein] after all his blessings is praiseworthy, it means to say: After all his blessings. And that that it taught that [to say omein] after all his blessings is derogatory, it means to say that [to say omein] after each blessings individually [is derogatory]."
+    "en": "But [he who says omein] in \"who builds Yerusholayim\" - which is at the end of the blessings, then it is praiseworthy and so to at the end of the blessings of the recition of the shema, Shacharis and Ma'ariv. And that that the Borayso taught that [to say omein] after all his blessings is praiseworthy, it means to say: After all his blessings. And that that it taught that [to say omein] after all his blessings is derogatory, it means to say that [to say omein] after each blessings individually [is derogatory].",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "אם רצו אין מזמנים",
@@ -11911,67 +12064,80 @@ window.IYUN_DAFS = [
    {
     "dh": "קטינא חריך שקי",
     "text": " — כך היו קורין לר' זירא וטעמא מפרש בבבא מציעא בהשוכר את הפועלים (בבא מציעא דף פה.):",
-    "en": "The small one with burned legs -- thus they called R. Zeira and the reason is explained in Bava M'tzia in \"ha-Socher es ha-Po'alim\" (BM 85b)"
+    "en": "The small one with burned legs -- thus they called R. Zeira and the reason is explained in Bava M'tzia in \"ha-Socher es ha-Po'alim\" (BM 85b)",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כי מטא למשרי",
     "text": " — לישנא דשירותא כלומר לפרוס ברכת המוציא ולאכול:",
-    "en": "When it arrived time to mishrei -- from \"shirusa,\" viz. to \"break\" the blessing of \"The Extractor [of bread from the Land\" and to eat."
+    "en": "When it arrived time to mishrei -- from \"shirusa,\" viz. to \"break\" the blessing of \"The Extractor [of bread from the Land\" and to eat.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "רב הונא דמבבל",
     "text": " — היינו רב הונא סתמא ולפי שעכשיו היה ר' זירא בארץ ישראל במקום ר' אבהו והיה עולה מבבל קאמר הכי:",
-    "en": "R. Huna, that of Babylonia -- this is R. Huna of the s'tam, and because now R. Zeira is in the Land of Israel in place of R. Abahu. And it is Ullah from Babylonia saying this."
+    "en": "R. Huna, that of Babylonia -- this is R. Huna of the s'tam, and because now R. Zeira is in the Land of Israel in place of R. Abahu. And it is Ullah from Babylonia saying this.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "נכסיו",
     "text": " — קרקעות:",
-    "en": "His effects -- lands"
+    "en": "His effects -- lands",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "קרובים לעיר",
     "text": " — שיכול לראותן בעל הבית תמיד ולדעת מה הן צריכין:",
-    "en": "Close to the city -- that the master of the house can always see them, and know what they need."
+    "en": "Close to the city -- that the master of the house can always see them, and know what they need.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "עד היכן ברכת הזמון",
     "text": " — שצריכין להיות שלשה וכשהן שנים לא יאמרוה:",
-    "en": "Until where is the Zimmun blessing? -- that they need to be three, and when they are two they do not say it."
+    "en": "Until where is the Zimmun blessing? -- that they need to be three, and when they are two they do not say it.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ברכת המזון שתים ושלש",
     "text": " — פעמים שהם שתי ברכות פעמים שהם שלש כיצד כשהם שלשה הן שלש ברכות וכשהם שנים הן שתי ברכות כדמפרש ואזיל:",
-    "en": "The Zimmun blessing is two and three -- at times they are two blessings; at times they are three. How so? When they are three is when they are three blessings and when they are two they are two blessings, as it is explained and goes on."
+    "en": "The Zimmun blessing is two and three -- at times they are two blessings; at times they are three. How so? When they are three is when they are three blessings and when they are two they are two blessings, as it is explained and goes on.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "דקסבר",
     "text": " — ברכת זמון עד הזן וכשהם שנים אין אומרים אלא ברכת הארץ ובונה ירושלים:",
-    "en": "as he holds -- the Zimmun blessing until \"The Feeder\" and when they are two they do not say except the blessing of \"the Land\" and \"Builder of Jerusalem.\""
+    "en": "as he holds -- the Zimmun blessing until \"The Feeder\" and when they are two they do not say except the blessing of \"the Land\" and \"Builder of Jerusalem.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ומאן דאמר שלש וארבע",
     "text": " — כשהן שנים הרי שלש הזן וברכת הארץ ובונה ירושלים וכשהם שלשה הם מוסיפים נברך עד ובטובו חיינו:",
-    "en": "And the one who said \"three and four\" -- when they are two, hark, they are three: \"The Feeder\" and the blessing of \"the Land\" and \"Builder of Jerusalem.\" And when they are three, they add, blessing until \"And of his good we live.\""
+    "en": "And the one who said \"three and four\" -- when they are two, hark, they are three: \"The Feeder\" and the blessing of \"the Land\" and \"Builder of Jerusalem.\" And when they are three, they add, blessing until \"And of his good we live.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "מוקים לה",
     "text": " — לא גרסינן והכי גרסינן והא דתניא שתים ושלש בברכת פועלים דאמרי ברכת הארץ ובונה ירושלים בחדא ברכה אין כאן אלא ברכת הזן וברכת הארץ וכשהם שלשה מוסיפין נברך הרי שלש:",
-    "en": "They establish for him -- We do not have this version. And this is our version: \"And yet it was taught, \"two and three in the blessing of laborers, who say the blessing of \"the Land\" and \"Builder of Jerusalem\" in one blessing. There is naught here but one blessing of \"The Feeder\" and the blessing of \"the Land\" and when they are three they add, \"we bless\" -- hark, three."
+    "en": "They establish for him -- We do not have this version. And this is our version: \"And yet it was taught, \"two and three in the blessing of laborers, who say the blessing of \"the Land\" and \"Builder of Jerusalem\" in one blessing. There is naught here but one blessing of \"The Feeder\" and the blessing of \"the Land\" and when they are three they add, \"we bless\" -- hark, three.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "דאמר מר",
     "text": " — לעיל בפרק שני (ברכות דף טז.):",
-    "en": "For Sir said -- supra, in two second chapter."
+    "en": "For Sir said -- supra, in two second chapter.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שהרי פותח בה בברוך",
     "text": " — ואי דאורייתא היא הויא סמוכה לחברתה ואין פותחין בה בברוך:",
-    "en": "For hark he opens with \"Blessed\" -- and if it is Biblical, it is close to its fellow and we do not open with \"Blessed.\""
+    "en": "For hark he opens with \"Blessed\" -- and if it is Biblical, it is close to its fellow and we do not open with \"Blessed.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "כדתניא כו' יש מהן כו'",
     "text": " — כגון ברכת פירות ומצות פותח ואינו חותם וטעמא מפרש בערבי פסחים (דף קה.) משום דכולה חדא הודאה ואין הפסק דבר תחנה או דבר אחר בתוכה כמו שיש בקדוש כי הוא יום תחלה למקראי קודש והנחילנו:",
-    "en": "As it was taught etc. there are of them etc. -- Like the blessings of fruits and commandments one opens and does not close, and the reason is explained in \"Arv(ei) Pesahim\" [Pesahim 105a] becausee all of them are one appreciation, and there is no break or other matter between, as there is in Kiddush."
+    "en": "As it was taught etc. there are of them etc. -- Like the blessings of fruits and commandments one opens and does not close, and the reason is explained in \"Arv(ei) Pesahim\" [Pesahim 105a] becausee all of them are one appreciation, and there is no break or other matter between, as there is in Kiddush.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    }
   ],
   "tosafot": [
@@ -12009,17 +12175,20 @@ window.IYUN_DAFS = [
    {
     "dh": "ויש מהם חותם ולא פותח",
     "text": " — כגון ברכה הסמוכה לחברתה שהרי כבר פתח בברכה ראשונה וברכה אחרונה שבקריאת שמע אמת ויציב אמת ואמונה שאע\"פ שק\"ש מפסיק בינתים אברכות דלפניה סמוכה והויא לה סמוכה לחברתה:",
-    "en": "And some of them close but do not open -- like a blessing which is close to its fellow which already opened. In the first blessing and the final blessing of the reading of Sh'ma, \"True and stalwart\" and \"Truth and belief\" that even though the reading of the Sh'ma breaks them up the blessings which were before rely on them, are for them \"close to their fellow.\""
+    "en": "And some of them close but do not open -- like a blessing which is close to its fellow which already opened. In the first blessing and the final blessing of the reading of Sh'ma, \"True and stalwart\" and \"Truth and belief\" that even though the reading of the Sh'ma breaks them up the blessings which were before rely on them, are for them \"close to their fellow.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הטוב והמטיב וכו'",
     "text": " — דלאו סמוכה לחברתה היא שאינה מברכת המזון אלא על קבורת הרוגי ביתר תקנוה:",
-    "en": "Who is the good and makes good etc. -- which is not close to its fellow, which is not the blessing on victuals but on the grave of those killed at Beitar they mandated it."
+    "en": "Who is the good and makes good etc. -- which is not close to its fellow, which is not the blessing on victuals but on the grave of those killed at Beitar they mandated it.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שהרי עוקרים אותה בבית האבל",
     "text": " — אליבא דר\"ע:",
-    "en": "For hark they were uprooting it in a house of morning -- according to R\"A."
+    "en": "For hark they were uprooting it in a house of morning -- according to R\"A.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "להיכן הוא חוזר",
@@ -12286,7 +12455,8 @@ window.IYUN_DAFS = [
    {
     "dh": "מכל מעשרותיכם",
     "text": " — בפרשת לוים כתיב ואל הלוים תדבר וכתיב בהאי קרא את כל תרומת ה' כל צד תרומה שבו חייבים להפריש ממנו:",
-    "en": "He doesn't learn Gemara, the Gemara is explaining the Mishnah, and the rabbis would gather and explain the Gemara, and an example is the Gemara that the Amoraim wrote"
+    "en": "He doesn't learn Gemara, the Gemara is explaining the Mishnah, and the rabbis would gather and explain the Gemara, and an example is the Gemara that the Amoraim wrote",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "האי אידגן",
@@ -15181,7 +15351,8 @@ window.IYUN_DAFS = [
    {
     "dh": "נתקללה בבל נתקללו שכניה",
     "text": " — כלומר אוי לרשע אוי לשכנו:",
-    "en": "6 hundred thousand people"
+    "en": "6 hundred thousand people",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "קאת וקפוד",
@@ -15891,7 +16062,8 @@ window.IYUN_DAFS = [
    {
     "dh": "אשר יצר את האדם בחכמה",
     "text": " — בתנחומא ויברא אלהים את האדם א\"ר בון בחכמה שהתקין מזונותיו ואח\"כ בראו היינו דאמר בסנהדרין בס\"פ אחד דיני ממונות (סנהדרין דף לח.) לכך נברא בערב שבת כדי שיכנס לסעודה מיד וע\"כ יסדו אשר יצר את האדם בחכמה:",
-    "en": "Who hast sanctified us by His commandments, and hast commanded us to lay the Tefillin - since he starts by putting it on his arm, he should bless \"to lay,\" but on that of the head he blesses \"concerning the precept\" and not \"to lay,\" sind he already started and layed one of them. But in chapter Hakometz it says, \"if he did not talk he says one blessing, if he talked he says two blessings.\" Rashi explained that it says so on both Tefillin, that he says one blessing on both of them if he did not talk in between them, but it is difficult to say that the two blessings of \"to lay\" and \"concerning the precept\" were only needed when he talked and did a transgression. Therefore Rabbeinu Tam explained that on that of the head, which is the finishing of the commandment and the main part, because it has four compartments and the letter Shin, he says on it (an additional blessing of) \"on the precept,\" and this is (how it appears) in Shimusha Rabba, authored by the Ge'onim. And according to the explanation of Rabbeinu Tam regarding \"if he talked he says two blessings,\" (it refers to) if he puts on that of the head alone, since they (the two Tefillin) do not hold back each other (from letting the wearer fulfill a commandment from it), he says two blessings. And this that the Gemara doesn't mention that on that of the head he says two blessings, it is because it is not at all common to place one without placing the other, since Tefillin by one with an obligation is common. And Rabbeinu Tam explained like this in his Responsa, and Rabbeinu Elchanan, in his \"Order of the enactment of prayer,\" wrote like this."
+    "en": "Who hast sanctified us by His commandments, and hast commanded us to lay the Tefillin - since he starts by putting it on his arm, he should bless \"to lay,\" but on that of the head he blesses \"concerning the precept\" and not \"to lay,\" sind he already started and layed one of them. But in chapter Hakometz it says, \"if he did not talk he says one blessing, if he talked he says two blessings.\" Rashi explained that it says so on both Tefillin, that he says one blessing on both of them if he did not talk in between them, but it is difficult to say that the two blessings of \"to lay\" and \"concerning the precept\" were only needed when he talked and did a transgression. Therefore Rabbeinu Tam explained that on that of the head, which is the finishing of the commandment and the main part, because it has four compartments and the letter Shin, he says on it (an additional blessing of) \"on the precept,\" and this is (how it appears) in Shimusha Rabba, authored by the Ge'onim. And according to the explanation of Rabbeinu Tam regarding \"if he talked he says two blessings,\" (it refers to) if he puts on that of the head alone, since they (the two Tefillin) do not hold back each other (from letting the wearer fulfill a commandment from it), he says two blessings. And this that the Gemara doesn't mention that on that of the head he says two blessings, it is because it is not at all common to place one without placing the other, since Tefillin by one with an obligation is common. And Rabbeinu Tam explained like this in his Responsa, and Rabbeinu Elchanan, in his \"Order of the enactment of prayer,\" wrote like this.",
+    "enCredit": "Translation source not yet verified"
    },
    {
     "dh": "מפליא לעשות",
@@ -16064,12 +16236,14 @@ window.IYUN_DAFS = [
    {
     "dh": "שואבת כל מיני משקין",
     "text": " — אע\"פ שהן נכנסין בכרס דרך הושט הריאה מוצצתן ושואבתן מבעד לדופני הכרס:",
-    "en": "And he was accepting upon himself the yoke of Heaven: He was reciting the recitation of the Shema."
+    "en": "And he was accepting upon himself the yoke of Heaven: He was reciting the recitation of the Shema.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "זורקת בו טפה",
     "text": " — מרה ומניחתו מן הכעס:",
-    "en": "From death, by Your hand, O Lord, from death: He should have died by Your hands, and not by the hands of flesh and blood."
+    "en": "From death, by Your hand, O Lord, from death: He should have died by Your hands, and not by the hands of flesh and blood.",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "שוחק",
@@ -16544,7 +16718,8 @@ window.IYUN_DAFS = [
    {
     "dh": "ואימא הר הבית דאסור במנעל",
     "text": " — ילפינן רקיקה מיניה לאיסורא בקל וחומר אבל בית הכנסת דשרי במנעל לא נילף רקיקה להתירה דרקיקה מאיסא אלא ילפינן מקפנדריא לאיסורא:",
-    "en": "This is explained in the Tosefta, that the Sages instituted the wording of \"from the world and to the world\" [in the blessings in the Beis Hamikdash] in order to teach that this world is nothing compared to the next world, it is as an anteroom before the banquet hall - meaning to say - become used to making blessings in this world, in order to be able to be normalized to the kind of existence that is in the next world, which is described as \"totally extended.\""
+    "en": "This is explained in the Tosefta, that the Sages instituted the wording of \"from the world and to the world\" [in the blessings in the Beis Hamikdash] in order to teach that this world is nothing compared to the next world, it is as an anteroom before the banquet hall - meaning to say - become used to making blessings in this world, in order to be able to be normalized to the kind of existence that is in the next world, which is described as \"totally extended.\"",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "ויברכו שם כבודך",
@@ -16853,7 +17028,8 @@ window.IYUN_DAFS = [
    {
     "dh": "שנאמר פעלתי השמיני",
     "text": " — בני עובד אדום קא חשיב בדברי הימים וקא חשיב תמניא והיא תשיעית כל אחת ילדה ששה הם חמשים וארבע הוסיף עליהם שמונה בנים הראשונים הרי ששים ושנים לעובד אדום:",
-    "en": "Such was Avshalom (3rd son of David - to Ma'aka) who tried to take the kingship by force"
+    "en": "Such was Avshalom (3rd son of David - to Ma'aka) who tried to take the kingship by force",
+    "enCredit": "Sefaria Community Translation (CC0)"
    },
    {
     "dh": "הדוחק את השעה",
