@@ -30,102 +30,131 @@
   function plain(ref) {
     return String(ref || '').replace(/^Mishneh Torah, /, '').replace(/^Jerusalem Talmud /, 'Yerushalmi ').replace(/:(\d+)[-–].*$/, ':$1');
   }
-  function fromCal(key, prefix) {
+  function reader(name, category, group, ref) {
+    return 'book.html?name=' + encodeURIComponent(name) + '&category=' + category + '&group=' + encodeURIComponent(group) + '&ref=' + encodeURIComponent(ref);
+  }
+  // the calendar and the site name some books differently, so these are written out: the siman or chapter the reading starts at
+  function bookLink(ref) {
+    var m;
+    if ((m = /^(Mishneh Torah, .+?) (\d+)/.exec(ref))) return reader(m[1], 'Halacha', 'Popular', m[2]);
+    // the live site does not carry the shulchan arukh itself, so its reading opens at sefaria and the card says so
+    if ((m = /^(Shulchan Arukh, \D+?) (\d+)/.exec(ref))) return 'https://www.sefaria.org/' + encodeURIComponent(m[1].replace(/ /g, '_')) + '.' + m[2];
+    if ((m = /^Arukh HaShulchan, (.+?) (\d+)/.exec(ref))) return reader('Aruch HaShulchan', 'Halacha', 'Acharonim', m[1] + ', ' + m[2]);
+    if ((m = /^Tanya, (Part [^:]+?)(?::\d.*)?$/.exec(ref)))
+      return reader('Likutei Amarim', 'Chasidut', 'Chabad', m[1].replace(/(Title Page|Foreword|Chinukh Katan) \d+$/, '$1').replace(/ (\d+)$/, ', $1'));
+    return '';
+  }
+  // the spellings the rest of the site uses
+  function spell(text) {
+    return String(text)
+      .replace(/^Jerusalem Talmud /, 'Yerushalmi ')
+      .replace(/^Arukh HaShulchan/, 'Aruch HaShulchan')
+      .replace(/^Psalms?\b/, 'Tehillim');
+  }
+  function fromCal(key) {
     return function (ctx) {
       var ref = ctx.cal && ctx.cal[key] && ctx.cal[key][ctx.index];
       if (!ref) return null;
-      return { text: ctx.show ? ctx.show(ref) : ref, url: link((prefix || '') + plain(ref)) };
+      return { text: ref, url: bookLink(ref) || link(plain(ref)) };
     };
   }
-  var ICONS = {'Daf Yomi': 'daf', 'Daf a Week': 'calendar', 'Yerushalmi Yomi': 'arch', 'Amud Yomi': 'amud', 'Mishnah Yomi': 'book', 'Parashat Hashavua': 'torah', 'Tehillim (monthly)': 'lyre', 'Tanakh Yomi': 'bookmark', 'Nach Yomi': 'journal', 'Daily Rambam (one chapter)': 'tablet1', 'Daily Rambam (three chapters)': 'tablet', 'Halakhah Yomit': 'scale', 'Arukh HaShulchan Yomi': 'sheet', 'Tanya Yomi': 'flame'};
-  var EVERY = { 'Daf a Week': 'Weekly', 'Parashat Hashavua': 'Weekly', 'Tehillim (monthly)': 'Monthly' };
-  var LEADS = {'gemara': 'The Talmud, a page at a time.', 'mishnah': 'The whole Mishnah, a little each day.', 'tanakh': 'The weekly portion, Tehillim and the Prophets and Writings.', 'halakhah': 'Rambam and the daily halakhah cycles.', 'chassidus': 'The Tanya, a portion a day.'};
-  var GROUPS = [
-    {
-      id: 'gemara',
-      icon: 'gemara',
-      kicker: 'Gemara',
-      title: 'Gemara',
-      rows: [
-        ['Daf Yomi', 'One daf a day through the Bavli', function (c) {
-          var ref = c.cal && c.cal.daf && c.cal.daf[c.index];
-          if (!ref) return null;
-          var m = /^(.*?)\s+(\d+)[ab]?$/.exec(ref);
-          return { text: ref, url: m ? 'gemara.html?tractate=' + encodeURIComponent(m[1]) + '&daf=' + m[2] + 'a' : '' };
-        }],
-        ['Daf a Week', 'One daf a week, studied in depth', fromCal('dafWeek')],
-        ['Yerushalmi Yomi', 'The Jerusalem Talmud, a page a day', function (c) {
+  function dafLink(ref) {
+    var m = /^(.*?)\s+(\d+)[ab]?$/.exec(ref);
+    return m ? 'gemara.html?tractate=' + encodeURIComponent(m[1]) + '&daf=' + m[2] + 'a' : '';
+  }
+  function parsha(c) {
+    var s = new Date(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + ((6 - c.date.getDay() + 7) % 7));
+    return c.cal && c.cal.parasha && c.cal.parasha[iso(s)];
+  }
+  // each block is one kind of text and fills a row, or shares a row with another block of two
+  var ROWS = [
+    ['Daf Yomi', 'One daf a day through the Bavli', 'gemara', 'Daily', function (c) {
+      var ref = c.cal && c.cal.daf && c.cal.daf[c.index];
+      return ref ? { text: ref, url: dafLink(ref) || link(plain(ref)) } : null;
+    }, 'gemara'],
+    ['Daf a Week', 'One daf a week, studied in depth', 'week', 'Weekly', function (c) {
+      var ref = c.cal && c.cal.dafWeek && c.cal.dafWeek[c.index];
+      return ref ? { text: ref, url: dafLink(ref) || link(plain(ref)) } : null;
+    }, 'gemara'],
+    ['Yerushalmi Yomi', 'The Jerusalem Talmud, a page a day', 'jerusalem', 'Daily', function (c) {
           var ref = c.cal && c.cal.yerushalmi && c.cal.yerushalmi[c.index];
           if (!ref) return null;
           var m = /^Jerusalem Talmud (.+?) (\d+):/.exec(ref);
           // the yerushalmi is divided by folio, not by the chapter the calendar gives, so the link opens the tractate from its start
           var u = m ? link('Yerushalmi ' + m[1] + ' ' + m[2]).replace(/&(ref|seg)=[^&]*/g, '') : '';
           return { text: ref, url: u };
-        }],
-        ['Amud Yomi', 'One amud of the Bavli a day (Dirshu cycle)', function (c) {
+        }, 'gemara'],
+    ['Amud Yomi', 'One amud of the Bavli a day (Dirshu cycle)', 'amud', 'Daily', function (c) {
           var r = CYC && CYC.amudYomi(c.date.getFullYear(), c.date.getMonth(), c.date.getDate());
           if (!r) return null;
           return {
             text: r.cycleName + ' ' + r.daf + r.side,
             url: r.onSite ? 'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + r.daf + r.side : '',
           };
-        }],
-      ],
-    },
-    {
-      id: 'mishnah',
-      icon: 'mishnah',
-      kicker: 'Mishnah',
-      title: 'Mishnah',
-      rows: [['Mishnah Yomi', 'Two mishnayos a day, the whole Mishnah in about six years', fromCal('mishnah')]],
-    },
-    {
-      id: 'tanakh',
-      icon: 'torah',
-      kicker: 'Tanakh',
-      title: 'Tanakh',
-      rows: [
-        ['Parashat Hashavua', 'The weekly Torah portion (the coming Shabbat)', function (c) {
-          var s = new Date(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + ((6 - c.date.getDay() + 7) % 7));
-          var p = c.cal && c.cal.parasha && c.cal.parasha[iso(s)];
-          if (!p) return null;
-          return { text: p.name || p.ref, url: link(String(p.ref || '').replace(/:.*$/, '')) };
-        }],
-        ['Tehillim (monthly)', 'The whole book of Psalms in a Hebrew month', function (c) {
+        }, 'gemara'],
+    ['Weekly Parsha', 'The weekly Torah portion (the coming Shabbat), opened with Rashi beside it', 'torah', 'Weekly', function (c) {
+      var p = parsha(c),
+        m = p && /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)/.exec(p.ref || ''),
+        url = m && link(m[1] + ' ' + m[2]);
+      if (!p) return null;
+      return { text: (p.name || p.ref) + (url ? ' · with Rashi' : ''), url: url ? url.replace(/&seg=[^&]*/, '') + '&seg=' + m[3] + '&com=Rashi' : '' };
+    }, 'chumash'],
+    ['Shnayim Mikra V’Echad Targum', 'The weekly portion twice and Onkelos once, with Rashi under each verse', 'torah', 'Weekly', function (c) {
+      var s = new Date(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + ((6 - c.date.getDay() + 7) % 7)),
+        p = parsha(c);
+      var now = new Date(),
+        here = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((6 - now.getDay() + 7) % 7));
+      // only another week is named in the link: this week is what the page shows anyway
+      return p ? { text: (p.name || p.ref) + ' · with Rashi', url: 'daf-yomi.html' + (iso(s) === iso(here) ? '' : '?week=' + iso(s)) + '#shnayimMikra' } : null;
+    }, 'chumash'],
+    ['Mishnah Yomi', 'Two mishnayos a day, the whole Mishnah in about six years', 'mishnah', 'Daily', fromCal('mishnah'), 'single'],
+    ['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', 'candle', 'Daily', fromCal('tanya'), 'single'],
+    ['Tehillim', 'The whole book of Tehillim in a Hebrew month', 'harp', 'Monthly', function (c) {
           var T = window.IYUN_TEHILLIM;
           if (!T || !CAL) return null;
           var h = CAL.hebrewDate(c.date.getFullYear(), c.date.getMonth(), c.date.getDate()),
             n = CAL.hebrewDate(c.date.getFullYear(), c.date.getMonth(), c.date.getDate() + 1),
             t = T.forDay(h.day, n.day === 1);
           return t ? { text: T.describe(t) + (t.joined ? ' (the 29th and 30th together)' : ''), url: T.link(t) } : null;
-        }],
-        ['Tanakh Yomi', 'A section a day through Tanakh', fromCal('tanakh')],
-        ['Nach Yomi', 'One chapter of Nevi’im and Ketuvim a day', function (c) {
+        }, 'tanach'],
+    ['Tanach Yomi', 'A section a day through Tanach', 'luchos', 'Daily', fromCal('tanakh'), 'tanach'],
+    ['Nach Yomi', 'One chapter of Nevi’im and Ketuvim a day', 'shofar', 'Daily', function (c) {
           var r = CYC && CYC.nachYomi(c.date.getFullYear(), c.date.getMonth(), c.date.getDate());
           return r ? { text: r.book + ' ' + r.chapter, url: link(r.book + ' ' + r.chapter) } : null;
-        }],
-      ],
-    },
-    {
-      id: 'halakhah',
-      icon: 'mishnah',
-      kicker: 'Halakhah',
-      title: 'Halakhah and Rambam',
-      rows: [
-        ['Daily Rambam (one chapter)', 'Mishneh Torah, one chapter a day', fromCal('rambam')],
-        ['Daily Rambam (three chapters)', 'Mishneh Torah, three chapters a day, one year', fromCal('rambam3')],
-        ['Halakhah Yomit', 'Shulchan Arukh, a few sif’im a day', fromCal('halakhahYomit')],
-        ['Arukh HaShulchan Yomi', 'Arukh HaShulchan, a section a day', fromCal('arukhHaShulchan')],
-      ],
-    },
-    {
-      id: 'chassidus',
-      icon: 'torah',
-      kicker: 'Chassidus',
-      title: 'Chassidus',
-      rows: [['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', fromCal('tanya')]],
-    },
+        }, 'tanach'],
+    ['Rambam, 1 Chapter', 'Mishneh Torah, one chapter a day', 'perek1', 'Daily', fromCal('rambam'), 'halacha'],
+    ['Rambam, 3 Chapters', 'Mishneh Torah, three chapters a day, one year', 'perek3', 'Daily', fromCal('rambam3'), 'halacha'],
+    ['Halacha Yomit', 'Shulchan Arukh, a few sif’im a day', 'scale', 'Daily', fromCal('halakhahYomit'), 'halacha'],
+    ['Aruch HaShulchan Yomi', 'Aruch HaShulchan, a section a day', 'table', 'Daily', fromCal('arukhHaShulchan'), 'halacha'],
   ];
+  function svg(cls, id) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', cls);
+    s.setAttribute('aria-hidden', 'true');
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#icon-' + id);
+    s.appendChild(u);
+    return s;
+  }
+  // one card, the same for every cycle: symbol, how often, name, today's portion and the arrow
+  function card(name, icon, every, portion, url, i) {
+    var c = el(url ? 'a' : 'div', 'daily-item limud-card');
+    if (url) c.href = url;
+    c.style.setProperty('--i', i);
+    var meta = el('div', 'meta');
+    if (/^(gemara|mishnah|torah)$/.test(icon)) {
+      var logo = el('span', 'meta-icon');
+      logo.setAttribute('data-icon', icon);
+      logo.setAttribute('aria-hidden', 'true');
+      meta.appendChild(logo);
+    } else meta.appendChild(svg('cycle-icon', icon));
+    meta.appendChild(el('span', null, every));
+    c.appendChild(meta);
+    c.appendChild(el('h3', null, name));
+    c.appendChild(el('p', portion ? 'limud-ref' : 'limud-ref muted', portion || 'Not published for this day'));
+    if (url) c.appendChild(svg('arrow', 'arrow'));
+    return c;
+  }
   var current = new Date();
   current = new Date(current.getFullYear(), current.getMonth(), current.getDate());
   var cal = null;
@@ -134,67 +163,39 @@
       index = cal ? Math.round((Date.parse(iso(d)) - Date.parse(cal.start)) / 864e5) : -1,
       ctx = { date: d, cal: cal, index: index };
     var hd = CAL ? CAL.hebrewDate(d.getFullYear(), d.getMonth(), d.getDate()) : null;
-    $('ldDate').textContent =
-      d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) +
-      (hd ? ' · ' + hd.day + ' ' + hd.month + ' ' + hd.year : '');
-    var box = $('ldGroups'),
+    $('ldDay').textContent = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    $('ldHebrew').textContent = hd ? hd.day + ' ' + hd.month + ' ' + hd.year : '';
+    var grid = $('ldGroups'),
       shown = 0,
       missing = 0;
-    box.replaceChildren();
-    GROUPS.forEach(function (g) {
-      var sec = el('section', 'section limud-group');
-      sec.id = 'ld-' + g.id;
-      var h2 = el('h2', null, g.title);
-      h2.id = 'ldh-' + g.id;
-      sec.setAttribute('aria-labelledby', h2.id);
-      var head = el('div', 'section-head');
-      head.appendChild(h2);
-      sec.appendChild(head);
-      if (LEADS[g.id]) sec.appendChild(el('p', 'tools-lead', LEADS[g.id]));
-      // each cycle is a card like the ones on the home page: the kind of text, the cycle, today's portion and an arrow when it opens
-      var grid = el('div', 'limud-grid');
-      g.rows.forEach(function (r) {
-        var got = null;
-        try {
-          got = r[2](ctx);
-        } catch (e) {}
-        var card = el(got && got.url ? 'a' : 'div', 'daily-item limud-card');
-        if (got && got.url) card.href = got.url;
-        var meta = el('div', 'meta');
-        var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        icon.setAttribute('class', 'cycle-icon');
-        icon.setAttribute('aria-hidden', 'true');
-        var iu = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-        iu.setAttribute('href', '#icon-' + (ICONS[r[0]] || 'book'));
-        icon.appendChild(iu);
-        meta.appendChild(icon);
-        meta.appendChild(el('span', null, EVERY[r[0]] || 'Daily'));
-        card.appendChild(meta);
-        card.appendChild(el('h3', null, r[0]));
-        if (got) {
-          shown++;
-          card.appendChild(el('p', 'limud-ref', got.text));
-        } else {
-          missing++;
-          card.appendChild(el('p', 'limud-ref muted', 'Not published for this day'));
-        }
-        card.title = r[1];
-        if (got && got.url) {
-          var arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          arrow.setAttribute('class', 'arrow');
-          arrow.setAttribute('aria-hidden', 'true');
-          var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-          use.setAttribute('href', '#icon-arrow');
-          arrow.appendChild(use);
-          card.appendChild(arrow);
-        }
-        grid.appendChild(card);
-      });
-      sec.appendChild(grid);
-      box.appendChild(sec);
+    grid.replaceChildren();
+    var block = null,
+      key = '';
+    ROWS.forEach(function (r, i) {
+      if (r[5] !== key) {
+        key = r[5];
+        var n = ROWS.filter(function (x) {
+          return x[5] === key;
+        }).length;
+        block = el('div', 'limud-grid n' + n);
+        grid.appendChild(block);
+      }
+      var got = null;
+      try {
+        got = r[4](ctx);
+      } catch (e) {}
+      if (got) shown++;
+      else missing++;
+      var away = !!got && /^https:/.test(got.url || '');
+      var c = card(r[0], r[2], r[3], got && spell(got.text) + (away ? ' · on Sefaria ↗' : ''), got && got.url, i);
+      if (away) c.rel = 'noopener';
+      c.title = r[1];
+      block.appendChild(c);
     });
+    // the count is read out to a screen reader, and is only shown when something is wrong
     var st = $('ldStatus');
     st.removeAttribute('data-loading');
+    st.className = !cal || missing ? 'limud-note' : 'visually-hidden';
     st.textContent = cal
       ? shown + ' readings' + (missing ? ' · ' + missing + ' with no published reading for this day' : '')
       : 'The calendar did not load, so only the cycles worked out on this device are shown.';

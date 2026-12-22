@@ -66,25 +66,32 @@ try {
   const { ctx, page, errors } = await open(DAY);
   let r = await rows(page);
   // the readings are the home page's cards (icon, kind of text, cycle, portion), not a list
-  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 14 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta svg.cycle-icon use') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
-  ok('every cycle has a symbol of its own', await page.$$eval('#ldGroups .limud-card .cycle-icon use', (u) => new Set(u.map((x) => x.getAttribute('href'))).size >= 13 && u.every((x) => document.querySelector(x.getAttribute('href')))));
-  ok('a card that opens shows the arrow and one that does not has none', await page.$$eval('#ldGroups .limud-card', (cs) => cs.every((c) => (c.tagName === 'A') === !!c.querySelector('svg.arrow'))));
-  ok('every cycle has a row', Object.keys(r).length === 14, Object.keys(r).join(', '));
-  ok('the date shows the civil and the Hebrew date', /Monday, December 21, 2026 · 11 Tevet 5787/.test(await page.textContent('#ldDate')), await page.textContent('#ldDate'));
+  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 15 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta svg.cycle-icon use, .meta .meta-icon') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
+  ok('every cycle has a symbol that draws', await page.$$eval('#ldGroups .limud-card .meta', (m) => m.every((x) => { const u = x.querySelector('svg.cycle-icon use'); if (u) return !!document.querySelector(u.getAttribute('href')); const i = x.querySelector('.meta-icon'); return !!i && i.getBoundingClientRect().width > 0 && /icons\/(gemara|mishnah|torah)\.png/.test(getComputedStyle(i).webkitMaskImage || getComputedStyle(i).maskImage); })));
+  ok('every card has an arrow and opens something', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 15 && cs.every((c) => c.tagName === 'A' && c.querySelector('svg.arrow'))));
+  ok('no section headings, intro line, sources line or visible count', await page.evaluate(() => !document.querySelector('#ldGroups h2') && !document.querySelector('.tools-hero p') && !document.querySelector('.limud-sources') && document.getElementById('ldStatus').classList.contains('visually-hidden')));
+  ok('the page is called Daily Learning', (await page.textContent('h1')) === 'Daily Learning' && /^Daily Learning/.test(await page.title()));
+  ok('the cycles the home page shows carry its logos', await page.$$eval('#ldGroups .limud-card', (cs) => ['Daf Yomi:gemara', 'Mishnah Yomi:mishnah', 'Weekly Parsha:torah', 'Shnayim Mikra V’Echad Targum:torah'].every((x) => { const [n, i] = x.split(':'); const c = cs.find((y) => y.querySelector('h3').textContent === n); return c && c.querySelector('.meta-icon')?.getAttribute('data-icon') === i; })));
+  ok('each kind of text is its own block and every row is full', await page.$$eval('.limud-grid', (g) => g.map((x) => x.children.length).join() === '4,2,2,3,4' && (() => { const w = document.querySelector('.limud-board').getBoundingClientRect().width; const rows = {}; g.forEach((x) => { const r = x.getBoundingClientRect(); rows[Math.round(r.top)] = (rows[Math.round(r.top)] || 0) + r.width; }); return Object.values(rows).every((s) => s > w - 20); })()));
+  ok('the Shulchan Arukh, which the live site does not carry, opens at Sefaria and says so', await page.$$eval('#ldGroups .limud-card', (cs) => cs.some((c) => /^https:\/\/www\.sefaria\.org\/Shulchan_Arukh%2C_Orach_Chayim\.\d+$/.test(c.getAttribute('href')) && /on Sefaria/.test(c.textContent) && c.rel === 'noopener')));
+  ok('the site spellings are used', !/Tanakh|Halakhah|Arukh HaShulchan|Psalms|Jerusalem Talmud/.test(await page.textContent('#ldGroups')), await page.textContent('#ldGroups'));
+  ok('every cycle has a row', Object.keys(r).length === 15, Object.keys(r).join(', '));
+  ok('the date shows the civil and the Hebrew date', /Monday, December 21, 2026\s*11 Tevet 5787/.test(await page.textContent('#ldDate')), await page.textContent('#ldDate'));
   ok('Daf Yomi is the calendar daf and opens it in the reader', r['Daf Yomi'].text === cal.daf[idx] && r['Daf Yomi'].href.startsWith('gemara.html?tractate=') && /daf=\d+a$/.test(r['Daf Yomi'].href), JSON.stringify(r['Daf Yomi']));
   ok('Mishnah Yomi is the calendar reading', r['Mishnah Yomi'].text === cal.mishnah[idx] && /Mishnah/.test(r['Mishnah Yomi'].href), JSON.stringify(r['Mishnah Yomi']));
-  ok('monthly Tehillim on 11 Tevet is Psalms 60 to 65 (the printed and Hebcal division)', r['Tehillim (monthly)'].text === 'Psalms 60 to 65' && /name=Tehillim.*ref=60/.test(r['Tehillim (monthly)'].href), JSON.stringify(r['Tehillim (monthly)']));
+  ok('monthly Tehillim on 11 Tevet is Tehillim 60 to 65 (the printed and Hebcal division)', r['Tehillim'].text === 'Tehillim 60 to 65' && /name=Tehillim.*ref=60/.test(r['Tehillim'].href), JSON.stringify(r['Tehillim']));
   ok('Nach Yomi and Amud Yomi are worked out on the device', /\d/.test(r['Nach Yomi'].text) && /\d+[ab]/.test(r['Amud Yomi'].text));
-  for (const [name, key] of [['Daf a Week', 'dafWeek'], ['Yerushalmi Yomi', 'yerushalmi'], ['Tanakh Yomi', 'tanakh'], ['Daily Rambam (one chapter)', 'rambam'], ['Daily Rambam (three chapters)', 'rambam3'], ['Halakhah Yomit', 'halakhahYomit'], ['Arukh HaShulchan Yomi', 'arukhHaShulchan'], ['Tanya Yomi', 'tanya']])
-    ok(name + ' shows the calendar reading for the day', !!cal[key] && !!cal[key][idx] && r[name].text === cal[key][idx], JSON.stringify([key, cal[key] && cal[key][idx], r[name]]));
-  ok('the weekly parasha is the coming Shabbat', /Vayechi/.test(r['Parashat Hashavua'].text), JSON.stringify(r['Parashat Hashavua']));
-  ok('the kinds of text run in order, then Chabad, each under a heading like the study tools page', (await page.$$eval('#ldGroups section.section h2, #ldChabad h2', (h) => h.map((x) => x.textContent))).join() === 'Gemara,Mishnah,Tanakh,Halakhah and Rambam,Chassidus,Chitas and Chabad');
+  for (const [name, key] of [['Daf a Week', 'dafWeek'], ['Yerushalmi Yomi', 'yerushalmi'], ['Tanach Yomi', 'tanakh'], ['Rambam, 1 Chapter', 'rambam'], ['Rambam, 3 Chapters', 'rambam3'], ['Halacha Yomit', 'halakhahYomit'], ['Aruch HaShulchan Yomi', 'arukhHaShulchan'], ['Tanya Yomi', 'tanya']])
+    ok(name + ' shows the calendar reading for the day', !!cal[key] && !!cal[key][idx] && r[name].text.replace(' · on Sefaria ↗', '') === cal[key][idx].replace(/^Jerusalem Talmud /, 'Yerushalmi ').replace(/^Arukh HaShulchan/, 'Aruch HaShulchan'), JSON.stringify([key, cal[key] && cal[key][idx], r[name]]));
+  ok('the weekly parasha is the coming Shabbat', /Vayechi/.test(r['Weekly Parsha'].text), JSON.stringify(r['Weekly Parsha']));
+  ok('the cycles are grouped by sefer', (await page.$$eval('#ldGroups h3', (h) => h.map((x) => x.textContent))).join('|') === 'Daf Yomi|Daf a Week|Yerushalmi Yomi|Amud Yomi|Weekly Parsha|Shnayim Mikra V’Echad Targum|Mishnah Yomi|Tanya Yomi|Tehillim|Tanach Yomi|Nach Yomi|Rambam, 1 Chapter|Rambam, 3 Chapters|Halacha Yomit|Aruch HaShulchan Yomi');
   ok('the page uses the study tools page frame (hero band, shell) and has no side list', await page.evaluate(() => !!document.querySelector('body.tools-page header.tools-hero h1') && !!document.querySelector('main > .shell') && !document.getElementById('ldSide')));
-  ok('Chabad daily study is a link out, not copied text', (await page.$$eval('#ldChabadList a', (a) => a.every((x) => /^https:\/\/www\.chabad\.org\//.test(x.href) && /noopener/.test(x.rel)))));
+  ok('the only card that leaves Iyun is the Shulchan Arukh one', (await page.$$eval('#ldGroups a.limud-card', (a) => a.filter((x) => /^https?:/.test(x.getAttribute('href'))).map((x) => x.querySelector('h3').textContent))).join() === 'Halacha Yomit');
+  ok('the parsha cards open with Rashi', await page.$$eval('#ldGroups a.limud-card', (a) => a.some((x) => /name=Bereishit&.*ref=47&seg=28&com=Rashi$/.test(x.getAttribute('href'))) && a.some((x) => /^daf-yomi\.html(\?week=[\d-]+)?#shnayimMikra$/.test(x.getAttribute('href')))));
   await page.click('#ldNext');
   r = await rows(page);
-  ok('the next day moves the date and the daf', /Tuesday, December 22, 2026 · 12 Tevet 5787/.test(await page.textContent('#ldDate')) && r['Daf Yomi'].text === cal.daf[idx + 1], JSON.stringify(r['Daf Yomi']));
-  ok('and the Tehillim portion with it', r['Tehillim (monthly)'].text === 'Psalms 66 to 68');
+  ok('the next day moves the date and the daf', /Tuesday, December 22, 2026\s*12 Tevet 5787/.test(await page.textContent('#ldDate')) && r['Daf Yomi'].text === cal.daf[idx + 1], JSON.stringify(r['Daf Yomi']));
+  ok('and the Tehillim portion with it', r['Tehillim'].text === 'Tehillim 66 to 68');
   await page.click('#ldToday');
   ok('Today comes back', /December 21, 2026/.test(await page.textContent('#ldDate')));
   ok('no script errors', errors.length === 0, errors.join(' | '));
@@ -92,12 +99,12 @@ try {
   // the 29th of a 29-day month joins the 29th and 30th portions
   const j = await open('2027-01-08'); // 29 Tevet 5787, Tevet has 29 days
   const jr = await rows(j.page);
-  ok('the 29th of a 29-day month joins the 29th and 30th portions', /Psalms 140 to 150/.test(jr['Tehillim (monthly)'].text), JSON.stringify(jr['Tehillim (monthly)']));
+  ok('the 29th of a 29-day month joins the 29th and 30th portions', /Tehillim 140 to 150/.test(jr['Tehillim'].text), JSON.stringify(jr['Tehillim']));
   await j.ctx.close();
   // past the end of the saved calendar
   const far = await open('2029-03-05');
   const fr = await rows(far.page);
-  ok('past the saved calendar the calendar cycles say so and the computed ones still answer', fr['Daf Yomi'].text === 'Not published for this day' && /\d/.test(fr['Nach Yomi'].text) && /Psalm/.test(fr['Tehillim (monthly)'].text), JSON.stringify([fr['Daf Yomi'], fr['Nach Yomi'], fr['Tehillim (monthly)']]));
+  ok('past the saved calendar the calendar cycles say so and the computed ones still answer', fr['Daf Yomi'].text === 'Not published for this day' && /\d/.test(fr['Nach Yomi'].text) && /Tehillim/.test(fr['Tehillim'].text), JSON.stringify([fr['Daf Yomi'], fr['Nach Yomi'], fr['Tehillim']]));
   ok('no script errors past the calendar', far.errors.length === 0, far.errors.join(' | '));
   await far.ctx.close();
   // the home page link, and a phone
