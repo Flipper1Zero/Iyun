@@ -44,7 +44,7 @@ const pages = {
       UNOFFICIAL,
   },
   'limud-yomi.html': {
-    title: 'Limud Yomi · Iyun',
+    title: 'Daily Learning · Iyun',
     desc:
       'Every daily learning cycle in one place: Daf Yomi, Mishnah Yomi, Rambam, Tehillim, Tanya, Tanakh and more, with the portion for the day and a link into the text.' +
       UNOFFICIAL,

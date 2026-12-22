@@ -373,6 +373,8 @@ const adminOk = (req) => {
 async function api(req, res, url) {
   const method = req.method,
     pathname = url.pathname;
+  // automatic listening needs the hosted speech service (worker/listen.js), so this server always says it is off
+  if (pathname === '/api/listen' && method === 'GET') return send(res, 200, { enabled: false });
   if (pathname === '/api/status' && method === 'GET')
     return send(res, 200, {
       server: true,

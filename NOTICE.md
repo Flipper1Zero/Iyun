@@ -13,6 +13,7 @@ The license covers the **code** only. Texts, translations, fonts, and annotation
 - Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC BY-SA). The Ein Mishpat Ner Mitzvah notes and the reference markers in margins/ein-mishpat/ are taken from the same Hebrew Wikisource digitization (CC BY-SA 4.0, attribution: Hebrew Wikisource contributors; share-alike applies to these files). Rashi, Rashbam, and Tosafot, Vilna edition (public domain).
 - Rashi and Tosafot English in the Berakhot reader data: Sefaria Community Translation (CC0) for 146 Rashi comments and 5 Tosafot comments, checked against Sefaria on 2026-12-22, and a Tosafot 2a translation by Jan Buckler (CC BY). 25 Tosafot comments could not be matched to a source today; the reader labels them "Translation source not yet verified".
 - A. Cohen's 1921 _Berakoth_ (public domain), via Sefaria-Export.
+- Daily learning schedules: [Sefaria's calendar API](https://developers.sefaria.org/reference/get-calendars) for the cycles it publishes; Nach Yomi, Amud Yomi and monthly Tehillim are worked out from their published orders.
 - William Davidson English Talmud (CC-BY-NC), via Sefaria-Export, labeled "non-commercial use only".
 - Pesach Haggadah English: the 1897 translation that Sefaria-Export records as "Green, 1897", marked Public Domain in that record. The record gives no source link, so the reader names the edition and its status only. The Hebrew is the public-domain text from daat.ac.il.
 

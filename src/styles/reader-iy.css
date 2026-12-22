@@ -1,5 +1,5 @@
 /* the reader tool panels, drawn in the same language as the approved prototypes (flat rows, thin rules, one accent), the readers keep their own text themes; these rules read whatever colours the current reader theme defines and fall back to the blue defaults */
-#toolPanel, .reader-workspace-settings, .apps-drawer {
+#toolPanel, .reader-workspace-settings, .apps-drawer, .shiur-hold {
   --t-ink: var(--ink, #24272c);
   --t-muted: var(--ink-soft, var(--muted, #59616d));
   --t-line: var(--rule, var(--line, #c3d0e2));
@@ -572,3 +572,73 @@ body[data-theme=sepia] .topbar #topRefName {
   width: auto;
   margin: 0;
 }
+
+/* the shiur player: one bar under the header, out of the way of the text and of the translation strip */
+body .shiur-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 45;
+  box-shadow: 0 6px 18px rgb(20 40 70 / 8%);
+  background: var(--t-bg);
+  border-bottom: 1px solid var(--t-line);
+  padding: 8px 16px;
+  display: grid;
+  gap: 6px;
+  color: var(--t-ink);
+  font-size: 14px;
+}
+body .shiur-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+body .shiur-more { flex-wrap: wrap; }
+body .shiur-bar.shiur-bar button, body .shiur-bar.shiur-bar select {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--t-line);
+  border-radius: 999px;
+  background: var(--t-bg);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body .shiur-bar.shiur-bar button:hover { border-color: var(--t-accent); }
+body .shiur-bar button:disabled { opacity: .5; cursor: default; }
+body .shiur-bar :is(button, select, input):focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+body .shiur-bar.shiur-bar .shiur-play { min-width: 48px; background: var(--t-accent); border-color: var(--t-accent); color: #fff; }
+body .shiur-bar.shiur-bar .shiur-toggle { font-size: 13px; min-height: 32px; }
+body .shiur-bar.shiur-bar .shiur-toggle[aria-pressed='true'] { background: var(--t-panel); border-color: var(--t-accent); font-weight: 600; }
+body .shiur-bar .shiur-where:empty { display: none; }
+body .shiur-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+body .shiur-track { position: relative; flex: 1; min-width: 90px; height: 32px; }
+body .shiur-track input { position: absolute; inset: 0; width: 100%; height: 32px; margin: 0; accent-color: var(--t-accent); }
+body .shiur-marks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 5px; border-radius: 3px; overflow: hidden; background: var(--t-panel); }
+body .shiur-marks i { position: absolute; top: 0; bottom: 0; }
+body .shiur-marks .is-read { background: var(--t-accent); }
+body .shiur-marks .is-skip { background: repeating-linear-gradient(90deg, var(--t-line) 0 2px, transparent 2px 4px); }
+body .shiur-say { color: var(--t-muted); font-size: 13px; }
+body .shiur-say:empty { display: none; }
+.w.shiur-line { box-shadow: inset 0 -0.12em 0 var(--accent, #175d98); }
+.w.shiur-now { background: #ffd76a !important; color: #1c1c1c !important; border-radius: 4px; box-shadow: 0 0 0 2px #ffd76a; }
+body.shiur-tapping .w { cursor: pointer; }
+body.shiur-tapping .w:hover { outline: 2px solid var(--accent, #175d98); }
+.shiur-panel .shiur-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shiur-panel .ws-row { flex-wrap: wrap; }
+.shiur-panel .ws-row strong { overflow-wrap: anywhere; }
+.sync-by-hand { margin-top: 18px; border-top: 1px solid var(--t-line); padding-top: 12px; }
+.sync-by-hand > summary { cursor: pointer; font-weight: 600; }
+body .shiur-bar [hidden], body .shiur-panel [hidden] { display: none !important; }
+body .shiur-mend { border-top: 1px solid var(--t-line); padding-top: 6px; }
+@media (max-width: 700px) {
+  body .shiur-bar { padding: 6px 10px; }
+  body .shiur-bar .shiur-row:first-child { flex-wrap: wrap; }
+  body .shiur-bar .shiur-track { order: 9; flex-basis: 100%; }
+  body .shiur-bar .shiur-more { flex-wrap: nowrap; overflow-x: auto; }
+  body .shiur-row { gap: 5px; }
+  body .shiur-time span { display: none; }
+  body .shiur-bar.shiur-bar :is(.shiur-jump, .shiur-close, .shiur-where, select) { padding: 4px 8px; }
+  body .shiur-bar.shiur-bar select { width: 62px; }
+  body .shiur-close { margin-left: auto; }
+}
+@media print { .shiur-hold { display: none; } }
+@media (max-width: 900px) { body.has-shiur .pane-tabs { top: var(--shiur-bottom, 50px) !important; } }
