@@ -18,6 +18,7 @@ const LOCAL_ONLY = new Set([
   'iyun.bechina.v1',
   'iyun.workspace.flow.v1',
   'iyun.notesync.v1',
+  'iyun.clashes.v1',
   'iyun.localProfile',
   'iyun.zmanim.place',
   'iyun.calendar.region',
