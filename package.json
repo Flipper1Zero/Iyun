@@ -108,6 +108,8 @@
     "test:worker-sheet-questions": "node tests/integration/worker-sheet-questions-test.mjs",
     "test:worker-auth": "node tests/integration/worker-auth-matrix-test.mjs",
     "test:notes-migration": "node tests/integration/notes-migration-test.mjs",
+    "test:deploy-head": "node tests/unit/deploy-head-test.mjs",
+    "test:db-backup": "node tests/integration/db-backup-test.mjs",
     "test:home": "node tests/browser/home-test.mjs",
     "test:glossary-quiz": "node tests/browser/glossary-quiz-test.mjs",
     "test:punctuation": "node tests/browser/punctuation-test.mjs",
