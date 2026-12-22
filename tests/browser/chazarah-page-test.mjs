@@ -147,6 +147,59 @@ ok('review page uses the full scheduler for cards created in readers', await pag
   const z = window.IYUN_CHAZARAH.shared();
   return z.scheduler === 'fsrs' && Object.values(z.load().cards).some(c => c.front === 'Daf Q');
 }));
+// a card deleted in one tab or during a review must not stay on screen anywhere (IY-T053)
+{
+  const A = await ctx.newPage();
+  const B = await ctx.newPage();
+  await A.goto(base + '/chazarah.html');
+  await B.goto(base + '/chazarah.html');
+  await A.waitForFunction(() => window.IYUN_CHAZARAH?.shared && window.FSRS);
+  await B.waitForFunction(() => window.IYUN_CHAZARAH?.shared && window.FSRS);
+  await A.evaluate(() => {
+    const z = window.IYUN_CHAZARAH.shared();
+    for (const n of ['gone-1', 'keep-2', 'keep-3']) z.addManual(n, 'a-' + n, {});
+  });
+  await A.reload();
+  await B.reload();
+  await A.waitForFunction(() => window.IYUN_CHAZARAH?.shared && window.FSRS);
+  await B.waitForFunction(() => window.IYUN_CHAZARAH?.shared && window.FSRS);
+  const listed = (pg, t) => pg.evaluate((t) => [...document.querySelectorAll('#chz-cards li')].some((li) => li.textContent.includes(t)), t);
+  ok('both tabs list the cards', (await listed(A, 'gone-1')) && (await listed(B, 'gone-1')));
+  await A.click('#chz-cards li:has-text("gone-1") button');
+  await A.waitForTimeout(300);
+  ok('the tab that deleted it no longer lists it', !(await listed(A, 'gone-1')));
+  await B.waitForTimeout(600);
+  ok('another open tab drops the deleted card from its list without a reload', !(await listed(B, 'gone-1')));
+  // a review already under way: delete a card that is still waiting in the queue
+  await B.evaluate(() => { document.getElementById('chz-length').value = '0'; });
+  await B.click('#chz-start');
+  await B.waitForTimeout(200);
+  const queued = await B.evaluate(() => document.getElementById('chz-front').textContent);
+  const other = queued !== 'keep-3' ? 'keep-3' : null;
+  if (other) {
+    await A.evaluate(() => {
+      const z = window.IYUN_CHAZARAH.shared();
+      const c = Object.values(z.load().cards).find((x) => x.front === 'keep-3');
+      z.remove(c.id);
+      window.__removedFront = c.front;
+    });
+    const removed = await A.evaluate(() => window.__removedFront);
+    await B.waitForTimeout(600);
+    const seen = [];
+    for (let i = 0; i < 30; i++) {
+      const vis = await B.evaluate(() => !document.getElementById('chz-card').hidden && document.getElementById('chz-front').textContent);
+      if (!vis) break;
+      seen.push(vis);
+      await B.keyboard.press('Space').catch(() => {});
+      await B.evaluate(() => { const bt = [...document.querySelectorAll('#chz-actions button')]; (bt.find((x) => /Show answer/.test(x.textContent)) || bt[0]).click(); });
+      await B.evaluate(() => { const bt = [...document.querySelectorAll('#chz-actions button')].find((x) => /Good/.test(x.textContent)); if (bt) bt.click(); });
+      await B.waitForTimeout(150);
+    }
+    ok('a card deleted mid-review is not shown later in that review', !seen.includes(removed), 'saw ' + seen.join(',') + ' removed ' + removed);
+  }
+  await A.close();
+  await B.close();
+}
 await b.close();
 srv.close();
 console.log(fail ? fail + ' failed' : 'all passed');
