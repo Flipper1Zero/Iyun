@@ -49,7 +49,7 @@ In the deploy record write the backup time, bookmark, Worker version and release
 First decide what broke. All three steps below change production and need the owner's approval.
 
 1. **Worker code.** Migrations so far only add tables and columns, so an older Worker can run on a newer database. Run `npx wrangler deployments list`, then `npx wrangler rollback <version ID>`. Check this again for any migration that renames, drops or rewrites.
-2. **Site files.** See [release operations](RELEASE-OPERATIONS.md). Revert the change on `main` and run Deploy again. Do not repoint an old release ID.
+2. **Site files.** See [release operations](RELEASE-OPERATIONS.md). Revert the change on `main` and run Deploy again. Deploy refuses a re-run of an older run. Do not repoint an old release ID.
 3. **Database, only if data is damaged.** Use D1 Time Travel. It overwrites the database in place, and everything written after the bookmark is lost. It can go back 7 days on the Workers Free plan and 30 days on Paid.
 
 ```
