@@ -64,9 +64,13 @@
   var allMarks = readStored(LS_MARK) || {}; // { dafId: { wordKey: catId } }
   var requestedDaf = new URLSearchParams(window.location.search).get('daf');
   if (requestedDaf && window.IYUN_DAF_PREFIX) requestedDaf = window.IYUN_DAF_PREFIX + requestedDaf;
+  // without a daf in the link, open this tractate where it was left (reader-keep-place.js keeps it per tractate)
+  var placeId = 'daf:' + (window.IYUN_TRACTATE || 'Berakhot');
+  var savedPlace = !requestedDaf && window.IYUN_PLACE ? window.IYUN_PLACE.get(placeId) : null;
+  var wantDaf = requestedDaf || (savedPlace ? (window.IYUN_DAF_PREFIX || '') + savedPlace.ref : prefs.curDaf);
   var curIdx = 0;
   for (var _i = 0; _i < DAFS.length; _i++) {
-    if (DAFS[_i].id === (requestedDaf || prefs.curDaf)) {
+    if (DAFS[_i].id === wantDaf) {
       curIdx = _i;
       break;
     }
@@ -1296,6 +1300,14 @@
       focusedWord = key;
       renderXlation(false);
     }
+  });
+  // words are not tab stops (a daf has hundreds), so in words mode the arrows pick the word and enter does what a tap on it does: mark it, highlight it or show its phrase
+  R.colMain.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target !== R.colMain || prefs.navMode !== 'words') return;
+    var w = R.colMain.querySelector('.w.xl-active');
+    if (!w) return;
+    e.preventDefault();
+    w.click();
   });
   function chooseMode(mode) {
     prefs.mode = mode;
@@ -2777,7 +2789,7 @@
     });
 
   document.addEventListener('keydown', function (e) {
-    var typing = /input|textarea|select/i.test(e.target.tagName || '');
+    var typing = /input|textarea|select/i.test(e.target.tagName || '') || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       openSearch();
@@ -2802,7 +2814,9 @@
         return;
       }
     }
-    if (typing) return;
+    // alt+left is the browser's back, ctrl+b its bookmarks and so on, so a held modifier is never a reader key, and nothing behind an open modal dialog moves
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('dialog[open], [aria-modal="true"]')) return;
     if (e.key === 'j' || e.key === 'J') {
       if (R.dafJump) {
         e.preventDefault();
@@ -2818,7 +2832,7 @@
     else if (e.key === ']') loadDaf(curIdx + 1);
     else if (e.key === '[') loadDaf(curIdx - 1);
     else if (e.key === 'b' || e.key === 'B') toggleBookmark();
-    else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    else if (e.key === 's' || e.key === 'S') {
       e.preventDefault();
       toggleMarkbar(!prefs.markbarOpen, true);
     }
@@ -2890,6 +2904,24 @@
     document.fonts.ready.then(function () {
       renderDaf();
     });
+  }
+  if (window.IYUN_PLACE) {
+    window.IYUN_PLACE.track(function () {
+      return { id: placeId, ref: D.dafEn, seg: prefs.xi };
+    });
+    var back =
+      savedPlace && savedPlace.ref === D.dafEn && !(sharedPhrase > 0) && !requestedSearch && !requestedFind
+        ? savedPlace
+        : null;
+    if (back && back.seg > 0 && back.seg < D.translations.length) {
+      prefs.xi = back.seg;
+      renderXlation(!back.word);
+    }
+    window.IYUN_PLACE.settle(back && back.word);
+    window.addEventListener('iyun:daf', window.IYUN_PLACE.changed);
+    R.xlation.addEventListener('click', window.IYUN_PLACE.changed);
+    R.colMain.addEventListener('click', window.IYUN_PLACE.changed);
+    document.addEventListener('keydown', window.IYUN_PLACE.changed);
   }
   window.IYUN_READER = {
     daf: function () {
