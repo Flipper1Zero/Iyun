@@ -2937,6 +2937,124 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
   text-align: justify;
   text-align-last: right;
+  line-height: 1.28;
+  grid-row: 1;
+}
+/* the column whose text continues in the full-width lines below ends on a full line */
+.daf-grid.tw .col-commentary.tw-runs-on {
+  text-align-last: justify;
+}
+/* where the gemara has widened under a commentary its box lies over that commentary, only the words take the pointer */
+.daf-grid.tw .col-main.tw-wide,
+.daf-grid.tw .col-main.tw-wide .seg,
+.daf-grid.tw .tw-ext {
+  pointer-events: none;
+}
+.daf-grid.tw .col-main.tw-wide :is(.w, .tw-ref) {
+  pointer-events: auto;
+}
+/* the lines must break in the same places at every zoom (a smaller window, paper), the columns are measured once */
+.daf.tw-page {
+  text-rendering: geometricPrecision;
+}
+/* and every line has the height of its column, a bold word or a small letter does not push its line apart */
+.tw-page :is(.cw, .lead, .tw-ref),
+.tw-page .seg .w {
+  line-height: 0;
+}
+/* the first word of each Tosafos comment, larger as in print, without opening up its line */
+.tw-page .dh1 {
+  font-size: 1.4em;
+  line-height: 0;
+}
+.daf-grid.tw .lead,
+.daf-grid.tw .tw-matni {
+  font-size: 1.15em;
+  font-weight: 900;
+  line-height: 1;
+}
+/* a chapter that ends and another that opens in the middle of the amud */
+.tw-hadran {
+  margin-top: 0.5em;
+  text-align: center;
+  text-align-last: center;
+  font-weight: 700;
+}
+.daf-grid.tw .perek {
+  margin: 0 0 0.6em;
+}
+.daf-grid.tw .tw-hadran + .perek {
+  margin-top: 0.4em;
+}
+.daf-grid.tw .pk-frame {
+  width: min(250px, 90%);
+}
+.tw-opener {
+  font-size: 1.35em;
+  font-weight: 900;
+  text-align-last: center;
+}
+.tw-opener .w.pk-kept {
+  font-size: 1em;
+}
+/* amud b mirrors amud a: the folio stays on the outer edge */
+.daf.tw-b .daf-head .dh-side:first-child {
+  order: 3;
+  text-align: left;
+}
+.daf.tw-b .daf-head .dh-running {
+  order: 2;
+}
+.daf.tw-b .daf-head .dh-side:last-child {
+  order: 1;
+  text-align: right;
+}
+.daf.tw-narrow {
+  width: 860px;
+}
+/* the part of a long margin text that does not fit beside the daf, for paper only (daf-print.js measures the page with it) */
+.tw-foot {
+  display: none;
+}
+.tw-fit .tw-foot {
+  display: block;
+  columns: 3;
+  column-gap: 20px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid currentColor;
+  font: 13px/1.3 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+  text-align: justify;
+}
+.tw-foot p {
+  margin: 0 0 6px;
+}
+.tw-foot .tw-margin-h {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 700;
+  text-align: center;
+}
+@media print {
+  .tw-foot {
+    display: block;
+    columns: 3;
+    column-gap: 20px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid currentColor;
+    font: 13px/1.3 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+    text-align: justify;
+  }
+  .tw-over {
+    display: none;
+  }
+  /* the underlines of the argument map are markup too, and paper has no room for the label that says it is a draft */
+  .daf-grid.tw .col-main .w {
+    border-color: transparent !important;
+  }
+  .daf.tw-narrow {
+    width: 860px !important;
+  }
 }
 .daf-grid.tw .tw-margin {
   position: absolute;
@@ -2999,6 +3117,8 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 }
 .daf-bottom.tw-tail {
   margin-top: 0;
+  padding-top: 0;
+  line-height: 1.28;
   text-align: justify;
   text-align-last: right;
 }
