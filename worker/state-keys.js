@@ -45,7 +45,10 @@ const MAX_KEYS = 1000,
   MAX_BYTES = 10 * 1024 * 1024,
   // saves per account in ten minutes, a first sync uploads each key once so this leaves room for a full browser
   MAX_SAVES = 1200,
-  SAVE_WINDOW = 600e3;
+  SAVE_WINDOW = 600e3,
+  // published sheets per account, as many as the author's own list shows
+  MAX_SHEETS = 200,
+  SHEETS_FULL = 'You have ' + MAX_SHEETS + ' published sheets, which is the most an account can keep. Delete one, then publish this one.';
 
 // usage is the account's other keys (count and stored length, the key being saved left out), returns an error message when the save would go over, else null
 function overQuota(usage, valueLength, maxKeys = MAX_KEYS, maxBytes = MAX_BYTES) {
@@ -54,4 +57,4 @@ function overQuota(usage, valueLength, maxKeys = MAX_KEYS, maxBytes = MAX_BYTES)
   return null;
 }
 
-module.exports = { isSyncKey, overQuota, MAX_KEYS, MAX_BYTES, MAX_SAVES, SAVE_WINDOW };
+module.exports = { isSyncKey, overQuota, MAX_KEYS, MAX_BYTES, MAX_SAVES, SAVE_WINDOW, MAX_SHEETS, SHEETS_FULL };

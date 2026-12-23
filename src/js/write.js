@@ -419,13 +419,29 @@
   var menuSel = 0;
   function openMenu(id, t) {
     menuFor = id;
-    var r = t.getBoundingClientRect();
-    var host = menu.offsetParent || document.body;
-    var hr = host.getBoundingClientRect();
-    menu.style.left = r.left - hr.left + 'px';
-    menu.style.top = r.bottom - hr.top + 4 + 'px';
     menu.hidden = false;
     filterMenu('/');
+    placeMenu(t);
+  }
+  // just under the caret, or just over it when there is no room below, and always inside the window. it is measured while shown, a hidden menu has no parent to measure from
+  function placeMenu(t) {
+    if (menu.hidden) return;
+    t.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    var line = t.getBoundingClientRect(),
+      sel = window.getSelection(),
+      caret = sel.rangeCount && t.contains(sel.anchorNode) ? sel.getRangeAt(0).getBoundingClientRect() : null;
+    if (!caret || !caret.height) caret = { left: line.left, top: line.top, bottom: line.bottom };
+    menu.style.maxHeight = '';
+    menu.style.left = menu.style.top = '0px';
+    var zero = menu.getBoundingClientRect(),
+      below = window.innerHeight - caret.bottom - 12,
+      above = caret.top - 12,
+      over = zero.height > below && above > below,
+      height = Math.min(zero.height, Math.max(over ? above : below, 120));
+    menu.style.maxHeight = height + 'px';
+    var left = Math.max(8, Math.min(caret.left, document.documentElement.clientWidth - zero.width - 8));
+    menu.style.left = left - zero.left + 'px';
+    menu.style.top = (over ? caret.top - 4 - height : caret.bottom + 4) - zero.top + 'px';
   }
   function closeMenu() {
     menuFor = null;

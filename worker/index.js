@@ -619,6 +619,10 @@ async function api(req, env) {
         assignmentProgress: await all(
           'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
         ),
+        assignmentsSet: await all('SELECT id,room_id,ref,ref_end,note,due_at,created_at FROM assignments WHERE owner_id=?'),
+        sheetReports: await all("SELECT sheet_id,reason,created_at FROM sheet_reports WHERE reporter='u:'||?"),
+        reviewer: await all('SELECT added_at FROM reviewers WHERE user_id=?'),
+        sessions: await all('SELECT expires_at FROM sessions WHERE user_id=?'),
       },
       { 'content-disposition': 'attachment; filename="iyun-my-data.json"' }
     );
@@ -704,6 +708,8 @@ async function api(req, env) {
   if (p === '/api/sheets' && m === 'POST') {
     if (await limited(env, req, 'sheet', 20, 3600e3, u.id))
       return fail(429, 'You have published many sheets recently. Try again later.');
+    if ((await env.DB.prepare('SELECT COUNT(*) AS n FROM sheets WHERE user_id=?').bind(u.id).first()).n >= stateKeys.MAX_SHEETS)
+      return fail(413, stateKeys.SHEETS_FULL);
     const d = await body(req),
       clean = cleanSheet(d),
       id = rand(8),

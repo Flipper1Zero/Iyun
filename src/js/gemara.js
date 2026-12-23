@@ -3379,25 +3379,44 @@
       'gemara.html?tractate=' + encodeURIComponent(name) + '&daf=' + encodeURIComponent(D.dafEn)
     );
   }
+  var dafArea = R.grid.parentElement;
   function passageFromSelection() {
     var sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     var range = sel.getRangeAt(0);
-    if (!R.grid.contains(range.commonAncestorContainer)) return null;
-    var nodes = R.grid.querySelectorAll('.w, .cw');
+    // the first lines of rashi and tosafot and the tail under the page are printed outside the grid
+    if (!dafArea.contains(range.commonAncestorContainer)) return null;
+    var nodes = Array.prototype.filter.call(dafArea.querySelectorAll('.w, .cw'), function (n) {
+      return range.intersectsNode(n);
+    });
+    if (!nodes.length) return null;
+    // a selection from the top lines of rashi down into its column also crosses tosafot in the page, only the commentary it starts and ends in is meant
+    var only = nodes[0].dataset.src;
+    if (only && nodes[nodes.length - 1].dataset.src === only)
+      nodes = nodes.filter(function (n) {
+        return n.dataset.src === only;
+      });
     var heParts = [],
       enParts = [],
       seen = {},
       segOrder = [],
       segPicked = {},
-      seenComment = {};
+      seenComment = {},
+      credits = [];
+    // every english that ends up in the copy names its own source, a comment is often by another translator than the gemara
+    function credit(text) {
+      if (text && credits.indexOf(text) < 0) credits.push(text);
+    }
     var tokenIndex = {};
     tokens.forEach(function (tk, i) {
       tokenIndex[tk.key] = i;
     });
     nodes.forEach(function (node) {
-      if (!range.intersectsNode(node) || seen[node.dataset.key || node.textContent]) return;
-      seen[node.dataset.key || node.textContent] = true;
+      // a gemara word has a key of its own; a comment's words have none, and a word said twice is copied twice
+      if (node.dataset.key) {
+        if (seen[node.dataset.key]) return;
+        seen[node.dataset.key] = true;
+      }
       heParts.push((node.textContent || '').trim());
       if (node.classList.contains('w')) {
         // gemara words use the english of the translation segment each word falls in
@@ -3410,6 +3429,7 @@
           if (!segPicked[segIdx]) {
             segPicked[segIdx] = 0;
             segOrder.push(segIdx);
+            credit(seg.credit);
             enParts.push(null); // filled in below once we know how much was selected
           }
           segPicked[segIdx]++;
@@ -3420,7 +3440,10 @@
         seenComment[commentKey] = true;
         var list = node.dataset.src === 'rashi' ? D.rashi : D.tosafot;
         var c = list[+node.dataset.ci];
-        if (c && c.en) enParts.push(c.en);
+        if (c && c.en) {
+          enParts.push(c.en);
+          credit(c.enCredit);
+        }
       }
     });
     if (!heParts.length) return null;
@@ -3440,7 +3463,7 @@
       he: heParts.join(' '),
       en: enParts.join(' '),
       url: gemaraUrlForHere(),
-      license: D.translations[0] && D.translations[0].credit ? D.translations[0].credit : '',
+      license: credits.join('; '),
     };
   }
   // cuts english to about max chars at a word break + adds an ellipsis
@@ -3655,13 +3678,13 @@
   }
   var mouseDown = false,
     selTimer = null;
-  R.grid.addEventListener('mousedown', function () {
+  dafArea.addEventListener('mousedown', function () {
     mouseDown = true;
   });
   document.addEventListener('mouseup', function () {
     mouseDown = false;
   });
-  R.grid.addEventListener('mouseup', function (e) {
+  dafArea.addEventListener('mouseup', function (e) {
     if (e.button !== 0) return;
     setTimeout(function () {
       offerSheet(true);
@@ -3678,7 +3701,7 @@
       offerSheet(false);
     }, 450);
   });
-  R.grid.addEventListener(
+  dafArea.addEventListener(
     'touchend',
     function () {
       clearTimeout(selTimer);
