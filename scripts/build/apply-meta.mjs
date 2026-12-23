@@ -103,7 +103,7 @@ const pages = {
   'wordlab.html': {
     title: 'Word Lab · Iyun',
     desc:
-      'Words you saved from the dictionary, with the meaning you chose, your own notes and where you met each word, and practice cards in Chazarah.' +
+      'The words you saved, with their meaning, your own notes and where you met each word, and practice cards in Chazarah.' +
       UNOFFICIAL,
   },
   'refcheck.html': {

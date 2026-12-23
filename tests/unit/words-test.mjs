@@ -120,6 +120,11 @@ ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2
   ok('search finds by form, headword, either meaning and note', W.search(st2.list(), { q: 'court' }).length === 1 && W.search(st2.list(), { q: 'JUDGMENT' }).length === 1 && W.search(st2.list(), { q: 'bava' }).length === 1 && W.search(st2.list(), { q: 'דין' }).length >= 3);
   ok('filter to words that have a note', W.search(st2.list(), { note: true }).length === 1);
 }
+{
+  const st3 = W.store(mem());
+  ok('a word can be saved with the learner’s own meaning', st3.add({ head: 'סוגיא', form: 'סוגיא', gloss: ' a  topic ', sense: 'own-1', source: { label: 'Berachos 2a' } }, 9) && st3.list()[0].gloss === 'a topic' && st3.list()[0].def === '' && st3.list()[0].source.label === 'Berachos 2a');
+  ok('it is not called a dictionary entry', W.search(st3.list(), { exact: true }).length === 0 && !/"exact"/.test(W.csv(st3.list())));
+}
 if (bad) {
   console.log(bad + ' of ' + n + ' checks failed');
   process.exit(1);

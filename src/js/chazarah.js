@@ -1,4 +1,4 @@
-// chazarah: one review store for every card the learner made or saved (lrn-01), pure logic, no dom, storage and the clock are passed in so it runs the same in the page and in node tests, store 'iyun.chazarah.v1': { v:1, cards:{id:card}, log:[{id,at,rating,prev}], migrated:{...} }, it is an iyun.* key so cloud.js syncs it with the account and clears it on sign-out (fnd-01), scheduling uses ts-fsrs (vendor/ts-fsrs.umd.js, global FSRS) through a small adapter, if the library is not loaded a plain 1/2/4/8/16-day box scheduler takes over so review never depends on a script that failed to load, old data is copied in and never deleted: iyun.daf.quiz.v1 (manual cards with box/due) and iyun.words.v1 (my words), migration is idempotent (ids are derived from the content) so running it twice adds nothing, ratings drive the schedule only, nothing here is a grade
+// chazarah: one review store for every card the learner made or saved (lrn-01), pure logic, no dom, storage and the clock are passed in so it runs the same in the page and in node tests, store 'iyun.chazarah.v1': { v:1, cards:{id:card}, log:[{id,at,rating,prev}], migrated:{...}, deleted:{id:time} } (a reworded card also has edited and orig, one brought back has restored), it is an iyun.* key so cloud.js syncs it with the account and clears it on sign-out (fnd-01), scheduling uses ts-fsrs (vendor/ts-fsrs.umd.js, global FSRS) through a small adapter, if the library is not loaded a plain 1/2/4/8/16-day box scheduler takes over so review never depends on a script that failed to load, old data is copied in and never deleted: iyun.daf.quiz.v1 (manual cards with box/due) and iyun.words.v1 (my words), migration is idempotent (ids are derived from the content) so running it twice adds nothing, ratings drive the schedule only, nothing here is a grade
 (function (root) {
   'use strict';
   var KEY = 'iyun.chazarah.v1',
@@ -38,6 +38,12 @@
   function sameCard(a, b) { return !!a && identity(a) === identity(b); }
   function matchingCard(st, card) {
     return Object.values(st.cards).find(function (c) { return sameCard(c, card); });
+  }
+  // a card whose wording the learner changed still stands for what it was made from, so the old copy is not brought in again beside it
+  function knownCard(st, card) {
+    return matchingCard(st, card) || Object.values(st.cards).find(function (c) {
+      return Array.isArray(c.orig) && sameCard({ kind: c.kind, source: c.source, front: c.orig[0], back: c.orig[1] }, card);
+    });
   }
   function availableId(st, card) {
     var base = card.id, n = 0;
@@ -139,7 +145,8 @@
           return new Date();
         },
       sched = env.FSRS && env.FSRS.fsrs ? fsrsScheduler(env.FSRS) : boxScheduler(),
-      newPerDay = env.newPerDay == null ? 10 : env.newPerDay;
+      newPerDay = env.newPerDay == null ? 10 : env.newPerDay,
+      removed = {}; // cards deleted on this page, kept in memory so the deletion can be undone
 
     function load() {
       try {
@@ -188,16 +195,45 @@
     }
     // adds a card, returns { added:boolean, card }; the same content from the same source is the same card (so a repeat save changes nothing), the same word from a different source is a separate card
     function add(card) {
-      if (typeof card.front !== 'string' || card.front.length > 600 || typeof card.back !== 'string' || card.back.length > 2100)
-        throw new Error('Use up to 600 characters for the question and 2100 for the answer. The card was not saved.');
+      checkLength(card.front, card.back);
       var st = load();
-      var same = matchingCard(st, card);
+      // the reader's Practise button asks for the word's own card, which may have been reworded since
+      var same = card.wordId ? knownCard(st, card) : matchingCard(st, card);
       if (same) return { added: false, card: same };
       if (Object.keys(st.cards).length >= 3000) throw new Error('Your card collection is full. The new card was not saved.');
       availableId(st, card);
       st.cards[card.id] = card;
       save(st);
       return { added: true, card: card };
+    }
+    function checkLength(front, back) {
+      if (typeof front !== 'string' || front.length > 600 || typeof back !== 'string' || back.length > 2100)
+        throw new Error('Use up to 600 characters for the question and 2100 for the answer. The card was not saved.');
+    }
+    // changes the wording only: the id, the schedule and the review history stay, the time lets two devices agree on the newer wording
+    function edit(id, front, back) {
+      front = String(front || '').trim();
+      back = String(back || '').trim();
+      if (!front || !back) throw new Error('A card needs a question and an answer.');
+      checkLength(front, back);
+      var st = load(),
+        c = st.cards[id];
+      if (!c) throw new Error('This card was deleted.');
+      if (c.front === front && c.back === back) return c;
+      var same = matchingCard(st, { kind: c.kind, source: c.source, front: front, back: back });
+      if (same) throw new Error('You already have this card.');
+      if (!c.orig) c.orig = [c.front, c.back];
+      c.front = front;
+      c.back = back;
+      c.edited = after(c.edited);
+      save(st);
+      return c;
+    }
+    // now, or just past a time already recorded, so what was done last is also the latest when a clock runs behind
+    function after(iso) {
+      var now = clock().getTime(),
+        was = iso ? new Date(iso).getTime() : 0;
+      return new Date(was >= now ? was + 1 : now).toISOString();
     }
     function addManual(front, back, source) {
       if (!String(front || '').trim() || !String(back || '').trim())
@@ -234,12 +270,37 @@
     function remove(id) {
       var st = load();
       if (!st.cards[id]) return false;
+      var c = st.cards[id],
+        kept = {
+          card: c,
+          log: st.log.filter(function (e) {
+            return e.id === id;
+          }),
+        };
       delete st.cards[id];
-      st.deleted[id] = clock().toISOString(); // remembered so another device does not bring the card back
+      st.deleted[id] = after([c.restored, c.edited].filter(Boolean).sort().pop()); // remembered so another device does not bring the card back
       st.log = st.log.filter(function (e) {
         return e.id !== id;
       });
       save(st);
+      removed[id] = kept;
+      return true;
+    }
+    // undoes a deletion made on this page: the card comes back with its schedule and reviews, marked later than the deletion so the next sync keeps it
+    function restore(id) {
+      var was = removed[id],
+        st = load();
+      // no record of the deletion means this is no longer the same person's store (signed out, or another account)
+      if (!was || !st.deleted[id]) return false;
+      if (!st.cards[id]) {
+        if (Object.keys(st.cards).length >= 3000) throw new Error('Your card collection is full. The card was not restored.');
+        st.cards[id] = Object.assign({}, was.card, { restored: after(st.deleted[id]) });
+        st.log = st.log.concat(was.log).sort(function (a, b) {
+          return a.at < b.at ? -1 : a.at > b.at ? 1 : 0;
+        });
+        save(st);
+      }
+      delete removed[id];
       return true;
     }
     function reviewedToday(st, now) {
@@ -365,7 +426,7 @@
             now,
             { legacy: 'quiz' }
           );
-          if (matchingCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
+          if (knownCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
           availableId(st, c);
           if (st.deleted[c.id] || Object.keys(st.cards).length >= 3000 || c.front.length > 600 || c.back.length > 2100) { report.skipped++; return; }
           // keep the old due date: box N with a due day becomes a review card due at that local midnight
@@ -433,7 +494,7 @@
             now,
             { legacy: 'book-touchquiz' }
           );
-          if (matchingCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
+          if (knownCard(st, c) || st.deleted[c.id] || st.deleted[legacyCardId(c.kind, c.source, c.front)]) return;
           availableId(st, c);
           if (st.deleted[c.id] || Object.keys(st.cards).length >= 3000 || c.front.length > 600 || c.back.length > 2100) { report.skipped++; return; }
           st.cards[c.id] = c;
@@ -456,7 +517,9 @@
       add: add,
       addManual: addManual,
       addWord: addWord,
+      edit: edit,
       remove: remove,
+      restore: restore,
       queue: queue,
       stats: stats,
       review: review,

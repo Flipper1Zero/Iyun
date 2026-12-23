@@ -91,6 +91,43 @@
     };
   }
 
+  // names shown are the site's own spellings, addresses keep the stored ones
+  function shownTitle(t) {
+    return window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(t) : t;
+  }
+  function dafPlace(id) {
+    var d = dafLabel(id);
+    return {
+      name: d.name,
+      label: shownTitle(d.name) + ' ' + d.daf,
+      href: 'gemara.html?tractate=' + encodeURIComponent(d.name) + '&daf=' + encodeURIComponent(d.daf),
+    };
+  }
+  // where a section of a book is, from the full title and section id the reader stores: the name to show, and the address the library's own menu uses for it
+  function bookPlace(title, section) {
+    var place = window.IYUN_LIB && window.IYUN_LIB.catalogPlace(title),
+      kind = /^(Mishnah|Tosefta) (?!Berurah)/.exec(title);
+    if (!place)
+      place = {
+        name: title,
+        group: '',
+        // before the library list has loaded, or for a title that is on no menu
+        category: / on /.test(title) ? 'Commentaries' : kind ? kind[1] : /^Jerusalem Talmud /.test(title) ? 'Talmud Yerushalmi' : 'Library',
+      };
+    // some works number their chapters "Text, 1", and the Yerushalmi and the minor tractates 1a, 1b, 2a: the reader calls these chapters
+    var chapter = /^Text, (\d+)$/.exec(section),
+      n = chapter ? chapter[1] : window.IYUN_LIB && /^(Jerusalem Talmud|Tractate|Avot D)/.test(title) ? window.IYUN_LIB.chapterOf(title, ['1a', section], section) : 0;
+    return {
+      name: title,
+      label: shownTitle(title) + (section ? ' ' + (n || section) : ''),
+      href:
+        'book.html?name=' + encodeURIComponent(place.name) +
+        '&category=' + encodeURIComponent(place.category) +
+        (place.group ? '&group=' + encodeURIComponent(place.group) : '') +
+        (section ? '&ref=' + encodeURIComponent(section) : ''),
+    };
+  }
+
   // book notes come from localStorage, one key per note, blank notes are skipped
   function collectBookNotes() {
     var out = [];
@@ -105,16 +142,14 @@
       if (!m) continue;
       var text = read(key, '');
       if (typeof text !== 'string' || !text.trim()) continue;
+      var at = bookPlace(m[1], m[2]);
       out.push({
         kind: m[3] === 'writer' ? 'Draft' : 'Note',
         key: key,
-        label: m[1] + ' ' + m[2],
+        label: at.label,
+        book: at.name,
         text: text,
-        href:
-          'book.html?name=' +
-          encodeURIComponent(m[1]) +
-          '&category=Tanach&ref=' +
-          encodeURIComponent(m[2]),
+        href: at.href,
       });
     }
     return out;
@@ -125,18 +160,15 @@
       dafNotes = read(DAF_NOTES_KEY, {});
     Object.keys(dafNotes).forEach(function (id) {
       if (typeof dafNotes[id] !== 'string' || !dafNotes[id].trim()) return;
-      var d = dafLabel(id);
+      var d = dafPlace(id);
       out.push({
         kind: 'Note',
         key: DAF_NOTES_KEY + '#' + id,
         dafId: id,
-        label: d.name + ' ' + d.daf,
+        label: d.label,
+        book: d.name,
         text: dafNotes[id],
-        href:
-          'gemara.html?tractate=' +
-          encodeURIComponent(d.name) +
-          '&daf=' +
-          encodeURIComponent(d.daf),
+        href: d.href,
       });
     });
     return out;
@@ -148,7 +180,7 @@
     if (!all || typeof all !== 'object' || Array.isArray(all)) return out;
     Object.keys(all).forEach(function (id) {
       if (!Array.isArray(all[id])) return;
-      var d = dafLabel(id);
+      var d = dafPlace(id);
       all[id].forEach(function (n) {
         if (!n || typeof n.id !== 'string' || typeof n.text !== 'string' || !n.text.trim()) return;
         var quote = typeof n.quote === 'string' ? n.quote.trim() : '';
@@ -157,9 +189,10 @@
           key: PNOTES_KEY + '#' + n.id,
           dafId: id,
           phraseId: n.id,
-          label: d.name + ' ' + d.daf + (quote ? ': ' + (quote.length > 60 ? quote.slice(0, 60) + '…' : quote) : ''),
+          label: d.label + (quote ? ': ' + (quote.length > 60 ? quote.slice(0, 60) + '…' : quote) : ''),
+          book: d.name,
           text: n.text,
-          href: 'gemara.html?tractate=' + encodeURIComponent(d.name) + '&daf=' + encodeURIComponent(d.daf),
+          href: d.href,
         });
       });
     });
@@ -293,11 +326,12 @@
     card.append(head, area, details);
     return card;
   }
-  // the search is a plain case-insensitive match on the label or the text
+  // the search is a plain case-insensitive match on the label, the book's other spellings or the text
   function matchesQuery(note, query) {
     return (
       !query ||
       note.label.toLowerCase().indexOf(query) >= 0 ||
+      (window.IYUN_DISPLAY && window.IYUN_DISPLAY.terms(note.book).toLowerCase().indexOf(query) >= 0) ||
       note.text.toLowerCase().indexOf(query) >= 0
     );
   }
@@ -319,6 +353,50 @@
     $('addSelected').parentElement.hidden = !notes.length;
     shown.forEach(function (n) {
       list.appendChild(noteCard(n));
+    });
+  }
+  // bookmarks from both readers, the daf's first and the newest first in each, a removal is remembered for the other devices the way the readers do it (progress.js)
+  var BOOKMARKS = { daf: 'iyun.daf.bm', book: 'iyun.book.bookmarks' };
+  // the book reader stores "Genesis.1", or "Siddur Ashkenaz, Weekday" where the parts have names, and a title can hold either mark, so the longest title the library knows is the book
+  function bookmarkPlace(id) {
+    var books = (window.IYUN_LIB && window.IYUN_LIB.names && window.IYUN_LIB.names.books) || {},
+      cut = 0;
+    if (Object.prototype.hasOwnProperty.call(books, id)) return bookPlace(id, '');
+    for (var i = id.length - 1; i > 0 && !cut; i--)
+      if ((id[i] === '.' || (id[i] === ',' && id[i + 1] === ' ')) && Object.prototype.hasOwnProperty.call(books, id.slice(0, i))) cut = i;
+    if (!cut) cut = id.lastIndexOf('.') > 0 ? id.lastIndexOf('.') : id.indexOf(', ');
+    if (cut < 1) return bookPlace(id, '');
+    return bookPlace(id.slice(0, cut), id.slice(cut + (id[cut] === ',' ? 2 : 1)));
+  }
+  function renderBookmarks() {
+    var list = $('bookmarkList'),
+      rows = [];
+    Object.keys(BOOKMARKS).forEach(function (kind) {
+      var ids = read(BOOKMARKS[kind], []);
+      (Array.isArray(ids) ? ids : []).slice().reverse().forEach(function (id) {
+        if (typeof id === 'string' && id) rows.push({ kind: kind, id: id, place: kind === 'daf' ? dafPlace(id) : bookmarkPlace(id) });
+      });
+    });
+    list.replaceChildren();
+    $('bookmarkEmpty').hidden = rows.length > 0;
+    rows.forEach(function (b, i) {
+      var li = el('li', 'row'),
+        a = el('a', 'grow', b.place.label),
+        rm = el('button', 'btn secondary', 'Remove');
+      a.href = b.place.href;
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove the bookmark on ' + b.place.label);
+      rm.addEventListener('click', function () {
+        // read again, another tab may have added one since
+        var now = read(BOOKMARKS[b.kind], []);
+        if (!write(BOOKMARKS[b.kind], now.filter(function (id) { return id !== b.id; }))) return;
+        if (window.IYUN_PROGRESS && window.IYUN_PROGRESS.noteBookmark) window.IYUN_PROGRESS.noteBookmark(localStorage, b.kind, b.id, false);
+        renderBookmarks();
+        var next = list.querySelectorAll('button');
+        (next[Math.min(i, next.length - 1)] || $('bookmarks')).focus();
+      });
+      li.append(a, rm);
+      list.append(li);
     });
   }
   $('q').addEventListener('input', renderNotes);
@@ -822,9 +900,17 @@
       if ($('list').contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) listStale = true;
       else renderNotes();
     }
+    if (key === null || key === BOOKMARKS.daf || key === BOOKMARKS.book) renderBookmarks();
   }
   window.addEventListener('storage', function (e) { fromOtherTab(e.key); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) fromOtherTab(null); });
   renderNotes();
+  renderBookmarks();
   renderDraft();
+  // the library list says where each book is on the menus
+  if (window.IYUN_LIB)
+    window.IYUN_LIB.load().then(function () {
+      fromOtherTab(DAF_NOTES_KEY);
+      renderBookmarks();
+    }).catch(function () {});
 })();

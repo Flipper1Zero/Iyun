@@ -2952,8 +2952,17 @@
     return bookmarks.indexOf(D.id) >= 0;
   }
   function updateBookmarkBtn() {
-    if (sEl.bmBtn) sEl.bmBtn.classList.toggle('on', isBookmarked());
-    $('qsBookmark').classList.toggle('active', isBookmarked());
+    var on = isBookmarked();
+    // the pressed state is what a screen reader says, the title is what a mouse shows
+    if (sEl.bmBtn) {
+      sEl.bmBtn.classList.toggle('on', on);
+      sEl.bmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sEl.bmBtn.setAttribute('aria-label', on ? 'Bookmarked' : 'Bookmark');
+      sEl.bmBtn.title = on ? 'Bookmarked. Press to remove the bookmark' : 'Bookmark this daf';
+    }
+    $('qsBookmark').classList.toggle('active', on);
+    $('qsBookmark').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('qsBookmark').textContent = on ? 'Bookmarked' : 'Bookmark';
   }
   function toggleBookmark() {
     // other tabs may have added bookmarks since this one loaded, so merge from storage first
