@@ -890,6 +890,7 @@
     localStorage.removeItem(BASE_KEY);
     keys().forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('iyun.cloud.owner');
+    localStorage.removeItem('iyun-ui-user');
     restoreGuest();
     location.reload();
   }
@@ -1211,8 +1212,20 @@
   }
   // puts the signed-in name into every account link on the page
   function labelAccountLinks() {
+    // the name is kept for the next page (shell.js shows it before the account service answers) and forgotten once the service says nobody is signed in
+    try {
+      if (cloud.user) localStorage.setItem('iyun-ui-user', cloud.user.name || 'Account');
+      else if (cloud.available) localStorage.removeItem('iyun-ui-user');
+    } catch {}
+    document.documentElement.classList.remove('iy-known-user');
     document.querySelectorAll('[data-account-link]').forEach((a) => {
-      if (cloud.user) a.textContent = cloud.user.name;
+      if (cloud.user) {
+        a.removeAttribute('data-i18n');
+        a.textContent = cloud.user.name;
+      } else if (!a.hasAttribute('data-i18n')) {
+        a.setAttribute('data-i18n', 'nav.signin');
+        a.textContent = window.IYUN_I18N?.t('nav.signin', 'Sign in') || 'Sign in';
+      }
     });
     // "name | sign up" made no sense: what is only for someone who is not signed in goes
     document.querySelectorAll('[data-signed-out-only]').forEach((e) => {
@@ -1276,6 +1289,8 @@
       }
       if (cloud.user) {
         prepareOwner(cloud.user);
+        // who is signed in is known now, the saved work can take a few seconds more
+        labelAccountLinks();
         await sync(true);
         connectEvents();
         startSyncTimer();
