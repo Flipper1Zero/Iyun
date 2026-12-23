@@ -20,6 +20,13 @@
     var n = natural(el);
     if (!n.w || !n.h) return;
     var z = Math.min(0.72, AREA_W / n.w, AREA_H / n.h);
+    // the traditional page may carry long margin texts at its foot: they share the page while the type stays readable, else they follow on the next one
+    if (el.querySelector('.tw-foot')) {
+      el.classList.add('tw-fit');
+      var whole = AREA_H / natural(el).h;
+      el.classList.remove('tw-fit');
+      if (whole >= 0.52) z = Math.min(z, whole);
+    }
     el.style.setProperty('--print-zoom', String(Math.round(z * 1000) / 1000));
   }
   function prepare() {
