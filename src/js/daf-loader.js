@@ -288,7 +288,7 @@
         window.IYUN_TRACTATE = title;
         window.IYUN_DAF_PREFIX = file + ':';
         window.IYUN_DAF_SOURCES = doc.sources;
-        document.title = 'Iyun · ' + (window.IYUN_DISPLAY?.title(title) || title) + ' · Daf';
+        document.title = (window.IYUN_DISPLAY?.title(title) || title) + ' · Iyun'; // the reader adds the daf when it draws one
         var si = document.getElementById('searchInput');
         if (si) si.placeholder = 'Search ' + (window.IYUN_DISPLAY?.title(title) || title) + ' — Gemara, Rashi, Tosafos…';
         setHint(

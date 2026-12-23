@@ -109,6 +109,7 @@
       // checking a daf is for signed-in people only
       signedIn.then(function (user) {
         if (user) openFromUrl();
+        else askToSignIn();
       });
     })
     .catch(function () {
@@ -252,6 +253,16 @@
   // checking one daf
   var cur = null; // { tractate, daf, record, words:[{key,word}], ranges: [...], marks: [] }
 
+  // the links beside each daf lead here, and a signed-out visitor has no review section to land on
+  function askToSignIn() {
+    var p = new URLSearchParams(location.search),
+      daf = p.get('daf');
+    if (!p.get('tractate') || !/^\d+[ab]$/.test(daf || '')) return;
+    $('gate-h').textContent = 'Sign in to review ' + p.get('tractate') + ' ' + daf;
+    $('gate-h').tabIndex = -1;
+    $('gate-h').focus({ preventScroll: true });
+    $('reviewGate').scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
   function openFromUrl() {
     var p = new URLSearchParams(location.search),
       tractate = p.get('tractate'),

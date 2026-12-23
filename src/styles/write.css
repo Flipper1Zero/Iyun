@@ -166,6 +166,8 @@
 .wr-menu {
   position: absolute;
   z-index: 40;
+  box-sizing: border-box;
+  overflow-y: auto;
   min-width: 220px;
   padding: 6px;
   background: var(--paper, var(--panel, #fff));

@@ -152,10 +152,19 @@
   function save(storage, list) {
     storage.setItem(KEY, JSON.stringify(list.slice(0, MAX_PLANS)));
   }
+  // which field keeps a plan from being saved, and why
+  function problem(p, total) {
+    var from = indexOf(p.from || '2a');
+    if (from < 0) return { field: 'from', why: 'Write the start as a daf and its side, such as 2a or 15b.' };
+    if (total && from >= total)
+      return { field: 'from', why: 'This tractate ends at ' + labelOf(total - 1) + '. Choose an earlier start.' };
+    if (!isDate(p.start)) return { field: 'start', why: 'Choose the day to start.' };
+    return { field: '', why: 'The plan is not complete. Check the start amud and the date.' };
+  }
   function add(storage, plan, total) {
     var list = load(storage),
       c = clean(plan, total);
-    if (!c) return { ok: false, why: 'The plan is not complete.' };
+    if (!c) return Object.assign({ ok: false }, problem(plan || {}, total));
     if (list.length >= MAX_PLANS)
       return { ok: false, why: 'You can keep up to ' + MAX_PLANS + ' plans.' };
     if (
@@ -167,6 +176,17 @@
     list.push(c);
     save(storage, list);
     return { ok: true, plan: c };
+  }
+  // a plan just removed, put back as it was
+  function restore(storage, plan) {
+    var list = load(storage);
+    if (
+      list.length < MAX_PLANS &&
+      !list.some(function (p) {
+        return p.id === plan.id;
+      })
+    )
+      save(storage, list.concat(plan));
   }
   function remove(storage, id) {
     save(
@@ -189,6 +209,7 @@
     catchUpPace: catchUpPace,
     load: load,
     add: add,
+    restore: restore,
     remove: remove,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

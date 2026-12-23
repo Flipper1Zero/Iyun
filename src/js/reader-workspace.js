@@ -84,7 +84,11 @@
   }
 
   var section = el('section', 'reader-workspace-settings ctl-block');
-  section.append(el('h2', 'ctl-title', 'Workspace'));
+  // one heading level for all three parts, the one the parts above use in this reader
+  function heading(text) {
+    section.append(el(isBook ? 'h3' : 'h2', 'ctl-title', text));
+  }
+  heading('Workspace');
   var status = el('p', 'ws-status');
   status.setAttribute('role', 'status');
   var fields = {};
@@ -135,7 +139,7 @@
   if (isBook) select('translation', 'Translation layout', [['parallel', 'Side by side'], ['stacked', 'Below the text']]);
 
   // pinned tools: shown above the tool list, in this order, each with an optional alt+key
-  section.append(el('h3', null, 'Pinned tools (up to ' + MAX_PINS + ')'));
+  heading('Pinned tools (up to ' + MAX_PINS + ')');
   var pinBox = el('div', 'workspace-pin-options');
   var checks = {};
   Object.keys(TOOLS).forEach(function (id) {
@@ -181,7 +185,7 @@
         apply(true);
       };
       [['↑', -1, 'earlier'], ['↓', 1, 'later']].forEach(function (m) {
-        var b = el('button', 'ws-btn', m[0]);
+        var b = el('button', 'nav-btn', m[0]);
         b.type = 'button';
         b.setAttribute('aria-label', 'Move ' + TOOLS[id] + ' ' + m[2]);
         b.disabled = i + m[1] < 0 || i + m[1] >= prefs.pins.length;
@@ -200,7 +204,7 @@
     });
   }
 
-  section.append(el('h3', null, 'Saved workspaces'));
+  heading('Saved workspaces');
   var list = el('select');
   list.setAttribute('aria-label', 'Saved workspace');
   section.append(list);
@@ -224,12 +228,14 @@
     list.value = layouts.some(function (x) { return x.name === current; }) ? current : '';
   }
   function button(text, fn) {
-    var b = el('button', 'ws-btn', text);
+    var b = el('button', 'nav-btn', text);
     b.type = 'button';
     b.onclick = fn;
-    section.append(b);
+    actions.append(b);
     return b;
   }
+  var actions = el('div', 'ws-actions');
+  section.append(actions);
   button('Save layout', function () {
     var n = nameBox.value.trim();
     if (!n) {
@@ -255,10 +261,17 @@
     status.textContent = 'Layout loaded.';
   });
   button('Delete layout', function () {
-    if (!list.value) return;
-    layouts = layouts.filter(function (x) { return x.name !== list.value; });
+    var n = list.value;
+    if (!n) {
+      status.textContent = 'Choose a layout to delete first.';
+      return;
+    }
+    if (!window.confirm('Delete the layout “' + n + '”? This cannot be undone.')) return;
+    layouts = layouts.filter(function (x) { return x.name !== n; });
     showLayouts();
-    apply(true);
+    nameBox.value = '';
+    status.textContent = 'Layout deleted.';
+    apply(true); // last, so a browser that would not save says so
   });
   button('Export layout', function () {
     var url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'iyun-workspace', version: 1, settings: clean(prefs) }, null, 2)], { type: 'application/json' }));
@@ -268,7 +281,8 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
-  var importer = el('input');
+  // the file box keeps its place in the tab order, only its look is replaced by the button around it
+  var importer = el('input', 'visually-hidden');
   importer.type = 'file';
   importer.accept = '.json,application/json';
   importer.setAttribute('aria-label', 'Import workspace layout');
@@ -286,9 +300,9 @@
     }
     importer.value = '';
   };
-  var il = el('label', 'ws-setting', 'Import layout');
+  var il = el('label', 'nav-btn ws-import', 'Import layout');
   il.append(importer);
-  section.append(il);
+  actions.append(il);
   button('Reset workspace', function () {
     prefs = clean(DEFAULTS);
     apply(true);

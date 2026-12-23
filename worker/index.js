@@ -619,6 +619,10 @@ async function api(req, env) {
         assignmentProgress: await all(
           'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
         ),
+        assignmentsSet: await all('SELECT id,room_id,ref,ref_end,note,due_at,created_at FROM assignments WHERE owner_id=?'),
+        sheetReports: await all("SELECT sheet_id,reason,created_at FROM sheet_reports WHERE reporter='u:'||?"),
+        reviewer: await all('SELECT added_at FROM reviewers WHERE user_id=?'),
+        sessions: await all('SELECT expires_at FROM sessions WHERE user_id=?'),
       },
       { 'content-disposition': 'attachment; filename="iyun-my-data.json"' }
     );
@@ -704,6 +708,8 @@ async function api(req, env) {
   if (p === '/api/sheets' && m === 'POST') {
     if (await limited(env, req, 'sheet', 20, 3600e3, u.id))
       return fail(429, 'You have published many sheets recently. Try again later.');
+    if ((await env.DB.prepare('SELECT COUNT(*) AS n FROM sheets WHERE user_id=?').bind(u.id).first()).n >= stateKeys.MAX_SHEETS)
+      return fail(413, stateKeys.SHEETS_FULL);
     const d = await body(req),
       clean = cleanSheet(d),
       id = rand(8),
@@ -1590,15 +1596,16 @@ const SECURITY = {
 // friendly 404 page for browsers, inline, so serving it needs no r2 read, the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
 const NOT_FOUND_PAGE =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Iyun</title>' +
-  '<style>body{margin:0;min-height:100vh;background:#050a31;color:#e8ecff;font:16px/1.6 "Open Sans",system-ui,sans-serif}a{color:#8fc4ff}' +
-  'header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 22px;border-bottom:1px solid #ffffff22}' +
-  '.brand{font:700 20px/1 "Frank Ruhl Libre",Georgia,serif;letter-spacing:.06em;color:#fff;text-decoration:none}' +
-  'nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}nav a{color:#dbe4ff;text-decoration:none}nav a:hover,nav a:focus-visible{text-decoration:underline}' +
+  '<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fffdf8;color:#222b35;font:16px/1.6 "Open Sans",system-ui,sans-serif}a{color:#175d98}' +
+  'header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 22px;border-bottom:1px solid #dedbd2}' +
+  '.brand{font:700 20px/1 "Frank Ruhl Libre",Georgia,serif;color:#112442;text-decoration:none}' +
+  'nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}nav a{color:#222b35;text-decoration:none}nav a:hover,nav a:focus-visible{text-decoration:underline}' +
+  'footer{margin-top:auto;padding:18px 22px;border-top:1px solid #dedbd2}footer nav{justify-content:center}@media(prefers-color-scheme:dark){body{background:#192838;color:#e8eaf0}a{color:#8ac4f7}.brand,nav a{color:#e8eaf0}header,footer{border-color:#354354}}' +
   'main{max-width:620px;margin:0 auto;padding:64px 22px;text-align:center}h1{font-weight:400;font-size:2rem;margin:0 0 .5rem}' +
-  '.btn{display:inline-block;margin:10px 0 4px;padding:11px 22px;border-radius:6px;background:#087fe0;color:#fff;text-decoration:none;font-weight:600}</style></head><body>' +
-  '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/gemara.html">Daf</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a><a href="/about.html">About</a></nav></header>' +
+  '.btn{display:inline-block;margin:10px 0 4px;padding:11px 22px;border-radius:6px;background:#175d98;color:#fff;text-decoration:none;font-weight:600}</style></head><body>' +
+  '<header><a class="brand" href="/">Iyun</a><nav aria-label="Site"><a href="/#library">Library</a><a href="/tools.html">Study tools</a><a href="/daf-yomi.html">Daf Yomi</a><a href="/notes.html">Notes</a><a href="/chavruta.html">Chavruta</a></nav></header>' +
   '<main id="main"><h1>We couldn’t find that page</h1><p>The address may be mistyped, or the text isn’t in the open library.</p>' +
-  '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main></body></html>';
+  '<p><a class="btn" href="/#search">Search the library</a></p><p><a href="/">Home</a> · <a href="/#library">Browse the library</a> · <a href="/daf-yomi.html">Today’s daf</a></p></main><footer><nav aria-label="Footer"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav></footer></body></html>';
 // serves files from r2, plus the json index and lookups under /texts/
 async function serveStatic(req, env, ctx) {
   if (req.method !== 'GET' && req.method !== 'HEAD')
