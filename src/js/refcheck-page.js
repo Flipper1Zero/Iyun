@@ -77,9 +77,11 @@
       if (!item) throw Error('Missing section');
       var section = await lib.section(record,item);
       if (request !== generation) return;
-      var result = C.checkSection(section,c.segment,quote);
+      // a halachah of the yerushalmi is several lines, and the words have to be in it, not elsewhere in the chapter
+      if (c.lines) section = {he:section.he.slice(c.lines[0],c.lines[1]),en:section.en.slice(c.lines[0],c.lines[1])};
+      var result = C.checkSection(section,c.lines ? null : c.segment,quote);
       if (!result) return show('Checking ' + c.ref + '.', 'The requested Hebrew text is unavailable in this edition.');
-      show('Checked ' + c.ref + ' (displayed reader ' + (c.segment == null ? 'section' : 'line') + ').', C.LABEL[result.status] + '.');
+      show('Checked ' + c.ref + ' (displayed reader ' + (c.lines ? 'halachah' : c.segment == null ? 'section' : 'line') + ').', C.LABEL[result.status] + '.');
       $('rc-source').textContent = 'Edition: ' + c.edition + '; ' + lib.licenseText(record.heV,'Hebrew edition metadata unavailable.');
       $('rc-parts').appendChild(el('li','Hebrew: ' + C.LABEL[result.status] +
         (result.status === 'partial' ? ' (' + result.run + ' of ' + result.total + ' words in a row)' : '') + '.'));

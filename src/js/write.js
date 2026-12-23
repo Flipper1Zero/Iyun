@@ -623,8 +623,9 @@
     });
     return (d.body.textContent || '').replace(/\s+/g, ' ').trim();
   }
-  function lines(list, seg) {
-    var picked = seg ? [list[seg - 1]] : list;
+  // span is the lines of a halachah of the yerushalmi, seg one line, neither is the whole section
+  function lines(list, seg, span) {
+    var picked = span ? list.slice(span[0], span[1]) : seg ? [list[seg - 1]] : list;
     return picked.map(plain).filter(Boolean).join(' ').slice(0, 4000);
   }
   async function citeText(c) {
@@ -637,8 +638,8 @@
       });
     if (!item) return { he: '', en: '', license: '' };
     var s = await lib.section(record, item),
-      he = lines(s.he || [], c.segment),
-      en = lines(s.en || [], c.segment),
+      he = lines(s.he || [], c.segment, c.lines),
+      en = lines(s.en || [], c.segment, c.lines),
       license = [he && record.heV ? 'Hebrew: ' + lib.licenseText(record.heV) : '', en && record.enV ? 'English: ' + lib.licenseText(record.enV) : '']
         .filter(Boolean)
         .join('. ');

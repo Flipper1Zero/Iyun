@@ -131,6 +131,11 @@ try {
   await page.press('#wrCiteInput', 'Enter');
   await page.waitForFunction(() => /verse/.test(document.getElementById('wrCiteNote').textContent), null, { timeout: 15000 }).catch(() => {});
   ok('a whole chapter asks for a verse and adds nothing', /verse/.test(await note()) && (await page.$$('.wr-passage')).length === cited.length, await note());
+  await page.fill('#wrCiteInput', 'Yerushalmi Berachos 6:2');
+  await page.press('#wrCiteInput', 'Enter');
+  await page.waitForFunction(() => /[אבגד]/.test([...document.querySelectorAll('.wr-block')].pop()?.textContent || '') && document.getElementById('wrCiteInput').value === '', null, { timeout: 15000 }).catch(() => {});
+  const doc = (await page.textContent('#wrDoc')).replace(/[\u0591-\u05C7\u200d]/g, '');
+  ok('a halachah of the Yerushalmi brings its own words', /בירך על פירות האילן/.test(doc) && !/כיצד מברכין על הפירות/.test(doc), (await note()) + ' :: ' + doc.slice(-200));
   await page.fill('#wrCiteInput', 'Notabook 3:4');
   await page.press('#wrCiteInput', 'Enter');
   await page.waitForFunction(() => /Nothing was added/.test(document.getElementById('wrCiteNote').textContent), null, { timeout: 15000 }).catch(() => {});

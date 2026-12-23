@@ -179,11 +179,13 @@
       if (item.i != null) n = n?.[item.i];
       return n;
     }
-    const pairs = lib.pair(await node('he'), await node('en'));
+    const heNode = await node('he'),
+      enNode = await node('en'),
+      pairs = lib.pair(heNode, enNode);
     // he and en follow the same slots as pairs, so line N is the same line for the reader, a cite, a reference check and a preview. a side with no text at all stays empty
     const he = pairs.some((p) => p.he) ? pairs.map((p) => p.he) : [],
       en = pairs.some((p) => p.en) ? pairs.map((p) => p.en) : [];
-    return { he, en, pairs };
+    return { he, en, pairs, starts: lib.starts(heNode, enNode) };
   };
   // lines of the two sides paired by their place in the source, a slot empty on one side is paired with the other side's line instead of shifting everything after it, slots empty on both sides are dropped
   lib.pair = function (h, e, out = []) {
@@ -203,6 +205,28 @@
       if (hs || es) out.push({ he: hs, en: es });
     }
     return out;
+  };
+  // a chapter that is itself divided (a chapter of the yerushalmi into its halachos): the line each division starts at, null when the chapter is plain lines
+  lib.starts = function (h, e) {
+    const inner = (v) => Array.isArray(v) && v.some(Array.isArray);
+    if (!inner(h) && !inner(e)) return null;
+    const out = [];
+    let line = 0;
+    for (let i = 0, n = Math.max(h?.length || 0, e?.length || 0); i < n; i++) {
+      out.push(line);
+      line += lib.pair(h?.[i], e?.[i]).length;
+    }
+    out.push(line);
+    return out;
+  };
+  // the line of "2:5" (halachah 2, line 5 in it) in a divided chapter, 1 for the first, 0 when the chapter has no such halachah. a line past the end of the halachah gives its first line
+  lib.lineOf = function (starts, spot) {
+    const m = /^(\d{1,3})(?::(\d{1,4}))?$/.exec(spot || ''),
+      from = m && starts ? starts[m[1] - 1] : undefined,
+      to = m && starts ? starts[m[1]] : undefined;
+    if (!(to > from)) return 0;
+    const line = from + (Number(m[2]) || 1);
+    return line <= to ? line : from + 1;
   };
   lib.licenseText = function (v, fallback) {
     if (!v) return fallback;
