@@ -48,6 +48,22 @@
   lib.commentaries = function (title) {
     return lib.names && lib.names.commentaries ? lib.names.commentaries[title] || [] : [];
   };
+  // how many chapters each Bavli tractate has
+  const PERAKIM = { Berakhot: 9, Shabbat: 24, Eruvin: 10, Pesachim: 10, 'Rosh Hashanah': 4, Yoma: 8, Sukkah: 5, Beitzah: 5, Taanit: 4, Megillah: 4, 'Moed Katan': 3, Chagigah: 3, Yevamot: 16, Ketubot: 13, Nedarim: 11, Nazir: 9, Sotah: 9, Gittin: 9, Kiddushin: 4, 'Bava Kamma': 10, 'Bava Metzia': 10, 'Bava Batra': 10, Sanhedrin: 11, Makkot: 3, Shevuot: 8, 'Avodah Zarah': 5, Horayot: 3, Zevachim: 14, Menachot: 13, Chullin: 12, Bekhorot: 9, Arakhin: 9, Temurah: 7, Keritot: 6, Meilah: 6, Tamid: 7, Niddah: 10 };
+  // the source numbers the chapters of the Rosh, the Yerushalmi and the minor tractates 1a, 1b, 2a..., as if they were amudim. -> the chapter an id stands for, or 0 when the ids are real pages (a daf, or a page of the Rif). the ids themselves stay, saved places and links use them
+  lib.chapterOf = function (title, ids, id) {
+    const at = (x) => {
+      const m = /^(\d{1,3})([ab])$/.exec(x);
+      return m ? (m[1] - 1) * 2 + (m[2] === 'b' ? 2 : 1) : 0;
+    };
+    // there is no 1a or 1b in the Bavli
+    if (!at(id) || !(ids.includes('1a') || ids.includes('1b')) || /^Rif /.test(title) || title === 'Rabbeinu Yonah on Berakhot') return 0;
+    if (!/Jerusalem Talmud|Tractate |Avot D/.test(title)) {
+      const base = / on (?:.* on )?(.+)$/.exec(title);
+      if (!base || !(Math.max(...ids.map(at)) <= PERAKIM[base[1]])) return 0;
+    }
+    return at(id);
+  };
   // -> {title} | {collection:true,children:[...]} | null
   lib.resolve = async function (category, name) {
     const s = await lib.load(),

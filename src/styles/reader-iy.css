@@ -645,3 +645,8 @@ body .shiur-mend { border-top: 1px solid var(--t-line); padding-top: 6px; }
 /* the book reader's side panels start under the header, so with the player open they start under the player */
 body.has-shiur:has(#bookText) :is(#sectionsPane, #controls, #commentPanel, #appsDrawer, #toolPanel) { top: var(--shiur-bottom, 50px); }
 body.has-shiur:has(#bookText) :is(#sectionsPane, #controls) { max-height: calc(100dvh - var(--shiur-bottom, 50px)); }
+
+/* someone was signed in on the last page: their name is already in the header, so Sign up is not flashed while the account service is asked */
+.iy-known-user [data-signed-out-only] {
+  display: none;
+}

@@ -809,6 +809,7 @@
         return;
       }
       if (c.user) renderPublishedSheets();
+      else $('mySheets').replaceChildren(el('p', 'muted small', 'Sign in to publish and manage sheets.'));
     });
   window.addEventListener('iyun:lang', renderNotes);
   // work done in another tab shows here, what is being typed in is redrawn once the reader leaves it (note boxes follow by themselves)
