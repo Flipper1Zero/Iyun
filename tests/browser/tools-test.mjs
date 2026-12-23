@@ -280,6 +280,7 @@ try {
     await page.click('.media-list button:has-text("Remove")');
     ok('removing a link works there too', (await page.locator('.media-list a').count()) === 0);
     await open('sync');
+    await page.click('.sync-by-hand > summary');
     await page.setInputFiles('.audio-sync input[type=file]', wav());
     await page.waitForFunction(() => document.querySelector('.audio-sync audio').duration > 1);
     await page.click('.audio-sync button:has-text("Link this passage here")');
