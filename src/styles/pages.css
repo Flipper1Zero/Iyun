@@ -25,52 +25,6 @@ body.page {
   color: var(--pg-accent);
 }
 
-/* page header and nav */
-.page-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--pg-line);
-  background: #050a31cc;
-  backdrop-filter: blur(6px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.page-head .brand {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-  text-decoration: none;
-  font-size: 22px;
-  white-space: nowrap;
-}
-
-.page-head nav {
-  margin-left: auto;
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  font-size: 13px;
-  flex-wrap: wrap;
-}
-
-.page-head nav a {
-  color: var(--pg-muted);
-  text-decoration: none;
-}
-
-.page-head nav a:hover, .page-head nav a[aria-current='page'] {
-  color: #fff;
-}
-
-.page-head .lang-toggle {
-  color: var(--pg-muted);
-}
-
 [hidden] {
   display: none !important;
 }
@@ -264,29 +218,6 @@ body.page {
 
 /* phone layout */
 @media (max-width: 640px) {
-  .page-head {
-    padding: 10px 14px;
-    gap: 10px;
-  }
-  .page-head .brand {
-    font-size: 20px;
-  }
-  .page-head {
-    flex-wrap: wrap;
-  }
-  /* the strip used to scroll sideways with a hidden scrollbar, which cut the language button off the screen on a 390 px phone: it wraps instead */
-  .page-head nav {
-    gap: 6px 11px;
-    font-size: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .page-head nav a, .page-head nav button {
-    white-space: nowrap;
-    flex: none;
-  }
   .page-main {
     padding: 26px 16px 56px;
   }
@@ -298,7 +229,7 @@ body.page {
     background: #fff !important;
     color: #000 !important;
   }
-  .page-head, .page-foot, .skip-link, .toast, .btn, button, textarea, input, select, #actions, #reportBox, .page-main > nav, aside {
+  .page-foot, .skip-link, .toast, .btn, button, textarea, input, select, #actions, #reportBox, .page-main > nav, aside {
     display: none !important;
   }
   .page-main {
@@ -477,17 +408,6 @@ body.iy.page .drill-choice:disabled {
     background: var(--pg-bg);
     color-scheme: dark;
   }
-  .page-head {
-    background: var(--pg-bg);
-    border-color: var(--pg-line);
-    backdrop-filter: none;
-    padding-inline: clamp(14px, 4vw, 56px);
-    min-height: 62px;
-  }
-  .page-head .brand {
-    font-size: 26px;
-    letter-spacing: .02em;
-  }
   .page-main {
     padding-top: 48px;
   }
@@ -534,9 +454,6 @@ body.iy.page .drill-choice:disabled {
     .page .card {
       padding: 16px;
     }
-    .page-head {
-      padding-inline: 14px;
-    }
   }
   @media (prefers-reduced-motion:reduce) {
     .page .btn {
@@ -564,9 +481,6 @@ body.iy.page .drill-choice:disabled {
     border-color: var(--pg-line);
   }
   .page a.btn.secondary {
-    color: var(--pg-ink);
-  }
-  .page-head nav a:hover {
     color: var(--pg-ink);
   }
   .page-main code {
@@ -839,7 +753,7 @@ body.iy.page .room-workspace-nav button[aria-pressed=true] {
 }
 
 @media print {
-  .iy-head, .mobile-nav, .foot, .preview-note {
+  .iy-head, .mobile-nav, .foot {
     display: none !important;
   }
 }
