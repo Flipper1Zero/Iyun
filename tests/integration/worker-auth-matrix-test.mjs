@@ -93,6 +93,9 @@ async function run(label, vars) {
       ['X', 'POST', R + '/code', 403, 'an outsider cannot rotate the invite code'],
       ['X', 'GET', '/api/sheets/' + classSheet, 403, 'a class sheet is closed to outsiders'],
       ['X', 'GET', '/api/rooms', 200, 'an outsider sees only their own list'],
+      ['anon', 'POST', '/api/sheets/' + classSheet + '/report', 404, 'a class sheet cannot be reported signed out', { reason: 'x' }],
+      ['X', 'POST', '/api/sheets/' + classSheet + '/report', 404, 'a class sheet cannot be reported from outside the class', { reason: 'x' }],
+      ['S2', 'POST', '/api/sheets/' + classSheet + '/report', 200, 'a classmate can report it', { reason: 'x' }],
       // a student in the class
       ['S1', 'GET', R + '/state', 200, 'a student can read room state'],
       ['S1', 'POST', R + '/pointer', 403, 'a student cannot move the shared place', { ref: 'Berakhot 2a', start: 'g0', end: 'g3' }],
@@ -121,6 +124,16 @@ async function run(label, vars) {
       const x = who ? await who.call(method, route, body) : await call(null, method, route, body);
       const want = Array.isArray(expect) ? expect : [expect];
       ok(`${actor === 'anon' ? 'signed out' : actor} ${method} ${route.replace(room.id, ':room').replace(asg.id, ':assignment').replace(classSheet, ':sheet').replace(ownSheet, ':sheet').replace(S1.id, ':s1').replace(S2.id, ':s2').replace(X.id, ':x').replace(T.id, ':t')}: ${what} (${want.join(' or ')})`, want.includes(x.status), 'got ' + x.status + ' ' + JSON.stringify(x.json).slice(0, 120));
+    }
+
+    // the body limit holds with a declared length and with a chunked body that declares none (BUG-17)
+    const big = JSON.stringify({ name: 'x'.repeat(300000) });
+    for (const [what, init] of [
+      ['with a content length', { body: big }],
+      ['sent in chunks', { body: new ReadableStream({ start(c) { for (let i = 0; i < big.length; i += 16000) c.enqueue(new TextEncoder().encode(big.slice(i, i + 16000))); c.close(); } }), duplex: 'half' }],
+    ]) {
+      const x = await fetch(base + '/api/rooms', { method: 'POST', headers: { 'content-type': 'application/json', cookie: T.cookie }, ...init });
+      ok('an oversized body ' + what + ' is refused with 413', x.status === 413, 'got ' + x.status);
     }
 
     // what the refused calls must not have changed

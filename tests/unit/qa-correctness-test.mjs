@@ -90,7 +90,8 @@ check('new cards respect server length limits',()=> {
 const swStores=new Map();
 const swCaches={async open(name){if(!swStores.has(name))swStores.set(name,new Map());const m=swStores.get(name);return {async match(req){return m.get(req.url||req)?.clone()},async put(req,res){m.set(req.url||req,res.clone())},async delete(req){return m.delete(req.url||req)},async keys(){return [...m.keys()]}}}};
 let netStatus=404, offline=false, calls=0;
-const sw={self:{registration:{scope:'https://iyun.test/'},addEventListener(){}},caches:swCaches,fetch:async()=>{calls++;if(offline)throw Error('offline');return new Response(netStatus===200?'new':'missing',{status:netStatus})},Response,URL,location:{origin:'https://iyun.test'},clearTimeout(){},setTimeout(){}};
+const swOn={};
+const sw={self:{registration:{scope:'https://iyun.test/'},addEventListener(type,fn){swOn[type]=fn},skipWaiting:async()=>{},clients:{claim:async()=>{}}},caches:swCaches,fetch:async()=>{calls++;if(offline)throw Error('offline');return new Response(netStatus===200?'new':'missing',{status:netStatus})},Response,URL,location:{origin:'https://iyun.test'},clearTimeout(){},setTimeout(){}};
 vm.createContext(sw);
 vm.runInContext(fs.readFileSync(new URL('../../sw.js',import.meta.url),'utf8'),sw);
 const req={url:'https://iyun.test/texts/b/test.json'};
@@ -164,4 +165,29 @@ check('distinct card content cannot be rejected as the same legacy hash',()=> {
   assert(!z.addManual('Ab','First').added);
   assert.equal(Object.keys(z.load().cards).length,3);
 });
+// which caches activation removes, what a failed install does, and where search files are kept (BUG-15, BUG-16, BUG-26)
+const run=type=>{let done;swOn[type]({waitUntil:p=>{done=p}});return done};
+const names=new Set(['shell-v1-old','texts-v1-old','search-v1-old',sw.SHELL,sw.TEXTS,sw.SEARCH,sw.PACKS,'someone-elses-cache','shell-fonts']);
+const open=swCaches.open;
+swCaches.keys=async()=>[...names];
+swCaches.delete=async name=>names.delete(name);
+await run('activate');
+check('activation removes only this site\'s old caches',()=>assert.deepEqual([...names].sort(),[sw.SHELL,sw.TEXTS,sw.SEARCH,sw.PACKS,'someone-elses-cache','shell-fonts'].sort()));
+const installWithout=async missing=>{let skipped=false;sw.self.skipWaiting=async()=>{skipped=true};swCaches.open=async()=>({add:async u=>{if(u===missing)throw Error('404 '+u)}});let failed=false;await run('install').catch(()=>{failed=true});swCaches.open=open;return {failed,skipped}};
+const noScript=await installWithout('gemara.js'), noIndex=await installWithout('texts/names.json');
+check('a missing required file stops the new worker from taking over',()=>assert.deepEqual(noScript,{failed:true,skipped:false}));
+check('a missing optional file does not',()=>assert.deepEqual(noIndex,{failed:false,skipped:true}));
+const usedCache=async path=>{const used=[];swCaches.open=async name=>{used.push(name);return {match:async()=>undefined,put:async()=>{},keys:async()=>[],delete:async()=>true}};let answer;swOn.fetch({request:{method:'GET',url:'https://iyun.test'+path,mode:'cors'},respondWith:p=>{answer=p}});await answer;swCaches.open=open;return used[0]};
+const searchUsed=[await usedCache('/texts/search/manifest.json'),await usedCache('/texts/search-en/manifest.json'),await usedCache('/texts/search/abc/w.json'),await usedCache('/texts/search-en/abc/w.json')];
+check('search files in both languages go to the capped search cache',()=>assert.deepEqual(searchUsed,Array(4).fill(sw.SEARCH)));
+// a failed index request is tried again on the next amud (BUG-14)
+let tries=0;const listed=[],on={};
+const el=()=>({children:[],hidden:true,replaceChildren(){this.children=[]},appendChild(c){this.children.push(c)}});
+const box=el(), list=el();
+const mc={document:{getElementById:id=>id==='moreComm'?box:list,createElement:()=>el()},window:{IYUN_TRACTATE:'Berakhot',addEventListener:(t,f)=>{on[t]=f}},fetch:async()=>{tries++;return tries===1?{ok:false}:{ok:true,json:async()=>({Berakhot:[{t:'Rashba on Berakhot',a:'2a,3a'}]})}}};
+vm.runInNewContext(fs.readFileSync(new URL('../../src/js/reader-more-commentaries.js',import.meta.url),'utf8'),mc);
+const settle=()=>new Promise(r=>setImmediate(()=>setImmediate(r)));
+on['iyun:daf']({detail:{daf:'2a'}});await settle();listed.push(list.children.length);
+on['iyun:daf']({detail:{daf:'3a'}});await settle();listed.push(list.children.length);
+check('the commentary index is asked for again after a failure',()=>assert.deepEqual([tries,listed,box.hidden],[2,[0,1],false]));
 console.log(checks+' audit regressions passed');

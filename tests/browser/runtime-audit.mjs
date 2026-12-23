@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import {createRequire} from 'node:module';
 import { freePort } from '../../scripts/lib/free-port.mjs';
+// loaded with require, so scripts/maintenance/use-browser.cjs can swap the engine (it cannot reach a static import)
+const {chromium}=createRequire(import.meta.url)('playwright');
 
 const port = await freePort();
 const origin = 'http://127.0.0.1:' + port;
@@ -29,6 +31,8 @@ for (let i=0;i<pages.length;i++) {
 pages.push('gemara.html?tractate=Berakhot&daf=46a','gemara.html?tractate=Shabbat&daf=10b');
 const keyPages = new Set(['index.html','gemara.html','book.html','chazarah.html','daf-yomi.html']);
 const delay = ms => new Promise(r=>setTimeout(r,ms));
+// only Chromium can report which bytes of a script or style ran; other engines still do every load, check and interaction
+const canCover = chromium.name() === 'chromium';
 function collect(entries, kind) {
   for (const e of entries) {
     if (!e.url.startsWith(origin + '/')) continue;
@@ -149,8 +153,8 @@ try {
           reports.push({route,width:viewport.width,run,contentReady,metrics,errors});
           console.log(JSON.stringify({route,width:viewport.width,run,contentReady,metrics,errors}));
           if(run===0){
-            await page.coverage.startJSCoverage({resetOnNavigation:false});
-            await page.coverage.startCSSCoverage({resetOnNavigation:false});
+            if(canCover) await page.coverage.startJSCoverage({resetOnNavigation:false});
+            if(canCover) await page.coverage.startCSSCoverage({resetOnNavigation:false});
             await page.reload({waitUntil:'load'});
             if(name==='gemara.html') await page.waitForSelector('#colMain .w', {state:'attached'});
             if(name==='book.html') await page.waitForFunction(()=>document.querySelector('#bookText .word') || document.querySelector('#bookText .retry'));
@@ -180,16 +184,16 @@ try {
               await page.evaluate(()=>document.getElementById('toolClose').click());
             }
             await page.waitForTimeout(500);
-            collect(await page.coverage.stopJSCoverage(),'js');
-            collect(await page.coverage.stopCSSCoverage(),'css');
+            if(canCover) collect(await page.coverage.stopJSCoverage(),'js');
+            if(canCover) collect(await page.coverage.stopCSSCoverage(),'css');
           }
         } finally { await ctx.close(); }
       }
     }
   }
   const expected = 2 * pages.reduce((count, route) => count + (keyPages.has(route.split('?')[0]) ? 3 : 1), 0);
-  if (reports.length !== expected || !coverage.size ||
-      ![...coverage.values()].some(r=>r.kind==='js') || ![...coverage.values()].some(r=>r.kind==='css'))
+  if (reports.length !== expected || (canCover && (!coverage.size ||
+      ![...coverage.values()].some(r=>r.kind==='js') || ![...coverage.values()].some(r=>r.kind==='css'))))
     throw Error('Incomplete runtime audit: ' + reports.length + '/' + expected + ' timing samples; ' + coverage.size + ' assets');
 } finally {
   if(browser) await browser.close();
