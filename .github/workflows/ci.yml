@@ -525,8 +525,14 @@ jobs:
         run: npm run test:audit-signin-theme
       - name: Study pages (cards edited, deleted and undone, My words, bookmarks list, note names, lesson undo, present text size, new group, compare titles)
         run: npm run test:audit-study-pages
+      - name: Copied passages name their sources and keep every word, the slash menu opens at the caret, the account download is complete
+        run: npm run test:plan-details && npm run test:account-data
+      - name: Study tool deletes can be undone, messages say which field or search is meant, the tour does not cover its subject
+        run: npm run test:study-forms
       - name: Home card sides, verb page names, theme names, the book opens on its text
         run: npm run test:audit-pages
+      - name: Tool panel beside the translation strip, map off, workspace settings, amudim with little or no Tosafos
+        run: npm run test:audit-daf-panel
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

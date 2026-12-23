@@ -772,6 +772,10 @@ function exportAccount(res, u) {
     assignmentProgress: q(
       'SELECT assignment_id,room_id,opened_at,done_at FROM assignment_status WHERE user_id=?'
     ),
+    assignmentsSet: q('SELECT id,room_id,ref,ref_end,note,due_at,created_at FROM assignments WHERE owner_id=?'),
+    sheetReports: q("SELECT sheet_id,reason,created_at FROM sheet_reports WHERE reporter='u:'||?"),
+    reviewer: q('SELECT added_at FROM reviewers WHERE user_id=?'),
+    sessions: q('SELECT expires_at FROM sessions WHERE user_id=?'),
   };
   return send(res, 200, data, {
     'content-disposition': 'attachment; filename="iyun-my-data.json"',
@@ -791,6 +795,8 @@ function listMySheets(res, u) {
 async function createSheet(req, res, u) {
   if (!limiter('sheet:' + u.id, 20, 3600e3))
     return error(res, 429, 'You have published many sheets recently. Try again later.');
+  if (db.prepare('SELECT COUNT(*) AS n FROM sheets WHERE user_id=?').get(u.id).n >= stateKeys.MAX_SHEETS)
+    return error(res, 413, stateKeys.SHEETS_FULL);
   const d = await body(req),
     clean = cleanSheet(d),
     id = crypto.randomBytes(8).toString('hex'),

@@ -74,7 +74,7 @@ try {
   for (const [q, name] of [['Rosh Berachos', 'Rosh on Berachos'], ['Rif Berachos', 'Rif on Berachos'], ['Rif on Shabbos', 'Rif on Shabbos'], ['Rashba Kesubos', 'Rashba on Kesubos'], ['Hilkhot Teshuvah', 'Hilchos Teshuvah'], ['Megillas Esther', 'Esther'], ['מגילת אסתר', 'Esther'], ['רש"י', 'Rashi']])
     await check(q + ' lists ' + name + ' first', q, first(name));
   await check('a commentator beside the daf is named in the same spelling', 'Tosafos Berachos 2a', to('Tosafos on Berachos 2a', /tractate=Berakhot&daf=2a/));
-  await check('a daf past the end names the tractate as everywhere else', 'Berachos 64b', (r) => /^Open Berachos 2a/.test(r.go[0]?.t || ''));
+  await check('a daf past the end leads to the last one, named as everywhere else', 'Berachos 64b', (r) => /^Open Berachos 64a/.test(r.go[0]?.t || ''));
   await check('a daf of Shekalim leads to the Yerushalmi', 'Shekalim 2a', (r) => /^Shekalim/.test(r.go[0]?.t || '') && /Yerushalmi/.test(decodeURIComponent(r.go[0].u)));
   await check('a Mishnah of Shekalim is not taken for a daf', 'Shekalim 1:1', (r) => r.books.length > 1 && !r.go.some((x) => /^Shekalim \(Talmud Yerushalmi\)$/.test(x.t)));
   await check('one letter asks for more', 'א', (r) => !r.books.length && /two letters/.test(r.hint));

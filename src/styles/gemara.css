@@ -566,7 +566,8 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 /* highlight for the phrase currently read in the translation, it sits on top of any markup color */
 .w.xl-active,
 .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 72%, transparent);
+  --reading: color-mix(in srgb, #ffe94d 72%, transparent);
+  background: var(--reading);
   box-shadow: none;
   border-radius: 4px;
   box-decoration-break: clone;
@@ -574,11 +575,13 @@ body.mode-multiple .w[data-cat]:not([data-cat-active]) {
 }
 :root[data-theme='sepia'] .w.xl-active,
 :root[data-theme='sepia'] .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 62%, #f5eed8);
+  --reading: color-mix(in srgb, #ffe94d 62%, #f5eed8);
+  background: var(--reading);
 }
 :root[data-theme='night'] .w.xl-active,
 :root[data-theme='night'] .cw.xl-active {
-  background: color-mix(in srgb, #ffe94d 30%, #1a2038);
+  --reading: color-mix(in srgb, #ffe94d 30%, #1a2038);
+  background: var(--reading);
 }
 /* the rest of the argument being read: the same highlight, much lighter, under the strong one on the phrase itself */
 .w.xl-arg {
@@ -1074,6 +1077,28 @@ body.control-hidden .markbar {
     width: min(1080px, calc(100vw - 40px));
     transform: translateX(-50%);
   }
+  /* an open tool panel takes its width from the strip, so the english and both arrows stay in reach, and the narrower strip may have more lines */
+  body:has(> .tool-panel:not([hidden])) {
+    --tool-w: calc(min(var(--workspace-tool-width, 340px), 45vw) + 15px);
+  }
+  body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
+    /* the far edge stays where it was, only the side of the panel gives way */
+    left: max(20px, calc(50vw - 540px));
+    right: max(calc(max(var(--tool-w), var(--strip-end, 0px)) + 20px), calc(50vw - 540px));
+    width: auto;
+    transform: none;
+  }
+  body:not(.control-hidden) {
+    --strip-end: var(--control-w, 300px);
+  }
+  html[data-workspace-side='left'] body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
+    left: max(calc(var(--tool-w) + 20px), calc(50vw - 540px));
+    right: max(calc(var(--strip-end, 0px) + 20px), calc(50vw - 540px));
+  }
+  body:has(> .tool-panel:not([hidden])) .xlation:not(.xlation-expanded) .xl-text {
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+  }
   /* the floating bar has two rows b/c its tools, phrase notes and the status badge do not fit in one at any desktop width */
   :root {
     --mb-h: 88px;
@@ -1103,6 +1128,17 @@ body.control-hidden .markbar {
   }
   body.quick-open .markbar {
     bottom: 148px;
+  }
+  /* beside an open tool the bar is as tall as its rows, and the strip stands on it (--mb-now is measured in gemara.js) */
+  body:has(> .tool-panel:not([hidden])) .markbar {
+    height: auto;
+    min-height: var(--mb-h);
+  }
+  body:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(70px + var(--mb-now, var(--mb-h)));
+  }
+  body.quick-open:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(158px + var(--mb-now, var(--mb-h)));
   }
 }
 
@@ -1457,6 +1493,9 @@ body.control-hidden .control {
 }
 .ctl-block {
   margin-bottom: 22px;
+}
+.control :is(button, select) {
+  font-family: inherit; /* they were left in the browser's own type */
 }
 .ctl-title {
   font-size: 12px;
@@ -2467,19 +2506,23 @@ body.is-marking .col-main .w {
   color: inherit;
 }
 .col-main .w[data-hl='yellow'] {
-  background: #ffe66dcc;
+  --hl: #ffe66dcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='green'] {
-  background: #9be59bcc;
+  --hl: #9be59bcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='blue'] {
-  background: #8fd0ffcc;
+  --hl: #8fd0ffcc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 .col-main .w[data-hl='pink'] {
-  background: #ffb3d1cc;
+  --hl: #ffb3d1cc;
+  background: var(--hl);
   color: #1a1a1a;
 }
 body.is-highlighting .col-main .w {
@@ -2867,6 +2910,27 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   background: color-mix(in srgb, var(--c) 36%, var(--panel));
 }
 
+/* argument map off: the phrase being read is one plain highlight, whatever roles its words have (its ends are rounded by the rules above) */
+@media screen {
+  .svt-off .w.xl-active {
+    border-radius: 0;
+  }
+  body.svt-off .w.xl-active[data-cat]:not([data-hl]) {
+    background: var(--reading) !important;
+    background-clip: border-box !important;
+  }
+  body.svt-off .w.xl-active[data-cat] {
+    border-block: 0;
+  }
+  body.svt-off .col-main .w.xl-active[data-cue] {
+    text-decoration: none;
+  }
+  /* and a word the reader highlighted keeps the reader's colour, not the role's */
+  body.svt-off .col-main .w[data-cat][data-hl] {
+    background: var(--hl) !important;
+  }
+}
+
 /* Reserve the mobile phrase strip while the text loads. */
 @media (max-width:900px) {
   body[data-reader-loading].reading-mode:not(.loading-bar-closed) .xlation { min-height: 145px; }
@@ -2945,13 +3009,35 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
   text-align-last: justify;
 }
 /* where the gemara has widened under a commentary its box lies over that commentary, only the words take the pointer */
-.daf-grid.tw .col-main.tw-wide,
-.daf-grid.tw .col-main.tw-wide .seg,
-.daf-grid.tw .tw-ext {
+.col-main.tw-wide,
+.col-main.tw-wide .seg,
+.tw-ext {
   pointer-events: none;
 }
-.daf-grid.tw .col-main.tw-wide :is(.w, .tw-ref) {
+.col-main.tw-wide :is(.w, .tw-ref) {
   pointer-events: auto;
+}
+/* an amud without Rashi or Tosafos: a small line in the interface type, so it does not look like commentary */
+.comm-absent::before {
+  content: attr(aria-label);
+  display: block;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font: 14px/1.4 'Open Sans', system-ui, sans-serif;
+  direction: ltr;
+  text-align: left;
+  text-align-last: left;
+}
+html[data-ui-lang='he'] .comm-absent::before {
+  direction: rtl;
+  text-align: right;
+  text-align-last: right;
+}
+@media print {
+  .comm-absent {
+    display: none;
+  }
 }
 /* the lines must break in the same places at every zoom (a smaller window, paper), the columns are measured once */
 .daf.tw-page {

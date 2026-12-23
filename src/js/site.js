@@ -629,6 +629,8 @@
       } catch {}
       entries.forEach((x) => {
         x.he = he[x.name] || '';
+        // shekalim has no Bavli, so its bare name is listed under the Yerushalmi's hebrew title; the mishnah and tosefta have their own
+        if (/^תלמוד ירושלמי /.test(x.he) && /^(Mishnah|Tosefta)$/.test(x.cat)) x.he = he[x.cat + ' ' + x.name] || x.he;
       });
       const ms = new window.MiniSearch({
         fields: ['name', 'he', 'cat', 'group', 'aliases'],
@@ -791,7 +793,12 @@
       group.append(msg);
       const t = J.parseDafJump(raw, {});
       const info = t && J.tractates.find((x) => x.name === t.tractate);
-      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + showTitle(info.name) + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
+      if (info) {
+        // past the end leads to the last daf, before the beginning (tamid starts at 25b) to the first
+        const at = (d) => parseInt(d, 10) * 2 + (/b$/.test(d) ? 1 : 0),
+          near = at(t.daf) > at(info.last) ? info.last : info.first;
+        group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(near), 'Open ' + showTitle(info.name) + ' ' + near + ' instead', 'Talmud Bavli · ' + info.he));
+      }
       return { group };
     }
     if (r.status === 'ambiguous') {

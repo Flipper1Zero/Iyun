@@ -272,15 +272,37 @@
     actions.append(back, button('Skip tour', finish), next);
     content.push(actions, button('End tour', finish));
     panel.replaceChildren(...content);
+    ['right','bottom','left','top'].forEach(k => panel.style[k] = '');
     if (selected) {
       highlighted = [...document.querySelectorAll(selected[0])].find(n => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
       if (highlighted) {
         highlighted.classList.add('tour-highlight');
         highlighted.scrollIntoView({block:'center',behavior:'instant'});
+        placePanel();
       }
     }
     heading.focus({preventScroll:true});
     if (window.IYUN_SHELL?.motionAllowed() && panel.animate) panel.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+  }
+  // the panel goes to the corner that covers least of what it is talking about
+  function placePanel() {
+    const covered = () => {
+      const a = panel.getBoundingClientRect(), b = highlighted.getBoundingClientRect();
+      return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    };
+    const at = (corner) => {
+      ['right','bottom','left','top'].forEach(k => panel.style[k] = corner.includes(k) ? '16px' : 'auto');
+      return covered();
+    };
+    const best = () => {
+      const c = [['right','bottom'],['left','bottom'],['right','top'],['left','top']].map(c => [at(c), c]).sort((x, y) => x[0] - y[0])[0];
+      return at(c[1]);
+    };
+    // a tall target on a phone reaches under every corner when centred, from the top of the window there is more room below it
+    if (best()) {
+      highlighted.scrollIntoView({block:'start',behavior:'instant'});
+      best();
+    }
   }
   function start(n) {
     if (panel) return;
