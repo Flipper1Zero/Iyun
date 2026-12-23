@@ -1,16 +1,30 @@
-// teaching board page (tch-03): pointer events draw on one canvas in board coordinates, the board is saved after each stroke, nothing leaves the device
+// teaching board page (tch-03): pointer events draw on one canvas in board coordinates, each board is saved after every change, nothing leaves the device
 (function () {
   'use strict';
   var B = window.IYUN_BOARD,
     cv = document.getElementById('bd-canvas'),
     ctx = cv.getContext('2d'),
-    items = B.load(localStorage),
+    store = B.migrate(localStorage),
+    items = [],
+    srcs = [],
     live = null;
   function $(id) {
     return document.getElementById(id);
   }
   function say(t) {
     $('bd-msg').textContent = t;
+  }
+  function active() {
+    return B.activeBoard(store);
+  }
+  function persist(next) {
+    try {
+      store = B.saveStore(localStorage, next);
+      return true;
+    } catch (e) {
+      say('The board is too large to keep on this device.');
+      return false;
+    }
   }
   function paint() {
     ctx.clearRect(0, 0, B.W, B.H);
@@ -43,12 +57,29 @@
   }
   function commit(list) {
     items = list;
-    try {
-      B.save(localStorage, items);
-    } catch (e) {
-      say('The board is too large to keep on this device.');
-    }
+    persist(B.setItems(store, store.activeId, items, Date.now()));
     paint();
+  }
+  function drawBoards() {
+    var sel = $('bd-board');
+    sel.textContent = '';
+    store.boards.forEach(function (b) {
+      var o = document.createElement('option');
+      o.value = b.id;
+      o.textContent = b.name;
+      sel.appendChild(o);
+    });
+    sel.value = store.activeId;
+    $('bd-delete').disabled = store.boards.length <= 1;
+  }
+  function showActive() {
+    var b = active();
+    items = b.items;
+    srcs = b.sources;
+    live = null;
+    drawBoards();
+    paint();
+    drawSources();
   }
   cv.addEventListener('pointerdown', function (ev) {
     var tool = $('bd-tool').value,
@@ -130,8 +161,46 @@
     else if (w.requestFullscreen) w.requestFullscreen().catch(function () {});
     else say('Full screen is not available here.');
   });
-  // pinned sources
-  var srcs = B.loadSources(localStorage);
+  // saved boards: switch, create, rename and delete, each board keeps its own drawing and pinned sources
+  $('bd-board').addEventListener('change', function () {
+    if (this.value === store.activeId) return;
+    persist(B.setActive(store, this.value));
+    showActive();
+    say('');
+  });
+  $('bd-new').addEventListener('click', function () {
+    if (store.boards.length >= B.MAX_BOARDS)
+      return say('You can keep up to ' + B.MAX_BOARDS + ' boards on this device.');
+    var name = window.prompt('Name for the new board', 'Board ' + (store.boards.length + 1));
+    if (name == null) return;
+    var id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var res = B.addBoard(store, name, id, Date.now());
+    if (!res.board)
+      return say('You can keep up to ' + B.MAX_BOARDS + ' boards on this device.');
+    if (!persist(res.state)) return;
+    showActive();
+    say('Opened ' + res.board.name + '.');
+  });
+  $('bd-rename').addEventListener('click', function () {
+    var cur = active();
+    var name = window.prompt('Rename this board', cur.name);
+    if (name == null) return;
+    name = B.cleanName(name, '');
+    if (!name) return say('Type a board name.');
+    if (!persist(B.renameBoard(store, cur.id, name))) return;
+    drawBoards();
+    say('Board renamed.');
+  });
+  $('bd-delete').addEventListener('click', function () {
+    if (store.boards.length <= 1) return say('Keep at least one board.');
+    var cur = active();
+    if (!window.confirm('Delete “' + cur.name + '” and its drawing? This cannot be undone.'))
+      return;
+    if (!persist(B.deleteBoard(store, cur.id))) return;
+    showActive();
+    say('Board deleted.');
+  });
+  // pinned sources, one list for each board
   function drawSources() {
     var ul = $('bd-srcs');
     ul.textContent = '';
@@ -147,7 +216,7 @@
       rm.setAttribute('aria-label', 'Remove ' + s.label);
       rm.addEventListener('click', function () {
         srcs.splice(i, 1);
-        B.saveSources(localStorage, srcs);
+        if (!persist(B.setSources(store, store.activeId, srcs))) return;
         drawSources();
         $('bd-src-msg').textContent = 'Removed.';
       });
@@ -175,11 +244,10 @@
     )
       return (msg.textContent = 'That text is already pinned.');
     srcs.push({ label: typed, url: c.url });
-    B.saveSources(localStorage, srcs);
+    if (!persist(B.setSources(store, store.activeId, srcs))) return;
     $('bd-src').value = '';
     msg.textContent = 'Pinned.';
     drawSources();
   });
-  drawSources();
-  paint();
+  showActive();
 })();

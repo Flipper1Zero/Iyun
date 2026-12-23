@@ -1342,8 +1342,9 @@ body.iy.page .quiz-own {
 @media (prefers-reduced-motion: no-preference) { .pr-new { animation: pr-in 0.25s ease-out; } }
 @keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
+/* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways, and the board picker wraps on a phone */
 .bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; }
+.bd-tools select { max-width: 100%; }
 .bd-wrap { max-width: 100%; background: #0b1448; }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }
