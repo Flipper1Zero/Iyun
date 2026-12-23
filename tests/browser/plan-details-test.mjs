@@ -86,6 +86,40 @@ try {
   }
   ok('Hebrew alone claims no translation', !/English:/.test(await copy('', 0, 'Copy selection')));
 
+  // sharing says whose translation it is, as copying does
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: (d) => (window.__copied.push(d.text), Promise.resolve()) });
+  });
+  const shared = await copy('', 0, 'Share');
+  ok('a shared passage names its translation', shared.includes('English: ' + D.gemara), shared);
+
+  // a book: each copy names the edition of what was copied, and not of the language left out
+  const reader = page.url();
+  await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
+  await page.waitForSelector('.bk-row .bk-he');
+  const bookCopy = async (button) => {
+    await page.evaluate(() => {
+      const r = document.createRange();
+      r.selectNodeContents(document.querySelector('.bk-row .bk-he'));
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      document.dispatchEvent(new Event('selectionchange'));
+      document.querySelector('.bk-row .bk-he').dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+      window.__copied = [];
+    });
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await page.waitForFunction(() => window.__copied.length);
+    return page.evaluate(() => window.__copied[0]);
+  };
+  const he = await bookCopy('Copy selection'),
+    en = await bookCopy('Copy translation'),
+    both = await bookCopy('Copy both');
+  ok('copied Hebrew of a book names its Hebrew edition only', /\nHebrew: .*CC-BY-SA/.test(he) && !/English:/.test(he), he.slice(-250));
+  ok('a copied translation names the translation only', /\nEnglish: .*1917/.test(en) && !/Hebrew:/.test(en), en.slice(-250));
+  ok('copying both names both', /Hebrew: .*English: /.test(both), both.slice(-300));
+  await page.goto(reader);
+  await page.waitForSelector('#colMain .w');
+
   // names and titles
   const title = () => page.title();
   ok('the tab names the daf', (await title()) === 'Berachos 2a · Iyun', await title());

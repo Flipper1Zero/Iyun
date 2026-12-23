@@ -106,7 +106,25 @@ try {
     r.colour === 'rgb(0, 0, 0)' && /rgba\(0, 0, 0, 0\)|transparent/.test(r.bg),
     JSON.stringify(r)
   );
+  // paper carries the credit the licence asks for, the screen does not need it
+  const credit = await page.evaluate(() => {
+    window.IYUN_PRINT.prepare();
+    const e = document.querySelector('#daf > .print-source');
+    return { text: e ? e.textContent : '', shown: !!e && e.getClientRects().length > 0 };
+  });
+  ok(
+    'the printed page says which daf it is, the edition and its licence, and the address',
+    credit.shown && /^Berachos 3a\. Gemara: Vilna Talmud .*CC-BY-SA.*Rashi and Tosafot.*daf=3a$/.test(credit.text),
+    JSON.stringify(credit)
+  );
   await page.emulateMedia({ media: null });
+  ok(
+    'the printed credit is not shown on the screen',
+    await page.evaluate(() => {
+      const e = document.querySelector('.print-source');
+      return !!e && !e.getClientRects().length;
+    })
+  );
   ok(
     'the Control Center has both Print buttons',
     (await page.$$eval('#printAmud, #printBoth', (a) => a.length)) === 2
@@ -126,11 +144,31 @@ try {
     JSON.stringify(both)
   );
   await page.evaluate(() => window.IYUN_PRINT.prepare());
+  const credits = await page.evaluate(() => [...document.querySelectorAll('.daf > .print-source')].map((e) => e.textContent.slice(0, 12)));
+  ok(
+    'each side carries its own credit, once',
+    credits.join('|') === 'Berachos 3a.|Berachos 3b.',
+    credits.join('|')
+  );
   const pdf2 = await page.pdf({ format: 'Letter', printBackground: true });
   ok(
     'and the two sides print on two pages, one amud each',
     pages(pdf2) === 2,
     pages(pdf2) + ' pages'
+  );
+  // a book page: the text, and the commentaries printed beside it, each with its own edition
+  await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
+  await page.waitForFunction(() => /Rashi on Genesis: \S.*/.test(document.getElementById('printSource')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  const hidden = await page.evaluate(() => !document.getElementById('printSource')?.getClientRects().length);
+  await page.emulateMedia({ media: 'print' });
+  const bk = await page.evaluate(() => {
+    const e = document.getElementById('printSource');
+    return { text: e ? e.textContent : '', shown: !!e && e.getClientRects().length > 0 };
+  });
+  ok(
+    'a printed book page credits the Hebrew, the English, Onkelos and Rashi with their licences and the address',
+    bk.shown && hidden && /^Bereishis 1\. Hebrew: .*\(CC-BY-SA\)\. English: .*Public Domain.*Onkelos Genesis: .*\(CC.*Rashi on Genesis: .*\(CC.*ref=1$/.test(bk.text),
+    JSON.stringify(bk)
   );
   await ctx.close();
 } finally {

@@ -1349,7 +1349,7 @@
     savePrefs();
     renderCats();
   }
-  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill near the top says whats being marked + has a stop button
+  // while a chip is armed word taps mark words instead of showing the translation (easy to miss) so a pill above the bottom bars says whats being marked + has a stop button
   function updateMarkingPill() {
     var pill = $('markingPill'),
       cat = prefs.activeCat && catById(prefs.activeCat);
@@ -1359,6 +1359,7 @@
     if (!cat) return;
     $('markingName').textContent = cat.label;
     $('markingChip').style.background = cat.color;
+    placeAmudBar();
   }
   if ($('markingStop'))
     $('markingStop').addEventListener('click', function () {
@@ -3380,18 +3381,21 @@
 
   // phone: the amud buttons float just above whatever bottom bar is showing, and the strip grows + shrinks w/ each phrase, so this watches its real size instead of a fixed offset
   function placeAmudBar() {
-    var bar = $('mobileAmud');
-    if (!bar || getComputedStyle(bar).display === 'none') return;
-    var top = window.innerHeight;
+    var bar = $('mobileAmud'),
+      top = window.innerHeight,
+      rootStyle = document.documentElement.style;
     [R.xlation, R.markbar].forEach(function (n) {
       if (!n || n.style.display === 'none' || getComputedStyle(n).visibility === 'hidden') return;
       var r = n.getBoundingClientRect();
       if (r.height) top = Math.min(top, r.top);
     });
-    document.documentElement.style.setProperty(
-      '--amud-bar-bottom',
-      Math.max(8, Math.round(window.innerHeight - top + 8)) + 'px'
-    );
+    var free = Math.max(8, Math.round(window.innerHeight - top + 8));
+    if (bar && getComputedStyle(bar).display !== 'none') {
+      rootStyle.setProperty('--amud-bar-bottom', free + 'px');
+      free += bar.offsetHeight;
+    }
+    // the marking pill goes above all of them, so it covers neither the heading nor the tabs
+    rootStyle.setProperty('--pill-bottom', free + 'px');
   }
   if (window.ResizeObserver) {
     var barWatch = new ResizeObserver(placeAmudBar);
@@ -3676,7 +3680,7 @@
     tool('Share', function () {
       var data = {
         title: block.ref,
-        text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref,
+        text: (block.en ? block.he + '\n' + block.en : block.he) + '\n— ' + block.ref + (block.en && block.license ? '\nEnglish: ' + block.license : ''),
         url: new URL(block.url, location.href).href,
       };
       if (navigator.share)

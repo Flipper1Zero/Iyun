@@ -1437,3 +1437,45 @@ body.iy .ss-flash {
 }
 .chz-edit :is(input, textarea) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; }
 .page-main .bookmark-list { list-style: none; padding: 0; }
+/* a group of fields in the study tools: the site's own line and room between the rows */
+.page-main fieldset {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 6px 16px 16px;
+  border: 1px solid var(--line, #d8d0bd);
+  border-radius: 8px;
+}
+.page-main fieldset legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.cd-answer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.cd-answer > * {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+.page-main :is(input, textarea)::placeholder {
+  color: var(--muted, #5f6775);
+  opacity: 1;
+}
+/* a row of buttons wraps in line, with room between the rows */
+.page-main p:has(> .btn + .btn) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.page-main p:has(> .btn + .btn)[hidden] {
+  display: none;
+}
+body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
+  margin-inline: 0;
+}
