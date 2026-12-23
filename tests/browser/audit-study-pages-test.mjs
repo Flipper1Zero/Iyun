@@ -318,13 +318,15 @@ await part('Compare: the site’s own names', async () => {
     await page.goto(BASE + '/compare.html');
     await page.waitForSelector('#titleList option', { state: 'attached' });
     await page.fill('#pickTitle', name);
-    await page.press('#pickTitle', 'Enter');
+    // Safari gives the first Enter to its own open list of suggestions, so the button is pressed for a name that is on the list
+    if (name === 'Rashi on Bereishis') await page.click('#pick button');
+    else await page.press('#pickTitle', 'Enter');
     ok(name + ' opens Rashi on Genesis', await got(page.waitForFunction(() => /name=Rashi%20on%20Genesis/.test(document.getElementById('frameB').getAttribute('src') || ''), null, { timeout: 3000 })), await page.textContent('#pickMsg'));
   }
   await page.goto(BASE + '/compare.html');
   await page.waitForSelector('#titleList option', { state: 'attached' });
   await page.fill('#pickTitle', 'Shabbos');
-  await page.press('#pickTitle', 'Enter');
+  await page.click('#pick button');
   ok('Shabbos opens the daf', await got(page.waitForFunction(() => /^gemara\.html\?tractate=Shabbat/.test(document.getElementById('frameB').getAttribute('src') || ''), null, { timeout: 3000 })));
   await ctx.close();
 });
