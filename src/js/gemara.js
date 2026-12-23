@@ -44,7 +44,9 @@
       searchScope: 'here', // 'here' = open tractate, 'all' = every tractate
     },
     readStored(LS_PREF)
-  );
+  );  // day, sepia or night picked on any page of the site is what the daf opens in
+  prefs.theme = window.IYUN_SHELL?.readerTheme() || prefs.theme;
+
   prefs.activeCat = null; // a saved marking color shouldn't be active on reload
   // cx-04: the map button now turns the argument colours off as well as the toolbar, so someone who already made their own marks keeps seeing them the first time
   if (prefs.svtToggle !== 1) {
@@ -2556,6 +2558,7 @@
   });
   R.theme.addEventListener('change', function () {
     prefs.theme = R.theme.value;
+    window.IYUN_SHELL?.pickReaderTheme(prefs.theme);
     document.documentElement.setAttribute('data-theme', prefs.theme);
     savePrefs();
   });
