@@ -517,6 +517,8 @@ jobs:
         run: npm run test:traditional-layout
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
+      - name: Search on the daf in Hebrew, a chapter opening mid-amud, readable type on narrow screens, amud totals
+        run: npm run test:audit-reader
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

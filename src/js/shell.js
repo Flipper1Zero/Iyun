@@ -35,15 +35,16 @@
   var CHROMELESS = !!(document.currentScript && document.currentScript.dataset.chrome === 'none');
   // Apply the initial reading layout before the text arrives.
   if (document.body?.hasAttribute('data-reader-loading')) {
-    var readerMode = null, barOpen = true;
+    var readerMode = null, offNarrow = false, barOpen = true;
     if (new URLSearchParams(location.search).get('tour') !== '1') {
       try {
         var saved = JSON.parse(localStorage.getItem('iyun.daf.prefs.v4') || '{}') || {};
         readerMode = saved.readingMode;
+        offNarrow = saved.readingOffNarrow === true;
         barOpen = saved.barOpen !== false;
       } catch {}
     }
-    document.body.classList.toggle('reading-mode', readerMode === 'on' || (readerMode !== 'off' && window.innerWidth <= 900));
+    document.body.classList.toggle('reading-mode', readerMode === 'on' || (window.innerWidth <= 900 && !(readerMode === 'off' && offNarrow)));
     if (!barOpen) document.body.classList.add('loading-bar-closed');
   }
 

@@ -26,6 +26,14 @@
     index = 0,
     shown = false;
 
+  // a card still being learned comes back in minutes, so the hour is what matters today
+  function comesBack(iso) {
+    var d = new Date(iso);
+    return d.toDateString() === new Date().toDateString()
+      ? 'at ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      : 'on ' + d.toLocaleDateString();
+  }
+  var wake = null;
   function summary() {
     var s = z.stats(),
       bits = [s.due + ' due', s.new + ' new', s.reviewedToday + ' reviewed today'];
@@ -38,16 +46,23 @@
       $('chz-summary').textContent =
         'Nothing is due. ' +
         (s.next
-          ? 'The next card comes back on ' + new Date(s.next).toLocaleDateString() + '.'
+          ? 'The next card comes back ' + comesBack(s.next) + '.'
           : '');
     else $('chz-summary').textContent = bits.join(' · ') + '.';
+    // when that minute comes the line says so without a reload
+    clearTimeout(wake);
+    var wait = s.next ? new Date(s.next) - Date.now() : 0;
+    if (wait > 0 && wait < 864e5)
+      wake = setTimeout(function () {
+        if ($('chz-card').hidden) summary();
+      }, wait + 500);
   }
   function drawCard() {
     var box = $('chz-card');
     if (index >= session.length) {
       box.hidden = true;
       $('chz-summary').textContent = session.length
-        ? 'Done: ' + session.length + (session.length === 1 ? ' card' : ' cards') + ' reviewed.'
+        ? 'Done: ' + session.length + (session.length === 1 ? ' card' : ' cards') + ' reviewed.' + (z.stats().next && !z.stats().due ? ' The next card comes back ' + comesBack(z.stats().next) + '.' : '')
         : 'Nothing to review right now.';
       lists();
       return;
