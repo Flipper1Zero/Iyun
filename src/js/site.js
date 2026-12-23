@@ -526,7 +526,7 @@
         await window.IYUN_LIB.load().catch(() => {});
         if (selected !== book) return;
         const tractate = progress.titleFor(book),
-          total = result.groups.reduce((n, part) => n + part.refs.length, 0);
+          total = new Set(result.groups.flatMap((part) => part.refs)).size; // an amud where one chapter ends and the next opens is listed under both
         panel.sections.before(detailProgress(tractate, total, drawSections));
         updateDetailProgress(tractate);
         if (window.IYUN_PACKS) panel.sections.before(window.IYUN_PACKS.control(tractate));
