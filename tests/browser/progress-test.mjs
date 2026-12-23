@@ -836,7 +836,7 @@ try {
     await page.goto(BASE + '/book.html?name=Genesis&category=Tanakh&ref=45');
     await bookSaved('45');
     await page.goto(BASE + '/index.html');
-    ok('and a book opened after it takes its place', /^book\.html\?name=Genesis/.test((await card.getAttribute('href')) || ''), await card.getAttribute('href'));
+    ok('and a book opened after it takes its place, under its own name on the menu', (await card.getAttribute('href')) === 'book.html?name=Bereishit&category=Tanach&group=Torah&ref=45', await card.getAttribute('href'));
     await context.close();
   }
   // a book link with no category (old note links said tanach) is recorded under the title's own catalog place
