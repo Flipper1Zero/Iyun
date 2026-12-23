@@ -20,7 +20,8 @@ function wav(seconds) {
   b.writeUInt32LE(8000, 24); b.writeUInt32LE(16000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
   const f = path.join(data, 'Parsha.wav'); fs.writeFileSync(f, b); return f;
 }
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+// a Chromium switch; WebKit refuses to start when given it. In WebKit this throwaway context is like a private window, where a recording is kept as bytes
+const browser = await chromium.launch({ args: chromium.name() === 'webkit' ? [] : ['--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
 try {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 850 } })).newPage();
