@@ -13,6 +13,78 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      n.setAttribute(k, attrs[k]);
+    });
+    return n;
+  }
+  function shortLabel(t) {
+    return t.length > 20 ? t.slice(0, 19) + '…' : t;
+  }
+  // draws the linked texts and the shared tags as an svg picture; the list below is the accessible text form
+  function drawVisual(all) {
+    var box = $('jr-map-visual'),
+      graph = J.mapGraph(all),
+      layout = J.mapLayout(graph, 720, 420);
+    box.textContent = '';
+    if (!layout.nodes.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var summary =
+      layout.nodes.length +
+      (layout.nodes.length === 1 ? ' text' : ' texts') +
+      ', ' +
+      layout.edges.length +
+      (layout.edges.length === 1 ? ' connection' : ' connections');
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + layout.width + ' ' + layout.height,
+      role: 'img',
+      'aria-label': 'Knowledge map: ' + summary + ' from your journal links.',
+      focusable: 'false',
+    });
+    var edgeGroup = svgEl('g', { class: 'jr-map-edges' });
+    layout.edges.forEach(function (e) {
+      edgeGroup.appendChild(
+        svgEl('line', {
+          class: 'jr-map-edge',
+          x1: e.x1,
+          y1: e.y1,
+          x2: e.x2,
+          y2: e.y2,
+        })
+      );
+    });
+    svg.appendChild(edgeGroup);
+    layout.nodes.forEach(function (n) {
+      var g = svgEl('g', { class: 'jr-map-node' });
+      var title = svgEl('title');
+      title.textContent =
+        n.label +
+        ': ' +
+        n.count +
+        (n.count === 1 ? ' entry' : ' entries') +
+        (n.tags.length ? '; tags: ' + n.tags.join(', ') : '');
+      g.appendChild(title);
+      g.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: n.r }));
+      var label = svgEl('text', { x: n.x, y: n.y + n.r + 16, 'text-anchor': 'middle' });
+      label.textContent = shortLabel(n.label);
+      g.appendChild(label);
+      var count = svgEl('text', {
+        class: 'jr-map-count',
+        x: n.x,
+        y: n.y + n.r + 31,
+        'text-anchor': 'middle',
+      });
+      count.textContent = String(n.count);
+      g.appendChild(count);
+      svg.appendChild(g);
+    });
+    box.appendChild(svg);
+  }
   function today() {
     var d = new Date();
     return (
@@ -70,6 +142,7 @@
       : 'You have not written anything yet.';
     var map = J.textMap(all),
       mu = $('jr-map');
+    drawVisual(all);
     mu.textContent = '';
     $('jr-map-note').textContent = map.length
       ? ''

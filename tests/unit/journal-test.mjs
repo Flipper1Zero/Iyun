@@ -116,5 +116,64 @@ ok(
     .every((e) => e.link === '' && e.linkLabel === '')
 );
 ok('text export names the linked text', /2026-04-03 · Berakhot 2a/.test(J.toText(J.load(ls))));
+// visual knowledge map graph: linked texts are nodes, a shared learner tag is an edge
+const gm = {};
+const gs = { getItem: (k) => gm[k] ?? null, setItem: (k, v) => (gm[k] = v) };
+J.save(gs, {
+  id: 'g1',
+  date: '2026-04-01',
+  text: 'a',
+  link: 'gemara.html?tractate=Berakhot&daf=2a',
+  linkLabel: 'Berakhot 2a',
+  tags: 'timing, rashi',
+});
+J.save(gs, {
+  id: 'g2',
+  date: '2026-04-02',
+  text: 'b',
+  link: 'book.html?name=Tehillim&category=Tanach&ref=1',
+  linkLabel: 'Tehillim 1',
+  tags: 'timing',
+});
+J.save(gs, {
+  id: 'g3',
+  date: '2026-04-03',
+  text: 'c',
+  link: 'gemara.html?tractate=Shabbat&daf=3a',
+  linkLabel: 'Shabbat 3a',
+  tags: 'kashya',
+});
+J.save(gs, { id: 'g4', date: '2026-04-04', text: 'no link', tags: 'timing' });
+const graph = J.mapGraph(J.load(gs));
+ok(
+  'map graph has one node per linked text with its own tags',
+  graph.nodes.length === 3 &&
+    graph.nodes.find((n) => n.label === 'Berakhot 2a').tags.join() === 'rashi,timing' &&
+    graph.nodes.find((n) => n.label === 'Tehillim 1').tags.join() === 'timing'
+);
+ok(
+  'map graph joins texts that share a tag, once',
+  graph.edges.length === 1 &&
+    graph.edges[0].tags.join() === 'timing' &&
+    new Set([graph.edges[0].a, graph.edges[0].b]).size === 2
+);
+ok('map graph leaves unlinked entries out', graph.nodes.every((n) => n.label !== 'no link'));
+const layout = J.mapLayout(graph, 720, 420);
+ok(
+  'map layout keeps every node inside the map',
+  layout.nodes.length === 3 &&
+    layout.nodes.every((n) => n.x >= 0 && n.x <= 720 && n.y >= 0 && n.y <= 420)
+);
+ok(
+  'map layout edge endpoints sit on their nodes',
+  layout.edges.length === 1 &&
+    layout.edges.every((e) => {
+      const a = layout.nodes.find((n) => n.url === e.a),
+        b = layout.nodes.find((n) => n.url === e.b);
+      return a && b && e.x1 === a.x && e.y1 === a.y && e.x2 === b.x && e.y2 === b.y;
+    })
+);
+ok('map layout is deterministic', JSON.stringify(J.mapLayout(graph, 720, 420)) === JSON.stringify(layout));
+ok('empty graph lays out empty', J.mapLayout({ nodes: [], edges: [] }).nodes.length === 0);
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);
