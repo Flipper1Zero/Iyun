@@ -119,6 +119,8 @@ try {
   await page.click('.shiur-list button:has-text("Open")');
   await page.waitForFunction(() => window.IYUN_SHIUR.player()?.audio.duration > 1);
   await page.waitForTimeout(500);
+  const kept = await page.evaluate(() => new Promise((yes) => { const r = indexedDB.open('iyun-shiurim', 1); r.onsuccess = () => { const q = r.result.transaction('sound').objectStore('sound').getAll(); q.onsuccess = () => yes(q.result.map((x) => (x instanceof Blob ? x.size : x.bytes.byteLength))); }; }));
+  ok('the whole recording is kept, not a part of it', kept.length === 1 && kept[0] > 100000, JSON.stringify(kept));
   ok('after a reload the recording, the place and the fix are still there', (await lit(page)).key === key('15a', 440), JSON.stringify(await lit(page)));
   await page.click('.shiur-bar button:has-text("Fix the place")');
   await page.click('.shiur-bar button:has-text("Undo fix")');
