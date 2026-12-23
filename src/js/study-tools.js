@@ -676,6 +676,34 @@
     });
   }
 
+  // letters only: no vowels, cantillation, quote marks or punctuation, so a word is found however it is pointed
+  function plain(text) {
+    return String(text || '')
+      .normalize('NFD')
+      .replace(/[\u0591-\u05bd\u05bf-\u05c7\u0300-\u036f]/g, '')
+      .replace(/\u05be/g, ' ')
+      .replace(/["'\u05f3\u05f4\u2018-\u201f]/g, '')
+      .replace(/[.,:;?!()[\]\u2013\u2014-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLocaleLowerCase();
+  }
+  function found(texts, query) {
+    return texts.some(function (t) {
+      return plain(t).indexOf(query) >= 0;
+    });
+  }
+  function printed(seg) {
+    if (!seg._range) return '';
+    return reader
+      .tokens()
+      .slice(seg._range[0], seg._range[1] + 1)
+      .map(function (t) {
+        return t.h;
+      })
+      .join(' ');
+  }
+
   // search for passages on this daf, the ai question is added later, once cloud.js reports whether this user can ask it
   function renderChipus() {
     paragraph(
@@ -690,11 +718,12 @@
     // nothing is searched until two characters are typed
     input.addEventListener('input', function () {
       list.replaceChildren();
-      var query = input.value.trim().toLocaleLowerCase();
+      var query = plain(input.value);
       if (query.length < 2) return;
       var passages = reader.daf().translations;
       passages.forEach(function (seg, i) {
-        if ((seg.he + ' ' + seg.en).toLocaleLowerCase().indexOf(query) < 0) return;
+        // the words printed on the daf, then the pointed edition (it writes some abbreviations out), then the English
+        if (!found([printed(seg), seg.he, seg.en], query)) return;
         button(list, i + 1 + '. ' + (seg.en || seg.he).slice(0, 120), function () {
           reader.goSegment(i);
           closeTool();

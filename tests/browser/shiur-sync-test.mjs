@@ -37,8 +37,12 @@ t += 6; const second = t; read(B, 14, 30);
 const LENGTH = Math.ceil(t) + 3, shiur = wav(LENGTH), transcript = path.join(data, 'words.json');
 fs.writeFileSync(transcript, JSON.stringify({ words: heard }));
 
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+// a Chromium switch; WebKit refuses to start when given it
+const browser = await chromium.launch({ args: chromium.name() === 'webkit' ? [] : ['--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
+// the recording is kept in IndexedDB as a file. WebKit refuses to store a file there in a throwaway context (like private browsing), so it gets a profile on disk; the others keep the throwaway one
+let profiles = 0;
+const newContext = (options) => chromium.name() === 'webkit' ? chromium.launchPersistentContext(path.join(data, 'profile-' + ++profiles), options) : browser.newContext(options);
 async function open(ctx, daf = '14b') {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
@@ -53,7 +57,7 @@ const lit = (page) => page.evaluate(() => ({ daf: window.IYUN_READER.daf().dafEn
 const offset = (daf) => (globalThis.window.IYUN_DAFS.find((x) => x.dafEn === daf).mishnah.trim() ? globalThis.window.IYUN_DAFS.find((x) => x.dafEn === daf).mishnah.trim().split(/\s+/).length : 0);
 const key = (daf, i) => 'g' + (i - offset(daf));
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 850 } });
+  const ctx = await newContext({ viewport: { width: 1280, height: 850 } });
   let page = await open(ctx);
   console.log('With a transcript');
   await page.setInputFiles('.shiur-list input[type=file]', shiur);
@@ -115,6 +119,8 @@ try {
   await page.click('.shiur-list button:has-text("Open")');
   await page.waitForFunction(() => window.IYUN_SHIUR.player()?.audio.duration > 1);
   await page.waitForTimeout(500);
+  const kept = await page.evaluate(() => new Promise((yes) => { const r = indexedDB.open('iyun-shiurim', 1); r.onsuccess = () => { const q = r.result.transaction('sound').objectStore('sound').getAll(); q.onsuccess = () => yes(q.result.map((x) => (x instanceof Blob ? x.size : x.bytes.byteLength))); }; }));
+  ok('the whole recording is kept, not a part of it', kept.length === 1 && kept[0] > 100000, JSON.stringify(kept));
   ok('after a reload the recording, the place and the fix are still there', (await lit(page)).key === key('15a', 440), JSON.stringify(await lit(page)));
   await page.click('.shiur-bar button:has-text("Fix the place")');
   await page.click('.shiur-bar button:has-text("Undo fix")');
@@ -133,7 +139,8 @@ try {
   await ctx.close();
 
   console.log('With automatic listening');
-  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  // this half answers /api/listen itself. In WebKit a page under a service worker is out of reach of that, so none is registered there
+  const ctx2 = await newContext({ viewport: { width: 390, height: 844 }, ...(chromium.name() === 'webkit' ? { serviceWorkers: 'block' } : {}) });
   let pieces = 0, fail = true, bytes = 0;
   await ctx2.route('**/api/listen**', async (route) => {
     const q = route.request();

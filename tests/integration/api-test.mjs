@@ -324,6 +324,15 @@ try {
     'my sheets list says which are class-only',
     (await A.call('GET', 'sheets')).json.sheets.some((x) => x.id === csId && x.room_id === room.id)
   );
+  // the report route follows the same access rule as reading (BUG-18)
+  const repOut = await C.call('POST', 'sheets/' + csId + '/report', { reason: 'x' }),
+    repAnon = await new User('anon-rep').call('POST', 'sheets/' + csId + '/report', { reason: 'x' });
+  ok(
+    'a class-only sheet cannot be reported from outside the class, and the refusal says nothing about it',
+    repOut.status === 404 && repAnon.status === 404 && !JSON.stringify([repOut.json, repAnon.json]).includes('Class only'),
+    repOut.status + ' ' + repAnon.status
+  );
+  ok('a class member can report it', (await B.call('POST', 'sheets/' + csId + '/report', { reason: 'x' })).status === 200);
   await A.call('DELETE', 'sheets/' + csId);
 
   // questions on a sheet: the author opts in per sheet, only signed-in readers can ask, each reader sees only their own thread
@@ -1451,6 +1460,13 @@ try {
       JSON.stringify(x.json).slice(0, 120)
     );
     ok('the export has no password hash or salt', !/"(hash|salt)"/.test(JSON.stringify(x.json)));
+    const mine = await B.call('POST', 'sheets', { title: 'export fields', dedication: 'for the export', allowQuestions: true, blocks: [{ type: 'note', text: 'x' }] });
+    const exported = (await B.call('GET', 'account/export')).json.sheets.find((s) => s.id === mine.json.id);
+    ok(
+      'the export of a sheet carries its dedication, class, question and report settings',
+      !!exported && exported.dedication === 'for the export' && exported.allow_questions === 1 && exported.room_id === null && exported.hidden === 0 && exported.report_count === 0,
+      JSON.stringify(exported)
+    );
     ok(
       'signed-out callers get nothing',
       (await new User('anon7').call('GET', 'account/export')).status === 401
