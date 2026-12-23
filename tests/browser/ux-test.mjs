@@ -1237,6 +1237,8 @@ try {
   console.log('Book reader: Control Center, size, tools');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1440, 800);
+    ok('the book opens with the Control Center closed', !(await page.isVisible('#controls')));
+    await page.click('#settingsToggle');
     ok('the Control Center has a Close button', await page.isVisible('#controlsClose'));
     const v = await page.evaluate(() => {
       const s = document.getElementById('size');
@@ -1378,6 +1380,7 @@ try {
   console.log('Book reader remembers its choices');
   {
     const { page, ctx } = await open('/book.html?name=Genesis&category=Tanakh&ref=41', 1200, 800);
+    await page.click('#settingsToggle');
     await page.selectOption('#theme', 'night');
     await page.$eval('#size', (e) => {
       e.value = '40';
