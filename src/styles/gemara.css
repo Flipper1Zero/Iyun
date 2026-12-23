@@ -1082,19 +1082,18 @@ body.control-hidden .markbar {
     --tool-w: calc(min(var(--workspace-tool-width, 340px), 45vw) + 15px);
   }
   body:has(> .tool-panel:not([hidden])) .xlation {
-    left: 20px;
-    right: calc(max(var(--tool-w), var(--strip-end, 0px)) + 20px);
+    /* the far edge stays where it was, only the side of the panel gives way */
+    left: max(20px, calc(50vw - 540px));
+    right: max(calc(max(var(--tool-w), var(--strip-end, 0px)) + 20px), calc(50vw - 540px));
     width: auto;
-    max-width: 1080px;
-    margin-inline: auto;
     transform: none;
   }
   body:not(.control-hidden) {
     --strip-end: var(--control-w, 300px);
   }
   html[data-workspace-side='left'] body:has(> .tool-panel:not([hidden])) .xlation {
-    left: calc(var(--tool-w) + 20px);
-    right: calc(var(--strip-end, 0px) + 20px);
+    left: max(calc(var(--tool-w) + 20px), calc(50vw - 540px));
+    right: max(calc(var(--strip-end, 0px) + 20px), calc(50vw - 540px));
   }
   body:has(> .tool-panel:not([hidden])) .xlation:not(.xlation-expanded) .xl-text {
     -webkit-line-clamp: 6;
@@ -2901,22 +2900,24 @@ body:has(.daf-head) .col-main .w.xl-active[data-cat] {
 }
 
 /* argument map off: the phrase being read is one plain highlight, whatever roles its words have (its ends are rounded by the rules above) */
-.svt-off .w.xl-active {
-  border-radius: 0;
-}
-body.svt-off .w.xl-active[data-cat]:not([data-hl]) {
-  background: var(--reading) !important;
-  background-clip: border-box !important;
-}
-body.svt-off .w.xl-active[data-cat] {
-  border-block: 0;
-}
-body.svt-off .col-main .w.xl-active[data-cue] {
-  text-decoration: none;
-}
-/* and a word the reader highlighted keeps the reader's colour, not the role's */
-body.svt-off .col-main .w[data-cat][data-hl] {
-  background: var(--hl) !important;
+@media screen {
+  .svt-off .w.xl-active {
+    border-radius: 0;
+  }
+  body.svt-off .w.xl-active[data-cat]:not([data-hl]) {
+    background: var(--reading) !important;
+    background-clip: border-box !important;
+  }
+  body.svt-off .w.xl-active[data-cat] {
+    border-block: 0;
+  }
+  body.svt-off .col-main .w.xl-active[data-cue] {
+    text-decoration: none;
+  }
+  /* and a word the reader highlighted keeps the reader's colour, not the role's */
+  body.svt-off .col-main .w[data-cat][data-hl] {
+    background: var(--hl) !important;
+  }
 }
 
 /* Reserve the mobile phrase strip while the text loads. */

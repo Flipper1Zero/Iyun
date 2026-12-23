@@ -133,6 +133,9 @@ try {
     ok(theme + ': map off, the phrase has one look in every range mode', r.off.looks.every((l) => l.length === 1 && l[0] === r.off.plain) && / none /.test(r.off.plain) && !/rgba\(0, 0, 0, 0\)/.test(r.off.plain), JSON.stringify(r.off.looks));
     ok(theme + ': it is rounded at its two ends only', !r.off.inner && r.off.ends[0][0] && r.off.ends[1][1], JSON.stringify(r.off.ends) + r.off.inner);
     ok(theme + ': a marked word elsewhere has no role colour, a personal highlight keeps its own', /^rgba\(0, 0, 0, 0\).* none /.test(r.off.other) && r.off.own === 'rgba(155, 229, 155, 0.8)', r.off.other + ' | ' + r.off.own);
+    const paper = async () => { await page.emulateMedia({ media: 'print' }); const x = await page.evaluate(() => { document.body.classList.add('svt-off'); return [...document.querySelectorAll('#colMain .w[data-cat]')].map((w) => getComputedStyle(w).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)'); }); await page.emulateMedia({ media: 'screen' }); return x; };
+    const ink = await paper();
+    ok(theme + ': on paper there is no highlight at all', !ink.length, ink.join());
     ok(theme + ': map on, the roles still show inside it', r.on.role !== r.on.plain && r.on.line === 'underline', JSON.stringify(r.on));
     await done(page);
   }
