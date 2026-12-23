@@ -1375,6 +1375,8 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     if (exact[key(s)]) return exact[key(s)];
     var prefix = /^(Mishnah|Tosefta|Jerusalem Talmud|Talmud Yerushalmi) (.+)$/.exec(s);
     if (prefix) return (prefix[1] === 'Jerusalem Talmud' || prefix[1] === 'Talmud Yerushalmi' ? 'Yerushalmi' : prefix[1]) + ' ' + title(prefix[2]);
+    // the Rif's volumes are stored as Rif Berakhot, without the word on
+    if (/^Rif [A-Z]/.test(s)) return 'Rif on ' + title(s.slice(4));
     var on = s.indexOf(' on ');
     if (on >= 0) return title(s.slice(0,on)) + ' on ' + title(s.slice(on+4));
     return s;

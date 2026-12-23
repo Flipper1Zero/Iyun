@@ -69,6 +69,14 @@ try {
   await check('a title that ends in a number is still found by it', 'Radbaz Volume 1', has('Teshuvot HaRadbaz Volume 1'));
   await check('Rambam leads with the Mishneh Torah', 'Rambam', (r) => r.books[0]?.t.startsWith('Mishneh Torah') && r.books.length > 5);
   await check('no book is listed twice', 'Sefer Yetzirah', (r) => r.books.length > 1 && r.books.filter((x) => /Gra Version/.test(x.t)).length === 1);
+  // the recorded search cases that still fell short
+  const first = (name) => (r) => r.books[0]?.t.startsWith(name);
+  for (const [q, name] of [['Rosh Berachos', 'Rosh on Berachos'], ['Rif Berachos', 'Rif on Berachos'], ['Rif on Shabbos', 'Rif on Shabbos'], ['Rashba Kesubos', 'Rashba on Kesubos'], ['Hilkhot Teshuvah', 'Hilchos Teshuvah'], ['Megillas Esther', 'Esther'], ['מגילת אסתר', 'Esther'], ['רש"י', 'Rashi']])
+    await check(q + ' lists ' + name + ' first', q, first(name));
+  await check('a commentator beside the daf is named in the same spelling', 'Tosafos Berachos 2a', to('Tosafos on Berachos 2a', /tractate=Berakhot&daf=2a/));
+  await check('a daf past the end names the tractate as everywhere else', 'Berachos 64b', (r) => /^Open Berachos 2a/.test(r.go[0]?.t || ''));
+  await check('a daf of Shekalim leads to the Yerushalmi', 'Shekalim 2a', (r) => /^Shekalim/.test(r.go[0]?.t || '') && /Yerushalmi/.test(decodeURIComponent(r.go[0].u)));
+  await check('a Mishnah of Shekalim is not taken for a daf', 'Shekalim 1:1', (r) => r.books.length > 1 && !r.go.some((x) => /^Shekalim \(Talmud Yerushalmi\)$/.test(x.t)));
   await check('one letter asks for more', 'א', (r) => !r.books.length && /two letters/.test(r.hint));
 } finally {
   await b.close();
