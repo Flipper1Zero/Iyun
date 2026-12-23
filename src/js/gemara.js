@@ -3368,7 +3368,10 @@
   if (window.ResizeObserver) {
     var barWatch = new ResizeObserver(placeAmudBar);
     barWatch.observe(R.xlation);
-    new ResizeObserver(fitStrip).observe(R.xlText); // an open tool panel makes the strip narrower
+    // an open tool panel makes the strip narrower. in the next frame, since showing More changes the width being watched
+    new ResizeObserver(function () {
+      requestAnimationFrame(fitStrip);
+    }).observe(R.xlText);
     barWatch.observe(R.markbar);
   }
   window.addEventListener('resize', placeAmudBar);
