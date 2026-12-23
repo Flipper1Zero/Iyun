@@ -1,4 +1,4 @@
-// word lab page (lrn-02): the words saved from the dictionary, with the chosen meaning, the learner own wording and note, the place each was met, and cards made in chazarah
+// word lab page (lrn-02): the words saved in my words, with the chosen meaning, the learner own wording and note, the place each was met, and cards made in chazarah
 (function () {
   'use strict';
   var W = window.IYUN_WORDS,
@@ -52,7 +52,7 @@
         (shown.length === 1 ? ' word' : ' words') +
         (shown.length !== all.length ? ' of ' + all.length : '') +
         '.'
-      : 'No saved words yet. Tap a word in the reader, then choose Save this meaning.';
+      : 'No saved words yet. In My words on the Notes page, write a word and its meaning, then press “Save word”.';
     shown.forEach(function (w) {
       var li = el('li', 'card');
       var h = el('div', 'word-head');
@@ -70,7 +70,7 @@
       }
       if (w.exact === false) h.append(el('span', 'small', ' · closest match, check it fits'));
       li.append(h);
-      li.append(el('p', 'small', 'Dictionary: ' + (w.def || 'no meaning saved')));
+      if (w.def || !w.gloss) li.append(el('p', 'small', 'Dictionary: ' + (w.def || 'no meaning saved')));
       if (w.gloss) li.append(el('p', 'small', 'My meaning: ' + w.gloss));
       if (w.note) li.append(el('p', 'small', 'Note: ' + w.note));
       if (w.source && (w.source.url || w.source.label)) {
@@ -158,7 +158,7 @@
     n.setAttribute('aria-label', 'Note on ' + w.head);
     n.setAttribute('dir', 'auto');
     box.append(
-      el('p', 'small', 'Your own wording of the meaning (the dictionary text stays as it is):'),
+      el('p', 'small', 'Your own wording of the meaning' + (w.def ? ' (the dictionary text stays as it is)' : '') + ':'),
       g,
       el('p', 'small', 'Note:'),
       n,

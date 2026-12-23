@@ -64,6 +64,28 @@
     }
     return at(id);
   };
+  // the category, group and menu name a library title is listed under ("Mishnah Berakhot" -> Mishnah, Zeraim, Brachot), so a link made from a stored title is the one the library itself uses. needs the names list and the catalog, null when either is missing or the title is on no menu
+  let places = null;
+  lib.catalogPlace = function (title) {
+    const s = lib.names,
+      catalog = window.IYUN_CATALOG;
+    if (!s || !catalog) return null;
+    if (!places) {
+      places = new Map();
+      const put = (category, group, name) => {
+        const hit = s.names[lib.queryFor(category, name)],
+          own = lib.queryFor(category, name),
+          full = hit && !hit.missing ? hit.title : s.books[own] ? own : s.books[name] ? name : '';
+        if (full && !places.has(full)) places.set(full, { category, group, name });
+      };
+      for (const category in catalog) for (const g of catalog[category]) g.books.forEach((name) => put(category, g.group, name));
+      for (const [key, kids] of Object.entries(window.IYUN_DIRECTORIES || {})) {
+        const [category, group] = key.split('|');
+        kids.forEach((name) => put(category, group, name));
+      }
+    }
+    return places.get(title) || null;
+  };
   // -> {title} | {collection:true,children:[...]} | null
   lib.resolve = async function (category, name) {
     const s = await lib.load(),
