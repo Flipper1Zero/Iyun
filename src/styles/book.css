@@ -290,6 +290,13 @@ button {
 .controls label:has(input[type='checkbox']) {
   flex-direction: row;
 }
+.controls select {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
 .controls input[type='range'] {
   width: 100%;
 }
