@@ -82,8 +82,12 @@
       else BY_KEY[latinKey(alias)] = t[0];
     });
   });
+  // short forms are matched whole: the key below folds doubled letters, so BB would become B
+  var SHORT = { bk: 'Bava Kamma', bm: 'Bava Metzia', bb: 'Bava Batra', rh: 'Rosh Hashanah', mk: 'Moed Katan', az: 'Avodah Zarah' };
   function resolveTractate(name) {
     if (!name) return null;
+    var short = SHORT[String(name).trim().replace(/[.']/g, '').toLowerCase()];
+    if (short) return short;
     if (/[\u05D0-\u05EA]/.test(name)) return BY_KEY['he:' + hebrewKey(name)] || null;
     var key = latinKey(name);
     return key ? BY_KEY[key] || null : null;
