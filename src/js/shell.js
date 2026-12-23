@@ -614,7 +614,7 @@
         'Appearance',
         select('setTheme', [
           ['blue', 'Blue'],
-          ['sepia', 'Warm paper'],
+          ['sepia', 'Sepia'],
           ['light', 'Light'],
           ['night', 'Night'],
         ])
