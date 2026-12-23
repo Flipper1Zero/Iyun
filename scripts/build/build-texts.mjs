@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { tidyEnglish } from './tidy-en.mjs';
 import { collapseRepeatedMarks } from '../lib/hebrew-marks.mjs';
-import { stripHtmlResidue, stripFootnotes } from '../lib/text-residue.mjs';
+import { stripHtmlResidue, stripFootnotes, stripStuckNoteNumbers } from '../lib/text-residue.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -113,6 +113,7 @@ function clean(s) {
     )
   );
 }
+const mapStrings = (v, f) => (Array.isArray(v) ? v.map((x) => mapStrings(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mapStrings(x, f)])) : f(v));
 // cleans every string in a nested text structure, keeping its shape
 function cleanAll(v) {
   if (typeof v === 'string') return clean(v);
@@ -573,7 +574,7 @@ async function buildBook(title) {
   await loadHebrew(entry, rec);
   const english = await pickEnglish(entry, rec.he);
   if (english) {
-    rec.en = english.text;
+    rec.en = /Guggenheimer/.test(english.v?.title || '') ? mapStrings(english.text, stripStuckNoteNumbers) : english.text;
     rec.enV = english.v;
     if (!rec.heTitle) rec.heTitle = english.heTitle;
   }
