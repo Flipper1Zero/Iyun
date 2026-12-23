@@ -72,7 +72,7 @@
         title="Jump to a daf (j)"
         aria-controls="dafJump"
       >
-        <span class="top-daf-name" id="topDafName"></span>
+        <span class="top-daf-name" id="topDafName">Loading…</span>
         <span id="mobileAmudLabel"></span>
         <span class="visually-hidden">, jump to a daf</span>
         <span class="top-daf-caret" aria-hidden="true">▾</span>
@@ -277,7 +277,7 @@
           <button class="rail-chev" id="railPrev" title="Previous amud" aria-label="Previous amud">
             ▲
           </button>
-          <span class="rail-daf" id="railDaf">2a</span>
+          <span class="rail-daf" id="railDaf"></span>
           <button class="rail-chev" id="railNext" title="Next amud" aria-label="Next amud">
             ▼
           </button>
@@ -407,7 +407,7 @@
           </div>
           <p class="hint" id="dafHint">Berakhot: more dapim load from the same open source.</p>
           <p class="hint" id="annotationHint" aria-live="polite"></p>
-          <button class="nav-btn" id="exportMarkup" type="button">
+          <button class="nav-btn" id="exportMarkup" type="button" hidden>
             Download this daf’s markup draft
           </button>
         </section>

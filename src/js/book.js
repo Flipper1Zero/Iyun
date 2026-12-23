@@ -476,7 +476,9 @@
   }
 
   function recordBookVisit(segment) {
-    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:displayName,category,group,ref:section,segment,at:Date.now()});
+    // one book can be opened by several names and categories, the menu's own keeps one line for it in the recent list
+    const place = lib.catalogPlace(canonical) || { name: displayName, category, group };
+    window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:place.name,category:place.category,group:place.group,ref:section,segment,at:Date.now()});
   }
   // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function goSegment(i, broadcast = true) {

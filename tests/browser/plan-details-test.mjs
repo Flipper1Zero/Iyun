@@ -86,6 +86,52 @@ try {
   }
   ok('Hebrew alone claims no translation', !/English:/.test(await copy('', 0, 'Copy selection')));
 
+  // names and titles
+  const title = () => page.title();
+  ok('the tab names the daf', (await title()) === 'Berachos 2a · Iyun', await title());
+  ok('the markup download is not offered to someone who marked nothing', await page.$eval('#exportMarkup', (b) => b.hidden && !b.offsetParent));
+  const key = await page.$eval('#colMain .w', (w) => w.dataset.key);
+  await page.evaluate((key) => {
+    const all = JSON.parse(localStorage.getItem('iyun.daf.marks.v4') || '{}'),
+      id = Object.values(window.IYUN_DAFS)[0].id;
+    all[id] = Object.assign({}, all[id], { [key]: null });
+    localStorage.setItem('iyun.daf.marks.v4', JSON.stringify(all));
+  }, key);
+  await page.reload();
+  await page.waitForSelector('#colMain .w');
+  ok('it is offered once they have', !(await page.$eval('#exportMarkup', (b) => b.hidden)));
+  await page.$eval('#exportMarkup', (b) => b.click());
+  const hint = await page.textContent('#annotationHint'),
+    word = (await page.textContent('#colMain .w')).trim();
+  ok('and its message names the word, not an internal id', hint.includes(word) && !/first: |\b[mg]\d+\b/.test(hint), hint);
+  let let_through;
+  const held = new Promise((r) => (let_through = r));
+  await page.route('**/texts/daf/**', async (r) => (await held, r.continue()));
+  await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=40a', { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(400);
+  ok('while a daf loads nothing says 2a and the picker has a name', (await page.textContent('#railDaf')) === '' && /Loading|Shabbos/.test(await page.textContent('#jumpBtn')));
+  let_through();
+  await page.waitForFunction(() => document.title === 'Shabbos 40a · Iyun', null, { timeout: 15000 }).catch(() => {});
+  ok('then the tab names it', (await title()) === 'Shabbos 40a · Iyun', await title());
+  await page.unroute('**/texts/daf/**');
+
+  if (fs.existsSync(path.join(root, 'texts/names.json'))) {
+    await page.evaluate(() => localStorage.removeItem('iyun.reading-history.v1'));
+    for (const q of ['name=Berakhot&category=Mishnah&ref=1', 'name=Mishnah%20Berakhot&category=Tanach&ref=1', 'name=Mishnah%20Berakhot&category=Library&ref=1']) {
+      await page.goto(BASE + '/book.html?' + q);
+      await page.waitForFunction(() => window.IYUN_PROGRESS.history().length && Date.now() - window.IYUN_PROGRESS.history()[0].at < 3000 && / 1 · Iyun/.test(document.title));
+      await page.waitForTimeout(200);
+    }
+    const list = await page.evaluate(() => window.IYUN_PROGRESS.history());
+    ok('one Mishnah chapter opened three ways is one line in the recent list', list.length === 1 && list[0].category === 'Mishnah', JSON.stringify(list));
+    await page.goto(BASE + '/index.html#search');
+    await page.fill('#searchInput', 'Shekalim');
+    const rows = () => page.evaluate(() => [...document.querySelectorAll('#searchResults [aria-label="Books"] a')].map((a) => a.textContent));
+    await page.waitForFunction(() => /שקלים/.test(document.getElementById('searchResults').textContent)).catch(() => {});
+    const he = await rows();
+    ok('the Mishnah and Tosefta of Shekalim have their own Hebrew names', he.some((t) => /משנה שקלים/.test(t)) && he.some((t) => /תוספתא שקלים/.test(t)), JSON.stringify(he));
+  }
+
   for (const [w, h] of [[1280, 800], [390, 800], [390, 420]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto(BASE + '/write.html');

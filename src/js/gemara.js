@@ -174,6 +174,17 @@
   }
   function saveMarks() {
     writeStored(LS_MARK, allMarks);
+    offerExport();
+  }
+  // the draft download is for a reader who has marked this daf; for anyone else it only led to a message about unmarked words
+  function offerExport() {
+    var b = $('exportMarkup'),
+      mk = currentMarks(),
+      seeded = mk.__seeded || {};
+    if (b)
+      b.hidden = !Object.keys(mk).some(function (k) {
+        return k.slice(0, 2) !== '__' && mk[k] !== seeded[k];
+      });
   }
   function $(id) {
     return document.getElementById(id);
@@ -1404,6 +1415,11 @@
       URL.revokeObjectURL(url);
     }, 1000);
   }
+  // a word as it is printed, for messages; its key means nothing to a reader
+  function wordText(key) {
+    var w = R.colMain.querySelector('.w[data-key="' + key + '"]');
+    return w ? '“' + w.textContent.trim() + '”' : 'in the chapter heading';
+  }
   // downloads the reader's own marking as a draft annotation file for review
   function exportMarkup() {
     var collected = marksToRanges(),
@@ -1413,9 +1429,9 @@
       $('annotationHint').textContent =
         'Mark every word before exporting a complete draft. Missing: ' +
         missing.length +
-        ' words (first: ' +
-        missing[0] +
-        ').';
+        ' words. The first is ' +
+        wordText(missing[0]) +
+        '.';
       return;
     }
     var defaults = DEFMARKS[D.id];
@@ -2054,9 +2070,12 @@
   });
 
   function updateNav() {
+    offerExport();
     if (R.railDaf) R.railDaf.textContent = D.dafEn;
     if (R.mobileAmudLabel) R.mobileAmudLabel.textContent = D.dafEn;
-    if ($('topDafName')) $('topDafName').textContent = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
+    var shown = window.IYUN_DISPLAY?.title(currentTractate()) || currentTractate();
+    if ($('topDafName')) $('topDafName').textContent = shown;
+    document.title = shown + ' ' + D.dafEn + ' · Iyun';
     if (R.dafPicker) R.dafPicker.value = D.id;
     var first = curIdx === 0,
       last = curIdx === DAFS.length - 1;
