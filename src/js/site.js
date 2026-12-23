@@ -412,7 +412,7 @@
     return { detail, edition, sections, note };
   }
   // one heading and its grid of links, a directory entry links to whole books, otherwise to sections of this book, in a tractate the learned amudim are marked, and in checklist mode the cells turn into buttons that mark an amud learned (or not) instead of opening it
-  function sectionBlock(part, book, group, directory, checklist, he) {
+  function sectionBlock(part, book, group, directory, checklist, he, named) {
     const block = document.createElement('section');
     block.className = 'detail-section';
     const h = document.createElement('h3');
@@ -443,7 +443,10 @@
         if (learned) cell.setAttribute('aria-label', ref + ', learned');
       }
       if (directory) window.IYUN_NAV.fillVolume(cell, ref, book, he);
-      else cell.textContent = ref;
+      else {
+        const chapter = named ? window.IYUN_LIB.chapterOf(named, part.refs, ref) : 0;
+        cell.textContent = chapter ? 'Ch. ' + chapter : ref;
+      }
       cell.classList.toggle('learned', learned);
       grid.append(cell);
     });
@@ -517,7 +520,7 @@
       const drawSections = (checklist) =>
         panel.sections.replaceChildren(
           ...result.groups.map((part) =>
-            sectionBlock(part, book, group, result.directory, checklist, result.he)
+            sectionBlock(part, book, group, result.directory, checklist, result.he, result.canonical)
           )
         );
       drawSections(false);

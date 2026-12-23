@@ -24,11 +24,16 @@
     e.textContent = text;
     e.classList.toggle('is-bad', !!bad);
   }
+  function answered() {
+    $('acctWait').hidden = true;
+  }
   if (!C) {
+    answered();
     $('acctSignedOut').hidden = false;
     return;
   }
   C.ready.then(function (c) {
+    answered();
     if (!c || !c.available || !c.user) {
       $('acctSignedOut').hidden = false;
       return;
