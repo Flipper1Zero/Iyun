@@ -525,6 +525,8 @@ jobs:
         run: npm run test:audit-signin-theme
       - name: Study pages (cards edited, deleted and undone, My words, bookmarks list, note names, lesson undo, present text size, new group, compare titles)
         run: npm run test:audit-study-pages
+      - name: Home card sides, verb page names, theme names, the book opens on its text
+        run: npm run test:audit-pages
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

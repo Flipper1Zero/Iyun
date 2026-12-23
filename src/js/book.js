@@ -592,7 +592,8 @@
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
   };
   // under 1150px the control center floats over the text, so it starts closed there (reader sees the text and the sheet button first)
-  if (window.matchMedia('(max-width: 1150px)').matches) $('controls').hidden = true;
+  // the text comes first: the panel opens when it is asked for, as in the daf reader
+  $('controls').hidden = true;
   function syncSettingsButton() {
     $('settingsToggle').setAttribute('aria-expanded', String(!$('controls').hidden));
     // the floating apps button moves out from in front of the panel while it is open (see book.css)
