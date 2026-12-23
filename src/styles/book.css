@@ -158,6 +158,12 @@ button {
   min-height: calc(100vh - var(--top-h));
   padding-bottom: max(120px, var(--strip-space, 0px));
 }
+/* with the panel closed its column goes to the text */
+@media (min-width: 1151px) {
+  .book-shell:has(> .controls[hidden]) {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
 .sections,
 .controls {
   background: var(--panel);
@@ -328,7 +334,7 @@ button {
   bottom: 15px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1030px, calc(100% - 130px));
+  width: min(1030px, calc(100% - 150px));
   min-height: 60px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -821,7 +827,12 @@ button {
 /* beside the docked control center, not on top of its text */
 @media (min-width: 1151px) {
   body.controls-open .apps-fab {
-    right: calc(260px + 16px);
+    right: calc(260px + 16px + max(0px, (100vw - 1700px) / 2));
+  }
+  /* the translation strip stays over the text, clear of an open side panel and of the apps button beside it */
+  body.controls-open .translation-strip {
+    left: calc((100% - 260px) / 2);
+    width: min(1030px, calc(100% - 260px - 150px));
   }
 }
 .reader-tools button,
@@ -839,6 +850,11 @@ button {
   body.comment-open .apps-fab,
   body.comment-open.controls-open .apps-fab {
     right: calc(380px + 16px);
+  }
+  body.comment-open .translation-strip,
+  body.comment-open.controls-open .translation-strip {
+    left: calc((100% - 380px) / 2);
+    width: min(1030px, calc(100% - 380px - 150px));
   }
 }
 /* on a phone the floating apps button sat on top of the reading text: smaller and half faded until it is touched or focused */
