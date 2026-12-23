@@ -199,14 +199,16 @@ try {
   // rows show the reader's display names (bereishis, shemos), the catalog keys stay bereishit, shemot
   ok('"chumash" lists the five books of the Torah in order', JSON.stringify(chumash.slice(0, 5)) === JSON.stringify(['Bereishis', 'Shemos', 'Vayikra', 'Bamidbar', 'Devarim']), JSON.stringify(chumash));
   ok('"onkelos" finds the Torah books it is read in', (await firstBook('onkelos'))[0] === 'Bereishis');
+  for (const q of ['avot de rabbi natan', "avos d'rabbi nosson", 'אבות דרבי נתן'])
+    ok('"' + q + '" finds Avot D’Rabbi Natan', (await firstBook(q))[0] === "Avot D'Rabbi Natan");
   // a basic work the library lacks says so in one line, with no unrelated books (ml-52)
-  for (const q of ['chovos halevavos', 'chofetz chaim']) {
+  for (const q of ['chovos halevavos', 'chofetz chaim', 'igros moshe', 'minchat chinuch', 'ketzos']) {
     await search(q);
     await page.waitForTimeout(1500);
     const line = await page.$eval('#searchResults [role=group][aria-label="Not in the library"]', (g) => g.innerText).catch(() => '');
     ok('"' + q + '" says it is not in the library yet', /not in the library yet/.test(line), line);
     const rows = await page.$$eval('#searchResults [role=group][aria-label=Books] [role=option]', (a) => a.map((x) => x.innerText.split('\n')[0]));
-    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot/.test(t)), JSON.stringify(rows));
+    ok('"' + q + '" shows only books about it', rows.every((t) => /Chafetz Chaim|Chovot|Igros|Minchas Chinuch|Ketzos/.test(t)), JSON.stringify(rows));
   }
   for (const [q, href] of [
     ['rambam teshuva 3', 'book.html?name=Mishneh%20Torah%2C%20Repentance&category=Library&group=&ref=3'],

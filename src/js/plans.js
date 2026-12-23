@@ -35,6 +35,15 @@
     var m = /^(\d+)([ab])$/.exec(label || '');
     return m && +m[1] >= 2 ? (+m[1] - 2) * 2 + (m[2] === 'b' ? 1 : 0) : -1;
   }
+  // every tractate opens on 2a except tamid, which runs on from the ones printed before it
+  var FIRST = { Tamid: '25b' };
+  function firstOf(tractate) {
+    return FIRST[tractate] || '2a';
+  }
+  // the number after the tractate's last amud
+  function endOf(p, total) {
+    return indexOf(firstOf(p.tractate)) + total;
+  }
   function clean(p, total) {
     if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
     var perDay = Math.floor(Number(p.perDay));
@@ -43,7 +52,8 @@
     if (!isDate(p.start)) return null;
     if (!(perDay >= 1 && perDay <= MAX_PER_DAY)) return null;
     var from = indexOf(p.from || '2a');
-    if (from < 0 || (total && from >= total)) return null;
+    if (from < 0 || (total && from >= endOf(p, total))) return null;
+    from = Math.max(from, indexOf(firstOf(p.tractate)));
     return {
       id: p.id,
       name: String(p.name || '').slice(0, NAME_MAX),
@@ -81,7 +91,7 @@
     if (day < a || !studyDay(p, day)) return null;
     var k = studyDaysThrough(p, day) - 1,
       first = indexOf(p.from) + k * p.perDay,
-      end = total;
+      end = endOf(p, total);
     if (first >= end) return null;
     var last = Math.min(first + p.perDay, end) - 1;
     return { first: labelOf(first), last: labelOf(last), count: last - first + 1 };
@@ -90,7 +100,7 @@
   function siyumDate(p, total) {
     p = clean(p, total);
     if (!p) return null;
-    var left = total - indexOf(p.from),
+    var left = endOf(p, total) - indexOf(p.from),
       days = Math.ceil(left / p.perDay),
       day = dayNumber(p.start),
       seen = 0;
@@ -105,19 +115,20 @@
     p = clean(p, total);
     if (!p) return null;
     var from = indexOf(p.from),
+      end = endOf(p, total),
       day = dayNumber(date),
       due = 0;
     // today's own portion is not owed until the day is over
     if (day > dayNumber(p.start))
-      due = Math.min(studyDaysThrough(p, day - 1) * p.perDay, total - from);
+      due = Math.min(studyDaysThrough(p, day - 1) * p.perDay, end - from);
     var seen = new Set();
     (Array.isArray(learned) ? learned : []).forEach(function (l) {
       var i = indexOf(l);
-      if (i >= from && i < total) seen.add(i);
+      if (i >= from && i < end) seen.add(i);
     });
     var done = seen.size;
-    var left = total - from - done;
-    var today = day < dayNumber(p.start) ? 0 : Math.min(studyDaysThrough(p, day) * p.perDay, total - from);
+    var left = end - from - done;
+    var today = day < dayNumber(p.start) ? 0 : Math.min(studyDaysThrough(p, day) * p.perDay, end - from);
     var ahead = done < due ? done - due : Math.max(0, done - today);
     return { due: due, done: done, left: left, ahead: ahead };
   }
@@ -156,8 +167,8 @@
   function problem(p, total) {
     var from = indexOf(p.from || '2a');
     if (from < 0) return { field: 'from', why: 'Write the start as a daf and its side, such as 2a or 15b.' };
-    if (total && from >= total)
-      return { field: 'from', why: 'This tractate ends at ' + labelOf(total - 1) + '. Choose an earlier start.' };
+    if (total && from >= endOf(p, total))
+      return { field: 'from', why: 'This tractate ends at ' + labelOf(endOf(p, total) - 1) + '. Choose an earlier start.' };
     if (!isDate(p.start)) return { field: 'start', why: 'Choose the day to start.' };
     return { field: '', why: 'The plan is not complete. Check the start amud and the date.' };
   }
@@ -202,6 +213,7 @@
     isDate: isDate,
     labelOf: labelOf,
     indexOf: indexOf,
+    firstOf: firstOf,
     clean: clean,
     portionOn: portionOn,
     siyumDate: siyumDate,

@@ -151,6 +151,12 @@
       o.value = t.name;
       sel.appendChild(o);
     });
+    // the start follows the tractate, unless the learner has written another one
+    sel.addEventListener('change', function () {
+      var from = $('pl-from');
+      if (from.dataset.first === undefined ? from.value === '2a' : from.value === from.dataset.first) from.value = P.firstOf(sel.value);
+      from.dataset.first = P.firstOf(sel.value);
+    });
     var pace = $('pl-pace');
     for (var i = 1; i <= P.MAX_PER_DAY; i++) {
       var o = el('option', null, String(i));

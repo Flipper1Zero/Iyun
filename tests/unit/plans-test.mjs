@@ -98,6 +98,41 @@ for (let i = 0; i < 30; i++) P.add(st, { ...plan, id: 'p' + i }, total);
 ok('at most twenty plans', P.load(st).length === 20);
 P.remove(st, 'a');
 ok('a plan is removed', !P.load(st).some((p) => p.id === 'a'));
+// tamid is printed from 25b to 33b (IY-T156)
+const tamidTotal = C.SHAS.find((t) => t[0] === 'Tamid')[1],
+  tamid = { id: 't', tractate: 'Tamid', start: '2026-12-13', perDay: 2, skipShabbat: false };
+ok('a plan for tamid opens on 25b', P.portionOn(tamid, tamidTotal, '2026-12-13').first === '25b');
+ok('and closes on 33b, on the day of its siyum', P.portionOn(tamid, tamidTotal, P.siyumDate(tamid, tamidTotal)).last === '33b');
+ok('25b and 33b can be chosen as the start, 34a cannot', !!P.clean({ ...tamid, from: '25b' }, tamidTotal) && !!P.clean({ ...tamid, from: '33b' }, tamidTotal) && !P.clean({ ...tamid, from: '34a' }, tamidTotal));
+ok('a plan saved from 2a before this was right starts at 25b', P.clean({ ...tamid, from: '2a' }, tamidTotal).from === '25b');
+ok('what was learned in tamid counts', P.standing(tamid, tamidTotal, ['25b', '26a', '2a'], '2026-12-14').done === 2);
+ok('and all of it leaves nothing', P.standing(tamid, tamidTotal, Array.from({ length: 17 }, (x, i) => P.labelOf(47 + i)), '2026-12-30').left === 0);
+{
+  const st2 = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = v; } };
+  ok('a start past the end of tamid says where it ends', /ends at 33b/.test(P.add(st2, { ...tamid, from: '40a' }, tamidTotal).why));
+}
+// every tractate, at every pace and every rule about rest days: each amud comes once, in order, and the last on the day of the siyum
+{
+  const wrong = [];
+  for (const [name, n] of C.SHAS.filter((t) => !['Shekalim', 'Kinnim', 'Midot'].includes(t[0])))
+    for (const perDay of [1, 3, 8])
+      for (const [skipShabbat, skipYomTov] of [[true, true], [true, false], [false, true], [false, false]]) {
+        const p = { id: 'x', tractate: name, start: '2026-09-10', perDay, skipShabbat, skipYomTov },
+          first = P.indexOf(P.firstOf(name)),
+          end = P.siyumDate(p, n);
+        let next = first, last = '';
+        for (let d = Date.parse(p.start); d <= Date.parse(end); d += 864e5) {
+          const day = new Date(d).toISOString().slice(0, 10),
+            portion = P.portionOn(p, n, day);
+          if (!portion) continue;
+          if (P.indexOf(portion.first) !== next) wrong.push(name + ' ' + day);
+          next = P.indexOf(portion.last) + 1;
+          last = day;
+        }
+        if (next !== first + n || last !== end) wrong.push(name + ' x' + perDay + ' ends ' + last + ' not ' + end);
+      }
+  ok('every plan goes through its whole tractate once and ends on its siyum', !wrong.length, wrong.slice(0, 5).join(', '));
+}
 st.m[P.KEY] = '{"not":"a list"}';
 ok('a broken value reads as no plans', P.load(st).length === 0);
 st.m[P.KEY] = JSON.stringify([{ id: 'z', tractate: 'X', start: 'nope', perDay: 1 }, null, 5]);
