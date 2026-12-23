@@ -161,7 +161,12 @@
   function isReadingMode() {
     if (prefs.readingMode === 'on') return true;
     if (prefs.readingMode === 'off') return false;
+    if (twTablet()) return false;
     return window.innerWidth <= 900; // phones + tablets
+  }
+  // the opt-in traditional layout shows a tablet the whole page (on a narrower sheet, so the type stays readable), a phone keeps the one-column reading layout
+  function twTablet() {
+    return window.innerWidth <= 900 && window.innerWidth >= 700 && Math.min(screen.width, screen.height) >= 600 && traditionalOn();
   }
   function saveMarks() {
     writeStored(LS_MARK, allMarks);
@@ -632,12 +637,18 @@
     }
   }
   // wrapped traditional layout (labs): the gemara sits in the middle with rashi and tosafot running beside it and then widening underneath it, like the printed vilna page, the words stay the live nodes (same keys, same handlers) so only where they sit changes
-  var TW_GEMARA = 0.32; // share of the page width the gemara takes, the printed page is about 30%
+  // share of the page width the gemara takes: about a third, and more only on a page whose gemara would otherwise run on far below both commentaries
+  var TW_SHARES = [0.345, 0.42, 0.5, 0.58];
+  var TW_SHARES_ONE = [0.46, 0.56, 0.66]; // a page with only one commentary has two columns, not three
+  var TW_SHARE_ALONE = 0.72; // no commentary at all (most of Tamid)
+  var TW_SHEET = 1080;
+  var TW_SHEET_TABLET = 860;
   var TW_GAP = 29;
   var TW_TOP_LINES = 4;
   var TW_MAIN_SCALE = 0.95; // the printed type is small against the page width and the gemara is about 1.5x the commentary, so the wrapped layout sets both a little under the chosen sizes, the commentary more
   var TW_COMM_SCALE = 0.78;
   var TW_MARGIN = 0.115; // the printed outer margin columns are about 11% of the page width
+  var TW_MARGIN_SHORT = 0.09;
   var gilyon = { key: '', items: null };
   // the Gilyon HaShas notes for this amud, [] while they load (the layout is drawn again when they arrive) and when there are none
   function twMarginNotes() {
@@ -690,17 +701,15 @@
   function twMarkers(data) {
     var drawn = [];
     if (!data) return drawn;
-    var seg = R.colMain.querySelector('.seg');
-    if (!seg) return drawn;
     data.refs.forEach(function (r) {
-      var w = seg.querySelector('.w[data-key="' + r.k + '"]');
+      var w = R.colMain.querySelector('.w[data-key="' + r.k + '"]');
       if (!w || !data.notes[r.m]) return;
       var sup = el('sup', 'tw-ref', r.m);
       sup.dataset.ref = r.m;
       sup.tabIndex = 0;
       sup.setAttribute('role', 'button');
       sup.setAttribute('aria-label', 'Ein Mishpat Ner Mitzvah, note ' + r.m);
-      seg.insertBefore(sup, w);
+      w.parentNode.insertBefore(sup, w);
       drawn.push(r.m);
     });
     return drawn;
@@ -771,12 +780,23 @@
   function twReset() {
     var oldCatch = document.querySelector('.tw-catchword');
     if (oldCatch) oldCatch.remove();
+    var oldFoot = document.querySelector('#daf > .tw-foot');
+    if (oldFoot) oldFoot.remove();
     R.grid.classList.remove('tw');
     R.grid.style.paddingLeft = R.grid.style.paddingRight = '';
     R.grid.querySelectorAll('.tw-margin').forEach(function (m) {
       m.remove();
     });
     R.grid.style.minHeight = '';
+    R.grid.style.gridTemplateColumns = '';
+    R.colMain.classList.remove('tw-wide');
+    [R.colRashi, R.colTosafot].forEach(function (c) {
+      c.style.gridColumn = '';
+      c.classList.remove('tw-runs-on');
+    });
+    R.dafBottom.style.fontSize = '';
+    var sheet = $('daf');
+    sheet.classList.remove('tw-page', 'tw-b', 'tw-narrow');
     // only the position is cleared, the text size the reader chose stays
     ['width', 'left', 'top', 'insetInlineStart'].forEach(function (k) {
       R.colMain.style[k] = '';
@@ -789,18 +809,91 @@
     R.dafBottom.classList.remove('tw-tail');
   }
   function twWanted() {
-    if (!traditionalOn() || isReadingMode() || !prefs.showRashi || !prefs.showTosafot) return false;
-    if (document.body.classList.contains('show-margins') || document.body.classList.contains('full-daf-view')) return false;
-    // a daf that is mostly commentary leaves the gemara a sliver in the middle, those keep the usual layout
-    var gem = 0,
-      com = 0;
-    gem = ((D.mishnah || '') + ' ' + (D.gemara || '')).trim().split(/\s+/).length;
-    [D.rashi, D.tosafot].forEach(function (list) {
-      (list || []).forEach(function (it) {
-        com += ((it.dh || '') + ' ' + (it.text || '')).split(/\s+/).length;
+    if (!traditionalOn() || isReadingMode()) return false;
+    return !document.body.classList.contains('show-margins') && !document.body.classList.contains('full-daf-view');
+  }
+  // a chapter that opens in the middle of the amud is announced there, as in print: the closing line of the chapter before stands on its own line and the opening word goes in the frame. the words are the live nodes, only moved into a wrapper, so their order, keys and handlers stay
+  function twPerek() {
+    var opener = D.perekFirstWord || D.perekOpening;
+    if (!opener) return;
+    var ws = Array.prototype.slice.call(R.colMain.querySelectorAll('.w'));
+    function bare(t) {
+      return strip(t)
+        .replace(/[.?,:;'"׳״]/g, '')
+        .trim();
+    }
+    var want = bare(opener).split(/\s+/);
+    function opensAt(i) {
+      return want.every(function (word, n) {
+        return ws[i + n] && bare(ws[i + n].textContent) === word;
       });
+    }
+    var at = -1,
+      close = -1;
+    if (D.perekOpening) {
+      at = ws.findIndex(function (w) {
+        return w.dataset.key === (D.perekOpeningKey || 'm0');
+      });
+      want = want.slice(0, 1);
+    }
+    ws.forEach(function (w, i) {
+      if (bare(w.textContent) === 'הדרן') close = i;
     });
-    return !(com > 0 && gem / (gem + com) < 0.05);
+    if (at < 0 && close >= 0)
+      for (var i = close + 2; i < close + 14 && at < 0; i++) if (ws[i] && bare(ws[i].textContent) === 'מתני' && opensAt(i + 1)) at = i + 1;
+    // the source gives some openings as two words, which the word keys keep in the text
+    if (at < 0 && want.length > 1 && opensAt(0)) at = 0;
+    if (at < 0) return; // the opening word is already in the frame at the top
+    var top = R.colMain.querySelector('.perek');
+    if (top) top.remove();
+    var box = ornament(),
+      first = ws[at];
+    var word = box.querySelector('.pk-word'),
+      hold = el('span', 'tw-opener');
+    word.innerHTML = '';
+    word.appendChild(hold);
+    first.parentNode.insertBefore(box, first);
+    if (close >= 0 && close < at) {
+      var line = el('div', 'tw-hadran');
+      box.parentNode.insertBefore(line, box);
+      ws.slice(close, at).forEach(function (w) {
+        if (bare(w.textContent) === 'מתני') w.classList.add('tw-matni');
+        line.appendChild(w);
+      });
+    }
+    ws.slice(at, at + want.length).forEach(function (w) {
+      hold.appendChild(w);
+    });
+  }
+  // paper does not scroll: what does not fit in the margin is marked here, and printed under the daf in small columns instead, where the printed page puts its long Rishonim too. on screen the margin is as before and the foot is not drawn
+  function twFoot(margin) {
+    if (margin.scrollHeight <= margin.clientHeight + 2) return;
+    var limit = margin.getBoundingClientRect().bottom - 2;
+    var foot = el('div', 'tw-foot');
+    foot.lang = 'he';
+    foot.dir = 'rtl';
+    Array.prototype.slice.call(margin.children).forEach(function (n) {
+      if (n.getBoundingClientRect().bottom <= limit) return;
+      var text = n.textContent,
+        cut = 0;
+      if (n.tagName === 'P' && !n.dataset.ref && n.firstChild) {
+        var range = document.createRange(),
+          over = text.length;
+        range.setStart(n.firstChild, 0);
+        while (over - cut > 1) {
+          var mid = (cut + over) >> 1;
+          range.setEnd(n.firstChild, mid);
+          if (range.getBoundingClientRect().bottom <= limit) cut = mid;
+          else over = mid;
+        }
+        cut = text.lastIndexOf(' ', cut) + 1;
+      }
+      foot.appendChild(el(n.tagName, n.className, text.slice(cut)));
+      if (!cut) return n.classList.add('tw-over');
+      n.textContent = text.slice(0, cut);
+      n.appendChild(el('span', 'tw-over', text.slice(cut)));
+    });
+    $('daf').appendChild(foot);
   }
   function renderWrapped(rNodes, tNodes) {
     R.colMain.style.fontSize = Math.round(prefs.mainSize * TW_MAIN_SCALE) + 'px';
@@ -808,6 +901,13 @@
     var amudB = /b$/.test(D.dafEn || '');
     var notes = twMarginNotes();
     var einData = twEin();
+    twPerek();
+    // the printed Tosafos opens each comment with its first word set large
+    var lastCi = null;
+    tNodes.forEach(function (n) {
+      if (n.dataset.ci !== lastCi && n.classList.contains('dh')) n.classList.add('dh1');
+      lastCi = n.dataset.ci;
+    });
     // a note whose marker could not be placed is not shown, it would point at nothing
     var einDrawn = twMarkers(einData);
     if (!einDrawn.length) einData = null;
@@ -817,54 +917,151 @@
     var mW = Math.round(W0 * TW_MARGIN);
     // Gilyon HaShas sits on the outer edge, right on amud a and left on amud b, Ein Mishpat on the other edge, as on the printed page
     var mSide = amudB ? 'left' : 'right';
-    var gW = notes.length ? mW : 0,
-      eW = einData || rishItems.length ? mW : 0;
+    var eW = einData || rishItems.length ? mW : 0;
+    // a few short Gilyon notes take a narrower column when both margins are filled, the daf between them would be squeezed into a strip
+    var gW = !notes.length ? 0 : eW && notes.join('').length <= 500 ? Math.round(W0 * TW_MARGIN_SHORT) : mW;
     var padL = mSide === 'left' ? gW : eW,
       padR = mSide === 'left' ? eW : gW;
     if (padL) R.grid.style.paddingLeft = padL + 'px';
     if (padR) R.grid.style.paddingRight = padR + 'px';
     var W = W0 - padL - padR;
-    var gemW = Math.round(W * TW_GEMARA);
-    var cs = window.getComputedStyle(R.colRashi),
-      lh = parseFloat(cs.lineHeight);
-    if (!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize) || 20) * 1.35;
-    var top = Math.round(lh * TW_TOP_LINES);
+    var lineOf = function (e) {
+      var cs = window.getComputedStyle(e);
+      return parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 20) * 1.35;
+    };
+    var sheet = $('daf');
+    sheet.classList.add('tw-page');
+    sheet.classList.toggle('tw-b', amudB);
     R.grid.classList.add('tw');
-    R.colMain.style.width = gemW + 'px';
-    R.colMain.style.insetInlineStart = '';
-    R.colMain.style.left = Math.round((W - gemW) / 2) + padL + 'px';
-    R.colMain.style.top = top + 'px';
-    var gemH = R.colMain.offsetHeight;
-    var spacerW = Math.round((gemW + TW_GAP) / 2);
-    var spacerH = top + gemH + Math.round(lh);
-    R.grid.style.minHeight = top + gemH + 'px';
-    // the grid runs right to left: rashi is the right column on amud a and the left column on amud b, so its spacer floats toward the middle
-    [
-      [R.colRashi, rNodes, amudB ? 'right' : 'left'],
-      [R.colTosafot, tNodes, amudB ? 'left' : 'right']
-    ].forEach(function (c) {
-      var sp = el('span', 'tw-spacer');
+    var lh = lineOf(R.colRashi),
+      gl = lineOf(R.colMain);
+    // the gemara comes first in the source order (what a screen reader and the tab key follow), the grid puts the columns where the printed page has them: rashi toward the binding, right on amud a and left on amud b
+    R.grid.insertBefore(R.colTosafot, R.grid.firstChild);
+    R.grid.insertBefore(R.colRashi, R.colTosafot);
+    R.grid.insertBefore(R.colMain, R.colRashi);
+    R.colRashi.style.gridColumn = amudB ? '2' : '1';
+    R.colTosafot.style.gridColumn = amudB ? '1' : '2';
+    var sides = [
+      { col: R.colRashi, nodes: prefs.showRashi ? rNodes : [], side: amudB ? 'left' : 'right' },
+      { col: R.colTosafot, nodes: prefs.showTosafot ? tNodes : [], side: amudB ? 'right' : 'left' }
+    ].filter(function (c) {
+      c.col.innerHTML = '';
+      if (!c.nodes.length) c.col.style.display = 'none';
+      return c.nodes.length > 0;
+    });
+    var one = sides.length === 1;
+    if (one) {
+      R.grid.style.gridTemplateColumns = 'minmax(0, 1fr)';
+      sides[0].col.style.gridColumn = '1';
+    }
+    sides.forEach(function (c) {
+      var sp = (c.spacer = el('span', 'tw-spacer'));
       sp.setAttribute('aria-hidden', 'true');
-      sp.style.cssText =
-        'float:' + c[2] + ';width:' + spacerW + 'px;height:' + spacerH + 'px;shape-outside:inset(' + top + 'px 0 0 0)';
-      c[0].innerHTML = '';
-      c[0].appendChild(sp);
-      c[1].forEach(function (n) {
-        c[0].appendChild(n);
+      sp.style.cssText = 'float:' + (c.side === 'right' ? 'left' : 'right') + ';width:0;height:0';
+      c.col.appendChild(sp);
+      c.nodes.forEach(function (n) {
+        c.col.appendChild(n);
       });
     });
-    // once the shorter commentary ends the longer one runs on across the full width, as on the printed page
-    var rH = R.colRashi.offsetHeight,
-      tH = R.colTosafot.offsetHeight;
-    if (Math.abs(rH - tH) >= lh * 2) {
-      var longR = rH > tH;
-      var tail = fillColumn(longR ? R.colRashi : R.colTosafot, longR ? rNodes : tNodes, Math.min(rH, tH));
-      if (tail.length) {
-        R.dafBottom.classList.add('tw-tail');
-        R.dafBottom.style.display = '';
-        tail.forEach(function (n) {
-          R.dafBottom.appendChild(n);
+    // where the text of a column really ends (its box also holds the spacer)
+    function textEnd(c) {
+      var n = c.nodes[c.nodes.length - 1];
+      var y = n.offsetTop - (n.offsetParent === c.col ? 0 : c.col.offsetTop);
+      return Math.ceil(y + (n.offsetHeight + lh) / 2);
+    }
+    // the lines across the top, fewer when one of the commentaries has only a line or two, so nothing is left open above the gemara
+    var lines = TW_TOP_LINES;
+    sides.forEach(function (c) {
+      lines = Math.min(lines, Math.max(1, Math.round(textEnd(c) / lh)));
+    });
+    var top = sides.length ? Math.round(lh * lines) + 8 : 0;
+    var gemBottom = 0;
+    function widen(side, by, height) {
+      var seg = R.colMain.querySelector('.seg');
+      seg.style['margin-' + side] = -by + 'px';
+      R.colMain.classList.add('tw-wide');
+      var frame = R.colMain.querySelector(':scope > .perek');
+      if (frame && height < 12) frame.style['margin-' + side] = -by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
+      height -= seg.offsetTop; // the opening-word frame may stand above the text
+      if (height <= 0) return;
+      var f = el('span', 'tw-ext');
+      f.setAttribute('aria-hidden', 'true');
+      f.style.cssText = 'float:' + side + ';width:' + by + 'px;height:' + height + 'px';
+      seg.insertBefore(f, seg.firstChild);
+    }
+    // set the page with the gemara at this share of the width. where a commentary ends before the gemara does, the gemara widens into its place, as the printer did. -> how far the gemara runs on below both of them
+    function setPage(share) {
+      var gemW = Math.round(W * share),
+        free = one ? W - gemW : Math.round((W - gemW) / 2);
+      R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
+        f.remove();
+      });
+      R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
+        e.style.margin = '';
+      });
+      R.colMain.classList.remove('tw-wide');
+      R.colMain.style.width = gemW + 'px';
+      R.colMain.style.left = padL + (one ? (sides[0].side === 'right' ? 0 : W - gemW) : Math.round((W - gemW) / 2)) + 'px';
+      R.colMain.style.top = top + 'px';
+      gemBottom = top + R.colMain.offsetHeight;
+      var spacerW = one ? gemW + TW_GAP : Math.round((gemW + TW_GAP) / 2);
+      function space(c, h) {
+        c.spacer.style.width = spacerW + 'px';
+        c.spacer.style.height = h + 'px';
+        c.spacer.style.shapeOutside = 'inset(' + Math.round(lh * (lines + 0.4)) + 'px 0 0 0)';
+      }
+      sides.forEach(function (c) {
+        space(c, gemBottom + 6);
+      });
+      sides.forEach(function (c) {
+        c.end = textEnd(c);
+        c.short = false;
+      });
+      var run = 0;
+      sides
+        .slice()
+        .sort(function (x, y) {
+          return x.end - y.end;
+        })
+        .forEach(function (c) {
+          if (gemBottom - c.end < gl) return;
+          widen(c.side, free, Math.max(0, c.end + 6 - top));
+          c.short = true;
+          gemBottom = top + R.colMain.offsetHeight;
+          run = gemBottom - c.end;
         });
+      sides.forEach(function (c) {
+        space(c, c.short ? Math.min(c.end, gemBottom) : gemBottom + 6);
+      });
+      return sides.length &&
+        sides.every(function (c) {
+          return c.short;
+        })
+        ? run / gemBottom
+        : 0;
+    }
+    if (!sides.length) setPage(TW_SHARE_ALONE);
+    else
+      (one ? TW_SHARES_ONE : TW_SHARES).some(function (share) {
+        return setPage(share) <= 0.3;
+      });
+    R.grid.style.minHeight = gemBottom + 'px';
+    // once the shorter commentary has ended the longer one runs on across the full width, as on the printed page
+    if (sides.length === 2) {
+      var ends = sides.map(textEnd);
+      var longer = sides[ends[0] > ends[1] ? 0 : 1];
+      var stop = Math.max(gemBottom + 6, Math.min(ends[0], ends[1]));
+      if (Math.max(ends[0], ends[1]) - stop >= lh * 1.5) {
+        var tail = fillColumn(longer.col, longer.nodes, stop + 1);
+        if (tail.length) {
+          longer.col.classList.add('tw-runs-on');
+          R.dafBottom.classList.add('tw-tail');
+          R.dafBottom.style.display = '';
+          R.dafBottom.style.fontSize = longer.col.style.fontSize;
+          tail.forEach(function (n) {
+            R.dafBottom.appendChild(n);
+          });
+        }
       }
     }
     if (gW) {
@@ -873,7 +1070,7 @@
       m.dir = 'rtl';
       m.setAttribute('aria-label', 'Gilyon HaShas');
       m.style[mSide] = '0';
-      m.style.width = mW - 12 + 'px';
+      m.style.width = gW - 12 + 'px';
       m.appendChild(el('div', 'tw-margin-h', 'גליון הש"ס'));
       notes.forEach(function (t) {
         m.appendChild(el('p', null, t));
@@ -911,12 +1108,13 @@
       // the long Rishonim texts stay inside the height of the page, the margin scrolls (a labelled region the keyboard can reach) instead of making the page taller than the printed one
       var pageH = Math.max(R.grid.offsetHeight, 420);
       em.style.maxHeight = pageH + 'px';
+      R.grid.appendChild(em);
+      if (rishItems.length) twFoot(em);
       if (rishItems.length) {
         em.style.overflowY = 'auto';
         em.tabIndex = 0;
         em.setAttribute('role', 'region');
       }
-      R.grid.appendChild(em);
       if (!rishItems.length && em.offsetHeight > R.grid.offsetHeight) R.grid.style.minHeight = em.offsetHeight + 'px';
     }
     twCatchword();
@@ -924,6 +1122,7 @@
   function renderDaf() {
     layoutColumns();
     twReset();
+    $('daf').classList.toggle('tw-narrow', twWanted() && twTablet());
     renderMain(); // the gemara column sets the height
     if (twWanted()) {
       R.dafTop.hidden = true;
@@ -2908,7 +3107,7 @@
       '--daf-scale',
       isReadingMode()
         ? 1
-        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * 0.882, readerWidth - 32) / 1080))
+        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - 32) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
     );
   }
   applyPrefs();
