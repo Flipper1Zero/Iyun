@@ -50,6 +50,12 @@ try {
   await S1.call('POST', 'sheets/' + theirs + '/questions', { body: 'and this?' });
   const seen = (await S1.call('GET', 'sheets/' + mine + '/questions')).json.questions;
   ok('the student author sees the question but not the classmate name', seen.length === 1 && seen[0].name === undefined && !JSON.stringify(seen).includes('stutwo'), JSON.stringify(seen));
+  // the same rule on the class sheet itself and on the member list (IY-T012)
+  const byClassmate = (await S2.call('GET', 'sheets/' + mine)).json;
+  ok('a classmate opens a student class sheet with no author name', byClassmate.sheet?.author === '' && !JSON.stringify(byClassmate).includes(S1.name), JSON.stringify(byClassmate));
+  ok('the teacher still sees who wrote it', (await T.call('GET', 'sheets/' + mine)).json.sheet.author === S1.name);
+  const roster = (await S1.call('GET', 'rooms/' + room.id + '/members')).json;
+  ok('a student member list holds no classmate name', roster.count === 3 && roster.members.length === 2 && !JSON.stringify(roster).includes(S2.name), JSON.stringify(roster));
   const tv = (await T.call('GET', 'sheets/' + theirs + '/questions')).json.questions;
   ok('the teacher author still sees who asked', tv.length === 1 && tv[0].name === S1.name, JSON.stringify(tv));
   const open = (await S1.call('POST', 'sheets', { title: 'o', blocks, allowQuestions: true })).json.id;

@@ -50,12 +50,29 @@
       t.onerror = t.onabort = function () { no(t.error || Error('Could not save on this device.')); };
     }); });
   }
+  // a private window in Safari refuses to keep a file but does keep its bytes. It is asked with one byte in a database of its own: beside the recordings a refusal leaves the store stuck, and WebKit can write the trial over a real recording
+  function keepsFiles() {
+    return new Promise(function (answer) {
+      var r = indexedDB.open('iyun-file-trial', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('trial'); };
+      r.onerror = function () { answer(true); };
+      r.onsuccess = function () {
+        var d = r.result, t = d.transaction('trial', 'readwrite');
+        t.objectStore('trial').put(new Blob(['x']), 'x');
+        t.oncomplete = function () { d.close(); answer(true); };
+        t.onerror = t.onabort = function () { d.close(); answer(false); };
+      };
+    });
+  }
   var shelf = {
     // a recording belongs to whoever was signed in when it was added, so another account on this browser does not see it
     list: function () { return store(['shiurim'], 'readonly', function (t) { return t.objectStore('shiurim').getAll(); }).then(function (a) { return a.filter(function (x) { return x.owner === owner() && x.tractate === reader.id; }).sort(function (x, y) { return y.added - x.added; }); }); },
     save: function (rec) { return store(['shiurim'], 'readwrite', function (t) { t.objectStore('shiurim').put(rec); }); },
-    add: function (rec, blob) { return store(['shiurim', 'sound'], 'readwrite', function (t) { t.objectStore('shiurim').put(rec); t.objectStore('sound').put(blob, rec.id); }); },
-    sound: function (id) { return store(['sound'], 'readonly', function (t) { return t.objectStore('sound').get(id); }); },
+    add: function (rec, blob) {
+      return keepsFiles().then(function (yes) { return yes ? blob : blob.arrayBuffer().then(function (b) { return { bytes: b, type: blob.type }; }); })
+        .then(function (sound) { return store(['shiurim', 'sound'], 'readwrite', function (t) { t.objectStore('shiurim').put(rec); t.objectStore('sound').put(sound, rec.id); }); });
+    },
+    sound: function (id) { return store(['sound'], 'readonly', function (t) { return t.objectStore('sound').get(id); }).then(function (x) { return x && !(x instanceof Blob) ? new Blob([x.bytes], { type: x.type }) : x; }); },
     remove: function (id) { return store(['shiurim', 'sound'], 'readwrite', function (t) { t.objectStore('shiurim').delete(id); t.objectStore('sound').delete(id); }); },
   };
 
