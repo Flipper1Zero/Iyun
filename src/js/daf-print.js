@@ -29,9 +29,43 @@
     }
     el.style.setProperty('--print-zoom', String(Math.round(z * 1000) / 1000));
   }
+  // the credit the texts' license asks for, at the foot of each printed page (the English is not printed)
+  function creditLine(el, daf) {
+    var now = window.IYUN_DAF_NOW && window.IYUN_DAF_NOW();
+    if (!now) return;
+    var p = el.querySelector(':scope > .print-source') || el.appendChild(document.createElement('p')),
+      src = window.IYUN_DAF_SOURCES || {},
+      u = new URL(location.pathname, location.origin);
+    u.search = new URLSearchParams({ tractate: now.name, daf: daf || now.daf });
+    p.className = 'print-source';
+    p.dir = 'ltr';
+    p.lang = 'en';
+    p.textContent =
+      ((window.IYUN_DISPLAY && window.IYUN_DISPLAY.title(now.name)) || now.name) +
+      ' ' +
+      (daf || now.daf) +
+      '. Gemara: ' +
+      (src.gemara || 'Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset') +
+      '. ' +
+      // Berakhot is built into the page and carries no source record of its own
+      (src.gemara ? [src.rashi, src.tosafot] : ['Rashi and Tosafot, Vilna edition (public domain)'])
+        .filter(Boolean)
+        .map(function (t) {
+          return t + '. ';
+        })
+        .join('') +
+      u;
+  }
   function prepare() {
+    var now = window.IYUN_DAF_NOW && window.IYUN_DAF_NOW();
+    creditLine(dafEl);
+    if (other && now) creditLine(other, now.daf.replace(/[ab]$/, '') + (/a$/.test(now.daf) ? 'b' : 'a'));
+    dafEl.classList.add('print-measure');
+    if (other) other.classList.add('print-measure');
     fitOne(dafEl);
     if (other) fitOne(other);
+    dafEl.classList.remove('print-measure');
+    if (other) other.classList.remove('print-measure');
   }
   function clearOther() {
     if (other && other.parentNode) other.parentNode.removeChild(other);

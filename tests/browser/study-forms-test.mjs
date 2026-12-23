@@ -63,6 +63,40 @@ try {
   await page.locator('#bc-msg button').click();
   ok('undo brings the test back', /1 test saved/.test(await text('#bc-summary')) && (await page.inputValue('#bc-name')) === 'Perek one');
 
+  // the form is laid out: fields apart from each other, wrapped buttons in line, hints readable, on a computer and a phone (V4-030)
+  const size = page.viewportSize();
+  for (const width of [1000, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const file of ['bechina', 'chiddush']) {
+      await page.goto(BASE + '/' + file + '.html');
+      await page.waitForSelector('.cd-answer');
+      const bad = await page.evaluate(() => {
+        const out = [];
+        const box = (e) => e.getBoundingClientRect();
+        for (const g of document.querySelectorAll('.cd-answer, fieldset, form > p')) {
+          const kids = [...g.children].filter((e) => e.getClientRects().length && e.matches('input, select, textarea, .btn, .cd-answer'));
+          for (let i = 1; i < kids.length; i++) {
+            const a = box(kids[i - 1]), b = box(kids[i]);
+            if (Math.max(b.left - a.right, b.top - a.bottom) < 6) out.push('touching: ' + (kids[i].id || kids[i].textContent.slice(0, 20) || kids[i].tagName));
+          }
+          if (kids.length > 1 && kids.every((e) => e.matches('.btn')))
+            for (const k of kids) if (box(k).top > box(kids[0]).bottom && box(k).left < box(kids[0]).right && Math.abs(box(k).left - box(kids[0]).left) > 1) out.push('shifted: ' + k.textContent);
+        }
+        const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+        for (const e of document.querySelectorAll('.cd-answer [placeholder]')) {
+          let n = e;
+          while (n && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(n).backgroundColor)) n = n.parentElement;
+          const l = [lum(getComputedStyle(e, '::placeholder').color), lum(n ? getComputedStyle(n).backgroundColor : 'rgb(255,255,255)')].sort((x, y) => y - x);
+          if ((l[0] + 0.05) / (l[1] + 0.05) < 4.5) out.push('faint hint: ' + e.placeholder);
+        }
+        if (document.documentElement.scrollWidth > innerWidth) out.push('wider than the page');
+        return out;
+      });
+      ok(file + ' form is laid out at ' + width, !bad.length, bad.join(', '));
+    }
+  }
+  await page.setViewportSize(size);
+
   await page.goto(BASE + '/plans.html');
   await page.fill('#pl-from', '999a');
   await page.click('#pl-form [type=submit]');

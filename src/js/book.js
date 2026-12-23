@@ -336,6 +336,7 @@
       const openEnglish = lines.some((l) => l.en);
       active = 0;
       picked = false;
+      beside.clear();
       // a text with no english cannot show a translation, so the box says so and is off, instead of ticked with nothing behind it
       const box = $('translation');
       if (box) {
@@ -348,7 +349,7 @@
       }
       render();
       renderPhrase();
-      $('sourceInfo').textContent = sourceSummary();
+      showSource();
       noteField.load();
       updateBookmark();
       sectionList();
@@ -372,6 +373,19 @@
   }
 
   // the source line under the text: the license of each language and how many lines have english
+  // the editions printed beside the text (targum, rashi), which book-layout.js adds when it lays them out
+  const beside = new Map();
+  function showSource() {
+    $('sourceInfo').textContent = sourceSummary();
+    // paper has no Source panel, so the page itself says where its text is from
+    const u = new URL(location.pathname, location.origin);
+    u.search = new URLSearchParams({ name: displayName, category, ref: section });
+    $('printSource').textContent = showTitle(displayName) + ' ' + sectionName(section) + '. ' + sourceSummary() + ' ' + u;
+  }
+  function creditBeside(name, version) {
+    beside.set(name, lib.licenseText(version, 'edition not stated'));
+    showSource();
+  }
   function sourceSummary() {
     const hebrewPart = 'Hebrew: ' + lib.licenseText(rec.heV, 'not available for this title') + '. ';
     const englishPart = rec.enV
@@ -387,6 +401,7 @@
     return (
       hebrewPart +
       englishPart +
+      [...beside].map(([name, credit]) => ' ' + name + ': ' + credit + '.').join('') +
       ' Text from the open Sefaria-Export dataset; no live service is used.'
     );
   }
@@ -1111,6 +1126,7 @@
     get section() {
       return section;
     },
+    creditBeside,
     get canonical() {
       return canonical;
     },

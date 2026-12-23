@@ -2370,7 +2370,7 @@ body.reading-mode .pk-opener {
 /* "marking: proof" pill, shows while a category chip is armed */
 .marking-pill {
   position: fixed;
-  top: 60px;
+  bottom: var(--pill-bottom, 130px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 31;
@@ -2437,7 +2437,7 @@ body.is-marking .col-main .w {
   color: var(--accent);
 }
 
-/* phone: amud buttons sit in a solid band above the strip so the last visible line is never under a button, scroll padding keeps searched or focused text clear of the bars, and while the marking pill shows the page leaves room at the top */
+/* phone: amud buttons sit in a solid band above the strip so the last visible line is never under a button, scroll padding keeps searched or focused text clear of the bars, and while the marking pill shows there is room for it too */
 @media (max-width: 900px) {
   .mobile-amud {
     height: 56px;
@@ -2450,12 +2450,15 @@ body.is-marking .col-main .w {
     scroll-padding-top: 66px;
     scroll-padding-bottom: calc(var(--amud-bar-bottom, 220px) + 64px);
   }
-  body.is-marking .reader {
-    padding-top: 66px;
-  }
   html:has(body.is-marking) {
-    scroll-padding-top: 122px;
+    scroll-padding-bottom: calc(var(--amud-bar-bottom, 220px) + 120px);
   }
+}
+/* room under the daf, so its last line can be scrolled clear of the marking pill */
+body.is-marking .reader::after {
+  content: '';
+  display: block;
+  height: 56px;
 }
 /* phone: every amud in the checklist + the offline button are full size tap targets */
 @media (max-width: 700px) {
