@@ -150,7 +150,7 @@ try {
     await page.selectOption('#drill-mode', 'form');
     await page.waitForSelector('.drill-choice:not([disabled])');
     const wrongForm = (await page.$$eval('.drill-choice', (x) => x.map((y) => y.textContent))).find(
-      (c) => c !== 'perfect'
+      (c) => c !== 'avar (perfect)'
     );
     await page.click('.drill-choice >> text="' + wrongForm + '"');
     fb = await page.$eval('.drill-feedback', (f) => f.innerText);
