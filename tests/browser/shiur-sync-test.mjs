@@ -137,7 +137,8 @@ try {
   await ctx.close();
 
   console.log('With automatic listening');
-  const ctx2 = await newContext({ viewport: { width: 390, height: 844 } });
+  // this half answers /api/listen itself. In WebKit a page under a service worker is out of reach of that, so none is registered there
+  const ctx2 = await newContext({ viewport: { width: 390, height: 844 }, ...(chromium.name() === 'webkit' ? { serviceWorkers: 'block' } : {}) });
   let pieces = 0, fail = true, bytes = 0;
   await ctx2.route('**/api/listen**', async (route) => {
     const q = route.request();
