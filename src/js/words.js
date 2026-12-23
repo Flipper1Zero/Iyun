@@ -33,7 +33,7 @@
     opts = opts || {};
     var q = String(opts.q || '').trim().toLowerCase();
     return items.filter(function (w) {
-      if (opts.exact === true && (w.exact === false || (!w.def && w.gloss))) return false; // a word the learner wrote is not a dictionary entry
+      if (opts.exact === true && (w.exact === false || !w.def)) return false; // a word the learner wrote is not a dictionary entry
       if (opts.exact === false && w.exact !== false) return false;
       if (opts.note === true && !w.note) return false;
       if (!q) return true;
@@ -141,6 +141,33 @@
       },
     };
   }
+  // a word or a short phrase picked on a page, saved as it stands there: the meaning is left for the learner to write. Null when the text is not a few hebrew words
+  var PHRASE = 4;
+  function picked(text) {
+    var words = String(text || '')
+      .replace(/[\u0591-\u05AF\u05BD\u05C0\u05C3]/g, '')
+      .split(/[\s\u05BE]+/)
+      .map(function (w) {
+        return w.replace(/^[^\u05D0-\u05EA]+|[^\u05B0-\u05C7\u05D0-\u05EA'"\u05F3\u05F4]+$/g, '');
+      })
+      .filter(Boolean);
+    return words.length && words.length <= PHRASE ? words.join(' ') : null;
+  }
+  // saves it and answers with what to tell the reader
+  function savePicked(s, text, source) {
+    var word = picked(text);
+    if (!word) return 'Select one to ' + PHRASE + ' Hebrew words to save.';
+    if (
+      s.list().some(function (w) {
+        return w.form === word;
+      })
+    )
+      return 'Already in your words. They are in Word Lab.';
+    if (s.list().length >= MAX) return 'Your word list is full (' + MAX + ' words). Remove one in Word Lab first.';
+    return s.add({ head: word, form: word, source: source })
+      ? 'Saved to your words. Write its meaning in Word Lab.'
+      : 'Could not save. Browser storage is full or blocked.';
+  }
   // a csv a spreadsheet can open: a leading quote on cells that start with = + - or @ so nothing runs as a formula
   function savedDate(at) {
     if (at == null || at === '') return '';
@@ -161,13 +188,13 @@
           .map(function (w) {
             return (
               '\r\n' +
-              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : !w.def && w.gloss ? '' : 'exact', savedDate(w.at)].map(cell).join(',')
+              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : !w.def ? '' : 'exact', savedDate(w.at)].map(cell).join(',')
             );
           })
           .join('')
       );
   }
-  var api = { KEY: KEY, MAX: MAX, store: store, csv: csv, search: search, senseId: senseId };
+  var api = { KEY: KEY, MAX: MAX, store: store, csv: csv, search: search, senseId: senseId, picked: picked, savePicked: savePicked };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else {
     var shared;
@@ -191,6 +218,10 @@
       remove: shared.remove,
       search: search,
       senseId: senseId,
+      picked: picked,
+      savePicked: function (text, source) {
+        return savePicked(shared, text, source);
+      },
       csv: csv,
       KEY: KEY,
       MAX: MAX,

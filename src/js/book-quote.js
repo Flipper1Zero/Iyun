@@ -165,6 +165,11 @@
       );
       window.getSelection().removeAllRanges();
     });
+    if (window.IYUN_WORDS && window.IYUN_WORDS.picked(p.he))
+      tool('Save word', function () {
+        toast(window.IYUN_WORDS.savePicked(p.he, { url: 'book.html' + new URL(p.url).search, label: p.ref }));
+        window.getSelection().removeAllRanges();
+      });
     bar.addEventListener('keydown', function (e) {
       var i = buttons.indexOf(document.activeElement);
       if (e.key === 'Escape') {

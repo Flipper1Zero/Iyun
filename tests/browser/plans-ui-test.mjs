@@ -50,6 +50,13 @@ page.on(
 );
 await page.goto(base + '/plans.html');
 ok('no plans at first', /no plans yet/.test(await page.textContent('#pl-summary')));
+await page.selectOption('#pl-tractate', 'Tamid');
+ok('Tamid is offered from its first page, 25b', (await page.inputValue('#pl-from')) === '25b');
+await page.click('#pl-form button[type=submit]');
+ok('and its plan opens there', /Today: Tamid 25b to 26a/.test(await page.textContent('#pl-list')), await page.textContent('#pl-list'));
+await page.click('#pl-list li button');
+await page.selectOption('#pl-tractate', 'Berakhot');
+ok('another tractate is offered from 2a again', (await page.inputValue('#pl-from')) === '2a');
 await page.selectOption('#pl-tractate', 'Berakhot');
 await page.fill('#pl-name', 'Berakhot this winter');
 await page.click('#pl-form button[type=submit]');

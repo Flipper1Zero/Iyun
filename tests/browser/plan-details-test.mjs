@@ -120,6 +120,44 @@ try {
   await page.goto(reader);
   await page.waitForSelector('#colMain .w');
 
+  // a word goes from the page to Word Lab, and into Chazarah once it has a meaning (IY-T194)
+  const wordAt = async (sel, count, button) => {
+    await page.evaluate(({ sel, count }) => {
+      const words = [...document.querySelectorAll(sel)].slice(0, count),
+        r = document.createRange();
+      r.setStartBefore(words[0]);
+      r.setEndAfter(words[count - 1]);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      document.dispatchEvent(new Event('selectionchange'));
+      words[0].dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+    }, { sel, count });
+    await page.getByRole('button', { name: 'Copy selection', exact: true }).waitFor();
+    const b = page.getByRole('button', { name: button, exact: true });
+    if (!(await b.count())) return null;
+    await b.click();
+    return page.textContent('#toast');
+  };
+  ok('one word of the daf can be saved', /^Saved to your words/.test((await wordAt('#colMain .w', 1, 'Save word')) || ''));
+  ok('a second press says it is there already', /^Already/.test((await wordAt('#colMain .w', 1, 'Save word')) || ''));
+  ok('a long passage is not offered as a word', (await wordAt('#colMain .w', 8, 'Save word')) === null);
+  const kept = await page.evaluate(() => window.IYUN_WORDS.list());
+  await page.goto(BASE + '/wordlab.html');
+  await page.waitForSelector('#wl-list li, .wl-list li, main li');
+  const row = page.locator('main li', { hasText: 'No meaning yet' });
+  ok('Word Lab shows it once, without a meaning, and links to the daf', kept.length === 1 && (await row.count()) === 1 && /daf=2a/.test(await row.locator('a').first().getAttribute('href')), JSON.stringify(kept));
+  ok('it is not offered for practice before it has one', (await row.getByRole('button', { name: /^Practise/ }).count()) === 0);
+  await row.getByRole('button', { name: /^Edit/ }).click();
+  await page.fill('main li input[type=text]', 'from when');
+  await page.getByRole('button', { name: /^Save changes/ }).click();
+  await page.locator('main li', { hasText: 'from when' }).first().getByRole('button', { name: /^Practise, make a card/ }).click();
+  ok('with a meaning it becomes a Chazarah card', /In Chazarah: 1 card/.test(await page.locator('main li', { hasText: 'from when' }).first().textContent()));
+  await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
+  await page.waitForSelector('.bk-row .word');
+  ok('a word of a book can be saved too', /^Saved to your words/.test((await wordAt('.bk-row .word', 1, 'Save word')) || '') && (await page.evaluate(() => { const w = window.IYUN_WORDS.list().pop(); return !/[\u0591-\u05AF]/.test(w.head) && /^book\.html\?/.test(w.source.url); })));
+  await page.goto(reader);
+  await page.waitForSelector('#colMain .w');
+
   // names and titles
   const title = () => page.title();
   ok('the tab names the daf', (await title()) === 'Berachos 2a · Iyun', await title());

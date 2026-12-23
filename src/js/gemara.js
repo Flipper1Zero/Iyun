@@ -3709,6 +3709,12 @@
       );
       window.getSelection().removeAllRanges();
     });
+    // a word or a short phrase goes to the learner's own list, as it stands on the page
+    if (window.IYUN_WORDS && window.IYUN_WORDS.picked(block.he))
+      tool('Save word', function () {
+        showToast(window.IYUN_WORDS.savePicked(block.he, { url: block.url, label: block.ref }));
+        window.getSelection().removeAllRanges();
+      });
     // the words are collected now, b/c some phones clear the selection before the click lands
     var noteWords = [],
       selNow = window.getSelection();

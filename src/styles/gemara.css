@@ -843,15 +843,6 @@ body.control-hidden .xlation {
   max-height: min(55vh, 560px);
   text-align: left;
 }
-a.xl-source {
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ink-soft) 45%, transparent);
-  text-underline-offset: 2px;
-}
-a.xl-source:hover {
-  color: var(--accent);
-}
 .xl-cue {
   display: inline-block;
   margin-inline-start: 8px;
@@ -1393,14 +1384,6 @@ body.full-daf-view .perek {
 }
 .tool-list button {
   text-align: left;
-}
-.tool-chip {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--c);
-  margin-right: 6px;
 }
 .argument-flow {
   display: flex;
@@ -2630,7 +2613,6 @@ body.is-highlighting .col-main .w {
     color: #000 !important;
   }
   .reader,
-  .reader-main,
   main {
     display: block !important;
     height: auto !important;
