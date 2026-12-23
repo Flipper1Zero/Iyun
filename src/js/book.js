@@ -640,7 +640,11 @@
     updateBookmark();
   };
   function updateBookmark() {
-    $('bookmark').classList.toggle('on', read('iyun.book.bookmarks', []).includes(sectionRef()));
+    const on = read('iyun.book.bookmarks', []).includes(sectionRef());
+    $('bookmark').classList.toggle('on', on);
+    $('bookmark').setAttribute('aria-pressed', String(on));
+    $('bookmark').setAttribute('aria-label', on ? 'Bookmarked' : 'Bookmark this section');
+    $('bookmark').title = on ? 'Bookmarked. Press to remove the bookmark' : 'Bookmark this section';
   }
 
   const apps = [

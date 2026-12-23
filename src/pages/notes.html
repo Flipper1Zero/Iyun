@@ -59,7 +59,7 @@
         offline, and sync across your devices when you are signed in.
       </p>
 
-      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a></nav>
+      <nav class="study-workspace-nav" aria-label="Notes workspace"><a href="#notesH">Notes</a><a href="#bookmarks">Bookmarks</a><a href="#words">My words</a><a href="#sheet">Source sheet</a><a href="#publishedSheets">Published sheets</a></nav>
       <section id="noteConflicts" aria-live="polite" hidden></section>
       <section aria-labelledby="notesH">
         <h2 id="notesH">Notes</h2>
@@ -95,16 +95,30 @@
         </div>
       </section>
 
+      <h2 id="bookmarks" tabindex="-1">Bookmarks</h2>
+      <ul id="bookmarkList" class="bookmark-list" aria-labelledby="bookmarks"></ul>
+      <p id="bookmarkEmpty" class="muted" hidden>
+        No bookmarks yet. Press Bookmark at the top of the daf or the book reader and the place will be listed here.
+      </p>
+
       <h2 id="words">My words <span id="wordCount" class="small muted"></span></h2>
       <p class="small muted">
-        Words you saved from the dictionary card while reading. They stay in this browser: they are
+        The words you want to keep, each with a meaning in your own words. They stay in this browser: they are
         not sent anywhere and not synced to your account.
       </p>
       <p class="small"><a href="wordlab.html">Open Word Lab</a> to search, add notes and practise these words.</p>
+      <form id="wordForm" class="card">
+        <label for="wordNew">Word</label>
+        <input id="wordNew" type="text" maxlength="80" dir="auto" autocomplete="off" />
+        <label for="wordMeaning">Meaning</label>
+        <input id="wordMeaning" type="text" maxlength="300" dir="auto" autocomplete="off" />
+        <label for="wordPlace">Where you met it (optional)</label>
+        <input id="wordPlace" type="text" maxlength="120" dir="auto" autocomplete="off" />
+        <p><button class="btn" type="submit">Save word</button> <span id="wordMsg" class="small" role="status"></span></p>
+      </form>
       <div id="wordList"></div>
       <p id="wordEmpty" class="muted" hidden>
-        Nothing saved yet. Tap a word in the reader, then choose “Save to my words” on its
-        dictionary card.
+        No saved words yet. Write a word and its meaning, then press “Save word”.
       </p>
       <p>
         <button class="btn secondary" id="wordsCsv" type="button" hidden>Download as CSV</button>
@@ -172,6 +186,8 @@
     </main>
     <div data-iy-footer></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="catalog.js"></script>
+    <script src="catalog-directories.js"></script>
     <script src="library.js"></script>
     <script src="i18n.js"></script>
     <script src="progress.js"></script>

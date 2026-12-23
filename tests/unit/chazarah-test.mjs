@@ -428,6 +428,72 @@ console.log('consolidation: book TouchQuiz cards, deletion, and merging two devi
   );
   ok('the key is merged by the server, not replaced', P.isMergedKey('iyun.chazarah.v1'));
 }
+console.log('editing a card and undoing a delete');
+{
+  const P = require(clientPath(root, 'progress.js'));
+  const K = 'iyun.chazarah.v1';
+  const sync = (server, dev) => P.mergeStateValue(K, server, JSON.parse(dev.m[K]));
+  const give = (dev, v) => (dev.m[K] = JSON.stringify(v));
+  const A = store(), B = store(), za = mk(A), zb = mk(B);
+  T = new Date(2026, 11, 13, 10, 0, 0);
+  const id = za.addManual('Q1', 'A1', {}).card.id;
+  za.review(id, 3);
+  let server = sync(null, A);
+  give(B, server);
+  const before = za.load();
+  // deleted on A, the deletion reaches the account and B, then A undoes it
+  T = new Date(2026, 11, 13, 11, 0, 0);
+  za.remove(id);
+  server = sync(server, A);
+  give(B, sync(server, B));
+  ok('the delete reaches the other device', !zb.load().cards[id]);
+  ok('undo brings the card back', za.restore?.(id) === true && !!za.load().cards[id]);
+  const now = za.load();
+  ok('with its schedule and its reviews', JSON.stringify(now.cards[id]?.sched) === JSON.stringify(before.cards[id].sched) && JSON.stringify(now.log) === JSON.stringify(before.log));
+  server = sync(server, A);
+  ok('the next sync keeps it (undone in the same instant as the delete)', !!server.cards[id] && server.log.length === 1);
+  give(B, sync(server, B));
+  ok('and it is back on the other device', !!zb.load().cards[id]);
+  server = sync(server, B);
+  ok('a later sync from that device does not take it away', !!server.cards[id]);
+  zb.remove(id);
+  ok('deleting it again works everywhere', !sync(sync(server, B), A).cards[id]);
+  ok('undo does nothing in a store that has no record of the delete', mk(store()).restore?.(id) === false);
+}
+{
+  const P = require(clientPath(root, 'progress.js'));
+  const K = 'iyun.chazarah.v1';
+  const A = store(), B = store(), za = mk(A), zb = mk(B);
+  T = new Date(2026, 11, 13, 10, 0, 0);
+  const id = za.addManual('Q1', 'A1', {}).card.id;
+  B.m[K] = A.m[K];
+  T = new Date(2026, 11, 13, 11, 0, 0);
+  za.edit?.(id, 'Q1 better', 'A1');
+  T = new Date(2026, 11, 13, 12, 0, 0);
+  zb.review(id, 3);
+  for (const [x, y] of [[A, B], [B, A]]) {
+    const c = P.mergeStateValue(K, JSON.parse(x.m[K]), JSON.parse(y.m[K])).cards[id];
+    ok('an edit here and a review there are both kept', c.front === 'Q1 better' && c.sched.reps === 1, JSON.stringify(c));
+  }
+  zb.remove(id);
+  T = new Date(2026, 11, 13, 13, 0, 0);
+  za.edit?.(id, 'Q1 best', 'A1');
+  ok('a card reworded after it was deleted elsewhere is kept', P.mergeStateValue(K, JSON.parse(B.m[K]), JSON.parse(A.m[K])).cards[id]?.front === 'Q1 best');
+  let msg = '';
+  const two = za.addManual('Q2', 'A2', {}).card.id;
+  try { za.edit(two, 'Q1 best', 'A1'); } catch (e) { msg = e.message; }
+  ok('an edit cannot make two of the same card', /already have/.test(msg), msg);
+  ok('nor leave one empty', (() => { try { za.edit(two, ' ', 'A2'); return false; } catch (e) { return za.load().cards[two].front === 'Q2'; } })());
+}
+{
+  const s = store({ 'iyun.daf.quiz.v1': JSON.stringify({ '2a': [{ segment: 0, question: 'old q', answer: 'old a' }] }) });
+  const z = mk(s);
+  z.migrate();
+  const c = Object.values(z.load().cards)[0];
+  z.edit?.(c.id, 'new q', 'old a');
+  z.migrate();
+  ok('a reworded TouchQuiz card is not brought in again beside itself', Object.values(z.load().cards).map((x) => x.front).join() === 'new q');
+}
 console.log('ownership');
 {
   const cloud = fs.readFileSync(clientPath(root, 'cloud.js'), 'utf8');

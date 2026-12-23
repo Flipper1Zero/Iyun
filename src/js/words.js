@@ -1,4 +1,4 @@
-// 'my words' list: words saved from the dictionary card, kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js), a beginner's notebook of the words that keep coming back, each item is the form that was tapped, its headword and the start of the definition, so the list still reads without the dictionary being loaded, in node this file exports the functions for the tests
+// 'my words' list: words the learner writes down with a meaning of their own (or saves from a dictionary entry, where a build has a dictionary), kept in this browser only (iyun.words.v1, left out of the account sync by cloud.js), a beginner's notebook of the words that keep coming back, each item is the form that was met, its headword, the start of the definition and the learner's own meaning (gloss), so the list still reads without the dictionary being loaded, in node this file exports the functions for the tests
 (function (root) {
   'use strict';
   var KEY = 'iyun.words.v1',
@@ -33,7 +33,7 @@
     opts = opts || {};
     var q = String(opts.q || '').trim().toLowerCase();
     return items.filter(function (w) {
-      if (opts.exact === true && w.exact === false) return false;
+      if (opts.exact === true && (w.exact === false || (!w.def && w.gloss))) return false; // a word the learner wrote is not a dictionary entry
       if (opts.exact === false && w.exact !== false) return false;
       if (opts.note === true && !w.note) return false;
       if (!q) return true;
@@ -78,6 +78,10 @@
           def = String((item && item.def) || '')
             .replace(/\s+/g, ' ')
             .trim()
+            .slice(0, 300),
+          gloss = String((item && item.gloss) || '')
+            .replace(/\s+/g, ' ')
+            .trim()
             .slice(0, 300);
         if (!head) return false;
         // the chosen meaning: the learner picks one dictionary entry, nothing is chosen for them; two meanings of the same spelling are two words
@@ -89,18 +93,20 @@
           })
         )
           return false;
-        var at = now || Date.now();
-        items.push({
-          id: at.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
-          form: form,
-          head: head,
-          def: def,
-          at: at,
-          sense: sense,
-          exact: !(item && item.exact === false),
-          source: cleanSource(item && item.source),
-          note: String((item && item.note) || '').slice(0, 500),
-        });
+        var at = now || Date.now(),
+          word = {
+            id: at.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+            form: form,
+            head: head,
+            def: def,
+            at: at,
+            sense: sense,
+            exact: !(item && item.exact === false),
+            source: cleanSource(item && item.source),
+            note: String((item && item.note) || '').slice(0, 500),
+          };
+        if (gloss) word.gloss = gloss;
+        items.push(word);
         var ok = write(items);
         if (ok) changed();
         return ok;
@@ -155,13 +161,13 @@
           .map(function (w) {
             return (
               '\r\n' +
-              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : 'exact', savedDate(w.at)].map(cell).join(',')
+              [w.form, w.head, w.def, w.gloss || '', w.note || '', (w.source && w.source.label) || '', w.exact === false ? 'closest match' : !w.def && w.gloss ? '' : 'exact', savedDate(w.at)].map(cell).join(',')
             );
           })
           .join('')
       );
   }
-  var api = { KEY: KEY, store: store, csv: csv, search: search, senseId: senseId };
+  var api = { KEY: KEY, MAX: MAX, store: store, csv: csv, search: search, senseId: senseId };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else {
     var shared;
@@ -187,6 +193,7 @@
       senseId: senseId,
       csv: csv,
       KEY: KEY,
+      MAX: MAX,
     };
   }
 })(typeof window !== 'undefined' ? window : globalThis);

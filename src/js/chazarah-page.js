@@ -41,7 +41,7 @@
       bits.push('you recalled ' + Math.round(s.recall7d * 100) + '% of your answers this week');
     if (!s.total)
       $('chz-summary').textContent =
-        'No cards yet. Add one below, or save words from the dictionary.';
+        'No cards yet. Add one below, or practise a word you saved in My words.';
     else if (!s.due && !s.new)
       $('chz-summary').textContent =
         'Nothing is due. ' +
@@ -57,8 +57,10 @@
         if ($('chz-card').hidden) summary();
       }, wait + 500);
   }
-  function drawCard() {
+  // quiet: the card changed by itself (deleted somewhere), so the focus stays where the learner is
+  function drawCard(quiet) {
     var box = $('chz-card');
+    keepAlive();
     if (index >= session.length) {
       box.hidden = true;
       $('chz-summary').textContent = session.length
@@ -67,12 +69,6 @@
       lists();
       return;
     }
-    // a card deleted since the review began (here or in another tab) is skipped, so it is never shown and never rated
-    var alive = z.load().cards;
-    while (index < session.length && !alive[session[index].id]) {
-      session.splice(index, 1);
-    }
-    if (index >= session.length) return drawCard();
     var c = session[index];
     box.hidden = false;
     shown = false;
@@ -94,7 +90,30 @@
     show.type = 'button';
     show.onclick = reveal;
     actions.append(show);
-    show.focus();
+    if (!quiet) show.focus();
+  }
+  // cards deleted since the review began (here or in another tab) leave it, so none is shown or rated, and a reworded card has its new words
+  function keepAlive() {
+    var alive = z.load().cards,
+      before = 0;
+    session = session.filter(function (c, i) {
+      if (!alive[c.id] && i < index) before++;
+      return !!alive[c.id];
+    }).map(function (c) {
+      return alive[c.id];
+    });
+    index -= before;
+  }
+  // the cards changed while a review may be open
+  function syncReview() {
+    var was = session[index] && session[index].id;
+    keepAlive();
+    if ($('chz-card').hidden) return;
+    var c = session[index];
+    if (!c || c.id !== was) return drawCard(true);
+    $('chz-count').textContent = 'Card ' + (index + 1) + ' of ' + session.length;
+    $('chz-front').textContent = c.front;
+    $('chz-back').textContent = c.back;
   }
   function reveal() {
     if (shown || !session.length) return;
@@ -146,7 +165,8 @@
   function lists() {
     summary();
     var cards = Object.values(z.load().cards),
-      ul = $('chz-cards');
+      ul = $('chz-cards'),
+      typing = ul.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) ? document.activeElement : null;
     ul.replaceChildren();
     cards
       .sort(function (a, b) {
@@ -155,6 +175,10 @@
       .slice(0, 200)
       .forEach(function (c) {
         var li = el('li');
+        if (editing && editing.id === c.id) {
+          li.append(editing.form || (editing.form = editForm(c)));
+          return ul.append(li);
+        }
         li.append(el('span', null, c.front + ' — ' + c.back + ' '));
         var del = el('button', 'btn secondary', 'Delete');
         del.type = 'button';
@@ -165,13 +189,105 @@
           } catch (e) {
             return failed(e);
           }
+          dropped.push({ id: c.id, front: c.front });
+          syncReview();
           lists();
+          $('chz-undo').querySelector('button').focus();
         };
-        li.append(del);
+        var ed = el('button', 'btn secondary', 'Edit');
+        ed.type = 'button';
+        ed.dataset.id = c.id;
+        ed.setAttribute('aria-label', 'Edit card: ' + c.front);
+        ed.onclick = function () {
+          editing = { id: c.id, front: c.front, back: c.back };
+          lists();
+          ul.querySelector('.chz-edit input').focus();
+        };
+        li.append(del, ' ', ed);
         ul.append(li);
       });
     if (!cards.length) ul.append(el('li', null, 'No cards yet.'));
+    if (typing && typing.isConnected) typing.focus();
+    undoLine();
     words();
+  }
+  // the card open for editing keeps what was typed when the list is drawn again (another tab, a review going on)
+  var editing = null,
+    dropped = [];
+  function editForm(c) {
+    var form = el('form', 'chz-edit');
+    function field(tag, name, label, max) {
+      var p = el('p'),
+        l = el('label', null, label),
+        f = el(tag);
+      f.maxLength = max;
+      f.dir = 'auto';
+      f.value = editing[name];
+      f.oninput = function () {
+        editing[name] = f.value;
+      };
+      l.append(f);
+      p.append(l);
+      form.append(p);
+      return f;
+    }
+    // a saved word can be the longer side of its card, so both take as much as a card can hold
+    field('input', 'front', 'Question', 600);
+    field('textarea', 'back', 'Answer', 2100).rows = 3;
+    var row = el('p'),
+      save = el('button', 'btn', 'Save changes'),
+      cancel = el('button', 'btn secondary', 'Cancel'),
+      msg = el('span');
+    save.type = 'submit';
+    cancel.type = 'button';
+    msg.setAttribute('role', 'status');
+    function close() {
+      editing = null;
+      lists();
+      focusCard(c.id);
+    }
+    cancel.onclick = close;
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      try {
+        z.edit(c.id, editing.front, editing.back);
+      } catch (err) {
+        msg.textContent = err.message;
+        return;
+      }
+      syncReview();
+      close();
+    };
+    row.append(save, ' ', cancel, ' ', msg);
+    form.append(row);
+    return form;
+  }
+  function focusCard(id) {
+    [].some.call($('chz-cards').querySelectorAll('button'), function (b) {
+      if (b.dataset.id === id) b.focus();
+      return b.dataset.id === id;
+    });
+  }
+  // the last card deleted on this page can be brought back, and after it the one before
+  function undoLine() {
+    var line = $('chz-undo'),
+      last = dropped[dropped.length - 1];
+    line.replaceChildren();
+    if (!last) return;
+    var b = el('button', 'btn secondary', 'Undo');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Undo deleting: ' + last.front);
+    b.onclick = function () {
+      try {
+        z.restore(last.id);
+      } catch (e) {
+        return failed(e);
+      }
+      dropped.pop();
+      lists();
+      focusCard(last.id);
+    };
+    line.append('Card deleted: ' + last.front + ' ', b);
   }
   function words() {
     var ul = $('chz-words'),
@@ -182,18 +298,14 @@
     } catch (e) {}
     if (!list.length)
       return ul.append(
-        el(
-          'li',
-          null,
-          'No saved words yet. Tap a word in the reader, then choose Save this meaning.'
-        )
+        el('li', null, 'No saved words yet. In My words on the Notes page, write a word and its meaning, then press “Save word”.')
       );
     list.forEach(function (w) {
       var li = el('li');
-      var t = el('span', null, (w.form || w.head) + ' — ' + (w.def || 'no meaning saved') + ' ');
+      var t = el('span', null, (w.form || w.head) + ' — ' + (w.gloss || w.def || 'no meaning saved') + ' ');
       t.setAttribute('dir', 'auto');
       li.append(t);
-      if (w.def) {
+      if (w.gloss || w.def) {
         [
           ['Practise', false],
           ['Practise both ways', true],
@@ -229,11 +341,8 @@
   // another tab changed the cards (a delete, a new card, a review): redraw the list and skip dropped cards in a review under way
   window.addEventListener('storage', function (e) {
     if (e.key && e.key !== 'iyun.chazarah.v1') return;
+    syncReview();
     lists();
-    if (session.length && !$('chz-card').hidden) {
-      var open = session[index] && z.load().cards[session[index].id];
-      if (!open) drawCard();
-    }
   });
   $('chz-start').onclick = start;
   $('chz-save').onclick = function () {

@@ -77,10 +77,22 @@
   });
 
   // rooms (the group list in the side panel) fetches the list and opens one room, preference order: the room asked for, the room open before, the room remembered for this tab, the room used for live
-  function loadRooms(selectId) {
+  // only the newest answer is used, an older one still on its way would take a new group off the list again
+  var listRun = 0;
+  function fetchRooms() {
+    var run = ++listRun;
     return cloud.request('rooms').then(function (r) {
-      rooms = r.rooms;
+      if (run === listRun) rooms = r.rooms;
       paintRooms();
+    });
+  }
+  // a search or filter left on would hide the group that was just made or joined
+  function clearFilters() {
+    $('roomSearch').value = '';
+    $('roomKind').value = 'all';
+  }
+  function loadRooms(selectId) {
+    return fetchRooms().then(function () {
       var want =
         selectId ||
         (current && current.id) ||
@@ -148,8 +160,15 @@
       })
       .then(function (r) {
         $('newName').value = '';
+        // the answer to the create says all the list needs, so the group is there before the list is asked for again
+        listRun++;
+        rooms = [Object.assign({ role: 'owner', members: 1 }, r.room)].concat(rooms.filter(function (x) {
+          return x.id !== r.room.id;
+        }));
+        clearFilters();
+        select(r.room.id);
         $('sideMsg').textContent = 'Group created.';
-        return loadRooms(r.room.id);
+        fetchRooms().catch(function () {});
       })
       .catch(function (e) {
         $('sideMsg').textContent = e.message;
@@ -160,8 +179,10 @@
       .request('rooms/join', { method: 'POST', body: JSON.stringify({ code: code }) })
       .then(function (r) {
         $('joinCode').value = '';
-        $('sideMsg').textContent = 'Joined “' + r.room.name + '”.';
-        return loadRooms(r.room.id);
+        clearFilters();
+        return loadRooms(r.room.id).then(function () {
+          $('sideMsg').textContent = 'Joined “' + r.room.name + '”.';
+        });
       });
   }
   $('rotateBtn').addEventListener('click', function () {
@@ -575,13 +596,7 @@
   // someone joined or left a group we share: refresh the member list and the counts
   window.addEventListener('iyun:roomchange', function (e) {
     if (current && e.detail.roomId === current.id) loadMembers();
-    cloud
-      .request('rooms')
-      .then(function (r) {
-        rooms = r.rooms;
-        paintRooms();
-      })
-      .catch(function () {});
+    fetchRooms().catch(function () {});
   });
   // coming back to the tab means the user has seen the open room, so clear its unread state
   document.addEventListener('visibilitychange', function () {

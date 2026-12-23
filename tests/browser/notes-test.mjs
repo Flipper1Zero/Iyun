@@ -110,7 +110,7 @@ try {
   await third.goto(BASE + '/notes.html');
   await third.waitForSelector('#list details.note-organization', { timeout: 10000 });
   const titles = await third.$$eval('#list > .card a.grow', (a) => a.map((x) => x.textContent));
-  ok('a phrase note is listed with the plain notes', titles.some((t) => /מאימתי/.test(t) && /phrase note/.test(t)) && titles.some((t) => /Berakhot 2a$/.test(t)), titles.join(' | '));
+  ok('a phrase note is listed with the plain notes', titles.some((t) => /מאימתי/.test(t) && /phrase note/.test(t)) && titles.some((t) => /Berachos 2a$/.test(t)), titles.join(' | '));
   const phraseCard = third.locator('#list > .card', { hasText: 'phrase note' });
   await phraseCard.locator('textarea').fill('When does the night start for shema');
   const edited = await third.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.pnotes.v1'))['2a'][0].text);
