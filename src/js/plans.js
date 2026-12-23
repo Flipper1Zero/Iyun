@@ -100,7 +100,7 @@
       day++;
     }
   }
-  // how the learner stands against the plan on a given day, only amudim inside the plan range count
+  // how the learner stands against the plan on a given day, only amudim inside the plan range count. Today's own portion is neither owed yet nor counted as being ahead
   function standing(p, total, learned, date) {
     p = clean(p, total);
     if (!p) return null;
@@ -117,7 +117,9 @@
     });
     var done = seen.size;
     var left = total - from - done;
-    return { due: due, done: done, left: left, ahead: done - due };
+    var today = day < dayNumber(p.start) ? 0 : Math.min(studyDaysThrough(p, day) * p.perDay, total - from);
+    var ahead = done < due ? done - due : Math.max(0, done - today);
+    return { due: due, done: done, left: left, ahead: ahead };
   }
   // a gentler pace that still finishes on the original day, null when it would be more than the largest allowed
   function catchUpPace(p, total, learned, date) {
