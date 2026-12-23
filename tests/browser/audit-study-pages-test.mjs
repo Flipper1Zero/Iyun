@@ -216,6 +216,38 @@ await part('Present a shiur', async () => {
   await ctx.close();
 });
 
+await part('Chavruta: joining by a link', async () => {
+  const owner = await open(),
+    guest = await open();
+  for (const [p, name] of [[owner.page, 'Owner'], [guest.page, 'Guest']]) {
+    await p.goto(BASE + '/about.html');
+    await p.evaluate(async (n) => fetch('/api/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: n, email: n.toLowerCase() + '-join@example.org', password: 'a long password', ageConfirmed: true }) }), name);
+  }
+  const room = await owner.page.evaluate(async () => (await fetch('/api/rooms', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Joined by link', mode: 'open' }) })).json());
+  // the news that someone joined asks for the list again while the join's own request is still out, and that one answers first
+  let joined = false,
+    asked = 0;
+  await guest.ctx.route('**/api/rooms/join', async (r) => {
+    joined = true;
+    await r.continue();
+  });
+  await guest.ctx.route('**/api/rooms', async (r) => {
+    if (joined && r.request().method() === 'GET') {
+      const n = ++asked;
+      if (n === 1) await guest.page.evaluate(() => window.dispatchEvent(new CustomEvent('iyun:roomchange', { detail: { roomId: 'x' } })));
+      await new Promise((d) => setTimeout(d, n === 1 ? 300 : 900));
+    }
+    await r.continue().catch(() => {});
+  });
+  await guest.page.goto(BASE + '/chavruta.html?join=' + encodeURIComponent(room.room.code));
+  await guest.page.waitForFunction(() => /Joined/.test(document.getElementById('sideMsg').textContent), null, { timeout: 15000 });
+  await guest.page.waitForTimeout(1200);
+  ok('the list was asked for twice', asked >= 2, String(asked));
+  ok('the group is open, not an empty page', (await guest.page.isVisible('#refInput')) && (await guest.page.innerText('#roomName')) === 'Joined by link', await guest.page.innerText('#app'));
+  await owner.ctx.close();
+  await guest.ctx.close();
+});
+
 await part('Chavruta: a new group', async () => {
   const { ctx, page } = await open();
   await page.goto(BASE + '/about.html');

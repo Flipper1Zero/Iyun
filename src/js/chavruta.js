@@ -78,13 +78,17 @@
 
   // rooms (the group list in the side panel) fetches the list and opens one room, preference order: the room asked for, the room open before, the room remembered for this tab, the room used for live
   // only the newest answer is used, an older one still on its way would take a new group off the list again
-  var listRun = 0;
+  var listRun = 0,
+    listNow = null;
+  // an answer that a newer request has overtaken waits for that one, so whoever asked goes on with a list that is there (joining by a link asks twice: for the join itself and for the news of it)
   function fetchRooms() {
     var run = ++listRun;
-    return cloud.request('rooms').then(function (r) {
-      if (run === listRun) rooms = r.rooms;
+    listNow = cloud.request('rooms').then(function (r) {
+      if (run !== listRun) return listNow;
+      rooms = r.rooms;
       paintRooms();
     });
+    return listNow;
   }
   // a search or filter left on would hide the group that was just made or joined
   function clearFilters() {
