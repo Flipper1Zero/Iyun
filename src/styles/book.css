@@ -829,10 +829,30 @@ button {
   body.controls-open .apps-fab {
     right: calc(260px + 16px + max(0px, (100vw - 1700px) / 2));
   }
-  /* the translation strip stays over the text, clear of an open side panel and of the apps button beside it */
-  body.controls-open .translation-strip {
-    left: calc((100% - 260px) / 2);
-    width: min(1030px, calc(100% - 260px - 150px));
+}
+/* the translation strip stays over the text: clear of the chapter list on one side, and of an open side panel and the apps button on the other */
+@media (min-width: 701px) {
+  body {
+    --shell-edge: max(0px, (100vw - 1700px) / 2);
+    --strip-start: calc(190px + 16px + var(--shell-edge));
+    --strip-end: 84px;
+  }
+  .is-embed body {
+    --strip-start: 20px;
+  }
+  .translation-strip {
+    left: calc((100% + var(--strip-start) - var(--strip-end)) / 2);
+    width: min(1030px, calc(100% - var(--strip-start) - var(--strip-end)));
+  }
+}
+@media (min-width: 701px) and (max-width: 1150px) {
+  html:not(.is-embed) body {
+    --strip-start: calc(155px + 16px);
+  }
+}
+@media (min-width: 1151px) {
+  body.controls-open {
+    --strip-end: calc(260px + 76px + var(--shell-edge));
   }
 }
 .reader-tools button,
@@ -851,10 +871,9 @@ button {
   body.comment-open.controls-open .apps-fab {
     right: calc(380px + 16px);
   }
-  body.comment-open .translation-strip,
-  body.comment-open.controls-open .translation-strip {
-    left: calc((100% - 380px) / 2);
-    width: min(1030px, calc(100% - 380px - 150px));
+  body.comment-open,
+  body.comment-open.controls-open {
+    --strip-end: calc(380px + 76px);
   }
 }
 /* on a phone the floating apps button sat on top of the reading text: smaller and half faded until it is touched or focused */
