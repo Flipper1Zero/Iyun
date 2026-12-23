@@ -513,6 +513,8 @@ jobs:
         run: npm run test:section-pairing
       - name: The opt-in traditional layout prints side by side with every word
         run: npm run test:traditional-print
+      - name: The opt-in traditional layout fills the page on very different dapim, with every word, on desktop, tablet, phone and paper
+        run: npm run test:traditional-layout
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
