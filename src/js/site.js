@@ -658,13 +658,25 @@
       .replace(/[^a-z0-9\u05D0-\u05EA]/g, '');
   }
   // a title or alias that is exactly what was typed comes first, then one that starts with it, the rest keep minisearch's order
+  // "rambam" is an author, and the work people mean by it leads
+  const LEADS = { rambam: 'Mishneh Torah', 'רמבם': 'Mishneh Torah' };
   function rankTier(x, key) {
     const names = [x.name, x.he].concat(window.IYUN_DISPLAY?.names ? window.IYUN_DISPLAY.names(x.name) : []).map(looseKey);
     if (names.includes(key)) return 0;
     if (names.some((n) => n && n.startsWith(key))) return 1;
     return 2;
   }
+  // "Esther 1:1" is about Esther, not about every book with a 1 in its title: the place at the end is left off unless a title really ends that way ("Teshuvot HaRadbaz Volume 1")
   function findBooks(q) {
+    const place = /^(.*\D)\s+\d{1,4}(?:[:.]\d{1,5}|[ab])?[.:]?$/i.exec(q.trim());
+    if (place) {
+      const key = looseKey(q);
+      const named = searchTitles(q).filter((x) => rankTier(x, key) < 2);
+      return named.length ? named : searchTitles(place[1]);
+    }
+    return searchTitles(q);
+  }
+  function searchTitles(q) {
     // quote marks only mean "exact words" to the text search, left in they made the query long enough for typo matching and "Shema" in quotes listed Shem MiShmuel (if-033)
     q = q.replace(/["\u201c\u201d\u201e]/g, '').trim();
     if (searchIndex) {
@@ -679,11 +691,13 @@
       // any-word matching is only a fallback for a short title, a phrase of three or more words with no title match is a text search, so loose title hits would only be noise
       if (!r.length && q.trim().split(/\s+/).length <= 2) r = searchIndex.search(q, { ...opt, combineWith: 'OR' });
       const key = looseKey(q);
-      return r
+      const lead = LEADS[key] ? entries.filter((x) => x.name === LEADS[key] && x.cat !== 'Commentaries') : [];
+      const ranked = r
         .slice(0, 55)
         .map((h, i) => ({ x: entries[h.id], i, tier: rankTier(entries[h.id], key) }))
         .sort((a, b) => a.tier - b.tier || a.i - b.i)
         .map((o) => o.x);
+      return lead.concat(ranked).filter(once());
     }
     const low = q.toLowerCase();
     return entries
@@ -696,6 +710,14 @@
         label: 'Search results',
       })
     : null;
+  // the same book filed twice under one category is one row
+  function once() {
+    const seen = new Set();
+    return (x) => {
+      const k = x.cat + '|' + looseKey(showTitle(x.name)) + '|' + (x.cat === 'Commentaries' ? x.group : '');
+      return !seen.has(k) && !!seen.add(k);
+    };
+  }
   let searchRun = 0,
     talmudResult = null;
   function resultGroup(label) {
@@ -817,13 +839,18 @@
     ['Moreh Nevukhim', 'Moreh Nevuchim', 'Moreh Nevuchim', 'Guide for the Perplexed', 'Guide of the Perplexed', 'מורה נבוכים'],
     ['Emunot veDeot', 'Emunos vDeos', 'Emunot vDeot', 'Emunos veDeos', 'אמונות ודעות'],
     ['Chovot HaLevavot', 'Chovos HaLevavos', 'Chovos Halevovos', 'Duties of the Heart', 'חובות הלבבות'],
+    // these are on the menus but their editions may not be shared, so the public build leaves them out
+    ['Shulchan Arukh, Orach Chayim', 'Orach Chayim', 'Orach Chaim', 'Shulchan Aruch Orach Chaim', 'Shulchan Aruch OC', 'אורח חיים', 'שולחן ערוך אורח חיים'],
+    ["Shulchan Arukh, Yoreh De'ah", 'Yoreh Deah', 'Shulchan Aruch Yoreh Deah', 'Shulchan Aruch YD', 'יורה דעה', 'שולחן ערוך יורה דעה'],
+    ['Shulchan Arukh, Even HaEzer', 'Even HaEzer', 'Shulchan Aruch Even HaEzer', 'Shulchan Aruch EH', 'אבן העזר', 'שולחן ערוך אבן העזר'],
+    ['Mishnah Berurah', 'Mishna Berura', 'משנה ברורה'],
     ['Chafetz Chaim', 'Chofetz Chaim', 'Chofetz Chayim', 'Sefer Chafetz Chaim', 'חפץ חיים', 'ספר חפץ חיים'],
   ];
   function missingWork(raw) {
     const key = looseKey(raw);
     if (!key) return null;
     const w = MISSING_WORKS.find((names) => names.some((n) => looseKey(n) === key));
-    return w ? w[0] : null;
+    return w && !entries.some((x) => x.name === w[0]) ? w[0] : null;
   }
   function renderSearch() {
     const raw = $('searchInput').value.trim(),
@@ -836,6 +863,12 @@
     loadSearchIndex();
     if (!raw) {
       $('searchHint').textContent = '';
+      resultsList?.reset();
+      return;
+    }
+    // one letter is in nearly every title, so it lists nothing yet
+    if (raw.length < 2) {
+      $('searchHint').textContent = 'Type at least two letters.';
       resultsList?.reset();
       return;
     }
