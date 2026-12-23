@@ -14,6 +14,7 @@ import vm from 'node:vm';
 import { buildCommentaryChapters } from './build-commentary-chapters.mjs';
 import { buildDafShards } from '../maintenance/daf-shard-pilot.mjs';
 import { homePreviews, embedHomePreviews } from './build-home-previews.mjs';
+import { withoutClosed } from '../lib/open-titles.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'),
   dist = process.env.IYUN_DIST_DIR ? path.resolve(process.env.IYUN_DIST_DIR) : path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -297,6 +298,17 @@ function applyRights() {
       const ci = JSON.parse(fs.readFileSync(cf, 'utf8'));
       for (const [k, list] of Object.entries(ci)) ci[k] = list.filter((x) => !goneTitles.has(x.t));
       writeDist(cf, JSON.stringify(ci));
+    }
+  }
+  // the menus and search list only what opens: a folder keeps the volumes the site carries, and an entry with nothing left behind it is taken out (V4-118)
+  {
+    const catf = path.join(dist, 'catalog.js'),
+      dirf = path.join(dist, 'catalog-directories.js');
+    if (fs.existsSync(nf) && fs.existsSync(catf) && fs.existsSync(dirf)) {
+      const r = withoutClosed(fs.readFileSync(catf, 'utf8'), fs.readFileSync(dirf, 'utf8'), JSON.parse(fs.readFileSync(nf, 'utf8')));
+      writeDist(catf, r.catalog);
+      writeDist(dirf, r.directories);
+      console.log('menus: ' + r.closed.length + ' entries and ' + r.volumes + ' folder volumes that would not open taken out');
     }
   }
   // related-source shards, a shard of a withheld book goes, and a pointer to a withheld book goes from the shards that stay

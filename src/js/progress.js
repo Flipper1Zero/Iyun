@@ -26,6 +26,8 @@
   // times more than this far ahead of the clock get pulled back, so a device w/ a wrong clock cant make its marks win every merge from then on
   var SKEW_MS = 5 * 60 * 1000,
     TITLE_MAX = 80;
+  // how many amudim each tractate has. A total saved from the chapter list counted the amud where two chapters meet twice (Berakhot 133), and joining two devices keeps the larger number, so it is held to this
+  var AMUDIM = { Berakhot: 125, Shabbat: 312, Eruvin: 207, Pesachim: 240, 'Rosh Hashanah': 67, Yoma: 173, Sukkah: 110, Beitzah: 78, Taanit: 59, Megillah: 61, 'Moed Katan': 55, Chagigah: 51, Yevamot: 242, Ketubot: 222, Nedarim: 180, Nazir: 130, Sotah: 96, Gittin: 178, Kiddushin: 162, 'Bava Kamma': 236, 'Bava Metzia': 235, 'Bava Batra': 350, Sanhedrin: 224, Makkot: 46, Shevuot: 96, 'Avodah Zarah': 150, Horayot: 25, Zevachim: 238, Menachot: 217, Chullin: 281, Bekhorot: 119, Arakhin: 65, Temurah: 65, Keritot: 54, Meilah: 41, Tamid: 17, Niddah: 143 };
   function cleanTime(at, now) {
     at = Number(at);
     if (!Number.isFinite(at) || at <= 0) return 0;
@@ -39,7 +41,7 @@
     var r = emptyRecord(cleanTitle(title));
     if (!isObject(v)) return r;
     if (cleanTitle(v.title)) r.title = cleanTitle(v.title);
-    if (Number.isFinite(v.total) && v.total > 0) r.total = Math.min(Math.floor(v.total), 1000);
+    if (Number.isFinite(v.total) && v.total > 0) r.total = Math.min(Math.floor(v.total), AMUDIM[r.title] || 1000);
     ['learned', 'cleared'].forEach(function (side) {
       if (!isObject(v[side])) return;
       Object.keys(v[side]).forEach(function (amud) {
