@@ -88,12 +88,12 @@ try {
       (await page.$$eval('#drill-book option', (o) => o.length)) === 39
     );
     const choices = await page.$$eval('.drill-choice', (b) => b.map((x) => x.textContent));
-    const wrong = choices.find((c) => c !== 'qal');
+    const wrong = choices.find((c) => c !== 'kal (qal)');
     await page.click('.drill-choice >> text="' + wrong + '"');
     let fb = await page.$eval('.drill-feedback', (f) => f.innerText);
     ok(
       'a wrong answer is told the right one with a plain hint',
-      /Not quite/.test(fb) && /It is qal/.test(fb) && /basic/.test(fb),
+      /Not quite/.test(fb) && /It is kal \(qal\)/.test(fb) && /basic/.test(fb),
       fb
     );
     ok(
@@ -108,16 +108,16 @@ try {
     );
     ok(
       'the right one is marked',
-      (await page.$$eval('.drill-right', (b) => b.map((x) => x.textContent))).join() === 'qal'
+      (await page.$$eval('.drill-right', (b) => b.map((x) => x.textContent))).join() === 'kal (qal)'
     );
     ok(
       'the verse can be opened in the reader',
       (await page.getAttribute('.drill-feedback a', 'href')) ===
-        'book.html?name=Genesis&category=Tanakh&ref=1&seg=1'
+        'book.html?name=Genesis&category=Tanach&ref=1&seg=1'
     );
     await page.click('#drill-next');
     await page.waitForSelector('.drill-choice:not([disabled])');
-    await page.click('.drill-choice >> text="qal"');
+    await page.click('.drill-choice >> text="kal (qal)"');
     fb = await page.$eval('.drill-feedback', (f) => f.innerText);
     ok(
       'a right answer is confirmed and the score updates',
@@ -134,10 +134,10 @@ try {
     const formChoices = await page.$$eval('.drill-choice', (x) => x.map((y) => y.textContent));
     ok(
       'with forms to choose from, not stems',
-      formChoices.includes('perfect') && !formChoices.includes('qal'),
+      formChoices.includes('avar (perfect)') && !formChoices.includes('kal (qal)'),
       formChoices.join()
     );
-    await page.click('.drill-choice >> text="perfect"');
+    await page.click('.drill-choice >> text="avar (perfect)"');
     fb = await page.$eval('.drill-feedback', (f) => f.innerText);
     ok(
       'the right form is confirmed with a plain hint',
