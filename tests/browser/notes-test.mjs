@@ -72,6 +72,23 @@ try {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#exportJson')]);
   const exported = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
   ok('the export carries each note\'s folder and tags', exported.notes.some((n) => n.organization && n.organization.folder === 'Berakhot' && n.organization.tags.includes('shema')));
+  // the open format: every note, a phrase note with its words, and an argument map
+  await page.evaluate(() => {
+    localStorage.setItem('iyun.daf.pnotes.v1', JSON.stringify({ '2a': [{ id: 'p1', dafId: '2a', start: 'a', end: 'b', quote: 'מאימתי קורין', text: 'on the opening words', created: 1700000000000, updated: 1700000000000 }] }));
+    localStorage.setItem('iyun.workspace.flow.v1', JSON.stringify({ 'daf:Berakhot:2a': [{ id: 's1', label: 'the question', parent: null }, { id: 's2', label: 'the answer', parent: 's1' }] }));
+  });
+  const [openFile] = await Promise.all([page.waitForEvent('download'), page.click('#exportOpen')]);
+  const anno = JSON.parse(fs.readFileSync(await openFile.path(), 'utf8'));
+  const said = (re) => anno.items.find((a) => a.body.some((x) => re.test(x.value)));
+  ok('the open export holds every note and map', openFile.suggestedFilename() === 'iyun-annotations.jsonld' && anno.items.length === 5, String(anno.items.length));
+  ok('a phrase note keeps its words and their credit', said(/opening words/).target.selector.exact === 'מאימתי קורין' && /Wikisource/.test(said(/opening words/).target.source['dc:source']));
+  ok('a filed note keeps its folder and tags', said(/^shema$/) && said(/^shema$/).body.some((x) => x.value === 'Berakhot' && x.purpose === 'tagging'));
+  ok('the map is there as an outline', /- the question\n {2}- the answer/.test(said(/the question/).body[0].value));
+  const opened = await page.context().newPage();
+  await opened.goto(said(/opening words/).target.source.id);
+  ok('its address opens the daf', !!(await opened.waitForSelector('#colMain .w', { timeout: 15000 }).catch(() => null)));
+  await opened.close();
+  await page.evaluate(() => { localStorage.removeItem('iyun.daf.pnotes.v1'); localStorage.removeItem('iyun.workspace.flow.v1'); });
   const file = path.join(data, 'notes-export.json');
   fs.writeFileSync(file, JSON.stringify(exported));
   // a second device that already has the same notes (same text) but has not filed them

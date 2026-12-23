@@ -227,6 +227,8 @@ jobs:
         run: npm run test:lexicon-roots
       - name: The saved-words list keeps, dedupes and exports safely
         run: npm run test:words
+      - name: Notes and maps as web annotations
+        run: npm run test:open-export
       - name: The commentary index lists the right commentaries and amudim
         run: npm run test:commentary-index
       - name: The starter glossary is well formed and matches words
