@@ -125,6 +125,20 @@ ok('the saved date is the day', out.includes('"2026-12-09"') && out.includes('"2
   ok('a word can be saved with the learner’s own meaning', st3.add({ head: 'סוגיא', form: 'סוגיא', gloss: ' a  topic ', sense: 'own-1', source: { label: 'Berachos 2a' } }, 9) && st3.list()[0].gloss === 'a topic' && st3.list()[0].def === '' && st3.list()[0].source.label === 'Berachos 2a');
   ok('it is not called a dictionary entry', W.search(st3.list(), { exact: true }).length === 0 && !/"exact"/.test(W.csv(st3.list())));
 }
+{
+  // a word picked from a page (IY-T194)
+  ok('a picked word loses the marks around it, and cantillation, and keeps its vowels', W.picked('שֶׁכָּֽל־') === 'שֶׁכָּל' && W.picked('(בראשית)') === 'בראשית' && W.picked('הָאָֽרֶץ׃') === 'הָאָרֶץ');
+  ok('initials keep their marks', W.picked('רש"י,') === 'רש"י' && W.picked("ר' יוחנן") === "ר' יוחנן");
+  ok('a phrase of four words is taken, five words and english are not', W.picked('א ב ג ד') === 'א ב ג ד' && W.picked('א ב ג ד ה') === null && W.picked('hello') === null && W.picked('') === null);
+  const st4 = W.store(mem()),
+    src = { url: 'gemara.html?tractate=Shabbat&daf=31a', label: 'Shabbos 31a' };
+  ok('it is saved with where it was met and no meaning made up', /^Saved/.test(W.savePicked(st4, 'קב חומטון:', src)) && st4.list().length === 1 && st4.list()[0].head === 'קב חומטון' && st4.list()[0].def === '' && !st4.list()[0].gloss && st4.list()[0].source.url === src.url);
+  ok('saving it again says so and keeps one', /^Already/.test(W.savePicked(st4, 'קב חומטון', src)) && st4.list().length === 1);
+  ok('it is not called a dictionary entry', W.search(st4.list(), { exact: true }).length === 0 && !/"exact"/.test(W.csv(st4.list())));
+  const st5 = W.store(mem());
+  for (let i = 0; i < W.MAX; i++) st5.add({ head: 'א' + i, form: 'א' + i, gloss: 'x' }, i + 1);
+  ok('a full list drops nothing', /full/.test(W.savePicked(st5, 'חדש', src)) && st5.list().length === W.MAX && st5.list()[0].head === 'א0');
+}
 if (bad) {
   console.log(bad + ' of ' + n + ' checks failed');
   process.exit(1);

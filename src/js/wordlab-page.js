@@ -70,7 +70,8 @@
       }
       if (w.exact === false) h.append(el('span', 'small', ' · closest match, check it fits'));
       li.append(h);
-      if (w.def || !w.gloss) li.append(el('p', 'small', 'Dictionary: ' + (w.def || 'no meaning saved')));
+      if (w.def) li.append(el('p', 'small', 'Dictionary: ' + w.def));
+      else if (!w.gloss) li.append(el('p', 'small', 'No meaning yet. Press Edit to write yours.'));
       if (w.gloss) li.append(el('p', 'small', 'My meaning: ' + w.gloss));
       if (w.note) li.append(el('p', 'small', 'Note: ' + w.note));
       if (w.source && (w.source.url || w.source.label)) {
