@@ -10,6 +10,8 @@ A learner adds a recording. Iyun works out which words of the daf are being read
 | `src/js/shiur-sync.js` | The panel, the player bar, cutting the sound into pieces, and storage. |
 | `worker/listen.js` | `POST /api/listen`: one short WAV piece in, words with times out. Off by default. |
 
+It works in the daf reader and in the book reader. `dafReader` and `bookReader` in `shiur-sync.js` tell the player where the words are. In a book, sections normally open as new pages, which would end the player, so while a shiur is open `book.js` changes the section in place.
+
 ## How the match works
 
 A recogniser writes a Hebrew quotation in rough English letters ("kol kshireem l'krot") or in Hebrew letters. Both are turned into consonant sounds. Everyday English words are dropped, and abbreviations are read out in full. A first pass finds strong matches anywhere in the chosen dapim. The heaviest chain of matches that moves forward gives the expected place. A second pass accepts shorter quotations near that place and asks for much more evidence far from it.

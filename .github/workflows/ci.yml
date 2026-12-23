@@ -513,6 +513,8 @@ jobs:
         run: npm run test:section-pairing
       - name: The opt-in traditional layout prints side by side with every word
         run: npm run test:traditional-print
+      - name: The opt-in traditional layout fills the page on very different dapim, with every word, on desktop, tablet, phone and paper
+        run: npm run test:traditional-layout
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
@@ -637,6 +639,8 @@ jobs:
         run: npm run test:tools
       - name: Following a recorded shiur on the daf
         run: npm run test:shiur-sync
+      - name: Following a recorded shiur in a book
+        run: npm run test:shiur-book
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
