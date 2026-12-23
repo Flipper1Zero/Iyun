@@ -51,6 +51,12 @@
   function endOfLocalDay(now) {
     return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
   }
+  // a review card is due when its time falls before the end of the learner's local day, so a card scheduled for "3 pm tomorrow" shows tomorrow, and dst days are still one day. a card still being learned (state 1 or 3) waits for its own minute, or it would come back the moment it was answered
+  function isDue(c, now) {
+    if (c.sched.state === 0) return false;
+    var due = new Date(c.sched.due);
+    return c.sched.state === 2 ? due < endOfLocalDay(now) : due <= now;
+  }
   function startOfLocalDay(now) {
     return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
   }
@@ -235,10 +241,6 @@
       });
       save(st);
       return true;
-    }
-    // a card is due when its due time falls on or before the end of the learner's local day, so a card scheduled for "3 pm tomorrow" shows tomorrow, and dst days are still one day
-    function isDue(c, now) {
-      return c.sched.state !== 0 && new Date(c.sched.due) < endOfLocalDay(now);
     }
     function reviewedToday(st, now) {
       var start = startOfLocalDay(now).getTime(),
@@ -471,6 +473,7 @@
     boxScheduler: boxScheduler,
     fsrsScheduler: fsrsScheduler,
     endOfLocalDay: endOfLocalDay,
+    isDue: isDue,
   };
   // the one store the reader tools share in the browser (cards made in the reader, in the book reader and on the chazarah page are all in it); null outside a page
   var sharedZ = null;
