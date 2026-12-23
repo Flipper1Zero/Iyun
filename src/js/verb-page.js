@@ -6,13 +6,31 @@
   var sel = document.getElementById('drill-book'),
     box = document.getElementById('drill');
   if (!A || !D || !sel || !box) return;
+  // the names taught in yeshivos and day schools, with the grammar book's name beside them
+  var NAMES = {
+    qal: 'kal',
+    niphal: 'nifal',
+    hiphil: 'hifil',
+    hophal: 'hufal',
+    hithpael: 'hispael',
+    perfect: 'avar',
+    imperfect: 'asid',
+    wayyiqtol: 'vav hahipuch',
+    imperative: 'tzivui',
+    participle: 'beinoni',
+    infinitive: 'makor',
+  };
+  function name(key) {
+    return NAMES[key] ? NAMES[key] + ' (' + key + ')' : key;
+  }
+  var show = (window.IYUN_DISPLAY && window.IYUN_DISPLAY.title) || String;
   var HINTS = {
     qal: 'the basic, plain action',
     niphal: 'often passive or reflexive (“was done”, “got itself done”)',
     piel: 'often an intense or repeated version of the action',
     pual: 'the passive of the piel',
     hiphil: 'often causative (“make someone do it”)',
-    hophal: 'the passive of the hiphil',
+    hophal: 'the passive of the hifil',
     hithpael: 'often reflexive (“do it to oneself”)',
   };
   var FORM_HINTS = {
@@ -54,7 +72,7 @@
   Object.keys(A.BOOKS).forEach(function (title) {
     var o = document.createElement('option');
     o.value = title;
-    o.textContent = title;
+    o.textContent = show(title);
     sel.appendChild(o);
   });
   sel.value = 'Genesis';
@@ -75,7 +93,7 @@
   }
   function load(title) {
     var token = ++loadToken;
-    status('Loading ' + title + '…');
+    status('Loading ' + show(title) + '…');
     return getJson('texts/names.json')
       .then(function (names) {
         var slug = names.books && names.books[title];
@@ -97,7 +115,7 @@
         current = null;
         status(
           'The grammar data for ' +
-            title +
+            show(title) +
             ' is not available here right now. Try another book, or open this page again while online.'
         );
       });
@@ -118,7 +136,7 @@
     box.textContent = '';
     var ref = document.createElement('p');
     ref.className = 'small muted';
-    ref.textContent = current.title + ' ' + q.chapter + ':' + q.verse;
+    ref.textContent = show(current.title) + ' ' + q.chapter + ':' + q.verse;
     var verse = document.createElement('p');
     verse.className = 'heb-print drill-verse';
     verse.lang = 'he';
@@ -135,7 +153,7 @@
     fs.className = 'drill-choices';
     var lg = document.createElement('legend');
     lg.textContent =
-      key === 'form' ? 'Which form is the marked verb?' : 'Which stem is the marked verb?';
+      key === 'form' ? 'Which form is the marked verb?' : 'Which binyan is the marked verb?';
     fs.appendChild(lg);
     var feedback = document.createElement('div');
     feedback.setAttribute('role', 'status');
@@ -144,11 +162,12 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn drill-choice';
-      b.textContent = stem;
+      b.dataset.value = stem;
+      b.textContent = name(stem);
       b.addEventListener('click', function () {
         fs.querySelectorAll('button').forEach(function (x) {
           x.disabled = true;
-          if (x.textContent === answer) x.classList.add('drill-right');
+          if (x.dataset.value === answer) x.classList.add('drill-right');
         });
         score.total++;
         var right = stem === answer;
@@ -160,7 +179,7 @@
         p1.textContent =
           (right ? 'Right. ' : 'Not quite. ') +
           'It is ' +
-          answer +
+          name(answer) +
           ', ' +
           HINTS_BY[key][answer] +
           '.';
@@ -180,7 +199,7 @@
         open.href =
           'book.html?name=' +
           encodeURIComponent(current.title) +
-          '&category=Tanakh&ref=' +
+          '&category=Tanach&ref=' +
           q.chapter +
           '&seg=' +
           q.verse;

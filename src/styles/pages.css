@@ -414,10 +414,14 @@ body.page {
 }
 
 /* verb stems practice (verbs.html) */
-.drill-verse {
-  font-size: 26px;
-  line-height: 1.9;
-  margin: 8px 0 16px;
+body.iy.page .page-main p.drill-verse {
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.7;
+  margin: 8px 0 20px;
+  max-width: 24em;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .drill-verse mark {
@@ -441,6 +445,14 @@ body.page {
 .drill-choice {
   margin: 0 8px 8px 0;
   min-height: 44px;
+}
+
+/* answered: the choices can no longer be pressed but are still there to be read */
+body.iy.page .drill-choice:disabled {
+  opacity: 1;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 
 .drill-right {
