@@ -83,9 +83,9 @@ try {
   );
   const bad = await search('Berachos 99a');
   ok(
-    'a daf that does not exist is explained, with a way forward',
+    'a daf that does not exist is explained, with the last one offered',
     /no 99a/.test(await page.textContent('#searchResults')) &&
-      /gemara\.html\?tractate=Berakhot&daf=2a/.test(bad[0]?.href || ''),
+      /gemara\.html\?tractate=Berakhot&daf=64a$/.test(bad[0]?.href || ''),
     JSON.stringify(bad[0])
   );
   await search('zzzqq');
