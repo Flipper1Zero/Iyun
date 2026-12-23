@@ -50,9 +50,13 @@ const learned = ['2a', '2b', '3a'];
 const s = P.standing(plan, total, learned, '2026-12-14');
 ok(
   'standing counts due and done',
-  s.due === 2 && s.done === 3 && s.ahead === 1 && s.left === total - 3,
+  s.due === 2 && s.done === 3 && s.left === total - 3,
   JSON.stringify(s)
 );
+ok("part of today's own portion is not being ahead", s.ahead === 0, JSON.stringify(s));
+ok("exactly today's portion on the first day is on time", P.standing(plan, total, ['2a', '2b'], '2026-12-13').ahead === 0);
+ok('only what is past today is ahead', P.standing(plan, total, ['2a', '2b', '3a'], '2026-12-13').ahead === 1);
+ok('missing an earlier day is behind', P.standing(plan, total, ['2a'], '2026-12-14').ahead === -1);
 ok(
   'amudim outside the plan range do not count',
   P.standing({ ...plan, from: '10a' }, total, ['2a', '10a'], '2026-12-14').done === 1

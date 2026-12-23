@@ -34,6 +34,7 @@
       rashiFont: true,
       dafView: 'daf',
       readingMode: null, // 'on', 'off', or null to pick by screen width
+      readingOffNarrow: false, // 'off' was chosen on a narrow screen, so it holds there too
       controlHidden: true,
       mode: 'single',
       activeCat: null,
@@ -160,7 +161,8 @@
   // reading mode = gemara at a readable size w/ rashi + tosafot under it, instead of shrinking the whole folio to fit on by default on narrow screens
   function isReadingMode() {
     if (prefs.readingMode === 'on') return true;
-    if (prefs.readingMode === 'off') return false;
+    // the page view chosen on a wide screen does not follow the reader to a phone, where its type is about 7px high
+    if (prefs.readingMode === 'off' && (window.innerWidth > 900 || prefs.readingOffNarrow)) return false;
     if (twTablet()) return false;
     return window.innerWidth <= 900; // phones + tablets
   }
@@ -813,7 +815,7 @@
     return !document.body.classList.contains('show-margins') && !document.body.classList.contains('full-daf-view');
   }
   // a chapter that opens in the middle of the amud is announced there, as in print: the closing line of the chapter before stands on its own line and the opening word goes in the frame. the words are the live nodes, only moved into a wrapper, so their order, keys and handlers stay
-  function twPerek() {
+  function placePerek() {
     var opener = D.perekFirstWord || D.perekOpening;
     if (!opener) return;
     var ws = Array.prototype.slice.call(R.colMain.querySelectorAll('.w'));
@@ -901,7 +903,7 @@
     var amudB = /b$/.test(D.dafEn || '');
     var notes = twMarginNotes();
     var einData = twEin();
-    twPerek();
+    placePerek();
     // the printed Tosafos opens each comment with its first word set large
     var lastCi = null;
     tNodes.forEach(function (n) {
@@ -1136,6 +1138,8 @@
       if (hitQuery) applySearchHits(hitQuery, true);
       return;
     }
+    // a chapter the source marks as opening in the middle of the amud is framed there, not above the end of the chapter before
+    if (D.perekFirstWord) placePerek();
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
     var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
     var rOver = [],
@@ -2241,6 +2245,7 @@
   }
   function setReadingMode(on) {
     prefs.readingMode = on ? 'on' : 'off';
+    prefs.readingOffNarrow = !on && window.innerWidth <= 900;
     savePrefs();
     applyTextSizes();
     updateDafScale();
@@ -2295,6 +2300,7 @@
     $(item[0]).addEventListener('click', function () {
       prefs.dafView = item[1];
       prefs.readingMode = 'off';
+      prefs.readingOffNarrow = window.innerWidth <= 900;
       savePrefs();
       applyPrefs();
       updateDafScale();
@@ -3201,6 +3207,10 @@
           return tk.key === key;
         })[0] || null
       );
+    },
+    // the words of the amud on screen, in the order translations count them (_range)
+    tokens: function () {
+      return tokens;
     },
     // every amud in this tractate, and the words of one of them whether or not it is the one on screen
     dapim: function () {

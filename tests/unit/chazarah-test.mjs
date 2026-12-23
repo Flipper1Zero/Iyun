@@ -111,10 +111,11 @@ console.log('review with FSRS');
   const r = z.review(c.id, 3);
   ok('first Good moves it out of New into learning', r.sched.state === 1 && r.sched.reps === 1);
   ok(
-    "and a learning step is due later today, so it is still in today's queue",
-    z.queue().length === 1 && new Date(r.sched.due) > T
+    'a card just answered Good is not due again until its minute comes',
+    z.queue().length === 0 && z.stats().due === 0 && new Date(r.sched.due) > T && z.stats().next === r.sched.due
   );
   T = new Date(T.getTime() + 11 * 60e3);
+  ok('and it is back in the queue when it does', z.queue().length === 1 && z.stats().due === 1);
   const r2 = z.review(c.id, 3);
   ok(
     'the second Good makes it a review card due in days',

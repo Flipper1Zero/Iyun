@@ -84,7 +84,7 @@
       }
       var mine = cardsFor(w.id);
       var due = mine.filter(function (c) {
-        return c.sched.state !== 0 && new Date(c.sched.due) < C.endOfLocalDay(new Date());
+        return C.isDue(c, new Date());
       }).length;
       li.append(
         el(
