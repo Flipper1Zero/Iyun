@@ -1081,7 +1081,7 @@ body.control-hidden .markbar {
   body:has(> .tool-panel:not([hidden])) {
     --tool-w: calc(min(var(--workspace-tool-width, 340px), 45vw) + 15px);
   }
-  body:has(> .tool-panel:not([hidden])) .xlation {
+  body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
     /* the far edge stays where it was, only the side of the panel gives way */
     left: max(20px, calc(50vw - 540px));
     right: max(calc(max(var(--tool-w), var(--strip-end, 0px)) + 20px), calc(50vw - 540px));
@@ -1091,7 +1091,7 @@ body.control-hidden .markbar {
   body:not(.control-hidden) {
     --strip-end: var(--control-w, 300px);
   }
-  html[data-workspace-side='left'] body:has(> .tool-panel:not([hidden])) .xlation {
+  html[data-workspace-side='left'] body:has(> .tool-panel:not([hidden])) :is(.xlation, .markbar) {
     left: max(calc(var(--tool-w) + 20px), calc(50vw - 540px));
     right: max(calc(var(--strip-end, 0px) + 20px), calc(50vw - 540px));
   }
@@ -1128,6 +1128,17 @@ body.control-hidden .markbar {
   }
   body.quick-open .markbar {
     bottom: 148px;
+  }
+  /* beside an open tool the bar is as tall as its rows, and the strip stands on it (--mb-now is measured in gemara.js) */
+  body:has(> .tool-panel:not([hidden])) .markbar {
+    height: auto;
+    min-height: var(--mb-h);
+  }
+  body:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(70px + var(--mb-now, var(--mb-h)));
+  }
+  body.quick-open:has(> .tool-panel:not([hidden])) .xlation {
+    bottom: calc(158px + var(--mb-now, var(--mb-h)));
   }
 }
 

@@ -3401,6 +3401,9 @@
       requestAnimationFrame(fitStrip);
     }).observe(R.xlText);
     barWatch.observe(R.markbar);
+    new ResizeObserver(function () {
+      if (R.markbar.offsetHeight) document.documentElement.style.setProperty('--mb-now', R.markbar.offsetHeight + 'px');
+    }).observe(R.markbar, { box: 'border-box' });
   }
   window.addEventListener('resize', placeAmudBar);
   placeAmudBar();

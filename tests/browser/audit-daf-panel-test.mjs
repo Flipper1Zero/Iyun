@@ -85,6 +85,21 @@ try {
     const mid = await at();
     await page.click('#xlPrev', { timeout: 3000 }).catch(() => {});
     ok(width + ': pressing them steps on and back', mid !== from && (await at()) === from, mid);
+    // the markup bar beside the same panel: every button in reach, and the strip standing on it
+    const bar = () => page.evaluate(() => {
+      const box = document.querySelector('.markbar').getBoundingClientRect(),
+        panel = document.getElementById('toolPanel').getBoundingClientRect(),
+        s = document.getElementById('xlation').getBoundingClientRect(),
+        under = [...document.querySelectorAll('.markbar button, .markbar a')].filter((b) => {
+          const r = b.getBoundingClientRect(), h = r.width && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return r.width && !(h && (b.contains(h) || h.contains(b)));
+        }).map((b) => b.id || b.textContent.trim());
+      return { shown: box.height > 0, count: document.querySelectorAll('.markbar button').length, under, apart: box.right <= panel.left || box.left >= panel.right, clear: s.bottom <= box.top, top: s.top };
+    });
+    await page.evaluate(() => { document.body.classList.remove('svt-off', 'mb-collapsed'); });
+    await page.waitForTimeout(150);
+    const m = await bar();
+    ok(width + ': the markup bar is whole beside the tool and clear of the strip', m.shown && m.count > 4 && !m.under.length && m.apart && m.clear && m.top > 60, JSON.stringify(m));
     if (width === 1280) {
       // the widest panel, the panel on the left, and the gear panel open as well
       for (const [name, prefs] of [['the widest panel', { width: 560 }], ['a panel on the left', { side: 'left' }]]) {
