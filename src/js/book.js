@@ -124,6 +124,8 @@
   };
   function sectionName(id) {
     const m = /^Text, (\d+)$/.exec(String(id));
+    const chapter = m ? 0 : lib.chapterOf(canonical, outline.map((o) => o.id), String(id));
+    if (chapter) return 'Chapter ' + chapter;
     if (!m) return id;
     const title = (CHAPTER_TITLES[displayName] || [])[m[1] - 1];
     return 'Chapter ' + m[1] + (title ? ': ' + title : '');
@@ -148,7 +150,7 @@
     });
     root.classList.toggle(
       'compact',
-      outline.every((o) => String(o.id).length <= 4)
+      outline.every((o) => sectionName(o.id).length <= 4)
     );
   }
   const lib = window.IYUN_LIB;
@@ -177,12 +179,16 @@
       complex = outline.some((o) => o.pk);
       if (!outline.length) throw Error('No text in this book');
       // some commentaries name their chapters "Text, 1", "Text, 2", so a link to chapter 1 opens "Text, 1"
+      // "Rosh on Shabbos 3" is chapter 3
+      const ids = outline.map((o) => o.id),
+        byChapter = ids.find((id) => String(lib.chapterOf(canonical, ids, String(id))) === section);
+      if (byChapter && !ids.includes(section)) section = byChapter;
       if (!outline.some((o) => o.id === section) && outline.some((o) => o.id === 'Text, ' + section))
         section = 'Text, ' + section;
       const missingRef =
         params.has('ref') && !outline.some((o) => o.id === section) ? section : null;
       if (!params.has('ref') || !outline.some((o) => o.id === section))
-        section = (outline.find((o) => o.id === '2a') || outline[0]).id;
+        section = ((!lib.chapterOf(canonical, ids, '2a') && outline.find((o) => o.id === '2a')) || outline[0]).id;
       const place = window.IYUN_PLACE,
         saved = place?.get(placeId);
       if (saved) {
@@ -576,8 +582,10 @@
   $('theme').onchange = () => {
     document.body.dataset.theme = $('theme').value;
     write('iyun.book.theme', $('theme').value);
+    window.IYUN_SHELL?.pickReaderTheme($('theme').value === 'day' ? 'light' : $('theme').value);
   };
-  $('theme').value = pref('iyun.book.theme', 'day');
+  const sitePick = window.IYUN_SHELL?.readerTheme() || '';
+  $('theme').value = sitePick ? (sitePick === 'light' ? 'day' : sitePick) : pref('iyun.book.theme', 'day');
   document.body.dataset.theme = $('theme').value;
   $('settingsToggle').onclick = () => {
     $('controls').hidden = !$('controls').hidden;

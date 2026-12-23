@@ -168,9 +168,9 @@
   z-index: 40;
   min-width: 220px;
   padding: 6px;
-  background: var(--panel, #fff);
+  background: var(--paper, var(--panel, #fff));
   color: var(--ink, #111);
-  border: 1px solid var(--rule, #8886);
+  border: 1px solid var(--line, var(--rule, #8886));
   border-radius: 10px;
   box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
 }

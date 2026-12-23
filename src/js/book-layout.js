@@ -189,7 +189,11 @@
   // title line: the hebrew name and chapter, as on a printed title page
   function renderHeading(rec) {
     var h1 = $('bookTitle'),
-      numeric = /^\d+$/.test(B.section),
+      ids = B.outline.map(function (o) {
+        return o.id;
+      }),
+      // "2a" of the Rosh is chapter 3
+      number = /^\d+$/.test(B.section) ? Number(B.section) : window.IYUN_LIB.chapterOf(B.canonical, ids, B.section),
       he = rec.heTitle || '';
     h1.replaceChildren();
     var top = el(
@@ -197,16 +201,16 @@
       'bk-title-he',
       he
         ? he +
-            (numeric
+            (number
               ? sectionWord(rec) +
-                heNum(Number(B.section))
+                heNum(number)
               : ' ' + B.section)
         : B.displayName + ' ' + B.section
     );
     top.lang = 'he';
     top.dir = 'rtl';
     h1.appendChild(top);
-    h1.appendChild(el('span', 'bk-title-en', B.displayName + ' ' + B.section));
+    h1.appendChild(el('span', 'bk-title-en', B.displayName + ' ' + B.sectionName(B.section)));
   }
 
   // one row per verse: hebrew on the right, english beside it, and an empty slot for the commentary, the verse element from book.js is moved into its row, not copied

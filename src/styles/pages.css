@@ -733,7 +733,8 @@ body.iy.page .btn.danger {
   color: #fff;
 }
 
-body.iy.page input[type=text], body.iy.page input[type=search], body.iy.page input[type=password], body.iy.page input[type=email], body.iy.page input[type=url], body.iy.page textarea, body.iy.page select {
+/* every box that is typed or picked in, named by what it is not: a field with no type, and date, time and number fields, used to miss this and stayed the browser's grey */
+body.iy.page input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=submit], [type=button], [type=image], [type=hidden]), body.iy.page textarea, body.iy.page select {
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--line);
