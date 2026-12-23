@@ -527,6 +527,8 @@ jobs:
         run: npm run test:audit-study-pages
       - name: Copied passages name their sources and keep every word, the slash menu opens at the caret, the account download is complete
         run: npm run test:plan-details && npm run test:account-data
+      - name: Study tool deletes can be undone, messages say which field or search is meant, the tour does not cover its subject
+        run: npm run test:study-forms
       - name: Home card sides, verb page names, theme names, the book opens on its text
         run: npm run test:audit-pages
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)

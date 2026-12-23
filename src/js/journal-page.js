@@ -29,6 +29,19 @@
   function say(t) {
     $('jr-msg').textContent = t;
   }
+  // the message says what was deleted and offers it back until something else is said
+  function deleted(text, entry) {
+    var b = el('button', 'Undo');
+    b.type = 'button';
+    b.className = 'btn secondary';
+    b.addEventListener('click', function () {
+      J.save(localStorage, entry);
+      draw();
+      fill(entry);
+      say('Brought back.');
+    });
+    $('jr-msg').replaceChildren(text + ' ', b);
+  }
   function shown() {
     return J.filter(J.load(localStorage), { tag: $('jr-tag').value, query: $('jr-q').value });
   }
@@ -85,7 +98,12 @@
       mu.appendChild(li);
     });
     list.textContent = '';
-    shown().forEach(function (e) {
+    var found = shown();
+    if (all.length && found.length !== all.length)
+      $('jr-summary').textContent = found.length
+        ? found.length + ' of ' + all.length + ' entries match.'
+        : 'No entry matches. Clear the search or the tag to see all ' + all.length + '.';
+    found.forEach(function (e) {
       var li = el('li'),
         b = el('button', e.date + (e.place ? ' · ' + e.place : ''));
       b.type = 'button';
@@ -146,10 +164,14 @@
     $('jr-text').focus();
   });
   $('jr-delete').addEventListener('click', function () {
+    var gone = J.load(localStorage).find(function (e) {
+      return e.id === cur;
+    });
     J.remove(localStorage, cur);
     fill(null);
     draw();
-    say('Deleted.');
+    if (gone) deleted('The entry of ' + gone.date + ' was deleted.', gone);
+    else say('Cleared.');
   });
   $('jr-filter').addEventListener('submit', function (ev) {
     ev.preventDefault();

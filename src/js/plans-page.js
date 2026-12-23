@@ -120,6 +120,15 @@
     del.addEventListener('click', function () {
       P.remove(localStorage, p.id);
       render();
+      var line = $('pl-undo'),
+        b = el('button', 'btn secondary', 'Undo');
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        P.restore(localStorage, p);
+        line.textContent = '';
+        render();
+      });
+      line.replaceChildren('Plan removed: ' + title + ' ', b);
     });
     li.appendChild(del);
     return li;
@@ -168,9 +177,12 @@
           },
           totalOf(name)
         );
-      $('pl-error').textContent = r.ok
-        ? ''
-        : r.why || 'The plan is not complete. Check the start amud and the date.';
+      $('pl-error').textContent = r.ok ? '' : r.why;
+      ['from', 'start'].forEach(function (f) {
+        if (r.ok || r.field !== f) return $('pl-' + f).removeAttribute('aria-invalid');
+        $('pl-' + f).setAttribute('aria-invalid', 'true');
+        $('pl-' + f).focus();
+      });
       if (r.ok) {
         $('pl-name').value = '';
         render();

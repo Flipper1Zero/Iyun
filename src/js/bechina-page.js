@@ -27,6 +27,19 @@
   function say(t) {
     $('bc-msg').textContent = t;
   }
+  // the message says what was deleted and offers it back until something else is said
+  function deleted(text, entry) {
+    var b = el('button', 'Undo');
+    b.type = 'button';
+    b.className = 'btn secondary';
+    b.addEventListener('click', function () {
+      X.save(localStorage, entry);
+      draw();
+      fill(entry);
+      say('Brought back.');
+    });
+    $('bc-msg').replaceChildren(text + ' ', b);
+  }
   function addTopic(t) {
     var box = $('bc-topics');
     if (box.children.length >= X.MAX_TOPICS) return;
@@ -171,10 +184,14 @@
     fill(null);
   });
   $('bc-delete').addEventListener('click', function () {
+    var gone = X.load(localStorage).find(function (e) {
+      return e.id === cur;
+    });
     X.remove(localStorage, cur);
     fill(null);
     draw();
-    say('Deleted.');
+    if (gone) deleted(gone.name + ' deleted.', gone);
+    else say('Cleared.');
   });
   $('bc-copy').addEventListener('click', function () {
     var ex = X.clean(read());

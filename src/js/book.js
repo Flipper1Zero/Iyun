@@ -230,6 +230,9 @@
       }
     } catch (e) {
       $('bookTitle').textContent = 'Text unavailable';
+      // the message is english, the page's text runs right to left
+      $('bookText').dir = 'ltr';
+      $('bookText').lang = 'en';
       // a title the site does not carry (withheld for rights, or not in the open library) is not a connection problem, so it says so and offers no retry
       const notCarried = e && e.message === NOT_IN_LIBRARY;
       $('bookText').textContent = notCarried
