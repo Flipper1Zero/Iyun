@@ -168,7 +168,10 @@ try {
   await page.fill('#contactMsg', 'The audio waveform does not show on one file.');
   const sent = page.waitForResponse((r) => r.url().endsWith('/api/contact') && r.request().method() === 'POST');
   await page.click('#contactSend');
-  ok('a message is sent and thanked', (await sent).ok() && /Sent/.test(await page.textContent('#contactStatus')));
+  const answered = (await sent).ok();
+  // the page writes its thanks after the answer arrives, so wait for the words rather than read them at once
+  const thanked = await page.waitForFunction(() => /Sent/.test(document.getElementById('contactStatus').textContent), null, { timeout: 5000 }).then(() => true, () => false);
+  ok('a message is sent and thanked', answered && thanked);
   ok('the footer links to the contact page on every page', (await page.locator('.foot a[href="contact.html"]').count()) === 1);
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await ctx.close();

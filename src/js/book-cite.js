@@ -14,8 +14,8 @@
     ['Shmuel II', 'שמואל ב', ['Samuel II', '2 Samuel', 'II Samuel', 'Shmuel 2']],
     ['Melachim I', 'מלכים א', ['Kings I', '1 Kings', 'I Kings', 'Melachim 1']],
     ['Melachim II', 'מלכים ב', ['Kings II', '2 Kings', 'II Kings', 'Melachim 2']],
-    ['Yeshayahu', 'ישעיהו', ['Isaiah', 'Yeshaya']],
-    ['Yirmiyahu', 'ירמיהו', ['Jeremiah', 'Yirmiya']],
+    ['Yeshayahu', 'ישעיהו', ['ישעיה', 'Isaiah', 'Yeshaya']],
+    ['Yirmiyahu', 'ירמיהו', ['ירמיה', 'Jeremiah', 'Yirmiya']],
     ['Yechezkel', 'יחזקאל', ['Ezekiel']],
     ['Hoshea', 'הושע', ['Hosea']],
     ['Yoel', 'יואל', ['Joel']],
@@ -29,7 +29,7 @@
     ['Chaggai', 'חגי', ['Haggai']],
     ['Zechariah', 'זכריה', ['Zekharia', 'Zecharia']],
     ['Malachi', 'מלאכי', []],
-    ['Tehillim', 'תהילים', ['Psalms', 'Psalm', 'Tehilim']],
+    ['Tehillim', 'תהילים', ['תהלים', 'Psalms', 'Psalm', 'Tehilim']],
     ['Mishlei', 'משלי', ['Proverbs']],
     ['Iyov', 'איוב', ['Job']],
     ['Shir Hashirim', 'שיר השירים', ['Song of Songs', 'Song of Solomon']],
@@ -208,7 +208,11 @@
     var words = raw.split(' ');
     var cats = explicit ? [explicit] : ['Tanach', 'Mishnah'];
     for (var k = words.length - 1; k >= 1; k--) {
-      var loc = /^([^\s:.]+)(?:[:.]([^\s:.]+))?$/.exec(words.slice(k).join(' '));
+      var tail = words.slice(k).join(' ');
+      var loc = /^([^\s:.]+)(?:[:.]([^\s:.]+))?$/.exec(tail);
+      // "בראשית א א" is chapter then verse. only in tanach: "ברכות ב א" already means the daf
+      var spaced = !loc && /^([^\s:.]+) ([^\s:.]+)$/.exec(tail);
+      if (spaced) loc = spaced;
       if (!loc) continue;
       // "46a" and "10b" are dapim, not chapters
       if (/\d[ab]$/i.test(loc[1])) continue;
@@ -218,6 +222,7 @@
       if (ch > 150) continue; // no chapter runs that long (Tehillim is the longest at 150)
       var typedName = words.slice(0, k).join(' ');
       for (var i = 0; i < cats.length; i++) {
+        if (spaced && cats[i] !== 'Tanach') continue;
         var name = lookupName(typedName, cats[i], catalog, jump);
         // mishnah and yerushalmi chapters stop well before 40 (kelim has 30), so "ברכות מו" is a daf, not a chapter
         if (name && cats[i] !== 'Tanach' && ch > 40) continue;

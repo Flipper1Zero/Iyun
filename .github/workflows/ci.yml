@@ -67,7 +67,7 @@ jobs:
           node --check sw.js
           find scripts tests src/js worker -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Fast checks before library generation
-        run: npm run test:client-paths && npm run test:rights && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
+        run: npm run test:client-paths && npm run test:rights && npm run test:open-titles && npm run test:rights-manifest && npm run test:search-berakhot-en && npm run test:range-boundaries && npm run test:review-access && npm run test:chazarah && npm run test:release-manifest && npm run test:release-stage && npm run test:about && npm run test:draft-notes && npm run test:button-names && npm run test:study-sets && npm run test:comment-compare && npm run test:deploy-head
       - name: Build text library (books, daf layouts, calendar)
         timeout-minutes: 60
         run: npm run build:library
@@ -517,6 +517,10 @@ jobs:
         run: npm run test:traditional-layout
       - name: Chapter openings the source does not mark keep every word key
         run: npm run test:chapter-opener
+      - name: Search on the daf in Hebrew, a chapter opening mid-amud, readable type on narrow screens, amud totals
+        run: npm run test:audit-reader
+      - name: Header search finds commentaries, Hebrew places, short names and other books by place
+        run: npm run test:audit-search
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader

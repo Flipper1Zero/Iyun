@@ -180,7 +180,7 @@ console.log('progress.js on its own');
     'slugs ignore case and spelling of Brachot',
     P.slugFor('Brachot') === 'berakhot' && P.slugFor('Bava Kamma') === 'bava-kamma'
   );
-  store.setTotal('Shabbat', 314);
+  store.setTotal('Shabbat', 312);
   store.setLearned('Shabbat', '2a', true);
   clock = 2000;
   store.setLearned('Shabbat', '2b', true);
@@ -191,7 +191,7 @@ console.log('progress.js on its own');
   ok(
     'the summary counts learned amudim against the total',
     JSON.stringify(store.summary('Shabbat')) ===
-      JSON.stringify({ learned: 2, total: 314, percent: 1 })
+      JSON.stringify({ learned: 2, total: 312, percent: 1 })
   );
   clock = 3000;
   store.toggle('Shabbat', '2a');
@@ -219,7 +219,7 @@ console.log('progress.js on its own');
       .join() === 'Shabbat'
   );
 
-  const phone = { title: 'Shabbat', total: 314, learned: { '2a': 10, '3a': 10 }, cleared: {} },
+  const phone = { title: 'Shabbat', total: 312, learned: { '2a': 10, '3a': 10 }, cleared: {} },
     laptop = { title: 'Shabbat', total: 0, learned: { '4a': 20 }, cleared: { '3a': 30 } };
   const merged = P.mergeRecords(phone, laptop);
   ok(
@@ -231,7 +231,8 @@ console.log('progress.js on its own');
     'a newer mark wins over an older clear',
     P.mergeRecords(laptop, { learned: { '3a': 40 } }).learned['3a'] === 40
   );
-  ok('merging keeps the larger total', merged.total === 314);
+  ok('merging keeps the larger total, up to the size of the tractate', merged.total === 312);
+  ok('a total that counted shared amudim twice is put right', P.summaryOf ? P.summaryOf({ title: 'Berakhot', total: 133, learned: {}, cleared: {} }).total === 125 : P.mergeRecords({ title: 'Berakhot', total: 133 }, { title: 'Berakhot', total: 125 }, 1).total === 125);
   ok(
     'merging is the same either way round',
     JSON.stringify(P.mergeRecords(laptop, phone).learned) === JSON.stringify(merged.learned)
