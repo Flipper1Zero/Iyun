@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {freePort} from '../../scripts/lib/free-port.mjs';
+// loaded with require, so scripts/maintenance/use-browser.cjs can swap the engine (it cannot reach a static import)
+const {chromium}=createRequire(import.meta.url)('playwright');
 const port=await freePort(), base='http://127.0.0.1:'+port;
 const data=fs.mkdtempSync(path.join(os.tmpdir(),'iyun-shards-'));
 const server=spawn(process.execPath,['server.js'],{env:{...process.env,PORT:String(port),HOST:'127.0.0.1',IYUN_SERVE_DIST:'1',IYUN_DATA_DIR:data},stdio:'ignore'});
@@ -87,7 +89,9 @@ try {
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller&&!!window.IYUN_READER&&!!window.IYUN_PACKS?.download);
     await page.evaluate(()=>window.IYUN_PACKS.download('Shabbat'));
     assert.ok((await page.evaluate(()=>window.IYUN_PACKS.verify('Shabbat'))).ok,'saved pack verifies');
-    await offline.setOffline(true);
+    // WebKit's offline emulation fails every navigation, even one the service worker would answer, so there the server is really stopped instead (as in offline-cold-open-test.mjs)
+    if(browser.browserType().name()==='webkit'){const gone=new Promise(r=>server.once('exit',r));server.kill('SIGKILL');await gone;}
+    else await offline.setOffline(true);
     await page.reload();
     await page.waitForFunction(()=>window.IYUN_READER?.daf().dafEn==='10b'&&!!document.querySelector('#colMain .w'));
     assert.equal(await page.evaluate(()=>window.IYUN_READER.openDaf('11a')),true);
