@@ -70,7 +70,21 @@ export function withoutClosed(catalogText, directoriesText, names) {
     }
     return true;
   });
-  const text = out.join('\n');
+  // the Yerushalmi is written one group to a line, after the rest
+  let late = '';
+  const text = out
+    .map((line) => {
+      let m;
+      if ((m = /^window\.IYUN_CATALOG\[("(?:[^"\\]|\\.)*")\] = \[$/.exec(line))) late = JSON.parse(m[1]);
+      else if (/^\];/.test(line)) late = '';
+      else if (late && (m = /^  \{group:("(?:[^"\\]|\\.)*"),books:(\[.*\])\}(,?)$/.exec(line))) {
+        const g = JSON.parse(m[1]);
+        const books = JSON.parse(m[2]).filter((b) => opens(late, g, b) || !closed.push(late + '|' + g + '|' + b));
+        return '  {group:' + m[1] + ',books:' + JSON.stringify(books) + '}' + m[3];
+      }
+      return line;
+    })
+    .join('\n');
   // read the result back: a change in how catalog.js is written must stop the build, not quietly leave dead entries
   const left = [];
   for (const [c, groups] of Object.entries(read(text, 'IYUN_CATALOG')))
