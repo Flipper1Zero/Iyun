@@ -1557,6 +1557,7 @@ try {
   const sid2 = (
     await B.call('POST', 'sheets', { title: 'B sheet', blocks: [{ type: 'note', text: 'hi' }] })
   ).json.id;
+  const eventsBeforeDelete = A.events.length;
   ok(
     'delete account with the right password',
     (await B.call('DELETE', 'account', { password: 'password-ben' })).status === 200
@@ -1569,7 +1570,13 @@ try {
     (await A.call('GET', 'rooms/' + room.id + '/messages')).json.messages.length === 0
   );
   await wait(300);
-  ok('the group is told the member left', A.got('roomchange') || true);
+  ok(
+    'the group is told the member left',
+    A.events.slice(eventsBeforeDelete).some(
+      (e) => e.type === 'roomchange' && e.data.roomId === room.id
+    ),
+    JSON.stringify(A.events.slice(eventsBeforeDelete))
+  );
   A.close();
 } catch (e) {
   ok('api test completed', false, e.stack || String(e));

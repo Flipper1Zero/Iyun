@@ -132,7 +132,7 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
   return { manifest, shards, chunks, pairFiles };
 }
 
-// everything but the manifest goes in a folder named after a hash of its contents, and the manifest names that folder, so a deploy never mixes an old manifest with new files, b/c the old folder stays where it was until its cleaned up
+// everything but the manifest goes in a folder named after a hash of its contents, and the manifest names that folder, so a deploy never mixes an old manifest with new files; a rebuild removes the output folder first, so old hashed folders do not stay in the local build
 export function writeIndex(index, dir = out) {
   const files = [];
   for (const [key, shard] of index.shards)

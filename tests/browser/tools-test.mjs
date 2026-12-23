@@ -370,6 +370,49 @@ try {
     ok('no script errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+  console.log('Local study groups');
+  {
+    const { ctx, page, errors } = await openDaf('networks');
+    await page.waitForSelector('#toolContent input[placeholder="Group or class name"]');
+    await page.fill('#toolContent input[placeholder="Group or class name"]', 'Chazarah group');
+    await page.click('#toolContent button:text-is("Create group")');
+    await page.click('#toolContent button:text-is("Add current passage")');
+    const firstId = await page.evaluate(() => window.IYUN_READER.daf().id);
+    const firstSeg = await page.evaluate(() => window.IYUN_READER.segment());
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('iyun.daf.networks.v1') || '{}'));
+    let entry = (await saved())['Chazarah group'] && (await saved())['Chazarah group'][0];
+    ok(
+      'a passage saved to a local group stores its daf and phrase',
+      entry && typeof entry === 'object' && entry.daf === firstId && entry.segment === firstSeg,
+      JSON.stringify(entry)
+    );
+    await page.click('#toolContent button:text-is("Add current passage")');
+    ok('the same passage is not added twice', (await saved())['Chazarah group'].length === 1);
+    const segmentButtons = async () => {
+      const labels = await page.locator('#toolContent .tool-list').first().locator('button').allTextContents();
+      return labels.filter((x) => !/^Add current passage$/.test(x.trim())).length;
+    };
+    ok('the saved passage is listed on its own daf', (await segmentButtons()) === 1);
+    await page.evaluate(() => window.IYUN_READER.openDaf('3a'));
+    await page.waitForFunction(() => window.IYUN_READER.daf().dafEn === '3a', null, { timeout: 10000 });
+    await page.evaluate(() => window.IYUN_OPEN_TOOL('networks'));
+    await page.waitForSelector('#toolContent button:text-is("Add current passage")');
+    ok('the passage is not listed on another daf', (await segmentButtons()) === 0);
+    await page.evaluate(() => {
+      const g = JSON.parse(localStorage.getItem('iyun.daf.networks.v1') || '{}');
+      g['Old group'] = [1];
+      localStorage.setItem('iyun.daf.networks.v1', JSON.stringify(g));
+    });
+    await page.evaluate(() => window.IYUN_OPEN_TOOL('networks'));
+    await page.waitForSelector('#toolContent h3:has-text("Old group")');
+    ok(
+      'a legacy numeric group entry still shows beside the new entries',
+      (await segmentButtons()) === 1
+    );
+    ok('no script errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+
   {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } });
     const page = await ctx.newPage();

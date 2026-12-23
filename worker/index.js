@@ -668,6 +668,17 @@ async function api(req, env) {
     owned.forEach((rid, i) => {
       for (const x of memberLists[i]) if (x !== u.id) mates.push([x, rid]);
     });
+    // other people's groups the account joined: the remaining members need to hear that a member left
+    const joined = (
+      await env.DB.prepare('SELECT room_id FROM room_members WHERE user_id=?').bind(u.id).all()
+    ).results
+      .map((x) => x.room_id)
+      .filter((rid) => !owned.includes(rid));
+    const joinedLists = await Promise.all(joined.map((rid) => roomUsers(env, rid))),
+      leftMates = [];
+    joined.forEach((rid, i) => {
+      for (const x of joinedLists[i]) if (x !== u.id) leftMates.push([x, rid]);
+    });
     // messages and owned rooms are not removed by a cascade from users, so delete them by hand, batch() runs the deletes in one transaction
     // the person's reports go too, and the sheets they reported get their count back so the admin queue does not show a reporter who no longer exists
     const reported = (
@@ -684,7 +695,10 @@ async function api(req, env) {
       env.DB.prepare('DELETE FROM rooms WHERE owner_id=?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
     ]);
-    await Promise.all(mates.map(([x, rid]) => emit(env, x, 'roomgone', { roomId: rid })));
+    await Promise.all([
+      ...mates.map(([x, rid]) => emit(env, x, 'roomgone', { roomId: rid })),
+      ...leftMates.map(([x, rid]) => emit(env, x, 'roomchange', { roomId: rid })),
+    ]);
     return json(
       200,
       { ok: true },
