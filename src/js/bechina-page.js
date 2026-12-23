@@ -51,6 +51,7 @@
     name.maxLength = X.LIMITS.topic;
     name.value = (t && t.name) || '';
     name.setAttribute('aria-label', 'Topic ' + n);
+    name.placeholder = 'Topic';
     X.READY.forEach(function (label, i) {
       var o = el('option', label);
       o.value = String(i);
@@ -73,9 +74,11 @@
     qi.maxLength = X.LIMITS.question;
     qi.value = (q && q.q) || '';
     qi.setAttribute('aria-label', 'Question ' + n);
+    qi.placeholder = 'Question';
     ki.maxLength = X.LIMITS.key;
     ki.value = (q && q.key) || '';
     ki.setAttribute('aria-label', 'Your answer to question ' + n);
+    ki.placeholder = 'Your answer';
     // earlier results travel with the row so saving again keeps them
     row.dataset.history = JSON.stringify((q && q.history) || []);
     row.appendChild(qi);

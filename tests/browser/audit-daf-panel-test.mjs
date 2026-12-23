@@ -338,6 +338,34 @@ try {
     ok('page view on a narrow screen has the same shape', s.blank <= 30 && s.hit === 0 && s.inside && s.words === before.words, JSON.stringify({ ...s, words: '' }));
     await done(small);
   }
+  // the pill that says what is being marked keeps off the heading, the tabs and the bars (V4-083)
+  for (const width of [390, 820, 1024, 1440]) {
+    const page = await open(width, 'Berakhot', '3a');
+    if (await page.evaluate(() => document.body.classList.contains('mb-collapsed'))) await page.evaluate(() => document.getElementById('fabAnnotate').click());
+    await page.waitForTimeout(250);
+    await page.evaluate(() => document.querySelector('#mbCats button').click());
+    await page.waitForTimeout(250);
+    const r = await page.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect(),
+        shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden',
+        pill = document.getElementById('markingPill'),
+        p = box(pill);
+      const under = [...document.querySelectorAll('.topbar, #headRunning, .pane-tabs, #xlation, #markbar, #mobileAmud, .fab-apps, .chipus-fab, .quick-toggle')].filter(shown).filter((e) => {
+        const q = box(e);
+        return q.left < p.right && q.right > p.left && q.top < p.bottom && q.bottom > p.top;
+      }).map((e) => e.id || e.className);
+      const stop = box(document.getElementById('markingStop'));
+      const reach = pill.contains(document.elementFromPoint(stop.x + stop.width / 2, stop.y + stop.height / 2));
+      window.scrollTo(0, 1e6);
+      const words = [...document.querySelectorAll('#colMain .w')].filter(shown);
+      return { under, reach, inside: p.top >= 0 && p.bottom <= innerHeight, clear: box(words[words.length - 1]).bottom <= box(pill).top + 1, top: Math.round(p.top) };
+    });
+    ok('the marking pill covers no heading, tab or bar at ' + width, !r.under.length && r.reach && r.inside, JSON.stringify(r));
+    ok('and the last line scrolls clear of it at ' + width, r.clear, JSON.stringify(r));
+    await page.evaluate(() => document.getElementById('markingStop').click());
+    ok('Stop puts it away at ' + width, await page.evaluate(() => !document.getElementById('markingPill').getClientRects().length && !document.body.classList.contains('is-marking')));
+    await done(page);
+  }
   ok('no page errors', !errors.length, errors.slice(0, 3).join(' | '));
 } finally {
   await b.close();

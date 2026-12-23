@@ -58,6 +58,7 @@
     var rec = B.rec || {},
       lic = [];
     if (rec.heV && lib) lic.push('Hebrew: ' + lib.licenseText(rec.heV));
+    var heLicense = lic.join('');
     if (rec.enV && en.length && lib) lic.push('English: ' + lib.licenseText(rec.enV));
     return {
       ref: ref,
@@ -65,6 +66,8 @@
       en: en.join(' '),
       url: u.toString(),
       license: lic.join('. '),
+      heLicense: heLicense,
+      enLicense: lic.slice(heLicense ? 1 : 0).join(''),
       rect: range.getBoundingClientRect(),
     };
   }
@@ -73,7 +76,8 @@
     if (which !== 'en') parts.push(p.he);
     if (which !== 'he' && p.en) parts.push(p.en);
     var tail = '— ' + p.ref + ' (' + p.url + ')';
-    if (p.license) tail += '\n' + p.license;
+    var license = which === 'he' ? p.heLicense : which === 'en' ? p.enLicense : p.license;
+    if (license) tail += '\n' + license;
     return parts.join('\n') + '\n' + tail;
   }
   function copy(text, done) {

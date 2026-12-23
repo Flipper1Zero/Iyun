@@ -127,9 +127,12 @@
         if (myGen !== gen) return;
         var node = rec.he;
         if (!node) return;
+        var shown = false;
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
           if (!lines.length) return;
+          if (!shown) B.creditBeside(spec.title, rec.heV);
+          shown = true;
           var box = comment(spec.cls, spec.label, lines, spec.lead);
           if (row.mgBlock) {
             // on the mikraot gedolot page the verse letter comes before each verse's text, the targum sits beside its verse and rashi goes in the block's two columns
