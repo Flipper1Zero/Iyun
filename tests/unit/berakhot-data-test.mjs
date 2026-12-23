@@ -55,4 +55,31 @@ for (const d of dapim)
   for (const kind of ['rashi', 'tosafot'])
     for (const c of d[kind]) if (c.en && !(typeof c.enCredit === 'string' && c.enCredit.trim())) noCredit.push(d.id + ' ' + kind + ' ' + String(c.dh).slice(0, 20));
 assert.deepEqual(noCredit, [], 'seeded English with no credit: ' + noCredit.slice(0, 5).join('; '));
+// the English beside the Gemara comes from the library copy, line for line by amud: every line has its English, and the library's words are those of the page they are shown on, so no amud is off by one
+const texts = new URL('../../texts/', import.meta.url);
+if (fs.existsSync(new URL('names.json', texts))) {
+  const slug = JSON.parse(fs.readFileSync(new URL('names.json', texts), 'utf8')).books.Berakhot,
+    book = JSON.parse(fs.readFileSync(new URL('b/' + slug + '.json', texts), 'utf8')),
+    plain = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/g, '').split(/\s+/).filter(Boolean);
+  // how much of two word lists is the same words, 1 for all
+  const alike = (a, b) => {
+    const left = new Map();
+    a.forEach((w) => left.set(w, (left.get(w) || 0) + 1));
+    const both = b.filter((w) => left.get(w) > 0 && left.set(w, left.get(w) - 1)).length;
+    return (2 * both) / (a.length + b.length);
+  };
+  let lines = 0;
+  dapim.forEach((d, k) => {
+    const i = k + 2, // 2a is the third slot
+      he = book.he[i],
+      en = book.en[i];
+    assert.equal(en.length, he.length, d.id + ': English and Hebrew have a different number of lines');
+    he.forEach((h, n) => assert.ok(!String(h).trim() || String(en[n]).trim(), d.id + ' line ' + (n + 1) + ' has no English'));
+    lines += he.length;
+    const page = plain((d.mishnah || '') + ' ' + d.gemara);
+    assert.ok(alike(page, he.flatMap(plain)) > 0.7, d.id + ': the library text is not that of this amud');
+    if (book.he[i + 1]) assert.ok(alike(page, book.he[i + 1].flatMap(plain)) < 0.7, d.id + ': the check cannot tell this amud from the next');
+  });
+  console.log('Berakhot English: ' + lines + ' lines, each beside its own words');
+}
 console.log('Berakhot data: ' + dapim.length + ' amudim, nine chapters, fields present, word counts pinned');
