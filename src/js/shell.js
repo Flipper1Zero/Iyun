@@ -114,6 +114,7 @@
     if (saved.theme === 'sepia' || THEMES.indexOf(saved.theme) >= 0) p.theme = saved.theme;
     if (saved.accent === 'gold') saved.accent = 'ochre'; // the old name for the same colour
     if (ACCENTS.indexOf(saved.accent) >= 0) p.accent = saved.accent;
+    if (saved.themePicked === true) p.themePicked = true; // chosen by hand, so the readers follow it
     if (saved.density === 'compact') p.density = 'compact';
     ['motion', 'stackMotion', 'panelMotion'].forEach(function (k) {
       if (typeof saved[k] === 'boolean') p[k] = saved[k];
@@ -288,6 +289,25 @@
     });
     return '<a class="signin" id="signIn" href="#account" title="' + safe + '">' + safe + '</a>';
   }
+  // the readers have their own header, so the remembered name goes into its account link, and "Sign up" stays hidden (reader-iy.css), until cloud.js has the answer
+  function paintRemembered() {
+    var name = rememberedName();
+    if (!name) return;
+    document.querySelectorAll('[data-account-link][data-i18n]').forEach(function (a) {
+      a.removeAttribute('data-i18n');
+      a.textContent = name;
+    });
+  }
+  if (rememberedName()) {
+    document.documentElement.classList.add('iy-known-user');
+    // the link is read after this script, and is painted as soon as it is there
+    var seen = new MutationObserver(paintRemembered);
+    seen.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () {
+      paintRemembered();
+      seen.disconnect();
+    });
+  }
   function headerHTML(currentPath) {
     var here = (currentPath || '').replace(/^\//, '') || 'index.html';
     var links = NAV.map(function (n) {
@@ -356,6 +376,7 @@
       else document.body.insertBefore(head, document.body.firstChild);
       $('iyTheme').onclick = function () {
         prefs.theme = prefs.theme === 'blue' || prefs.theme === 'night' ? 'light' : 'blue';
+        prefs.themePicked = true;
         save();
       };
       $('searchToggle').onclick = function () {
@@ -432,10 +453,11 @@
           mm.textContent = 'Sign in';
           mm.setAttribute('href', 'index.html#signin');
         }
-        // not signed in after all (signed out elsewhere, or the session ended): forget the remembered name
-        try {
-          localStorage.removeItem(NAME_KEY);
-        } catch (e) {}
+        // not signed in after all (signed out elsewhere, or the session ended): forget the remembered name. no answer (offline, or the page is being left) is not that
+        if (c && c.available)
+          try {
+            localStorage.removeItem(NAME_KEY);
+          } catch (e) {}
         if (!btn.hasAttribute('data-i18n')) {
           btn.setAttribute('data-i18n', 'nav.signin');
           btn.textContent = 'Sign in';
@@ -654,6 +676,7 @@
 
     $('setTheme').onchange = function (e) {
       prefs.theme = e.target.value;
+      prefs.themePicked = true;
       save();
     };
     $('setDensity').onchange = function (e) {
@@ -839,6 +862,17 @@
       save();
     },
     openSettings: openSettings,
+    // one choice of day, sepia or night for the whole site: a reader opens in what was picked anywhere, and a choice made in a reader is kept for the other pages. '' until someone has picked one, so the daf still opens in day by default
+    readerTheme: function () {
+      if (!prefs.themePicked) return '';
+      return prefs.theme === 'sepia' || prefs.theme === 'light' ? prefs.theme : 'night';
+    },
+    pickReaderTheme: function (t) {
+      var dark = prefs.theme === 'blue' || prefs.theme === 'night';
+      prefs.theme = t === 'sepia' ? 'sepia' : t === 'night' ? (dark ? prefs.theme : 'blue') : 'light';
+      prefs.themePicked = true;
+      save();
+    },
     motionAllowed: function (which) {
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       return prefs.motion && (which === 'stack' ? prefs.stackMotion : true);
