@@ -511,12 +511,22 @@ input[type='search']::-webkit-search-cancel-button {
 
 @media screen {
   .reader-workspace-settings { border-block-start:1px solid var(--rule,var(--line,#a9b8c8)); padding-block:18px; }
-  .reader-workspace-settings label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:9px 0; font-size:13px; }
-  .reader-workspace-settings :is(select,button,input[type=text]) { max-width:100%; border:1px solid var(--rule,var(--line,#a9b8c8)); border-radius:6px; padding:7px 9px; background:var(--panel); color:var(--ink); font:inherit; }
-  .reader-workspace-settings input[type=range] { max-width:130px; }
-  .reader-workspace-settings>button { margin:5px 5px 5px 0; }
+  .reader-workspace-settings .ctl-title:not(:first-child) { margin-top:22px; }
+  .reader-workspace-settings label:not(.nav-btn) { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:9px 0; font-size:13px; }
+  /* the sizes of the selects and buttons in the parts above (.row select and .nav-btn), the book reader has no such classes of its own */
+  .reader-workspace-settings :is(select,input[type=text]) { max-width:100%; min-width:0; border:1px solid var(--rule,var(--line,#a9b8c8)); border-radius:8px; padding:6px 8px; background:transparent; color:var(--ink); font:inherit; font-size:13px; }
+  .reader-workspace-settings option { background:var(--panel); color:var(--ink); }
+  .reader-workspace-settings>:is(select,input[type=text]) { display:block; width:100%; margin:0 0 8px; }
+  .reader-workspace-settings .nav-btn { border:1px solid var(--rule,var(--line,#a9b8c8)); border-radius:8px; padding:7px 9px; background:transparent; color:var(--ink); font:inherit; font-size:12.5px; font-weight:600; line-height:normal; white-space:nowrap; cursor:pointer; }
+  .reader-workspace-settings .nav-btn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+  .reader-workspace-settings .nav-btn:disabled { opacity:.35; cursor:default; }
+  .reader-workspace-settings input[type=range] { flex:1; min-width:0; max-width:130px; }
+  .reader-workspace-settings .ws-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .reader-workspace-settings .ws-import { position:relative; display:inline-block; }
+  .reader-workspace-settings .ws-import:has(:focus-visible) { outline:2px solid #3d93ed; outline-offset:2px; }
   .workspace-pin-options { display:grid; grid-template-columns:1fr 1fr; gap:0 6px; }
-  .workspace-pin-options label { justify-content:flex-start; font-size:12px; }
+  .reader-workspace-settings .workspace-pin-options label { justify-content:flex-start; }
+  .workspace-pin-order .ws-row { font-size:13px; }
   .workspace-pinned { display:flex; flex-wrap:wrap; gap:6px; padding:12px; border-bottom:1px solid var(--rule,var(--line,#a9b8c8)); }
   .workspace-pinned button { min-height:36px; background:var(--panel); color:var(--ink); border:1px solid var(--rule,var(--line,#a9b8c8)); border-radius:6px; padding:6px 10px; }
   #toolPanel:not([hidden]) { animation:workspace-tool-enter 180ms ease-out; }

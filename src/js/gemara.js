@@ -414,7 +414,7 @@
         .then(function (f) {
           nikudData[slug] = f;
           if (R.nikudLayerName && f.edition) R.nikudLayerName.textContent = f.edition.name;
-          if (suggestSlug(D) === slug) renderMain();
+          if (suggestSlug(D) === slug) redrawMain();
         })
         .catch(function () {
           delete nikudData[slug];
@@ -442,7 +442,7 @@
         .then(function (f) {
           suggestData[slug] = f;
           if (R.suggestRow) R.suggestRow.title = f.source || '';
-          if (suggestSlug(D) === slug) renderMain();
+          if (suggestSlug(D) === slug) redrawMain();
         })
         .catch(function () {
           delete suggestData[slug];
@@ -519,6 +519,12 @@
     markEdges();
     applyMode();
     if (window.IYUN_PN) window.IYUN_PN.decorate(D.id);
+  }
+  // the gemara column on its own, on a page already laid out: the frame of a mid-amud chapter and the room it has taken beside it go back where they were
+  function redrawMain() {
+    renderMain();
+    if (D.perekFirstWord || twWanted()) placePerek();
+    gemaraWide.forEach(drawWide);
   }
   // a marker band runs through the spaces inside one range and is rounded only where the range really starts and ends, a neighbour in the same range keeps its edge square, a different range or an unmarked word makes a rounded end so adjacent ranges stay apart
   function markEdges() {
@@ -650,6 +656,73 @@
       });
       R.dafBottom.appendChild(rest);
     }
+  }
+  // where a commentary ends before the gemara does, the gemara widens into its place, as the printer did: its text reaches over the empty column and an empty float keeps the lines beside the commentary as they were
+  var gemaraWide = [];
+  function drawWide(w) {
+    var seg = R.colMain.querySelector('.seg'),
+      margin = 'margin-' + w.side,
+      height = w.height;
+    seg.style[margin] = -w.by + 'px';
+    R.colMain.classList.add('tw-wide');
+    var frame = R.colMain.querySelector(':scope > .perek');
+    if (frame && height < 12) frame.style[margin] = -w.by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
+    height -= seg.offsetTop - (seg.offsetParent === R.colMain ? 0 : R.colMain.offsetTop); // the opening-word frame may stand above the text
+    if (height <= 0) return;
+    var f = el('span', 'tw-ext');
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'float:' + w.side + ';width:' + w.by + 'px;height:' + height + 'px';
+    seg.insertBefore(f, seg.firstChild);
+  }
+  function widenGemara(side, by, height) {
+    var w = { side: side, by: by, height: height };
+    gemaraWide.push(w);
+    drawWide(w);
+  }
+  function narrowGemara() {
+    gemaraWide = [];
+    R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
+      f.remove();
+    });
+    R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
+      e.style.margin = '';
+    });
+    R.colMain.classList.remove('tw-wide');
+  }
+  // the usual page: the columns are filled beside the gemara, and each one that ends early gives its place to the gemara. the gemara gets shorter each time, so the other column is filled again to its new height. -> what is left for the band below
+  function fillBeside(sides) {
+    var line = parseFloat(window.getComputedStyle(R.colMain).lineHeight) || 28;
+    var room = !document.body.classList.contains('show-margins') && !document.body.classList.contains('full-daf-view') && R.colMain.querySelector('.seg');
+    var grid = window.getComputedStyle(R.grid),
+      by = (parseFloat(grid.gridTemplateColumns) || 0) + (parseFloat(grid.columnGap) || 0);
+    if (room) {
+      // each column keeps its own place when a commentary is switched off
+      R.colMain.style.gridArea = '1 / 2';
+      sides.forEach(function (c) {
+        c.col.style.gridArea = c.side === 'right' ? '1 / 1' : '1 / 3';
+      });
+    }
+    for (;;) {
+      var maxH = R.colMain.offsetHeight,
+        early = null;
+      sides.forEach(function (c) {
+        c.over = fillColumn(c.col, c.nodes, maxH);
+        c.end = c.col.offsetHeight;
+        if (room && !c.wide && !c.over.length && maxH - c.end >= 2 * line && (!early || c.end < early.end)) early = c;
+      });
+      if (!early) return;
+      early.wide = true;
+      widenGemara(early.side, by, early.end ? early.end + 6 : 0);
+    }
+  }
+  // an amud with no Rashi or no Tosafos says so where it would stand. the words are drawn by the style sheet from the label, so they are never part of the text that is searched, copied or printed
+  function absentNote(key, words) {
+    var n = el('div', 'comm-absent');
+    n.setAttribute('role', 'note');
+    n.dataset.i18nTitle = key;
+    n.dataset.i18nOrigTitle = words;
+    n.setAttribute('aria-label', window.IYUN_I18N && window.IYUN_I18N.lang() === 'he' ? window.IYUN_I18N.t(key, words) : words);
+    return n;
   }
   // wrapped traditional layout (labs): the gemara sits in the middle with rashi and tosafot running beside it and then widening underneath it, like the printed vilna page, the words stay the live nodes (same keys, same handlers) so only where they sit changes
   // share of the page width the gemara takes: about a third, and more only on a page whose gemara would otherwise run on far below both commentaries
@@ -804,9 +877,10 @@
     });
     R.grid.style.minHeight = '';
     R.grid.style.gridTemplateColumns = '';
-    R.colMain.classList.remove('tw-wide');
+    narrowGemara();
+    R.colMain.style.gridArea = '';
     [R.colRashi, R.colTosafot].forEach(function (c) {
-      c.style.gridColumn = '';
+      c.style.gridArea = '';
       c.classList.remove('tw-runs-on');
     });
     R.dafBottom.style.fontSize = '';
@@ -991,30 +1065,11 @@
     });
     var top = sides.length ? Math.round(lh * lines) + 8 : 0;
     var gemBottom = 0;
-    function widen(side, by, height) {
-      var seg = R.colMain.querySelector('.seg');
-      seg.style['margin-' + side] = -by + 'px';
-      R.colMain.classList.add('tw-wide');
-      var frame = R.colMain.querySelector(':scope > .perek');
-      if (frame && height < 12) frame.style['margin-' + side] = -by + 'px'; // nothing beside the frame either: it stands over the middle of the wider text
-      height -= seg.offsetTop; // the opening-word frame may stand above the text
-      if (height <= 0) return;
-      var f = el('span', 'tw-ext');
-      f.setAttribute('aria-hidden', 'true');
-      f.style.cssText = 'float:' + side + ';width:' + by + 'px;height:' + height + 'px';
-      seg.insertBefore(f, seg.firstChild);
-    }
     // set the page with the gemara at this share of the width. where a commentary ends before the gemara does, the gemara widens into its place, as the printer did. -> how far the gemara runs on below both of them
     function setPage(share) {
       var gemW = Math.round(W * share),
         free = one ? W - gemW : Math.round((W - gemW) / 2);
-      R.colMain.querySelectorAll('.tw-ext').forEach(function (f) {
-        f.remove();
-      });
-      R.colMain.querySelectorAll('.seg, :scope > .perek').forEach(function (e) {
-        e.style.margin = '';
-      });
-      R.colMain.classList.remove('tw-wide');
+      narrowGemara();
       R.colMain.style.width = gemW + 'px';
       R.colMain.style.left = padL + (one ? (sides[0].side === 'right' ? 0 : W - gemW) : Math.round((W - gemW) / 2)) + 'px';
       R.colMain.style.top = top + 'px';
@@ -1040,7 +1095,7 @@
         })
         .forEach(function (c) {
           if (gemBottom - c.end < gl) return;
-          widen(c.side, free, Math.max(0, c.end + 6 - top));
+          widenGemara(c.side, free, Math.max(0, c.end + 6 - top));
           c.short = true;
           gemBottom = top + R.colMain.offsetHeight;
           run = gemBottom - c.end;
@@ -1134,6 +1189,17 @@
     }
     twCatchword();
   }
+  // a font is only fetched when something on screen uses it (the commentary is hidden in reading mode), so a page measured before it came is laid out once more
+  var firstFonts = false,
+    fontRedraw = false;
+  function redrawForFonts() {
+    if (!firstFonts || fontRedraw || !document.fonts || document.fonts.status !== 'loading') return;
+    fontRedraw = true;
+    document.fonts.ready.then(function () {
+      fontRedraw = false;
+      renderDaf();
+    });
+  }
   function renderDaf() {
     layoutColumns();
     twReset();
@@ -1154,9 +1220,6 @@
     // a chapter the source marks as opening in the middle of the amud is framed there, not above the end of the chapter before
     if (D.perekFirstWord) placePerek();
     // rashi + tosafot have to stop here, in reading mode they sit under the gemara so nothing gets cut off
-    var maxH = isReadingMode() ? 0 : R.colMain.offsetHeight;
-    var rOver = [],
-      tOver = [];
     var rNodes = buildWordNodes(D.rashi, 'rashi'),
       tNodes = buildWordNodes(D.tosafot, 'tosafot');
     // the first lines of each commentary go in a band across the top, above the gemara, and the rest continues beside it: the printed daf wraps the commentary around the gemara
@@ -1166,16 +1229,23 @@
     R.topTosafot.innerHTML = '';
     if (topH && prefs.showRashi) rNodes = fillColumn(R.topRashi, rNodes, topH);
     if (topH && prefs.showTosafot) tNodes = fillColumn(R.topTosafot, tNodes, topH);
-    if (prefs.showRashi) rOver = fillColumn(R.colRashi, rNodes, maxH);
-    else R.colRashi.innerHTML = '';
-    if (prefs.showTosafot) tOver = fillColumn(R.colTosafot, tNodes, maxH);
-    else R.colTosafot.innerHTML = '';
-    renderBand(rOver, tOver);
+    var amudB = /b$/.test(D.dafEn || '');
+    var rashi = { col: R.colRashi, nodes: prefs.showRashi ? rNodes : [], over: [], side: amudB ? 'left' : 'right' },
+      tosafot = { col: R.colTosafot, nodes: prefs.showTosafot ? tNodes : [], over: [], side: amudB ? 'right' : 'left' };
+    if (isReadingMode())
+      [rashi, tosafot].forEach(function (c) {
+        fillColumn(c.col, c.nodes, 0);
+      });
+    else fillBeside([rashi, tosafot]);
+    renderBand(rashi.over, tosafot.over);
+    if (prefs.showRashi && !D.rashi.length) (topH ? R.topRashi : R.colRashi).appendChild(absentNote('daf.noRashi', 'This text has no Rashi on this amud.'));
+    if (prefs.showTosafot && !D.tosafot.length) (topH ? R.topTosafot : R.colTosafot).appendChild(absentNote('daf.noTosafos', 'This text has no Tosafos on this amud.'));
     renderMargins();
     var n = (D.translations || []).length;
     if (n) highlightSegment(((prefs.xi % n) + n) % n, false);
     // a redraw (fonts loading, resize) wipes the search marks, so put them back w/o scrolling again
     if (hitQuery) applySearchHits(hitQuery, true);
+    redrawForFonts();
   }
   function renderMargins() {
     R.colEin.innerHTML = '';
@@ -3200,6 +3270,7 @@
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
+      firstFonts = true;
       renderDaf();
     });
   }
@@ -3287,7 +3358,7 @@
     },
     // the gemara column again, without moving the reader or closing what is open
     redraw: function () {
-      renderMain();
+      redrawMain();
     },
     refresh: function () {
       renderDaf();
@@ -3325,6 +3396,10 @@
   if (window.ResizeObserver) {
     var barWatch = new ResizeObserver(placeAmudBar);
     barWatch.observe(R.xlation);
+    // an open tool panel makes the strip narrower. in the next frame, since showing More changes the width being watched
+    new ResizeObserver(function () {
+      requestAnimationFrame(fitStrip);
+    }).observe(R.xlText);
     barWatch.observe(R.markbar);
   }
   window.addEventListener('resize', placeAmudBar);

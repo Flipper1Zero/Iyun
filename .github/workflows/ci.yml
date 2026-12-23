@@ -531,6 +531,8 @@ jobs:
         run: npm run test:study-forms
       - name: Home card sides, verb page names, theme names, the book opens on its text
         run: npm run test:audit-pages
+      - name: Tool panel beside the translation strip, map off, workspace settings, amudim with little or no Tosafos
+        run: npm run test:audit-daf-panel
       - name: Offline pack check and repair (missing, damaged, interrupted, offline)
         run: npm run test:packs-ui
       - name: Related sources in the book reader
