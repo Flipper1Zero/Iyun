@@ -679,6 +679,23 @@
     }
     return searchTitles(q);
   }
+  // "rosh berachos", "rif on shabbos": the volume of a commentary that is filed in a folder, which the index leaves out
+  function commentaryOn(q) {
+    const names = (t) => (window.IYUN_DISPLAY?.names ? window.IYUN_DISPLAY.names(t) : [t]).map(looseKey);
+    const words = q.trim().split(/\s+/);
+    for (let k = 1; k < words.length; k++) {
+      const who = looseKey(words.slice(0, k).join(' ')),
+        on = looseKey(words.slice(k).join(' ').replace(/^on\s+/i, ''));
+      if (!on) continue;
+      for (const [key, volumes] of Object.entries(window.IYUN_DIRECTORIES || {})) {
+        const [cat, group, parent] = key.split('|');
+        if (cat !== 'Commentaries' || !names(parent).includes(who)) continue;
+        const name = volumes.find((v) => names(v.includes(' on ') ? v.split(' on ').pop() : v.replace(parent + ' ', '')).includes(on));
+        if (name) return [{ cat, group, parent, name }];
+      }
+    }
+    return [];
+  }
   function searchTitles(q) {
     // quote marks only mean "exact words" to the text search, left in they made the query long enough for typo matching and "Shema" in quotes listed Shem MiShmuel (if-033)
     q = q.replace(/["\u201c\u201d\u201e]/g, '').trim();
@@ -774,7 +791,7 @@
       group.append(msg);
       const t = J.parseDafJump(raw, {});
       const info = t && J.tractates.find((x) => x.name === t.tractate);
-      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + info.name + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
+      if (info) group.append(option('gemara.html?tractate=' + encodeURIComponent(info.name) + '&daf=' + encodeURIComponent(info.first), 'Open ' + showTitle(info.name) + ' ' + info.first + ' instead', 'Talmud Bavli · ' + info.he));
       return { group };
     }
     if (r.status === 'ambiguous') {
@@ -784,7 +801,7 @@
       msg.textContent = 'This could be more than one text. Choose one:';
       group.append(msg);
     }
-    r.candidates.forEach((c) => group.append(option(c.url, showRef(c.ref), sub(c))));
+    r.candidates.forEach((c) => group.append(option(c.url, c.layer ? showTitle(c.layer) + ' on ' + showRef(c.ref.replace(/^[^,]+, /, '')) : showRef(c.ref), sub(c))));
     return { group, found: r.candidates.length > 0 };
   }
   // "rambam teshuva 3", "orach chaim 1", "tanya 12": a book found by its name plus a section number, offered as a Go to once the library confirms that edition has that section (ml-24)
@@ -876,7 +893,7 @@
       return;
     }
     const scope = $('homeSearchScope').value;
-    let hits = scope==='talmud' ? [] : findBooks(raw);
+    let hits = scope==='talmud' ? [] : commentaryOn(raw).concat(findBooks(raw));
     const missing = scope==='talmud' ? null : missingWork(raw);
     if (missing) {
       // only books that are about that work stay (a commentary on it, tikkunei zohar), the rest were loose matches
@@ -893,6 +910,15 @@
     const jump = scope==='talmud' ? null : citeJump(raw);
     if (jump) root.append(jump.group);
     else if (scope !== 'talmud' && !parashaJump(raw, run, root)) bookSectionJump(raw, run, root);
+    // shekalim has no Bavli; the Yerushalmi in its place is cut by chapter, so a daf cannot be pointed to
+    if (hits.length && /^(shekalim|sh'?kalim|שקלים)\s+(דף\s+)?\S+$/i.test(raw) && !jump && !/:\d|^\S+\s+\d+$/.test(raw)) {
+      const p = document.createElement('p');
+      p.className = 'site-search-wait';
+      p.textContent = 'Shekalim is only in the Yerushalmi. It is arranged here by chapter, not by daf.';
+      const go = resultGroup('Go to');
+      go.append(p, bookHitLink({ cat: 'Talmud Yerushalmi', group: 'Moed', name: 'Shekalim' }, true, false));
+      root.prepend(go);
+    }
     $('searchHint').textContent =
       scope==='talmud' || hits.length || jump || missing ? '' : scope==='books' ? 'No sefer matches. Try another spelling.' : 'No book matches. Try another spelling, or search the text below.';
     if (hits.length) {

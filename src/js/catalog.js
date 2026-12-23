@@ -1341,6 +1341,8 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
   ["Shulchan Arukh, Choshen Mishpat","Shulchan Aruch CM","Shulchan Arukh CM","Choshen Mishpat","Chosen Mishpat","Shulchan Aruch Choshen Mishpat","CM","חושן משפט","שולחן ערוך חושן משפט"],
   ["Or HaChaim","Ohr HaChaim","Ohr HaChayim","Or HaChayim","אור החיים"],
   ["Sforno","Seforno","ספורנו"],
+  ["Rashi","רש\"י","רשי"],
+  ["Esther","Megillas Esther","Megillat Esther","Megilas Esther","מגילת אסתר"],
   ["Bereshit Rabbah","Bereishis Rabbah","Bereishit Rabbah","Bereshis Rabbah","Breishis Rabbah","Genesis Rabbah","בראשית רבה"],
   ["Shemot Rabbah","Shemos Rabbah","Exodus Rabbah","שמות רבה"],
   ["Vayikra Rabbah","Leviticus Rabbah","ויקרא רבה"],
@@ -1362,6 +1364,7 @@ window.IYUN_CATALOG["Talmud Yerushalmi"] = [
     // Rambam is an explicit search alias, not a new edition or stored identifier.
     if (g.some(function (n) { return /^Mishneh Torah, /.test(n); })) {
       g = g.concat(['Rambam ' + g[0], 'Mishneh Torah, ' + g[0]]);
+      if (/^Hilchos /.test(g[0])) g = g.concat(g.filter(function (n) { return /^Hilchos /.test(n); }).map(function (n) { return 'Hilchot ' + n.slice(8); }));
       // people also say rambam teshuvah without the word hilchos
       if (/^Hilchos /.test(g[0])) g = g.concat(['Rambam ' + g[0].slice(8)]);
     }
