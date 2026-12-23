@@ -140,6 +140,7 @@ try {
     await page.keyboard.type('Before');
     await page.keyboard.press('Enter');
     await page.keyboard.type('/');
+    await page.waitForTimeout(400); // firefox scrolls the line into view after the key press
     const at = await page.evaluate(() => {
       const m = document.getElementById('wrMenu').getBoundingClientRect(),
         t = document.activeElement.getBoundingClientRect(),
@@ -151,6 +152,21 @@ try {
     ok(`the "/" menu is within 8 px of the caret at ${w}x${h}`, gap <= 8, JSON.stringify(at));
     ok(`and inside the window at ${w}x${h}`, at.top >= 0 && at.bottom <= at.h && at.left >= 0 && at.right <= at.w, JSON.stringify(at));
   }
+  // the page moves under an open menu
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.evaluate(() => {
+    document.body.style.paddingTop = '200px';
+    window.dispatchEvent(new Event('resize'));
+  });
+  await page.waitForTimeout(100);
+  const moved = await page.evaluate(() => {
+    const m = document.getElementById('wrMenu').getBoundingClientRect(),
+      r = getSelection().getRangeAt(0).getBoundingClientRect(),
+      k = r.height ? r : document.activeElement.getBoundingClientRect();
+    return Math.min(Math.abs(m.top - k.bottom), Math.abs(k.top - m.bottom));
+  });
+  ok('an open menu follows its line when the page moves', moved <= 8 && !errors.length, moved + ' ' + errors);
 } finally {
   await browser.close();
   srv.kill();

@@ -414,19 +414,21 @@
 
   // the "/" menu
   var menu = $('wrMenu');
-  var menuFor = null;
+  var menuFor = null, // the block's id
+    menuLine = null; // and the line it was opened on
   var menuItems = [];
   var menuSel = 0;
   function openMenu(id, t) {
     menuFor = id;
+    menuLine = t;
     menu.hidden = false;
     filterMenu('/');
+    t.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     placeMenu(t);
   }
   // just under the caret, or just over it when there is no room below, and always inside the window. it is measured while shown, a hidden menu has no parent to measure from
   function placeMenu(t) {
     if (menu.hidden) return;
-    t.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     var line = t.getBoundingClientRect(),
       sel = window.getSelection(),
       caret = sel.rangeCount && t.contains(sel.anchorNode) ? sel.getRangeAt(0).getBoundingClientRect() : null;
@@ -443,6 +445,16 @@
     menu.style.left = left - zero.left + 'px';
     menu.style.top = (over ? caret.top - 4 - height : caret.bottom + 4) - zero.top + 'px';
   }
+  // the browser may scroll the line into view after the key press, and a phone's keyboard changes the height
+  ['scroll', 'resize'].forEach(function (n) {
+    window.addEventListener(
+      n,
+      function (e) {
+        if (!menu.hidden && menuLine && menuLine.isConnected && e.target !== menu) placeMenu(menuLine);
+      },
+      { passive: true, capture: true }
+    );
+  });
   function closeMenu() {
     menuFor = null;
     menu.hidden = true;
