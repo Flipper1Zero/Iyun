@@ -432,7 +432,7 @@ body.iy.page .drill-choice:disabled {
     color: var(--pg-ink);
   }
   .page :is(input[type='text'], input[type='search'], input[type='email'], input[type='password'], textarea, select) {
-    background: var(--pg-bg);
+    background-color: var(--pg-bg);
     border-color: #526c8a;
     color: var(--pg-ink);
     border-radius: 6px;
@@ -661,7 +661,7 @@ body.iy.page .btn.danger {
 
 /* every box that is typed or picked in, named by what it is not: a field with no type, and date, time and number fields, used to miss this and stayed the browser's grey */
 body.iy.page input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=submit], [type=button], [type=image], [type=hidden]), body.iy.page textarea, body.iy.page select {
-  background: var(--bg);
+  background-color: var(--bg); /* only the colour: the arrow of a select is its background image (iyun.css) */
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1171,7 +1171,7 @@ body.iy.page .acct-form .small {
 /* the contact page: the form sits in a card like the other forms, the button and its status share a line */
 body.iy.page .contact-page { max-width: 720px; }
 body.iy.page .contact-card { display: grid; gap: 8px; justify-items: start; padding: 20px; }
-body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.page .contact-card input { width: 100%; max-width: 520px; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+body.iy.page .contact-card select, body.iy.page .contact-card textarea, body.iy.page .contact-card input { width: 100%; max-width: 520px; padding: 10px 12px; background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 body.iy.page .contact-card label { margin-top: 8px; font-size: 13px; color: var(--muted); }
 body.iy.page .contact-card .small { margin: 0; }
 body.iy.page .contact-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 0; }
@@ -1266,7 +1266,12 @@ body.iy.page.present-page .page-main .pr-block .small { font-size: 0.7em; }
 @keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* teaching board: the canvas keeps its 16 to 9 shape and never scrolls the page sideways */
-.bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; }
+.bd-tools { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; margin-bottom: 14px; }
+/* one row of tools over the board, not a column of full-width boxes that pushes it down the page */
+body.iy.page .bd-tools select { width: auto; }
+body.iy.page .bd-tools input { flex: 1 1 160px; min-width: 0; max-width: 280px; }
+/* opening a chart scrolls to it: its heading stays clear of the bar at the top */
+#fc-work { scroll-margin-top: 90px; }
 .bd-wrap { max-width: 100%; background: #0b1448; }
 .bd-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .bd-wrap:fullscreen canvas { height: 100%; object-fit: contain; }

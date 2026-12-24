@@ -302,7 +302,7 @@ if (fs.existsSync(path.join(realDir, 'manifest.json'))) {
   );
   ok(
     'and every hit really has the phrase',
-    slowHits.length > 0 && slowHits.every((h) => h.snippet.match === 'ליה רבא אמר'),
+    slowHits.length > 0 && slowHits.every((h) => S.normalize(h.snippet.match) === 'ליה רבא אמר'),
     slowHits.length
   );
   const capped = await real.search('רבי');
@@ -462,8 +462,8 @@ try {
       JSON.stringify(await axeProblems(page, '#searchOverlay'))
     );
     const labels = await page.$$eval('#searchList .sr-daf', (ns) => ns.map((n) => n.textContent));
-    const target = labels.indexOf('Berakhot 30b');
-    ok('Berakhot 30b is in the results', target >= 0, labels.join());
+    const target = labels.indexOf('Berachos 30b');
+    ok('Berachos 30b, named as on the page, is in the results', target >= 0, labels.join());
     for (let i = 0; i <= target; i++) await page.keyboard.press('ArrowDown');
     await Promise.all([page.waitForURL(/tractate=Berakhot/), page.keyboard.press('Enter')]);
     const url = new URL(page.url());
@@ -542,6 +542,21 @@ try {
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller && window.IYUN_READER);
     await page.keyboard.press('/');
+    await page.click('#scopeAll');
+    // V4-049, V4-077: this tractate only: the match is cut from the printed text, and matches past the first page can be reached
+    await page.click('#scopeHere');
+    await page.fill('#searchInput', 'רש"י');
+    await page.waitForFunction(() => /match/.test(document.querySelector('#searchStatus').textContent) && document.querySelector('#searchList .sr-item mark'), null, { timeout: 30000 });
+    const rashi = await page.$$eval('#searchList .sr-item mark', (ns) => ns.map((n) => n.textContent));
+    ok('an abbreviation is shown with its mark', rashi.some((t) => /^רש["״]י$/.test(t)), rashi.slice(0, 5).join());
+    await page.fill('#searchInput', 'אמר רב');
+    await page.waitForFunction(() => /^80\+ matches/.test(document.querySelector('#searchStatus').textContent) && document.querySelector('#searchList .sr-item mark')?.textContent === 'אמר רב', null, { timeout: 30000 });
+    const rows = () => page.$$eval('#searchList .sr-item:not(.sr-more) .sr-daf', (ns) => ns.map((n) => n.textContent));
+    const firstPage = await rows();
+    ok('the first page has 80 matches, named as on the page', firstPage.length === 80 && firstPage.every((t) => /^Shabbos /.test(t)), firstPage.length + ' ' + firstPage[0]);
+    for (let i = 0; i < 40 && (await page.locator('#searchList .sr-more').count()); i++) await page.click('#searchList .sr-more');
+    const allRows = await rows();
+    ok('Show more results reaches the end of the tractate', allRows.length > 160 && firstPage.every((t, i) => allRows[i] === t) && /^Shabbos 15\d/.test(allRows[allRows.length - 1]) && new RegExp('^' + allRows.length + ' matches').test(await page.textContent('#searchStatus')), allRows.length + ' ' + allRows[allRows.length - 1] + ' ' + firstPage.findIndex((t, i) => allRows[i] !== t) + ' ' + (await page.textContent('#searchStatus')));
     await page.click('#scopeAll');
     // a first query that has to read a lot, replaced at once by the slow case
     await page.fill('#searchInput', 'אמר');

@@ -168,6 +168,12 @@ ok(
     L.expandAbbreviation('constructor') === null &&
     L.expandAbbreviation('__proto__') === null
 );
+// V4-061: the common forms of the Gemara, also in brackets; a form with more than one reading is left alone
+ok(
+  'more of the common abbreviations expand',
+  L.expandAbbreviation('וא"ר') === 'ואמר רבי' && L.expandAbbreviation("אפי׳") === 'אפילו' && L.expandAbbreviation("(שנא')") === 'שנאמר' && L.expandAbbreviation('דריב״ל:') === 'דרבי יהושע בן לוי'
+);
+ok('an abbreviation that can be read in two ways is not explained', ['ר"א', 'ר"ש', 'ר"י', 'ש"מ', 'ע"ג', 'ראב"י', "ה'"].every((x) => L.expandAbbreviation(x) === null));
 // prefs
 const mem = {};
 const store = {

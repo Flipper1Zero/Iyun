@@ -125,6 +125,11 @@
       });
     return name + ' ' + id.slice(i + 1);
   }
+  // the same with the tractate named as on the rest of the page (Shabbos, Berachos); the plain label stays the one that is saved
+  function shownLabel(id) {
+    var m = /^(.*) (\S+)$/.exec(dafLabel(id));
+    return m && window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(m[1]) + ' ' + m[2] : dafLabel(id);
+  }
   window.IYUN_DAF_LABEL = dafLabel;
   window.IYUN_DAF_NOW = function () {
     return { name: D.masechetEn === 'Berachot' ? 'Berakhot' : D.masechetEn, daf: D.dafEn };
@@ -2705,6 +2710,20 @@
     return (s || '').replace(NIKUD_RE, '').replace(/["'׳״]/g, '');
   }
 
+  // the text without vowels but with the marks of its abbreviations (א"ר), and where each letter of normHeb() of it stands, so a match is cut from the text as printed
+  function shownHeb(s) {
+    var shown = (s || '').replace(NIKUD_RE, ''),
+      norm = '',
+      map = [];
+    for (var i = 0; i < shown.length; i++)
+      if (!/["'׳״]/.test(shown[i])) {
+        norm += shown[i];
+        map.push(i);
+      }
+    map.push(shown.length);
+    return { shown: shown, norm: norm, map: map };
+  }
+
   // search covers the open tractate (from data already loaded) or every tractate (prebuilt index in daf-search.js, only loads the first time it is used), and the results are a listbox that works w/ arrows + enter (search-list.js)
   var searchList = $('searchList'),
     searchStatus = $('searchStatus'),
@@ -2742,7 +2761,7 @@
     // daf-loader.js names the tractate in the placeholder, so keep that for "this tractate"
     if (herePlaceholder === null) herePlaceholder = sEl.input.placeholder;
     sEl.input.placeholder = scopeAll
-      ? 'Search every tractate: Gemara, Rashi, Tosafot…'
+      ? 'Search every tractate: Gemara, Rashi, Tosafos…'
       : herePlaceholder;
     if (here) here.setAttribute('aria-pressed', scopeAll ? 'false' : 'true');
     if (all) all.setAttribute('aria-pressed', scopeAll ? 'true' : 'false');
@@ -2775,7 +2794,10 @@
     return dafSearchLoading;
   }
   var searchTimer;
-  function runSearch() {
+  var HERE_PAGE = 80;
+  function runSearch(from) {
+    // from: how many matches are on the list already, for "Show more results"
+    from = Number(from) || 0;
     var raw = sEl.input.value.trim(),
       run = ++searchRun;
     if (allResult) allResult.cancel(); // stop the old search's file loop right away
@@ -2792,7 +2814,7 @@
     }
     var q = normHeb(raw);
     var hits = [],
-      MAX = 80;
+      MAX = from + HERE_PAGE + 1; // one more than is shown tells whether there are more
     for (var i = 0; i < DAFS.length && hits.length < MAX; i++) {
       var d = DAFS[i];
       var fields = [['GEMARA', (d.mishnah ? d.mishnah + ' ' : '') + d.gemara]];
@@ -2803,28 +2825,33 @@
         fields.push(['TOSAFOT', c.dh + ' ' + c.text]);
       });
       for (var f = 0; f < fields.length && hits.length < MAX; f++) {
-        var norm = normHeb(fields[f][1]);
-        var idx = norm.indexOf(q);
-        if (idx >= 0) hits.push({ dafIdx: i, id: d.id, src: fields[f][0], norm: norm, idx: idx });
+        var idx = normHeb(fields[f][1]).indexOf(q);
+        if (idx >= 0) hits.push({ dafIdx: i, id: d.id, src: fields[f][0], text: fields[f][1], idx: idx });
       }
     }
-    renderResults(hits, q);
+    var more = hits.length === MAX;
+    if (more) hits.pop();
+    renderResults(hits, q, from, more);
   }
-  function renderResults(hits, q) {
-    searchList.innerHTML = '';
+  function renderResults(hits, q, from, more) {
+    if (!from) searchList.innerHTML = '';
+    else if (searchList.querySelector('.sr-more')) searchList.querySelector('.sr-more').remove();
     searchStatus.textContent = hits.length
-      ? hits.length + (hits.length >= 80 ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
+      ? hits.length + (more ? '+' : '') + ' match' + (hits.length > 1 ? 'es' : '')
       : /[A-Za-z]/.test(searchBoxText()) && !/[\u0590-\u05FF]/.test(searchBoxText())
         ? 'No matches. This search reads the Hebrew text (Gemara, Rashi, Tosafos), so try Hebrew letters. The search on the home page also reads the English.'
         : 'No matches.';
     var frag = document.createDocumentFragment();
-    hits.forEach(function (h) {
-      var s = Math.max(0, h.idx - 28),
-        e = Math.min(h.norm.length, h.idx + q.length + 34);
-      var item = resultItem(dafLabel(h.id), h.src, {
-        before: (s > 0 ? '…' : '') + h.norm.slice(s, h.idx),
-        match: h.norm.slice(h.idx, h.idx + q.length),
-        after: h.norm.slice(h.idx + q.length, e) + (e < h.norm.length ? '…' : ''),
+    hits.slice(from).forEach(function (h) {
+      var t = shownHeb(h.text),
+        at = t.map[h.idx],
+        end = t.map[h.idx + q.length - 1] + 1,
+        s = t.map[Math.max(0, h.idx - 28)],
+        e = t.map[Math.min(t.norm.length, h.idx + q.length + 34)];
+      var item = resultItem(shownLabel(h.id), h.src, {
+        before: (s > 0 ? '…' : '') + t.shown.slice(s, at),
+        match: t.shown.slice(at, end),
+        after: t.shown.slice(end, e) + (e < t.shown.length ? '…' : ''),
       });
       item.addEventListener('click', function () {
         closeSearch();
@@ -2834,8 +2861,19 @@
       });
       frag.appendChild(item);
     });
+    if (more) {
+      var next = el('div', 'sr-item sr-more', 'Show more results');
+      next.setAttribute('role', 'option');
+      next.addEventListener('click', function () {
+        runSearch(hits.length);
+      });
+      frag.appendChild(next);
+    }
     searchList.appendChild(frag);
-    if (listbox) listbox.reset();
+    if (listbox) {
+      if (from) listbox.refresh();
+      else listbox.reset();
+    }
   }
   // one hit in the list, text goes in w/ textContent so nothing in the data can turn into markup
   function resultItem(label, source, snip, lang) {
@@ -2843,7 +2881,7 @@
     item.setAttribute('role', 'option');
     var head = el('div', 'sr-head');
     head.appendChild(el('span', 'sr-daf', label));
-    head.appendChild(el('span', 'sr-src', source));
+    head.appendChild(el('span', 'sr-src', source.replace('TOSAFOT', 'TOSAFOS'))); // named as over the column
     item.appendChild(head);
     var text = el('div', 'sr-snip');
     if (lang === 'en') text.dir = 'ltr';
@@ -2911,7 +2949,7 @@
         if (oldMore) oldMore.remove();
         hits.forEach(function (h) {
           var item = resultItem(
-            h.tractate + ' ' + h.daf,
+            (window.IYUN_DISPLAY ? window.IYUN_DISPLAY.title(h.tractate) : h.tractate) + ' ' + h.daf,
             h.source + (h.lang === 'en' ? ' (English)' : ''),
             h.snippet,
             h.lang
@@ -3108,7 +3146,7 @@
     }
     bookmarks.forEach(function (id) {
       var row = el('div', 'bm-row');
-      var go = el('button', 'bm-go', dafLabel(id));
+      var go = el('button', 'bm-go', shownLabel(id));
       go.addEventListener('click', function () {
         jumpToId(id);
       });
@@ -3153,7 +3191,7 @@
   if (sEl.input)
     sEl.input.addEventListener('input', function () {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(runSearch, 120);
+      searchTimer = setTimeout(function () { runSearch(); }, 120);
     });
   if (sEl.bmBtn) sEl.bmBtn.addEventListener('click', toggleBookmark);
   if (sEl.notes)

@@ -350,6 +350,7 @@ try {
   ok('Mesillat Yesharim chapters carry their titles', (await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent.trim()))).includes("Chapter 1: Man's Duty in the World") && /Chapter 3: The Divisions of Watchfulness/.test(await chap.title()), await chap.title());
   const chapNames = await chap.$$eval('#sectionsList a', (a) => a.map((x) => x.textContent));
   ok('chapters are listed as Chapter 1, Chapter 2 and so on', chapNames.some((n) => /^Chapter 1\b/.test(n)) && !chapNames.some((n) => /^Text, /.test(n)), chapNames.slice(0, 4).join('|'));
+  ok('the title over the text names the chapter in Hebrew and never says Text (V4-105)', await chap.$eval('#bookTitle', (e) => /פרק ג׳/.test(e.textContent) && !/Text/.test(e.textContent)), await chap.$eval('#bookTitle', (e) => e.textContent));
   ok('the reference line and the tab title use the same name', /Chapter 3/.test(await chap.$eval('#reference', (e) => e.textContent)) && /Chapter 3/.test(await chap.title()) && !/Text, 3/.test(await chap.title()), await chap.title());
   // if-036: the book reader's language button says עב like the home page, not the globe glyph the chaburahs icon also used, and the size slider's markup default matches what it shows
   const langText = (await chap.$eval('#langToggle', (e) => e.textContent)).trim();
