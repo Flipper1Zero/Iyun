@@ -224,7 +224,8 @@ try {
     await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1&seg=2');
     await page.waitForSelector('.bk-row', { timeout: 15000 });
     await page.waitForTimeout(800);
-    const sb = await page.evaluate(() => window.__sb);
+    // 'instant' is the jump that holds a linked line in place while the page is laid out: it never glides, whatever the setting
+    const sb = (await page.evaluate(() => window.__sb)).filter((x) => x !== 'instant');
     ok(
       'scripted scroll uses ' + want + ' with motion ' + reduce,
       sb.length > 0 && sb.every((b) => b === want),
