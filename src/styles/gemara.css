@@ -2833,7 +2833,7 @@ body .chipus-fab[aria-pressed='true'] {
 .layer-credit {
   margin-top: 0.6em;
   font: 12px/1.4 var(--ui-font, system-ui, sans-serif);
-  color: var(--muted, #6b7280);
+  color: var(--ink-soft);
   direction: ltr;
   text-align: start;
 }
@@ -3230,4 +3230,12 @@ html[data-ui-lang='he'] .comm-absent::before {
   background: none;
   font: 600 15px/1.4 'Open Sans', system-ui, sans-serif;
   cursor: pointer;
+}
+
+/* short messages drawn in a dark red or green, which cannot be read on the night theme's navy */
+:root[data-theme='night'] :is(.jump-msg, .bm-row button.bm-del:hover) {
+  color: #ffb4ab;
+}
+:root[data-theme='night'] .top-ico.done {
+  color: #74dca0;
 }
