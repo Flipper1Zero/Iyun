@@ -1004,3 +1004,7 @@ body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
 label.is-off {
   opacity: 0.55;
 }
+
+body[data-theme='night'] :is(#citeBtn, #shareBtn).done {
+  color: #74dca0;
+}
