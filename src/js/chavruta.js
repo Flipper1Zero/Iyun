@@ -330,7 +330,7 @@
     );
     b.type = 'button';
     b.style.cssText =
-      'margin-left:6px;background:none;border:0;color:#9ac7ff;cursor:pointer;text-decoration:underline';
+      'margin-left:6px;background:none;border:0;color:var(--pg-accent);cursor:pointer;text-decoration:underline';
     b.addEventListener('click', function () {
       var role = m.role === 'coteacher' ? 'member' : 'coteacher';
       if (

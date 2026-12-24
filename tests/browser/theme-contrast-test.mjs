@@ -28,13 +28,38 @@ const pages = [
   '/book.html?name=Bereishit&category=Tanach&ref=1',
   '/index.html',
   '/daf-yomi.html',
+  // states a reader reaches by using the page: marked, selected and found words, a finished daf, an error, a live banner
+  ['/book.html?name=Mesilat%20Yesharim&category=Musar&ref=1', '.word', () => {
+    const w = [...document.querySelectorAll('.word')];
+    ['statement', 'question', 'answer', 'proof', 'attack', 'defense'].forEach((m, i) => (w[i].dataset.mark = m));
+    w[8].classList.add('selected');
+  }],
+  ['/book.html?name=Genesis&category=Tanach&ref=1', '.bk-row .word', () => document.querySelector('.bk-row .word').classList.add('selected')],
+  ['/gemara.html?tractate=Shabbat&daf=10a', '.col-main .w', () => {
+    document.querySelector('#learnedToggle')?.setAttribute('aria-pressed', 'true');
+    document.querySelectorAll('.col-main .w').forEach((e, i) => i > 60 && i < 64 && e.classList.add('search-hit'));
+    // a line from the search results
+    document.body.insertAdjacentHTML('beforeend', '<div class="sr-snip" style="position:fixed;top:120px;left:20px;z-index:99;background:var(--panel)">א <mark>ב</mark></div>');
+  }],
+  ['/account.html', '.acct-form', () => {
+    const e = document.querySelector('.acct-form .small') || document.querySelector('.acct-form').appendChild(Object.assign(document.createElement('p'), { className: 'small' }));
+    e.hidden = false;
+    e.classList.add('is-bad');
+    e.textContent = 'The two passwords are not the same.';
+  }],
+  ['/chavruta.html', '#liveBanner', () => {
+    const b = document.querySelector('#liveBanner');
+    for (let e = b; e; e = e.parentElement) e.hidden = false;
+    b.innerHTML = '<strong>A member</strong> is at Berakhot 2a. <a href="gemara.html">Open and follow</a>';
+  }],
 ];
 let fail = 0,
   pass = 0;
 const browser = await chromium.launch();
 try {
   for (const theme of ['night', 'sepia', 'light']) {
-    for (const u of pages) {
+    for (const entry of pages) {
+      const [u, wait, paint] = Array.isArray(entry) ? entry : [entry];
       // the test injects axe as an inline script, so it needs the page's content-security-policy out of the way (the app itself is checked by every other test)
       const ctx = await browser.newContext({
         bypassCSP: true,
@@ -51,6 +76,11 @@ try {
         document.documentElement.setAttribute('data-theme', readerTheme);
         document.body.dataset.theme = readerTheme;
       }, theme);
+      if (paint) {
+        await p.waitForSelector(wait, { state: 'attached' });
+        await p.evaluate(paint);
+        await p.waitForTimeout(60); // a colour transition this starts is seen by the wait below
+      }
       // switching the theme starts colour transitions, axe has to read the final colours and not a blend, so wait until no finite animation or transition is still running
       await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 10000 });
       await p.addScriptTag({ content: axeSrc });
@@ -64,7 +94,7 @@ try {
       });
       const good = bad.length === 0;
       console.log(
-        (good ? '  ✓ ' : '  ✗ ') + theme + ' ' + u + (good ? '' : ': ' + bad.slice(0, 3).join(', '))
+        (good ? '  ✓ ' : '  ✗ ') + theme + ' ' + u + (paint ? ' in use' : '') + (good ? '' : ': ' + bad.slice(0, 3).join(', '))
       );
       good ? pass++ : fail++;
       await ctx.close();

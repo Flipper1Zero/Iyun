@@ -1137,6 +1137,9 @@ body.iy.page .acct-more {
 body.iy.page .acct-card .small.is-bad, body.iy.page .acct-form .small.is-bad {
   color: #f0a2ad;
 }
+html:is([data-appearance='light'], [data-appearance='sepia']) body.iy.page :is(.acct-card, .acct-form) .small.is-bad {
+  color: #a3182c;
+}
 
 body.iy.page .acct-form .small {
   min-height: 1.2em;
@@ -1399,4 +1402,10 @@ body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
 .tap-line {
   display: inline-block;
   padding-block: 6px;
+}
+
+#ss-test-rev {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
 }
