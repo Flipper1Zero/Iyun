@@ -73,7 +73,7 @@ try {
         viewport: { width: 390, height: 800 },
       });
       await ctx.addInitScript(t => {
-        localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify({theme:t}));
+        localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify({theme:t,themePicked:true}));
       },theme);
       const p = await ctx.newPage();
       await p.goto(BASE + u);
