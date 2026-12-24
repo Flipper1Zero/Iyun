@@ -195,7 +195,7 @@ button {
 .sections a:hover,
 .sections a.current {
   background: #0a84e119;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 80%, var(--ink));
 }
 .reading-area {
   min-width: 0;
@@ -258,6 +258,7 @@ button {
 }
 .word.selected {
   background: #ffe200;
+  color: #1a1a1a;
 }
 .word[data-mark='statement'] {
   background: #58a9ff77;
@@ -276,6 +277,35 @@ button {
 }
 .word[data-mark='defense'] {
   background: #79d56b99;
+}
+/* at night the tints lie on navy: solid light grounds and dark letters, or neither the word nor its colour can be read */
+body[data-theme='night'] .word[data-mark]:not(.selected) {
+  background: color-mix(in srgb, var(--mark) 72%, #fff);
+  color: #14202f;
+}
+body[data-theme='night'] .word[data-mark='statement'] {
+  --mark: #58a9ff;
+}
+body[data-theme='night'] .word[data-mark='question'] {
+  --mark: #ffdb4c;
+}
+body[data-theme='night'] .word[data-mark='answer'] {
+  --mark: #b065e8;
+}
+body[data-theme='night'] .word[data-mark='proof'] {
+  --mark: #ff8b4c;
+}
+body[data-theme='night'] .word[data-mark='attack'] {
+  --mark: #f76969;
+}
+body[data-theme='night'] .word[data-mark='defense'] {
+  --mark: #79d56b;
+}
+body[data-theme='night'] #sectionsList.compact a.current {
+  color: #112442;
+}
+body[data-theme='night'] .word:not([data-mark], .selected, [data-hl]):hover {
+  background: #ffe24c33;
 }
 .attribution {
   font-size: 11px;
@@ -583,6 +613,14 @@ button {
   border-color: var(--accent);
   color: #fff;
 }
+/* the night accent is a pale blue, so what stands on it is dark */
+body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
+  color: #112442;
+}
+/* a plain link in a panel takes the theme's own link colour; the browser's dark blue cannot be read on the night panels */
+:where(.controls, .tool-panel, .comment-panel, .apps-drawer) a {
+  color: var(--accent);
+}
 .reader-tools button[hidden] {
   display: none;
 }
@@ -751,8 +789,8 @@ button {
   white-space: nowrap;
 }
 .reader-tools button.live-on {
-  background: #1f9d55;
-  border-color: #1f9d55;
+  background: #17793f;
+  border-color: #17793f;
   color: #fff;
 }
 

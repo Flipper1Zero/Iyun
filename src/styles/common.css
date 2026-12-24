@@ -461,6 +461,9 @@ input[type='search']::-webkit-search-cancel-button {
   html:is([data-appearance='light'],[data-appearance='sepia']) .review-dapim { background:var(--pg-card); }
   html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.reviewed,.review-dapim a.r) { color:#1d6039; }
   html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.draft,.review-dapim a.d) { color:#754b13; }
+  html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.aichecked,.review-dapim a.a) { color:#14507f; }
+  html:is([data-appearance='light'],[data-appearance='sepia']) :is(.chip.aiflagged,.review-dapim a.i) { color:#8a3210; }
+  html:is([data-appearance='light'],[data-appearance='sepia']) :is(.review-form input:not([type='checkbox']),.dr-check input[type='text']) { background:var(--pg-bg); }
   .page .dy-list li { border-color:var(--pg-line); }
   .page #shnayimWorkspace .row { margin-block:16px; }
   .page #shnayimProgress { padding:10px 0; border-bottom:1px solid var(--pg-line); }
@@ -559,7 +562,7 @@ input[type='search']::-webkit-search-cancel-button {
 
 @media screen{
  .workspace-resize{display:none}
- @media(min-width:901px){.workspace-resize{display:block;position:sticky;float:left;bottom:12px;left:0;width:12px;height:48px;border:1px solid var(--rule,var(--line));border-radius:5px;background:var(--accent);cursor:ew-resize;touch-action:none;z-index:4}html[data-workspace-side=left] .workspace-resize{float:right;left:auto;right:0}}
+ @media(min-width:901px){.workspace-resize{display:block;position:sticky;float:left;bottom:12px;left:0;width:12px;height:48px;border:1px solid var(--rule,var(--line));border-radius:5px;background:var(--accent);cursor:ew-resize;touch-action:none;z-index:4}.workspace-resize::before{content:'';position:absolute;inset:-4px -8px}html[data-workspace-side=left] .workspace-resize{float:right;left:auto;right:0}}
  .chipus-history article{border-block-end:1px solid var(--rule,var(--line));padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.chipus-history article p{margin:6px 0}
 }
 

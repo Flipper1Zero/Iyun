@@ -434,6 +434,9 @@ try {
     );
     await page.waitForSelector('.search-hit');
     ok('the phrase is highlighted on the daf', (await page.$$('.search-hit')).length > 0);
+    // the class alone is not enough: on an annotated daf the rule that hides the markup also took the ground away
+    const grounds = await page.$$eval('.col-main .search-hit', (a) => a.map((e) => getComputedStyle(e).backgroundColor));
+    ok('and every found word can be seen, on an annotated daf too', grounds.length > 0 && grounds.every((c) => c === 'rgb(248, 226, 122)'), JSON.stringify(grounds.slice(0, 5)));
 
     await page.keyboard.press('/');
     await page.click('#scopeAll');
