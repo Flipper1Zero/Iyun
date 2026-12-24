@@ -245,7 +245,7 @@ try {
     await page.fill('#dyLat', '95');
     await page.fill('#dyLon', '10');
     await page.fill('#dyTz', 'Europe/Paris');
-    await page.click('#dyPlaceSave');
+    await page.press('#dyTz', 'Enter');
     ok(
       'a latitude out of range is refused with a message that says what is allowed',
       /from -90/.test(await page.textContent('#dyZmanimMsg'))

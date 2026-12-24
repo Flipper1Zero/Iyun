@@ -264,6 +264,11 @@
       input.maxLength = MAX_LABEL;
       input.placeholder = 'Name for the next step (optional)';
       input.setAttribute('aria-label', 'Name for the next step');
+      input.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        addBtn.click();
+      });
       section.append(input);
 
       var canvas = svg('svg', { class: 'pflow-canvas', role: 'group', tabindex: '0' });

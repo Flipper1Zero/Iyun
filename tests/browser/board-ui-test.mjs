@@ -79,9 +79,9 @@ await page.fill('#bd-src', 'nonsense');
 await page.click('#bd-src-add');
 ok('an unknown text is not pinned', /was not found/.test(await page.textContent('#bd-src-msg')));
 await page.fill('#bd-src', 'Berakhot 2a');
-await page.click('#bd-src-add');
+await page.press('#bd-src', 'Enter');
 ok(
-  'a known text is pinned with a reader link',
+  'a known text is pinned with a reader link, with Enter',
   (await page.getAttribute('#bd-srcs a', 'href')) === 'gemara.html?tractate=Berakhot&daf=2a'
 );
 await page.fill('#bd-src', 'Berakhot 2a');
