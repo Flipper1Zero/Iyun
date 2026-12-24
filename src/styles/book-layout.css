@@ -502,3 +502,5 @@ body[data-format='loading'] #bookTitle { min-height: calc(clamp(30px, 5vw, 46px)
 body[data-format='loading'] .attribution { visibility: hidden; }
 /* most books have mefarshim: the button keeps its place from the start, so the row does not move under a finger */
 body[data-format='loading'] #commentToggle[hidden] { display: inline-flex; visibility: hidden; }
+/* a message in place of the text is english, not a passage */
+body[data-format='error'] #bookText { text-align: center; }

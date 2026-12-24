@@ -3200,3 +3200,18 @@ html[data-ui-lang='he'] .comm-absent::before {
   font-weight: 700;
   line-height: 1;
 }
+
+/* shown in place of the daf when its text did not load */
+.daf-retry {
+  display: block;
+  width: max-content;
+  min-height: 44px;
+  margin: 0 auto 40px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  background: none;
+  font: 600 15px/1.4 'Open Sans', system-ui, sans-serif;
+  cursor: pointer;
+}

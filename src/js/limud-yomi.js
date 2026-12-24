@@ -138,7 +138,7 @@
     return s;
   }
   // one card, the same for every cycle: symbol, how often, name, today's portion and the arrow
-  function card(name, icon, every, portion, url, i) {
+  function card(name, icon, every, portion, url, i, none) {
     var c = el(url ? 'a' : 'div', 'daily-item limud-card');
     if (url) c.href = url;
     c.style.setProperty('--i', i);
@@ -152,17 +152,20 @@
     meta.appendChild(el('span', null, every));
     c.appendChild(meta);
     c.appendChild(el('h3', null, name));
-    c.appendChild(el('p', portion ? 'limud-ref' : 'limud-ref muted', portion || 'Not published for this day'));
+    c.appendChild(el('p', portion ? 'limud-ref' : 'limud-ref muted', portion || none));
     if (url) c.appendChild(svg('arrow', 'arrow'));
     return c;
   }
   var current = new Date();
   current = new Date(current.getFullYear(), current.getMonth(), current.getDate());
-  var cal = null;
+  var cal = null,
+    waiting = true; // the calendar file is still on its way
   function render() {
     var d = current,
       index = cal ? Math.round((Date.parse(iso(d)) - Date.parse(cal.start)) / 864e5) : -1,
-      ctx = { date: d, cal: cal, index: index };
+      asked = false,
+      // asked: the cycle needs the calendar file, so with no file its reading is not known, which is not the same as none being published
+      ctx = { date: d, index: index, get cal() { asked = true; return cal; } };
     var hd = CAL ? CAL.hebrewDate(d.getFullYear(), d.getMonth(), d.getDate()) : null;
     $('ldDay').textContent = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     $('ldHebrew').textContent = hd ? hd.day + ' ' + hd.month + ' ' + hd.year : '';
@@ -182,24 +185,32 @@
         grid.appendChild(block);
       }
       var got = null;
+      asked = false;
       try {
         got = r[4](ctx);
       } catch (e) {}
       if (got) shown++;
       else missing++;
       var away = !!got && /^https:/.test(got.url || '');
-      var c = card(r[0], r[2], r[3], got && spell(got.text) + (away ? ' · on Sefaria ↗' : ''), got && got.url, i);
+      var c = card(r[0], r[2], r[3], got && spell(got.text) + (away ? ' · on Sefaria ↗' : ''), got && got.url, i, !asked || cal ? 'Not published for this day' : waiting ? 'Loading…' : 'Could not be loaded');
       if (away) c.rel = 'noopener';
       c.title = r[1];
       block.appendChild(c);
     });
     // the count is read out to a screen reader, and is only shown when something is wrong
     var st = $('ldStatus');
+    if (waiting) return; // it still says that the calendar is loading
     st.removeAttribute('data-loading');
     st.className = !cal || missing ? 'limud-note' : 'visually-hidden';
     st.textContent = cal
       ? shown + ' readings' + (missing ? ' · ' + missing + ' with no published reading for this day' : '')
       : 'The calendar did not load, so only the cycles worked out on this device are shown.';
+    if (!cal) {
+      var again = el('button', 'btn', 'Try again');
+      again.type = 'button';
+      again.addEventListener('click', function () { location.reload(); });
+      st.append(' ', again);
+    }
   }
   function go(n) {
     current = new Date(current.getFullYear(), current.getMonth(), current.getDate() + n);
@@ -216,6 +227,11 @@
   if (window.IYUN_LIB && window.IYUN_LIB.calendar)
     window.IYUN_LIB.calendar().then(function (c) {
       cal = c || null;
+      waiting = false;
       render();
-    }, render);
+    });
+  else {
+    waiting = false;
+    render();
+  }
 })();

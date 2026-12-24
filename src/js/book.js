@@ -233,6 +233,7 @@
       // the message is english, the page's text runs right to left
       $('bookText').dir = 'ltr';
       $('bookText').lang = 'en';
+      document.body.dataset.format = 'error'; // no longer loading: nothing more is on its way
       // a title the site does not carry (withheld for rights, or not in the open library) is not a connection problem, so it says so and offers no retry
       const notCarried = e && e.message === NOT_IN_LIBRARY;
       $('bookText').textContent = notCarried
@@ -392,8 +393,12 @@
     u.search = new URLSearchParams({ name: displayName, category, ref: section });
     $('printSource').textContent = showTitle(displayName) + ' ' + sectionName(section) + '. ' + sourceSummary() + ' ' + u;
   }
-  function creditBeside(name, version) {
+  // first: the targum is named before the commentary, whichever of the two files arrives first
+  function creditBeside(name, version, first) {
+    const others = first ? [...beside].filter(([n]) => n !== name) : [];
+    if (first) beside.clear();
     beside.set(name, lib.licenseText(version, 'edition not stated'));
+    others.forEach(([n, credit]) => beside.set(n, credit));
     showSource();
   }
   function sourceSummary() {

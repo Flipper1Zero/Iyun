@@ -157,8 +157,25 @@ try {
     pages(pdf2) + ' pages'
   );
   // a book page: the text, and the commentaries printed beside it, each with its own edition
+  // Onkelos is held back until Rashi is on the page: the order of the credits must not depend on which file arrives first
+  let letOnkelos;
+  const rashiShown = new Promise((r) => (letOnkelos = r));
+  let held = 0;
+  await page.route(/onkelos/i, async (route) => {
+    held++;
+    await rashiShown;
+    await route.continue();
+  });
+  const credited = (name) =>
+    page
+      .waitForFunction((n) => (document.getElementById('printSource')?.textContent || '').includes(n + ': '), name, { timeout: 15000 })
+      .then(() => true)
+      .catch(() => false);
   await page.goto(BASE + '/book.html?name=Genesis&category=Tanach&ref=1');
-  await page.waitForFunction(() => /Rashi on Genesis: \S.*/.test(document.getElementById('printSource')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  const rashiFirst = await credited('Rashi on Genesis');
+  letOnkelos();
+  await credited('Onkelos Genesis');
+  ok('Onkelos was the last to arrive', held > 0 && rashiFirst, JSON.stringify({ held, rashiFirst }));
   const hidden = await page.evaluate(() => !document.getElementById('printSource')?.getClientRects().length);
   await page.emulateMedia({ media: 'print' });
   const bk = await page.evaluate(() => {
