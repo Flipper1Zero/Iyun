@@ -123,6 +123,11 @@
     save(p);
     show(p);
   });
+  ['dyLat', 'dyLon', 'dyTz'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing) $('dyPlaceSave').click();
+    });
+  });
   $('dyPlaceSave').addEventListener('click', function () {
     var lat = Number(String($('dyLat').value).replace(',', '.')),
       lon = Number(String($('dyLon').value).replace(',', '.')),

@@ -157,6 +157,9 @@
       ul.appendChild(li);
     });
   }
+  $('bd-src').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) $('bd-src-add').click();
+  });
   $('bd-src-add').addEventListener('click', function () {
     var R = window.IYUN_REF,
       typed = $('bd-src').value.trim(),
