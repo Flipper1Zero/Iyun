@@ -117,6 +117,28 @@ ok(
   'storage holds no chart',
   (await page.evaluate(() => localStorage.getItem('iyun.workspace.flow.v1'))).indexOf('Opening') < 0
 );
+// a wide chart on a phone: Fit once stopped at 30% and left half the steps outside the frame (IY-T060)
+await page.evaluate(() => {
+  const steps = Array.from({ length: 20 }, (_, i) => ({ id: 'n' + i, segment: -1, label: 'Step ' + i, parent: i ? 'n' + Math.floor((i - 1) / 3) : null }));
+  localStorage.setItem('iyun.workspace.flow.v1', JSON.stringify({ 'daf:Berakhot:2b': steps }));
+});
+// steps that are not wholly inside the frame, and how wide a step is drawn
+const cut = () =>
+  page.evaluate(() => {
+    const c = document.querySelector('.pflow-canvas').getBoundingClientRect(),
+      n = [...document.querySelectorAll('.pflow-node rect')].map((r) => r.getBoundingClientRect());
+    return { cut: n.filter((r) => r.left < c.left - 1 || r.right > c.right + 1 || r.top < c.top - 1 || r.bottom > c.bottom + 1).length, n: n.length, w: n[0].width };
+  });
+await page.goto(base + '/flowchart.html?ref=daf%3ABerakhot%3A2b');
+await page.waitForSelector('.pflow-node');
+await page.waitForTimeout(300);
+const wide = await cut();
+ok('a wide chart opens with every step in the frame', wide.n === 20 && wide.cut === 0, JSON.stringify(wide));
+await page.click('.pflow-canvas', { position: { x: 5, y: 5 } });
+await page.click('[aria-label="Zoom out"], [title="Zoom out"]');
+ok('zooming out from there never makes it bigger', (await cut()).w <= wide.w + 0.1);
+await page.click('[aria-label="Fit the chart in view"], [title="Fit the chart in view"]');
+ok('Fit brings every step back', (await cut()).cut === 0);
 const over = await page.evaluate(
   () => document.documentElement.scrollWidth - document.documentElement.clientWidth
 );

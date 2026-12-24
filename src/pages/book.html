@@ -21,6 +21,8 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Book reader · Iyun"><meta name="twitter:description" content="Read a text in Hebrew with a phrase-by-phrase translation where one exists, commentary, find, citations and notes. Free and open-source.">
   <meta name="twitter:image" content="https://orbitdodge.com/icons/og-image.png"><meta name="twitter:image:alt" content="Torah study: an open book under a star on a night sky">
   <!--meta:end-->
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="book.css" />
     <link rel="stylesheet" href="cosmos.css" />
@@ -241,7 +243,7 @@
           <p class="print-source" id="printSource"></p>
         </article>
       </main>
-      <aside class="controls" id="controls" aria-label="Control Center">
+      <aside class="controls" id="controls" aria-label="Control Center" hidden>
         <button class="controls-close" id="controlsClose" type="button">Close</button>
         <h2>Control Center</h2>
         <label

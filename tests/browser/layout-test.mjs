@@ -925,6 +925,40 @@ try {
     ok('the link opens Chazarah with the card in it', /4 /.test(await page.textContent('#chz-summary')) || /new/.test(await page.textContent('#chz-summary')));
     await ctx.close();
   }
+  // the book page while its text is still on the way: on a phone the Control Center once covered it until the scripts ran, and the credit and the buttons jumped when the text came (IY-T120)
+  for (const width of [390, 1280]) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height: 844 } });
+    const page = await ctx.newPage();
+    const held = [];
+    let hold = true;
+    await page.route(/\/(book\.js|texts\/b\/)/, (r) => (hold ? held.push(r) : r.continue()));
+    await page.addInitScript(() => {
+      window.__shift = 0;
+      if (PerformanceObserver.supportedEntryTypes.includes('layout-shift'))
+        new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__shift += e.hadRecentInput ? 0 : e.value))).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(BASE + '/book.html?name=Bereishit&category=Tanach', { waitUntil: 'commit' });
+    await page.waitForSelector('#bookTitle');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.reader-tools')).display === 'flex');
+    await page.waitForTimeout(400);
+    const spots = () => page.evaluate(() => ['findToggle', 'citeBtn', 'shareBtn', 'sheetBtn'].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return Math.round(r.x) + ',' + Math.round(r.y); }).join(' '));
+    ok(width + 'px: the Control Center does not cover the page while it loads', await page.locator('#controls').isHidden());
+    ok(width + 'px: the credit waits for the text', !(await page.locator('.attribution').isVisible()));
+    ok(width + 'px: a button that is not ready is not offered', !(await page.locator('#commentToggle').isVisible()));
+    const before = await spots();
+    hold = false;
+    for (const r of held) await r.continue();
+    await page.waitForSelector('.bk-row');
+    await page.waitForSelector('#commentToggle:visible');
+    await page.waitForTimeout(500);
+    const after = await spots();
+    ok(width + 'px: the buttons stay where they were when the text comes', before === after, before + ' / ' + after);
+    ok(width + 'px: the credit is there with the text', await page.locator('.attribution').isVisible());
+    // on a wide page Onkelos and Rashi open the verses up as each arrives, so only the phone is held to the figure
+    const shift = await page.evaluate(() => window.__shift);
+    if (width === 390) ok(width + 'px: the page hardly moves while loading', shift < 0.1, shift.toFixed(3));
+    await ctx.close();
+  }
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
