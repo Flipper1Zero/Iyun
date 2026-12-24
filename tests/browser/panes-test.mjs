@@ -210,6 +210,42 @@ try {
   await rp.waitForTimeout(1000);
   ok('a different daf starts at the top', (await rp.evaluate(() => window.scrollY)) === 0);
   await rp.close();
+  // the Map button and the amud arrows stand beside the text, with the control center closed and open, in the daf and in the reading view
+  console.log('Buttons beside the daf');
+  const gp = await d.newPage();
+  await gp.goto(BASE + '/gemara.html?tractate=Shabbat&daf=10a');
+  await gp.waitForSelector('#colMain .w', { timeout: 20000 });
+  const covered = () =>
+    gp.evaluate(() =>
+      [...document.querySelectorAll('.fab-annotate, .page-rail')]
+        .filter((e) => e.getClientRects().length)
+        .flatMap((e) => {
+          const r = e.getBoundingClientRect();
+          const n = [...document.querySelectorAll('.w, .cw')].filter((x) => {
+            const q = x.getBoundingClientRect();
+            return q.width && q.left < r.right - 2 && q.right > r.left + 2 && q.top < r.bottom - 2 && q.bottom > r.top + 2;
+          }).length;
+          return n ? [(e.id || e.className) + ' over ' + n + ' words'] : [];
+        })
+    );
+  for (const view of ['daf', 'reading']) {
+    const found = [];
+    let seen = 0;
+    for (const open of [false, true]) {
+      await gp.evaluate(([v, o]) => {
+        document.body.classList.contains('reading-mode') !== (v === 'reading') && document.querySelector(v === 'reading' ? '#qsReading' : '#qsDafView').click();
+        document.body.classList.contains('control-hidden') === o && document.querySelector('#controlToggle').click();
+      }, [view, open]);
+      for (const w of [910, 1024, 1280, 1440, 1920]) {
+        await gp.setViewportSize({ width: w, height: 800 });
+        await gp.waitForTimeout(350);
+        seen += await gp.evaluate(() => (document.querySelector('.fab-annotate').getClientRects().length ? 1 : 0));
+        found.push(...(await covered()).map((c) => `${w}${open ? ' open' : ''}: ${c}`));
+      }
+    }
+    ok(`the Map button and the amud arrows cover no word (${view}, 910 to 1920, control center closed and open)`, seen === 10 && !found.length, seen + ' ' + found.join('; '));
+  }
+  await gp.close();
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await d.close();
   await ctx.close();

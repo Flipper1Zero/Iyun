@@ -53,6 +53,7 @@ const layer = {
 // a deliberately wrong entry: letters differ, so the reader must keep the original word
 layer.dafim['2a'].m1 = { ...layer.dafim['2a'].m1, v: 'שָׁלוֹם' };
 const punct = JSON.parse(fs.readFileSync(path.join(root, 'punctuation', 'berachot.json'), 'utf8'));
+const POINTED = { plain: ' אמר ', with: ' אָמַר ' };
 const browser = await chromium.launch();
 try {
   const ctx = await browser.newContext({
@@ -104,6 +105,32 @@ try {
     }, id);
   await open(false);
   ok('no shipped vocalized edition: the switch stays hidden', !(await shown('nikudLayerRow')));
+  // the printed Gemara has no nikud, so its switch is off and says why, where it used to turn on and change nothing
+  const nikudSwitch = () => page.evaluate(() => ({
+    off: document.getElementById('nikud').disabled,
+    on: document.getElementById('nikud').checked,
+    note: !document.getElementById('nikudNone').hidden,
+    quick: !document.getElementById('qsVowels').hidden,
+    points: [...document.querySelectorAll('#colMain .w')].filter((e) => /[\u05B0-\u05BC]/.test(e.textContent)).length,
+  }));
+  let sw = await nikudSwitch();
+  ok('a daf without nikud: the switch is off, says why, and the quick button is gone', sw.off && !sw.on && sw.note && !sw.quick, JSON.stringify(sw));
+  // a text that does have nikud: the word is one of the daf's own, given points only in this test
+  await page.route('**/texts/daf/shabbat*.json', async (r) => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replaceAll(POINTED.plain, POINTED.with) });
+  });
+  await page.goto(BASE + '/gemara.html?tractate=Shabbat&daf=2b');
+  await page.waitForFunction(() => window.IYUN_READER?.daf()?.dafEn === '2b' && document.querySelector('#colMain .w'));
+  sw = await nikudSwitch();
+  ok('a daf with nikud: the switch works and says nothing', !sw.off && !sw.note && sw.quick && sw.points === 0, JSON.stringify(sw));
+  await setBox('nikud', true);
+  sw = await nikudSwitch();
+  ok('and turning it on shows the nikud', sw.on && sw.points > 0, JSON.stringify(sw));
+  await setBox('nikud', false);
+  await page.unroute('**/texts/daf/shabbat*.json');
+  await page.goto(BASE + '/gemara.html?tractate=Berakhot&daf=2a');
+  await page.waitForSelector('#colMain .w');
   const plain0 = await word('m0');
   await open(true);
   ok(

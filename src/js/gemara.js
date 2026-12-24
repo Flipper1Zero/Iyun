@@ -450,9 +450,20 @@
     });
   }
 
+  // the nikud switch works only on a text that has nikud, on any other it would turn on and change nothing
+  function syncNikud() {
+    var has = tokens.some(function (tk) {
+      return /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(tk.h);
+    });
+    R.nikud.disabled = !has;
+    R.nikud.checked = has && prefs.nikud;
+    $('nikudNone').hidden = has;
+    $('qsVowels').hidden = !has;
+  }
   function renderMain() {
     var c = R.colMain;
     c.innerHTML = '';
+    syncNikud();
     if (D.perekFirstWord) c.appendChild(ornament());
     var mk = currentMarks();
     var suggested = suggestedFor(D);
@@ -2301,7 +2312,7 @@
     document.documentElement.setAttribute('data-theme', prefs.theme);
     document.body.classList.toggle('control-hidden', prefs.controlHidden);
     applyTextSizes();
-    R.nikud.checked = prefs.nikud;
+    syncNikud();
     if (R.punct) R.punct.checked = prefs.punct !== false;
     if (R.suggest) R.suggest.checked = !!prefs.suggested;
     if (R.punctPartsRow) R.punctPartsRow.hidden = !prefs.suggested;
@@ -3211,11 +3222,13 @@
     var readerWidth = R.reader
       ? R.reader.clientWidth
       : document.querySelector('.reader').clientWidth;
+    // beside the daf on a wide screen stand the Map button (left) and the amud arrows (right): with the control center open the daf used to run under both
+    var gutters = window.innerWidth > 900 ? 120 : 32;
     document.documentElement.style.setProperty(
       '--daf-scale',
       isReadingMode()
         ? 1
-        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - 32) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
+        : Math.min(1, Math.max(0.2, Math.min(window.innerWidth * (twTablet() ? 1 : 0.882), readerWidth - gutters) / (twWanted() && twTablet() ? TW_SHEET_TABLET : TW_SHEET)))
     );
   }
   applyPrefs();
