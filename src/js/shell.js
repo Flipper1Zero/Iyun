@@ -879,6 +879,15 @@
     },
   };
 
+  // the daf reader sets its theme only once the daf has loaded, so until then the page stood in the pale default: the same choice (gemara.js) is made here before anything is painted
+  if (document.body?.hasAttribute('data-reader-loading')) {
+    var dafTheme = window.IYUN_SHELL.readerTheme();
+    try {
+      dafTheme = dafTheme || JSON.parse(localStorage.getItem('iyun.daf.prefs.v4') || '{}').theme;
+    } catch {}
+    document.documentElement.setAttribute('data-theme', ['sepia', 'night'].includes(dafTheme) ? dafTheme : 'light');
+  }
+
   mountChrome();
   apply();
   // the account button needs cloud.js, which loads after this file

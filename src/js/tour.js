@@ -269,8 +269,11 @@
     next.className = 'tour-next';
     next.disabled = demo && !readerReady && step < total - 1;
     const actions = node('div', '', 'tour-actions');
-    actions.append(back, button('Skip tour', finish), next);
-    content.push(actions, button('End tour', finish));
+    // one way out beside Next; on the last step Next is Finish
+    actions.append(back);
+    if (step < total - 1) actions.append(button('Skip tour', finish));
+    actions.append(next);
+    content.push(actions);
     panel.replaceChildren(...content);
     ['right','bottom','left','top'].forEach(k => panel.style[k] = '');
     if (selected) {

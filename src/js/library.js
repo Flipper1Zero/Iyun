@@ -76,6 +76,8 @@
         const hit = s.names[lib.queryFor(category, name)],
           own = lib.queryFor(category, name),
           full = hit && !hit.missing ? hit.title : s.books[own] ? own : s.books[name] ? name : '';
+        // Shekalim stands on the Bavli's menu too, but it is the Yerushalmi's book
+        if (category === 'Talmud' && /^Jerusalem Talmud /.test(full)) return;
         if (full && !places.has(full)) places.set(full, { category, group, name });
       };
       for (const category in catalog) for (const g of catalog[category]) g.books.forEach((name) => put(category, g.group, name));

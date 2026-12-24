@@ -660,6 +660,14 @@ try {
     const bookResume = await page.getAttribute('#resumeSlot .resume-card','href');
     ok('Continue learning resumes a Chumash verse', bookResume && bookResume.includes('name=Bereishit') && bookResume.includes('seg=3'));
     ok('previous Gemara remains in recent history', (await page.textContent('.recent-row')).includes('Shabbos 10b'));
+    // Shekalim is a book of the Mishnah, the Tosefta and the Yerushalmi: the home page says which one was open
+    for (const c of ['Mishnah', 'Tosefta', 'Talmud%20Yerushalmi']) {
+      await page.goto(BASE + '/book.html?name=Shekalim&category=' + c + '&ref=1');
+      await page.waitForFunction((c) => window.IYUN_PROGRESS?.history()[0]?.category === c, decodeURIComponent(c));
+    }
+    await page.goto(BASE + '/index.html');
+    const names = [await page.textContent('#resumeSlot .resume-card strong'), ...(await page.locator('.recent-row a').allTextContents())];
+    ok('books that share a name are told apart on the home page', /^Yerushalmi Shekalim /.test(names[0]) && /^Tosefta Shekalim /.test(names[1]) && /^Mishnah Shekalim /.test(names[2]) && /^Bereishis /.test(names[3]), names.join(' | '));
     await context.close();
   }
 
