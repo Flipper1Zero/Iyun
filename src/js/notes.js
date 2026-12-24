@@ -191,6 +191,10 @@
           phraseId: n.id,
           label: d.label + (quote ? ': ' + (quote.length > 60 ? quote.slice(0, 60) + '…' : quote) : ''),
           book: d.name,
+          title: d.label,
+          quote: quote,
+          created: n.created,
+          updated: n.updated,
           text: n.text,
           href: d.href,
         });
@@ -429,6 +433,22 @@
         })
         .join('\n');
     download('torah-study-notes.md', 'text/markdown', md);
+  });
+
+  // the same notes, and the argument maps drawn in the flowchart page, in the open format other annotation tools read
+  $('exportOpen').addEventListener('click', function () {
+    var F = window.IYUN_FLOWCHART,
+      saved = read(F.KEY, {}),
+      maps = F.list(localStorage).map(function (m) {
+        return { ref: m.ref, title: m.title, href: F.openUrl(m.ref) || 'flowchart.html?ref=' + encodeURIComponent(m.ref), outline: F.outlineText(saved[m.ref]) };
+      }),
+      notes = collectNotes().map(function (n) {
+        var filed = metadata(n);
+        return Object.assign({}, n, { folder: filed.folder, tags: filed.tags });
+      });
+    if (!notes.length && !maps.length) return toast('There are no notes or argument maps to export yet.');
+    download('iyun-annotations.jsonld', 'application/ld+json', JSON.stringify(window.IYUN_OPEN_EXPORT.page(notes, maps, location.href, Date.now()), null, 2));
+    toast('Downloaded ' + plural(notes.length, 'note') + ' and ' + plural(maps.length, 'argument map') + '.');
   });
 
   // returns 'added' for a new note, 'merged' when it was appended to different existing text, or null when nothing changed, existing text is never overwritten: imported text goes after a divider, so nothing is lost

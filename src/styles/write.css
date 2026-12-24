@@ -227,3 +227,7 @@
     display: none;
   }
 }
+/* the page follows the caret at once here: in firefox a smooth scroll begun by the click could end after the "/" menu had opened, and leave the line being written out of sight in a short window */
+html:has(.wr-main) {
+  scroll-behavior: auto;
+}
