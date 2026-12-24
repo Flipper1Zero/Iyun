@@ -1460,6 +1460,15 @@ body.iy .full-rows a, body.iy .full-rows button {
   gap: 10px;
 }
 
+/* the rows of the Reference page are a list of links with a line under each, not underlined text */
+body.iy .full-rows a {
+  text-decoration: none;
+}
+
+body.iy .full-rows a:hover strong {
+  text-decoration: underline;
+}
+
 body.iy .full-rows a:hover, body.iy .full-rows button:hover {
   color: var(--accent);
 }

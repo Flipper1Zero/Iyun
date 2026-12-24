@@ -572,7 +572,7 @@ try {
     );
     await ctx.close();
   }
-  // sheet templates: a hevruta worksheet and a shiur outline add their prompts as text blocks, fill an empty title, and never overflow the sheet
+  // sheet templates: a chavruta worksheet and a shiur outline add their prompts as text blocks, fill an empty title, and never overflow the sheet
   {
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 800 },
@@ -591,7 +591,7 @@ try {
     await page.click('#addTemplate');
     const area = await page.$$eval('#blocks textarea', (t) => t.map((x) => x.value));
     ok(
-      'the hevruta worksheet adds eight prompts as text blocks, from the first read to a question for next time',
+      'the chavruta worksheet adds eight prompts as text blocks, from the first read to a question for next time',
       area.length === 8 &&
         /^Before you read:/.test(area[0]) &&
         /^The question:/.test(area[3]) &&
@@ -600,7 +600,7 @@ try {
     );
     ok(
       'and sets the title when it was empty',
-      (await page.inputValue('#sheetTitle')) === 'Hevruta worksheet'
+      (await page.inputValue('#sheetTitle')) === 'Chavruta worksheet'
     );
     await page.fill('#sheetTitle', 'My own title');
     await page.selectOption('#sheetTemplate', 'shiur');

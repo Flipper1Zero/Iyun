@@ -23,6 +23,13 @@
     span.style.transition = 'width .95s cubic-bezier(.2,.75,.2,1) .5s';
     requestAnimationFrame(() => requestAnimationFrame(() => (span.style.width = target)));
   }
+  // the Mishnah, the Tosefta and the two Talmuds share their names, so a visit says which one it was; a plain name is the Gemara
+  const SHARED = { Mishnah: 'Mishnah ', Tosefta: 'Tosefta ', 'Talmud Yerushalmi': 'Yerushalmi ' };
+  const visitTitle = (r) => {
+    const name = showTitle(r.title);
+    const which = (r.kind === 'book' && SHARED[r.category]) || '';
+    return (name.startsWith(which) ? '' : which) + name + ' ' + r.ref;
+  };
   // tab is 'Talmud' or 'Talmud Yerushalmi' for the library row, nothing for the home card (whatever was opened last)
   function resumeLink(className, tab) {
     const last = latestVisit(tab);
@@ -34,7 +41,7 @@
     kicker.className = 'resume-kicker';
     kicker.textContent = window.IYUN_I18N?.t('home.resume','Continue learning') || 'Continue learning';
     const strong = document.createElement('strong');
-    strong.textContent = showTitle(last.title) + ' ' + last.ref;
+    strong.textContent = visitTitle(last);
     a.append(kicker, strong);
     if (last.kind !== 'daf') return a;
     const sum = progress.summary(last.title);
@@ -98,7 +105,7 @@
     list.slice(0, 3).forEach((r) => {
       const a = document.createElement('a');
       a.href = progress.visitHref(r);
-      a.textContent = showTitle(r.title) + ' ' + r.ref;
+      a.textContent = visitTitle(r);
       row.append(a);
     });
     const clear = document.createElement('button');
@@ -780,7 +787,7 @@
       if (c.work === 'Commentary')
         return 'Commentary · ' + (c.kind === 'book' ? 'opens at the start' : c.verse ? 'opens at the chapter, look for verse ' + c.verse : c.kind);
       const kind = c.work === 'Talmud Yerushalmi' ? 'Yerushalmi' : c.work;
-      return kind + ' · ' + c.kind + (c.verified === false ? ' · location not verified' : '');
+      return kind + (c.kind === kind.toLowerCase() ? '' : ' · ' + c.kind);
     };
     if (r.status === 'unavailable') {
       // text that does not look like a citation is an ordinary search word, so it gets no message
@@ -808,8 +815,26 @@
       msg.textContent = 'This could be more than one text. Choose one:';
       group.append(msg);
     }
-    r.candidates.forEach((c) => group.append(option(c.url, c.layer ? showTitle(c.layer) + ' on ' + showRef(c.ref.replace(/^[^,]+, /, '')) : showRef(c.ref), sub(c))));
+    r.candidates.forEach((c) => {
+      const a = option(c.url, c.layer ? showTitle(c.layer) + ' on ' + showRef(c.ref.replace(/^[^,]+, /, '')) : showRef(c.ref), sub(c));
+      group.append(a);
+      if (c.verified === false) checkPlace(c, a.querySelector('small'));
+    });
     return { group, found: r.candidates.length > 0 };
+  }
+  // looks the pasuk or mishnah up in the library's own edition and says what it found, or that it could not look
+  function checkPlace(c, small) {
+    const R = window.IYUN_REF,
+      library = window.IYUN_LIB;
+    if (!R?.verify || !library) return;
+    // the Mishnah and the Talmuds share names, so the work is named too
+    const work = c.work === 'Mishnah' ? 'Mishnah ' : c.work === 'Talmud Yerushalmi' ? 'Yerushalmi ' : '';
+    R.verify(work + c.ref, { catalog, library })
+      .then((v) => {
+        if (v.status === 'unavailable') small.textContent += ' · ' + v.message;
+        else if (v.candidates.some((x) => x.verified && x.url === c.url)) small.textContent += ' · Checked against the edition in the library';
+      })
+      .catch(() => {});
   }
   // "rambam teshuva 3", "orach chaim 1", "tanya 12": a book found by its name plus a section number, offered as a Go to once the library confirms that edition has that section (ml-24)
   function bookSectionJump(raw, run, root) {
