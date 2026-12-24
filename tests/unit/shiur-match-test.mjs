@@ -95,6 +95,11 @@ ok('a tangent about everyday life is noticed, about where it is', aside.length =
 ok('it says how the tangent begins', /highway|stuck/.test(aside[0]?.words || ''));
 ok('explaining the text in plain English is not called a tangent', find(plant(EXPLAIN)).length === 0);
 ok('the shiur without the tangent has none', M.asides(s.heard, W, r, EN).length === 0);
+{ // the same class with a far amud chosen too, whose English happens to use the everyday words of the tangent
+  const everyday = life.heard.map((x) => x.word).join(' '), far = { from: W.length + 400, lines: [everyday] };
+  const wide = W.concat(Array(800).fill('קקקקק')), res = M.align(life.heard, wide), near = [{ from: 0, lines: EN }, { from: W.length, lines: [] }, far];
+  ok('an amud that was chosen but not learned does not hide a tangent', M.asides(life.heard, wide, res, near).length > 0 && M.asides(life.heard, wide, res, EN.concat(everyday)).length === 0);
+}
 ok('a recording that matched nothing is not judged', M.asides(life.heard, W, { words: [], runs: [] }, EN).length === 0);
 
 // the teacher goes on just where they stopped: the match is one run over both lines, and what came between is still seen
