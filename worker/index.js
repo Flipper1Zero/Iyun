@@ -1520,6 +1520,7 @@ const TYPES = {
   txt: 'text/plain; charset=utf-8',
   webmanifest: 'application/manifest+json',
   xml: 'application/xml; charset=utf-8',
+  wasm: 'application/wasm',
 };
 // keep the index with the release it belongs to, never use an old index for a new release
 let NAMES = null,
@@ -1593,6 +1594,11 @@ const SECURITY = {
   'content-security-policy':
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 };
+// the voice finder is the one script that runs WebAssembly; a worker has its own policy, so no page is loosened
+const VOICE_SECURITY = {
+  ...SECURITY,
+  'content-security-policy': SECURITY['content-security-policy'].replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'"),
+};
 // friendly 404 page for browsers, inline, so serving it needs no r2 read, the page for an address that does not exist: the same top bar as the rest of the site (name, main pages), a way to search, and the way home
 const NOT_FOUND_PAGE =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Iyun</title>' +
@@ -1633,8 +1639,9 @@ async function serveStatic(req, env, ctx) {
   }
   if (key.startsWith('s/') && key.length > 2) key = 'sheet.html'; // /s/<id> is a shared sheet
   if (key === '' || key.endsWith('/')) key += 'index.html';
-  const edge = edgePlan(req, env, ctx, release, key);
-  const hit = await readEdge(edge, SECURITY);
+  const edge = edgePlan(req, env, ctx, release, key),
+    security = key === 'shiur-voices.js' ? VOICE_SECURITY : SECURITY;
+  const hit = await readEdge(edge, security);
   if (hit) return hit;
   let obj = await get(key);
   // /about -> about.html
@@ -1680,7 +1687,7 @@ async function serveStatic(req, env, ctx) {
   obj.writeHttpMetadata(headers);
   headers.set('etag', obj.httpEtag);
   headers.append('vary', 'accept-encoding');
-  for (const [k, v] of Object.entries(SECURITY)) headers.set(k, v);
+  for (const [k, v] of Object.entries(security)) headers.set(k, v);
   if (!('body' in obj)) return new Response(null, { status: 304, headers });
   // Cache only verified public release objects; preserve raw gzip bytes in both paths.
   const body = writeEdge(edge, obj, headers);

@@ -4,7 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { blobName } from '../../worker/release-store.js';
 
-const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
+const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest|wasm|onnx)$/i;
 
 // all in ms, a 404 that keeps coming on one call for NOT_FOUND_PER_CALL means the key or the route is really wrong, the whole upload gets DEADLINE of wall time, and one req gets REQUEST_TIMEOUT or whats left of the deadline, whichever is less
 const NOT_FOUND_FIRST = 500, NOT_FOUND_MAX = 5000, NOT_FOUND_PER_CALL = 60000;

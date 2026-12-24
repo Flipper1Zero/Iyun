@@ -3381,6 +3381,18 @@
         return tokensOf(DAFS[n]);
       });
     },
+    // the English of any amud, a line at a time; empty when there is none
+    english: function (dafEn) {
+      var n = DAFS.findIndex(function (d) {
+        return d.dafEn === dafEn;
+      });
+      if (n < 0) return Promise.resolve([]);
+      return Promise.resolve(dafStore ? dafStore.ensure(n) : null).then(function () {
+        return (DAFS[n].translations || []).map(function (t) {
+          return t.en || '';
+        });
+      });
+    },
     // the phrase a word belongs to, -1 when it has none
     phraseOf: function (key) {
       return translationIndexAt(

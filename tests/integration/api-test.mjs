@@ -151,6 +151,14 @@ try {
       /camera=\(\)/.test(page.headers.get('permissions-policy') || '') &&
       /script-src 'self'(;|$)/.test(page.headers.get('content-security-policy') || '')
   );
+  const policy = async (file) => (await fetch(BASE + '/' + file)).headers.get('content-security-policy');
+  ok(
+    'only the voice finder may run WebAssembly, and its files are served',
+    /script-src 'self' 'wasm-unsafe-eval';/.test(await policy('shiur-voices.js')) &&
+      /script-src 'self';/.test(await policy('shiur-sync.js')) &&
+      (await fetch(BASE + '/vendor/voice/ort.wasm', { method: 'HEAD' })).headers.get('content-type') === 'application/wasm' &&
+      (await fetch(BASE + '/vendor/voice/speaker.onnx', { method: 'HEAD' })).ok
+  );
   // big text files are gzipped when asked for, and sent as-is otherwise
   const gzPage = await fetch(BASE + '/about.html', { headers: { 'accept-encoding': 'gzip' } });
   const plainPage = await fetch(BASE + '/about.html', {

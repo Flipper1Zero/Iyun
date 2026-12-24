@@ -30,5 +30,9 @@ ok(
   'a missing file that is not a page stays plain text',
   t.status === 404 && /text\/plain/.test(t.headers.get('content-type'))
 );
+// WebAssembly is allowed to the voice finder's worker file and to nothing else
+const found = { ...env, SITE: { ...env.SITE, get: async (key) => (key.startsWith('__') ? null : { body: 'x', httpEtag: '"x"', writeHttpMetadata() {} }) } };
+const policy = async (file) => (await worker.fetch(new Request('https://x.test/' + file), found)).headers.get('content-security-policy');
+ok('only the voice finder may run WebAssembly', /script-src 'self' 'wasm-unsafe-eval';/.test(await policy('shiur-voices.js')) && /script-src 'self';/.test(await policy('shiur-sync.js')) && /script-src 'self';/.test(await policy('gemara.html')), await policy('shiur-voices.js'));
 console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
 process.exit(failed ? 1 : 0);

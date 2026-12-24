@@ -22,7 +22,7 @@ export function checkReleaseBudget({files,retentionBytesPerRelease}, env=process
   return {maxFiles,maxBytes};
 }
 async function measure(root='dist'){
-const files=[],gzip=/\.(html|css|js|json|svg|txt|xml|webmanifest)$/i;
+const files=[],gzip=/\.(html|css|js|json|svg|txt|xml|webmanifest|wasm|onnx)$/i;
 let rawBytes=0,storedBytes=0,maxRaw=0,maxStored=0,largest='';
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.isFile()){
  const name=path.relative(root,p).split(path.sep).join('/'),raw=fs.readFileSync(p),stored=gzip.test(name)?zlib.gzipSync(raw,{level:9}):raw;
