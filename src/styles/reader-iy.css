@@ -47,6 +47,14 @@
   color: var(--t-bg);
 }
 
+/* under the mouse these two keep a ground their own label can be read on: the plain hover ground is pale, and so is the label */
+.ws-btn.primary:hover:not(:disabled) {
+  background: #21639d;
+}
+.ws-btn.selected:hover:not(:disabled), .ws-btn[aria-pressed=true]:hover:not(:disabled) {
+  background: var(--t-accent);
+}
+
 .ws-field {
   display: block;
   width: 100%;

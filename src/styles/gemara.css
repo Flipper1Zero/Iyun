@@ -734,7 +734,11 @@ body.svt-off .w.xl-arg {
 }
 .fab-label {
   font: 600 11px/1 system-ui, sans-serif;
-  color: var(--ink-soft);
+  color: var(--ink);
+  /* it floats over the daf, so it brings its own ground: a marked word can be under it */
+  background: var(--page);
+  padding: 2px 4px;
+  border-radius: 4px;
 }
 .fab-annotate:focus-visible {
   outline: none;
@@ -1008,6 +1012,7 @@ body.control-hidden .markbar {
   align-items: center;
   gap: 6px;
   padding: 3px 7px;
+  min-height: 24px;
   border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
@@ -2005,8 +2010,8 @@ body.control-hidden .control {
   color: var(--ink);
 }
 .sr-snip mark {
-  background: color-mix(in srgb, #f4cf1a 60%, transparent);
-  color: inherit;
+  background: #f8e27a;
+  color: #1d2838;
   padding: 0 2px;
   border-radius: 3px;
 }
@@ -2015,10 +2020,13 @@ body.control-hidden .control {
   font-size: 12px;
   color: var(--ink-soft);
 }
-.w.search-hit,
-.cw.search-hit {
-  background: color-mix(in srgb, #f4cf1a 55%, transparent);
-  border-radius: 3px;
+/* a found word: the rules that hide or tint the markup set the ground of a word with !important, so this has to outrank them (the id in :is() is only for its weight), or the hit cannot be seen on an annotated daf; the printed page stays plain */
+@media screen {
+  :is(.w, .cw, #_).search-hit {
+    background: #f8e27a !important;
+    color: #1d2838;
+    border-radius: 3px;
+  }
 }
 
 .bm-list {
@@ -2402,8 +2410,16 @@ body.is-marking .col-main .w {
 }
 
 /* night: the light blue accent + darkened chip colors were too low contrast */
-:root[data-theme='night'] .mb-modes button.active {
+:root[data-theme='night'] :is(.mb-modes button.active, .qs-group button.active, #toolContent button.active, .segmented button[aria-pressed='true'], .mb-more[aria-expanded='true'], .shiur-bar .shiur-play) {
   color: #0b0f1a;
+}
+:root[data-theme='night'] :is(.learned-btn, .learned-toggle)[aria-pressed='true'],
+:root[data-theme='night'] #qsLearned.active {
+  color: #74dca0;
+}
+:root[data-theme='sepia'] :is(.learned-btn, .learned-toggle)[aria-pressed='true'],
+:root[data-theme='sepia'] #qsLearned.active {
+  color: #146c37;
 }
 :root[data-theme='night'] .mb-cat {
   color: color-mix(in srgb, var(--c) 45%, #fff);

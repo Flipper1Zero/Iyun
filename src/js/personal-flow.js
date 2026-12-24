@@ -266,7 +266,7 @@
       input.setAttribute('aria-label', 'Name for the next step');
       section.append(input);
 
-      var canvas = svg('svg', { class: 'pflow-canvas', role: 'img', tabindex: '0' });
+      var canvas = svg('svg', { class: 'pflow-canvas', role: 'group', tabindex: '0' });
       canvas.setAttribute('aria-label', 'Flowchart canvas. Drag boxes to move them. Arrow keys move the selected box.');
       var defs = svg('defs');
       var marker = svg('marker', { id: 'pflowArrow', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });

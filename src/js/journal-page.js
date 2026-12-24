@@ -115,6 +115,7 @@
       li.appendChild(b);
       if (e.link) {
         var a = el('a', 'Open ' + (e.linkLabel || 'the text'));
+        a.className = 'tap-line';
         a.href = e.link;
         li.appendChild(el('p')).appendChild(a);
       }
