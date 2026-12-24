@@ -3239,3 +3239,19 @@ html[data-ui-lang='he'] .comm-absent::before {
 :root[data-theme='night'] .top-ico.done {
   color: #74dca0;
 }
+
+/* a line under a switch that says why it is off */
+.row-note {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.switch-row:has(input:disabled) {
+  cursor: default;
+}
+/* reading view with the control center open: room for the Map button and the amud arrows beside the column */
+@media (min-width: 901px) {
+  body.reading-mode:not(.control-hidden) .reader {
+    padding-inline: 60px;
+  }
+}
