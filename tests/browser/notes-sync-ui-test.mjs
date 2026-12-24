@@ -164,6 +164,33 @@ try {
   const seen = await C.page.evaluate(() => fetch('/api/notes').then((r) => r.json()));
   ok('the other account holds only its own note', seen.items.length === 1 && seen.items[0].value === 'C private', JSON.stringify(seen).slice(0, 200));
   ok('and has no conflicts', await C.page.locator('#noteConflicts').isHidden());
+
+  console.log('a page opened with no connection joins in when it is back (BUG-08)');
+  // the same account in a browser of its own, so no other tab can do the saving
+  const alone = await browser.newContext({ serviceWorkers: 'block', storageState: { cookies: (await C.ctx.storageState()).cookies, origins: [] } }),
+    late = await alone.newPage();
+  let down = true;
+  await late.route('**/api/**', (r) => (down ? r.abort() : r.continue()));
+  await late.goto(BASE + '/gemara.html?daf=2a');
+  await late.waitForFunction(() => window.IYUN_CLOUD && window.IYUN_CLOUD.ready);
+  await late.evaluate(() => window.IYUN_CLOUD.ready);
+  ok('with no connection there is no account on the page', await late.evaluate(() => !window.IYUN_CLOUD.available && !window.IYUN_CLOUD.user));
+  await setNotes(late, { '4a': 'written with no connection' });
+  down = false;
+  await late.evaluate(() => window.dispatchEvent(new Event('online')));
+  let up = false;
+  for (let i = 0; i < 40 && !up; i++) {
+    up = await C.page.evaluate(() => fetch('/api/notes').then((r) => r.json()).then((r) => r.items.some((n) => n.value === 'written with no connection')));
+    if (!up) await new Promise((r) => setTimeout(r, 250));
+  }
+  ok('what was written meanwhile is saved to the account', up);
+  // bringing in the account's other notes can reload the page, so it is read once that has settled
+  let kept = null;
+  for (let i = 0; i < 40 && !kept; i++) {
+    kept = await notes(late).then((v) => (v['4a'] && v['2a'] ? v : null), () => null);
+    if (!kept) await new Promise((r) => setTimeout(r, 250));
+  }
+  ok('it is still on this device, beside the note the account already had', !!kept && kept['4a'] === 'written with no connection' && kept['2a'] === 'C private', JSON.stringify(kept));
   ok('no page errors', errors.length === 0, errors.join(' | '));
 } catch (e) {
   ok('test ran to the end', false, String(e && e.stack ? e.stack : e));

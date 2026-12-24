@@ -380,6 +380,10 @@ try {
   );
   r = await book('name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=46a');
   ok('nor onto the Yerushalmi', /no section/.test(r.note), JSON.stringify(r));
+  // "6:2" in the Yerushalmi is halachah 2, which is several lines into the chapter
+  await page.goto(BASE + '/book.html?name=Brachot&category=Talmud%20Yerushalmi&group=Zeraim&ref=6&halakhah=2');
+  await page.waitForFunction(() => /&seg=\d+/.test(location.search));
+  ok('a halachah of the Yerushalmi opens at its first line', await page.evaluate(() => { const at = Number(new URLSearchParams(location.search).get('seg')); const row = document.querySelectorAll('.bk-row')[at - 1]; return at > 2 && /בירך על פירות האילן/.test(row.textContent.replace(/[\u0591-\u05C7\u200d]/g, '')); }), page.url());
   r = await book('name=Bereishit&category=Tanach&ref=99');
   ok('a Tanach chapter that does not exist says so', /no section/.test(r.note), JSON.stringify(r));
   r = await book('name=Siddur%20Ashkenaz&category=Tefilla');

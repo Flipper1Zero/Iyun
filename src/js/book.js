@@ -316,7 +316,7 @@
     if (tool && tool !== 'sync') closeTool();
     section = id;
     const url = new URL(location.href);
-    ['seg', 'com', 'find'].forEach((p) => (params.delete(p), url.searchParams.delete(p)));
+    ['seg', 'com', 'find', 'halakhah'].forEach((p) => (params.delete(p), url.searchParams.delete(p)));
     url.searchParams.set('ref', id);
     history.replaceState(null, '', url);
     await loadSection();
@@ -332,6 +332,16 @@
       const lines = await linesOf(section);
       if (item.id !== section) return; // another section was opened while this one loaded
       if (!lines.length) throw Error('No text in this section');
+      // a halachah of the yerushalmi ("6:2") is the line it starts at in its chapter; from here on the address names that line
+      if (params.has('halakhah')) {
+        const line = lib.lineOf((await lib.section(rec, item)).starts, params.get('halakhah'));
+        params.delete('halakhah');
+        params.set('seg', String(line || lines.length + 1));
+        const at = new URL(location.href);
+        at.searchParams.delete('halakhah');
+        at.searchParams.set('seg', params.get('seg'));
+        history.replaceState(null, '', at);
+      }
       segments = lines;
       const openEnglish = lines.some((l) => l.en);
       active = 0;
