@@ -1083,7 +1083,7 @@
     snip.append(h.snippet.before, mark, h.snippet.after);
     const small = document.createElement('small');
     small.textContent =
-      h.source.charAt(0) + h.source.slice(1).toLowerCase() + (h.lang === 'en' ? ' (English)' : '');
+      (h.source === 'TOSAFOT' ? 'Tosafos' : h.source.charAt(0) + h.source.slice(1).toLowerCase()) + (h.lang === 'en' ? ' (English)' : '');
     a.append(strong, snip, small);
     return a;
   }

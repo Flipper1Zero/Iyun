@@ -6,6 +6,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { freePort } from '../../scripts/lib/free-port.mjs';
+import { spawnTree } from '../../scripts/lib/spawn-tree.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const wrangler = path.join(root, 'node_modules/.bin/wrangler');
 let failed = 0,
@@ -152,7 +153,7 @@ else {
   r = run(['d1', 'execute', 'DB', '--local', '--persist-to', dir, '--command', "DROP TABLE user_notes; DELETE FROM d1_migrations WHERE name LIKE '0013%'"]);
   ok('worker: database set back to before 0013', r.status === 0, (r.stdout + r.stderr).slice(-200));
   const port = await freePort();
-  const w = spawn(wrangler, ['dev', '--local', '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', dir], { cwd: root, stdio: 'ignore' });
+  const w = spawnTree(wrangler, ['dev', '--local', '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', dir], { cwd: root, stdio: 'ignore' });
   const base = 'http://127.0.0.1:' + port;
   try {
     for (let i = 0; i < 120; i++) {

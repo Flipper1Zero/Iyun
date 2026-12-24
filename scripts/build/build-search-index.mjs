@@ -49,9 +49,9 @@ function sourcesOf(daf, lang = 'he') {
   }
   const comments = (list) => (list || []).map((c) => c.dh + ' ' + c.text).join(' ');
   return [
-    S.normalize((daf.mishnah || '') + ' ' + (daf.gemara || '')),
-    S.normalize(comments(daf.rashi)),
-    S.normalize(comments(daf.tosafot)),
+    S.LANGS.he.display((daf.mishnah || '') + ' ' + (daf.gemara || '')),
+    S.LANGS.he.display(comments(daf.rashi)),
+    S.LANGS.he.display(comments(daf.tosafot)),
   ];
 }
 
@@ -84,9 +84,9 @@ export function buildIndex(tractates, { pairMin, pairBuckets = PAIR_BUCKETS, lan
       const chunk = Math.floor(place / CHUNK_SIZE);
       chunks[chunk] ||= [[], [], []];
       sources.forEach((shown, source) => {
-        // english is stored as shown and listed by its normalized words, hebrew is stored normalized
+        // the text is stored as shown and listed by its normalized words
         chunks[chunk][source][place % CHUNK_SIZE] = shown;
-        const text = lang === 'en' ? S.LANGS.en.normalize(shown) : shown;
+        const text = L.normalize(shown);
         const posting = place * 4 + source;
         if (text) texts.push([posting, text]);
         for (const word of text ? text.split(' ') : []) {

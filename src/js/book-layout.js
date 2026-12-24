@@ -196,7 +196,9 @@
         return o.id;
       }),
       // "2a" of the Rosh is chapter 3
-      number = /^\d+$/.test(B.section) ? Number(B.section) : window.IYUN_LIB.chapterOf(B.canonical, ids, B.section),
+      // and "Text, 63" is only how the data names chapter 63
+      text = /^Text, (\d+)$/.exec(B.section),
+      number = /^\d+$/.test(B.section) ? Number(B.section) : text ? Number(text[1]) : window.IYUN_LIB.chapterOf(B.canonical, ids, B.section),
       he = rec.heTitle || '';
     h1.replaceChildren();
     var top = el(
@@ -205,7 +207,7 @@
       he
         ? he +
             (number
-              ? sectionWord(rec) +
+              ? (text && ids.length > 160 && sectionWord(rec) !== ' סימן ' ? ' ' : sectionWord(rec)) + // hundreds of numbered pieces are not chapters: only the number
                 heNum(number)
               : ' ' + B.section)
         : B.displayName + ' ' + B.section

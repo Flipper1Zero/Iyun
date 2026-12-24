@@ -363,6 +363,33 @@ await part('Compare: the site’s own names', async () => {
   await ctx.close();
 });
 
+// V4-034: the page styles used to wipe out the arrow of every drop-down, so it looked like a box to type in
+await part('Drop-downs show their arrow', async () => {
+  const names = fs.readdirSync(path.join(root, 'src/pages')).filter((f) => /<select/.test(fs.readFileSync(path.join(root, 'src/pages', f), 'utf8')));
+  for (const theme of ['blue', 'light']) {
+    const { ctx, page } = await open({ 'iyun.workspace.appearance.v1': { theme, themePicked: true } });
+    const bare = [];
+    let seen = 0;
+    for (const name of names) {
+      await page.goto(BASE + '/' + name);
+      const r = await page.evaluate(() => {
+        const all = [...document.querySelectorAll('select')].filter((e) => !e.multiple && e.size < 2);
+        const no = all.filter((e) => getComputedStyle(e).appearance === 'none' && getComputedStyle(e).backgroundImage === 'none');
+        return { n: all.length, no: no.map((e) => e.id || e.className) };
+      });
+      seen += r.n;
+      if (r.no.length) bare.push(name + ' ' + r.no.join());
+    }
+    ok('every drop-down has its arrow in the ' + theme + ' theme', seen > 20 && !bare.length, seen + ' ' + bare.join('; '));
+    await ctx.close();
+  }
+  const { ctx, page } = await open({});
+  await page.goto(BASE + '/board.html');
+  const tops = await page.$$eval('.bd-tools select', (ns) => ns.map((n) => Math.round(n.getBoundingClientRect().top)));
+  ok('the board tools stand in one row', tops.length === 3 && new Set(tops).size === 1, tops.join());
+  await ctx.close();
+});
+
 await b.close();
 srv.kill();
 console.log(fail ? fail + ' failed' : 'all passed');
