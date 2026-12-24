@@ -498,3 +498,7 @@ body[data-theme='night'] .mg-letter {
 /* Keep the printed reader geometry from the first paint, before the edition
    and its commentary arrive. The loading state uses the same heading footprint. */
 body[data-format='loading'] #bookTitle { min-height: calc(clamp(30px, 5vw, 46px) * 1.2 + 20px); }
+/* the credit belongs under the text, so it waits for it rather than jump down when the text arrives */
+body[data-format='loading'] .attribution { visibility: hidden; }
+/* most books have mefarshim: the button keeps its place from the start, so the row does not move under a finger */
+body[data-format='loading'] #commentToggle[hidden] { display: inline-flex; visibility: hidden; }
