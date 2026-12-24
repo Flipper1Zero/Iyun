@@ -205,6 +205,156 @@
     return out.concat(((own && own.skips) || []).map(function (s) { return { from: s.from, to: s.to, kind: 'own' }; })).sort(function (a, b) { return a.from - b.from; });
   }
 
+  // is the teacher still on the text, or on something else? Words of the text, of its English translation and of learning in general speak for the text; the words of everyday life speak against it. A word in none of these lists says nothing: it is usually Hebrew that the recogniser spelled badly
+  var LEARNING = {}, FILLER = {}, EVERYDAY = {};
+  ('gemara gemora mishna mishnah mishnayos mishnayot rashi tosafos tosafot tosfos rabbi rebbi rabi rebi rav rava raba rabba rabbah abaye rabbanan rabanan halacha halakha halachah braita braisa breita baraita brayta beraita yotzei yatza yotse yose lechatchila khatahila khatahilah bedieved diavad kasha kashya kushya teretz tirutz shita shitah machlokes machloket makhloket sugya suga din dinim mutar assur asur chayav patur mitzva mitzvah mitzvot mitzvos pasuk passuk pesukim verse torah deoraita deoraisa derabbanan rabbinic biblical bracha brachos beracha daf amud perek masechta masekhet masechet tanna tana tannaim amora amoraim svara sevara pshat peshat author opinion opinions hold holds according argue argues argument proof prove derive derives difference specifically exempt obligated permitted forbidden allowed valid invalid refers teaches taught quotes statement contradiction explains explanation answers questions ' +
+    // as they are said in class, in the spellings recognisers use
+    'brocha brochah brochos brochas brachah brachot bruchah bruchas blessing blessings bless benching bentching bench birkas birkat birchas hamazon hazan haaretz tefila tefillah tefilla tfila tfilah tefilos daven davening davened shacharis mincha maariv amidah esrei shema kriyas krias kiddush havdalah ' +
+    'shabbos shabbat yom tov pesach sukkos shavuos chanukah purim chometz matzah sukkah lulav esrog shofar tefillin tzitzis mezuzah kosher treif shechita korban korbanos kohen levi mizbeach mikdash miktash mishkan temple altar sacrifice sacrifices offering ' +
+    'hashem god almighty creator jewish jews nation holy holiness kedusha kedushah tahara tamei tahor tuma mikvah teshuva tzedakah chesed emunah bitachon moshiach mashiach geulah galus chorban churban ' +
+    'moshe yehoshua joshua moses avraham yitzchak yaakov yosef aharon dovid david shlomo solomon shmuel eliyahu yerushalayim jerusalem yisroel yisrael rabbis chachamim chazal sages tzaddik tzadikim ' +
+    'nusach minhag nusrach mesorah source sources derabanan deoraysa daraisa rabanan aramaic translate translation established established instituted decree gezeira takana takanah obligation fulfill fulfilled fulfills chiyuv chiuv').split(' ').forEach(function (w) { LEARNING[stem(w)] = 1; });
+  ('that with from have they what when where which there then than them your will would could should about into over also only just like very some more most much many such each other were been being does going gonna want come came goes went make made know take takes took give gave tell told thing things something anything nothing everything right well really even still again back look looks see seen think thought someone somebody anybody everybody everyone their these those first last next before after between both same different times time good needs able today called call always actually basically already either neither yourself myself whose cannot did for and but are was its him his she her off three four five why anyway alright whatever exactly inside').split(' ').forEach(function (w) { FILLER[stem(w)] = 1; });
+  ('wife husband kid kids son daughter brother sister cousin uncle aunt nephew niece mother father mom dad parents grandfather grandmother zeide zaidy bubby baby family friend friends neighbor neighbors boss guy guys lady boy boys girl girls folks visitor crowd ' +
+    'car cars truck bus van taxi train plane airport flight ticket road highway parkway street avenue bridge tunnel traffic parking park parked lane lanes drive drove driving driver ride gas garage accident police cop ambulance hospital doctor nurse medicine sick surgery ' +
+    'phone phones cell text texted email internet computer website video camera picture pictures app online google movie movies music song songs radio television news newspaper magazine ' +
+    'money dollar dollars bucks price cheap expensive buy bought buying sell sells selling sold store stores shop shopping mall business businessman company job office work worked working meeting customer bank check credit card tax taxes rent mortgage lawyer million billion thousand hundred ' +
+    'lunch dinner supper breakfast food eat ate eating pizza sushi coffee tea soda cake chicken steak soup potato kugel cholent restaurant kitchen cook cooked cooking hungry bottle cup plate ' +
+    'wedding chasunah engagement engaged mazal mazel vort kallah chosson bar party hall band dance dancing invited invite guest guests camp trip vacation hotel beach pool swim swimming bathing suit bungalow summer winter spring snow rain raining weather cold hot ' +
+    'game games ball baseball basketball football team teams score yankees mets player players played playing play win won lost lose stadium race ' +
+    'president election vote government congress politics politician war army soldier soldiers america american brooklyn jersey york lakewood monsey miami florida california europe poland russia london ' +
+    'story stories joke jokes funny laugh laughed laughing cried crying tears remember remembered happened yesterday tomorrow tonight morning afternoon evening week weekend month year years ago hour hours minute minutes o\'clock monday tuesday wednesday thursday sunday ' +
+    'door window table chair chairs bench furniture room floor roof wall light lights apartment building upstairs downstairs basement yard fire broke broken fix fixed repair school teacher class college test homework bus bag bags box shoes shirt jacket hat pants clothes dress ' +
+    'called calls calling told asked walked walking walk ran running run sat sitting stood standing sleep sleeping slept woke wake tired waiting waited wait stuck left leave leaving arrived packing pack packed travel travels traveled opportunity crazy amazing terrible wonderful beautiful nice wow anyway anybody ' +
+    'dog dogs cat fish bird tree trees garden flowers boat ship ocean mountain city town village country neighborhood ' +
+    'computers screen type typed typing programming program software chatbot robot battery charger wifi password machine machines technology device laptop message messages whatsapp facebook youtube podcast recording microphone speaker ' +
+    'teenager teenagers child children baby babies toddler diaper stroller bed bedtime therapist therapy psychologist advice attention behavior discipline homework playground toy toys bicycle bike ice cream candy ' +
+    'pressure cholesterol pill pills sugar salt diet weight pounds exercise gym lake miles mile younger pain knee elbow shoulder headache flu virus covid vaccine dentist teeth glasses emergency diabetes cancer treatment ' +
+    'inning ninth bottom fence bleachers coach season championship super bowl basket soccer tennis golf hockey bat fans tickets ' +
+    'announcement building fund boiler sponsor sponsored kiddush coat umbrella afterwards chicago boston cleveland detroit baltimore philadelphia texas canada toronto montreal mexico australia england germany russia ukraine china iran egypt ' +
+    'born died passed funeral shiva levaya hespaim cemetery birthday anniversary bar-mitzvah bris graduation retired retirement pension insurance lawsuit court contract contractor plumber electrician painter carpenter mechanic salesman landlord tenant ' +
+    'factory warehouse customers profit loss market stocks stock invest investment investor bitcoin loan budget salary raise economy inflation charity donation donor donated campaign raffle ' +
+    'mayor governor senator congressman trump biden democrats republicans protest protests riot terrorist terrorists attack rocket rockets hostages hostage bomb army base tank border shelter siren ' +
+    'suitcase luggage passport security airline pilot landed gps map exit toll bumper tire tires engine brakes speeding insurance motorcycle subway elevator escalator ladder ' +
+    'refrigerator freezer oven microwave dishwasher laundry washing vacuum couch sofa mattress blanket pillow carpet paint painted hammer screwdriver leak flood flooded roof mold mice ' +
+    'barbecue hot dog hamburger fries burger salad noodles rice cheese milk eggs herring pickles ketchup mustard chocolate cookies cookie whiskey beer scotch bakery grocery supermarket ' +
+    'university professor scientist science experiment planet space moon astronaut dinosaur medicine research study statistics percent average ' +
+    'grade grades graded graduate semester quiz quizzes exam exams math algebra english essay recess detention principal dean attendance college colleges excuses email emails emailed tab tabs laptop screenshot scroll locker bathroom hallway cafeteria ' +
+    'nervous scared angry upset screaming yelling yelled fun boring exciting excited embarrassed surprised shocked proud lonely depressed anxiety stress stressed relax relaxing ' +
+    'million forty fifty sixty seventy eighty ninety fifteen eighteen nineteen hello goodbye sir madam mister').split(' ').forEach(function (w) { EVERYDAY[stem(w)] = 1; });
+  function stem(w) { return String(w).toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z]/g, '').replace(/(ing|ed|es|s)$/, ''); }
+  // was a word of the text being read between a and b, or within `near` seconds of it? A run of the match is too wide for this: when the teacher goes on just where they stopped, everything said in between is inside the run
+  function reading(words, near) {
+    var w = words.slice().sort(function (a, b) { return a.start - b.start; });
+    return function (a, b) {
+      var lo = 0, hi = w.length;
+      while (lo < hi) { var m = (lo + hi) >> 1; if (w[m].end < a - near) lo = m + 1; else hi = m; }
+      return lo < w.length && w[lo].start <= b + near;
+    };
+  }
+  // heard and text as in align, result from it; english: the translation of the same stretch, may be empty; as lines, or by amud as [{from: the text word the amud starts at, lines}], and then only the amudim that were learned and the one on each side of them are looked at, or a wide choice would make everyday words belong to the text. Gives [{from, to, kind: 'aside', words: how it begins}]. Only English is looked at, and a Torah digression in the words of learning is not told apart from the text
+  function asides(heard, text, result, english, options) {
+    var o = Object.assign({ off: 1, turn: 4, shortest: 15 }, options), n = heard.length, i;
+    if (!result.runs.length || n < 20) return [];
+    if (english && english.length && english[0].lines) {
+      var last = english.length - 1, amud = function (w) { var k = 0; while (k < last && english[k + 1].from <= w) k++; return k; };
+      var lo = Math.max(0, amud(Math.min.apply(null, result.runs.map(function (r) { return r.from; }))) - 1);
+      var hi = Math.min(last, amud(Math.max.apply(null, result.runs.map(function (r) { return r.to; }))) + 1);
+      text = text.slice(english[lo].from, hi < last ? english[hi + 1].from : text.length);
+      english = english.slice(lo, hi + 1).reduce(function (all, a) { return all.concat(a.lines); }, []);
+    }
+    var topic = {}, sound = {}, read = reading(result.words, 1.2);
+    (english || []).forEach(function (line) { String(line).replace(/<[^>]*>/g, ' ').split(/[^A-Za-z]+/).forEach(function (w) { var s = stem(w); if (s.length > 3 && !FILLER[s]) topic[s] = 1; }); });
+    text.forEach(function (w) { var p = phones(w); if (p.length >= 3) sound[p] = 1; });
+    var weight = heard.map(function (x) {
+      if (read(x.start, x.end)) return 1.5;
+      if (/[^\x00-\x7f]/.test(x.word)) return sound[phones(x.word)] ? 1 : 0;
+      var raw = x.word.toLowerCase().replace(/[^a-z]/g, ''), s = stem(raw), p = phones(x.word);
+      if (LEARNING[s]) return 1;
+      if (topic[s]) return EVERYDAY[s] ? 0 : 0.5;
+      if (EVERYDAY[s]) return -o.off;
+      return raw.length < 3 || FILLER[s] || ENGLISH[raw] || !sound[p] ? 0 : 1;
+    });
+    // the best way to divide the shiur into on and off the text, a change of state costing o.turn
+    var on = 0, off = -o.turn, from = [], state, end, out = [];
+    for (i = 0; i < n; i++) {
+      var a = off - o.turn > on, b = on - o.turn > off;
+      from.push([a, b]);
+      var next = (a ? off - o.turn : on) + weight[i];
+      off = (b ? on - o.turn : off) - weight[i];
+      on = next;
+    }
+    state = off > on ? 1 : 0; end = n - 1;
+    for (i = n - 1; i >= 0; i--) {
+      if (!from[i][state] && i) continue;
+      if (state) out.push([i, end]);
+      state = 1 - state; end = i - 1;
+    }
+    return out.reverse().map(function (x) {
+      // the words that say nothing belong to what was being explained, so the part begins and ends near the first and the last word that speaks against the text
+      var a = x[0], b = x[1];
+      while (a < b && weight[a] >= 0) a++;
+      while (b > a && weight[b] >= 0) b--;
+      x = [Math.max(x[0], a - 4), Math.min(x[1], b + 4)];
+      return { from: heard[x[0]].start, to: heard[x[1]].end, kind: 'aside', words: heard.slice(x[0], Math.min(x[1] + 1, x[0] + 14)).map(function (h) { return h.word; }).join(' ') };
+    }).filter(function (x) { return x.to - x.from >= o.shortest; });
+  }
+
+  // works from outside the page that the teacher names; [name, how it is heard, what may not follow it]
+  var SOURCES = [
+    ['Rambam', /^(rambam|maimonides|הרמבם|רמבם)$/], ['Ramban', /^(ramban|nachmanides|הרמבן|רמבן)$/], ['Rashba', /^(rashba|הרשבא|רשבא)$/], ['Ritva', /^(ritva|הריטבא|ריטבא)$/], ['Meiri', /^(meiri|המאירי|מאירי)$/], ['Rosh', /^(rosh|הראש)$/, /^(yeshiv|has|chod|kod|khod|hod|ha$|kol|pin|ישיב|השנה|חודש)/],
+    ['Maharsha', /^(maharsha|המהרשא|מהרשא)$/], ['Maharal', /^(maharal|המהרל|מהרל)$/], ['Mishnah Berurah', /^(brura|berura|ברורה)h?$/], ['Shulchan Aruch', /^(shulchan|shulkhan|shulhan|שולחן)$/], ['Zohar', /^(zohar|הזוהר|זוהר)$/], ['Midrash', /^(midrash|medrash|המדרש|מדרש)$/], ['Chazon Ish', /^(chazon|חזון)$/, /^(?!ish|איש)/], ['Chofetz Chaim', /^(chofetz|chafetz|hafetz|חפץ)$/, /^(?!ch?a|hai|kha|חיים)/],
+  ];
+  function mentions(heard) {
+    var out = [], last = {};
+    function plain(x) { return x ? String(x.word).toLowerCase().replace(/[^a-z\u05D0-\u05EA]/g, '') : ''; }
+    heard.forEach(function (x, i) {
+      var w = plain(x), next = plain(heard[i + 1]);
+      if (w.length > 3) SOURCES.forEach(function (s) {
+        if (!s[1].test(w) || (s[2] && (!next || s[2].test(next)))) return;
+        if (last[s[0]] === undefined || x.start - last[s[0]] > 120) out.push({ t: x.start, name: s[0] });
+        last[s[0]] = x.start;
+      });
+    });
+    return out;
+  }
+  // who speaks at each second, from a transcript that names its speakers: the same shape shiur-voices.js gives
+  function speakers(heard) {
+    if (!heard.some(function (x) { return x.who !== undefined; })) return null;
+    var time = {}, first = {}, each = [];
+    heard.forEach(function (x) {
+      if (x.who === undefined) return;
+      time[x.who] = (time[x.who] || 0) + x.end - x.start;
+      (first[x.who] = first[x.who] || []).push(Math.floor(x.start));
+    });
+    var order = Object.keys(time).sort(function (a, b) { return time[b] - time[a]; }), number = {};
+    order.forEach(function (k, i) { number[k] = i; });
+    heard.forEach(function (x) { for (var s = Math.floor(x.start); s <= Math.floor(x.end); s++) if (each[s] == null || s === Math.floor(x.start)) each[s] = x.who === undefined ? -1 : number[x.who]; });
+    for (var i = 0; i < each.length; i++) if (each[i] === undefined) each[i] = null;
+    return { voices: order.map(function (k) { return { seconds: Math.round(time[k]), at: [first[k][0]], name: /^(speaker[\s_]*)?\d+$/i.test(k) ? '' : k }; }), each: each };
+  }
+  // the stretches where somebody other than the voices to keep is speaking. A moment when the text itself is being read is never one of them
+  function others(voices, keep, words) {
+    var read = reading(words, 0), out = [], each = voices.each, now = null;
+    each.forEach(function (w, i) {
+      if (w === null) return;
+      var away = keep.indexOf(w) < 0 && !read(i + 0.2, i + 0.8);
+      if (!away) { now = null; return; }
+      if (now && i - now.to <= 2) now.to = i + 1; else out.push((now = { from: i, to: i + 1, kind: 'voice' }));
+    });
+    return out.filter(function (x) { return x.to - x.from >= 2; });
+  }
+  // everything in the recording that is not the teacher on the text, each part with `skip` saying if it is passed over. skip: {pause, voice, aside} are the learner's switches; own.keeps and own.skips are their choices about single parts and win over the switches
+  function parts(rec, duration, skip) {
+    var own = rec.own || {}, list = pauses(rec.heard, duration, { skips: own.skips, keeps: [] });
+    list = list.concat(rec.voices ? others(rec.voices, rec.keepVoices || [0], rec.result.words) : [], rec.asides || []);
+    return list.map(function (x) {
+      var p = Object.assign({}, x);
+      p.skip = p.kind === 'own' || (!!skip[p.kind] && !(own.keeps || []).some(function (k) { return (!k.kind || k.kind === p.kind) && k.from < p.to && k.to > p.from; }));
+      return p;
+    }).sort(function (a, b) { return a.from - b.from; });
+  }
+
   function spread(textLine, from, to) {
     var w = String(textLine).replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean), size = w.join('').length || 1, at = from;
     return w.map(function (x) { var d = ((to - from) * x.length) / size, r = { word: x, start: at, end: at + d }; at += d; return r; });
@@ -214,35 +364,41 @@
   function readTranscript(raw) {
     var out = [], d = null;
     try { d = JSON.parse(raw); } catch (e) {}
-    function add(x) {
+    function named(x, who) { if (who != null && typeof who !== 'object' && String(who).trim()) x.who = String(who).trim().slice(0, 60); return x; }
+    var channel = d && d.results && d.results.channels && d.results.channels[0], best = channel && channel.alternatives && channel.alternatives[0];
+    if (best && Array.isArray(best.words)) d = best; // the shape Deepgram writes
+    function add(x, who) {
       if (Array.isArray(x)) x = { word: x[0], start: x[1], end: x[2] };
       var a = Number(x.start), b = Number(x.end), w = String(x.word == null ? x.text || '' : x.word).trim();
-      if (w && isFinite(a) && a >= 0) out.push({ word: w, start: a, end: isFinite(b) && b >= a ? b : a + 0.3 });
+      if (w && isFinite(a) && a >= 0) out.push(named({ word: w, start: a, end: isFinite(b) && b >= a ? b : a + 0.3 }, x.speaker == null ? who : x.speaker));
     }
     if (d && typeof d === 'object') {
-      if (Array.isArray(d.words)) d.words.forEach(add);
+      if (Array.isArray(d.words)) d.words.forEach(function (w) { add(w); });
       else (Array.isArray(d) ? d : d.segments || []).forEach(function (s) {
-        if (s && Array.isArray(s.words) && s.words.length) s.words.forEach(add);
-        else if (s && s.text != null && isFinite(s.start) && isFinite(s.end)) out = out.concat(spread(s.text, Number(s.start), Number(s.end)));
+        if (s && Array.isArray(s.words) && s.words.length) s.words.forEach(function (w) { add(w, s.speaker); });
+        else if (s && s.text != null && isFinite(s.start) && isFinite(s.end)) out = out.concat(spread(s.text, Number(s.start), Number(s.end)).map(function (x) { return named(x, s.speaker); }));
         else if (s) add(s);
       });
     } else {
       String(raw).replace(/\r/g, '').split(/\n\s*\n/).forEach(function (b) {
         var m = /((?:\d+:)?\d+:\d+[.,]\d+)\s*-->\s*((?:\d+:)?\d+:\d+[.,]\d+)[^\n]*\n([\s\S]*)/.exec(b);
-        if (m) out = out.concat(spread(m[3], clock(m[1]), clock(m[2])));
+        if (!m) return;
+        var v = /^\s*<v(?:\.[^\s>]*)?\s+([^>]+)>/.exec(m[3]);
+        out = out.concat(spread(m[3], clock(m[1]), clock(m[2])).map(function (x) { return named(x, v && v[1]); }));
       });
     }
     return out.sort(function (a, b) { return a.start - b.start; });
   }
 
-  var api = { align: align, phones: phones, timeline: timeline, pauses: pauses, readTranscript: readTranscript };
+  var api = { align: align, phones: phones, timeline: timeline, pauses: pauses, asides: asides, mentions: mentions, speakers: speakers, parts: parts, readTranscript: readTranscript };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.IYUN_SHIUR_MATCH = api;
   // the same file is the worker: one job in, progress and one answer out
   if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope)
     root.onmessage = function (e) {
       try {
-        root.postMessage({ done: align(e.data.heard, e.data.text, { progress: function (p) { root.postMessage({ progress: p }); } }) });
+        var r = align(e.data.heard, e.data.text, { progress: function (p) { root.postMessage({ progress: p }); } });
+        root.postMessage({ done: r, asides: asides(e.data.heard, e.data.text, r, e.data.english) });
       } catch (x) { root.postMessage({ error: String((x && x.message) || x) }); }
     };
 })(typeof self !== 'undefined' ? self : this);

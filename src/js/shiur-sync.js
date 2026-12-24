@@ -11,7 +11,7 @@
   function dafReader(R) {
     return {
       id: window.IYUN_TRACTATE, one: 'daf', many: 'dapim', moved: 'iyun:daf', name: function (part) { return part; },
-      parts: R.dapim, words: R.words, here: function () { return R.daf().dafEn; }, open: R.openDaf, line: R.segment, goLine: R.goSegment, lineOf: R.phraseOf,
+      parts: R.dapim, words: R.words, english: R.english, here: function () { return R.daf().dafEn; }, open: R.openDaf, line: R.segment, goLine: R.goSegment, lineOf: R.phraseOf,
       node: function (key) { return document.querySelector('#colMain .w[data-key="' + key + '"], .col-main .w[data-key="' + key + '"]') || document.querySelector('.w[data-key="' + key + '"]'); },
       keyAt: function (target) { var w = target.closest('.w[data-key]'); return w && w.dataset.key; },
     };
@@ -25,6 +25,7 @@
         lines.forEach(function (l, i) { l.he.split(/\s+/).filter(Boolean).forEach(function (t, n) { if (!/^\{[פס]\}$/.test(t)) out.push({ key: i + ':' + n, h: t }); }); });
         return out;
       }); },
+      english: function (part) { return B.linesOf(part).then(function (lines) { return lines.map(function (l) { return l.en; }); }); },
       here: function () { return B.section; }, open: B.openSection, line: function () { return B.active; }, goLine: function (i) { B.goSegment(i); }, lineOf: function (key) { return parseInt(key, 10); },
       node: function (key) { var k = key.split(':'); return document.querySelector('#bookText .word[data-segment="' + k[0] + '"][data-word="' + k[1] + '"]'); },
       keyAt: function (target) { var w = target.closest('#bookText .word'); return w && w.dataset.segment + ':' + w.dataset.word; },
@@ -164,29 +165,58 @@
   }
 
   // matching runs in a worker so the page stays usable; without one it runs here
-  function match(heard, text, say) {
+  function match(heard, text, english, say) {
     return new Promise(function (yes, no) {
       var w;
-      try { w = new Worker('shiur-match.js'); } catch (e) { return yes(M.align(heard, text)); }
-      w.onmessage = function (e) { if (e.data.progress) return say(e.data.progress); w.terminate(); if (e.data.error) no(Error(e.data.error)); else yes(e.data.done); };
-      w.onerror = function () { w.terminate(); try { yes(M.align(heard, text)); } catch (x) { no(x); } };
-      w.postMessage({ heard: heard, text: text });
+      function here() { var r = M.align(heard, text); return { done: r, asides: M.asides(heard, text, r, english) }; }
+      try { w = new Worker('shiur-match.js'); } catch (e) { return yes(here()); }
+      w.onmessage = function (e) { if (e.data.progress) return say(e.data.progress); w.terminate(); if (e.data.error) no(Error(e.data.error)); else yes(e.data); };
+      w.onerror = function () { w.terminate(); try { yes(here()); } catch (x) { no(x); } };
+      w.postMessage({ heard: heard, text: text, english: english });
     });
   }
   async function place(rec, say) {
-    var all = reader.parts(), a = all.indexOf(rec.from), b = all.indexOf(rec.to), map = [], text = [];
-    for (var i = a; i <= b; i++) (await reader.words(all[i])).forEach(function (w) { map.push([all[i], w.key]); text.push(w.h); });
-    var r = await match(rec.heard, text, say);
+    var all = reader.parts(), a = all.indexOf(rec.from), b = all.indexOf(rec.to), map = [], text = [], english = [];
+    for (var i = a; i <= b; i++) {
+      var start = text.length;
+      (await reader.words(all[i])).forEach(function (w) { map.push([all[i], w.key]); text.push(w.h); });
+      english.push({ from: start, lines: await reader.english(all[i]).catch(function () { return []; }) });
+    }
+    var out = await match(rec.heard, text, english, say), r = out.done;
     if (!r.runs.length) throw Error('Nothing in this recording matched ' + reader.name(rec.from) + ' to ' + reader.name(rec.to) + '. Check the ' + reader.many + ' and try again.');
     rec.map = map; rec.result = r; rec.own = { fixes: [], skips: [], keeps: [] };
+    rec.asides = out.asides; rec.named = M.mentions(rec.heard);
+    // a transcript that names its speakers settles who is who; otherwise voices found earlier in this recording still hold
+    var told = M.speakers(rec.heard);
+    if (told) { rec.voices = told; rec.keepVoices = [0]; }
     return shelf.save(rec);
+  }
+
+  // tells the voices apart on this device: the pieces go to shiur-voices.js one at a time, so a long recording never waits in memory
+  function voices(rec, blob, say, stopped) {
+    return new Promise(function (yes, no) {
+      var w = new Worker('shiur-voices.js'), next = null, over = false;
+      function end(fn, x) { if (over) return; over = true; w.terminate(); if (next) next(); fn(x); }
+      w.onmessage = function (e) {
+        if (e.data.error) return end(no, Error('The voices could not be told apart: ' + e.data.error));
+        if (e.data.done) return end(yes, e.data.done);
+        say(Math.min(1, e.data.heard / (rec.duration || e.data.heard)));
+        if (next) { var go = next; next = null; go(); }
+      };
+      w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); end(no, Error('The voice finder could not start in this browser.')); };
+      eachPiece(blob, function (pcm, start) {
+        if (over) throw Error('stopped');
+        if (stopped()) throw Error('Stopped.');
+        return new Promise(function (go) { next = go; w.postMessage({ pcm: pcm, start: start }, [pcm.buffer]); });
+      }).then(function () { if (!over) w.postMessage({ end: true }); }, function (x) { end(no, x); });
+    });
   }
 
   // the player
   var live = null;
   function play(rec, blob) {
     if (live) live.close();
-    var url = URL.createObjectURL(blob), audio = el('audio'), bar = el('section', 'shiur-bar'), P = {}, line = [], quiet = [], now = -1, tapping = null, turning = false, marking = null, looping = null, frame = 0, savedAt = 0, passage = -1, lit = '';
+    var url = URL.createObjectURL(blob), audio = el('audio'), bar = el('section', 'shiur-bar'), P = {}, line = [], quiet = [], now = -1, tapping = null, turning = false, marking = null, looping = null, frame = 0, savedAt = 0, passage = -1, lit = '', all = [], finding = false, passed = null, sound = null;
     rec.own = rec.own || { fixes: [], skips: [], keeps: [] };
     bar.setAttribute('aria-label', 'Shiur player');
     audio.preload = 'metadata';
@@ -200,7 +230,12 @@
     [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2].forEach(function (x) { var o = el('option', null, x + '×'); o.value = x; speed.append(o); });
     speed.value = rec.speed || 1; speed.onchange = function () { rec.speed = audio.playbackRate = Number(speed.value); keep(); };
     function toggle(text, on, fn) { var b = button(text, 'shiur-toggle', function () { fn(b.getAttribute('aria-pressed') !== 'true'); }); b.setAttribute('aria-pressed', String(!!on)); return b; }
-    var follow = toggle('Follow', true, setFollow), skip = toggle('Skip pauses', rec.skip !== false, function (on) { rec.skip = on; skip.setAttribute('aria-pressed', String(on)); keep(); });
+    var follow = toggle('Follow', true, setFollow), skip = toggle('Skip pauses', rec.skip !== false, function (on) { rec.skip = on; skip.setAttribute('aria-pressed', String(on)); rebuild(); keep(); });
+    var hush = toggle('Skip other voices', rec.skipVoices !== false, function (on) { rec.skipVoices = on; hush.setAttribute('aria-pressed', String(on)); rebuild(); keep(); });
+    var stay = toggle('Skip tangents', rec.skipAsides, function (on) { rec.skipAsides = on; stay.setAttribute('aria-pressed', String(on)); rebuild(); keep(); });
+    var clean = toggle('Reduce background noise', false, function (on) { clean.setAttribute('aria-pressed', String(on)); quieten(on); });
+    var open = button('Voices and tangents', 'shiur-toggle', function () { var on = sheet.hidden; sheet.hidden = !on; open.setAttribute('aria-expanded', String(on)); if (on) fill(); settle(); }); open.setAttribute('aria-expanded', 'false');
+    var sheet = el('div', 'shiur-sheet'), tag = el('div', 'shiur-row shiur-tag'); sheet.hidden = tag.hidden = true;
     var tap = toggle('Tap a word to hear it', false, function (on) { arm(on ? 'hear' : null); }), fix = toggle('Fix the place', false, function (on) { arm(on ? 'fix' : null); });
     var loop = toggle('Repeat this line', false, function (on) { looping = on ? around() : null; loop.setAttribute('aria-pressed', String(!!looping)); if (on && !looping) say.textContent = 'Nothing is being read here to repeat.'; });
     var here = button('It is at my passage', 'shiur-toggle', function () { var p = reader.line(), daf = reader.here(); var i = rec.map.findIndex(function (m) { return m[0] === daf && inPhrase(m[1], p); }); if (i < 0) say.textContent = 'This passage is not part of the shiur’s ' + reader.many + '.'; else correct(i); });
@@ -213,15 +248,14 @@
     var hearAll = button('Play this skipped part', 'shiur-toggle', function () {
       var t = audio.currentTime, s = quiet.filter(function (q) { return t >= q.from - 0.5 && t - q.to < 6; }).pop();
       if (!s) { say.textContent = 'Nothing was skipped just here.'; return; }
-      if (s.kind === 'own') rec.own.skips = rec.own.skips.filter(function (x) { return x.from !== s.from; }); else rec.own.keeps.push({ from: s.from, to: s.to });
-      rebuild(); keep(); audio.currentTime = s.from;
+      include(s, true); audio.currentTime = s.from;
     });
     function inPhrase(key, p) { return reader.lineOf(key) === p; }
     top.append(button('−10', 'shiur-jump', function () { audio.currentTime = Math.max(0, audio.currentTime - 10); }, 'Back 10 seconds'), go, button('+10', 'shiur-jump', function () { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); }, 'Forward 10 seconds'), time, track, speed, where,
       button('✕', 'shiur-close', function () { P.close(); }, 'Close the shiur player'));
-    more.append(follow, skip, loop, tap, fix); mend.append(here, undo, cut, hearAll); mend.hidden = true;
+    more.append(follow, skip, hush, stay, open, clean, loop, tap, fix); mend.append(here, undo, cut, hearAll); mend.hidden = true;
     var hold = el('div', 'shiur-hold'); // keeps the bar's height in the page, so it never covers the top of the daf
-    bar.append(top, more, mend, say, audio); hold.append(bar);
+    bar.append(top, tag, more, mend, sheet, say, audio); hold.append(bar);
     var head = document.querySelector('header.topbar');
     if (head) head.after(hold); else document.body.prepend(hold);
     function settle() {
@@ -242,13 +276,105 @@
       say.textContent = kind === 'fix' ? 'Tap the word the shiur is up to right now.' : kind === 'hear' ? 'Tap any word that was read.' : '';
     }
     function rebuild() {
-      line = M.timeline(rec.result, rec.heard, rec.own); quiet = M.pauses(rec.heard, audio.duration || rec.duration, rec.own); now = -1; lit = '';
-      undo.disabled = !rec.own.fixes.length;
+      line = M.timeline(rec.result, rec.heard, rec.own); all = M.parts(rec, audio.duration || rec.duration, { pause: rec.skip !== false, voice: rec.skipVoices !== false, aside: !!rec.skipAsides }); quiet = all.filter(function (q) { return q.skip; }); now = -1; lit = '';
+      undo.disabled = !rec.own.fixes.length; hush.hidden = !rec.voices || rec.voices.voices.length < 2; stay.hidden = !(rec.asides || []).length;
       var d = audio.duration || rec.duration || 1; marks.replaceChildren();
       function mark(cls, a, b) { var m = el('i', cls); m.style.left = (a / d) * 100 + '%'; m.style.width = Math.max(0.15, ((b - a) / d) * 100) + '%'; marks.append(m); }
       rec.result.runs.forEach(function (r) { mark('is-read', r.start, r.end); });
-      quiet.forEach(function (q) { mark('is-skip', q.from, q.to); });
-      show();
+      all.forEach(function (q) { if (q.kind === 'aside') mark('is-aside', q.from, q.to); if (q.skip) mark('is-skip', q.from, q.to); });
+      if (!sheet.hidden && !finding) fill();
+      label(); show();
+    }
+    // one part played or passed over, whatever the switches say
+    function include(q, on) {
+      function same(x) { return x.from < q.to && x.to > q.from; }
+      rec.own.skips = rec.own.skips.filter(function (x) { return !(q.kind === 'own' ? x.from === q.from : x.part === q.kind && same(x)); });
+      rec.own.keeps = rec.own.keeps.filter(function (x) { return !((!x.kind || x.kind === q.kind) && same(x)); });
+      if (on) { if (q.kind !== 'own') rec.own.keeps.push({ from: q.from, to: q.to, kind: q.kind }); }
+      else rec.own.skips.push({ from: q.from, to: q.to, part: q.kind });
+      rebuild(); keep();
+    }
+    function long(q) { return fmt(q.to - q.from); }
+    // says what is playing when it is not the text, and what was just passed over, with the way to change it beside it
+    function label() {
+      var t = audio.currentTime, q = all.find(function (x) { return x.kind === 'aside' && t >= x.from && t < x.to; }), key = '';
+      if (q && !q.skip) key = 'in' + q.from;
+      else if (passed && t >= passed.to - 0.5 && t < passed.to + 8) key = 'out' + passed.from;
+      if (tag.dataset.key === key) return;
+      tag.dataset.key = key; tag.hidden = !key; tag.replaceChildren();
+      if (key.indexOf('in') === 0) tag.append(el('span', null, 'This may be a tangent (' + long(q) + ')'), button('Skip it', 'shiur-toggle', function () { include(q, false); audio.currentTime = q.to; }));
+      else if (key) { var p = passed; tag.append(el('span', null, p.kind === 'aside' ? 'Skipped a tangent (' + long(p) + ')' : 'Skipped another voice (' + long(p) + ')'), button('Play it', 'shiur-toggle', function () { passed = null; include(p, true); audio.currentTime = p.from; })); }
+      settle();
+    }
+    function fill() {
+      sheet.replaceChildren();
+      var who = el('div', 'shiur-voices'), list = rec.voices && rec.voices.voices;
+      sheet.append(el('h3', null, 'Voices'));
+      if (!list) {
+        who.append(el('p', null, 'Iyun can tell the teacher’s voice from the others and skip the others. The work is done on this device and the sound is not sent anywhere. It downloads about 11 MB the first time and takes several minutes for a long shiur.'));
+        var start = button('Find the voices', 'shiur-toggle', find), halt = button('Stop', 'shiur-toggle', function () { finding = false; }); halt.hidden = !finding; start.disabled = finding;
+        who.append(start, halt);
+      } else {
+        who.append(el('p', null, list.length > 1 ? 'The voice heard most is taken to be the teacher. Tick every voice you want to keep.' : 'Only one voice was found.'));
+        list.forEach(function (v, i) {
+          var row = el('div', 'shiur-part'), l = el('label'), box = el('input'), name = v.name || (i ? 'Voice ' + (i + 1) : 'Voice 1, heard most');
+          box.type = 'checkbox'; box.checked = (rec.keepVoices || [0]).indexOf(i) >= 0;
+          box.onchange = function () {
+            var keepers = (rec.keepVoices || [0]).filter(function (x) { return x !== i; }); if (box.checked) keepers.push(i);
+            if (!keepers.length) { box.checked = true; say.textContent = 'Keep at least one voice.'; return; }
+            rec.keepVoices = keepers.sort(); rebuild(); keep();
+            var again = sheet.querySelectorAll('input')[i]; if (again) again.focus();
+          };
+          l.append(box, ' ' + name + ' · ' + fmt(v.seconds)); row.append(l);
+          if (v.at.length) row.append(button('Listen', 'shiur-toggle', function () { listen(v.at); }, 'Listen to ' + name));
+          who.append(row);
+        });
+      }
+      sheet.append(who, el('h3', null, 'Tangents'));
+      var aside = all.filter(function (q) { return q.kind === 'aside'; });
+      sheet.append(el('p', null, aside.length ? 'Found by computer from the everyday English in them, so check before you skip. A digression in Torah is usually not noticed.' : 'None were noticed. Only talk in everyday English can be; a digression in Torah usually is not. “Fix the place” has a way to skip any part yourself.'));
+      aside.forEach(function (q) {
+        var row = el('div', 'shiur-part'), l = el('label'), box = el('input'), out = rec.own.skips.some(function (x) { return x.part === 'aside' && x.from === q.from; });
+        box.type = 'checkbox'; box.checked = !q.skip && !out; box.onchange = function () { include(q, box.checked); };
+        l.append(box, ' ' + fmt(q.from) + ' · ' + long(q) + ' · “' + q.words + '…”'); row.append(l, button('Listen', 'shiur-toggle', function () { listen([q.from]); }, 'Listen to the tangent at ' + fmt(q.from)));
+        sheet.append(row);
+      });
+      if (aside.length) sheet.append(el('p', null, 'A ticked part is played.'));
+      if ((rec.named || []).length) {
+        sheet.append(el('h3', null, 'Other works named'));
+        var works = el('div', 'shiur-works');
+        rec.named.forEach(function (n) { works.append(button(n.name + ' · ' + fmt(n.t), 'shiur-toggle', function () { listen([Math.max(0, n.t - 3)]); })); });
+        sheet.append(works);
+      }
+    }
+    var trial = 0;
+    function listen(at) { looping = null; trial = Date.now() + 6000; audio.currentTime = at[0]; audio.play().catch(function () {}); }
+    async function find() {
+      if (finding) return;
+      finding = true; fill(); say.textContent = 'Getting the voice finder…';
+      try {
+        var found = await voices(rec, blob, function (p) { if (live === P) say.textContent = 'Telling the voices apart… ' + Math.round(p * 100) + '%'; }, function () { return !finding || live !== P; });
+        if (!found.voices.length) throw Error('No voices could be told apart in this recording.');
+        rec.voices = found; rec.keepVoices = [0]; await shelf.save(rec);
+        if (live !== P) return;
+        finding = false; rebuild();
+        var rest = all.filter(function (q) { return q.kind === 'voice'; });
+        say.textContent = rest.length ? 'Other voices were heard ' + rest.length + (rest.length === 1 ? ' time.' : ' times.') + ' They are skipped now; turn off “Skip other voices” to hear them.' : 'No other voice was heard for long enough to skip.';
+      } catch (x) { finding = false; if (live === P) { say.textContent = x.message; fill(); } }
+    }
+    // takes away rumble and hiss, evens out loud and soft, and turns the sound down where the teacher is not speaking. A voice on top of the teacher's cannot be taken out this way
+    function quieten(on) {
+      try {
+        if (!sound) {
+          var c = new (window.AudioContext || window.webkitAudioContext)(), low = c.createBiquadFilter(), high = c.createBiquadFilter(), even = c.createDynamicsCompressor(), level = c.createGain();
+          low.type = 'highpass'; low.frequency.value = 110; high.type = 'lowpass'; high.frequency.value = 6800;
+          even.threshold.value = -30; even.ratio.value = 3.5; even.attack.value = 0.01; even.release.value = 0.3;
+          sound = { c: c, from: c.createMediaElementSource(audio), low: low, level: level };
+          low.connect(high); high.connect(even); even.connect(level); level.connect(c.destination);
+        }
+        sound.from.disconnect(); sound.on = on; sound.from.connect(on ? sound.low : sound.c.destination);
+        if (sound.c.state === 'suspended') sound.c.resume();
+      } catch (e) { clean.setAttribute('aria-pressed', 'false'); say.textContent = 'This browser cannot change the sound.'; }
     }
     function correct(i) { rec.own.fixes.push({ t: Math.round(audio.currentTime * 100) / 100, w: i }); arm(null); setFollow(true); rebuild(); keep(); say.textContent = 'Fixed. Press play to go on from here.'; }
     function index(t) { var a = 0, b = line.length; while (a < b) { var m = (a + b) >> 1; if (line[m].t <= t + 0.08) a = m + 1; else b = m; } return a - 1; }
@@ -289,14 +415,16 @@
       var t = audio.currentTime;
       if (!audio.paused) {
         if (looping && t >= looping.to) audio.currentTime = looping.from;
-        else if (rec.skip !== false && !looping) { var s = quiet.find(function (q) { return t >= q.from && t < q.to - 0.25; }); if (s) { if (s.to >= (audio.duration || Infinity) - 0.3) audio.pause(); audio.currentTime = s.to; } }
+        else if (!looping && Date.now() > trial) { var s = quiet.find(function (q) { return t >= q.from && t < q.to - 0.25; }); if (s) { if (s.kind === 'aside' || s.kind === 'voice') passed = s; if (s.to >= (audio.duration || Infinity) - 0.3) audio.pause(); audio.currentTime = s.to; } }
       }
+      if (sound && sound.on) sound.level.gain.setTargetAtTime(all.some(function (q) { return (q.kind === 'pause' || q.kind === 'voice') && t >= q.from && t < q.to; }) ? 0.12 : 1.3, sound.c.currentTime, 0.08);
+      label();
       time.replaceChildren(fmt(audio.currentTime), el('span', null, ' / ' + fmt(audio.duration || rec.duration))); seek.value = audio.currentTime; seek.setAttribute('aria-valuetext', fmt(audio.currentTime));
       settle(); show();
       if (Math.abs(audio.currentTime - savedAt) > 10) keep();
     }
     function run() { tick(); frame = audio.paused ? 0 : requestAnimationFrame(run); }
-    audio.onplay = function () { go.textContent = '❚❚'; go.setAttribute('aria-label', 'Pause'); cancelAnimationFrame(frame); run(); };
+    audio.onplay = function () { if (sound && sound.c.state === 'suspended') sound.c.resume(); go.textContent = '❚❚'; go.setAttribute('aria-label', 'Pause'); cancelAnimationFrame(frame); run(); };
     audio.onpause = function () { go.textContent = '▶'; go.setAttribute('aria-label', 'Play'); keep(); };
     audio.onseeked = tick;
     audio.ontimeupdate = tick; // keeps skipping and saving while the tab is in the background
@@ -320,7 +448,7 @@
     P.id = rec.id; P.audio = audio; setFollow(true);
     P.close = function () {
       if (live !== P) return;
-      live = null; keep(); cancelAnimationFrame(frame); audio.onpause = audio.ontimeupdate = audio.onerror = audio.onseeked = null; audio.pause(); audio.removeAttribute('src'); audio.load(); URL.revokeObjectURL(url);
+      live = null; finding = false; if (sound) sound.c.close(); keep(); cancelAnimationFrame(frame); audio.onpause = audio.ontimeupdate = audio.onerror = audio.onseeked = null; audio.pause(); audio.removeAttribute('src'); audio.load(); URL.revokeObjectURL(url);
       window.removeEventListener(reader.moved, turned); document.removeEventListener('click', tapped, true); document.removeEventListener('keydown', keys, true); window.removeEventListener('wheel', byHand); window.removeEventListener('touchmove', byHand); clearTimeout(settled);
       clear(); hold.remove(); window.removeEventListener('scroll', settle); window.removeEventListener('resize', settle); document.documentElement.style.removeProperty('--shiur-bottom'); document.body.classList.remove('has-shiur', 'shiur-tapping');
     };
@@ -332,7 +460,7 @@
   function mount(root) {
     var box = el('section', 'shiur-panel'), status = el('p', 'ws-status'), list = el('div', 'shiur-list'), work = el('div'), enabled = false, stop = false, busy = false;
     status.setAttribute('role', 'status');
-    box.append(el('p', null, 'Add a recording of a shiur. Iyun finds where each line is read, lights up the words as the teacher says them, ' + (reader.one === 'daf' ? 'turns the daf' : 'opens the next section') + ', and skips the empty parts.'), list, work, status);
+    box.append(el('p', null, 'Add a recording of a shiur. Iyun finds where each line is read, lights up the words as the teacher says them, ' + (reader.one === 'daf' ? 'turns the daf' : 'opens the next section') + ', skips the empty parts, and marks what seems to be a tangent.'), list, work, status);
     root.append(box);
     function say(t) { status.textContent = t; }
     var file = el('input', 'ws-field'); file.type = 'file'; file.accept = 'audio/*,video/mp4'; file.setAttribute('aria-label', 'Add a shiur recording');
@@ -381,7 +509,7 @@
       if (!blob) return say('The recording is no longer on this device.');
       play(rec, blob);
       var a = rec.map[Math.min.apply(null, rec.result.words.map(function (w) { return w.w; }))][0], b = rec.map[Math.max.apply(null, rec.result.words.map(function (w) { return w.w; }))][0];
-      say('Found ' + rec.result.runs.length + ' readings, from ' + reader.name(a) + ' to ' + reader.name(b) + '. This match was made by computer; use “Fix the place” where it is off.');
+      say('Found ' + rec.result.runs.length + ' readings, from ' + reader.name(a) + ' to ' + reader.name(b) + '. This match was made by computer; use “Fix the place” where it is off.' + (rec.asides && rec.asides.length ? ' ' + (rec.asides.length === 1 ? 'One part seems' : rec.asides.length + ' parts seem') + ' to be a tangent; see “Voices and tangents” in the player.' : ''));
     }
     async function draw() {
       var all = await shelf.list().catch(function () { say('Recordings cannot be kept in this browser window.'); return []; });

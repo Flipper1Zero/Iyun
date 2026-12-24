@@ -628,6 +628,19 @@ body .shiur-marks { position: absolute; left: 8px; right: 8px; bottom: 0; height
 body .shiur-marks i { position: absolute; top: 0; bottom: 0; }
 body .shiur-marks .is-read { background: var(--t-accent); }
 body .shiur-marks .is-skip { background: repeating-linear-gradient(90deg, var(--t-line) 0 2px, transparent 2px 4px); }
+body .shiur-marks .is-aside { background: #c9822b; }
+body .shiur-marks .is-aside + .is-skip { background: repeating-linear-gradient(90deg, #c9822b 0 2px, transparent 2px 4px); }
+body .shiur-tag { flex-wrap: wrap; font-size: 13px; }
+body .shiur-tag span { border-inline-start: 4px solid #c9822b; padding-inline-start: 8px; }
+/* the voices and the tangents: a list under the player, never taller than half the screen */
+body .shiur-sheet { max-height: 46vh; overflow-y: auto; border-top: 1px solid var(--t-line); padding: 8px 2px; font-size: 14px; }
+body .shiur-sheet h3 { margin: 10px 0 4px; font-size: 15px; }
+body .shiur-sheet h3:first-child { margin-top: 0; }
+body .shiur-sheet p { margin: 4px 0; max-width: 75ch; color: var(--t-muted); font-size: 13px; }
+body .shiur-part { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 75ch; min-height: 40px; }
+body .shiur-part label { flex: 1; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; cursor: pointer; }
+body .shiur-part input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--t-accent); }
+body .shiur-works { display: flex; flex-wrap: wrap; gap: 6px; }
 body .shiur-say { color: var(--t-muted); font-size: 13px; }
 body .shiur-say:empty { display: none; }
 :is(.w, .word).shiur-line { box-shadow: inset 0 -0.12em 0 var(--accent, #175d98); }
