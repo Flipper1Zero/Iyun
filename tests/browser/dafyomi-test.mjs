@@ -328,14 +328,14 @@ try {
       as.map((a) => a.getAttribute('href'))
     );
     ok(
-      'the readings link to the book reader (Mishnah and Tanakh at their chapter, the Yerushalmi at the tractate)',
+      'the readings link to the book reader (Mishnah and Tanakh at their chapter, the Yerushalmi at its halachah)',
       links.length >= 15 &&
         links
           .filter((h) => /^book\.html/.test(h))
           .every((h) => /^book\.html\?name=.+&category=.+&group=.+/.test(h)) &&
         links
           .filter((h) => /category=Talmud%20Yerushalmi/.test(h))
-          .every((h) => !/&ref=/.test(h)) &&
+          .every((h) => /&ref=\d+&halakhah=\d+(%3A\d+)?$/.test(h)) &&
         links
           .filter((h) => /^book\.html/.test(h) && !/Yerushalmi/.test(h))
           .every((h) => /&ref=\d+$/.test(h)) &&

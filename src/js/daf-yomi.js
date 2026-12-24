@@ -201,7 +201,7 @@
     // the other daily cycles sefaria's calendar has: mishnah yomi, yerushalmi yomi, tanakh yomi, each day's reading opens its chapter in the reader (a reading can run across chapters; the link goes to the first)
     var CYCLES = [
       ['mishnah', 'Mishnah Yomi', /^Mishnah (.+?) (\d+):/, 'Mishnah '],
-      ['yerushalmi', 'Yerushalmi Yomi', /^Jerusalem Talmud (.+?) (\d+):/, 'Yerushalmi '],
+      ['yerushalmi', 'Yerushalmi Yomi', /^Jerusalem Talmud (.+?) (\d+):(\d+(?::\d+)?)/, 'Yerushalmi '],
       ['tanakh', 'Tanakh Yomi', /^(.+?) (\d+):/, ''],
     ];
     function cycleUrl(ref, pattern, prefix) {
@@ -221,8 +221,10 @@
         encodeURIComponent(hit.category) +
         '&group=' +
         encodeURIComponent(hit.group) +
-        // the yerushalmi is divided by folio (2a, 2b ...), not by the chapter number the calendar gives, and no mapping from one to the other exists here, so it opens at the start of the tractate
-        (hit.category === 'Talmud Yerushalmi' ? '' : '&ref=' + m[2])
+        '&ref=' +
+        m[2] +
+        // the yerushalmi's reading names a halachah and a line in it
+        (hit.category === 'Talmud Yerushalmi' && m[3] ? '&halakhah=' + encodeURIComponent(m[3]) : '')
       );
     }
     // nach yomi and amud yomi are arithmetic (learning-cycles.js), so they are worked out for any day, not read from the calendar
@@ -309,10 +311,6 @@
           var a = el('a', null, window.IYUN_DISPLAY?.ref(ref) || ref);
           a.href = url;
           li.appendChild(a);
-          if (c[0] === 'yerushalmi') {
-            a.textContent = (window.IYUN_DISPLAY?.ref(ref) || ref) + ' (open maseches)';
-            li.appendChild(el('span', 'small muted', 'Exact daily passage not mapped.'));
-          }
         } else li.appendChild(document.createTextNode(ref));
         ul.appendChild(li);
       }

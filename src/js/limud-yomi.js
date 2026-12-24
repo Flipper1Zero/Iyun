@@ -79,9 +79,10 @@
     ['Yerushalmi Yomi', 'The Jerusalem Talmud, a page a day', 'jerusalem', 'Daily', function (c) {
           var ref = c.cal && c.cal.yerushalmi && c.cal.yerushalmi[c.index];
           if (!ref) return null;
-          var m = /^Jerusalem Talmud (.+?) (\d+):/.exec(ref);
-          // the yerushalmi is divided by folio, not by the chapter the calendar gives, so the link opens the tractate from its start
-          var u = m ? link('Yerushalmi ' + m[1] + ' ' + m[2]).replace(/&(ref|seg)=[^&]*/g, '') : '';
+          // the chapter, and the halachah and line the reading starts at
+          var m = /^Jerusalem Talmud (.+?) (\d+):(\d+(?::\d+)?)/.exec(ref),
+            u = m ? link('Yerushalmi ' + m[1] + ' ' + m[2]) : '';
+          if (u) u += '&halakhah=' + encodeURIComponent(m[3]);
           return { text: ref, url: u };
         }, 'gemara'],
     ['Amud Yomi', 'One amud of the Bavli a day (Dirshu cycle)', 'amud', 'Daily', function (c) {
