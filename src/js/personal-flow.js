@@ -288,7 +288,7 @@
         var rect = canvas.getBoundingClientRect();
         cx = cx == null ? rect.width / 2 : cx;
         cy = cy == null ? rect.height / 2 : cy;
-        var k = Math.max(0.3, Math.min(2.5, view.k * factor));
+        var k = Math.max(Math.min(0.3, view.k), Math.min(2.5, view.k * factor)); // a big chart may have been fitted smaller than 0.3
         // keep the point under the cursor fixed while zooming
         view.x += cx / view.k - cx / k;
         view.y += cy / view.k - cy / k;
@@ -305,7 +305,7 @@
           maxX = Math.max.apply(null, nodes.map(function (n) { return n.x + NODE_W; })),
           minY = Math.min.apply(null, nodes.map(function (n) { return n.y; })),
           maxY = Math.max.apply(null, nodes.map(function (n) { return n.y + NODE_H; }));
-        var k = Math.max(0.3, Math.min(1.2, Math.min((rect.width - 40) / (maxX - minX), (rect.height - 40) / (maxY - minY))));
+        var k = Math.max(0.05, Math.min(1.2, Math.min((rect.width - 40) / (maxX - minX), (rect.height - 40) / (maxY - minY))));
         view.k = k;
         view.x = minX - (rect.width / k - (maxX - minX)) / 2;
         view.y = minY - (rect.height / k - (maxY - minY)) / 2;
