@@ -182,6 +182,13 @@ try {
   await bp.goto(BASE + '/gemara.html?tractate=Berakhot&daf=3a');
   await bp.waitForTimeout(1000);
   ok('a valid daf link has no persistent notice', (await bp.$('#dafMissingNote')) === null);
+  // the ways people write a daf: these used to open 2a and say that the daf was not in the edition
+  for (const [typed, tractate, want] of [['5', 'Berakhot', '5a'], ['3B', 'Shabbat', '3b'], ['7:', 'Shabbat', '7b'], ['7.', 'Berakhot', '7a']]) {
+    await bp.goto(BASE + '/gemara.html?tractate=' + tractate + '&daf=' + encodeURIComponent(typed));
+    await bp.waitForFunction(() => /\d[ab]/.test(document.title));
+    const at = await bp.evaluate(() => ({ title: document.title, daf: new URLSearchParams(location.search).get('daf'), note: !!document.getElementById('dafMissingNote') }));
+    ok('daf=' + typed + ' opens ' + want, at.title.includes(' ' + want + ' ') && at.daf === want && !at.note, JSON.stringify(at));
+  }
   ok(
     'a valid daf link shows no notice',
     (await bp.evaluate(() => document.getElementById('toast').textContent)) === ''

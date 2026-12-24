@@ -98,7 +98,45 @@ const mishnehTorah = async (p) => {
   await p.waitForSelector('.detail-grid.volumes a');
   await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
 };
+// the panels a page opens, which the plain page views never see, in the themes where a colour can fail on its own (IY-T111)
+const settle = (p) => p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
+const pressed = (...ids) => async (p) => {
+  for (const id of ids) await p.click('#' + id);
+  await settle(p);
+};
+const panels = ['night', 'sepia', 'light'].flatMap((theme) => [
+  { u: '/book.html?name=Bereishit&category=Tanach&ref=1', width: 1280, theme, setup: pressed('settingsToggle'), label: 'book, Control Center open' },
+  { u: '/book.html?name=Bereishit&category=Tanach&ref=1', width: 390, theme, setup: pressed('commentToggle'), label: 'book, Mefarshim open' },
+  { u: '/book.html?name=Bereishit&category=Tanach&ref=1', width: 1280, theme, setup: pressed('commentToggle'), label: 'book, Mefarshim open' },
+  { u: '/gemara.html?tractate=Shabbat&daf=10a', width: 1280, theme, setup: pressed('controlToggle'), label: 'daf, Control Center open' },
+  { u: '/limud-yomi.html', width: 390, theme, label: 'Limud Yomi' },
+  {
+    u: '/book.html?name=Genesis&category=Tanach&ref=1',
+    width: 1280,
+    theme,
+    setup: async (p) => {
+      await p.waitForSelector('.bk-row');
+      await p.evaluate(() => document.querySelector('[data-workspace-tool=media]').click());
+      await p.locator('.ws-btn.primary:visible').first().hover();
+      await p.waitForTimeout(300); // the ground fades to its hover colour
+      await settle(p);
+    },
+    label: 'book, a tool panel with the mouse on its main button',
+  },
+  { u: '/review.html', width: 390, theme, setup: async (p) => { await p.click('#tractates button:nth-child(2)'); await p.waitForSelector('#dafList a'); }, label: 'review, one tractate open' },
+]);
 const views = [
+  ...panels,
+  // a chart with a step in it: the steps are buttons inside the drawing
+  {
+    u: '/flowchart.html?ref=daf%3ABerakhot%3A2a',
+    width: 1280,
+    setup: async (p) => {
+      await p.click('#fc-editor button:text-is("Add a step")');
+      await p.waitForSelector('.pflow-node');
+    },
+    label: 'flowchart with a step',
+  },
   ...pages.map((u) => ({ u, width: 1280 })),
   ...phonePages.map((u) => ({ u, width: 390 })),
   ...[390, 1440].flatMap((width) => [
@@ -130,6 +168,7 @@ for (const view of views) {
     viewport: { width: view.width, height: 900 },
     serviceWorkers: 'block',
   });
+  if (view.theme) await ctx.addInitScript((t) => localStorage.setItem('iyun.workspace.appearance.v1', JSON.stringify({ theme: t, themePicked: true })), view.theme);
   const p = await ctx.newPage();
   const u = view.u;
   await p.goto(BASE + u);
@@ -154,7 +193,7 @@ for (const view of views) {
   bad += serious.length;
   console.log(
     (serious.length ? '✗ ' : '✓ ') +
-      (view.label || u) +
+      (view.label || u) + (view.theme ? ' (' + view.theme + ')' : '') +
       ' at ' +
       view.width +
       'px  serious/critical: ' +

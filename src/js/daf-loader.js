@@ -3,6 +3,18 @@
   'use strict';
   var params = new URLSearchParams(window.location.search),
     want = params.get('tractate');
+  // the daf as a person writes it in a link: 5 is 5a, 3A is 3a, 5. and 5: are its two sides. The address is put right before anything reads it; what is not a daf at all is left for the notice
+  (function () {
+    var m = /^\s*0*([1-9]\d{0,2})\s*([ab.:])?\s*$/i.exec(params.get('daf') || '');
+    if (!m) return;
+    var side = (m[2] || 'a').toLowerCase(),
+      daf = m[1] + (side === ':' || side === 'b' ? 'b' : 'a');
+    if (daf === params.get('daf')) return;
+    var url = new URL(window.location.href);
+    url.searchParams.set('daf', daf);
+    window.history.replaceState(window.history.state, '', url);
+    params.set('daf', daf);
+  })();
   function isBerakhot(n) {
     return !n || /^(Berakhot|Brachot)$/i.test(n);
   }

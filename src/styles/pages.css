@@ -1222,6 +1222,7 @@ body.iy.page .quiz-own {
 /* worksheet page: the preview is what prints, the key starts on its own page */
 .ws-line { border-bottom: 1px solid currentColor; height: 1.8em; margin-top: 0.2em; }
 .ws-q { margin: 1em 0; }
+.ws-q input[type=radio] { width: 24px; height: 24px; vertical-align: middle; }
 .ws-q textarea, .ws-q input:not([type=radio]) { max-width: 100%; box-sizing: border-box; }
 #ws-sheet, #ws-key, #ws-sheet *, #ws-key * { color: #000; }
 #ws-sheet, #ws-key { border: 1px solid var(--line, #888); padding: 1em; margin: 1em 0; background: #fff; color: #000; }
@@ -1392,4 +1393,10 @@ body.iy .ss-flash {
 }
 body.iy.page .page-main p:has(> .btn + .btn) > .btn:not(:first-child) {
   margin-inline: 0;
+}
+
+/* a link that stands on a line of its own, tall enough for a finger */
+.tap-line {
+  display: inline-block;
+  padding-block: 6px;
 }

@@ -583,6 +583,14 @@ button {
   border-color: var(--accent);
   color: #fff;
 }
+/* the night accent is a pale blue, so what stands on it is dark */
+body[data-theme='night'] .reader-tools button[aria-expanded='true'] {
+  color: #112442;
+}
+/* a plain link in a panel takes the theme's own link colour; the browser's dark blue cannot be read on the night panels */
+:where(.controls, .tool-panel, .comment-panel, .apps-drawer) a {
+  color: var(--accent);
+}
 .reader-tools button[hidden] {
   display: none;
 }
@@ -751,8 +759,8 @@ button {
   white-space: nowrap;
 }
 .reader-tools button.live-on {
-  background: #1f9d55;
-  border-color: #1f9d55;
+  background: #17793f;
+  border-color: #17793f;
   color: #fff;
 }
 
