@@ -676,7 +676,7 @@
   // starting points for a sheet: a list of prompts to fill in, each as a text block, they are study prompts to write under, not content about any text, so the author fills in every answer
   var TEMPLATES = {
     hevruta: {
-      title: 'Hevruta worksheet',
+      title: 'Chavruta worksheet',
       blocks: [
         'Before you read: Which passage are you learning? What do you already know about the topic?',
         'First read: Read the Hebrew or Aramaic aloud together. Mark the words you do not know.',

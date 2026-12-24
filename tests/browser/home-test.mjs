@@ -57,6 +57,7 @@ try {
   ok('tour highlights search', await page.locator('#heroSearch.tour-highlight').count() === 1);
   await page.locator('#iyunTour').getByRole('button', {name:'Back',exact:true}).click();
   ok('tour back retains role', await page.locator('input[name="tour-role"][value="rebbe"]').isChecked());
+  ok('one way out of the tour on a step', await page.locator('#iyunTour button').filter({hasText:/skip|end|close/i}).count() === 1);
   await page.locator('#iyunTour').getByRole('button',{name:'Skip tour'}).click();
   ok('tour skip restores home', await page.locator('#iyunTour').count() === 0 && await page.locator('#homePage').evaluate(n=>!n.inert));
   await page.goto(BASE + '/');
