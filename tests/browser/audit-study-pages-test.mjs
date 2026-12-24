@@ -263,7 +263,7 @@ await part('Chavruta: a new group', async () => {
   const create = async (name) => {
     await page.fill('#newName', name);
     await page.evaluate(() => { document.getElementById('sideMsg').textContent = ''; });
-    await page.click('#createBtn');
+    await page.press('#newName', 'Enter');
     await page.waitForFunction(() => /Group created/.test(document.getElementById('sideMsg').textContent));
     return page.innerText('#rooms');
   };

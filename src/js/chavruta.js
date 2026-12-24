@@ -154,6 +154,11 @@
     $('roomShiurView').hidden=view!=='shiur';
     document.querySelectorAll('[data-room-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   });
+  [['newName', 'createBtn'], ['joinCode', 'joinBtn']].forEach(function (pair) {
+    $(pair[0]).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing && !e.repeat) $(pair[1]).click();
+    });
+  });
   $('createBtn').addEventListener('click', function () {
     var n = $('newName').value.trim();
     if (!n) return;

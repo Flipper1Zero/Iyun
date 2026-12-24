@@ -121,7 +121,7 @@ try {
   await S.page.goto(on.base + '/chavruta.html');
   await S.page.waitForSelector('#joinCode', { timeout: 15000 });
   await S.page.fill('#joinCode', code2);
-  await S.page.click('#joinBtn');
+  await S.page.press('#joinCode', 'Enter');
   await S.page.waitForSelector('#room:not([hidden])', { timeout: 20000 });
   ok(
     'a student is told it is a closed classroom',

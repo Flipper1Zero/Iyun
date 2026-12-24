@@ -378,6 +378,7 @@
       }
       recordBookVisit(seg > 0 && seg <= segments.length ? seg : picked ? active + 1 : 0);
       window.dispatchEvent(new CustomEvent('iyun:book-loaded', { detail: { section, canonical } }));
+      if (picked && !resume?.word) landOnSegment(); // a place kept on this device is brought back to the word by reader-keep-place.js
     } catch (e) {
       showSectionError(e);
     }
@@ -512,6 +513,29 @@
     // one book can be opened by several names and categories, the menu's own keeps one line for it in the recent list
     const place = lib.catalogPlace(canonical) || { name: displayName, category, group };
     window.IYUN_PROGRESS?.recordVisit?.({kind:'book',title:place.name,category:place.category,group:place.group,ref:section,segment,at:Date.now()});
+  }
+  // a link to one line (or continuing where you were) scrolls to it before the targum and the commentaries are laid out beside the text, and they push it down the page: it is held in view while they arrive, until the reader does anything
+  let endLanding = null;
+  function landOnSegment() {
+    endLanding?.();
+    const at = active,
+      acts = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const hold = () => {
+      if (active !== at) return endLanding?.();
+      document.querySelector('.verse[data-segment="' + at + '"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    const watch = new ResizeObserver(hold);
+    const timer = setTimeout(() => endLanding?.(), 6000);
+    endLanding = () => {
+      endLanding = null;
+      watch.disconnect();
+      clearTimeout(timer);
+      acts.forEach((n) => window.removeEventListener(n, stop, true));
+    };
+    const stop = () => endLanding?.();
+    acts.forEach((n) => window.addEventListener(n, stop, true));
+    hold();
+    watch.observe($('bookText'));
   }
   // makes line i the active one, only the tab that moved sends the change to others (broadcast), so a tab that is following does not echo it back
   function goSegment(i, broadcast = true) {

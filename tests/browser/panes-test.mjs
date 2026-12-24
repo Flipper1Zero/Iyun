@@ -240,12 +240,41 @@ try {
         await gp.setViewportSize({ width: w, height: 800 });
         await gp.waitForTimeout(350);
         seen += await gp.evaluate(() => (document.querySelector('.fab-annotate').getClientRects().length ? 1 : 0));
-        found.push(...(await covered()).map((c) => `${w}${open ? ' open' : ''}: ${c}`));
+        // the page is laid out again after a resize, which takes longer on a busy machine
+        let over = await covered();
+        for (let i = 0; over.length && i < 15; i++) {
+          await gp.waitForTimeout(200);
+          over = await covered();
+        }
+        found.push(...over.map((c) => `${w}${open ? ' open' : ''}: ${c}`));
       }
     }
     ok(`the Map button and the amud arrows cover no word (${view}, 910 to 1920, control center closed and open)`, seen === 10 && !found.length, seen + ' ' + found.join('; '));
   }
   await gp.close();
+  // a link to one pasuk or mishnah opens on it, also after the targum and the commentaries were laid out beside the text
+  console.log('Link to one line of a book');
+  for (const [size, where] of [[{ width: 1280, height: 900 }, 'desktop'], [{ width: 390, height: 844 }, 'phone']])
+    for (const [name, query, line] of [['a pasuk', 'name=Bereishit&category=Tanach&ref=44&seg=18', 17], ['a mishnah', 'name=Shabbat&category=Mishnah&ref=1&seg=9', 8]]) {
+      const lp = await d.newPage();
+      await lp.setViewportSize(size);
+      await lp.goto(BASE + '/book.html?' + query);
+      const at = '.verse[data-segment="' + line + '"]';
+      await lp.waitForSelector(at, { timeout: 20000 });
+      await lp.waitForTimeout(2000);
+      const top = () => lp.$eval(at, (e) => Math.round(e.getBoundingClientRect().top));
+      const y = await top();
+      ok(`${name} is in view when its link opens (${where})`, y > 40 && y < size.height * 0.75, String(y));
+      if (where === 'desktop') {
+        await lp.mouse.move(400, 500);
+        await lp.mouse.wheel(0, -300);
+        await lp.waitForTimeout(400);
+        await lp.evaluate(() => (document.querySelector('#bookText').style.paddingBottom = '90px'));
+        await lp.waitForTimeout(400);
+        ok(`and it lets go when the reader scrolls (${name})`, (await top()) > y + 150, y + ' then ' + (await top()));
+      }
+      await lp.close();
+    }
   ok('no script errors', errors.length === 0, errors.join(' | '));
   await d.close();
   await ctx.close();
