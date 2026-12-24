@@ -131,7 +131,7 @@
         rows.forEach(function (row, i) {
           var lines = flat(node[i]);
           if (!lines.length) return;
-          if (!shown) B.creditBeside(spec.title, rec.heV);
+          if (!shown) B.creditBeside(spec.title, rec.heV, spec.cls !== 'rashi');
           shown = true;
           var box = comment(spec.cls, spec.label, lines, spec.lead);
           if (row.mgBlock) {
