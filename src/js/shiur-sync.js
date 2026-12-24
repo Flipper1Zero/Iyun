@@ -178,8 +178,9 @@
   async function place(rec, say) {
     var all = reader.parts(), a = all.indexOf(rec.from), b = all.indexOf(rec.to), map = [], text = [], english = [];
     for (var i = a; i <= b; i++) {
+      var start = text.length;
       (await reader.words(all[i])).forEach(function (w) { map.push([all[i], w.key]); text.push(w.h); });
-      english = english.concat(await reader.english(all[i]).catch(function () { return []; }));
+      english.push({ from: start, lines: await reader.english(all[i]).catch(function () { return []; }) });
     }
     var out = await match(rec.heard, text, english, say), r = out.done;
     if (!r.runs.length) throw Error('Nothing in this recording matched ' + reader.name(rec.from) + ' to ' + reader.name(rec.to) + '. Check the ' + reader.many + ' and try again.');
