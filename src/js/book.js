@@ -393,8 +393,12 @@
     u.search = new URLSearchParams({ name: displayName, category, ref: section });
     $('printSource').textContent = showTitle(displayName) + ' ' + sectionName(section) + '. ' + sourceSummary() + ' ' + u;
   }
-  function creditBeside(name, version) {
+  // first: the targum is named before the commentary, whichever of the two files arrives first
+  function creditBeside(name, version, first) {
+    const others = first ? [...beside].filter(([n]) => n !== name) : [];
+    if (first) beside.clear();
     beside.set(name, lib.licenseText(version, 'edition not stated'));
+    others.forEach(([n, credit]) => beside.set(n, credit));
     showSource();
   }
   function sourceSummary() {
