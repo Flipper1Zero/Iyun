@@ -133,6 +133,7 @@ const mime = {
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
   '.xml': 'application/xml; charset=utf-8',
+  '.wasm': 'application/wasm',
   '.txt': 'text/plain; charset=utf-8',
 };
 const CLEAR_SESSION_COOKIE = 'iyun_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0';
@@ -1622,7 +1623,7 @@ function isBlockedPath(decoded) {
       decoded.split('/').some((x) => x.startsWith('.'))) return true;
   if (/^\/annotations\/(reviewers|review-ledger)\.json$/.test(decoded)) return true;
   if (/^\/(fonts|icons|vendor|texts|annotations|punctuation|nikud|margins)\//.test(decoded))
-    return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml)$/.test(decoded);
+    return !/\.(html|css|js|json|svg|png|ico|webp|woff2|webmanifest|txt|xml|wasm|onnx)$/.test(decoded);
   return decoded === '/server.js' ||
     !/^\/[^/]+\.(html|css|js|svg|png|ico|webp|webmanifest|txt|xml)$/.test(decoded);
 }
@@ -1633,7 +1634,7 @@ function sendFile(req, res, file) {
     // gzip the text types when the browser takes it, the big json/js files shrink about 5x (production gets this from cloudflare)
     const gz =
       stat.size > 1024 &&
-      /\.(html|css|js|mjs|json|svg|webmanifest|txt)$/.test(file) &&
+      /\.(html|css|js|mjs|json|svg|webmanifest|txt|wasm|onnx)$/.test(file) &&
       /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     res.writeHead(200, {
       'content-type': mime[path.extname(file)] || 'application/octet-stream',
@@ -1646,7 +1647,8 @@ function sendFile(req, res, file) {
       'referrer-policy': 'strict-origin-when-cross-origin',
       'x-frame-options': 'SAMEORIGIN',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-      'content-security-policy': CSP,
+      // the voice finder is the one script that runs WebAssembly; a worker has its own policy, so no page is loosened
+      'content-security-policy': path.basename(file) === 'shiur-voices.js' ? CSP.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") : CSP,
     });
     if (req.method === 'HEAD') res.end();
     else if (gz)

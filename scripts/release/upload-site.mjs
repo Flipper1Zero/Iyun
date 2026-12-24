@@ -33,7 +33,7 @@ const files = [];
     e.isDirectory() ? walk(p) : files.push(p);
   }
 })(dist);
-const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest)$/i,
+const GZIP = /\.(html|css|js|json|svg|txt|xml|webmanifest|wasm|onnx)$/i,
   auth = { authorization: 'Bearer ' + key };
 let sent = 0,
   skipped = 0,
