@@ -34,10 +34,17 @@ const pages = [
     ['statement', 'question', 'answer', 'proof', 'attack', 'defense'].forEach((m, i) => (w[i].dataset.mark = m));
     w[8].classList.add('selected');
   }],
-  ['/book.html?name=Genesis&category=Tanach&ref=1', '.bk-row .word', () => document.querySelector('.bk-row .word').classList.add('selected')],
+  ['/book.html?name=Genesis&category=Tanach&ref=1', '.bk-row .word', () => {
+    document.querySelector('.bk-row .word').classList.add('selected');
+    document.querySelectorAll('#citeBtn, #shareBtn').forEach((e) => e.classList.add('done'));
+  }],
   ['/gemara.html?tractate=Shabbat&daf=10a', '.col-main .w', () => {
     document.querySelector('#learnedToggle')?.setAttribute('aria-pressed', 'true');
     document.querySelectorAll('.col-main .w').forEach((e, i) => i > 60 && i < 64 && e.classList.add('search-hit'));
+    document.querySelectorAll('.jump-msg').forEach((e) => (e.textContent = 'There is no such daf.'));
+    document.querySelectorAll('.top-ico').forEach((e) => e.classList.add('done'));
+    document.querySelectorAll('.review-chip').forEach((e) => ((e.hidden = false), (e.dataset.state = 'reviewed')));
+    document.querySelector('.col-main').insertAdjacentHTML('beforeend', '<div class="layer-credit">The edition and its licence</div>');
     // a line from the search results
     document.body.insertAdjacentHTML('beforeend', '<div class="sr-snip" style="position:fixed;top:120px;left:20px;z-index:99;background:var(--panel)">א <mark>ב</mark></div>');
   }],
@@ -66,7 +73,7 @@ try {
         viewport: { width: 390, height: 800 },
       });
       await ctx.addInitScript(t => {
-        localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify({theme:t}));
+        localStorage.setItem('iyun.workspace.appearance.v1',JSON.stringify({theme:t,themePicked:true}));
       },theme);
       const p = await ctx.newPage();
       await p.goto(BASE + u);
