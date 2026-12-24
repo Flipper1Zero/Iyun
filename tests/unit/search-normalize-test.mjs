@@ -97,5 +97,31 @@ eq('an already normalized passage maps to itself', E.normalizeMap('the l rd is o
   eq('a quoted phrase is cut from the shown text', phrase[0] && phrase[0].snippet.match, 'our G-d');
   fs.rmSync(dir, { recursive: true, force: true });
 }
+// V4-049: hebrew snippets are cut from the text as printed, so abbreviations keep their marks; what matches is still decided on the bare letters
+{
+  const H = S.LANGS.he;
+  const texts = ['<b>אֲמַר</b> רַבִּי יִצְחָק, א"ר יוחנן: פי\' רש״י וכו\'', 'שׁלום־רב (תהלים כ"ג, ד) ״אמר״', '"רש"י" ר\'\'ל &quot;כו&quot; 12 א', ' , ', 'א'];
+  for (const t of texts) {
+    const shown = H.display(t), m = H.normalizeMap(shown);
+    eq('the shown text and its map give the same letters: ' + t.slice(0, 18), m.text + '|' + S.normalize(shown), n(t) + '|' + n(t));
+    eq('and every letter is found in the shown text', [...m.text].every((c, i) => c === ' ' || shown[m.map[i]] === c), true);
+    eq('bare letters map to themselves', H.normalizeMap(n(t)).text, n(t));
+  }
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const { buildIndex, writeIndex } = await import('../../scripts/build/build-search-index.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iyun-he-'));
+  writeIndex(buildIndex([{ title: 'Test', he: '', dapim: [{ dafEn: '2a', mishnah: '', gemara: 'תנו רבנן, <b>אָמַר</b> ליה א"ר יצחק וכו\' והאמר רש"י הכי.', rashi: [], tosafot: [] }] }]), dir);
+  const read = async (u) => JSON.parse(fs.readFileSync(path.join(dir, u.replace(/^x\//, '')), 'utf8'));
+  const find = async (q) => {
+    const [h] = await (await S.createSearch('x/', read).search(q)).more(1);
+    return h ? h.snippet.before + '[' + h.snippet.match + ']' + h.snippet.after : '';
+  };
+  eq('a match is cut from the printed text', await find('ליה אר יצחק'), 'תנו רבנן, אמר [ליה א"ר יצחק] וכו\' והאמר רש"י הכי.');
+  eq('an abbreviation is found and shown with its mark', await find('רש"י'), 'תנו רבנן, אמר ליה א"ר יצחק וכו\' והאמר [רש"י] הכי.');
+  eq('the mark that closes a word is part of the match', /\[וכו'\]/.test(await find('וכו')), true);
+  eq('punctuation between words does not break a phrase', /\[רבנן, אמר\]/.test(await find('רבנן אמר')), true);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 console.log(failed ? `\n${failed} of ${total} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
