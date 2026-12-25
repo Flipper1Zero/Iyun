@@ -1,0 +1,66 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "110a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "ce2b38096227b948200c504ec8571facab88b9671ddb275d45ee7bdfc709c052",
+      "proposedDraftSha256": "93381f914b87775a2298d49f83c24e6ea71db0f1c20c219f1975b2b05edfab33",
+      "textHash": "fc6831bc",
+      "reconstructedSourceSha256": "d06543d614c5efa8a965c3f6aaa726e84a02d75e0006706608caf9bee60985b8",
+      "words": 609,
+      "rangeCount": 39,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 paired English segments and Hebrew-only colophon read. Corrected omitted alternate speaker, City of Sun destruction, role boundaries, source of intentionality and indispensable requirement, one incorrect English scripture citation, flagged printed duplicate bird reference.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "wrong scriptural citation in English",
+          "status": "draft-correction",
+          "heAnchor": "ובמנחה אשה ריח ניחוח (ויקרא ב, ב)",
+          "before": "meal offering: “A fire offering, an aroma pleasing to the Lord” (Leviticus 1:9)",
+          "after": "meal offering: the same pleasing-aroma formula (Leviticus 2:2)",
+          "heSha256": "c30d917a8bcd1c163dd2b4de995d876c8b115dd41bba3e2f7754bf9d45f7f30d",
+          "enSha256": "203897850ab2ce768498932520e7c254d0808bd00f87ff045cef92b92957e712",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "printed bird-reference variant",
+          "status": "note-not-correction",
+          "heEvidence": "Exact printed source labels bird burnt offering (ויקרא א, ט); English correctly points to 1:17.",
+          "proposedNote": "Retain source token hash; the citation metadata appears to duplicate the animal offering reference and must not overwrite the valid English citation.",
+          "heSha256": "5a348f0d738e08541bd35e006b9b5b040e98b346712cab9acaa7c348954858c8",
+          "enSha256": "0bef7350a18df9a26d0625e0df35b6ce113db2d3c4cc9ceea679f7c0a4b8e753",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 110a, final merged Hebrew leaf; g600–g608",
+        "source": "הדרן עלך הרי עלי עשרון וסליקא לה מסכת מנחות",
+        "translationDraft": "We shall return to you, I Undertake a Tenth Measure; tractate Menachot is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "a38f166bc6956b61485f90565f8ec112f1b1a77978b8ff1ebbb4593b6688b6ec"
+      }
+    }
+  }
+}
