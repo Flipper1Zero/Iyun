@@ -1,0 +1,381 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "89da97c6f605dae9f0efe41c3a3a203970fddacedeeaf38738a133800faf8222",
+      "proposedDraftSha256": "93ff1e25f2d44a83521f666a8955fb61ad1ce8ac4b68970a0b89c8aa0ece0733",
+      "textHash": "48fc3e79",
+      "reconstructedSourceSha256": "055aa2efe037d8b88c99f9a7dfbd108b7cd95e1133996688b616ac082ed0825c",
+      "words": 146,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs: Rabbi Yohanan approval, three lenient analogies, Rabbi Elazar’s objection through Shmuel and the two necessary preconditions, proposed gentile-arrival case.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "technical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שוכר כמערב דמי",
+          "before": "rents a gentile’s property",
+          "after": "rents the resident’s courtyard-use rights",
+          "heSha256": "3f3db04f02dfb6ca05f44090901b386c6764eec2ade030c19ba6ba72fff491cf",
+          "enSha256": "65606f12b3bbeda48c487e129b4d26d3ab3f58d9e75f7a62fc55a2ed52ac49a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "temporal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ואי דאתא מאתמול לוגר מאתמול",
+          "proposedNote": "The actual point is that prior rental would enable an eiruv, satisfying Shmuel’s precondition; the gloss about renunciation is not explicit.",
+          "heSha256": "382c0a46e77a196b9b3c8d4f71a27458c17859acfca13c191f2e53317e240a9e",
+          "enSha256": "a58d851b535d882a4b80b54b1fcfa3516ce985b81e073b7191458dae618f0df5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "adce4739f2a7db7114ed2bcb5f3e9f3949a97b65995e2ae2c8d4a0b4fa7eef81",
+      "proposedDraftSha256": "bfeed7f2faecf74b54263231f33657ddb07cff442eb72fe2db9605c1e40f6fd3",
+      "textHash": "d9949642",
+      "reconstructedSourceSha256": "2638c6b6721deeb7619a0aba0f4199bfc4f726df535019192c45e0b6e48ccb35",
+      "words": 330,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: proposed contradiction, Abaye’s reminder to Rav Yosef, exact Shmuel statement, shared ruin vs separated courtyards, Rava’s three configurations and tests of renunciation.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שכח אחד ... ולא עירב",
+          "before": "forgot to place his eiruv",
+          "after": "forgot to join the common eiruv",
+          "heSha256": "8ad146674a1961eee08353993bd5b32e5b204ea9f0fdc25ff62e39604d25feeb",
+          "enSha256": "907c488fb4ddfe29a5af7188db1b0b653c6b01a42fe8da922a391df2b8055e83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "האי בר חיצונה",
+          "before": "forgot to place his eiruv",
+          "after": "forgot to join the common eiruv",
+          "heSha256": "51f25e1ceddd975c0a31a3ed6cf55df9e282e755f77435c611d0622f0f21446d",
+          "enSha256": "e54e1ab412f122ef90df260cbf6d74d054d4e02d8950f43d2a1fbc8be0135316",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שכח אחד מן הפנימית ולא עירב",
+          "before": "forgot to place his eiruv",
+          "after": "forgot to join the common eiruv",
+          "heSha256": "683020f45754709ed774320c6b317e453abda8d3741ac475d7f14b8ccdd9f8e7",
+          "enSha256": "54631cb20bea7e88ef15f3c3366d5e8ef455dd984166f4f7655820078602ec33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e810960cdf9cda0044edcf7cacb7a05e0082495366ae4ad031d261d33235d59",
+      "proposedDraftSha256": "72dcaba8a497d789e3661d78f179d289020ed427d4af2cb56e388a3c32d3f51d",
+      "textHash": "cec8d1de",
+      "reconstructedSourceSha256": "009154f594f6827bbba63e7456e1861ca875a8020b045f58de2662e2440214ec",
+      "words": 269,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: forgotten outer resident, Rabbi Eliezer vs Rabbis on each recipient, reputations of Rav Hisda/Rav Sheshet, newly enclosed houses, death during Shabbat and separate field entrance.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "פתח ארבעה על ארבעה פתוח לבקעה",
+          "proposedNote": "The exemption turns on the separately designated opening, not on the resident never using the shared alley.",
+          "heSha256": "b2f5f32d0036bfc63bc8e8e5ff871e6e118faaa32373ba14de1e7a5fb0526b78",
+          "enSha256": "e101e54fdac6c798f6da991c63df6cdbc17b3f40814fc1c77220ca3c51053563",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a87ab4aabbd62895f98f0715531ea3426f344971dc9547c0daf833f3cd6b68ca",
+      "proposedDraftSha256": "7e91b93571a78d5055e1bf07f3f5dfa3572cd8bb52bf12ad655335a01ada13e8",
+      "textHash": "233baf6e",
+      "reconstructedSourceSha256": "9749f3075d4add30604935027226310d0aba843f4eb047b2297b869396b90f43",
+      "words": 337,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: reverse thresholds for enclosure ownership, Torah liability vs rabbinic carrying limit, sea/rock dialogue, competing protective decrees, spilled water and priority of Torah vs rabbinic objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "unit-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ואפילו כור ואפילו כוריים",
+          "before": "a field that produces a crop of one kor, and even two kor",
+          "after": "an area sown with one kor or even two kor of seed",
+          "heSha256": "60477e9792e6fcc475ae2c67f04feda25dd0b8995a80345a2566e5a0e8d4f3a6",
+          "enSha256": "7649860ab71d1e6c5c8699e8b9e48036c110a7cb73fef39f4853ddf565a1d4ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "יותר מבית סאתים",
+          "before": "in which case it is prohibited to carry there",
+          "after": "in which case carrying throughout it is restricted if it was not enclosed for residence",
+          "heSha256": "ceaae1d7b0b246ec2182f2fb981ae985890af5147fd5cdcd2f748f1a05a13759",
+          "enSha256": "b0460a7b29c457c723cd13ba5913c8ba65849f7409b07dfeb44d3db1a94ea1ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "witness-note",
+          "status": "note-not-correction",
+          "heEvidence": "דאמר רב [יוסף אמר רב] כהנא",
+          "proposedNote": "The bracketed attribution to Rav Yosef quoting Rav Kahana reflects a witness variant; retain rather than silently deleting.",
+          "heSha256": "9726b351266a2b206daa8d711db0af6c6d13f70cdc0a4f8f6fe1ed330d9bc6b8",
+          "enSha256": "bc97cd03a2bc4d4b75a9893a886c2e27f291b22a0007d00d43a9ef4d0d36a523",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b76c98f3589da4a5944e85884138dc05e32abc63a616b5bb3a5674a568165aeb",
+      "proposedDraftSha256": "bc0c1f0dc153e84804fe927df4149f70f3f235c74eef84741c9f404205323f26",
+      "textHash": "bbec2410",
+      "reconstructedSourceSha256": "29ca60b4aee335099ef86c53f63060710faf4d0724d738e37aa68891effef7a5",
+      "words": 242,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: objection about rabbinic act vs request, residents’ eiruv responsibilities, stored vinegar and retroactive clarification, postpartum water case and Rava’s cross-courtyard renunciation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דהא מר לא אמר לנכרי זיל אחים",
+          "before": "which does not involve an action and is therefore less severe",
+          "after": "where the immediate carrying at issue is itself rabbinically restricted rather than Torah-prohibited heating",
+          "heSha256": "60965d085e1f06ec9faf34c51176fa23edddbff29f33394de0f550870174322e",
+          "enSha256": "9f6348dddcd9758ef45dc5bba7811e8efa0960360e79b0d4414d39e5041da2d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "אימור תונבא בעלמא הוא דנקט לה",
+          "proposedNote": "The narrative treats apparent appetite as insufficient to establish recovery after childbirth; it should not supply modern clinical diagnosis or emergency-care criteria.",
+          "heSha256": "c302e998231cf437b0745f370ccc33148ff3a44a3da77e8352f597189fe19813",
+          "enSha256": "48718403e4f64416ce4d72924657ddd267da54ae223f7ecc21fdc06f440fa720",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "speaker-name-note",
+          "status": "note-not-correction",
+          "heEvidence": "רבה בר רב חנן",
+          "proposedNote": "The initial source identifies Rabba bar Rav Hanan; the English here varies as Hanin. Retain the witness distinction pending name normalization.",
+          "heSha256": "80213fa239c23cfb5216813d1ac19378155eb1fd740f5edc1fbd073085c0855b",
+          "enSha256": "318308ce5802f6a15cce6e72bc0eac1bd4deaef8ebfeebb317252dd0f360ff03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33ef82f3d78e5c69f43a8166d25c870e47b53886278a696043adffbd18cd8c30",
+      "proposedDraftSha256": "52d405b4b901bb8b71ad5c3e6e646572ff5d3aa9c5e1bc71e424c56d056d9959",
+      "textHash": "f5d04aca",
+      "reconstructedSourceSha256": "d95836e698d9adca40773e4e6083498353ee0c34ce9d64aa588f676b7da7879b",
+      "words": 388,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: reciprocal renunciation, distinct rationale, proposed Rabbis/Rabbi Eliezer parallel, Rava’s alternative penalty explanation and Rav Ashi, Sadducee dispute and variant wording.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "עד שלא יוציא התועב הזה",
+          "before": "the gentile or Sadducee",
+          "after": "the Sadducee in this account",
+          "heSha256": "f252a096c06cb601aefe03361f48607033a5dae8dc0dd0cc574111878e11988f",
+          "enSha256": "10291c1755a4a3b23c7f97bee9365f8ad32a4508b35dfc9d72d973c66a4f3006",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "התועב הזה",
+          "proposedNote": "The epithet is reported speech in this historical sectarian dispute; avoid turning it into a present-day characterization.",
+          "heSha256": "4cc894ba7e4ede7e5fb5a1af0fe1e2fb976d0a70086d6226f65f6d546f2d0372",
+          "enSha256": "59aea5bb903a5a9bff02d7c119592b8ee70287dbc28d6514dd9cb5fd9a73955f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "דכולי עלמא אין מבטלין וחוזרין ומבטלין",
+          "proposedNote": "Rava’s “everyone” refers to the tanna’im in the proposed parallel, not a rejection of Rav’s separate statement.",
+          "heSha256": "d4d93c88eed22b580ca3b13daf753baedbd8b148ae1a76de7d509d2c24a354a2",
+          "enSha256": "ccffae58bc44d06071ce1e92786aa9b0e4d37368072c6b8e3b2f8dac85653ab6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e805677f3e0a1aaff954badebd2cf19c4b1f6fa9b585287fe2c75453916cadbc",
+      "proposedDraftSha256": "ab7da9473c10b87f33d5e69a30c001682c1b47a7e131a145d50254b51bc4b31d",
+      "textHash": "de0d4f1e",
+      "reconstructedSourceSha256": "80cebdbe523ae574203ae9af57b263640ce9cab77052ef68ffb19910d96088c8",
+      "words": 228,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: Rabbi Meir’s mishna contradiction, variant text or possession distinction, before and after renunciation, two readings of Rabbi Yehuda, public/private category and Rav Nahman’s objections.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כאן במומר לחלל שבתות בפרהסיא",
+          "before": "Such a person is likened to a gentile in all regards",
+          "after": "Such a person is likened to a non-Jew for this eiruv rights-transfer rule",
+          "heSha256": "58b342726612bc7075dc4864b500d2619e3b290bc6b6482ee311c3e5d8eda892",
+          "enSha256": "ee28cc2f55b351d0890fccabeb38570b83f801c6ca433a3ec7612c81d5f244f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "context-note",
+          "status": "note-not-correction",
+          "heEvidence": "כיון דחזייה ... כסייה",
+          "proposedNote": "The story uses concealment from a sage as evidence of private rather than public defiance; it is descriptive evidence in the historical dispute, not praise of concealment.",
+          "heSha256": "63235c1958a972c15178ab8005e6839215a8c2e4e1bc558f3757337f63b29e47",
+          "enSha256": "14281e00823c24d6414b0f4b3a2589f383149c5e2277ec2ae91a49a3227e8b1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a070a405690abb654eb9b105845cf5bd1bd6a47f8db1cb88feac0d5aeaafc1e2",
+      "proposedDraftSha256": "91acf8d48c3a20184aa42c4b37d94513c4cdd49ba1c00b44ce16c6d439d23827",
+      "textHash": "05cec014",
+      "reconstructedSourceSha256": "3523874f2b653011b641363c54e663cd231d050408b3586d9aa726a3e61efb94",
+      "words": 385,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: eiruv-specific classification vs Rav Ashi’s alternative, sacrificial baraita’s internal reconciliation, renouncing house and courtyard rights, guest rule, reciprocal-transfer inference rejected, two recipients and next question.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "unsupported-generalization",
+          "status": "draft-correction",
+          "heAnchor": "האי תנא הוא דחמירא עליה שבת כעבודה זרה",
+          "before": "as he is no longer considered a Jew in any sense",
+          "after": "according to this particular tanna’s legal classification, which equates public Shabbat violation and idolatry",
+          "heSha256": "7bea53dd4cb36d4786021a100a727823f6e64f103539e961c33c2e3e996829a2",
+          "enSha256": "c948279ac7178f14f4546325ba0a2c671e58575332f517a971f88ca9d8754c25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "source-type",
+          "status": "draft-correction",
+          "heAnchor": "אימא סיפא",
+          "before": "last clause of the mishna",
+          "after": "last clause of the baraita",
+          "heSha256": "39cde2c3e0093e21ca978fb5c6b0bf6b56a44fe2a77c0bedaaadbedddb4bfe38",
+          "enSha256": "9986a9df19a0080e7ebdc06836504f706e8be5f79ebed02e3899fac2a70a290c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בני אדם הדומין לבהמה",
+          "proposedNote": "The animal metaphor belongs to the quoted ancient sacrificial exposition, whose practical point is accepting offerings from transgressors to encourage repentance.",
+          "heSha256": "25412c1b56361a42e983f0a5e5c66e9cc48aecf91d4eddabf99a246e675779c7",
+          "enSha256": "55e035813abded718bbb66e6908c66765ce30029b17b5a64bfdb12e8d71c58ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
