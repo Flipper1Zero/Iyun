@@ -122,6 +122,9 @@ body.limud-page .ly-ref { font-size: 13px; color: var(--muted); overflow-wrap: a
 body.limud-page .ly-go { width: 18px; height: 18px; flex: none; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
 body.limud-page .ly-row:not([href]) .ly-go { visibility: hidden; }
 html[dir=rtl] body.limud-page .ly-go { transform: scaleX(-1); }
+/* the counts, readings and date are still in english on the hebrew interface, so they keep their own word order ("4 cycles", not "cycles 4") */
+html[dir=rtl] body.limud-page :is(.ly-count, .ly-ref, #ldHebrew) { direction: ltr; }
+html[dir=rtl] body.limud-page .ly-ref { text-align: right; }
 @media (max-width: 700px) {
   body.limud-page .ly-list { grid-template-columns: minmax(0, 1fr); }
   body.limud-page .ly-head h2 { font-size: 24px; }

@@ -120,6 +120,21 @@ try {
   ok('on a phone nothing overflows sideways', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   ok('on a phone the list is one column', await p2.$$eval('#ldGroups .ly-sec:first-child .ly-row', (rs) => rs[1].offsetTop >= rs[0].offsetTop + rs[0].offsetHeight - 1));
   await ctx2.close();
+  // on the hebrew interface the english counts and dates keep their word order: the number is to the left of its word
+  const ctxHe = await browser.newContext({ serviceWorkers: 'block' });
+  const pHe = await ctxHe.newPage();
+  await pHe.goto(BASE + '/limud-yomi.html');
+  await pHe.waitForSelector('.ly-row');
+  const numberFirst = () =>
+    pHe.evaluate(() =>
+      ['.ly-count', '#ldHebrew'].every((q) => {
+        const t = document.querySelector(q).firstChild, at = (from, to) => { const g = document.createRange(); g.setStart(t, from); g.setEnd(t, to); return g.getBoundingClientRect().left; };
+        return at(0, 1) < at(t.length - 1, t.length);
+      })
+    );
+  await pHe.evaluate(() => (document.documentElement.dir = 'rtl'));
+  ok('right to left, "4 cycles" and the Hebrew date keep their order', await numberFirst());
+  await ctxHe.close();
   // with less motion asked for, every row is simply there, scrolled into view or not
   const ctx3 = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p3 = await ctx3.newPage();
