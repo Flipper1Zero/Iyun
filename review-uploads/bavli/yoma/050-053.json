@@ -1,32 +1,45 @@
 {
   "dapim": {
     "50a": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "A challenge to Rabbi Ami: Rabbi Yitzchak Nappacha quotes the words ‘he shall take out the whole bull,’ even though the sacrifice has already been killed.",
-          "end": "g15",
+          "en": "Rabbi Yitzhak Nappaha objects to Rabbi Ami: 'He shall take out the whole bull' calls the slaughtered creature a bull.",
+          "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
+          "cat": "defense",
+          "en": "The phrase means take out all that remains of it.",
+          "end": "g15",
+          "start": "g13"
+        },
+        {
+          "arg": "a1",
           "cat": "attack",
           "en": "A Yom Kippur verse likewise calls the remaining carcass a bull.",
           "end": "g21",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Pappa distinguishes the carcass, which all call a bull, from blood alone, which they dispute.",
           "end": "g45",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Ashi argues that Aaron enters with bull blood, yet the verse calls it a bull.",
           "end": "g75",
           "start": "g46"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The opposing reading says the bull sacrifice qualifies Aaron to enter, without naming its blood a bull.",
           "end": "g86",
@@ -40,13 +53,13 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Amram calls it a communal offering for the priests, which is not left to die.",
+          "en": "Ravin bar Rav Adda tells Rava that his students cite Rav Amram: the bull is a communal sin offering, which is not left to die.",
           "end": "g114",
           "start": "g98"
         },
         {
           "cat": "proof",
-          "en": "Rabbi Meir names the Yom Kippur bull an individual offering, seemingly against another view.",
+          "en": "A mishna quotes Rabbi Meir calling the bull, griddle-cakes and Paschal offering individual offerings overriding Shabbat and impurity; does that imply a contrary communal classification?",
           "end": "g140",
           "start": "g115"
         },
@@ -82,7 +95,7 @@
         },
         {
           "cat": "attack",
-          "en": "Abaye cites a ruling about lost Yom Kippur offerings described as communal sin offerings.",
+          "en": "For lost and substituted Yom Kippur bull and goat or idolatry goats, Rabbi Yehuda says the surplus animals die, Rabbi Elazar and Rabbi Shimon say to graze until blemished and sell for voluntary offerings.",
           "end": "g320",
           "start": "g279"
         },
@@ -112,583 +125,677 @@
         },
         {
           "cat": "defense",
-          "en": "Rava reads it as an offering of partners, since it atones for the priests together.",
+          "en": "Rava emends the principle: a sin offering of partners does not die. The bull provides atonement to the priests as partners, not necessarily a distinct communal constituency.",
           "end": "g381",
           "start": "g370"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What practical distinction remains?",
           "end": "g384",
           "start": "g382"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Priests do not bring a communal error bull for a mistaken ruling.",
           "end": "g389",
           "start": "g385"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Another proposed resolution begins with Rabbi Elazar’s inquiry on the next side.",
           "end": "g393",
           "start": "g390"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "7d59fcb1",
-      "version": 2
+      "version": 4
     },
     "50b": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Under the opinion calling the Yom Kippur bull an individual offering, does it generate a substitute offering? The expression also raises the question whether there is an opposing classification as communal.",
+          "en": "Rabbi Elazar asks whether substitution works according to the view calling the Yom Kippur bull an individual offering; does the wording imply a rival communal classification?",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The alternative view may instead classify the bull as shared by partners.",
           "end": "g24",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rabbi Elazar’s original inquiry asks whether one can substitute for this bull.",
           "end": "g40",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Is ownership for substitution determined by the consecrator or those receiving atonement?",
           "end": "g52",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A teaching assigns substitution to the beneficiary of atonement, while redemption surcharge belongs to the consecrator.",
+          "en": "Rabbi Abbahu in Rabbi Yohanan’s name assigns the fifth to the consecrator when redeeming, substitution to the atonement beneficiary, and the discretion in priestly gift to the person separating his produce for another.",
           "end": "g75",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The real doubt is whether the other priests share essential atonement or benefit incidentally.",
           "end": "g93",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita contrasts the original offering’s time and impurity rules with the substitute’s sanctity.",
           "end": "g133",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "An offering that both overrides Shabbat and admits substitution might be the High Priest’s Yom Kippur bull.",
           "end": "g164",
           "start": "g134"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rav Sheshet says the example may instead be Aaron’s ram.",
-          "end": "g172",
+          "en": "Rav Sheshet answers that the example may be Aaron’s ram rather than the bull.",
+          "end": "g171",
           "start": "g165"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A bull’s substitute is a sin offering left to die, so the baraita fits the ram more naturally.",
+          "en": "This interpretation seems preferable: the bull’s substitute is a sin offering that must die, whereas the baraita implies the substitute could be offered on an ordinary weekday.",
           "end": "g197",
-          "start": "g173"
+          "start": "g172"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The baraita may discuss substitution as a general category while still naming the bull.",
+          "en": "The answer rejects that support: the example can still be the bull, while 'substitution' denotes the general category rather than the bull's specific substitute.",
           "end": "g204",
           "start": "g198"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Why not likewise treat “offering” as a general category?",
           "end": "g210",
           "start": "g205"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The baraita’s offering is not merely a category.",
           "end": "g214",
           "start": "g211"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The contrast with a blemished substitute is used to show that “offering” must be specific; the argument continues next side.",
           "end": "g238",
           "start": "g215"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "188ff4f5",
-      "version": 2
+      "version": 4
     },
     "51a": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Firstborn and animal tithe too take effect on an animal with a permanent blemish and cannot be redeemed into ordinary use for shearing or work. So ‘offering’ in this baraita cannot straightforwardly include every offering.",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why may substitution still be treated as a general category?",
           "end": "g20",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Substitution is uniform, while firstborn and tithe differ from other offerings.",
           "end": "g28",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why not identify the offering as the Paschal lamb instead of Aaron’s ram?",
           "end": "g47",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Sheshet holds that the first Paschal lamb is not slaughtered for a lone individual.",
           "end": "g53",
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Could the offering be the second Pesaḥ?",
           "end": "g55",
           "start": "g54"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The second Pesaḥ does not necessarily override impurity.",
+          "en": "The objection assumes the position that the second Pesaḥ does not override ritual impurity; nearby a baraita records the opposing position.",
           "end": "g59",
           "start": "g56"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why call the Paschal offering individual but the Festival offering communal when both gather many people?",
+          "en": "Why does the tanna call the Paschal offering individual and the festival offering communal if both are brought by crowds?",
           "end": "g88",
           "start": "g60"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The second Pesaḥ can be offered without a gathered multitude.",
           "end": "g94",
           "start": "g89"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Then should the second Pesaḥ override both Shabbat and impurity?",
+          "en": "If the named Paschal offering can mean the second Pesaḥ, does that offering then override Shabbat and impurity as Rabbi Meir’s list requires?",
           "end": "g104",
           "start": "g95"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The suggested view follows the opinion that it does.",
           "end": "g110",
           "start": "g105"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A baraita records that the first tanna excludes impurity while Rabbi Yehuda includes it.",
           "end": "g127",
           "start": "g111"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "The first tanna argues that an offering deferred because of impurity should not itself be brought in impurity.",
           "end": "g137",
           "start": "g128"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "Rabbi Yehuda compares it to the first Pesaḥ by verse; purity is preferred, but impurity need not bar it.",
+          "en": "Rabbi Yehuda uses the verse comparing second Pesaḥ to the first: the Torah provides a chance to perform it in purity, but failure to achieve purity does not prevent performance.",
           "end": "g162",
           "start": "g138"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "e57de63f",
-      "version": 2
+      "version": 4
     },
     "51b": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "The verse calls it ‘his own,’ indicating the High Priest provides the bull from his property. The question asks why a separate ownership argument was needed.",
+          "en": "A proposed proof about substitution: the verse requires the High Priest to provide his bull from his own property.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The verse excludes a bull bought with communal funds.",
           "end": "g20",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "It also excludes one bought by fellow priests, though they share in its atonement.",
           "end": "g42",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The repeated phrase makes ownership by the High Priest indispensable.",
           "end": "g59",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If the priests acquired no share, how could the bull atone for them?",
           "end": "g69",
           "start": "g60"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The Torah assigns Aaron’s bull to the priests for this purpose.",
+          "en": "The Temple atonement context is exceptional: the Torah makes Aaron’s property available to fellow priests, explaining their share despite his supplying the bull.",
           "end": "g79",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "That same assignment leaves their partnership relevant to substitution, so the proposed proof fails.",
+          "en": "The same exception can apply to substitution; thus private funding alone does not resolve the extent of the priests' atonement share.",
           "end": "g92",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna describes two curtains and the cubit between them; Rabbi Yosei derives a single curtain from a verse.",
           "end": "g131",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How do the Rabbis answer Rabbi Yosei’s single-curtain verse?",
           "end": "g137",
           "start": "g132"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Second Temple lacked the First Temple’s partition, and uncertainty about the cubit’s status led to two curtains.",
           "end": "g166",
           "start": "g138"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "A teaching offers three routes past the altar, table, and menorah into the Holy of Holies.",
           "end": "g185",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Who holds the third route beside the table and wall?",
           "end": "g188",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Hisda identifies Rabbi Yosei, with a northern entry through one curtain.",
           "end": "g198",
           "start": "g189"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehuda places the passage on the south side.",
           "end": "g205",
           "start": "g199"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why does Rabbi Meir use a middle northern route rather than either of the other routes?",
           "end": "g226",
           "start": "g206"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "He follows Rabbi Yosei, but north–south tables block the straight path.",
           "end": "g243",
           "start": "g227"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Alternatively, an east–west table arrangement still makes the direct route improper before the Divine Presence.",
           "end": "g254",
           "start": "g244"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "696e676d",
-      "version": 2
+      "version": 4
     },
     "52a": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The closing fragment refers to a concern about entering directly, in the ongoing debate over the High Priest’s route.",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yosei allows a direct approach because Israel needs no intermediary before God.",
           "end": "g11",
           "start": "g2"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Why does Rabbi Yehuda not route the priest beside the menorah and wall?",
+          "en": "Why not have the High Priest walk between menorah and wall under Rabbi Yehuda’s southern route?",
           "end": "g18",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Soot could blacken his garments.",
+          "en": "The menorah’s soot would blacken his clothes.",
           "end": "g20",
           "start": "g19"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Natan says the sanctity of the one-cubit partition was undecided.",
           "end": "g32",
           "start": "g21"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Ravina asks whether the uncertainty comes from competing Temple measurements that omit the partition.",
+          "en": "Ravina asks why the partition's sanctity is uncertain: is it because Solomon's Temple was sixty cubits long, the Sanctuary forty and the inner chamber twenty, so the partition seems not separately accounted for?",
           "end": "g95",
           "start": "g33"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The measurements can count open space while leaving walls out.",
           "end": "g109",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "When a mishna counts walls, it separately counts the one-cubit partition.",
           "end": "g152",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The real doubt is whether the partition shares the inner or outer area’s sanctity.",
           "end": "g158",
           "start": "g153"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yohanan introduces Yosef of Hutzal’s question about the verse placing the partition “within.”",
+          "en": "Rabbi Yohanan cites Yosef of Hutzal's question about how to read the phrase 'within' in the verse concerning the partition and the Ark.",
           "end": "g181",
           "start": "g159"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Does the verse place the partition outside the inner sanctum or include it within?",
+          "en": "Does 'within' modify the preparation of space for the Ark or the partition itself? The answer affects the partition's sanctity.",
           "end": "g201",
           "start": "g182"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Could this be uncertain when a teaching lists only five undecidable biblical readings?",
           "end": "g215",
           "start": "g202"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "37b57df3",
-      "version": 2
+      "version": 4
     },
     "52b": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "These are five words whose clause attachment is uncertain: se'et, meshukadim, machar, arur, and vekam.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Another teaching identifies Yosef of Hutzal with Isi ben Yehuda, who lists only those five cases.",
+          "en": "A baraita identifies Yosef of Hutzal with Yosef the Babylonian and several names of Isi; he is the same sage who listed five undecidable Torah verses.",
           "end": "g35",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "His list is confined to Torah; the disputed partition verse is in the Prophets.",
+          "en": "The list excludes Prophets, where the Temple verse occurs.",
           "end": "g39",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Hisda finds a further Torah verse ambiguous about whether both offering types were bulls.",
           "end": "g66",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The reading was doubtful to Rav Hisda but clear to Isi ben Yehuda.",
           "end": "g75",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna traces the priest through the south outer opening, between curtains, then north and toward the Ark.",
           "end": "g110",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "He places the pan by the Ark’s staves, piles incense, exits facing the same way, and prays briefly.",
+          "en": "He piles incense upon the coals, the room fills with smoke, then he exits by his entry route and prays briefly in the outer chamber to avoid alarming Israel.",
           "end": "g140",
           "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Which Temple does this describe? The First lacked two curtains, and the Second lacked the Ark.",
           "end": "g154",
           "start": "g141"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A teaching says the Ark was hidden with manna, anointing oil, Aaron’s staff, and the Philistine chest.",
           "end": "g192",
           "start": "g155"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Who hid the Ark, and why?",
           "end": "g199",
           "start": "g193"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Josiah hid it after seeing a prophecy of exile.",
           "end": "g214",
           "start": "g200"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The verse about placing the Ark and ending its shoulder transport supports this account.",
+          "en": "Josiah's instruction to place the Ark in Solomon’s house and no longer carry it on the shoulder is cited as evidence of its concealment.",
           "end": "g251",
           "start": "g215"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Verbal analogies link the Ark, manna, oil, and staff as objects stored together.",
           "end": "g264",
           "start": "g252"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The mishna means the former location of the Ark in the Second Temple.",
           "end": "g271",
           "start": "g265"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How can it mention placing the pan between staves that were absent?",
           "end": "g279",
           "start": "g272"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The pan was placed as though between their former positions.",
           "end": "g283",
           "start": "g280"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The mishna follows the opinion that the incense is piled, not scattered.",
-          "end": "g294",
+          "en": "The mishna follows the view that incense is piled rather than spread.",
+          "end": "g293",
           "start": "g284"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Two teachings disagree whether he starts piling at the far or near end of the pan.",
+          "en": "One baraita starts the heap at the pan's far end, another at the near end.",
           "end": "g307",
-          "start": "g295"
+          "start": "g294"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Abaye favors beginning at the far end, introducing a supporting teaching that continues next side.",
           "end": "g324",
           "start": "g308"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "b6b9e1a4",
-      "version": 2
+      "version": 4
     },
     "53a": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The instruction is not to start the incense pile on the side nearest himself, because the already burning incense could scorch him as he reaches farther.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The verse requires adding incense to the fire inside, against the Sadducee practice of preparing it outside.",
           "end": "g27",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The Sadducees read the promised cloud above the Ark as requiring incense smoke before entry.",
           "end": "g41",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The sages counter with the explicit command to place incense on the fire before God.",
           "end": "g54",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The cloud verse instead requires an ingredient that makes the smoke rise.",
           "end": "g68",
           "start": "g55"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A further cloud verse supports the smoke-raiser requirement and liability for omitting it or another spice.",
+          "en": "The cover verse requires the smoke-raising ingredient and states liability to death for omitting it or another required spice.",
           "end": "g95",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why not derive liability from an unauthorized entry with incomplete incense?",
           "end": "g101",
           "start": "g96"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Sheshet limits the case to inadvertent entry and deliberate burning.",
           "end": "g112",
           "start": "g102"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Ashi allows deliberate conduct in both: a complete batch validates entry, while a second deficient batch incurs liability.",
+          "en": "Rav Ashi distinguishes deliberate entry with both complete and deficient incense: the former supplies the authorized purpose of entry, but burning the deficient batch brings liability.",
           "end": "g141",
           "start": "g113"
         },
@@ -700,13 +807,13 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Yosef assigns one verse to the leaf and another to the root of the smoke-raiser.",
+          "en": "Rav Yosef proposes the first verse teaches the smoke-raiser leaf and the second adds its root.",
           "end": "g169",
           "start": "g153"
         },
         {
           "cat": "attack",
-          "en": "Abaye cites a teaching in which the root alone sends smoke upward before it spreads through the chamber.",
+          "en": "Abaye objects that the baraita credits the root with producing the straight shaft of smoke up to the ceiling, where it descends along the walls.",
           "end": "g206",
           "start": "g170"
         },
@@ -742,7 +849,7 @@
         },
         {
           "cat": "answer",
-          "en": "Rava uses one for the warning and one for the punishment.",
+          "en": "Rava assigns one verse to the prohibition and the other to liability.",
           "end": "g276",
           "start": "g271"
         },
@@ -771,132 +878,167 @@
           "start": "g329"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why were Aaron’s sons punished before the penalty was stated?",
           "end": "g341",
           "start": "g339"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "They ruled in their teacher Moses’ presence.",
           "end": "g355",
           "start": "g342"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "They inferred from the priestly fire verse that human fire is required even when heavenly fire descends.",
           "end": "g377",
           "start": "g356"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "What is the source for leaving while still facing the sacred place?",
+          "en": "What is the source for departing without turning the back toward the sacred place?",
           "end": "g385",
           "start": "g378"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Solomon’s journey is read as comparing his departure from Gibeon with his reverent arrival.",
           "end": "g436",
           "start": "g386"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Priests, Levites, and Israelites likewise depart the Temple without turning their backs.",
           "end": "g454",
           "start": "g437"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "A student also leaves a teacher while facing sideways.",
           "end": "g466",
           "start": "g455"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Elazar waited bowed or walked backward until Rabbi Yohanan was out of sight.",
           "end": "g509",
           "start": "g467"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rava walked backward from Rav Yosef even when the threshold injured his feet.",
           "end": "g528",
           "start": "g510"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "069693fe",
-      "version": 2
+      "version": 4
     },
     "53b": {
+      "argSource": "Independently reviewed sequence of source speaker roles, preserving draft groups unless demonstrably incorrect; awaiting human editorial review.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Yosef hears how Rava left his teacher’s presence and offers a blessing that Rava be raised in honor throughout the city.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "One who finishes prayer steps backward three times and offers peace.",
           "end": "g32",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Mordekhai says to remain there briefly, like a student taking respectful leave.",
           "end": "g57",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita repeats the steps and warns against ending prayer without them.",
           "end": "g78",
           "start": "g58"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A teaching gives the right side first and cites verses that favor the right.",
           "end": "g104",
           "start": "g79"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why is a second verse needed?",
           "end": "g114",
           "start": "g105"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It shows that the right side has special importance beyond ordinary custom.",
           "end": "g119",
           "start": "g115"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rava corrects Abaye: one’s left corresponds to God’s right when facing God.",
           "end": "g139",
           "start": "g120"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Abaye and Rava performed the three steps in one bow.",
           "end": "g155",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What brief prayer did the High Priest say outside?",
           "end": "g162",
           "start": "g156"
         },
         {
-          "cat": "answer",
-          "en": "He prayed for rain and clarified that even a hot year should receive rain.",
-          "end": "g193",
+          "arg": "a2",
+          "cat": "statement",
+          "en": "Rava bar Rav Adda and Ravin bar Rav Adda transmit Rav's prayer for a rainy and hot year.",
+          "end": "g184",
           "start": "g163"
+        },
+        {
+          "arg": "a2",
+          "cat": "question",
+          "en": "Is heat a benefit worth requesting?",
+          "end": "g187",
+          "start": "g185"
+        },
+        {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The intended prayer is for rain if the year is hot.",
+          "end": "g193",
+          "start": "g188"
         },
         {
           "cat": "statement",
@@ -912,7 +1054,7 @@
         },
         {
           "cat": "statement",
-          "en": "Rav Yosef notes the force of Hanina’s prayer beside the High Priest’s petition.",
+          "en": "Rav Yosef asks what the High Priest's prayer avails in the face of Rabbi Hanina ben Dosa's prayer.",
           "end": "g269",
           "start": "g257"
         },
@@ -924,13 +1066,13 @@
         },
         {
           "cat": "statement",
-          "en": "The mishna places incense on the raised foundation stone after the Ark was gone.",
+          "en": "After the Ark was removed, the priest placed the coal pan on the foundation stone, three fingerbreadths above the ground.",
           "end": "g342",
           "start": "g323"
         },
         {
           "cat": "statement",
-          "en": "The priest returns with bull blood, sprinkles once upward and seven downward, and counts each with the first.",
+          "en": "He brings the bull's blood to the same place and sprinkles one upward and seven downward, not aiming literally up or down but making movements like a person whipping.",
           "end": "g389",
           "start": "g343"
         },
@@ -954,7 +1096,7 @@
         },
         {
           "cat": "statement",
-          "en": "He then combines the bull blood with the goat blood.",
+          "en": "He pours the bull blood into the goat blood, then pours the combined contents of the full basin back into the empty one.",
           "end": "g495",
           "start": "g486"
         },
@@ -989,10 +1131,10 @@
           "start": "g582"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Pinned https://orbitdodge.com/texts/daf/yoma-a087fe.json SHA256 5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69; Vilna digital Hebrew CC-BY-SA; Davidson English CC-BY-NC. Preserve attribution and separate correction track.",
       "status": "draft",
       "textHash": "5fdd56af",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
