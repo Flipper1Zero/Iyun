@@ -1,0 +1,463 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12aa4eb636a42ca05a3cf959a7de0824dda04b2b2137fa8627cee1b6d37ccf38",
+      "proposedDraftSha256": "985d78ff47a9ff6a07ace26eba8251f89104ffc6123f5af9ed0b38751650ff2b",
+      "textHash": "47d158b8",
+      "reconstructedSourceSha256": "c2ab52f67de335aa376337234f1d8058050139417d1ea396f873506c53b1eee1",
+      "words": 296,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: rejected residence theory, protective decree and different scopes, robust vs symbolic rental, peruta and formalities, attributed historical generalizations, Tosefta provisions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "חשוד אשפיכות דמים",
+          "proposedNote": "Attribute the suspicion to this ancient legal discussion; it is not a factual claim about non-Jews today.",
+          "heSha256": "62cc0cf98da02940a52d92fe590109f5d416543284b82e692959cac5b43998a2",
+          "enSha256": "d5d8277ceb28e0977ddfdc31c28432802ff133a8079e8148aea99f06a6992357",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "בן נח נהרג ... ולא ניתן להשבון",
+          "proposedNote": "This is an attributed ancient legal claim illustrating monetary significance; do not present as a modern criminal penalty or practical legal advice.",
+          "heSha256": "faff73f163c3fcf5228e89d382910fdca49b4a9d83778e8af709be62a1bb2f8f",
+          "enSha256": "599d46075401bbd638f46ccff18b97d519a8259df1222416939dd545f4ab06bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "עד שישכיר",
+          "before": "rents out his property to one of the Jews",
+          "after": "rents his courtyard-use rights to one of the Jews",
+          "heSha256": "75543bdcffa4e3064e0492e33d3e9fa96dc04e22bba0afe38e7e869fb2fc0254",
+          "enSha256": "203c6f46d25e2ed039f53c8aea2024100e9a328c667ccc37b6d07741dc66511b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff635ca9e16e6e039864e956568ddaa98b65ae2e578eb302917482aa724d02b1",
+      "proposedDraftSha256": "56b40a4fe1600a69017f22517a10ecd435e1b72387a9f4753539819c40f9987a",
+      "textHash": "f03cadfc",
+      "reconstructedSourceSha256": "c388bec6257390e44a230155f8ad73c47d0b6e2ed26485e36559d4cbc9739ab4",
+      "words": 214,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: absent occupant and anticipated return, three levels of authority, teacher jurisdiction and elementary or written rule examples, Rav Hisda outside town.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "משנת רבי אליעזר בן יעקב קב ונקי",
+          "proposedNote": "The saying praises concise and reliable teachings; an unrestricted “in all instances” ruling is an explanatory interpretation, not asserted verbatim.",
+          "heSha256": "6dc472d8005983aea3830bc04eae70ac44e6536f75b7e33b5edff102deac5191",
+          "enSha256": "f0d07036ba1785fc5b1082ac042cb75d4ff7b7fe3dbf4bf614c76720ec81d3f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "culinary-precision",
+          "status": "draft-correction",
+          "heAnchor": "ביעתא בכותחא",
+          "before": "cooking an egg in kutaḥ",
+          "after": "an egg with kutaḥ",
+          "heSha256": "56fe3e4cb852a88c4d5e3e7b4c808367affdb1908c079f810e57fc23a1fc1326",
+          "enSha256": "51ad19571a83bb8ac184e5e51575f0bf557d154ed1a9a5f92814099151b7b33c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "culinary-precision",
+          "status": "draft-correction",
+          "heAnchor": "ביעתא בכותחא",
+          "before": "cooking an egg in kutaḥ",
+          "after": "an egg with kutaḥ",
+          "heSha256": "e4212d9879a19b4e74d4e07db3c51ad48e77e1d3352adaf37f5ab86e9b33a199",
+          "enSha256": "f4dc2cf86a0f32585c3d5ac46dd0318ca9e9d60bc56b0acfd942a7a9772c83bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc235df713975809d599bb159897e02ad39a5d5e561ed5ac4e7e351d72b75941",
+      "proposedDraftSha256": "2ffa8d26506634c2a6139b2f8e60ce9deb373ce3d3d507a8728f566e680f87ea",
+      "textHash": "fa165542",
+      "reconstructedSourceSha256": "faaa1158c1e4c1bc80db3332a287c075962aec96b6116caebb435c12e09b34c0",
+      "words": 579,
+      "rangeCount": 36,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 26 pairs: ruling and disciple-colleague distinction, self-inspection, teacher honor vs preventing transgression, narrative divine punishment and exact place objections, guarded speech, priestly gifts and Joshua teaching.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "witness-name-note",
+          "status": "note-not-correction",
+          "heEvidence": "רב אחא בר תחליפא",
+          "proposedNote": "This clause reads Rav Aha bar Tahlifa, whereas the earlier visitor and mnemonic name Rav Abba bar Tahlifa. Preserve the witnessed variation rather than silently harmonizing.",
+          "heSha256": "78c0e746bc337b38d0c7b76068697f92032da1b1c36d6960c6cc9d90f5f71150",
+          "enSha256": "9767c62c8980e3d301c2438894b16632e36f0edcb34011be24ec475b3848224c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "speaker-referent",
+          "status": "draft-correction",
+          "heAnchor": "אמר ליה ליהוי האי גברא בשמתא",
+          "before": "Ravina then said to Rav Ashi",
+          "after": "Ravina then declared",
+          "heSha256": "f34dd4ee518a7349433f72a7e9713df7ad2679db6b1c2fe81ae2e3b4d58d9971",
+          "enSha256": "d2c09e640422b9c8b500c61c1945dc3124c6833b93c29ede2742951226105529",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "editorial-word-choice",
+          "status": "draft-correction",
+          "heAnchor": "ואין עצה",
+          "before": "understanding or council",
+          "after": "understanding or counsel",
+          "heSha256": "bcdbf8d7c6cda4425947a80df36ed37ae236a0364d34dd6b2bac3ec3eb21daa7",
+          "enSha256": "7379d4d5df2b4ad07f57a5224617fc59838a9e44f4f1a1949b2a9f313f15fc5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "חייב מיתה",
+          "before": "liable to receive the death penalty.",
+          "after": "liable to death at the hand of Heaven, as understood in this account.",
+          "heSha256": "5a68f9fa8aeec857a01f1c6e5731907ea77e50eba090610ab0edeb3ffb21e035",
+          "enSha256": "5609b7026a517b8e897a5acb1997a85e2a98fd15a5adabaab106166bda8138d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "ראוי להכישו נחש",
+          "proposedNote": "The rabbinic verse association expresses severity; it is not an instruction to inflict harm.",
+          "heSha256": "d2cbcb6e68806637bac4df64584f9bcd676cbd20b91c71279f3fae185003dd96",
+          "enSha256": "0610581598731e6c47690c06fe340bfe52f49badf2eb4114d64e318c064d8481",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c997cffc2df923b69eaf7c945c101cebdd01b8c81f6aaac3af5ca2183f8b7f58",
+      "proposedDraftSha256": "85da1a23117cd9922d862ddd0b735cfa3e296c92e6163eeac7e2a97822fbacbe",
+      "textHash": "d9ebc5fd",
+      "reconstructedSourceSha256": "18858e772bfbf6318da7fb9d7f3054dde002f72297859bb6a486414480ae1d21",
+      "words": 243,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: alternate Joshua homiletic narrative, angel on Torah study, marital privacy and rejected guard suggestion, collective renunciation proposal and objection, Rava’s pending review.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "לא נענש יהושע אלא",
+          "proposedNote": "An attributed homiletic explanation of a biblical character’s fate is not a claim that infertility is punishment in contemporary life.",
+          "heSha256": "bece57cad8f780a6fc1489839de10957812b3aaad7e1575dbb25e6d3281cf788",
+          "enSha256": "c60e2ef38df3061b7261a2be4aaa2c3e4bde903684eeef001f0ef67ecbab7685",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מילתא דלא שכיחא לא גזרו",
+          "proposedNote": "This is Abaye’s proposed resolution; Rava’s response on the next side must be considered before treating it as accepted.",
+          "heSha256": "79b0c922ce4e838d42b4c34ec9be6efa63f468ed3e7d40738d866af74bc08494",
+          "enSha256": "d0fba2ae72731d11271b92d3dc26daf52c0ec6bfc1b598eb6a5603899aef8d25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "28739e8854b6cd5554c83185f23cc77ee1c2c36fb537a7ced3ff1953b98fd512",
+      "proposedDraftSha256": "0df3f969f87ad4b4b9fc2e3a7ebbd9e654e28b9cd8b44313b992a28613724610",
+      "textHash": "d75cf19f",
+      "reconstructedSourceSha256": "e7fdf1f856bfd26bb87838fb4f43a17e59d0f3f812cc74bbd4eea574a741d2c0",
+      "words": 263,
+      "rangeCount": 22,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: Rava rejects Abaye’s solution and announcement, proposes authorized space-use analogy, multiple workers, evaluation of teachings, wine/prayer distinctions, parting with Torah and charitable use of gains.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "quantifier-clarity",
+          "status": "draft-correction",
+          "heAnchor": "חמשה שכירו וחמשה לקיטו",
+          "before": "five hired laborers or five harvesters",
+          "after": "five hired laborers and five harvesters",
+          "heSha256": "c1dda623bd8d414e0133c9901843a0a1e3d3da79ba1ce4df25b9a4d890cc13b1",
+          "enSha256": "e13168c5af48b5d9fa6e15492888b9596591065950ed349156a605a7b0338644",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "שתה רביעית יין אל יורה",
+          "proposedNote": "Rav Nahman’s reported personal experience is retracted in context and is not evidence that alcohol improves cognitive performance.",
+          "heSha256": "58a1aaa2a2d3341820abdc539fe338ec02033c7ff035c526c0e2b8bff7687ac7",
+          "enSha256": "89ec8fe0cdb27009770da6a8b8b34a51020e46bcdc9c3e589060ebd4867dbb9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "technical-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "נותן עירובו ודיו",
+          "proposedNote": "The exact formula is that the worker contributes his eiruv, which suffices; distinguish the legal analogy from ownership of the underlying property.",
+          "heSha256": "a88c609649b9cacd700a53a1cdca9262bd96ff0667c0ec2dd70ccd9245ea9f21",
+          "enSha256": "92b36e1b0050d398256e6c4cfb96b36da77953c73ba54df7f2d8afce9e8b4ca2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef8409dcb8b95092ca80353142a9914d8b47d612f0a9da9b91f2051375063067",
+      "proposedDraftSha256": "c8114420617adafff9eea99e5953476461de9fdb2212508f9f3c22b80ccaefee",
+      "textHash": "e877157d",
+      "reconstructedSourceSha256": "c4663c78a0029c6eef4caeaa75774a10cb8bfece46e91c5c53e333cbbf2e0f7f",
+      "words": 423,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: gain and religious dedication, historically attributed wine effects, Rabban Gamliel journey and three learned matters, distinctions between riding and walking, vow openings, food-respect and historical witchcraft concern.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שלשה מילין ... רכוב שאני",
+          "before": "necessary to walk three mil",
+          "after": "necessary to travel three mil",
+          "heSha256": "a0058352e91c6da8cbc9553e84d6e79e3ba8030776017a630dd63578ad0e6860",
+          "enSha256": "5965fd52e9f0b447df45bc6c53e8d4945d464b5caf749e99ac162bf48042a0b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "דרך מיל ושינה כל שהוא מפיגין את היין",
+          "proposedNote": "This ancient teaching does not establish actual sobriety. Exercise, sleep or traveling do not reliably accelerate elimination of alcohol; do not use this as a safety test.",
+          "heSha256": "bbae50a52858909d51935b3722322922a47aabefad20d52273b8c692e8b13260",
+          "enSha256": "99e4334abd40ecb4596b8b1b4b425bf5314e78200753c2ad7852a11e2f8e810e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "כל הבוטה ראוי לדוקרו בחרב",
+          "proposedNote": "The sword image is a warning in a homiletic opening for vow dissolution, not a literal execution penalty or instruction.",
+          "heSha256": "bdab030ee1eed2cfc1d4998ad04f0e3028f22cc1e316d698821fa27630d97764",
+          "enSha256": "5a3d52f406aaae9518c2bbf6a920f647ba74da2fa191b6d7fddc8fb05ebf1d8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בנות ישראל פרוצות בכשפים",
+          "proposedNote": "This is an attributed ancient claim about sorcery, not a factual claim about women or a modern food-safety rule.",
+          "heSha256": "a707b1897caff2efdcafebe3992bbf924bfb76e26284f30ce7487b8bb1419c96",
+          "enSha256": "118dbe9686a7b6db288d7452c2b48e5e7a6d63e4ec1f4ec8d4c0b4988f4a2534",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "945867a6111737c3fd1f8ec7ec4dc36e970e726c22be388a76e852f516784792",
+      "proposedDraftSha256": "3f936ba73b15b0366877a48d16796bff12dc3b68f458eb872e5391402314b032",
+      "textHash": "e28873db",
+      "reconstructedSourceSha256": "e851ab6f322a9824bfe1fcdec4318e8468614a440e5784f99070a70893b665e5",
+      "words": 460,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: Temple destruction metaphor limited to prayer, incapacity distinction, opposing shield wordplays and Rav Sheshet’s practice, concentration and rest anecdotes, wine and gematria blessings.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "wordplay-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כל שאינו מפיק אתמר",
+          "before": "whoever does not cover, but draws out [mapik] a shield",
+          "after": "whoever does not draw out [mapik] the shield",
+          "heSha256": "37955bd4bedc9d4be077ee23012286ad6ab1b720412f583a9ececd196cdd640d",
+          "enSha256": "791984dd5fb4612985c9ef3c298d677667027c473450d7659efb78c33a52de84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "numerical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "יין ניתן בע׳ אותיות וסוד ניתן בע׳ אותיות",
+          "before": "was given in seventy letters, as the numerological value of the letters comprising the word is seventy",
+          "after": "has a numerical letter value of seventy",
+          "heSha256": "f3380447f6bdc754fe4f4cab8c896a1b401d19dbcc5fdf6b0f203973d0d18daa",
+          "enSha256": "4cd84f5c37abeec9cae9899629d881b2dac12bfbb1389d9f3e6255ba65fbbb53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "numerical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "וסוד ניתן בע׳ אותיות",
+          "before": "was given in seventy letters, as samekh equals sixty",
+          "after": "also has value seventy, as samekh equals sixty",
+          "heSha256": "f3380447f6bdc754fe4f4cab8c896a1b401d19dbcc5fdf6b0f203973d0d18daa",
+          "enSha256": "4cd84f5c37abeec9cae9899629d881b2dac12bfbb1389d9f3e6255ba65fbbb53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "שכרותו של לוט פטור מכולם",
+          "proposedNote": "The baraita and qualification discuss ancient law. Intoxication is not generally a defense to modern offenses; do not present this as legal advice.",
+          "heSha256": "169533bd7b9d2d22623661f22713759ab91292f3721b0bdeafbc2ff5c377fc17",
+          "enSha256": "9d540c3de5091256bd96094fbbfd485d5dd3b7fe9518efcfb5ea77daac827001",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "יין נשפך בתוך ביתו כמים",
+          "proposedNote": "This is an image of blessing through abundance, not advice to drink excessive alcohol.",
+          "heSha256": "a4a80a91736bd90c1a4839f48abf529496f6c5a378b0dedf102affb13e64573e",
+          "enSha256": "5684942fe6354b2b9dae43c8eccdb891acaf67176fcd2500b42e7c58d857e1ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d4cae958055cf7e314e536dce8a0d7dc773648567cf0edc1335497506e7feb73",
+      "proposedDraftSha256": "09b699dae8ceaca29cf4becafd5c26c648046169497a2fdaee78563e8d0647c4",
+      "textHash": "546a92b0",
+      "reconstructedSourceSha256": "7df14e9393c981fd0b8252431a97f55d73aae7f2d06ee4752d4deab8ae44a07f",
+      "words": 346,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: blessing and character, nested courtyards and Rav’s position, Rabbi Meir rejected, combination of Rabbi Akiva and Rabbi Eliezer, reversed layout, landlord authority, unresolved Shabbat rental before Rabbi Yohanan.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "דמירתת נכרי",
+          "proposedNote": "The passage presents an ancient argument about the likelihood of co-residence using a historically attributed suspicion; it should not be represented as a factual statement about non-Jewish people.",
+          "heSha256": "6dd23e82473cd7a42cc4ac2fa35f10ce14c58f8e7789cded25745cee91509c3e",
+          "enSha256": "6fb531c8566f4cfc6eeed4768fcb38b7f3ad354054b5571c2c214edaa81b0c4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "technical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שוכר כמערב דמי",
+          "before": "rents a gentile’s property",
+          "after": "rents the non-Jewish resident’s courtyard-use rights",
+          "heSha256": "cc8df7c5fd8023c6363d7c690670f95420b79bc61d1e6c13834543e9f8f3ac20",
+          "enSha256": "205b196781a97d637079b44519b8d79eb842c089822b12ae828bd30da06c322e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "technical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שוכר כמבטל רשות דמי",
+          "before": "rents a gentile’s property",
+          "after": "rents the non-Jewish resident’s courtyard-use rights",
+          "heSha256": "c8471c4450320442c9c4adc0880778167a38a5298f9a731a7dfeb7a5de3d25b2",
+          "enSha256": "d4c33200e2b3a5f760c1ff8f84d38ed007e0286e1991bf73df591600896b3937",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
