@@ -1,0 +1,59 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "a0593a99f28e77c77a02f0b4b6b6feebd3f9bdc8f06ac8eae948c3f7a1df7977",
+      "proposedDraftSha256": "5c9e35842a2752cbe7df6e73798048ec4a7e52fffa9a70f99be9830e94289756",
+      "textHash": "75f69396",
+      "reconstructedSourceSha256": "de553e760d781cc5cc0f42d465f564a13e1daf877a0df644f85239444dc007ac",
+      "words": 192,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine pairs checked, including colophon. Fixed incomplete English colophon and erroneous 27:31 citation, exact Levitical wall distinction and alternate conceptual reason for the dedicated-field rule.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "incorrect verse citation",
+          "status": "draft-correction",
+          "heAnchor": "כשדה החרם לכהן תהיה אחוזתו (ויקרא כז,כא)",
+          "before": "(Leviticus 27:31)",
+          "after": "(Leviticus 27:21)",
+          "heSha256": "fb15a44fdc58df09f873b405316e939ebcd1709d2aacde2bcff8eac1b6086fa7",
+          "enSha256": "1fd003760c9433e1f92a13c181c80e7c93687ac1d9491ee5bf529e4065abc707",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "incomplete paired colophon",
+          "status": "draft-correction",
+          "heAnchor": "הדרן עלך המוכר שדהו וסליקא לן מסכת ערכין",
+          "before": "We will return to you, “One who sold his field”...",
+          "after": "We shall return to you, One Who Sold His Field; tractate Arakhin is complete.",
+          "heSha256": "51d1ac14b00d638cd81a6fccac63b4fe1ed78de9fe394f2acf482e740e4cf473",
+          "enSha256": "5d6814b0023f4937389baafac8034396a6b6e9369acb617fc1dd03826b374f53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
