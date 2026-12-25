@@ -40,7 +40,7 @@ const PAGES = [
   ['home', '/'],
   ['daf reader', '/gemara.html?tractate=Berakhot&daf=2a'],
   ['book reader', '/book.html?name=Bereishit&category=Tanach&ref=1'],
-  ['Daf Yomi', '/daf-yomi.html'],
+  ['Daily Learning', '/limud-yomi.html'],
   ['notes', '/notes.html'],
   ['about', '/about.html'],
   ['glossary', '/glossary.html'],

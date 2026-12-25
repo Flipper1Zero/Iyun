@@ -221,8 +221,6 @@ jobs:
         run: npm run test:calendar
       - name: Saved daily learning calendar (unbroken run, tractate order)
         run: npm run test:calendar-snapshot
-      - name: Zmanim match published sunrise and sunset times
-        run: npm run test:zmanim
       - name: Verb forms are matched to their roots by spelling rules
         run: npm run test:lexicon-roots
       - name: The saved-words list keeps, dedupes and exports safely
@@ -643,8 +641,6 @@ jobs:
         run: npm run test:compare
       - name: Dictionary builder + tap-a-word card (fixtures only)
         run: npm run test:lexicon
-      - name: Daf Yomi page
-        run: npm run test:dafyomi
       - name: Limud Yomi page (every daily cycle)
         run: npm run test:limudyomi
       - name: Shiur rooms, questions, assignments and the teacher pointer

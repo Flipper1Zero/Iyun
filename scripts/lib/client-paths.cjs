@@ -8,7 +8,6 @@ const styleFiles = Object.freeze([
   'common.css',
   'compare.css',
   'cosmos.css',
-  'daf-yomi.css',
   'embed.css',
   'flowchart.css',
   'gemara.css',
@@ -42,7 +41,6 @@ const pageFiles = Object.freeze([
   'chiddush.html',
   'compare.html',
   'contact.html',
-  'daf-yomi.html',
   'flowchart.html',
   'gemara.html',
   'glossary.html',
@@ -109,8 +107,6 @@ const jsFiles = Object.freeze([
   'daf-palette.js',
   'daf-print.js',
   'daf-search.js',
-  'daf-yomi.js',
-  'daf-zmanim.js',
   'data.js',
   'embed.js',
   'en-typography.js',
@@ -191,7 +187,6 @@ const jsFiles = Object.freeze([
   'worksheet-page.js',
   'worksheet.js',
   'write.js',
-  'zmanim.js',
 ]);
 
 // keep published paths flat, b/c installed readers and cached offline packs use these urls

@@ -120,6 +120,20 @@ try {
   ok('on a phone nothing overflows sideways', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   ok('on a phone the list is one column', await p2.$$eval('#ldGroups .ly-sec:first-child .ly-row', (rs) => rs[1].offsetTop >= rs[0].offsetTop + rs[0].offsetHeight - 1));
   await ctx2.close();
+  // the older daf yomi page is gone, and nothing on the site still points at it
+  ok('the old Daf Yomi page answers 404', (await fetch(BASE + '/daf-yomi.html')).status === 404);
+  const left = ['src/pages', 'src/js', 'worker', 'sitemap.xml', 'sw.js'].flatMap((d) => (fs.statSync(path.join(root, d)).isDirectory() ? fs.readdirSync(path.join(root, d)).map((f) => d + '/' + f) : [d])).filter((f) => /\.(html|js|xml)$/.test(f) && /daf-(yomi|zmanim)\.(html|js|css)|shnayimMikra/.test(fs.readFileSync(path.join(root, f), 'utf8')));
+  ok('no page, script or listing names it', left.length === 0, left.join(', '));
+  const ctxNav = await browser.newContext({ serviceWorkers: 'block' });
+  const pNav = await ctxNav.newPage();
+  await pNav.goto(BASE + '/index.html');
+  ok('the daily learning section links to the current daf', (await pNav.getAttribute('#todayDaf', 'href')).includes('.html') && (await pNav.textContent('#todayDaf')).includes('Daf Yomi'));
+  ok('the header menu stays short and does not repeat the daily learning links', (await pNav.$$eval('.iy-head a[href="limud-yomi.html"], .iy-head a[href="chavruta.html"]', (a) => a.length)) === 0);
+  for (const f of ['about', 'notes', 'chavruta', 'privacy', 'terms', 'review']) {
+    await pNav.goto(BASE + '/' + f + '.html');
+    ok(f + ' page has the site header with the Library link', (await pNav.$$eval('header a[href="index.html#library"]', (a) => a.length)) >= 1);
+  }
+  await ctxNav.close();
   // on the hebrew interface the english counts and dates keep their word order: the number is to the left of its word
   const ctxHe = await browser.newContext({ serviceWorkers: 'block' });
   const pHe = await ctxHe.newPage();

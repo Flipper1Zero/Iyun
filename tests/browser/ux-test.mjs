@@ -81,7 +81,7 @@ try {
     ['home', '/'],
     ['daf reader', DAF],
     ['book reader', '/book.html?name=Genesis&category=Tanakh&ref=41'],
-    ['Daf Yomi', '/daf-yomi.html'],
+    ['Daily Learning', '/limud-yomi.html'],
     ['notes', '/notes.html'],
     ['about', '/about.html'],
     ['verb practice', '/verbs.html'],
@@ -428,27 +428,6 @@ try {
     ok('Compare is the swap arrows, not two page panels', /M4 8h14/.test(cmp), cmp);
     await ctx.close();
   }
-  {
-    const { page, ctx } = await open('/daf-yomi.html', 390, 844);
-    await page.waitForSelector('#dyBehindList li');
-    const r = await page.evaluate(() => {
-      const hol = document.querySelector('#dyBehindList .dy-hol');
-      if (!hol) return { none: true };
-      const a = hol.parentElement.querySelector('a').getBoundingClientRect(),
-        h = hol.getBoundingClientRect();
-      return {
-        content: getComputedStyle(hol, '::before').content,
-        below: h.top >= a.bottom - 2,
-        aligned: Math.abs(h.left - a.left) < 14,
-      };
-    });
-    ok(
-      'a holiday note under a missed daf sits under it, with no stray dot',
-      r.none || (r.content === 'none' && r.below && r.aligned),
-      JSON.stringify(r)
-    );
-    await ctx.close();
-  }
 
   console.log('Share on the daf reader');
   {
@@ -534,11 +513,11 @@ try {
         for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
       }).observe({ type: 'layout-shift', buffered: true });
     });
-    await page.goto(BASE + '/daf-yomi.html');
-    await page.waitForSelector('#dyToday:not([hidden])');
+    await page.goto(BASE + '/limud-yomi.html');
+    await page.waitForSelector('.ly-row');
     await page.waitForTimeout(1200);
     const cls = await page.evaluate(() => window.__cls);
-    ok('the Daf Yomi page does not jump while its calendar loads', cls < 0.1, cls.toFixed(3));
+    ok('the Daily Learning page does not jump while its calendar loads', cls < 0.1, cls.toFixed(3));
     await ctx.close();
     const g = await open(DAF, 390, 844);
     const pre = await g.page.$$eval('link[rel=preload][as=font]', (a) => a.length);
