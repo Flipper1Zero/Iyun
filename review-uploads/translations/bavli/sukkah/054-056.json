@@ -1,0 +1,225 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "d8b902c455d9d504f3fab78965278a60d8bfbc707e30f27b86723c2973e7ff94",
+      "proposedDraftSha256": "5d3792c717ec5188334bd7c2d64f168ecb4588ce167a107e80197f912f94d19f",
+      "textHash": "72e5ee62",
+      "reconstructedSourceSha256": "dfe5f82f687821164f677b9505a86b7d08d5849cec88a4a97e0357b8b1c3e44d",
+      "words": 277,
+      "rangeCount": 26,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 paired segments reviewed; main opening wrongly named Mishnah rather than Rav Kahana, altar/gate reasoning corrected, argument and source boundaries restored. Fix English offerings-versus-blasts counting.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "counted unit substitution",
+          "status": "draft-correction",
+          "heAnchor": "דבצרי טובא",
+          "before": "the number of offerings on Shabbat during the Festival does not exceed forty-eight",
+          "after": "the number of trumpet blasts on Shabbat during the Festival does not exceed forty-eight",
+          "heSha256": "b1b36202ec04b4de9308831a26342dd7a95aae4f15d47b4313f18096beea27de",
+          "enSha256": "47987c60aa8220ccacff94842f48eaded713bf03829cda45fe1d71ca30474608",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "4279471b2b522100b24875a11e2559a121dc49df8fe9205166ebb1a8bac48735",
+      "proposedDraftSha256": "7a0ac72186dde472f29ab0130d7c9720bc6cb1bb8e3ef1dfba4991b92b46fdad",
+      "textHash": "4b8984df",
+      "reconstructedSourceSha256": "4dcc76dcd0e2480cfc7c51f5109cee47f7d045ebcd568331cae8ece2a402f056",
+      "words": 305,
+      "rangeCount": 22,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs read. Corrected question-answer split for both the calendar and New Moon sequence, fixed exact four/five weekday shift not an upper bound. No additional substantial English error confirmed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "English typo",
+          "status": "draft-correction",
+          "heAnchor": "מימיהם של כת שלישית",
+          "before": "never in the all the days of the third shift",
+          "after": "never in all the days of the third shift",
+          "heSha256": "712f233fa8df95ffae4ff7b216941a70fc571490c6d4c23179ab4325e6cdbd9e",
+          "enSha256": "87e34916d4b42b719646afaa687e7550ccc43e28450be0aee310ebc5819f083f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "67c2d47d52f6fec2619f2c7d185a7746742d23590399c151703da8c94bc7ee7e",
+      "proposedDraftSha256": "59c8ace91f12c3c516c08419805d71e71144022f1fd1c8077954f62c1c2e95bd",
+      "textHash": "6728ecc7",
+      "reconstructedSourceSha256": "e01b819ad2204c0e4acf1a438665fa3419cea027f7ddbba0e7420b9002604547",
+      "words": 236,
+      "rangeCount": 29,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 paired segments read. Fixed direction of Rava bar Shmuel’s hypothetical and refutation, explicit mnemonic alternatives, two parallel reinterpretations of Rabbi Aha, and Diaspora practice.",
+      "translationIssues": []
+    },
+    "55b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "f600d7ed52dd080c0fb56aad42794ed601fb41c132eb8ff31c1ce713473f1626",
+      "proposedDraftSha256": "6f35858b8bab57fad7d095ebbce79698909a58ce641317ae3f35d9bbdd900cff",
+      "textHash": "9bbc3c1f",
+      "reconstructedSourceSha256": "0b970c11e9cc9ee6623e611ce2f4ed880d85e41ce36507d406ada13399650403",
+      "words": 310,
+      "rangeCount": 34,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 paired segments and all Mishnah/gemara ranges. Partitioned priestly assignment by date; corrected two watches’ eligibility, eighth-day distinction, sacrificial fats vs shareable priestly portions. Two explicit textual variants remain editorial, not guessed corrections.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "different speaker across Hebrew editions",
+          "status": "note-not-correction",
+          "heEvidence": "Exact main Wikisource reads א״ר אליעזר, merged vocalized witness has אֶלְעָזָר. Preserve both variant witnesses.",
+          "proposedNote": "Do not silently overwrite the printed name; require editorial resolution.",
+          "heSha256": "dd7c9c503b744e8d49b047bcf0e7662b9fa4bccdd46bf330cc8c434f50c3e153",
+          "enSha256": "74ab51d2aa3844115dd376db17376e4da85f3a742984f66f944cc6bd2a35bc1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "variant term for nations",
+          "status": "note-not-correction",
+          "heEvidence": "Main printed text uses לעובדי כוכבים; merged vocalized source reads לגויים. The English follows the latter.",
+          "proposedNote": "Mark edition difference rather than an English fault.",
+          "heSha256": "8ee291916ec17926e1dc75b71511af4d51a739f1e266aaa23a6c0bf3cf42fe23",
+          "enSha256": "165e150a2cb750cc4b31ea8ad7dc4b2c7bc1d438c71030f8407ffdcf3c47f20b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "English grammar",
+          "status": "draft-correction",
+          "heAnchor": "שתי משמרות דלא שלשו בפרים",
+          "before": "Only two of the twenty-four watches sacrifices two bulls",
+          "after": "Only two of the twenty-four watches sacrifice two bulls",
+          "heSha256": "a543c2bf54aeded064ade67f0128f70f30bc783926447d134ba7662eafef4e95",
+          "enSha256": "823f5a113cf7b9528ca89b90632badca4a644465f02f5e2f42b44c8275199d02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "5179c43c484d8aac57a939a49337deaddf641ce1ae0e9ed398987f050a2dec82",
+      "proposedDraftSha256": "0dfb3b54abb20020a5fdbbea96a4fe1802f3d721715707aabea3f4701e8b1aad",
+      "textHash": "0ff31325",
+      "reconstructedSourceSha256": "aa8c0d11f78851bb29a6b0a35648b362c028efcd0ee87bcf150f3355ee2e4efe",
+      "words": 467,
+      "rangeCount": 39,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 19 paired segments incl. 12–13 independently, restored the rejected and accepted authorities in blessing order, the distinct allocations and the reasoning for adjoining festival watches. Removed unsupported baking-on-Shabbat explanatory phrase.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "unsupported and inaccurate explanatory chronology",
+          "status": "draft-correction",
+          "heAnchor": "אלא לחם הפנים",
+          "before": "the shewbread that was not part of the service this Shabbat, as it was baked the previous Shabbat.",
+          "after": "the showbread distributed on this Shabbat, rather than portions of offerings whose service confers a share.",
+          "heSha256": "c9a2316a1cd3a6f1c27cb8e2819c4fe221a02ac34f075d06fd41680ecbfdc5fe",
+          "enSha256": "af7176dfd8da420ae7c822019f021dafd13dc43cc128e7ce57b4ccb4e8f7d1c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "862202b6ac6dacf7c7bd8313637e31c1a44c8df95950b2ce994076038fa18091",
+      "proposedDraftSha256": "6f5abe04b36bdd8e1fd2a7d986e379b6d71962bd93977b34675cfa3705171505",
+      "textHash": "2cbf5b03",
+      "reconstructedSourceSha256": "f95f075437a192bface26f6d31c1b3bf2197b27c3c146038263e871ff68ecc27",
+      "words": 267,
+      "rangeCount": 27,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all eight paired segments and final Hebrew colophon. Corrected Rav Yehuda’s assertion from lottery to hides, precise back-and-forth about division, father versus whole-watch objection in Bilga argument, and identified main-vs-witness role labels.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "wrong speaker title",
+          "status": "draft-correction",
+          "heAnchor": "רב יהודה",
+          "before": "mentioned by Rabbi Yehuda",
+          "after": "asserted by Rav Yehuda",
+          "heSha256": "3563f53cccaee0ab8b38a9d182af0a870f2465cdff0e06bb1883c7327151ed7d",
+          "enSha256": "2f6a4f6f31ae0f9945addaf13fda45b82b4c572fb6daaf3f3a6befa12b3acef5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "collapsed two objections",
+          "status": "draft-correction",
+          "heAnchor": "משום ברתיה קנסינן ליה לדידיה",
+          "before": "do we penalize the entire watch of Bilga because of his daughter?",
+          "after": "do we penalize Bilga himself because of his daughter?",
+          "heSha256": "5d1fc60a81731bdc054b9fe8f734afcae3a6a6a708aa9813cb67b8367e86103d",
+          "enSha256": "a9a7d5aa25943e0280e9c910f64a0469262c89984d20489c30940626210a97d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sukkah 56b, final merged Hebrew leaf; g260–g266",
+        "source": "הדרן עלך החליל וסליקא לה מסכת סוכה",
+        "translationDraft": "We shall return to you, HaHalil (The Flute), and tractate Sukkah is completed.",
+        "sourceClassification": "traditional colophon, not missing Gemara reasoning",
+        "sourceSha256": "a3b28985d514c7189166909082c26ea83ff6b8ff1e0d450822c3f760772255c2"
+      }
+    }
+  }
+}
