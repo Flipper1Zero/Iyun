@@ -1,0 +1,381 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b9370bb5e7052e9ab2e15ef6d0eb766a96c3a8c032afd93c3bf570719ef54685",
+      "proposedDraftSha256": "da5b3c8fbd5df71358cc7081fcda2540b5190318eb29af2bd8f9bc6edb91eccf",
+      "textHash": "e408f58e",
+      "reconstructedSourceSha256": "d5d93a00cca37e7f73656d0ff9a98502192852650df0171014a7050d264593ec",
+      "words": 375,
+      "rangeCount": 28,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 source pairs and ranges: direct versus contingent transfers, Rabba and Abaye on each recipient, death exception, unresolved difficulty, rationale for each baraita clause and heir question.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "source-type",
+          "status": "draft-correction",
+          "heAnchor": "לאביי ... איצטריכא ליה",
+          "before": "necessary for the mishna",
+          "after": "necessary for the baraita",
+          "heSha256": "116eb8b86607374d6911bb7533862083b42264a34d23540b2e536397f35fcc5e",
+          "enSha256": "24f3762e4a98aebdc1e8a0d6d926e7ea0e367ed2170ace59305e31890579f7cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דאמרי קני על מנת להקנות",
+          "before": "one of the first two who did not establish an eiruv",
+          "after": "one of the two intended recipients who did not establish an eiruv",
+          "heSha256": "5ca3ea4b1fb90a2bab6bd7374acab2b7e78821770cc1be2239acd9d0e3261ad2",
+          "enSha256": "7001b41ff56fdc5510d83a080ee44124ae6da35b41fc52c4d8bdff0cd2a83d7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d2cac404176bf5f79c648780c9c864b47a39eb5172ab072ddb3150c389e9a54f",
+      "proposedDraftSha256": "0442bfb0e32f2667080b1bec4064a7c504a4b2417dc6fe5c713e89393f1dda3b",
+      "textHash": "99a1b606",
+      "reconstructedSourceSha256": "91b60d78ecbf6a59f55260ebfddb0a336e64d8afc4df0f1509770e675e4699df",
+      "words": 176,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: heir’s legal capacity, Rav Nahman versus Shmuel’s school, Shabbat status principle and exceptions, inherited residence timing and next proof from ownerless convert property.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "משחשיכה אוסר ... אמאי אוסר ניבטיל",
+          "before": "first case discussed in the baraita",
+          "after": "second case, where the outsider’s rights pass to a courtyard resident after nightfall",
+          "heSha256": "8ac55b598ab80f0a38a3662681ca3dfd48b598f1e5e2ac4f94024c4b4330aaac",
+          "enSha256": "c810a7a3b793c06413e6334d60ea0ad8650ecf9a06f9450108554f5ff5dcd39f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "שני בתים בשני צידי רה\"ר",
+          "proposedNote": "This example concerns an eiruv that could not be established before Shabbat, not a general rejection of a new partition’s status.",
+          "heSha256": "dc55cf0b191e8142943623b5a6b1499080696a9168992cc3fa406a8b60614da2",
+          "enSha256": "c357c5d249b075ac0045ee3d1e4690b1dacd0e9039cc115eb0e2194615c362ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1712e0a84ac61f23ffc094b0673f9685fbbe65e2d737291864dbea27e26d12a4",
+      "proposedDraftSha256": "99bf2d05f44a5ac7e80cb7497cff7b187a99dd37ac80ad6ef447cdcf3682c6be",
+      "textHash": "7bd3c0f0",
+      "reconstructedSourceSha256": "19574472e068f467cda7bcded0edd116f782c6ca3ab4efa954539be2ffc50b67",
+      "words": 349,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: death vs acquiring ownerless property, both Rav Pappa readings, heir’s prohibition until renunciation, Rabbi Yohanan and Beit Shammai, Ulla rejected, wine and oil partnerships and Rabbi Shimon’s two-alley analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "timing-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מבעוד יום ... משחשיכה",
+          "proposedNote": "The temporal distinction inherited from 70b concerns the convert’s death, not merely the acquisition time; the next paragraphs unpack both variables.",
+          "heSha256": "d31e69def4104bb6e2ae552c77c849a82632986ba1df42f0f5c25b66f9cef3be",
+          "enSha256": "18429c8508edeb8ff1cc2e5f1654c56afe339b08a339a5fe1dcb194eec033ec9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "tentative-explanation",
+          "status": "note-not-correction",
+          "heEvidence": "מאי טעמא דבית הלל ... אלא",
+          "proposedNote": "Ulla’s retroactivity analogy is rejected by Abaye; do not teach it as the final basis of Beit Hillel’s rule.",
+          "heSha256": "5973478ccf41f61c630dff787f046697eafe50c5f5c7aad47fe18302ecda679e",
+          "enSha256": "caf3848f6b78fdd54b15f06b1216c8d88a314e5e092a92ddf192be8d824b5fa1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "84db0ecd6442a5b727d626102d0a2f8fe786cff3582c1b9025c1994576d16f70",
+      "proposedDraftSha256": "06a425bf44f1af99c253d0cf6807e52b61546ff257df3458620325aa1ed108cc",
+      "textHash": "bce91922",
+      "reconstructedSourceSha256": "8a44af85e9e73eee4ab60f25252efa04f52644f905bef0b47daed899b040000b",
+      "words": 219,
+      "rangeCount": 16,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: wine/oil connection in purity, explicit pouring vs joint barrel and retroactive selection, substitution of merger for eiruv, two rulings and objection, Rabbi Meir’s educational rationale and first bread/wine interpretation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "purity-terminology",
+          "status": "draft-correction",
+          "heAnchor": "שניהן חיבורין זה לזה",
+          "before": "the wine is also ritually impure",
+          "after": "the wine too is disqualified as teruma by the immersed person’s contact",
+          "heSha256": "6be809e72e1a12c9b12aa50af76776e7cee923bef8207778ee977a57ec18280f",
+          "enSha256": "b2a3ab380888deac847c9f69b2a0eab6a1ba78aa2d6a74d234b3b92cbd102c4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "interpretive-note",
+          "status": "note-not-correction",
+          "heEvidence": "לא עבדינן כתרי חומרי בעירובין",
+          "proposedNote": "The two stringent rulings are associated with distinct tannaim; the clause does not establish a categorical prohibition on combining any two eiruv stringencies.",
+          "heSha256": "ad21e72febbdc04c30730f68df1e77d197093aaf34ca0f268686848fac232b87",
+          "enSha256": "70012a3a35f74ba61ef942195a306cc5ef09f112d3319959dcf06f6db7fc89fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ffc2aca1d52d7cb59a224da9afd06fa46e0f1bcf034769f401af46207e6361e8",
+      "proposedDraftSha256": "d2bc85a635b91dfac079e17ed055446872fe63af6fa136f8ada12c3d0517e0f0",
+      "textHash": "5554a7f9",
+      "reconstructedSourceSha256": "56db350f208ee6a28c15b60cec1936417981dd150e94dae72c7bf9f1318657ba",
+      "words": 160,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 pairs: alternate wine/bread interpretation, Rav Giddel’s bread answer, three degrees of following Rabbi Meir, five groups in hall, Rav Nahman’s variants and ceiling-reaching dispute.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "material-note",
+          "status": "note-not-correction",
+          "heEvidence": "מחיצה עשרה",
+          "proposedNote": "The stated measurement is ten handbreadths; sturdiness is explanatory rather than an independently stated test.",
+          "heSha256": "fcb11468445ad65832ae9379d06de5bbcc9f3706f16dc9b4a0ca05c60856eb5e",
+          "enSha256": "5acbcfef0811558f1d917c7d413aa4e0a1c807057f4e04fd71291eb0fbd68a6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "574f189ff0bd8cd7222dc199599a2803925d3fb606c93033a3dd99361cf5a461",
+      "proposedDraftSha256": "f37c0427d51a5d8a8ba67661125c1ad4c12beb77c5686e52a1ef137e691ed83f",
+      "textHash": "ccedf2ec",
+      "reconstructedSourceSha256": "31650dcb7a1fd4f97c2be903e789d4221c6c44fcc9c109f3171e90725f64b6dd",
+      "words": 363,
+      "rangeCount": 25,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: baraita refutes first ceiling and peg versions, emphasis of leniency, Rav’s ruling, two location versions and pooled contributions, brothers who receive provisions, dwelling versus storage and Rav’s next ruling.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "inference-note",
+          "status": "note-not-correction",
+          "heEvidence": "שמע מינה מקום לינה גורם",
+          "proposedNote": "The inference from the brothers’ separate sleeping quarters is challenged, not the final criterion of residence.",
+          "heSha256": "7d52560a59ebb6d8aa1703395e8f3afd7bce094aca16e864ff239ccece84bc17",
+          "enSha256": "2eefb5999c4859507499b312273ff42fefb72ca5ec78c21b551bd932d76453a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "source-specific-note",
+          "status": "note-not-correction",
+          "heEvidence": "שהיו לו חמש חצרות באושא",
+          "proposedNote": "The phrase means five courtyards in Usha; the supplied account of one actual residence explains the subsequent distinction rather than an explicit biographical detail.",
+          "heSha256": "c52ef4b8e1a59d6cb5c3888e841f433bf584c17bfa51abeb544f1ef7e317fd1b",
+          "enSha256": "52e90a28f653085457b8f6b3f709a64cb05fe97a80109e9ea16ee61eb9f78589",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "420443f440fc5d500dd6eab263cab15ad54c68252817cfc5162fa82fb26671c3",
+      "proposedDraftSha256": "e74ad4d080e5e6268e8d6fed20b23c12b829ecb790bc2715fa229a62f199d0ad",
+      "textHash": "924eb856",
+      "reconstructedSourceSha256": "175285f23f1a1abe110e66f05c54afe40a97b35f025009027bb1992f8a4dc948",
+      "words": 415,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: meal vs sleep, preference defense, Rav Yosef recalled teaching, dependents, Daniel proof and teacher-student examples, pooled eiruv, school Shabbat-limit, alley status and five courtyards.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "source-reference",
+          "status": "draft-correction",
+          "heAnchor": "כדאמרן",
+          "before": "as we stated it above the mishna",
+          "after": "as discussed earlier",
+          "heSha256": "0a51f574dd991890aeb923a89e9ca7f5c1f7c9470397006be443c46f0a194299",
+          "enSha256": "6366dae6eb6730114e305ba0c5e8db3658079881eda5c5ea03034ae03bd605af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "domain-reference",
+          "status": "draft-correction",
+          "heAnchor": "דמגו דהני אסרי הני נמי אסרי",
+          "before": "to carry in the other courtyard",
+          "after": "to carry in their shared courtyard",
+          "heSha256": "1accfea34626e7a04f816060d67dd2897898c1cd860e611ba1e114f90177d27a",
+          "enSha256": "337e62c2b03b89c11cac6c2f84069f583fb3757ada583774a6c20e0ca3d8530e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "בלחי וקורה",
+          "before": "through a side post and a cross beam, like one that has multiple residents",
+          "after": "by a side post or a crossbeam, as in an alley with multiple residents",
+          "heSha256": "7acedeefc679dfe9e751aad31cddb3cfe946440c3e1e7ff2df791372819c3f04",
+          "enSha256": "f10a200de710f1b8ec1153e3cb6c955194cb87648e99ad5a5c70969f86bd906a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "או אין ניתר בלחי וקורה",
+          "before": "not rendered permitted for carrying through a side post and a cross beam?",
+          "after": "not rendered permitted for carrying by a side post or a crossbeam?",
+          "heSha256": "7acedeefc679dfe9e751aad31cddb3cfe946440c3e1e7ff2df791372819c3f04",
+          "enSha256": "f10a200de710f1b8ec1153e3cb6c955194cb87648e99ad5a5c70969f86bd906a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "ניתר בלחי וקורה",
+          "before": "through a side post and a cross beam",
+          "after": "by a side post or a crossbeam",
+          "heSha256": "3c9f8f68dfacd266450bf90c4dce694a2c381a05510cb91ed01523e2bc4b3386",
+          "enSha256": "40e81a6a0599010f2e362472be069a5348d0b3798fcc94146ed3ca1c07922c4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "חמש נשים ... חמשה עבדים",
+          "proposedNote": "The passage addresses legal residence in an ancient household containing plural spouses and enslaved people; the legal discussion is descriptive historical material.",
+          "heSha256": "849d9261e4f747439625e35f4a8af7f077e1f2db5b01f4be2a7a01ea63533c7d",
+          "enSha256": "706ea01bd4b508c219922b04aac14bea11a35e711ba8b452cb48875c27315528",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "69dd0d60c2f661db6458e917f218da46cb93a9dd65449bf8b7cf0fa0423eec30",
+      "proposedDraftSha256": "756d8aab2baec1cb1e0af7034928b2e1423c913057d30d4324dbcbafd0c2bf9c",
+      "textHash": "be08f61b",
+      "reconstructedSourceSha256": "38f31154b0d098490bb648418ed8bbe0531957c09d06f81587bc27c3b6c84a35",
+      "words": 316,
+      "rangeCount": 21,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: Rabbi Meir analysis of one omitted contribution, competing textual reports, Rav Yosef’s movement theory, counterexamples, bread at table and structural rationale.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "אין מבוי ניתר בלחי וקורה",
+          "before": "through a side post and a cross beam",
+          "after": "by a side post or a crossbeam",
+          "heSha256": "23a19b51a083dcaba2fab2983c668de838b77f9e347a641bbc310217c94410ff",
+          "enSha256": "5d6fa2ef9db53a47234084fca643440fca541b8e1cc13e5544b399260b87c486",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "אין מבוי ניתר בלחי וקורה",
+          "before": "through a side post and a cross beam",
+          "after": "by a side post or a crossbeam",
+          "heSha256": "a886f8d9d2674e216bd409435d3ea8a49f44be0b6beccaaa72dc174b493c7ff5",
+          "enSha256": "aac14a89a927a59c3258db311c2a91d70ac367874b8f538b8c516afc1e3b9ad1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "tentative-explanation",
+          "status": "note-not-correction",
+          "heEvidence": "כל שיתוף שאין מכניסו ... אלא טעמא דרב",
+          "proposedNote": "The transfer-through-alley explanation is explicitly retracted below; it is not a final rule in this passage.",
+          "heSha256": "1bb93b8ad6aefa133e7d976e76dacafd05849031e4c4f23c265694125d77ccf2",
+          "enSha256": "4d8ed97a6d0e4f4ccee512f131206c0f27910a7b268e07ef25a7e1b9d81fbe12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
