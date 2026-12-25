@@ -1,6 +1,7 @@
 {
   "dapim": {
     "148a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -9,102 +10,118 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Yehuda sends his attendant Adda to bring Rabba bar bar Hana after he did not attend the lecture. Rabba bar bar Hana arrives to hear Rav Yehuda teaching the mishna’s prohibition.",
           "end": "g30",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "He cites Shmuel’s ruling permitting a fracture to be reset.",
           "end": "g42",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Yehuda had not heard the ruling even though Rav Hana and Shmuel were local Babylonian scholars. Learning it is why he says he was right to have brought Rabba bar bar Hana.",
+          "en": "Rav Yehuda exclaims that even though both authorities were Babylonian, he had not heard the ruling; he says this vindicates having Rabba bar bar Hana brought forcibly to the lecture.",
           "end": "g55",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "When Rav Avya’s hand is dislocated before Rav Yosef, he asks about two positions, and Rav Yosef forbids each. During the exchange the hand returns to its place.",
           "end": "g80",
           "start": "g56"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Yosef cites the mishna: vigorous cold-water treatment is forbidden, while ordinary washing is permitted even if it incidentally heals the limb.",
           "end": "g100",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Avya points to Shmuel’s exception allowing a fracture to be reset.",
           "end": "g117",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rav Yosef refuses to transfer the received exception for fractures to dislocation. One applies a variant ruling where it was actually transmitted.",
+          "en": "Rav Yosef rejects treating all cases as one: apply a received alternative where actually transmitted, not where none was transmitted.",
           "end": "g131",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The chapter on the barrel closes.",
           "end": "g134",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna permits asking for wine, oil or bread without saying 'loan me.' It permits leaving a cloak as security when the lender is reluctant, and gives a parallel case of procuring a Paschal lamb in Jerusalem on Shabbat, with payment settled after the Festival.",
           "end": "g181",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why distinguish “let me borrow” from “loan me”?",
           "end": "g193",
           "start": "g182"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Abaye distinguishes the usual short-term language of borrowing from loan language, which leads the lender to write down the terms.",
           "end": "g202",
           "start": "g194"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "On weekdays people use the two expressions loosely, so writing might still follow on Shabbat.",
           "end": "g221",
           "start": "g203"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Because only borrowing wording is allowed on Shabbat, its unusual use alerts the parties not to write.",
           "end": "g251",
           "start": "g222"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why need women drawing Festival water make no change from weekday practice?",
           "end": "g276",
           "start": "g252"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Abaye rejects requiring a different pitcher size: smaller means more trips, larger means a heavier load. Further proposed alterations follow on 148b.",
           "end": "g300",
           "start": "g277"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "1a891c43",
-      "version": 2
+      "version": 4
     },
     "148b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -113,180 +130,210 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rava bar Rav Hanan asks Abaye why people are not rebuked despite a mishna forbidding hand-clapping, striking a hand against one’s body, and dancing on a Festival.",
           "end": "g35",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye parallels this with Rava’s warning not to sit by an alley’s boundary post lest an object roll out and be retrieved; women are seen sitting there with their jugs, but are not rebuked.",
           "end": "g64",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It is better to leave unwitting violators unaware than turn them into deliberate violators.",
           "end": "g73",
           "start": "g65"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Some initially limit that principle to rabbinic prohibitions.",
           "end": "g80",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The Gemara rejects the rabbinic-only limitation using the Torah obligation to begin the Yom Kippur fast before nightfall. In this case too, it leaves unwitting violators alone rather than rebuking people who are expected not to heed it.",
           "end": "g103",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The bread-borrowing mishna seems to conflict with Hillel’s weekday concern about interest.",
           "end": "g138",
           "start": "g104"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The Gemara reconciles the mishna with Hillel: its case is a place with a fixed bread price; Hillel’s concern about repaying a loaf of higher value is where the price is not fixed.",
           "end": "g150",
           "start": "g139"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yosef says a Festival loan cannot be enforced in court, not that repayment is prohibited or unowed; Rabba says it can be enforced.",
           "end": "g166",
           "start": "g151"
         },
         {
-          "cat": "proof",
-          "en": "Rav Yosef fears written records; Rabba fears withholding loans needed for Festival joy.",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The two authorities give opposite reasons: Rav Yosef fears writing down the loan, and Rabba fears people will withhold loans necessary for Festival joy.",
           "end": "g193",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The mishna’s collateral seems unnecessary if the lender can later sue.",
           "end": "g228",
           "start": "g194"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "The lender may prefer collateral to appearing in court.",
           "end": "g234",
           "start": "g229"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Idi bar Avin challenges Rav Yosef with a meat debt on the first observed day of Rosh Hashana: if Elul turned out to be thirty days, the transaction was before the end of the Sabbatical Year and the debt is canceled; otherwise it is not.",
           "end": "g260",
           "start": "g235"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "In the full-Elul case the day was retroactively established as a weekday, so the lender could have sued but for the Sabbatical cancellation.",
           "end": "g266",
           "start": "g261"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The other clause says a new-year debt is not canceled; why say so if it is unclaimable anyway?",
           "end": "g290",
           "start": "g267"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "If the debtor pays voluntarily, the creditor may accept payment of the loan made after the Sabbatical Year even on the view that it cannot be enforced in court.",
           "end": "g294",
           "start": "g291"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Does that imply voluntary payment of the canceled debt is refused?",
           "end": "g301",
           "start": "g295"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "For a canceled debt the lender must explicitly state the release; payment of a debt from the new year does not require that declaration.",
           "end": "g314",
           "start": "g302"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A mishna and verse allow accepting payment when the debtor persists after hearing the release.",
           "end": "g336",
           "start": "g315"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Avya takes collateral; Rabba bar Ulla obtains it after the Festival.",
+          "en": "Rav Avya took collateral; Rabba bar Ulla resorted to a device to obtain security, explained as taking something after the Festival.",
           "end": "g345",
           "start": "g337"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yohanan permits consecrating a Paschal lamb on Shabbat and a Festival peace-offering on the Festival when the time for the obligation has arrived.",
           "end": "g356",
           "start": "g346"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The mishna’s Shabbat Paschal-lamb transaction seems to support him.",
           "end": "g377",
           "start": "g357"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "The animal may have been consecrated already, with others merely joining its registration.",
           "end": "g388",
           "start": "g378"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "But a mishna forbids initial registration on a Festival.",
           "end": "g397",
           "start": "g389"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Since these people regularly join the owner, the Gemara regards them as effectively registered for the already consecrated animal in advance.",
           "end": "g407",
           "start": "g398"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabbi Hoshaya’s shepherd case explicitly says the buyer consecrates the lamb.",
           "end": "g424",
           "start": "g408"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "The regular shepherd may have consecrated it before Shabbat.",
           "end": "g432",
           "start": "g425"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The baraita still says the buyer consecrates it.",
           "end": "g435",
           "start": "g433"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The Gemara interprets the buyer’s act as rabbinic consecration by valuation, adding to sanctity already conferred rather than starting it.",
           "end": "g438",
           "start": "g436"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rabbi Yohanan follows anonymous mishnayot, yet one forbids consecration even on a Festival.",
           "end": "g467",
           "start": "g439"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Rabbi Yohanan’s permission concerns an obligation with a fixed deadline; the anonymous mishna’s prohibition concerns obligations that can wait.",
           "end": "g480",
@@ -294,25 +341,28 @@
         },
         {
           "cat": "statement",
-          "en": "The new mishna allows counting guests and dishes from memory but not from a written list. It allows equal household lots but not large portions against small ones; a separate clause permits Festival lots for sacred foods, but not for the individual portions.",
+          "en": "The mishna as first quoted permits counting guests and dishes from memory, not writing; it appears to restrict household lots to equal portions, though 149b revises that reading. Sacred offerings may be apportioned by lot on the Festival, but not ordinary portions.",
           "end": "g519",
           "start": "g481"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "e94c4ee2",
-      "version": 2
+      "version": 4
     },
     "149a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why may guests and dishes not be read from a written list?",
           "end": "g0",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Beivai, citing the risk of erasure, and Abaye, citing the risk of reading ordinary documents, supply rival explanations.",
           "end": "g13",
@@ -350,7 +400,7 @@
         },
         {
           "cat": "answer",
-          "en": "Engraving on a tablet avoids erasure but can still resemble business writing.",
+          "en": "A third provisional distinction is an engraved tablet or notebook: the inscription is not readily erased but the surface could resemble an ordinary document. A challenge follows.",
           "end": "g103",
           "start": "g90"
         },
@@ -368,7 +418,7 @@
         },
         {
           "cat": "answer",
-          "en": "The Gemara returns to the high wall: Rabbi Aḥa permits a wall list, so Rabba’s height-independent lamp rule is subject to a tannaitic dispute.",
+          "en": "The Gemara ultimately returns to the high wall and explains that Rabba's height-independent decree is itself a tannaitic dispute, introducing the baraita in which Rabbi Aha permits a wall list.",
           "end": "g190",
           "start": "g161"
         },
@@ -397,186 +447,215 @@
           "start": "g237"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A baraita bars reading captions under images on Shabbat and looking at idolatrous images even on weekdays.",
           "end": "g293",
           "start": "g270"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How does the cited verse support the image prohibition?",
           "end": "g296",
           "start": "g294"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Hanin reads it as a warning not to turn one’s mind away from God.",
           "end": "g303",
           "start": "g297"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why are family lots permitted but lots with other people restricted?",
           "end": "g319",
           "start": "g304"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Yehuda reports Shmuel: exacting dining partners risk measuring, weighing, counting, and—on a Festival—lending and repaying.",
           "end": "g345",
           "start": "g320"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "22908254",
-      "version": 2
+      "version": 4
     },
     "149b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Beit Hillel adds the risk of interest when portions are exchanged without pricing.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "If all these concerns apply, why does the Mishnah permit drawing lots with one’s children and household?",
           "end": "g12",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Yehuda cites Rav’s allowance for a household loan that teaches what interest feels like; the money in the comparison remains the householder’s.",
           "end": "g34",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why not also permit unequal portions in household lots?",
           "end": "g42",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Gemara fills in the Mishnah: unequal portions are allowed within one’s family under Rav’s reasoning, but not for others, for whom an unequal lot is prohibited as gambling even on a weekday under Shmuel.",
           "end": "g94",
           "start": "g43"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What does the mishna mean by lots for offerings but not portions?",
           "end": "g103",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yaakov, the son of Yaakov’s daughter, says the restriction is on drawing lots for weekday portions on a Festival.",
           "end": "g115",
           "start": "g104"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why was that obvious limit worth stating?",
           "end": "g116",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The inference from Hosea might suggest permitting even weekday portions to avoid priestly quarrels; the Mishnah rejects the exception.",
           "end": "g131",
           "start": "g117"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yaakov, the son of Yaakov’s daughter, says that someone through whom another is punished is not brought into God’s precinct.",
           "end": "g147",
           "start": "g132"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "First proposed source: Micaiah’s vision introduces a spirit that offers to entice Ahab.",
           "end": "g195",
           "start": "g148"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rabbi Yoḥanan identifies Naboth’s spirit; Rav reads the command to go out as departure from God’s precinct.",
           "end": "g210",
           "start": "g196"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Perhaps the spirit had to leave because it advocated a lie, not because it brought on another’s punishment.",
           "end": "g222",
           "start": "g211"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A verse about shame is proposed as another source, assigning its figures to Nebuchadnezzar and Zedekiah.",
           "end": "g243",
           "start": "g223"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "The Gemara objects: the whole verse addresses Nebuchadnezzar, and righteous Zedekiah did not bring on the threatened wrong.",
+          "en": "The Gemara rejects the proposed Zedekiah proof twice: the verse is all about Nebuchadnezzar, and righteous Zedekiah had no responsibility for Nebuchadnezzar's threatened abuse. Rav's statement about the wicked man's attempt follows.",
           "end": "g271",
           "start": "g244"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Proverbs calls punishment by a righteous person “not good,” which is linked to evil not dwelling with God.",
           "end": "g304",
           "start": "g272"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How do we know the mishna’s word ḥalashim means lots?",
           "end": "g314",
           "start": "g305"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rabba bar Rav Huna takes ḥolesh as casting lots, in an aggadic portrayal of Nebuchadnezzar’s abuse of captive kings.",
           "end": "g359",
           "start": "g315"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rabbi Yoḥanan distinguishes the captive kings’ respite from a separate teaching about the absence of laughter in Nebuchadnezzar’s lifetime.",
+          "en": "Rabbi Yohanan says the captive kings were relieved from their ruler's sexual coercion, and further teaches that no creature laughed during that wicked ruler's lifetime, based on Isaiah 14:7.",
           "end": "g393",
           "start": "g360"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Yitzḥak cites Rabbi Yoḥanan’s warning concerning the ruins of Nebuchadnezzar’s house.",
           "end": "g414",
           "start": "g394"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda cites Rav’s aggadic reading of Nebuchadnezzar’s humiliation when he sought to abuse Zedekiah; the numerical reading of arel expresses that punishment.",
           "end": "g449",
           "start": "g415"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yehuda cites Rav: those in Gehenna wonder whether Nebuchadnezzar comes to rule or to share their fate, and a heavenly voice answers.",
           "end": "g495",
           "start": "g450"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A further interpretation of the king of Babylonia begins and continues on the next daf.",
           "end": "g512",
           "start": "g496"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "744c0dc4",
-      "version": 2
+      "version": 4
     },
     "150a": {
       "ranges": [
