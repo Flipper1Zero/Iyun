@@ -1,0 +1,86 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "c3dad19b5eb0ded0bec5bbfe42717a0ed1810576714db365ec4d14d56fdb679d",
+      "proposedDraftSha256": "daf9bda5d32ab9e7abec4ac90e0873925d3a2e5b324f1a93a03e9df236d87d84",
+      "textHash": "629cf48f",
+      "reconstructedSourceSha256": "d307767dedf41980acc67dc4c452a1099540c1fed1a28d377b0fea342375cd17",
+      "words": 449,
+      "rangeCount": 37,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 paired segments read. Split Mishnah restrictions, separated response to Rabbi Yehuda from proof of Rabbi Elazar, restored a fortiori rationale and age-specific proofs. One English grammar correction.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "double negative grammar",
+          "status": "draft-correction",
+          "heAnchor": "אין מעמידים מהם לא מלך ולא כהן גדול",
+          "before": "One may not appoint from among those who have these professions neither a king nor a High Priest.",
+          "after": "Neither a king nor a High Priest may be appointed from among those who practice these professions.",
+          "heSha256": "433a42299ff00abd8dfc7a88bddedb5b5969ce46cf3a2227648c82d05d4f7203",
+          "enSha256": "292dfa6e7e353353233d1f619d98daac39fcfcfa28aefb410b2ae36b9079855c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "82b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "a78ddb5ac12e76c34377dcfb39cbafeaa7605c8775f24f8aaf63bdb17323ebdc",
+      "proposedDraftSha256": "32feef62b01aa7e55487d1db4d1ef72f835af2ef157d8b8a128e6b6411f7d01a",
+      "textHash": "4e576263",
+      "reconstructedSourceSha256": "71d4254ed7f3976ef0ddaf6ba17d8159f332ce3fb83e1eb9e97ede116431561b",
+      "words": 250,
+      "rangeCount": 20,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All five paired segments plus colophon read; restored attribution and premise/conclusion structure, historical framing and youth question boundary. Identified a missing verse clause in English and supplied fresh wording.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "missing Hebrew verse clause",
+          "status": "draft-correction",
+          "heAnchor": "יעלו אבר כנשרים",
+          "before": "shall renew their strength” (Isaiah 40:31)",
+          "after": "shall gain new strength; they shall soar with wings like eagles” (Isaiah 40:31)",
+          "heSha256": "20213f630c7f4fc0983ba0dae251cafc82fc2cee771ef6deea42067e64350ad8",
+          "enSha256": "113c48e6dadaeb9fce165151b6c66ae6c321ebb09f499b9ae625256f3af3e9cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Kiddushin 82b, final merged Hebrew leaf; g243–g249",
+        "source": "הדרן עלך עשרה יוחסין וסליקא מסכת קידושין",
+        "translationDraft": "We shall return to you, Asarah Yuhasin (Ten Genealogies), and tractate Kiddushin is completed.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "061e60a12a9740b5e349bf82a051953ffb1962eb6e87315b8f2b6b731c22603a"
+      }
+    }
+  }
+}
