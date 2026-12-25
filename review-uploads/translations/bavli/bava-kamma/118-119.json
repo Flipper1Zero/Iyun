@@ -1,0 +1,131 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "118a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "0f30377b86003f245867ea3e3c6cd0631f43cbd42261e8a58316922e1f2a2769",
+      "proposedDraftSha256": "fd8fb1e18244eff4b8ee8cbfb80a7e723fd18d38c7fb4298547a3b413a685e02",
+      "textHash": "0aa9e6e6",
+      "reconstructedSourceSha256": "a6cd1e01e73b5f97e1ee2cfad746d035023b0b3d8215f3fc95da418a5adb42fc",
+      "words": 320,
+      "rangeCount": 24,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs read. Confirmed against 117b that Rabbi Elazar includes land (only documents excluded) and therefore acquires the cow; English’s added “not” reverses that premise. Corrected forced return versus demand, no claimant answer, Heaven obligation distinction and all four flock-count views.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "reversed legal inclusion",
+          "status": "draft-correction",
+          "heAnchor": "דרבי אלעזר לטעמיה",
+          "before": "land is included in the category of items that are not subject to the halakhot of robbery",
+          "after": "stolen land is included in the laws governing robbery",
+          "heSha256": "a0501b19b641a9c8fb88faa6e03d182350a7141dc1aafd130afaebb9e352d5d8",
+          "enSha256": "028d224ae210dee7620ceb9ed54bac247dca1af8e8574aef8bcba25243a62990",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "118b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "fc39360e79a0ca063bc9e6d94359d3c2be83dc58ea71d862f17d1a5da5c2d12b",
+      "proposedDraftSha256": "a749fa9eb522a169e690295a93d73ca728d960fd3294e39092008dc5e285a4bd",
+      "textHash": "3a2427f0",
+      "reconstructedSourceSha256": "fdb52bd3547855db0799c87f5fd64e13be2a032251fb1e0cc1f068eaa913b40f",
+      "words": 507,
+      "rangeCount": 36,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs read. Restored reason for extra supervision, owner/thief roles and count objection, distinctive markings, three different proposed resolutions of counting, and robust-versus-frail distinction rather than domestic-versus-wild. No definite English correction.",
+      "translationIssues": []
+    },
+    "119a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "eb166e190e182e1a7a93d5faefaeb945b1e7b302b80d67779cb3397bcbb599ad",
+      "proposedDraftSha256": "7ba39c7f60075ce36415ce8d968848ccf3b5a52708c13a531e5478fd087045d8",
+      "textHash": "186b1fac",
+      "reconstructedSourceSha256": "f9353ff2d4e765e583ecc83982aa45b590370ce657241d4ca0a6732322b1d58c",
+      "words": 591,
+      "rangeCount": 46,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 paired segments read. Fixed attendant not broker, informer property as separate discussion, noted disputed wording and two distinct interpretations, clarified successive moral exegeses and item ownership.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "speaker variant and internal inconsistency",
+          "status": "note-not-correction",
+          "heEvidence": "Main printed Hebrew has רב זבין; vocalized witness רָבָא זָבֵין. The English introduces Rava but then “Rav said to him.”",
+          "proposedNote": "Resolve the name editorially, do not silently choose a source variant.",
+          "heSha256": "987720ad39c8ce8cf3da8c15ca197dcc3661b1679e6559f62dc3c2bf05bb5eb7",
+          "enSha256": "6ce5639068f79df73f367ba693a752376bb2227527436b68ef75a287af10d550",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "edition variant changes scope",
+          "status": "note-not-correction",
+          "heEvidence": "Printed במועד (during the festival) vs vocalized במועט (in small amounts) yields distinct scope. English follows the vocalized source.",
+          "proposedNote": "Flag the exact Hebrew readings separately without substituting one.",
+          "heSha256": "8e6d1d8e116fca7c28391424a66cbf38b6ffaa036ddcf86bde7774997946d785",
+          "enSha256": "83634690dcbbad81b899a9a0ba6a34c3c62ce2c9f597f5664fc67fd8c4e3e3cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "119b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "5b160c4b90324cd66137cc0b8988ec0bf0cb29cf45f9de360324f93d083b145f",
+      "proposedDraftSha256": "adb2477b117e75dda20f57fbe15ec229414d76e5a6a348750c7ff09c4a32ebf6",
+      "textHash": "20c9726a",
+      "reconstructedSourceSha256": "41309f26d5166654b260d302b829fdf5c397d5fc333528183c17cf71bdda831a",
+      "words": 424,
+      "rangeCount": 46,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty paired segments and final colophon reviewed. Corrected baraita attribution, transformed-property acquisition agent, false assumption of a resolved thread length, garment measurements, plant nouns and ownership conditions. No definite paired English correction.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Bava Kamma 119b, final merged Hebrew leaf; g415–g423",
+        "source": "הדרן עלך הגוזל בתרא וסליקא לה מסכת בבא קמא",
+        "translationDraft": "We shall return to you, HaGozel Batra (the latter chapter on robbery), and tractate Bava Kamma is completed.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "fd78f2c79eded834fd4d605f63031343ffa71dcdb6f4defbc947640ab338e2e0"
+      }
+    }
+  }
+}
