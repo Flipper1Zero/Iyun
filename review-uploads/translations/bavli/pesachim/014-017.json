@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "14a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "14b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "15a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "15b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "16a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "16b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "17a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "17b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "14a:1",
+      "kind": "commentary variant",
+      "proposedIndependentCorrectionOrNote": "The source describes plowing cows. Tosafot quotes Yerushalmi that they merely appeared to plow, addressing local custom against labor. Distinguish this qualification from the plain Vilna narrative.",
+      "referencedSegments": [
+        {
+          "daf": "14a",
+          "segment": 1,
+          "hebrewSha256": "6f4c6094830d444e5b426f8df992fe70cb890ee60cb4d10ad48e1991a50d6512",
+          "englishSha256": "1da7de40f9b67a29d4f6af70ca42768abda7df9c5b313213d2209a7085ca81ac"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "14a:6–7",
+      "kind": "impurity chain wording",
+      "proposedIndependentCorrectionOrNote": "In the initial question the original meat is second-degree and would stay second-degree by contact with first-degree meat, which was itself contaminated by an av. The English explanatory line suggesting direct contact with the primary source to produce second-degree impurity is misleading. The next answer starts from a derivative-of-derivative source yielding third-degree meat.",
+      "referencedSegments": [
+        {
+          "daf": "14a",
+          "segment": 6,
+          "hebrewSha256": "ed8c19e491e3414dca50781351766841acd852cf9639a747c07e10cd75b0df51",
+          "englishSha256": "ba1a3068ad7f189004ac35a72a413a4c77fbb7276552351a4345fb9ede778619"
+        },
+        {
+          "daf": "14a",
+          "segment": 7,
+          "hebrewSha256": "d019c355a2b834f172e716c5110d53530ed4b0f4ceb73a5cd104f7423288b44b",
+          "englishSha256": "6eafec3d4024048e6ad711dd54c3a888c24312ce01329d1aaf8e1be71c97a595"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "14a:15; 14a:3; 14b:1/4–5; 15a:12",
+      "kind": "confirmed impurity level error / provisional gloss",
+      "proposedIndependentCorrectionOrNote": "14a:15 English explicitly calls the person contaminated by a corpse first-degree. Rashi says that person is an av and can transmit to utensils. An ordinary lamp could become first-degree; a metal lamp becomes av by the sword rule. 14a:3 and 15a:12 give the first-degree lamp gloss before the material distinction; do not present it as final interpretation. 14b:1 and 5 correctly distinguish metal.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "14b:3",
+      "kind": "terminology",
+      "proposedIndependentCorrectionOrNote": "טמא versus פסול concerns capacity to transmit further impurity: third-degree ordinary teruma is disqualified, while third-degree sacrificial food can produce fourth-degree. Tosafot further distinguishes third-degree via tevul yom from other third-degree impurity.",
+      "referencedSegments": [
+        {
+          "daf": "14b",
+          "segment": 3,
+          "hebrewSha256": "6a05e217e52c4c16eb048e989a9cf3f0cff21b35cd037756fdfe2db611c30563",
+          "englishSha256": "a6c2fe6a14bfab1e8a1465ea0101865005cfdf3693299322b930f61123de790f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "14b:12/15a:1–2",
+      "kind": "alternative readings",
+      "proposedIndependentCorrectionOrNote": "Rabbi Meir's inference from Rabbi Hanina is a proposal involving derivative rabbinic impurity. Reish Lakish in Bar Kappara's name has Torah-level impurity for both and another source; maintain two interpretations rather than collapse them.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "15a:3–5",
+      "kind": "commentary qualification",
+      "proposedIndependentCorrectionOrNote": "The doubtful barrel is not necessarily a simple unknown touch (Tosafot challenges Rashi's example because private/public domains matter). Main inference rejected because mere exposure differs from active contamination.",
+      "referencedSegments": [
+        {
+          "daf": "15a",
+          "segment": 3,
+          "hebrewSha256": "8b2e0b044d0d991b925792cf32ed169f1454821b007a1215635bbfaafe32bd82",
+          "englishSha256": "834a56582b2aaae1b86f5282b084600d6b940559242a7e84d26d2124217abebd"
+        },
+        {
+          "daf": "15a",
+          "segment": 4,
+          "hebrewSha256": "564a48b950662fa4e4fc5ae699145263cc4a1a3e10c975b47aea93d086785fc6",
+          "englishSha256": "e4eaca93367f026966144e843739b4bd46708a92476327a8327d549f1b0a1158"
+        },
+        {
+          "daf": "15a",
+          "segment": 5,
+          "hebrewSha256": "88d2ab4f8f24aeb7e5c693156e79710c934160b9e5bc644ebf49a787c47e2d86",
+          "englishSha256": "2510a01ac8906184b13875d1412e6e72bb66d6ea8d5ab09a0ea6f7b3a7afb1c5"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "15a:6–7/15b:5–6",
+      "kind": "essential condition",
+      "proposedIndependentCorrectionOrNote": "The broken barrel case includes saving a quarter-log in purity if possible; only otherwise does Rabbi Yehoshua allow active contamination to prevent loss of ordinary wine. This substantial-loss rationale differs from small wood costs.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "15b:3",
+      "kind": "confirmed object mistranslation",
+      "proposedIndependentCorrectionOrNote": "The witness says this meat and that meat when discussing Rabbi Eliezer and Rabbi Yehoshua admitting separate burning. The antecedents are pure and impure teruma, not meat. Corrected independent annotation.",
+      "referencedSegments": [
+        {
+          "daf": "15b",
+          "segment": 3,
+          "hebrewSha256": "c96697c469cc8aab30cb9c335fdfc943e1673ead3158a4bdb0213fd33c2e5fec",
+          "englishSha256": "d104e49dd82e19807b2c266e0f82157b5145245e5ef754c6ea60452e78ac24b6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "15b:7–11",
+      "kind": "argument status",
+      "proposedIndependentCorrectionOrNote": "All permit burning together in hour seven is Rabbi Yohanan's position, not a conclusion independently proved by the piggul/notar baraita; that proof is rejected because those categories already convey rabbinic hand impurity.",
+      "referencedSegments": [
+        {
+          "daf": "15b",
+          "segment": 7,
+          "hebrewSha256": "16ec175069641b41a828daf7979883be47c54c4e8b844ffce2781dd8da8562bd",
+          "englishSha256": "c3e967ed846ffc6e8ffa0db18a8e59fdb96ff9fa6ee5a26d7858fed381d3df68"
+        },
+        {
+          "daf": "15b",
+          "segment": 8,
+          "hebrewSha256": "72414e168e941a96e929b386be6e4ca1d9fee52cc6a58bf4bbf07a3dbc23b96c",
+          "englishSha256": "a6a206dca587a4ae21604a2018bf45f164b6aa7ca1cea269958f7b6bd8d99777"
+        },
+        {
+          "daf": "15b",
+          "segment": 9,
+          "hebrewSha256": "89675c47ae06cb1ad033d7ba9b4ff452638bc428f8e5804fdc97a60c7e47c41b",
+          "englishSha256": "3b7d02948ba6839e09d98bc81f69db36ae463b6bb7ff0c3d9cbc0924a71a8619"
+        },
+        {
+          "daf": "15b",
+          "segment": 10,
+          "hebrewSha256": "b7eb1a89b698a402347fb0e33559daa32ae14358e896d027b4103bf1036875b6",
+          "englishSha256": "c1435985467ad9c041388502d38daf972d5e28c71c6566ee128e39bc3db20e53"
+        },
+        {
+          "daf": "15b",
+          "segment": 11,
+          "hebrewSha256": "faedbc7e3b4e33607113c1b6b123b8e7da7ec661d76608b07f7a6cd9de5e2b32",
+          "englishSha256": "5da1cacb404625237fd2a7005855e2e285597a50a75911b2ab438dbf5f1f2847"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "15b:12–13",
+      "kind": "confirmed wording ambiguity",
+      "proposedIndependentCorrectionOrNote": "Baraita says moldy human-inedible bread still edible by dogs imparts food impurity at egg-bulk. English uses 'can become impure' which may obscure transmission, then states it is no longer food. The dust reply addresses the joint-burning issue; the preceding impurity law remains stated. Rashi expressly says it retains food impurity until inedible to dogs.",
+      "referencedSegments": [
+        {
+          "daf": "15b",
+          "segment": 12,
+          "hebrewSha256": "230be0364b3ae5899ff1271d7adb649b8af8f3229f4b0a8a7ad6f078f2870598",
+          "englishSha256": "d2fe0929d74286ccb3016173b756e0303dccd7549965ab25b677f48ba4acac09"
+        },
+        {
+          "daf": "15b",
+          "segment": 13,
+          "hebrewSha256": "d8c835eff2f9b367ebc70a726165477c346a01f7b58333b04151a35a21e26a41",
+          "englishSha256": "60c3ffa644bcb05edd6c609204d91fca145fe2a850adebb504e84459a08514d2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "15b:14",
+      "kind": "speaker clarity",
+      "proposedIndependentCorrectionOrNote": "Both Rabbi Eliezer and Rabbi Yehoshua agree about separate burning of pure and impure, rather than merely Rabbi Eliezer conceding to Rabbi Yehoshua.",
+      "referencedSegments": [
+        {
+          "daf": "15b",
+          "segment": 14,
+          "hebrewSha256": "f288c52aff10658539674a1d0e69f7156632e583e6e2134ad44b15c2b4fb17a4",
+          "englishSha256": "9442771ea2e3df44d3e0039a392a8ae3aed26f118358f6b65b285228e65d3c36"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "15b:16–18",
+      "kind": "confirmed impurity chain error / commentary",
+      "proposedIndependentCorrectionOrNote": "English says liquids become second-degree by contact with a creeping animal. Direct contact with a sheretz (av) yields first-degree. Source says contamination originated with sheretz, not necessarily direct; Rashi explicitly supplies a utensil intermediary so liquids are second-degree and meat third-degree, preserving the increase. Tosafot notes Rabbi Yosei's Torah-law stance here is in Rabbi Akiva's framework, not necessarily his own general view later.",
+      "referencedSegments": [
+        {
+          "daf": "15b",
+          "segment": 16,
+          "hebrewSha256": "d8a8243d0a77ec0b31883766eb4070305f94d2afcf3037fd6364f584533c635e",
+          "englishSha256": "f1588e1c25bada333872733e60d3b18e2e9b2a613be6bdf71d1f3eff11802a9c"
+        },
+        {
+          "daf": "15b",
+          "segment": 17,
+          "hebrewSha256": "953329436ec3692616aff8e1a3b21b033f25018e99a50726cb84101866260289",
+          "englishSha256": "f71676806d3e2d6af8ed30dc2fd9d8110d5ea3879cef3c2f79e57770dbab13a3"
+        },
+        {
+          "daf": "15b",
+          "segment": 18,
+          "hebrewSha256": "a55ba625b81ddcee516c6a5e139836f0a5fd0f090ba5ac8254238ae4b8fb97ff",
+          "englishSha256": "de2ff527a9d447df80addd0b725b7d733937ea59075787e69510b24b1f49941d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16a:1–2",
+      "kind": "essential scope",
+      "proposedIndependentCorrectionOrNote": "The baraita concerns uncertainty both whether liquid acquired impurity and whether contaminated liquid touched another item. Rabbi Meir accepts Torah impurity of the liquid itself under the initial reading, but only rabbinic onward transmission; Rabbi Yosei and Rabbi Shimon distinguish doubtful food contact versus vessel contact.",
+      "referencedSegments": [
+        {
+          "daf": "16a",
+          "segment": 1,
+          "hebrewSha256": "abf4c0bb723ad0e85e74b8948e3410416ec989c635b58197246501989ba785f3",
+          "englishSha256": "6b600e2812e362424b990dd61d57b6ad238009f1bb74decd23f4000e58c27905"
+        },
+        {
+          "daf": "16a",
+          "segment": 2,
+          "hebrewSha256": "2c49d8b5ffb9ce960d17039f9b7af2342b95892976db5b8bc4fe938467dab146",
+          "englishSha256": "af4a40ea61fc6832c2075d9fee29f01b8ca6252763be698ae794118a24b78f78"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16a:3–6",
+      "kind": "unresolved proposal",
+      "proposedIndependentCorrectionOrNote": "Rabbi Elazar's supposed agreement with Rabbi Meir is reconcilable on Shmuel's reading. Rav Nahman bar Yitzhak's single-point agreement answer for Rav is challenged by plural and likewise wording and the sugya ends with קשיא, not clean resolution.",
+      "referencedSegments": [
+        {
+          "daf": "16a",
+          "segment": 3,
+          "hebrewSha256": "be3cf9d28f6fb46404d2d22a2a8872a8d0b9be8d854894d09f28f4bc90228130",
+          "englishSha256": "c6e541df98b0059fef98f5e85c0b5d0718ff913e393317d19626915f944ebc2a"
+        },
+        {
+          "daf": "16a",
+          "segment": 4,
+          "hebrewSha256": "9815515933224a44b729822cefc30345ca806c8130abacc4faa3df0ce7fdcac4",
+          "englishSha256": "aa33d603bb452820ee4be4457a2a3da56bf96d9dda28bf5f7ef500bbe45c47d2"
+        },
+        {
+          "daf": "16a",
+          "segment": 5,
+          "hebrewSha256": "d3b11706c8f3f41317cb10daa2c5db7967bdb70c932882d6464e3f3472e0f09e",
+          "englishSha256": "f482a796616e63b7021f6fe91d47ee48c4bb14a26d107021303c119909716df7"
+        },
+        {
+          "daf": "16a",
+          "segment": 6,
+          "hebrewSha256": "eca32799c967fd12d8aabd063e51a121fa040abcdddaf8638c70b473f74e2516",
+          "englishSha256": "e490ede4cc718894e001de66793224c47ab44cf65357a6ed2bf0ee471978b8a9"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16a:9–10",
+      "kind": "speaker and category",
+      "proposedIndependentCorrectionOrNote": "Rav Huna bar Hinnana instructs his son to raise the challenge before Rav Pappa; Rav Sheisha son of Rav Idi offers fourth-degree analogy; Rav Ashi rejects because fourth-degree is disqualified rather than called impure. Keep unresolved status.",
+      "referencedSegments": [
+        {
+          "daf": "16a",
+          "segment": 9,
+          "hebrewSha256": "de7f0181deb128358ac6656b6b40fb614799638638a1ada8c81e37c55f89968a",
+          "englishSha256": "67dfb834a56df68bdd8aac0d2abfc30f9a94637f8b7a1164feecd274c8ff6235"
+        },
+        {
+          "daf": "16a",
+          "segment": 10,
+          "hebrewSha256": "bff2ae26d7fb0d402bb7464b00031e83552850fc642abe8c6998238bd1ff977e",
+          "englishSha256": "7db3ecdd41bbe9ad5513900196d96af7e5678fa823e3095d7bdb0a921a3686e1"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16a:11–16",
+      "kind": "interpretive nuance",
+      "proposedIndependentCorrectionOrNote": "The first suggested verse is re-read as food susceptibility, not direct liquid impurity. Tosafot qualifies attached water as water adhering to food lifted out of it. The spring/cistern verse then is re-read as purification of a person immersing, not purity of water itself.",
+      "referencedSegments": [
+        {
+          "daf": "16a",
+          "segment": 11,
+          "hebrewSha256": "1c59e1a487c75997244075f176f413d8c6a76aa324f3930448d67e1bbbd74584",
+          "englishSha256": "8541a1ada1ee956f0f2fdb2247f7503b84b04a7299fde4ba95616a05a26bd2d5"
+        },
+        {
+          "daf": "16a",
+          "segment": 12,
+          "hebrewSha256": "3ccf5332c60c5761e8b89ca60347bae6be243e58680916cafb525efda2333513",
+          "englishSha256": "31288d217b78ec32ea880974f2385cd0aac42ca6a1239be674b5ad9d039f2b53"
+        },
+        {
+          "daf": "16a",
+          "segment": 13,
+          "hebrewSha256": "cf932821ad77c77df0ef49383e87b68fb476d698129a02f7ab9b0875fbc41032",
+          "englishSha256": "8f8977a5be5bcada1676619bf530e6d6818a73cce122388d57984f2309262b77"
+        },
+        {
+          "daf": "16a",
+          "segment": 14,
+          "hebrewSha256": "c1d848f3a5972041c6630aa2ef4ebed9d63aa93a378af9c2478eebde011ca6b4",
+          "englishSha256": "28374e83bb5ae81db85f765886d8b9cbc570efce2921b4ceb3e9104fdc100ee3"
+        },
+        {
+          "daf": "16a",
+          "segment": 15,
+          "hebrewSha256": "14accf1867b3c534064c1edee067e4f83258fde60e4bfae99607bb2561dc3ebd",
+          "englishSha256": "bed5cdfb1b2b69f6df2666601b858295e884954419d791100e2244a2611b05f9"
+        },
+        {
+          "daf": "16a",
+          "segment": 16,
+          "hebrewSha256": "4ac0f060c19d7fb54d392ff6cfc0b88feb5d3e00254e7e59e5f76e07ed066620",
+          "englishSha256": "dfb571906dfa9b75a6e27ea1eec58a7f2e9f710f03029c688b20c0c7f9b89539"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16b:1–3",
+      "kind": "terminology",
+      "proposedIndependentCorrectionOrNote": "Residual blood is excluded for susceptibility even from ordinary animals; the derivation defines blood from which life departs. Do not generalize this limited classification to all blood laws.",
+      "referencedSegments": [
+        {
+          "daf": "16b",
+          "segment": 1,
+          "hebrewSha256": "5e66afc4caaf5af64b03b1aa3681fd780aeb5c4e398c0c6a53bb9d9084442d7d",
+          "englishSha256": "71e55970b2f383f85f4b40ba45d08e435e3eb55cf278ae0e2edf5ece970e9183"
+        },
+        {
+          "daf": "16b",
+          "segment": 2,
+          "hebrewSha256": "66f3b31fc7803c10be075767010b24028c64c2352e1ed207e11cc771b4aff77f",
+          "englishSha256": "592888c63852f78a0ab430bd953cdc592d37dcdb290da3c5939efe2219971213"
+        },
+        {
+          "daf": "16b",
+          "segment": 3,
+          "hebrewSha256": "faa368a6a500da7c56c5034ce840eacaa559eb45630c3a7af72e966e577c7af2",
+          "englishSha256": "99a311fdd114738a004adf2374f41f963f781b4a4350b0f5918d51d55e01f870"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16b:4–6",
+      "kind": "commentary scope",
+      "proposedIndependentCorrectionOrNote": "Rashi explains the deliberate-use case may deny consumption of sacrificial meat as a penalty while altar acceptance for the owners is effective. Frontplate acceptance does not purify meat for eating; the subsequent text is a separate acceptance proof. Preserve this distinction.",
+      "referencedSegments": [
+        {
+          "daf": "16b",
+          "segment": 4,
+          "hebrewSha256": "1f6e41fc531e04c63aa5f9a587bfe3ee086e70ac27fe8f67ff6f9c135d61d194",
+          "englishSha256": "ca6d5e545ae20f6a29a63aeb47a4eb0131ff0f7d1b2d610ca0f9ca9a610d67ed"
+        },
+        {
+          "daf": "16b",
+          "segment": 5,
+          "hebrewSha256": "92d53afaa70d7a957984349c5e5de1efc25ea7cc9a861d675a753e5b5ff410ef",
+          "englishSha256": "cfb742e3420858b8d4e0d7003cdff1973eb64763a818b147c1e9e3c49fb312e8"
+        },
+        {
+          "daf": "16b",
+          "segment": 6,
+          "hebrewSha256": "f175856eb06a469cd8b4abe697c90402e78faa0eeb702e1638fe67ca7a1620be",
+          "englishSha256": "6fdfd2c3374e9d6ca6c18eb3186e1c2afd19c6cc55936c16021415a614f36c1b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "16b:8",
+      "kind": "confirmed interpretive mismatch",
+      "proposedIndependentCorrectionOrNote": "The witness glosses piggul as intention beyond permitted time and notar as actual leftover meat. In this precise exposition Rashi reads the pinned wording as intention outside the permitted place for piggul and intention outside the permitted time for notar, rejecting actual leftovers as the subject of a frontplate acceptance argument. Rabbeinu Tam uses a variant reading reversing verse pairings. Neutral annotation describes disqualifying intentions.",
+      "referencedSegments": [
+        {
+          "daf": "16b",
+          "segment": 8,
+          "hebrewSha256": "6d55c4dcb040759bba27e4c6923b9ff0f31fca0bf55cc3ef139c2ed2666a8e38",
+          "englishSha256": "3751e30ba5cbb90e0539e2b0ce48dc52693ac5d4f6c6a39cd36df1d7cbcf39c2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "17a:3–6/9",
+      "kind": "major interpretive divergence",
+      "proposedIndependentCorrectionOrNote": "Davidson follows Rashi's chain of direct creeping animal→bread→stew→wine→oil for Rav, with garment added for Shmuel; Rabbeinu Tam in Tosafot reconstructs alternating categories of food and liquid beginning with garment contact, avoiding food-to-food/liquid-to-liquid assumptions. Under Ravina, Rashi reads טמא נפש here as corpse itself; Rabbeinu Tam instead treats the garment as av, avoiding food becoming av. Annotation only records degree distinction explicitly stated.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "17a:17–19",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Levi's baraita distinguishes acquisition of impurity inside versus outside, not the later location. Under the preceding reasoning Levi follows Shmuel, so purity here means no onward transmission, not necessarily own impurity.",
+      "referencedSegments": [
+        {
+          "daf": "17a",
+          "segment": 17,
+          "hebrewSha256": "d642791a6b000d7c9552784d8a9ab90282ce86dbf3077eed6837225f40c5ff4a",
+          "englishSha256": "10aaf1a837be430128f1b757c1c306f3f07f4a76a1ab5c3ae466e7dc5624615d"
+        },
+        {
+          "daf": "17a",
+          "segment": 18,
+          "hebrewSha256": "dac0d962e6b21759808761e475d152efc8f158a65e650c62a866152fccd450c2",
+          "englishSha256": "6973b1a4a6c2b5aceb6f0b1103783ef6fa89045d602e00b2beaa9f55b1e270a3"
+        },
+        {
+          "daf": "17a",
+          "segment": 19,
+          "hebrewSha256": "604e387940ba6a0c6ecbf931bbe3c37aa53b019d6661b57ac661a64391abdf15",
+          "englishSha256": "a0f85bd4b3a2e865786f5dc69e844da4b9a44ecd138b4bdd22a67415b9220479"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "17b:2–7",
+      "kind": "provisional conclusion",
+      "proposedIndependentCorrectionOrNote": "Rav Pappa's tradition explanation is challenged twice, and the Gemara leaves it difficult. His separate quarter-log interpretation concerns Rabbi Shimon's ground-water distinction; Rashi explains why the exemption is rabbinic, not a blanket received rule. Tosafot limits the blood claim to blood that actually can contract impurity.",
+      "referencedSegments": [
+        {
+          "daf": "17b",
+          "segment": 2,
+          "hebrewSha256": "759a87f64cb2a1305c744cdc199be9a1905316bd2cab340f7862b731a93858b4",
+          "englishSha256": "c8f36564658e465b6636e2b711252b99ba57f8dfbff10827045d6ff6950546ee"
+        },
+        {
+          "daf": "17b",
+          "segment": 3,
+          "hebrewSha256": "57e00d20abb976aff6c4283732644cab54d0600b5f5042ec420c334fd9479c62",
+          "englishSha256": "97680c8c650ebf5d79432bd6d2fda83bc341c900600154329acc8f4c1339c844"
+        },
+        {
+          "daf": "17b",
+          "segment": 4,
+          "hebrewSha256": "8fd6ab254212a4f4cc261d2a33613d11d369d581f0bc826812288f1b4e88c3f0",
+          "englishSha256": "419d5c3f2ca31e2b750360dabfb80acb608db12ac59feb9f6d0df19d2515898a"
+        },
+        {
+          "daf": "17b",
+          "segment": 5,
+          "hebrewSha256": "5f31a907ce4a689f7a0182620ae8c0b641244d1e36cb79f3a103c7fb8842611d",
+          "englishSha256": "b8d814357324a05467da29a400d7cf988c796d8b2410474ac43e21af74b21190"
+        },
+        {
+          "daf": "17b",
+          "segment": 6,
+          "hebrewSha256": "0718c4bd5d8d5890e41c05674ec8e21cf78957bc531067d080ccc610ac813d79",
+          "englishSha256": "fb9cfc08dfe6654730fa8835b220d94eae1afd045e7b9eb01daf94cb340cc4ce"
+        },
+        {
+          "daf": "17b",
+          "segment": 7,
+          "hebrewSha256": "c0f460d937dfaeae9375f05c6a2c173088f3d05720a93f8a4616e1783f652d88",
+          "englishSha256": "f4e91abed31a30ab199bd776a9ebb6094fb6d691f982f1d2843863880ce7e0f2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "17b:4",
+      "kind": "confirmed translation scope error",
+      "proposedIndependentCorrectionOrNote": "The witness recasts the quoted Rabbi Yosei/Rabbi Shimon baraita as certain contact by liquids with food or vessels. Its source on 16a concerns doubtful contact; for certainty even they recognize rabbinic liquid transmission to vessels. Correct independent annotation preserves doubtful scope.",
+      "referencedSegments": [
+        {
+          "daf": "17b",
+          "segment": 4,
+          "hebrewSha256": "8fd6ab254212a4f4cc261d2a33613d11d369d581f0bc826812288f1b4e88c3f0",
+          "englishSha256": "419d5c3f2ca31e2b750360dabfb80acb608db12ac59feb9f6d0df19d2515898a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "17b:5",
+      "kind": "name variant",
+      "proposedIndependentCorrectionOrNote": "The printed text parenthetically supplies Rabban in one occurrence but identifies Rabbi Shimon in the comparison; retain the variant only as textual metadata, not a separate figure.",
+      "referencedSegments": [
+        {
+          "daf": "17b",
+          "segment": 5,
+          "hebrewSha256": "5f31a907ce4a689f7a0182620ae8c0b641244d1e36cb79f3a103c7fb8842611d",
+          "englishSha256": "b8d814357324a05467da29a400d7cf988c796d8b2410474ac43e21af74b21190"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "17b:11–14",
+      "kind": "confirmed substantive translation error",
+      "proposedIndependentCorrectionOrNote": "Witness says in 17b:14 that Rabbi Meir holds there is no Torah basis for liquid impurity. This incorrectly erases Rabbi Meir's distinction from 16a:1: Torah self-impurity, rabbinic onward transmission. The question is whether Rabbi Yehuda retracted only transmission to vessels or all onward transmission. 17b:11 also should not imply the entire retraction was yet settled.",
+      "referencedSegments": [
+        {
+          "daf": "17b",
+          "segment": 11,
+          "hebrewSha256": "aa9249e1e55821fe72def189dcdc47fb08c0a33a1652c7b487468be02ff10ce1",
+          "englishSha256": "0b75e808d21c19672c045dd2fd2525eddb0e6c563a8cc4d2a9a29e168ee5b327"
+        },
+        {
+          "daf": "17b",
+          "segment": 12,
+          "hebrewSha256": "45c72e7de81bd90fbb0f05d1ec44c01ae59f8087a9c3692d3112c9aa8ddbe19a",
+          "englishSha256": "89c8a7089006ab0d1906cdf453f2e483c379cdf8d41d509e77fe9c14dedc4f12"
+        },
+        {
+          "daf": "17b",
+          "segment": 13,
+          "hebrewSha256": "50a4d27b0ec4526795f9beabee2c372182dac2adf494e780d268f73b80e71cd5",
+          "englishSha256": "5f6e2c01c97b460f13c5c958f52701e6b409e64290c7d3241313770e49a6fd9d"
+        },
+        {
+          "daf": "17b",
+          "segment": 14,
+          "hebrewSha256": "bd47ced7f805457aa513ab43d0c8ac0f5a41763bca91ecd7c7f76005479a2096",
+          "englishSha256": "403a501af56983f4e135354c55bcbf4f7900f40d345831a19101199df2e10fea"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
