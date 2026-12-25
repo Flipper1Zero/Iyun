@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Yoma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/daf/yoma-a087fe.json",
+  "witnessSha256": "5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "6a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "6b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "7a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "7b",
+      "segments": 6,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "8a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "8b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "9a",
+      "segments": 6,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "9b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "6a",
+      "kind": "anachronistic and overstated timing gloss",
+      "proposedIndependentCorrectionOrNote": "The distinction is טבילה daytime versus nighttime in the ancient niddah context, not specifically seven days after menstruation ceased. That detail changes the Torah niddah timing and conflates later practice.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "4525b0f396cb5a6c769682d560d7a9263862c17fab027b33f617464fa8a28808",
+      "englishWitnessSha256": "a76eff60ba7c5a5f3a5a29fb708e5c55b8c4bd04c774d6ef6166b81cfbc2f25d",
+      "independentCorrection": "Rabbi Zeira infers that a man who incurs this impurity may immerse in daylight on his seventh day, unlike a niddah who immerses at night. This is a historical ritual analysis, not contemporary practice guidance."
+    },
+    {
+      "daf": "8b",
+      "kind": "unsupported weekday restriction",
+      "proposedIndependentCorrectionOrNote": "כל אימת דמתרמי תלתא בתשרי מפרשינן ליה means whenever 3 Tishrei happens; English inserts 'on a weekday', contradicting calendar-fixed scheduling and potentially excluding Shabbat.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "bbf7e7f2b19126365ada7c34af78db280751fa7d8b68b977379ea82fde4faa72",
+      "englishWitnessSha256": "dcd66d264f61ee575ada99ea476a567db5e9d11d5e0354b1037cb38d7d5441fc",
+      "independentCorrection": "Whenever the third of Tishrei occurs, the High Priest is separated; sprinkling is omitted on the fourth day and on Shabbat."
+    },
+    {
+      "daf": "9b",
+      "kind": "unmarked interpretive inference",
+      "proposedIndependentCorrectionOrNote": "The Hebrew condemns people who commit corruption while relying on divine protection. 'At least ... to their credit' is an explanatory gloss that can change the sense of the criticism.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "db043317ac38ab0b6759ebafb45ac918eafa005c48c543fa2b0a3985b9b122dd",
+      "englishWitnessSha256": "5b5175b33c5fba19d7b59fdac3bd94d459fcedcaad5bab3b281de8d2d930b1e5",
+      "independentCorrection": "They were wicked but put their trust in God; the cited verse condemns bribery, paid rulings and prophecy while professing confidence that no calamity will befall them."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
