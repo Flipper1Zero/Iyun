@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Shabbat",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/daf/shabbat-59b49f.json",
+  "witnessSha256": "49be224045d5046027036cb98521e55fb3fc4cb09bcd774e31a9d562d170606d",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "154a",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "154b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "155a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "155b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "156a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "156b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "157a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "157b",
+      "segments": 2,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "155a",
+      "kind": "direct versus side use",
+      "proposedIndependentCorrectionOrNote": "וקמשמש באילן גופיה explicitly describes using the tree itself, not merely its sides, as the English gloss has it.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "ce0e2392d9167b678ae6d0accdbe1b3eac9de8f70c68ad2a6f53966b4375493a",
+      "englishWitnessSha256": "6e96396aef16838bc1d039d231e6369df47485cd4fa4d4ff09014fd400ff144f",
+      "independentCorrection": "Taking the eiruv food from the cramped basket moves the tree, so he uses the tree itself."
+    },
+    {
+      "daf": "155b",
+      "kind": "misidentified animal in immediate dispute",
+      "proposedIndependentCorrectionOrNote": "The distinction currently being tested is hamra'a vs halata in the clause about calves (אין מאמירין את העגלים); English describes halata of the camel instead. Earlier mishna does also use the term for camels.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "328651ca478b09d4668cf902f48b8bf984b40ce3fbefdde22efc04d356f90838",
+      "englishWitnessSha256": "2cd42c3dbeb4e8eccd504aff4647f71b778b95ce23d9a981616ae9333904ff5b",
+      "independentCorrection": "The proposed definitions of feeding the birds would imply that the permitted halata of the calf is performed by hand, while prohibited hamra'a uses a vessel."
+    },
+    {
+      "daf": "156a",
+      "kind": "overbroad restriction",
+      "proposedIndependentCorrectionOrNote": "ולא מספין ודלא לקיט בלישניה מהלקיטין ליה distinguishes feeding methods and permits helping an animal unable to take feed itself; the English 'not feed animals' sounds categorical.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "8b4375c5c212323637911cf354bf13310490d5b173840b44d17f02c0884ddedd",
+      "englishWitnessSha256": "8e80fd53fd74fe5a770f0bbdfae22975d87ca61b1a20211ff9ceb1635c7bda5d",
+      "independentCorrection": "Mixing is allowed, but not feeding in the forbidden manner; an animal that does not take feed with its tongue may be hand-fed, with the specified alteration."
+    },
+    {
+      "daf": "157a",
+      "kind": "attribution variant",
+      "proposedIndependentCorrectionOrNote": "Local Hebrew prints רב זוטי דבי רב פפי in the second report (first report has פפא). English uses Pappa for both.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "2e29d80b66a039746e3d5cae9fb493881b7f1cc9061652a6dba67df26ae48a4f",
+      "englishWitnessSha256": "6c76cdeca4d7930ecb45b4382ee43d7f6df49cb8eaff92f1dc77c3790a1e566e",
+      "independentCorrection": "The second report cites Rav Zutei of Rav Pappi's school, according to the pinned source; retain edition variation explicitly."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
