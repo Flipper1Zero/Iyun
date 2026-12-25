@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Shabbat",
+  "baselineMain": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "witnessURL": "https://orbitdodge.com/texts/daf/shabbat-59b49f.json",
+  "witnessSha256": "49be224045d5046027036cb98521e55fb3fc4cb09bcd774e31a9d562d170606d",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "58a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "58b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "59a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "59b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "60a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "60b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "61a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "61b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "58b",
+      "kind": "parallel attribution difference",
+      "proposedIndependentCorrectionOrNote": "The identical multipart utensil discussion at 48b g212 records Rava, while the pinned 58b g217 records Rabba. The paired English witness here matches Rabba; preserve the local reading and flag the parallel variation rather than harmonize.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "1b4d137a8a720195f339b308b357f03b5bc56741afa7b997b8f7bc5abad7ae64",
+      "englishWitnessSha256": "63fd00d40b3b6a352dcfe759304c144716edd9be2dd4bf71daad5beb47afdf9c"
+    },
+    {
+      "daf": "59a",
+      "kind": "citation discrepancy",
+      "proposedIndependentCorrectionOrNote": "The pinned base marginal reference reads Leviticus 15:22, whereas the English cites the quoted seating text as Leviticus 15:4. The biblical citation should be checked against an authoritative edition; the substantive argument is about a vessel made for sitting.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "bc10dd9bed45c29ce62e94171541701e5b3f0a39c0ff94dbb1e22d90c0c2059e",
+      "englishWitnessSha256": "85a28bfe53a84ef10d89c3b3c1b14cd2c262f151195ebc55c4782ccd54a94980"
+    },
+    {
+      "daf": "59b",
+      "kind": "transmission caution",
+      "proposedIndependentCorrectionOrNote": "The source reads אמר רב יהודה אמר רב שמואל, not the much more common Rav Yehuda quoting Shmuel without Rav. The English currently preserves Rav Shmuel, and the annotation should retain this exact form rather than normalize the chain.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "db9100dfa67e1ce6f98920fa75a0fe612d267f07a397122b6e2093b4169c2d4d",
+      "englishWitnessSha256": "d7def15793acda3476832f80e86ffd2a1959d09a70ef0e8d54a04a9695723a41"
+    },
+    {
+      "daf": "61a",
+      "kind": "overbroad implication",
+      "proposedIndependentCorrectionOrNote": "דרך מלבוש עבידא explains exemption when worn, not a general permission to move tefillin; the preceding version explicitly distinguishes carrying by hand.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "702c08f1a5d2e4cb1a2e76627d8dd8e7ed995c7b25c7d7761c7ef0a6c5474d6e",
+      "englishWitnessSha256": "4ce7bbaa868311f31968550674548a8e35ca7e442c22ddbb7aed48ad53f762e8",
+      "independentCorrection": "Even when Shabbat is not a time for tefillin, wearing them outside does not incur a sin-offering because they are worn in the manner of garments."
+    },
+    {
+      "daf": "61a",
+      "kind": "duplicate wording",
+      "proposedIndependentCorrectionOrNote": "English repeats 'is permitted' at the end of the same sentence.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "ec548052eaec87312c0efe72f2b9de2a4af042354bc2a88d96387b8fb721771c",
+      "englishWitnessSha256": "da0e3bae73078dc97688ff08f0d35e3b0542435cab575ff66a3c0c29a4ff1835",
+      "independentCorrection": "The rule also applies to a preventive amulet worn before any seizure occurs."
+    },
+    {
+      "daf": "61b",
+      "kind": "source punctuation / sacred name clarification",
+      "proposedIndependentCorrectionOrNote": "The subsequent quotation differentiates rescue from fire and divine-name genizah; no blanket lack of sanctity is established.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "6de63a283fc16042d50b75f1be655eba35c4f9b426e79453bb4823d11c92d0e2",
+      "englishWitnessSha256": "c94ed0f84a41ef8daf38ba8fa21b531219380a5eca96a08df23396c74a5f5cd2",
+      "independentCorrection": "The baraita excludes these texts from rescue on Shabbat even if they contain divine-name letters and Torah material; the separate burial and bathroom rules are considered next."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
