@@ -1129,6 +1129,7 @@
       "version": 3
     },
     "45a": {
+      "argSource": "Machine-assisted rereading of sugya boundaries and category sequence; awaiting human editorial review",
       "ranges": [
         {
           "cat": "answer",
@@ -1137,18 +1138,21 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "R. Tarfon gives a different formula for the blessing over water.",
+          "en": "Rabbi Tarfon states the alternative blessing formula over water: He who creates many living beings and their needs.",
           "end": "g8",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rava bar Rav Hanan asks Abaye, or according to another version Rav Yosef, about the accepted practice for the water blessing.",
           "end": "g21",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Observe the practice of the people.",
           "end": "g28",
@@ -1162,13 +1166,19 @@
         },
         {
           "cat": "statement",
-          "en": "Three who eat together are obligated in zimmun. Demai, tithe whose required portion was removed, redeemed second tithe or sacred food, a server who ate an olive-bulk and a Kuti may be counted in the cases specified.",
-          "end": "g53",
+          "en": "Three who ate together are obligated to make zimmun.",
+          "end": "g37",
           "start": "g33"
         },
         {
           "cat": "statement",
-          "en": "Those who ate prohibited untithed or unredeemed food, an insufficient amount, or a gentile do not count.",
+          "en": "Demai, first tithe with terumah removed, redeemed second tithe or sancta, a server eating an olive-bulk, and a Kuti may count.",
+          "end": "g53",
+          "start": "g38"
+        },
+        {
+          "cat": "statement",
+          "en": "Excluded are tevel, first tithe without terumah removed, unredeemed second tithe or sancta, a server eating less than an olive-bulk, and a non-Jew.",
           "end": "g73",
           "start": "g54"
         },
@@ -1192,13 +1202,13 @@
         },
         {
           "cat": "proof",
-          "en": "Rav Asi cites the invitation to praise God together.",
+          "en": "Rav Asi cites Psalm 34:4, an invitation to praise together. Rashi explains one speaker addresses two others.",
           "end": "g105",
           "start": "g92"
         },
         {
           "cat": "proof",
-          "en": "R. Abbahu cites the call to give praise to God.",
+          "en": "Rabbi Abbahu alternatively cites Deuteronomy 32:3, where the speaker calls on others to ascribe greatness to God.",
           "end": "g119",
           "start": "g106"
         },
@@ -1209,78 +1219,90 @@
           "start": "g120"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "R. Shimon ben Pazi cites Moses and God to limit the translator’s volume.",
           "end": "g163",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why does the verse specify a voice?",
           "end": "g171",
           "start": "g164"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "It means a voice matching that of Moses.",
           "end": "g174",
           "start": "g172"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The translator does not speak louder than the reader; if the translator cannot match the reader, the reader lowers the volume.",
           "end": "g197",
           "start": "g175"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav and Rabbi Yohanan disagree about whether exactly two people eating together may elect to make zimmun. This initial statement leaves the names unassigned.",
           "end": "g218",
           "start": "g198"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The mishna specifies three diners, implying two may not make a zimmun.",
           "end": "g228",
           "start": "g219"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Three are obligated; the proposed two-person zimmun is optional.",
           "end": "g232",
           "start": "g229"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita forbids three diners to separate, suggesting two cannot form a zimmun.",
           "end": "g246",
           "start": "g233"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "A three-person group already incurred an obligatory zimmun.",
           "end": "g252",
           "start": "g247"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A table server with two may eat with them without prior permission, but with three he needs permission. The Gemara's response follows on 45b.",
+          "en": "A server may join two without permission but needs permission with three, apparently proving two alone cannot make zimmun.",
           "end": "g283",
           "start": "g253"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The Gemara begins to distinguish the waiter case, continuing on the next daf.",
           "end": "g285",
           "start": "g284"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic and Rashi/Tosafot; awaiting human editorial review",
       "status": "draft",
       "textHash": "14639651",
-      "version": 2
+      "version": 4
     },
     "45b": {
+      "argSource": "Machine-assisted rereading of sugya boundaries and category sequence; awaiting human editorial review",
       "ranges": [
         {
           "cat": "defense",
@@ -1289,202 +1311,234 @@
           "start": "g0"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "A baraita permits separate women’s or slaves’ zimmun but forbids mixing the groups.",
+          "en": "Women may form their own zimmun and slaves theirs; mixed groups of women, slaves and minors may not.",
           "end": "g20",
           "start": "g6"
         },
         {
-          "cat": "attack",
-          "en": "The objector compares even a hundred women to two men for the issue under discussion, yet the baraita allows women to make their own zimmun. The reply distinguishes the number of distinct participants.",
+          "arg": "a6",
+          "cat": "proof",
+          "en": "Proposed proof: even a hundred women equal two men regarding obligation (Rashi), yet women may make their own zimmun.",
           "end": "g37",
           "start": "g21"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Three women still constitute three separate participants.",
           "end": "g41",
           "start": "g38"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Then why may women and slaves not join despite separate participants?",
           "end": "g56",
           "start": "g42"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The mixed group is barred because of impropriety.",
           "end": "g60",
           "start": "g57"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "One attempted attribution makes Rav the one who bars two, from his requirement to call back the third; the distinction that follows rebuts this proof.",
           "end": "g94",
           "start": "g61"
         },
         {
+          "arg": "a7",
           "cat": "defense",
           "en": "The three already incurred an obligatory zimmun.",
           "end": "g100",
           "start": "g95"
         },
         {
+          "arg": "a7",
           "cat": "proof",
-          "en": "Rabba bar bar Hana cites Rabbi Yohanan that one of two diners can fulfill Grace by hearing the other. The cited teaching is used specifically to identify Rabbi Yohanan's stance on zimmun.",
+          "en": "Rabba bar bar Hana cites Rabbi Yohanan: one of two diners may fulfill Grace by hearing the other. This suggests no joint zimmun.",
           "end": "g126",
           "start": "g101"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why teach this, when hearing a blessing without responding already fulfills the obligation?",
           "end": "g137",
           "start": "g127"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Rabbi Zeira reads the novelty as denying a joint zimmun between the two, not denying that one may fulfill ordinary Grace by listening.",
+          "en": "Rabbi Zeira explains that two have no joint zimmun (Rashi), not that ordinary Grace is insufficient. Rabbi Yohanan's attribution is settled.",
           "end": "g146",
           "start": "g138"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Western Sages permit voluntary two-person zimmun; perhaps they learned it from R. Yohanan.",
           "end": "g168",
           "start": "g147"
         },
         {
+          "arg": "a7",
           "cat": "defense",
           "en": "They might have learned it from Rav before he reached Babylonia.",
           "end": "g175",
           "start": "g169"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Dimi bar Yosef cites Rav: when one of three diners goes out, they call him and count him for zimmun. Abaye requires him to answer.",
+          "en": "Rav Dimi bar Yosef cites Rav: if one of three diners goes to the market, call him and include him in zimmun.",
           "end": "g194",
           "start": "g176"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Abaye requires the absent diner to answer the call.",
           "end": "g200",
           "start": "g195"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mar Zutra requires physical presence for a ten-person zimmun invoking God’s name.",
           "end": "g211",
           "start": "g201"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Ashi reasons that nine resemble ten more closely than two resemble three.",
           "end": "g225",
           "start": "g212"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The stated rule is Mar Zutra's: the group of ten must have ten present to invoke God's name, though a responsive third need not physically come back.",
+          "en": "The ruling follows Mar Zutra: ten must be physically present to invoke God's name; an absent responsive third may count.",
           "end": "g239",
           "start": "g226"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Two learned diners should each say Grace separately.",
+          "en": "Abaye teaches that two diners should each recite a separate blessing; a baraita confirms it. The learned-diner qualification follows.",
           "end": "g255",
           "start": "g240"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "If one diner is unlearned, the learned diner may recite for both.",
           "end": "g269",
           "start": "g256"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Rava reports that he said, and that Rabbi Zeira is cited to have agreed, that one of three interrupts for two, but two need not interrupt for one.",
+          "en": "Rava reports that this was also transmitted in Rabbi Zeira's name: one interrupts for two, but two need not interrupt for one.",
           "end": "g290",
           "start": "g270"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Rav Pappa and another interrupted for his son.",
           "end": "g301",
           "start": "g291"
         },
         {
+          "arg": "a8",
           "cat": "defense",
           "en": "Rav Pappa went beyond the strict requirement.",
           "end": "g309",
           "start": "g302"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Three equally learned Sages wonder whether, without a senior leader, separate blessings are preferable.",
+          "en": "Yehuda bar Mareimar, Mar bar Rav Ashi and Rav Aha of Difti ask whether three equally learned diners should bless individually.",
           "end": "g357",
           "start": "g310"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Mareimar says their individual blessings discharged Grace itself, but not zimmun. The latter cannot be fulfilled retrospectively.",
+          "en": "They blessed separately and asked Mareimar, who said they fulfilled Grace but not zimmun.",
           "end": "g372",
           "start": "g358"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "A missed zimmun cannot be made up after Grace.",
           "end": "g379",
           "start": "g373"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How does a newcomer answer when finding a group reciting zimmun?",
           "end": "g386",
           "start": "g380"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Zevid says to bless; Rav Pappa says to answer amen.",
+          "en": "Rav Zevid says the outsider responds barukh u-mevorakh; Rav Pappa says amen. A reconciliation follows.",
           "end": "g396",
           "start": "g387"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The visitor says barukh u-mevorakh on hearing the invitation nevarekh, or amen upon hearing the diners' barukh response.",
           "end": "g421",
           "start": "g397"
         },
         {
+          "arg": "a9",
           "cat": "attack",
           "en": "Two baraitot disagree whether answering amen after one’s own blessing is laudable.",
           "end": "g435",
           "start": "g422"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "It is proper after the Jerusalem blessing, but improper after other blessings.",
           "end": "g443",
           "start": "g436"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Abaye's loud amen after Boneh Yerushalayim lets workers know the Torah-level blessings have ended. Rav Ashi's quiet amen avoids encouraging disrespect for the later rabbinic blessing.",
+          "en": "Abaye answers amen aloud after Boneh Yerushalayim so laborers can resume work, since Ha-tov veha-metiv is not Torah-mandated.",
           "end": "g456",
           "start": "g444"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Ashi answers softly so people will not slight that later blessing.",
           "end": "g467",
           "start": "g457"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic and Rashi/Tosafot; awaiting human editorial review",
       "status": "draft",
       "textHash": "0f93e755",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
