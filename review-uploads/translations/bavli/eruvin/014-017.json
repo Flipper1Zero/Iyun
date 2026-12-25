@@ -1,0 +1,341 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "533271271fff2f65c48cc8acddcd1573be7fa5eb88afea2c7bd66ec3b328c77a",
+      "proposedDraftSha256": "36bfbbfaf89d1a98c51bbd423638f75978ed1e59ef8c30cbf126622931e627b5",
+      "textHash": "3ad75a60",
+      "reconstructedSourceSha256": "136d5f1b28b38ec8c7e514d733ee95351d5792e429cddacff71c8b62e2c765d5",
+      "words": 505,
+      "rangeCount": 36,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-three pairs reviewed. Brick support dimensions, mat and joining gaps, father/son limitation, Rav corrected version, imagined curvature, circumference ratio and Sea’s inner measurement. Three exact threshold corrections.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "והגביה מן הקרקע שלשה",
+          "before": "more than three handbreadths off the ground",
+          "after": "three handbreadths or more above the ground",
+          "heSha256": "1bad4b8c9b16c1a33cd8960b411942fa1a5b1e9f9741433e31baa77085ed1bc7",
+          "enSha256": "c90a72dabe9711a1848632dd905386ad1cd138ed15b28b256a6ea668e00ccd3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "פחות מד׳",
+          "before": "up to four handbreadths wide",
+          "after": "less than four handbreadths wide",
+          "heSha256": "50cf2876628f3384c2113e0a77ed3d4b458c7edec3e3c17d56331a405bfb9d23",
+          "enSha256": "5fb296de6d09658828e0de8e587457e293105dfbb329aeb8acd7e958ada6daad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "ואם לאו",
+          "before": "the gap would be greater",
+          "after": "the gap would be three handbreadths or more",
+          "heSha256": "e26646fb74fe4893d5baae30d4cccabed99b8c72580a0356ca0de34a1d70b5d1",
+          "enSha256": "690f340a49d269f32eac36ba1ca1b196868be143c0a391e3dd599d88544443ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4df25f75d3f10d6721f8b1eaa86fb6c1d2c61937838694b417917fe59f100281",
+      "proposedDraftSha256": "85f6a1cf77f952c910f761adc233c2f5aef10c0942ffda254d27fdbe4726538c",
+      "textHash": "87c3535e",
+      "reconstructedSourceSha256": "2ae159851c918c1f1f4c631132e57ab4929366bd7397afb9b00c982b35d8179b",
+      "words": 443,
+      "rangeCount": 38,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty pairs reviewed. Numeric calculation uses square as quarter denominator; square plus round vessel equals 450 cubic cubits. Corrected heap denominator, joining, dimensions and practice reports.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "arithmetic-denominator",
+          "status": "draft-correction",
+          "heAnchor": "מרובע יתר על העגול רביע",
+          "before": "A quarter.",
+          "after": "The circle has one quarter less area than the square.",
+          "heSha256": "1cbecb1688e634742047bf89dd620b97d78b670038a4c33f6d8c0f69ac57b9b8",
+          "enSha256": "9209b5ea8a6395a3260f22824f9b05f87ea510a1abae7c521d338977692b3a4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "arithmetic-denominator",
+          "status": "draft-correction",
+          "heAnchor": "גודשה תלתא",
+          "before": "one-third of the contents of the vessel",
+          "after": "one-third of the full heaped volume (half the level liquid volume)",
+          "heSha256": "d88e0e4f1d0a4105f4e3e6a848b7081db32775e4d89551d64d53e4c0ac72bc59",
+          "enSha256": "5499ba861ef98c6a1054d499b5a844911ccbb649014bb2810935c29cf4990f32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "אמרינן לבוד",
+          "before": "up to four handbreadths",
+          "after": "less than four handbreadths",
+          "heSha256": "fc56f7886f77a2963b498c2255fc5284d3c3fdc4944d7f8a0ba607e668dc4cc3",
+          "enSha256": "89fc521fec163cd8e4357d8305dffc2b20c39e340fe571d74ec473c3439b1e00",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2f6dc47449cd982c5b107daf51c923ce22339c76f93defe327893c6dbdfa0de6",
+      "proposedDraftSha256": "4b6a5f5094e9a433e4ae6641929fe14f1f038aad94ddcd45b5bd169ac5986f12",
+      "textHash": "a27155cc",
+      "reconstructedSourceSha256": "84db93d6f8b178b967f6c5452c0022013a4ab5baf8156ec4d8fa34f597671ef5",
+      "words": 443,
+      "rangeCount": 29,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty pairs checked, tentative versus settled partition distinction, source of post, tree coverage threshold and land-use size, natural mound proof, rejected deliberate post examples and actual palm reliance.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "אין נופו גבוה מן הארץ ג׳",
+          "before": "not higher than three handbreadths",
+          "after": "less than three handbreadths above",
+          "heSha256": "7b805a92a4371120b063492c6713bd59b0fb6d9bfe9468f8eff7bec97849a055",
+          "enSha256": "7a310c80812918ef2d2b257129ae33bd4d3dda64fb73de7189bc22eb0e44c11d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "אלא בית סאתים",
+          "before": "less than this size",
+          "after": "no larger than this size",
+          "heSha256": "2e22be9966ae261a1650be25192a6b2ba2bca157f09f38b3b80130040ff3c784",
+          "enSha256": "3549a1fd13b59b4b673138b4ba5cd206fb77ca82f22622859f11d5e409176184",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "617e294613260861e693ac130de12cf1c84502d9b19e66a5849600d0759fd9e2",
+      "proposedDraftSha256": "b84830c961851835e3809d6c6d2375265fd4ebf90e154d8a1fc3ee962ec13323",
+      "textHash": "4e445d61",
+      "reconstructedSourceSha256": "c29bc49352a89f45cb0d63951e754b59f50ab4bfedf38d7dd4b0e91e6d742230",
+      "words": 351,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-two pairs reviewed. Rabbi Meir and Rabbi Yosei distinct rulings, divorce by written account, permanent and temporary conditions, partition equality and rejected sukka proof.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "כל פירצה שהיא כעשר אמות",
+          "before": "approximately ten cubits wide",
+          "after": "no more than ten cubits wide",
+          "heSha256": "18165ae5f7692253813925e50b338803bd98db195e6568aa77eca2039b737c64",
+          "enSha256": "e42c058b380be9d8f7d004591571a101035e7310eecb84696a498f1a1b556c83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d3d1f324310b7bc09793d255ee61330eb0a1b0e837bd173cd7699769114d18a",
+      "proposedDraftSha256": "7c1f597f54718de6a63d410f23c44af68126b953848bda6a645795deec91f902",
+      "textHash": "92f6714f",
+      "reconstructedSourceSha256": "4c4fdf0fe5e7de69b84979586e992b34e16b07524abbd4489a7ec10d64b30a17",
+      "words": 326,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eighteen pairs checked. Three width categories, facing standing vs breached areas, Rav Pappa and Rav Huna opposite readings, nonidentical reasons for initial cases; exact three-handbreadth failure corrected.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "שלא יהא בין זה לזה שלשה",
+          "before": "wider than three handbreadths",
+          "after": "three handbreadths or wider",
+          "heSha256": "2edd81cf54b4ae2000d6f099653ab6770afb6c2980c2754068ac1b76c85f430d",
+          "enSha256": "770b5b45a9a8ae9d7c169e8184747a26fa5b57a1d0e080d3563ccbd81a9475c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "domain-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "כנגד הפרוץ מותר",
+          "proposedNote": "The immediate baraita addresses sowing opposite a fence; the Gemara uses its wording to test the Shabbat partition dispute. Keep the domains distinct.",
+          "heSha256": "0ea9565a6147538a70592e4850c1582c46e5bb8a753fa445143b1aaf946f06ae",
+          "enSha256": "83e37f3799b18acbe9d1b06e1fa3b10cd4efcc7689fe1027b256f6b649bbea70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f36ee00daf4e5d18ece8d279b3659f7727f82d4b8c2c977501e92f19c6efac3a",
+      "proposedDraftSha256": "d8f7bbc5ad89758d20912c48828fea8e2b3b6a8c46f8c19259099fa49a656558",
+      "textHash": "1f810583",
+      "reconstructedSourceSha256": "00c12c5a98e417200814da549bece836aaa6bea34d82bac53e47552f3c913b52",
+      "words": 552,
+      "rangeCount": 33,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-nine pairs reviewed. Rabban Shimon/ sages alternatives, decisive ruling despite refutation, rope height, hypothetical positions and mat, suspended partition, both Rabbis’ allotments and public retraction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "boundary-off-by-inclusivity",
+          "status": "draft-correction",
+          "heAnchor": "פחות מארבעה לבוד",
+          "before": "up to four handbreadths wide",
+          "after": "less than four handbreadths wide",
+          "heSha256": "c692334486292b782c485550c7f9b8d6c9796de01e74bde481becbf44a969a33",
+          "enSha256": "fae5797e0795ddaaf92931b1c755d9d23474a80986e46e9766ee77d4972b447a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "tentative-overstatement",
+          "status": "note-not-correction",
+          "heEvidence": "אינה מחיצה",
+          "proposedNote": "The statement is the literal Mishnah reading; the later baraita qualifies it, allowing limited space with one-direction partitions. Do not present this as the final practical conclusion.",
+          "heSha256": "7dea2251cf55ecddb5d052a0af0b678f86e66a87d8707612fa504a4f5cdc992d",
+          "enSha256": "12f72701dee7e67051d0f5b15055e053ac3f58a0de45fa162f93d4a95787a024",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f03150cd835af3824074a75032f17ba9cbe641917a0ea244e88559e09db297f",
+      "proposedDraftSha256": "797473b3dbb5159f3be6f92f9da472b68088414eb612a0111a64311dac5efa3a",
+      "textHash": "85741656",
+      "reconstructedSourceSha256": "d20677c134937a8d5f7f071cf9350b5208c73bc2c34043693aeb5413a188290b",
+      "words": 344,
+      "rangeCount": 25,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-two pairs reviewed. Rav Nahman revised mixed position, six vs five needed, equipment not people, changed count, competing grounds, settlement difference and camp exemptions. Corrected false claim that no residents remain alive.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "wrong-resident-count",
+          "status": "draft-correction",
+          "heAnchor": "הכא ליתנהו לדיורין",
+          "before": "there are no remaining residents that are alive",
+          "after": "the original required complement of residents is no longer present",
+          "heSha256": "93bd1e0442c2006e62605f63bb158e80a1779b9915dbe4fba6b6fbb1b6664df7",
+          "enSha256": "161df335866eb1305aaa9645bc93ee285a1983308189e2c786a0fe6cf83343a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "230eb80d283f830a7c43af3eed435c50e9a8fff7df8665b54dbad21b81b2bf91",
+      "proposedDraftSha256": "ad593076007ce09e6166499efe746133804d66ad7a81740a13e84c5ae98c85e5",
+      "textHash": "aa84a07d",
+      "reconstructedSourceSha256": "159d7accfa77fcfde3d4547c65bbfae98acaf632cee1e7edc896319f31a90a97",
+      "words": 313,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Nineteen actual nonempty pairs reviewed; raw witness has twenty slots including an empty English chapter colophon, now given an original draft. Clarified cemetery exception, before/after washing, demai, courtyard vs travel joining, and well-board geometry.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "דאית ליה קוברין",
+          "before": "A solider",
+          "after": "A soldier",
+          "heSha256": "d2622838ccdf3acf2710420b7ff2335eeb3d699626d9b5aaef55b71f447267cc",
+          "enSha256": "52721b6041251b96e44f2442c2b8a7d5fdaf4c3778b0c1c8cbdb0d54546987a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 17b merged Hebrew leaf 13, g248–g250",
+        "source": "הדרן עלך מבוי",
+        "translationDraft": "We shall return to you, Alleyway.",
+        "sourceClassification": "traditional chapter colophon, not a lost argument of the Gemara",
+        "sourceSha256": "0789ca9dc642cf341c4e7a4d2a6dc299113b2482c2c492a7c5f4703419cbbed7"
+      }
+    }
+  }
+}
