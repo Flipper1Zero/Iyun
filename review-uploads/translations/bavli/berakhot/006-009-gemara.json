@@ -1,0 +1,626 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "6a",
+      "segments": 25,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "6b",
+      "segments": 37,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "7a",
+      "segments": 36,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "7b",
+      "segments": 28,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "8a",
+      "segments": 30,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "8b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "9a",
+      "segments": 29,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "9b",
+      "segments": 31,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "6a",
+          "segment": 4,
+          "hebrewSha256": "f890c78f7244f880b85765f819baf3dc4bb8e72a17da497251a45098b976bc22",
+          "englishSha256": "b8990c33fa336fbb8eb5838cbe6b981e9b5a4b010cf804302c2a2a69e4d9178a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6a:4: רבבתא is ten thousand, not indefinite myriads.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6a:4",
+        "type": "numeric precision",
+        "detail": "רבבתא is ten thousand, not indefinite myriads."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6a",
+          "segment": 12,
+          "hebrewSha256": "4f15eb03542e2d1048af4b0cdd99cb27e9221451f2151dcf72899180db9ac46f",
+          "englishSha256": "7ea08d0c6dcf6b93aead623bd69be2f689bb79bfbf5a72ebefc93f0aa6b965ef"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6a:12: Both Hebrew witnesses read Rav Ashi; Cohen names Rav Assi.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6a:12",
+        "type": "attribution variant",
+        "detail": "Both Hebrew witnesses read Rav Ashi; Cohen names Rav Assi."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6a",
+          "segment": 23,
+          "hebrewSha256": "b971946bf27a37fdc9eb712d5dea697ba23d43c768ddfdec12f3cdb514764973",
+          "englishSha256": "1465985b3b8db85798e2f305ea52e92f89b2e714f1389c9117616354609b378b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6a:23: בשאר בתי refers to the other compartments, plural, not one other.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6a:23",
+        "type": "number",
+        "detail": "בשאר בתי refers to the other compartments, plural, not one other."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6b",
+          "segment": 1,
+          "hebrewSha256": "d6c0685adca26c86ad7d3c82809ca1e1a1ca855df34d1133d6e27a321be6ca62",
+          "englishSha256": "db3f78b5d9d4b43e68a34c318fe42926dec4c030d3a5f5164d6fb560f1a3a1db"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6b:1: Cohen text is explicitly marked not translated with an editorial English gloss; Hebrew means all the cited passages are written in the arm tefillin.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6b:1",
+        "type": "historical edition omitted",
+        "detail": "Cohen text is explicitly marked not translated with an editorial English gloss; Hebrew means all the cited passages are written in the arm tefillin."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6b",
+          "segment": 20,
+          "hebrewSha256": "c5185b539ffb56b8e5698abecc7767c08be3d78ab537c24a53c462bbac15ac86",
+          "englishSha256": "c18e2ca73f6744a3518395a9ffcbc052fa52a460796f5d2cc4576f0201d9e41b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6b:20: Elijah appeared to the man as an Arab traveler (אדמי ליה כטייעא), rather than Elijah thinking the man was Arab. The story ends in violence, not an instruction.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6b:20",
+        "type": "subject inversion",
+        "detail": "Elijah appeared to the man as an Arab traveler (אדמי ליה כטייעא), rather than Elijah thinking the man was Arab. The story ends in violence, not an instruction."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6b",
+          "segment": 32,
+          "hebrewSha256": "2ab58508f7b12c152f8705e0d2ba73805edb3e84ed30224844b0ce4aed80581c",
+          "englishSha256": "d275bd95e5a43dbc67c903fe66866f499f796f9b424c3ed61d58eca87c0d2571"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6b:32: The later verse repeats the same voices already counted, according to Rashi, emphasizing the unusual visual perception of sound.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6b:32",
+        "type": "interpretation",
+        "detail": "The later verse repeats the same voices already counted, according to Rashi, emphasizing the unusual visual perception of sound."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "6b",
+          "segment": 37,
+          "hebrewSha256": "b57de21b87eac6207d1d87f3ca1af8c8e5279ac692818286d185274eeae07bce",
+          "englishSha256": "6db2e1bad6f3cf06383b0c35107a3f58112f7f76f24de11dcca01878e46f29c5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "6b:37: The person knows his fellow habitually greets him and must greet first; Cohen changes this into the person's own habitual greeting and failure to do so on one day.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "6b:37",
+        "type": "subject inversion",
+        "detail": "The person knows his fellow habitually greets him and must greet first; Cohen changes this into the person's own habitual greeting and failure to do so on one day."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 10,
+          "hebrewSha256": "3cd741ba150228eb2596cbf0339e798a0e96ee517ffee7aa3cb9a235ee55e7d2",
+          "englishSha256": "cb189803ecf34f76d68bcd35634015a4ddb25e8475151dc1930fcc69dc9d179f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:10–11: English 10 includes the introductory words to 11; read jointly.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:10–11",
+        "type": "boundary drift",
+        "detail": "English 10 includes the introductory words to 11; read jointly."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 12,
+          "hebrewSha256": "24277e5785b0ef38b89c67c539201542ba8be15fa616a20ee7386fedcfd996ac",
+          "englishSha256": "fea018661ffb3bd0a9cfff3dfc1afa3907c69e29eecd167381a2193e1fa4981f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:12: Enemies of Israel means Israel itself in this self-protective euphemism; Cohen literal wording reverses the intended referent.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:12",
+        "type": "euphemism",
+        "detail": "Enemies of Israel means Israel itself in this self-protective euphemism; Cohen literal wording reverses the intended referent."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 17,
+          "hebrewSha256": "9c0c12138926dfe313e0f282de5bddb6b560063d58431b990cad20f8b59c62bc",
+          "englishSha256": "688c885d87caa39f606a4837daa4484f2b5fef240940a1dac0502b525213c076"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:17: Hebrew asks that the rooster always stands thus; Cohen asks whether its comb is always white. Reply is the red-streak distinction.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:17",
+        "type": "source wording",
+        "detail": "Hebrew asks that the rooster always stands thus; Cohen asks whether its comb is always white. Reply is the red-streak distinction."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 19,
+          "hebrewSha256": "7d68b4fce2b84468566f85d0f8a39134292859f6144121fc682b2f7e6ced5d8b",
+          "englishSha256": "1a0255dce57c877b912d3ab62757a020dd623486497542df9e498caea94b97db"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:19: Vilna Sadducee; Davidson min; Cohen Min/heretic. Preserve variant without silently identifying.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:19",
+        "type": "text variant",
+        "detail": "Vilna Sadducee; Davidson min; Cohen Min/heretic. Preserve variant without silently identifying."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 23,
+          "hebrewSha256": "6225a6ebfc951995e5196846672a6eab071e95b592cb5b8ed279c3b87c73ba89",
+          "englishSha256": "4455b64c6c77a1e37c727f26bc0a6f893f19708a8080c5d39170469f356d9303"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:23–25: English 23 and 24 contain introductory portions of next two leaves.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:23–25",
+        "type": "boundary drift",
+        "detail": "English 23 and 24 contain introductory portions of next two leaves."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7a",
+          "segment": 26,
+          "hebrewSha256": "fccc945bca8bc0a0c5e508141e3ef4715dc7b7064b3885d45e589f47a2a39aa2",
+          "englishSha256": "5dfd893c92ab115f4ede67b5643471dde615d2c02a4ebc695f96746cda87e3aa"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7a:26–27: English 27 carries the juxtaposition of verses already in Hebrew 26.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7a:26–27",
+        "type": "boundary drift",
+        "detail": "English 27 carries the juxtaposition of verses already in Hebrew 26."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7b",
+          "segment": 1,
+          "hebrewSha256": "1c41072f3f6c41d46376963c7f507ec43692991c744a6d821c8cb2288942f715",
+          "englishSha256": "e76a52799799544b7a221b421c3727effa2fdb5fb5075596a5f9004cb1b492f3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7b:1: Embedded parenthetical says Genesis 15:2 but quote במה אדע כי אירשנה is Gen 15:8, as Cohen correctly identifies. Tosafot explicitly distinguishes 15:2 and 15:8.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7b:1",
+        "type": "citation error",
+        "detail": "Embedded parenthetical says Genesis 15:2 but quote במה אדע כי אירשנה is Gen 15:8, as Cohen correctly identifies. Tosafot explicitly distinguishes 15:2 and 15:8."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7b",
+          "segment": 10,
+          "hebrewSha256": "fc1b3a0ed8401af3064ca6e58f717676c9e94f21c30171c4a2a5830d680b15fa",
+          "englishSha256": "98c837eab79c374bd3472c31688d2ce430e0ae3700de152dad52058ae4eea3d9"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7b:10: Vilna and Davidson Rabbi Eliezer; Cohen Rabbi Elazar.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7b:10",
+        "type": "attribution variant",
+        "detail": "Vilna and Davidson Rabbi Eliezer; Cohen Rabbi Elazar."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7b",
+          "segment": 13,
+          "hebrewSha256": "b0ed7ba7ed3b8c85db1ce9e58aa6aef10d0e30cc0149b81d9676f7c7246bc078",
+          "englishSha256": "a6fda735a8be515d73c5e50af86f04e274cc0f323438a58f58dde9147545ffa1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7b:13–14: Hebrew says debtor was sad before repaying (פרעו) and pleased after repaying; Cohen describes anxiety before seeing the bill and joy after seeing. English 13 also introduces David's parallel from 14.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7b:13–14",
+        "type": "translation variant and boundary drift",
+        "detail": "Hebrew says debtor was sad before repaying (פרעו) and pleased after repaying; Cohen describes anxiety before seeing the bill and joy after seeing. English 13 also introduces David's parallel from 14."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "7b",
+          "segment": 19,
+          "hebrewSha256": "3d227af15b88979845349656c3a276d362af2c02be83d878b35a8801d2c427ba",
+          "englishSha256": "1027739950b37b568e172d191393745ebee708298605f74b73d47eb76ab17440"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "7b:19: Personal affairs versus matters of Heaven concerns grounds for contending; avoid Cohen's wording suggesting categories of wicked people.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "7b:19",
+        "type": "scope ambiguity",
+        "detail": "Personal affairs versus matters of Heaven concerns grounds for contending; avoid Cohen's wording suggesting categories of wicked people."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8a",
+          "segment": 4,
+          "hebrewSha256": "37137031e40c80e66fb5efd052a8a1012fff7e3ab6f16e5af098a5d469c1600b",
+          "englishSha256": "1e55100a02d50e37a4613f57f9b15d2feba74f4d959f821613dc2e9f3bf95336"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8a:4: Hebrew says My children (בני), Cohen says My son [Israel]; sense similar but note textual number.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8a:4",
+        "type": "number variation",
+        "detail": "Hebrew says My children (בני), Cohen says My son [Israel]; sense similar but note textual number."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8a",
+          "segment": 13,
+          "hebrewSha256": "4176234814297d1db4db9478f16ca2afaa08c3bfaa97cdc8484f709526b06eb0",
+          "englishSha256": "2638f9de6afcb3f5fb10f20904cf4307d088bf7789f90d4ba605ff634d292fe6"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8a:13: Cohen's 'whirling waters at entrance of a canal' differs from Rashi's explanation of כפיטורי בפי ושט as thick ropes forced through holes in a ship's planks. Preserve edition and distinguish variant interpretation.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8a:13",
+        "type": "translation nuance",
+        "detail": "Cohen's 'whirling waters at entrance of a canal' differs from Rashi's explanation of כפיטורי בפי ושט as thick ropes forced through holes in a ship's planks. Preserve edition and distinguish variant interpretation."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8a",
+          "segment": 30,
+          "hebrewSha256": "705f0ed858272263adc2384460b98c4bf60836955bb40ac45cde9bd2804fcb3b",
+          "englishSha256": "874acf9883a8ed372903ad39ad0cba1c08e82b4a5b536b5bdfdf7e90f3aba635"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8a:30: Both Hebrew witnesses attribute the weekly portion instruction to Rav Huna bar Yehuda citing Rabbi Ami directly; Cohen inserts Rabbi Menahem, who occurs in earlier statement 25.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8a:30",
+        "type": "attribution variation",
+        "detail": "Both Hebrew witnesses attribute the weekly portion instruction to Rav Huna bar Yehuda citing Rabbi Ami directly; Cohen inserts Rabbi Menahem, who occurs in earlier statement 25."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8b",
+          "segment": 2,
+          "hebrewSha256": "4c5268bfedb6e8841542853664d58b68a3f1ae276c8f2531e13b70883cfaf9cf",
+          "englishSha256": "239db9bdb3ad24dd0bb19743f04a3d542a9ca466ad8ea1b057d1ac1272acb775"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8b:2–3: Cohen introduces question about fasting in 2 which is on Hebrew 3.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8b:2–3",
+        "type": "boundary drift",
+        "detail": "Cohen introduces question about fasting in 2 which is on Hebrew 3."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8b",
+          "segment": 5,
+          "hebrewSha256": "2f90dacc5f7d7e17068b33b0565b9f006f8cc10c7b5d0da5c2b7820143ae4030",
+          "englishSha256": "4dd69a7c2adee26045ef074a00016e12b3a3fcf9d57db78a9648c875da1bfbc1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8b:5–6: Cohen introduces veins/slaughter clause in 5 although Hebrew places it in 6; bird-specific detail is from Rashi, not explicit Gemara.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8b:5–6",
+        "type": "boundary drift",
+        "detail": "Cohen introduces veins/slaughter clause in 5 although Hebrew places it in 6; bird-specific detail is from Rashi, not explicit Gemara."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "8b",
+          "segment": 9,
+          "hebrewSha256": "e87eea79e48a177c924e3ac973dd0b0087f0afc6e800c6336b08ee3bbd0e52af",
+          "englishSha256": "ae3141e26e9b8e4e87e8076aa98e6b1e4c14cadba46c249d66b48777db7972a6"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "8b:9–10: English 9 introduces Rav Pappa incident in 10; reconcile sentence boundaries jointly.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "8b:9–10",
+        "type": "boundary drift",
+        "detail": "English 9 introduces Rav Pappa incident in 10; reconcile sentence boundaries jointly."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9a",
+          "segment": 15,
+          "hebrewSha256": "a91310e8c8b1a7688420311cd5fcf94604324258f5f5fd3e191d58cbac8cf34d",
+          "englishSha256": "4e4bfebdba80745fe9b5eb4e339661959b69c1d4c158d4721f15f5133700d047"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9a:15–16: Cohen shifts question and answer into one leaf and explicitly supplies Rabbi Elazar as questioner. Hebrew does not identify him as speaker of the question, and Rabbi Akiva's reading supplies the answer.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9a:15–16",
+        "type": "boundary and speaker ambiguity",
+        "detail": "Cohen shifts question and answer into one leaf and explicitly supplies Rabbi Elazar as questioner. Hebrew does not identify him as speaker of the question, and Rabbi Akiva's reading supplies the answer."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9a",
+          "segment": 18,
+          "hebrewSha256": "2c3e398e8aea194b2245fc1dde4cb9c0dea47fd4a1deee8e58b623e578e2c2b0",
+          "englishSha256": "dda13739a873360b9852df8924acd67fb6961725f9d22c6be32d7297831b7937"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9a:18: Hypothetical eating window covers two nights separated by a day, not daytime eating; Rashi makes this explicit. Daytime merely would not disqualify meat in the hypothetical comparison.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9a:18",
+        "type": "translation correction",
+        "detail": "Hypothetical eating window covers two nights separated by a day, not daytime eating; Rashi makes this explicit. Daytime merely would not disqualify meat in the hypothetical comparison."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9a",
+          "segment": 24,
+          "hebrewSha256": "e287aea585f4cb782eacc524c543b19ac6dc73fad13da2c940bb48f8600669f3",
+          "englishSha256": "d568434fdda0ee8a55c274f48ba75b09241a3a4e0705dc7fd3752a5ec57ae34a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9a:24: Rashi clarifies evening slaughter occurs after midday, eating begins with darkness, burning is due when it becomes leftover at dawn but not undertaken on Yom Tov.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9a:24",
+        "type": "halakhic nuance",
+        "detail": "Rashi clarifies evening slaughter occurs after midday, eating begins with darkness, burning is due when it becomes leftover at dawn but not undertaken on Yom Tov."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9a",
+          "segment": 26,
+          "hebrewSha256": "7811175e90952c21dea2e8597bdc2099fba7585223b9daf4ae8f5c78bc7f7300",
+          "englishSha256": "b7884093afc87c85d8369ec1f4f1d8d9f2aac2460eba0e0c07af43257d0174d0"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9a:26–27: Cohen 26 anticipates Rabbi Akiva's attributed answer in 27.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9a:26–27",
+        "type": "boundary drift",
+        "detail": "Cohen 26 anticipates Rabbi Akiva's attributed answer in 27."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 5,
+          "hebrewSha256": "fa09effb76eb69d0015d7391d06d89474c3fbec68ef2b1550e3109c1d15df5ce",
+          "englishSha256": "8b81aaea6f4deb78c389fa24dfbdfbc134cfe43c360d44846f87058620a8bb50"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:5: Rashi interprets מצודה as a bird trap without bait grain, not the fort without provisions that Cohen gives. Compare source commentary.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:5",
+        "type": "translation correction",
+        "detail": "Rashi interprets מצודה as a bird trap without bait grain, not the fort without provisions that Cohen gives. Compare source commentary."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 6,
+          "hebrewSha256": "eb143a55f09b1890609ab8e76fc65072b80165c678633954007f8de54e52a640",
+          "englishSha256": "7b94e47183697800434197bcafe8680ba4056eb9ab4a02c36d4998994d1658d1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:6: Cohen inserts Rabbi Ami at Ehyeh teaching, but neither Hebrew witness attributes it to Rabbi Ami.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:6",
+        "type": "speaker attribution",
+        "detail": "Cohen inserts Rabbi Ami at Ehyeh teaching, but neither Hebrew witness attributes it to Rabbi Ami."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 13,
+          "hebrewSha256": "fe168d049f1824ea2ea548eb8ea40e38dc0279457fe6c44625fa696d3b71f231",
+          "englishSha256": "9f790b816a6aa5b33398920507494347eb7a3dbb05929580fd34e334787b3c92"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:13: Tefillin (phylacteries) in both Hebrew witnesses, not Tefillah (prayer) as Cohen has.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:13",
+        "type": "translation correction",
+        "detail": "Tefillin (phylacteries) in both Hebrew witnesses, not Tefillah (prayer) as Cohen has."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 16,
+          "hebrewSha256": "5c5bdb780880439ddc88de9d37097859d8d7912aa56c76a7514f134697e80281",
+          "englishSha256": "18f66372e5def26595643857ce180473a8d1eeee6311346240d7c5b61638cc63"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:16: Davidson expands initials to Rabbi Yosei ben Elyakim, confirming Cohen's attribution.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:16",
+        "type": "name confirmation",
+        "detail": "Davidson expands initials to Rabbi Yosei ben Elyakim, confirming Cohen's attribution."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 23,
+          "hebrewSha256": "61137bf98e5e45a82d7641130314dd37e3892cc9b66314a8cd967b2bd5e9cf0b",
+          "englishSha256": "4252dc1ba8145c902505aee338a2b3da68e00e12eba73232db0f5aee4d6dd1d8"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:23–24: English 23 introduces the question belonging to 24.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:23–24",
+        "type": "boundary drift",
+        "detail": "English 23 introduces the question belonging to 24."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "9b",
+          "segment": 31,
+          "hebrewSha256": "40befb4d65ccfe13c09df34d91186053a03fd00daa8a4cd1bd335d8236939d60",
+          "englishSha256": "bd8dd262880a3f6039d17f483e3808dae7a3549bd96677db22345df0101892be"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "9b:31: Davidson and embedded text cite Rabbi Yohanan; Cohen cites Rabbi Yonatan. This continues onto 10a.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "9b:31",
+        "type": "speaker variation",
+        "detail": "Davidson and embedded text cite Rabbi Yohanan; Cohen cites Rabbi Yonatan. This continues onto 10a."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
