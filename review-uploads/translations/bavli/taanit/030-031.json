@@ -1,0 +1,124 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "aa07d4ab5b63559ebcd60fa617dbb0cc74021916c0b21c067ed50558e070fa75",
+      "proposedDraftSha256": "8658f8f4828e503a4432ec7cf49ea3823ad8545644cd46ffd451de623cbac720",
+      "textHash": "81da64ff",
+      "reconstructedSourceSha256": "f0799a84b6ebe1c072bdc9d6d0d25e3e543c6850333e2b728879a6b9ef001512",
+      "words": 486,
+      "rangeCount": 43,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 15 paired segments, precise dual leniency logic, time versus meal condition, differing mourning rules and study exceptions, corrected ancient weight unit, retained variant involving salted-meat negation as editorial note.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "ancient weight confused with modern volume",
+          "status": "draft-correction",
+          "heAnchor": "ליטרא בשר יאכל חצי ליטרא",
+          "before": "a liter of meat in his meal, he should eat half a liter",
+          "after": "a litra of meat (an ancient unit of weight), he should eat half a litra",
+          "heSha256": "7427c7fa147450db2ab0f21968496a9c30301bc9f92f9e67b8a021e68cca0e71",
+          "enSha256": "4321fff2acb6a1fe032bc6110356519b02cf0f8771e796df8df3409ed4b8f6c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "textual variant in negation",
+          "status": "note-not-correction",
+          "heEvidence": "Printed source has כל זמן (שאינו) כשלמים, vocalized has כל זמן שהוא כשלמים. English interprets meat beyond two days and one night as permitted.",
+          "proposedNote": "Retain variant; do not silently choose a textual emendation.",
+          "heSha256": "b16d27783a1ab47d043f08a52a17eddf793f75251ad86c7b6f58d43baf9590f4",
+          "enSha256": "6fe4da1cd4c7b971a2b6d08db9d9def3b11812b7a333245400e010e3803e19d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "27fecf269b7985aeceda704e40522b42a7e09d8ad35dfc1afb108fd862e87aa6",
+      "proposedDraftSha256": "de4060d7574008227f8c77d9c6aec2c42d206705883e662e13622a816b1d0330",
+      "textHash": "1e3ab306",
+      "reconstructedSourceSha256": "a54c4c4a822601cbc7c7804673e04505d3b059b71996673387bc082f28301c59",
+      "words": 377,
+      "rangeCount": 33,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 13 paired segments (lines 8–10 separately); corrected reversed Rav Yosef/Rav Nahman transmission in main, bed-overturning final disagreement, Yom Kippur joy as premise, and Numbers citation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "literal date versus contextual interpretation",
+          "status": "note-not-correction",
+          "heEvidence": "Main Hebrew explicitly בט׳ באב; English places meat and wine in the meal before the Ninth. This is a contextual interpretation of the verse-warning, not a direct literal date rendering.",
+          "proposedNote": "Keep source date wording and identify the English as interpretive.",
+          "heSha256": "8d848639752072c995e1436bf906c550514ceb6728133a56b3d589e3dca81d60",
+          "enSha256": "4906e41e42ed855ac07f436a8ea7666d646fdb9c1eaaeac6fb3d4c0209070fec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "verse numbering mismatch",
+          "status": "draft-correction",
+          "heAnchor": "זה הדבר אשר צוה ה׳ לבנות צלפחד",
+          "before": "(Numbers 36:5)",
+          "after": "(Numbers 36:6)",
+          "heSha256": "868a457e882451e37637f5d05a1373a06e449604e08b2b961d80e0a529c2e195",
+          "enSha256": "08d3084b02c84249794136bb0f887f33bc27773f2dec8491bd69ffc404af35cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "667983be2f84369136c34f92e6b811902a7ac0dc66bedc7f6b58366feab82709",
+      "proposedDraftSha256": "e873fe81a93996be8653727327cb84fb225511746927a2b0c9dd447e31206527",
+      "textHash": "6aa63dbd",
+      "reconstructedSourceSha256": "2d7c358274c20174118396d838160e9f74b4634bbe70793ef784555078c8bc4b",
+      "words": 244,
+      "rangeCount": 21,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all nine paired segments and final traditional colophon, distinguished alternative fifteenth-of-Av explanations, blessing components, independent Torah-study exhortation and three reported voices. Corrected Ulla of Bira’a attribution; no definite witness line error.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Taanit 31a, final merged Hebrew leaf; g236–g243",
+        "source": "הדרן עלך בשלשה פרקים וסליקא לה מסכת תענית",
+        "translationDraft": "We shall return to you, Bishlosha Perakim (At Three Times), and tractate Taanit is completed.",
+        "sourceClassification": "traditional colophon, not missing Gemara reasoning",
+        "sourceSha256": "0dd7b4b86a78539523fbc119426b5a8a21f801a9c2a96852d8f5805977340c0f"
+      }
+    }
+  }
+}
