@@ -1,5 +1,5 @@
 /* service worker: makes the site installable and readable offline, the shell (pages, scripts, styles, key fonts, icons) is precached and refreshed in the background, texts are cached as you open them up to a limit so books you have read still open offline, a tractate saved with offline-packs.js lives in its own cache and is never trimmed, /api/ is never cached, page loads fall back to the cached page and then to an offline notice, bump VERSION whenever a precached file changes otherwise returning visitors keep the old copy */
-var VERSION = 'v419-printed-snippets';
+var VERSION = 'v420-daily-learning-sections';
 var SHELL = 'shell-' + VERSION,
   TEXTS = 'texts-' + VERSION,
   TEXT_LIMIT = 60,
@@ -199,6 +199,17 @@ var PRECACHE = [
   'icons/mishnah.png',
   'icons/torah.png',
   'icons/gemara.png',
+  'icons/week.png',
+  'icons/amud.png',
+  'icons/jerusalem.png',
+  'icons/luchos.png',
+  'icons/nach.png',
+  'icons/harp.png',
+  'icons/perek1.png',
+  'icons/perek3.png',
+  'icons/scale.png',
+  'icons/table.png',
+  'icons/candle.png',
   'manifest.webmanifest',
   // the files the reader loads from daf-loader.js after the page itself, without them a reader opened for the first time offline fails on a script that was never saved
   'daf-palette.js',

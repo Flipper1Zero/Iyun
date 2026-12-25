@@ -1,4 +1,4 @@
-// tests the Limud Yomi page: every daily cycle for one day, the readings link only to texts the library has, the day can move, cycles worked out on the device still answer past the end of the saved calendar, run: node tests/browser/limud-yomi-test.mjs (needs the built library + playwright)
+// tests the Limud Yomi page: every daily cycle for one day in five sections with the owner's drawings, the readings link only to texts the library has, the day can move, cycles worked out on the device still answer past the end of the saved calendar, run: node tests/browser/limud-yomi-test.mjs (needs the built library + playwright)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -57,25 +57,28 @@ async function open(day) {
   return { ctx, page, errors };
 }
 const rows = (page) =>
-  page.$$eval('#ldGroups .limud-card', (rs) =>
-    Object.fromEntries(
-      rs.map((r) => [r.querySelector('h3').textContent, { text: r.querySelector('.limud-ref').textContent, href: r.tagName === 'A' ? r.getAttribute('href') || '' : '' }])
-    )
+  page.$$eval('#ldGroups .ly-row', (rs) =>
+    Object.fromEntries(rs.map((r) => [r.querySelector('.ly-name').textContent, { text: r.querySelector('.ly-ref').textContent, href: r.getAttribute('href') || '' }]))
   );
+const ORDER = 'Daf Yomi|Amud Yomi|Yerushalmi Yomi|Daf a Week|Mishnah Yomi|Weekly Parsha|Tanach Yomi|Nach Yomi|Tehillim|Rambam, 1 Chapter|Rambam, 3 Chapters|Halacha Yomit|Aruch HaShulchan Yomi|Tanya Yomi';
+const DRAWINGS = { 'Daf Yomi': 'gemara', 'Amud Yomi': 'amud', 'Yerushalmi Yomi': 'jerusalem', 'Daf a Week': 'week', 'Mishnah Yomi': 'mishnah', 'Weekly Parsha': 'torah', 'Tanach Yomi': 'luchos', 'Nach Yomi': 'nach', Tehillim: 'harp', 'Rambam, 1 Chapter': 'perek1', 'Rambam, 3 Chapters': 'perek3', 'Halacha Yomit': 'scale', 'Aruch HaShulchan Yomi': 'table', 'Tanya Yomi': 'candle' };
 try {
   const { ctx, page, errors } = await open(DAY);
   let r = await rows(page);
-  // the readings are the home page's cards (icon, kind of text, cycle, portion), not a list
-  ok('each reading is a home-page style card with an icon and a kind of text', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 15 && cs.every((c) => c.classList.contains('daily-item') && c.querySelector('.meta svg.cycle-icon use, .meta .meta-icon') && c.querySelector('.meta span:last-child').textContent.trim() && c.querySelector('h3'))));
-  ok('every cycle has a symbol that draws', await page.$$eval('#ldGroups .limud-card .meta', (m) => m.every((x) => { const u = x.querySelector('svg.cycle-icon use'); if (u) return !!document.querySelector(u.getAttribute('href')); const i = x.querySelector('.meta-icon'); return !!i && i.getBoundingClientRect().width > 0 && /icons\/(gemara|mishnah|torah)\.png/.test(getComputedStyle(i).webkitMaskImage || getComputedStyle(i).maskImage); })));
-  ok('every card has an arrow and opens something', await page.$$eval('#ldGroups .limud-card', (cs) => cs.length === 15 && cs.every((c) => c.tagName === 'A' && c.querySelector('svg.arrow'))));
-  ok('no section headings, intro line, sources line or visible count', await page.evaluate(() => !document.querySelector('#ldGroups h2') && !document.querySelector('.tools-hero p') && !document.querySelector('.limud-sources') && document.getElementById('ldStatus').classList.contains('visually-hidden')));
+  // five sections, each a heading with a count and a list of rows: drawing, name, reading, arrow
+  ok('the cycles are in five sections with headings and counts', (await page.$$eval('#ldGroups .ly-sec', (ss) => ss.map((x) => x.querySelector('h2').textContent + ':' + x.querySelector('.ly-count').textContent + ':' + x.querySelectorAll('.ly-row').length))).join('|') === 'Gemara:4 cycles:4|Mishnah:1 cycle:1|Torah & Tanach:4 cycles:4|Halacha:4 cycles:4|Chassidus:1 cycle:1');
+  ok('the cycles are in order', (await page.$$eval('#ldGroups .ly-name', (h) => h.map((x) => x.textContent))).join('|') === ORDER);
+  ok('Shnayim Mikra is gone, the Weekly Parsha row covers it', !/Shnayim/.test(await page.textContent('#ldGroups')));
+  ok('no Daily, Weekly or Monthly tags', !/\b(Daily|Weekly|Monthly)\b/.test((await page.$$eval('#ldGroups .ly-row', (rs) => rs.map((r) => r.textContent.replace(r.querySelector('.ly-name').textContent, '')).join(' ')))));
+  ok('every row carries its own drawing, as a mask in the accent colour', await page.$$eval('#ldGroups .ly-row', (rs, D) => rs.every((r) => { const i = r.querySelector('.ly-ic'), n = r.querySelector('.ly-name').textContent, cs = getComputedStyle(i); return i.getAttribute('data-icon') === D[n] && i.offsetWidth === 24 && new RegExp('icons/' + D[n] + '\\.png').test(cs.webkitMaskImage || cs.maskImage) && cs.backgroundColor !== 'rgba(0, 0, 0, 0)'; }), DRAWINGS));
+  ok('every drawing file loads', (await page.evaluate(async (D) => (await Promise.all(Object.values(D).map((n) => fetch('icons/' + n + '.png').then((r) => r.ok && /image\/png/.test(r.headers.get('content-type') || ''))))).every(Boolean), DRAWINGS)));
+  ok('every row has an arrow and opens something', await page.$$eval('#ldGroups .ly-row', (rs) => rs.length === 14 && rs.every((r) => r.tagName === 'A' && r.getAttribute('href') && r.querySelector('svg.ly-go'))));
+  ok('two columns on a wide screen', await page.$$eval('#ldGroups .ly-sec:first-child .ly-row', (rs) => rs.length === 4 && rs[0].offsetTop === rs[1].offsetTop && rs[1].offsetLeft >= rs[0].offsetLeft + rs[0].offsetWidth));
+  ok('no intro line, sources line or visible count', await page.evaluate(() => !document.querySelector('.tools-hero p') && !document.querySelector('.limud-sources') && document.getElementById('ldStatus').classList.contains('visually-hidden')));
   ok('the page is called Daily Learning', (await page.textContent('h1')) === 'Daily Learning' && /^Daily Learning/.test(await page.title()));
-  ok('the cycles the home page shows carry its logos', await page.$$eval('#ldGroups .limud-card', (cs) => ['Daf Yomi:gemara', 'Mishnah Yomi:mishnah', 'Weekly Parsha:torah', 'Shnayim Mikra V’Echad Targum:torah'].every((x) => { const [n, i] = x.split(':'); const c = cs.find((y) => y.querySelector('h3').textContent === n); return c && c.querySelector('.meta-icon')?.getAttribute('data-icon') === i; })));
-  ok('each kind of text is its own block and every row is full', await page.$$eval('.limud-grid', (g) => g.map((x) => x.children.length).join() === '4,2,2,3,4' && (() => { const w = document.querySelector('.limud-board').getBoundingClientRect().width; const rows = {}; g.forEach((x) => { const r = x.getBoundingClientRect(); rows[Math.round(r.top)] = (rows[Math.round(r.top)] || 0) + r.width; }); return Object.values(rows).every((s) => s > w - 20); })()));
-  ok('the Shulchan Arukh, which the live site does not carry, opens at Sefaria and says so', await page.$$eval('#ldGroups .limud-card', (cs) => cs.some((c) => /^https:\/\/www\.sefaria\.org\/Shulchan_Arukh%2C_Orach_Chayim\.\d+$/.test(c.getAttribute('href')) && /on Sefaria/.test(c.textContent) && c.rel === 'noopener')));
+  ok('the Shulchan Arukh, which the live site does not carry, opens at Sefaria and says so', await page.$$eval('#ldGroups .ly-row', (cs) => cs.some((c) => /^https:\/\/www\.sefaria\.org\/Shulchan_Arukh%2C_Orach_Chayim\.\d+$/.test(c.getAttribute('href')) && /on Sefaria/.test(c.textContent) && c.rel === 'noopener')));
   ok('the site spellings are used', !/Tanakh|Halakhah|Arukh HaShulchan|Psalms|Jerusalem Talmud/.test(await page.textContent('#ldGroups')), await page.textContent('#ldGroups'));
-  ok('every cycle has a row', Object.keys(r).length === 15, Object.keys(r).join(', '));
+  ok('every cycle has a row', Object.keys(r).length === 14, Object.keys(r).join(', '));
   ok('the date shows the civil and the Hebrew date', /Monday, December 21, 2026\s*11 Tevet 5787/.test(await page.textContent('#ldDate')), await page.textContent('#ldDate'));
   ok('Daf Yomi is the calendar daf and opens it in the reader', r['Daf Yomi'].text === cal.daf[idx] && r['Daf Yomi'].href.startsWith('gemara.html?tractate=') && /daf=\d+a$/.test(r['Daf Yomi'].href), JSON.stringify(r['Daf Yomi']));
   ok('Mishnah Yomi is the calendar reading', r['Mishnah Yomi'].text === cal.mishnah[idx] && /Mishnah/.test(r['Mishnah Yomi'].href), JSON.stringify(r['Mishnah Yomi']));
@@ -84,10 +87,9 @@ try {
   for (const [name, key] of [['Daf a Week', 'dafWeek'], ['Yerushalmi Yomi', 'yerushalmi'], ['Tanach Yomi', 'tanakh'], ['Rambam, 1 Chapter', 'rambam'], ['Rambam, 3 Chapters', 'rambam3'], ['Halacha Yomit', 'halakhahYomit'], ['Aruch HaShulchan Yomi', 'arukhHaShulchan'], ['Tanya Yomi', 'tanya']])
     ok(name + ' shows the calendar reading for the day', !!cal[key] && !!cal[key][idx] && r[name].text.replace(' · on Sefaria ↗', '') === cal[key][idx].replace(/^Jerusalem Talmud /, 'Yerushalmi ').replace(/^Arukh HaShulchan/, 'Aruch HaShulchan'), JSON.stringify([key, cal[key] && cal[key][idx], r[name]]));
   ok('the weekly parasha is the coming Shabbat', /Vayechi/.test(r['Weekly Parsha'].text), JSON.stringify(r['Weekly Parsha']));
-  ok('the cycles are grouped by sefer', (await page.$$eval('#ldGroups h3', (h) => h.map((x) => x.textContent))).join('|') === 'Daf Yomi|Daf a Week|Yerushalmi Yomi|Amud Yomi|Weekly Parsha|Shnayim Mikra V’Echad Targum|Mishnah Yomi|Tanya Yomi|Tehillim|Tanach Yomi|Nach Yomi|Rambam, 1 Chapter|Rambam, 3 Chapters|Halacha Yomit|Aruch HaShulchan Yomi');
   ok('the page uses the study tools page frame (hero band, shell) and has no side list', await page.evaluate(() => !!document.querySelector('body.tools-page header.tools-hero h1') && !!document.querySelector('main > .shell') && !document.getElementById('ldSide')));
-  ok('the only card that leaves Iyun is the Shulchan Arukh one', (await page.$$eval('#ldGroups a.limud-card', (a) => a.filter((x) => /^https?:/.test(x.getAttribute('href'))).map((x) => x.querySelector('h3').textContent))).join() === 'Halacha Yomit');
-  ok('the parsha cards open with Rashi', await page.$$eval('#ldGroups a.limud-card', (a) => a.some((x) => /name=Bereishit&.*ref=47&seg=28&com=Rashi$/.test(x.getAttribute('href'))) && a.some((x) => /^daf-yomi\.html(\?week=[\d-]+)?#shnayimMikra$/.test(x.getAttribute('href')))));
+  ok('the only card that leaves Iyun is the Shulchan Arukh one', (await page.$$eval('#ldGroups a.ly-row[href]', (a) => a.filter((x) => /^https?:/.test(x.getAttribute('href'))).map((x) => x.querySelector('.ly-name').textContent))).join() === 'Halacha Yomit');
+  ok('the parsha row opens with Rashi', /name=Bereishit&.*ref=47&seg=28&com=Rashi$/.test(r['Weekly Parsha'].href), r['Weekly Parsha'].href);
   await page.click('#ldNext');
   r = await rows(page);
   ok('the next day moves the date and the daf', /Tuesday, December 22, 2026\s*12 Tevet 5787/.test(await page.textContent('#ldDate')) && r['Daf Yomi'].text === cal.daf[idx + 1], JSON.stringify(r['Daf Yomi']));
@@ -113,9 +115,27 @@ try {
   await p2.goto(BASE + '/index.html');
   ok('the home Limud Yomi header links here', (await p2.getAttribute('#daily .section-head a', 'href')) === 'limud-yomi.html');
   await p2.goto(BASE + '/limud-yomi.html');
-  await p2.waitForSelector('.limud-card');
+  await p2.waitForSelector('.ly-row');
   ok('on a phone nothing overflows sideways', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  ok('on a phone the list is one column', await p2.$$eval('#ldGroups .ly-sec:first-child .ly-row', (rs) => rs[1].offsetTop >= rs[0].offsetTop + rs[0].offsetHeight - 1));
   await ctx2.close();
+  // with less motion asked for, every row is simply there, scrolled into view or not
+  const ctx3 = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const p3 = await ctx3.newPage();
+  await p3.goto(BASE + '/limud-yomi.html');
+  await p3.waitForSelector('.ly-row');
+  ok('with reduced motion every row shows at once', await p3.$$eval('#ldGroups .ly-row', (rs) => rs.length === 14 && rs.every((x) => getComputedStyle(x).opacity === '1')));
+  await ctx3.close();
+  // with motion, the sections come in as they scroll into view
+  const ctx4 = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'no-preference', viewport: { width: 1280, height: 700 } });
+  const p4 = await ctx4.newPage();
+  await p4.goto(BASE + '/limud-yomi.html');
+  await p4.waitForSelector('.ly-row');
+  await p4.evaluate(() => document.querySelector('.ly-sec:last-child').scrollIntoView());
+  await p4.waitForFunction(() => document.querySelector('.ly-sec:last-child').classList.contains('in'), null, { timeout: 5000 });
+  await p4.waitForTimeout(1500);
+  ok('with motion, a section scrolled into view comes in and its rows end fully shown', await p4.$$eval('.ly-sec:last-child .ly-row', (rs) => rs.length === 1 && rs.every((x) => getComputedStyle(x).opacity === '1')));
+  await ctx4.close();
 } catch (e) {
   ok('the browser checks ran to the end', false, String(e.message || e).split('\n')[0]);
 } finally {
