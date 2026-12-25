@@ -1,0 +1,102 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "bde55d5d2f133cd711e07d284b7c47d5bbe1cb2f64fff143daff0bb6b5b87970",
+      "proposedDraftSha256": "d46beae68837cbf7a85e6852a3515da370ddcca6b934d726027b78db156c9bed",
+      "textHash": "cc92e587",
+      "reconstructedSourceSha256": "f4760c11e1faa24cb429be19501f831379873107ee478189f066d707c770f129",
+      "words": 440,
+      "rangeCount": 45,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 paired segments read and original main ranges reviewed. Clarified opposite boundary inferences, two separate Reish Lakish/Rabbi Yohanan disputes, case of impurity moving opposite directions, the festival wine baraita reversal, and recognized actual sale rather than dough kneading. No definite paired English correction.",
+      "translationIssues": []
+    },
+    "26b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "a6a018963541a3bbdaed46d1a92da9974f3b30909a00fcd37e01daec3ee4baad",
+      "proposedDraftSha256": "41e587350c58e8932991670e8e78f854c28864cd85753c118274b763c4cae506",
+      "textHash": "e6b11206",
+      "reconstructedSourceSha256": "aa92c8e2521423d3edea6e2da57d7d62a1725f6da918c0ed93e55c759779339f",
+      "words": 291,
+      "rangeCount": 27,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs read. Restored four Mishnah clauses and the two views of the candelabrum, separated portability objection and answer, corrected fixed-vs-nonfixed proposal without reversing cases, and marked coating as alternative question. No definite English error.",
+      "translationIssues": []
+    },
+    "27a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "7f4b4d12d382d715c5f0aa1e2275bc2580ab9c1d860e20b5ca6adc097be404aa",
+      "proposedDraftSha256": "3aa200c437a712ed41ae2276f90c68d9b0071c8b4f3f8dd6e8accbb724060e4a",
+      "textHash": "6f09c612",
+      "reconstructedSourceSha256": "5665046c4aa85bb0c9fe9e9d6d1a50f46130d0aff12b4b3dbdb23b788881fc40",
+      "words": 210,
+      "rangeCount": 18,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eight paired segments and final Hebrew-only colophon read. Corrected the chapter name and exegetical question; retained alternative readings of the Rabbis, distinguished aggadic motifs from literal claims, noted verse numbering.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "English typo",
+          "status": "draft-correction",
+          "heAnchor": "מזבח אדמה תעשה לי",
+          "before": "as it written",
+          "after": "as it is written",
+          "heSha256": "545daef157ca63ffd0abeaf48ab5ba533b92c9710a720b1c9189ef333b6e5c9b",
+          "enSha256": "a5b2a596de3f889ca6b76180841d6f69720d8b9e0b82a3401470535d79ce43f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "verse numbering convention",
+          "status": "note-not-correction",
+          "heEvidence": "Primary source includes שמות כ, כד while the English reference is Exodus 20:21 (alternative numbering).",
+          "proposedNote": "Retain both references with edition labels rather than silently replacing either numbering.",
+          "heSha256": "545daef157ca63ffd0abeaf48ab5ba533b92c9710a720b1c9189ef333b6e5c9b",
+          "enSha256": "a5b2a596de3f889ca6b76180841d6f69720d8b9e0b82a3401470535d79ce43f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Chagigah 27a, final merged Hebrew leaf; g202–g209",
+        "source": "הדרן עלך חומר בקודש וסליקא לה מסכת חגיגה",
+        "translationDraft": "We shall return to you, Homer BaKodesh (Stringency in Sacred Food), and tractate Chagigah is completed.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "e4b98846ea630b62664159997e03455a323ba6e879628016fcc714f3406697f6"
+      }
+    }
+  }
+}
