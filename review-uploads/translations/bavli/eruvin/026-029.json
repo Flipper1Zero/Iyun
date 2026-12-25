@@ -1,0 +1,370 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf8f722df7054c84e6b153f6d2fe56081d74d9d26c18868de3a845d6c2237186",
+      "proposedDraftSha256": "21573e778c91af72c42aeb488e5a254be9b1051000ad87f8541df4de004402ba",
+      "textHash": "b47e7473",
+      "reconstructedSourceSha256": "15cd1bb73e26bb0c79532b432e39427f62576669c49430fb456c0124f03ed16b",
+      "words": 247,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed. Rava’s removed reeds, three objections to orchard enclosure, Exilarch’s rebuke, Isaiah verse ketiv/qere and both area measures, religious narrative and caution, conflicting Mishnah about ceding rights.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "interpretive-context",
+          "status": "note-not-correction",
+          "heEvidence": "דילמא אתי לאיגרויי ביה שטן",
+          "proposedNote": "Keep the warning as the Gemara’s religious narrative and avoid presenting the explanatory health inference as medical advice.",
+          "heSha256": "c01ffbe83428b33f83176b060c4860dc1453d461d0325d5e7a927616192744f4",
+          "enSha256": "1b0bfc60aaf02b8b44b6326332e386537fbe6c557f92dae037cfedf916859b92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc2837d82a2f510b8e34191af67847fc641757944dbe31417ef961bccc931644",
+      "proposedDraftSha256": "c292bc160dc21f24cb53017beb00a330fa84d65b4fc8d2bbf763069973218d9e",
+      "textHash": "25cea37d",
+      "reconstructedSourceSha256": "78c37e5121bd36f07008584b2ca47f700c048551831b0391334e1c2c67dc8f24",
+      "words": 296,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 nonempty English pairs and Hebrew-only chapter colophon reviewed; competing presumptions and explicit intent, five residents, alternate transmission, food eligibility for boundary rather than courtyard eiruv, and priest access.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "halakhic-scope",
+          "status": "draft-correction",
+          "heAnchor": "בכל מערבין ומשתתפין",
+          "before": "One may establish a joining of houses in courtyards [eiruv ḥatzerot] in order to permit carrying on Shabbat in a courtyard shared by two or more houses, and one may establish",
+          "after": "One may establish",
+          "heSha256": "1e9fa82f1a347c2bb5598cd484bdba5615912e0c7f0d6939e6fca03b9c730043",
+          "enSha256": "2e349d1ed6aaed5abacd2eb45ebffa901d1d4d26897789dc3c696f0d24ce06bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "halakhic-scope",
+          "status": "draft-correction",
+          "heAnchor": "מערבין לנזיר ביין",
+          "before": "laws of joining courtyards",
+          "after": "laws of boundary eiruvin",
+          "heSha256": "f35725b3895e396d1fc1b5fefa985b62387699af2d97583da31afcd07151d8ef",
+          "enSha256": "dea530d8da012da5ffc578321f86ed0e51fec36cc88ce62cd0c82f1fdaa4191b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 26b colophon g251–g254",
+        "source": "הדרן עלך עושין פסין",
+        "translationDraft": "We shall return to you, Osin Pasin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "0925efebaf6fa71656f8dd333ca7661395e008f7615289c997843a0abdb2b524"
+      }
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0883374a8571f114797ad797cc6cac0cf250d1948297a86b3d8a0f4880f864fc",
+      "proposedDraftSha256": "b3a2b23007d61c6a962966028f1e2ff03159fda8306ee91081df830a88bd2316",
+      "textHash": "fd6cf82e",
+      "reconstructedSourceSha256": "470031c2fa81f825d8816541cc2c74767fc69eb50953ce615eb7956a06a96eb7",
+      "words": 325,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed, including incomplete general rules, commandments, zav-bearing distinctions, mushroom exception, mixed saltwater transmissions and fish brine objection; Rav Yosef begins answer on next side.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "אין למידין מן הכללות",
+          "before": "that there other exceptions",
+          "after": "that there are other exceptions",
+          "heSha256": "669d59771e0a6d2c863af91746d36eec88e7741eda5f06ccb25a66cbd649e96a",
+          "enSha256": "321ee5037f2f0f2e3b8b69a52c3de7fc4b4ab7761eefb4609602866f7e7e6a5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65631ef97acaf120768d28c58b8a2bce6436718c6ac4643074fbc00d3772fa13",
+      "proposedDraftSha256": "c26446a130afb9639605e6971570710720e667524041f9a012521926671ca532",
+      "textHash": "9372fa28",
+      "reconstructedSourceSha256": "a8a3d59c9e055d997cfecf07a24f67ada95ae215ddac17b8eab2872808f067c2",
+      "words": 451,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs reviewed; oil and bundled payment, verse clauses in both directions and unresolved oxen clause, amplification/restriction versus general/particular, fish’s tentative distinction and follow-up question.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "ואי כתב רחמנא בשכר",
+          "before": "each word much be proven",
+          "after": "each word must be shown necessary",
+          "heSha256": "c164224e628c543748e66ba5f9055aa463628573e130bc69394cdf57231ffa3d",
+          "enSha256": "5e5e3eec428dc1fb6868aab9a8639f24ca7ccfc6cc69482bee6d18d3c3fcb372",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b1526e8928bf3c1a2a474ccb851b6ad519a1bf7362bb8689770350a2a3804430",
+      "proposedDraftSha256": "968be2301c8009e27c1f90ef5d98edf0a705e1accf79bd99350153c2823d24a9",
+      "textHash": "48cf18ca",
+      "reconstructedSourceSha256": "5868524dec9b313e55b5087154473a35eff27b86d2e4c417d3a7a96ec378a510",
+      "words": 258,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs reviewed, including rejection of fish, proposed birds, two/threefold similarity, historical plant restriction and three reconciliations, changed custom and objection from tithing planted herbs.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "חשוכי בנים לא יאכלו",
+          "before": "as it is harmful to one’s reproductive capacity",
+          "after": "on the baraita’s traditional view of reproductive harm, not an established medical finding",
+          "heSha256": "dacac7dfdfad4ac633e5f7b5e02ebc53e53b4ec8f211b3659366f076808583b0",
+          "enSha256": "724232a63958ca4c830c284efce87ad8554aa274f64f69e8303291b0580f358d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "בהנדקוקי מדאי",
+          "before": "which is of superior quality and is not harmful",
+          "after": "understood by the traditional explanation as a different, preferred variety",
+          "heSha256": "e4ecb3c038c3bf6fb1719b9adbbdbc04cee18d50b38aef13459883794e646d4f",
+          "enSha256": "8d4a99601094a9f58d42c370e2aae1b178523b048bb7d37ae90dcddd55b7962d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9b6a65aa1443186abe3cf6eb36fb6d1ad0d4389f64e793af2f4966f9c774752",
+      "proposedDraftSha256": "88557361e0f49d57f5b06533f69038174935c4741d5745aaf696e280507ad52e",
+      "textHash": "37eb69d2",
+      "reconstructedSourceSha256": "9dc93bf9d26da4fb36dcb1b96d3e3cea9f212c6ba9381b01af19430af8fe4b7d",
+      "words": 493,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs reviewed; plant custom and seed use, child’s blessing reasoning, proposed unripe-date variety and rejection, differing food classifications, tithing versus present edibility, heart of palm and blessing, measurement reports and opening objection.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "heEvidence": "ראוי למתקן על ידי האור",
+          "proposedNote": "This is the ancient legal argument about tithing bitter almonds, not a safe processing method or advice to eat them.",
+          "heSha256": "377eefed5da35c6ff9005831c93175cb077c07940fd987bf2754bc435589bbc9",
+          "enSha256": "39864d05f9a32ab6a6575880436be5c49a872391937a1f1b029fb47130892a0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "name-spelling-variant",
+          "status": "note-not-correction",
+          "heEvidence": "אמר רבי אילעא",
+          "proposedNote": "The Hebrew name includes ayin; the transliteration Ila can be normalized editorially, but is not a definite speaker error.",
+          "heSha256": "27b87f35fdf0a6bdbb9055ea8b3cb584f3320954f2a05d0443a4e8158d53c3a1",
+          "enSha256": "8681f2996a7bd690c2fbd95a659da0a102ec6db11e8255f2719592788c127ea2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "material-label",
+          "status": "draft-correction",
+          "heAnchor": "בירקא דקליא",
+          "before": "the herb from whose ashes glasswort is prepared",
+          "after": "the edible plant whose ashes are used to make alkali",
+          "heSha256": "e27ae607458b8c3616536f6742331a743e4f371e3593533f6d776cc84642c9ff",
+          "enSha256": "f4e00c9d0d4f819524c5a6a16c0375e64b4cd7975b0c465f0f8b8afaf34bc0e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e72f9fd4a14874e2d8c6a53f6cd83ed979702e1ca0eebfa0fd98dacc365faa76",
+      "proposedDraftSha256": "8092c7761c696bda37b637c41065fc8c047602a5942e475773bcdcddb021625b",
+      "textHash": "1da84353",
+      "reconstructedSourceSha256": "ef3d25e30287750aedba63d1aa804287d2392a28e9156c1cebad3318fc6e43bb",
+      "words": 465,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs reviewed, two beet transmissions, historical health discourse, apple proof from joined categories, poor-tithe vs baraita attribution, exact wine measure, meal fractions and two vinegar versions, onion foliage distinction.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "measurement-unit",
+          "status": "draft-correction",
+          "heAnchor": "וליטרא ירק",
+          "before": "a liter of vegetables",
+          "after": "a litra (a historical weight measure) of vegetables",
+          "heSha256": "9f038f63488f791f39e27d4684c208adcc4b8efdea3a22d4db6f4591a54cb67e",
+          "enSha256": "171bf324c8a8d8d80e445187ce1b5f82d6d434c72bad954e4aad53b91ad7abd2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "אין אומרים ממה מת",
+          "before": "as his death was certainly caused by the onion",
+          "after": "the baraita treats the onion as the cause, in its traditional account",
+          "heSha256": "162cd178dda08540b7b77c4d40c71b0c8d324f0122ea4d643e2e106e9d7d094b",
+          "enSha256": "3c72a96a1bbc8c234ce6f80a2aa5f9ca8328b5a0c6e5a37b2d48300b41a962bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בבשיל ולא בשיל",
+          "proposedNote": "Partly cooked beet warning is attributed to the source, not a modern health claim. The alternate transmission explicitly disagrees about the eiruv.",
+          "heSha256": "1b695e4fb7496edc8a98cffc1e007a249ac9c4522b97240a484e82eaf95f5682",
+          "enSha256": "adb50d24043e0e95342ec74cd40ca921329dc86f45103826d339d33bfcffd07f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "985fd34430614fba97017427191dd20162ab05d184e4bd2f91b83822f91d3f6f",
+      "proposedDraftSha256": "3de621758ccf7ba880a0a159f169e96f8b7e737ba60b4e1113e5bd6b82b9a77c",
+      "textHash": "1045a00b",
+      "reconstructedSourceSha256": "e48c7d87dbdd381d02d1367bea3860f66db26ee54367daee0604134b199a2137",
+      "words": 413,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed. Ancient onion and folk remedy claims remain attributed, not practical guidance; beer bath distinction, rejected carrying ratio, dates evidence and marketability rebuttal, meal measures and regional meat custom challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "דלא אבציל זירתא",
+          "before": "because at that stage the leaves are very toxic",
+          "after": "the traditional concern is limited to that stage",
+          "heSha256": "0fafa0183302739b5c1d6af165342fb89f0ad41ea4db8c656fcfd85e08256559",
+          "enSha256": "5fa57e5b4c9619df3992730e26706ea96953bb0e00c9399b8bf22f2851893c7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "interpretive-context",
+          "status": "note-not-correction",
+          "heEvidence": "מפני נחש שבו",
+          "proposedNote": "The literal wording uses a snake in the onion, interpreted traditionally as harmful matter; neither the literal nor figurative account should be presented as modern toxicology.",
+          "heSha256": "e70e17481e40d43b996a6ed670f00bb4648a406d95aee0f432068356aa1a5b13",
+          "enSha256": "ef4ba18c539f6f76d24b05e202ddfbebae7ffe7d127523cef767226ec2c17d7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "תרי בוני דפומבדיתא",
+          "before": "a particular of measurement",
+          "after": "a particular measure",
+          "heSha256": "75f59809ec7dbee8a9769916aa9e0d020aaf400a891d4d6b96007a1e9fc6564a",
+          "enSha256": "cfc87f830febfe8e7de3ac23c6031acf5e0b4b21f07a76cd2b0b1ac1ca623638",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "אמרה לי אם",
+          "before": "This will improve his condition.",
+          "after": "This is a remedy reported in the ancient text, not established medical guidance.",
+          "heSha256": "aa0621b61b231a272d9be3d84c244b373a557147431d8a5511ffbcc4c73ac795",
+          "enSha256": "02a2d09fb8fb4d0321265c16a1e72600051fe62a8194db9f8d444352481f8abd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "measurement-context",
+          "status": "note-not-correction",
+          "heEvidence": "בתרין רבעי שכרא",
+          "proposedNote": "The proposed quantity wording and fourfold wine comparison require editorial reconciliation with the next pair’s two-log explanation; the analogy is rejected, so do not present its suggested amount as final.",
+          "heSha256": "153b05934701b7bbc8da5aad2bf093ff619da9ed1ee15d1020c01ef4c81349d0",
+          "enSha256": "d4c3d1ef6c396917d31d00d3654e6ae887103b5ea79e046c9662defeda461f1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
