@@ -1,0 +1,476 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "94a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aaa8644d4629a65514a89bf55e8ee020c8bbb21f78b0ec74c14a117360a1a336",
+      "proposedDraftSha256": "dd4187fc5a2a76c902191b5035bd7f42e6662892d0532072d60d6878db897638",
+      "textHash": "281eb782",
+      "reconstructedSourceSha256": "15fa71428d66a9de594b5b14921d8bccecd815df58b986c4fbe98c57267667fe",
+      "words": 371,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs: Shmuel’s permission and cloak for privacy, Rav’s indirect disagreement, liability after courtyard breach, old public route limitation and alternative public sides, actual treading, new mishna on fallen enclosures and corner setup.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "אי קפיד אבא וקטרו בה",
+          "proposedNote": "The pointed witness explicitly mentions taking Rav’s belt; the pinned unpointed text omits those words. Preserve the witness difference.",
+          "heSha256": "96d588695cb059ce964a028cf933c8f7a51d9a87e96ef4d29a8462fa3352fc71",
+          "enSha256": "a45b004197fb50ba5ae9cdee13c4b5ba3b0dcd4227f84a5f6ec2a51d92ec584e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "authority-scope",
+          "status": "draft-correction",
+          "heAnchor": "אתריה דשמואל הוה",
+          "before": "as he accepted the opinion of the local authority",
+          "after": "as he respected Shmuel’s local jurisdiction while retaining his own view",
+          "heSha256": "a217baf40310aa2679c73c7929655026ee44b70953ccf6637175accbf41cb102",
+          "enSha256": "9d98d58cfb82bce01aa51168ad3e89975c9c3f28016b9af09c8fdd1e85842eab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "על מקום מחיצה מחלוקת",
+          "proposedNote": "The initial entire-courtyard reading is refined: the disagreement concerns the former partition edge in the proposed explanations.",
+          "heSha256": "ac8c7834d744d54d2b9a20799515141ddb2270d22485909a8c0709c30557492b",
+          "enSha256": "714175c569ada03db82d46dfe9ab09b51f39339495b03ece9c50da029cf1692f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "94b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9261ab48e6ba80336f9404e06fbb1df8ff4ba200cd0f97d29348f892beb9d0b4",
+      "proposedDraftSha256": "ed592ed870391b13596405b8ef0d4df833e3508033ac17b0300e0dab50496564",
+      "textHash": "3aed2925",
+      "reconstructedSourceSha256": "a5bf2318c55467c86dc5c93a085381529a387784e8c437a26071a7dd1cec0850",
+      "words": 225,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: corner breach, descending roof edges, Rav diagonal and Shmuel wider breach/house distinction, three versus four virtual sides, disagreement and two aperture-size transmissions.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "geometry-context",
+          "status": "draft-correction",
+          "heAnchor": "וקירויו באלכסון",
+          "before": "its roofing was inclined",
+          "after": "its remaining roof edge ran diagonally across the corner",
+          "heSha256": "bc17e4622eba856c1f3ac38347751922d34057bc8e1a02e30df6a74a622eb553",
+          "enSha256": "8c96eb778962a16b859c0c1a3c2f98d04533a20df9f31466c2106957d73d9901",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "geometry-context",
+          "status": "draft-correction",
+          "heAnchor": "וקירויו באלכסון",
+          "before": "its roofing was inclined",
+          "after": "its remaining roof edge ran diagonally across the corner",
+          "heSha256": "b714a531679ad9530b2209e3658f376483240caedd3b27aee4057afc88191564",
+          "enSha256": "3280a8a7b6df77800b6372a65de5e940a3092aaa4f690881caa4c8f8f4ea5dc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "geometry-context",
+          "status": "draft-correction",
+          "heAnchor": "אלכסון לא קתני",
+          "before": "the roof was slanted",
+          "after": "the remaining roof edge was diagonal",
+          "heSha256": "3f88423c485c227364a988ce13f69780ceac3f32f2af9737468a07142340e223",
+          "enSha256": "3ea60e9058f311641e0d3010c9be7f8feaf418e08debd6d5b218d072ad3b918e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "geometry-note",
+          "status": "note-not-correction",
+          "heEvidence": "וקירויו בארבע",
+          "proposedNote": "The interpretation of the four-handbreadth roofing and its geometry is not fully explicit in this compact clause. Preserve the separate Rav/Shmuel configurations and avoid asserting a four-corner rule independent of this case.",
+          "heSha256": "b714a531679ad9530b2209e3658f376483240caedd3b27aee4057afc88191564",
+          "enSha256": "3280a8a7b6df77800b6372a65de5e940a3092aaa4f690881caa4c8f8f4ea5dc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "95a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa71524f6242cc8f1dbdcc7e43da312e75c10dacfb1bbeb7ff20aac39f6f1113",
+      "proposedDraftSha256": "3f29c997e0c96427fbfa967ab9a6c570a60168ddf88a95ce0c6acd70638ccf47",
+      "textHash": "af8a5530",
+      "reconstructedSourceSha256": "6b8d36db5bb922bfc1963767f355f646e0b58e1a01fd95e36b1f3ea7e84f302e",
+      "words": 395,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 nonempty pairs and chapter colophon: beam and aperture positions, Abaye/Rava sukkah under Rav, Rabbi Yosei intent and Shmuel domain distinction, bridges and through alley, two distinct rationales, found tefillin mishna.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דלאו לסוכה עבידי",
+          "before": "were not built for the mitzva of sukka",
+          "after": "were not made to enclose this sukkah",
+          "heSha256": "1ff1cc60bc69520126a2bb1192fe03b0e27736ad987fc0df7950cdb9b8e62257",
+          "enSha256": "7335099b88227453d2daa07ec3e31cc07a24a7858b52b357f07220d87eb76815",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-overstatement",
+          "status": "draft-correction",
+          "heAnchor": "בעירובין אמרתי לך ולא במחיצות",
+          "before": "after explicitly stating that the halakha is not in accordance with his opinion in the case of fallen partitions",
+          "after": "after explicitly excluding partition law from his general rule favoring Rabbi Yehuda",
+          "heSha256": "0c6ac7bb14668eb0d98fe0b664cc14188ec791cbf4e0da81f5d114affbfd2a54",
+          "enSha256": "6038b776e4217d6d679239a014ecc1c16ee9f8dc3fb138bdbac6b393322bfe6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "מערבין למבוי המפולש",
+          "proposedNote": "The statement is Rabbi Yehuda’s disputed permission; it is not an unqualified modern ruling that a through alley requires no entrance correction.",
+          "heSha256": "fa94d86ee5651db054f6260c712efadff7db3f217fb91739f77bb0925b70d462",
+          "enSha256": "bea91028fe36706648f15dbf118f46d7868bc880fa8cfb70af1c05d9a8b686af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 95a chapter colophon g369–g372",
+        "source": "הדרן עלך כל גגות",
+        "translationDraft": "We shall return to you, Kol Gagot.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "8fa3819daa8290f25f8147fec48703e9c4e4c0bef9457ccb3c747bbdd3523822"
+      }
+    },
+    "95b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d5d379c2738214656abd58ff44eec62a33f58d16020340d10cb7585218b4bf57",
+      "proposedDraftSha256": "6f5a7f97727670e72f57212ecf984ae3812829ec7adb2580c35725c65a6aa196",
+      "textHash": "9c10639c",
+      "reconstructedSourceSha256": "0df299e84d7798a503ab802b3cf48cde69ca0abc10ffcd6f2fe56e01be9e4127",
+      "words": 381,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs: danger and rescue relay, fire-garment analogy, ordinary clothing and tefillin, two proper placement sites, Rav Huna’s rejected proof and alternative disputes about Shabbat and intention.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "reasoning-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שבת זמן תפילין ... זוג אחד",
+          "before": "as there is room to don only one set of phylacteries on one’s head",
+          "after": "because wearing an additional pair would go beyond normal fulfillment in this proposed explanation; the next exchange addresses actual room for two",
+          "heSha256": "e1d32f5e9a82846eb2a5b8d91b2309d623a1b8ffb46de79d8d827ce7e0f67d64",
+          "enSha256": "12065e460dcd64fb988af46d89dc1cafef9f597eff0214252e4dd86b8f738feb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "anatomical-note",
+          "status": "note-not-correction",
+          "heEvidence": "מקום שמוחו של תינוק רופס",
+          "proposedNote": "The ancient placement marker refers to the infant’s soft spot, not an instruction to place tefillin on a newborn.",
+          "heSha256": "3902de230e971f29371a68c5f46ea6a15dfde8116505f08a7f323f51986b09cd",
+          "enSha256": "c7cab12e4a6387d4806313a56ac996e1e398ea77839fa56f26afdd66615d23b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "tentative-explanation",
+          "status": "note-not-correction",
+          "heEvidence": "ואיבעית אימא ... מצות צריכות כוונה",
+          "proposedNote": "This is an alternate explanation whose details are examined on 96a; avoid teaching it as the final practical rule.",
+          "heSha256": "56127a82e15c322c9f871540d6cc3821f2da385ec03670cb991cd9774f396382",
+          "enSha256": "286b7f83005a8f42671bf100fbad3e7c0e266ae214357f54a7f4a2f86464dbb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "89bf70edc4d170484e8071265211a3e98fde758e76e5b4ec9594f0c08b7625b3",
+      "proposedDraftSha256": "3db928a4fa6a0425b31028da33c448629b349c2b2285a602fdb1dd3c42f0ee84",
+      "textHash": "cb0aef8b",
+      "reconstructedSourceSha256": "1badb50390594c6c9b2aac214e3c4224630328b6a5443c4cc986051edd7a9c51",
+      "words": 310,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: intent for fulfillment and addition, out-of-time counterexamples, Rabbi Akiva’s conflicting verse inferences, proposed Rabbi Natan, Michal and Jonah’s wife and next objection.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "counterfactual-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הישן בשמיני בסוכה ילקה",
+          "before": "even though one who sleeps in a sukka on the eighth night outside of Eretz Yisrael transgresses a Torah law",
+          "after": "which is precisely why the proposed rule would produce an unacceptable implication of transgression",
+          "heSha256": "3ed74cff056c1a03bb40a288406dfad13eaf69d72910342c534a0a5727a9b51c",
+          "enSha256": "95f58f1c9f3e7579b22cf38cf66af5e56b0c6ccde4b5cf95da01e47ed0bc9177",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "tentative-inference",
+          "status": "draft-correction",
+          "heAnchor": "לא נאמר חוקה זו אלא לענין פסח",
+          "before": "there is no reason to refrain from donning phylacteries on Shabbat and Festivals",
+          "after": "this verse itself supplies no exclusion of tefillin on Shabbat or Festivals; a different verse is cited below",
+          "heSha256": "78a9e78759c53fe6137699990e219edf0eac15b0c18d1cd6d197f96d2a3fae40",
+          "enSha256": "2bae857bdfe1aa0f6dc921a0de7e292e61c08b8c28263246784d8872a40e353f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "verse-scope",
+          "status": "draft-correction",
+          "heAnchor": "ימים ולא לילות",
+          "before": "these mitzvot apply during the days",
+          "after": "Rabbi Yosei HaGelili interprets the ordinance as restricting tefillin to days",
+          "heSha256": "32f6d73442718f7841fce9295a5772d0f59afd1a44fd0b445d8299e9e5e3c701",
+          "enSha256": "97fd044145581af13282bc39ead845dc729540b83437de16e39f4e7e94590261",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "tentative-inference",
+          "status": "note-not-correction",
+          "heEvidence": "מדלא מיחו בה חכמים",
+          "proposedNote": "The inference from non-protest to obligation is expressly challenged on 96b by Rabbi Yosei’s optional-observance view.",
+          "heSha256": "3964b5ca4fc620f0611f71d46aa25b7c523245ac6cc0d0077dbe42d095481f0f",
+          "enSha256": "641f14ac1a5e3ab0da37ad4a212a22aff5554ba67e690cbbf06adde60a31a373",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "96b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf58e1713b474acd885d29e1ddd8b15d36fd09d712fbce889e08680a5e4e5e2c",
+      "proposedDraftSha256": "30a014a2d23b1785d12c279517382eeae52cae441ff8d8880d97dc3e5f40fbc0",
+      "textHash": "70f98586",
+      "reconstructedSourceSha256": "6c9dcdbe0f024eed7a112655fcaf4d4b5464268c1390bed9d5aab6871f07c3d6",
+      "words": 278,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: optional observance objection, rescue baraita proof of non-time-bound position and competing authorities, dyed wool versus twisted/cut threads, Rava’s amulet challenge, Rabbi Zeira and tannaitic dispute.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "material-terminology",
+          "status": "draft-correction",
+          "heAnchor": "המוצא תכלת בשוק",
+          "before": "fabric dyed sky blue",
+          "after": "tekhelet-dyed wool material",
+          "heSha256": "12afe5370543bbc8721680a50e7ccda0380bdb01291a5ba22c68017e323f2d0a",
+          "enSha256": "c3e3ac959f0118f59d7afac1f079ffd696ffd9d08f4cfb86486991350dc4af89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "material-terminology",
+          "status": "draft-correction",
+          "heAnchor": "המוצא תכלת בשוק",
+          "before": "fabric dyed sky blue",
+          "after": "tekhelet-dyed wool material",
+          "heSha256": "10fdd536fb54f0975056db5a6566ffda1653a46c1025ae27a0e0b47160974bd8",
+          "enSha256": "21a8fb22963df99a17ab6adbd71f35af7669e8d1bce66a889c440fb15ffc46d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "סתם סיפרא מני רבי יהודה",
+          "proposedNote": "The conclusion identifies the tanna behind the rescue baraita by ancient legal reasoning. It is not an instruction about contemporary tefillin practice on Shabbat.",
+          "heSha256": "b0930f2c0a7dde950f5dabe73b5bcc151eb3b48c66fce0c851d93506e7af64f5",
+          "enSha256": "7057986b70bc7ca6596a2be1f8b3336ba03c356dfdf393fa8309ce3e923680a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7b2d3fb25793959588fbe73dfdc79ad0f530f4d12feee0268e269ff97de2be5c",
+      "proposedDraftSha256": "f7f400f042cf0acffddb132781a25f9371addc99e0ad4c717552aae86032f12a",
+      "textHash": "c11b8128",
+      "reconstructedSourceSha256": "3b146bf3114653bc52cbea0806a821609083253c4a11cd3cd77eca5c1670f5f5",
+      "words": 344,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: revised old/new distinction, knot and bow arguments, novice maker’s mixed sample and two-instance view, individual bundles and rescue timing, distinct danger situations.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "sample-scope",
+          "status": "draft-correction",
+          "heAnchor": "כל חד וחד ליבעי בדיקה",
+          "before": "each and every one of the phylacteries should require examination",
+          "after": "each seller’s group should require its own examination",
+          "heSha256": "28f8d165cfb6b650858ef0e0342bb4b800a70597cdf07b11382e3fc2dec552f0",
+          "enSha256": "913f194d2b239f5220d7c489df7b0c28eb570214a2ae15d256a765540f2ca430",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "sample-count",
+          "status": "draft-correction",
+          "heAnchor": "בודק שלש של יד ושל ראש",
+          "before": "one examines three of the arm and three of the head",
+          "after": "one examines three of the arm and head types",
+          "heSha256": "b483422abfda039cf615d52e695305b3f83f34e87816c0c925c1da48452fddaf",
+          "enSha256": "4813b6f18e3966ab1ccaf87d04456a5ee596f85a2f3c60f91c61b43b4e3c2863",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "sample-count",
+          "status": "draft-correction",
+          "heAnchor": "בודק שתים של יד ושל ראש",
+          "before": "one examines two of the arm and two of the head",
+          "after": "one examines two total, representing arm and head types",
+          "heSha256": "9718a513a34a840d674e87b87dc1080d7c08448daa357e21a2786624ffcd6350",
+          "enSha256": "02d33c079a2edbdc6e0554e89601fce37db7c413c34ca12a9ce0c3f5e0f490d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "later-bundle-context",
+          "status": "note-not-correction",
+          "heEvidence": "וכן בצבת השני וכן בצבת השלישי",
+          "proposedNote": "The question concerns separate batches, which may have separate makers; sampling does not attest every individual item’s validity.",
+          "heSha256": "ba05bf12e6d5719c3347a5251b3063f018cbf1e4110ce31a05cb9bc860dcef89",
+          "enSha256": "251bdaaeadef0e8c9a0589aa431433218b9488e5b6c8f254cbb52e20646974c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "97b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7395ad6ef75e63b4957b2acbcb3f5921090f2281081c253faa8ca46652a7f602",
+      "proposedDraftSha256": "07689a227e1f0790446a5777533e9a4d1932da1a45573e0ee8afd4742e530ecb",
+      "textHash": "56b25ad6",
+      "reconstructedSourceSha256": "cbed9a3341b382ec794bb7f7e88eeaa64b113545745fc4ed26626d4cecb93ba9",
+      "words": 398,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: danger sources reconciled, short-carry vs relay concerns, newborn illustration, water beyond boundary and rejected dough analogy, barrel subordinate to water, caravan distinction, ownerless alternative and sacred scroll mishna.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "polarity-error",
+          "status": "draft-correction",
+          "heAnchor": "שלא בשיירא חבית שקנתה שביתה ומים שלא קנו שביתה",
+          "before": "it is prohibited to move them",
+          "after": "it is permitted to move the barrel together with such water",
+          "heSha256": "bad8c8d5600afe032526c4b7a062ee60719ec803bed6b6aa53f44a76fecd473a",
+          "enSha256": "13c7ef9364622003dcdeee46ca21e59425eb7c9ae263848e2d292462481236d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "רבי יהודה פוטר במים",
+          "before": "exempts water from any limit",
+          "after": "exempts the water’s owner from imposing his boundary on the mixed dough",
+          "heSha256": "5157bb9cc2aad753f8fcfa04d29f99e98ff67a6c957526d52321ead5d8d46aa1",
+          "enSha256": "22c3be7ad955d10e41cc74666aefa54f070d343e8d73a33dd451c53cf6528a7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "ritual-scope",
+          "status": "draft-correction",
+          "heAnchor": "אוושא מילתא דשבת",
+          "before": "Shabbat desecration will be noticeable",
+          "after": "the conspicuous activity will detract from Shabbat’s public character",
+          "heSha256": "e3f209006cc93888a97be4df6800391dcdaadcb92174f210da722d2d11083b45",
+          "enSha256": "10a271e696e81d277a9e10ed5e3227eeb3138a384e44cd4ccfa73ca16f5b182e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "קשיא ליה ידא",
+          "proposedNote": "The child relay is an ancient legal case, not a recommendation for newborn transportation; actual emergencies require appropriate care.",
+          "heSha256": "58c32c4824bd822126028c1338c59daeaefb82c3ed57922814feb5fcaeb02b79",
+          "enSha256": "7fbd59b3e68f064167f43b8103a98ff711ade2138b9c41c56a148d14ba467bac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
