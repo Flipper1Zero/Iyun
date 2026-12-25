@@ -1,7 +1,7 @@
 // records a review that is not an approval: either an ai check of a draft daf or a human's list of problems, run: node scripts/editorial/review-record.mjs check.json {
 //   "kind": "ai-check" | "human-issues",
 //   "tractate": "Yoma", "daf": "77a",
-//   "actor": "ChatGPT" (the tool for ai-check, the person's name for human-issues),
+//   "actor": "AI check" (the tool for ai-check, the person's name for human-issues),
 //   "verdict": "agrees" | "issues",
 //   "issues": [{ "range": 3, "problem": "role" | "boundary" | "explanation", "note": "...", "proposedCat": "attack", "proposedEn": "..." }],
 //   "note": "anything else"
