@@ -1,0 +1,446 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "90a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "88653b98e5069c699a67b9f634f9f184b2663ed6eec99cfb035d8eb1e61ff352",
+      "proposedDraftSha256": "15a2d35401a21c62030b6bb49d6cfaf9f40cf4801a173bd05f26dd17dfd548ff",
+      "textHash": "12abd6d2",
+      "reconstructedSourceSha256": "406a61d272e1811ff858525e839c32f7485211069884d959487cc2bd32c70004",
+      "words": 236,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: dakka garden rationale, roof/pillar error, roof and portico or ruin unresolved, level and isolated roof dispute reconciled by recognizable partitions and area, ship dispute.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "unsupported-description",
+          "status": "draft-correction",
+          "heAnchor": "באכסדרה",
+          "before": "slanted roof of a portico",
+          "after": "roof of a portico",
+          "heSha256": "d17bff5115209a36ff949eb5a69af14e2eac25326bf6ee8972c049be0df74dde",
+          "enSha256": "c386430c6a778c61b53b6a941fa293b3e13a60e2964f2153886bcb4a767d930e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "source-expansion",
+          "status": "note-not-correction",
+          "heEvidence": "שתי אמות בחורבה",
+          "proposedNote": "The description of a side entirely open to a public domain is explanatory context rather than an explicit condition in Rav Beivai’s words.",
+          "heSha256": "0d5a95bd1c4405fb5bec4e75cfeeee2936eba7123a7a32bdbe169e1f6efd4f6f",
+          "enSha256": "0009033be82e8158dc895c57b20446da3013c16e4471b279d42a9eaddfc887be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "גג יחידי לרבנן ... הכא הוי יותר מבית סאתים",
+          "proposedNote": "The later answer specifies a large roof exceeding two beit se’a; Shmuel’s four-cubit limit here should not be stated for every isolated roof.",
+          "heSha256": "2b31ee13d0aff62f21efe0090a9448073e69af7f2fb7baf63e4f34dd60b203b8",
+          "enSha256": "b0921dcf9ac492dd243b22f1ddcb6f3aacd6bd1edb666b81e83333119f3b4494",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "90b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8a2bf643b4edafe9566681fcb5fb2e01530fbbee5fab11a8be88615864944ba9",
+      "proposedDraftSha256": "c6bbab56f1494903278cd0324e4fdd21c3a08da4e5be397b3c026223509b08f7",
+      "textHash": "239153c4",
+      "reconstructedSourceSha256": "90d36cb7b6dc3c703d53f87657116a29dc4a5a6b2504365bc05230064cbf3a84",
+      "words": 175,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 10 pairs: boat enclosure motives, Shmuel follows Rav in one report, overturned boat and tar, alternative portico report and virtual walls, roof-to-courtyard or enclosure decrees.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "unsupported-motive",
+          "status": "draft-correction",
+          "heAnchor": "הלכתא כרב",
+          "before": "as his rationale is more convincing",
+          "after": "in the reported case",
+          "heSha256": "83ac148a59ceea1970a69705c8b44e0c97bd15fab6858691dfbdd62bda32af12",
+          "enSha256": "1300a15c28ab0fb47ca3096df53c8639b2775088e6aac256d11864ebc7b6015b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "speaker-attribution",
+          "status": "draft-correction",
+          "heAnchor": "גזירה משום דרב יצחק בר אבדימי",
+          "before": "Rav Yitzḥak bar Avdimi rules",
+          "after": "Rav Yitzhak bar Avdimi reports Rabbi Meir’s rule",
+          "heSha256": "4a5fb6cbd7269de9630749ab3c482a8562060810890365267d53a2094720c9c4",
+          "enSha256": "08d7667437baf5ca694cc2166afd5136e0d241c3a4e636d0fd3381c1aef834e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "inclusive-threshold",
+          "status": "draft-correction",
+          "heAnchor": "שמא יפחת הגג",
+          "before": "less than two beit se’a",
+          "after": "no more than two beit se’a",
+          "heSha256": "c07a9ff1665d0914c45739738b26536fc5fdf190dc39a087db825fa455eda8c2",
+          "enSha256": "80bcaad92dbc96a926834fa92e543c99fae2adb1b93d1f9d4388a125fdf8ab22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "domain-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מגג לקרפף",
+          "proposedNote": "The analogy is to a large enclosure not enclosed for residence, not every enclosure regardless of its area and purpose.",
+          "heSha256": "c07a9ff1665d0914c45739738b26536fc5fdf190dc39a087db825fa455eda8c2",
+          "enSha256": "80bcaad92dbc96a926834fa92e543c99fae2adb1b93d1f9d4388a125fdf8ab22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e93dd680d3c29abbd44424fba180c4771b4a8116085df239f01859be339af871",
+      "proposedDraftSha256": "9f8f6a0e5895292e45b6455dee3fdd61b3f576a7cd8954b1279f422c4858539a",
+      "textHash": "c407bf78",
+      "reconstructedSourceSha256": "c408564f060501fceb2a93fa4ac9ab06f6eff4fbd15a7ca54fd186f0e7a216c5",
+      "words": 295,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: tannaitic domain groups and baraita supports, Tekoa and emergency anecdote, Rabbi Shimon and separate eiruv disagreement, Rav Hisda’s two objects, three courtyard analogy, Rav Sheshet’s wearable-object answer.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "inclusive-threshold",
+          "status": "draft-correction",
+          "heAnchor": "שלא יהא גג גבוה י או נמוך י",
+          "before": "neither ten handbreadths higher nor ten handbreadths lower than the other",
+          "after": "less than ten handbreadths above or below the other",
+          "heSha256": "4c69807794c98074762b8e7eafa602ccf87fb5dab36ce3d4aa45134b3c42fd80",
+          "enSha256": "abc532eddeca3cac4a941c1b9972076fa20f64c53e2009ab7e4fa59e541d4836",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "כולן רשות אחת הן",
+          "proposedNote": "The grouped-domain rule is qualified elsewhere in this passage by vessels resting in open domains at the onset of Shabbat, not those originating inside houses.",
+          "heSha256": "186ec02fa61afcc6a096069b620af052b5cda853243335fa2ca2977db7e8e9d5",
+          "enSha256": "f8b534d9db63d20c551997602522b75f7066dc0a400d715df2e14ca1d7cc3492",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "אין שעת הסכנה ראיה",
+          "proposedNote": "The Sages explicitly reject inferring ordinary carrying rules from a time of danger.",
+          "heSha256": "c7a0760dc91208fc781f4e7f64f6b8bc3a9c03a67cc955c7c4752bc393db8c64",
+          "enSha256": "82f0618f2bbb6fd9cc057d2fe0348562fd69b55a1f9192699030232fd8c77f79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2612a6c88fc1500b03d9eeaea925284e9deea9029109747e1fa8c01ed1cc2889",
+      "proposedDraftSha256": "5eeb5807e248fe8d17821f1f3b4daa7b60fcdb0bb97b834203073822af872fbf",
+      "textHash": "6006a684",
+      "reconstructedSourceSha256": "41e485a72f94dca6565009b1f0568a6128d1a6736fb362579f0ae84ebf6d90c8",
+      "words": 235,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: unjoined balcony/courtyard baraita according to Rabbis, second alley baraita and alternate readings, Rabbi Shimon addresses opposing assumptions, carrying into alley vs within it, repeated teaching.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "speaker-name-error",
+          "status": "draft-correction",
+          "heAnchor": "מודו ליה",
+          "before": "the Rabbis concede to Rabbi Meir",
+          "after": "the Rabbis concede to Rabbi Shimon",
+          "heSha256": "5e339a08446a59ac6438d1b114f997e2923d09ee2107a08861f944ae8f9f0dbc",
+          "enSha256": "789e98a55d456404999283ce0a2f466ec91e1f4fd0b585c916c0583107f0ef1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הא מני רבנן היא",
+          "before": "contrary to the opinion of Rabbi Shimon",
+          "after": "a narrower grouping than Rabbi Shimon’s, which also includes enclosures and alleyways",
+          "heSha256": "44cfc296f2a831ad81cd907c35874ca23d2875f761eb0d9ab65872fc293207ce",
+          "enSha256": "f71f51fa1f92c23374865e63b20222814aee195940bc0c460b8aa6f72e716bf8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "domain-scope",
+          "status": "draft-correction",
+          "heAnchor": "אימא ולמבוי אסור",
+          "before": "they prohibit carrying in the alleyway",
+          "after": "they prohibit transferring objects into the alleyway from the courtyard",
+          "heSha256": "5e339a08446a59ac6438d1b114f997e2923d09ee2107a08861f944ae8f9f0dbc",
+          "enSha256": "789e98a55d456404999283ce0a2f466ec91e1f4fd0b585c916c0583107f0ef1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4cf4d1c4c7d8bce19d24e66b56084aa070b6a40d327bfee2dedf60f5ea581ea7",
+      "proposedDraftSha256": "de607e9e047027169d2e599b1702fb30eeba1befdea6125c7ce4cc8b3bb802f6",
+      "textHash": "e3eb5df3",
+      "reconstructedSourceSha256": "c2ddac9998ab6bf27ce52a1bf34afaa42188ab73110c40daf866278ffd589401",
+      "words": 266,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: Rabbi Yohanan and wall produce, down to houses, Rav Ashi rejects Rabbi Hiyya as reinterpretation, two versions of ruin use, large/small roof and court, partitions and traffic, asymmetric spatial extension and vines.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "inclusion-scope",
+          "status": "draft-correction",
+          "heAnchor": "אף לשעירבה",
+          "before": "Rights to the ruin are conferred to the residents of the courtyard that established an eiruv",
+          "after": "The residents of the courtyard that established an eiruv also have rights to the ruin",
+          "heSha256": "b1347c5a37ac5a4b9e3208110cccedb9a45da4879645c11a8a734dcfabfe9d39",
+          "enSha256": "60edfe9de00064cecfc6429418896ac4e3f2b74fe06c693d16220bbe953d6c80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "use-rights-not-ownership",
+          "status": "draft-correction",
+          "heAnchor": "אף לשעירבה",
+          "before": "The ruin belongs even to the residents",
+          "after": "Rights to use the ruin are granted also to the residents",
+          "heSha256": "c3e2d41cf4254b3ad48251bdfd3e61ea33d2f4dc1496076906b06235f93efb87",
+          "enSha256": "a208786fafdec1727c1d767275850fa8a25b69b0d12ff7b5422ddba5bb47a6c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "inclusive-threshold",
+          "status": "draft-correction",
+          "heAnchor": "כפתחה של גדולה",
+          "before": "the breach was less than ten cubits",
+          "after": "the breach was no wider than ten cubits",
+          "heSha256": "149d1eb3d7541aca04d8ec8e58d7fbdd63d665d3fa17af9d1b4cdf9eca269716",
+          "enSha256": "e70ecd56a60fea7843837045ca01d9392c47bfc272ea3151597ae9bac0b0022b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "גפנים בגדולה",
+          "proposedNote": "This is the specific geometry of the smaller court being fully breached into the larger; it is not a general prohibition on all vineyards near courtyards.",
+          "heSha256": "81ef71e0fcb0621c126cac9ec902e7e1ef2bec8d4fc8acc34fff3e01bfc35366",
+          "enSha256": "c54785b4b0195a2147840854d6042869f23918b205a5369f15cece75c62585d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0c5c1fa7f78e76d2597f454e24e721575bd8a8106e506da23e6f1e59ffd6183b",
+      "proposedDraftSha256": "4299c472a025daa8a47c09e14212ef8dfda11585f68c271fecf86ec33bfbf733",
+      "textHash": "5347403b",
+      "reconstructedSourceSha256": "d56d97c6cb642d5eac67b5163de52f75eeff892c849acf4400c50f8b914247e3",
+      "words": 122,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 10 pairs: vines and crops, acquisition of get, prayer leader and quorum, Shema, partition that seems to create prohibition, removal of residual walls and next sukka objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מותר לזרוע את הגדולה",
+          "before": "therefore there is no prohibition whatsoever",
+          "after": "therefore this particular spatial relationship does not create a vineyard-mixture prohibition",
+          "heSha256": "11b36d778dc143a0728382154139cf726ac2a754f83e221aa942624986fea650",
+          "enSha256": "69b1ad1eac3596a1c75eec4c3b60881c4c9b2fc9095959b0d8fe539dda1dc20a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ownership-context",
+          "status": "note-not-correction",
+          "heEvidence": "אשה בגדולה וגט בקטנה מתגרשת",
+          "proposedNote": "Ownership of both courtyards is interpretive context relevant to acquisition of a get; the source’s example is not an exhaustive statement of divorce requirements.",
+          "heSha256": "42cf7b9fa9a5b65a46f474aa7d1682e21e409ea410367fb7352f3c402c4979dd",
+          "enSha256": "cea48f32c502c1e9f9827b4eb0aeb340648c1c172e70cd6334fd62a0498cf2f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "צואה בקטנה מותר לקרות קריאת שמע בגדולה",
+          "proposedNote": "The example addresses enclosure attribution; other independent restrictions such as odor and visibility are not resolved by this sentence.",
+          "heSha256": "a347f8a4407a2a161f5e991b5f8617dbaa26aed2daccc8bc8ae46c3359ece1b4",
+          "enSha256": "2b9cf365e485bd168165543bdcb38754aefb4aba17228415f543ff05326fbfc6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "877e3630315d73faaef1718e35b2161c6ced85ff88e77170219ccdd62f7f4957",
+      "proposedDraftSha256": "df3f30b903152af8b5062c8e58124c656c1249fc2394978eee2596913758a8cb",
+      "textHash": "b933187c",
+      "reconstructedSourceSha256": "8e4ea92298de57e7a9ee695800129a7ac597feb7faf69509aa9acd5c113d6f7e",
+      "words": 336,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: sukkah and roof virtual partition removal, vineyard walls and clearings, cultivation/fence strips, connected enclosures and caravan count, two middle/outer scenarios, lenient resolution.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "ownership-overstatement",
+          "status": "draft-correction",
+          "heAnchor": "אפקורי מפקר להו",
+          "before": "he renounces ownership over the area",
+          "after": "he leaves that uncultivable strip unused for vineyard-measurement purposes",
+          "heSha256": "a2ddc4a5ef257e8374da9dadce99785eeb09ba797903b7e75dfbac0aea5360e0",
+          "enSha256": "0b28d5100fad3ce3d1c90aebdc89174ecfd1c04b42e9aec8ea4c1ce0d705989c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "נותנין להן כל צורכן",
+          "before": "there are no limits to the size of the enclosed area in which members of a caravan may carry",
+          "after": "a caravan may carry in an enclosed area as large as its genuine needs require",
+          "heSha256": "7bc4584233170622ed6d5a9690c2303a985fbe5527d7e1ac3d177446dea42941",
+          "enSha256": "0f222762e5dafa97b6cf9a045cfe0425faea848be453fa2fa9b9ce740d06e915",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "measurement-context",
+          "status": "note-not-correction",
+          "heEvidence": "נותן לו כדי עבודתו וזורע את המותר",
+          "proposedNote": "The next explanation identifies both the four-cubit vineyard work strip and the ordinarily unused fence strip; the usable remaining space must itself reach four cubits.",
+          "heSha256": "3c1419c17fd146880a0a7d29e6fdb5c9866348942d924b15a8d3ed368566c056",
+          "enSha256": "d5ee34a2d824ad8e9f3cfb6f3aa4904205a379c562efcdac5f50b3307b59cc6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6eca30caad9dc070eeda0693bcdb0ad148a289fa86bdbe509cdfba1cc129832a",
+      "proposedDraftSha256": "20f0d87767cee552cd1c1fdaedfebd360fbd8227a81bca3478c0d161e98f9667",
+      "textHash": "8cc7fb64",
+      "reconstructedSourceSha256": "18e5e3a547d44d7e254df6eb637ac3cc8dd9cc3f0b95249573278f63ab5b9f0c",
+      "words": 255,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: embankment/partition aggregation, lower versus upper viewpoint, residual shoulders and asymmetrical eiruv possibilities, Mareimar final ruling, new residents on Shabbat, Rabba and Abaye, next Rav/Shmuel dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "dimension-referent",
+          "status": "draft-correction",
+          "heAnchor": "מגופפת עד עשר אמות",
+          "before": "a protrusion that extended up to ten cubits",
+          "after": "with the opening between the wall shoulders no wider than ten cubits",
+          "heSha256": "c45129a2c0c440c9cdaccecfa350de8aef49d24fd37d4370e9d8ac40cfd4e22e",
+          "enSha256": "bb25e7c8166a12a2b47b09836f5721ef02446c761eb1b05b84a857f992359d5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-overgeneralization",
+          "status": "draft-correction",
+          "heAnchor": "אין מטלטלין בו אלא בד אמות",
+          "before": "Rav does not accept the principle that an activity that was permitted at the start of Shabbat remains permitted until the conclusion of Shabbat.",
+          "after": "In this collapsed-wall case Rav does not preserve the earlier courtyard carrying permission.",
+          "heSha256": "f9b7b2fe04347b03ab86bd16f239a97904993ae80d6aaeb564be28c2db5bf4ac",
+          "enSha256": "5a9b923592bb7926b5cc316b213e3509f120b3cf5390c3d82e45eb58d98379c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "witness-attribution-note",
+          "status": "note-not-correction",
+          "heEvidence": "אמר (רב) מודה רב חסדא",
+          "proposedNote": "The name Rav is parenthetical in the pinned textual witness; retain this edition detail rather than asserting a source-independent attribution.",
+          "heSha256": "6ad82db4fa15cffc5b97951452a01d55ef4884285d9aeed78214f542cf444b5d",
+          "enSha256": "f9d6dab30b66a01ac7b33b2353d5301e22b911b0f9b5a38e599ea544ee33f9ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
