@@ -1,0 +1,592 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "10a",
+      "segments": 32,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "10b",
+      "segments": 41,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "11a",
+      "segments": 27,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "11b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "12a",
+      "segments": 28,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "12b",
+      "segments": 28,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "13a",
+      "segments": 37,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "13b",
+      "segments": 29,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 5,
+          "hebrewSha256": "5e2f1bdf3de913c73cd73b45f74bfb33857666d6f5b89dd8b2bbb26d284403f1",
+          "englishSha256": "0684cc654cee17336a64f57492cfd29b2b549bfb8a1eac42afd1a37ca46f069e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:5–8: Vilna uses Sadducee; Davidson min and Cohen Min. Preserve variant. Beruriah's polemical reply is a historical dialogue.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:5–8",
+        "type": "designation variant",
+        "detail": "Vilna uses Sadducee; Davidson min and Cohen Min. Preserve variant. Beruriah's polemical reply is a historical dialogue."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 9,
+          "hebrewSha256": "d216ea26122eba70db8a5b3752a33086cbe9bf2b179385ad473d2391433d55bb",
+          "englishSha256": "84ea97a9d36986d3c9a6fd41f6745535564c5e480f8780e0b247723a84200f46"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:9–10: Cohen verse attribution begins in English 9 but belongs with Hebrew 10.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:9–10",
+        "type": "boundary drift",
+        "detail": "Cohen verse attribution begins in English 9 but belongs with Hebrew 10."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 17,
+          "hebrewSha256": "7ed8c8603acacd4ad3ed87107318c406661952f529571667589ddab7fc44574e",
+          "englishSha256": "757285ef22da125d70966219ba61d87610df2896304f33d5b1ab8360f7210678"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:17: Vilna parenthetical Rabbi Yehuda, Davidson Rav Yehuda, Cohen Rav Judah.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:17",
+        "type": "name variant",
+        "detail": "Vilna parenthetical Rabbi Yehuda, Davidson Rav Yehuda, Cohen Rav Judah."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 21,
+          "hebrewSha256": "01bdafd53075a412220ef2076d77f7bdd423ab27a5fe37ce3e5e42bc597258e7",
+          "englishSha256": "a3611c5eaeb890a0b564fcbbc52bc4a3b5b054c844745ad15619015e0fa8a4d5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:21: Cohen takes Rabbi Shimon ben Pazi as the one arranging aggadah before Rabbi Yehoshua ben Levi; source pronoun does not explicitly name subject.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:21",
+        "type": "subject ambiguity",
+        "detail": "Cohen takes Rabbi Shimon ben Pazi as the one arranging aggadah before Rabbi Yehoshua ben Levi; source pronoun does not explicitly name subject."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 30,
+          "hebrewSha256": "463e67cf5061ed26aa8f55cb75e8b06022ce3ef7f203f75e37e4b991cde86ee9",
+          "englishSha256": "665d178c6a1255162dd2fedc66ef0ff43604c45f86e291d56c1b86374a16ab6b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:30: Cohen has bracketed addition to Isaiah's reply, stressing the contrast between setting house in order and asking to marry Isaiah's daughter. This is not part of either aligned Hebrew witness.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:30",
+        "type": "editorial interpolation",
+        "detail": "Cohen has bracketed addition to Isaiah's reply, stressing the contrast between setting house in order and asking to marry Isaiah's daughter. This is not part of either aligned Hebrew witness."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10a",
+          "segment": 32,
+          "hebrewSha256": "3253db159a998832b5ba8c5939735a7807e64dc1a44f20ef53d96ea5bd84e8fa",
+          "englishSha256": "e7afb4235e22f8009cb98d2b003be94fa9d63345d9235de5105fb0bc0d4bb242"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10a:32: Both Hebrew witnesses Rabbi Eliezer, Cohen Eleazar.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10a:32",
+        "type": "name variant",
+        "detail": "Both Hebrew witnesses Rabbi Eliezer, Cohen Eleazar."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10b",
+          "segment": 4,
+          "hebrewSha256": "b957167b33b7a0b7e9f4c8260cc83a9b17d487b97e8054c8e1531a6613c84a3f",
+          "englishSha256": "da7865b150772d240be792b8efc7ad8b64f2cc1062ed3bf6f89fed6cb6219a79"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10b:4–5: Cohen introduces the question about good deeds at the end of 4, but Hebrew places it in 5.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10b:4–5",
+        "type": "boundary drift",
+        "detail": "Cohen introduces the question about good deeds at the end of 4, but Hebrew places it in 5."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10b",
+          "segment": 21,
+          "hebrewSha256": "ad8370fa1fd643a33ae1e2b722d62e15cd40b26ceec0ee08d7c580bc9fa2a2cf",
+          "englishSha256": "2af2e569d25830c830731004de6b6109ed77e9c9213d6afa8c3b7bebc454bd06"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10b:21: Both Hebrew witnesses Rabbi Yitzhak; Cohen Rav Isaac.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10b:21",
+        "type": "name honorific",
+        "detail": "Both Hebrew witnesses Rabbi Yitzhak; Cohen Rav Isaac."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10b",
+          "segment": 24,
+          "hebrewSha256": "14930ae78b7a2ccb9d8db6eeee343a30e02018ad8e265df282bbacf12774f53b",
+          "englishSha256": "c4063c982c9f89ae7afa025e78bb84c41f80076ef1329d03dbdb9a4f30faa6a2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10b:24: Gehazi's improper touching attributed to Rabbi Yosei bar Rabbi Hanina in Vilna and Davidson; Cohen says Reish Lakish. Preserve source variants, don't silently assign.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10b:24",
+        "type": "major attribution variation",
+        "detail": "Gehazi's improper touching attributed to Rabbi Yosei bar Rabbi Hanina in Vilna and Davidson; Cohen says Reish Lakish. Preserve source variants, don't silently assign."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10b",
+          "segment": 29,
+          "hebrewSha256": "ae174c2ed8bcd7224c945d472db30851586cf51903a0e5ba4b99b7c4fdc7bdcf",
+          "englishSha256": "4be3cf4c11aaa2f358600dfed485195375f357457d2b125c901fbf09b810ed17"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10b:29–30: In alternate transmission both Hebrew witnesses have Rabbi Yitzhak, Rabbi Yohanan, Rabbi Yosei bar Rabbi Hanina in Rabbi Eliezer ben Yaakov's name; Cohen omits Rabbi Yosei bar Rabbi Hanina in 30.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10b:29–30",
+        "type": "chain omitted",
+        "detail": "In alternate transmission both Hebrew witnesses have Rabbi Yitzhak, Rabbi Yohanan, Rabbi Yosei bar Rabbi Hanina in Rabbi Eliezer ben Yaakov's name; Cohen omits Rabbi Yosei bar Rabbi Hanina in 30."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "10b",
+          "segment": 34,
+          "hebrewSha256": "6ebbeecfcf2a8b6c3cec55c97775de5212f3db233aee9d8847312c55abf083fd",
+          "englishSha256": "fe6d0a3f9e325b233256ee19a8af586f4d53c93a8061dfc188f42114ec817d88"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "10b:34–35: Cohen 34 begins alternate report, which belongs to 35.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "10b:34–35",
+        "type": "boundary drift",
+        "detail": "Cohen 34 begins alternate report, which belongs to 35."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "11a",
+          "segment": 24,
+          "hebrewSha256": "aa230710b35853e975dfdc7c2edf1fc28b598d7cd415b1c88074cae9b6dbbddc",
+          "englishSha256": "808283f680e4de07de0ec41b82cbcbabab77431330c0deae4c959c53a2d69a56"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "11a:24–25: Cohen 24 includes first clause of Hebrew 25 concerning prescribed long blessings.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "11a:24–25",
+        "type": "boundary drift",
+        "detail": "Cohen 24 includes first clause of Hebrew 25 concerning prescribed long blessings."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "11a",
+          "segment": 24,
+          "hebrewSha256": "aa230710b35853e975dfdc7c2edf1fc28b598d7cd415b1c88074cae9b6dbbddc",
+          "englishSha256": "808283f680e4de07de0ec41b82cbcbabab77431330c0deae4c959c53a2d69a56"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "11a:24: One long and one short refers to evening conclusions in Rashi. Tosafot quotes Rabbeinu Tam reading both lengths as alternatives of Emet Ve'emunah, not the two separate blessings.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "11a:24",
+        "type": "commentarial nuance",
+        "detail": "One long and one short refers to evening conclusions in Rashi. Tosafot quotes Rabbeinu Tam reading both lengths as alternatives of Emet Ve'emunah, not the two separate blessings."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "11b",
+          "segment": 19,
+          "hebrewSha256": "b8fec8ac1afe9c7ff1d794f934b85f554993d5cf4b341b730df90401d6ffc296",
+          "englishSha256": "88672ec97a1a64023b43f8ac7669261f75fca923c84989b3fee18a8acb0c18e6"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "11b:19: Cohen supplies Rav Pappa for conclusion to say all Torah blessings; neither Hebrew witness names a speaker.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "11b:19",
+        "type": "attribution variation",
+        "detail": "Cohen supplies Rav Pappa for conclusion to say all Torah blessings; neither Hebrew witness names a speaker."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "11b",
+          "segment": 22,
+          "hebrewSha256": "3aff51ded953905d49200e15f7acd50f772ee414a1bee70475564227bfe13d37",
+          "englishSha256": "ebfe20388835458348efe37bcf0930a2df930246da9ca213269aa43e23cf492e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "11b:22–23: Rashi explains Rabbi Zerika's original teaching 'blessings do not invalidate one another' and the identity Yotzer Or is an inference, not direct transmission. The continuation 12a challenges that inference.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "11b:22–23",
+        "type": "logical fidelity",
+        "detail": "Rashi explains Rabbi Zerika's original teaching 'blessings do not invalidate one another' and the identity Yotzer Or is an inference, not direct transmission. The continuation 12a challenges that inference."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12a",
+          "segment": 7,
+          "hebrewSha256": "734507a9c7d893f04ba476d8cc13f9592d8523cc2e7c2df26e21db16b5b2a9b1",
+          "englishSha256": "aea0363ad755ab0d0408a913196e1ea5fc434390d5f7e7466cc8cd2994651011"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12a:7: Davidson expands רבה בב״ח as Rabbah bar bar Hana; Cohen expands it as Rabbah bar Rav Huna, different sage. Existing annotation repeated this error.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12a:7",
+        "type": "major name error",
+        "detail": "Davidson expands רבה בב״ח as Rabbah bar bar Hana; Cohen expands it as Rabbah bar Rav Huna, different sage. Existing annotation repeated this error."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12a",
+          "segment": 10,
+          "hebrewSha256": "701b306ad5fb1a8e09d7c70d20643ff88d65a838697604ddf6d1b9f040a48e56",
+          "englishSha256": "8eb5b45e785064c79e9c02370cb0ac6ccdaa7200a169bdbe6be34270d9617237"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12a:10: Cohen marks a missing clause and gives Shehakol applies to 'any kind of liquor', whereas the Mishnah says על כולם, all food/drink covered by the general blessing, not only liquor. Preserve edition with sourced correction.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12a:10",
+        "type": "scope error",
+        "detail": "Cohen marks a missing clause and gives Shehakol applies to 'any kind of liquor', whereas the Mishnah says על כולם, all food/drink covered by the general blessing, not only liquor. Preserve edition with sourced correction."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12a",
+          "segment": 18,
+          "hebrewSha256": "80f6026d34cdc22742fe700bc763fcc480daa8b6c613dbff27f16622d9ce5907",
+          "englishSha256": "11515fe0ab77a4d927d035c3956520eb85b58c5748602df49c2fcaf335b7a59a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12a:18: Rabba bar Ulla here contrasts with Rava 11b for same rationale; report both not silently homogenize.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12a:18",
+        "type": "transmitter variant",
+        "detail": "Rabba bar Ulla here contrasts with Rava 11b for same rationale; report both not silently homogenize."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12a",
+          "segment": 21,
+          "hebrewSha256": "ea0dd519813d57b3585f6fe541f24d519b8b026fae432a234b63d3b6bb39725c",
+          "englishSha256": "25ce8e839b19c4fee5478f1abdb7b8b952a6ae07956268580e82cec0ee629a97"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12a:21: Bread/dates case concerns after-blessing, because the text adduces nourishment as basis. The wine/beer question remains unresolved; Tosafot records divergent rulings.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12a:21",
+        "type": "clarification",
+        "detail": "Bread/dates case concerns after-blessing, because the text adduces nourishment as basis. The wine/beer question remains unresolved; Tosafot records divergent rulings."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12b",
+          "segment": 3,
+          "hebrewSha256": "d32074cb55ae7cf47cbdb4f3f751b5a4cf75f72899c613246e96d1eca96401b1",
+          "englishSha256": "cc1f85ed923d98cdc913a21a0bac6807025684888db1703b1573066be1c4fdc3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12b:3: Both Hebrew Rabbi Elazar; Cohen Rabbi Eliezer.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12b:3",
+        "type": "name variant",
+        "detail": "Both Hebrew Rabbi Elazar; Cohen Rabbi Eliezer."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12b",
+          "segment": 14,
+          "hebrewSha256": "08808a287f8ea29d1d36437b72c31200c1e0d2b1cf6cd5ed56c83695cefbad5d",
+          "englishSha256": "5e64403f36bca367a86211b0b9a0cbac42488a53b1b6ee3a6b54b187df896c14"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12b:14: Davidson Rabbi Yehuda bar Zevida and Cohen R Judah; Vilna Rav Yehuda.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12b:14",
+        "type": "honorific variant",
+        "detail": "Davidson Rabbi Yehuda bar Zevida and Cohen R Judah; Vilna Rav Yehuda."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12b",
+          "segment": 20,
+          "hebrewSha256": "28ec6918abda09e90ace7429d7455a3980dffc5aea02f23052f02570a7b15905",
+          "englishSha256": "ebe4a938a672be7c56f3c4fde5d1416db06712d9be3e02488ad8979c62988372"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12b:20: The source says five and enumerates six: three explicit and three inferred as subsequent question confirms. Do not silently change numeral in historical Hebrew/English.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12b:20",
+        "type": "in-source arithmetic discrepancy",
+        "detail": "The source says five and enumerates six: three explicit and three inferred as subsequent question confirms. Do not silently change numeral in historical Hebrew/English."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "12b",
+          "segment": 23,
+          "hebrewSha256": "1b332a2317983789e20ed270d68b9e40dd8bb0a649d572d88353d91a1d9fab0a",
+          "englishSha256": "f183e9f7f660e4feee0ffb5af1fc67ab2bdafb3098c042e642957bed4df2dba2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "12b:23: Cohen says Elazar ben Azariah had not merited to hear a reason for nighttime mention; Hebrew says did not merit that it be said until Ben Zoma. Rashi notes appearance of old age, not actual age.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "12b:23",
+        "type": "interpretive variance",
+        "detail": "Cohen says Elazar ben Azariah had not merited to hear a reason for nighttime mention; Hebrew says did not merit that it be said until Ben Zoma. Rashi notes appearance of old age, not actual age."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13a",
+          "segment": 1,
+          "hebrewSha256": "ca969784139e33f561f34e9da754bcd2f1f7a57c44614925326fbfa453b6c8a5",
+          "englishSha256": "c7867992a111ef4adbabfd22084cca7cea20fbb8e12111758ad56ab65bc1b4f5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13a:1–2: Cohen introduces Isaiah's new event and Rav Yosef's teaching at end of 1, but Hebrew puts them in 2.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13a:1–2",
+        "type": "boundary drift",
+        "detail": "Cohen introduces Isaiah's new event and Rav Yosef's teaching at end of 1, but Hebrew puts them in 2."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13a",
+          "segment": 31,
+          "hebrewSha256": "39f45f0bf7055ce9645ca9b3234f6a61b2ccad450ea415eddf757c91e12f9ad3",
+          "englishSha256": "a494cb349f6833e286a9d015f786e0865ddf3068b7ff52f503d5ef1dca3fcaf8"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13a:31: Rabbi derives ordering from דברים vs הדברים, ‘words’ vs ‘the words’; Cohen incorrectly makes it ‘these words’ vs ‘the words.’",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13a:31",
+        "type": "translation error",
+        "detail": "Rabbi derives ordering from דברים vs הדברים, ‘words’ vs ‘the words’; Cohen incorrectly makes it ‘these words’ vs ‘the words.’"
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13a",
+          "segment": 31,
+          "hebrewSha256": "39f45f0bf7055ce9645ca9b3234f6a61b2ccad450ea415eddf757c91e12f9ad3",
+          "englishSha256": "a494cb349f6833e286a9d015f786e0865ddf3068b7ff52f503d5ef1dca3fcaf8"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13a:31–32: English 32 supplies response to sages' question at end of Hebrew 31.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13a:31–32",
+        "type": "boundary drift",
+        "detail": "English 32 supplies response to sages' question at end of Hebrew 31."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13a",
+          "segment": 36,
+          "hebrewSha256": "13eed7840c1923d791133e00cc8edc78e8e2a9986a810411d90f6c810e26a24f",
+          "englishSha256": "937e4f415193a1784f69c0d6eac2b32f14f8fdba45bc2e0b8656c2f376cfc1ba"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13a:36–37: English 36 introduces Akiva's speaker from Hebrew 37.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13a:36–37",
+        "type": "boundary drift",
+        "detail": "English 36 introduces Akiva's speaker from Hebrew 37."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13b",
+          "segment": 15,
+          "hebrewSha256": "5a013f4080f0924c916ff90cbc34eaa0defc5525689fda1884a1ecede36dddbf",
+          "englishSha256": "7c6acc25f5c6693cbb767daae3ccffc2474327f0f24433818f7ffa6d263b185a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13b:15: Cohen explicitly says Rabbi Yirmeya noticed Rabbi Hiyya prolonged and then addressed him. The usual reading (and existing Shakla) understands Rabbi Hiyya observing and advising Yirmeya; bare Aramaic pronouns allow the ambiguous translation. Don't silently assign an ambiguous historical rendering.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13b:15",
+        "type": "speaker ambiguity",
+        "detail": "Cohen explicitly says Rabbi Yirmeya noticed Rabbi Hiyya prolonged and then addressed him. The usual reading (and existing Shakla) understands Rabbi Hiyya observing and advising Yirmeya; bare Aramaic pronouns allow the ambiguous translation. Don't silently assign an ambiguous historical rendering."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13b",
+          "segment": 16,
+          "hebrewSha256": "e93727d3d89641b67482734571355f1514a39c4b1b71a9ca7edb2b9761d51f03",
+          "englishSha256": "86c8a7a427e11c0482b8758e4679e1e265ac8ffe7a4d1663a74ea695af2170b1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13b:16: Standing means halting while walking, not that a seated person must rise, as Rashi and Tosafot explain.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13b:16",
+        "type": "interpretive correction",
+        "detail": "Standing means halting while walking, not that a seated person must rise, as Rashi and Tosafot explain."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13b",
+          "segment": 21,
+          "hebrewSha256": "0c29bd6258caa3dd494296aa1924b35d692df7957f67c53f1605e5c03435d1df",
+          "englishSha256": "da62b7f22238445af774f049697bd6b5bb0c7b2689bba1bc9110104e7bda7142"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13b:21: Both Hebrew witnesses Rabbah, whose son Rav Yosef answers Rav Yosef's question; Cohen says Raba. Existing annotation incorrectly says Rav Yosef reports, without distinguishing questioner and respondent.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13b:21",
+        "type": "name variant and speaker precision",
+        "detail": "Both Hebrew witnesses Rabbah, whose son Rav Yosef answers Rav Yosef's question; Cohen says Raba. Existing annotation incorrectly says Rav Yosef reports, without distinguishing questioner and respondent."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "13b",
+          "segment": 27,
+          "hebrewSha256": "8798e7475da4adbc1d7d2c48c463406a77f501f6626b312de0be4a3821f68fb7",
+          "englishSha256": "4b3512dd36423b77b921d310b1511a712241dbcdc25cb509432849c7df17d43a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "13b:27–28: English 27 adds opening clause of question in Hebrew 28.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "13b:27–28",
+        "type": "boundary drift",
+        "detail": "English 27 adds opening clause of question in Hebrew 28."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
