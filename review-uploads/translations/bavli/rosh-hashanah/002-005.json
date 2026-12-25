@@ -1,0 +1,447 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5d90640604567a1c267bfdf15cafba82e8ca2d415edcced448d27f100cff6f1d",
+      "proposedDraftSha256": "1627753468aee49465fea4a70451a9ae56695a1482e5ef3f665d4322c9e8227a",
+      "textHash": "a35f16e9",
+      "reconstructedSourceSha256": "a5a6723fea7cc486cfee4e643f7ab53d492bdaa52cefb04201472668e63ef0b4",
+      "words": 100,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 pairs: four yearly start points, rival dates for animal and tree tithes, regnal dating and pre/postdated notes, accession immediately before or at the cutoff.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "באחד באלול",
+          "before": "those born after that date",
+          "after": "those born from that date onward",
+          "heSha256": "0e5af7d87e401dbd756ec4ebf21df633e236f4b0328766c7ffaa239a8c50e9d1",
+          "enSha256": "1fc2892f7dcd3eaac373558d95fbebe00ef04796869624a579a3672009d7adc3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "באחד בתשרי",
+          "before": "vegetables picked after that date",
+          "after": "vegetables picked from that date onward",
+          "heSha256": "106d6e527df2752ae2dfff55712a67829c1d84b9b54b8ecf32ab2ce21e3d3a47",
+          "enSha256": "a8f1fb9a02eff79e7d4e5091b533b4fa69dd363ab195bb74ad300321634f6e93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "בחמשה עשר בו",
+          "before": "fruit that was formed after that date",
+          "after": "fruit formed from that date onward",
+          "heSha256": "df3755411d9cab8c20136e817466084c6f081dd1b42ebbc1d5ddbd40d02e48f7",
+          "enSha256": "52ecdd1a4ca70c5c7cac7eaa9812c5797c3f60ca08493479234dd82d062c453d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3537efe232dac4ce09c19c492dfd050631b642589019847442a066bda35b69ce",
+      "proposedDraftSha256": "99c8877754acc865a880ca113dba404e6b70875bdb0bca036b9eb7fcd5e592c2",
+      "textHash": "0c87248f",
+      "reconstructedSourceSha256": "f1890bdf890c3bd9bc0532c0ed8d010534e3d764667e2acab36674a4625a764b",
+      "words": 329,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: accession regardless of appointment, overlapping reigns, one-day counting, Solomon date and order of Exodus events, verbal analogy, Sihon chronology.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "calendar-precision",
+          "status": "draft-correction",
+          "heAnchor": "אין מונין לו שנה",
+          "before": "a year is not counted toward his reign until",
+          "after": "the next numbered regnal year is not counted until",
+          "heSha256": "41528429b04741c741928fa00cd17d50bc4bcf79f777b599b5956ba77c12b1bb",
+          "enSha256": "31f76bbcd7fc09c44dbb1a4bb5a852eee299aeaf3d21fba224588f3d484aff69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "heAnchor": "מלך בן מלך הוא",
+          "before": "so that his succession to the throne is automatic",
+          "after": "so that he has a hereditary claim to the throne",
+          "heSha256": "e65c6e1a7c4be0fe52505fcec91368e5b9df23302489c9557d32a129b8412e3a",
+          "enSha256": "ee8be9b003958213a676042f3a50cacf4a72817d759478e9be6ce6b61fe0a2d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מכלל דר\"ה לאו תשרי הוא",
+          "proposedNote": "The inference assumes both verses count from the Exodus and that Av precedes this Shevat; both premises are addressed immediately afterward.",
+          "heSha256": "fd1d1fa3b7e295d86b1cc20c5228551d479201e6b5f12e19532eeda31ab212a8",
+          "enSha256": "e62318427ec8110f3380f98f197b8dfafc78dab7a8bebbfd8f418cd540f27edb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0247b62920944a3efb3e17aa89c3f9832fc487f5166e4f64ecab9266d677d7fd",
+      "proposedDraftSha256": "5b75019f26cfbfa09a91f589066b7074519cae455a2387f1cff37fbc4ee931ef",
+      "textHash": "6258df13",
+      "reconstructedSourceSha256": "b03064a0b0c3d3e8697a8d3756b4593a8c5ea2c46ecb1795bb3650f098284ee4",
+      "words": 395,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: cloud tradition and names, Nisan vs Iyyar/Sivan and other months, repeated second, baraita’s verses, Jewish and non-Jewish regnal dates, Nehemiah challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "הוא סיחון הוא ערד הוא כנען",
+          "proposedNote": "This is the baraita’s identification for the exegetical chronology, not an independent historical identification.",
+          "heSha256": "ffc92a7266ba177d2ca0055b5b6b2f6e2751a708a774bf38c8416fc9ba6d2c4c",
+          "enSha256": "29b3e939a785d29fa275d5d079a3ecf33d30137a5441a3b5cdd5edfffd172ba2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "מאי שני לאו שני לירח",
+          "before": "This is clear proof",
+          "after": "This is proposed as proof",
+          "heSha256": "6638485f69829b53c5880d65edacd2b562fb94bd1c7bd825111f390e89eb298b",
+          "enSha256": "92aa7461c6b3295288dc6ebd85b0955f0129d05685009d935e9abfb19d19c0e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "לא אשכחן שני בשבת דכתיב",
+          "before": "nowhere does the Bible give the day of the week on which a particular event transpired",
+          "after": "no comparable biblical date formula using the second weekday is cited",
+          "heSha256": "501e55404d7a490c4e0a74185ea38492166fa8c9f95998a98c9daa3ad33e9ad7",
+          "enSha256": "0dafab1fd4b64e91412b09913a5fe2cb2f58fb9580d69b7a8eed78f3ad233cb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82234c719f4a35a18230ba4362c5d4c795c4ce7f4776aac46e9a72173dea8829",
+      "proposedDraftSha256": "1177d427605a912476dbe0e47fe29086c09f1a393a26fab95784dc10078df576",
+      "textHash": "e68e2030",
+      "reconstructedSourceSha256": "739fb569da0657c13c0e92bbc63a7e61c873a762bd54028aad173a4e45d58f49",
+      "words": 351,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: Nehemiah’s chronological retelling, Haggai’s Darius dates, attributed Cyrus exception, Ezra travel chronology and identity tradition, proposed before/after distinction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "כורש מלך כשר היה",
+          "proposedNote": "Rabbi Abbahu invokes Cyrus in response to a Darius chronology; the identification that follows is a rabbinic tradition, rather than an assertion of conventional historical chronology.",
+          "heSha256": "61718c6681c9e3d9b2b8dea83f815acad7e2ece06df391a0d02a59d07975d702",
+          "enSha256": "c71e88abd091327b9f27a238de5647067021249d75dddfeaec2c1475275e8fb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "chronological-clarity",
+          "status": "draft-correction",
+          "heAnchor": "באותו זמן לשנה הבאה",
+          "before": "At that same time in the following year",
+          "after": "In Adar of the following year, at the corresponding season",
+          "heSha256": "1b7017698a2e701cc823eef7c7a8eac166eab641edc9668047793f89fc0aa5ad",
+          "enSha256": "27e02103378750afd3a6e6f22624d60c93852bb4ebcdd101d4ce65c73c41082c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "קודם שהחמיץ",
+          "proposedNote": "This before/after corruption distinction is Rabbi Yitzhak’s resolution and is challenged on the next side.",
+          "heSha256": "f750dd2e9e4fec915560eded9f3049a478137c53f9901812c3a8a5469cf739c8",
+          "enSha256": "341801c28d31e669a833f54c22f08712810dbedcaf378545edf3d395eb43a607",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b08a01d0e0263432aa1008e70cdac5ede0b0aace523de355e25e15a6682c45d8",
+      "proposedDraftSha256": "f5fe2b02effb957f50509a55465afef4191cd923ff0963b93a34824792986a5b",
+      "textHash": "a71bc089",
+      "reconstructedSourceSha256": "5c28b977e786b0b3daea308f4526956a8cbdbc2246894ad5bfd2da352f4a25bb",
+      "words": 403,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: offering support and motives, alternate timber explanation, shegal lexical discussion and alternative tradition, rejected donation-cap proof, Nisan festival calendar and vow delay.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ומצלין לחיי מלכא ובנוהי",
+          "before": "This shows that Cyrus did this solely for his own benefit",
+          "after": "Rabbi Yitzhak reads this as evidence of self-interested motives",
+          "heSha256": "191a863cb59c3c3c5288849d4b0faa52a7a4786497cdb959d6ace25df4afb4a9",
+          "enSha256": "8ae4b735c3b89676638c7823398b4fbefb4594dc49ab57e26ffaef0b88c40124",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "כאן בישראל כאן בגוים",
+          "proposedNote": "The passage makes a historical rhetorical contrast in evaluating conditional charity; it should not be generalized into a claim about the character of all non-Jews or Jews.",
+          "heSha256": "1118bdc29181e986738a043e20f6471ad5c689c9235db9961973692ca75054da",
+          "enSha256": "bcf40e6462872b3894cde0497ddb36954e03a338b91b422ead346a0275aacda8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "משמיה דרב כלבתא",
+          "before": "which he used for sexual relations",
+          "after": "according to this attributed interpretation of the king’s behavior",
+          "heSha256": "c7099c2ba293df2032c40098df30e8247cede0d37fc588cbbde58a936c79fada",
+          "enSha256": "45efff9a899ada878f8f412ad86f9021697736950eaf8f1e8f93de27636c3661",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "reasoning-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כדשניין מעיקרא",
+          "before": "is based on his relationship with his consort rather than on his donations to the Temple",
+          "after": "rests on the earlier explanations rather than the proposed numerical limits on donations",
+          "heSha256": "0f496f2269ac2d6b1de982796d00b71ba2f9cbe5eb79bcb15927f4bcdb66078f",
+          "enSha256": "c23c0fd051f27fced47c92410a23eda223f565ecd049a268a42f56716ed81701",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d4bec97107278b44d21169950794e61130c29520bd9aaada16849960693d7029",
+      "proposedDraftSha256": "0efb402a07d932bd63a99e7ca0200dd40e57006b0fedf2e211217cf15d49aa14",
+      "textHash": "96e696d6",
+      "reconstructedSourceSha256": "d00bec3d5d4e7c7ba1f5086fef18deada544cd99d3f02c2253e271c22e958cd3",
+      "words": 317,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: alternative delay deadlines, positive command vs prohibition, festival verses, Shavuot redress and rejected separate-day inference, lesser supported number, overnight comparison.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "duration-precision",
+          "status": "draft-correction",
+          "heAnchor": "תשלומין כל שבעה",
+          "before": "during the week following the festival of Shavuot",
+          "after": "on Shavuot and the six following days",
+          "heSha256": "98152c077f2e5be699b7ea93dc58babad7731d48f5b9fd4b47f773087f06a687",
+          "enSha256": "2cf76b385edd031f8358b8c71682c69c5bca823d05c00ac9d2f88bdee576ca70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "שמיני רגל בפני עצמו הוא",
+          "before": "as even on Sukkot the Festival peace-offering may be brought only for seven days",
+          "after": "the Gemara initially proposes limiting the comparison to Sukkot’s seven days",
+          "heSha256": "e12f9c3484523d967681e8d9f96f857e6354b1e3af011cce65ec682a891f5b8f",
+          "enSha256": "df284d937c978ef0a0a17572df61c26dc620bba277e3a8ae7ff4c40edf1f3e11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "logical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "תפשת מרובה לא תפשת",
+          "proposedNote": "The maxim operates here in choosing between supported interpretations of an uncertain duration.",
+          "heSha256": "a085fac5e3471bddd6434af941c010641acffefce2a26927d2cd4d2540765366",
+          "enSha256": "2971930a4f10caa99ae54a909ab778adef57ab0d952567817f486d29265a2494",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4447d70b0dbfb8ab4c660464035886b60d094bb972446725d292aedad0abf50",
+      "proposedDraftSha256": "8870d2acd2aae675a09bde2f9f7ca9978b7e06a10db5579ebc3b361cfe568898",
+      "textHash": "0dc278d0",
+      "reconstructedSourceSha256": "2da2495d36b803e4bbf6d98c527481539d02f3061c676c21c0bba2df5b218a1e",
+      "words": 131,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs: overnight stay and verse, seven-day Shavuot makeup from counting weeks, scheduled Paschal offering, incidental mention versus Paschal-derived peace offering.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "רבי שמעון (בן אלעזר)",
+          "proposedNote": "The pointed witness and running text include a parenthetical variant; the translation identifies Rabbi Shimon based on the preceding discussion, without silently changing the Hebrew.",
+          "heSha256": "0a115bb296ca55d929f9ea88d0bbc8af3fbbafed09de3ad3b51548bba45eb680",
+          "enSha256": "0ad2c1154c1dac185e9cc2b68109df1af9607036b1241f06e6140e9e1d97f6ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "אף עצרת למנויו",
+          "before": "i.e., for one full week, as it is stated",
+          "after": "with the relevant counting unit to be established in the next exchange, as the text later invokes the verse",
+          "heSha256": "fa940e986d8d5312eecdf538ed72bd8ce0d860a6951e40ba29a58a4a62973e64",
+          "enSha256": "11ca9f02dde0a27221076629090f71787abd89813a7591abd0f4aae095a9976a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אידחי ליה",
+          "before": "it is excluded forever from any use",
+          "after": "it is no longer offered as that scheduled Paschal offering",
+          "heSha256": "f0cb4551997b6cb7a719b9c51c18ea205fd8a7aabd3add382ab82510653b5710",
+          "enSha256": "7376cd7b78c60443a2899fc7c2dc54b2a9425512f63584945d03ae1c417666da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כדי נסבה",
+          "before": "is cited here for no reason",
+          "after": "is mentioned incidentally here",
+          "heSha256": "95408b06a86b364c7fd3a9e3d6cf5730cf6c818f8544ad2d57d315685b979b79",
+          "enSha256": "a2da7024ae7139bff512affb0c7b84d457e94f59e16fc99e42605ca712ae0547",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d43e1b921dd6c9ea8f505b7396065dfd61b7bb2bd113d3264a8480b706103803",
+      "proposedDraftSha256": "26ba6269ef64b059ae0ef0b590a67aa852215554d50dbeeb9c5b162763019c5b",
+      "textHash": "d1d12328",
+      "reconstructedSourceSha256": "5c87a8b8e038df2d9f8a7e31f3b45531aa968846b786dd008f9fa65a6cd2e23d",
+      "words": 314,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: delay verse and classes, substitutions vs uncertain thanks offering, redemption resets timing and Meir’s partial festival, person’s sin not offering, firstborn analogy and further challenge.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "note-not-correction",
+          "heEvidence": "חילופיו",
+          "proposedNote": "The starting hypothesis concerns an animal replacing an offering, while the thanks-offering example uses temura and the later accepted example concerns redemption of a blemished animal; preserve these distinct mechanisms.",
+          "heSha256": "ba5c03dc70df3b15eaf867db4a280933176961cc083616cec775d757d2742884",
+          "enSha256": "a8b3a0246722626176ab7fe9c56314bb22617eb90c7a82e9864d87212e725cc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "עובר בבל תאחר",
+          "before": "transgresses the mitzva: You shall not delay",
+          "after": "violates the prohibition against delay",
+          "heSha256": "4a2c7fb5bf450b64cd862698467e68f4c237ee4007c434cedab1bf52132db1f8",
+          "enSha256": "5784bd588760b067bf6708c0d8fc2d560ac7a2f82947bd9f661dea29033cb102",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "ואכתי",
+          "proposedNote": "This proposed distinction does not terminate the exchange; 6a continues with a further challenge.",
+          "heSha256": "ec238d3add79b02e2a6f647392bd811f489920933488468a72b15b5245f5539d",
+          "enSha256": "95084f6e0190d2c963af0459819b5845b95cbbb02b78e12bfdaa79fbcf21e91d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
