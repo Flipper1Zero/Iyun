@@ -480,7 +480,11 @@ try {
     null,
     { timeout: 30000 }
   );
-  ok('saving finishes and says so', true);
+  ok(
+    'saving finishes and says so',
+    /is saved/.test(await page.textContent('#packSlot .pack-status')),
+    await page.textContent('#packSlot .pack-status')
+  );
   ok(
     'the button now offers to remove it',
     (await page.textContent('#packSlot .pack-button')) === 'Remove offline copy'

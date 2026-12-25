@@ -138,7 +138,7 @@ for (const [label, dir] of [['strict', strict], ['permissive', full]]) {
 const strictBooks = fs.readdirSync(path.join(strict, 'texts', 'b')).length;
 ok(
   'the strict build did filter something (' + (srcFiles('b') - strictBooks) + ' books withheld)',
-  strictBooks <= srcFiles('b')
+  strictBooks < srcFiles('b')
 );
 // offline packages: every listed file exists in dist with the size and sha256 the list states
 for (const [label, dist] of [

@@ -106,7 +106,11 @@ ok(
 blocked = false;
 await page.click('#pc .pack-button');
 await waitSaved();
-ok('after retrying, the tractate is saved', true);
+ok(
+  'after retrying, the tractate is saved',
+  /is saved on this device/.test(await text()) &&
+    !!(await page.evaluate((title) => window.IYUN_PACKS.status(title), T))
+);
 ok(
   'the check button appears once saved',
   await page.isVisible('#pc button:has-text("Check saved copy")')
