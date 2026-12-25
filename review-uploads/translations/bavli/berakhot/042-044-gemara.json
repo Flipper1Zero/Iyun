@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "42a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "42b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "43a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "43b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "44a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "44b",
+      "segments": 25,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "42a",
+          "segment": 2,
+          "hebrewSha256": "b80fdd1278c068caf2cf1713249b30f527c20783c8e0f265fbcc1a14c1814cf1",
+          "englishSha256": "1a390dd2aaf6b24542827d824fddb7e7188843f2954a1a2231e48dca84f472bd"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42a:2: Cohen's 'Is there still hunger!' is not Rashi's reading; Rashi citing Rav Hai understands these rolls as eaten for hunger, setting objective meal portion as standard.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42a:2",
+        "type": "meaning",
+        "detail": "Cohen's 'Is there still hunger!' is not Rashi's reading; Rashi citing Rav Hai understands these rolls as eaten for hunger, setting objective meal portion as standard."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "42a",
+          "segment": 4,
+          "hebrewSha256": "309cbdcb90c0b1f8ad9736d2735b17a30908b2eeee5670508a997faee389048e",
+          "englishSha256": "c9f3a94529ec66724058cc421bc9c61bf4a982fa66f6a92715320f2a76444b67"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42a:4: Cohen adds '[no benediction is necessary]' to the non-meal case. The discussion denies hamotzi specifically, not every blessing.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42a:4",
+        "type": "meaning",
+        "detail": "Cohen adds '[no benediction is necessary]' to the non-meal case. The discussion denies hamotzi specifically, not every blessing."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "42a",
+          "segment": 5,
+          "hebrewSha256": "4ae9ad85f9bfd35750abf045e1c62d2f7a063f7b9d2f58d103a5e5f35273610e",
+          "englishSha256": "9be1b8d94c5df3a56bcdc6df7e481efb30f3d01075677f92231596138a075536"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42a:5–7: Meal ending opinions on finishing, table clearing and oil are rejected in favor of final handwashing followed by Grace. Do not interpret earlier views as final rulings.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42a:5–7",
+        "type": "context",
+        "detail": "Meal ending opinions on finishing, table clearing and oil are rejected in favor of final handwashing followed by Grace. Do not interpret earlier views as final rulings."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "42a",
+          "segment": 10,
+          "hebrewSha256": "d7bd53f2cad4b042c120c46a75eb83eaebaba5cb2f0df741c027711b6db721ea",
+          "englishSha256": "7f0e3393507aa060eda52beb4ddf2cce73b30dabf4162a2df92097a73739c0a9"
+        },
+        {
+          "daf": "42b",
+          "segment": 11,
+          "hebrewSha256": "99113de482426bfdb477adbe8f9eb251f0c7b4617ad361e22bf34e9bb32302a3",
+          "englishSha256": "0722b71b7a550c5127cfe3ce3b0dae7eaa668c18a9973fcc8b4178a569e42330"
+        },
+        {
+          "daf": "43a",
+          "segment": 2,
+          "hebrewSha256": "e94543b1a235ad5b3f902195e2ba299310894e578f476c369627717c8c0c4dcc",
+          "englishSha256": "90aea598c12a008564599961a95389279db6846bcd08d75b801596302a323416"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42a:10;42b:11;43a:2: Cohen calls group blessing Grace exclusively. Tosafot explicitly understands the Mishnah as applying both to hamotzi and Grace; wine discussion confirms before-blessing context too.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42a:10;42b:11;43a:2",
+        "type": "meaning",
+        "detail": "Cohen calls group blessing Grace exclusively. Tosafot explicitly understands the Mishnah as applying both to hamotzi and Grace; wine discussion confirms before-blessing context too."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "42b",
+          "segment": 5,
+          "hebrewSha256": "138f41ddadfcb9c0a4723a08dbb6dc6ed29d3381b6b39739e7fa90d23cd9bf33",
+          "englishSha256": "51f88c30c01569427ecc2370d88bbe9c9449c4e09cd562bcf294a037c329e7e7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42b:5: נמלך אנא means I decided anew (on each cup), not simply 'it only just occurred to me' in general.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42b:5",
+        "type": "meaning nuance",
+        "detail": "נמלך אנא means I decided anew (on each cup), not simply 'it only just occurred to me' in general."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "42b",
+          "segment": 9,
+          "hebrewSha256": "cfd7d06d4941952737cfa7a5803cec06666210ea5279fa418e96d51ca12eda04",
+          "englishSha256": "b711c24c0c2a538af63e2fc7306b9371b224fa39bcd993efff7831ade8325638"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "42b:9: Cohen states 'They are in disagreement with the first clause' indicatively but the source is a proposed horn of an unresolved dilemma, not its conclusion.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "42b:9",
+        "type": "reasoning",
+        "detail": "Cohen states 'They are in disagreement with the first clause' indicatively but the source is a proposed horn of an unresolved dilemma, not its conclusion."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43a",
+          "segment": 3,
+          "hebrewSha256": "ddf0f86d4826923854ab4045ec98c0b6d057a75a184fe8bcbc769008848e4d6f",
+          "englishSha256": "199b0b972750fe0fe13a0abe1e0aa477d986238c935e625e4112152e08b36c6e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43a:3: The second version's מהניא is halachically effective for establishing shared blessing, not merely physically beneficial reclining.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43a:3",
+        "type": "meaning",
+        "detail": "The second version's מהניא is halachically effective for establishing shared blessing, not merely physically beneficial reclining."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43a",
+          "segment": 13,
+          "hebrewSha256": "37d7e85a3ac793f8940bc4c634002ce77a2b2d70a80c4cc518186c8f67e593a0",
+          "englishSha256": "93c60a37417d4cdc0cfb023e12a289c2df2e868a1a395e9714dbe5d59bf7730e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43a:13: Cohen's 'Grace before meals' is the before-blessing hamotzi, not Grace after meals.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43a:13",
+        "type": "meaning",
+        "detail": "Cohen's 'Grace before meals' is the before-blessing hamotzi, not Grace after meals."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43a",
+          "segment": 15,
+          "hebrewSha256": "3605942b562c2c144eb0c628b74ce8afab908cfc384a65748c4860970735d93e",
+          "englishSha256": "8adad713a511d3cc41f693bb1003d93fe2da45197461adf95066b19d4c45ecbc"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43a:15–16: Vilna and Davidson explicitly conclude refutation of all-incense wood blessing. Rashi extends the named wood examples to comparable woods; Tosafot records Halakhot Gedolot without refutation, reading a qualifying resolution.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43a:15–16",
+        "type": "edition variant",
+        "detail": "Vilna and Davidson explicitly conclude refutation of all-incense wood blessing. Rashi extends the named wood examples to comparable woods; Tosafot records Halakhot Gedolot without refutation, reading a qualifying resolution."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43b",
+          "segment": 1,
+          "hebrewSha256": "e54296fc1c537dc5b303252dff656ad4805d906a9766cf4ea03cab86e71656e7",
+          "englishSha256": "e6653a552547c7934f939ebca64b2c2b85b6a72722ee9fb3d95f473a058da763"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43b:1: Cohen's sea-rush for halfei deyama differs from Rashi's aromatic spikenard gloss. Retain transliteration plus qualified gloss.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43b:1",
+        "type": "lexical ambiguity",
+        "detail": "Cohen's sea-rush for halfei deyama differs from Rashi's aromatic spikenard gloss. Retain transliteration plus qualified gloss."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43b",
+          "segment": 8,
+          "hebrewSha256": "62c5b14744fa75e30ddf7043f2c2ccc1280ea6065a74c34c7e4e6fe497ec18d4",
+          "englishSha256": "756357994df197c71d1f5b2793634f3190899be7d5b6a498b5cf37f948de0496"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43b:8: The furnace comparison stresses interpersonal dignity; do not present as self-harm advice.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43b:8",
+        "type": "aggadic context",
+        "detail": "The furnace comparison stresses interpersonal dignity; do not present as self-harm advice."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43b",
+          "segment": 13,
+          "hebrewSha256": "913468cc22d2d8327266b7b80673e3ca09368d653f9d4d60626a4c92eceb72c7",
+          "englishSha256": "0f0abe1bfe2ffb1f37bb389b2e87b9584f7db88229123f6c9b14fa5e3c137957"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43b:13: Cohen translates משכב זכור as pederasty, which incorrectly implies age; the original says male same-sex conduct. Also reverses causal direction of זיעה מעברא ליה: sweat disperses perfume, not perfume removes perspiration.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43b:13",
+        "type": "meaning",
+        "detail": "Cohen translates משכב זכור as pederasty, which incorrectly implies age; the original says male same-sex conduct. Also reverses causal direction of זיעה מעברא ליה: sweat disperses perfume, not perfume removes perspiration."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43b",
+          "segment": 15,
+          "hebrewSha256": "e7633b7e9e94992524a9d2e6917f744f330a101cbdc525bcadef3a69db750954",
+          "englishSha256": "0828236c825027af1c6bfb674a4655f0b89be5d553573ce4f9d11e116c501521"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43b:15: Rashi identifies פנתא as shoe upper over the foot; 'legging' misleading.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43b:15",
+        "type": "lexical nuance",
+        "detail": "Rashi identifies פנתא as shoe upper over the foot; 'legging' misleading."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "43b",
+          "segment": 19,
+          "hebrewSha256": "0d5b7377bb6ac2b923a2ed32f7da31e1f7edd41efccb2584133362350be40824",
+          "englishSha256": "5c7fd6530ff114c5e1dd887e6dafaaff1afad8e6709b7d0fa0497f85a727a230"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "43b:19: Ancient eyesight claim and Kiddush remedy are historical discussion, not medical advice.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "43b:19",
+        "type": "historical medicine",
+        "detail": "Ancient eyesight claim and Kiddush remedy are historical discussion, not medical advice."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44a",
+          "segment": 3,
+          "hebrewSha256": "b16a4b8d9c1b13c27ce863e8814b972b84f28fbd146347925ddaca28ef2a07ae",
+          "englishSha256": "2a0459d36f956cb33fdb12128b33f01f1c20baf4e05de2c40611f44114818d22"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44a:3: Cohen says a three-seah basket could not hold a hundred fruits; Hebrew הוה מחזיק להו צנא בר תלתא סאוי says it held them. The revised Shakla preserves quantities and holding relation.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44a:3",
+        "type": "meaning reversal",
+        "detail": "Cohen says a three-seah basket could not hold a hundred fruits; Hebrew הוה מחזיק להו צנא בר תלתא סאוי says it held them. The revised Shakla preserves quantities and holding relation."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44a",
+          "segment": 5,
+          "hebrewSha256": "dce1ded0f7883948c8ad8990730eeab3eb0b382c12b9aff51b0923b6864c4e4b",
+          "englishSha256": "d654a1e45ee597d7d3fa89ac34e5e4e6f84c17a73b33a47da34c32f335b60ce6"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44a:5: Cohen says hewers of fig-trees; Rashi describes workers harvesting figs, not chopping trees down.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44a:5",
+        "type": "lexical nuance",
+        "detail": "Cohen says hewers of fig-trees; Rashi describes workers harvesting figs, not chopping trees down."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44a",
+          "segment": 7,
+          "hebrewSha256": "e3f0707181c606d520f5716a0820a2c262c57babbdb360ddfa227e710095aa51",
+          "englishSha256": "f2a72034547cdddd741e28d0f604e0a342878bfbf99d5f747eff3d668ac03878"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44a:7: Cohen interprets שריף as acrid substance; Rashi explains a liquid dish containing broth. Preserve gloss attribution rather than assert spicy food.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44a:7",
+        "type": "lexical meaning",
+        "detail": "Cohen interprets שריף as acrid substance; Rashi explains a liquid dish containing broth. Preserve gloss attribution rather than assert spicy food."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44a",
+          "segment": 11,
+          "hebrewSha256": "ff706e5b6d087f6d63ea3f67d99184d32998681331e787835247a098aa415c74",
+          "englishSha256": "e6a4f5435bd52799f8b02fe8234e2395938937b3aee23288d9f2d96b22a75a76"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44a:11–12: The grain formula is for cooked grain dishes per Rashi; 'all seven species' tree-fruit blessing excludes grain, as Rashi explicitly notes. Cohen's unrestricted 'any food' risks misleading.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44a:11–12",
+        "type": "scope",
+        "detail": "The grain formula is for cooked grain dishes per Rashi; 'all seven species' tree-fruit blessing excludes grain, as Rashi explicitly notes. Cohen's unrestricted 'any food' risks misleading."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44a",
+          "segment": 16,
+          "hebrewSha256": "51b7e46d686db96fa40792cc1af38d4723350609573b958334afb01724a0fe5b",
+          "englishSha256": "e7e2f8729b750b2a754a89a477e41ce7589fce1d2731bb0716524fe24fca9eef"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44a:16–17: Initial Rav Hisda/Rabbi Yohanan assignments are reversed by the explicit final answer; keep both stages distinguished.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44a:16–17",
+        "type": "attribution",
+        "detail": "Initial Rav Hisda/Rabbi Yohanan assignments are reversed by the explicit final answer; keep both stages distinguished."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44b",
+          "segment": 8,
+          "hebrewSha256": "1968d794ca90c0cfa42482c6287bb1d38bb3b60b9b0b540fd4801fa59f421381",
+          "englishSha256": "cd094dbaa77f78e8f0ac048722c95aea2cefb4d898a1da6f5d2064532889cb42"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44b:8: Embedded Vilna transmits Rabbi Yannai citing Rav, Davidson reads Rabbi. Cohen follows Rav. Preserve exact embedded attribution, annotate variance.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44b:8",
+        "type": "witness variance",
+        "detail": "Embedded Vilna transmits Rabbi Yannai citing Rav, Davidson reads Rabbi. Cohen follows Rav. Preserve exact embedded attribution, annotate variance."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44b",
+          "segment": 10,
+          "hebrewSha256": "bfd068fb3a576513ca8eefd9250ab0410e0ebd6d1667d9e6e9173d343f00e235",
+          "englishSha256": "54696ca79171a20a751d363227a573b3f3c71712f065b79be77e2b4f8702f1c1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44b:10–12: Cohen uses milt and horse-beans; modern Hebrew and Rashi support spleen and leek. The term לפת means turnip, not vegetables generally.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44b:10–12",
+        "type": "meaning",
+        "detail": "Cohen uses milt and horse-beans; modern Hebrew and Rashi support spleen and leek. The term לפת means turnip, not vegetables generally."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44b",
+          "segment": 20,
+          "hebrewSha256": "b6f3e26180acf4ebbb1979a2548db693ecf97b9eb74481cd7e80e33b337f4b90",
+          "englishSha256": "e2c89bd0e983d0dd129bc5e43ef318b71d9a9810cd6d7e4712f007f6b308ee2e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44b:20: The received list reads מי סיסין דבש without conjunction, with possible punctuation or textual variation and six total remedies. Rashi glosses מי סיסין as poley decoction. Cohen does not render דבש; do not guess a seventh item or silently reinterpret it.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44b:20",
+        "type": "lexical uncertainty",
+        "detail": "The received list reads מי סיסין דבש without conjunction, with possible punctuation or textual variation and six total remedies. Rashi glosses מי סיסין as poley decoction. Cohen does not render דבש; do not guess a seventh item or silently reinterpret it."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44b",
+          "segment": 21,
+          "hebrewSha256": "5bb2c6b49135e1020e50503bc5d6664a0c53ee78677f1eaaba3d265193258bfc",
+          "englishSha256": "f90b6fefb15ad7c1f5bb2be2abb2cd87e22a00e30d5b748ba18aadadf5608c7a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44b:21–23: Cohen repeatedly generalizes לפת/ליפתא as vegetables although the specific discussion concerns turnips. Rashi explicitly identifies the belly of the turnip eater.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44b:21–23",
+        "type": "meaning",
+        "detail": "Cohen repeatedly generalizes לפת/ליפתא as vegetables although the specific discussion concerns turnips. Rashi explicitly identifies the belly of the turnip eater."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "44b",
+          "segment": 24,
+          "hebrewSha256": "9682a1d0713faff41db23078995591794947122a3f0d4436105b520193dc9bd3",
+          "englishSha256": "3ac1e9bb53ec13b20b27f23bc341fd932e7a4df264e091fcdf789ac45647fc43"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "44b:24: Cohen says 'when it has been well-roasted' for דלא מטוי שפיר, reversing the qualification 'not thoroughly roasted.' The historical salted-fish and beer claims are not reliable food safety guidance; annotation identifies historical nature without endorsement.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "44b:24",
+        "type": "meaning reversal / historical safety",
+        "detail": "Cohen says 'when it has been well-roasted' for דלא מטוי שפיר, reversing the qualification 'not thoroughly roasted.' The historical salted-fish and beer claims are not reliable food safety guidance; annotation identifies historical nature without endorsement."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
