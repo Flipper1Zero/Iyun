@@ -1,0 +1,286 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "454712215893df80424bf51eb8df23913dbee8ae4eb9814945f96056fa8005f1",
+      "proposedDraftSha256": "84ec7ff4349e358ed0b546d61fe59757635e85979dff2222480cc0392d7a31cb",
+      "textHash": "2bec21e7",
+      "reconstructedSourceSha256": "9b4124084f59fe2194ff60023384dfdb1cb6ada850d7816441a598985a65e629",
+      "words": 508,
+      "rangeCount": 33,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-eight pairs reviewed. Distinct cistern/well and public/private opinions, no inferred attribution, mnemonic and named creation dispute, scriptural questions and alternate attribution.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "בתחילה נתקלל נחש",
+          "before": "Wasn’t the snake was cursed first",
+          "after": "Wasn’t the snake cursed first",
+          "heSha256": "bf9d323d85e51d38b0f9a0447d5369b9daae3c80541d540784fdd4cfc19e2623",
+          "enSha256": "d761c248c472763722b21018dad5fd969f91899045d9ac9c432f34de59842e06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "למקום חתך",
+          "before": "the fleshed closed up",
+          "after": "the flesh was closed up",
+          "heSha256": "b3625dcaa9bab61be890d21ac56de9bc12229bd5ac81e9f601bb411c505d1f87",
+          "enSha256": "3fe80b7637178beb189ae9222977eac9643d913d98f56b36425b879e8c614a25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f7aeeab19b8b738d32d82e764d169696ef1a41efbcab20f21eb76b2a268308e0",
+      "proposedDraftSha256": "7a4f4ae55ce8529e465f9930421515cec58eda9d6d1332f543bdaba2418be65d",
+      "textHash": "814b3bb8",
+      "reconstructedSourceSha256": "2b4237235046895fb93ab15496a12df3ecbbe1a993c0549c0449b6fcadde402f",
+      "words": 480,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eighteen pairs reviewed; aggadic context distinguished from practical ruling, literal vs advice reading, attribution of Adam’s story, praise and dependence wording corrected, prophetic contrast.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "reversed-dependence",
+          "status": "draft-correction",
+          "heAnchor": "ומסורין בידך",
+          "before": "given into Your hand",
+          "after": "dependent on Your hand",
+          "heSha256": "b8382ddb50518856be0f71f98e4835cc6f60ffc694d08b809356eaed7ec37a64",
+          "enSha256": "af5d2db06cd5501d0d3c0bfe36a2bf6b62e585142a07ca17e7c95096bfb84403",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "narrative-context",
+          "status": "note-not-correction",
+          "heEvidence": "הוליד רוחין ושידין ולילין",
+          "proposedNote": "Present this as an aggadic tradition attributed to Rabbi Yirmeya, not an empirical or medical assertion.",
+          "heSha256": "6de39a8c4d4f3dd878bf8087e18b96642a958331a55cdecb4e5e4ffe4050b471",
+          "enSha256": "e2d366e1da9f63b553405490e451c4391369cc3d4ce81d496286ec3c9061c5f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be2ecf045a6947b26fa1c86b1f444f46852dca772ddfe6e7ba701c37602a5ba4",
+      "proposedDraftSha256": "91579c2d919760bcca11e4b4d361d888a03407d6167560a8545ae72f5f7e0079",
+      "textHash": "b969712f",
+      "reconstructedSourceSha256": "e9876f2d3bf5416127520fcd89c8a5b73b4da3c6dd45566ae18b5a14a5925dbe",
+      "words": 601,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-three pairs reviewed. Psalm exposition and contrast, Reish Lakish supporting distinction and later linguistic challenge, entrances and names as aggadic readings, ox-team phrasing and exact dimensions.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "source-variant",
+          "status": "note-not-correction",
+          "heEvidence": "גיא שעמוקה (בגיהנם) שהכל יורד לה על עסקי (הנם)",
+          "proposedNote": "The parenthetical source wording and the vocalized witness differ slightly; retain the source as pinned and mark both homiletic readings as explanations, not literal geography.",
+          "heSha256": "c60e72a2872db80859c56e559dbe199ce1a4f786c4db2cfeac25f4305bac62eb",
+          "enSha256": "0be2a595219d7e87c08c0ccad310168c5a7f656729219fa627e968c4842ac447",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19bfd8f1683dd2733ff1546405e04b89325e40fa656ede981bf96020dbf386e7",
+      "proposedDraftSha256": "da4abb402bedc683450b3b023b6b4a83e38020a485f70542fe55bf6e175502e2",
+      "textHash": "27a1e86f",
+      "reconstructedSourceSha256": "76197b55a95a6a8d00b1d04068c46f47ce3b9f42b9f827ae392098c4d4cf83d7",
+      "words": 464,
+      "rangeCount": 36,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All thirty pairs reviewed. Exact 10 and 13 1/3 gap, eight/twelve certain cases, differing readings and unresolved extension question for Rabbi Yehuda, single vs double hypothetical shaping, reed-thicket alternatives.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "numeric-range-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "משמונה עד שתים עשרה",
+          "proposedNote": "Eight and twelve are the two certain cases. The exact previously stated measurements imply Rabbi Yehuda permits an intermediate cistern width through eleven and one-third cubits given the two cubits clearance on both sides and one-cubit corner arms; do not read the approximate range as permission right up to twelve.",
+          "heSha256": "fb25e682cf41da004c5afefe75a0c0eb8d8f6717a384641fb4253633632974b7",
+          "enSha256": "70c423b47891047293eccf0af655ce9fb3f7cce6adeac638207930399ca9d65e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "da6e7ca51c16aa1d890821ba7f2a379dfd420fce38bde0a5cf50ff21b7d3c883",
+      "proposedDraftSha256": "bd53f06fcb0f512fa9af56e8a2558e2f61faa7d444aa882141cd6df6203bc3b1",
+      "textHash": "017e78a9",
+      "reconstructedSourceSha256": "a6aa9f1f78f70da0ff6cca7519ec1338b0bdbf78bfec55f28959bc4706fa9a4f",
+      "words": 310,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs reviewed. Single or joined courtyards, Rav Huna’s exception for physically joined yards, loss and revival of water, intentional vs accidental partition, true domain status versus allowance, public traffic and inference.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "דעבד כעין פסי",
+          "before": "one arrange an enclosure",
+          "after": "one arranged an enclosure",
+          "heSha256": "11464b515f9ec988ec5de56fbea040de2b3d6c4385de84e39f42a0685669a7e4",
+          "enSha256": "153df7b3770ad9d19594982cc06e922ec6f8e57ea019e887979af0ac72e7e210",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f499456532d4eafea6889c4067870f61df75bc2756513a677bb6b4bf194dccb9",
+      "proposedDraftSha256": "19cefe3b3c048528825153c96f5c8a13019a027f8fc6b0a6b8afe038339b8f33",
+      "textHash": "91b9fd70",
+      "reconstructedSourceSha256": "7d33b0b8491995dd81fd136b49db927c6c2e85fd05992a412ab653feb00d63cd",
+      "words": 433,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-two pairs reviewed. Opposite alternative formulations of the cow/bucket dilemma, special trough, initial intention and corrected return concern, camel-specific restriction, pilgrim cattle and human exception.",
+      "translationIssues": [
+        {
+          "index": 20,
+          "category": "speaker-name",
+          "status": "note-not-correction",
+          "heEvidence": "ר״א אוסר בגמל",
+          "proposedNote": "The pinned source abbreviates the name as R.A.; the vocalized witness expands Rabbi Elazar, while English gives Eliezer. Treat this as an edition attribution variant, not settled without an independent witness.",
+          "heSha256": "15f33cad525ea748c595a5287fe2dde0f6002ea2dd03823470024824a035760a",
+          "enSha256": "e9639c4f8b13659e1f32b55622350972b027ba7bcd63459cf177689ece26105c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a2ac59eaad957ac53ba8580391972bb04fec4f97df6e72236faef7f79e6304a8",
+      "proposedDraftSha256": "6d9a33a5acab23c5d859ec44c9b7333361ba9f518d5358cd6edc4a06b4881be6",
+      "textHash": "3a476b81",
+      "reconstructedSourceSha256": "5c5cae03e659f47db932229115a01eb7c20c3b3205efbfc64684eeab8e6d83e2",
+      "words": 446,
+      "rangeCount": 22,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs checked. Pilgrims’ livestock, human accessibility and potable water, trough case and narrow question, differing geographic reports, actual town ruins, named aggadic breadth and symbolic arithmetic.",
+      "translationIssues": []
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3941efba43f862f96d9b79331bd5ad383ddc4db07b446bccc7bf4f22f47fbb20",
+      "proposedDraftSha256": "80292e8aeeeabebea25024d98461c779937e5deebd055d0a02c6d8a311978138",
+      "textHash": "9232fc9c",
+      "reconstructedSourceSha256": "f6ce951934cdf11161926ba022604f04abaa8af0131b54ef71a4cd309bbb5cbe",
+      "words": 624,
+      "rangeCount": 34,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty-five pairs reviewed. Figs and mandrakes, Torah vs sages enactments, rival readings of lahag, prison narrative bounded as narrative instead of emergency law, Solomon attribution and Torah imagery. Removed unsupported judicial death penalty implication.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "punishment-context",
+          "status": "draft-correction",
+          "heAnchor": "חייב מיתה",
+          "before": "liable to receive the death penalty",
+          "after": "subject to death, in this homiletic warning",
+          "heSha256": "9d7aaefeaa8992e910c6de020a6e3100890022181a3e8c971ee6d110c4075ce2",
+          "enSha256": "39161bf5050fa3214077496148f039ed33dc979ff76cd83d6d5a40ae16c36c1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "punishment-context",
+          "status": "draft-correction",
+          "heAnchor": "שחייבים עליהן מיתה",
+          "before": "liable to receive the death penalty",
+          "after": "subject to death, as stated in this aggadic narrative",
+          "heSha256": "e3f89718a2cbc1f1de8f33bc537c5bbf7c1568bdeb2bcb99757a3f9542cbdd02",
+          "enSha256": "b93de896a432532579318489795ca896957e014794b4675701b65e0fe6b60ac8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "ואשיבה חרפי דבר",
+          "before": "respond to he who taunts Me",
+          "after": "respond to the one who taunts Me",
+          "heSha256": "538945206d6bda8d962e30d94e333623c3ae668a43d72e711a37bc3b14020e10",
+          "enSha256": "331c74305527e040effb453fab296ff138a06300d497ab027e03ffb0fb02464e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
