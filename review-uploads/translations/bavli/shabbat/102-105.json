@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Shabbat",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/daf/shabbat-59b49f.json",
+  "witnessSha256": "49be224045d5046027036cb98521e55fb3fc4cb09bcd774e31a9d562d170606d",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "102a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "102b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "103a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "103b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "104a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "104b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "105a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "105b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "102a",
+      "kind": "contradictory awareness description",
+      "proposedIndependentCorrectionOrNote": "The English says both beginning and conclusion intentional, contradicting the explicit mishna case under discussion (unwitting start, intentional finish).",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "b6da8d89aa2cf380f229468621fc581f9ec5ec6d3642fe246d712ac3da873714",
+      "englishWitnessSha256": "53f17618923aba06000066c59cb667623c2760be02f1de885ce5baccb1cb8dc3",
+      "independentCorrection": "Rava proposes carrying, for which the carrier retains control throughout, so the case of an unwitting start and intentional completion is meaningful."
+    },
+    {
+      "daf": "102a",
+      "kind": "source/name discrepancy",
+      "proposedIndependentCorrectionOrNote": "The immediate Vilna source at g174 reads רבה; the opening names רבא as the one obligating, and English follows that opening.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "849cbe53fe921c30b4adce72a8320c177914ddf2e52be1f1b3d6b9e216e73fcc",
+      "englishWitnessSha256": "4be5fc13253cfc8a5744c3b9aab24ba435d09a25113ddf1028b8c281ac3054e4",
+      "independentCorrection": "Attribute the liability view to Rava with a source-variant note rather than silently changing the Hebrew."
+    },
+    {
+      "daf": "105b",
+      "kind": "verse reference discrepancy",
+      "proposedIndependentCorrectionOrNote": "The pinned Hebrew cites Joshua 24:31; the English witness cites Judges 2:7, a closely related parallel verse. Preserve the source's citation instead of silently normalizing.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "07acdb2ede6b38eccc5e0381ec1855cf81e0e9c10884a2da95ee44ce61eba3a3",
+      "englishWitnessSha256": "ea28f277fd780aee9a4d9081de571e74f8eaf90cd7143877a8fde9c644473d43",
+      "independentCorrection": "Joshua 24:31 describes the elders who outlived Joshua; compare the parallel Judges 2:7."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
