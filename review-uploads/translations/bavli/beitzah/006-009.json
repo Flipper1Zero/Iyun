@@ -1,0 +1,464 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3fad20c9acf2c58033d1e691e914f2d7dbafc2075ccb409600e19c369d6b5827",
+      "proposedDraftSha256": "e4f40135ad2f2224904403a583da53b9475f9f235bc9475e1c847219c57e6e29",
+      "textHash": "beb3978b",
+      "reconstructedSourceSha256": "2f9b6f78b825087d7d61a4bad90b121e446fc7762cb58b8241ef7c4354cc5af3",
+      "words": 249,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fourteen pairs: burial and egg distinction, Neharde’a argument, burial timing, historical restriction, conditional eiruv and Rosh Hashana, newborn calf/chick dispute and proposed answer to Rav’s silence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "heAnchor": "לא מצינו אלול מעובר",
+          "before": "Rosh HaShana would always occur on the thirtieth day after the beginning of Elul",
+          "after": "on this reported historical practice Rosh Hashana fell on the thirtieth day counted from the beginning of Elul",
+          "heSha256": "169f471365392fbd530dad5420b9e20da7583bd1be998d2692e08940bb8dfc8e",
+          "enSha256": "69c512c2be07f2d8f609a34d6e7e11dd8333c87128f5d2fb18388d0d1b3b82c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "speaker-mismatch",
+          "status": "draft-correction",
+          "heAnchor": "ומה בין זה לעגל",
+          "before": "Rav Kahana and Rav Ashi further challenged Rav",
+          "after": "Rav Kahana and Rav Asi further challenged Rav",
+          "heSha256": "c1148b76849525ac5645c0e0e6379cdd020bcc5644814ff383452e34c353ae6a",
+          "enSha256": "38cf93c86a024603cb7fec861bff916de411e047a5b4d7ffb5c921e8724ece31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "דרב (אסי)",
+          "proposedNote": "The pointed witness has parenthetical Asi; the later Mordekhai passage and contextual English identify Rav Ashi. Retain the variant rather than silently harmonizing.",
+          "heSha256": "5332bd7cb919d433ea63e1dba0401167d44be7183a637587b643907cbd7cbbda",
+          "enSha256": "152e2e5e31abb0a92782d09ca6da362b6dc80b808296976a89898dcedeeee93c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "דאיכא חברי",
+          "proposedNote": "This refers to a particular historical concern about Persian authorities, not a general statement about contemporary religious groups.",
+          "heSha256": "7f68be1e9eb41ab4fff15e23856b5cc786d244981a77dd50d3d9ee6f6fe42105",
+          "enSha256": "90581f4f73cac3dd323f331ac064a891c18b7ba142c3e8056659f09c85579241",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ce99711bcfcf5a2efa5e00abceb2050171f409250e7b581c1ef0b4ca90cd64f",
+      "proposedDraftSha256": "f43f7d5e348ef5854ab92ecbb31333a83760f280d9faa86bae62e240104b1129",
+      "textHash": "45f6dfe3",
+      "reconstructedSourceSha256": "aa4ce15ea0acf0d5039b78eb4c20418f604c7e880ad6c3a4c6d68d6fba20312b",
+      "words": 325,
+      "rangeCount": 31,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: readiness asymmetry, two competing baraitot, unopened-eye legal classification, Rav’s emergence saying, rejected milk and Festival readings, eventual commercial interpretation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "speaker-error",
+          "status": "draft-correction",
+          "heAnchor": "אמר רב הונא אמר רב",
+          "before": "To which issue is Rava referring?",
+          "after": "To which issue is Rav referring?",
+          "heSha256": "b90620fc07c7e9f9fe6b88354af9bcf6af0d138a83b9c21f74019fa72e83f92c",
+          "enSha256": "f0b25c8823e444394ad5f3643257466698c24cae050216d9f9cafe46fa04ec1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "hypothetical-biology",
+          "status": "draft-correction",
+          "heAnchor": "ומגדלת אפרוחים",
+          "before": "an egg laid in the regular manner can be incubated and a chick will hatch from it",
+          "after": "a laid egg is capable of producing a chick if appropriately fertilized and incubated",
+          "heSha256": "d4489be7cf16f23d1f8f09d6d1f2689b132bf0021061b272e26b58b59b4732fb",
+          "enSha256": "f5b2874b6633c3e8f9121065a192d6bd9fdb36e3a0dd67cb5a3c0f3c42ac957c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "heEvidence": "לפי שלא נתפתחו עיניו",
+          "proposedNote": "This is Rabbi Eliezer ben Yaakov’s legal classification, not a zoological assertion that every newly hatched chick has closed eyes.",
+          "heSha256": "ee51ce3f0d912be4239cd780ac2728cf6fd1d2b36ba81a5dcf4a5a9854a95d2a",
+          "enSha256": "a9110e3c6fcb0583140208af6f41b05d31e07731f6846c3a3a6d2b43f0443068",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "385d4f06f7f8a22200789e161ceaab49641f9be10e362bb664705c09fd5372da",
+      "proposedDraftSha256": "fa8967c96705597a6e57384aaff9486f4b56f2911b85c6838f8dba8d50db3ffe",
+      "textHash": "57982502",
+      "reconstructedSourceSha256": "006c4b534ff50ba35005b3583f71791e111ceaa8947914bda35bc0c5584d0e6e",
+      "words": 467,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: two mistaken sales, emergence alternatives and polarity, milk/impurity distinction, two versions of ovary inference, ancient egg-laying assumptions, nest check and male-presence presumption.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "ולאפוקי מדרבי יוחנן",
+          "before": "In any case, Rav’s statement can correspond to this statement of Rabbi Yoḥanan.",
+          "after": "According to this version, Rav’s statement excludes Rabbi Yohanan’s majority-emergence rule.",
+          "heSha256": "bd5b828bf54870ebe5700e86343b17ec3ad5ba60d5e9138969c933107c750edc",
+          "enSha256": "7eeb5259c1197b9979f3c98c842f5c59be0bd7b46b8969c7074f1f7c4de04ada",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "speaker-title",
+          "status": "draft-correction",
+          "heAnchor": "רבי אמי",
+          "before": "Rav Ami therefore teaches us",
+          "after": "Rabbi Ami therefore teaches us",
+          "heSha256": "6e7ed9f2a8095eb61dd357cbda84d37332229b25deb58e817f519bedd10f7838",
+          "enSha256": "4cb31374640fa2873d71bbfc31afcc09f88e68b9aa42cd9d7f2267a56a023ac7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "wrong-legal-domain",
+          "status": "draft-correction",
+          "heAnchor": "אשכול גופיה",
+          "before": "it was necessary to teach us that it may not be eaten with milk",
+          "after": "it was necessary to teach us that the ovary itself conveys the impurity of the bird carcass",
+          "heSha256": "f7e828bee6bda61a1802b6884c5d213cd67837207d4b515b5abf285bc6ac028e",
+          "enSha256": "d944c040a3c6a86adba0ea64bcf429f99231d7bb58e3476ccb6b35f3264dad3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-biology",
+          "status": "note-not-correction",
+          "heEvidence": "כל שתשמישו ביום נולד ביום",
+          "proposedNote": "These timing generalizations are ancient legal premises, not universally valid modern zoology.",
+          "heSha256": "15e316a6bb46a65bcf42d8325817d8b537ed4b84c9d71f42d30ae4fb76e9fc43",
+          "enSha256": "43b93a025b114384ea51d0f7c52fd9211e6f0830fb2b96cebb4e5eb8906f125e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "historical-biology",
+          "status": "note-not-correction",
+          "heEvidence": "לא ספנא מארעא",
+          "proposedNote": "The “earth” terminology refers to non-male-fertilized eggs in the historical explanation; hens do not literally absorb eggs from soil, and rooster presence does not guarantee fertilization.",
+          "heSha256": "aee5f800195a6c7cd868986e3af45c0d1c5c57b2028deb3ac26cf2b919e826d0",
+          "enSha256": "30b9f191fe6c1e94e985bd148673fb0b7c8632f7b4baa85d67cf4e99c388dae2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6eb109e2acad2de6331ef05541ca126ecec02cb05e70cfdd9358eff9456ed4f6",
+      "proposedDraftSha256": "be749aa7f0e00059de902f489e018bd15b251dc09396c6f9aec5e3e858dd915d",
+      "textHash": "d927e31b",
+      "reconstructedSourceSha256": "b2a1030e77b26bbe9dcea8fd1a03d51e42cc009ed7e6a0d02cd30df9d6a94b78",
+      "words": 467,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs: rooster proximity and bridges, checked nest rarity distinction, crushed-garlic teaching, leaven removal versus consumption, proposed readings of slaughter consultation and both amoraim accepting earth above/below, pre-embedded spade and crushing question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "unsupported-narrative-expansion",
+          "status": "draft-correction",
+          "heAnchor": "עבד רב מרי עובדא עד שתין בתי",
+          "before": "He examined up to a distance of sixty houses from the chicken, and although he did not find a rooster within this area, he assumed there was one further away and permitted the egg.",
+          "after": "Rav Mari applied this rule at a distance of up to sixty houses.",
+          "heSha256": "f28069784a6778e68f840bb2475cc43551fa23874d1778a138c69d443a84beda",
+          "enSha256": "e17f9e70e3d4f6627bec9f9188f40c7bd50100e37cb9a04fbf4ef756cfa20996",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "historical-biology",
+          "status": "note-not-correction",
+          "heEvidence": "דשמעה קליה ביממא",
+          "proposedNote": "This is the sugya’s legal presumption of proximity, not a scientifically reliable test that eggs are fertilized.",
+          "heSha256": "696fe2608234a25bf67376f38a29997627c450cafe4dda9b7bb24bc971329856",
+          "enSha256": "4ca7033c6f6bebaa71b75511218af348762431c2bdf36ae745e1ed90f4515734",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "תומא שחיקא סכנתא לגלויא",
+          "proposedNote": "Attribute the specific ancient snake-venom concern to Rav; modern food safety depends on actual storage and contamination risks.",
+          "heSha256": "08f4bf54b353e16524d807591a213abb04f0841994481043a80e796fa0447ced",
+          "enSha256": "6b08739ef1f6ef69b1a4f7fe6d3db47fac2d546bf0f75e6c1e4bf33c0113d364",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "לא ישחוט ויכסה",
+          "proposedNote": "The explanation that Beit Hillel forbid covering after slaughter is immediately rejected, not a final rule.",
+          "heSha256": "2c4f0e946c508225691ebf8fd74b7a9b67880740c76e671cd486d0563319d7b6",
+          "enSha256": "bb3fd0941188023f656123060a78e0f22f077dc6f33f912ac931fe2c5a15685e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f314bf7f16b4a2ec636dde0369a22ce14f029bde66718388183d5730fc8a3f2c",
+      "proposedDraftSha256": "bc94ad53e0024af2bf5d8cc6746f78538ef917aed130ec844323e78a2d7c5b1e",
+      "textHash": "98510f36",
+      "reconstructedSourceSha256": "af9088b43a1a0269876c3630fb957322c3ddd93bb81098a1dac7c51c77efa359",
+      "words": 173,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eleven pairs: loose soil, undesired hole exemption, ashes wording and heat qualification, reserved basket earth and corner, doubtful koy and attempted Festival joy distinction.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "referent-scope",
+          "status": "draft-correction",
+          "heAnchor": "ועושה בה כל צרכו",
+          "before": "use both the basket and the earth it contains for all his needs",
+          "after": "use the reserved basketful of earth for all his needs",
+          "heSha256": "aa074babca0dfcac69d5b97e41c9cff21d759dfb705e9f12a755416176552e7e",
+          "enSha256": "80ccbe3578b78c38a17eec9e3beeb4bb9a6df48b3d0adb3eb1687c5b3a1fca6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ואי איתא לכסייה",
+          "before": "even if a koy is definitely a domesticated animal",
+          "after": "even in the case of a koy whose classification is uncertain",
+          "heSha256": "05a700fe00d587e9d5f4eebd6b21ceba9aa2df827ba3e72207d73d4e82f37236",
+          "enSha256": "7f1ce70be937aed7b840422a13c054134f571345423f71b97d53d23e84d3c372",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "legal-exemption",
+          "status": "note-not-correction",
+          "heEvidence": "פטור עליה",
+          "proposedNote": "Exemption from liability does not necessarily establish permission in ordinary cases; context limits the covering ruling.",
+          "heSha256": "05330f19b90091ef0c7a3c2911b369b30974d81bda3f32adf98f60b3f41c8000",
+          "enSha256": "5f179abaac134f43cda956b3c1aa628fd5d85e68c1beb4ad002f35dc36fedb20",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a47883ac804e269faf7b4896e0c5413677137fb46800ddcd1e71fa8efe4c3e73",
+      "proposedDraftSha256": "1a1c103f021c7cadcdb1fbb5b228e25882675f1fa632817fedf63dd22394ba00",
+      "textHash": "754e29a0",
+      "reconstructedSourceSha256": "9f565ae3dde6c126b59a39812d275536941da9ad7889a4933d4e143a59924580",
+      "words": 336,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: definite/doubtful ash distinction and proposed crushing override rejected, intent and excrement examples, western attributions, appearance of koy fat permissibility, weekday/Festival contrast, mixed blood and single thrust.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "legal-exemption",
+          "status": "draft-correction",
+          "heAnchor": "כדרבי אבא",
+          "before": "the making of this hole is not considered prohibited labor",
+          "after": "the unwanted hole does not incur liability under Rabbi Abba’s rule",
+          "heSha256": "7d35d40ce85805371bdb9574d826b8ed4e1574dd8c1f9b22de9f80a838dd6974",
+          "enSha256": "5b56ede319917bb2468407300b60d1d641b71d8c7baf897ecabc3be1b555496b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "ritual-health-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מילה בצרעת",
+          "before": "circumcision of a child who has leprosy",
+          "after": "circumcision involving a ritually classified tzaraat lesion",
+          "heSha256": "205b1c08926003ab592b16d1f16a0608f0ddc6565bf800b82b4701c929e3b1a9",
+          "enSha256": "db2ee3e4edc6fc060417c373d023d6e06744ae9b7467968dd5e5c3223b3a7388",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "אתי עשה ודחי את לא תעשה",
+          "proposedNote": "The proposed override for crushing is rejected because Festival rest entails both positive and negative commands.",
+          "heSha256": "778e46f6fada2248d226dc4293c15c3702864f2059e0afe57dd33dac55b4cd6f",
+          "enSha256": "1324bb20a2908f648c2dfbb6546916760a98d17790e8af90a886f6311364fb85",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "legal-fat-category",
+          "status": "note-not-correction",
+          "heEvidence": "התרת חלבו",
+          "proposedNote": "Helev denotes the specific prohibited fat category, not all fats of domesticated animals.",
+          "heSha256": "0b579a27b095a3e442df382ab97e08a0ccfb561ae07b35ffc0dc5d1788add972",
+          "enSha256": "a399084b88b9a34a1fff1361885ae63ef6a960703d2aeb2befbdf0c385dba3f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ebbc5aa5512d6744eb3b6df88926ada0ff77380b1c057a241c5218cb68a44e8",
+      "proposedDraftSha256": "fd498434888c46bbe8ca9b72a5ba64e3b26bfe92139f4b2a1a3a74ac951dea74",
+      "textHash": "213f88b6",
+      "reconstructedSourceSha256": "ed44f9d6d05d31c932b4c48eaf405e2803930d10a09bfc7338bdf35650348a1a",
+      "words": 180,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine pairs: Rabba and Shmuel’s father on challa, Diaspora exception and Rava’s objection, ladder Mishnah and two Rav Hanan reports, privacy of appearance-based enactments and wet clothes baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "cross-page-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "גלגל עיסה מערב יום טוב",
+          "proposedNote": "This first position continues Rabba’s statement from 8b; it should not be presented as an anonymous final ruling.",
+          "heSha256": "661fcd66bfda8817b0c33bcdb70d827a6a70e8355c870d2ce68860bdcdba6156",
+          "enSha256": "31346abbfb31a6bc74993e6e397755dc387d4b547433113dff655a011bb0fefe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "לימא פליגא",
+          "proposedNote": "The inference suggesting Shmuel permits separating on Festival is resisted by Rava immediately afterward.",
+          "heSha256": "d01a957f57c98b1953b1d5c430bc6ebf1d44ee167c069a62b8f436403733d607",
+          "enSha256": "ab0177663f45c6cb7c84fd23ccb79eccdcd535678404159afd2b2cce8e233643",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8b7d6921c9772bbc3684fcea13e05fd0698254057e58df70ff935e0c08028ad7",
+      "proposedDraftSha256": "5e1f97de636e657f8ed5a93768adbddc9b9849ab3a636492f861488983bca254",
+      "textHash": "d792c4e1",
+      "reconstructedSourceSha256": "daef53eafc2fd13e4a7a7e6a6aba45cc2a8e8d9dbb1e7f8d152c749f660fce00",
+      "words": 328,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: alternative ladder baraita, attic ladder distinction, both versions of Rabbi Hiyya’s sons’ mistake, Festival joy comparison with slaughter, reversal and rejected analogy, fledgling preparation alternative and renewed objection.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ורמינהי",
+          "before": "whereas Beit Hillel do not share the same concern",
+          "after": "whereas Beit Hillel’s ruling appears more restrictive in this particular case",
+          "heSha256": "9831e2a3d05da755f97a67dc213bfd295710adef993cde4ac820a1b2c600408b",
+          "enSha256": "bcef79408222f23705b1c592d8c21708180e316b48c89443b5b1080b26a584ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "source-condition",
+          "status": "draft-correction",
+          "heAnchor": "עפר מוכן מבעוד יום",
+          "before": "unless there was a shovel ready from the day before",
+          "after": "unless covering earth had been prepared the previous day",
+          "heSha256": "9bb331a67dff5522d4184d39480d223397179e5a792bfdc24f39a4f8870ab435",
+          "enSha256": "db4dd9db1c9e798a29e199733951a548b17618e363627e85f757574fab99da52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "source-lane",
+          "status": "note-not-correction",
+          "heEvidence": "מתניתין דלא כי האי תנא",
+          "proposedNote": "The canonical builder stores this whole side in the m token lane because the page opens with the word Mishna; the content is Gemara, not an extended Mishna. Preserve exact current token IDs while flagging lane semantics.",
+          "heSha256": "d0cd1d7eb9cfeec1565e9a1ac7f80a0858fe1e07d31a9668520a973c16cb51dc",
+          "enSha256": "fd523d80307bd40482172fe4367fc3b8ca37b6e8eaca2310aeb515db00d1aa1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
