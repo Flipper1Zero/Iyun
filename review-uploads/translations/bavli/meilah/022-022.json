@@ -1,0 +1,44 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "4f3b60039168c383b5bf610e720cba5a2037be148366d1a8148c28be90b98923",
+      "proposedDraftSha256": "b89c98acb577b32170d3f488119cf797a1636ea50dea1c4ef6eb320218b7fba8",
+      "textHash": "9c7a185b",
+      "reconstructedSourceSha256": "0cb46f3c657fbedaf2cb280763c18943f8c6c13d5753d37e9b9d67ed9ffec962",
+      "words": 57,
+      "rangeCount": 5,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All three pairs, prior page’s parallel challenge, and Hebrew-only colophon reviewed. Clarified Rav Pappa as transmitter rather than originator of Reish Lakish’s objection, second tithe redemption, and why special wording fixes final coin. No definite English errors.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Meilah 22a, final merged Hebrew leaf; g48–g56",
+        "source": "הדרן עלך השליח שעשה שליחותו וסליקא לה מסכת מעילה",
+        "translationDraft": "We shall return to you, The Agent Who Performed His Agency; tractate Meilah is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "4d3e6f8e009cd94838c15399f619ce560e386d9033961cd5c1c8bdb3058f6e64"
+      }
+    }
+  }
+}
