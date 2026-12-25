@@ -1,0 +1,444 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d542af61dbd30f20a84b8006f0f1a9a62b2188bd3b661df41f0171c4e02869cc",
+      "proposedDraftSha256": "99da385d673be05113af17aef67a8bb1a24d27b580a2a60ba7ddabe88ae211ca",
+      "textHash": "cec4aecd",
+      "reconstructedSourceSha256": "5d4913b2c1c09fc22c46a14b4c1f0b09e1fbd62e81e9f2525d46cb41bfd220d3",
+      "words": 217,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: two reasons for ambiguous residence, contrasting four-of-eight choice, excess tithe fraction exception, animal tithe error exception, thanks-offering reserve intent.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "דליתיה לחצאין",
+          "before": "which does take effect partially",
+          "after": "which cannot take effect on part of an animal",
+          "heSha256": "e7c0a3c5573496f2161f5a4d8ac39ee90a70d94ebdaf48f1f55ce57e32ffbba3",
+          "enSha256": "b909414b6d3830f877046ac457ec38f24386cee8dc69b46aca125f998ffd783b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "editorial-grammar",
+          "status": "draft-correction",
+          "heAnchor": "ארבע אמות קאמר",
+          "before": "he is designated only four cubits",
+          "after": "he designated only four cubits",
+          "heSha256": "5188c6d6a13074cdd0f1fa18fd7a025c3ed06919814b49510dbfcdf3abd95a0d",
+          "enSha256": "79c71da3298c33682c3caac2467e17dd92e3eb5f55f0b0aad1fab1bd4b34f212",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "source-precision",
+          "status": "note-not-correction",
+          "heEvidence": "מגו שמונה",
+          "proposedNote": "The source gives eight cubits; the extension beyond eight is explanatory.",
+          "heSha256": "ce7bac846d796e0030eb88543398d8481031a7874e6997fb5ebc097bc2a33302",
+          "enSha256": "bc706936585cd6804c40b04c666bfd1553e631140758e097bd8e8aa5e7598663",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e35ddb0a2b643aa974f949472fc2cd9b5eba9691ad400b67c3d207cbebf258d",
+      "proposedDraftSha256": "48584015c0977b7772941ac47ad70c6c692011e1993a034d833419f4eb251a70",
+      "textHash": "7e70e388",
+      "reconstructedSourceSha256": "036efc044f84ac0ad7c29dfae1a153a5daa4faf995b2125c64428e4089fd425b",
+      "words": 286,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: reserve loaves alternative, eight vs seven overlap, baraita on delineated residence and delegation, Shmuel’s distance exception, opposing eiruv limits and Rav’s authority.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "מהלך לצפון כעירובו לדרום ... ואם מיצעו",
+          "before": "residence has been established in his current location",
+          "after": "the competing possible residences have legal effect, restricting him to their common permitted area",
+          "heSha256": "1ce0ef296c4eea428707afd4d997b1d4c99fd925ad7812f1d32b1859da905076",
+          "enSha256": "3fc0b3fbca7bc1f0c2837813d635dda454b44a499799867824b92eb34f5418d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "terrain-clarity",
+          "status": "draft-correction",
+          "heAnchor": "בקעה שהיא עמוקה",
+          "before": "a plain ten handbreadths deeper",
+          "after": "a depression ten handbreadths deeper",
+          "heSha256": "1f657316ae1f85dbfb17841a76fd58830b6fe641b4e2826868b324ae94486265",
+          "enSha256": "492c7e9129702eef0788c1c04cb4e11d22c1b5986f5e65540d1f12e83da99c65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "geometry-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מקצת ביתו ניכר",
+          "proposedNote": "The intersection of all possible four-cubit sites in a seven-cubit span is a single common cubit, not just an overlap between some pairs.",
+          "heSha256": "cddcbc539bb17daa2ec68f1e03b3ff9d41ada9432d9b9b1872c0d23ce198991b",
+          "enSha256": "38549eedbcedf912bf3e746a00f1a8a4dde06d99330901eae0e78c2029171f71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7264e42a6a865c4560f605bfdc803b047ca3264416eaeebfdc197ee0cce1ca8f",
+      "proposedDraftSha256": "4936121e03b03b2233f245bed553360b07dbba6c3568986a09cda7b7e21c94d7",
+      "textHash": "7eed6b0e",
+      "reconstructedSourceSha256": "7da86cc283baede564412c4a742598afc7cf41e8fea5ff25f2b3f9b629326961",
+      "words": 361,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: practical prerequisite for remote tree residence, palm identification, explicitly qualified attribution, scriptural word-chain and exact-word priority, round/square limits, diagonal threshold and pillar question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "referent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כי מסגי קלי קלי אבל רהיט מטי",
+          "before": "he could not reach his house",
+          "after": "he could not reach the tree before Shabbat",
+          "heSha256": "2bc3af76040e84052d7771765b87825763fd8b301dd29c7a363dc24677c410c9",
+          "enSha256": "a2a9c001e855b9ea17911e649d79c4cf4c1d7cb04e850bceabbf4b272ff1d1af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "pronoun-clarity",
+          "status": "draft-correction",
+          "heAnchor": "תהא שביתתנו במקום פלוני",
+          "before": "My residence is in such-and-such place.",
+          "after": "Let our residence be in such-and-such place.",
+          "heSha256": "4519dcc501e82ec9dad5cd581682e1221fb545a8a33c1a7475931e8a8aed20dc",
+          "enSha256": "99bceeb315600443d5c644b62d0f63813ed7743771c1ad6660347826397aceed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "speaker-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דרבי יוסי נימוקו עמו",
+          "before": "Rav Yosei’s opinion",
+          "after": "Rabbi Yosei’s opinion",
+          "heSha256": "c9ce6da6b0a268f1f089699be14a9c21b25a3cbee6d1a2905c223340c7949db7",
+          "enSha256": "0ee72cb6f0e78677ee786c8df57d1ef83faf0557d0ca6318158e84b447327778",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "21a673975627a4c8354d7f7e7605cbb6117ddcf04d4eab1249c902aed63e5e64",
+      "proposedDraftSha256": "41a6a7dac5fa2bfa776d8e8030bab44399544aa7e5cb7847cd9c232ce9885fca",
+      "textHash": "73ba60ce",
+      "reconstructedSourceSha256": "9a059f18b744cddbeb7027d0dcfa7b163e2cc7a4689c31f429297ad99a282020",
+      "words": 307,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: Rav Nahman vs Rav Hisda scope, attribution of clauses, baraita and famine anecdote, traveler turned back and legal status as poor, Rav’s explicit decision.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "דברי הכל",
+          "before": "everyone agrees agree",
+          "after": "everyone agrees",
+          "heSha256": "16b764f493ece049f740b9c1bfcb7ad8bb7a1532be5026dba6d75c1cb83e7956",
+          "enSha256": "df2ce246a59d3f820d53e9ffb151b86ed6cd9a790a53a940a2ef01f643889e82",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "temporal-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ויצא עשיר חוץ לתחום",
+          "before": "will go out beyond the Shabbat limit",
+          "after": "may go beyond the ordinary limit before Shabbat",
+          "heSha256": "6c4b6b065bc70e207efd4e9610d2e14eb1e3fbbbdff14b3e1a58189dea5192f1",
+          "enSha256": "e85e482f27f4b56270df4ff6e7ef4d270118b645b1a6389a28028fdde2949f68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "temporal-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "לא יצא עשיר חוץ לתחום",
+          "proposedNote": "This concerns establishing residence before Shabbat; it is not permission to cross an active Shabbat limit.",
+          "heSha256": "caf7b1d4bf495a6234ad568f1e676c168dda5f791cc260c18d051b99837000ab",
+          "enSha256": "70dec936bb2fa18e663a1182f67df2da752b8ab182e43fdecdf802c95a9a7d08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0d235dbae32cb9f562b0c8b8e7dfaf891e86a02effa1d998e23ffabfb9cb4a97",
+      "proposedDraftSha256": "dfd4ca58da2d2464df8dcf62a4f882d6fb327376d3f2968f7c38ddcf799c98f6",
+      "textHash": "297147a5",
+      "reconstructedSourceSha256": "07d3c4e3926ccb5a308c4aac8912fff72f352ed56f59c63678686f7aa9a5e9dd",
+      "words": 267,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: retraction of remote designation, unresolved four-cubit question, traveler and uncertain eiruv, alternative readings of departure and declaration, Ulla and the one-step anecdote.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "editorial-grammar",
+          "status": "draft-correction",
+          "heAnchor": "אפילו הכי ניחא ליה",
+          "before": "even if he without the four cubits",
+          "after": "even if he lacks the four cubits",
+          "heSha256": "e1b82f39b84a2c5d2e4be0e13fd76072acf8b781577fff24901314fbe391fbce",
+          "enSha256": "0ddaa597e40301860b1dbc9d6fc081ac7307ae0ebe62c7e7791d9d43cca239cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אפילו מצאו חבירו",
+          "before": "Even if another found him before he left",
+          "after": "Even if his companion met him",
+          "heSha256": "f0636a565162f9173b38943a42017c91853c9d40063d855660a6deb809713233",
+          "enSha256": "b2f65489adaa4041925b54e4961c6381d89d0d6c01a5abc390c282480910540d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "כיון שהחזיק בדרך קנה עירוב",
+          "proposedNote": "Whether a verbal declaration is required is explicitly disputed below, so the gloss about not declaring should not be read as an agreed fact.",
+          "heSha256": "412a7251a1bd34a99a6258948c4af926d3051c5110673339715f2a5505e1afed",
+          "enSha256": "6d6e7ca329bf3e75e629bfcc94c9d4301494ad21e7c0ed76dc856871737df61c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec12c0ee04b8a1656b26fb797b1736a4e804e3eb182bd7528847a3d2b0ca01d6",
+      "proposedDraftSha256": "8e64ddc062b594b3f70496649ebbe984d6dc9a95a9facadd92935746fd5dab05",
+      "textHash": "77bdbdf7",
+      "reconstructedSourceSha256": "9153bb0c3fef115ef67c6739f1e7b766e23d3cbf3a44d2ac363ca6a1c010c039",
+      "words": 267,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 nonempty pairs and missing colophon reviewed. One-step case inconclusive, uncertain vs definite failed eiruv, one-foot readings, precise step and measured limit, surveyor buffer, new chapter city extension.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "editorial-grammar",
+          "status": "draft-correction",
+          "heAnchor": "דהוי חמר גמל",
+          "before": "he is in likened",
+          "after": "he is likened",
+          "heSha256": "8d17fae2efd7b5a8a8a25e353f394cbee9a2a8cd2ba41ba16b46169536cae932",
+          "enSha256": "c179f2f3a8e5d15f52b284189a6aff335e907a35621b6b9c951a13cb2691b2f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "editorial-grammar",
+          "status": "draft-correction",
+          "heAnchor": "ולמודד שאמרו",
+          "before": "for one established residence",
+          "after": "for one who established residence",
+          "heSha256": "9142abf8385e3b973f3df097644d1166f0983cee897d2212e018a71b9ccd0d56",
+          "enSha256": "d957e7dc25b71948e3dc190e6582b08e08674891e29e57e332ee6109ed8951a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "מפני טועי המדה",
+          "proposedNote": "The baraita specifies error in measurement; the detailed account of the surveyors’ own uncertainty is an explanatory reading.",
+          "heSha256": "9335690250b6ffbe62b58d98e35d7f3a7522eef313cce8edf0ee62fdbef33812",
+          "enSha256": "3ce6cfb3dff9090d89dd7c7dcf72230881b9478fe49a793aa3749846994f2f7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 52b chapter colophon g244–g247",
+        "source": "הדרן עלך מי שהוציוהו",
+        "translationDraft": "We shall return to you, Mi Shehotziuhu.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "40e635360430d994d14d1b8796d130a3e14e690288cb2d2aba2147d578ba83d9"
+      }
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "224d970da92747400c5b44c37fdc6d52256496ed38ee6275f7f66581bdb09bac",
+      "proposedDraftSha256": "e62a39851029b71b6a9e7de428a0cf52738c27d7788a59a06b7dba2f38521b93",
+      "textHash": "28525936",
+      "reconstructedSourceSha256": "f483166cacfb7b3fbebb03f7620fe3181d5b1974c4d83c3ef61c1da98a21218a",
+      "words": 514,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs: city extension spelling and biblical homiletics, study anecdote and three answers, capacity metaphors, regional learning and mnemonics, David/Saul contrast.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "mnemonic-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "סימן שמונה עשרה ושנים עשר למדנו בדוד ויבן",
+          "proposedNote": "The cue ויבן should be retained as a mnemonic rather than assumed to form a continuous translated sentence; its intended wording depends on the subsequent teaching.",
+          "heSha256": "ec34903393a6969eb347f962597d36fedd98ee30bccd90e53308a39c2652a3c6",
+          "enSha256": "5b5622728eb61c255c6445af9b310ef2241870556eddfd124675397d7a2f87db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "שאמר והפיל לאברהם",
+          "proposedNote": "This is a rabbinic name interpretation and traditional Abraham narrative, not an independent historical identification.",
+          "heSha256": "ae46239987708d33009a4758eef9ac174622464f8713330cf6daae58d03fd56b",
+          "enSha256": "f4ba1d3959875d457c4767b915dc54a5bbbfcb4372a2cfc8790b62e60e161716",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בני יהודה ... בני גליל",
+          "proposedNote": "Rav’s regional comparison is an attributed ancient observation about language and study; later explanations qualify it, and it should not be presented as a general judgment about modern populations.",
+          "heSha256": "67093465738a42ce01e27a31ca2d7f1082d883c03de675cf49c15c8c5f4df763",
+          "enSha256": "9b70dad10a468e1f61146a4371130dbc0b693573c816f0ce49f13673ecc353ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ebb98421b8d01998d9c03c282357bd66c14f19f935d047510ade2f5f95c422d",
+      "proposedDraftSha256": "5c2d1d379f5fa5be574ea3a5c7c318da7f6fc96c02a71c9c9681c611a2164afc",
+      "textHash": "60199d33",
+      "reconstructedSourceSha256": "fc866b31008e9b6f0cf2a761c7805ac3c26a865af72c6423adc6e0530a29bb11",
+      "words": 513,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs: Saul forgiveness and spelling variants, pronunciation examples kept distinct from authorial endorsement, riddling language and alternate readings, three stories of verbal defeat, Berurya on concise and audible study.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "unsupported-characterization",
+          "status": "draft-correction",
+          "heAnchor": "ההיא אתתא דאתיא לקמיה דדיינא",
+          "before": "ignorance and incivility of the Galileans",
+          "after": "pronunciation changing a statement’s meaning",
+          "heSha256": "df36f7a47eec4ad62e05f9533a361875688bc4119f92e1df42f1e4026302e034",
+          "enSha256": "0ea8ddd51e22023ba998d567c144ad04ba775149c1f3d6bc8615cb7bf3f21aab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unsupported-characterization",
+          "status": "draft-correction",
+          "heAnchor": "אמהתא דבי רבי",
+          "before": "speech of the Galileans, which indicates ignorance and loutishness",
+          "after": "preceding examples of ambiguous pronunciation",
+          "heSha256": "73a688fba07be9567d6551a77274ff2e599af2a5ee27b845ddade4e4b7e0d117",
+          "enSha256": "dacf8ca198255997e3221fcc96d468842abd25be82ccc41966aeb0e7375b9f5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "semantic-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מגדולכם ועד קטנכם",
+          "before": "from your old to your young",
+          "after": "from the greatest among you to the smallest",
+          "heSha256": "4443aef566d222cb9e257fd2f90ff573b223da0907a58f089ed73dcb66501272",
+          "enSha256": "d7bc68f1728916a1a1dbec39656a3590ce1743af5704374000006b33ebd4f5f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "אל תרבה שיחה עם האשה",
+          "proposedNote": "This is Berurya’s pointed use of a quoted maxim in a story about concise speech, not an independent universal claim about interactions with women.",
+          "heSha256": "5ffc302e25453fef886fec154d247f3745e409cb6c12b33f213e9ec947fc9395",
+          "enSha256": "34d9a63ae48337f30c9ac791bf7b4ddab834378ea8d41f8f1a2cab9b2ecda512",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
