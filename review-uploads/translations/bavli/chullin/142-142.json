@@ -1,0 +1,44 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "142a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "84d6820b1f305af0a75aa122d49683cfbdeda1ad53cf498b8136a175daa982d8",
+      "proposedDraftSha256": "c5b2319a0ba00fd2c56fab99c54c0e1fed7ed7a8f400be2d9dfc4cda7c59d6a6",
+      "textHash": "367e6a12",
+      "reconstructedSourceSha256": "2578c9d707aaa62b9cc0ade5c20a9f5d19d845b262727e7c1637c9044345bd52",
+      "words": 313,
+      "rangeCount": 26,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine paired English segments and colophon checked. Clarified ownership-preparation question, distinction between witnessed incident and proposed doubts, rejected return journey solution and definitive established danger, two alternate Aher accounts. No substantive English errors found.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Chullin 142a, final merged Hebrew leaf; g305–g312",
+        "source": "הדרן עלך שילוח הקן וסליקא לה מסכת חולין",
+        "translationDraft": "We shall return to you, Sending Away the Mother Bird; tractate Chullin is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "16030d87151b0942bf4b9606ac322bd6ca6cd917e9e7c0bb741f2f7fadc23061"
+      }
+    }
+  }
+}
