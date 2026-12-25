@@ -1,0 +1,200 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "110a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "af8afca2d0221c07fb1c5f3b35ba43d7f004a2e0d92b93d10a850c23d3dbf0bd",
+      "proposedDraftSha256": "940495bf0ffb0391c7eb3341558d2f545bd9c64d7a28ccf1cab29c59d829e8dc",
+      "textHash": "50279e4a",
+      "reconstructedSourceSha256": "47f1c264bc170f7cf8da723a39ed170fe19be0718efc779291bc80bcab2f1d8a",
+      "words": 471,
+      "rangeCount": 35,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 paired lines read. Corrected the central dispute (Rav Sheshet expressly disagrees with Rav Nahman), parcel recycling direction, abandoned first-claim explanation, timing logic, and final orphan-property rebuttal. No definite English issue.",
+      "translationIssues": []
+    },
+    "110b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "924f01343012f377367cfd59a8f5bff44296dc506c075d55440534ca1a2eed06",
+      "proposedDraftSha256": "06f6fda8977ded98de0e8f13792f90171576de5a42e230d260f040ecc03aa3bf",
+      "textHash": "ab01df63",
+      "reconstructedSourceSha256": "e84e38ec7b0688c3c993bf325163dc2e4ee035b8d1a48c5b236781345ed49079",
+      "words": 590,
+      "rangeCount": 59,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs read; restored town/city restrictions, changed routine objection, all four ketubah cases and spouse refusals, contradictory currency inferences, baraita exception, and rhetorical not literal claim about God.",
+      "translationIssues": [
+        {
+          "index": 20,
+          "category": "duplicated word",
+          "status": "draft-correction",
+          "heAnchor": "דאמר כתובה דאורייתא",
+          "before": "who said that that a marriage contract",
+          "after": "who said that a marriage contract",
+          "heSha256": "93925a7aa9c644d1d9c76408c10a7935d2d7395ac08adcc087c05e90d31c0a4c",
+          "enSha256": "a6a6c8c14eef06aa73b4656051a1469e68d6fcdf3f0e2547c7a9bf742fd78c07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "111a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "860a40b90ddd57ee437f2efd6950454baf6eaef95a2937aeaccf3b300b408a9f",
+      "proposedDraftSha256": "c9fe4fa999f0214881116a152d42535b8881e486740a4fc6955be6e8df085fe0",
+      "textHash": "0871e9dd",
+      "reconstructedSourceSha256": "edbf60b2f1c4fa717a44197b15ba12f9ccd1b44f5dc6eab9561a029df49249d0",
+      "words": 759,
+      "rangeCount": 61,
+      "oldRangeCount": 55,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 27 paired segments read. Corrected allocation of repeated oaths, highlighted whose objections and defenses govern resurrection verses, completed the Rabbi Yohanan attribution and restored final health-advice objection. One typo and verse numbering flag.",
+      "translationIssues": [
+        {
+          "index": 22,
+          "category": "English plural typo",
+          "status": "draft-correction",
+          "heAnchor": "ארבע מאות פרסה",
+          "before": "four hundreds parasangs",
+          "after": "four hundred parasangs",
+          "heSha256": "d8c9b237050f8190f23aae2c1fc9d9d4b84aaa18e73da70a768245d5705e61b0",
+          "enSha256": "f36a8ecd541a3e634869c1b239a1e5933d1c01a78279d49851e44e72ffe155cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "verse numbering convention",
+          "status": "note-not-correction",
+          "heEvidence": "Hebrew reference שמות כ, כד and alternate English Exodus 20:21 cite the same verse.",
+          "proposedNote": "Retain edition-aware references.",
+          "heSha256": "2e855d7f96f8f7ae0c442035126e1af2dd520651bc3191e73f6737f9d95523b3",
+          "enSha256": "26bf11b59061894a1803318ad38c1cffa8df082f6af2de6489ce46b1e4ad23a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "111b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "df583f6577701a69a13ed3ee31864de6e6ae23f4a00ed5e0f77520105810c554",
+      "proposedDraftSha256": "de8c3c6cd9c77ca55d5094fdae07af9bab5f5c2b41162d7aa774a1ff7d083840",
+      "textHash": "7b2ab904",
+      "reconstructedSourceSha256": "130a62c56240659c34b6d2bc1a53982f279d401b406108df4b93f2f2e567c02f",
+      "words": 774,
+      "rangeCount": 67,
+      "oldRangeCount": 62,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 English pairs read. Corrected supported standing versus unsupported sitting, precise transmitter identity, Rabbi Elazar’s remedy, reduction in harvest, and the source variant. No definitive English correction.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "speaker variant across editions",
+          "status": "note-not-correction",
+          "heEvidence": "Main printed Hebrew reads אמר רב יוסף; vocalized source has אמר רב יוסי. English follows main’s Rav Yosef.",
+          "proposedNote": "Preserve different witnesses without silently substituting one attribution.",
+          "heSha256": "b3609536aedb1ae595e3d3f5b4313863ae927366880fa5a58c8518961c65e98d",
+          "enSha256": "111b1c45323508be6ef1dd4221b94fe5a8b5fe501ccf3d2251832e2caec0fe95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "112a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "de4e9790d74e803f5b6228dbe5f209774b1bf1ab0cb52164f4f162640197ea05",
+      "proposedDraftSha256": "8ed47ead3d73ac842cbe340fb7afa2451cee6be53ab92ddd5ae4ade321b6e05d",
+      "textHash": "2517ba30",
+      "reconstructedSourceSha256": "d3db9962ca3646dd9595145c7bfe3e84c7bfdca477d885c21a17f4702f5f8d8c",
+      "words": 543,
+      "rangeCount": 50,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs read, repaired subject of sins, comparisons and exact yield calculations, the two deer analogies, distinct curses spared by Rabbi Elazar and final attribution. English variant recorded without substitution.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "edition-specific ethnic term",
+          "status": "note-not-correction",
+          "heEvidence": "Main printed text לערביים הללו שעמדו עלינו בחטאתינו; vocalized witness uses לגויים הללו, English follows gentiles.",
+          "proposedNote": "Keep witnesses distinct and preserve whose sins are referred to rather than attributing the sins to the rulers.",
+          "heSha256": "16dbc561adba7cbea497b11dd7f4472d3d56ca2b3171cc8a6c130b9244b07889",
+          "enSha256": "9a9446a813978ab0ba381df2fd4b938aaa83fd711347e618546690d42a96ec1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "verb precision",
+          "status": "note-not-correction",
+          "heEvidence": "והפקירו שליש means relinquishing ownership of a third, not specifically giving it away.",
+          "proposedNote": "The English is already correct; the old role annotation required revision.",
+          "heSha256": "2eea683fdf5ecdae0f6aee299fc80d897dfea1c1a0b003cc2cd9969690b4d3de",
+          "enSha256": "b5b881522dfdd4b812b5dbe2f251d514a2d7c13b383599023732ebc9ae28fba6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "112b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "9b6390c1f4aafe68f7d907bd96f4df208ccc2126d94deefed33c9a30131eea53",
+      "proposedDraftSha256": "b4979f48c6233c9b64183061f21409269ac5a7ac65dc043ab3408199f4469317",
+      "textHash": "799044da",
+      "reconstructedSourceSha256": "2e6e5e3639157d3b29efd961988d24d2769bcb9426766ce15e7989f441c4464a",
+      "words": 98,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All three English pairs and the final Hebrew-only colophon read. Restored the two sages from preceding page, the transmission through Rabbi Zeira and Rav Hiyya bar Ashi, and exact final chapter title. No definite English correction.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 112b, final merged Hebrew leaf; g89–g97",
+        "source": "הדרן עלך שני דייני גזירות וסליקא לה מסכת כתובות",
+        "translationDraft": "We shall return to you, Shenei Dayanei Gezerot (Two Judges of Decrees), and tractate Ketubot is completed.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "7f97272b26cd55206a83f2b85590a65778376bd4a558789adcf5d70ebe0b166c"
+      }
+    }
+  }
+}
