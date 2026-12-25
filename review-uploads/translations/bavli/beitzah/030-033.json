@@ -1,0 +1,448 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c711f84e5d9e47feae4e76dd9d7d550d1c417c54417aa58f6672c476fad7b89",
+      "proposedDraftSha256": "086703828df67d5eac6b416e69054e3e956ba4ae08c769df004d39d5500c897f",
+      "textHash": "af6fd636",
+      "reconstructedSourceSha256": "5121c55a63dea8adead9b6226b88243ee5038a264188794c07a5518f97761d1d",
+      "words": 322,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: carrying modifications, water jugs and practical impediments, protest and Yom Kippur example, opposed reports about storage, valuable timber, rotted thorny straw.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ואם לא אפשר שרי",
+          "before": "if it is not possible to make these modifications due to time constraints",
+          "after": "if it is not possible to make these modifications",
+          "heSha256": "3ebb81dbd323f4c15e2e3ca78c3b21b3da21393de23cee1ccb80781120417d3e",
+          "enSha256": "820ed0b60d935546ff29da72854efa1fbf6473f119b265cbe5b23f6049a37193",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מוטב שיהיו שוגגין",
+          "proposedNote": "The passage discusses ineffective admonition in specific examples, not a general license to disregard education or correction.",
+          "heSha256": "69df1603a422ba68e16f7f38dd340b9790a9d17a78dd11def11cf37484295ebe",
+          "enSha256": "c9b7fb0061656b09ec3d2ebc9912155d9b9e49f5f22896118ca437888f4637f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דלית ליה מוקצה",
+          "before": "it is not prohibited to handle items that one has removed from his mind",
+          "after": "he generally does not apply that category of set-aside restrictions, subject to exceptions such as the next case",
+          "heSha256": "2aebb07cf5719f7fa12603137e97e22214526668b88315527c563e6c69c6c75d",
+          "enSha256": "3779753c59cacd2996c23d2fe8d00a8a8a4ab86b3450e872cabcaa99ee776273",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa5910bfd963ebf5f67b046d3e44b1b39bb78a7b51215e485eb80835eeed6b2a",
+      "proposedDraftSha256": "795b5898c1c55f02c54809d954bc22273c208844ffc38b45481ce772709b879e",
+      "textHash": "d9ad0f64",
+      "reconstructedSourceSha256": "21f7c4d1924b0dd0e53521b04d8830e142c960f802d26d71d4d9799da229d9e0",
+      "words": 331,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs: wood adjacent versus tied bundles, collapsed weak hut and foreseen use, festival sanctity, ordinary hut distinction, decoration stipulation, etrog day-by-day comparison.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "logical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "באסורייתא",
+          "before": "is part of the roof of the sukka itself",
+          "after": "is lying upon the roof of the sukka",
+          "heSha256": "a0bd5f348124e816a198e6000c888f86d87d6d09cf67d0fbcf676fe8d260dbee",
+          "enSha256": "87486386aa5eaaf73bc6399b0d519bbfa37f444b102e449dcf07f5800d8608a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "ועטרות שבלים",
+          "before": "wreaths of ears of corn",
+          "after": "wreaths of grain ears",
+          "heSha256": "2dd97f3f1e46a81740a5b05e7823712caed2352dec5b30ea6ff51a78300b7878",
+          "enSha256": "ae377af19ff8b22135ff36df0c08aa3efaf1b1a1f36d40094ed2eccfaddf8842",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "ומי מהני בה תנאי",
+          "proposedNote": "The subsequent answer distinguishes ordinary huts, mitzva sukka wood and decorations; the stipulation is not a blanket exception.",
+          "heSha256": "8cfb0e425f1c427f5dce5419926860c44804d88b75154d1d02c7d72202f80936",
+          "enSha256": "f09dd155d8427d8cf2924a0e56b5a702ff44562711bb9bfdc501093d0b298d18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f07e128b4664c2d941a994c284cb57dcfcd380d80b4f23b941810a8b0b10efa7",
+      "proposedDraftSha256": "6f0ac036e07412a345fb4aab08c087c728678f4463691adfcb92cb83ff742339",
+      "textHash": "bbacd203",
+      "reconstructedSourceSha256": "5064eb77034caef28a89b040777cf140362b46958a2644f847c56158930da9fd",
+      "words": 235,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 pairs: gathered and scattered wood, individual opinion and schools, wind dispersal, two possible readings of enclosure definition and accepted leniency, chopping tools.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "בתוך תחום שבת",
+          "before": "regardless of distance",
+          "after": "regardless of proximity within the Shabbat boundary",
+          "heSha256": "b36671e8518f7302948b46bc06e79f5b80c2673580a88335fe74f1e0de234ced",
+          "enSha256": "c1ac5d7dbc0033cfbff64a657dad7f85777a767ef50522dc894d5b102e85dca5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "reasoning-clarity",
+          "status": "draft-correction",
+          "heAnchor": "תרתי לקולא",
+          "before": "Rabbi Yosei stated two conditions as leniencies",
+          "after": "Rabbi Yosei stated two alternative grounds for leniency",
+          "heSha256": "02e63468f92093d2f835d4ae3a536dc33d4b9d892234b8200fb941c382535e3d",
+          "enSha256": "8ef2a3e86c17dca6fb03e0a9be046dd06b13e31d5cbeaf972baabe5e21d5311c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מן הקרפף אפילו מן המפוזר",
+          "proposedNote": "The Mishna’s leniency is challenged by Shmuel, who requires gathered wood in a karpef.",
+          "heSha256": "4ff897055b29a64640be5d24023d7a9ab4e0c588b594124872e9882031649179",
+          "enSha256": "126219be4d74f8eb0d6ba57ea8d2c6495f060f2926910105348d475dc8cb82ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "82aff2f441f0bd41cbf7ba420ccb8b64f85f23e9a54226533135e70764b8f852",
+      "proposedDraftSha256": "97ef30b614b3c10e91cc3c2a2e6a5553c720b038cc4f428ce534ad8bbf5bd985",
+      "textHash": "0d596532",
+      "reconstructedSourceSha256": "4dc8942e02bfe82d4bbf351198d6fd558d32c27a938f92bbd20aa3219fe2a43e",
+      "words": 291,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: clarified beam cutting, two matching transmissions on combination tool, fallen opening and uncemented bricks, Festival versus Shabbat, contradictory fastenings baraitot.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "lexical-order",
+          "status": "draft-correction",
+          "heAnchor": "לא בקרדום ולא במגל ולא במגרה",
+          "before": "with an ax, nor with a saw, nor with a sickle",
+          "after": "with an ax, nor with a sickle, nor with a saw",
+          "heSha256": "47b9badcdb7a8ab2d76241315b81aa4d3efe6d86e16cb4abc498c797ae4d0a9d",
+          "enSha256": "2969d570310d2489814f9f8808b21c68976326d2f5ef86f3360f6b6398c7ad22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שבכלים מתיר ומפקיע וחותך",
+          "proposedNote": "The ruling concerns the fastenings of vessels; do not generalize it to dismantling all vessels.",
+          "heSha256": "74d8605a6286be7ad3c5d7b516b2d82b4621dd481a575169a4709ff154296ec2",
+          "enSha256": "c26d8fb655ca6417daf20b7fc035e6ba33aa65636ac32bb7c61ee91dd40c12fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a662123b0759a68ef3922f00387f027b833504d88e52ef40a12da5326da38747",
+      "proposedDraftSha256": "94a1768c7b5c0bb33a1bb69cba83d46468f13ab0df03fa1c6976dec49c7415ce",
+      "textHash": "d826e9d6",
+      "reconstructedSourceSha256": "40e601b931e3798eef7b40ee3d7844dd98f0b5a32c9c906552835351c5b39137",
+      "words": 315,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: fastenings distinction and Nehemya’s two transmissions, lamp and vessel-making, unfinished pots, coin use, village bowls, charcoal for same-day sweating before decree, wick.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "סיפא קשיא",
+          "before": "Shmuel permits unraveling in all cases",
+          "after": "Shmuel permits unraveling vessel fastenings on Shabbat too",
+          "heSha256": "81486912d7939ff25c6708f549ae910501f63477f476255d6fc522fad8826e22",
+          "enSha256": "3d11d453ec5b3b392eadedfbc98fca99d05402767b2dddbdd63971adc876f264",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "בין שבות שבת לשבות יום טוב",
+          "before": "when it may not be moved for any purpose",
+          "after": "when the reported rule might allow broader handling",
+          "heSha256": "f2ee89e89458a32d29650c5a197b284872a349737b627dcf0d9584db1a03d72d",
+          "enSha256": "f9a742299ccdf4151263af81a3299c706071179df4b1d455e227332d9b1bf96d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "צעי חקלייתא",
+          "before": "villagers’ bowls who will use",
+          "after": "villagers’ bowls; those villagers will use",
+          "heSha256": "eca732c2fd5dddfe8513c8e18cf23b0fc855e69222e7649f91c1ec100fe330fa",
+          "enSha256": "b2046404864af5d2dd7fb36ee552b4bca11e46631436ad4f7a8c3e929781fe6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "קודם גזרה",
+          "proposedNote": "The explanation expressly refers to the period before the decree; it is not a present permission.",
+          "heSha256": "8fb4a40a7db0b35c97500b732ba5ffd1495139e1e646bf51f937f2686eea3081",
+          "enSha256": "0b517667ca9c348ea8580842b5df6b950e3ed5c8262b27ef60d1c980511f459f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bf0d5b1685ec743ca92b387009ae61e460643634b6e911b496f2572753521fb3",
+      "proposedDraftSha256": "9719f1f86515d1d78a11b665d51902fe9d6ba18de8fcd4b7d936e9583625b6cf",
+      "textHash": "0d93753c",
+      "reconstructedSourceSha256": "2fb9026f76b9779055e9fed8be9ba263bf2af84593da495fb88a565452995a82",
+      "words": 420,
+      "rangeCount": 35,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: wick formation and cleaning, six rules, compassion aggadah, hardship allegory, fish roasting aids, oven clearing and sealing, lavatory dignity and temporary construction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "aggadic-context",
+          "status": "draft-correction",
+          "heAnchor": "הני מערב רב קא אתו",
+          "before": "clearly they are not descended from Abraham, Isaac, and Jacob",
+          "after": "the speaker treats their lack of compassion as a failure of the Abrahamic moral ideal",
+          "heSha256": "62e3c32eebbef998c0aea566947c344f271c847ff18ff4942db55f55e04ddcbb",
+          "enSha256": "dbec33f3f3757af75aab7e7eaf741cd3d3ef6fd7e75a50fefcf4789bf89e44e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "עולם חשך בעדו",
+          "proposedNote": "This idiom depicts suffering and loss of independence, not the worth of a person who needs assistance.",
+          "heSha256": "0e6642f968d3a4755b4614e3316711bc5b573412546aaf75c4f03b0d2bed18bd",
+          "enSha256": "f0906ca14bbea6ca249e7311cf69762375b994707caa556ff307d254b5b2d1c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "שלשה חייהן אינם חיים",
+          "proposedNote": "The historical figures of speech describe hardship, not a judgment about the value of a life, dependency, or disability.",
+          "heSha256": "6e578a15f6f03b773a9ec340573a228136901bf1385ab9098c3cf7daa001cc8e",
+          "enSha256": "b649a6703c104e93170a0a1eddb4e48ab15c8ea9ede4a7380b1499fa51232479",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "וקטמא שרי",
+          "before": "since the labor of kneading does not apply to ashes",
+          "after": "in this stated oven-sealing context",
+          "heSha256": "86076af16f039ef27b9d1165c4339588abf5ee68a3a3c7baff33d63d76e4508d",
+          "enSha256": "8a888af157491dda47b33ff2092278ed1f6cd28c3c113105b8e366c9405e94e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fda39380e3b92d4ee2f95040c44bd05d31f94f63e6edc2ba259973beb1fc0cd1",
+      "proposedDraftSha256": "818524eac2e1b6fae479b651d2517880a156debcd4cee6943bc98ec558907a2a",
+      "textHash": "46fac579",
+      "reconstructedSourceSha256": "31987e49c90f4c6d45fffa4cce4c58638996cbaf31f4b919c4523bcced496d11",
+      "words": 240,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 10 pairs: top-first arrangements, door correction, wood use, market-like animal leading, wet/dry skewer reports, broken utensil, prepared innards, twig and courtyard gathering, new fire and tiles.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "logical-scope",
+          "status": "draft-correction",
+          "heAnchor": "בהא אפילו רבי שמעון מודה",
+          "before": "there is no issue of muktze here at all",
+          "after": "the disagreement need not turn on the muktze issue",
+          "heSha256": "7c3576f2a46bf19660ac3199f5d1cd1b0c23fa5e94ce1e8b7317595b52ae7942",
+          "enSha256": "0b97df11a6a59f6ff566d7ce95f3c298ea2e5412bff15fb0cf76d3ac52d05cf5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מגבב משלפניו",
+          "before": "from things placed before him in his house",
+          "after": "from things placed before him",
+          "heSha256": "54accdffb64a02c5385cf2019c5fa587d3b7e94921a088952f3f190a15f1f32e",
+          "enSha256": "9f5e90bc7ad95739298791a432a969f39bd7e2f7250543588fee63ff612ef34d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מלבנין את הרעפים",
+          "before": "whiten tiles with a burning-hot heat",
+          "after": "heat tiles until intensely hot",
+          "heSha256": "9a731a7e1925218573527b829178bf041e76c015ffc849c34a224973081dcffb",
+          "enSha256": "0e31bd43fe60523b89752661459f843a8af68cb5e4a86e5c1538fa141cbc6ad6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7df8adff03ceff0cba7994abb37b1e99f17f2acf1e00590102647063539f3a68",
+      "proposedDraftSha256": "bcd2e966ec779a3f937c22a9ba733bcb7e47904235ec7ae597f439c2c6f1a3df",
+      "textHash": "d1e5b720",
+      "reconstructedSourceSha256": "fafb1d984dcb318aba98dd4aa553733c46f745525a71bb29cd60fc0253706c0a",
+      "words": 331,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: animal fodder, aroma and toothpick liability, hard/soft objection, Rabbis and Rabbi Eliezer, patched vessel, piles of fuel, creating fire, new tiles.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אין בהן משום תקון כלי",
+          "before": "and use it as one wishes",
+          "after": "without the particular prohibition of fashioning a vessel",
+          "heSha256": "ca5bff1d6a4475abc3678fd986888963b554124711f30c987b927cc38f2d12cd",
+          "enSha256": "15b3f7ecca2c5e673e45a2262c38e31dc763a2ba460943006971e07e7ef0c352",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "logical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "חייב חטאת מבעיא",
+          "before": "Is it required to say the opposite, i.e., liable to bring a sin-offering?",
+          "after": "How much more difficult, then, would be the clause imposing sin-offering liability?",
+          "heSha256": "0f85f9e1edb7ecf107bc4fe1a287aca36d3741882b3e8316b2aa1bdec58da002",
+          "enSha256": "e89577b955c9b670681f629d2c22f6b85f444eb66478eb6996326e237fec21b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בד\"א ברכין אבל בקשין",
+          "proposedNote": "The prohibition and sin-offering liability in the latter portion relate to hard wood; the following dispute qualifies which authority holds that view.",
+          "heSha256": "29dbcf3cced08592bc72d63f11c0ae2aba4bee3c68ea26099af188ef16e5dff7",
+          "enSha256": "4c0c9cd62bca59694604b4854a224d5f9d918bcf883e750cc396f8eed89f8ac2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source-label",
+          "status": "draft-correction",
+          "heAnchor": "הא דתנן",
+          "before": "When that baraita was taught",
+          "after": "When that earlier Mishna was taught",
+          "heSha256": "49063656a894830dfa07d95fea956d5d7e0b3ba545a61a3b4d1766391b8e648c",
+          "enSha256": "44da4185abb5efd9f7687a745be17ff06f34cf80b3c498b304e7172b8d823877",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
