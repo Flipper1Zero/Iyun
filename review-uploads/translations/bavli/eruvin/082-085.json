@@ -1,0 +1,510 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "82a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d453bcf16d590e66cd3d240dfffe3ee66638c10d636dfd0d373f5d013ca015e",
+      "proposedDraftSha256": "14a5cdb76f0099b90ea97b36b1e659be6ab8caa26a3bd7cfd96b8f7f102b1777",
+      "textHash": "44f0e565",
+      "reconstructedSourceSha256": "933e7016ae2de0661f01883aaa559bce12685ff6409c10d21291a17ba85afde5",
+      "words": 302,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 nonempty pairs and colophon: amoraic dispute over eimatai/bameh, witness baraita and Rabbi Tarfon conditional vow, new chapter communal boundary eiruv, exclusive mitzva purpose, notice versus consent, maternal dependence tests.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "conditional-vow-context",
+          "status": "draft-correction",
+          "heAnchor": "אין נזירות אלא להפלאה",
+          "before": "two people accepted a bet, with each undertaking to become a nazirite if he lost the wager, and a doubt arose as to who won",
+          "after": "people made conditional declarations of naziriteship while the condition’s outcome remained uncertain",
+          "heSha256": "1d9407bf9f855a9af0ae76e343fa19bba5ce15c556f3a8e585478f7e64093b14",
+          "enSha256": "0e7d2986b781c61afb95d28d9bef5d67539533b4ee29691d3ac389265f80652f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "attribution-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הכא נמי ... לא גמר ומקנה",
+          "before": "Here, too, Rabbi Yehuda disqualifies",
+          "after": "Here too, Rabbi Yehuda’s report of Rabbi Tarfon’s view disqualifies",
+          "heSha256": "263368f6038d0e4bdaf529476fa36b55ac2bbe47f323e4942c1e5d5cf12b6228",
+          "enSha256": "3c862883827d6995b2fd2a64bdb0c0c889db50d58a977ccbd8d70084f497f56b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "הודיעוהו ולא הודיעוהו",
+          "proposedNote": "Rav Ashi’s reading defeats the particular proposed inference; do not make it an unconditional ruling on retroactive clarification for all legal domains.",
+          "heSha256": "73263139ca35b5dd3f460bdf34c9e2a578a470fd4b759381e08291d0b7621151",
+          "enSha256": "bd0e036ab33f0999e5726e9e50aa295234f09fd3068eb46fb94bd77f13ed5b34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 82a chapter colophon g137–g139",
+        "source": "הדרן עלך חלון",
+        "translationDraft": "We shall return to you, Hallon.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "8021023a21775dc0669e09aaa494b02019bd7386f2947e58b4e437687a5fa166"
+      }
+    },
+    "82b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f6423f588f08877ccf923e1067514b1fd18471a93c8d217fd4b35d8f8505388",
+      "proposedDraftSha256": "eed0485e9988be1cff214c2e2783f5f296c89a53a3a3dd3bfcda5a6e6b4e665f",
+      "textHash": "0ea41393",
+      "reconstructedSourceSha256": "ef8b3b877b91aaa728724cf6d5d1e41f0278cd9449bd97c321b971242a1c968e",
+      "words": 404,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs: maternal eiruv through six, father in town, independent beneficiaries’ consent and competing eiruv as protest, boundary food measure per person, weekday/Shabbat dispute, retail compensation and conversions, ritual purity fractions.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "לבית המנוגע",
+          "before": "a house afflicted with leprosy",
+          "after": "a house afflicted with the ritual condition of tzaraat",
+          "heSha256": "0b31d7451a3f69ad64dba174ef1665dfa783773f1b8382c611bfeb5557649c94",
+          "enSha256": "5f37889025c4d1efc17f63e975f14ff9aac35b4535cb08f73a1489be5bf90f70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "ritual-terminology",
+          "status": "draft-correction",
+          "heAnchor": "בית המנוגע",
+          "before": "a leprous house",
+          "after": "a house afflicted with tzaraat",
+          "heSha256": "98f48ef1146cdef4709e41728f4bc188733b309f87639cbd08984ec0112cab49",
+          "enSha256": "bc732c2365299834c4b517f7755ac5c96cf3c9638928364aad4fe48fda6eae75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "markup-vs-margin",
+          "status": "draft-correction",
+          "heAnchor": "צא מהן שליש לחנוני",
+          "before": "the grocer’s markup, as he takes one-third as profit",
+          "after": "the seller’s compensation, one third of the retail price",
+          "heSha256": "e603c0aea4556adc27e7131fea91093699097f59112e741a8890a26051049524",
+          "enSha256": "6ed393303762ae4a8c070a721954097d166f07fdf9d679cf692fe004ee793191",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "markup-vs-margin",
+          "status": "draft-correction",
+          "heAnchor": "צא מהן מחצה לחנוני",
+          "before": "the grocer’s markup",
+          "after": "the seller’s compensation out of the retail price",
+          "heSha256": "6b091fc4d68ea361cc9edfbb8eacba0d0c943b36abe2794398c9c050ba63198a",
+          "enSha256": "7dbe857b0aa3f431fdf62c528d9db06fcd2154acadcf0657c45a9be88d4b68d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "markup-vs-margin",
+          "status": "draft-correction",
+          "heAnchor": "הא דקא יהיב בעל הבית ציבי",
+          "before": "marks up the price by one-third",
+          "after": "takes one third of the retail price",
+          "heSha256": "b7a6baa5ab7037d09fe4eae11e10c1c35922f24ded5088c87352cc6acd521807",
+          "enSha256": "cc2a65c93ee57536aa4db0ff164f30ef44ebf78132b20e841f7257e53024a54a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "markup-vs-margin",
+          "status": "draft-correction",
+          "heAnchor": "הא דלא יהיב בעל הבית ציבי",
+          "before": "marks up the price by one half",
+          "after": "takes one half of the retail price",
+          "heSha256": "b7a6baa5ab7037d09fe4eae11e10c1c35922f24ded5088c87352cc6acd521807",
+          "enSha256": "cc2a65c93ee57536aa4db0ff164f30ef44ebf78132b20e841f7257e53024a54a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "עבדו ושפחתו הכנענים",
+          "proposedNote": "These ancient status distinctions concern consent to an eiruv within historical institutions of servitude; no present-day social endorsement is implied.",
+          "heSha256": "dc89fd9a68b65538670bd439428faec376fe060ff6f3fadf4257e229a9661010",
+          "enSha256": "3cc36f52b551b3327eca8a053534ea37f2d09db311f922c96739d5191dc49ae4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "15b2651df2eb27167d235055652cb791142e8f36763c6747e42d22f195c43234",
+      "proposedDraftSha256": "293c7f4df48d2d7e4816f16c8780d186cc6af3f71b60612e3e65aba445c0181d",
+      "textHash": "3fecf334",
+      "reconstructedSourceSha256": "f722aa2e3e6f45fb8d5df13da1b2658ec8890c0d83eb95254a2afc7118a0ee77",
+      "words": 271,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: loaf impurity fractions, egg shells and egg-bulk measures, Nausa measure and alternative explanations, Jerusalem/Tzippori increases and successive thirds, Ravina’s final arithmetic, new verse.",
+      "translationIssues": [
+        {
+          "index": 15,
+          "category": "arithmetic-error",
+          "status": "draft-correction",
+          "heAnchor": "שבעין נכי חדא",
+          "before": "Seventy less one-third",
+          "after": "Seventy less one (sixty-nine)",
+          "heSha256": "65e4ced7396e3a3e65f7a7ee592f1f680b3ad655551922cfdc7c2decb1e5be8d",
+          "enSha256": "d8c9f14295fb87dcf0093c0d9de65036c70320cdb3fdbe61fdb9128b4179db0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "fraction-base-note",
+          "status": "note-not-correction",
+          "heEvidence": "יתירה ... שתות",
+          "proposedNote": "The enlargement is described as a sixth of the resulting larger measure, corresponding to one fifth added to the prior measure; ensuing arithmetic uses rounded 144, 173, 207.",
+          "heSha256": "3cba6fb99241a41876cfb7164e63492d9746b7608dab8aef1edd87604e157f1f",
+          "enSha256": "09f7a6ac2059ec6e925d1c27d711146e164d4a178e536b011b46fe4f4f8cdfd0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "rounding-note",
+          "status": "note-not-correction",
+          "heEvidence": "בועודיות של רבי",
+          "proposedNote": "Ravina’s 72⅓ uses the passage’s whole-egg figure of 217; the preceding fraction is explicitly disregarded rather than silently treated as exact.",
+          "heSha256": "cb50855ac7224968df04ec4ec631e7e0a562e29cb2220d7bccf7198bfa67760f",
+          "enSha256": "222303a19ce1461a365bbac103f65cc339dac6401f7903c72716902cafc468f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "83b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33727c6432e5dee76898110566ac3299b2198f2e9bc03f2daa6cf3045784d555",
+      "proposedDraftSha256": "3355484457afcb76e7e9e6caceff5d0a8e927a83e8c357921245a9a3e28ddef2",
+      "textHash": "210a816d",
+      "reconstructedSourceSha256": "c29f1eb2be94ac3155ea77718502b6d6ac979841d00d0272370227bff0cddec5",
+      "words": 197,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: omer and hallah measures, ancient dietary statement, balcony height and proximity conditions, equal access modes, priority of convenient access, Rav versus Shmuel on lowering versus throwing and mishna proof.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-health-context",
+          "status": "draft-correction",
+          "heAnchor": "מקולקל במעיו",
+          "before": "has damaged bowels and must see to his health",
+          "after": "is described in this ancient dietary teaching as suffering impaired digestion",
+          "heSha256": "7a31a77a7704f45921dca1dcf0b46d1ca187013909a62e51fcbe2e0489e08186",
+          "enSha256": "edfb2fcd93bc83b56b126a98ef21c8dba2a729ae294e7a59d3df2d28f7f78432",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "חוליית הבור והסלע",
+          "before": "the embankments that surround a cistern or rock",
+          "after": "the cistern’s rim or the rock itself",
+          "heSha256": "246fbd7350cf26f1f25b26ae4bb5554a7c6476321fc8a54a8006fba24bb9d251",
+          "enSha256": "745472d14527a3895c8d3a31d85178e5891d0d58d70ff0429726065ec920b3fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "inclusive-threshold",
+          "status": "draft-correction",
+          "heAnchor": "כל שגבוה עשרה",
+          "before": "anything higher than ten handbreadths",
+          "after": "anything at least ten handbreadths high",
+          "heSha256": "6fec1442f61a0408876c62847a47c97547a9454f5c16f84ce6ed2ef860f4ccbe",
+          "enSha256": "eb1d223170101f3a0d3b58625acaf792137c17e2897915e4af9cb3ee7d023b08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "strict-threshold",
+          "status": "draft-correction",
+          "heAnchor": "כל שאינה רחוקה ארבעה טפחים",
+          "before": "Anything that is not four handbreadths removed from the balcony",
+          "after": "Anything less than four handbreadths from the balcony",
+          "heSha256": "6fec1442f61a0408876c62847a47c97547a9454f5c16f84ce6ed2ef860f4ccbe",
+          "enSha256": "eb1d223170101f3a0d3b58625acaf792137c17e2897915e4af9cb3ee7d023b08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "242097bcae77c8cdb85cd087edf898ba59bddf9db3300c17e4440a8c73f297f5",
+      "proposedDraftSha256": "492ddf3fae5cf41fc21552c4fd91460b2a92955c2e4202cff3f48a06d72a0819",
+      "textHash": "5e836b86",
+      "reconstructedSourceSha256": "787b9b90caa70074bb99b792ccf81fe5c69b5393c1b01f20ff8bd548d7d991ac",
+      "words": 231,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: apparent proof for lowering, balcony-resident reading, inclusive courtyard assignment, well and rock, water hypothesis rejected, untithed produce, no additional decree, ledge and nineteen-handbreadth wall.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "חוליית הבור והסלע",
+          "before": "The embankments that surround a cistern or a rock",
+          "after": "The rim of a cistern or the rock itself",
+          "heSha256": "73ddd64de264d530fd308754d48e32325cfcd585255d5e5cb236176699e202e5",
+          "enSha256": "3747fada53cb59626242dc76718e599ba807b530cb7c852accf3afe88a560036",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "distance-referent",
+          "status": "draft-correction",
+          "heAnchor": "במופלגת ... רשותא דתרוייהו הוא",
+          "before": "positioned near enough to the balcony for its residents to use it as well",
+          "after": "still accessible also to the balcony residents despite the stated separation",
+          "heSha256": "4fc6166a5babef6a58a50a1095a682ad27d0da571dfd4c74f5e5aa2232a13706",
+          "enSha256": "f3d995c18910593ba54606e282e8f3d3a4ed454563de1ed52a3ccd429e986c89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "אנשי עלייה",
+          "before": "those in the balcony",
+          "after": "those in the upper story",
+          "heSha256": "486542e39b08d6a1bbc84b36d4e151862c75d11f946addf0d3017eff85a34e5d",
+          "enSha256": "ae5980b94307632898d2170001e3cffe13438d730b61f7193516b2cc736243a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "84b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6a9f69ebffba64c884076cb8d3b208e928b680d6d146f66648b0704adc7714d",
+      "proposedDraftSha256": "b4816443740b88650359a9c4101e262e1ef1613cc4f4c538dddfdd6dee80b512",
+      "textHash": "f7e90ec0",
+      "reconstructedSourceSha256": "87a20e7923ef186d6664a52c5a135afa6fe57f1111e82cccabc37394f2cf5391",
+      "words": 121,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 7 pairs: two balconies and attempted Rav proof, shared route or proximity alternate cases, roof fixed ladder analogy, Rav Pappa’s actual public use distinction and unresolved dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "גג הסמוך לרשות הרבים",
+          "before": "the balcony and the public domain are situated",
+          "after": "the roof and the public domain are situated",
+          "heSha256": "8e212827a2cf373cb72159fc22fc459706496d832709106f1bd0d6b93dbed5d9",
+          "enSha256": "2ab11aeac479368ef1269c30f97f2921cdd6edd03b4620b79848985aadce8604",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "גג הסמוך לרשות הרבים",
+          "before": "Since the residents of the balcony are located within ten handbreadths of the public domain",
+          "after": "Since the roof is located within ten handbreadths of the public domain",
+          "heSha256": "8e212827a2cf373cb72159fc22fc459706496d832709106f1bd0d6b93dbed5d9",
+          "enSha256": "2ab11aeac479368ef1269c30f97f2921cdd6edd03b4620b79848985aadce8604",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "צריך סולם קבוע להתירו",
+          "before": "The only way for the members of the balcony",
+          "after": "The only way in this proposed explanation for the courtyard residents",
+          "heSha256": "8e212827a2cf373cb72159fc22fc459706496d832709106f1bd0d6b93dbed5d9",
+          "enSha256": "2ab11aeac479368ef1269c30f97f2921cdd6edd03b4620b79848985aadce8604",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "040377a26de36736a70d4c058d8f39e5c5fb74794e36230dd7e7c68333fa5dc7",
+      "proposedDraftSha256": "6b90fb11826e143d1513410a32aa1090701ddbaa7fd810caf02e39873e5344ab",
+      "textHash": "19845833",
+      "reconstructedSourceSha256": "8f440a38f191c4432f71fd86ef6f3b8ba8becc86790d344e3a03b8154e15466a",
+      "words": 177,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 pairs: distant cistern markers, attribution to Shmuel based on actual ledge rule, disproven roof analogy, separated balconies and unequal access, alternate proof from three ruins.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "strict-threshold",
+          "status": "draft-correction",
+          "heAnchor": "בסמוכה",
+          "before": "horizontally within four handbreadths",
+          "after": "horizontally less than four handbreadths apart",
+          "heSha256": "7976c1ea7168c0c63af5cc2c97215e74840872e7895c7c9aa2353387cc15ea80",
+          "enSha256": "ffa6af576e14f6ba1b2307d559298a481e71725fae50374551f8e5c1189ac9e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "דילמא כדרב פפא",
+          "proposedNote": "Actual placement of hats or cloths is a competing explanation of the roof rule, so that proof is inconclusive.",
+          "heSha256": "a93c548ea25fbb48b636380641af4e0e36299c58653e8e47ac2f588e46099bce",
+          "enSha256": "564488f69848d299cffa7c08ce62812c6851fbecf1b996c8118f8c0b5239c325",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "85b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4d9502432477ebb1e6763f60f0d5262bb3072150354891a37d3ddf11f7ee4f4b",
+      "proposedDraftSha256": "aa0e4c73f8a65c50238c4690d4e420752635f17f0ee2c32d6ee7e9b6670eede2",
+      "textHash": "fe44cf99",
+      "reconstructedSourceSha256": "6649cc331ee2162ceb876903ae9cb5bf17ca142dfe14ad638712568439555846",
+      "words": 382,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: middle ruin arrangement, distinction of Torah/rabbinic domains, unequal house heights and falling object risk, gatehouse and storage, individual passageway exception, guarded merger food, meal bread, Bonyas example.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "witness-name-note",
+          "status": "note-not-correction",
+          "heEvidence": "רבי אליעזר בר בי רב",
+          "proposedNote": "Pinned source reads Rabbi Eliezer; the English witness says Rabbi Elazar. Preserve the discrepancy until edition/name normalization is adjudicated.",
+          "heSha256": "e58a3df99654808452cd42387061dd00120d628985d232926799cc6562d9f9ce",
+          "enSha256": "b5e5c8b6048a82cb18e01f42ef3f429fd7aec8f712355ef6c3600e1bba88096e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "witness-name-note",
+          "status": "note-not-correction",
+          "heEvidence": "א\"ל והא מר",
+          "proposedNote": "This is the same speaker as the preceding Rabbi Eliezer in the pinned source; English repeats Elazar.",
+          "heSha256": "db96cfcf8fa063abbbff7b3fe188fd9f8cc872ca9c7caf8f66bc517df0bfd562",
+          "enSha256": "076b8f301dd91c155629447e3078e09bd963f53d117f4ad15b5279bacaf410b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ownership-note",
+          "status": "note-not-correction",
+          "heEvidence": "שני בתים משני צידי רשות הרבים",
+          "proposedNote": "The same-owner premise is explanatory context, not expressly stated in this quoted formulation.",
+          "heSha256": "acc05a6fee6b747fee61b05a33a64eed270ab1320d0f8298eba5eedbb45ece0e",
+          "enSha256": "a4307f1463b672379fd50a1e90ca89b13f78654bae5c6f9050deaaf436503077",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "domain-terminology",
+          "status": "draft-correction",
+          "heAnchor": "בית שער דיחיד",
+          "before": "a gatehouse that belongs to an individual",
+          "after": "a gatehouse serving a single individual",
+          "heSha256": "1a2581d5999a302b9c3d767b4154c36cb19e3d194e8645fe3d8dca15fb57ae9e",
+          "enSha256": "47eb602decfcc3118384ffe7f2f88359fb237c30b63204316e9acd12b5860576",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "domain-terminology",
+          "status": "draft-correction",
+          "heAnchor": "בית שער דיחיד",
+          "before": "a gatehouse that belongs to an individual",
+          "after": "a gatehouse serving a single individual",
+          "heSha256": "01c14c70a4119c05710f0c5623d4b1b1dbb2c498f56eb2401716ead75b734d8b",
+          "enSha256": "71c68681d5711426260dc6d4ac71430b07d86d08372e2fb53bbc8288563477bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "witness-name-note",
+          "status": "note-not-correction",
+          "heEvidence": "חצירו של בונייס בן בונייס",
+          "proposedNote": "Pinned unpointed segmentation attaches ben Bonyas to the courtyard phrase; paired pointed English puts it at the opening of the next incident. Flag segmentation for edition adjudication without overwriting names.",
+          "heSha256": "469f02d9e3c8e276e89d20c8ef6c6d83224f70fb130a6c522d8a56e2208163d1",
+          "enSha256": "e5e850523c820925a482d5b4fd2fb55df6c941de11dae0f95d54979c6c889689",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
