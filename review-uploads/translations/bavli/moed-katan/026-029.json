@@ -1,0 +1,210 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8e0bb539253aba686c4e64d5631581c1ac2c97a014653995fb9a53f8fcae478f",
+      "proposedDraftSha256": "9c351221af1a1e3b367e83e25512f13cf892175850cbca58eec93485ead63f6e",
+      "textHash": "6a0a147f",
+      "reconstructedSourceSha256": "940281918e7d0c5f1088b387dc3b1bfb8e7a9aa00f6b33a55fd1ef8472969239",
+      "words": 686,
+      "rangeCount": 67,
+      "oldRangeCount": 68,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 27 pairs read; fixed cutoff and attribution, corrected tear sequence and the ungrounded interpretation of Bira’a as awe.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "category": "ambiguous printed attribution",
+          "status": "note-not-correction",
+          "heEvidence": "רבי אבא ורב הונא בר חייא הוו יתבי קמיה דרבי אבא repeats Rabbi Abba. Subsequent question and report have a different speaker but name is not explicit.",
+          "proposedNote": "Do not ascribe both questions and answers to Rabbi Abba or emend the duplicate name without further evidence.",
+          "heSha256": "2b097c1a44a8fd3d53d5d0095d943ede323113cd49b44865d472284103fbc641",
+          "enSha256": "dbe80cf0576c1f1b06d1f4b4e42f3e07de8eb726e05b22c8b03780b00ebcfd7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ad7c3025cd238a71ae6e85bac6184b917b2772b2c9b7ee75e0349941131340e",
+      "proposedDraftSha256": "0ea8cf97f43eaf72ddbdb5b6522cf50d687d6864f3b2d12f3923a305e49f1a47",
+      "textHash": "48e5168a",
+      "reconstructedSourceSha256": "e25a1b5db0b7346f1d5d9b6ff12d43034eb545e8e4a5762ec852747316fca00e",
+      "words": 457,
+      "rangeCount": 48,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 25 paired segments. Corrected Alexandrian mending quality, rabbinic attribution boundaries, Shmuel’s decisive distinction, Rabbi Zeira’s two objections, who was bereaved, and exact sequence of the bed actions. Flagged English negation conflict.",
+      "translationIssues": [
+        {
+          "index": 22,
+          "category": "negation mismatch against exact Hebrew",
+          "status": "note-not-correction",
+          "heEvidence": "ואין מברין על מטות זקופות explicitly contains a negation applied to upright beds; the English states the reverse, followed by the baraita allowing upright beds for less familiar visitors.",
+          "proposedNote": "Flag for editorial review of the underlying Mishnah quotation and interpretation; do not silently reverse the Hebrew or ignore the discrepancy.",
+          "heSha256": "cfe7d27cb099da61fa70a0026d964976e85af6f612c28a1d25d96328079811dd",
+          "enSha256": "0b67509246013888bd7496425a6e4a83d783e428863e012ecb6c6b130616186b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "b268780d4dc78d6aa4603a706ca605a45287e44c79ee371de8397af754cdfdb3",
+      "proposedDraftSha256": "ebca1462ad445e7ea0bcaa53690e1c4d4fae875b6a9b4e3cfab41e8d4855198b",
+      "textHash": "f0dcf332",
+      "reconstructedSourceSha256": "d34d735c95a876689d2fad192f1b5016556b07b5862529092509c0982fbe6bfc",
+      "words": 551,
+      "rangeCount": 37,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 25 paired segments. Corrected who explains the leather bed, question/answer markers, decisive objection and its two preliminary defenses. English rendering of the arguments is substantially aligned.",
+      "translationIssues": []
+    },
+    "27b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "42e9f06cf1509932e89a9c3b41a7e7367d7b9688a30438a0c1c82620036f58bc",
+      "proposedDraftSha256": "37e622d171c64feb5ba1614f1991372e7fa3a8017b312b000700b1040113d602",
+      "textHash": "45cae9c4",
+      "reconstructedSourceSha256": "592764742e347868cd43592d4f46cff0f8a06596d32c52cfa76a2d2bee70ad27",
+      "words": 519,
+      "rangeCount": 45,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs read. Corrected the original versus universal incense institution, proof quotation boundary, irony and resolution regarding habitual sins. Corrected speaker Rav Pappi rather than Rav Pappa.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "speaker attribution",
+          "status": "draft-correction",
+          "heAnchor": "אמר רב פפי",
+          "before": "Rav Pappa said:",
+          "after": "Rav Pappi said:",
+          "heSha256": "33d259198d6c1d307462e63f024860e5712c7a47b94371fd8253bcc9123c1ece",
+          "enSha256": "8339e1c0cb38cccbdb5d4951f238eeaa646e3ea1813f8b9bb5f109e58e664116",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8cb82fc1fe85743a5fcdf79673d02f7f2daf725c7d4d2dafa8b7ec07de6418d1",
+      "proposedDraftSha256": "e4bdab6ac793ed2822754ec411ed42ce363de66f18f9850aa2e5874a558bbe96",
+      "textHash": "fc762aa4",
+      "reconstructedSourceSha256": "8e02e2b4f4ee65130857ef2ab1c1164107ad0db6f0208c3026d569c674e8ea8f",
+      "words": 634,
+      "rangeCount": 63,
+      "oldRangeCount": 57,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs read. Corrected Rabbi Hananya’s classification, the three- and four-day entries, Rava’s comparison of equal merit versus different outcomes, explicit dialogue speakers and the causal clause of the succession answer.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "lexical direction",
+          "status": "draft-correction",
+          "heAnchor": "מיתה דחויה",
+          "before": "a quickened death",
+          "after": "a delayed death",
+          "heSha256": "d62266c12196e0eca595994405f1aa2eaf2fe67340a28eaca0ae2787b424116b",
+          "enSha256": "6e2a57a8c5b837cd82d052187fef6667edf3ce981dd6a21007011bc3f2caf1fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "95ef47f5bfd19baeeeee09335a7d69ea3ad4a2d8c9321ec556ca9952ba4abf78",
+      "proposedDraftSha256": "63af94776137ef1523b323dfe6091aa896e2f8c2c36e5e5593d732d538c859b7",
+      "textHash": "1f7993b0",
+      "reconstructedSourceSha256": "cce8790df41b0f02f9e89912e52e2f5286f90881537236168824ed13df34fc8c",
+      "words": 690,
+      "rangeCount": 62,
+      "oldRangeCount": 58,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 29 pairs read. Corrected restriction on responsive lament, humility reading, wrong role of Josiah’s wounds, complete quotation boundaries, and Rav Yehuda’s title.",
+      "translationIssues": [
+        {
+          "index": 20,
+          "category": "title substitution",
+          "status": "draft-correction",
+          "heAnchor": "ואמר רב יהודה אמר רב",
+          "before": "Rabbi Yehuda said that Rav said:",
+          "after": "Rav Yehuda said that Rav said:",
+          "heSha256": "e54449dda4d49f656dc26eb99dd8e0eb0d75da028093295104933910e66fa6ef",
+          "enSha256": "a523ca32854bae1e44e7ccf7086a76208a239bb30deec3297170d4056d0d4709",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "386c6b5a20d1a24b3b3b2f4d5b998ee37db875ddf8a9835524e7605ee558d182",
+      "proposedDraftSha256": "c993cf8127d2710b4042e90ff6e7ebc30ed8f8fd03fa3c7160c77b440c07c3ee",
+      "textHash": "7fcbcce4",
+      "reconstructedSourceSha256": "58ac118121a4be11f27054280528ff1d913c1972540de9b462d09435f690a02d",
+      "words": 147,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All six paired segments and Hebrew-only colophon read. Restored Rabbi Hanina and Rabbi Yohanan as distinct speakers and the two farewell rules. No substantive paired translation correction.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Moed Katan 29a, final merged Hebrew leaf; g142–g146",
+        "source": "הדרן עלך מסכת מועד קטן",
+        "translationDraft": "We shall return to you, tractate Moed Katan.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "ebd9f99d394bf9a81a4abcb3c92827f8143e6e5da84d17c5ac1f18e969333701"
+      }
+    }
+  }
+}
