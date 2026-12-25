@@ -1,740 +1,1040 @@
 {
   "dapim": {
     "14a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "statement",
-          "en": "Abba Shaul describes two cows plowing on the Mount of Olives: while both plow people eat leaven, after one is removed they neither eat nor burn, and after both are removed they start burning.",
+          "en": "Abba Shaul describes two cows on the Mount of Olives: both signal eating, one signals waiting, neither signals burning.",
           "end": "g26",
           "start": "g0"
         },
         {
           "cat": "statement",
-          "en": "Rabbi Hanina says priests burn meat at different impurity levels together.",
-          "end": "g54",
+          "en": "Rabbi Hanina, deputy of the priests: meat impure through derivative and primary sources may be burned together despite added impurity.",
+          "end": "g53",
           "start": "g27"
         },
         {
           "cat": "statement",
-          "en": "Rabbi Akiva extends that practice to disqualified teruma oil in an impure lamp.",
+          "en": "Rabbi Akiva adds that oil disqualified by a tevul yom may be kindled in a lamp contaminated by a corpse-impure person.",
           "end": "g79",
-          "start": "g55"
+          "start": "g54"
         },
         {
           "cat": "proof",
-          "en": "Rabbi Meir infers permission to burn pure and impure teruma together on Passover eve.",
+          "en": "Rabbi Meir infers that pure and impure leavened teruma may be burned together on Passover eve.",
           "end": "g90",
           "start": "g80"
         },
         {
           "cat": "attack",
-          "en": "Rabbi Yosei rejects that inference and distinguishes pure, doubtful, and impure teruma.",
-          "end": "g125",
+          "en": "Rabbi Yosei declares Rabbi Meir's inference invalid.",
+          "end": "g95",
           "start": "g91"
         },
         {
+          "cat": "proof",
+          "en": "Rabbi Yosei says Rabbi Eliezer and Rabbi Yehoshua agree that pure and impure teruma are burned separately.",
+          "end": "g105",
+          "start": "g96"
+        },
+        {
+          "cat": "statement",
+          "en": "They differ over doubtful plus impure teruma: Rabbi Eliezer requires separate burning; Rabbi Yehoshua permits together.",
+          "end": "g125",
+          "start": "g106"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
-          "en": "How did burning the two meats together increase impurity if both were already second-degree?",
-          "end": "g153",
+          "en": "If the first meat was already second-degree, why is contact with first-degree meat an increase in impurity?",
+          "end": "g154",
           "start": "g126"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Yehuda reads the first meat as third-degree, which becomes second-degree.",
+          "en": "Rav Yehuda reads the derivative source as second-degree, making its meat third-degree; contact with first-degree meat increases it to second-degree.",
           "end": "g169",
-          "start": "g154"
+          "start": "g155"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A verse appears to prevent food from transmitting impurity to food.",
           "end": "g201",
           "start": "g170"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Abaye and Rav Adda allow the transmission for sacred meat.",
-          "end": "g233",
+          "en": "Abaye excludes only ordinary food from food-to-food impurity, not teruma and consecrated food.",
+          "end": "g214",
           "start": "g202"
         },
         {
+          "arg": "a1",
+          "cat": "defense",
+          "en": "Rav Adda bar Ahava cites Rava excluding ordinary food and teruma, while permitting transmission among consecrated foods.",
+          "end": "g233",
+          "start": "g215"
+        },
+        {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Ravina’s categorical reading would bar it even there.",
+          "en": "Ravina cites Rava barring food-to-food impurity for ordinary food, teruma and consecrated food alike; how then can the mishna apply?",
           "end": "g258",
           "start": "g234"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Liquids beside the meat could transmit the impurity.",
+          "en": "An initial reply suggests accompanying liquid conveys the impurity to the meat.",
           "end": "g269",
           "start": "g259"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Then the mishna should have mentioned those liquids.",
+          "en": "If liquid is essential, why does the mishna mention only meat?",
           "end": "g282",
           "start": "g270"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rabbinic law can make food transmit impurity even if Torah law does not.",
+          "en": "The final answer for Ravina: even if food does not contaminate food under Torah law, it does under rabbinic law.",
           "end": "g292",
           "start": "g283"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "What does Rabbi Akiva add if the oil merely rises from third to second degree?",
+          "en": "Oil from a tevul yom is third-degree; if the lamp is first-degree, oil becomes second-degree. How is that new compared with Rabbi Hanina?",
           "end": "g328",
           "start": "g293"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Yehuda introduces a metal lamp as the decisive case.",
+          "en": "Rav Yehuda identifies a metal lamp; the verse supporting its distinct impurity status continues on 14b.",
           "end": "g338",
           "start": "g329"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "2aac782e",
-      "version": 2
+      "version": 4
     },
     "14b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The metal lamp takes on the primary impurity of the source it touched, under the rule that a sword has the status of the slain. Rabbi Akiva therefore allows already third-degree oil to become first-degree through the lamp.",
+          "en": "The metal lamp contacting a corpse-impure person becomes an av, so Rabbi Akiva permits making third-degree oil first-degree.",
           "end": "g17",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Why insist on metal rather than an earthenware lamp?",
+          "en": "Why require metal instead of an earthenware lamp, which could yield second-degree oil?",
           "end": "g29",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "An earthenware case could still add a distinction between disqualified and impure oil.",
+          "en": "Even with earthenware, unlike sacred meat already transmitting impurity, the disqualified teruma oil would gain transmission capacity.",
           "end": "g39",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rava says the mishna specifies corpse impurity because metal differs from contact with a creeping thing.",
+          "en": "Rava explains Rav Yehuda's wording: only metal differs between a corpse-impure person's contact and direct contact with a creeping animal.",
           "end": "g66",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rava infers Rabbi Akiva treats liquid impurity transmitted onward as Torah law.",
+          "en": "Rava infers that Rabbi Akiva treats liquid-to-other-item impurity as Torah law; the lamp adds nothing to the oil's existing disqualification itself.",
           "end": "g93",
           "start": "g67"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Perhaps the onward transmission is only rabbinic.",
           "end": "g98",
           "start": "g94"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "A rabbinic rule already makes other disqualifying items contaminate liquids; the special case would add nothing.",
-          "end": "g126",
+          "en": "If transmission were rabbinic, any first- or second-degree source would already make the oil first-degree.",
+          "end": "g110",
           "start": "g99"
         },
         {
+          "arg": "a1",
+          "cat": "proof",
+          "en": "A mishna makes liquid first-degree through any source disqualifying teruma except a tevul yom.",
+          "end": "g122",
+          "start": "g111"
+        },
+        {
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Rava's inference stands: Rabbi Akiva considers onward liquid impurity Torah law.",
+          "end": "g126",
+          "start": "g123"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
-          "en": "Whose earlier statement supports Rabbi Meir’s pure-with-impure teruma ruling?",
-          "end": "g147",
+          "en": "Which teachers does Rabbi Meir cite by saying from their statements?",
+          "end": "g133",
           "start": "g127"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Akiva also discussed already disqualified oil, not pure teruma.",
+          "en": "Rabbi Hanina permitted burning two impure meats, not burning a pure item with an impure one.",
+          "end": "g147",
+          "start": "g134"
+        },
+        {
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Rabbi Akiva concerns oil already disqualified and an impure lamp, not entirely pure teruma.",
           "end": "g158",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The Gemara proposes a Torah-level versus rabbinic-level impurity distinction.",
+          "en": "The proposed reconciliation: the derivative impurity in Rabbi Hanina's case is rabbinic only, so the meat remains pure by Torah standards.",
           "end": "g172",
           "start": "g159"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "0114acbe",
-      "version": 2
+      "version": 4
     },
     "15a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "answer",
-          "en": "The proposed reading takes Rabbi Meir’s words ‘from their statements’ as referring specifically to Rabbi Chanina, deputy of the priests.",
+          "en": "Under this proposal, Rabbi Meir derives his ruling from Rabbi Hanina, deputy of the priests.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Reish Lakish offers an alternative: both impurity sources are Torah-level, and the inference comes from Rabbi Eliezer and Rabbi Yehoshua.",
+          "en": "Reish Lakish citing Bar Kappara instead reads both impurities as Torah-level, with Rabbi Meir citing Rabbi Eliezer and Rabbi Yehoshua.",
           "end": "g25",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Which statement of Rabbi Yehoshua is meant?",
+          "en": "Which teaching of Rabbi Yehoshua provides the precedent?",
           "end": "g33",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A mishna permits exposing doubtfully impure teruma to further risk.",
+          "en": "Rabbi Eliezer protects a doubtful-teruma barrel from contamination; Rabbi Yehoshua permits placing it exposed to possible contamination.",
           "end": "g70",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Exposing it to risk differs from actively making it impure.",
+          "en": "That comparison fails: exposing it to possible impurity is indirect, whereas burning together causes direct impurity.",
           "end": "g77",
           "start": "g71"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "A broken barrel of teruma wine supplies a case in which Rabbi Yehoshua permits active contamination to save ordinary wine.",
-          "end": "g117",
+          "en": "A second precedent: a barrel of teruma wine breaks above impure ordinary wine.",
+          "end": "g91",
           "start": "g78"
         },
         {
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Both sages require salvaging a quarter-log of pure teruma if possible.",
+          "end": "g102",
+          "start": "g92"
+        },
+        {
+          "arg": "a1",
+          "cat": "proof",
+          "en": "Otherwise Rabbi Eliezer permits passive contamination only; Rabbi Yehoshua permits actively contaminating the teruma to prevent loss of ordinary wine.",
+          "end": "g117",
+          "start": "g103"
+        },
+        {
+          "arg": "a1",
           "cat": "question",
           "en": "Why does Rabbi Meir say “from their statements” if the proof uses only Rabbi Yehoshua?",
           "end": "g124",
           "start": "g118"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The inference is from their dispute, whose wording names both sages.",
+          "en": "The phrase means from their dispute, as supported by Rabbi Yosei's response mentioning both Rabbi Eliezer and Rabbi Yehoshua.",
           "end": "g138",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Nahman gives the same Torah-level interpretation and source.",
+          "en": "Rav Nahman citing Rabba bar Avuh also understands both impurities as Torah-level and Rabbi Meir's source as Rabbi Eliezer and Rabbi Yehoshua.",
           "end": "g158",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rava cites Rabbi Yosei: the earlier cases already involve impure or disqualified material, unlike doubtfully impure teruma that could prove pure.",
-          "end": "g231",
+          "en": "Rava challenges Rav Nahman from Rabbi Yosei's response: Rabbi Hanina's two meats are both impure.",
+          "end": "g191",
           "start": "g159"
+        },
+        {
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rabbi Akiva's oil is already disqualified, and its lamp impure.",
+          "end": "g207",
+          "start": "g192"
+        },
+        {
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rabbi Yosei concedes that teruma at different degrees of impurity may burn together.",
+          "end": "g221",
+          "start": "g208"
+        },
+        {
+          "arg": "a2",
+          "cat": "attack",
+          "en": "He objects to contaminating doubtful teruma because Elijah could later reveal that it was pure.",
+          "end": "g231",
+          "start": "g222"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "3e410ea3",
-      "version": 2
+      "version": 4
     },
     "15b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The baraita addresses three distinct categories of offerings: piggul, notar and impure offerings. Beit Shammai require separate burning, while Beit Hillel permit burning them together.",
+          "en": "The cited baraita continues: Beit Shammai require separate burning of piggul, notar and impure sacrificial meat; Beit Hillel permit joint burning.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why does Rabbi Yosei answer Rabbi Meir using Rabbi Hanina if Meir cited Rabbi Yehoshua?",
           "end": "g29",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rabbi Yosei first mistook the source, then rejected even the Rabbi Yehoshua analogy.",
-          "end": "g69",
+          "en": "Rav Nahman explains that Rabbi Yosei initially misunderstood Rabbi Meir as citing Rabbi Hanina.",
+          "end": "g44",
           "start": "g30"
         },
         {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rabbi Meir clarifies that he was citing Rabbi Yehoshua.",
+          "end": "g49",
+          "start": "g45"
+        },
+        {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Rabbi Yosei replies that even Rabbi Yehoshua agrees with Rabbi Eliezer that pure and impure teruma burn separately.",
+          "end": "g69",
+          "start": "g50"
+        },
+        {
+          "arg": "a1",
           "cat": "attack",
           "en": "Why is the Rabbi Yehoshua analogy invalid?",
           "end": "g76",
           "start": "g70"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "His broken-barrel case risks loss of ordinary wine.",
+          "en": "The broken-barrel case differs because the ordinary wine would be lost.",
           "end": "g81",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Separate burning of teruma also consumes extra wood.",
           "end": "g90",
           "start": "g82"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "A substantial loss differs from the small cost of wood.",
+          "en": "An unnamed elder answers Rav Yirmeya: the Sages consider substantial loss but not the small cost of extra wood.",
           "end": "g100",
           "start": "g91"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Yohanan limits the dispute to the rabbinically prohibited sixth hour; all permit joint burning in the seventh.",
+          "en": "Rabbi Asi cites Rabbi Yohanan: dispute in hour six, when leaven is rabbinically forbidden; unanimous joint burning in Torah-prohibited hour seven.",
           "end": "g111",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Does this require a Torah-level primary source, a rabbinic secondary source, and Rabbi Hanina as Meir’s source?",
+          "en": "Rabbi Zeira asks whether Rabbi Yohanan therefore interprets Rabbi Hanina's two sources as Torah and rabbinic, respectively.",
           "end": "g134",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Asi confirms this reading, and Rabbi Yohanan states it explicitly.",
+          "en": "Rabbi Asi confirms; Rabbi Yohanan explicitly states this reading, cites Rabbi Hanina as the inference, and limits dispute to hour six.",
           "end": "g162",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The rule about burning disqualified offerings together is offered in support.",
           "end": "g177",
           "start": "g163"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Those offerings already have rabbinic impurity, so they do not prove the broader point.",
+          "en": "Piggul and notar already impart rabbinic hand impurity, so joint burning does not establish permission for entirely pure but forbidden food.",
           "end": "g189",
           "start": "g178"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The rule about moldy bread burned with impure bread is offered as another support.",
+          "en": "Moldy bread unfit for people but edible to dogs can convey food impurity in egg-bulk quantity, yet burns with impure teruma.",
           "end": "g208",
           "start": "g190"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "That bread has effectively become dust.",
+          "en": "The attempted proof fails because the moldy bread is effectively dust for this joint-burning concern.",
           "end": "g213",
           "start": "g209"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Why mention Rabbi Eliezer and Rabbi Yehoshua if the proof comes from Rabbi Hanina?",
-          "end": "g234",
+          "en": "If Rabbi Meir cites Rabbi Hanina, why does Rabbi Yosei mention Rabbi Eliezer and Rabbi Yehoshua conceding?",
+          "end": "g217",
           "start": "g214"
         },
         {
+          "arg": "a3",
+          "cat": "defense",
+          "en": "Rabbi Yosei says even lenient Rabbi Yehoshua permits doubtful and impure teruma together, not pure and impure teruma.",
+          "end": "g234",
+          "start": "g218"
+        },
+        {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rabbi Yosei’s “not analogous” reply still needs explanation.",
           "end": "g243",
           "start": "g235"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rabbi Yirmeya identifies meat contaminated through liquid touched by a creeping thing.",
+          "en": "Rabbi Yirmeya explains that the meat became impure through liquids whose contamination originated with a creeping animal.",
           "end": "g252",
           "start": "g244"
         },
         {
-          "cat": "proof",
-          "en": "Rabbi Meir treats onward liquid impurity as rabbinic law.",
-          "end": "g266",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Rabbi Yirmeya relates the dispute to their respective positions on liquid impurity.",
+          "end": "g258",
           "start": "g253"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yosei treats that transmission as Torah law.",
+          "en": "Rabbi Meir treats onward liquid impurity as rabbinic, so Rabbi Hanina's case includes meat pure by Torah law.",
+          "end": "g266",
+          "start": "g259"
+        },
+        {
+          "arg": "a3",
+          "cat": "proof",
+          "en": "Rabbi Yosei treats onward liquid impurity as Torah law in this argument; Rabbi Hanina's case thus concerns two Torah-impure items.",
           "end": "g276",
           "start": "g267"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "e767c9be",
-      "version": 2
+      "version": 4
     },
     "16a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Meir treats doubt about a liquid’s own impurity as impure but doubt about its transmission as pure; Rabbi Elazar agrees as subsequently qualified. Rabbi Yehuda says impure for all; Rabbi Yosei and Rabbi Shimon distinguish food from utensils.",
-          "end": "g27",
+          "en": "Rabbi Meir: doubtful liquid impurity itself is impure; doubtful onward transmission leaves recipients pure. Rabbi Elazar is reported to agree.",
+          "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rabbi Yehuda treats doubtful transmission to any recipient as impure.",
+          "end": "g19",
+          "start": "g15"
+        },
+        {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rabbi Yosei and Rabbi Shimon deem doubtful recipients impure if food, pure if utensils.",
+          "end": "g27",
+          "start": "g20"
+        },
+        {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rabbi Elazar seems to deny liquid impurity altogether, citing the Temple-slaughterhouse liquids.",
+          "en": "Rabbi Elazar denies Torah-level liquid impurity, citing Yosei ben Yoezer's testimony on permitted eil kamtza and pure Temple slaughterhouse liquids.",
           "end": "g60",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Shmuel can read their purity as inability to transmit impurity, but Rav calls them wholly pure.",
+          "en": "Shmuel's reading permits Rabbi Elazar to agree with Rabbi Meir on both points; Rav's absolute purity reading poses a contradiction.",
           "end": "g81",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman limits Rabbi Elazar’s agreement to one of Rabbi Meir’s positions.",
+          "en": "Rav Nahman bar Yitzhak proposes that Rabbi Elazar agrees only about doubtful onward transmission.",
           "end": "g86",
           "start": "g82"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The baraita’s plural wording resists that limitation.",
+          "en": "The phrases likewise and in accordance with his statements suggest full agreement. Rav's reading remains difficult.",
           "end": "g95",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav says Temple liquids are entirely pure because the rabbinic decree excludes them.",
+          "en": "Rav holds liquid impurity rabbinic throughout; the decree does not apply to the Temple slaughterhouse liquids, making them fully pure.",
           "end": "g129",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Shmuel gives them Torah-level self-impurity but no rabbinic transmission to other items.",
+          "en": "Shmuel treats self-impurity as Torah law and onward transmission as rabbinic; slaughterhouse liquids are exempt only from the latter.",
           "end": "g169",
           "start": "g130"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A verse barring meat touched by anything impure challenges Shmuel’s distinction.",
+          "en": "Rav Huna bar Hinnana tells his son to challenge Shmuel before Rav Pappa: sacred meat touching anything impure is forbidden.",
           "end": "g206",
           "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rav Sheisha compares it to fourth-degree impurity in sacred food.",
+          "en": "Rav Sheisha son of Rav Idi compares the liquids to fourth-degree sacred food, which does not transmit onward impurity.",
           "end": "g216",
           "start": "g207"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rav Ashi notes that the fourth-degree case is not called impure in the same way.",
+          "en": "Rav Ashi rejects it: fourth-degree sacred food is called disqualified, whereas the liquid is called impure. The difficulty remains.",
           "end": "g229",
           "start": "g217"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "A verse about a drink in a vessel is offered as evidence about liquids.",
-          "end": "g243",
+          "en": "The verse describing liquid in a vessel as impure seems to prove Torah-level liquid impurity.",
+          "end": "g240",
           "start": "g230"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "The verse can instead concern making food susceptible to impurity, both for detached and attached water.",
-          "end": "g279",
+          "en": "The response reads it as preparation for food susceptibility, not the liquid's own impurity.",
+          "end": "g243",
+          "start": "g241"
+        },
+        {
+          "arg": "a3",
+          "cat": "attack",
+          "en": "Doesn't the preceding part of the verse already establish food susceptibility through water?",
+          "end": "g253",
           "start": "g244"
         },
         {
+          "arg": "a3",
+          "cat": "defense",
+          "en": "Both detached and attached water need distinct sources: each has a different possible basis for significance.",
+          "end": "g279",
+          "start": "g254"
+        },
+        {
+          "arg": "a3",
           "cat": "proof",
-          "en": "The spring-and-cistern verse supplies another possible source.",
-          "end": "g294",
+          "en": "The verse declaring spring and cistern water pure seems to imply other water can become impure.",
+          "end": "g290",
           "start": "g280"
         },
         {
+          "arg": "a3",
+          "cat": "defense",
+          "en": "Instead it may describe purification through immersion in such water.",
+          "end": "g294",
+          "start": "g291"
+        },
+        {
+          "arg": "a3",
           "cat": "attack",
-          "en": "A Temple-liquid teaching seems to deny even susceptibility.",
+          "en": "Rabbi Yosei son of Rabbi Hanina says slaughterhouse liquids are both pure and unable to confer susceptibility. How can detached water confer it?",
           "end": "g312",
           "start": "g295"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "That teaching concerns sacrificial blood, which is not poured out like water.",
+          "en": "The statement concerns sacrificial blood, says Rabbi Hiyya bar Abba citing Rabbi Yohanan. Blood poured like water confers susceptibility; the contrast follows.",
           "end": "g339",
           "start": "g313"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "18391114",
-      "version": 2
+      "version": 4
     },
     "16b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Blood that is not poured out like water does not make food susceptible to impurity; the ensuing objection considers expressed blood, which does pour out.",
+          "en": "Blood not poured out like water does not confer food susceptibility.",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Expressed blood pours out yet also fails to confer susceptibility.",
+          "en": "Rav Shmuel bar Ami objects that residual blood flows out like water, yet does not confer susceptibility.",
           "end": "g18",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "That blood is exceptional even for ordinary animals.",
+          "en": "Rabbi Zeira excludes residual blood even from ordinary slaughter.",
           "end": "g30",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A verse links the legal category of blood to the blood through which life departs.",
+          "en": "Rav Shmuel bar Ami accepts this, supported by the verse defining blood through which life departs as blood.",
           "end": "g64",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "An impure-blood offering ruling is offered as evidence that liquids can become impure.",
+          "en": "If impure blood is sprinkled inadvertently the offering is accepted; if deliberately, not accepted. Does this prove Torah-level liquid impurity?",
           "end": "g74",
           "start": "g65"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "It may involve rabbinic impurity and not Yosei ben Yoezer’s position.",
+          "en": "It may be a rabbinic rule under a tanna disagreeing with Yosei ben Yoezer.",
           "end": "g82",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The High Priest’s frontplate is said to atone for impure offering blood.",
+          "en": "The frontplate effects acceptance for blood, meat, and fat that became impure, inadvertently or intentionally, under compulsion or willingly, individually or communally.",
           "end": "g106",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "That too may involve rabbinic impurity.",
+          "en": "This too may reflect rabbinic impurity under a tanna disagreeing with Yosei ben Yoezer.",
           "end": "g113",
           "start": "g107"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A verse and its interpretation identify the frontplate’s atonement with impurity rather than piggul or leftover offerings.",
+          "en": "The frontplate bears the fault of impurity, not the disqualifying intentions described as piggul or notar, since impurity has a communal exception.",
           "end": "g158",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Does that establish impurity of offering blood?",
+          "en": "Does the impurity for which the frontplate effects acceptance include sacrificial blood?",
           "end": "g162",
           "start": "g159"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Pappa says it may instead mean impure handfuls of meal offerings.",
+          "en": "Rav Pappa responds that it may instead mean the impure handful of a meal offering.",
           "end": "g168",
           "start": "g163"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The priests’ answer to Haggai’s question begins another test of impurity transmission.",
+          "en": "Haggai asks the priests about a series of contacts involving food and liquids; they answer negatively. Rav's reaction follows on 17a.",
           "end": "g199",
           "start": "g169"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "e18966cb",
-      "version": 2
+      "version": 4
     },
     "17a": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
           "cat": "attack",
-          "en": "Rav calls the priests mistaken. The Gemara notes that if the question is only on Rav, he reads the exemption as referring to slaughterhouse liquids; altar liquids can still transmit impurity.",
+          "en": "Rav calls the priests mistaken, but his exemption covers slaughterhouse liquids only, not wine and oil of the altar; no contradiction follows.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav says the priests erred about fourth-degree sacred impurity; Shmuel says they answered a fifth-degree question correctly.",
+          "en": "Rav: Haggai asked about fourth-degree sacred food and priests erred. Shmuel: he asked about fifth-degree and they answered correctly.",
           "end": "g51",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Where does Shmuel find five links when the verse lists four foods?",
           "end": "g68",
           "start": "g52"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The garment’s corner touches another item, adding a link.",
+          "en": "Shmuel derives the additional stage from the wording 'in its corner': contact with something that touched the initial source.",
           "end": "g81",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The priests say a corpse-impure person touching these foods makes them impure.",
+          "en": "Haggai's next verse asks about contact involving corpse impurity; the priests answer that it becomes impure.",
           "end": "g99",
           "start": "g82"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "If Rav says they erred earlier, why did they answer correctly here?",
+          "en": "Under Shmuel both answers are correct; under Rav, why did priests err in the first case but not in the second?",
           "end": "g119",
           "start": "g100"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "They knew corpse impurity better than impurity from a creeping thing.",
+          "en": "Rav Nahman cites Rabba bar Avuh: they were proficient in corpse impurity, not creeping-animal impurity.",
           "end": "g135",
           "start": "g120"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Ravina instead distinguishes fourth from third degree.",
+          "en": "Ravina instead reads the first question as fourth-degree and the second as third-degree sacred impurity.",
           "end": "g141",
           "start": "g136"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Haggai’s later rebuke seems to say the priests’ work was impure.",
           "end": "g167",
           "start": "g142"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Shmuel can read this as an incredulous question.",
-          "end": "g176",
+          "en": "An initial answer proposes reading Haggai's statement as rhetorical incredulity.",
+          "end": "g170",
           "start": "g168"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "But the wording about all their deeds appears declarative.",
+          "end": "g176",
+          "start": "g171"
+        },
+        {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Another explanation makes the rebuke moral: their conduct counts as impure service.",
+          "en": "Mar Zutra, or Rav Ashi: their deeds were corrupt, so Scripture treats them as though they offered in impurity.",
           "end": "g192",
           "start": "g177"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav restricts the testimony to slaughterhouse liquids; Levi reads it as altar liquids.",
+          "en": "Rav transmits slaughterhouse liquids; Levi transmits altar liquids as the scope of Yosei ben Yoezer's testimony.",
           "end": "g203",
           "start": "g193"
         },
         {
-          "cat": "question",
-          "en": "Levi’s reading fits Shmuel’s limited purity, but must reject Rav’s total purity.",
-          "end": "g240",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "If Levi follows Shmuel, Haggai's second question can concern substances each touching an impure source, not serial transmission.",
+          "end": "g224",
           "start": "g204"
         },
         {
-          "cat": "question",
-          "en": "Shmuel’s Haggai reading fits Rav’s location distinction, but not Levi’s broader altar-liquid exemption.",
-          "end": "g292",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "If Levi follows Rav's absolute purity, how can altar wine and oil acquire impurity?",
+          "end": "g235",
+          "start": "g225"
+        },
+        {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Levi must accept Shmuel's distinction between acquiring and transmitting impurity.",
+          "end": "g240",
+          "start": "g236"
+        },
+        {
+          "arg": "a2",
+          "cat": "defense",
+          "en": "Shmuel's fifth-degree reading works if altar liquids transmit impurity under Rav's narrower scope.",
+          "end": "g266",
           "start": "g241"
         },
         {
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Under Levi's altar-liquid exemption, even lower degrees cannot transmit; why specifically ask about a fifth degree?",
+          "end": "g287",
+          "start": "g267"
+        },
+        {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Shmuel must follow Rav's narrower slaughterhouse category.",
+          "end": "g292",
+          "start": "g288"
+        },
+        {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A baraita names blood, wine, oil, and water as altar liquids and distinguishes where they became impure.",
+          "en": "The baraita supporting Levi includes blood, wine, oil, and water: impurity acquired inside does not transmit outside; impurity acquired outside persists inside.",
           "end": "g318",
           "start": "g293"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Yehoshua ben Levi says altar liquids are pure only in their place.",
           "end": "g339",
           "start": "g319"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "“In their place” may concern where impurity was acquired, not where the liquids later stand.",
+          "en": "The answer limits the exemption to impurity acquired in the Temple, even if the liquids subsequently leave.",
           "end": "g356",
           "start": "g340"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A baraita supports Rav’s narrower list of slaughterhouse blood and water.",
+          "en": "The baraita supporting Rav names slaughterhouse blood and water as pure whether contaminated in vessels or on the ground.",
           "end": "g370",
           "start": "g357"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "261e3527",
-      "version": 2
+      "version": 4
     },
     "17b": {
+      "argSource": "Preserved latest-main argument metadata except expressly reviewed splits or group corrections.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabban Shimon’s baraita calls the liquids impure in vessels and pure when on the ground. The Gemara proceeds to ask what basis and scope this distinction has.",
+          "en": "Rabbi Shimon distinguishes liquids in a vessel as impure and those on the ground as pure.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Pappa calls the slaughterhouse exemption a received tradition even if liquid impurity is Torah law.",
+          "en": "Rav Pappa proposes that even if liquid impurity is Torah law, slaughterhouse purity is a received Sinaitic rule.",
           "end": "g19",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Then Rabbi Elazar could not infer a general liquid rule from that special tradition.",
+          "en": "Rav Huna son of Rav Natan objects that Rabbi Eliezer could not derive a general liquid rule from a special received tradition.",
           "end": "g56",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rabbi Shimon’s vessel-versus-ground distinction also conflicts with an unqualified tradition.",
+          "en": "Ravina challenges Rav Pappa's proposal before Rav Ashi: Rabbi Shimon believes in Torah food transmission, but differentiates vessel from ground. Difficulty remains.",
           "end": "g94",
           "start": "g57"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rav Pappa limits the ground exemption to water of at least a quarter-log.",
+          "en": "Rav Pappa limits ground-water purity to a quarter-log suitable for immersing small implements; blood or smaller water quantities remain outside that exemption.",
           "end": "g125",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Does Rabbi Yehuda’s “impure for all” mean liquids contaminate vessels by Torah law?",
+          "en": "Does Rabbi Yehuda's ruling deeming all doubtful recipients impure mean liquids transmit to vessels under Torah law?",
           "end": "g142",
           "start": "g126"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A vessel mishna distinguishes contamination by liquids from contamination by a creeping thing.",
-          "end": "g183",
+          "en": "A mishna rules that internal impurity contaminates the exterior, but exterior impurity need not contaminate the interior.",
+          "end": "g163",
           "start": "g143"
         },
         {
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rabbi Yehuda limits this asymmetry to liquid contamination; direct creeping-animal contamination affects both surfaces from either.",
+          "end": "g183",
+          "start": "g164"
+        },
+        {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A Torah-level rule would not distinguish the two sources.",
+          "en": "If liquid transmission to vessels were Torah law, why would it differ from direct creeping-animal contamination?",
           "end": "g201",
           "start": "g184"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Shmuel says Rabbi Yehuda retracted the earlier view.",
+          "en": "Rav Yehuda cites Shmuel: Rabbi Yehuda retracted his earlier ruling.",
           "end": "g210",
           "start": "g202"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Ravina instead distinguishes liquids contaminated by hands from those contaminated by a creeping thing.",
+          "en": "Ravina proposes instead distinguishing liquid contaminated through hands from liquid contaminated by a creeping animal.",
           "end": "g225",
           "start": "g211"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "The mishna should then distinguish those liquids directly; retraction fits its wording better.",
-          "end": "g265",
+          "en": "If so, the mishna should distinguish the two liquid sources directly rather than contrast liquids with creeping animals.",
+          "end": "g257",
           "start": "g226"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Shmuel's retraction explanation is therefore accepted.",
+          "end": "g265",
+          "start": "g258"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
-          "en": "Did Rabbi Yehuda retract only for vessels or also for foods?",
+          "en": "Did Rabbi Yehuda retract only Torah-level liquid transmission to vessels, or also to food as Rabbi Meir holds?",
           "end": "g286",
           "start": "g266"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A red-heifer-water case is introduced to decide the question.",
+          "en": "Rav Nahman bar Yitzhak cites the mishna about a cow drinking purification water; Rabbi Yehuda's position follows on 18a.",
           "end": "g302",
           "start": "g287"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent AI source-based review of Vilna Pesachim, with Rashi, Tosafot and Davidson witnesses. Reader source https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json. Awaiting human editorial review; original attributed editions unchanged.",
       "status": "draft",
       "textHash": "831bb251",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
