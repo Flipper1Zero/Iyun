@@ -1,6 +1,7 @@
 {
   "dapim": {
     "42a": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
           "cat": "answer",
@@ -9,1124 +10,1315 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Huna ate thirteen rolls, each the size of a roll where three make a kav, without saying full Grace afterward.",
           "end": "g13",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rav Nahman takes what others use as a set meal as the standard requiring Grace, not whether this individual diner actually felt full.",
+          "en": "Rav Nahman calls this substantial eating a meal; the standard is what other people normally establish as a meal.",
           "end": "g26",
           "start": "g14"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "At a wedding, Rav Yehuda questions the bread blessing said over dessert pastry.",
+          "en": "At his son's wedding in Rav Yehuda bar Haviva's house, Rav Yehuda questions hamotzi over pat haba'a bekisnin.",
           "end": "g61",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "They cite Rabbi Mona in Rabbi Yehuda's name and report Shmuel ruled with him. Rav Yehuda replies that Shmuel's transmitted ruling was the reverse.",
+          "en": "They cite Rabbi Mona in Rabbi Yehuda's name and transmit Shmuel as ruling like him.",
           "end": "g82",
           "start": "g62"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav Yehuda corrects the report: Shmuel did not rule like R. Mona.",
           "end": "g89",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "They cite Rav Yehuda's own report in Shmuel's name that the rolls qualify for an eruv and receive hamotzi.",
           "end": "g103",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "That applies when a meal is based on them.",
+          "en": "Hamotzi applies when making a meal of those rolls; otherwise that bread blessing does not apply.",
           "end": "g115",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Pappa eats food served after the meal is said to be finished.",
           "end": "g136",
           "start": "g116"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why does he not treat the meal as ended?",
           "end": "g145",
           "start": "g137"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The relevant threshold is removal of the table.",
           "end": "g149",
           "start": "g146"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "After a table is removed at the Exilarch’s house, Rava eats more but R. Zeira does not.",
           "end": "g172",
           "start": "g150"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "R. Zeira asks why Rava eats after table removal.",
           "end": "g180",
           "start": "g173"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The guests still depend on the Exilarch’s continuing table.",
           "end": "g186",
           "start": "g181"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav makes the customary oil after eating determine completion for those accustomed to it; Rav Ashi cites Rav Kahana's academy as such a case.",
+          "en": "Rav says accustomed oil-anointing can postpone meal completion; Rav Ashi records Rav Kahana applying this to himself and colleagues.",
           "end": "g209",
           "start": "g187"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The final rule follows Rabbi Hiyya bar Ashi citing Rav: slaughter directly after laying hands, prayer directly after redemption, and Grace directly after washing at the end of the meal.",
+          "en": "The ruling rejects those thresholds: Rav's three immediate sequences are laying hands then slaughter, redemption then prayer, final handwashing then Grace.",
           "end": "g237",
           "start": "g210"
         },
         {
+          "arg": "a8",
           "cat": "proof",
-          "en": "Abaye adds that blessing follows upon association with Torah scholars, illustrating it through the blessings Laban attributed to Jacob and the Egyptian household received through Joseph.",
+          "en": "Abaye adds that association with Torah scholars brings blessing, citing Laban through Jacob and the Egyptian household through Joseph.",
           "end": "g267",
           "start": "g238"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "The mishna says a blessing over wine before a meal covers wine afterward.",
+          "en": "Pre-meal wine blessing covers after-meal wine; Rashi places both before Grace in this Mishnah.",
           "end": "g277",
           "start": "g268"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The same applies to appetizers before and after.",
           "end": "g287",
           "start": "g278"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Bread covers appetizers, but appetizers do not cover bread.",
+          "en": "Bread's blessing exempts parperet; parperet does not exempt bread. Rashi and Tosafot differ in identifying parperet.",
           "end": "g299",
           "start": "g288"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "Beit Shammai say appetizers do not even cover a cooked dish.",
+          "en": "Beit Shammai say 'not even cooked dish'; which preceding clause they dispute remains unresolved on 42b.",
           "end": "g304",
           "start": "g300"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Individuals bless separately while sitting; a reclined group can be covered by one.",
           "end": "g314",
           "start": "g305"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "1f276a49",
-      "version": 2
+      "version": 4
     },
     "42b": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Mishnah has each diner bless over wine brought while eating, but one bless for everyone when wine is brought after the meal.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The wine blesser also blesses the incense brought after the meal.",
+          "en": "The person who blessed the wine also blesses incense, even though Rashi explains it arrives after Grace.",
           "end": "g26",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabba bar bar Hana cites Rabbi Yohanan: pre-meal wine can cover the later wine on Shabbat or festivals, when drinking is planned, but ordinarily each separately intended cup requires a blessing.",
+          "en": "Rabba bar bar Hana cites Rabbi Yohanan: pre-meal wine covers later wine when planned on Shabbat or festivals, unlike ordinary weekdays.",
           "end": "g55",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabba bar Mari cites Rabbi Yehoshua ben Levi for the same plan-dependent principle including a bathhouse visit or bloodletting as well as Shabbat and festivals.",
+          "en": "Rabba bar Mari cites Rabbi Yehoshua ben Levi, adding bathhouse and bloodletting occasions when drinking is planned.",
           "end": "g94",
           "start": "g56"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rava blesses before and after a weekday meal, and Rabba bar Mari approves.",
+          "en": "Rabba bar Mari observes Rava's separate weekday pre-meal and after-meal wine blessings, approving in Rabbi Yehoshua ben Levi's name.",
           "end": "g114",
           "start": "g95"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye blesses each cup on a festival, prompting a challenge from that rule.",
           "end": "g134",
           "start": "g115"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye says that he kept deciding anew; he had not initially intended to drink the later cups.",
           "end": "g137",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Do the blessings carry over only when both cups are drunk to drink, or can a cup for moistening the food also cover the cup drunk afterward for itself?",
+          "en": "Does the mid-meal wine drunk to moisten food exempt the after-meal wine drunk independently, as pre-meal wine does?",
           "end": "g179",
           "start": "g138"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav and Rav Nahman say mid-meal wine covers the after-meal cup. Rav Kahana, Rav Sheshet, Rav Huna, Rav Yehuda and the other students of Rav say it does not.",
+          "en": "Rav and Rav Nahman say it exempts; Rav Kahana, Rav Sheshet, Rav Huna, Rav Yehuda and Rav's students disagree.",
           "end": "g206",
           "start": "g180"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rava cites the mishna’s separate blessing over wine after the meal.",
           "end": "g225",
           "start": "g207"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav Nahman separates the cases: if wine was not brought during the meal but only afterward, one person blesses for all.",
           "end": "g241",
           "start": "g226"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna’s rules on bread, appetizers, and Beit Shammai are restated.",
           "end": "g259",
           "start": "g242"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Does Beit Shammai dispute the first or last clause?",
           "end": "g268",
           "start": "g260"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Perhaps they deny that bread covers even cooked food.",
+          "en": "First possibility: Beit Shammai deny that bread exempts parperet, and even deny its exempting cooked dishes.",
           "end": "g297",
           "start": "g269"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Or perhaps they deny that an appetizer covers cooked food.",
+          "en": "Second possibility: Beit Shammai deny that parperet exempts even cooked dishes, not merely bread.",
           "end": "g326",
           "start": "g298"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The dilemma remains unresolved.",
           "end": "g327",
           "start": "g327"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The mishna seems to require reclining before one blesses for all.",
           "end": "g338",
           "start": "g328"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "A baraita lets one bless for a seated group, even with separate loaves.",
+          "en": "A baraita allows one blessing when travelers sit to eat together, even from separate loaves, though they did not recline.",
           "end": "g369",
           "start": "g339"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rav Nahman bar Yitzhak says advance agreement to eat bread in a specified place can qualify as an established group without physical reclining.",
           "end": "g381",
           "start": "g370"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "After Rav’s funeral, his students arrange a meal by the river.",
+          "en": "Returning from Rav's burial, the students agree to eat by the Danak River, then face a question about their gathering.",
           "end": "g399",
           "start": "g382"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "They cannot decide whether arranging the meal together counts like reclining.",
           "end": "g423",
           "start": "g400"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Adda bar Ahava stands up in the story; his new tear and lament, rather than the answer to the question, follow on 43a.",
+          "en": "Rav Adda bar Ahava stands; his second tear and lament continue on 43a.",
           "end": "g428",
           "start": "g424"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "33af1163",
-      "version": 3
+      "version": 5
     },
     "43a": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Adda bar Ahava turns the existing tear to the back and tears again, lamenting that with Rav dead they still had not mastered the meal blessings.",
+          "en": "Rav Adda turns his earlier mourning tear behind him, tears again, and laments their unresolved meal-blessing rule after Rav's death.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "An elder resolves their doubt: agreeing on a place to eat counts as reclining.",
           "end": "g32",
           "start": "g14"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "In the first report Rav says reclining is necessary for a shared blessing on bread, not for wine; Rabbi Yohanan says wine needs it too.",
+          "en": "First version: Rav requires reclining for shared bread blessings, not wine; Rabbi Yohanan requires it for wine too.",
           "end": "g56",
           "start": "g33"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "In a second report Rav says reclining is effective for bread but not for wine; Rabbi Yohanan says it is effective for wine too.",
+          "en": "Second version: Rav accepts reclining as effective only for bread; Rabbi Yohanan also accepts it for wine.",
           "end": "g82",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A Tosefta has guests bless wine separately before reclining and together afterward.",
+          "en": "Guests wash one hand and bless wine individually while waiting, then recline, wash both hands, and share a new wine blessing.",
           "end": "g147",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The first version of Rav conflicts with the separate blessings before reclining.",
           "end": "g164",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The waiting guests plan to move; their initial sitting is not a settled wine gathering.",
           "end": "g168",
           "start": "g165"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The second version of Rav conflicts with the joint wine blessing after reclining.",
           "end": "g187",
           "start": "g169"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Here the group reclines for bread, which also fixes their gathering with respect to wine; this answers the objection to the second version of Rav.",
+          "en": "Reclining establishes the bread gathering and consequently also establishes it for wine.",
           "end": "g199",
           "start": "g188"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why does each diner bless wine during the meal, but one blesses for all afterward?",
           "end": "g226",
           "start": "g200"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Ben Zoma says the diners' throats are occupied while eating; they cannot all attend and respond to one blessing as they could after the meal.",
+          "en": "Ben Zoma says the diners' throats are occupied; Rashi explains their attention is on swallowing, not the blesser.",
           "end": "g233",
           "start": "g227"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why does the wine blesser also bless incense if another diner outranks him?",
+          "en": "Why does the previous blesser also bless incense although another diner may outrank him?",
           "end": "g248",
           "start": "g234"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "He washed first after the meal.",
           "end": "g254",
           "start": "g249"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rav Hiyya bar Ashi cites Rav: the first to wash at the end of the meal is appointed to recite Grace.",
           "end": "g271",
           "start": "g255"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Rabbi asks Rav to wash, and R. Hiyya explains this assigns him Grace.",
+          "en": "Rabbi tells Rav to wash. Rabbi Hiyya sees Rav trembling and explains the instruction appoints him to recite Grace.",
           "end": "g299",
           "start": "g272"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Zeira cites Rava bar Yirmeya: bless over the fragrance when the rising column of smoke first appears.",
           "end": "g312",
           "start": "g300"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "But the fragrance has not yet been smelled.",
           "end": "g322",
           "start": "g313"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Like bread, the blessing may precede enjoyment when one intends to enjoy it.",
           "end": "g340",
           "start": "g323"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rabbi Hiyya son of Abba bar Nahmani cites Rav Hisda in Rav's name, alternatively in Ze'iri's name: fragrant woods for incenses, except animal musk which takes minei vesamim. The baraita below refutes the generalization.",
+          "en": "Rabbi Hiyya son of Abba bar Nahmani cites Rav Hisda in Rav's or Zeiri's name: fragrant woods blessing, except animal musk.",
           "end": "g376",
           "start": "g341"
         },
         {
+          "arg": "a6",
           "cat": "attack",
-          "en": "A baraita restricts that blessing to balsam and myrtle, refuting the broad rule.",
+          "en": "A baraita restricts the wood-spice blessing to balsam, myrtle and comparable fragrant wood; it refutes the incense generalization in this edition.",
           "end": "g398",
           "start": "g377"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Rav Hisda asks which blessing applies to balsam oil.",
           "end": "g410",
           "start": "g399"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Yehuda says “Creator of the oil of our land.”",
           "end": "g418",
           "start": "g411"
         },
         {
+          "arg": "a7",
           "cat": "question",
-          "en": "Rav Hisda says to set Rabbi Yehuda's personal affinity for the Land of Israel aside and asks what formula applies generally.",
+          "en": "Rav Hisda distinguishes Rav Yehuda's love of Israel from a generally applicable balsam-oil blessing.",
           "end": "g430",
           "start": "g419"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "R. Yohanan says “Creator of fragrant oil.”",
           "end": "g438",
           "start": "g431"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "R. Adda allows the tree-spice blessing on costus but not infused oil.",
+          "en": "Rav Adda bar Ahava gives the wood-spice blessing for costus but not infused oil.",
           "end": "g454",
           "start": "g439"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Rav Kahana includes infused oil but excludes oil with ground spices.",
           "end": "g464",
           "start": "g455"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "The Nehardeans include even oil with ground spices.",
           "end": "g469",
           "start": "g465"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "44179877",
-      "version": 2
+      "version": 4
     },
     "43b": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Giddel transmits Rav's ruling on simlak, rendered jasmine by the aligned English: borei atzei vesamim.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Hananel cites Rav applying the same blessing to halfei deyama, identified as a seaside aromatic in the witness.",
+          "en": "Rav Hananel cites Rav on halfei deyama, an aromatic identified by Rashi as spikenard: borei atzei vesamim.",
           "end": "g24",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Flax stalks are called “trees” in Joshua.",
           "end": "g38",
           "start": "g25"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The reading transmitted under Rav Mesharshiya gives garden narcissus atzei vesamim and wild narcissus isvei vesamim.",
           "end": "g53",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Violets take the herb-spice blessing.",
           "end": "g63",
           "start": "g54"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Citron or quince fragrance takes the fruit-fragrance blessing.",
           "end": "g78",
           "start": "g64"
         },
         {
+          "arg": "a12",
           "cat": "statement",
-          "en": "A blessing is said on blossoming trees seen in Nisan.",
+          "en": "Rav Yehuda describes the blessing for trees blossoming in Nisan, praising creation's beauty and benefit to people.",
           "end": "g106",
           "start": "g79"
         },
         {
+          "arg": "a13",
           "cat": "proof",
           "en": "Rav Zutra bar Tovya cites Rav's derivation from Psalm 150: scent is enjoyed by the soul without bodily enjoyment.",
           "end": "g138",
           "start": "g107"
         },
         {
+          "arg": "a14",
           "cat": "proof",
-          "en": "Hosea describes Israel’s young men as fragrant like Lebanon.",
+          "en": "Rav Zutra bar Tovya cites Rav: Israel's young men will in future give fragrance like Lebanon, as Hosea describes.",
           "end": "g164",
           "start": "g139"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "God makes each person’s work pleasing to him, as Ecclesiastes suggests.",
           "end": "g190",
           "start": "g165"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A proverb about a pig and a palm heart illustrates differing tastes.",
           "end": "g204",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "A torch counts like two travelers and moonlight like three on a dark path.",
+          "en": "Rav Zutra bar Tovya cites Rav's aggadic comparison: a torch counts as two travelers, moonlight as three.",
           "end": "g215",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Do those counts include the traveler?",
           "end": "g227",
           "start": "g216"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The aggadic count includes the walker: if moonlight counted as three in addition to the person it would unnecessarily total four on these premises.",
+          "en": "The reasoning assumes traditional spirit lore: moonlight's count includes the walker, and therefore so does the torch's count.",
           "end": "g268",
           "start": "g228"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The saying is transmitted through Rav Zutra bar Tovya in Rav's name, or Rav Hana bar Bizna in Rabbi Shimon Hasida's name, or Rabbi Yohanan in Rabbi Shimon ben Yohai's name. Tamar is then cited for preferring mortal danger to public humiliation of another.",
-          "end": "g309",
+          "en": "Rav Zutra bar Tovya cites Rav; alternatively Rav Hana bar Bizna cites Rabbi Shimon Hasida, or Rabbi Yohanan cites Rabbi Shimon ben Yohai.",
+          "end": "g296",
           "start": "g269"
         },
         {
+          "arg": "a5",
+          "cat": "statement",
+          "en": "The aggadic comparison with mortal peril emphasizes the gravity of publicly humiliating another person.",
+          "end": "g309",
+          "start": "g297"
+        },
+        {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Tamar avoids publicly identifying Judah while facing punishment.",
+          "en": "Tamar is offered as its example: she does not explicitly identify Judah despite facing mortal danger.",
           "end": "g318",
           "start": "g310"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Beit Shammai bless scented oil before myrtle; Beit Hillel reverse the order.",
           "end": "g341",
           "start": "g319"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rabban Gamliel favors oil because it serves for scent and anointing.",
           "end": "g356",
           "start": "g342"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "R. Yohanan rules like Rabban Gamliel’s decision.",
           "end": "g361",
           "start": "g357"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Pappa nevertheless blesses myrtle before oil.",
           "end": "g383",
           "start": "g362"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "His host asks why he does not follow that decision.",
           "end": "g392",
           "start": "g384"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav Pappa attributes a contrary ruling to Rava.",
           "end": "g399",
           "start": "g393"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "The narrator rejects Rav Pappa's attribution and understands it as a way of extricating himself from the question.",
           "end": "g405",
           "start": "g400"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Beit Shammai hold oil in the right hand and bless it before wine.",
           "end": "g425",
           "start": "g406"
         },
         {
+          "arg": "a8",
           "cat": "attack",
           "en": "Beit Hillel instead hold wine in the right hand and bless it first.",
           "end": "g441",
           "start": "g426"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "The perfumed oil is rubbed on the attendant or a wall if the attendant is a scholar.",
+          "en": "Oil is wiped on the attendant's head, or the wall if he is a scholar, to avoid public perfuming.",
           "end": "g458",
           "start": "g442"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "The baraita lists six behaviors thought unbecoming a scholar and a variant adds large strides and an erect gait; the Gemara qualifies each case below.",
           "end": "g505",
           "start": "g459"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "The concern about perfume in the market applies where men are suspected of sex with men.",
+          "en": "Rabbi Abba cites Rabbi Yohanan limiting the perfume concern to places where male same-sex conduct is suspected.",
           "end": "g525",
           "start": "g506"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "The concern chiefly applies to perfumed clothes; authorities differ about hair.",
+          "en": "Rav Sheshet limits this concern to clothes because sweat removes body scent; Rav Pappa's view on hair has two versions.",
           "end": "g547",
           "start": "g526"
         },
         {
+          "arg": "a15",
           "cat": "statement",
           "en": "Walking alone at night raises suspicion unless the scholar has a known study appointment.",
           "end": "g569",
           "start": "g548"
         },
         {
+          "arg": "a16",
           "cat": "statement",
           "en": "A teaching regards patched shoes as unbecoming.",
           "end": "g591",
           "start": "g570"
         },
         {
+          "arg": "a16",
           "cat": "attack",
           "en": "But R. Hiyya bar Abba himself wore patched shoes.",
           "end": "g598",
           "start": "g592"
         },
         {
+          "arg": "a16",
           "cat": "defense",
-          "en": "Mar Zutra son of Rav Nahman limits the footwear concern to a patch atop a patch on the upper, outdoors, in summer; it does not cover the sole, indoors or the rainy season.",
+          "en": "Mar Zutra limits the concern to doubled patches on the shoe upper, outdoors in summer, excluding soles, home and rainy season.",
           "end": "g638",
           "start": "g599"
         },
         {
+          "arg": "a17",
           "cat": "statement",
-          "en": "Public conversation with a woman can raise suspicion even when she is a relative.",
+          "en": "Rav Hisda and a baraita explain the historical public-conversation concern applies even to relatives people might not recognize.",
           "end": "g666",
           "start": "g639"
         },
         {
+          "arg": "a18",
           "cat": "answer",
           "en": "Eating with the unlearned may draw the scholar after their conduct.",
           "end": "g678",
           "start": "g667"
         },
         {
+          "arg": "a19",
           "cat": "answer",
           "en": "Arriving last at the study hall may make him seem negligent.",
           "end": "g687",
           "start": "g679"
         },
         {
+          "arg": "a11",
           "cat": "statement",
-          "en": "The text records an ancient claim connecting a large stride to loss of one five-hundredth of eyesight, then mentions Friday-night Kiddush as its remedy.",
+          "en": "An alternate teaching describes harm to eyesight from overlong strides as an ancient claim.",
           "end": "g704",
           "start": "g688"
         },
         {
+          "arg": "a11",
           "cat": "answer",
-          "en": "The Shabbat-eve kiddush wine is given as a remedy.",
+          "en": "The passage cites Friday-night Kiddush as a traditional remedy, not a medical recommendation.",
           "end": "g710",
           "start": "g705"
         },
         {
+          "arg": "a20",
           "cat": "proof",
-          "en": "An upright gait is likened to crowding God’s presence, which fills the earth.",
+          "en": "The passage likens walking arrogantly upright to encroaching upon the Divine Presence, citing Isaiah.",
           "end": "g734",
           "start": "g711"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "71f4ee3c",
-      "version": 3
+      "version": 5
     },
     "44a": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna says a blessing over primary salted food exempts secondary bread.",
           "end": "m14",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "In general, blessing the primary food covers what accompanies it.",
           "end": "m27",
           "start": "m15"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "When would salted food be primary to bread?",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Aha son of Rav Avira cites Rav Ashi: the case occurs among people eating Genosar fruit, where bread can be secondary to the salted accompaniment.",
+          "en": "Rav Aha son of Rav Avira cites Rav Ashi: this concerns Genosar fruit eaters, with salted food primary and bread secondary.",
           "end": "g20",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabba bar bar Hana gives the reported quantities under both group sizes: a hundred people each bring ten, or ten each bring a hundred.",
+          "en": "Rabba bar bar Hana reports followers bringing Rabbi Yohanan a thousand Genosar fruits in total; each hundred fit a three-seah basket.",
           "end": "g68",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The Gemara corrects the word in the reported oath from ziyuna to mezona; Rabbi Yohanan did not deny having tasted sustenance in every sense.",
+          "en": "Correct the oath from 'nothing edible' to 'nothing satisfying'; Rashi distinguishes ziyuna from mezona.",
           "end": "g77",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The separate excess narratives concern Rabbi Abbahu, Rabbis Ami and Asi, and Reish Lakish. Rabbi Yohanan alerts the Nasi's household in the last story.",
+          "en": "The aggadic stories describe excess fruit consumption by Rabbi Abbahu, Rabbis Ami and Asi, and Reish Lakish, retrieved by the Nasi's men.",
           "end": "g117",
           "start": "g78"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Rav Dimi describes a royal city supplying vast amounts of salted fish to fig pickers.",
+          "en": "Rav Dimi recounts King Yannai's city supplying six hundred thousand bowls of salted fish weekly for fig workers.",
           "end": "g141",
           "start": "g118"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Ravin describes a royal tree yielding many pigeons.",
+          "en": "Ravin recounts King Yannai's tree yielding forty seah of fledglings from three monthly collections.",
           "end": "g162",
           "start": "g142"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "R. Yitzhak recounts eighty priestly sibling pairs in Gufnit, unmatched in Babylonia.",
+          "en": "Rabbi Yitzhak reports eighty priestly brother pairs married to priestly sister pairs; Rav Hisda's daughters' marriages lacked priestly husbands.",
           "end": "g213",
           "start": "g163"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Rav says a meal without salt is not a meal.",
           "end": "g222",
           "start": "g214"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "R. Yoḥanan says the same of a meal without something sharp to eat.",
+          "en": "Rabbi Hiyya bar Abba cites Rabbi Yohanan: a meal without sarif, explained by Rashi as broth-rich stew, is not a meal.",
           "end": "g236",
           "start": "g223"
         },
         {
+          "arg": "a10",
           "cat": "statement",
-          "en": "Rabban Gamliel requires full Grace after seven-species fruit; the Rabbis require one abridged blessing.",
+          "en": "Rabban Gamliel requires three after-blessings for grapes, figs or pomegranates; the Rabbis require one abridged blessing.",
           "end": "g252",
           "start": "g237"
         },
         {
+          "arg": "a10",
           "cat": "attack",
           "en": "Rabbi Akiva extends full Grace even to cooked vegetables when they actually serve as the meal.",
           "end": "g263",
           "start": "g253"
         },
         {
+          "arg": "a10",
           "cat": "statement",
-          "en": "The mishna disputes which blessing is said when drinking water for thirst.",
+          "en": "For water drunk from thirst, the first tanna says shehakol; Rabbi Tarfon says borei nefashot.",
           "end": "g277",
           "start": "g264"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why does Rabban Gamliel require three blessings?",
           "end": "g280",
           "start": "g278"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The verses place the seven species, bread, and blessing in one passage.",
           "end": "g307",
           "start": "g281"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The Rabbis say a repeated “land” separates the bread rule from the fruit list.",
           "end": "g311",
           "start": "g308"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Rabban Gamliel also gives the extra reference to the land a role: he uses it to exclude chewing unprocessed wheat.",
+          "en": "Rabban Gamliel uses the repeated 'land' to exclude raw chewed wheat from the three-blessing rule.",
           "end": "g323",
           "start": "g312"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Yaakov bar Idi cites Rabbi Hanina: grain foods here take mezonot beforehand and an abridged threefold blessing afterward.",
+          "en": "Rabbi Yaakov bar Idi cites Rabbi Hanina: prepared five-grain dishes take mezonot and one abridged after-blessing.",
           "end": "g342",
           "start": "g324"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabba bar Mari cites Rabbi Yehoshua ben Levi regarding the relevant tree fruit from the seven species.",
+          "en": "Rabba bar Mari cites Rabbi Yehoshua ben Levi: seven-species fruit other than grain takes ha-etz and one abridged after-blessing.",
           "end": "g361",
           "start": "g343"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Abaye asks for the wording of that abridged blessing.",
           "end": "g371",
           "start": "g362"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rav Dimi recites its fruit formula, praising the land and praying for Jerusalem.",
+          "en": "Rav Dimi gives the tree-fruit formula: tree, fruit, field produce, land's goodness, mercy for Israel and rebuilding Jerusalem.",
           "end": "g421",
           "start": "g372"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "For the five grains, the wording begins “for nourishment” and ends “for the land and nourishment.”",
           "end": "g436",
           "start": "g422"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "How should the fruit blessing conclude?",
           "end": "g439",
           "start": "g437"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Rav Dimi cites Rav’s New Moon formula as a precedent for naming two themes.",
           "end": "g452",
           "start": "g440"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "How should the fruit blessing conclude here?",
           "end": "g454",
           "start": "g453"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Hisda and R. Yohanan differ between “its fruits” and “the fruits.”",
           "end": "g468",
           "start": "g455"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rav Amram assigns different formulas to Babylonia and Israel.",
           "end": "g476",
           "start": "g469"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Rav Nahman bar Yitzhak's objection prompts the swap: it is those eating the land's fruits in Israel who say 'its fruits,' not the Babylonians.",
           "end": "g487",
           "start": "g477"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Reverse the attributions: Israel says “its fruits”; Babylonia says “the fruits.”",
+          "en": "The attributions reverse: Rav Hisda says 'the fruits'; Rabbi Yohanan says 'its fruits,' corresponding to Babylonian and Land of Israel contexts.",
           "end": "g501",
           "start": "g488"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "3736ad62",
-      "version": 3
+      "version": 5
     },
     "44b": {
+      "argSource": "annotations/berakhot.json on pinned FETCH_HEAD",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Yitzhak bar Avdimi reports 'our master': borei nefashot after eggs and meat, but not after vegetables.",
+          "en": "Rav Yitzhak bar Avdimi reports eggs and meat require shehakol beforehand and borei nefashot afterward, but excludes vegetables from the after-blessing.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "R. Yitzhak extends it to vegetables, but not water.",
           "end": "g30",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Pappa extends the after-blessing even to water.",
           "end": "g35",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mar Zutra follows Rav Yitzhak bar Avdimi, Rav Shimi bar Ashi follows Rabbi Yitzhak, and Rav Ashi says that when he recalls it he acts in accordance with all of them.",
+          "en": "Mar Zutra follows Rav Yitzhak bar Avdimi, Rav Shimi bar Ashi follows Rabbi Yitzhak; Rav Ashi includes water when he remembers.",
           "end": "g62",
           "start": "g36"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The mishna distinguishes foods needing both blessings from items needing only a prior blessing.",
           "end": "g78",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The earlier opinions can read the exception as vegetables or water.",
           "end": "g89",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What remains excluded according to Rav Pappa?",
           "end": "g94",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The exception refers to commandments.",
           "end": "g96",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "The Western Jews' practice of blessing 'to keep His laws' after removing tefillin means commandments in general are not the universal exception for them; fragrance supplies a case.",
+          "en": "Western practice blesses after removing tefillin, so what exception remains for those who follow it?",
           "end": "g107",
           "start": "g97"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Fragrances need a blessing before smelling, but none afterward.",
           "end": "g109",
           "start": "g108"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Hebrew transmits Rabbi Yannai in Rav's name, followed by reports from Ravin and Rav Dimi with differing food comparisons. These quantities are traditional claims, not modern health findings.",
+          "en": "Rabbi Yannai cites Rav in Vilna; Ravin and Rav Dimi compare egg preparations to flour. These are historical nutritional claims.",
           "end": "g148",
           "start": "g110"
         },
         {
+          "arg": "a11",
           "cat": "question",
           "en": "Can boiled vegetables really serve as a whole meal, as R. Akiva says?",
           "end": "g159",
           "start": "g149"
         },
         {
+          "arg": "a11",
           "cat": "answer",
           "en": "Rav Ashi identifies a nourishing cabbage stalk.",
           "end": "g165",
           "start": "g160"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The baraita preserves ancient comparisons about spleen or similar organ meat, leeks or beans, raw produce, immature creatures and foods regarded as nourishing or restorative.",
+          "en": "The baraita records historical claims about spleen, leeks, raw vegetables, immature animals, whole creatures, meat near vital organs, cabbage, beet and turnip.",
           "end": "g206",
           "start": "g166"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "How can one gain the benefit of spleen without harming the intestines?",
+          "en": "The text asks how to obtain the alleged benefit of spleen without intestinal harm.",
           "end": "g216",
           "start": "g207"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Chew the spleen and discard it.",
+          "en": "The historical response is to chew and discard it.",
           "end": "g218",
           "start": "g217"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "The Hebrew here reads leeks; the aligned English says horse-beans. The proposed way to take them is well cooked and swallowed.",
+          "en": "How would one obtain the alleged intestinal benefit of leeks without harm to teeth?",
           "end": "g226",
           "start": "g219"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Boil leeks and swallow them.",
+          "en": "The text's response is to boil and swallow them.",
           "end": "g228",
           "start": "g227"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "The warning about raw vegetables concerns the first meal after bloodletting.",
           "end": "g239",
           "start": "g229"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "R. Yitzhak forbids speaking with one who ate vegetables before four hours.",
+          "en": "Rabbi Yitzhak forbids speaking with someone who ate vegetables before the fourth hour of the day, citing odor.",
           "end": "g250",
           "start": "g240"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The reason is the smell.",
           "end": "g254",
           "start": "g251"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "R. Yitzhak also forbids eating raw vegetables before four hours.",
+          "en": "Rabbi Yitzhak's separate statement prohibits eating raw vegetables before the fourth hour of the day.",
           "end": "g264",
           "start": "g255"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Ameimar and Rav Ashi eat early raw vegetables; Mar Zutra abstains.",
           "end": "g286",
           "start": "g265"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "They challenge his abstention: if the problem is odor, why can he speak with them?",
           "end": "g310",
           "start": "g287"
         },
         {
+          "arg": "a7",
           "cat": "defense",
           "en": "Mar Zutra follows the separate rule forbidding the eating itself.",
           "end": "g327",
           "start": "g311"
         },
         {
+          "arg": "a13",
           "cat": "statement",
-          "en": "Rav Hisda applies the warning about small animals to a goat below one-quarter growth.",
+          "en": "Rav Hisda qualifies the ancient claim about immature animals: even a valuable kid, but not one reaching one-quarter mature size.",
           "end": "g350",
           "start": "g328"
         },
         {
+          "arg": "a14",
           "cat": "statement",
           "en": "Rav Pappa includes even fully grown small marsh fish among restorative creatures.",
           "end": "g361",
           "start": "g351"
         },
         {
+          "arg": "a15",
           "cat": "statement",
           "en": "Rav Aha identifies the neck as restorative; Rava seeks meat near the slaughter site.",
           "end": "g388",
           "start": "g362"
         },
         {
+          "arg": "a16",
           "cat": "question",
           "en": "Does the teaching imply cabbage nourishes but does not heal?",
           "end": "g397",
           "start": "g389"
         },
         {
+          "arg": "a16",
           "cat": "attack",
-          "en": "A baraita names cabbage among remedies for the sick.",
+          "en": "A baraita lists cabbage among alleged remedies, challenging the inference that its role is nourishment only.",
           "end": "g418",
           "start": "g398"
         },
         {
+          "arg": "a16",
           "cat": "answer",
-          "en": "Read 'cabbage even for nourishment': the line is not denying its supposed healing property.",
+          "en": "Read 'cabbage also for nourishment'; the text includes both nourishment and alleged healing.",
           "end": "g423",
           "start": "g419"
         },
         {
+          "arg": "a9",
           "cat": "attack",
-          "en": "How can turnips be harmful when Rava prized them for a meal?",
+          "en": "The turnip warning seems inconsistent with Rava telling his attendant not to ask what will accompany bread when turnips are available.",
           "end": "g445",
           "start": "g424"
         },
         {
+          "arg": "a9",
           "cat": "answer",
-          "en": "Abaye attributes the turnip difficulty to absence of meat and Rava to absence of wine; the named alternatives are Rav (meat), Shmuel (fuel), Rabbi Yohanan (wine).",
+          "en": "Abaye attributes the turnip problem to lacking meat; Rava to lacking wine. Other reports: Rav meat, Shmuel fuel, Rabbi Yohanan wine.",
           "end": "g467",
           "start": "g446"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Rava asks how Rav Pappa counteracts turnips without abundant wine.",
           "end": "g485",
           "start": "g468"
         },
         {
+          "arg": "a9",
           "cat": "answer",
-          "en": "He uses wood: his wife cooked them thoroughly with many pieces of palm wood.",
+          "en": "Rav Pappa invokes fuel for thorough cooking; the story describes his wife using eighty substantial pieces of wood.",
           "end": "g500",
           "start": "g486"
         },
         {
+          "arg": "a10",
           "cat": "statement",
-          "en": "A baraita warns that small salted fish can be dangerous at particular intervals.",
+          "en": "The baraita presents an ancient claim about salted fish becoming dangerous at intervals after salting.",
           "end": "g518",
           "start": "g501"
         },
         {
+          "arg": "a10",
           "cat": "statement",
-          "en": "The warning applies to insufficiently roasted fish without beer afterward.",
+          "en": "It qualifies that historical warning by roasting and beer consumption; this is not reliable food-safety advice.",
           "end": "g546",
           "start": "g519"
         },
         {
+          "arg": "a17",
           "cat": "question",
           "en": "What does the mishna exclude by saying one drinks water for thirst?",
           "end": "g552",
           "start": "g547"
         },
         {
+          "arg": "a17",
           "cat": "answer",
-          "en": "Rav Idi bar Avin begins an exclusion from 'drinks water for thirst'; the choking-on-food case is stated at the start of 45a.",
+          "en": "Rav Idi bar Avin begins answering; the exclusion of drinking water to dislodge food continues on 45a.",
           "end": "g558",
           "start": "g553"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Vilna Hebrew/Aramaic embedded in src/js/daf-data.js; original Rashi and Tosafot",
       "status": "draft",
       "textHash": "df462f04",
-      "version": 3
+      "version": 5
     },
     "45a": {
       "argSource": "Machine-assisted rereading of sugya boundaries and category sequence; awaiting human editorial review",
