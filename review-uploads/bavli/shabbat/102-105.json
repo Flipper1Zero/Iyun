@@ -1,128 +1,157 @@
 {
   "dapim": {
     "102a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna exempts a throw interrupted by recollection and another catcher, a dog, or fire.",
           "end": "m11",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "It also exempts a wound intended on Shabbat if the thrower remembers before injury.",
           "end": "m24",
           "start": "m12"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A sin-offering requires both the start and finish of the act to be unwitting.",
           "end": "m50",
           "start": "m25"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "If the object lands, why would the thrower be liable after remembering the prohibition?",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Kahana first limits the final rule to a bolt and cord still held in the hand.",
-          "end": "g27",
+          "en": "Rav Kahana limits the final rule to an object tethered to a cord.",
+          "end": "g22",
           "start": "g16"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "But a tethered object is still held by the thrower, so the transfer itself is incomplete.",
+          "end": "g27",
+          "start": "g23"
+        },
+        {
+          "arg": "a1",
           "cat": "answer",
-          "en": "He then applies that to an intended wound.",
+          "en": "The tethered-object case might concern the prohibition of inflicting a wound instead of transferring domains.",
           "end": "g31",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The mishna already explicitly exempts an intended wound remembered before injury.",
           "end": "g47",
           "start": "g32"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava proposes that the final rule concerns carrying.",
           "end": "g51",
           "start": "g48"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "But the rule appears in a mishna about throwing.",
           "end": "g57",
           "start": "g52"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava reads two independent exemptions: remembering after release, or the object being intercepted by a person, dog or fire.",
           "end": "g79",
           "start": "g58"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Ashi instead requires the thrower to forget again before landing for liability.",
           "end": "g120",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabba and Rava dispute a six-cubit act with unwitting, intentional, then unwitting stages.",
+          "en": "Rabba exempts and Rava obligates in the six-cubit unwitting–aware–unwitting scenario; the ensuing Gemara distinguishes carrying from throwing rather than assigning both to one case.",
           "end": "g142",
           "start": "g121"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabba exempts because the four-cubit threshold was reached during awareness, even under Rabban Gamliel’s view about half-measures.",
           "end": "g166",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "His analysis concerns carrying, which remains under the actor’s control.",
           "end": "g173",
           "start": "g167"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The second view treats an already thrown object as beyond control. The initial attribution and English say Rava; the immediate Hebrew says Rabba.",
+          "en": "The liability view (Rava in the opening and aligned witness, Rabba in this source line) holds that intervening awareness does not disrupt an act no longer controllable.",
           "end": "g191",
           "start": "g174"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "His analysis concerns throwing rather than carrying.",
           "end": "g198",
           "start": "g192"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabba obligates when a thrown object lands in a dog’s mouth or furnace.",
           "end": "g208",
           "start": "g199"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The mishna exempts when a dog catches it or it burns.",
           "end": "g218",
           "start": "g209"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Rabba’s case involves intending that exact destination.",
           "end": "g224",
           "start": "g219"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A mishna’s food-carrying case includes Rabbi Meir’s liability for carrying it in the mouth.",
           "end": "g266",
           "start": "g225"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Intention makes an otherwise unusual mouth placement significant, as with the dog’s mouth.",
           "end": "g289",
@@ -135,12 +164,13 @@
           "start": "g290"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "170ca2c2",
-      "version": 2
+      "version": 4
     },
     "102b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "question",
@@ -149,66 +179,77 @@
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna gives any amount for building, chiseling, striking, or drilling when the work endures.",
           "end": "m23",
           "start": "m4"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel also obligates a work-related blow on an anvil.",
           "end": "m38",
           "start": "m24"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What use can a minute amount of building serve?",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yirmeya compares a coin-hiding pit with needle storage by Tabernacle workers.",
           "end": "g23",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye objects that stored needles would rust in the ground.",
           "end": "g30",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "He instead compares a small stove with a small dye-cooking need in the Tabernacle.",
           "end": "g58",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Aha objects that a wealthy public project would not work on such a poor scale.",
           "end": "g67",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Aha bar Yaakov cites filling a board’s wormhole with lead as the Tabernacle precedent for minimal building.",
           "end": "g87",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Shmuel obligates for setting a stone in place.",
           "end": "g93",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A teaching appears to require the addition of mortar for liability.",
           "end": "g106",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The bottom stone needs setting and earth, the middle mortar too, while the upper row may be finished by placement alone.",
           "end": "g139",
@@ -221,716 +262,834 @@
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav says building; Shmuel says the finishing blow.",
           "end": "g153",
           "start": "g145"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The same dispute applies to a hole made in a chicken coop.",
           "end": "g167",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "It also applies to securing a hoe handle with a pin.",
           "end": "g180",
           "start": "g168"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Different similarities to ordinary building make it necessary to report all three disputes.",
+          "en": "All three disputes are necessary: chiseling is ordinary building; ventilation resembles building; fitting a tool handle is less like building. Neither Rav nor Shmuel's positions in the other cases could safely be inferred.",
           "end": "g242",
           "start": "g181"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rav Natan bar Oshaya asks Rabbi Yohanan which labor covers chiseling.",
           "end": "g254",
           "start": "g243"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Yohanan indicates the finishing blow.",
           "end": "g260",
           "start": "g255"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna lists chiseling and striking separately.",
           "end": "g265",
           "start": "g261"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The wording can be read as identifying chiseling with the finishing blow.",
           "end": "g269",
           "start": "g266"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The Gemara introduces a further proof on the next daf.",
           "end": "g270",
           "start": "g270"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "cc06d45a",
-      "version": 2
+      "version": 4
     },
     "103a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "The prior mishna obligates drilling a hole of any size.",
+          "arg": "a1",
+          "cat": "proof",
+          "en": "The rule imposing liability for drilling any hole is cited as a new test of the finishing-blow interpretation.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why would Shmuel count a drilled hole as completed work?",
           "end": "g16",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The drill bit remains in the hole, making the work complete.",
+          "en": "An iron point or nail remains in the hole, completing the intended fastening.",
           "end": "g27",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What does the mishna’s general rule add?",
           "end": "g33",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "It includes carving a usable half-kav vessel from material for a larger vessel.",
           "end": "g37",
           "start": "g34"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel’s anvil strike is recalled.",
           "end": "g44",
           "start": "g38"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What productive work does that blow do?",
           "end": "g46",
           "start": "g45"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabba and Rav Yosef say it trains the worker’s hand.",
           "end": "g55",
           "start": "g47"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Learning by watching would then also seem to incur liability.",
           "end": "g68",
           "start": "g56"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Abaye and Rava reject training as sufficient; they cite Tabernacle artisans flattening metal sheets instead.",
+          "en": "Abaye and Rava instead ground liability in the purposeful anvil blow performed by Tabernacle metalworkers, not merely practicing a craft.",
           "end": "g79",
           "start": "g69"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita explicitly connects the anvil strike with those metalworkers.",
           "end": "g98",
           "start": "g80"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The mishna gives measures for plowing, tending plants, and gathering wood or grass by purpose.",
           "end": "g131",
           "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What can a tiny amount of plowing serve?",
           "end": "g133",
           "start": "g132"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "It suffices for a pumpkin seed or one dye-plant stalk.",
           "end": "g145",
           "start": "g134"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The plant-tending cases are recalled.",
           "end": "g148",
           "start": "g146"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita sets different measures for food, fodder, fuel, and improving land.",
           "end": "g173",
           "start": "g149"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Does uprooting not improve the land in every case?",
           "end": "g180",
           "start": "g174"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabba and Rav Yosef place the baraita in swampland.",
           "end": "g187",
           "start": "g181"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Abaye alternatively says the worker did not intend land improvement.",
           "end": "g197",
           "start": "g188"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Inevitable improvement should still create liability under the agreed rule.",
           "end": "g209",
           "start": "g198"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "Abaye puts the case on someone else’s land, where improving the ground is neither intended nor beneficial to the worker.",
           "end": "g214",
           "start": "g210"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "The mishna obligates two written letters across hands, forms, signs, and languages.",
+          "en": "Writing two letters of one kind or two kinds, or using two different writing materials, in any language incurs liability whether done with the right or left hand (qualified below).",
           "end": "g234",
           "start": "g215"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Yosei links writing liability to marking matching Tabernacle beams.",
           "end": "g253",
           "start": "g235"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Yehuda gives short names written as part of longer names.",
           "end": "g269",
           "start": "g254"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why does writing with the left hand incur liability?",
           "end": "g284",
           "start": "g270"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rabbi Yirmeya first proposes a left-handed writer.",
           "end": "g289",
           "start": "g285"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "That would exempt the same writer’s right hand.",
           "end": "g299",
           "start": "g290"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Abaye instead proposes an ambidextrous writer.",
           "end": "g305",
           "start": "g300"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rav Yaakov, son of Yaakov’s daughter, alternatively reads the opening under Rabbi Yosei’s marking rule, not normal right-hand writing.",
           "end": "g324",
           "start": "g306"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "The later explicit attribution to Rabbi Yosei seems to exclude the first clause.",
           "end": "g333",
           "start": "g325"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The whole mishna can still follow Rabbi Yosei.",
           "end": "g337",
           "start": "g334"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The discussion returns to Rabbi Yehuda’s short names.",
           "end": "g340",
           "start": "g338"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Does he exclude two identical letters from liability?",
           "end": "g357",
           "start": "g341"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "A baraita begins deriving partial-labor liability from “from one,” while considering a single letter or thread.",
           "end": "g398",
           "start": "g358"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "19f6d45e",
-      "version": 2
+      "version": 4
     },
     "103b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The baraita reconciles the verses by requiring a short name within a longer one.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "It also quotes Rabbi Yehuda as obligating for two identical letters.",
           "end": "g39",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yosei treats two scratches on one board, or one each on two boards, as marking modeled on pairing Tabernacle boards.",
           "end": "g76",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Shimon reads the verses as requiring a partial act that still produces enduring work.",
           "end": "g135",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yosei derives one or several offerings from the verse’s paired terms.",
           "end": "g153",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rabbi Yehuda’s identical-letter ruling seems at odds with the earlier account.",
           "end": "g168",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The identical-letter baraita is Rabbi Yehuda reporting his teacher Rabban Gamliel, not necessarily Rabbi Yehuda’s own opinion.",
           "end": "g197",
           "start": "g169"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What distinguishes Rabbi Shimon from the first teacher; could amulet letters make him stricter?",
           "end": "g223",
           "start": "g198"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "A baraita instead shows Rabbi Shimon requiring completion of an intended physical task.",
           "end": "g258",
           "start": "g224"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "His writing rule may require the whole word.",
           "end": "g268",
           "start": "g259"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Another version of his teaching explicitly excludes a requirement to finish the whole name.",
           "end": "g284",
           "start": "g269"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The Gemara reads an intended complete verse rather than an intended complete word. This reading of Rabbi Shimon still requires a word.",
           "end": "g295",
           "start": "g285"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yosei’s one-versus-many offering rule is recalled.",
           "end": "g313",
           "start": "g296"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The verse’s “one,” “from one,” “these,” and “from these” supply both restrictions and extensions.",
           "end": "g335",
           "start": "g314"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "The extensions cover partial names, derivative labors, and different kinds of unawareness.",
+          "en": "'These' denotes primary labors, 'from these' their derivatives; awareness of Shabbat but not individual labors yields multiple offerings, while forgetting Shabbat despite knowing the prohibited labors yields one.",
           "end": "g353",
           "start": "g336"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The discussion returns to a short name within a longer name.",
           "end": "g360",
           "start": "g354"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "How can Shem be part of Shimon when the mem forms differ?",
           "end": "g368",
           "start": "g361"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav Hisda infers that changing a closed mem to an open one can still be valid.",
           "end": "g377",
           "start": "g369"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "A baraita requires exact letter forms and paragraph layout in sacred writing, challenging that inference.",
           "end": "g460",
           "start": "g378"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "A different teacher derives the water-libation hint from extra letters despite a closed mem.",
           "end": "g489",
           "start": "g461"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "That reading is offered to extend validity from one changed mem form to the other.",
           "end": "g499",
           "start": "g490"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "The Gemara begins rejecting the equivalence of the two changes on 104a.",
           "end": "g504",
           "start": "g500"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "0df0df92",
-      "version": 2
+      "version": 4
     },
     "104a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
-          "cat": "answer",
-          "en": "Forming closed mem may elevate: The closed mem and samekh in the tablets stood miraculously. Opening the closed mem may diminish.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Closing an open mem may elevate the letter, since the closed mem and samekh in the Tablets stood miraculously; opening a closed mem may diminish it. The proposed equivalence therefore fails.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A report attributes the five alternate letter forms to prophets.",
           "end": "g31",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Prophets cannot create a new Torah rule.",
           "end": "g44",
           "start": "g32"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Perhaps they assigned already existing forms to the middle and end of words.",
           "end": "g60",
           "start": "g45"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Even assigning those positions would appear to create a new rule.",
           "end": "g69",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The prophets did not add letter placements; they restored positions forgotten earlier.",
           "end": "g73",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Hisda describes the miraculous letters and two-sided reading of the tablets.",
           "end": "g98",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Children interpret alef through dalet as learning and discreetly pursuing charity.",
           "end": "g161",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Their next letters teach divine reward for that conduct.",
           "end": "g187",
           "start": "g162"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The forms of mem and nun represent open and hidden teaching and humble faithfulness.",
           "end": "g203",
           "start": "g188"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Samekh through tzadi teach support for the poor, wise speech, and humility in Torah.",
           "end": "g244",
           "start": "g204"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The shapes of kuf and reish portray holiness, wickedness, and the possibility of repentance.",
           "end": "g278",
           "start": "g245"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the leg of the kuf hang free?",
           "end": "g282",
           "start": "g279"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Its opening lets a repentant person enter.",
           "end": "g286",
           "start": "g283"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why not enter through the other opening?",
           "end": "g288",
           "start": "g287"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Reish Lakish distinguishes access to sin from divine help for one seeking purity.",
           "end": "g313",
           "start": "g289"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The children contrast falsehood’s nearby letters and narrow bases with truth’s scattered letters and broad, steadier bases.",
           "end": "g343",
           "start": "g314"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A reverse-alphabet reading describes the conduct of the wicked.",
           "end": "g371",
           "start": "g344"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The same reading describes the righteous and their protection.",
           "end": "g401",
           "start": "g372"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "The minister of Gehenna requests a share of humanity.",
+          "en": "Gehenna's minister asks God to send the righteous too to the destination of all.",
           "end": "g415",
           "start": "g402"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "God refuses the righteous, describing their purity and honest conduct.",
           "end": "g437",
           "start": "g416"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "The minister asks to be sustained with the descendants of Seth.",
           "end": "g450",
           "start": "g438"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "God sends the righteous to the Garden of Eden.",
+          "en": "God refuses him any portion of these people and instead leads them to the myrtle garden (Eden).",
           "end": "g459",
           "start": "g451"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "The minister says he is weary.",
           "end": "g470",
           "start": "g460"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "God promises other groups while identifying the protected descendants of Isaac.",
           "end": "g490",
           "start": "g471"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "5d07b8ff",
-      "version": 2
+      "version": 4
     },
     "104b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna obligates two enduring letters written with marking materials in positions that can be read together.",
           "end": "m29",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "It obligates writing on skin and disputes letters scratched into skin.",
           "end": "m42",
           "start": "m30"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Writing in liquid, dust, or another impermanent medium is exempt.",
           "end": "m55",
           "start": "m43"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Unusual methods, incomplete letters, overtracing, and separated marks are exempt.",
+          "en": "Writing with the back of the hand, foot, mouth or elbow, one added letter, overtracing, an intended het appearing as two zayins, or letters on separated incompatible surfaces is exempt.",
           "end": "m94",
           "start": "m56"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna disputes a single letter used as an abbreviation.",
           "end": "m105",
           "start": "m95"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Gemara identifies the writing materials named in the mishna.",
           "end": "g23",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What does the rule for any marking substance add?",
           "end": "g29",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Teachings on durable materials for divorce documents supply examples.",
           "end": "g47",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Eliezer cites a skin-scratch example; the Rabbis reject it as atypical.",
           "end": "g74",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "An inserted parentage discussion explains the nickname in that example.",
           "end": "g107",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna’s single-letter exemption is recalled.",
           "end": "g112",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rava bar Rav Huna says it differs from Rabbi Eliezer’s liability for one added thread.",
           "end": "g130",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna’s exemption for writing over writing is recalled.",
           "end": "g134",
           "start": "g131"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The writer intended Yehuda and omitted dalet. Rabbi Yehuda allows retracing the resulting Name for sanctity; the Rabbis reject it as less than ideal.",
           "end": "g169",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita obligates one letter or thread when it completes a book or garment.",
           "end": "g181",
           "start": "g170"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rava bar Rav Huna attributes that rule to Rabbi Eliezer.",
           "end": "g196",
           "start": "g182"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Rav Ashi permits the ruling under the Rabbis too: One new letter or stitch differs when it completes the item.",
+          "en": "Rav Ashi says even the Rabbis may agree on liability, since completing the item is distinct from merely adding a letter or thread.",
           "end": "g204",
           "start": "g197"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Ami obligates two letters written in different cities when only proximity is missing.",
           "end": "g218",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The mishna exempts marks on surfaces that cannot be read together.",
           "end": "g234",
           "start": "g219"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Fixed or incompatible surfaces cannot simply be brought together. Rabbi Ami addresses two portable pieces of writing.",
           "end": "g243",
           "start": "g235"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A teaching obligates for correcting one letter.",
           "end": "g248",
           "start": "g244"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "How can correction of one letter incur liability when writing one letter does not?",
           "end": "g257",
           "start": "g249"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Sheshet says one correction turns a het into two zayin letters.",
           "end": "g271",
           "start": "g258"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rava proposes turning a dalet into a reish as completion of the text.",
           "end": "g280",
@@ -943,164 +1102,191 @@
           "start": "g281"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "d50924fa",
-      "version": 2
+      "version": 4
     },
     "105a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A teaching obligates when an intended single letter results in two.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The mishna appears to exempt that case.",
           "end": "g5",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The Mishnah exempts letters still lacking their crowns; the baraita obligates letters already complete after the alteration.",
+          "en": "The exempt case has incomplete zayins still requiring ornamentation; the liable case has two already complete letters.",
           "end": "g14",
           "start": "g6"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna’s dispute over a one-letter abbreviation is recalled.",
           "end": "g25",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yohanan finds abbreviated meanings in the verse naming Abraham father of nations.",
           "end": "g65",
           "start": "g26"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "The word “anokhi” receives several abbreviation readings.",
+          "en": "Rabbi Yohanan interprets anokhi as God's personally writing and giving; the Rabbis offer pleasant speech written and given, and a second version reads its letters in reverse.",
           "end": "g92",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Readings of “yarat” and “karmel” give further scriptural examples.",
           "end": "g117",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "“Nimretzet” is read as several accusations.",
           "end": "g140",
           "start": "g118"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "“Nitztadak” receives another abbreviated reading.",
           "end": "g161",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna disputes two letters written in separate lapses of awareness.",
           "end": "g176",
           "start": "g162"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is the basis of the dispute over awareness between the letters?",
           "end": "g178",
           "start": "g177"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabban Gamliel joins half-measures despite intervening awareness. The Rabbis separate them.",
           "end": "g190",
           "start": "g179"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The chapter concludes.",
           "end": "g193",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The new mishna gives measures for weaving, making meshes, sewing, and tearing for repair.",
+          "en": "Rabbi Eliezer obligates three threads to begin a weave or one added to an existing weave; the Rabbis require two either way. The mishna also gives two mesh and stitch measures and the corresponding repair-tearing measure.",
           "end": "g231",
           "start": "g194"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why does Rabbi Yitzhak report two threads when the mishna gives three?",
           "end": "g240",
           "start": "g232"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The versions tie two versus three threads to unraveling or to visibility; thicker requires three under stability, thinner under visibility.",
           "end": "g283",
           "start": "g241"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita supports Rabbi Eliezer’s weaving measure and gives a special hem measure.",
           "end": "g331",
           "start": "g284"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Another baraita supports the Rabbis’ two-thread rule and the hem exception.",
           "end": "g377",
           "start": "g332"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What does the mishna mean by making meshes in the nirin?",
           "end": "g384",
           "start": "g378"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Abaye describes the needed thread attachments.",
           "end": "g391",
           "start": "g385"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What is the keiros?",
           "end": "g394",
           "start": "g392"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav identifies a loom component.",
           "end": "g397",
           "start": "g395"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why repeat the two-stitch sewing measure?",
           "end": "g407",
           "start": "g398"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "It prepares for the rule on tearing in order to sew.",
           "end": "g420",
           "start": "g408"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why repeat tearing as well?",
           "end": "g425",
           "start": "g421"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "It leads to the later case of tearing in anger or mourning.",
           "end": "g440",
@@ -1113,12 +1299,13 @@
           "start": "g441"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "c04515ee",
-      "version": 2
+      "version": 4
     },
     "105b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -1127,144 +1314,168 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The mishna exempts destructive tearing and gives measures for textile work.",
+          "en": "Destructive tearing is exempt; destructive work for repair has the same measure as constructive work. Whitening, combing, dyeing and spinning require twice the width of a sit, while two woven threads require one sit.",
           "end": "g30",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "A baraita obligates tearing for a mourner even on Shabbat.",
+          "en": "The baraita instead obligates tearing in anger or mourning and says the obligation of mourning-tearing is fulfilled despite desecrating Shabbat.",
           "end": "g44",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The first distinction is between one’s own dead relative and an unrelated person.",
           "end": "g52",
           "start": "g45"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "But the mishna calls him “his dead.”",
           "end": "g55",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It means his own relative for whom mourning is not required.",
           "end": "g63",
           "start": "g56"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A scholar’s death is its own case of obligation: the baraita says people are like relatives, not literally relatives.",
           "end": "g90",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The exempt case can concern someone who was not a scholar.",
           "end": "g95",
           "start": "g91"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "A teaching also urges mourning an upright person.",
+          "en": "The objection extends mourning obligation to an upright person; the baraita's initial 'so that' account of children's death is challenged and revised to 'because he did not mourn,' in the source's aggadic reasoning.",
           "end": "g143",
           "start": "g96"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The exempt case can concern someone who was not upright.",
           "end": "g149",
           "start": "g144"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Someone present at death must tear, as another teaching states.",
           "end": "g175",
           "start": "g150"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The exempt case excludes someone present at that moment.",
           "end": "g182",
           "start": "g176"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How can the mishna and baraita still differ on tearing in anger?",
           "end": "g188",
           "start": "g183"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The initial answer assigns liability to Rabbi Yehuda and exemption to Rabbi Shimon.",
           "end": "g217",
           "start": "g189"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Would Rabbi Yehuda obligate for a destructive act?",
           "end": "g227",
           "start": "g218"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Relief of anger could make the act constructive for its actor.",
+          "en": "Rabbi Avin treats satisfaction of the impulse as constructive for purposes of Shabbat liability, not as moral permission to destroy in anger.",
           "end": "g237",
           "start": "g228"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A teaching likens uncontrolled angry destruction to idolatry and interprets the inner “strange god” as the evil inclination.",
           "end": "g318",
           "start": "g238"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The Gemara distinguishes actual anger from earlier examples of a staged display meant to impress the household.",
+          "en": "The response refers to a controlled demonstration intended to impress household members, rather than uncontrolled destruction; examples use items of little value.",
           "end": "g350",
           "start": "g319"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A teaching and psalm value tears shed for an upright person.",
           "end": "g384",
           "start": "g351"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Teachings and Joshua’s burial verse condemn neglecting a scholar’s eulogy.",
           "end": "g417",
           "start": "g385"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yohanan states a measure-for-measure loss of longevity for such neglect.",
           "end": "g441",
           "start": "g418"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The elders after Joshua are described as living many days.",
           "end": "g466",
           "start": "g442"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "He distinguishes many days from many years.",
           "end": "g473",
           "start": "g467"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Would that narrow reading also apply to the blessing of long life?",
           "end": "g486",
           "start": "g474"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "A blessing is interpreted differently.",
           "end": "g488",
@@ -1277,10 +1488,10 @@
           "start": "g489"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "d2820dbb",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
