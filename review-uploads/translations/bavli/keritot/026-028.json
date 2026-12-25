@@ -1,0 +1,233 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8882cf1deee98b669b634a5025c4861f9901296622ab6a17fd86488d972251e4",
+      "proposedDraftSha256": "4eb92125037d6e7e7c5d5c544df1cf0f4ee1563b9cf689c2852df147f990c8af",
+      "textHash": "b950640a",
+      "reconstructedSourceSha256": "977d29c7a884e22175cda035c78739ce4cf5528138a4444bc76aa615276fa6ed",
+      "words": 607,
+      "rangeCount": 48,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 31,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 31 pairs read. Corrected material false statement that murderer unknown to God; all independent purification/atonement responses, proposed and rejected redundancy arguments, and printed negation discrepancy.",
+      "translationIssues": [
+        {
+          "index": 27,
+          "category": "printed negation conflict",
+          "status": "note-not-correction",
+          "heEvidence": "Exact source says יחיד יוכיח דאינו בשמיעת הקול, but earlier states individual is included in testimony obligation; English reads it in agreement with the argument.",
+          "proposedNote": "Retain exact source hash and record the English’s contextual resolution; obtain another Hebrew witness before altering printed text.",
+          "heSha256": "5255e5259a33eefe341d01fa0349fbf9e4c3f3cf30f8b11949eb66646c18355b",
+          "enSha256": "7d4377fb189445077fae7ab476a6fa579a1af6da6eac6186d65ac64e160e59dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "b996d731a2d0f2a55ae74dbb4bbe5f79f043ef806867ddb096ffdc86b03c4017",
+      "proposedDraftSha256": "93809f65708dd32a477fa5f30517becbaf6a70d24eacc39d391c2a1896edddc7",
+      "textHash": "8300493d",
+      "reconstructedSourceSha256": "36163afb6c7fd9aa238852e1734bfa14c3cf035166c367d4e9fcbed3385887e4",
+      "words": 499,
+      "rangeCount": 31,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs checked, including misassigned Rav statement, guard rationale rejected, definite versus uncertain bird cases, separate restoration and ram rather than value-confused fifth.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scriptural citation discrepancy",
+          "status": "note-not-correction",
+          "heEvidence": "Exact printed citation Leviticus 4:23; contextual English uses 4:28, both have the relevant knowledge expression.",
+          "proposedNote": "Do not rewrite either reference without checking the intended source.",
+          "heSha256": "a6bdc7b0ee12e3f467fe47fc5c6943893f27401161de3b704a5d693845a40e84",
+          "enSha256": "b40c8b98981cf890ac40db998b18c0573d3bf3c643a6020532f98cae3bb2a098",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "d44bc4cebeacaec97f0e54451e9c1b8fdba27e2f5fea3ec42441bee6b325d4b5",
+      "proposedDraftSha256": "0922731e489d307af05591790e97324e856b6cf634ee5406f43ae0839da9a16e",
+      "textHash": "20719011",
+      "reconstructedSourceSha256": "8466314c8e2ae964c5124df515fa3b87d242ad4fa0784db8ba10139a574d0752",
+      "words": 544,
+      "rangeCount": 43,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 26 pairs checked. Two definite money unit errors corrected from the prior Mishnah and arithmetic. Corrected tentative proofs, three legal consequences, opposite explicit price-depreciation assertion, unresolved challenges.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "monetary unit error",
+          "status": "draft-correction",
+          "heAnchor": "רישא דהוה ליה איל רובן קרן וחומשו; original Mishnah 26b שני סלעים",
+          "before": "two dinars of consecrated money",
+          "after": "two sela of consecrated money (eight dinars)",
+          "heSha256": "343842982c3f2184b45f76b61b133cb50a5ead7fe62515227c84d2148a7ebd9b",
+          "enSha256": "3085e7309851d20e4382287a3e3080ccb2c0492e2b836360a4bef2efaf8e1269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "monetary unit error",
+          "status": "draft-correction",
+          "heAnchor": "ויביא עמה סלע וחומשה",
+          "before": "one dinar of consecrated money",
+          "after": "one sela of consecrated money (four dinars)",
+          "heSha256": "343842982c3f2184b45f76b61b133cb50a5ead7fe62515227c84d2148a7ebd9b",
+          "enSha256": "3085e7309851d20e4382287a3e3080ccb2c0492e2b836360a4bef2efaf8e1269",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "named transmitter textual variant",
+          "status": "note-not-correction",
+          "heEvidence": "Printed ושלח ר’ חנינא; merged bracketed רב חנניה.",
+          "proposedNote": "English follows the printed wording; preserve both source readings without silent harmonization.",
+          "heSha256": "887c2743fa365b39b4f2b38673653f17520fcfa13a51d876e747963e6c870b7b",
+          "enSha256": "c7f373376663bc54389166a7e9372f6883149c56b9101cf6f4787b3712087efe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "ad93127133e1ae0b59143d6a1b65a36d61461aca637121d508c6541651b07230",
+      "proposedDraftSha256": "9347e9bdfe15107f16e4c0d2f268e4cf65feb6479e08bad2eb5d735e97f57286",
+      "textHash": "5d35a64d",
+      "reconstructedSourceSha256": "0e862e19090c928cc46a722e51109cd73b1ddcdaf3401b3b4664753d9523d810",
+      "words": 631,
+      "rangeCount": 31,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs reviewed, corrected baraita hypothetical versus definitive restrictions, father’s funds and own funds distinctions, practical no-redemption rule for birds, precise reasons for repeated scriptural expressions, unfinished wealthy-offender case.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "potentially misleading explanatory referent",
+          "status": "note-not-correction",
+          "heEvidence": "שהרי מעל וכיפר: the money is reassigned after misuse, while the ensuing offering, not money itself, provides atonement.",
+          "proposedNote": "Explain this distinction without replacing the underlying text.",
+          "heSha256": "91aca06e4d947486a740e02795f03bcf51ebcd9235ab5fe68637a10a77ec7732",
+          "enSha256": "03caa74ecc3ff2fd7e0df6964418a0309e0a5aba07ad9365b0e5cdcb4cac6b9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "67d12e677bffbc8d3e78aea0878fb92a444c32de1c9a14eacd17e2553265c471",
+      "proposedDraftSha256": "5922e3dae9f2eaf26b33eb6b5b60e3663949726779a5c34dfb1554bbace87dc2",
+      "textHash": "c0991701",
+      "reconstructedSourceSha256": "94e32a94c12d497b53bd158412d8bd485e20a3b285300d4a707d4d4680f6832a",
+      "words": 575,
+      "rangeCount": 36,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 32,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 32 pairs reviewed. Corrected Leviticus 15:30 contextual identification, initial rejection, two opposed Oshaya reports and narrowed leper ruling, hypothetical versus actual designation comparison, quantity variant noted.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "incorrect contextual source identification",
+          "status": "draft-correction",
+          "heAnchor": "ועשה הכהן וגו (ויקרא טו, ל)",
+          "before": "with regard to the offering of a leper",
+          "after": "with regard to the purification offering of a woman after an abnormal discharge",
+          "heSha256": "ce7405956e24255830ea220d4afcb13eb2f5ad7ff5520f857dc249b699023606",
+          "enSha256": "0d046b6bf2efa855ef349b354fe6f5ab6765f7553fead883b82cf7aede5155b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 31,
+          "category": "numeric witness discrepancy",
+          "status": "note-not-correction",
+          "heEvidence": "Printed ארבע סאה, merged ארבעים סאה, English four seah.",
+          "proposedNote": "English agrees with exact Iyun source, but merged witness differs; preserve variant and require textual adjudication rather than silent change.",
+          "heSha256": "40848f8e5107c8040c8564937db15475be1b1ddc478197af172414132641c246",
+          "enSha256": "2b7598e73f0460478d0bbb101e25e26989d9806a4c75c50e14929a5dfd6068de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "951226d674690ef477e785fcd2e5698877c8f2eba1e232ae82ebabd78e2e0ac8",
+      "proposedDraftSha256": "50098134653fb26f119f2d8ab233623b9add17b6be495de31018a4063dff64f4",
+      "textHash": "8c8ca952",
+      "reconstructedSourceSha256": "7b8acfb7b881c29e5846a78b7a7ef60f7ae0c97efa6aff58508c3e4e1d1a533a",
+      "words": 189,
+      "rangeCount": 14,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eight paired English segments and colophon read. Split courtyard’s fourth cry into rationale/question/answer, narrative versus commentary, and noted bracketed homiletic addition absent from exact source.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "bracketed addition absent from exact source",
+          "status": "note-not-correction",
+          "heEvidence": "Exact source concludes ורב שלום בניך; merged adds [אל תקרי בניך אלא בוניך].",
+          "proposedNote": "English elaboration translates the bracketed merged addition; do not present it as part of the exact printed words.",
+          "heSha256": "67088cc10ab4785fe2dbc5dfe21985ff27c62369871a7c400c728902ae0a0043",
+          "enSha256": "73685b7ff6ba4858ba395e2eac0a422f7cc9c5db7b38fcd540c8aba2e563f3aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Keritot 28b, final merged Hebrew leaf; g181–g188",
+        "source": "הדרן עלך המביא אשם וסליקא לה מסכת כריתות",
+        "translationDraft": "We shall return to you, One Who Brings a Guilt Offering; tractate Keritot is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "bff6ab58069dda42ecc6d84d4b415c80d8749538a72f8bbcb7fb4b18ba243179"
+      }
+    }
+  }
+}
