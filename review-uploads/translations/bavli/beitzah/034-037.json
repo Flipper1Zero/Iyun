@@ -1,0 +1,446 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af30ea5f1a00c2a5fea16a532f3d626184377be204712494b033f22b56336457",
+      "proposedDraftSha256": "ba350202e50757f898a5b34f5b8cf81aa85af5e19751c68f8549420f5a05efaf",
+      "textHash": "2c10b01f",
+      "reconstructedSourceSha256": "bca2d7c16150d612c3c3246dd26f6702081a52c2b04393e7c6743bd7336cef10",
+      "words": 270,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: tile testing vs hardening, bird after injury and proof rejected, fire timing and new pot, ovens and animal preparation, vegetables and ovens, reed and nut, new Mishna.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "אנן מפני שצריך לחסמן מתנינן לה",
+          "before": "there is no reason to prohibit the slaughter of such a chicken on a Festival",
+          "after": "the tile passage does not establish a prohibition on slaughtering such a bird on the Festival",
+          "heSha256": "96365c9971999becd6433f7e2d8eac28beec80dc64054067d5541018307f452e",
+          "enSha256": "40c8293119688ab8803abf32bf18fff1770908031c0fb0944c1f4353434f6b99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "כולן חייבין",
+          "before": "they are all liable for cooking",
+          "after": "each incurs liability for his contribution, not necessarily for cooking itself",
+          "heSha256": "aeb4a2a2bb2441095c1cfb88280633e079de44218f53f8c54c6ad7323f6e0401",
+          "enSha256": "044860d46851bc961fbf3393c0ebc944072ebf521cc012a74031c55eec825b4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "ואין חוששין שמא תקרע",
+          "before": "for even if this occurs, no prohibited labor has been performed",
+          "after": "the baraita does not require concern about incidental tearing in this case",
+          "heSha256": "34b9cef4d029c5e7f206f9f6aca46650df8e4fde8db120414b40c81d0bc4bf5e",
+          "enSha256": "0c30120e26720b0c8582a01c82698b39fd4859f2cdd583e86ba324cf3f8b7594",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1115932f9bc6eacf1828ccceb2d515c253d70690b80e3c47034096e96c87dac4",
+      "proposedDraftSha256": "22ad5b47f49c83902b934c06c572b3fd31612a0d76f659537f031ef680acdc2c",
+      "textHash": "a5822b69",
+      "reconstructedSourceSha256": "83f5e70ef6996ce9ca7d34b282b6dd762ef9b1d52af7ba520a28f65d9829a7ba",
+      "words": 209,
+      "rangeCount": 10,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 6 pairs: marking produce in Sabbatical year, children’s figs and casual consumption, tithing trigger despite incomplete processing, received tradition, proof and rejection, after-the-fact validity.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "מוקצה למעשר",
+          "before": "food that has been muktze on Shabbat",
+          "after": "produce set aside for processing in a drying area",
+          "heSha256": "3513480cefaa91d95de5b1f244f1e79692302f2b8855588cd0f4e4f2a042d5ea",
+          "enSha256": "3ea402678fba35bb53679138e7b5da7efc5fcaa9a8cd133e3b73ba5c7f740292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "logical-precision",
+          "status": "draft-correction",
+          "heAnchor": "בדבר שלא נגמרה מלאכתו",
+          "before": "does the fact that the food is muktze on Shabbat give it the status of completely prepared food, or not?",
+          "after": "does Shabbat itself fix that produce for tithes despite unfinished processing?",
+          "heSha256": "3513480cefaa91d95de5b1f244f1e79692302f2b8855588cd0f4e4f2a042d5ea",
+          "enSha256": "3ea402678fba35bb53679138e7b5da7efc5fcaa9a8cd133e3b73ba5c7f740292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "quotation-precision",
+          "status": "draft-correction",
+          "heAnchor": "מכאן אני אוכל למחר",
+          "before": "I will eat from here and here",
+          "after": "From here I will eat tomorrow",
+          "heSha256": "19671eb7a66033c7a094dc6d292e1cde95604570537ed30ad0a45e717feb726b",
+          "enSha256": "58481d501ab16a5ed3ac3cfdd2a515e30b14d5c553d1c2fb5c6405db7ca9bda5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a8c80d19e3c93619592a87bf6eff3eefc1d01e96ee679711ff907a608293bc69",
+      "proposedDraftSha256": "f4b5a03b9ed78574328753003d76512fbf93a0629f06d7ee8438c498a5be7e3d",
+      "textHash": "ba0cc9b1",
+      "reconstructedSourceSha256": "c0dd8d78587f3cb47e2228ccb08fd64909c3a860f4bd2aad5515cf0375965231",
+      "words": 269,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: surplus restoration, vat impurity analogy and rejection, Rabbi Eliezer teruma, Rabbis’ source, grape cluster challenge and resolution, Rabbi Yohanan’s four triggers and Hillel.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "במוקצה טהור",
+          "before": "who may not return them to the vat",
+          "after": "who may not return handled fruit to the pure drying pile",
+          "heSha256": "dab98b9b26960a4b58831381d8b0d76dcb98cf6a1ab5567735b5a368c998a3c1",
+          "enSha256": "87d8c0fe27043d6b175e1edaaeb27c9c6d8c3f46ae57afc76f6b5020a18cb641",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "רבי אליעזר אומר יגמור",
+          "proposedNote": "The explanation of finishing in the courtyard is the initial inference only; Rabbi Natan explicitly corrects it.",
+          "heSha256": "e89a3baf447bb41ac9366e2c86e51e03ce516a7966f08869f7996477a6e990b6",
+          "enSha256": "0fe1293f4c0fa06b1d0cb448d1ce00aeab32353bd177003fc504bcc32a6e50ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "המעמר פירות ממקום למקום לקצור",
+          "before": "in order to reap them",
+          "after": "in order to continue their processing",
+          "heSha256": "c34f8cba3567d41005720feefb96a5765ae6c7ccffb95c161ef7e7b99e5fe761",
+          "enSha256": "91daf38e0d02ac4b628b0478dce6ae0ab0f2c248d1f7ff7586fc13b0629b434c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6593d3e2202ba23662f981e136b8961cd9bad93d234a058e1f6e2c78d493201",
+      "proposedDraftSha256": "ec29075658805fba19c52ea7b41a28d046cfa427cd5b6080003cc88dc9957f48",
+      "textHash": "9981779b",
+      "reconstructedSourceSha256": "7505b23887dcff9642ed87b7e361fac17a24dcc58adb8fe6b9f862ffb53f5c52",
+      "words": 360,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and chapter colophon: four tithing triggers, purchase and demai, chapter opening, five linguistic variants, proposed four-or-five-container analogy and three objections.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "logical-scope",
+          "status": "draft-correction",
+          "heAnchor": "ומעשרן דמאי",
+          "before": "And when their work is completed, he need only tithe them",
+          "after": "He may tithe them",
+          "heSha256": "7ac5c0b0967cfe308c1c16b003ce172e7784ac580818e756da353f25e3da6b70",
+          "enSha256": "fa8da4b6c95da39622af49e9feea897f96bc173009ed90315a48b3ffdbed0f94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "עם הארץ",
+          "before": "all produce bought from an uneducated person",
+          "after": "produce bought from someone classified as an am haaretz in this tithing context",
+          "heSha256": "7ac5c0b0967cfe308c1c16b003ce172e7784ac580818e756da353f25e3da6b70",
+          "enSha256": "fa8da4b6c95da39622af49e9feea897f96bc173009ed90315a48b3ffdbed0f94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "speaker-attribution",
+          "status": "draft-correction",
+          "heAnchor": "רבי אסי",
+          "before": "Rabbi Zeira said that Rav Asi said, and some say that Rav Asi said",
+          "after": "Rabbi Zeira said that Rabbi Asi said, and some say that Rabbi Asi said",
+          "heSha256": "053292ae67e8854ab97cbfd2984fce39f8b2708c1f95d8b6f683984a56769852",
+          "enSha256": "afdf32c14efe3d380458ce6f0a77eb8df0f5ca2f88caf993225a5012306d5aff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "ודלמא שאני התם",
+          "proposedNote": "The limit of four or five containers is a proposed analogy, not settled by this passage.",
+          "heSha256": "f46f0d0b09a87600a775fe421d6c5ef4d1c8e36a05c7e13bc2b4c08c1f5e77fc",
+          "enSha256": "b3f34b3651aed191976fc50614fef91c69af5968cc7a7ffb42380b50a04d8f7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Beitzah 35b chapter colophon g116–g118",
+        "source": "הדרן עלך המביא",
+        "translationDraft": "We shall return to you, chapter HaMevi.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "a0226767b240c980f19c4902ac5150740240278b735036b9545f92f8f4694c1c"
+      }
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85eb9f34e6cd77ebc2366fc168e8ec46fc2ab25dd0e789d224e9e4ca647217e0",
+      "proposedDraftSha256": "7c2445ac4d611664887e64f0a3805de8b34ae03c7b3f55dc12e61e1533e86017",
+      "textHash": "32624a80",
+      "reconstructedSourceSha256": "80ef50a91fa9009c26a8e5535e0af817ff6fb6ce23c6afb8afc2ad7866a151db",
+      "words": 446,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs: unresolved moving limits, roof versus storeroom, covering usable items and loss, surplus bricks/stones, beehive honey and designated combs, inevitable outcome objection and Rabbi Yehuda solution.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "category": "day-precision",
+          "status": "draft-correction",
+          "heAnchor": "שחשב עליהם",
+          "before": "before the Festival that he was going",
+          "after": "before Shabbat that he was going",
+          "heSha256": "a3c524792bf9a1e1775e4846f99fb9a883c5f8a4151b7e10a49e92ec18cd6d16",
+          "enSha256": "edbc28f0a3da3c4562ddee5c9fae36e8546e1ca6bf3e89cdb157c60590cb54c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "logical-status",
+          "status": "note-not-correction",
+          "heEvidence": "בפסיק רישיה ולא ימות",
+          "proposedNote": "The argument presumes inevitable trapping; the next answer identifies openings so the premise need not apply.",
+          "heSha256": "3f3df6d97c7f3960ccff80c35166193321b736174d4fa6d23e90d1ef98a8c70e",
+          "enSha256": "405779bb65f4cb1c791b6dab961b1d1f2fb1568e9a070b1dae1cd5402e437b6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "day-precision",
+          "status": "draft-correction",
+          "heAnchor": "בשבת",
+          "before": "fit for use on the Festival by sitting on them",
+          "after": "fit for use on Shabbat as seating",
+          "heSha256": "1a40a008f55d20e5e4a16e9cd527cd247b8c90e76f0b5ac7946a7754b70d9244",
+          "enSha256": "c327c9f250b48275a4448ba235a9e0f5709ae189c73a2047fdfc3566a1cb7629",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97e6dabd81c2220ee36c8c8eb901892768f050a7a1e328e3375e7c9190a34bfd",
+      "proposedDraftSha256": "1619cc0adf42df44c149dd62028a5adf55378ad49700d4259d9b0344b2b39ae7",
+      "textHash": "365d181d",
+      "reconstructedSourceSha256": "a468a6d27d70d8e78fd4519faa46b7bd6b1ed2f51e2ef1e0afe0fad3067ad323",
+      "words": 285,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: hive corrected wording and second seasonal explanation, leak removal, Abaye and Rabba, repulsive matter, three shevut classes and decrees, optional judge and betrothal.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "כל שחייבין עליו משום שבות",
+          "before": "one is liable for it on a Festival as well",
+          "after": "the same rabbinic restriction applies on a Festival as well",
+          "heSha256": "28f3b95ec7e7e00b948ce941f74ff7f214a6670685d347328bf4e2240124bb63",
+          "enSha256": "b12d69aa9059d7d0c39e889a6cb8f76c4ec450a5b88c2ce44aea792e0def8e03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "שמא יתקן כלי שיר",
+          "before": "lest one fashion a musical instrument",
+          "after": "lest one make or repair a musical instrument",
+          "heSha256": "ceb9ceea2c2d9c093c37c93b99148f67d51cb829e0a8b8d791cb0ff79d866938",
+          "enSha256": "d95deea8a6b873596cdf3b95fd7fceab5d5e4962859549dfe7805f020b68e35a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "narrative-context",
+          "status": "note-not-correction",
+          "heEvidence": "תיתי לי דעברי אדמר",
+          "proposedNote": "Abaye expresses his own interpretation of the collapse, not a universal causal claim.",
+          "heSha256": "1189535b7f566c3c100210271348315b07c3d3bfe28e7688cdee5cce9a203295",
+          "enSha256": "0b53880408422aadf433e852555601ac3db235561b88f62a06ceb9de794a1d7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8b7a39ab1ef55db1044f5df0e06a55442663ebd6f56299b3aeb0afe5bc214acc",
+      "proposedDraftSha256": "0e23ba06f8f91ae26205ee876748c5a4abb4ca042a5b1d2691c3910256cb3a0a",
+      "textHash": "7aab09b4",
+      "reconstructedSourceSha256": "08543936e98c24933ffee0c4ade5da616fac98ccf50aa8ffcf2320254a9e87cd",
+      "words": 322,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: optional mitzvot and document decree, consecration and tithing, new dough, shevut escalation, pit animal analogy rejected, schools and transport relation, owner and shared boundaries.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "גזרה משום מקח וממכר",
+          "before": "which all involve the transfer of ownership to the Temple treasury",
+          "after": "which resemble formal changes in ownership or obligations",
+          "heSha256": "3c682dddd9253ed8b2ab396684460bac51f1dd94b34a42b981536c6a3c17b795",
+          "enSha256": "901eed96368dd8e52b0a147ed7896a3f039a639ae960b7e6303f5de17ce052a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "logical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "והשני עושה לו פרנסה במקומו כדי שלא ימות",
+          "before": "the second animal must be left in the pit even though it may die there",
+          "after": "the second animal remains in the pit with sustenance provided there to keep it alive",
+          "heSha256": "24739893c4bc8815cb2521962f5c3b674f1e1ebc6a488c31c4f3640bccd299c5",
+          "enSha256": "fb8472c66828149813bb4bb2676d129f28587d2853ce2346c745b80fe01c8151",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "time-scope",
+          "status": "note-not-correction",
+          "heEvidence": "המוסר בהמתו לבנו או לרועה",
+          "proposedNote": "The text does not expressly specify the handover date here; the continuation distinguishes a single predetermined shepherd from multiple possible custodians.",
+          "heSha256": "913e7388321b45dbc1842fc9a3a417549ba88b8c116eb5b31bf4a2af3d15ff2f",
+          "enSha256": "8f076f89c5eda11119e59794fbe97a642da955204ab2a73395036dedc498aa08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27b146ceaae847eec08edd36988e80a7e04505b6f2088fc794c0df75b127407f",
+      "proposedDraftSha256": "c814d797a1884b7af201102623250867c01b4903d1da4338253d52efb3539b80",
+      "textHash": "dbda81b4",
+      "reconstructedSourceSha256": "b67d45669a1e8a94b41c86a3ed1b83adb8f584049fb51a98aeae6b1488c52258",
+      "words": 363,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: one vs multiple shepherds, shared robe intersecting limits, joint barrel and animal, retroactive designation reports reversed, corpse doorway and inheritance cases, Ayo’s condition.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "note-not-correction",
+          "heEvidence": "יש ברירה",
+          "proposedNote": "Retroactive designation means later determination of a previously contingent assignment, not unrestricted reversal of a legal act.",
+          "heSha256": "8a9c24d4bcee494bef4e7c5a61c5d14ac2dfa51825c708104ba2ec0238dd195e",
+          "enSha256": "e14ea0fcd5b43158f00bc4d612e8994328965f9a07d47486b8711e15fa9fc0e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "רבי הושעיא אמר יש ברירה",
+          "before": "In general, there is retroactive designation",
+          "after": "In the initial report, retroactive designation applies",
+          "heSha256": "e593b12d70d439c48b9f619b4351a354fcbf7b17772c8c7775b18b56f3fe0d71",
+          "enSha256": "e884e41a6b5e77610b3154a07edf544329084a1e895a99d704ab7aee4569411e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מחזירין זה לזה ביובל",
+          "proposedNote": "The inheritance case is evidence concerning land under Jubilee rules; the next suggestion distinguishes Torah and rabbinic laws.",
+          "heSha256": "99f78b5b03766bddc420dea0104aa06fc254e009f628884ac324ab8f59e07bcc",
+          "enSha256": "4c897c305329b534ebf992a3681709653f7a6c67bb2a6d2a4a9386acd85eeae1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
