@@ -1,6 +1,7 @@
 {
   "dapim": {
     "74a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -16,13 +17,13 @@
         },
         {
           "cat": "answer",
-          "en": "Abaye says the poor can eat bread without pounding grain.",
+          "en": "Abaye explains that pounding is not indispensable to bread preparation: a poor person eats bread without that stage.",
           "end": "g16",
           "start": "g9"
         },
         {
           "cat": "defense",
-          "en": "Rava tries using the fixed total to exclude pounding; the suggestion fails because one could substitute pounding for one of the named labors.",
+          "en": "Rava instead invokes Rabbi Yehuda HaNasi's fixed count of thirty-nine: adding pounding would make forty. The next objection challenges exclusion by number alone.",
           "end": "g34",
           "start": "g17"
         },
@@ -76,7 +77,7 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Yosef proposes three methods: hand selection permitted, basket or plate exempt but prohibited, sieve or sifter liable. Rav Hamnuna challenges this as the reading of that baraita.",
+          "en": "Rav Yosef proposes that the baraita distinguishes selection by hand from a kanon or plate (exempt but prohibited) and from a sieve or sifter (liable). Rav Hamnuna objects to reading unmentioned instruments into this baraita.",
           "end": "g147",
           "start": "g121"
         },
@@ -88,7 +89,7 @@
         },
         {
           "cat": "answer",
-          "en": "Rav Hamnuna distinguishes removing food from waste from removing waste from food.",
+          "en": "Rav Hamnuna reads the distinction as taking food from waste versus taking waste from food; the second is the liable selection. Abaye questions whether this distinction is expressed in the baraita.",
           "end": "g178",
           "start": "g156"
         },
@@ -100,7 +101,7 @@
         },
         {
           "cat": "answer",
-          "en": "Abaye’s accepted reading permits selection for immediate consumption or use; separating for later, even later that same day, resembles separating for storage.",
+          "en": "Abaye reads the expressly permitted case as selecting for immediate use, and the prohibition as selection for later use, even the same day. This interpretation of timing does not independently decide all requirements of selection.",
           "end": "g206",
           "start": "g187"
         },
@@ -111,230 +112,267 @@
           "start": "g207"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "For two kinds of food separately selected for eating and setting aside, Rav Ashi recites exemption and Rav Yirmeya of Difti recites liability.",
           "end": "g233",
           "start": "g216"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Ashi’s exempt ruling is repeated.",
           "end": "g237",
           "start": "g234"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita seems to say the selector is liable.",
           "end": "g240",
           "start": "g238"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Ashi’s exemption is reconciled with the liability source by using a basket or plate rather than an expert sieve or sifter.",
           "end": "g248",
           "start": "g241"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Dimi cannot tell whether Rav Beivai served an unsorted basket to avoid prohibited selection for later or to present a more generous spread for Rabbi Ami and Rabbi Asi.",
+          "en": "Rav Dimi reports Rav Beivai gave Rabbi Ami and Rabbi Asi an unsorted fruit basket. He cannot determine whether Rav Beivai considered selection of food from waste forbidden in that case, or wished to display generosity.",
           "end": "g281",
           "start": "g249"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Ḥizkiya holds one liable for selecting lupines from their waste.",
           "end": "g289",
           "start": "g282"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Does this mean selecting food from waste is generally forbidden?",
           "end": "g296",
           "start": "g290"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Lupines are a special case; the explanation continues on the next amud.",
           "end": "g298",
           "start": "g297"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "4cc0fb5d",
-      "version": 2
+      "version": 4
     },
     "74b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
-          "en": "After repeated cooking, lupines rot if left unseparated. The removal is therefore treated like taking waste out of food, not proof that all selection of food from waste is prohibited.",
+          "en": "Lupines differ: the source describes repeated cooking and spoilage if left together. Their removal is treated like waste from food, so Hizkiya's ruling does not establish a general prohibition of taking food from waste.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Pappa assigns chopping beets to the grinding labor.",
           "end": "g22",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Menashe likewise assigns chopping wood chips to grinding.",
           "end": "g32",
           "start": "g23"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Measured cutting of the chips also incurs liability for cutting.",
           "end": "g41",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rav Pappa asks why baking appears in the list instead of cooking the dye materials used in the Tabernacle.",
           "end": "g55",
           "start": "g42"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The mishna follows the sequence of bread preparation.",
           "end": "g60",
           "start": "g56"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Aha bar Rav Avira initially counts heated wooden pegs as cooking. The novelty is the intermediate softening before they harden.",
+          "en": "Rav Aha bar Rav Avira says drying a wooden peg in an oven incurs cooking liability; the next exchange explains why the fact that it ultimately hardens does not exclude it.",
           "end": "g74",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why is that ruling needed?",
           "end": "g75",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The wood softens before it hardens, so the heating is cooking.",
+          "en": "Although the intended endpoint is hardening, the heating first softens the wood and then causes it to harden, which explains why it counts as cooking.",
           "end": "g86",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Boiling pitch is also cooking.",
           "end": "g98",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why is this ruling needed?",
           "end": "g99",
           "start": "g99"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "It counts despite the pitch hardening again afterward.",
           "end": "g107",
           "start": "g100"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rava counts seven acts in making an earthenware barrel and eight for an oven; Abaye next counts eleven for a reed receptacle and thirteen if its mouth is stitched.",
+          "en": "Rava counts seven labors in making a pottery barrel and eight in making an oven. The enumeration of particular component acts is supplied by commentaries, not stated here.",
           "end": "g122",
           "start": "g108"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Making a reed receptacle entails eleven labors, or thirteen if its opening is sewn.",
+          "en": "Abaye counts eleven labors for producing a reed receptacle and thirteen when its opening is sewn; the specific component labors are explained by commentators.",
           "end": "g139",
           "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yoḥanan counts shearing, combing, and spinning wool on an animal as three labors.",
           "end": "g168",
           "start": "g140"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Kahana denies ordinary performance of the three wool labors while it is still attached to the animal.",
           "end": "g183",
           "start": "g169"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The Tabernacle account describes spinning hair while still on goats.",
           "end": "g199",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The Tabernacle example shows exceptional skill, not that spinning on the animal is the ordinary manner.",
           "end": "g202",
           "start": "g200"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "A baraita holds one liable for three distinct acts on a feather.",
+          "en": "A baraita treats three feather-working actions—plucking, clipping and smoothing—as independently liable; Reish Lakish identifies their categories immediately below.",
           "end": "g212",
           "start": "g203"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Reish Lakish identifies them as shearing, cutting, and smoothing.",
           "end": "g228",
           "start": "g213"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Where did tying occur in the Tabernacle?",
           "end": "g234",
           "start": "g229"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rava first points to tying tents to their pegs.",
           "end": "g241",
           "start": "g235"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Those knots were tied with the intent to untie them.",
           "end": "g247",
           "start": "g242"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Abaye proposes knots used to repair torn curtain threads.",
           "end": "g258",
           "start": "g248"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rava asks where untying then occurred.",
           "end": "g266",
           "start": "g259"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Untying one of adjacent knots would leave an unsuitable curtain.",
+          "en": "The proposed untying of one of two nearby curtain-thread knots is rejected: the remaining knot and repair would be unsuitable even for a mortal king, let alone the Tabernacle.",
           "end": "g292",
           "start": "g267"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rava, alternatively Rabbi Elai, places both tying and untying in the nets of the hilazon trappers after the rejected curtain examples.",
           "end": "g303",
           "start": "g293"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "How could two stitches count if they would not hold?",
           "end": "g309",
           "start": "g304"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The stitches count when their ends are tied.",
           "end": "g318",
@@ -353,12 +391,13 @@
           "start": "g327"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "287900a7",
-      "version": 2
+      "version": 4
     },
     "75a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -374,7 +413,7 @@
         },
         {
           "cat": "statement",
-          "en": "Rav also warns against learning from a magosh and neglecting astronomical calculation.",
+          "en": "Rav's accompanying sayings express severe disapproval of learning from a magosh and of someone capable of astronomical calculation neglecting it; the next lines clarify the disputed meaning of magosh.",
           "end": "g38",
           "start": "g23"
         },
@@ -386,7 +425,7 @@
         },
         {
           "cat": "proof",
-          "en": "Rav Zutra bar Toviya’s transmission of Rav’s warning against learning from a magosh supports the identification as a heretic rather than a sorcerer.",
+          "en": "Rav Zutra's report is offered as evidence that Rav takes magosh to mean a heretical teacher, rather than a sorcerer whose practices may be studied for understanding rather than performance.",
           "end": "g65",
           "start": "g48"
         },
@@ -445,340 +484,396 @@
           "start": "g184"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Should taking the creature’s life add liability?",
           "end": "g194",
           "start": "g190"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yohanan locates the shell-breaking case after death. Rava’s alternative involves a live hilazon and asks about a consequence the person does not desire.",
           "end": "g199",
           "start": "g195"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rava says even a living ḥilazon was handled without intent to kill it.",
           "end": "g210",
           "start": "g200"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "An inevitable death normally incurs liability even without intent.",
           "end": "g221",
           "start": "g211"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The trapper prefers the creature alive because the dye benefits, so the undesired consequence is not the basis for the additional liability here.",
+          "en": "The Gemara distinguishes this case because the trapper prefers the ḥilazon to remain alive for the quality of the dye. On this reasoning the additional killing liability is not imposed; the general scope of an inevitable undesired consequence remains a separate halakhic question.",
           "end": "g234",
           "start": "g222"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Under which labor is slaughter on Shabbat prohibited?",
           "end": "g239",
           "start": "g235"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav identifies dyeing with blood; Shmuel identifies taking a life.",
+          "en": "Rav says dyeing; Shmuel says taking a life. The next side clarifies that Rav adds dyeing, rather than denying liability for taking a life.",
           "end": "g248",
           "start": "g240"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "5a4b0968",
-      "version": 2
+      "version": 4
     },
     "75b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does Rav’s dyeing classification exclude liability for taking a life?",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav adds liability for dyeing to liability for taking a life; he does not replace the latter category.",
           "end": "g10",
           "start": "g7"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav explains why his additional dyeing claim should stand.",
           "end": "g23",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why would the slaughterer want the bloodstain?",
           "end": "g27",
           "start": "g24"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The visible blood helps attract buyers to the meat.",
           "end": "g39",
           "start": "g28"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Are salting and tanning actually separate labors?",
           "end": "g45",
           "start": "g40"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yohanan and Reish Lakish treat salting the hide within tanning, so they remove one from the enumeration and add marking guide lines.",
           "end": "g55",
           "start": "g46"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabba bar Rav Huna treats salting meat as tanning.",
           "end": "g67",
           "start": "g56"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rava denies that tanning applies to food.",
           "end": "g72",
           "start": "g68"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rav Ashi limits Rabba bar Rav Huna’s tanning-like case to heavy salting for a journey, distinguishing ordinary salting to eat at home.",
           "end": "g94",
           "start": "g73"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rubbing a hide between pillars counts as smoothing.",
+          "en": "Rabbi Aha bar Hanina says rubbing between pillars incurs smoothing liability. Rashi reads it as smoothing a building surface between posts; Rav Hai Gaon explains smoothing hide on purpose-built posts.",
           "end": "g108",
           "start": "g95"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Hiyya bar Abba cites Rav Ashi citing Rabbi Yehoshua ben Levi: planing the pole ends is measured cutting, spreading a bandage is smoothing, and chiseling is finishing.",
+          "en": "Rabbi Ḥiyya bar Abba relays three statements from Rav Ashi in Rabbi Yehoshua ben Levi's name: planing post ends to size is cutting, leveling the material of a dressing is smoothing, and dressing stone is a finishing act.",
           "end": "g145",
           "start": "g109"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Shimon ben Kisma cites Reish Lakish classifying ornamenting a vessel and blowing glass as completing work.",
           "end": "g165",
           "start": "g146"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Removing cloak threads counts when their removal matters to the wearer.",
+          "en": "Rav Yehuda treats removal of protruding yarn or other unwanted weaving remnants as a finishing act only if the wearer is particular about removing them.",
           "end": "g180",
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "A baraita contrasts writing one large letter with erasing room for two.",
+          "en": "A baraita contrasts writing one large letter, which incurs no offering even if it occupies the space of two, with erasing one large letter to make space for writing two, which is liable.",
           "end": "g201",
           "start": "g181"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rabbi Menaḥem notes that erasing is stricter here than writing.",
           "end": "g210",
           "start": "g202"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Completing a work, whatever the act, can count as the final hammer blow.",
           "end": "g231",
           "start": "g211"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "“These” excludes Rabbi Eliezer’s additional offering for a derivative alongside its primary labor. The numerical total separately excludes Rabbi Yehuda’s weaving additions.",
+          "en": "The mishna's restrictive wording rejects Rabbi Eliezer's counting a derivative and its own primary category as separate offerings when performed in one lapse.",
           "end": "g242",
           "start": "g232"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The count of thirty-nine excludes Rabbi Yehuda’s two proposed additional weaving labors.",
+          "en": "The fixed total excludes Rabbi Yehuda's two proposed weaving operations: the Rabbis subsume one under arranging warp and the other under weaving.",
           "end": "g266",
           "start": "g243"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The next mishna sets liability for carrying items according to ordinary or personal storage value.",
+          "en": "The next mishna distinguishes things ordinarily significant enough to store, whose prohibited carrying incurs liability generally, from things too insignificant for ordinary storage, which incur liability only for someone who personally stores them.",
           "end": "g294",
           "start": "g267"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Which items are excluded by fit for storage?",
           "end": "g299",
           "start": "g295"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Pappa names menstrual blood; Mar Ukva names wood of an ashera.",
           "end": "g311",
           "start": "g300"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "The two exclusions differ on whether the blood has a use as cat food.",
           "end": "g328",
           "start": "g312"
         },
         {
+          "arg": "a8",
           "cat": "defense",
-          "en": "One view rejects that use because feeding it to a cat weakens the person.",
+          "en": "The other opinion rejects storing it for a cat based on an ancient belief that this would weaken the person whose blood it was.",
           "end": "g334",
           "start": "g329"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "Rabbi Yosei bar Ḥanina says the mishna differs from Rabbi Shimon’s storage based rule.",
+          "en": "Rabbi Yosei bar Ḥanina distinguishes the mishna's objective measures from Rabbi Shimon's view that the stated quantities apply only to people who themselves store the relevant items.",
           "end": "g352",
           "start": "g335"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "The gemara returns to the mishna’s rule for items unfit to store.",
           "end": "g356",
           "start": "g353"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "c5fe1bf7",
-      "version": 2
+      "version": 4
     },
     "76a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Elazar says the previous mishna differs from Rabbi Shimon ben Elazar.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Shimon ben Elazar makes the carrier of an otherwise insignificant object liable on the strength of someone else’s decision to store it.",
           "end": "g31",
           "start": "g7"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The mishna specifies distinct minimum carrying amounts for animal feeds and leaves.",
+          "en": "The carrying measures are a cow's mouthful for straw, camel's mouthful for etza, lamb's mouthful for grain stalks, kid's mouthful for grass and dried onion/garlic leaves, and a dried fig-bulk for moist onion/garlic leaves. Unequal measures generally do not combine, as qualified below.",
           "end": "g68",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What is etza?",
           "end": "g70",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yehuda identifies it as legume straw.",
           "end": "g77",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Dimi assigns initial liability to Rabbi Yohanan and exemption to Reish Lakish for a cow’s mouthful of ordinary straw taken for a camel. This transmission is subsequently revised.",
           "end": "g97",
           "start": "g78"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yoḥanan later reversed his ruling.",
           "end": "g104",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Rav Yosef supports reversal because the amount does not suffice for a camel.",
           "end": "g114",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Abaye prefers the first ruling because it is sufficient for a cow.",
           "end": "g122",
           "start": "g115"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Ravin says ordinary straw in a cow’s quantity for a camel is agreed liable; the dispute concerns that amount of legume straw for a cow, which only eats it under difficulty.",
+          "en": "Ravin's corrected transmission makes everyone agree that a cow's portion of ordinary straw carried for a camel incurs liability. The dispute concerns a cow's portion of etza intended for a cow, which eats this feed only under difficulty.",
           "end": "g148",
           "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Under Ravin’s revised case the positions reverse: Rabbi Yohanan does not count eating under duress, Reish Lakish does.",
           "end": "g156",
           "start": "g149"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Rabbi Yoḥanan does not count eating under duress as eating.",
           "end": "g167",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Reish Lakish does count eating under duress as eating.",
           "end": "g176",
           "start": "g168"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The mishna gives a lamb’s mouthful as the grain measure.",
+          "en": "The mishna uses a lamb's mouthful for amir, the straw of grain stalks according to Rashi.",
           "end": "g180",
           "start": "g177"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "A baraita instead gives a dried fig bulk.",
           "end": "g182",
           "start": "g181"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Both descriptions name the same amount.",
           "end": "g187",
           "start": "g183"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The mishna gives different amounts for moist and dry leaves, and says the materials do not combine.",
           "end": "g206",
           "start": "g188"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Rabbi Yosei bar Hanina permits combining toward the more lenient larger amount, but not counting a more lenient item to reach the stricter smaller amount.",
+          "en": "Rabbi Yosei bar Hanina distinguishes thresholds: the more significant item with the smaller threshold can supplement the less significant one to meet its larger threshold, but not conversely.",
           "end": "g219",
           "start": "g207"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Can substances with different minimum measures combine at all?",
           "end": "g225",
           "start": "g220"
         },
         {
+          "arg": "a7",
           "cat": "proof",
-          "en": "A mishna and baraita combine different fabrics only because they share a use as a seat.",
+          "en": "The impurity measure of fabric is three by three, sackcloth four by four, hide five by five, and matting six by six handbreadths. Adjacent types can combine; Rabbi Shimon gives their shared suitability for use as a seat as the rationale.",
           "end": "g262",
           "start": "g226"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "The different materials combine in the proof because they have a common seating use. The Gemara demands a similar common use here.",
           "end": "g272",
@@ -791,12 +886,13 @@
           "start": "g273"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "0930f9dd",
-      "version": 2
+      "version": 4
     },
     "76b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
@@ -805,102 +901,118 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Foods with the same dried-fig measure combine, but pits, stems, peels and bran do not. Rabbi Yehuda alone counts lentil shells cooked with the lentils.",
           "end": "g28",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why do bran and coarse bran not count with the food?",
           "end": "g32",
           "start": "g29"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A mishna includes them in the flour measure for separating ḥalla.",
+          "en": "The objection cites the hallah flour threshold of five quarter-kav units (five log) and a little more: in that measure bran and coarse bran count together with flour.",
           "end": "g43",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Bread including bran counts for hallah because the poor eat it. That does not make bran count as ordinarily significant food toward the Shabbat minimum.",
+          "en": "Abaye explains that the hallah rule counts bran because poor people eat bread made from mixed dough. The carrying measure reflects what is ordinarily considered sufficiently significant food.",
           "end": "g50",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yehuda’s lentil shell exception is restated.",
           "end": "g58",
           "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Are bean shells excluded?",
           "end": "g62",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita includes both bean and lentil shells.",
           "end": "g70",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The shell-inclusive baraita is read as referring to fresh bean shells. Old shells are excluded; their pieces look like flies.",
           "end": "g76",
           "start": "g71"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why do old bean shells not count?",
           "end": "g79",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Their fragments resemble flies in the dish.",
           "end": "g86",
           "start": "g80"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The chapter on the great principle concludes.",
           "end": "g90",
           "start": "g87"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The next mishna gives distinct carrying measures for wine and other liquids, with Rabbi Shimon’s dissent.",
+          "en": "The new mishna measures wine by the amount needed to dilute a cup, milk by a gulp, honey by its use on a sore, oil by anointing a small limb, water by an eye-dressing use, and other liquids and waste water by a quarter-log. Rabbi Shimon requires a quarter-log for all and applies these measures to those who store the items.",
           "end": "g133",
           "start": "g91"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The baraita defines the significant cup as a cup of blessing. Rav Nahman citing Rabba bar Avuha gives one-sixteenth of a log undiluted, yielding a quarter-log cup after dilution.",
+          "en": "The baraita specifies a significant cup, explained as a cup used for a blessing.",
           "end": "g144",
           "start": "g134"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Naḥman states the undiluted wine needed to make a quarter log cup.",
+          "en": "Rav Nahman cites Rabba bar Avuha: the cup needs a quarter of a quarter-log of undiluted wine, which becomes a full quarter-log after dilution.",
           "end": "g164",
           "start": "g145"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rava introduces corroboration that continues on 77a.",
           "end": "g169",
           "start": "g165"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "7c9e9f73",
-      "version": 2
+      "version": 4
     },
     "77a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "proof",
@@ -909,72 +1021,84 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rava says wine must tolerate three parts water to one part wine.",
+          "en": "Rava's statement about the strength of wine in this ancient dilution practice is that one part wine must hold three parts water.",
           "end": "g32",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye cites a color test using only two parts water.",
           "end": "g48",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye also asks how water still in the jug can add to the wine measure.",
           "end": "g52",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rava answers the comparison to the color test twice: Sharon wine is weaker, or dilution to match a color is not dilution for taste.",
           "end": "g76",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The water need not be in the carried vessel: the undiluted wine has significance by being capable of producing the stated cup.",
           "end": "g89",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A teaching sets an olive bulk as the measure for congealed wine.",
           "end": "g95",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Yosef equates Rabbi Natan’s olive-bulk of congealed wine with Rabbi Yosei son of Rabbi Yehuda’s quarter-log of blood; Abaye questions transfer between the substances.",
+          "en": "Rav Yosef claims that Rabbi Natan and Rabbi Yosei son of Rabbi Yehuda express the same conversion principle between liquid and congealed measures; he begins by pointing back to Rabbi Natan.",
           "end": "g111",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A baraita describes a quarter log of carcass blood as capable of forming an olive bulk.",
+          "en": "Rabbi Yehuda lists six cases of Beit Shammai's leniency and Beit Hillel's stringency. For carcass blood, Beit Shammai declare it pure and Beit Hillel impure; Rabbi Yosei son of Rabbi Yehuda limits the latter to a quarter-log capable of congealing to an olive-bulk.",
           "end": "g152",
           "start": "g112"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye says viscous blood may congeal into an olive bulk from less than a quarter log.",
           "end": "g176",
           "start": "g153"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Conversely, thin wine might take more than a quarter-log to congeal into an olive-bulk even if that volume suffices for viscous blood.",
+          "en": "Conversely, Rabbi Yosei son of Rabbi Yehuda may only establish the conversion for thicker blood. If thinner wine takes more than a quarter-log to yield an olive-bulk when solid, less than an olive-bulk of solid wine could already trigger liability.",
           "end": "g206",
           "start": "g177"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Is the mishna’s word for a gulp spelled with alef or ayin?",
           "end": "g216",
           "start": "g207"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Naḥman cites a Torah verse with the alef spelling.",
           "end": "g228",
@@ -987,264 +1111,306 @@
           "start": "g229"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "49b65ac1",
-      "version": 2
+      "version": 4
     },
     "77b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Is the word for seeds spelled with alef or ayin?",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rava bar Ulla cites a verse using the ayin root.",
           "end": "g11",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Is the word for dimmed coals spelled with alef or ayin?",
           "end": "g16",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Yitzhak bar Avdimi uses the verse’s ayin form to resolve the spelling for dimmed coals.",
           "end": "g29",
           "start": "g17"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Which spelling describes closing the eyes of the dead?",
           "end": "g35",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rabbi Yoḥanan cites a verse with ayin.",
+          "en": "Rabbi Hiyya bar Abba cites Rabbi Yoḥanan resolving the spelling by the ayin-root in Isaiah 33:15.",
           "end": "g49",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Animal milk is measured by a gulp, human milk and egg white by what is applied directly to the treatment part of an eye bandage, and the bandage has a separate two-eye measure.",
+          "en": "The baraita assigns animal milk a drinking measure, human milk and egg white a traditional eye-treatment measure, and the dressing a rubbing measure. The Gemara then asks whether material held by the fingers also counts.",
           "end": "g71",
           "start": "g50"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Rav Ashi asks whether the measure for the bandage covers only the area rubbed on both eyes or also material held in the hand; the dilemma remains open.",
+          "en": "Rav Ashi asks if the dressing measure covers the rubbing portion alone or also the portion held during use.",
           "end": "g80",
           "start": "g72"
         },
         {
-          "cat": "statement",
-          "en": "The question remains unresolved.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The dilemma is left unresolved.",
           "end": "g81",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A teaching refines the mishna’s honey measure to the opening of a sore.",
           "end": "g92",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Rav Ashi’s honey question asks whether the sore opening’s full area or the protruding part alone is meant; it remains unresolved.",
+          "en": "Rav Ashi asks whether the carrying measure of honey includes the entire sore opening or only its upper projection, excluding the surrounding area.",
           "end": "g108",
           "start": "g93"
         },
         {
-          "cat": "statement",
-          "en": "The question remains unresolved.",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "The dilemma is left unresolved.",
           "end": "g109",
           "start": "g109"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav lists purposes for several creatures and their use as remedies.",
+          "en": "Rav Yehuda cites Rav's teaching that nothing in creation is purposeless, illustrated by creatures to which the ancient text attributes healing uses.",
           "end": "g136",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "He describes preparing a remedy for a scorpion sting from two geckos.",
+          "en": "The Gemara adds an example of a historical folk remedy for a scorpion sting; it is not a medically validated treatment.",
           "end": "g148",
           "start": "g137"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita lists five small creatures feared by larger ones.",
           "end": "g176",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rav cites a verse about the weak overcoming the strong.",
           "end": "g189",
           "start": "g177"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Zeira finds Rav Yehuda in a cheerful mood and begins asking him questions.",
           "end": "g213",
           "start": "g190"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Why do goats lead sheep?",
+          "en": "Rabbi Zeira asks why goats precede sheep in the flock.",
           "end": "g219",
           "start": "g214"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "They mirror darkness preceding light.",
+          "en": "Rav Yehuda gives a homiletic association with creation: darkness precedes light, corresponding to dark goats and light sheep.",
           "end": "g227",
           "start": "g220"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Why are ewes covered and goats exposed?",
           "end": "g232",
           "start": "g228"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The ewes provide wool used to cover people.",
           "end": "g241",
           "start": "g233"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why does a camel have a short tail?",
           "end": "g245",
           "start": "g242"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "A longer tail would catch in thorns.",
           "end": "g248",
           "start": "g246"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why does an ox have a long tail?",
           "end": "g252",
           "start": "g249"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "It uses the tail against insects in the marsh.",
           "end": "g258",
           "start": "g253"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Why are grasshopper antennae soft?",
           "end": "g262",
           "start": "g259"
         },
         {
+          "arg": "a8",
           "cat": "answer",
-          "en": "Hard antennae would break in grass and impair the grasshopper.",
+          "en": "Rav Yehuda explains the grasshopper's soft antennae as protection from damage among reeds and cites Shmuel's observation associating antenna damage with impairment. This is a historical zoological claim.",
           "end": "g278",
           "start": "g263"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Why is the chicken’s eyelid raised?",
           "end": "g284",
           "start": "g279"
         },
         {
+          "arg": "a9",
           "cat": "answer",
-          "en": "Its eyelid shields the eyes from household smoke.",
+          "en": "The explanation connects the chicken's eyelid to its environment near smoke; the passage reports an ancient observation.",
           "end": "g290",
           "start": "g285"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "Rav Yehuda plays on the names of doors, stairs, spices, houses, and barrels.",
           "end": "g310",
           "start": "g291"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "He continues with names of bricks, fences, water vessels, and washing and pounding tools.",
           "end": "g335",
           "start": "g311"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "He derives meanings from the names of clothing, a bed, a pit, a head covering, and a palace.",
           "end": "g361",
           "start": "g336"
         },
         {
+          "arg": "a10",
           "cat": "proof",
-          "en": "A baraita says fish, snakes, and pigs become stronger with age.",
+          "en": "A baraita names fish, snakes, and pigs as examples believed to become stronger with age.",
           "end": "g373",
           "start": "g362"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "The mishna measures oil by the amount needed for a small limb.",
           "end": "g378",
           "start": "g374"
         },
         {
+          "arg": "a11",
           "cat": "answer",
           "en": "Rabbi Yannai’s school construes the small limb as one belonging to a day-old infant.",
           "end": "g391",
           "start": "g379"
         },
         {
+          "arg": "a11",
           "cat": "attack",
           "en": "A baraita could imply either a small adult limb or a larger newborn limb.",
           "end": "g411",
           "start": "g392"
         },
         {
+          "arg": "a11",
           "cat": "defense",
           "en": "The school reads the baraita as referring to a newborn’s small limb.",
           "end": "g427",
           "start": "g412"
         },
         {
+          "arg": "a12",
           "cat": "question",
           "en": "Is this a dispute between tannaim?",
           "end": "g429",
           "start": "g428"
         },
         {
+          "arg": "a12",
           "cat": "proof",
           "en": "A baraita gives seemingly different oil measures in two tannaitic rulings.",
           "end": "g449",
           "start": "g430"
         },
         {
+          "arg": "a12",
           "cat": "question",
-          "en": "The Gemara initially proposes that Rabbi Shimon ben Elazar requires only a newborn’s small limb whereas Rabbi Natan requires a larger area.",
+          "en": "The suggested reading assigns Rabbi Shimon ben Elazar the smaller newborn-limb threshold and Rabbi Natan an adult small limb or a child's larger limb. It is provisional and is rejected in the next line.",
           "end": "g479",
           "start": "g450"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "The answer rejects that alignment: neither tanna considers oil for a day-old infant’s small limb enough. Their actual distinction follows on 78a.",
           "end": "g488",
           "start": "g480"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "889af39b",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
