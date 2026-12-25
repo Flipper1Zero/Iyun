@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1951619b39ba9816967f4d14a04eb8993a219b26f1137cad4af431462043a5f3",
+      "proposedDraftSha256": "e551374cc8e92436ee31afa85c6eff269eb7c65625b629fff865b80ef290f570",
+      "textHash": "84a35bfa",
+      "reconstructedSourceSha256": "f88e1934e360a9dd1ee28bae8f475048112c71fb8c578afc178d69ceba6ccbb1",
+      "words": 456,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs and 25 original spans: successive pestle/hide/shutters contrasts, reversal alternatives, fledgling designation, first/second broods, corpse-doorway impurity and prospective versus retroactive designation, Rava’s independent muktze concern.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "omission",
+          "status": "draft-correction",
+          "heAnchor": "ובית הלל מתירין",
+          "before": "And Beit Hillel permit one to place a hide before those who will tread upon it.",
+          "after": "Beit Hillel permit both placing the hide before those who tread on it and lifting it.",
+          "heSha256": "b776e9ec306b62253277d432e943c0b048aa17afa0b422c3e8cb00cb7351c61f",
+          "enSha256": "fe29ff3a80360116f057ed17e6a1bd59f164559ed766632c01a7ede865534b6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "אף משימות המת",
+          "before": "This indicates that Beit Hillel do accept the principle of retroactive designation.",
+          "after": "This is a proposed inference that Beit Hillel accept retroactive designation, contested in the next passage.",
+          "heSha256": "27cea3f08422b69f1ffdde54f38f12de3db0e558b8ff28a3d90049cffe8851b2",
+          "enSha256": "44598355a70568f1a47402cd4ba67e777a4d8036187b2e16008001b95d694906",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "ritual-measure",
+          "status": "note-not-correction",
+          "heEvidence": "ארבעה על ארבעה",
+          "proposedNote": "Four by four handbreadths is the technical aperture threshold in this discussion; the explanatory claim about physical passage should not be generalized to all bodies.",
+          "heSha256": "1ce44a0dc20e8e866c995062705e08cf4f93c95ad45d4ce6638204cb37c13b2e",
+          "enSha256": "7d7e56def6f78b5b69eeb9d41dcd91dcb61d7df587a20a0d5617804346c2fa40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b14dd8997d3b15348ed62f0e61c95d60076065615fa862bd3838db8c9ac05c29",
+      "proposedDraftSha256": "d09708c7147a07f56b15736af9d448fab6f1d0781dfe8c8a1d7d459b8d13a8aa",
+      "textHash": "9d0f0349",
+      "reconstructedSourceSha256": "7ed756abb5831d9fd0ec68a01255f68d636f0c41cf3078a4e632f8e06d8ec918",
+      "words": 298,
+      "rangeCount": 16,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: designation concerns, black/white swap, majority and proximity proof deflected, three/two counts, tithe money quantity analogy, hopping, pouch disagreement and tied-item distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שנים ומצא שלשה",
+          "before": "they are prohibited, as these are not the same fledglings he had designated earlier",
+          "after": "they are prohibited because they may be different birds, or an undesignated third may have joined the two",
+          "heSha256": "99728d8a44a6f58c95e2f5a408889b474a7cb4bc5ec37225fe9cb11eb754d588",
+          "enSha256": "37865d539cb66b1d53255ff3951af75b8036a028e656538300ef8295cceba49b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "numerical-procedure",
+          "status": "note-not-correction",
+          "heEvidence": "חולין ומעשר שני מעורבין",
+          "proposedNote": "The detailed redemption formula including one dinar is explanatory and not in this Hebrew statement; do not infer an ordinary one-to-one redemption procedure from it.",
+          "heSha256": "73b8babac81f65cc7b68ab6b60345ec56ae47f8ab063e2bbc43ae88c6c4a82f0",
+          "enSha256": "14052a6abf1c13485be80b44979efad00cda3536d0ca3325662757ffb2a982ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ab020ffd215419c7876aa1a0a2b8050b86b4d5f163ae1202def7d7d14a5f454",
+      "proposedDraftSha256": "711191ca16bb1ece0e03a1fa3c1bedd301cd04fb2e281a6a002bea48b0f0d06c",
+      "textHash": "6165b90a",
+      "reconstructedSourceSha256": "602e52c6fb2dfe436d4191bde18f6b4d6547cd837f08b9a855e240f05538b1fe",
+      "words": 450,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: worn knots, alternative nest geometry, fifty-cubit hopping and corner, pestle and hide Mishnah, anvil, reconsideration distinctions, salting on hide, fats baraita and opposite Rav Mattana reports.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כל המדדה",
+          "before": "With regard to any creature that hops, it does not hop more than fifty cubits.",
+          "after": "A fledgling that moves by hopping is presumed not to travel more than fifty cubits.",
+          "heSha256": "6e802b4e7b750cf43efbb2bda875b55632a73a6bd7e205c734473d5ddd12afd2",
+          "enSha256": "95da61e6d7de18605f8f252dd38b2ae43c6201b8473f7ae8defa2217f048c131",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-biology",
+          "status": "note-not-correction",
+          "heEvidence": "חזי לקניה",
+          "proposedNote": "The nest visibility and distance rules are presumptions in the historical legal context, not universal zoological facts.",
+          "heSha256": "10fd38e083ea58989a355c3d153594987636f3c90cd43d492fcd4b6b6587a3bc",
+          "enSha256": "033ea4699dc156509d140828c052eb8ff9b8111162f0dbf186f1587643622d51",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "unsupported-explanation",
+          "status": "draft-correction",
+          "heAnchor": "לתבירא קיימא",
+          "before": "as it cannot be eaten in any other way",
+          "after": "since it is already prepared for breaking its bones",
+          "heSha256": "a512275dc14f6f464c2dc83e2cac8e36016ec578acda578511b5af5503f1330a",
+          "enSha256": "c196f353356f20b5231896bbf75c0e9028ddceb67a5804ec8ee1cbb824ba1a64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "63efff5070464e25f10525e38149ffec10e4066ca071bfdffffbbd8602be9a10",
+      "proposedDraftSha256": "8e0c60c7f5dc03335e629ad7cabc930455c3d103c79f16679d8019956f6a5c88",
+      "textHash": "af10372c",
+      "reconstructedSourceSha256": "dc546dd4e4f662854673ddba48ea7a29c23f78644cd6c320cac0be321ef5c897",
+      "words": 363,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: hide vs fats rationale, simultaneous salting, shutters and Ulla’s three later acts, Rahava’s disputed sales, scope of each permission, why Ulla omits disputed case, conflicting hinge baraitot and middle-hinge resolution.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "מה לי לממלחינהו",
+          "before": "This reasoning will lead one to salt hides",
+          "after": "This reasoning could lead him to salt the fats",
+          "heSha256": "2ef90ea8df725ad5ee9fad06f66be1196ee5f93dc45541851c9f79064eccfb11",
+          "enSha256": "9413c918ed6095430c1b8fe260074b77fae9512f5842de8816b83751cb169840",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "purity-scope",
+          "status": "draft-correction",
+          "heAnchor": "טומאת עם הארץ ברגל כטהרה",
+          "before": "items do not contract ritual impurity on a Festival",
+          "after": "the particular impurity attached to contact with an am haaretz might be treated as pure during the pilgrimage Festival",
+          "heSha256": "9fe7967bd92ef3fb8da5eabe25819f02cc88d067bbc2cf86c917c8d14d804bc4",
+          "enSha256": "d97c05809f679cfb6c44c9b6580cf76eab907eda6e0300c7887f732c6a195fcf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "בית שמאי במקום בית הלל אינה משנה",
+          "proposedNote": "The explanation concerns Ulla’s criteria for counting disputes, not a claim that Beit Shammai never held a legitimate opinion.",
+          "heSha256": "1c70159aa1f18495012b2458603f300674c87bcf7a0cca83858234a3c74a80b7",
+          "enSha256": "8e10d8e8d1f2dec3b8fc78c25682be12d5b395cfdee639d30071a51fec7f90bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12d3e81e75da3d408f4fb04cd22d194fb55d16edcf54398dddfe650e76511858",
+      "proposedDraftSha256": "012082cbdc070addd2178ac938d0b81a83d42faa7ec4f1f34ac0ba26784eab98",
+      "textHash": "1a239fed",
+      "reconstructedSourceSha256": "c808d34c6975873880901c93eef220adef855ab566518ae048d5a89a8cc07a42",
+      "words": 207,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eleven pairs: hinge conclusion, carrying Mishna and voluntary burnt offering, proposed extension of food permission, Rabba’s alternative and Rav Yosef’s objection, Rabbi Yohanan’s baraita on five liabilities.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "sacrifice-terminology",
+          "status": "draft-correction",
+          "heAnchor": "עולת נדבה",
+          "before": "a gift offering",
+          "after": "a voluntary burnt offering",
+          "heSha256": "9778e6cbe0c0bfdad59cc6c6daba9abc44cbb73b24f64e5032d6bc510e85d064",
+          "enSha256": "f5526649059f2c9103feb03b788c955f36d781ac96befebcc2d5c1af9f6fe135",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הוצאה שלא לצורך",
+          "before": "it is entirely permitted",
+          "after": "the permission extends to other purposes, not only food preparation",
+          "heSha256": "a86725803012ef0e4b86bb46d20a054995411eda46a2a94043b869ab404e6d8f",
+          "enSha256": "6fbd3bc737f9ca7aabcb748deabb9f3d7bdffac7431abe71535bba7f2136733a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "ritual-law-scope",
+          "status": "note-not-correction",
+          "heEvidence": "לוקה חמש",
+          "proposedNote": "The five liabilities are attributed to the recited baraita; Rabbi Yohanan rejects the Festival cooking and kindling portions on the next side.",
+          "heSha256": "398796eff0c916eddab691c73323f6381ed87a81bc70280fdb1630a75b2fb5cf",
+          "enSha256": "1bc03a3deba224c13bae87930055836850573ef69744c2402a29931159386876",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ccfd4aa8d21e13d60ab0b08caacddbcc58a0e18f9ba6cc73133beffe423332f8",
+      "proposedDraftSha256": "0916f1de6b83d7f78db5ce56339e017bdf87f81f6d5f4ea33f5618d05e0d344f",
+      "textHash": "e8724253",
+      "reconstructedSourceSha256": "639709af16ea101c560c627e1ab934d96da78c2fd2a6f7a13b13a85d7870e110",
+      "words": 480,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs: rejection of disputed cooking/kindling liabilities, gifts vs teruma Mishna, three tannaitic traditions on delivery, slaughter vs separation and accompanying earlier gifts, Shmuel ruling and teruma wine, mustard and bulk separation baraita, teruma challenge.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "לא נחלקו אלא להוליכן בפני עצמן",
+          "before": "Beit Shammai prohibit bringing even gifts separated on the Festival itself",
+          "after": "Beit Shammai prohibit bringing the previous-day separated gifts on their own",
+          "heSha256": "07d729d747c0c7379d042ec609dfa0844082cbf03cc0dc92cac9772ec7793785",
+          "enSha256": "28515a702d810fc17aa5b396785994f89b2388bc5a123413b50d78665e516b07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "attribution-error",
+          "status": "draft-correction",
+          "heAnchor": "איכא בינייהו טפלה",
+          "before": "according to the opinion of Beit Hillel, whereas Aḥerim prohibit it",
+          "after": "even according to Beit Shammai, whereas Aherim’s account has Beit Shammai prohibit it",
+          "heSha256": "74d4ae2e731af19819fd85cb7aa180ad3b0baa74c3986f6c8d9e2899ceca142d",
+          "enSha256": "86c715c9bc23f635011a933d4272c1e8d285af2abb87bd41934500c00bb0dca2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הבערה שלא לצורך",
+          "before": "kindling cannot be included amongst those prohibitions for which one is liable on a Festival",
+          "after": "kindling is not counted as a separate Festival liability in this case on Beit Hillel’s interpretation",
+          "heSha256": "f3caffdb564ae7c5d46bc14cacd39d37a38ca50893c3cfbe2c201d6727595543",
+          "enSha256": "05a6acccad2b23978a039bbbf44acb3e11f8c964bc64d9b8a665aaa0c1f15313",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "edfe8062fd0690e74b50b9af7d4a50ad2225fc55cbe1cc8ebcfb4c8219d3ea9b",
+      "proposedDraftSha256": "fceff01102513257769edbe82be5965a8eb4c77239f2be05f8f24070792f8c4f",
+      "textHash": "8b19d7ac",
+      "reconstructedSourceSha256": "27e3b8845cd8ef926e414799b778329a0b01b2294a11eeb2806cea5b3aac97b4",
+      "words": 253,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fifteen pairs: preliminary authorities and changed intent, ordinary vs exceptional teruma, two opposite Abaye reports about legumes, fenugreek seeds vs stalks, teruma of tithe and penalty for premature first tithe, processing baraita.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "ונמלך עליהן למוללן ביום טוב דטבלא ביומיה",
+          "before": "thereby rendering himself obligated to separate teruma from them",
+          "after": "while the grain was not yet subject to the ordinary separation obligation",
+          "heSha256": "320634a578ef2c2ad8d6ad04e661457ec4106e6b2844fab464884fd47a49fc4e",
+          "enSha256": "eb0f828e4cfb0ac0898e6285273e37a96829e8db5c03120a912f0ed7de088160",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "הא רבי הא רבי יוסי ברבי יהודה",
+          "proposedNote": "This is a preliminary reconciliation; the next objection finds a Festival-triggered obligation even on Rabbi Yosei’s view, yielding a majority-case distinction.",
+          "heSha256": "3eb041d1c555eb649a2dbc8473b16c757abe1188c019883129f629f5b0c83d17",
+          "enSha256": "6324849d0fbc3955d5cbaeedb285c82f8cb039a87d151314abc28233dca70ee0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6c9ef6add322969bc2aafab47954505a7bae9d794d8d740daf969d12211b3e93",
+      "proposedDraftSha256": "f1af9960a1106fcde7d8b83ec82a62a052670d433d55115b18271e372211b46c",
+      "textHash": "c4c840aa",
+      "reconstructedSourceSha256": "7085f1ebf0b2dbd88c5339da910e62221aee70b5b4f210638023fd0a31450db7",
+      "words": 318,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fifteen pairs: estimate distinction and Abba Elazar’s view, premature first tithe and standard teruma exemption, piled grain contrast, barley and wheat Mishna, tithes/Shabbat differing completion standards, changed rubbing method and winnowing continuation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "legal-scope",
+          "status": "draft-correction",
+          "heAnchor": "האי אדגן והאי לא אדגן",
+          "before": "it ceases to be untithed produce and the opportunity to separate teruma from it has been missed",
+          "after": "the first tithe is exempt specifically from teruma gedola, while teruma of the tithe is still required",
+          "heSha256": "48cae14970933d9504d1244fd5eb14fa5df2b284761c11d3e42b8a58c0293c6f",
+          "enSha256": "9c704b424af039773a7dd3adf23a88df0637cd703372e00cca6d09aa22e577e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "exemption-precision",
+          "status": "draft-correction",
+          "heAnchor": "העמדת ערמה פטור",
+          "before": "as this is not a prohibited labor on Shabbat",
+          "after": "with respect to that act, the source states exemption from Shabbat liability",
+          "heSha256": "87207584cc08bfa9228a6fa06b94ef4f28b523a0f7134f47e4f52e3e5b5e1b22",
+          "enSha256": "b03bc01651fc75ba93449ebfbbeef20e3358486d939718f77382d51ab5f8565a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "וכן לשבת",
+          "proposedNote": "The initial attribution of this statement to peeling barley is rejected; the Gemara relocates it to the latter wheat case.",
+          "heSha256": "f352296592e3b16218b85b7bafa62df7fff9bc860fc91fa36c781c1a7edf6b8e",
+          "enSha256": "bd674592baa86e8c9582f884a6d32ff579de68326d22b13b5d7af63fa3257e8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
