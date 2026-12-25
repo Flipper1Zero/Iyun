@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "18a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "18b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "19a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "19b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "20a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "20b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "21a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "21b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "18a:2–5",
+      "kind": "confirmed scope and terminology errors",
+      "proposedIndependentCorrectionOrNote": "The initially suggested complete retraction would make onward liquid transmission rabbinic, not erase Torah-level liquid self-impurity. 18a:4 uses 'severe form of purity' rather than impurity, and concludes lesser impurity is only rabbinic although this reconstructed answer precisely allows Rabbi Yehuda to maintain Torah-level food transmission. Rav Ashi's alternative nullification due to spoiled liquid means the cow case does not decide whether Rabbi Yehuda retracted for food.",
+      "referencedSegments": [
+        {
+          "daf": "18a",
+          "segment": 2,
+          "hebrewSha256": "210418d36b8ecac1d0782111dbce34907018998eb9bf62525785a657b447661d",
+          "englishSha256": "2f373ce9c63536d46260569d316d0c9daed2bb1f5cf232599ccff0299dcfa021"
+        },
+        {
+          "daf": "18a",
+          "segment": 3,
+          "hebrewSha256": "bf251bed4fefa34c1664cdc3c1ace1549828ccace920c32eaf10b3a42f5bc91e",
+          "englishSha256": "a52e94379ef777a46d2614ac19e670a8ae7534689dc515dad8e1f5fe6571a69d"
+        },
+        {
+          "daf": "18a",
+          "segment": 4,
+          "hebrewSha256": "085359cc7023ac425877f17da59b789364f841d070e66fd1fec8a67b7bcfc88b",
+          "englishSha256": "576589e50d69c300024118a94b653024e852608a194e8eb364841e2e828b1a85"
+        },
+        {
+          "daf": "18a",
+          "segment": 5,
+          "hebrewSha256": "5b5cf8ddbd30b6b91c83f1f212396394c19c287364530b31e146bff5a47673f6",
+          "englishSha256": "d1500ce0c55e4278f1d5255768596b066716e6a4c4336bc11d6fcc3053a1ed78"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "18a:6",
+      "kind": "confirmed uncertainty error",
+      "proposedIndependentCorrectionOrNote": "The witness introduces the baraita correctly as about uncertainty, but then describes food and vessels that definitively contacted impure liquids. The rulings apply to doubtful recipient contact; certainty can trigger rabbinic vessel impurity. This repeats the 17b:4 witness error.",
+      "referencedSegments": [
+        {
+          "daf": "18a",
+          "segment": 6,
+          "hebrewSha256": "4e6f38f3d8ad06522006bf8d98d863ac4f59e7ac9e6297c4b37abd6d7594b64e",
+          "englishSha256": "d256c162b23ab19d3dafb48f751753503a431f4c6b8dbed924033301f68a0299"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "18a:9",
+      "kind": "annotation correction",
+      "proposedIndependentCorrectionOrNote": "The same-kind restriction is category (liquid→liquid, food→food in the specified derivation), not same numerical degree of impurity. Rashi and Tosafot discuss the source but agree the question is category. Fixed independent annotation.",
+      "referencedSegments": [
+        {
+          "daf": "18a",
+          "segment": 9,
+          "hebrewSha256": "f680e41526344f83923be09d676ffde28a60ed2d00a5eab03ef0c52886c1ed81",
+          "englishSha256": "64e3083e26dccc0e645b8017f7efd8c56c91286e4e2b1575fc8bfebba824b38b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "18a:12–13/18b:1–2",
+      "kind": "inference scope",
+      "proposedIndependentCorrectionOrNote": "The vessel in the comparison is the derivative earthenware vessel in this verse, not every vessel including corpse-impure metal. The direct sheretz-contact liquids case is inferred; dayyo limits its onward transmission to the source case, withholding Torah vessel transmission. 18b:1's witness phrasing that the a fortiori argument itself establishes vessel transmission is too broad; 18b:2 supplies the express limitation.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "18b:13",
+      "kind": "attribution",
+      "proposedIndependentCorrectionOrNote": "Rabbi Yosei's ruling is stated in his teacher Rabbi Akiva's framework, not his own independent view. Rashi explicitly says Rabbi Yosei does not himself hold Torah-level onward liquid impurity.",
+      "referencedSegments": [
+        {
+          "daf": "18b",
+          "segment": 13,
+          "hebrewSha256": "f684d4e09c9b54eab7f5454ee63f6e5ed116b837dc3a501a60fe400dc3e7219d",
+          "englishSha256": "8bd1863a90c581607c85b4cb68fd499d350e6ad2832d51a5a31a321cc6b76202"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "18b:14–17/19a:1–2",
+      "kind": "inference and commentary",
+      "proposedIndependentCorrectionOrNote": "The fourth-degree sacred-food derivation invokes someone awaiting atonement. Rashi explains the fourth-degree inference escapes dayyo because third-degree already has a scriptural basis; Tosafot adds an alternate structural analogy. Do not conflate the Torah third-degree derivation with the fourth-degree inference.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "19a:6",
+      "kind": "confirmed material-category overgeneralization",
+      "proposedIndependentCorrectionOrNote": "The witness calls flour, incense, frankincense and coals all non-foods that ordinarily cannot become impure. Flour is food; Rashi qualifies woody incense/frankincense and coals in particular and invokes the sanctity-related rule. Do not apply the non-food descriptor to flour.",
+      "referencedSegments": [
+        {
+          "daf": "19a",
+          "segment": 6,
+          "hebrewSha256": "97f047c6ff1d61b9324266fb737f8031fdbc965850e663c45d28c595f2a4b748",
+          "englishSha256": "4d2fa5daa542cd434d6ede47fda402b033784809f9725ab67c1a619e95a40512"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "19a:7–8",
+      "kind": "citation and argument distinction",
+      "proposedIndependentCorrectionOrNote": "The numerical ceilings come from the mishna linked to Rabbi Akiva's testimony, not from the testimony baraita alone. Rabbi Yohanan's derivation of vessel-joining being rabbinic is a separate observation. Rashi and Tosafot disagree on its precise basis; retain explicit personal attribution.",
+      "referencedSegments": [
+        {
+          "daf": "19a",
+          "segment": 7,
+          "hebrewSha256": "5c80ce1a58709485e4619584e7a3b5821105873ddf5f98110eb5531558355dd9",
+          "englishSha256": "14c400fcfbfd7dd76fe29351588328a5dd7971068595df19af2bec880c53309e"
+        },
+        {
+          "daf": "19a",
+          "segment": 8,
+          "hebrewSha256": "73ae03b36701adc8b737f9ec4fb2bd44a898cec4ec3b9fea38c99f0ca4c56ce7",
+          "englishSha256": "80216c12f6c4d8189e996275dd2b132b95963e34c00664ec51b101b48f4f85bc"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "19a:9/19b:4–5",
+      "kind": "confirmed provisional fact mismatch",
+      "proposedIndependentCorrectionOrNote": "The witness introduces the needle as possibly impure and the knife and hands as having touched it. The follow-up explicitly tests the needle's status: Rav posits known corpse-impure needle with uncertain contact for knife/people, Rabbi Yosei son of Rabbi Avin posits a doubtful needle from outside Jerusalem. Do not presume definite hand or knife contact for Rav.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "19b:6–10",
+      "kind": "attribution/qualification",
+      "proposedIndependentCorrectionOrNote": "The reports about found spittle and vessels do not specify which sage said which. The exemptions are not blanket purity: upper-market spittle and vessels on descending or ambiguous paths to/from a ritual bath are exceptions.",
+      "referencedSegments": [
+        {
+          "daf": "19b",
+          "segment": 6,
+          "hebrewSha256": "7cc54745149e34f7a31ff14dc2ecc58249828dc854803d744a4646e4e4614ea0",
+          "englishSha256": "bf968b8a1241e7366b2b3b8a1885786dfdb1b7ee6b96d68b67610d342fbf3073"
+        },
+        {
+          "daf": "19b",
+          "segment": 7,
+          "hebrewSha256": "a20961f52978fcf7d02900f3668d5b8b17bed168ba2f051385b7f3e5f55bbd39",
+          "englishSha256": "719745afd7d53bad7293b9397a887fe56cf763243cd9899efe8533f9e290b9bb"
+        },
+        {
+          "daf": "19b",
+          "segment": 8,
+          "hebrewSha256": "88fa6ccafcbad0afafd3246d42d3c364f1d45fa539e78c0ebeabc5768bba2b9d",
+          "englishSha256": "0901ee83484487bc89374e42161b6633424f57e1b480f8dc6f5fa4289c407759"
+        },
+        {
+          "daf": "19b",
+          "segment": 9,
+          "hebrewSha256": "95c9235df7eea8cdd4df455e483bf7b4b9c0a79dc14fe66fc7689bad6e7af12e",
+          "englishSha256": "eb29698a40bc680cca72073f44b8a3b80d6119c0b54667bc0095fcd254f76e15"
+        },
+        {
+          "daf": "19b",
+          "segment": 10,
+          "hebrewSha256": "b574921b26ae74e773ba98645ba3b853b0063309a21625c19aada8cafd79daf5",
+          "englishSha256": "0d362fe7c2fc44e2965bf1dee90233eaa32de1df94bd009829cb25ac0ba576b3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "19b:12–14",
+      "kind": "confirmed public/private scope mismatch",
+      "proposedIndependentCorrectionOrNote": "The witness's final leaf calls the needle case nevertheless impure because human-caused doubt is involved, but Rav Ashi just established the public Temple courtyard's uncertain contacts are pure. The objection concerns hypothetical private-space doubt; the human-caused exception explains private-space stringency, with Rabbi Yohanan's explicit rule continuing next side.",
+      "referencedSegments": [
+        {
+          "daf": "19b",
+          "segment": 12,
+          "hebrewSha256": "12979c46a52dbcc98d12224eccd6ee471a02e91172bfd404f90b7d88073c5be3",
+          "englishSha256": "cdc35af066e6fdd8773b40fe7a7b12b9f5f4caf0b781e9755687b56ede482c09"
+        },
+        {
+          "daf": "19b",
+          "segment": 13,
+          "hebrewSha256": "150419ed67015b6d1871b18bd86b47b3dfef07f8d8fad422ec8be101c04136f4",
+          "englishSha256": "a194ea3fd2547e3785685b7e04a0760c1355eb393632cf41ff71b054dae23884"
+        },
+        {
+          "daf": "19b",
+          "segment": 14,
+          "hebrewSha256": "1be1d24c9d0444f17fce0c62478e733d6bd0f8d6303815c4f2f6941e81cf435d",
+          "englishSha256": "cf23095a0e58045e5ebc772907d326378c1e282af9a5a677800c3b827920397a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20a:3",
+      "kind": "source citation",
+      "proposedIndependentCorrectionOrNote": "Pinned Vilna cites Deuteronomy 12:24; the witness labels 12:16, a parallel phrase. The full opening לא תאכלנו in 12:24 fits the pinned source more closely.",
+      "referencedSegments": [
+        {
+          "daf": "20a",
+          "segment": 3,
+          "hebrewSha256": "80a04318808b48d71e4a532ee8697d4f81dda93306d16ddac08f5030a76a8413",
+          "englishSha256": "314e533c04eeb6e485a0b191316bd15c827270e774eb81e17c15dc366a33cc7f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20a:4–7",
+      "kind": "commentary divergence",
+      "proposedIndependentCorrectionOrNote": "The witness follows Rashi's explanation that slaughterhouse liquids include water in this challenge and that river water falls onto meat while flaying. Tosafot explains the current reading as detached water not conferring susceptibility, and river water conferring it via the animal's hide as a protective covering while still attached. Keep original explanation neutral. The unresolved chibat hakodesh impurity-level question is not decided here.",
+      "referencedSegments": [
+        {
+          "daf": "20a",
+          "segment": 4,
+          "hebrewSha256": "32a6e379a220665b4cd3e9f192befc0b4ef63e2a7390cfcfbcf94a5ab0f82b43",
+          "englishSha256": "7e51adf40fd66caeb7c3a7ac2b3c195efb2b4186773ee3ff21028d441741fc5a"
+        },
+        {
+          "daf": "20a",
+          "segment": 5,
+          "hebrewSha256": "ff353ef57d3e013930d7567446c490d126df23890ca9a7e3a2e801c59d9bceb7",
+          "englishSha256": "a444675b87a64dc91bf7e36d37c90032fee3c199e4c63ade5df636413a557e91"
+        },
+        {
+          "daf": "20a",
+          "segment": 6,
+          "hebrewSha256": "4c8d2617baf02eee6b7233cefeb8391ddce968ef882b097b4cd99ea942b92a46",
+          "englishSha256": "2cca190f1ad05abbd7364bc045054037802fde4d0aa4fb25a108f2ea4529be73"
+        },
+        {
+          "daf": "20a",
+          "segment": 7,
+          "hebrewSha256": "d4ff94e3e6b9e04270a0e429d20355518a3a4562437b2c579fb7f5533b9dfaff",
+          "englishSha256": "bc932c3496907e837c15f5d2564de702455719cec5d25bea9f5d80f678721b34"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20a:5–6",
+      "kind": "commentary scope",
+      "proposedIndependentCorrectionOrNote": "The witness introduces the sacred-object esteem rule as making otherwise insusceptible material susceptible by rabbinic law. Rashi and Tosafot distinguish Torah and rabbinic levels across related passages; the explicit question here is whether levels of onward impurity can be counted, not a final universal classification.",
+      "referencedSegments": [
+        {
+          "daf": "20a",
+          "segment": 5,
+          "hebrewSha256": "ff353ef57d3e013930d7567446c490d126df23890ca9a7e3a2e801c59d9bceb7",
+          "englishSha256": "a444675b87a64dc91bf7e36d37c90032fee3c199e4c63ade5df636413a557e91"
+        },
+        {
+          "daf": "20a",
+          "segment": 6,
+          "hebrewSha256": "4c8d2617baf02eee6b7233cefeb8391ddce968ef882b097b4cd99ea942b92a46",
+          "englishSha256": "2cca190f1ad05abbd7364bc045054037802fde4d0aa4fb25a108f2ea4529be73"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20b:3–4",
+      "kind": "attribution and lamp scope",
+      "proposedIndependentCorrectionOrNote": "The cited Tosefta objection is Rabbi Yosei's response to Rabbi Meir using Rabbi Hanina's meat testimony and Rabbi Akiva's oil testimony. The witness's phrasing attributes the meat statement to Rabbi Meir, obscuring the original testimony. As at 14a and 15a, first-degree lamp is an initial ordinary-lamp interpretation; metal lamp was already established as av.",
+      "referencedSegments": [
+        {
+          "daf": "20b",
+          "segment": 3,
+          "hebrewSha256": "0b76014dbf97423faf55e3eaf364059e121388f3d17d600f4e1298590fd2bb28",
+          "englishSha256": "6565d9ea65f309cd4ffa76839e07f47069e05155fa8016eb694cb40050200d95"
+        },
+        {
+          "daf": "20b",
+          "segment": 4,
+          "hebrewSha256": "29f0cfe6b438051c99dbc75d27557d4615e01416f5c1d009416a5f798a9759e0",
+          "englishSha256": "6c3da9ade49d2ef33a12035294d1761ea5f863658a04f0ca00c881e042264fbb"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20b:7–8",
+      "kind": "essential distinction",
+      "proposedIndependentCorrectionOrNote": "Rabbi Shimon's account explicitly allows burning doubtful with pure teruma for both Rabbi Eliezer and Rabbi Yehoshua, forbids pure with impure for both, and differs only over doubtful with definitely impure. Rabbi Yosei's mishna cites even that lenient account as a counterexample to Rabbi Meir.",
+      "referencedSegments": [
+        {
+          "daf": "20b",
+          "segment": 7,
+          "hebrewSha256": "3a4446344d29c43c235e099be9fb65f255c1afc4d536213bb43fdf2dba518045",
+          "englishSha256": "6d9409a5f26771b2848fb26142ed1052aacc79807892f8522630b29441d2f7fb"
+        },
+        {
+          "daf": "20b",
+          "segment": 8,
+          "hebrewSha256": "f5f23c964f0dac3f21379f5aabb329e9d38e6a1f62ecb12c555662f468b31406",
+          "englishSha256": "118c923c58fb9cf22168615b522c2818b81fb6013f7565c8a24701b69712ab3e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20b:18–22",
+      "kind": "logical segmentation",
+      "proposedIndependentCorrectionOrNote": "Shmuel cites Rabbi Hiyya's relative wine values; 'in new wine' is the anonymous reply, not part of his reported statement. The subsequent objections are aging wine, risk of accidental consumption, equivalent risk with oil, the repulsive vessel solution, and why it cannot serve fragrance wine.",
+      "referencedSegments": [
+        {
+          "daf": "20b",
+          "segment": 18,
+          "hebrewSha256": "1a15f0d026632368d8bae518b71946073f3d014a023df417cc49a1983014805a",
+          "englishSha256": "c4534563efd866a02da6d86d65c64ad6b3abbe62665ce11e8edf057a9a55aad2"
+        },
+        {
+          "daf": "20b",
+          "segment": 19,
+          "hebrewSha256": "af785ddd7265a156ad0dabb77a9db8066e8de757192da86557ea64ac94e374f9",
+          "englishSha256": "1cd6edda564c202a3876663fad4b0e533bcae03400cd77f43bcf5e53110e9279"
+        },
+        {
+          "daf": "20b",
+          "segment": 20,
+          "hebrewSha256": "062e3114fd224298bcc403b6157095df84f87eba55152e484b01ed4567a838d4",
+          "englishSha256": "9c70f729264f51bf96b121482cad08e11fb51454ed4e04ff6bd5bd2d21893352"
+        },
+        {
+          "daf": "20b",
+          "segment": 21,
+          "hebrewSha256": "2080fda7b8cf5c45950b287e15c4b00bd18ef5950a91cae3c52916d738d6e247",
+          "englishSha256": "6c859eef11bf6ad0a199735bf2e8ded176ef0fd31bdbb267645d5cb64e2878bc"
+        },
+        {
+          "daf": "20b",
+          "segment": 22,
+          "hebrewSha256": "f8a29531f4d17b5eab4aef07422d416e2d49922924092882d0386cf994b5ef04",
+          "englishSha256": "2acd0f964ae25fa2d0026576e1e2444b4fc50198773a75f53b638e37b5736d5c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "20b:24/21a:1",
+      "kind": "commentary nuance",
+      "proposedIndependentCorrectionOrNote": "Rabbi Yishmael's proposed location or age distinction is not a decisive compromise. Rashi explains the earlier sages did not state those factors; Tosafot also discusses generation and independent rationale. Avoid asserting that the sages had no concern for accidental drinking at all.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "21a:7",
+      "kind": "source English gap paired display",
+      "proposedIndependentCorrectionOrNote": "The Hebrew chapter-closing formula is present in the bulk witness but its English leaf is empty and the reader translations array intentionally omits it. Verified all 14 nonempty English/Hebrew leaves match in order: reader rows 1–6 match witness leaves 1–6; reader rows 7–14 match leaves 8–15. Independent annotation translates its function as the chapter conclusion; do not insert a protected witness reconstruction.",
+      "referencedSegments": [
+        {
+          "daf": "21a",
+          "segment": 7,
+          "hebrewSha256": "a4faf348c1f11a560eae751657780c798f4003ddc4dd45d7ca4c8b386b57915e",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "status": "fresh-draft-missing-witness",
+      "independentHebrewOnlyDraft": "We shall return to you, chapter Or le-arba’ah asar."
+    },
+    {
+      "ref": "21a:13",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "The concealment argument is one side of a hypothetical explanation of why both animal categories are named. Rashi notes forgotten leftovers may not be nullified, and Tosafot qualifies unknown concealed food and the owner's actual obligation. Do not present hiding leaven as blanket permission.",
+      "referencedSegments": [
+        {
+          "daf": "21a",
+          "segment": 13,
+          "hebrewSha256": "87e5b5771bfcafa4c1a8874db8207b85c2ee77eeea2efe7040499dd26441a214",
+          "englishSha256": "a2ac4f1effc72f92dff1ee377fb095a14e4b3e229de0bef13367fc477a184ed6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "21b:1",
+      "kind": "major commentary divergence",
+      "proposedIndependentCorrectionOrNote": "The witness assumes Rabbi Yehuda ben Beteira follows Beit Shammai, as Rashi explains via long-lasting kutah. Tosafot reports Rabbeinu Tam's alternative that he follows Beit Hillel, with appearance/reputation concerns because the product retains the seller's name. Independent annotation does not decide the attribution.",
+      "referencedSegments": [
+        {
+          "daf": "21b",
+          "segment": 1,
+          "hebrewSha256": "d367be7cc424bcb8c94381ab51def5137aa9e774b0d83870818bf0e373fb5011",
+          "englishSha256": "88f7ff2f6445102c7cc6fc020f2b4a8812f46c5f7593d0231653ac5ae86bd4f9"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "21b:2",
+      "kind": "qualification",
+      "proposedIndependentCorrectionOrNote": "The witness says sufficiently charred to be inedible. Tosafot explicitly requires inedibility even to dogs; Rashi describes loss of taste and appearance. Two existing commentary English entries were aligned but grammatically damaged; exact corrections independently written.",
+      "referencedSegments": [
+        {
+          "daf": "21b",
+          "segment": 2,
+          "hebrewSha256": "6998d8e81842877525e016829451170cd92acbd39683d86369d9383cf976da03",
+          "englishSha256": "38f3dcf42697d2d9785f3b7b8de7968b442ee52b9c01ac5fca0482b52078ddb3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "21b:10",
+      "kind": "confirmed terminology error",
+      "proposedIndependentCorrectionOrNote": "English calls ger a convert in this recap despite previous paragraphs identifying resident alien. Rashi explicitly says ger toshav who accepted abstention from idolatry and can consume carrion, not a Jewish convert. Preserve historical legal category.",
+      "referencedSegments": [
+        {
+          "daf": "21b",
+          "segment": 10,
+          "hebrewSha256": "d124971550259cb8c0e57d6e844798b3ab8328b819c1a2188153725a3ada24a0",
+          "englishSha256": "5b51c8f5b63a484ea88d1726cf84d2810886f51f98fb6627c313b0e9e2599346"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
