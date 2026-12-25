@@ -1,0 +1,464 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "98a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "07169b7446690652a1e6e62bbbb7dd8e9d971c6ba7f135bd46d770e6c4c3c8a5",
+      "proposedDraftSha256": "e914010f186195c72b4299e2f8342205e35e5014aa766aaec6fabebc074fbe97",
+      "textHash": "6b5ddb96",
+      "reconstructedSourceSha256": "74a1deaabcfc5d5c5b2f2a9313e63247f6719525543377bf3e8e2fd71e745d75",
+      "words": 309,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seventeen pairs and 21 original ranges reviewed: competing authorship, trampled threshold, four cubits, intervening karmelit, repeated resting, throwing sacred texts, parchment honor, inclined wall and opening incomplete-Mishna reconstruction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "measure-precision",
+          "status": "draft-correction",
+          "heAnchor": "מלא החוט",
+          "before": "a needle breadth",
+          "after": "a thread’s breadth",
+          "heSha256": "401d7729527496f3522e8dac4b8771dad47d9c109a5660d835c82beb8c23c4cb",
+          "enSha256": "d1255c97f00149e2dcfeec7a9968c2e161c50a25184fa888704da0fbf4431c41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "measure-precision",
+          "status": "draft-correction",
+          "heAnchor": "מלא החוט",
+          "before": "a needle breadth",
+          "after": "a thread’s breadth",
+          "heSha256": "36440453f45f30fe7151a173039019c48a3ecd8cf6217a4e8126a6a215dbe49a",
+          "enSha256": "d223c75dbf92eed660036a9b13e3ebfadfc720d592ec06af573d952f078e9492",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "threshold-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "היה קורא בראש הגג",
+          "proposedNote": "The ten-handbreadth distinction concerns proximity to the public-domain ground; the inclined-wall explanation supplies actual resting.",
+          "heSha256": "edf30a50e5fab5f61eccd0a7647cab2fda90060136a947f63b73d414ae0ee0ad",
+          "enSha256": "71b9b8b8974fdbfb4a71d0aff330ab85266e0631c3d2d17f053c37eabd26bcde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "98b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b53329e61f894c54519c4b2e4186a2aba1b8ca878defafd76cbdd71e453068e9",
+      "proposedDraftSha256": "fc645bc984ae99f4ece5b8898b813f330b3ed92fbc086b44f30d963af0b631b2",
+      "textHash": "553f35e8",
+      "reconstructedSourceSha256": "41039ab6064d5a0387c616707afd683941a37e11dfffcb99bea423b1c4932665",
+      "words": 273,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All sixteen pairs: initial and revised reconstruction distinguished, actual resting required, ledge safety concern and fragile articles, geometry of lower and upper ledges, reaching across domains, urination and spittle, Rav’s objection to restrictive recitation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "threshold-precision",
+          "status": "draft-correction",
+          "heAnchor": "למעלה משלשה",
+          "before": "is three handbreadths above the ground",
+          "after": "is above three handbreadths from the ground",
+          "heSha256": "e990abcf402407c4f091276f6f9540ecd12221aa88283d854b18640df2930349",
+          "enSha256": "96b821c52c56d873b2b8441030452e23c38dce73f72b1c9cac5f200d24de21a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "measure-precision",
+          "status": "draft-correction",
+          "heAnchor": "מלא החוט",
+          "before": "a needle breadth",
+          "after": "a thread’s breadth",
+          "heSha256": "abe4868244a28cc0f1c9f0c155ed3f2cec746b882142d97fd6a6dd7d267a790f",
+          "enSha256": "7fb1463ef3de52eb25c1042fb6c578f3466b42d81aab0dec5bd151555ad97754",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "measure-precision",
+          "status": "draft-correction",
+          "heAnchor": "מלא החוט",
+          "before": "a needle breadth",
+          "after": "a thread’s breadth",
+          "heSha256": "04a4b1a4691dc3ccdc39ef947a565f16710e2985378cd17d3604f48c02d113f1",
+          "enSha256": "bc223d7fce8812ffdc2cb7b78f2f501d50546b72b09cef62b3de6694891834b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8da47a27856656b211ea3d831825a4dede632c10758d31e9e21c1bd4cef9d233",
+      "proposedDraftSha256": "f00def4e6d7d71871c0cb71b951fe45f23914d2db0f9d8dc106f27a112035614",
+      "textHash": "655b9bc1",
+      "reconstructedSourceSha256": "f5f25a11c1af992522dcce3823f238148764bc914d89fd80820b2390664f7c54",
+      "words": 329,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs: mixed authors, both versions of Rava inference, significance through intent, unresolved displacement/emission question, contradiction in fig impurity and reversal, disrespect warning, drinking rule and karmelit disagreement.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "attribution-ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "מוחלפת השיטה",
+          "proposedNote": "The short Hebrew states reversal of the attribution; the exact reassignment in the English is explanatory rather than explicit.",
+          "heSha256": "320471b91fa82f2389d4c3dcfe99488fd8ff71ab10206cad1a90b2c21a977483",
+          "enSha256": "e82e91b468841230a94ff94ebaf43003f9d3ccdb3b699f66b01eb755123aa8b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "חייב מיתה",
+          "proposedNote": "Reish Lakish’s severe ethical warning is not a judicial death sentence; the sugya immediately distinguishes involuntary coughing.",
+          "heSha256": "80d38726c7c513fd0966c5a1f07972e8a6ad44f5d721514de5c4d04346f5b0ba",
+          "enSha256": "c0fccce04022b9f38d67399388f9d0c2a9ee7b1eae373057310748217994e86c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87157c60567d1b3c08ee57916eb53315d5f1a5902e4c24f208deab9f4353c794",
+      "proposedDraftSha256": "3fae1228ef1cc9fae33f22feac02a0fe2cb8316589323219ed0c7163887304fb",
+      "textHash": "a87dca6e",
+      "reconstructedSourceSha256": "e1f3df54540e6df2fbeefed8cfc36b81067789e8bf7ad252944a850ecce0d6f2",
+      "words": 301,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs: Abaye proof rejected by tithing interpretation, hot/cold incidental drink, gutter lavud, pipe minimum area, well rim and depth alternative, public/private refuse distinctions, tree partition and area cap.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "פחות משלשה סמוך לגג",
+          "before": "anything within three handbreadths of a roof",
+          "after": "anything less than three handbreadths from a roof",
+          "heSha256": "cae32c6ed121af823ada0f8dd7ad6dda9c5c3d426e38377f41849f9a3536b02a",
+          "enSha256": "441231d62ca753745809fe5ab8a803a274d8e67788af939c51d5889784e51d74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "לפחות משלשה סמוך לגג",
+          "before": "within three handbreadths of the roof",
+          "after": "less than three handbreadths from the roof",
+          "heSha256": "612d036a926157fc000e87ec6c60316f1ac5c188f69e5afcdf7cf68e639e7b9f",
+          "enSha256": "45385fd930d339262655f4d2727a803d0f5d96472ea27777644f6a6438f9224e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "לפחות משלשה סמוך לגג",
+          "before": "to within three handbreadths of the roof",
+          "after": "to less than three handbreadths from the roof",
+          "heSha256": "d0399de1a77d54561932a5f83ab2d5464f6a1b560d1ee117492d509a7eebc5dd",
+          "enSha256": "23b68feb5cfba8a95a6c5428fe4e7934c0fd0534ecb29e5dbb5972bac3f76584",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "שלשה טפחים",
+          "before": "no higher than three handbreadths from the ground",
+          "after": "less than three handbreadths above the ground",
+          "heSha256": "8b68a2cfcc3680b47cce104c3e6ae197f6fb151ed256d5436517d80bf016c4a6",
+          "enSha256": "cfec606ddce4347dcf34db74854b4488f5dcdb0fc2f09f629d33cbe8df3fcaec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "וכן בגת",
+          "proposedNote": "The karmelit inference belongs to Abaye’s attempted proof, not the final uncontested meaning of the winepress clause.",
+          "heSha256": "c7764f7978b571f6f1d56bce5f8cdc234a271293095202d8f3147682c68a4a20",
+          "enSha256": "b10641107c49f63a09fbcd2ba3778c5d9de6c266baf4cb1ba664d224a6961eff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40e5faca30204389c0d581ef299e1864e49162cfebd79f647d94ede9a96c9dd2",
+      "proposedDraftSha256": "f97bd6f63b2d3aec040c5c6f1fa7ba4240a9fe7c10ccbaa469bb51898b78c75f",
+      "textHash": "baf751c6",
+      "reconstructedSourceSha256": "d38b3346f00900a5b94f43d64b6f727d78814944a4ad1d92663f2cb488cee067",
+      "words": 409,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs: tree enclosure purpose, descending roots, boundary configurations, palm roof, root proof and rejection, climbing baraitot and three alternatives, sacrificial blood applications, opposed prohibitions and proposed analogy challenged.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "פחות מג׳ סמוך לגג",
+          "before": "the first three handbreadths of the palm tree above the roof",
+          "after": "the palm’s portion less than three handbreadths above the roof",
+          "heSha256": "be8eef07516d606903e5e8af1937c922c2bcc5fc63e33be9158dda9689758b1d",
+          "enSha256": "98c798379663b0d12de439fe7cb9683344c057d8636a9142188a259f089abf0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "strict-boundary",
+          "status": "draft-correction",
+          "heAnchor": "פחות מג׳ סמוך לגג",
+          "before": "the first three handbreadths above that section",
+          "after": "the portion less than three handbreadths above that section",
+          "heSha256": "4ef3db63e7d06f36701ca4e4162d42ecdbda4038c903bd2341f6cfe9d4d538a4",
+          "enSha256": "e6f58e55c1c0e95dddff68f52fbd0078594596ea1fbc68110167d4037567b680",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "measure-description",
+          "status": "draft-correction",
+          "heAnchor": "ואפילו הן מאה אמה",
+          "before": "a hundred cubits deep",
+          "after": "a hundred cubits high or deep",
+          "heSha256": "f01e4789bcdde11a5950f67eb12a96ae3b639f81573601c3d81235e6e56afa18",
+          "enSha256": "041157adc2fd21fbb3498341732f7540ef1eacc6b9f513ab3c9b6fbade04551d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "ritual-terminology",
+          "status": "note-not-correction",
+          "heEvidence": "מתן ארבע",
+          "proposedNote": "Four applications can denote two corner applications reaching four sides, as explained here; do not infer four independent acts for all sacrifices.",
+          "heSha256": "e813cee3206efe9a37f210007f767d0e65ce610acccde586c2e6ff650cabbdb8",
+          "enSha256": "e939704db59f5d53d2a5527c4e0f10833c12c4f8da104f3dca834679749fe7c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87b797404fb19cbc3859f97f10659201044356305989a45c4a1ca73a9788cff8",
+      "proposedDraftSha256": "c906d8f244222397841c4c31845d0caa3ee9adafa5724d1a8a60da6989a6c7be",
+      "textHash": "b1bd753f",
+      "reconstructedSourceSha256": "f419381835bfa8d1271c8db0039ba6b6d22af4670d233bdaf11e29221810d560",
+      "words": 554,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 30 pairs: conclusion of tree analogy, dry tree qualifications, local fence, walking on grass alternatives and final unintended-act ruling, explicit condemnation of coercion, historical aggadic gender and reproductive claims, consent reconciliation, Eve traditions and animal ethics.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "קיימא לן כרבי שמעון",
+          "before": "there is no liability for a prohibited act committed unwittingly",
+          "after": "an unintended prohibited result of an otherwise permitted act is permitted in the cases under discussion",
+          "heSha256": "2270e21ed7a175e8a8ba9f0bd511d255da9f49063c9a8d7b7c80887a7bdd19eb",
+          "enSha256": "6bc5fcaedb91247c9a88d76e88220cf60e4f521f7f2546333281da67c6904f0e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "category": "interpretive-ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "דאסירא לבי תרי",
+          "proposedNote": "The short text literally refers to being forbidden with two; marriage and seclusion readings should be attributed rather than treated as the only literal reading.",
+          "heSha256": "bc3c115e47ab973558651ce2630ad0faa3901e04b7d7634f50e0a3fc501c8e45",
+          "enSha256": "5de889489ef38c0322fc34e5505374aca9d3e14948f81a8799ab4d7daf10a442",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "בנים שאינן מהוגנין",
+          "proposedNote": "This is an ancient moral-exegetical warning against coercion, not a biological claim about children.",
+          "heSha256": "64413387bdd253854fc2110a4c882b7abd8b07d827b7149941557c9f907982b8",
+          "enSha256": "f82e9c2a3ee7aa13b56de51e33c5c82589008debc4f61ea8c7c23c99de583ff2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-reproductive-claim",
+          "status": "note-not-correction",
+          "heEvidence": "הרוצה לעשות כל בניו זכרים",
+          "proposedNote": "The attributed reproductive claim is not a scientifically reliable sex-selection technique; the argument’s legal distinction is consent.",
+          "heSha256": "69e521444122f870b7d4e45539f160c1fad7cd5c1a25ed6c0fe60e155fa55447",
+          "enSha256": "514934de68048cbdb9acfa597f56a8c12bb96a54a5eae3db38be749324122803",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "historical-gender-context",
+          "status": "note-not-correction",
+          "heEvidence": "זו היא מדה טובה בנשים",
+          "proposedNote": "This is the cited sage’s ancient social-exegetical description, not a universal prescription restricting women’s expression.",
+          "heSha256": "f6565afd2201a0685fb3d370ceb4733d48721bc7c590c8cfc2326ef35cb3ea54",
+          "enSha256": "3154082d82a685fffd3a0d6507e791f4d3c12ccbf3117831fc1800f04eeeba92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 28,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "אילמלא לא ניתנה תורה",
+          "proposedNote": "The animal behaviors serve as ethical illustrations rather than universal zoological claims.",
+          "heSha256": "7af71e72b8429f30cb05e1a69fb26067bd411dab2afba4782f4bed93fac2649b",
+          "enSha256": "c99807f41530c64ce34751340f8a19dc795780db762ee4613bb2219c04f27d37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "caab338233361d33e9fe1150197e42c37c908786c55da965149f432035ef061e",
+      "proposedDraftSha256": "14be748aae96e32c6c7a7e0d5c0c7b64fe276cad495bd11c41095b4e7ad720f5",
+      "textHash": "19c0388a",
+      "reconstructedSourceSha256": "77711c1c6ec48d565d89eebf8ecddd3816725c6ed391f33f68a36ead88fc5cad",
+      "words": 321,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and both Mishna/Gemara token lanes: dragging doors, hinge alternatives, prepared bundles, deficient door, top-down arrangement, thorn verse with explicit source witness difference, Jerusalem breach timing and garden-gate reconstruction.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "source-witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "שמהדקין את הרשעים / את אומות העולם",
+          "proposedNote": "The unpointed canonical token source names the wicked; the pointed paired witness names the nations. The English follows the latter. Preserve both witness readings explicitly, avoiding a silent substitution or present-day group judgment.",
+          "heSha256": "242650cc5a312d75b92c6ab20126ffce54a5d8c9d42941cf23f81075ab1daafc",
+          "enSha256": "00e994018e156d55e4622d2f87558d3d21c694e2f88980a00cf977e67c6c44f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "lexical-precision",
+          "status": "note-not-correction",
+          "heEvidence": "דלית ליה גשמה",
+          "proposedNote": "The lower doorsill interpretation is attributed to Geonim in English; the terse source term admits structural-fitting interpretation.",
+          "heSha256": "ea9572c4e34cc04e66c132171cb697b80ebf645e85805a079a3d3b457a9783cf",
+          "enSha256": "83dc4b437782bf4e34d39c80d99f02ed44a6124ff1a2e332fea8814b1c1e9d07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "741a4c8fe11882f9028d32358e7f9b9cab293ae66a15605a56eddb1c522ba465",
+      "proposedDraftSha256": "3131254bce48846074f08fbfd4d8b1ce90a4ebe3a05199e4d3d5ab7b7c3d42ff",
+      "textHash": "5932d556",
+      "reconstructedSourceSha256": "e0ff5798e32045ef3f23da2160822150909b971c8f4fcdbccbfc0f46b6fb7a22",
+      "words": 309,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: Rava continuation, four gatehouse configurations, threshold/lock/window practice, actual versus hypothetical dimensions, three implications, no exchange through exempt place, disputed knobbed bolt and attachment qualification leading to 102a.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "cross-page-qualification",
+          "status": "note-not-correction",
+          "heEvidence": "המנעול למטה מעשרה",
+          "proposedNote": "The explanatory classification of the lock must be read with Abaye’s later dimensional analysis; being below ten alone does not settle whether the lock is exempt or a public-domain feature.",
+          "heSha256": "47f76c437eaad8395d6e73752246511fa7407127894979ffbb3e07686cebba6b",
+          "enSha256": "c153827e59ce0187907bbab2bc889ad92ea3ac3453c72bd2eec1766ed9edb5f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "hypothetical-dimension",
+          "status": "draft-correction",
+          "heAnchor": "חוקקין להשלים",
+          "before": "one carves out the space to complete it to four handbreadths",
+          "after": "one treats the available space as though it were carved out to reach four handbreadths",
+          "heSha256": "95850a697dce069f4e9301fc73af0dfba2407ffec6b1ccb391ae4d241c993579",
+          "enSha256": "dcc53e390531c11ee630d0f2c77a2599348fc7166c85ce8260b689fc09466e68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "attribution-scope",
+          "status": "note-not-correction",
+          "heEvidence": "הדר ביה רבי מאיר",
+          "proposedNote": "The retraction is Rav Beivai’s inference from this baraita in light of Rava’s reconstruction, not an independently narrated historical event.",
+          "heSha256": "78c89fa20f4d410b4ef7b9c76c1911555f07fe23a6ac4a00a15157805b6b6cdd",
+          "enSha256": "64afdef1e09a1aa64c681127e552e78ebba11ff9f59966cc8381b712b27dca46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
