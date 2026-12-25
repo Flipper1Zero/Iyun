@@ -1,0 +1,476 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91c028adcbd373c3c88db12440c7a5b42a57fb590a7fa141a60ab8058cc9d6e3",
+      "proposedDraftSha256": "b5bcd4a515812f21172341257eb07044967de51c4db31a5bf84c17044f9b79bc",
+      "textHash": "2026c9f5",
+      "reconstructedSourceSha256": "0c9d151ffbf11b5160ab9341aa2ef2e4c7437d60208f3aea7d7da0b0232f2060",
+      "words": 778,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 27 pairs: voiced study, life’s transience, healing metaphors, scriptural utterance, enduring terms, humility tablets, Rava’s reconciliation and inheritance figure.",
+      "translationIssues": [
+        {
+          "index": 23,
+          "category": "grammatical-referent",
+          "status": "draft-correction",
+          "heAnchor": "נחלו אל",
+          "before": "he inherits it [neḥalo] and God [El] makes it His inheritance",
+          "after": "God grants it to him as an inheritance",
+          "heSha256": "f83199876f864e80061ff1a7f9af8a4467fdf2796806e1ee82ea22a82212aca4",
+          "enSha256": "01fa7717065a9f36da1fdfb7b9dea0d8759d659a6297b6c1c0da70600db50bda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "grammatical-referent",
+          "status": "draft-correction",
+          "heAnchor": "וכיון שנחלו אל",
+          "before": "God has made it His inheritance",
+          "after": "God has granted him that inheritance",
+          "heSha256": "f83199876f864e80061ff1a7f9af8a4467fdf2796806e1ee82ea22a82212aca4",
+          "enSha256": "01fa7717065a9f36da1fdfb7b9dea0d8759d659a6297b6c1c0da70600db50bda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "unsupported-qualifier",
+          "status": "draft-correction",
+          "heAnchor": "ואין עמו לוייה",
+          "before": "without a companion and is afraid",
+          "after": "without a companion",
+          "heSha256": "4a199ca7d15a3c159936ca140478c31375fb32ebc19036b995cfd57351b4a5a8",
+          "enSha256": "fa5a730477b268a67a41ffefc63d07ff3a900eff55d0f16a8fad056888fa5db7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "חש בראשו יעסוק בתורה",
+          "proposedNote": "These scriptural spiritual teachings describe Torah as healing, not a replacement for medical treatment.",
+          "heSha256": "b94f4a914f077e9e57a6aa1e052f2198d6ea896725f29710b9d3c7792182fc78",
+          "enSha256": "ac8d7ebe936f8fb2580dd827cc0e4371fd9a48b0724f086e41059899020f13b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "הוה ליה מלתא לרב יוסף בהדיה",
+          "proposedNote": "The text reports a grievance; never meeting is an explanatory expansion, not an explicit statement.",
+          "heSha256": "4c4032b9fb7d80898f1cc4209046a6e7ed50b59544c73c52557de73995a6215e",
+          "enSha256": "e810262b0513967fd57987d785f8f0e01d80cec245019311cc4c4fa6e759883b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f8a5ab9313c487329a09667e861d61f2c21db639d2f6813d6ade9d2d4e709a2e",
+      "proposedDraftSha256": "4b4b94412aa5613135a7c11784e4d5ee446dacad69739f405d11f5b6149a1d85",
+      "textHash": "739e2162",
+      "reconstructedSourceSha256": "098b577f615aea7728bfa8dd668fbe9cd4547b97aea83a5f9f89309d28c64c7d",
+      "words": 699,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs: figurative comparisons, review each lesson, sequence of Moses’s teaching and seating, Rabbi Perida’s patient instruction, mnemonics and appointed study times.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "unsupported-ranking",
+          "status": "note-not-correction",
+          "heEvidence": "והולכי אלו בעלי מקרא על דרך אלו בעלי משנה שיחו אלו בעלי תלמוד",
+          "proposedNote": "The source associates each phrase with a field of study, but the explicit least-to-most-important rankings are commentary rather than wording of the baraita.",
+          "heSha256": "31f520f10eea6482a0245b6d9bd580df64dd2124d495a908064dc3fb8ce47273",
+          "enSha256": "2d0f8b5c9d9c58815a0394226f72c19ec64cf09002791197d86f3ece28543ca9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "unsupported-characterization",
+          "status": "draft-correction",
+          "heAnchor": "דהוה תני ליה ארבע מאה זימני וגמר",
+          "before": "as he was incapable of understanding it otherwise",
+          "after": "before the student learned it",
+          "heSha256": "6d63863656929cdd4be4cfa9f20ffcf1ee8821846b6b7c63364ae0deb9f0948f",
+          "enSha256": "18b3bb9f971aa9a9d2d2536eab031239f54b8155fa8fa657f2cb58c67dc7d056",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "verse-reference",
+          "status": "note-not-correction",
+          "heEvidence": "הציבי לך ציונים",
+          "proposedNote": "The unpointed witness marks Jeremiah 31:21 whereas English credits 31:20; verify the edition numbering before altering citation.",
+          "heSha256": "5e42aa6c206a089ae74bc5ffcbd38854f0fe67aca7f9943ee6246958c5df1c64",
+          "enSha256": "0c7cfc67a6035bf1bc245f8baa01331f6b12dc25c80ba9f894673dbd8d8a8bf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "metaphorical-context",
+          "status": "note-not-correction",
+          "heEvidence": "משבר כנפיו",
+          "proposedNote": "The hunting metaphor illustrates repetition and retention, not practical advice about birds.",
+          "heSha256": "ce04aeb343662c21f679f5b039eb94ddda4786925f04a181345345f960123690",
+          "enSha256": "da4d04af3e3fc654bc7dd826e015b791a013394c14c0498d5f2a362c7189fdd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b4306e83a20b2cb18559ae85d2c9b96545a447a09f7115b64a263223271b6259",
+      "proposedDraftSha256": "8c34f3e568630763b8ebb4059939952a1ee21fd53ad02e57dcece60370521a0a",
+      "textHash": "fd0dda63",
+      "reconstructedSourceSha256": "a661a8655d08bf043b60ea153b5b23ad30bdfb77c2c44361f5ddab2bdaab2aa4",
+      "words": 308,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: pursuit of Torah, humility and commerce, city geometry, unequal-width and rotated square, projecting structures, bow chord threshold and breached-wall contrast.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "רואין אותה כאילו היא שוה",
+          "before": "adding to the narrow side to form a square",
+          "after": "extending the narrower side to the width of the broader side",
+          "heSha256": "efd18264b6c1388b29942d3b4622a62ac7a5daf71ab8695f333b3e4f06be314a",
+          "enSha256": "5f6a6f21688b327312d9df69fcd4f1a907f751fc057f472d9a67fcde93e54010",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "במאה וארבעים ואחת ושליש",
+          "before": "a distance of 141⅓ cubits suffices to separate",
+          "after": "a gap greater than 141⅓ cubits suffices to separate",
+          "heSha256": "2f2604817f70fbf2da080f83768bb888582b9ba2565159f3b29abf14796250fa",
+          "enSha256": "b754189883376dcad7f68ee7150310a47634f5b1bb41ef6143e39645b35db90b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c18937ac3b7aa0a9f790099af1c78e816e94999a1632af450e48ba6a9ac4d9c1",
+      "proposedDraftSha256": "c7ed51d61bd660eaf3faf197177fc326f9cb76817981b9f7f6a221bbbeb4c339",
+      "textHash": "2b6b5106",
+      "reconstructedSourceSha256": "e569d8d7db9e1f48f9ec220bd2b74a1e538d775fb76a0e48db2628032d388652",
+      "words": 465,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs: paired karpef and both necessary cases, bow depth, dwelling structures, roof question unresolved, cave complement, tents and three courtyards, ancient social and health discourse.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "קרפף לזו וקרפף לזו",
+          "before": "as long as the cities are not separated by a distance of slightly more than 141 cubits",
+          "after": "as long as the gap between the cities does not exceed 141⅓ cubits",
+          "heSha256": "ac53a29bbb38fc280078f887087bfde1189a961f5751a94126774014c119976d",
+          "enSha256": "b80ad66b8de4f58ab5f2b8b41d82eb4b3f1f844490fe7c51e873e60c7d879b4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "quantity-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שלש חצירות של שני בתים",
+          "before": "three courtyards of two properly built houses",
+          "after": "three courtyards with two properly built houses each",
+          "heSha256": "010644f1e70863e09a8de26c9a1abc7a0d57a96af1196f65c3d3bf8d8ced3f00",
+          "enSha256": "99a16258bf2a08a291a82a2d942fa63562b2331d372366c797de1e6ab912d0ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "חייהן אינן חיים ונשיהן ובניהן אינן שלהן",
+          "proposedNote": "Attribute this harsh generalization to Rav’s ancient discourse; it is not a factual assertion about nomadic families.",
+          "heSha256": "69c64c005a6e99296158db5652de72b5a82ad94d63ea7364a4f5ab0593675f2b",
+          "enSha256": "50ba18177f9ee6afb0bf060ef25848b7d38e48d6a035ff37edbc5cb7113b6089",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "אחד מחמש מאות ממאור עיניו",
+          "proposedNote": "This is a historical medical claim, not a quantified modern health risk.",
+          "heSha256": "70a18f98a443513a7e7c9c76d42bc6d409ee732ee313e7319de7c6a6f6c64c48",
+          "enSha256": "934cc04d37228b1d91b2d384a6db320dcc61e9a452ecf0a2c3cf2c8d81368ffc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "93d52c360b9afd23f7089510f9de64669536485377a0b46902039511cc6cc9b8",
+      "proposedDraftSha256": "7eca03b0497d1a3916423e49b4064c558b49e8fdab9c4b0d02ee08fc0bc7d570",
+      "textHash": "66f04b89",
+      "reconstructedSourceSha256": "f6475f540f3f8b653142531b0dc01db4dfdee51474b4271ddf154bd8f9d94599",
+      "words": 319,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: ancient vegetable distinctions and premature aging, cardinal surveying by constellations or seasonal positions, rejection of exact corner inference, traditional tekufah model and planetary-hour belief.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בתומי וכרתי ... סם חיים",
+          "proposedNote": "These historical diet teachings are not current nutrition or health advice.",
+          "heSha256": "9b9385ba50d37c54343176926a685f6b60f40b4d489b4e341e835a8a8eedb083",
+          "enSha256": "d16e07c6304d7a73cfd99abccbdf33e41ccf781c6f9e8f978485b7bdf9fe487c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "astronomical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "זה הוא פני צפון",
+          "before": "and thus travels from east to west across the north side of the world",
+          "after": "which Rabbi Yosei uses to identify the northern side",
+          "heSha256": "01baaa4a930922e2e0310824ef1e59d0a050605b83995fcf369283da64656d30",
+          "enSha256": "9350fca3f4250563fdb16214c32c598524f39dea8d79390b2484c77e27b7ecca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "ליתנהו להני כללי",
+          "proposedNote": "The rejected directional method concerns the ancient geographic setting; sunrise and sunset angles vary with latitude.",
+          "heSha256": "4dad4bb84055512d8fe89ecb915413db01c28235f30de921ac8d11d9bd297934",
+          "enSha256": "fe01582a040796c1c5dd15831f1c77e60f5916bb8373e97559e8543a2f43a533",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-astronomy",
+          "status": "note-not-correction",
+          "heEvidence": "תשעים ואחד יום ושבע שעות ומחצה",
+          "proposedNote": "Shmuel’s traditional mean-year model is 365.25 days and not the actual astronomical length or exact dates of modern equinoxes.",
+          "heSha256": "d9593e16f90a47b00e9cce6441a34beaf67d64fa5345e3605be97fcc3eb7621e",
+          "enSha256": "9b84bc12281c70de60b0d726708fc5465602143024e718ed92033b34ebabfb50",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical-astrology",
+          "status": "note-not-correction",
+          "heEvidence": "תקופת ניסן שנופלת בצדק",
+          "proposedNote": "This is an attributed historic planetary-hour belief, not modern weather or agricultural forecasting.",
+          "heSha256": "6078ca76048713b87e5929db09c92fe5404d670f44356524dae841768ee944b3",
+          "enSha256": "1ce4bc863ee93bf26d6b3fdc32654b927a2c77d69d6d3da62b7a909b448e986e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8f659eac36079b0cc67fd9f0ce1673b3a2607052732e970624146b85191e6db0",
+      "proposedDraftSha256": "01658bed7ee6a120c7c41d39c001a214e3ea75369531a2674f9c191a3ecb41b9",
+      "textHash": "5e46055a",
+      "reconstructedSourceSha256": "4e932bc91473b065c1e517cf5b6723e8b26801c44e3277fd6b88f337c34dbfc2",
+      "words": 221,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: square city and boundaries, diagonal distances, Levite open-space calculation, eight/twelve million and denominator objections, round-city approximation, Abaye’s alternative.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "אכתי תילתא הוי",
+          "before": "The opens space",
+          "after": "The open space",
+          "heSha256": "a411fd347e36321dc836fac10829deb215a1ecf85d8bf30397236b81c23f816f",
+          "enSha256": "967e3c3b8ba420b219002fe70f0b04ae3ad639d9377cd8713c1e4a29fb58d92f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כמה מרובע יתר על העגול רביע",
+          "before": "How much larger is the area of a square than the area of the circle? One quarter.",
+          "after": "By the traditional approximation, the circle occupies three-quarters of its circumscribed square, leaving one-quarter of the square outside the circle.",
+          "heSha256": "c54600f5eb708b3785e07cc912aacb97dd5b8824196746d3c4a666d5fb7febcc",
+          "enSha256": "e4250cb36ebb3b8704f1ca7d3bacf13ac579981fdd5125a14937314e655500e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "geometry-note",
+          "status": "note-not-correction",
+          "heEvidence": "ארבע מאות ... שמונה מאות",
+          "proposedNote": "These are traditional halakhic approximations using diagonal ratio 1.4, rather than modern exact sqrt(2).",
+          "heSha256": "b6f32cf7314bb3fdae0d747465370e774afc4136ea98a86313512dd117e50dd6",
+          "enSha256": "e28c98d56fa486868e00f9f70fddc9a368df5af91fd936c3d51ba09a7b9939b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d3a6008cb10133a9d1d28d341a1620d827be6e4d05829a9968eaa3c3a5880905",
+      "proposedDraftSha256": "d8dc0d95b51b4950667f068440002f4e2ca82bbe96654157f1dc64ac22f7f3ec",
+      "textHash": "41af4913",
+      "reconstructedSourceSha256": "ec93e5fae80fdbc04907e508e92e176ba15d9de2f78d8e6c48866a554fddeabc",
+      "words": 301,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: alternate area calculation, Ravina and Rav Ashi distinct quarter denominators, altar analogy, hypothetical square vs actual settlement, diagonal measure, karpef and three villages.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כמה מרובע יתר על העגול רביע",
+          "before": "one quarter of the area of the circle",
+          "after": "one quarter of the enclosing square’s area, by the traditional approximation",
+          "heSha256": "52d73230a0e07bd590882aacf61a862144d41d308572db6674898c720a72f268",
+          "enSha256": "4954cdd14d23ab85c538dcc42ba4ef4d276e1acb93edf092a2e04e61f1e5e61d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "רביע דקרנות",
+          "before": "one quarter of the total extended boundary.",
+          "after": "one quarter of the combined corner zones.",
+          "heSha256": "8b52a24a6bbffb064c183702356ac31ca3b7a16a75d80c131e892aacb3368df8",
+          "enSha256": "f2b47777f370b1786873fa48c4c173805989d9f1ba685c74ea4f9c3d35eb0777",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unit-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שית מאה ושיתין ושבע נכי תילתא",
+          "before": "The extra area added is only 667 minus one-third cubits.",
+          "after": "His alternative linear estimate is only 666⅔ cubits.",
+          "heSha256": "2e5fc905dabc049162a95ef2c7dfb7c55e869a25de96a0f71455e5548835e2a4",
+          "enSha256": "a90c9f66ba83f884d2c9fb56268298fd2766e1351bc2ba262c0369b35f35c109",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אמתא ותרי חומשי באלכסונא",
+          "before": "the calculation is exact",
+          "after": "the halakhic calculation uses this traditional approximation",
+          "heSha256": "5ca5f08938bffa13d0dec25ba46c626899bda5ff0cd4592b0cd06f59078894e1",
+          "enSha256": "7c120c8db124dd577749b9418a7079620f18a37580e3bafcedfc6ff19ef70de8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1a6dc018c73d593b3a3c288b59d8201a27179f94c9bbcf9f5e9325670ac120d6",
+      "proposedDraftSha256": "707c6428f699ecba36ff3dd7ea301529e5bbcd1e46dec2acc8f65eb4998ccfc2",
+      "textHash": "3a9d054c",
+      "reconstructedSourceSha256": "51b67b93f5cfcdb9f80f2eeb0ea20bf87b45d0b09fc3042c051e7c0ebb900bf4",
+      "words": 296,
+      "rangeCount": 20,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: alternative attribution to Rabbi Meir, three-village geometry and 2,000 distance constraint, projected infill vs bow, submerged wall foundation, fifty-cubit rope and spanning.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "פחות מארבעת אלפים אמה",
+          "before": "more than four thousand cubits",
+          "after": "four thousand cubits or more",
+          "heSha256": "7cc71f85adacea6cc6b0812a36da016165ef8c9a274fd46945ec9ff39a6b857c",
+          "enSha256": "622da22892a42c65b41cd072aaecaf78c091f6929a79541fad177d1965360032",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מבליעו וחוזר למדתו",
+          "proposedNote": "This describes spanning suitable obstacles; the next side gives qualifications, so do not infer every hill or canyon can be fully spanned.",
+          "heSha256": "10cc13d40e1e2a5447ec0b83d0fc6a4df3266ccdf5cbc2a006a5bcf1f4930039",
+          "enSha256": "44a1338f9023a745e6b6b7353123504c8228103b11e36d259b2dcb951a6a8a6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
