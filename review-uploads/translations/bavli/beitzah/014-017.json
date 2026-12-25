@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9672fa217ba334013fdfa14b7bccdb00e7e1b89ec1e963b5ae5472dcf6071d0e",
+      "proposedDraftSha256": "ffe077b334eb9eed2c5964b3adf5565cb4d9175c66f2c40fe15e58c0be2e6d56",
+      "textHash": "d90e090f",
+      "reconstructedSourceSha256": "5968593b77eb6e38aa188363adb2cd4acfb62db836fb0e77feaf60aee1041297",
+      "words": 252,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: winnowing alteration, spice and salt instruments, two rationales and practical differences, Shmuel and Rabbi Meir, sound of pounding, two groats/mortar clauses and Abaye’s distinction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "דכולי עלמא מיהת",
+          "before": "everyone, both Beit Shammai and Beit Hillel, agrees",
+          "after": "both schools in this particular Mishna agree",
+          "heSha256": "3d91843e2001d1c07f3cd9af28f3b34bff7163a7a746513eface682f75d9eb2d",
+          "enSha256": "01c7056888b25ba16b2b6d3d14201e3adbbda1e648acedf481f6af6aca5bf07d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "reasoning-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אי נמי במוריקא",
+          "before": "Consequently, one who knows what dish he will prepare on the Festival could have prepared the saffron the day before.",
+          "after": "The flavor-based explanation requires prior preparation of saffron, whereas the uncertainty-based explanation may permit ordinary pounding when the need was not known.",
+          "heSha256": "41bcda896798fb8a8e7ce4282095ffb554041f5966659e3e3b6f7fd5158b6baf",
+          "enSha256": "1b8796fdeede3cf555781fd7137401b2dc7194c67be8d30fe264137b85dd3301",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "409e4307c5a752ac332b92644c512109e67842a03b3bdb4820ecf36a67420c7b",
+      "proposedDraftSha256": "b7394ce75326159e71845c8da2f9c2b89032bd533812d4cf3cf289d7b1fc2d4a",
+      "textHash": "d64c5899",
+      "reconstructedSourceSha256": "0e3e947f4eacd3c9d589a95294f27a6ce285825b9211ca24b2fc4ffa38616f8f",
+      "words": 372,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: geography and Rav Pappi, selection implements and effort, lentils and floating waste, sending food groups and unresolved three-kind convoy, permissible gifts, mixed fibers and increasingly rejected uses.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "פריצותא דעבדי",
+          "proposedNote": "The passage attributes laxity to workers in this particular historical household discussion; do not generalize about enslaved persons.",
+          "heSha256": "7c756162e9005af1745da34dd76cf39570832eed5bef2db6afec4f0636775251",
+          "enSha256": "ade7795fe0fcf08524273ef2a2dd136fc9199ebf717e5b93d36a346782098edb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "cross-page-clarification",
+          "status": "draft-correction",
+          "heAnchor": "מנעל לבן מפני שצריך אומן",
+          "before": "because it requires an artisan to paint it black",
+          "after": "because it still requires an artisan to finish it",
+          "heSha256": "734f6d837d476d571a3c9d8d00defdd27a3fd91137ceedfdfb3dfdeb379a7c6f",
+          "enSha256": "24e8fe86bce23b409aa1fd35388d37a258c9bddb3977760be9d6a65d4603db81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "פסולת מרובה על האוכל",
+          "proposedNote": "The next exchange construes predominance by effort, not quantity, and should be read with this initial statement.",
+          "heSha256": "b1691df178fff8105594ecedecf946d0baf1164c76e25d8357b380af9f3e40a9",
+          "enSha256": "00b879ffd0dc02f8ebc96c0ecc9ce6b3c5d2b6067973f326391fc1d3b29efa31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9190ac930aac8ef8cf6e5f93b0a766a62885e914e2a7a72f3d77b58118a2d39",
+      "proposedDraftSha256": "b2b6a6532a3ededc293518366edeb9d9216b83dca770a887dd36468b258f766a",
+      "textHash": "006d3cad",
+      "reconstructedSourceSha256": "8f9097a4b51921afd47ceaf2240fcddad6dedd7bf0d5478c3b3a9f49ffc4324b",
+      "words": 310,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 paired entries and unpaired chapter colophon: hard fabrics, felt and pouches, spiked sandal handling, unfinished shoes and local manufacture, weekday-use tefillin gifts, safeguarding distinctions and chapter closing.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "logical-polarity",
+          "status": "draft-correction",
+          "heAnchor": "משלחין מבעיא",
+          "before": "is the mishna required to state that one may send it?",
+          "after": "would the Mishna need to state that it may not be sent?",
+          "heSha256": "a1025db8093359f2f4dc197cb0183d78747b7e085b4f3f0fcc28e49f10dfc2b0",
+          "enSha256": "26359836bd478d2109d7b574d83670e420e1a91efb249370353de5347c83300d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "רוב לסטים ישראל נינהו",
+          "proposedNote": "The text states a historical presumption for a hypothetical objection; it is neither a contemporary demographic claim nor an endorsement of stereotyping.",
+          "heSha256": "2b41b6ac2fde87b04eb33da9cecd62d1dc5d0f09a21ac36ae4b7a197e466db78",
+          "enSha256": "f0d1ffe3b00ea5c9c45b11e4126ce43a10fd900560dd4d8927de0df7155f061e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Beitzah 15a chapter colophon g307–g309",
+        "source": "הדרן עלך ביצה",
+        "translationDraft": "We shall return to you, chapter Beitzah.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "af8ad4de75baaeb684792b99442e6270d64efeda083c275c6f657d7d0263859a"
+      }
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7202650b102a88399a9dfb875ebb0179a85dba7f3d3ae0969fb2da5214a0760c",
+      "proposedDraftSha256": "f16c843726ee682673cb00d05c605a119b20b48195c8e7296e1c88883fd11ca1",
+      "textHash": "60cb7d55",
+      "reconstructedSourceSha256": "0e114530c7ac5d734e3c71c3ae36e83759acf05976160f1b0b4f20227c5c3866",
+      "words": 495,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: Shabbat/Festival cooking Mishna, eiruv rationale and scriptural support, witness name difference, Rabbi Eliezer’s lecture, physical joy controversy, Nehemiah aid interpretations, divine trust and eder tree aggadah.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "רבי אלעזר / רבי אליעזר",
+          "proposedNote": "The running source names Rabbi Elazar and the pointed pair Rabbi Eliezer; the English follows the pointed witness. Preserve both.",
+          "heSha256": "b66f69bf3d346e7c1c623236878d6e48e92c102b76a524f1edb8242a8ba88336",
+          "enSha256": "5d5f9f358c7bcb78c686a10ea8f8114d5c84261a3a20853a3c19d92bd07719d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "ethical-scope",
+          "status": "draft-correction",
+          "heAnchor": "פושע הוא",
+          "before": "and there is no obligation to care for him",
+          "after": "and the alternate interpretation calls him negligent in failing to prepare the eiruv",
+          "heSha256": "4b9dfaad8cddae3a88ee2948b95c0dfead63f0c9af54594aa63c0835ae7de68e",
+          "enSha256": "17b8790c3e7798bf41732b47ca6694b45371ee759d40df2c29c0030479a04ee7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "לוו עלי ואני פורע",
+          "proposedNote": "The attributed teaching expresses religious trust, not a financial guarantee or advice to incur unaffordable debt.",
+          "heSha256": "adaa17ba1490e5f7cd8d2968c9e593ca1b9480a00cc4b0d418b59558cec90654",
+          "enSha256": "388bd12abc93601a7b56d58128f0f0a1920a0da0c66e627183e2306231ae730e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "historical-natural-claim",
+          "status": "note-not-correction",
+          "heEvidence": "ופירותיה משתמרין",
+          "proposedNote": "The ancient claim about the eder tree’s protective effects is attributed to the baraita; the explanation about insect repellence is conjectural contextual commentary, not universally established horticultural advice.",
+          "heSha256": "f92a9760adfc2aa10e25adb77bb2e60444b9c82fa90c70d17175753a834981fb",
+          "enSha256": "1ca2fe3d0d2a0ce038d7a0d885253f436a8c908975ffb4d9a99bb240e2e16e0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6508b9905c449126e5f213c44c7eed2929f9f6085d447d46143e1b29428dcad9",
+      "proposedDraftSha256": "87d3ac27f4da95caef6733727f46b70f825968fda4149ff1a98c73a65fc93cc7",
+      "textHash": "f6d122e4",
+      "reconstructedSourceSha256": "40784f5e7a21ebed02fd18626933894eb96aef385354699abff8b3609397e0de",
+      "words": 533,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: livelihood teaching, Shammai/Hillel preparation, disclosure of gifts and Shabbat, ancient marking practices, private gift and additional soul, competing porridge reasons, olive-bulk leftovers, salted fish and fish-flour dish.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "aggadic-scope",
+          "status": "draft-correction",
+          "heAnchor": "אם הוסיף מוסיפין לו",
+          "before": "Therefore, one may borrow for these purposes, since he is guaranteed to have enough income to cover whatever he spends for them.",
+          "after": "The teaching expresses religious trust concerning these expenditures; it does not establish a practical guarantee of income or borrowing affordability.",
+          "heSha256": "a61b4d8d370b2babefd38675c0b83ddb628d1e1b6f733d2319f4411984f69b53",
+          "enSha256": "755c8becfd802cb4cfe1da2ce1a8dc3b95fa1c9f02b6be814584a9a842b6b5a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-practice",
+          "status": "note-not-correction",
+          "heEvidence": "ומלי ליה כוחלא",
+          "proposedNote": "The visible gift-marking practices are ancient descriptions; modern child safety, allergies, and consent are separate considerations.",
+          "heSha256": "3ec5328c10f07a4c9e4237b9a698fd367b13b6819dbeef7b677ee005d7b3d2ee",
+          "enSha256": "ff0cc33649d1ac7a2af11fc8b9f32813758f41ed451c80571af797504edf7d9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "theological-context",
+          "status": "note-not-correction",
+          "heEvidence": "אי הכי לא לענשו גוים עלה",
+          "proposedNote": "The objection operates within the passage’s theological account of Torah revelation rather than a contemporary factual or punitive judgment about non-Jews.",
+          "heSha256": "5c3a405f63d0d38a185ed4aac4e6242c4b020587aef0ae1f450511ed95d0c8cb",
+          "enSha256": "92187fab91984c5e0968ba95c9d35bfddbf67d87a392672bdc80e3c6abe8b97c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "הני בבלאי טפשאי",
+          "proposedNote": "The insult is attributed to Rabbi Zeira in a historical culinary disagreement, not generalized to present-day Babylonians or any other group.",
+          "heSha256": "4e3fe12ef3f5dc9b2de5c2b66f66e5fe8ff21341eec58399271ea4c27d69ec25",
+          "enSha256": "67b7d7557760a17eec3edbd2a7ec1aa56b87b62e2554ebe6eb0b5c73974e024a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "351b8c77bae0308d7b45579eb304e451009dededce0220ffaeee3a184f557502",
+      "proposedDraftSha256": "2f9342a8d6f0580474e6c30afb78bda3073475ade25ae28fb2522e40d152f4c9",
+      "textHash": "286cac97",
+      "reconstructedSourceSha256": "826bab391e5f9f3775d30faa44fda60a620945ce490ae5afaa9316ffa416a110",
+      "words": 319,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: flour ingredient, olive-bulk minimum and no maximum, preparer vs recipient awareness, city eiruv and limits, Shmuel’s repeated-forgetting case, two eiruv types and two versions of Rabbi’s ruling.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "carrying-scope",
+          "status": "draft-correction",
+          "heAnchor": "דבר המותר לו",
+          "before": "carrying from one domain to another, which is permitted on a Festival",
+          "after": "the carrying between courtyards that does not require this eiruv on a Festival",
+          "heSha256": "fbae2ccead1ce9d096a7ed445be260b32b58926cf8770942057e42d75b759815",
+          "enSha256": "86b17990243e04770f91979d998fce54432dab184467492d3c85cbd1b7d84d06",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "הלכה כרבי",
+          "before": "and it is permitted to prepare a joining of courtyards on a Festival",
+          "after": "whose ruling is lenient in the local version but stringent in the alternate version discussed next",
+          "heSha256": "f1e798af791b9c01cfadf142c53d91e4c8f9774dc84f29da6531afd14b1c01f5",
+          "enSha256": "4699cceacb1cb16c40fe245831f92febf3b4a318c732cd4c2cd8bc3e1d593292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "פושע את",
+          "proposedNote": "Shmuel’s rebuke is directed to this repeated failure, not an inference about disability or all instances of forgetting.",
+          "heSha256": "a557611033e6791dbf8baa296bf0a58f95e3d45f5db80fb3f7d932ac4621d141",
+          "enSha256": "36992eb908c22c8e9e62d97bdfb27c457b521a3ee62f4c2cfba489e50b77af2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3f454926b8bd56c20a719198425b626ae307a784610929f8e69df7b6959b78b0",
+      "proposedDraftSha256": "b48e3220d1736f5469ba637cee944240b3d84fed626609d19f7ca1ffb5f6e2da",
+      "textHash": "e6c878eb",
+      "reconstructedSourceSha256": "7907a784088bc7511e7afeefffcf5a2e6b418dfe7f635165d77405106c997cd7",
+      "words": 377,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fourteen pairs: prohibition ruling, Shabbat/Festival prayer and closing formula, Rosh Chodesh/Chol Hamoed prayers, conditional eiruv distinction, adding food in same cooking action, dough ownership transfer, unresolved deliberate-baking question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "date-clarity",
+          "status": "draft-correction",
+          "heAnchor": "היינו קלקולא",
+          "before": "to prepare an eiruv the day before",
+          "after": "to prepare an eiruv on the Festival that precedes Shabbat",
+          "heSha256": "6e2e15475e724e557c2a61b000a48450a293b49de2f538962aa545929c688962",
+          "enSha256": "f98bb9fec8cd9053732596103f5eaacf2beadb7e5813eab2cf86e836fe407487",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "prayer-scope",
+          "status": "draft-correction",
+          "heAnchor": "ואם לא אמר מחזירין אותו",
+          "before": "he is required to return to the beginning of the Amida prayer and repeat it",
+          "after": "the baraita requires him to return and recite the omitted occasion passage as appropriate",
+          "heSha256": "60e16cb0bb60bbceb842f544cb7a59682238511e4ef658521f1a7c9fe91158c1",
+          "enSha256": "ae09e5d242893ed9c555bdd2223818862add02210773260485a7ef731ec61465",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-oven-context",
+          "status": "note-not-correction",
+          "heEvidence": "שהפת נאפת יפה בזמן שהתנור מלא",
+          "proposedNote": "This baking rationale concerns the oven conditions of the passage, not every modern oven design.",
+          "heSha256": "fe67b908f54ddd513ab8dc7a34ac0129ed88c4235391517164c2ee61524e6b51",
+          "enSha256": "1c65c68f9fd99c2d29b71f226ab38d6211df3800376c8ce02e6f08b742c6c42a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ea9d334f74eafaaeee31a1d97764a7b2f321fc49f93afa09eb2398bb9562e26",
+      "proposedDraftSha256": "986bf375acbaa7f88d07cc19f19d81eef15e59ff14cb4a00da779824abecbe0c",
+      "textHash": "e5a8159e",
+      "reconstructedSourceSha256": "b3c8a257619d9c1a7841bac4e7e6408db2695ab5ad497934e18e0f8e9a01fd8a",
+      "words": 311,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: proposed proofs of after-the-fact baking, permitted remedy versus artifice, Hananya’s school attribution, produce/vessels/Shabbat cooking analogies rejected, two dish versions, Rava ruling and completed dough, immersion Mishna and decree opening.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ואם רצה לאכול את עירובו הרשות בידו",
+          "before": "if he wants to eat his eiruv on Shabbat",
+          "after": "if he wishes to eat his eiruv, he may do so, subject to the following restriction on further preparation",
+          "heSha256": "f2c19f9e2e440a7f294c8e928e79456a98fcf967f7b0dad5de059c1e9b8fa9cf",
+          "enSha256": "64d509badf6a61cae9801ba687798843d77a79a3e60b8aed74c2ed0e35a031e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "המטביל כליו בשבת",
+          "proposedNote": "The supplied rationale likening immersion to repairing a vessel is one of the later explanations; this proof is part of the deliberately baked food discussion and is rejected here.",
+          "heSha256": "097d86fc0a0404eb12acaef6c18b20b3e7dc6a4184b36e80f44b7ae95532994e",
+          "enSha256": "29d924cc74adf8b8a4c97199aaec7b78826a2ac09398e66749093ddf85f4674f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "technical-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מגב לגב",
+          "before": "from one principle to another",
+          "after": "from one designated level of ritual purity to another",
+          "heSha256": "3c9b1e14e8c134a8d8737c17e8cc7869f23d34096f2c395d3b931000446f462e",
+          "enSha256": "8cddc32777794c210d7bcb23764165deacfbab0443bb53da1ac8cb074077dfb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
