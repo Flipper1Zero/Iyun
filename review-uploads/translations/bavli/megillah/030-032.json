@@ -1,0 +1,174 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "3cac49da4e3920b80c3f77bbef74dfb3d8d6426a6f56710f014b7266e9bd34e8",
+      "proposedDraftSha256": "a9c5eed38dd556f45fe1a9cf1756de3246a84429f13e5e3ea8ebff5e95f80262",
+      "textHash": "30f274c7",
+      "reconstructedSourceSha256": "cc677307d6b00f60cd21fcb4c7528766b6387492b81c6623aa996c41e5143a65",
+      "words": 517,
+      "rangeCount": 47,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 25 paired lines; main had the last Rav quote saying that Shabbat rather than preceding Shabbat, and wrongly ascribed Rabbi Yitzhak Nappaha’s counterargument to Abaye. Restored distinct proof/defense boundaries, Friday vs Friday night, and proper special-reading/haftarah pairings. Printed Ezekiel cross-reference 45:9 uses wording found at 45:18; English contextual reference is preserved.",
+      "translationIssues": []
+    },
+    "30b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "2c84190b1ca21c00ffd954bf2c81e3a25a9b540d264e4f72af7ee410f40c3183",
+      "proposedDraftSha256": "8148ce9a5784c2dc0850d30dec5b07265cdf4126ba107b3a3248eb748f983ae4",
+      "textHash": "ab5c7168",
+      "reconstructedSourceSha256": "92c948c338ea16e5cbd67914ec855148d522a85c00c4439361dfaefb71f99916",
+      "words": 221,
+      "rangeCount": 28,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs read. Corrected erroneous reversed-order objection and scope of morning gathering; named each occasion separately and preserved the continuation of the fast-day Mishnah.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "misstated fast-day morning schedule",
+          "status": "draft-correction",
+          "heAnchor": "מצפרא כינופיא",
+          "before": "Therefore, there is no time in the morning to read the Torah portion for fast days.",
+          "after": "Therefore the morning is occupied by communal review rather than the proposed ordinary morning Torah reading.",
+          "heSha256": "d3918f034b4e85a3d0ac16b22876bba603ef749be9030bdb7bf6678e12e283bb",
+          "enSha256": "6482e733605a22a0bd87ffe3bc8bb1d8c9f77fc0b5bb655f88ce68c53378ac44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "fdfca04aaffded408b39598a657167440f2371ef7bb9fa182786b29d0f00cbde",
+      "proposedDraftSha256": "0668191937953c54961f77b1cb0eed20f18cd67701de76259786bec5c9253e7f",
+      "textHash": "6f33e034",
+      "reconstructedSourceSha256": "c05444ca2833f8ce2e91ae0d733580ce45d180f0cfa7a41ddb3a5fb161058f2d",
+      "words": 471,
+      "rangeCount": 37,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 19 paired segments including the first two separately, explicit readings/haftarot rather than vague references. Corrected Habakkuk chapter, expanded incomplete mnemonic, preserved two-day alternate orders and distinct Scripture proofs.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "wrong Bible chapter",
+          "status": "draft-correction",
+          "heAnchor": "בחבקוק",
+          "before": "from Habakkuk, chapter 2",
+          "after": "from Habakkuk, chapter 3",
+          "heSha256": "c701d882dabc91448d817b80e645b090b9e1fe7bd23c8e70510d16821f42753a",
+          "enSha256": "534287cf25b641798ad2ca8f2ee48b27ffcdb35a497285428ded7f60bf6b3e6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "98b1b1ce6c8ecd73e0d32d009bc9d4d7f3c90d57036830555aa6e81cc7d0cdce",
+      "proposedDraftSha256": "d9c88b58d96e1b85088a3876720bbd747cedb5afb4783002289a86fe25b81c36",
+      "textHash": "919e97d2",
+      "reconstructedSourceSha256": "317c1322744c71992ffad92d1aed83b92196deb216650358710cf2d5b11b6920",
+      "words": 465,
+      "rangeCount": 43,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 14 paired segments. Main reversed Rabbi Zeira’s accepted fixed reading cycle, fixed it; translated curse chapter incorrectly cited 16, corrected 26. Preserved separate proof and distinction of blessings and Torah reading, marked Genesis printed citation difference.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "wrong chapter for curses",
+          "status": "draft-correction",
+          "heAnchor": "ברכות וקללות",
+          "before": "(Leviticus, chapter 16)",
+          "after": "(Leviticus, chapter 26)",
+          "heSha256": "1ed015c5e73395d72b3e87b2f189b0961282ca551db4585158343c9d77326e96",
+          "enSha256": "d880fd1b24e828c9462b54dd0c0011aa83b59d32df4301c58f8847f41bbf1c52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "printed citation differs from correct verse",
+          "status": "note-not-correction",
+          "heEvidence": "Printed reference Genesis 15:2 differs from direct quotation at 15:8, which English identifies; preserve source edition metadata and flag discrepancy.",
+          "proposedNote": "Do not silently change the primary Hebrew source.",
+          "heSha256": "3feb6ad8b61b88e37fcc1e68de82409992c2f2db17e1c08c0464b8e036012c01",
+          "enSha256": "dc338c97f167a4d0488ebb6d69fbe80306171e7199c676cc2102e576c7254549",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "2284ea396666158e6bb5ea136ee9db1870bfa324e11964c07f0c4b16a2547789",
+      "proposedDraftSha256": "00d45b4719ef816956a8a69f15fd6118fdfe31ee31134780325167c535ec7557",
+      "textHash": "6ee7b65f",
+      "reconstructedSourceSha256": "7cac8e147022f66a97409b3af5115c625c7f9673a0f9552f7fc3b52bb646a83e",
+      "words": 371,
+      "rangeCount": 36,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 17 paired segments and the final Hebrew-only colophon. Corrected first range continuation (prior named reading-cycle rule, not scroll opening), repeated name-reversal concern, literal vs figurative reward/mitzvah objections, and Rabbi Yannai elder/great chain; no substantial English error found beyond grammar.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "English grammar",
+          "status": "draft-correction",
+          "heAnchor": "ואין נוחין זה את זה בהלכה",
+          "before": "are not pleasant to one other",
+          "after": "are not pleasant to one another",
+          "heSha256": "635a026d68ecfc55935218df93a421bac8bafcec7c86aaf06ab7cfd0bce191dc",
+          "enSha256": "a5e4256ac2b4ca7ded363302f1aa92297da36597a5651746e2a9f51d41c9c0f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Megillah 32a, final merged Hebrew leaf; g363–g370",
+        "source": "הדרן עלך בני העיר וסליקא לה מסכת מגילה",
+        "translationDraft": "We shall return to you, Benei HaIr (The People of the Town), and tractate Megillah is completed.",
+        "sourceClassification": "traditional colophon, not missing Gemara reasoning",
+        "sourceSha256": "adc5614e5bd5b200b66dd43ca8be27070e97b92dfb1eeb42cca75dc43a7ef42d"
+      }
+    }
+  }
+}
