@@ -1,6 +1,7 @@
 {
   "dapim": {
     "70a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -9,12 +10,14 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why repeat that two cannot receive rights?",
           "end": "g11",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The prohibition is needed even if one recipient is asked to acquire expressly for the purpose of transferring onward.",
           "end": "g21",
@@ -93,54 +96,80 @@
           "start": "g199"
         },
         {
-          "cat": "answer",
-          "en": "Two participants can still transfer to a nonparticipant without a punitive bar.",
-          "end": "g237",
+          "cat": "question",
+          "en": "Why expressly allow two eiruv participants to renounce to one nonparticipant?",
+          "end": "g230",
           "start": "g223"
         },
         {
           "cat": "answer",
-          "en": "The two-donor clause either clarifies the opening or rules out a mistaken decree.",
-          "end": "g262",
+          "en": "Reject the proposed penalty against the resident who neglected his eiruv.",
+          "end": "g237",
+          "start": "g231"
+        },
+        {
+          "cat": "answer",
+          "en": "For Rabba, requiring both recipients explains the first clause as a case of the second participant’s death.",
+          "end": "g249",
           "start": "g238"
         },
         {
+          "cat": "answer",
+          "en": "For Abaye the teaching rules out a decree against two donors lest rights be renounced back to them.",
+          "end": "g262",
+          "start": "g250"
+        },
+        {
+          "arg": "a2",
           "cat": "question",
           "en": "Why allow transfer to a single nonparticipant explicitly?",
           "end": "g268",
           "start": "g263"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Even when nobody joined the eiruv, rights can be transferred rather than preserving the ritual through a penalty.",
           "end": "g290",
           "start": "g269"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The first negative clause clarifies the opening or follows its style.",
-          "end": "g311",
+          "en": "For Abaye the prohibition implies another eiruv participant is alive, illuminating the opening clause.",
+          "end": "g304",
           "start": "g291"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "For Rabba the negative formulation merely parallels the opening.",
+          "end": "g311",
+          "start": "g305"
+        },
+        {
+          "arg": "a3",
           "cat": "question",
           "en": "Why state that two donors cannot transfer to two nonparticipants?",
           "end": "g323",
           "start": "g312"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "One recipient’s later transfer to the other cannot cure the original invalid arrangement.",
           "end": "g345",
           "start": "g324"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why also bar two nonparticipants transferring to two others?",
           "end": "g359",
           "start": "g346"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "A conditional onward acquisition still does not work.",
           "end": "g365",
@@ -156,9 +185,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "e408f58e",
-      "version": 2
+      "version": 4
     },
     "70b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "question",
@@ -167,72 +197,84 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Nahman permits the heir’s renunciation; Shmuel’s school forbids it.",
           "end": "g39",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The baraita exempts the category of renouncing courtyard rights from the principle that initial Shabbat permission or prohibition normally persists.",
+          "en": "Rava’s supporting baraita states that initial permission or prohibition persists except for a person renouncing rights; he challenges Rav Nahman’s inclusion of heirs.",
           "end": "g59",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "An initial eiruv remains valid after its doorway closes.",
           "end": "g77",
           "start": "g60"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The same principle covers an alley whose beam or post falls.",
           "end": "g85",
           "start": "g78"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Two houses on opposite sides of a public domain remain prohibited to each other even if gentiles enclose the area with a partition on Shabbat.",
           "end": "g103",
           "start": "g86"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The principle also includes a gentile dying on Shabbat.",
           "end": "g111",
           "start": "g104"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The exception seems to concern an existing resident, not an heir.",
           "end": "g119",
           "start": "g112"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Nahman reads it as the entire category of renunciation.",
           "end": "g124",
           "start": "g120"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "An outsider inheriting an insider’s rights prohibits the courtyard if the death was before nightfall, not afterward. Conversely, an insider inheriting an outsider’s rights does not prohibit if the death was before nightfall, but does if it was after.",
           "end": "g155",
           "start": "g125"
         },
         {
-          "cat": "question",
-          "en": "Why can that heir not simply renounce his rights?",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "Rava asks why the inheriting insider in the latter case cannot simply renounce the newly acquired rights.",
           "end": "g158",
           "start": "g156"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The prohibition can mean until the heir renounces.",
           "end": "g164",
           "start": "g159"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava starts another inheritance proof involving a Jew and a convert.",
           "end": "g175",
@@ -242,149 +284,174 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "99a1b606",
-      "version": 2
+      "version": 4
     },
     "71a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The baraita distinguishes property acquired before Shabbat from acquisition after nightfall.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Its first clause seems to infer the wrong effect when no one acquired the convert’s property.",
+          "en": "The opening clause’s “even though” appears to make no acquisition the stronger case for prohibition, although ownerless property should not obstruct carrying.",
           "end": "g32",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Pappa proposes changing the clause to say no acquisition.",
           "end": "g39",
           "start": "g33"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The text explicitly says an acquisition occurred.",
           "end": "g43",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The convert died by day, when someone could have taken possession. The new owner can prohibit even if he did not acquire until after nightfall.",
           "end": "g58",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The second clause also seems to infer the wrong effect from no acquisition.",
+          "en": "The converse clause appears to make actual acquisition the stronger case for permission, though acquiring property ordinarily introduces a resident’s restriction.",
           "end": "g79",
           "start": "g59"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Pappa proposes reading it as an acquisition.",
           "end": "g85",
           "start": "g80"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The text again explicitly says otherwise.",
           "end": "g90",
           "start": "g86"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Even an after-dark acquisition cannot alter the established Shabbat status.",
           "end": "g103",
           "start": "g91"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The first clause still calls the new owner prohibiting, challenging heir renunciation.",
           "end": "g110",
           "start": "g104"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "It means prohibited until that owner renounces.",
           "end": "g115",
           "start": "g111"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rabbi Yohanan assigns contrary baraitot to Beit Shammai, who reject Shabbat renunciation.",
           "end": "g138",
           "start": "g116"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Ulla initially compares renunciation to telling another to go take the better portion, treating it as recognition rather than a fresh transfer.",
+          "en": "Ulla proposes an analogy to an owner’s later approval of teruma separation: renunciation would express earlier assent.",
           "end": "g147",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Abaye questions that explanation when a gentile dies on Shabbat.",
+          "en": "Abaye asks how that retroactive explanation could work following a non-Jewish resident’s death during Shabbat, when the earlier arrangement could not have worked.",
           "end": "g157",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The schools instead differ whether renunciation is acquisition or mere withdrawal.",
           "end": "g183",
           "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Same-wine partnerships do not require a separate eiruv; wine and oil do according to the first tanna. Rabbi Shimon requires neither to have a separate eiruv.",
           "end": "g211",
           "start": "g184"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav requires the shared wine to be in one vessel.",
           "end": "g215",
           "start": "g212"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rava argues the mishna’s contrast supports Rav’s single-vessel reading.",
           "end": "g253",
           "start": "g216"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Abaye says separate wine can be mixed, unlike wine and oil.",
           "end": "g264",
           "start": "g254"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Does Rabbi Shimon really dispense with an eiruv even for wine and oil?",
           "end": "g279",
           "start": "g265"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabba places the case in a courtyard connecting two alleys.",
           "end": "g289",
           "start": "g280"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rabbi Shimon’s three-courtyard rule illustrates shared middle access.",
           "end": "g319",
           "start": "g290"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The outer courtyards remain separate there, unlike the apparent mishna wording.",
           "end": "g334",
           "start": "g320"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The neighbors need no separate eiruv with the homeowner, but they still need one to carry between their own spaces.",
           "end": "g348",
@@ -394,89 +461,118 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7bd3c0f0",
-      "version": 2
+      "version": 4
     },
     "71b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Yosef instead aligns Rabbi Shimon and the Rabbis with the dispute between Rabbi Yoḥanan ben Nuri and the Rabbis over whether wine and floating oil are joined.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A purity mishna supplies the competing views on oil atop wine.",
           "end": "g37",
           "start": "g14"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The courtyard positions are mapped to those two views.",
           "end": "g44",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Eliezer ben Taddai requires an eiruv even for same-wine partnerships.",
-          "end": "g60",
+          "en": "A baraita reports Rabbi Eliezer ben Taddai requiring an eiruv in both cases.",
+          "end": "g55",
           "start": "g45"
         },
         {
+          "arg": "a2",
+          "cat": "question",
+          "en": "Why should even two wine partnerships require a separate arrangement?",
+          "end": "g60",
+          "start": "g56"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabba explains that all accept both people pouring their wine into a common vessel as an eiruv.",
           "end": "g76",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The dispute concerns a jointly purchased barrel and retroactive allocation.",
           "end": "g94",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yosef instead makes it a dispute over using an alley merger in place of a courtyard eiruv.",
           "end": "g114",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Yosef adduces two rulings in Rav’s name, favoring Rabbi Meir and Rabbi Eliezer ben Taddai, as evidence that these authorities share a rationale.",
           "end": "g142",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye asks why two rulings were needed if the issue is identical.",
           "end": "g151",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The second ruling prevents applying two opposing strict positions together.",
+          "en": "The two rulings avoid deriving and imposing both stringencies of a single authority in eiruv law.",
           "end": "g158",
           "start": "g152"
         },
         {
-          "cat": "statement",
-          "en": "A baraita defines food suitable for courtyard eiruvs and alley mergers.",
-          "end": "g180",
+          "arg": "a3",
+          "cat": "question",
+          "en": "What are Rabbi Meir’s and the Rabbis’ actual positions?",
+          "end": "g162",
           "start": "g159"
         },
         {
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The baraita distinguishes courtyard eiruv bread from alley merger wine or bread.",
+          "end": "g180",
+          "start": "g163"
+        },
+        {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Meir requires both practices to keep children aware of courtyard eiruvs.",
           "end": "g196",
           "start": "g181"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Rabbis allow either practice to suffice.",
           "end": "g201",
           "start": "g197"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Neḥumi and Rabba disagree. One view says all accept one arrangement if it used bread, with disagreement only over wine. The other view follows on 72a.",
           "end": "g218",
@@ -486,59 +582,76 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "bce91922",
-      "version": 2
+      "version": 4
     },
     "72a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "One reading says wine always needs both an eiruv and alley merger, while bread is disputed.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The Rabbis’ either-or formulation seems to permit a wine alley merger alone.",
           "end": "g27",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Giddel in Rav’s name explains the Rabbis’ alternatives as bread in both cases: the courtyard eiruv or alley merger can then permit both areas.",
           "end": "g47",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav states the halakha follows Rabbi Meir, Rav Huna calls it the practice, and Rabbi Yoḥanan says the people have adopted the practice.",
+          "en": "Three reports differ in force: Rav through Rav Yehuda states a ruling, Rav Huna recognizes a custom, and Rabbi Yohanan reports popular practice.",
           "end": "g67",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna contrasts the schools on five groups dwelling in one divided hall.",
           "end": "g84",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Separate rooms or upper floors require a contribution from every group.",
           "end": "g97",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Nahman distinguishes a peg divider from a ten-handbreadth wall.",
           "end": "g111",
           "start": "g98"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "An alternate transmission of Rav Naḥman says the dispute applies even to a slatted divider.",
-          "end": "g119",
+          "en": "The alternate Rav Nahman report extends the dispute even to a peg divider.",
+          "end": "g117",
           "start": "g112"
         },
         {
+          "arg": "a2",
+          "cat": "statement",
+          "en": "The next dispute concerns whether the partitions reach the ceiling.",
+          "end": "g119",
+          "start": "g118"
+        },
+        {
+          "arg": "a2",
           "cat": "statement",
           "en": "Two authorities disagree whether ceiling-reaching partitions are part of the dispute.",
           "end": "g159",
@@ -548,137 +661,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5554a7f9",
-      "version": 2
+      "version": 4
     },
     "72b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Yehuda’s baraita says the schools dispute only partitions short of the ceiling.",
           "end": "g38",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It refutes the ceiling-reaching version and supports the other.",
           "end": "g53",
           "start": "g39"
         },
         {
-          "cat": "question",
-          "en": "The baraita refutes the Rav Naḥman version confining the dispute to slats. Does it also refute the version that includes but is not limited to slats?",
-          "end": "g72",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "The baraita refutes Rav Nahman’s first version, which confines disagreement to peg dividers.",
+          "end": "g61",
           "start": "g54"
         },
         {
+          "arg": "a2",
+          "cat": "question",
+          "en": "Does the same proof also refute the version extending disagreement even to peg dividers?",
+          "end": "g72",
+          "start": "g62"
+        },
+        {
+          "arg": "a2",
           "cat": "defense",
           "en": "He says a peg divider follows the same law, while the baraita highlights Beit Hillel’s leniency.",
           "end": "g89",
           "start": "g73"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why not highlight Beit Shammai’s stringency instead?",
           "end": "g94",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Showing the permissive position is more useful.",
           "end": "g97",
           "start": "g95"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav rules in line with Rabbi Yehuda’s baraita.",
           "end": "g106",
           "start": "g98"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "The mishna’s rooms and upper floors can be read as ceiling-reaching divisions.",
-          "end": "g151",
+          "en": "Rav Nahman bar Yitzhak adduces the mishna’s agreement about rooms and upper floors.",
+          "end": "g126",
           "start": "g107"
         },
         {
+          "arg": "a4",
+          "cat": "question",
+          "en": "Why mention actual rooms and upper floors when their separate status would be obvious?",
+          "end": "g138",
+          "start": "g127"
+        },
+        {
+          "arg": "a4",
+          "cat": "answer",
+          "en": "They are room-like subdivisions whose walls reach the ceiling, supporting the ruling.",
+          "end": "g151",
+          "start": "g139"
+        },
+        {
+          "arg": "a5",
           "cat": "statement",
-          "en": "One version distinguishes taking the eiruv elsewhere from bringing it to the groups.",
+          "en": "In the first report, the schools dispute contributions taken elsewhere; both accept one contribution if the eiruv is placed with the hall groups.",
           "end": "g171",
           "start": "g152"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Which school supports a baraita allowing one group contribution elsewhere?",
           "end": "g187",
           "start": "g172"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "On that version, Beit Hillel.",
           "end": "g190",
           "start": "g188"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "A contrary version reverses the placement distinction.",
+          "en": "The alternate report places the dispute where the eiruv is brought to them; both demand separate contributions when carried elsewhere.",
           "end": "g214",
           "start": "g191"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Which school then supports the single-contribution baraita?",
           "end": "g230",
           "start": "g215"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Neither school under that reading.",
           "end": "g233",
           "start": "g231"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Brothers maintained at their father’s table but sleeping in separate houses contribute separately in the stated case. A brother who forgets may renounce his courtyard rights.",
           "end": "g257",
           "start": "g234"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "If the eiruv comes to them or no one else shares the courtyard, separate contributions are unnecessary.",
           "end": "g277",
           "start": "g258"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Does sleeping location determine residence?",
           "end": "g281",
           "start": "g278"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav explains that they receive provisions from their father rather than necessarily eating in his home.",
           "end": "g289",
           "start": "g282"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "A baraita distinguishes transitional spaces from storage rooms for courtyard restrictions.",
           "end": "g318",
           "start": "g290"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rabbi Yehuda counts only actual residence, citing a man with houses in several courtyards.",
           "end": "g349",
           "start": "g319"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "The wording “house of residence” seems imprecise; what is meant?",
           "end": "g357",
           "start": "g350"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "The Gemara asks what constitutes actual residence and begins Rav’s ruling, continued on 73a.",
           "end": "g362",
@@ -688,35 +845,41 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ccedf2ec",
-      "version": 2
+      "version": 4
     },
     "73a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav locates residence at meals; Shmuel at sleep.",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Field workers’ Shabbat limits appear to follow where they sleep.",
           "end": "g28",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "They would rather eat at the field as well if food were brought.",
           "end": "g39",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Yosef says he does not remember this ruling.",
+          "en": "Rav Yosef says he has not heard this teaching; Abaye next recalls that he taught it.",
           "end": "g47",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Abaye reminds Rav Yosef that he explained the brothers’ rule as a case of receiving provisions from their father, not necessarily eating at his table.",
           "end": "g87",
@@ -766,7 +929,7 @@
         },
         {
           "cat": "defense",
-          "en": "Other courtyard residents change the brothers’ status.",
+          "en": "The presence of other residents requires the family to participate, so the brothers’ ordinary exemption does not remove individual contributions in this case.",
           "end": "g242",
           "start": "g230"
         },
@@ -801,14 +964,16 @@
           "start": "g319"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Do father and son or teacher and student count as one or several for eiruv and alley requirements?",
           "end": "g376",
           "start": "g346"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "A baraita treats them as one when no other residents share the courtyard.",
+          "en": "Rav Hisda cites a baraita treating each dependent pair as one unit in the absence of other residents, while allowing the alley’s usual minimal entrance correction.",
           "end": "g397",
           "start": "g377"
         },
@@ -822,109 +987,148 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "924eb856",
-      "version": 2
+      "version": 4
     },
     "73b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Adding an alley merger allows both areas. A single resident missing the courtyard eiruv does not bar either if the merger exists, but a participant missing from the merger bars carrying in the alley, not in the courtyards.",
           "end": "g30",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Its opening seems to follow Rabbi Meir, who requires both measures.",
           "end": "g39",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Its middle clause seems to allow a merger alone, as the Rabbis do.",
           "end": "g52",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Read the middle clause as adding a merger to the existing eiruv.",
           "end": "g58",
           "start": "g53"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The final clauses seem to require incompatible readings of whether a forgetful resident renounced rights.",
-          "end": "g118",
+          "en": "The courtyard nonparticipant’s permitted carrying appears to require renunciation.",
+          "end": "g83",
           "start": "g59"
         },
         {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "If the last case also includes renunciation, why does the missing merger contribution still prohibit alley carrying?",
+          "end": "g100",
+          "start": "g84"
+        },
+        {
+          "arg": "a1",
+          "cat": "attack",
+          "en": "A baraita expressly attributes effective alley renunciation to Rabbi Meir, defeating the proposed distinction.",
+          "end": "g118",
+          "start": "g101"
+        },
+        {
+          "arg": "a1",
           "cat": "answer",
           "en": "This would seem to split the clauses between Rabbi Meir and the Rabbis.",
           "end": "g135",
           "start": "g119"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The entire mishna can follow Rabbi Meir. His concern is that children remember courtyard eiruv; one missed contribution does not erase the practice because most residents joined.",
           "end": "g160",
           "start": "g136"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav’s version does not say the courtyards open into each other.",
           "end": "g189",
           "start": "g161"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why omit the interconnecting openings?",
           "end": "g201",
           "start": "g190"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "An initial explanation says a merger is not recognized unless its food is brought through the openings into and out of the alley.",
           "end": "g213",
           "start": "g202"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A mishna accepts existing wine partnerships without such movement.",
           "end": "g226",
           "start": "g214"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The wine can have been moved through the openings.",
           "end": "g229",
           "start": "g227"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Another mishna accepts a person acquiring merger food on behalf of all.",
           "end": "g234",
           "start": "g230"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "It too can involve movement through the openings.",
           "end": "g238",
           "start": "g235"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "A basket-food example and Rav’s dining-group ruling undermine the movement requirement.",
-          "end": "g281",
+          "en": "Rabba bar Hanan challenges the supposed movement condition using bread assigned while still in a basket.",
+          "end": "g257",
           "start": "g239"
         },
         {
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rav’s teaching about the bread of a meal continuing into Shabbat attests to an arrangement without carrying the food through the alley.",
+          "end": "g281",
+          "start": "g258"
+        },
+        {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabba distinguishes a meal in a house, whose bread can count as an eiruv, from a meal in a courtyard, whose bread can count as an alley merger.",
           "end": "g291",
           "start": "g282"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav instead requires houses and courtyards to open directly into the alley.",
+          "en": "The movement theory is dropped: Rav’s textual omission instead reflects his structural requirement of houses and courtyards opening to the alley.",
           "end": "g307",
           "start": "g292"
         },
@@ -938,7 +1142,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "be08f61b",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
