@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Shabbat",
+  "baselineMain": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "witnessURL": "https://orbitdodge.com/texts/daf/shabbat-59b49f.json",
+  "witnessSha256": "49be224045d5046027036cb98521e55fb3fc4cb09bcd774e31a9d562d170606d",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "22a",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "22b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "23a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "23b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "24a",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "24b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "25a",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "25b",
+      "segments": 7,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "22b",
+      "kind": "source ambiguity",
+      "proposedIndependentCorrectionOrNote": "The translation identifies the lamp as the westernmost lamp; the Vilna text calls it the western lamp, without specifying its precise physical position. Traditional views differ.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "ef7c392e51063057ba6495b6864734e96272ac89f4bafe47c57acb034a5aec5c",
+      "englishWitnessSha256": "f684bd3a9dc2ae633c5e0b7384923857220ce183ea3f44e4fcc440f06898a9ef",
+      "independentCorrection": "The western lamp."
+    },
+    {
+      "daf": "23a",
+      "kind": "attribution variant",
+      "proposedIndependentCorrectionOrNote": "The pinned base says רב ירמיה; the translated Hebrew witness and English render Rabbi Yirmeya. Keep the primary witness as Rav Yirmeya in source-grounded annotations.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "e1b0f3e71d6a61fcfa96d3d624609833c4d7b83bf660965163aae515c1545ba0",
+      "englishWitnessSha256": "e091abebd0d147ad59ce49012fbc4d69f73da69fcc065e6c8536f02611033218"
+    },
+    {
+      "daf": "23b",
+      "kind": "explanatory ambiguity",
+      "proposedIndependentCorrectionOrNote": "English specifies Rav Sheizvi's father's family; Rashi expressly includes father or, alternatively, father-in-law. This is an interpretive choice rather than a proven mistranslation.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "bc6d30963ee5d4c35659ae6c88cd6ec5aa996b049939ff1ba55d2959638195cd",
+      "englishWitnessSha256": "b0a45fd4bcfa0f7e5d2b4494f23e35f94c284570859fdf1de7f5a721d7cbeb22",
+      "independentCorrection": "Rav Sheizvi’s family home."
+    },
+    {
+      "daf": "24b",
+      "kind": "citation discrepancy",
+      "proposedIndependentCorrectionOrNote": "The base witness adds a parenthetical reference to Leviticus 23:3 and a variant reading שבת; the explanatory translation instead directs to Festival shabbaton in Leviticus 23:24. This is an editorial/variant difference; Rav Ashi's full derivation continues on 25a.",
+      "status": "draft",
+      "translationIndex": 8,
+      "hebrewWitnessSha256": "e4832d5f5936feefc6b417b12d485cc6cb034665b9d7ced32e9fdbcdd3f1c72c",
+      "englishWitnessSha256": "fe2b2f1b7160380988753afabf24e964027f0631a798bfc799c7f7d60f3b7ef4"
+    },
+    {
+      "daf": "25a",
+      "kind": "misleading wording",
+      "proposedIndependentCorrectionOrNote": "The English alternate reading says one may destroy and derive benefit from consecrated oil; the actual question is principally about permissibility of deriving benefit while it is burned, since Rav has already said destruction of impure sacred items is obligatory.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "a8df206d60da30adefb025dd1207bf3ddbfa4f6c8d281c96f9c1ce8fd022b925",
+      "englishWitnessSha256": "b24baf4c57e9c4b5a5c557713677d54b797108a5912ea024968ebc733bba8835",
+      "independentCorrection": "Could the exception instead permit benefit from burning impure consecrated oil?"
+    },
+    {
+      "daf": "25a",
+      "kind": "substantive translation",
+      "proposedIndependentCorrectionOrNote": "English concludes it is prohibited to burn sacred items while impure. This directly conflicts with Rav’s explicit duty to burn impure sacred items at g24–42. The prohibition in this argument is obtaining benefit during burning, not burning itself.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "9ee4e2b261cf4efa281e333893e5527c4a8a0c63f0fa8452204955fa5fc5b441",
+      "englishWitnessSha256": "97b2c20e194770be9ca5c3c309f81b245f29e002cc6a51db3707a05f39fc3ae1",
+      "independentCorrection": "If the less stringent second tithe is forbidden for benefit when burned in impurity, then consecrated items, which are more stringent, certainly may not be used for such benefit."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
