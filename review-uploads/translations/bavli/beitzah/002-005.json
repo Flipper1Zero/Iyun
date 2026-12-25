@@ -1,0 +1,390 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "726fe035411431821afbf165c22d220f8a510364f5986411e0ef306f5fe10aa1",
+      "proposedDraftSha256": "b7a1b35577efaa53612bc7a6030dd3c1cb12ec7d6bfff0d86546fc27666fbcf2",
+      "textHash": "77e653b4",
+      "reconstructedSourceSha256": "fd847e251de54ac965877a037be17064a7f84f1687e2d44090d0d924f1d3a01a",
+      "words": 198,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs, 23 ranges: three Mishna leniencies, laying versus eating hen, objection to muktze and initial nolad premise, Rav Nahman’s paired doctrines and Shabbat anonymous Mishna precedent.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "בית שמאי כרבי שמעון",
+          "before": "there is no prohibition of muktze",
+          "after": "this category of muktze is permitted",
+          "heSha256": "f1217f5d15f64dde8720c8c7826547e1c5eaa93011ba4485c076117b0638157e",
+          "enSha256": "f4205f43dc232511e354ff240fc7bdf87e27f9c145ad84372c88819c1fe52327",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "legal-principle-scope",
+          "status": "draft-correction",
+          "heAnchor": "מוקים לה לבית הלל",
+          "before": "the halakha is always in accordance with Beit Hillel’s opinion",
+          "after": "the halakha generally follows Beit Hillel’s opinion",
+          "heSha256": "bea399f707422ca5ea7ca643b75b0b8e090f60786f43f3b6b62048587b92ab93",
+          "enSha256": "1f8ef97004d84ae65105be60d64b07a67859b330d0590e021a410901b3d90e28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0aa6b680edf7eac4b86c3645897e1cad4ec1ba4f35ff022c0735fdc2b34ca57",
+      "proposedDraftSha256": "359729f0ee3e01852f669678cb4f90d85f9283bb1da1964f3d367fb7b46f8f78",
+      "textHash": "7be4fd68",
+      "reconstructedSourceSha256": "6263805c27e3fa1aebeb05ffc359289d6455c6392d18f05ac60aaf8f6a28e90e",
+      "words": 251,
+      "rangeCount": 23,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: anonymous Festival precedent, editorial policy difference, wording objections to Rav Nahman, Rabba preparation principle, decrees extending to ordinary holy days, uncommon internal eggs and Rav Yosef alternative.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "cross-reference-accuracy",
+          "status": "note-not-correction",
+          "heEvidence": "אין מבקעין עצים מן הקורות",
+          "proposedNote": "The cited anonymous beam Mishna is Beitzah 31a; the parenthetical Shabbat 156b reference may refer to the previous side and should not be understood as the location of this quotation.",
+          "heSha256": "7f769c9ffd9ba9ae67b56c0ac1441c164a3751959d7fecc944d366a9f17c99bb",
+          "enSha256": "b460375871b3e76afdfac26aea30cb7fbc7292ec150f6c17d7096732a403ea99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-natural-assumption",
+          "status": "note-not-correction",
+          "heEvidence": "מאתמול גמרה לה",
+          "proposedNote": "Retain Rabba’s stated timing premise as part of the ancient legal explanation, without asserting modern universal egg-development biology.",
+          "heSha256": "c07fe652b4160c701dc9d9367a745e75dd256924b99b4ae6017c409b5ff8e2b6",
+          "enSha256": "e984a48389acbb98f35370717292e77f8125a84cc369c050d0a12734b7311d47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "05ebe5fd604c03ee003bcd9bde5dd30067b6b665c78a01ce78eaf25135cee96f",
+      "proposedDraftSha256": "1f2a9eeee78b46c8825d37f23717cfd519d2417e371d27cc55149b9a2114a064",
+      "textHash": "3dcf24d1",
+      "reconstructedSourceSha256": "dbcdc97fed3a069cb3f839f992cbc890d1862af33756ebc7d2e9522acbeb8c73",
+      "words": 185,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: harvest/squeezing analogies and one-decree responses, rejected earlier views, reciprocal food/enclosure comparisons, Rabbi Yohanan’s inference and contradictory Rabbi Yehuda statements.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אם לאוכלין היוצא מהן מותר",
+          "proposedNote": "Examples and scope of the spontaneous-liquid rule are explanatory; fruit type and intended use receive further qualifications elsewhere.",
+          "heSha256": "ff978ea4bf46cd1b6a1ffe58ab32ea3813a90edf719d8a8b574fa0715df0026c",
+          "enSha256": "5e5f66cc3637e0181cb73962672fb06fc3d9106092a59e0ce3713218121c1117",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "attribution-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מוחלפת השיטה",
+          "proposedNote": "Rabbi Yohanan proposes reversing attribution, not an independent proof of the historical original wording; alternative reconciliations follow on 3b.",
+          "heSha256": "d1705abd75be18879e3ebaa1c673bd783a554737e9bf3a19dfcde960d0a30cda",
+          "enSha256": "842c8ec51f569ad4ad5b06aad05f3722bb48a9ac9e939dac635e90e9d269b622",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "96b9884947e7d174ac03ed60e223dd3c48a9f6f0a4cd404fe353243eaf4fb7b0",
+      "proposedDraftSha256": "6515c8171f984c22178e4468b3274572ebf4d1507185af55fd6faeb5aa1d7a22",
+      "textHash": "88735e46",
+      "reconstructedSourceSha256": "b0a80927c870bc2f59f9f901c43274eb5d9bbeaf767ef388b6028e4f4aedbc6a",
+      "words": 342,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: alternative reconciliations for Rabbi Yehuda, doubt and mixture baraita, preparation vs decree, tereifa and temporary prohibition, count significance dispute, one-to-two-hundred vineyard mixture, six/seven items and dried-fig authority continuation.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "numerical-boundary",
+          "status": "draft-correction",
+          "heAnchor": "באחת ומאתים",
+          "before": "less than one-half of one percent of the permitted portion",
+          "after": "no more than one prohibited part per two hundred permitted parts",
+          "heSha256": "6f3f093eee8a09a99ee911131515d0bfbee942159d9d1478ebb88a7cfae4d748",
+          "enSha256": "370968eb73f6cb9f8427602f3bddca80feaf8f4cecdc05e13e722a7ab4dadd59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "botanical-terminology",
+          "status": "draft-correction",
+          "heAnchor": "תלתן",
+          "before": "clover, a type of legume",
+          "after": "fenugreek, a leguminous herb",
+          "heSha256": "6f3f093eee8a09a99ee911131515d0bfbee942159d9d1478ebb88a7cfae4d748",
+          "enSha256": "370968eb73f6cb9f8427602f3bddca80feaf8f4cecdc05e13e722a7ab4dadd59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-classification",
+          "status": "note-not-correction",
+          "heEvidence": "ספק טרפה",
+          "proposedNote": "Tereifa is a technical ritual-law category; the twelve-month explanation is traditional legal context, not a veterinary prognosis.",
+          "heSha256": "1d5be8269fd1686f440986dba220c852d070cd983fd983da1e02ef9c8adacecc",
+          "enSha256": "aa3e5e487d91712ba246d56b11f027330706e99f57088194bb4dbefed4597a1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3184b42470f5f5bb4a5e558c78e18f6e38215ab62816b6f61a52c38a9dc2c90",
+      "proposedDraftSha256": "9ab507e97e161117429c7e86e5359f90870b865897cfbb7949f873e33952a30c",
+      "textHash": "9a7b432c",
+      "reconstructedSourceSha256": "2a139d7df48d3196a364d489dbb82a5dedfb05a2d84bdf33ab81cfc5e4a2f5c1",
+      "words": 413,
+      "rangeCount": 34,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs and 35 baseline ranges: two dried-fig dispute versions, location ambiguity, Rav Ashi’s alternative, egg/hen exaggeration and retroactive designation, consecutive holy days, tannaitic dispute, two practical questions and deferred ruling.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "תאכל היא ואמה גוזמא",
+          "before": "the chick and its mother may be eaten",
+          "after": "the egg and its mother may be eaten",
+          "heSha256": "14032266968d451bc03433f4e6aceaafdce51de22ccf35f80c803014ae6a9107",
+          "enSha256": "f48f2824c0a87488f0f2cbf4581251a05326332c7d6c406a4d1db2a5b748f4a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "עדיין היא מחלוקת",
+          "before": "just as they disagreed about whether an egg is permitted on the day on which it was laid",
+          "after": "their disagreement extends to eating it on the following consecutive holy day",
+          "heSha256": "3aab2ff48030a80b1eca6b456fca85c097697f7ac26f17f1bbe03c5068f9e07d",
+          "enSha256": "a830e26d0e30f7ba6041c72dfd7a0c18759d0da378ce1f6d31f5e97327324b4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ratio-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מאה פומין",
+          "proposedNote": "The traditional ratio explanation specifies one prohibited portion to one hundred permitted portions; distinguish vessel mouths counted from exact mass.",
+          "heSha256": "66a5b6867be8431abca70c76d517bf2e999634e5f01a03ecb8d38d9e70ee2f74",
+          "enSha256": "8bf3728a4672e8cd345f7ffbca35c0ff9f1e109b3e4e5a58754784804acea2ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c410845eb37929acf4a0a27a2af673b43680433c7b2ddb877ddf9be21cbfa637",
+      "proposedDraftSha256": "7978f288b6637f1904874c11ec7eb7df4dd66f77c8b20791eefc72228ff35571",
+      "textHash": "f62c8a8a",
+      "reconstructedSourceSha256": "ab8feb36cea267d3f0a767c91f537d0bbe89a443d5e55e28c7f2329a37f209d2",
+      "words": 286,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: Rav Pappa corrects deferred ruling, egg/wood distinction, oven branches and nullification objections, Rav/Rav Asi Diaspora days and doubtful sanctity, historical signal/messenger precedent, ancestral custom and Rosh Hashana special testimony.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "inference-clarity",
+          "status": "draft-correction",
+          "heAnchor": "והא רב אסי מבדיל",
+          "before": "This shows that, in his opinion, the first day is the true Festival, while the second day is considered a weekday",
+          "after": "This appears inconsistent with treating both days as one continuous sanctity",
+          "heSha256": "32ffbac3e9c3ec3517db2356aeff2ca7d17c9367d7b6528f84581a9953e019f1",
+          "enSha256": "758bb3cd0c209d99414ad0a885391f9425d5c56317165aa3cdde70bdf1a18870",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "conditional-status",
+          "status": "draft-correction",
+          "heAnchor": "ספוקי מספקא ליה",
+          "before": "Today, when everyone is aware of the beginning of the month, the second day is a weekday",
+          "after": "On the second possibility, known calendar dates would remove the original uncertainty, while the inherited observance remains",
+          "heSha256": "2ab73eb64d712ff161c671c2bacdb9f49824cba75022904dc2e0488cd5b9ba59",
+          "enSha256": "bcc92c0e1ddb5be1ba72747451308d50efa92d30c7bf8ba3323dc43859d177c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אבל בדרבנן מבטלין",
+          "proposedNote": "This is the Gemara’s response in this wood-burning case, not a general practical authorization to nullify any rabbinic prohibition intentionally.",
+          "heSha256": "5830901bb5fcc7bf77a746894b2f24d6e91176f854e7d5c6f355c181cba1d118",
+          "enSha256": "92c01bcffc4e92736b21a15cb14395770f5a43b96da4a80b98d976faf1596807",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "משקלקלו הכותים",
+          "proposedNote": "The interference is a specific ancient incident attributed by the Mishnah; do not generalize to contemporary Samaritans.",
+          "heSha256": "22bd6b8010cac00fef2f9b3ae05fea0645639c37e66df28fdd921b2143c94920",
+          "enSha256": "9de372a95b707bdaffd8d947e4b134faa437d89f11d1a622918c295f045f104f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4816012f8e0b3267a965c9a5b45a1688286bcc52ea42f8fd5feba6f886ba7a2b",
+      "proposedDraftSha256": "c27ff05ee9808fa60fcdc9af05a0dee6204852ff163a3edd86113438d3aa03a0",
+      "textHash": "48508ce3",
+      "reconstructedSourceSha256": "efe10b51a3e64b7af73fdffacd177741c6825ca2cdb6ce4c456ffb7e7168658a",
+      "words": 183,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs: Temple song and testimony deadline, both days holy, Rabba and Rav/Shmuel geographic distinction, Rav Yosef’s vote argument, Sinai proof texts, fourth-year fruit distances and vineyard example.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attribution-error",
+          "status": "draft-correction",
+          "heAnchor": "אמינא לך אנא רבן יוחנן בן זכאי",
+          "before": "a statement in the name of the distinguished tanna Rabban Yoḥanan ben Zakkai",
+          "after": "an inference from the ordinance of Rabban Yohanan ben Zakkai",
+          "heSha256": "0ee122646421b3b4a6f30f9bc56878edfb8180f2db6e56b95ea4c623e642b56a",
+          "enSha256": "d6442557248d40e98f05da8224abc53f2c3e96049e5a509892bbd05d22d2a0bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "דבר שבמנין",
+          "proposedNote": "The assertion that the egg prohibition was independently established by vote is Rav Yosef’s premise and is expressly challenged by Abaye on 5b.",
+          "heSha256": "6109c27172bad0085d264908f44022e9f196b97d49b62f3a5ca5cd52d3d93f94",
+          "enSha256": "cfc0893455ebaa59b8498a10468963ed78edf5c01ad5ce1f5ac536d4edf8b53f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-place-name",
+          "status": "note-not-correction",
+          "heEvidence": "עלת מן הצפון",
+          "proposedNote": "Preserve the textual place-name as Elat/Alat; its ancient location should not be identified with modern southern Eilat merely by spelling.",
+          "heSha256": "75efb4d95f533a862b0d321ead6ed5b05ae6e5d5d01efa4915583caf887a8bb2",
+          "enSha256": "7c671c0252addf5ab9361d79c8aab3ff0d60f9b6b2111451d4f954db6b9e6fc2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f944778a04cb643e40a64ff0d59f6105ce9fde1c926b22abe5e3774f8adffc1",
+      "proposedDraftSha256": "bb01aef7044ee72937d7c92a307b6036ddc74b21f204df5697833edbca1ea7f3",
+      "textHash": "637062e3",
+      "reconstructedSourceSha256": "a23c38093471df9732f4427e25e9a769b91625db828d24f25dd3c3a62df9ea39",
+      "words": 277,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: colleagues’ vote, why two Sinai verses and rabbinic vineyard proof, whether eggs separately voted, Abaye’s challenge, rebuild concern and court/public distinction, Rava’s independent late-witness proof and three final rulings.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ביצה בעדות תליא מלתא",
+          "before": "Rav Yosef’s observation is therefore incorrect",
+          "after": "On Abaye’s reasoning, Rav Yosef’s argument does not establish the egg prohibition",
+          "heSha256": "88f83c3ed9ba0cbdb15bcf5b6f5ba29a11569206cf2f55a51dee87361251700e",
+          "enSha256": "0337d3f407e74801632a5a1b441f5dc65a1489c5966473d349729ca673af5bdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "attribution-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מהרה יבנה בית המקדש",
+          "proposedNote": "This is Rav Adda and Rav Shalman’s distinct prospective concern; Rava later supplies a separate continuing two-day-sanctity argument.",
+          "heSha256": "2c169fea13bd8a2dac2e9be920f8a3b3a002d7ec4c472da3448bc926951db6c2",
+          "enSha256": "e6fbd70c4da23d59b3ddd4c8a715c9f9f443202c29391fd5008ebfde5e7c9684",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
