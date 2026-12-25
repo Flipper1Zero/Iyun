@@ -1,0 +1,47 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "33a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "b07a4be3f85e2817d782514e8a55fde4a0592e6a15503b1bed02cdc73ccbbf0f",
+      "proposedDraftSha256": "2b0384af34e1e3fba82d94d83280cb71ac2dd89aad89967a36c1e4e4dd349533",
+      "textHash": "fa8b46fd",
+      "reconstructedSourceSha256": "39014ac60736670c1cae2d1514b04d41a035b4967b224b8d21d2d9ce801f4e84",
+      "words": 38,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 2,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Both paired English leaves reviewed. Corrected Abaye’s actual second conditional statement, distinguished Mishnah inference from answer, and recorded the absent 33b as a layout note, not missing translation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "edition pagination explanatory note",
+          "status": "note-not-correction",
+          "heEvidence": "The source contains 38 words on 33a, and ends with מני; the exact main source contains no Gemara at 33b. The English 33a final sentence is an explanatory note about the entirely Tosafot-filled adjacent amud rather than translated Gemara.",
+          "proposedNote": "Display this editorial note separately from the translated source and do not manufacture 33b Gemara or a continuation on it.",
+          "heSha256": "69904bd6f2051f00e9e7daf09edd9555fe526f5278a7a8f7cfd45e2a73a9ee31",
+          "enSha256": "8b0e8bf907a4bc45f538637aa77f62dd27cf44863fcab803c33d2feefe2b2920",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
