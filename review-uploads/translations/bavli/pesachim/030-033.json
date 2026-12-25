@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "30a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "30b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "31a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "31b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "32a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "32b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "33a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "33b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "30a:1-3",
+      "kind": "scope-qualification",
+      "proposedIndependentCorrectionOrNote": "Witness's 30a:1 rationale phrases Rabbi Shimon as permitting Jewish-owned chametz after Passover generally; 30a:2-3 explicitly distinguishes intact chametz from mixtures. Preserve mixture-only ruling and cross-page caveat.",
+      "referencedSegments": [
+        {
+          "daf": "30a",
+          "segment": 1,
+          "hebrewSha256": "b361f36601343d6d5f44ee5b54eb571ac968bc62daa53ef13c1201617a11a665",
+          "englishSha256": "8761cdb5db188e465772a61e3c4b64e7fef52af00822540f26eb5966c005d47d"
+        },
+        {
+          "daf": "30a",
+          "segment": 2,
+          "hebrewSha256": "267f07445825b77171188fb7903c502a3720fffa126a54e81f8efe638de4b9df",
+          "englishSha256": "d9cc56c9528d0be8d0c69f3b3aa36587cb306ff3090d3b8c269bfb046d44ba82"
+        },
+        {
+          "daf": "30a",
+          "segment": 3,
+          "hebrewSha256": "7687af5baf0581f6ab4348918eab8416fd46bb0153b76b8881c962351783be52",
+          "englishSha256": "8e4387fd697e7ea5b201173ebe1f4888036bb4fb60df8a2fdf2f0cc910c7a10d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "30a:4",
+      "kind": "timing",
+      "proposedIndependentCorrectionOrNote": "Witness calls these pots used to cook chametz during Passover; source says pots at Passover without specifying when the previous use occurred. Rashi addresses ordinary chametz pots at Passover; avoid narrowing to actual festival cooking.",
+      "referencedSegments": [
+        {
+          "daf": "30a",
+          "segment": 4,
+          "hebrewSha256": "396096cac273cfe2287fc59b4700cd144b84134f7425e2b1e5749e9a028fed86",
+          "englishSha256": "8a4c0e72bbb824c3a417904300687b6921badf5b3cca59af28cd014dc20a8231"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "30b:2-4,8",
+      "kind": "interpretive-qualification",
+      "proposedIndependentCorrectionOrNote": "Witness's permanent inability to purge earthenware must be interpreted with internal firing exception and Tosafot's qualification that kiln firing effectively remakes the vessel. Do not infer blanket impossibility of every heat treatment.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "30b:9",
+      "kind": "wine-category",
+      "proposedIndependentCorrectionOrNote": "The proposed comparison refers to rabbinic wine prohibition, not every actual idolatrous wine libation (which is Torah-level). Distinguish the question's concern about gentile wine from confirmed libation.",
+      "referencedSegments": [
+        {
+          "daf": "30b",
+          "segment": 9,
+          "hebrewSha256": "56462f32a734808eba0e50dcbc0afbbdab7cbc0ff8097e4ace5c584fe252e4ec",
+          "englishSha256": "e4827d72142e49e8d3ac282a30cd545805aee70c264af83b0e885adf349ce3ec"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "30b:12-13",
+      "kind": "conditional-ownership-timing",
+      "proposedIndependentCorrectionOrNote": "The mishna itself does not say pledged during Passover, and Rashi explains both loans pledged before Passover. The later Gemara qualifies physical possession and conditional transfer. Rava's acquisition is at actual collection, not necessarily when a loan is due.",
+      "referencedSegments": [
+        {
+          "daf": "30b",
+          "segment": 12,
+          "hebrewSha256": "55ad7c73b6603c3479b8edb22c325b368e5e09dc643e22427d1e73dc11e38b44",
+          "englishSha256": "d9626c7266193af6a6fb814ec9a2f329a0b5de7e82794b912ba924077603b1a8"
+        },
+        {
+          "daf": "30b",
+          "segment": 13,
+          "hebrewSha256": "594f0a774a8109f5790aa62c1017319161eb51235b3993fbd8d5dc29118a925b",
+          "englishSha256": "4b2beffd0ff897302cd44e04a2a183cb295173c184888321144aa2cfaa836690"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31a:2",
+      "kind": "wrong-acquisition-date",
+      "proposedIndependentCorrectionOrNote": "Witness describes Rava's ownership date as when the loan is due. Rashi explicitly says ownership begins when the creditor collects; Abaye instead retroactively relates back to lending upon default. Old annotation also wrongly dated Abaye's retroactivity to the due date; corrected independently.",
+      "referencedSegments": [
+        {
+          "daf": "31a",
+          "segment": 2,
+          "hebrewSha256": "693bbfcc530ec4935088a70524a495bcb903a845d1bb11c64af3406dadce4b81",
+          "englishSha256": "d066ce297e0a38c47eeb08a3f18da5c651b135bdcef1a51bba90809629ce7f75"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31a:9",
+      "kind": "provisional-answer",
+      "proposedIndependentCorrectionOrNote": "Witness presents delivery as sufficient to establish the gentile's ownership conditional on eventual default. This is only initial answer; 31b requires express transfer from now, and rejects gentile automatic acquisition.",
+      "referencedSegments": [
+        {
+          "daf": "31a",
+          "segment": 9,
+          "hebrewSha256": "d229eb0930aabf7981ce6f3b43207d707cb905e6c2e8913b64692dba6224860b",
+          "englishSha256": "14c6c0168ee2500f9a540688ec34eb74f42b046823649b43c53e0c514f6424ad"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31a:10-11",
+      "kind": "transgression-timing",
+      "proposedIndependentCorrectionOrNote": "Witness phrases the transgression as occurring after Passover while explaining ownership violation during Passover. Rashi on 31a explains this baraita's wording as benefit from chametz afterward; 31b parallel discussion concerns actual possession prohibitions. Keep exact distinction with attributed interpretation.",
+      "referencedSegments": [
+        {
+          "daf": "31a",
+          "segment": 10,
+          "hebrewSha256": "18dd2365f66633f026a2e3d40d0bbeffda4e07db840c5171c9274003f224c757",
+          "englishSha256": "e5358984776e117192f4a258a473fa827c9a89827c9878cb15cefec8e616a78d"
+        },
+        {
+          "daf": "31a",
+          "segment": 11,
+          "hebrewSha256": "d21a184a3117a621f350a38d3ec377d709857ef0743fff0d989dcd21a3f789ab",
+          "englishSha256": "86f9c4ca6b9f97121208353e4ee6e6c17e1fb0e8074b909c10e0d71cae39f0d0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31b:1-3",
+      "kind": "collateral-rights-scope",
+      "proposedIndependentCorrectionOrNote": "Witness calls the creditor the owner while in possession without qualification; Tosafot distinguishes collateral taken after versus at lending and limits the latter extension to chametz availability. Also the Jewish debtor, not the gentile creditor, is the party affected by the reverse baraita's prohibition. Independent annotations keep acquisition conditional and no ambiguous actor.",
+      "referencedSegments": [
+        {
+          "daf": "31b",
+          "segment": 1,
+          "hebrewSha256": "f78ccbaa32dac322513bab9f9b520936918d31729008744bdea6d9eabacfa262",
+          "englishSha256": "2a0984493d218aac9c9de48ac4443a47c4d1d8a101351933052b3e1cdae179f8"
+        },
+        {
+          "daf": "31b",
+          "segment": 2,
+          "hebrewSha256": "99d6c0fd2b5b590e22ea8837958dd543cc8dbf5c27f6c7af30cdeba1e0edd850",
+          "englishSha256": "a3dd5f5a6ac5b43e400a5999dca44402ab392802b592d77ac44e7f323ba7a6b2"
+        },
+        {
+          "daf": "31b",
+          "segment": 3,
+          "hebrewSha256": "df8a5abbeab7da7a50e8b652245c7e54166419679e9eaa4784d55c7cd1bb7731",
+          "englishSha256": "79bbc425e420c43f6cd93636408237ade64541307bddd8ad386af65113ad8bf7"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "31b:10",
+      "kind": "wrong-payment-basis",
+      "proposedIndependentCorrectionOrNote": "Witness says unwitting eater pays the VALUE plus a fifth despite chametz's worthlessness, and intentional exemption follows karet. Rashi instead distinguishes inadvertent TERUMA consumption (even if deliberate chametz) obligated by measure for atonement, from deliberate teruma consumption (even if inadvertent chametz), assessed only monetary damages and therefore exempt because valueless; impure fuel value also zero. Flag for independent translation revision; do not substitute wrong valuation or punishment account.",
+      "referencedSegments": [
+        {
+          "daf": "31b",
+          "segment": 10,
+          "hebrewSha256": "df45d48e5aa66be4ff6215b27b923e2f23ceee00514e3a4d5894ee2ce73b467e",
+          "englishSha256": "c64a20c59947e95c750b17e98bb2308c56f3c88671a4561b746ebf95ff8f8a36"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:3",
+      "kind": "wrong-recipient",
+      "proposedIndependentCorrectionOrNote": "Witness inserts a treasurer of consecrated property; this discussion concerns reimbursement of teruma to the kohen, not Temple treasury property. Rashi explicitly identifies loss to the kohen.",
+      "referencedSegments": [
+        {
+          "daf": "32a",
+          "segment": 3,
+          "hebrewSha256": "54d815882ddc66b4a2c9c79155d0199eca6c49fd181359cf668a03effb330234",
+          "englishSha256": "72670a10df48abfd93d18f4161952fd608d1dccd8342d3de8c76c2eb3993232b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:8",
+      "kind": "incorrect-punishment-context",
+      "proposedIndependentCorrectionOrNote": "Witness treats karet for intentional chametz consumption as basis of this interpretation of the mishna. Rashi explicitly explains the latter clause as intentional teruma consumption (even inadvertent chametz) with death by Heaven; for the hypothetical opinion here, the initial clause is inadvertent regarding both. Do not silently apply the wrong offense.",
+      "referencedSegments": [
+        {
+          "daf": "32a",
+          "segment": 8,
+          "hebrewSha256": "70ba772ef861a4518824abd200d105d2dbc39bac395022f26be9e9582275aec0",
+          "englishSha256": "7f85458d931a62008df301571eaec77f60301cb6f9c49a9a033085cd55809a9f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:9",
+      "kind": "ambiguous-benefit-subject",
+      "proposedIndependentCorrectionOrNote": "Witness switches between eater's benefit and kohen's lost benefit. Rashi explains Rabbi Akiva's question as what benefit the kohen could have derived and loss caused to him. Preserve distinction from the offender's factual enjoyment.",
+      "referencedSegments": [
+        {
+          "daf": "32a",
+          "segment": 9,
+          "hebrewSha256": "8151a3ddefaf943539c83c59c58b548d9c9e9765816784a46fa0628b66cbc879",
+          "englishSha256": "c6eb80cd9650fc3f7d4946b8615ffdc610fe350ea4b21bf062d47e3d50f2332d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:11;33a:8-11",
+      "kind": "overbroad-worthlessness-explanation",
+      "proposedIndependentCorrectionOrNote": "The non-consecration baraita applies even under Rabbi Yosei HaGelili, for whom benefit is permitted and chametz can have value. Rav Nahman requires food fit to consume, not merely fuel. Detachment/eligibility distinction proposed then challenged by the alternative 33b derivation. Do not assert universal worthlessness or final validity.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "32a:12;32b:6",
+      "kind": "restitution-versus-original-sanctity",
+      "proposedIndependentCorrectionOrNote": "The verse about giving the holy item requires restitution produce eligible for sanctity like what was eaten, per Rashi/Tosafot; witness 32b:6 treats the verse only as declaring that a worthless item cannot originally become teruma. Important distinction: teruma may have been valid when separated and only later become chametz.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "33a:2-4",
+      "kind": "liability-qualification",
+      "proposedIndependentCorrectionOrNote": "Tosafot explicitly limits Rabbi's death-liability analogy to sacrificial eating as with teruma, not all other benefit, while other meila liabilities may differ. The Gemara here debates threshold in the context of this punishment rather than declaring every form of meila requires an olive bulk.",
+      "referencedSegments": [
+        {
+          "daf": "33a",
+          "segment": 2,
+          "hebrewSha256": "3eeda212b646fa11499368c40a0a0e4afe653ffeda6adc207c9a09f5107c69c9",
+          "englishSha256": "4b9a823f457ae20ebdeba703403b34ed2b9e423b9a99f2d47c980a161c604336"
+        },
+        {
+          "daf": "33a",
+          "segment": 3,
+          "hebrewSha256": "7745df4bd562510496a6f3ca597866bc3b0673b85f2a710d9b331c56c9640bb9",
+          "englishSha256": "d63b7d639403e4d683044964981aed2c77068932e2075acb0a85469608d7abaf"
+        },
+        {
+          "daf": "33a",
+          "segment": 4,
+          "hebrewSha256": "926ca050c6619fdf2a2f4cb38c58fa70760715db92fa6e3766b35a54e776baac",
+          "englishSha256": "4556c05f3cdb48253910f78a0eeb099d5d9869a469432d4a61a360904fc9eed5"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "33a:6-7",
+      "kind": "commentary-variant",
+      "proposedIndependentCorrectionOrNote": "Primary text distinguishes intent to cut detached material versus intent merely to lift it. Rashi and Tosafot discuss whether the former means mistaken object or mistaken status; avoid turning this example into a universal rule for all mitzvot or conflating two mental-state cases.",
+      "referencedSegments": [
+        {
+          "daf": "33a",
+          "segment": 6,
+          "hebrewSha256": "a5057578a1920830725500299538e1f4ab55c2d232f9e124b22e4948f9ab3fdb",
+          "englishSha256": "602c4883f8a330763393f944583cc250dc49e3003652db0cceb594300949ab9f"
+        },
+        {
+          "daf": "33a",
+          "segment": 7,
+          "hebrewSha256": "0ec3db225f317edce213b25d9c302d951567222654bb21815a6de0b3b6e797b5",
+          "englishSha256": "19dd86eedf33cbcfe79bd5dac1bee4d9764416a15805e42e09e5d708e26f5688"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "33b:6",
+      "kind": "impurity-threshold-distinction",
+      "proposedIndependentCorrectionOrNote": "Witness says the food has dropped below the threshold to become impure. Rashi and Tosafot discuss competing views on receiving impurity versus transmitting it and Tosafot also distinguishes susceptibility (hechsher). The primary example is reduced eligible quantity; not a universal threshold statement.",
+      "referencedSegments": [
+        {
+          "daf": "33b",
+          "segment": 6,
+          "hebrewSha256": "8d415367964b96576fb839a5db1a82bf8c2832f108c15e485400bfa129c94ed5",
+          "englishSha256": "1bf2840e4473066848d453bb94735b4240b7517739d9ebf2494fe7f9e20b7818"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "33b:7",
+      "kind": "explanatory-inference",
+      "proposedIndependentCorrectionOrNote": "Witness inserts that placing bread among fuel ruins it. The source simply instructs placement among wood; Rashi explains it becomes repulsive, not necessarily completely inedible. Preserve as preventative measure against accidental consumption.",
+      "referencedSegments": [
+        {
+          "daf": "33b",
+          "segment": 7,
+          "hebrewSha256": "038f7d09d3b14cfbe09595470f9e7fc95dc945dd32a65ac494534ce9b5357f44",
+          "englishSha256": "4dc17ee9d0ff943f99af18d13647b3d26475951e4ea4493d347c236952b094c1"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
