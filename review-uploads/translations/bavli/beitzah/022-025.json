@@ -1,0 +1,432 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3aeff3f6b0a9f60ef484027dca9f649e5006c1953583cfaea3e50831f195fba6",
+      "proposedDraftSha256": "881918fbce452b76af0bac5b030032fead738f9e0a685df9349470691871ad7c",
+      "textHash": "62c76960",
+      "reconstructedSourceSha256": "ba41f42435658f0f098dcfdf4f6e409ff5c508592b374c7a5bc2fdd0dcb4f652",
+      "words": 451,
+      "rangeCount": 43,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs reviewed: eiruv allowances and objection, segmented lamp, oil removal, successive alternatives, property loss, eye care and assistance, second festival day.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "המסתפק ממנו חייב משום מכבה",
+          "before": "any action, even an indirect one, that causes a lamp to be extinguished earlier than it would have otherwise",
+          "after": "removing oil that sustains the flame, thereby causing earlier extinction",
+          "heSha256": "2c2ba9d507a20a078fe89323f263684d17fef445e6753d218b5308bc0030f91d",
+          "enSha256": "196154a26f55bbe291c967d590e1be4aaf7e39d6cbea4cf9c2d3b56271238347",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "רירא דיצא דמא דמעתא וקדחתא",
+          "proposedNote": "The ancient symptom names occur in a legal distinction between dangerous and less severe eye complaints; they are not modern diagnoses or treatment advice.",
+          "heSha256": "234e98afa94602aa075fac546e85a8be3b7c5cfeab3154a9b9266981f4bba50e",
+          "enSha256": "9f60915c29c097f1d36b696f55258700e53434113d2376b226c89ac7728ec90c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "כל צרכי חולה",
+          "proposedNote": "The context is care of an ill person, not general permission for all non-dangerous activities.",
+          "heSha256": "fe8a3c73b1354a1beb466ac6dd08f50ce73a96c69c5cc1eca0f2d293bde6a8f9",
+          "enSha256": "9b3b782aa371e40bc0429481221c5a86d3687960cb5b6e99bb899c5daddfa719",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "21a8c2140a1ea9758e3e3472511648c26e411968db02d877bfdced813d4ec257",
+      "proposedDraftSha256": "97c8371d552be919e9742ad38a09b546953157b7a759f6cd4f1b27677ecc41df",
+      "textHash": "68d69f44",
+      "reconstructedSourceSha256": "36311661a33c23693cdbfe1f1d42ceca376dfa24f35b6bd16ecb6962c5a5f870",
+      "words": 398,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: second-day disagreement, calendrical concern, bread thickness versus quantity, alternate attribution, room sweeping and incense preparation, revised Rav Asi, food smoking debate.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "משום דנפישא בלישה",
+          "before": "it is greatly expanded at the time of kneading and therefore looks very thick",
+          "after": "there is a large amount of kneading involved",
+          "heSha256": "6393cefd9679ceead479817994241a2cee1184466e5200d588cff0d064ed479a",
+          "enSha256": "646e02caf640f14264f49385343ff251b829dc546a581b6d08f0e734c5732e21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "טפח",
+          "proposedNote": "The handbreadth interpretation is challenged; the subsequent alternative concerns quantity, not a final thickness limit.",
+          "heSha256": "2f0e653596c277ba8904467a85f26b084d803ff351f7d60b31285a5d79d1569e",
+          "enSha256": "ce5751132d9fed29f5cfc09a8c377f7a17ea157b04db6710633b9eec86fb9e4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מה שאין כן בביצה",
+          "proposedNote": "This is Rava’s view, challenged immediately by Ameimar’s reliance on Nehardea.",
+          "heSha256": "ce28c3e2ba8b41658b5111a414bcb3e5c64b8e5dca0546e7ab44d5920591e012",
+          "enSha256": "152ebf78f4dbe710474c992d7a4dbf271f29b6cb8c218d8aecec08d99f06fbe0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c47a4bcc39028fb4594a729e5b8e5503de7f2503a883c690af510b1094a83e0e",
+      "proposedDraftSha256": "9554bdef0f063d199b0257d7df852aec054050866ed4e95fa1ce111ecea1b06b",
+      "textHash": "cadd2ed8",
+      "reconstructedSourceSha256": "a7a3ffb188a4cfb208d3a2f235123434a129d51357e6e1fa49fe08f7a1ef8a09",
+      "words": 391,
+      "rangeCount": 30,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: scent distinction, two incense reports, Todos and consecrated resemblance, three leniencies, cow ownership, three positions on unintended wounds, final ruling.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "logical-scope",
+          "status": "draft-correction",
+          "heAnchor": "מפני שעושה חבורה",
+          "before": "this certainly creates a wound",
+          "after": "this can cause a wound",
+          "heSha256": "1d97b257ab24a44dc4e6e1bce0ed8d63b1058c642340b783674f0314ec71e9a4",
+          "enSha256": "fe888ccfa0c6d1f9a699810dea548b50facae5db8fd2f9a20f0e0e65f715acc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "שלש מחלוקות",
+          "before": "three disputes",
+          "after": "three positions in the dispute",
+          "heSha256": "51650966d356175a5b4a2a48a85e566bd70df5b94e5eba06b6a5cc9d95bb9718",
+          "enSha256": "faf24799c90210cca866daf7d65cba9f85ddb2bac79f3b4b5602e7404af69449",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "משמיה דגברא רבה",
+          "proposedNote": "The underlying line says only a distinguished sage; identifying him as Rava is contextual inference.",
+          "heSha256": "a5c5401be5d4dd6e876c6962c5aa1baccc9bd588261762afd8ce32943e1ee729",
+          "enSha256": "be3a0d641be26ea403e1f3ab7ed76d295c0b7967eab80260ebd9f30999d58ac9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fbbf67f41b5b9e9e66c8e856ac8158506164a42618f0ff9a7c2a12b0fd40adc",
+      "proposedDraftSha256": "6a885f169878c1df0c9f5edda6ca176940764541f663cca34315d7b87a4e58f2",
+      "textHash": "995cb964",
+      "reconstructedSourceSha256": "e48dbc0115da34f288766789b3e71956867d43b4e5d00af81bdd0bd964854bd4",
+      "words": 181,
+      "rangeCount": 13,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 paired entries and unpaired traditional chapter colophon: mill components, wagon impurity and handling, differing reports about Rabbi Yehuda, new trapping chapter.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ואינה נגררת אלא על גבי כלים",
+          "before": "And it may be dragged on the ground on Shabbat only upon cloth, a stone pavement, or the like",
+          "after": "It may be dragged on Shabbat only over other objects or coverings, not directly on the earth",
+          "heSha256": "c6b13b1ec7c8b6ac4340caa3a478c1a54dddf49131d3c3e71ced6836fd7173b5",
+          "enSha256": "4f6a8d3c4f63a9d6260e20ff6a9e29f9f69815e39d06ba8ee1625095e2f39c4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "term-clarity",
+          "status": "draft-correction",
+          "heAnchor": "על גבי כלים",
+          "before": "only upon cloth",
+          "after": "only over other objects or coverings",
+          "heSha256": "85025801b08292d62e5865de504488f755b4ce62a8a1d2755c380139cac9e7ec",
+          "enSha256": "f1cb0c094012e2c721c853333e8f01077a3fe5a2a5ba0cd5fa58cca50fd5cbf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Beitzah 23b chapter colophon g132–g135",
+        "source": "הדרן עלך יום טוב",
+        "translationDraft": "We shall return to you, chapter Yom Tov.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "596d951c017f0f09a178a4acfea1e3662b630431fb76c7e5919ef4a7c1772050"
+      }
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3790303a9be2e9cd86c6f7e0cddfccadf0818bd12a77ecd8413d97888d4ec9f1",
+      "proposedDraftSha256": "2421633cafb7095fe2ce30c465742adeec8e72c49e4ab63c68d0558c28b3e983",
+      "textHash": "5bbb239f",
+      "reconstructedSourceSha256": "62b42f398571162a311f36fb1a89a93edde08c280da88c887769f21ebbe6135b",
+      "words": 431,
+      "rangeCount": 34,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: trapping classifications, dror bird, dimensions and refuge, learning rationale, return and feeding, escape behavior, doubtful advance preparation and alternate attributions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "עופות אעופות קשיא",
+          "before": "as all agree that they may not be caught, even in one’s house",
+          "after": "since the cited trapping dispute does not yet distinguish the cases of birds",
+          "heSha256": "afd61536ab99095df4a6a4b06843ee882924eea7c9063ccf501f645b9e0da4d5",
+          "enSha256": "fd9a4f56e6528ad462e9acfbce00fff36a27923c4bb05464c1addaf57aa35f88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "interpolation",
+          "status": "draft-correction",
+          "heAnchor": "שאין רצוני לקבל הימנו",
+          "before": "as I despise him",
+          "after": "without specifying his reason here",
+          "heSha256": "5e862b4704bfacc2aa81c1ae0bd5b2a46fe459140efd11cc7593671cf5b9c9cd",
+          "enSha256": "29e23d81148b3ac067e4db23dbd36712769b0ffad1d2ca96daeb69a0a1a6c176",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "lexical-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "אי נמי",
+          "proposedNote": "The three enclosure size tests are presented as alternatives; not cumulative conditions.",
+          "heSha256": "7ad361cc2fe36292f81b44b12f03717d04d42ceb72264bb54cc2407284a71e5b",
+          "enSha256": "75ba97168bf4609dc905e8e5237ea62ef5e5b627264b720719c59ab58d4f9e75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "71ddd5fa6fbf3a46388310e86a97d7cdad0fb0acb3b161aaa23a562751031a06",
+      "proposedDraftSha256": "3c21926e16e502b75acc201c90ec7c0621696edf046a617a66dc7edf4256dbe2",
+      "textHash": "b6dcd245",
+      "reconstructedSourceSha256": "e17e261392ce1c17ed1b95e73bc384fee7750a40ade4060c609d94702dde2838",
+      "words": 249,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 10 pairs: disturbed traps and contradictory implication, Shmuel’s final ruling, permission to receive versus eat, Rav’s retraction, apparent freshness, gifts from within the boundary.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "אפילו שעה אחת",
+          "before": "for even one moment",
+          "after": "for even one hour",
+          "heSha256": "0f4eb3e68808a99cd2e7b6e533706828ebf2d50ff890f81b8def0c80f563d4de",
+          "enSha256": "d9616e6f3e2a286700c9177e9a43c0c5aecd1cc385151afbf0a97441ba0f4fcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "שהן כעין בני יומן",
+          "proposedNote": "The counter-question removes the assumption of actual same-day harvesting; it need not decide the broader Rav–Levi disagreement.",
+          "heSha256": "f2fc43e19cc43a59a365b86eeab992728cb2959bdc04d07e4f6b6609920fd5a0",
+          "enSha256": "1df209e1257d3fe42bd36a71999358cc06ac8c237e0da18f166ee8eab175d650",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "783fcaad70233742e92ed1b85bd35ca429bfec6a3e0ce851ed49e756ddbd8435",
+      "proposedDraftSha256": "8c00582f72086620c3913bd70ace8854ed182b6fc44e6a8e1398cc2095d57149",
+      "textHash": "784ef7fe",
+      "reconstructedSourceSha256": "79dffd57bc169f39356705f43806c16d0e47639eab7079c379f9d86d283564a3",
+      "words": 325,
+      "rangeCount": 26,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: boundary gifts, active damming versus animal arrival, two reports and contradictory baraitot, near-city distinction, slaughter timing and transport, presumption and rejected figurative reading.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מותרין ואין צריכין זמון",
+          "before": "are permitted in all cases",
+          "after": "are permitted in the cases described",
+          "heSha256": "054a69389ed7db246577acff26830d96491867a9a0ff603b430fea5e31455d65",
+          "enSha256": "311c95cea2df8caff5038444708ca97ea460cb7828e521f68d82fd19676f5a93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "חיה שקננה בפרדס",
+          "proposedNote": "The initial inference does not expressly include proximity; that condition is introduced in the later reconciliation.",
+          "heSha256": "389b697fcb88930dcb9bd7986d5f7de721b845caf882b5a4351da9645b8a0a63",
+          "enSha256": "c4d37d0f026775189b28c09b0615f0f8311b62e09e35acad4303d2f4981bbaa4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "עד שיודע לך במה נטרפה",
+          "proposedNote": "This concerns presumptive ritual status after proper slaughter; neither the ancient 12-month criterion nor this inference is food safety advice.",
+          "heSha256": "fe39640525a221e3a6df23368c2fb9c1a9e4297c062571a8ae5ac3ba04ddb862",
+          "enSha256": "7d3af9af140d9707fddbe424d6c7dd8b6ce06de803f8c0293ae821cc99c95093",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "527ed179a7e773ec39e852cc0ad7314f1f47b661d73cb51b4c0ab010a7032752",
+      "proposedDraftSha256": "1d8cc0f4aa6935ecd5d6bd1f870aa518d3b8d8b05ef079b79bc3109353cb6849",
+      "textHash": "b9ca0f60",
+      "reconstructedSourceSha256": "54e54208f35f0e5c09f5da107f40fb6463c38d8714e4a52605d12a680c0aa37e",
+      "words": 384,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: etiquette, botanical metaphors and Judges, two attributed explanations of boldness, chair transport and public need, shoulder-carrying exception, firstborn expert examination.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מפני שהן עזין",
+          "before": "they are impudent, and Torah study will weaken and humble them",
+          "after": "they are bold or fierce; the following explanation presents Torah as restraint",
+          "heSha256": "3f873c97cdba46525dd4d73e2beb2164fb6d1b386eb7b315606f518a56ca745a",
+          "enSha256": "f3ee43b3c563dd0edb3efc2bb85dfc3b90b095e7f6f823a4db884a698d93f67d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שלשה עזין הן",
+          "before": "three impudent ones",
+          "after": "three noted for boldness or fierceness",
+          "heSha256": "f965c6a2c3abbe3e36b5fd52a08358c1aeb28e8fd4c5972935cd5de16385a068",
+          "enSha256": "5d78ed7fef09ebb4386315ec151f25b77b5c8506e7031438cee284c6df111a3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "speaker-attribution",
+          "status": "draft-correction",
+          "heAnchor": "בריה דרבא",
+          "before": "Rav Yosef, son of Rabba",
+          "after": "Rav Yosef, son of Rava",
+          "heSha256": "108de3b810a71009e6f361f952d343c048fdd723e4f46a4f0b219dfa464207fb",
+          "enSha256": "5cb6f296bfe93fa9eaa2548f3dae1543ee9bf723908e0958c84b2ae99ae07e4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "מקטע רגליהון דשנאיהון של ישראל",
+          "proposedNote": "This rhetorical expression is a euphemism for Israel itself and forms a moral metaphor, not a literal threat against others.",
+          "heSha256": "85f140aeafc7b3aab276b86a66588db156df81ed272966e1ebdae76fed5791fd",
+          "enSha256": "9c6974b8ba81ec26db0dd5bf55ffecebb575a143a3ce424dda8026365f88dc31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "legal-precision",
+          "status": "draft-correction",
+          "heAnchor": "בכור שנפל לבור",
+          "before": "it may be redeemed, slaughtered, and eaten as non-sacred meat",
+          "after": "its blemish may permit slaughter and ordinary consumption under the rules for a firstborn animal; it is not redeemed like other offerings",
+          "heSha256": "ce31276b36a1cc04f186bb4b11781ba1196bae9de4b66f8becb77368ef69309c",
+          "enSha256": "693f327852ff1b1c5ef8abed256c3ddab999183ffc6a06c963f7bdf53d4eb322",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
