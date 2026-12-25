@@ -1,0 +1,148 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "445829c848efbd24afac57ee907ba3b903f8bed2df2cc458a61e43cc6c3b206e",
+      "proposedDraftSha256": "386e29c88bef29e039d8e6890a8ae90e04dfc18bf0fc061e8a97da6fdc12e3fc",
+      "textHash": "dc795e16",
+      "reconstructedSourceSha256": "415b0935069827598e9e11d3a1c1215b0cd1d3d7730cb60d8b97d842c9bb9bc8",
+      "words": 524,
+      "rangeCount": 57,
+      "oldRangeCount": 53,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 24 pairs inspected, including line 6 separately after display truncation. Corrected speaker attribution, switched Leviticus cross-references in English, trumpets rather than shofar in wilderness, and exact combined-set interruption reasoning. No audio rendered.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scripture references reversed",
+          "status": "draft-correction",
+          "heAnchor": "שביעי שביעי לגזירה שוה",
+          "before": "With regard to Rosh HaShana, the verse states: “Of the seventh month” (Leviticus 25:9), and with regard to Yom Kippur the verse likewise states: “In the seventh month” (Leviticus 23:24).",
+          "after": "Concerning the Jubilee Yom Kippur, Leviticus 25:9 specifies the seventh month; concerning Rosh Hashanah, Leviticus 23:24 likewise refers to the seventh month.",
+          "heSha256": "199439bd35586455941d4e86a81e1e9217dcca094a0e5b684e512248e3f995a7",
+          "enSha256": "6e68cb023e2b5b46eac172ab167f0697b6df63aea8d24ce378b232ab342e9966",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "instrument conflation",
+          "status": "draft-correction",
+          "heAnchor": "ממדבר",
+          "before": "from the sounding of the shofar in the wilderness",
+          "after": "from the trumpet sounding in the wilderness",
+          "heSha256": "6bf9e950f89a3b2c88c52c0c1125af91950847fdc3081840db65c9741a43eefa",
+          "enSha256": "f55bbdcb82f4783c3a7d1b7483bd6373cb47bc2a5a3e042c3a295ac8f2bfaae4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "instrument conflation",
+          "status": "draft-correction",
+          "heAnchor": "מה להלן חצוצרות",
+          "before": "from the sounding of the shofar in the wilderness",
+          "after": "from the sounding of the trumpets in the wilderness",
+          "heSha256": "d4273fa61b784ce51e55a7735dbdc55d54580e76c701f64e8f9ca501eb2d58e8",
+          "enSha256": "b8bc56a63e2109d5bb4086bbbcba7dd50b130a96b472c1034010bbe13272f484",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "contextual lexical ambiguity",
+          "status": "note-not-correction",
+          "heEvidence": "English verse wording “full moon” reflects an alternative lexical rendering of בכסה; this Gemara explicitly interprets it in relation to the moon being covered. Preserve wording as an edition issue; ensure instructional draft states Gemara’s actual interpretation.",
+          "proposedNote": "Distinguish scriptural translation and Gemara interpretation.",
+          "heSha256": "66ed09f389817749f3c9192118ec418724c34471775af528c958f3622a5762c6",
+          "enSha256": "2bb33e933b4f0a6fd7021c104bffe4a6878fe93c5572ccee5ed6d0de7bb554a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "ff70ece5e478d18957e6a0044d1417ec8cdcf3a08ebc202fa6b034a2f113ad6b",
+      "proposedDraftSha256": "23e2b93f6154a08253982b87245c5e88d564cbf0cb7a52305c7e5036893ddf23",
+      "textHash": "da4fc3f9",
+      "reconstructedSourceSha256": "8e4991a6b2db30b8e35021e59c03f8fe3f8f9942115fffbac4023f13d6e68a7f",
+      "words": 415,
+      "rangeCount": 41,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs reviewed. Repaired Rav Pappa bar Shmuel name, Shema objection and answer, scoped Yom Kippur to Jubilee in context of the shofar, and clarified transmission of Rabbi Yohanan/Reish Lakish positions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope of holiday shofar context",
+          "status": "draft-correction",
+          "heAnchor": "ושל יוה\"כ",
+          "before": "shofar blasts and additional blessings of Rosh HaShana and of Yom Kippur",
+          "after": "the shofar sequence of Rosh HaShana and of the Jubilee Yom Kippur, and their corresponding prescribed blessings",
+          "heSha256": "b41df63923e5a3aa1e44fc100b7ebb87ef51572fabeff54335032be4ead1a161",
+          "enSha256": "497f9b20fbdb3b4da3243fc607d1770a058bfc23c0edd0a63fb31a30d0e8d30e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "94c43f8fdd37a9481897bb5aaffbae76a1723be1c29b0514136d4f2bb8383a56",
+      "proposedDraftSha256": "f1ed5f9183b7efffdc830f3f8426cfb61c4290a98ec17524f8833653065e641d",
+      "textHash": "5a6fae25",
+      "reconstructedSourceSha256": "96caf045af01e89776dc4d075fff2fcd195eb77afea97504af1ccd10c7492ebd",
+      "words": 259,
+      "rangeCount": 26,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 paired segments and Hebrew-only final colophon reviewed. Distinguished first failed reconciliation from Rav Nahman bar Yitzhak’s solution, prepared-prayer frequency and practical attendance scope, restored exact chain of transmission and corrected title mistaken for a patronymic.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "speaker title mistaken for patronymic",
+          "status": "draft-correction",
+          "heAnchor": "רבי שמעון חסידא",
+          "before": "Rabbi Shimon bar Ḥasida",
+          "after": "Rabbi Shimon Ḥasida (the pious)",
+          "heSha256": "2b734d6b8ad385e0932eea995c10527b62367f5b97f0bf2f82c4b895035e9695",
+          "enSha256": "ee1ff1be4a61742c973463129308f1763311d3051ab6de1711290675b4b861c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Rosh Hashanah 35a, final merged Hebrew leaf; g250–g258",
+        "source": "הדרן עלך יום טוב וסליקא לה מסכת ראש השנה",
+        "translationDraft": "We shall return to you, Yom Tov (The Festival Day), and tractate Rosh Hashanah is completed.",
+        "sourceClassification": "traditional colophon, not missing Gemara reasoning",
+        "sourceSha256": "523272c89ec37b1d30ea113a56f28f92b546f928ab46948e00d6c314841a8865"
+      }
+    }
+  }
+}
