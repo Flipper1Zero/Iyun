@@ -133,8 +133,8 @@ html[dir=rtl] body.limud-page .ly-go { transform: scaleX(-1); }
   body.limud-page .limud-date strong { font-size: 17px; }
   body.limud-page .limud-today { flex-basis: 100%; }
 }
-/* motion, only with the site's motion setting on and no request for less: the day bar rises, each section comes in as it scrolls into view (its heading line draws across, the rows rise in turn, each drawing pops in once), a row fills with the accent from the start side under the pointer, and the drawing, the arrows and the Today label all make the one lift and tilt the tools page uses */
-@media (prefers-reduced-motion: no-preference) {
+/* motion, only on a screen (a printed page shows every section), with the site's motion setting on and no request for less: the day bar rises, each section comes in as it scrolls into view (its heading line draws across, the rows rise in turn, each drawing pops in once), a row fills with the accent from the start side under the pointer, and the drawing, the arrows and the Today label all make the one lift and tilt the tools page uses */
+@media screen and (prefers-reduced-motion: no-preference) {
   @keyframes ly-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes ly-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes ly-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }

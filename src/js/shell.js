@@ -229,17 +229,6 @@
     '<symbol id="icon-shelf" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 4l5 16"/></symbol>' +
     '<symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>' +
     '<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" fill="var(--bg)" r="2"/><circle cx="15" cy="12" fill="var(--bg)" r="2"/><circle cx="10" cy="18" fill="var(--bg)" r="2"/></symbol>' +
-    '<symbol id="icon-week" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 9h16M8 3v4M16 3v4M9.5 12h5l-3 6.5"/></symbol>' +
-    '<symbol id="icon-jerusalem" viewBox="0 0 24 24"><path d="M2 21h20M4 21v-9h2v2h2v-2h2v2h4v-2h2v2h2v-2h2v9M7.5 12a4.5 4.5 0 0 1 9 0M12 7.5V4M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></symbol>' +
-    '<symbol id="icon-amud" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM12 4v16M5.5 8h4M5.5 12h4M5.5 16h4"/><path d="M14.5 6.5h4v11h-4z" fill="currentColor"/></symbol>' +
-    '<symbol id="icon-harp" viewBox="0 0 24 24"><path d="M6 21V3c3 0 5 4 9 4 2 0 3-1 4-2-1 8-5 13-10 16zM9.5 6v13M12.5 7.5v10M15.5 8v6M4 21h7"/></symbol>' +
-    '<symbol id="icon-luchos" viewBox="0 0 24 24"><path d="M3 21V8a4.5 4.5 0 0 1 9 0v13zM12 21V8a4.5 4.5 0 0 1 9 0v13zM6 10h3M6 13.5h3M6 17h3M15 10h3M15 13.5h3M15 17h3"/></symbol>' +
-    '<symbol id="icon-shofar" viewBox="0 0 24 24"><path d="M3 7c0 8 5 12 11 12 3 0 5-2 7-5l-3.500-3.500C16 13 14.5 14 13 14 9.500 14 7 11 6.500 6.500z"/><path d="M17.5 10.5 21 14"/></symbol>' +
-    '<symbol id="icon-perek1" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v17H6.500A1.500 1.500 0 0 1 5 19.500zM5 19.500A1.500 1.500 0 0 1 6.500 18H19M10.500 8l2-1.500v7"/></symbol>' +
-    '<symbol id="icon-perek3" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v17H6.500A1.500 1.500 0 0 1 5 19.500zM5 19.500A1.500 1.500 0 0 1 6.500 18H19M9.500 7.200a2.500 2 0 1 1 2.500 3 2.500 2 0 1 1-2.500 3"/></symbol>' +
-    '<symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>' +
-    '<symbol id="icon-table" viewBox="0 0 24 24"><path d="M2 11h20M4 11v10M20 11v10M4 15h16M8 11V8a2 2 0 0 1 4 0v3M15 11V6M13.500 6h3"/></symbol>' +
-    '<symbol id="icon-candle" viewBox="0 0 24 24"><path d="M12 2c2 2.500 3 4 3 5.500a3 3 0 0 1-6 0C9 6 10 4.500 12 2zM12 10.500V12M9 12h6v9H9zM6 21h12"/></symbol>' +
     '<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>' +
     '<symbol id="icon-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>' +
     '<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1zm0 0v16"/></symbol>' +

@@ -72,6 +72,7 @@ try {
   ok('no Daily, Weekly or Monthly tags', !/\b(Daily|Weekly|Monthly)\b/.test((await page.$$eval('#ldGroups .ly-row', (rs) => rs.map((r) => r.textContent.replace(r.querySelector('.ly-name').textContent, '')).join(' ')))));
   ok('every row carries its own drawing, as a mask in the accent colour', await page.$$eval('#ldGroups .ly-row', (rs, D) => rs.every((r) => { const i = r.querySelector('.ly-ic'), n = r.querySelector('.ly-name').textContent, cs = getComputedStyle(i); return i.getAttribute('data-icon') === D[n] && i.offsetWidth === 24 && new RegExp('icons/' + D[n] + '\\.png').test(cs.webkitMaskImage || cs.maskImage) && cs.backgroundColor !== 'rgba(0, 0, 0, 0)'; }), DRAWINGS));
   ok('every drawing file loads', (await page.evaluate(async (D) => (await Promise.all(Object.values(D).map((n) => fetch('icons/' + n + '.png').then((r) => r.ok && /image\/png/.test(r.headers.get('content-type') || ''))))).every(Boolean), DRAWINGS)));
+  ok('a row holds its heading in a block, not in a span', (await page.$$('#ldGroups span h3')).length === 0);
   ok('every row has an arrow and opens something', await page.$$eval('#ldGroups .ly-row', (rs) => rs.length === 14 && rs.every((r) => r.tagName === 'A' && r.getAttribute('href') && r.querySelector('svg.ly-go'))));
   ok('two columns on a wide screen', await page.$$eval('#ldGroups .ly-sec:first-child .ly-row', (rs) => rs.length === 4 && rs[0].offsetTop === rs[1].offsetTop && rs[1].offsetLeft >= rs[0].offsetLeft + rs[0].offsetWidth));
   ok('no intro line, sources line or visible count', await page.evaluate(() => !document.querySelector('.tools-hero p') && !document.querySelector('.limud-sources') && document.getElementById('ldStatus').classList.contains('visually-hidden')));
@@ -131,6 +132,10 @@ try {
   const p4 = await ctx4.newPage();
   await p4.goto(BASE + '/limud-yomi.html');
   await p4.waitForSelector('.ly-row');
+  // the last section has not been scrolled to yet, and a printed page still has to show it
+  await p4.emulateMedia({ media: 'print' });
+  ok('printed before scrolling, every section shows', await p4.$$eval('#ldGroups .ly-row, #ldGroups h2', (xs) => xs.length === 19 && xs.every((x) => getComputedStyle(x).opacity === '1')));
+  await p4.emulateMedia({ media: 'screen' });
   await p4.evaluate(() => document.querySelector('.ly-sec:last-child').scrollIntoView());
   await p4.waitForFunction(() => document.querySelector('.ly-sec:last-child').classList.contains('in'), null, { timeout: 5000 });
   await p4.waitForTimeout(1500);

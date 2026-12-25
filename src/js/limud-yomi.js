@@ -68,11 +68,11 @@
   }
   // the cycles in the order they are shown, each with the drawing it is shown with and the section it belongs to: name, what it is, drawing, how often, today's reading, section
   var ROWS = [
-    ['Daf Yomi', 'One daf a day through the Bavli', 'gemara', 'Daily', function (c) {
+    ['Daf Yomi', 'One daf a day through the Bavli', 'gemara', function (c) {
       var ref = c.cal && c.cal.daf && c.cal.daf[c.index];
       return ref ? { text: ref, url: dafLink(ref) || link(plain(ref)) } : null;
     }, 'gemara'],
-    ['Amud Yomi', 'One amud of the Bavli a day (Dirshu cycle)', 'amud', 'Daily', function (c) {
+    ['Amud Yomi', 'One amud of the Bavli a day (Dirshu cycle)', 'amud', function (c) {
           var r = CYC && CYC.amudYomi(c.date.getFullYear(), c.date.getMonth(), c.date.getDate());
           if (!r) return null;
           return {
@@ -80,7 +80,7 @@
             url: r.onSite ? 'gemara.html?tractate=' + encodeURIComponent(r.tractate) + '&daf=' + r.daf + r.side : '',
           };
         }, 'gemara'],
-    ['Yerushalmi Yomi', 'The Jerusalem Talmud, a page a day', 'jerusalem', 'Daily', function (c) {
+    ['Yerushalmi Yomi', 'The Jerusalem Talmud, a page a day', 'jerusalem', function (c) {
           var ref = c.cal && c.cal.yerushalmi && c.cal.yerushalmi[c.index];
           if (!ref) return null;
           // the chapter, and the halachah and line the reading starts at
@@ -89,24 +89,24 @@
           if (u) u += '&halakhah=' + encodeURIComponent(m[3]);
           return { text: ref, url: u };
         }, 'gemara'],
-    ['Daf a Week', 'One daf a week, studied in depth', 'week', 'Weekly', function (c) {
+    ['Daf a Week', 'One daf a week, studied in depth', 'week', function (c) {
       var ref = c.cal && c.cal.dafWeek && c.cal.dafWeek[c.index];
       return ref ? { text: ref, url: dafLink(ref) || link(plain(ref)) } : null;
     }, 'gemara'],
-    ['Mishnah Yomi', 'Two mishnayos a day, the whole Mishnah in about six years', 'mishnah', 'Daily', fromCal('mishnah'), 'mishnah'],
-    ['Weekly Parsha', 'The weekly Torah portion (the coming Shabbat), opened with Rashi beside it', 'torah', 'Weekly', function (c) {
+    ['Mishnah Yomi', 'Two mishnayos a day, the whole Mishnah in about six years', 'mishnah', fromCal('mishnah'), 'mishnah'],
+    ['Weekly Parsha', 'The weekly Torah portion (the coming Shabbat), opened with Rashi beside it', 'torah', function (c) {
       var p = parsha(c),
         m = p && /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)/.exec(p.ref || ''),
         url = m && link(m[1] + ' ' + m[2]);
       if (!p) return null;
       return { text: (p.name || p.ref) + (url ? ' · with Rashi' : ''), url: url ? url.replace(/&seg=[^&]*/, '') + '&seg=' + m[3] + '&com=Rashi' : '' };
     }, 'tanach'],
-    ['Tanach Yomi', 'A section a day through Tanach', 'luchos', 'Daily', fromCal('tanakh'), 'tanach'],
-    ['Nach Yomi', 'One chapter of Nevi’im and Ketuvim a day', 'nach', 'Daily', function (c) {
+    ['Tanach Yomi', 'A section a day through Tanach', 'luchos', fromCal('tanakh'), 'tanach'],
+    ['Nach Yomi', 'One chapter of Nevi’im and Ketuvim a day', 'nach', function (c) {
           var r = CYC && CYC.nachYomi(c.date.getFullYear(), c.date.getMonth(), c.date.getDate());
           return r ? { text: r.book + ' ' + r.chapter, url: link(r.book + ' ' + r.chapter) } : null;
         }, 'tanach'],
-    ['Tehillim', 'The whole book of Tehillim in a Hebrew month', 'harp', 'Monthly', function (c) {
+    ['Tehillim', 'The whole book of Tehillim in a Hebrew month', 'harp', function (c) {
           var T = window.IYUN_TEHILLIM;
           if (!T || !CAL) return null;
           var h = CAL.hebrewDate(c.date.getFullYear(), c.date.getMonth(), c.date.getDate()),
@@ -114,11 +114,11 @@
             t = T.forDay(h.day, n.day === 1);
           return t ? { text: T.describe(t) + (t.joined ? ' (the 29th and 30th together)' : ''), url: T.link(t) } : null;
         }, 'tanach'],
-    ['Rambam, 1 Chapter', 'Mishneh Torah, one chapter a day', 'perek1', 'Daily', fromCal('rambam'), 'halacha'],
-    ['Rambam, 3 Chapters', 'Mishneh Torah, three chapters a day, one year', 'perek3', 'Daily', fromCal('rambam3'), 'halacha'],
-    ['Halacha Yomit', 'Shulchan Arukh, a few sif’im a day', 'scale', 'Daily', fromCal('halakhahYomit'), 'halacha'],
-    ['Aruch HaShulchan Yomi', 'Aruch HaShulchan, a section a day', 'table', 'Daily', fromCal('arukhHaShulchan'), 'halacha'],
-    ['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', 'candle', 'Daily', fromCal('tanya'), 'chassidus'],
+    ['Rambam, 1 Chapter', 'Mishneh Torah, one chapter a day', 'perek1', fromCal('rambam'), 'halacha'],
+    ['Rambam, 3 Chapters', 'Mishneh Torah, three chapters a day, one year', 'perek3', fromCal('rambam3'), 'halacha'],
+    ['Halacha Yomit', 'Shulchan Arukh, a few sif’im a day', 'scale', fromCal('halakhahYomit'), 'halacha'],
+    ['Aruch HaShulchan Yomi', 'Aruch HaShulchan, a section a day', 'table', fromCal('arukhHaShulchan'), 'halacha'],
+    ['Tanya Yomi', 'Tanya, a portion a day, the whole book in a year', 'candle', fromCal('tanya'), 'chassidus'],
   ];
   // the sections, in order, with their headings
   var SECTIONS = [
@@ -142,7 +142,7 @@
     rows = [];
   SECTIONS.forEach(function (sec, si) {
     var mine = ROWS.filter(function (r) {
-        return r[5] === sec[0];
+        return r[4] === sec[0];
       }),
       box = el('section', 'ly-sec'),
       head = el('div', 'ly-head'),
@@ -155,7 +155,7 @@
       // a row is always a link element, it only gets an href when the reading has somewhere to open
       var row = el('a', 'ly-row'),
         logo = el('span', 'meta-icon ly-ic'),
-        txt = el('span', 'ly-txt'),
+        txt = el('div', 'ly-txt'),
         ref = el('span', 'ly-ref muted', 'Loading…');
       row.style.setProperty('--r', ri);
       row.title = r[1];
@@ -222,7 +222,7 @@
       var got = null;
       asked = false;
       try {
-        got = it.def[4](ctx);
+        got = it.def[3](ctx);
       } catch (e) {}
       if (got) shown++;
       else missing++;
