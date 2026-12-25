@@ -1,0 +1,102 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "118a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "4bf28ef9ba64c2df55467a5473f4bb4b4a274ec4587019d299bb9064250f8ae3",
+      "proposedDraftSha256": "7686fd66792a9f2a6b0931bc4e3e0671db85d3738666010e807852102588c734",
+      "textHash": "bcfcfae1",
+      "reconstructedSourceSha256": "42f86c8edad8a33d0fcbc913569d5723395ab8872e9d6144f4d4c2c53a0d6434",
+      "words": 515,
+      "rangeCount": 41,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 paired segments read. Corrected four distinct Mishnah rules, both necessity arguments, changing explanations of alternative payment and Rabba/Rava variant. Most important: separated the opposed transmissions of Rava and the exact communal acquisition objections.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "speaker variant between editions",
+          "status": "note-not-correction",
+          "heEvidence": "Printed text א״ל רבה לרב נחמן; merged vocalized text אמר ליה רבא לרב נחמן and English Rava.",
+          "proposedNote": "Keep both witness attributions visible; do not silently replace the printed name.",
+          "heSha256": "b91a84012a2f39bd8597acd6801de6186afb6699ca39a91f40188dc11ca0a572",
+          "enSha256": "f2a4e1efc2b6100340bad61f998de6b382f9e7c18a7e84362bd76404b72eab8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "118b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "5a31a2333b99c332539541a5e867f81092645c7f0f9a52b2fcef594f83c2da86",
+      "proposedDraftSha256": "3fbdff152aae9d60d32d6386297bf26330acb4953e3c1af31b7290009d937a8b",
+      "textHash": "23194d27",
+      "reconstructedSourceSha256": "aefda82e125ec711757a894f6fe65f6f75110cd09753c77afb0e616497d5549a",
+      "words": 402,
+      "rangeCount": 33,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 paired segments read. Differentiated provisional Hanukkah-lamp defense from the ultimate refutation, listed the exact liability handoffs and distinguished employee from joint contractor, and restored the full three-way vegetable ownership reasoning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "bracketed supplement in witness",
+          "status": "note-not-correction",
+          "heEvidence": "Primary source אין באין משל צבור, merged vocalized witness adds [תמידין ומוספין] in brackets.",
+          "proposedNote": "Mark the supplemental daily/additional offering wording as editorial witness material, not exact printed source.",
+          "heSha256": "cb0e64c9a8095614298d1f22edcac3d6f570d5150446f31830f304e8e1fa224f",
+          "enSha256": "0b420305a537864d99912b251c95798faf88de4bdfe5dcb5670f50db9095292b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "119a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "941ed9066ce5fe204cbb335226417b0d6c47f63f38b120e707192c3387f6b6c3",
+      "proposedDraftSha256": "cc5e9e3f7e1e1b3d62b229bb70af2b007951a01b4fe7ebb96da53f3580082545",
+      "textHash": "1ddec15a",
+      "reconstructedSourceSha256": "03359f97022715c716709c5c5a197f7f5bce62d6dfd2c8a00e818c490339746f",
+      "words": 125,
+      "rangeCount": 11,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All five paired segments and final colophon read. Restored Rabbi Yannai’s unstrained-reach qualification, alternate name for the dilemma and explicit unresolved outcome. Distinguished Reish Lakish’s ruling from the king’s response. No definitive paired English correction.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Bava Metzia 119a, final merged Hebrew leaf; g116–g124",
+        "source": "הדרן עלך הבית והעלייה וסליקא לה מסכת בבא מציעא",
+        "translationDraft": "We shall return to you, HaBayit veHaAliyah (The House and the Upper Story), and tractate Bava Metzia is completed.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "6cfe091fb0767d119da27a9714cbd9ddcf3d14c0ba03ff29f5b6b43e2691e17e"
+      }
+    }
+  }
+}
