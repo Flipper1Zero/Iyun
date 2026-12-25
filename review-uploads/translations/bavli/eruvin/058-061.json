@@ -1,0 +1,367 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5560c701bde73f4317753ae33788547a4f534b133faa2a4d93378af787df2678",
+      "proposedDraftSha256": "6d85729220d5518c33d832403e33491861ef248d8c378ed1ae0e614212e58da6",
+      "textHash": "d336f0b2",
+      "reconstructedSourceSha256": "028b974090584d5e178e76df8502d2d2baf345244d0d972a3eca94e5630df7f3",
+      "words": 276,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: relocation limit, fifty-cubit derivation, rope stretch/sag and plant materials, rope vs reed, three ritual ropes, canyon spanned at narrower spot and slope vs wall procedure.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "בחבל של חמשים אמה",
+          "before": "less than fifty cubits wide",
+          "after": "no more than fifty cubits wide",
+          "heSha256": "27d557111d84d668465040f38877de8a2d1f8346a79ffdc8ec8116c366c9f0c9",
+          "enSha256": "653efc7a9fd6615d27356cceb6a1eeaaa45f60ebfa2db7ae1db34189080ad447",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "procedure-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שמקדרין בהרים",
+          "before": "measures only the horizontal distance and ignores the differences in elevation",
+          "after": "uses the incremental slope-measuring procedure described on the next side, reducing but not simply eliminating all elevation effects",
+          "heSha256": "960fde8bea3cef79ac54418ae8f13b20ffabe656b5cb1fa253c724d496be442a",
+          "enSha256": "cc14d6814559e2bf3f992f85d02eeb2c418f37eaa697b333ec23ce389545a905",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scriptural-reference",
+          "status": "note-not-correction",
+          "heEvidence": "ובידו חבל מדה",
+          "proposedNote": "The cited verse is from Zechariah, so Torah here is broad scriptural usage rather than specifically the Pentateuch.",
+          "heSha256": "c662ef4bd6bfc36253df0d01bf6d177e1394c19eda369742fde036d4f8fa39b8",
+          "enSha256": "cd5c3a4f8816220e6ed76377933749cdc557391d0b2472696ccb247d925f5a4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19f88dfb45be61b598932cfb007c602ced03beb304a3012ca8169020731cea00",
+      "proposedDraftSha256": "2d7b3e9036e2bf7321f89c2371d49ae49b309cddbac985b284ff76f7d76c5083",
+      "textHash": "cefb4a89",
+      "reconstructedSourceSha256": "2d11f01f6eb40863addfbbc3a2a42fbc8a51dbb0924c5c8f984701121a565bd0",
+      "words": 229,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: vertical/sloped canyon and competing depth thresholds, steepness, two hill rulings, observers, four-cubit incremental rope, Torah-law exception, and trust in surveyors.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "אין מקדרין ... מפני שהן של תורה",
+          "before": "The area must be measured as though it were flat.",
+          "after": "The full terrain measurement is required rather than the lenient slope shortcut.",
+          "heSha256": "c05cf818eaefdfba9120e89e1c96129462cca22046f8cf52d3dfb144edfee9c8",
+          "enSha256": "b8f65e30f32ef30eab81531d4a53b3e585c7d3762e2f6fb112a593fdec563abb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "verse-reference",
+          "status": "draft-correction",
+          "heAnchor": "ערי מקלט",
+          "before": "Numbers 32",
+          "after": "Numbers 35",
+          "heSha256": "c05cf818eaefdfba9120e89e1c96129462cca22046f8cf52d3dfb144edfee9c8",
+          "enSha256": "b8f65e30f32ef30eab81531d4a53b3e585c7d3762e2f6fb112a593fdec563abb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "אפילו עמוק אלפים",
+          "before": "less than two thousand cubits",
+          "after": "up to two thousand cubits",
+          "heSha256": "5b02ebbe22ab81e2e3da0bed0fcc19eaa69b215c8c795312e87a81646835be2c",
+          "enSha256": "390b5ec48618c3f22cac273ca2af528715bff365c2b7e0bb3368f39268ee74f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ab44f6ccfb733b3f6cb78d39f3b9440f307e80000371ea1db86a94af38b0eac",
+      "proposedDraftSha256": "045d6f09f637f0a4154f4e690d242bb1bdf3dca5c5b31509fa82840b892c049c",
+      "textHash": "5b2d8bee",
+      "reconstructedSourceSha256": "788dae7ac20e9b2cf94b5a614ca22e542c4ec8fdcfce93c08f5606547646747d",
+      "words": 195,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: survey discrepancies and diagonal tolerance, rabbinic rule leniency, private-to-public and reverse city, retained areas, Natzu’i illustration, public-road baraita.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "cross-reference-note",
+          "status": "note-not-correction",
+          "heEvidence": "חמשים דיורין",
+          "proposedNote": "Eruvin 60a expands the parallel as fifty diyurim, men, women and children. Retain current translation pending clarification of resident versus dwelling unit.",
+          "heSha256": "cab7e6ee578ae35bddf176541b27816f2983f9aaca93ef684642f94501b6505d",
+          "enSha256": "90a4b80b99721c4d5e1922f91718772b0c3f31bacc3fd018e2d950cfd6dfe185",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "עושה לחי מכאן ולחי מכאן",
+          "proposedNote": "The next side attributes this permissive public-road enclosure specifically to Rabbi Yehuda and records the Rabbis’ disagreement.",
+          "heSha256": "075b81cd65203c8448d38559a1420fafe9c84d5c0ae6164520ccd133d5cfea95",
+          "enSha256": "1a32aa9802115cd4a10b007ab816c18f7fa3f5e804a7d9b2b76260c091a3c3c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4f2538f577c1a9f14359670684b82d80f91adc4875f37eccbf03aa0b405548e9",
+      "proposedDraftSha256": "12702f75e0861318287ce08d2245f5692d6094f6059d1ae800ec5480b197f6e5",
+      "textHash": "86bf5c7c",
+      "reconstructedSourceSha256": "20e8c8d07d7ec9510d0cae3a1b8914de6c23c7d8fe65753d95b72db41d3c7564",
+      "words": 350,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: Rabbi Yehuda’s road view and Rabbis’ disagreement, two versions of Rav Pappa’s division rule, shared access vs independent exit, barrier, garbage heap correction, ladder double function and next challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "referent-reversal",
+          "status": "draft-correction",
+          "heAnchor": "דפנימית לית לה פיתחא אחרינא",
+          "before": "the residents of the outer courtyard deny the residents of the inner courtyard exclusive use of their own courtyard",
+          "after": "the residents of the inner courtyard must pass through the outer courtyard and can therefore restrict its residents’ carrying rights",
+          "heSha256": "0422e56c57b78fc61a2523a218bd131f7ec2d3580e8550f30c5bf4286ecb6eab",
+          "enSha256": "5fe0ec06e41706907554ff6f7876e1c075f7251c1a2f8e765647a29b934431d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "technical-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "שעשה דקה לפתחו",
+          "proposedNote": "The barrier signals a separation in use. The wording “renounce his share” is explanatory rather than necessarily a formal verbal renunciation.",
+          "heSha256": "853a32ce5739c899bd5d90b60858fb8391dcbfbe1d05a30a6cb03fad4373b3de",
+          "enSha256": "878a3498bd3d4ac14e242886d831b1d8f74bc0783a0656c46fd8168976a07483",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b564394989809fcbd5fcea867055390e07b5798ff9337fe0d40dc5ab256a1855",
+      "proposedDraftSha256": "5929558c3d6ba575598a9d79b95248dc2881c8b54ebf91d370e7b75cc0ea0187",
+      "textHash": "36dcafd0",
+      "reconstructedSourceSha256": "16e4b94cbe05aa8a19584f005c02ce6f491df7574d421e3695055ebc98c0221c",
+      "words": 429,
+      "rangeCount": 34,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: ladder and low balcony, marker withdrawal, Abaye’s multiple reversals on reserved area, Hadasha and smaller reserve, reason for ruling, relative location and outskirts.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "cross-reference-note",
+          "status": "note-not-correction",
+          "heEvidence": "נ׳ דיורים אנשים ונשים וטף",
+          "proposedNote": "This expanded parallel specifies men, women and children, so the count of fifty dwellers versus dwelling units requires care across 46b, 59a and 60a rather than automatic normalization.",
+          "heSha256": "e9e80991123fda159a03508e3953ade739a8e57d2509f6d47b32e3ea7a56eb44",
+          "enSha256": "96d168dd4fe47d0df9b700223557e9072993dfadb4e902c70ee641f8c20d1a5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "boundary-clarity",
+          "status": "draft-correction",
+          "heAnchor": "נתנו חוץ לתחום",
+          "before": "outside the city’s boundary, even if he placed it only one cubit beyond the city",
+          "after": "beyond the city’s extended outskirts, even by one cubit (as the Gemara clarifies on the next side)",
+          "heSha256": "66e599e6235b7f7244c86ccf83b3e1fa40c09bed0c0434372258b307366baa97",
+          "enSha256": "80a70c97cd4df0ec4b5299d318798e1cb5734ce8390d38cad0d46a055002daa3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d70704b63c8925f23b453ab6999ac3b9bf73ba499cbba451ee20d61270adc3e8",
+      "proposedDraftSha256": "c6a18a07edd80c69a77c634c98c97e3bd49aa5c996acd03de9eb8d8b14d154fa",
+      "textHash": "05a4b4bf",
+      "reconstructedSourceSha256": "8857b524ded2ecb6dc2d8da008b7b698e9d0f20c162fc7b57beaaaef006436d4",
+      "words": 204,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 11 pairs: east-west referents and diagonal possibility, beyond outskirts rather than legal limit, gains and losses, endpoint distinctions and Rabbi Idi’s objection.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "boundary-precision",
+          "status": "draft-correction",
+          "heAnchor": "הימנו ולביתו אלפים אמה",
+          "before": "without traveling two thousand cubits",
+          "after": "without exceeding two thousand cubits",
+          "heSha256": "b796032dc751542ca2004ed0d5ce6d54c9c9b16b33142cea9801185a319fe278",
+          "enSha256": "327ccd533331ff4b9c8050ee046c9c7194f205fc776643e54ab0908d8fa3846e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "source-scope",
+          "status": "note-not-correction",
+          "heEvidence": "תרוייהו תננהי",
+          "proposedNote": "Rava invokes the mishna as support, but Rabbi Idi’s alternate textual reading on the next side challenges this inference.",
+          "heSha256": "f1c418de385a33c4979f4205e6fd941d1365548de910e0886a44bf7213ddf46d",
+          "enSha256": "85462ee4a2db816489262f4292127206a19049e80f54fcf9f857f26e9d73aeb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e5fc0b60b535acccfb487e20b9ac930015446c08575d2ae6675fbc68f40567d7",
+      "proposedDraftSha256": "0c6546829f467706a7dcf1cab15ae06ffbb90ef6f1687e2adaa0d68f7c3e3c56",
+      "textHash": "d7c6760e",
+      "reconstructedSourceSha256": "7c15e62f3e1fc605e1db54fc4fab4d29552dcd92e945b4ca92f174fd535ac9a1",
+      "words": 415,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs: alternate mishna versions, measurement vs placement, ravine barrier and competing Geder/Hamtan explanations, different city sizes, Rabbi Akiva’s cave argument and fit-for-habitation clarification follows.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מי שהיה בעיר גדולה ונתן את עירובו",
+          "before": "even if part of it is located more than two thousand cubits from their city",
+          "after": "when a valid eiruv is deposited in the other city",
+          "heSha256": "4d85750249e98521a2974f41a86d1078f397f5e26f49e77e4a3c1bb127e6660a",
+          "enSha256": "7e96e57fc7dbac09e9c404be42ae3c4318857c9725d6397bbe2717e7935f70c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "כולי האי לא כייפי להו",
+          "proposedNote": "This is an ancient narrative explanation of perceived deterrence, not a general assertion that conflict is safe.",
+          "heSha256": "88c291397904faf11d66fb5ee6ba94300edc3dbb1a8bbaeeb29f0967c95ca5c5",
+          "enSha256": "dda31ebb7e6950e95bb36f2a0fa3ac618c709346c3cc0520dae020a05191e5bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc6eadf65a6aeeae218795404c2123606ce667ceddffddd4d6de12855d6d61e7",
+      "proposedDraftSha256": "059982efb703b676eeeaa950f1441a12f49128233578855a7f3501fa4cc1a25a",
+      "textHash": "d9703293",
+      "reconstructedSourceSha256": "63d3522c77d7f77a66e568cbc023799d2c83dc232d68d1e8ab2c53a38976e789",
+      "words": 289,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 nonempty pairs and missing chapter colophon: actual residence vs deposited eiruv in ruins, cave arguments and counterarguments, Mar Yehuda’s position and Rava reply, new courtyard mishna and two reports.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "inferential-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "קתני עיר דומיא דמערה",
+          "proposedNote": "The assertion that the cave is uninhabited is a proposed analogy, expressly reversed by the following answer.",
+          "heSha256": "81e3dbf94adb5c20d698e953261d9a0e7832ed7f7e292c3f039bc53fa91a0601",
+          "enSha256": "4d63377b4170798e903b8c3a061cbc73b3d3a896de5b7bbec967c04f4f99eb5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "interpretive-gloss",
+          "status": "note-not-correction",
+          "heEvidence": "מהרו והוציאו את הכלים",
+          "proposedNote": "The text reports the instruction to carry first; formal renunciation and its timing are interpretive context explained in the ensuing sugya.",
+          "heSha256": "446135258b51a221af336c69828a26dd76ad460225a410f69613789194c54ea9",
+          "enSha256": "d3f80fd82f37e77b7501fc0ada454acfa5c05a20780a1819e0664216be57fafb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 61b chapter colophon g217–g220",
+        "source": "הדרן עלך כיצד מעברין",
+        "translationDraft": "We shall return to you, Keitzad Meabrin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "6791f11fffe374890baf903815583ce04352deeac626173eeed74d2505a2774c"
+      }
+    }
+  }
+}
