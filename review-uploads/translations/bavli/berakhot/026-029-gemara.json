@@ -1,0 +1,830 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "26a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "26b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "27a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "27b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "28a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "28b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "29a",
+      "segments": 27,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "29b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "26a",
+          "segment": 8,
+          "hebrewSha256": "b2caebc8c088bcd8f259f78d68c2e3a056d7f3487bc70da1f9a172ea7fc76b23",
+          "englishSha256": "b7da639749f28366bfd0a94fca2c3d4234bb52aee5ccea22747a91a74476f0db"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26a:8: Cohen says a zav originally had no immersion obligation; context and Rashi specify this is Ezra's special requirement for prayer/Torah study, not general impurity.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26a:8",
+        "type": "scope",
+        "detail": "Cohen says a zav originally had no immersion obligation; context and Rashi specify this is Ezra's special requirement for prayer/Torah study, not general impurity."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26a",
+          "segment": 11,
+          "hebrewSha256": "217ac0d880ef95d2e6b07cf24496dfaf700a52ae935b5a636afce60507ffecf0",
+          "englishSha256": "aff82912524ede3ab7fa113039d9422f30768b2e4acbf1f626cc93548a7d35a6"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26a:11–12: The Vilna witness prints Rabbi Yehuda's seven-hour Musaf rule in parentheses; Tosafot 27a reports absence in older Mishnah copies. Davidson and Cohen print it directly.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26a:11–12",
+        "type": "variant",
+        "detail": "The Vilna witness prints Rabbi Yehuda's seven-hour Musaf rule in parentheses; Tosafot 27a reports absence in older Mishnah copies. Davidson and Cohen print it directly."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26a",
+          "segment": 16,
+          "hebrewSha256": "c9be922ef1171e876827733221a085176f212a9a79cbd182c5ba8c52e88677ca",
+          "englishSha256": "9eb650a497e360065d02dfa2c1fd8bec03e2b242547062f22478cf37cd5e5a3a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26a:16: Noon is the endpoint discussed in the first tanna's account, not a universal final ruling; 27a follows Rabbi Yehuda for Shacharit.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26a:16",
+        "type": "scope",
+        "detail": "Noon is the endpoint discussed in the first tanna's account, not a universal final ruling; 27a follows Rabbi Yehuda for Shacharit."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26a",
+          "segment": 17,
+          "hebrewSha256": "c67141e1c203e8093237ed8a0a1db5705a2e4d4db7069698a2a8ea273a1d1f85",
+          "englishSha256": "fa3d98b9bf59c06200c6f55836cc3857daac36f26d2a558933097e02ed5c85b1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26a:17: The alternative suggestion of supplication whenever desired is part of the argument for a missed Mincha, not a general allowance to make up any number of prayers.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26a:17",
+        "type": "scope",
+        "detail": "The alternative suggestion of supplication whenever desired is part of the argument for a missed Mincha, not a general allowance to make up any number of prayers."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26b",
+          "segment": 1,
+          "hebrewSha256": "9bc22f07c58b218c1b4bcd311cef07390dabba16fc34e41d5cfadac3d540976f",
+          "englishSha256": "8b06c4c583118e28e62217f878bd5e66ca119a9bfd686d416c7ea7c8193bafc7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26b:1: Cohen concludes first prayer counts and second does not when Havdala is said only in second; both Hebrew witnesses explicitly say second counts, first does not. Rashi explains the current prayer must precede the make-up.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26b:1",
+        "type": "major reversal",
+        "detail": "Cohen concludes first prayer counts and second does not when Havdala is said only in second; both Hebrew witnesses explicitly say second counts, first does not. Rashi explains the current prayer must precede the make-up."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26b",
+          "segment": 3,
+          "hebrewSha256": "64cba07a51aa53d6e27c30297a9536a774123f4660262b839c3d792194cd88b2",
+          "englishSha256": "79df89042c297915a7e164496406ba0cceb04c354e8c1d0856333bdf7c3d9df7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26b:3: Cohen's phrase 'Thou sustainest the living' names a formula within the blessing; Hebrew describes the resurrection blessing. The contradiction remains קשיא.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26b:3",
+        "type": "scope",
+        "detail": "Cohen's phrase 'Thou sustainest the living' names a formula within the blessing; Hebrew describes the resurrection blessing. The contradiction remains קשיא."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "26b",
+          "segment": 5,
+          "hebrewSha256": "4f54735d446f4cf5909204c3698de149cdd90d6d339568460fd4243d35ab3097",
+          "englishSha256": "0ea64754f55b0caa6ae5e1ed677602441054e4d60fb9f69da70e37cc1467fe75"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "26b:5: English first says a teaching agrees with both; the original introduces separate baraitot agreeing with each.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "26b:5",
+        "type": "meaning",
+        "detail": "English first says a teaching agrees with both; the original introduces separate baraitot agreeing with each."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 3,
+          "hebrewSha256": "9619d1e79dca45176f064b8b97ff022028a18f6748733abcef6d5de266accafa",
+          "englishSha256": "8f168229cad57604e9690a655df68aa796e05dc8b3802e3c1535a19eba4b198e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27a:3: Rashi gives the overlap of Mincha and Musaf as second half of seventh hour, since Mincha begins at six-and-a-half.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27a:3",
+        "type": "scope",
+        "detail": "Rashi gives the overlap of Mincha and Musaf as second half of seventh hour, since Mincha begins at six-and-a-half."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 5,
+          "hebrewSha256": "5eda20561bf76d7efb0162672b29ae01af59ea6b7200fe1fedb35bbae5f76151",
+          "englishSha256": "2a068d84183b1d635ef904a5b07acc30c26104803f4e8fa8a491b31320fb3f43"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27a:5–6: English 5 adds introduction of Rabbi Yehuda ben Bava testimony from Hebrew 6.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27a:5–6",
+        "type": "boundary",
+        "detail": "English 5 adds introduction of Rabbi Yehuda ben Bava testimony from Hebrew 6."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 6,
+          "hebrewSha256": "c6396d0abb4d9b413238391ab1294853845668080614295e45ebd7401a5b46b3",
+          "englishSha256": "1e9bddd5386b6244b4d549c338075c56537557d91c20a69a7ccf73abe6bae9f7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27a:6,9: Cohen says 'first four hours' but the argument specifically requires 'during the fourth hour', clarified by Rashi.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27a:6,9",
+        "type": "meaning",
+        "detail": "Cohen says 'first four hours' but the argument specifically requires 'during the fourth hour', clarified by Rashi."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 11,
+          "hebrewSha256": "e69c5c6f0c99c93ed549a683f22c3986a72be7a662c9f2bf191758af2f8c754d",
+          "englishSha256": "2d2c12e57f0a67fa7e529c87a252e7e8846b453b7f9d97d8b73f23e65f32f905"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27a:11–12: English 11 appends the Hebrew 12 derivation question.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27a:11–12",
+        "type": "boundary",
+        "detail": "English 11 appends the Hebrew 12 derivation question."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27a",
+          "segment": 11,
+          "hebrewSha256": "e69c5c6f0c99c93ed549a683f22c3986a72be7a662c9f2bf191758af2f8c754d",
+          "englishSha256": "2d2c12e57f0a67fa7e529c87a252e7e8846b453b7f9d97d8b73f23e65f32f905"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27a:11: Rashi says the first of two mornings means the first three hours of the six-hour morning for collecting manna.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27a:11",
+        "type": "scope",
+        "detail": "Rashi says the first of two mornings means the first three hours of the six-hour morning for collecting manna."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 2,
+          "hebrewSha256": "9a4650003b008ac9152295e10dc20a90b230997599fbeb92a80e27e504ceaf59",
+          "englishSha256": "c2c0a3bd02abfb236b012f44f86c4da8670412e95ddc0f9c71d01cfba13d13ec"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:2: Greetings are not banned per Rashi; the criticism is greeting in the ordinary manner rather than acknowledging one's teacher.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:2",
+        "type": "scope",
+        "detail": "Greetings are not banned per Rashi; the criticism is greeting in the ordinary manner rather than acknowledging one's teacher."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 3,
+          "hebrewSha256": "b941085d253e616bc42c8206d74167c2e75c86978794fd8f0a496c3d4baf87ef",
+          "englishSha256": "09603504944f8c36bfc17891a5e90bb6b65fde0560cdb3d173f33508f9b47c73"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:3: Cohen's 'division' may imply Havdala; Rashi explicitly understands the question as whether Rav ceased labor upon accepting Shabbat.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:3",
+        "type": "meaning",
+        "detail": "Cohen's 'division' may imply Havdala; Rashi explicitly understands the question as whether Rav ceased labor upon accepting Shabbat."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 4,
+          "hebrewSha256": "071acdb3f682b357a7643b385444bfe2f54ea1058a0b16f6a9b18f096e2cfa3c",
+          "englishSha256": "09b4fc2215518a7db9b6cbe57aa2f1c293187162b2aa3f7b848616d1bd3625d2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:4: Cohen says Rab where both Hebrew witnesses name Rava.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:4",
+        "type": "speaker",
+        "detail": "Cohen says Rab where both Hebrew witnesses name Rava."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 7,
+          "hebrewSha256": "f9df02eef208aa4768616515156e6988b5533e33703236d94753483f6fbc612d",
+          "englishSha256": "74fdd694925d20000f9ad85fba8fd1219b96cd63df40bf134adc0a2a6bccf814"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:7–8: English 7 includes the inquiry to Rabbi from Hebrew 8.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:7–8",
+        "type": "boundary",
+        "detail": "English 7 includes the inquiry to Rabbi from Hebrew 8."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 9,
+          "hebrewSha256": "fbf8a952eb2a5543643cff6890576c7cac19333c03d5c7cc42b9d59435e5a65c",
+          "englishSha256": "f807801f4b59ccc888f1dde88ab79747ad0aa979f3df5367c2ea1c5f927ea507"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:9: Cohen attributes report to Rabbi Hiyya bar Ashi, both Hebrew witnesses name Rabbi Hiyya bar Avin.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:9",
+        "type": "speaker",
+        "detail": "Cohen attributes report to Rabbi Hiyya bar Ashi, both Hebrew witnesses name Rabbi Hiyya bar Avin."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 10,
+          "hebrewSha256": "c571a8635d47f1c70ee939e72f05b0edc32bf6634cc61354cc24ae18c2f11567",
+          "englishSha256": "3d5d5150357cd9069fe1d610bd0c915f613462042d3dd888d89af6fef64994e1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:10: Tosafot frames early post-Shabbat prayer and Havdala as a necessary mitzvah case and does not permit labor while Shabbat remains.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:10",
+        "type": "scope",
+        "detail": "Tosafot frames early post-Shabbat prayer and Havdala as a necessary mitzvah case and does not permit labor while Shabbat remains."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 14,
+          "hebrewSha256": "09006ffbb3db179f7aae140284162d38479cfa450e9b59c5c79b1616bf4aef43",
+          "englishSha256": "efd2d21e35a83d6410e7f0784f63b944a53b177bc677721c443aba5dcd26afec"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:14: Tosafot interprets reshut as yield to another time-sensitive mitzvah, not freely omitting Maariv.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:14",
+        "type": "scope",
+        "detail": "Tosafot interprets reshut as yield to another time-sensitive mitzvah, not freely omitting Maariv."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 16,
+          "hebrewSha256": "2c5141998f2b83d3399e0d4f8b48381138c17d0b9fc607e283cafef782191338",
+          "englishSha256": "67d5eba07848080b767b397478a4badc4987e638c66bdc34aa49b8b908bbba4e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:16–18: Rashi interprets shield-bearers as scholars debating law. English 17 ends with confrontation from Hebrew 17 but missing stand instruction until 18.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:16–18",
+        "type": "context",
+        "detail": "Rashi interprets shield-bearers as scholars debating law. English 17 ends with confrontation from Hebrew 17 but missing stand instruction until 18."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "27b",
+          "segment": 20,
+          "hebrewSha256": "d109a83de37381e0795b6d76b74244c495af994adbe0f1fb9741caed9b2bf357",
+          "englishSha256": "a6c4ea124f9409efa802b0d8ca905da0ad67cac479f226232963208ee894addd"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "27b:20–22: The assembled public proposes removal, then weighs candidates; Rabban Gamliel is not the speaker of those proposals.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "27b:20–22",
+        "type": "speaker",
+        "detail": "The assembled public proposes removal, then weighs candidates; Rabban Gamliel is not the speaker of those proposals."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 1,
+          "hebrewSha256": "7ebac872e937efa4eb49cd697de86a991c970fa037c9272f7a593f5f9f94e204",
+          "englishSha256": "61f4bf722d593306b1d0b1e66745f86711960b10e9dbaa582aa8aee2913abaa4"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:1: Prior Shakla explanation omitted the wife's further objection that Elazar lacks gray hair. Split narration to include it explicitly.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:1",
+        "type": "omission",
+        "detail": "Prior Shakla explanation omitted the wife's further objection that Elazar lacks gray hair. Split narration to include it explicitly."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 3,
+          "hebrewSha256": "984433ca4e348117b692ef25c70c98e90db81444ac8eaf375785d8f06cfdf2f6",
+          "englishSha256": "e73cd0a444c9c05306c66d49dcdbb68f671aac34220e3cd027e70e80cb9a4c6a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:3: Cohen uses older word 'forms' for benches. The 400/700 reports are anonymous despite naming the two sides; no assignment.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:3",
+        "type": "interpretation",
+        "detail": "Cohen uses older word 'forms' for benches. The 400/700 reports are anonymous despite naming the two sides; no assignment."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 4,
+          "hebrewSha256": "f4bc7a587782cf8d467f44dedb7cb1c1130c77210da51762e7013fd0dab8140e",
+          "englishSha256": "19baf0f37700fc2427a2d99d6ffef80e950b3bf18985413c2d6bfe4bd8a90725"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:4–5: English 4 includes introductory 'Mishnaic teaching' belonging to Hebrew 5.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:4–5",
+        "type": "boundary",
+        "detail": "English 4 includes introductory 'Mishnaic teaching' belonging to Hebrew 5."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 5,
+          "hebrewSha256": "f37c606bb5ae5ccebed097eb7d3034c337e77d43aad9c31beb358ede2d1c8092",
+          "englishSha256": "7a1b8b8561547bc13d9f97e33799f8bf6a5f1dff49209e35f4a0490f398f6c25"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:5: The convert's question about entering the assembly concerns marriage eligibility; an unqualified 'enter the Community' is too broad.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:5",
+        "type": "scope",
+        "detail": "The convert's question about entering the assembly concerns marriage eligibility; an unqualified 'enter the Community' is too broad."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 6,
+          "hebrewSha256": "ab12565cb2823ad0ae4d295027926af5e3e1408659e1363f8d4cffde84e37286",
+          "englishSha256": "5ff17620873e2f5629f4ea259374bd08fabb355b5ff4077dd8b4ec4bb60c26dc"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:6: The majority rule concerns a person separated from a mixed group; the proof is within the marriage eligibility discussion.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:6",
+        "type": "scope",
+        "detail": "The majority rule concerns a person separated from a mixed group; the proof is within the marriage eligibility discussion."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 12,
+          "hebrewSha256": "4fe73850a527ae1fd265b02e806c1d87a23de1c3893e3156006b61e817eb11ad",
+          "englishSha256": "fe4d63449cd6d94e914a49382014a5787fdd7cafbf5f31ffb7eeb897be57e95a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:12: Cohen says Rabbi Yehoshua will go to 'him' and knocked at 'his door', but גבייו indicates going to the Sages at the study hall. Rabban Gamliel's house is the destination only in Rabbi Akiva's next suggestion.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:12",
+        "type": "referent",
+        "detail": "Cohen says Rabbi Yehoshua will go to 'him' and knocked at 'his door', but גבייו indicates going to the Sages at the study hall. Rabban Gamliel's house is the destination only in Rabbi Akiva's next suggestion."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 16,
+          "hebrewSha256": "31b6bc2191aec6f2461ec50ada58d20e416d567516b1f214b1ecc2a666221680",
+          "englishSha256": "dbbfa85ccc5f2e5e31f52cb9e13ce103e445d214446fee3d0f0d2e27bb9727c7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:16: English 'he once went out' introduces an ambiguous additional action; Hebrew describes Rabbi Natan coming out of the academy to Rabbi Zeira.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:16",
+        "type": "meaning",
+        "detail": "English 'he once went out' introduces an ambiguous additional action; Hebrew describes Rabbi Natan coming out of the academy to Rabbi Zeira."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 17,
+          "hebrewSha256": "e2f6f829c51197ebc49595d427f92429b8ca8a3b5238b8cf690f0b04332e0007",
+          "englishSha256": "1c964de2ff6233cfaec41563c7365b1914e7a7d1eff70b4fd76ddf9810b4b65b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:17: Cohen says Rabbi Natan reported having learned it forty times from Rabbi Yohanan. Both Hebrew witnesses say Rabbi Zeira reviewed the ruling from Rabbi Natan forty times; Rashi's next clause confirms novelty of the attribution for Zeira.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:17",
+        "type": "major speaker",
+        "detail": "Cohen says Rabbi Natan reported having learned it forty times from Rabbi Yohanan. Both Hebrew witnesses say Rabbi Zeira reviewed the ruling from Rabbi Natan forty times; Rashi's next clause confirms novelty of the attribution for Zeira."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28a",
+          "segment": 19,
+          "hebrewSha256": "1ee417033194ceddc512014aa24a137dbc8153e3dcab5a605bc0d0a6ba979c58",
+          "englishSha256": "84a97639c74d8aa85d5ec70c5c12081454192d48965e406ecfef48c62646f435"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28a:19: Hebrew explicitly qualifies Rabbi Elazar's four-hour cutoff as Rabbi Yehuda's position; Cohen omits that attribution.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28a:19",
+        "type": "scope",
+        "detail": "Hebrew explicitly qualifies Rabbi Elazar's four-hour cutoff as Rabbi Yehuda's position; Cohen omits that attribution."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28b",
+          "segment": 4,
+          "hebrewSha256": "d8141f8d5e2207b15f0980049df8f47f81599eec76b40c2444c654fbaee80792",
+          "englishSha256": "f05d2e0c63acfe9675e1c449478f1172eadffbf30b4a0d7ec0646b7e4f9aaee9"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28b:4: Cohen reads the entry prayer as wishing colleagues to rejoice in the speaker and vice versa; Rashi explains wishing not to err and thereby cause their rejoicing at his failure, and vice versa.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28b:4",
+        "type": "major meaning",
+        "detail": "Cohen reads the entry prayer as wishing colleagues to rejoice in the speaker and vice versa; Rashi explains wishing not to err and thereby cause their rejoicing at his failure, and vice versa."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28b",
+          "segment": 7,
+          "hebrewSha256": "884080cf09c89cef2b01c81ad19f9676246bd14b10244e90d6c77e7d72e5563e",
+          "englishSha256": "4e8085b531aa6a6f442955dbe3425e8b3a20ec12329f9a2de8b76e0433934499"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28b:7: Higayon is rendered simply recitation by Cohen; Rashi offers excessive Scripture study or children's chatter. The term's interpretation remains qualified.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28b:7",
+        "type": "interpretation",
+        "detail": "Higayon is rendered simply recitation by Cohen; Rashi offers excessive Scripture study or children's chatter. The term's interpretation remains qualified."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28b",
+          "segment": 8,
+          "hebrewSha256": "bff44928e55c3dcbd6166ccadbfccf77ba536e768efb776d6da30b49717981c8",
+          "englishSha256": "0e5ed8df056161f4a7858db653deb6010ea38ae0079ca04ec532a8aad1fe0bf9"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28b:8: עמוד הימיני refers to the right-hand pillar, as Rashi explains using Solomon's pillars; not generic strong pillar.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28b:8",
+        "type": "meaning",
+        "detail": "עמוד הימיני refers to the right-hand pillar, as Rashi explains using Solomon's pillars; not generic strong pillar."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28b",
+          "segment": 19,
+          "hebrewSha256": "b139229dc84e52bcb9fde4a96a584fb768a2080a3a7db7b80ada2565d4cec2c7",
+          "englishSha256": "0a3bf791e24951749133576c1d98fe5e9b043fbaba36b2b95bc240dc0a9e1bfc"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28b:19: Ulla's issar measure refers to coin-width flesh between two folds per Rashi; Cohen's 'ring' is approximate. The prayer bow is described, not vertebral medicine.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28b:19",
+        "type": "scope",
+        "detail": "Ulla's issar measure refers to coin-width flesh between two folds per Rashi; Cohen's 'ring' is approximate. The prayer bow is described, not vertebral medicine."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "28b",
+          "segment": 21,
+          "hebrewSha256": "0643bc0792408e0d1223c1eec324707b6fba255d4da22827699d8d8eceeee52e",
+          "englishSha256": "a6255b46f42a6942468862ad72f39c8a16aa9bcf215959feb3fd09a377bca0e4"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "28b:21,23: The cached Vilna text reads צדוקים, Davidson/Cohen minim. Do not treat this as mistranslation or harmonize variants silently.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "28b:21,23",
+        "type": "witness variant",
+        "detail": "The cached Vilna text reads צדוקים, Davidson/Cohen minim. Do not treat this as mistranslation or harmonize variants silently."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 2,
+          "hebrewSha256": "3f315efb7a86ca769d99c1312164964c78148acbfbc3dd845fdfe59ea7038ea6",
+          "englishSha256": "5b096b7d67e527cb5ed56c862d7f25f7a4a25639a5ac78f8c80694d57702dbae"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29a:2: Cohen says erring in all eighteen blessings, but Hebrew בכל הברכות כלן means any of the other blessings in contrast with the additional one.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29a:2",
+        "type": "meaning",
+        "detail": "Cohen says erring in all eighteen blessings, but Hebrew בכל הברכות כלן means any of the other blessings in contrast with the additional one."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 10,
+          "hebrewSha256": "c9a7d9ffba53f4b59c8a0f360339c0b86824007538aafc45abf2eb8826580511",
+          "englishSha256": "216f080e99003de6862615b05bb2811f7187036d3781c86b0d112a0054c39694"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29a:10–12: The source attributes each number to a specific sage and Psalm or scriptural prayer; prior explanation omitted Halafta/Helbo names and should preserve them.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29a:10–12",
+        "type": "scope",
+        "detail": "The source attributes each number to a specific sage and Psalm or scriptural prayer; prior explanation omitted Halafta/Helbo names and should preserve them."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 13,
+          "hebrewSha256": "d0aad0dbda9e002ba00554f9bcb029159603c00fb387b5aa459f6bf6173dff62",
+          "englishSha256": "f59967b55ce25f259e49bc6e6332faf6f87c214fcff7edf1e23578c485cdd75d"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29a:13: Shmuel's Havineinu is one composite middle blessing between the first and last three, as Rashi clarifies, not a single replacement for the entire Amidah.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29a:13",
+        "type": "commentary",
+        "detail": "Shmuel's Havineinu is one composite middle blessing between the first and last three, as Rashi clarifies, not a single replacement for the entire Amidah."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 19,
+          "hebrewSha256": "cc871c9b01e8a8047d349481d92e45da8fedf9a72895e0cfaf0831e06ae548c6",
+          "englishSha256": "ce1daa1b5a3646f624d98a80184aa659f5b5c222dffa65b9a8df9902e6fc1e2c"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29a:19: Preserve Rav Beivai bar Abaye, rather than abbreviation to Rav Beivai.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29a:19",
+        "type": "speaker",
+        "detail": "Preserve Rav Beivai bar Abaye, rather than abbreviation to Rav Beivai."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29a",
+          "segment": 25,
+          "hebrewSha256": "958c3ba86f5c8b7809ecd93d311f78579313e73cda1816e40ebc4e55213537b9",
+          "englishSha256": "50d931529c6a41e1cea10fbe23eca09e16493a0a3083c426d9bc0bcf8807a9e3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29a:25–27: The individual/communal distinction is an attempted resolution and is rejected. Final distinction is remembering before or after Shomea Tefillah.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29a:25–27",
+        "type": "scope",
+        "detail": "The individual/communal distinction is an attempted resolution and is rejected. Final distinction is remembering before or after Shomea Tefillah."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 2,
+          "hebrewSha256": "94575e5eb7987cba3f69707e1698ba6fc080453e69bb05e29b66e1e6e1c69c2c",
+          "englishSha256": "046fd1136ac071ec2279b4e56b853d8db185241398dfa7c7eedd390ca7b5d20e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29b:2: Cohen numbers blessings sixteen through eighteen, reflecting nineteen-blessing arrangement. Hebrew gives unambiguous liturgical names Avoda, Hoda'a, Sim Shalom.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29b:2",
+        "type": "meaning",
+        "detail": "Cohen numbers blessings sixteen through eighteen, reflecting nineteen-blessing arrangement. Hebrew gives unambiguous liturgical names Avoda, Hoda'a, Sim Shalom."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 5,
+          "hebrewSha256": "4b3182ab244a32069548e5bf864eb0954ed2f28b4ebf3cff0419fa52c78749f9",
+          "englishSha256": "7d7887a59acc7fe1aa8ed409d56463782fd35ef48f7ea28e0d0924ddf9f3def2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29b:5–6: Two versions disagree about significance of moving one's feet and customary supplementary prayer. Tosafot states the Rif rules as second version.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29b:5–6",
+        "type": "scope",
+        "detail": "Two versions disagree about significance of moving one's feet and customary supplementary prayer. Tosafot states the Rif rules as second version."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 7,
+          "hebrewSha256": "86e385ccd7628e4c63c76f661d0fb79275e4f0739e9a840d1f8f66bdca7327af",
+          "englishSha256": "5d1ac0908fa40ef6adce024fa68822b8f1815e237b3060b6a225efc54932f9d3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29b:7: Rabba/Rav Yosef define as inability to add, not just omission of an addition; Rashi describes a fresh personal request.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29b:7",
+        "type": "meaning",
+        "detail": "Rabba/Rav Yosef define as inability to add, not just omission of an addition; Rashi describes a fresh personal request."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 9,
+          "hebrewSha256": "fba724b990feed67eb17ab9378b5b6f8ef3639161902fed2103925b9beb70dc7",
+          "englishSha256": "ba40cf03dfc912f4861b0a659c8aac5112f172c37f6d224712340610c96af788"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29b:9: Rashi identifies both sunrise and sunset in the positive view, but western criticism specifically concerns delayed Mincha at sunset. Cohen generalizes it to both times.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29b:9",
+        "type": "scope",
+        "detail": "Rashi identifies both sunrise and sunset in the positive view, but western criticism specifically concerns delayed Mincha at sunset. Cohen generalizes it to both times."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "29b",
+          "segment": 16,
+          "hebrewSha256": "395bca3f1feb98b1adb81f3219e80b8b2915de46b98df1f3d7848f4c6d324c8a",
+          "englishSha256": "4295d76f1b42ded291a028f3e8bedfb0ca92ab0b1aef3d783bbb3ce3d6ec14d7"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "29b:16: Rav Yehuda is identified as Rav Sala Hasida's brother; Elijah is the speaker.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "29b:16",
+        "type": "speaker",
+        "detail": "Rav Yehuda is identified as Rav Sala Hasida's brother; Elijah is the speaker."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
