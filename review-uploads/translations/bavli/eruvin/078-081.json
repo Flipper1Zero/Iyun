@@ -1,0 +1,480 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0272efbf6b04195ac28724770b3aa1db3dd7efc2fd48638a9fc1a2073f088935",
+      "proposedDraftSha256": "0b4e0908d33f626e8c5e0621ea542ce01e0c224f76fa7f8a45964d71a1505b5d",
+      "textHash": "9a99bff7",
+      "reconstructedSourceSha256": "248e8d0698b8bc7c0e1ca5d2e5e8ced765cba8568d5f6bc5664c1faf9aa84b7e",
+      "words": 272,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs: projection placement and staggered heights, pillar stake disagreement, pit and cover analogy, ladder lengths, vertical ladder rationale, heavy palm trunks and ladders, usable central foothold.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "measurement-clarity",
+          "status": "draft-correction",
+          "heAnchor": "סולם ארבעה עשר",
+          "before": "ladder fourteen handbreadths high",
+          "after": "ladder fourteen handbreadths long",
+          "heSha256": "409e95f058a2037ad6f4a3e7699dec1f1033c045033f2cae077b3daa1e991141",
+          "enSha256": "21f584e25f1d2b07b4824e96d6209c4241ef47031ece0e4d59361bd8bef480df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "measurement-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שלשה עשר ומשהו",
+          "before": "ladder with a height of thirteen handbreadths",
+          "after": "ladder with a length of thirteen handbreadths",
+          "heSha256": "409e95f058a2037ad6f4a3e7699dec1f1033c045033f2cae077b3daa1e991141",
+          "enSha256": "21f584e25f1d2b07b4824e96d6209c4241ef47031ece0e4d59361bd8bef480df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "strict-threshold",
+          "status": "draft-correction",
+          "heAnchor": "אחד עשר ומשהו",
+          "before": "within three handbreadths of the top",
+          "after": "less than three handbreadths from the top",
+          "heSha256": "ac79fd74031919b150b1a61f3ac9344276c531a9c2abbe4450977cbd33343fd9",
+          "enSha256": "fb68d6fbe1ea09c74d467710da9d97159118c078f7066853222a0d62d64921c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "source-expansion",
+          "status": "note-not-correction",
+          "heEvidence": "בור וחולייתה מצטרף לעשרה",
+          "proposedNote": "The quoted rule explicitly combines depth and rim height for ten; the width statement is explanatory context, not an additional explicit clause.",
+          "heSha256": "64ea469e0916cb91dbe3b62eb524898244357b9bf1c60a6524b2bd1d00170f97",
+          "enSha256": "07adcbe7e26adc19f33c0f86660b409de3fc18d2da21d3c976d944c37176baac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a921c36dbcf180ae3f1cb31a9e717f789633129bf1775c530c4af75cf6202be",
+      "proposedDraftSha256": "dc19f1d8c2aadd9a981c4cbf4fa89ad596ed00d797e810f7d102a6b7cf1ff104",
+      "textHash": "dcbe86e0",
+      "reconstructedSourceSha256": "c925cc8da04ddb4a6b1f4721232c9f68e62389fcbd4892030500068c7489e370",
+      "words": 282,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: carved supplementary and complete ladders, tree and asheira competing analogies, Rabba/Rav Hisda and alternate report, ditch fill and plank, hay partition versus fill and Oholot objection.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "scope-error",
+          "status": "draft-correction",
+          "heAnchor": "אילן מותר ואשירה אסורה",
+          "before": "A tree is permitted for use as a ladder",
+          "after": "A tree counts as a ladder for this eiruv opening rule",
+          "heSha256": "3058e08bd7f2c89cd8090a9e8055667a8ff8f48babb6223e1cd88ef6b1cead2d",
+          "enSha256": "081b00268cb7623a14fb819e73cacb9dd569174829e0a83bfc11d0bb68dd696e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-error",
+          "status": "draft-correction",
+          "heAnchor": "כל שאיסור דבר אחר גרם לו מותר",
+          "before": "anything with regard to which something else causes it to be prohibited is permitted",
+          "after": "an opening obstructed by an unrelated prohibition may still count as an opening for this eiruv rule",
+          "heSha256": "7f8675b4be6bce330af4add62c037ebe9c522f8be52e8b7af8e1ac48fd11ea87",
+          "enSha256": "60f34f4ff1552b58a272d412d90d02c21d01fad43248fcb401a1a390d83d71be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "eiruv-residence-terminology",
+          "status": "draft-correction",
+          "heAnchor": "לקנות בית באיסורי הנאה",
+          "before": "to acquire, i.e., make use of, a house for the purposes of establishing an eiruv",
+          "after": "to establish a halakhic place of residence for an eiruv using something from which benefit is prohibited",
+          "heSha256": "77147e15284d0daae6713ec1aaddbfcf9575273c95d5475cd0b380fcca4c0120",
+          "enSha256": "201b1de810ba62e603e4934e562851d23791c49e9af255aa56f2eed16eccd131",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "intent-context",
+          "status": "note-not-correction",
+          "heEvidence": "אי לא בטליה לא חייץ",
+          "proposedNote": "The absence of positive designation is the operative contrast; an explicit intention to remove is not stated as a necessary condition.",
+          "heSha256": "aed8b44ff303a296b55198af6682734c08332f6b1101edec0361846f6ab817aa",
+          "enSha256": "78b7e09c6dc74aeedb5e5271f7e3d929ab2e98dea14520263e00b9b868669dff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b5567e3d5f7646b009e6be403b9efdcc6d414e290a77b443a088b2bf518901e",
+      "proposedDraftSha256": "bfb355e7e83ccfab135ddbaeccdaf3616b3da46639193dc639ec5911901a97e4",
+      "textHash": "c71713c9",
+      "reconstructedSourceSha256": "edd67fd8111b04157437d53c4157be9f9952ea74dd761d42910aea25b72a3223",
+      "words": 338,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: Rabbi Yosei attribution revised, Shabbat vs purity and ditch vs house, board direction, balcony proximity, hay partition and animal feeding, baraita counterexample, ceiling-dependent visibility and lavud.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "heAnchor": "מאן תנא אהלות",
+          "before": "Who is the tanna who taught tractate Oholot?",
+          "after": "Whose opinion is represented by the cited Oholot mishna?",
+          "heSha256": "99757b1988619c200dee61acadf6652076dfc265703aafb496903406b8f9beba",
+          "enSha256": "ae297078590d7dd3d28007079c6fede58d44455626553cb45d3359907ecf7410",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "heAnchor": "מאן תנא עירובין",
+          "before": "Who is the tanna who taught tractate Eiruvin?",
+          "after": "Whose opinion is represented by our Eiruvin mishna?",
+          "heSha256": "56ff5542422e1d4d4f33701088143cfb292c92cfdb8018342bbcb00e480f95f8",
+          "enSha256": "ba9cf8453359772804378e6a55c57f64c30211a89bb3181128b9e621cb19f394",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "הכא לא מינכרא ליה מלתא",
+          "before": "with regard to the hay in the pit",
+          "after": "with regard to the outdoor haystack in our mishna",
+          "heSha256": "fab926360719f87bf066906ed0093ca6a74164b22398b95cd427f1180d1965d7",
+          "enSha256": "3b1640897162ba052d7517d7672dfa4f848ccebca67492e4d444b10d62fc5d84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "heAnchor": "הכא לא מינכרא ליה מלתא",
+          "before": "The height of the hay in the pit",
+          "after": "The height of the outdoor haystack",
+          "heSha256": "fab926360719f87bf066906ed0093ca6a74164b22398b95cd427f1180d1965d7",
+          "enSha256": "3b1640897162ba052d7517d7672dfa4f848ccebca67492e4d444b10d62fc5d84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea3d2e6cc48fc5396e5a6476249f46c3a55a2104e5bd69ddab48dd5dc9004a31",
+      "proposedDraftSha256": "099e258514035900ba6f2e35f343d6b06297efb33177ba04d9ae41a21017726a",
+      "textHash": "fc3cb6a1",
+      "reconstructedSourceSha256": "63775a5005ccf57ec0d56b393a9fd3d3723afca76e6421c32cf2ee06a4c9fce1",
+      "words": 245,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: lavud threshold, later arrivals inference rejected, locking/renunciation alternatives, reciprocal transfer and Rabbi Akiva’s boundary position, barrel acquisition agency, kiddush measurement, warming care and asheira introduction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "strict-threshold",
+          "status": "draft-correction",
+          "heAnchor": "מתורת עשרה",
+          "before": "less than seven handbreadths",
+          "after": "seven handbreadths or less",
+          "heSha256": "4dc19115ee1aa3829703f389690b998947d4174a8ae2aee0c49af219f99b5769",
+          "enSha256": "0c56b0c553c94583f873ae1ca75bc0b287015feed316ed11f594718a7c169280",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "measurement-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מלא לוגמיו",
+          "before": "a mouthful of wine",
+          "after": "a cheekful of wine",
+          "heSha256": "b4cb086c9e1c0dfdb1f706fe79ddd634ea19465a066ae07255f98c8605b6d7f2",
+          "enSha256": "2367657127dd6f7ad0c3cecebe13bca3012b7189341b03a1037092d231274055",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "measurement-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מלא לוגמיו",
+          "before": "did not taste a mouthful",
+          "after": "did not taste a cheekful",
+          "heSha256": "b4cb086c9e1c0dfdb1f706fe79ddd634ea19465a066ae07255f98c8605b6d7f2",
+          "enSha256": "2367657127dd6f7ad0c3cecebe13bca3012b7189341b03a1037092d231274055",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "עבדו ושפחתו העברים",
+          "proposedNote": "The ancient legal status of acquisition through persons in servitude is described for historical context; do not endorse the institution.",
+          "heSha256": "f254ecb2d0fc101adc6fc4f7501ff5ec4db23ebc4e38dd99eb68c3ad3c787ad3",
+          "enSha256": "8598c0dd1ae37a72d7e7bef813eb21817efb021243c2ab3ff76fdfdd23d10a4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "הקיז דם ונצטנן",
+          "proposedNote": "The passage uses an ancient bloodletting case to discuss Shabbat care; it is not a modern medical recommendation.",
+          "heSha256": "a6763c38c462df92a89f5f4dd4b1cdfbd926009abe84fa7a4583176a600b50a4",
+          "enSha256": "445e154fc82b2b51b6b89785703c3bf3918cb2cda4a8604eaef084da3d8214df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "26e65f16af233e189811122c888937dc993f6bb0570c5f0326e45bb28b174cc5",
+      "proposedDraftSha256": "111f528e9b4d829dcf17595fc9c09dce23b38b89f9ac92fa64f084b0340575be",
+      "textHash": "56596937",
+      "reconstructedSourceSha256": "01fe629558545679c7bb32415db175f3fe253393038e0579882a9d056dfc236c",
+      "words": 484,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 25 pairs: worship tree identification, food-barrel lifting amount, Rav and Shmuel reversed acquisition requirements, mother-in-law incident and confirmation, eiruv tavshilin inquiry, wife’s rental distinction and compulsory participation limitation.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "category": "rights-vs-property",
+          "status": "draft-correction",
+          "heAnchor": "למיגר מדביתהו",
+          "before": "renting out his property",
+          "after": "renting the courtyard-use rights relevant to eiruv",
+          "heSha256": "d05ba1db3420c41fde69ae2f66d718155fd1a9936cde040d64c9468087f562ef",
+          "enSha256": "8148ba2c0d8b5eb71ea2075a9b1913259b58a7870404853a2e0151f52b2ab0c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "category": "alternative-entrance-conditions",
+          "status": "draft-correction",
+          "heAnchor": "לחי וקורה",
+          "before": "a side post and a cross beam",
+          "after": "a side post or a crossbeam",
+          "heSha256": "a6da38ae4c05a84af0145bd927794cc1f752c1a3905a8de7c989a618ed415101",
+          "enSha256": "f5ac1c2969f8dbd7dc834e45944a38621eb510b276e59435f3af3c24a5897f57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "scope-context",
+          "status": "note-not-correction",
+          "heEvidence": "רגיל אין שאין רגיל לא",
+          "proposedNote": "This is a historical legal rule about accustomed alley merger participants, not blanket authority to enter another person’s residence.",
+          "heSha256": "15e1ffa62cf4f6c9294859009906e469bf715c8c25792bc5aec5bf6cfdb34c52",
+          "enSha256": "cdefac0f741ccdec4482626ae23dc8d2dafc9e72d24f364691a12ce8efca19d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "600a1a5702eb28bcb085cbbf4b721e5888458598dcdb813c16fb070c91cc4ed1",
+      "proposedDraftSha256": "7a620ec1745e9fb3750acd253645969db845a08f60be88f24296a0fe727a6f8e",
+      "textHash": "58863bac",
+      "reconstructedSourceSha256": "034ab0ee9d47bb6992ab96f21d872f9c9cbe319630bfc33e0fefebdacfe59a3a",
+      "words": 307,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs: physical barrier distinction, asheira post versus beam, replenishment and notice, same or different foods, new participants and Rabbi Yehuda, eighteen-person measure, whole bread dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שאני התם דליכא מחיצות",
+          "before": "one is not obligated to join in a merging of alleyways",
+          "after": "this particular proof does not establish a general power to compel participation in an alley merger",
+          "heSha256": "bd983b14a2029db47d75b245e32798145910094c329e41dc4c42fc655ea05113",
+          "enSha256": "ea849b671d5960647521e5f6c5e91a36c1de22ca782d5c70ebc5cd12d3b1930f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "timing-context",
+          "status": "note-not-correction",
+          "heEvidence": "בשירי עירוב כל שהוא",
+          "proposedNote": "The mishna gives a rule for remaining food rather than saying that the loss occurred only on Shabbat.",
+          "heSha256": "eac91163c4049a6d7cd2ad046f54bc26dcb3a1349bf9153e4ff2aa321e067b0a",
+          "enSha256": "32fc46557a3dee244753ea4c53130c06272c9adb3ad9e1dd3df0e386480ad2f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "boundary-context",
+          "status": "note-not-correction",
+          "heEvidence": "אין מגעת גרוגרת ... שמונה עשרה גרוגרות",
+          "proposedNote": "Two-meal quantity equals eighteen fig-bulks. Eighteen residents is the stated threshold but at exactly eighteen either formula gives the same total; distinguish mathematical equality from strict shortfall.",
+          "heSha256": "230c2941b5bd5fcb96a5a37198bfb33030ae772df7a255df0d43c5cfaa9b3e69",
+          "enSha256": "719c1e9c50c8ed332af8ba35b85d3c4838e601910c9bf33ef02acc5f26d0e474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "152f294331e7d9ce2e7fbc6a99192e76cdeb280a6be2133adf805e56816d7334",
+      "proposedDraftSha256": "82f02e7062157427a18e16f9dff648677ce9a94c798bb0ea6d7c4ffc668eeb48",
+      "textHash": "65294722",
+      "reconstructedSourceSha256": "df3f71ef7d4b57792cdc84376b76e59f6315dcdf11de63cb7cce75aa5c6cf14d",
+      "words": 304,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs: repetition, bread vs whole loaf readings, resentment, missing hallah and teruma proportions, repaired loaf, rice/millet reports, lentil loaf and Ezekiel interpretive alternatives, coin at grocer.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "referent-and-material-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ההיא צלויה בצואת האדם הואי",
+          "before": "That bread of Ezekiel’s was roasted in human excrement",
+          "after": "That loaf in Shmuel’s time was baked over human excrement as fuel, as the Ezekiel verse illustrates",
+          "heSha256": "7e11adab59675ac9986d122903f372ef5f0d71fc9fc313a963975d1ccb8be19a",
+          "enSha256": "5193edd970c35fa9c4c6ff24ed4adb406dbf033f2f034686d80c61ac5ca24af6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "overgeneralization",
+          "status": "draft-correction",
+          "heAnchor": "ההיא דשאר מינים הויא",
+          "before": "This bread is unfit for human consumption",
+          "after": "That particular mixed loaf was rejected as unfit",
+          "heSha256": "1a2f0c0434344ffb3df73ddd9e25a57df3d4b37ba04958b6b432eb273d0a8437",
+          "enSha256": "83fc085faf27e56026df47c75c96e9d30abfd0c9e9a3be8f5e77b073f18ac608",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-food-context",
+          "status": "note-not-correction",
+          "heEvidence": "בפת דוחן אין מערבין",
+          "proposedNote": "The cited legal opinion on millet bread concerns its suitability in this ancient context, not a general modern claim that millet bread cannot be edible.",
+          "heSha256": "0736192b700eb80c16778ce79d3f80b82e7f201d83c7f4dc080dd9b3536ca011",
+          "enSha256": "558c7b700ea1a054b73bbb98c80f5de9004b2d497788809e51f7150f3ffe4e1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "493dddba3b0b522cb66314aa8e1513e20c3fccf75c0a0c8e3b846a61532aa683",
+      "proposedDraftSha256": "54662cc37f3e6941099d5dd252d2912a2d8ae7e3f54751632e257f2e1ee36244",
+      "textHash": "bb4202d0",
+      "reconstructedSourceSha256": "398f65d043a53594f4ece7794e459e54fc9225c781daac6164cde7e52c76f4a8",
+      "words": 332,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs: benefit and detriment, buyer’s share at four festival times, proposed pulling rejected, acquisition through another or Torah payment, ordinary owner, exchange utensil and agency, scope of Shmuel’s rule and unresolved Rabbi Yehuda formulation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "consent-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אין חבין לו אלא בפניו",
+          "before": "only in his presence",
+          "after": "only with his authorization, not unilaterally in his absence",
+          "heSha256": "8672d9748672af90f1f6fee791eb1285657fe2dcc8037c2253b8b22932c1b7c3",
+          "enSha256": "cf1ffaa0e3cd8114bc3ba31982ef5790f5ed0b7798eed4805949ee710a349ac6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "overgeneralization",
+          "status": "draft-correction",
+          "heAnchor": "ולא במחיצות",
+          "before": "With regard to partitions, the halakha is not in accordance with Rabbi Yehuda.",
+          "after": "The stated general rule favoring Rabbi Yehuda does not extend to partitions.",
+          "heSha256": "6189b82e7f3f1304af4dc32dbb36f20237776162f9f714e36db5002282592bdd",
+          "enSha256": "7248941c1b8b4c0a073e9d9a91e004d259d44ef27a005ea257f0371d2f2cfd9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "motivation-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "שמא יאמר לו נשרפו חיטיך בעלייה",
+          "proposedNote": "The enactment also preserves the seller’s incentive to safeguard goods until physical transfer; the source does not require that every fire claim be fraudulent.",
+          "heSha256": "e2aecfd88995911086ff04026b4ee1c771ee24dedf60f66660edf1b677a2d9b3",
+          "enSha256": "c7f2bbe9ab28f92f582fd619fa11d810eb965aeb5ef3d1109aaf1403e121e3a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
