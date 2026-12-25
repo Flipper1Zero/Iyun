@@ -1,6 +1,7 @@
 {
   "dapim": {
     "90a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -9,96 +10,112 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rami bar Hama asks about combining two cubits on a roof with two on a pillar.",
           "end": "g14",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rabba says those places are plainly different domain types.",
+          "en": "Rabba objects that the assumed pillar is a private domain whereas the disputed roof is treated as a karmelit, so combining the distances is not a genuine doubt.",
           "end": "g25",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The question was framed imprecisely.",
           "end": "g33",
           "start": "g26"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The actual issue combines roof and portico distances with neither suited to residence.",
           "end": "g68",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Beivai asks the parallel question for a roof and ruin.",
           "end": "g80",
           "start": "g69"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Kahana says that repeats the portico question.",
           "end": "g97",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "A ruin differs because it could be made residential.",
           "end": "g104",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why is there still a doubt if residence is possible?",
           "end": "g111",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Although the ruin could be made habitable, its current lack of habitation may affect whether the two spans combine; the dilemma remains.",
+          "en": "Rav Beivai’s further dilemma assumes a portico may join a roof: a ruin is potentially habitable but currently uninhabited. Both questions remain unresolved.",
           "end": "g133",
           "start": "g112"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav and Shmuel dispute carrying on level roofs or a single roof.",
           "end": "g151",
           "start": "g134"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rav’s permissive ruling appears to contradict his earlier view.",
           "end": "g159",
           "start": "g152"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Here the underlying partitions are recognizable.",
           "end": "g166",
           "start": "g160"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Shmuel’s restrictive ruling appears to contradict his earlier view.",
           "end": "g177",
           "start": "g167"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The roof is larger than two beit seah and its lower walls serve the house rather than creating a residential enclosure on the roof.",
+          "en": "Shmuel’s two reports distinguish the area limit: here the roof exceeds a beit se’atayim and its apparent walls were made for habitation below, not above.",
           "end": "g216",
           "start": "g178"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav and Shmuel also disagree about carrying throughout a ship.",
           "end": "g230",
           "start": "g217"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav allows full use of the ship.",
           "end": "g235",
@@ -108,107 +125,125 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "12abd6d2",
-      "version": 2
+      "version": 4
     },
     "90b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav relies on the ship’s walls.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Shmuel treats those walls as made to keep water out rather than enclose residents.",
           "end": "g14",
           "start": "g3"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Hiyya asks Shmuel which ship ruling is law.",
           "end": "g26",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Shmuel rules in accordance with Rav for carrying in the ship.",
+          "en": "Shmuel reports that Rav’s ruling is the halakha in the first transmission.",
           "end": "g30",
           "start": "g27"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav limits use of a ship overturned onto its opening to four cubits.",
           "end": "g50",
           "start": "g31"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why would an overturned ship for dwelling differ from a single roof?",
           "end": "g59",
           "start": "g51"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The restriction concerns an overturned ship being tarred, not one overturned with intent to make a dwelling.",
+          "en": "The reported restriction is narrowed to a ship turned over for tar treatment, not one repurposed as a dwelling.",
           "end": "g62",
           "start": "g60"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The report of Shmuel accepting Rav is also applied to a portico.",
           "end": "g74",
           "start": "g63"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav and Shmuel dispute carrying across an open-field portico.",
           "end": "g89",
           "start": "g75"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav treats the roof edge as descending walls.",
           "end": "g99",
           "start": "g90"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Shmuel rejects that legal partition.",
           "end": "g112",
           "start": "g100"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Why not carry from a roof to a courtyard under Rabbi Meir?",
           "end": "g118",
           "start": "g113"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "A safeguard concerning fixed raised areas bars that transfer.",
           "end": "g124",
           "start": "g119"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why not carry from a roof to an enclosure under the Sages?",
           "end": "g130",
           "start": "g125"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "A roof collapse might change its status.",
           "end": "g138",
           "start": "g131"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "The same concern could seem to bar transfer between enclosures.",
           "end": "g148",
           "start": "g139"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "A breach in an enclosure is visible, unlike a roof opening.",
           "end": "g160",
@@ -224,97 +259,113 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "239153c4",
-      "version": 2
+      "version": 4
     },
     "91a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Yehuda sorts the roof, courtyard, and enclosure domains by tanna.",
+          "en": "Rav Yehuda distinguishes Rabbi Meir’s three separate groups, the Rabbis’ joint roof/courtyard group vs enclosures, and Rabbi Shimon’s common group, subject to the objects’ Shabbat starting location.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Different baraitot support Rav and Rav Yehuda.",
           "end": "g29",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "One baraita permits movement within roofs but distinguishes roofs from courtyards under Rabbi Meir.",
           "end": "g76",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yehuda HaNasi describes carrying oil and towels across these spaces at Tekoa.",
           "end": "g111",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yehuda recalls carrying a Torah scroll through them during danger.",
           "end": "g129",
           "start": "g112"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The Sages reject an emergency episode as general proof.",
           "end": "g134",
           "start": "g130"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The discussion returns to Rabbi Shimon’s common-domain rule.",
           "end": "g139",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav applies it only when courtyards did not make separate eiruvs.",
           "end": "g156",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Shmuel and Rabbi Yoḥanan accept Rabbi Shimon's grouping even where each courtyard made its own eiruv, for vessels originating in the open domains.",
+          "en": "Shmuel and Rabbi Yohanan permit objects that began Shabbat outdoors to move across the grouped domains, regardless of whether each courtyard has its own internal eiruv.",
           "end": "g174",
           "start": "g157"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Hisda worries that one courtyard vessel will be permitted and another forbidden.",
           "end": "g190",
           "start": "g175"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Shimon does not impose that kind of safeguard.",
           "end": "g194",
           "start": "g191"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "His three-courtyard ruling permits middle-to-outer carrying but not outer-to-outer carrying.",
           "end": "g224",
           "start": "g195"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "He does not ban the permitted route for fear of the prohibited one.",
           "end": "g243",
           "start": "g225"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The rule for vessels originating in a house seems to assume a courtyard eiruv.",
           "end": "g286",
           "start": "g244"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "A garment may have been worn into the courtyard even without a house-to-courtyard eiruv, so the source does not establish such an eiruv.",
+          "en": "Rav Sheshet resolves his own objection with a hat or scarf worn out of a house even without a courtyard eiruv.",
           "end": "g294",
           "start": "g287"
         }
@@ -322,95 +373,111 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c407bf78",
-      "version": 2
+      "version": 4
     },
     "91b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita groups roof, courtyard, portico, and balcony when their residents made no eiruv.",
           "end": "g49",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does this imply an eiruv would separate them?",
           "end": "g55",
           "start": "g50"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "The baraita follows the Rabbis rather than Rabbi Shimon.",
           "end": "g66",
           "start": "g56"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A second baraita treats five courtyards and their alley separately.",
           "end": "g94",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Shimon instead groups roofs, courtyards, and the alley.",
           "end": "g118",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Does his rule apply only when no eiruv was made?",
           "end": "g124",
           "start": "g119"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The baraita may deny a joint eiruv between courtyards even if each made its own internal eiruv.",
           "end": "g136",
           "start": "g125"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The baraita appears to say no eiruv at all.",
           "end": "g140",
           "start": "g137"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "That can mean no alley merger.",
           "end": "g145",
           "start": "g141"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Alternatively Rabbi Shimon argues from the Rabbis’ own assumptions.",
+          "en": "In another interpretation Rabbi Shimon argues on the Rabbis’ premises: his own rule covers both arrangements, but at least without internal eiruvs they should agree with him.",
           "end": "g170",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Rabbis maintain two separate domain groups.",
           "end": "g177",
           "start": "g171"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Does the alley restriction support Rav’s four-cubit limit for an unmerged alley?",
           "end": "g201",
           "start": "g178"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "The baraita may forbid bringing from the courtyard into the alley rather than carrying throughout the alley itself.",
+          "en": "Read the prohibition as movement into the alley from the courtyard, not as a blanket restriction on using the alley itself.",
           "end": "g204",
           "start": "g202"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Would that merely repeat the opening clause?",
           "end": "g206",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The repetition clarifies that the Sages dispute Rabbi Shimon even without an eiruv.",
           "end": "g229",
@@ -426,95 +493,111 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6006a684",
-      "version": 2
+      "version": 4
     },
     "92a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rabbi Yohanan’s general ruling seems at odds with the courtyard-wall mishna.",
           "end": "g40",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Down can mean down into the houses.",
           "end": "g44",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rabbi Hiyya’s version also forbids eating on the wall itself.",
+          "en": "Rabbi Hiyya’s teaching prohibits standing below in each resident’s own courtyard while eating the produce from the wall, challenging the permissive interpretation.",
           "end": "g59",
           "start": "g45"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Ashi gives priority to the mishna’s wording over that later teaching.",
           "end": "g69",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Huna assigns a shared ruin only to the courtyard without an eiruv.",
           "end": "g97",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Hiyya bar Rav extends rights to the courtyard with an eiruv.",
+          "en": "In this first report Hiyya bar Rav gives both courtyards rights to the ruin, and therefore both are prohibited from using it without a joint arrangement.",
           "end": "g105",
           "start": "g98"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why not similarly join the courtyards themselves?",
           "end": "g117",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Household vessels are kept in courtyards but not normally in a ruin.",
           "end": "g136",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Another version says both courtyards may use the ruin for the same reason.",
+          "en": "The alternate report permits both courtyards to use the ruin: unlike a courtyard it does not normally guard vessels, so the same preventive decree need not apply.",
           "end": "g174",
           "start": "g137"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "When a small roof or courtyard is fully open into a larger one, use of the large one remains permitted while use of the small one is restricted.",
           "end": "g196",
           "start": "g175"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why repeat the rule for roof and courtyard?",
           "end": "g200",
           "start": "g197"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "For Rav, the roof example also requires recognizable partitions.",
           "end": "g214",
           "start": "g201"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "For Shmuel, it includes a roof crossed by many people.",
           "end": "g231",
           "start": "g215"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The small space counts as an extension of the large for this reasoning, not the large as an extension of the small.",
           "end": "g254",
           "start": "g232"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Vines in the large courtyard bar planting in the small one.",
           "end": "g265",
@@ -524,59 +607,69 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "e3eb5df3",
-      "version": 2
+      "version": 4
     },
     "92b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Vines in the small courtyard do not bar planting in the large one.",
+          "en": "Completing the prior example, the vines in the large courtyard remain permitted when forbidden seeds are sown in the small one; conversely, vines in the small courtyard do not prohibit sowing in the large.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A wife in the large courtyard may acquire a get placed in the small one, but the reverse does not follow.",
           "end": "g18",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "A prayer leader in the small space can serve a congregation in the large; the opposite layout does not join in the same way.",
+          "en": "The congregation in the large space can be joined by a prayer leader in the small; if their locations are reversed the large space is not subsumed into the small.",
           "end": "g35",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The same geometry determines whether people combine for a prayer quorum.",
           "end": "g46",
           "start": "g36"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "It determines whether excrement blocks Shema recitation across the opening.",
+          "en": "The asymmetric enclosure relationship also determines the location attribution of excrement for Shema; the example concerns the stated geometry, not every proximity case.",
           "end": "g60",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Abaye observes that a partition would then create a planting prohibition.",
           "end": "g76",
           "start": "g61"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Zeira cites a courtyard case where added partitions seem to prohibit use.",
           "end": "g106",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Abaye says those additions remove an existing partition relationship.",
           "end": "g111",
           "start": "g107"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava begins another challenge about a partition that prohibits.",
           "end": "g121",
@@ -586,83 +679,97 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "5347403b",
-      "version": 2
+      "version": 4
     },
     "93a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A portico sukka with posts can be valid until the posts are leveled.",
+          "en": "Rava cites a portico sukkah whose existing posts supply the partitioning condition; leveling the posts removes that condition.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Abaye says leveling removes partitions rather than creating a prohibition.",
           "end": "g19",
           "start": "g12"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A partly roofed house with vines seems to become prohibited when its roof is completed.",
           "end": "g46",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Abaye again treats that as removal of a dividing boundary.",
           "end": "g51",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava cites vineyard walls that can either ease or tighten planting restrictions.",
           "end": "g114",
           "start": "g52"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye counters with the mishna’s vineyard clearing and perimeter measures.",
           "end": "g139",
           "start": "g115"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The mishna specifies minimum spaces for planting in a clearing or perimeter.",
           "end": "g194",
           "start": "g140"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The vineyard restriction turns on the space assigned to cultivation, not on a partition by itself magically imposing a prohibition.",
+          "en": "Four cubits next to vines serve cultivation; four beside the fence are ordinarily left unused, and only an independent intervening strip at least four cubits wide supports planting.",
           "end": "g223",
           "start": "g195"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Yehuda treats three enclosures as a caravan when the outer two project.",
           "end": "g247",
           "start": "g224"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "When the middle enclosure projects, the usual six-se’a limit remains.",
+          "en": "When the middle enclosure has residual sides but both outer enclosures open fully into it, the three single residents are not one caravan and receive six beit se’a altogether.",
           "end": "g266",
           "start": "g248"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Can two middle occupants join either outer occupant as a caravan?",
           "end": "g293",
           "start": "g267"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Can one middle occupant join either pair in the outer enclosures?",
           "end": "g329",
           "start": "g294"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Neither joining case is resolved on the merits, but the Gemara applies leniency to both.",
           "end": "g332",
@@ -678,101 +785,118 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "b933187c",
-      "version": 2
+      "version": 4
     },
     "93b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Hisda initially rejects combining a five-handbreadth bank with a five-handbreadth wall.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita treats that combination as separating two courtyards.",
           "end": "g44",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "From the lower courtyard, the full ten-handbreadth face is visible.",
           "end": "g54",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "That would leave the upper courtyard’s eiruv status unexplained.",
           "end": "g69",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The upper courtyard may have its own enclosing projections.",
+          "en": "Rabba bar Ulla posits residual upper-courtyard wall shoulders framing the opening no wider than ten cubits.",
           "end": "g80",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The baraita’s less-than-ten clause still does not fit.",
           "end": "g99",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "The lower courtyard can be fully breached into the upper.",
           "end": "g108",
           "start": "g100"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "That should create different choices for upper and lower courtyards.",
           "end": "g125",
           "start": "g109"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The baraita’s restriction speaks specifically of the lower courtyard.",
           "end": "g138",
           "start": "g126"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Mareimar rules that a five-handbreadth bank and a five-handbreadth wall do combine into a ten-handbreadth partition.",
+          "en": "Mareimar teaches combination of five handbreadths of level difference and five of wall; after Ravina’s inquiry, the Gemara explicitly rules they combine.",
           "end": "g166",
           "start": "g139"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Can new residents arriving on Shabbat prohibit an area?",
           "end": "g174",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rav Hisda cites the large and small courtyard mishna.",
           "end": "g192",
           "start": "g175"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The breach could have occurred before Shabbat.",
           "end": "g198",
           "start": "g193"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Abaye reads the mishna as a breach before Shabbat, since his ruling preserves a permission already effective at Shabbat's onset.",
+          "en": "Abaye insists Rabba’s explanation means a weekday breach, citing his earlier rule that permission already effective at Shabbat’s onset persists; the next dispute tests its application.",
           "end": "g239",
           "start": "g199"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav and Shmuel begin a dispute over a wall that fell on Shabbat.",
           "end": "g253",
           "start": "g240"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Shmuel’s ruling continues on the next daf.",
           "end": "g254",
@@ -782,7 +906,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "8cc7fb64",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
