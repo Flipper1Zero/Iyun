@@ -1,0 +1,169 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "895f724a1612927be2213839b01018774080e00e56108b16978c18c60cc58542",
+      "proposedDraftSha256": "84171618e57247709920220a36b86dccd7464657a554f8084f9a1b74fcc2e6ec",
+      "textHash": "42117d33",
+      "reconstructedSourceSha256": "43658d73320eb2001ac6253121217269ca2e01c78bd3f11cf304465680c09f35",
+      "words": 179,
+      "rangeCount": 20,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine paired segments and preceding context reviewed, clarified two eiruv cases, exact Rabbi Yohanan/Rabbi Oshaya attribution and limitations, recurring borrowing premise, distinct alternate sage lists.",
+      "translationIssues": []
+    },
+    "38b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "55b51c4e1f0ea86da7ca4fd3a06d1f21ca42e3f4ad6cb6aca98befce18741d63",
+      "proposedDraftSha256": "c9fd24a3634aac25e01e04fd2c16e8c8282e8378ac1989813b067659175083bd",
+      "textHash": "53cf5f00",
+      "reconstructedSourceSha256": "89378d4d1630b6b50eaca607a8161d1cc32785e1e5f4856da45d0971d442ad96",
+      "words": 188,
+      "rangeCount": 17,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 English pairs reviewed. Main draft had wrong addressee Rav Ashi and reversed the rhetorical challenge to praise, misattributed Rav Safra’s argument to Abaye, and asserted the proposed carcass-owner objection as accepted. Corrected all, preserving remaining boundaries.",
+      "translationIssues": []
+    },
+    "39a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "8a5f2ea6839caca04e81cef2072193ae37a8ad992b0e6e368aa79ab7e5f8d2db",
+      "proposedDraftSha256": "f01bf1a11803976d7c703fd8351a41a4c11f9ca40533b744ad963e7bfac23578",
+      "textHash": "b5ff29d1",
+      "reconstructedSourceSha256": "c58b6aa1d21f428fdc08b38521aebc9b5c67d7ca088b3209a3142ae111f4eec7",
+      "words": 334,
+      "rangeCount": 38,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 16 paired segments, including lines 7–11 separately after display truncation. Kept fire/carrying cases purely Talmudic analysis; differentiated liability versus benefit, corrected wrong reference to Mishnah instead of liability-imposing baraita, and marked cistern explanation preliminary.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "wrong cited source",
+          "status": "draft-correction",
+          "heAnchor": "אביי אמר",
+          "before": "The mishna is referring to a case where one smeared a vessel with oil",
+          "after": "The baraita imposing liability refers to a case where one applied oil to an object",
+          "heSha256": "3cdf57a20ad5a565506283f606d78cab2b5fb3fa8d68bfe77423d5094b41edc6",
+          "enSha256": "1ab2198e9d8864cde4a480b4549c2967d79f4b56cae264dfefb1df82a1631b69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "wrong cited source repeated",
+          "status": "draft-correction",
+          "heAnchor": "בחספא",
+          "before": "The mishna is referring to a fire lit in an earthenware shard",
+          "after": "The liability case involves a flame attached to an earthenware shard",
+          "heSha256": "3cdf57a20ad5a565506283f606d78cab2b5fb3fa8d68bfe77423d5094b41edc6",
+          "enSha256": "1ab2198e9d8864cde4a480b4549c2967d79f4b56cae264dfefb1df82a1631b69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "0c83df63fb30b850391e5dc1810863e5be6839b16cba604279db3f7a5f3e95d4",
+      "proposedDraftSha256": "fe7c45316e262d99bf94005ffe54cd289084573bba58327c5b1a962c581472e5",
+      "textHash": "ac4f4f3d",
+      "reconstructedSourceSha256": "d8c2a895835c52d4732aab84fca4094ce6a6d7dd54f8ccd249dc1ea633be3290",
+      "words": 185,
+      "rangeCount": 19,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 11 paired segments, distinguished Rava as objector and Rav Sheshet as disputant, explicit rejection of initial partnership/berera theory, partitioned inheritance and mutual-vow cases, corrected main assertion of reversed or unqualified acquisition.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "wrong disputant",
+          "status": "draft-correction",
+          "heAnchor": "מר סבר קנה ומר סבר לא קנה",
+          "before": "the disagreement between Rava and Rav Naḥman",
+          "after": "the disagreement between Rav Sheshet and Rav Naḥman",
+          "heSha256": "61b4eaac137724c3ef34b1d9efd75a199925ff6a48a87e3b8db47ccb332800a3",
+          "enSha256": "fc584ca54018fdb288db37b0f0e1576a0f2c3a71046aad9a8600686da596106a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "266b298123b6db49cfa5ce0e417efb6c76355e2269eb8283446cd42f6880ad3a",
+      "proposedDraftSha256": "b5755c28845b4b0ed41160547f1e22bff0a82a40a0ce69cbbd580abe5c52aebc",
+      "textHash": "00cc561b",
+      "reconstructedSourceSha256": "f352c1da7b7c29381adebc3ed9549bdb5e9a957c2651b47815272173f4c78f21",
+      "words": 455,
+      "rangeCount": 33,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 English pairs reviewed. Distinguished Rav/Shmuel’s alternative reconciliations, three separately attributed objections to the mistaken boundary framing, and corrected the standalone assertion that Rabbi Shimon recognizes no muktze at all by preserving the next-page exception. No definite paired-witness English translation error.",
+      "translationIssues": []
+    },
+    "40b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "94b7ca2e493d41b214e7ff5af7809719c89b12ce4917e361cfb9e7edff4acd45",
+      "proposedDraftSha256": "e9c849a8f8c5bc6c14d80d8b7c6b0bd755a42931a57281f209a7392b28fbcdfd",
+      "textHash": "dd31ef97",
+      "reconstructedSourceSha256": "242ad32af43096fe8a754306f7e91fd32c378ea2772a5b456dd0796cd3bdb832",
+      "words": 56,
+      "rangeCount": 7,
+      "oldRangeCount": 3,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all three paired segments and final missing colophon; separated each alternative resolution, clarified the third view as dialectical only, and preserved the Rabbis’ final explicit refusal.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Beitzah 40b, final merged Hebrew leaf; g48–g55",
+        "source": "הדרן עלך משילין פירות וסליקא לה מסכת ביצה",
+        "translationDraft": "We shall return to you, Mashilin Perot (One May Lower Fruit), and tractate Beitzah is completed.",
+        "sourceClassification": "traditional colophon, not missing Gemara reasoning",
+        "sourceSha256": "3c54e99e164fd526461949767c26d41fe1904828370e8decf53c2b8da4c8f052"
+      }
+    }
+  }
+}
