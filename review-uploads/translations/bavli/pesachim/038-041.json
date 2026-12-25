@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "38a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "38b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "39a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "39b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "40a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "40b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "41a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "41b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "38a:11-15",
+      "kind": "redemption-vs-purification",
+      "proposedIndependentCorrectionOrNote": "Witness describes challah purchased with second-tithe money, supposedly ritually purified when impure. The hypothetical is challah separated FROM purchased produce, and the dilemma concerns redemption of the produce, not literal ritual purification. Rabbi Yehuda forbids redemption; preserve dual ho'il argument.",
+      "referencedSegments": [
+        {
+          "daf": "38a",
+          "segment": 11,
+          "hebrewSha256": "5b763dd2b40f3d215da17b6e62ac8683a96fbe7acd83eed2382f962d42d3a343",
+          "englishSha256": "1e31383761723f646b43790aae2645e54af15b8fbd70853ed1a63245fb387b25"
+        },
+        {
+          "daf": "38a",
+          "segment": 12,
+          "hebrewSha256": "e540217ffd1fff09092a30691bdb6f2c971765198178c9491dc790d8873c723d",
+          "englishSha256": "c650c52c61ec978ae4ebd96bad6fdac97c8e289766f77e99397667af3044bf50"
+        },
+        {
+          "daf": "38a",
+          "segment": 13,
+          "hebrewSha256": "b05d36bb92140e7915dc4d93a6582e2b4750b976c1f867c304eaff4fbba1840d",
+          "englishSha256": "8cf811abe605e6882fca62834df4b786933f02b116c40b38125f5abb84839d79"
+        },
+        {
+          "daf": "38a",
+          "segment": 14,
+          "hebrewSha256": "cc9a1972a086d9ad315e77bca04b82dc16598539827cc841a148bcae95e5fadb",
+          "englishSha256": "d2728be74934d5d0b8b3944ee11e8bd15591666c2e908d2edc696ae421476247"
+        },
+        {
+          "daf": "38a",
+          "segment": 15,
+          "hebrewSha256": "e1747f7b613ad71653274df99a73cb853efb9e0288703ba19487e87a7e8377cd",
+          "englishSha256": "23eeeb3b51ca9d1b80615d19d5b324adc12547e64a653e927cde694f3d99c6ae"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:1-4",
+      "kind": "intent-vs-actual-sacrificial-status",
+      "proposedIndependentCorrectionOrNote": "Witness describes loaves that cannot actually be eaten for seven days. Rashi and Tosafot explain the mishna refers to loaves prepared but not yet consecrated with the sacrifice; their intended sacrificial use, not current actual consecration, excludes them. The seven-day derivation concerns intended eligibility and guards against receiving a misleading law for unsold loaves.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 1,
+          "hebrewSha256": "d16e1a67ca6d1108fc2729c6a5eaf0a5864738f658a3e45dfcc4b66d7e48c04b",
+          "englishSha256": "6b8ffd0640ca1c6fc5f3f5c1a51517c81c0bedbf84796f3ff0456fef3a3c15cc"
+        },
+        {
+          "daf": "38b",
+          "segment": 2,
+          "hebrewSha256": "fc0632a9a400fc7c261f974b5e9ae6b8e939943ef2baf3b9b2bb8bf36ef64b0f",
+          "englishSha256": "0440becb040368742cbc001fb7b5722957369943fb2eeb4584a187103a415dd8"
+        },
+        {
+          "daf": "38b",
+          "segment": 3,
+          "hebrewSha256": "f17a87d5a26367f5564b64eb15cbf07cc0eef29c3481166cdd0666326fe9453b",
+          "englishSha256": "44be932eb7938773669490439fd1a4b24224e1653c279c7016ebc1d6dfa42f5a"
+        },
+        {
+          "daf": "38b",
+          "segment": 4,
+          "hebrewSha256": "668ed249d5aef77b7c3c3905f9a04c6a588b0196babd3a6c0b8f3b2c53a7c403",
+          "englishSha256": "ff07ff93f8a023d45703fd3897755d7ca40553083e09d2765651db521cd29424"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:8",
+      "kind": "unsupported-nullification-gloss",
+      "proposedIndependentCorrectionOrNote": "Witness calls the quarter-log of oil nullified in mixture. Rashi explains a small quantity across twenty substantial loaves is insufficient to count as richness, not necessarily formal nullification.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 8,
+          "hebrewSha256": "ca85d17ecdc19f304ee069ad6e1100e528d4b1275bf81c52e7b8ef00786eb69f",
+          "englishSha256": "44add6ca1f3de0481b3433c6bf38b9460c93bd28e963283b6e6629fc3ae2f161"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:10",
+      "kind": "historical-geographic-scope",
+      "proposedIndependentCorrectionOrNote": "Witness says offerings are 'still considered fit to be eaten anywhere' after Temple establishment. Rashi discusses the eligibility elsewhere during Nov/Givon time as explaining why a separate derivation is needed for those historical settings; it is not actual contemporary permission to consume sacrifices anywhere. Tosafot distinguishes periods and altar types.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 10,
+          "hebrewSha256": "9bb62f2a4606a3810b9b5557d7e19172cb5f260268da87140c2bcfcc7511331e",
+          "englishSha256": "7e4dd23f1fe40fa62aebfe715dc5dc1a6f023c62f99705453f02a09de1a5fde2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "38b:12",
+      "kind": "alternative-report",
+      "proposedIndependentCorrectionOrNote": "Primary source deliberately gives two different tones to Rabbi Eliezer's reply: affirmation of Sinai transmission versus question demanding rationale. Witness retains both; earlier annotation collapsed them into one affirmative tradition. Restore the contrasting report.",
+      "referencedSegments": [
+        {
+          "daf": "38b",
+          "segment": 12,
+          "hebrewSha256": "cd9f2a1407d5ab384d53a941bc2b5270bc43090704133fa19b8deb6b7561b8b4",
+          "englishSha256": "584708e4628e065969684759c2420a02b90a53e0b31a03477db057519bfcabeb"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39a:1,3-8,11-12",
+      "kind": "botanical-uncertainty",
+      "proposedIndependentCorrectionOrNote": "Witness gives modern species labels for obscure ancient plant terms. Rashi's own glosses vary and Tosafot notes problematic similar poisonous plants under related names. Primary list and descriptors do not certify modern edibility or safe identification; do not promote toxic plants or use as practical foraging guidance.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "39a:10",
+      "kind": "speaker-misattribution",
+      "proposedIndependentCorrectionOrNote": "Witness attributes the Egyptian analogy to Rabbi Yohanan. Both the Hebrew and Vilna Aramaic attribute it to Rabbi Yonatan via Rabbi Shmuel bar Nahmani; corrected independently. Witness also says bitter aftertaste while Rashi specifically describes the plant stalk hardening.",
+      "referencedSegments": [
+        {
+          "daf": "39a",
+          "segment": 10,
+          "hebrewSha256": "bbf2085d7858d846bcab1093abcc8f826773f7244e3211035181b1a9c0ccdd96",
+          "englishSha256": "f4357ac2aea40d4651fe24c30c46d45a7a30ba003d458038e350e848c7a71b09"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39a:11",
+      "kind": "wrong-object",
+      "proposedIndependentCorrectionOrNote": "The first candidate is fish gall, not a bitter growth as old annotation stated; the first comparison excludes animal products.",
+      "referencedSegments": [
+        {
+          "daf": "39a",
+          "segment": 11,
+          "hebrewSha256": "324e785ffbd397e13491a2b192964bc6f537ef7dd742f7a2c0e81a369a73ce18",
+          "englishSha256": "c64ea9ce3a9adf25da7c1d20026397ef65c5240ee5f651e3331696b24e1a6d90"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:1,4",
+      "kind": "speaker-misattribution",
+      "proposedIndependentCorrectionOrNote": "Witness names Rava as teaching the spacing conclusions, but these lines are explaining Rav's statement from 39a. Rava raised the objection, not the source of the resolution.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:3",
+      "kind": "wrong-growth-process",
+      "proposedIndependentCorrectionOrNote": "Witness says hazeret hardens into 'a type of seed.' Rashi specifies the stalk thickens/hardens, prompting hypothetical extra spacing; it does not become a seed.",
+      "referencedSegments": [
+        {
+          "daf": "39b",
+          "segment": 3,
+          "hebrewSha256": "99b948699c48637c1908c0fdfba8ce20ccc75ab01aba35f25cc44057cf668680",
+          "englishSha256": "4933c99dc6ae3541cd8ae5ffadaab23f84d0240373b05c2cb0bc86c16a40bb52"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:9-11",
+      "kind": "commentary-variant",
+      "proposedIndependentCorrectionOrNote": "Witness understands Torah matza versus rabbinic maror as post-Temple mitzva obligations. Rashi's main interpretation concerns biblical grain tithe versus rabbinic vegetable tithe; Rashi records the witness reading as alternative and questions it because the context is Jerusalem second tithe. Avoid deciding without attribution.",
+      "referencedSegments": [
+        {
+          "daf": "39b",
+          "segment": 9,
+          "hebrewSha256": "7c3eef1e5140fa5fb601eef0d7e335a97a7c743e3be7302120e03f89ac665955",
+          "englishSha256": "2b7d5bce8ae183351f511f7a6810d3487eb75aa19d45593541863898ffeb1f75"
+        },
+        {
+          "daf": "39b",
+          "segment": 10,
+          "hebrewSha256": "a9cc51ba01ba686ec3f9fab9cefd5243bb3939c4d77485e74f5cd02c5e65a58a",
+          "englishSha256": "e33d7e813972e9db8f1d9fd2bde6c275d21ac1df651e52b2b955c83065414280"
+        },
+        {
+          "daf": "39b",
+          "segment": 11,
+          "hebrewSha256": "40b033a7ed22cefb94daf26e7056967bd9f631355a44f3305f254fd70205bedc",
+          "englishSha256": "0a55e6d573bacea8d47259f77706ba71dfc64ee9ee2fd498fa37ecaec0960872"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "39b:12",
+      "kind": "wrong-adjective",
+      "proposedIndependentCorrectionOrNote": "Witness says bran rubbed onto dry skin; the Hebrew says the substance is dry. Rashi explicitly allows dry bran on skin even when water remains on it. Independent annotation corrected which noun is modified.",
+      "referencedSegments": [
+        {
+          "daf": "39b",
+          "segment": 12,
+          "hebrewSha256": "6c864a04a8217ada17e9f5d2bb2b7bbf421b4450c06f26fd91e05dc7f2a9645d",
+          "englishSha256": "241e57236cb63168b24bd32271b80bc020c2ed9c0a6bdd9e5771079afbbed603"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40a:3",
+      "kind": "commentarial mismatch",
+      "proposedIndependentCorrectionOrNote": "Rashi glosses אגב מדלייהו as drainage in free fall rather than a general principle about absorption without complete immersion. Distinguish inverted vessel from upright and Rava's independent fruit juice reasoning.",
+      "referencedSegments": [
+        {
+          "daf": "40a",
+          "segment": 3,
+          "hebrewSha256": "98ebea07c73972cff1ad7d1326bc3e69f731fb58ea69da93467fad60b6e9958c",
+          "englishSha256": "3358bbdc64dca909811a8ffb78a31dbff3ee9246bbb0ca41fd4dffe95640986a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40a:8",
+      "kind": "interpretive attribution",
+      "proposedIndependentCorrectionOrNote": "Rashi reads לאבא as Rav Nahman's honorific for Rabba, not necessarily his first name; flour quality rather than categorical invalidity of unsoaked matza.",
+      "referencedSegments": [
+        {
+          "daf": "40a",
+          "segment": 8,
+          "hebrewSha256": "cfd0c039dad5d16c4b827849ecbeabfc6d1060fe06f0b373a9acc43442d4fdf0",
+          "englishSha256": "6d57157cf486d5d901b50b954488dc826b903fb67aacaf347afd907a3e577c69"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40a:13",
+      "kind": "speaker",
+      "proposedIndependentCorrectionOrNote": "Rav Pappa regrets not citing Shmuel's meal-offering fine flour; not a concession or proof supplied by Rava. Rashi explicitly identifies Rav Pappa.",
+      "referencedSegments": [
+        {
+          "daf": "40a",
+          "segment": 13,
+          "hebrewSha256": "5ab4e7b2f1edb7735aaf996afa46f175c40b024d4c5281a2b44e2c9bc47f7b1a",
+          "englishSha256": "8dd98693d8741a6244a7575830f0bf37e16754da46cf20d6adfd1dae6f266c8d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40a:15–16",
+      "kind": "qualification",
+      "proposedIndependentCorrectionOrNote": "Rashi distinguishes recognized absence of leavening from intentional guarding required for the matza mitzva; the attempted proof of early guarding is rejected in the very next leaf.",
+      "referencedSegments": [
+        {
+          "daf": "40a",
+          "segment": 15,
+          "hebrewSha256": "78341151b8f6397fe5b8b979cb96e686d4c19d99c859d9f8d8e5f06decf0e274",
+          "englishSha256": "42ea463052b80220de8db69ccc2f3e1df09292e6b3854309c418787e334bd9a1"
+        },
+        {
+          "daf": "40a",
+          "segment": 16,
+          "hebrewSha256": "d6f0fc272ee3e0deed81c213dabf85a5d003b7c6433ad9ac128cc7f1a22f99f6",
+          "englishSha256": "14c1c102d1d44a0d463f76701c8d2dffbf78e459241726125bc1cb1312a7c233"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40b:9",
+      "kind": "substance",
+      "proposedIndependentCorrectionOrNote": "The Rabbi Yosei quotation reprises the barley baraita at 40a:4–5, not wheat specifically.",
+      "referencedSegments": [
+        {
+          "daf": "40b",
+          "segment": 9,
+          "hebrewSha256": "590251845de31160efc287d9863c3d35166d79cc7e981ebe02a6501dd08ed02a",
+          "englishSha256": "ba73fbbf0fb29e880dd2d81d0cfca52ebc05d55c9643ea3673a90e78cdf7946b"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40b:12",
+      "kind": "lexical variant",
+      "proposedIndependentCorrectionOrNote": "Rashi understands חסיסי as roasted grain flour; Tosafot objects and proposes lentil flour, citing Arukh. Do not treat an identification as certain.",
+      "referencedSegments": [
+        {
+          "daf": "40b",
+          "segment": 12,
+          "hebrewSha256": "b801019a901bb5f59e1e758d1734246974675fc61038534271388554010c03f3",
+          "englishSha256": "0dad9f788471d3b041a07bef763277aa5488ec881c7254edec76245058b40877"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "40b:17–41a:3",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Shmuel's ruling follows sages without specifying mustard; Rav Huna rejects Rav Kahana's haroset distinction. Do not insert mustard restriction in transmission.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:4–5",
+      "kind": "edition variance",
+      "proposedIndependentCorrectionOrNote": "Vilna daf g55 ends לא, introducing the rejected inference; vocalized source starts the next leaf with לא. No contradiction: punctuation is crucial. Rashi endorses initial inference that vinegar promotes leavening, rejected as unproven.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 4,
+          "hebrewSha256": "e5908447824f10f8fa841f81b5abe63b30ad9b607c3575222a6bc43660ec0798",
+          "englishSha256": "47dd542650f1d60b2e474745abee8d91239cb770bf06c5534e3d86e7aac0319e"
+        },
+        {
+          "daf": "41a",
+          "segment": 5,
+          "hebrewSha256": "3d54ee0698f639f73b5d5580e8789427121a395cb73169202292cfd3d37ea75c",
+          "englishSha256": "3eb50ad4566f3fbd6c85526b96384b65beca9f2def58d2cbd952adfd195f4141"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:9–11",
+      "kind": "liability",
+      "proposedIndependentCorrectionOrNote": "Rashi and Tosafot clarify lashes concern eating the offering, not cooking itself. Tosafot says pot-roast is invalid by all views; dispute concerns liability, not permissibility.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 9,
+          "hebrewSha256": "d11ff520ad65222edb61d37782e0bacb011dbf3687dcd2ac7b49ea4c5d15632e",
+          "englishSha256": "e188e3e200f3f3215f09181b277d8a2b38744714e976cf34e0c5863285109f48"
+        },
+        {
+          "daf": "41a",
+          "segment": 10,
+          "hebrewSha256": "2835f06a4b9fdb62073bf1c26d12b53ea22ce2c6ace72d8beaad1d1c3833ab0b",
+          "englishSha256": "edafa0728fafb81ee537362950dccc7742b576a6c0816105e57cc744894c8053"
+        },
+        {
+          "daf": "41a",
+          "segment": 11,
+          "hebrewSha256": "5dbd5835bfbf22178fd28b06c9afc6499013ac9a2c7fe775e024a05c95e78962",
+          "englishSha256": "3646fd24c95d87937dd2ef461194de6334926b1718ec1542052b4cb5511df924"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:16–17",
+      "kind": "qualification",
+      "proposedIndependentCorrectionOrNote": "Completely raw meat falls outside the specific na/boiled ban but isn't permitted. Rashi classifies fire-roasting phrase as general negative prohibition; not a blanket acquittal.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 16,
+          "hebrewSha256": "41f3cbb52eeeab73298c9c6e8c88d65d2bddf3699885c52b7716c2da4e9d78b4",
+          "englishSha256": "3aaf0b998354b6541af30ad867c23d80f54206abf9cb938f7a2a41d10e3465f4"
+        },
+        {
+          "daf": "41a",
+          "segment": 17,
+          "hebrewSha256": "5af39505640bf07dd8196c9492b7aaab8449a8bf391eba0faf3758528fea17d6",
+          "englishSha256": "98b61286904963fa1b3c772c609265715e3e7bc5cc4c25e015032143f5894c06"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41a:18–21",
+      "kind": "commentarial variance",
+      "proposedIndependentCorrectionOrNote": "Rav Hisda's initial liability is reinterpreted by Rava for violating fire-roasting, not boiling. Rashi describes a general negative prohibition; Tosafot elsewhere interprets it as positive in some cases. Avoid conflating these.",
+      "referencedSegments": [
+        {
+          "daf": "41a",
+          "segment": 18,
+          "hebrewSha256": "d20470a411202d1144fc6b62599945421653df4475fa18f638abe4de96d0f372",
+          "englishSha256": "0e4350070890418d071c97a3539ea7e49727db03ed9fcff53f17fe1482802d8f"
+        },
+        {
+          "daf": "41a",
+          "segment": 19,
+          "hebrewSha256": "2f107ede58432d632731a34cdbff71264eae81246abdd014c6b70614ae66c712",
+          "englishSha256": "230efd746c6c3a243dce1c7dd7c0b09976706b988736e582b3eaed9f4bf6fa5b"
+        },
+        {
+          "daf": "41a",
+          "segment": 20,
+          "hebrewSha256": "f3b675755790bf587ee42326833998e710e9de80a4596e2b32f17d4a1864050f",
+          "englishSha256": "fd0139d15850e91889dfd7d6f4b33800783bc7c9acfb079c8b23ab715065ad6b"
+        },
+        {
+          "daf": "41a",
+          "segment": 21,
+          "hebrewSha256": "9560e868c78a87a778ce0011cec532c49122be84f0a49571c189104554fdc94e",
+          "englishSha256": "17388c9f1d04b0457d56e9476a5edcea5dbc9c331dffbbd90314b1a98d9e47cc"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41b:1",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "נא ומבושל can denote eating both forms; do not require the same portion be partially roasted then boiled. Additional general prohibition is distinct.",
+      "referencedSegments": [
+        {
+          "daf": "41b",
+          "segment": 1,
+          "hebrewSha256": "1b7423c1b6a18f088b7f561bd5b63ef1af3f04cfc3b91d2ae1e3af1b9785d60e",
+          "englishSha256": "8a792660d42f8d6b882d203d73f0684937061c80dbf64e6b3fb69a485141309a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41b:3–6",
+      "kind": "interpretive distinction",
+      "proposedIndependentCorrectionOrNote": "Two versions of Abaye concern whether the general prohibition alone draws lashes, not erasing the specifically enumerated penalty. Rashi gives hot springs and grape leaves examples; Tosafot disputes Rashi for raw/springs.",
+      "referencedSegments": [
+        {
+          "daf": "41b",
+          "segment": 3,
+          "hebrewSha256": "7bd46fdf3c1dfcf97fcc2e2d9479d74b49e51756954fedf2a04355568db7baba",
+          "englishSha256": "b9a493723515522eeb7ae806a25c0d3a87a7784aca4c7f22d101c1b1acf2ff7c"
+        },
+        {
+          "daf": "41b",
+          "segment": 4,
+          "hebrewSha256": "ac1f2b4d5136944394a5105a5395d70377df8bd98b7c5cff8fee3194e2800e87",
+          "englishSha256": "c94ca56d1034f110d71e18df94575876cc169797814a3b6d6b999d3d6016388d"
+        },
+        {
+          "daf": "41b",
+          "segment": 5,
+          "hebrewSha256": "95d2d1a3fdc04116a95ddfde87916d724f1b39ad1ec8d8811171f351ee527bba",
+          "englishSha256": "880c257bc0ee5ede62105f15230e3e9c9596001a938efa9b7274b195071843a2"
+        },
+        {
+          "daf": "41b",
+          "segment": 6,
+          "hebrewSha256": "e9d0656122bb4c3ed8f3449267e5139b3adc5bbdf7dd686ba8729d1463963b39",
+          "englishSha256": "7e6ac3ac8406d6ce4c679ef3b92142ed64c1382c1a4636e651391145ec538cbc"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41b:7",
+      "kind": "group context",
+      "proposedIndependentCorrectionOrNote": "Rashi's same offering was allocated to a group; the concern is eating in two places, not necessarily eating a different offering. Daytime eating doesn't count as eating for group restriction.",
+      "referencedSegments": [
+        {
+          "daf": "41b",
+          "segment": 7,
+          "hebrewSha256": "e0a7a6437dd826f9e8959827e47338ff41625129d379b3f782881915cc0f6310",
+          "englishSha256": "e94a7bd624eca6e706f610e79d2c331c4d548890ee6e172527433a4ea9c5523d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "41b:12",
+      "kind": "liability",
+      "proposedIndependentCorrectionOrNote": "Rashi explicitly supplies eating at night after daytime cooking; no lashes solely for cooking by day.",
+      "referencedSegments": [
+        {
+          "daf": "41b",
+          "segment": 12,
+          "hebrewSha256": "bda38b0fc9e94ba61f6023949bef12b59e31c4a458bc715eed8c65ad2fc3dc19",
+          "englishSha256": "cf86c330b17815b75c08305db357661caa76331c54173f57fb210707fb142552"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
