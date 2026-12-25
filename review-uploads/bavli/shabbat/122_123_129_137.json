@@ -1179,26 +1179,31 @@
       "version": 4
     },
     "137a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The anonymous Sifra teaching is attributed to Rabbi Yehuda.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rav Nahman bar Yitzhak cites Rabbi Yehuda’s exclusion of an androginos from preparing purification water.",
           "end": "g25",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why is circumcision different?",
           "end": "g28",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Genesis includes every male.",
           "end": "g37",
@@ -1266,7 +1271,7 @@
         },
         {
           "cat": "defense",
-          "en": "Rabbi Yehoshua distinguishes an act performed in pursuit of a mitzva.",
+          "en": "In this version Rabbi Yehoshua exempts the mistaken act where a mitzva was actually performed, unlike unwitting idolatry.",
           "end": "g181",
           "start": "g175"
         },
@@ -1302,101 +1307,117 @@
         },
         {
           "cat": "defense",
-          "en": "Rabbi Yehoshua exempts one occupied with a mitzva.",
+          "en": "In Rabbi Meir's version Rabbi Yehoshua instead distinguishes being preoccupied with a mitzva, even if this mistaken act itself does not fulfill it.",
           "end": "g274",
           "start": "g266"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Hiyya transmits Rabbi Meir differently: both agree on liability for Friday’s infant. Vilna writes Elazar; the aligned witness has Eliezer.",
           "end": "g306",
           "start": "g275"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Where do they disagree in this version?",
           "end": "g309",
           "start": "g307"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "For the Sunday child circumcised early, Rabbi Eliezer requires a sin offering.",
           "end": "g331",
           "start": "g310"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yehoshua exempts.",
           "end": "g334",
           "start": "g332"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Why would Rabbi Yehoshua exempt a case without fulfillment but impose liability when a mitzva was fulfilled?",
           "end": "g348",
           "start": "g335"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Yannai’s school distinguishes the cases: In the first, Friday’s mistaken prior circumcision left this person no timely Shabbat circumcision; not so in the second.",
           "end": "g367",
           "start": "g349"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Ashi asks Rav Kahana: Shabbat can still be overridden for other infants.",
           "end": "g380",
           "start": "g368"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The reply limits the question to this practitioner, who has no infant due on Shabbat.",
           "end": "g385",
           "start": "g381"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna gives a normal range of eight to twelve days.",
           "end": "g398",
           "start": "g386"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How do those intervals arise?",
           "end": "g400",
           "start": "g399"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Twilight birth and intervening holy days can delay the usual eighth-day date.",
+          "en": "Regular eighth-day timing can move to day nine after twilight birth, day ten for Friday twilight, day eleven if Sunday is a Festival, and day twelve when two Rosh Hashana days follow Shabbat.",
           "end": "g425",
           "start": "g401"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Illness postpones circumcision until recovery.",
           "end": "g432",
           "start": "g426"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Shmuel describes seven days of recovery after fever.",
           "end": "g441",
           "start": "g433"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Must the seven days be complete twenty-four-hour periods?",
           "end": "g447",
           "start": "g442"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A teaching compares recovery to birth, suggesting that exact hours need not be counted.",
           "end": "g470",
           "start": "g448"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "The reply distinguishes the two. Recovery requires full days measured to the hour.",
           "end": "g489",
@@ -1409,44 +1430,51 @@
           "start": "g490"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "ad26cd44",
-      "version": 3
+      "version": 5
     },
     "137b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna adds that circumcision without uncovering the membrane does not count.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav defines the disqualifying tissue by the height of the corona.",
+          "en": "Rav specifies that the disqualifying remaining tissue covers most of the height of the corona; the text is describing a classical legal criterion, not procedural medical advice.",
           "end": "g23",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Shmuel’s test requires the appearance of complete circumcision.",
           "end": "g46",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel requires further action only when the appearance is of no circumcision.",
           "end": "g68",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Where do these formulations differ?",
           "end": "g70",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Partial appearance suffices for Rabban Shimon ben Gamliel but not for Shmuel.",
           "end": "g75",
@@ -1508,7 +1536,7 @@
         },
         {
           "cat": "statement",
-          "en": "Rabbi Eliezer permits suspending a strainer on a festival and using an already suspended one on Shabbat.",
+          "en": "Rabbi Eliezer allows hanging the strainer on a Festival and putting material into an already-hung strainer on Shabbat, without hanging it on Shabbat itself.",
           "end": "g239",
           "start": "g229"
         },
@@ -1586,33 +1614,36 @@
         },
         {
           "cat": "defense",
-          "en": "Rabbi Eliezer goes further than Rabbi Yehuda.",
+          "en": "Rabbi Eliezer's position is more permissive than Rabbi Yehuda's: he also permits the relevant preparations possible before the Festival.",
           "end": "g370",
           "start": "g367"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Under the Sages’ view, what liability follows for hanging the strainer?",
           "end": "g375",
           "start": "g371"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yosef requires a sin offering.",
           "end": "g381",
           "start": "g376"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye challenges that logic by comparing a jug hung on a peg.",
           "end": "g391",
           "start": "g382"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "38582dac",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
