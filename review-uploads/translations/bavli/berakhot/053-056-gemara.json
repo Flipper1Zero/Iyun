@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "53a",
+      "segments": 34,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "53b",
+      "segments": 33,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "54a",
+      "segments": 16,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "54b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "55a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "55b",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "56a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "56b",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "53a",
+          "segment": 3,
+          "hebrewSha256": "833014dcb5f7e53c4feb69f44ca2154c1ccad962182c8d78840913d1a161dfef",
+          "englishSha256": "f91c28ad1ad369706c214917ca4efd5a434fba303d6885f2774100dc275d6b7a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53a:3–4: English segment 3 includes opening question from Hebrew 4, while English 4 begins proposed explanation. Align original without rewriting Cohen's edition.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53a:3–4",
+        "type": "segmentation drift",
+        "detail": "English segment 3 includes opening question from Hebrew 4, while English 4 begins proposed explanation. Align original without rewriting Cohen's edition."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53a",
+          "segment": 21,
+          "hebrewSha256": "833e3c3003b5a2d24d0953f5bd9ddec5c4c722068efa02155ede7d18e1a32210",
+          "englishSha256": "e092d1f3d0f1400fd8cca3fdf7d6b1ba11ee92774f66c69387ae2dc14d969c9d"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53a:21–22: English 21 includes beginning of the next alternative; 22 starts mid-sentence.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53a:21–22",
+        "type": "minor boundary drift",
+        "detail": "English 21 includes beginning of the next alternative; 22 starts mid-sentence."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53b",
+          "segment": 7,
+          "hebrewSha256": "019c362c507d47f35031c40d1a4ff6f8eb6f83a7ac041176def1f8cbd44bbd5d",
+          "englishSha256": "1d3a66a41ee8b2c1c6b0231e1fbfdadff51082b3bd5b142f4edcc8e50c59c506"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53b:7: Both Hebrew spellings are rendered identical in English. Explicitly say aleph versus ayin, אוממות versus עוממות.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53b:7",
+        "type": "transliteration ambiguity",
+        "detail": "Both Hebrew spellings are rendered identical in English. Explicitly say aleph versus ayin, אוממות versus עוממות."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53b",
+          "segment": 10,
+          "hebrewSha256": "7d18c6604c4365b162ae571ad816c919f5e86611abef9539f8460f425b30caa8",
+          "englishSha256": "23fd5ddfc2a7e595ee1a3c664733b81422fa1c5783d4534afe510b390797b3a3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53b:10: Cohen has coin stamps; Rashi defines meluzma as weights. Preserve distinct interpretations.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53b:10",
+        "type": "commentary interpretation",
+        "detail": "Cohen has coin stamps; Rashi defines meluzma as weights. Preserve distinct interpretations."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53b",
+          "segment": 18,
+          "hebrewSha256": "80890c45499314988c75779d5587558c12408a2df6d4e251639fcb235d1c2083",
+          "englishSha256": "d75e5ed78db90dc9458ad474bdb8d1ba4a02f00775d0cba03247c7b9171475c2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53b:18–19: English 18 includes opening question, dove analogy and introduction to citation belonging to Hebrew 19.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53b:18–19",
+        "type": "boundary drift",
+        "detail": "English 18 includes opening question, dove analogy and introduction to citation belonging to Hebrew 19."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53b",
+          "segment": 26,
+          "hebrewSha256": "e513b74a94457764430367fa18fd1182ba1dda119bd41f4f0a133d31f01fc1bc",
+          "englishSha256": "8ad54064dc3bd27c439c16551cbbdaea023dd7828a4825fc83ca529006c54a4a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53b:26: Cohen second attribution says 'has eaten with them' although both Hebrew occurrences say בשלא אכל עמהן. Independent corrected excerpt: 'Likewise Rav Nahman said in the name of Rabba bar Avuha: when he had not eaten with them.' First clause correctly has not.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53b:26",
+        "type": "reversed negation, consequential",
+        "detail": "Cohen second attribution says 'has eaten with them' although both Hebrew occurrences say בשלא אכל עמהן. Independent corrected excerpt: 'Likewise Rav Nahman said in the name of Rabba bar Avuha: when he had not eaten with them.' First clause correctly has not."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "53b",
+          "segment": 32,
+          "hebrewSha256": "3357b3bf358b68e87ff3de900ba8e8158cab3818d9df78404fd8f9ac1b419804",
+          "englishSha256": "2e88286f2e36680706fa4f1ead0785a6cef9d72dcc04b669e4188f84cc09416a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "53b:32: The cited wording combines scriptural phrases; Cohen references Leviticus 11:44, whereas existing Shakla cites 20:7. Do not claim a single exact verse without handling wording variants.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "53b:32",
+        "type": "scripture clarification",
+        "detail": "The cited wording combines scriptural phrases; Cohen references Leviticus 11:44, whereas existing Shakla cites 20:7. Do not claim a single exact verse without handling wording variants."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54a",
+          "segment": 7,
+          "hebrewSha256": "ce57aef46799f2e42669fe1d50a0e0daabb6be44d16baecf924198c2cc05fa5c",
+          "englishSha256": "83aaba3ea883d37ece3e0c25c6f60857a3f4b264a87785f7c88824392cc2f54f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54a:7–16: Cohen 7 contains introduction to 8; 8 includes beginning of 9; 9 includes 10 opening question; 10 includes 11 opening question; 11 contains entire spring narrative belonging to 12; 12 contains camel episode beginning 13; 13 includes entire baraita belonging to 14 and 15 beginning; 14 contains sea proof belonging 15; 15 contains Jordan proof and 16 question/opening; 16 correctly starts Arnon verse but preceding portions are shifted. Remap as a series; avoid labeling matched pair count as translation alignment.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54a:7–16",
+        "type": "severe cascading segment drift",
+        "detail": "Cohen 7 contains introduction to 8; 8 includes beginning of 9; 9 includes 10 opening question; 10 includes 11 opening question; 11 contains entire spring narrative belonging to 12; 12 contains camel episode beginning 13; 13 includes entire baraita belonging to 14 and 15 beginning; 14 contains sea proof belonging 15; 15 contains Jordan proof and 16 question/opening; 16 correctly starts Arnon verse but preceding portions are shifted. Remap as a series; avoid labeling matched pair count as translation alignment."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54a",
+          "segment": 8,
+          "hebrewSha256": "1f887b9cac8bfa8ac9033f02f86be704479ff09a705c1419a729c866a2cc9453",
+          "englishSha256": "e75c5fd46df040eb32dd2a34cd967082edc890b4fd0dcfa06a2c1d638450682a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54a:8: Both Davidson Hebrew and Cohen have minim; embedded Vilna has Sadducees. Preserve source variant.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54a:8",
+        "type": "edition variant",
+        "detail": "Both Davidson Hebrew and Cohen have minim; embedded Vilna has Sadducees. Preserve source variant."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54a",
+          "segment": 12,
+          "hebrewSha256": "81f1c05c86feb87f9e0405405722b1f901ff1433cfab7d8aad7ae3defa52eea3",
+          "englishSha256": "20496325adc927e55adf00828eb6a98067f6a27ec6ca3cb8bb120e136f849dd2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54a:12: עינא דמיא is water spring; Cohen says well (in preceding segment).",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54a:12",
+        "type": "lexical clarification",
+        "detail": "עינא דמיא is water spring; Cohen says well (in preceding segment)."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54b",
+          "segment": 1,
+          "hebrewSha256": "fc95733e0b05866d1ad0cced386481888cee2ca23524cb9111bc27d36445f9c0",
+          "englishSha256": "db9463d6dbfb8fcf275257df057651060a3d6b84399ebc23e0a585b0ed7825b0"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54b:1: Cohen may imply Et and Vahev sang; Hebrew context Rashi identifies Israel as singing after report.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54b:1",
+        "type": "ambiguous subject",
+        "detail": "Cohen may imply Et and Vahev sang; Hebrew context Rashi identifies Israel as singing after report."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54b",
+          "segment": 7,
+          "hebrewSha256": "be338e034797826828d4b4d48c9dac7a2285ef3c641322382074ba22985dd575",
+          "englishSha256": "037d69fbc4530328ee00bcce24feff440baa6c02491116bb3b8ba70c9b03d18c"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54b:7: Cohen includes bracketed narrative about cushion and sharing Israel's suffering, absent from this Hebrew segment. Keep bracketed supplement separate from literal translation.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54b:7",
+        "type": "unmarked material from other sugya",
+        "detail": "Cohen includes bracketed narrative about cushion and sharing Israel's suffering, absent from this Hebrew segment. Keep bracketed supplement separate from literal translation."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54b",
+          "segment": 8,
+          "hebrewSha256": "e9fc3ad85fe1f09481d351e25f109d35d94574a59170d104a3a9ae0b262fb4b2",
+          "englishSha256": "3a5b63d43eb941ce088c6d315e5c95a950f4a4944899412aa6dcdc81d70c25c3"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54b:8: Cohen shows two [not translated] placeholders for Jericho's wall. Independent draft: 'And the wall of Jericho that was swallowed, as it is written: The wall fell in its place.' Joshua 6:20. Preserve original and add labeled independent rendering.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54b:8",
+        "type": "explicit translation omission",
+        "detail": "Cohen shows two [not translated] placeholders for Jericho's wall. Independent draft: 'And the wall of Jericho that was swallowed, as it is written: The wall fell in its place.' Joshua 6:20. Preserve original and add labeled independent rendering."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "54b",
+          "segment": 17,
+          "hebrewSha256": "55f8ed69a07c04c92acece62bd06e890d1d955d157ccb858d2238c8e4eb4688a",
+          "englishSha256": "2deaaf2bd8aeb8f35ab0ba330ee7ff8ef1b4d7799a9a6bae6c1620db7b1a3bd1"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "54b:17: Cohen citation '(ibid. 5:32)' should point to Psalm 107:32, not 5:32.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "54b:17",
+        "type": "reference typo",
+        "detail": "Cohen citation '(ibid. 5:32)' should point to Psalm 107:32, not 5:32."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "55a",
+          "segment": 4,
+          "hebrewSha256": "667016f7e905c87351de78d4e444aa5892655ea330e82802a2ada079066f306c",
+          "englishSha256": "eda8fd568bcafa08ed8732e359302980f2735a39be9f76911f1b1e9051dcd317"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "55a:4: Rashi glosses morigei behemah as rough, ridged animal flesh broadly, including palate, tongue and other tissue; Cohen narrowly renders palate. Rashi describes crouching/posture in privy, whereas Cohen says strain. Historical medical claims not instruction.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "55a:4",
+        "type": "interpretation variance",
+        "detail": "Rashi glosses morigei behemah as rough, ridged animal flesh broadly, including palate, tongue and other tissue; Cohen narrowly renders palate. Rashi describes crouching/posture in privy, whereas Cohen says strain. Historical medical claims not instruction."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "55a",
+          "segment": 15,
+          "hebrewSha256": "749ce3717f14fe77eeae1711d4e437fe8867def73c32aa40d124d01d2f4d09cb",
+          "englishSha256": "25ac31923f5dd7a6ab3fb06196b39df77dc82caf50a5ddc18edb378e0c8e575f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "55a:15: Cohen's 'any dream without a fast' differs from Rashi's explicit gloss that any dream is preferable to one in which one sees oneself fasting. Existing Shakla wrongly treats Cohen's reading as only one. Corrected draft names Rashi and leaves wording distinction visible.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "55a:15",
+        "type": "substantive alternative interpretation",
+        "detail": "Cohen's 'any dream without a fast' differs from Rashi's explicit gloss that any dream is preferable to one in which one sees oneself fasting. Existing Shakla wrongly treats Cohen's reading as only one. Corrected draft names Rashi and leaves wording distinction visible."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "55b",
+          "segment": 5,
+          "hebrewSha256": "587328930d497bb9b5d2159613584a878f46fc70576e09c1588d2b08fecd3111",
+          "englishSha256": "abb43305ff42a12b147fa12b7fa7e3262256c75fcd6d02201812f1028bd73ae2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "55b:5: Cohen '[not fully translated]' omits second half of Psalm 91:10 and interpretation. Source says: 'And no affliction shall approach your tent'—that one not find his wife in a state of doubtful niddah when returning from a journey. Draft translation not Cohen.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "55b:5",
+        "type": "explicit omission",
+        "detail": "Cohen '[not fully translated]' omits second half of Psalm 91:10 and interpretation. Source says: 'And no affliction shall approach your tent'—that one not find his wife in a state of doubtful niddah when returning from a journey. Draft translation not Cohen."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "55b",
+          "segment": 16,
+          "hebrewSha256": "9edfd5b9fea4ea816b9ede6fd1aee549a2238499b9f8037f77787b788aec8fcd",
+          "englishSha256": "8f6d917de429f5ebe556bf6615e61dc93131e259ca2e0afe72900f27e57bfddb"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "55b:16: Hebrew chain names Rabbi Bizna bar Zavda, Rabbi Akiva, Rabbi Panda, Rav Nahum, Rabbi Birim, Elder Rabbi Bena'a. Cohen transliterates Nahum as R. and Birim as Biryam; preserve variant.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "55b:16",
+        "type": "attribution variant",
+        "detail": "Hebrew chain names Rabbi Bizna bar Zavda, Rabbi Akiva, Rabbi Panda, Rav Nahum, Rabbi Birim, Elder Rabbi Bena'a. Cohen transliterates Nahum as R. and Birim as Biryam; preserve variant."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "55b",
+          "segment": 18,
+          "hebrewSha256": "320082567b07a925e792e186a38ac79bc75d7b4c7c017879efc3623c8722a82a",
+          "englishSha256": "78562a729b3835d058f4e19d0273ad58a33dd7e60748537d64ddb55267f7e90b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "55b:18: Cohen says each was shown dream AND interpretation of the other. Hebrew חֲלוֹמוֹ וּפִתְרוֹן חֲלוֹמוֹ שֶׁל חֲבֵירוֹ means each was shown his own dream and his fellow's dream's interpretation. Independent draft correction in Shakla.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "55b:18",
+        "type": "semantic mismatch",
+        "detail": "Cohen says each was shown dream AND interpretation of the other. Hebrew חֲלוֹמוֹ וּפִתְרוֹן חֲלוֹמוֹ שֶׁל חֲבֵירוֹ means each was shown his own dream and his fellow's dream's interpretation. Independent draft correction in Shakla."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56a",
+          "segment": 3,
+          "hebrewSha256": "0369db598c07a9c2f81d70febe533c231f6be98a6e8db1374fb2038dcafe38c2",
+          "englishSha256": "1ae76bb1562c92936ff17126d824d2c3146b182c2b15b6b527800a34e97db915"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56a:3: Cohen '(ibid. 5:41)' refers to Deuteronomy 28:41, not chapter 5.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56a:3",
+        "type": "scripture typo",
+        "detail": "Cohen '(ibid. 5:41)' refers to Deuteronomy 28:41, not chapter 5."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56a",
+          "segment": 11,
+          "hebrewSha256": "18ccbcd8bf8999f58da541c8a23baa7747868fb65c791eba0ea1f7292a4cf886",
+          "englishSha256": "e5180af536b75614fb3b03ee0dde87e500266a13d4f265ecd2d0fccb0d5a8e25"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56a:11: Cohen renders merchandise sweet as dates; Rashi explicitly interprets 'sweet' as inexpensive merchandise, the unfavorable result for Rava.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56a:11",
+        "type": "interpretation omitted",
+        "detail": "Cohen renders merchandise sweet as dates; Rashi explicitly interprets 'sweet' as inexpensive merchandise, the unfavorable result for Rava."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56a",
+          "segment": 14,
+          "hebrewSha256": "6b13dbfd7f282ecb8bcb8256e62f8de5a9f195e2c0fa4d68cf1154015e8c6cb5",
+          "englishSha256": "3b54151a36e1e9485209ff415eee4f18099aa6512b9bb3370a401aba107566a5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56a:14: Cohen erasure of vav could imply defective tefillin; Rashi says the required spelling was defective (חמר), and a scribe had first written an extra vav and then erased it.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56a:14",
+        "type": "interpretation clarification",
+        "detail": "Cohen erasure of vav could imply defective tefillin; Rashi says the required spelling was defective (חמר), and a scribe had first written an extra vav and then erased it."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56a",
+          "segment": 16,
+          "hebrewSha256": "d9f38f83995779a1e0678524fd8200a64715103d143e7e51faf259fe00d47592",
+          "englishSha256": "6343562bdfb95079ec655bf041c72e5121222a98df4c629269368befb04ada0b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56a:16–17: Cohen 16 includes beginning of boat narrative, which belongs to Hebrew 17.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56a:16–17",
+        "type": "boundary drift",
+        "detail": "Cohen 16 includes beginning of boat narrative, which belongs to Hebrew 17."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56a",
+          "segment": 19,
+          "hebrewSha256": "37b42c2d792aeb5e10151f6283c75dbe0f5cebd93022bb3d7aa5e268339cbf22",
+          "englishSha256": "67ac6f8bb37574b03b606f8dd222d7e908548a52c287e397c5473ba827080340"
+        },
+        {
+          "daf": "56b",
+          "segment": 1,
+          "hebrewSha256": "4ebed459a98ca02a780460ae1c19dfd0e0cd8e63a946513a6bc5edc66f06ba18",
+          "englishSha256": "ec4069060ce50babdbb8046921c23d143812798853211e0dee4c37319e423940"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56a:19–56b:1: Cohen completes king's garments clause at end of 56a:19 though Hebrew continues into 56b:1. Cohen 'he said to him' obscures plural court speakers אמרי ליה, and bracketed 'which I refused thee' adds unsupported personal speaker. Independent source reading: 'They said to him: Because of your coin, the royal silks were ruined.' No need change historical edition.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56a:19–56b:1",
+        "type": "boundary and speaker ambiguity",
+        "detail": "Cohen completes king's garments clause at end of 56a:19 though Hebrew continues into 56b:1. Cohen 'he said to him' obscures plural court speakers אמרי ליה, and bracketed 'which I refused thee' adds unsupported personal speaker. Independent source reading: 'They said to him: Because of your coin, the royal silks were ruined.' No need change historical edition."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56b",
+          "segment": 2,
+          "hebrewSha256": "81fc1ca42fac08f951bef0ad0c9be5673036e1d369da67ad54d6bcda3734bd3e",
+          "englishSha256": "7277469e47310fcebdbf70f580d856cc06957a471ebbbdd6b743f8357c343913"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56b:2: Cohen renders gedudei Romi as Roman nobles; literal is Roman troops/groups. Keep uncertain interpretation rather than imply unrelated political rank.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56b:2",
+        "type": "lexical nuance",
+        "detail": "Cohen renders gedudei Romi as Roman nobles; literal is Roman troops/groups. Keep uncertain interpretation rather than imply unrelated political rank."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56b",
+          "segment": 4,
+          "hebrewSha256": "57e8cc2291a7d28988723c3937dc5abd71f98693e46cb01bcdc5ee563069557e",
+          "englishSha256": "c5a4c95cb3fc590751525e8c5199af8aa706fc0404aab2190aedb50b48f5a4ba"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56b:4: Aligned Hebrew and Cohen say min; embedded Vilna reads Sadducee. Preserve.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56b:4",
+        "type": "edition variant",
+        "detail": "Aligned Hebrew and Cohen say min; embedded Vilna reads Sadducee. Preserve."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "56b",
+          "segment": 16,
+          "hebrewSha256": "52d61a4d5bd87cebc47fb2eab8dde77499c3848a6bdf8132a373c5b3277ae780",
+          "englishSha256": "c42569f92f7bb5ddbf885f1478ae9a80e4cc9615932c6f2da8b9ef0e5347784a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "56b:16–17: Cohen 16 includes introductory objection belonging to segment 17.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "56b:16–17",
+        "type": "minor boundary drift",
+        "detail": "Cohen 16 includes introductory objection belonging to segment 17."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
