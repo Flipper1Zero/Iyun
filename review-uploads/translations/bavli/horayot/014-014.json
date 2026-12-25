@@ -1,0 +1,44 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "d60ce2f7538d1a8c929ea8e4e4c6723b844054b87a5fcf8b12a079a2cf048b26",
+      "proposedDraftSha256": "14800f49ad76a0061ac84a68a263760948813df9c9f410dee10e593aeef1f44a",
+      "textHash": "da1a4653",
+      "reconstructedSourceSha256": "9b528b7a4f0ebf97952a36664370cf7eccf239eb4651e5028c29633434f24c5b",
+      "words": 217,
+      "rangeCount": 21,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All six pairs plus the colophon and preceding 13b narrative checked. Corrected initial source attribution, contesting authority, distinction of indirect attribution, who sent to western sages, humility and unresolved question.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Horayot 14a, final merged Hebrew leaf; g209–g216",
+        "source": "הדרן עלך כהן משיח וסליקא לה מסכת הוריות",
+        "translationDraft": "We shall return to you, Anointed Priest; tractate Horayot is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "db45a56484c4f2629642a6af7d741fb59da207c21e2aa993b9b381edc76fabfa"
+      }
+    }
+  }
+}
