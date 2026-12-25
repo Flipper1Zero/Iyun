@@ -1,0 +1,318 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1320000de9ba5f49e2141df89d3c6f5015c5850f89a2a9edb8ff8d1107e15f68",
+      "proposedDraftSha256": "8c4223cebeec4261dd68da5b02b4f029a2de76c0898b25bd4dd447b6a66a9fa1",
+      "textHash": "97642407",
+      "reconstructedSourceSha256": "10cce7a8dad6ed657dddfa55280979f21348e557d1318ddfcd042a1de9f67094",
+      "words": 481,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 28 pairs reviewed; homiletic alternative readings, area versus well footprint, rejected tannaitic inference, square versus narrow well, contrasting road cases and non-endorsement by Rabbi Yohanan.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "area-dimension",
+          "status": "draft-correction",
+          "heAnchor": "בור בית סאתים אבית סאתים",
+          "before": "the length of two beit se’a by the width of two beit se’a",
+          "after": "a square with a total area of two beit se’a",
+          "heSha256": "8f48f0b14dec157f33045bd639ad50ca8c21a862ac7c9a2fd4acff308f5583cd",
+          "enSha256": "b3acf724c551f7dd91b62d921d7c0e36251858c3d68aee849785ee6112df5725",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 26,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "שם ארבע מחיצות",
+          "before": "on all four sides side",
+          "after": "on all four sides",
+          "heSha256": "7719888c24ba98c7885d3c10af27dc5a167e09e3dd5702b20533b263dbb167fa",
+          "enSha256": "6362fd5e61adc6a0f22111e922fedee4188e6bb3781d6fc26e4cba770eb3d8fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d097db286ec9a3df1aac475b09d28bc3d5951f52c0eff75923923ab3741d98b7",
+      "proposedDraftSha256": "79649dc759e860cd1527b6a734a4350f8d425562b1f5affc3f1a0ad74c06b596",
+      "textHash": "dd897e7a",
+      "reconstructedSourceSha256": "e4645b98af40fc1e0a4d1e8680d9a27287fd413c92a3f4e2e3e1596a64aec526",
+      "words": 379,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs reviewed. Natural borders reductio versus particular slope statement, Rabbi Yehuda-specific dilemma and three opposed proofs, responses distinguishing ritual impurity and Joshua’s land designation, private/public and spring/collected-water grid.",
+      "translationIssues": []
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7132d48a65e9d84e02735d84721accd30519aa9954ecd53bd889867e99ead655",
+      "proposedDraftSha256": "2edf778e583cc0208c50c5a0161303978ffe8e8bb6474b20220390c21bb4e78e",
+      "textHash": "bf970c4e",
+      "reconstructedSourceSha256": "a8c8ddd31e60e9fcd6e389b60db36b73db39bd9410bbb9456ac9eca71929b11d",
+      "words": 287,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: two necessary restrictions on boards, dwelling markers and shape rules, Elai’s three reports and uncertainty, distinction between same-topic and different-topic interruptions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "הלכה כרבי יהודה בן בבא",
+          "before": "may only be set arranged",
+          "after": "may be set up only",
+          "heSha256": "2e61ad5153f0b4384b50fc2c11fa9aac11d5c13bb08cd9f45eb963c5f32c79ae",
+          "enSha256": "3484bacc1fd047001b4fe80124dc21cb8b51c075ca38ac2d78a88ca66ccb9f71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "name-spelling-variant",
+          "status": "note-not-correction",
+          "heEvidence": "שמעתי מרבי אלעזר",
+          "proposedNote": "The current Hebrew vocalizes Elazar while English identifies Eliezer, consistent with the adjoining Mishnah’s report. Retain explicit variant rather than silently changing either witness.",
+          "heSha256": "db75687c5711da69a25b5ef880aea50ffb5c431146a679637efda4c81d7bb48e",
+          "enSha256": "888cd12b5a78607b8a3cea154c3fbcea08a75284f9579eee00d6a6cebf89a544",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db545ae301d24e6b8f29cf64d8ff113767cf53715146891c29dc570f325df65c",
+      "proposedDraftSha256": "dd47334cfa65fee2622d407b854682315d36b90c129260ca2f7579dfb5616847",
+      "textHash": "133dd531",
+      "reconstructedSourceSha256": "57debda47d00150609d7e1caeb529d331bd1c698ae19f5414dc31711a04c0b67",
+      "words": 251,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs reviewed: small area discrepancy, Tabernacle geometry and plain meaning, reconciliation of Rabbi Eliezer’s ratio, two complementary leniencies, crops versus trees, tentative Rabbi Shimon identification and dangling objection.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "logical-context",
+          "status": "draft-correction",
+          "heAnchor": "איתמר",
+          "before": "the amora’im disagreed on the following matter",
+          "after": "two complementary legal reports were transmitted",
+          "heSha256": "cf4805dc42d1645c9f970fd0ecda4fa9db1a0b03bd31adbb56c818a15a5d82d2",
+          "enSha256": "5ee793c7b407d93e86215ddd88da97032e3f799c484573958fefbc447c23b2e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "commentary-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "ריבועא דריבעוה רבנן",
+          "proposedNote": "The precise geometric meaning is not explicit in the base text; the diagonal explanation is expressly a traditional commentary’s interpretation.",
+          "heSha256": "3b839384a180721c7469092c1052c613f50799c59a1aa52324c31630242f1036",
+          "enSha256": "59284fd53322874e916316a50e3701ece0ce472714e7d04c7bcc086dd71a26bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55d253f219f895c0df3d490033b57b0ce91a3d32aa1ad8550d6d75d70da7682e",
+      "proposedDraftSha256": "87942bbdc33a3b4064bcf7ca8d6658f44a1dd31c3d942f01d823c516ebeeeacb",
+      "textHash": "edc0ae9e",
+      "reconstructedSourceSha256": "49e1b640a58cbc88cf59d433732b57473903a8daf3ebc9693206faed41eb7ae5",
+      "words": 326,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs reviewed. Majority objection, alternative minority rulings with exact boundary, tree arrangements, successive repair analogy and proper units, opening-before-enclosing, initial water proposal and correction.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "measurement-unit",
+          "status": "draft-correction",
+          "heAnchor": "עד שהשלימו ליותר מעשר",
+          "before": "more than ten meters",
+          "after": "more than ten cubits",
+          "heSha256": "6b21c3f07092841435276823b0c9208a31d7cf5a93fe4cdac2bebca43750c60a",
+          "enSha256": "0672c4f5c3afcd616aa361694ff074e1ed28a8b9c038d38e12e50939f31e1c13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "דאית ביה בי דרי",
+          "proposedNote": "The final gloss in all cases is bounded by the already stated requirement that the entrance precede enclosure; it does not reverse that requirement.",
+          "heSha256": "6e0e799d6e61cae8c16b88b95882a061a0733a1ec2a8a7cb94269a6bc113cdfd",
+          "enSha256": "a7c47ef84b503737a759bfac4fcfbfe711458598cb8c83c892abf0bd7dafce47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9673bbde0f27f52bac05a27b4a273913de05faeaf4bc266e11e889bb41d0a178",
+      "proposedDraftSha256": "ce281d0839c566ebda2d4a0e35f470e41956ed7cc90871e1dd6d90b9dbe13b0b",
+      "textHash": "0237247a",
+      "reconstructedSourceSha256": "a3eeb3af329184d78189ae286280124d4b7f3d4d0ef804149c17f83ff377fe32",
+      "words": 155,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs examined: usability and rejected depth-area limit, Pum Nahara layout, three alternative partition sites and their objections, final side post and cross-domain dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "דחזיין לתשמישתא",
+          "proposedNote": "The source requires fitness for use; drinking is the translation’s explanatory interpretation, not an expressly named use in this line.",
+          "heSha256": "eb1851c0ed9150fc8ffdaa3b7b3153e5528d228a368125351444ba2bf8d22373",
+          "enSha256": "dcc116ef0d04ca33e989f8de7a347bb4c568078dd91842beb505ab9111118802",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5c46e3bfd03d3a3b2ad377d99cdcfe211d9f44b32f531f8b4181c58739cd4dbd",
+      "proposedDraftSha256": "fc1276361c5a54f609a259fdede8efc3bfde743e7a70051c0d0eadfc014c271c",
+      "textHash": "6ddccb1c",
+      "reconstructedSourceSha256": "656b9a5b696c27e7f51df935d100ff5a5f70ffe8d1dc7631b7d1953e333ff1cb",
+      "words": 428,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 26 pairs reviewed: empty vs resident yard, area-reducing pillar and exact lavud thresholds, inner walls/plaster/mounds, Shabbat and ancient possession law distinction, sinking walls and accidental/intentional difference, three-seah roofing and veranda analogy.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "boundary-clarity",
+          "status": "draft-correction",
+          "heAnchor": "משלשה ועד ארבעה",
+          "before": "between three to four handbreadths wide",
+          "after": "at least three but less than four handbreadths wide",
+          "heSha256": "aecc9a6f039f886cf8a53b49000c085118f34dd0f20be5259343812019af3940",
+          "enSha256": "cd40dd200406e3e3d66a17d16077ff18fcfb25463c23680ba9e2c60adb129f3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "boundary-clarity",
+          "status": "draft-correction",
+          "heAnchor": "משלשה ועד ארבעה",
+          "before": "between three to four handbreadths",
+          "after": "at least three but less than four handbreadths",
+          "heSha256": "aeeda1881cf10b3faf05feab4032494270bc2e2135318b6beedd3dfcba1aa337",
+          "enSha256": "f9a54f763d03e74c7d17180cf4127ec5d296815a48437b08688115e154f6c2e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "category": "structure-label",
+          "status": "draft-correction",
+          "heAnchor": "אכסדרה בבקעה",
+          "before": "an enclosed veranda",
+          "after": "a roofed portico",
+          "heSha256": "0c6680dab9716841602f9d8c26f53cf54cb49bafa223c1ed4b2bf97efe6f1b1e",
+          "enSha256": "3e8d90b8819b9caca151828290fe7ed70a014c54f1c06b5df91605f8d79c5247",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a5a13fc8adbe1609de950181c2991ab80c29427b58881a30cd19d09352616707",
+      "proposedDraftSha256": "30d9a8a38a8553efdd913c5689030bdbfdcc7d6cc41a4e586470877180266a91",
+      "textHash": "cc04d04a",
+      "reconstructedSourceSha256": "e00855ae451e9352c93c0349af38840925813150794192c76c4281171de67485",
+      "words": 141,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eleven pairs reviewed. Slanted versus flat roof, new wall footprint and size limit, failed remnant-wall rationale, intended purpose of a house’s inner wall, Exilarch’s pavilion and less-than-three reed spacing; unfinished action continues.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "minor-editorial-punctuation",
+          "status": "draft-correction",
+          "heAnchor": "וכי אויר המותר לו אוסרו",
+          "before": "render the karpef, prohibited?",
+          "after": "render the karpef prohibited?",
+          "heSha256": "b729e36bed62b1c572e1fa108924eff8bfd6b9bcf8ac470b39628b658772d1f5",
+          "enSha256": "c58bed719ac868c0d914e9d3ef674339decbf3ede83ee861566af43f1e1703e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "כמאן כרבי שמעון",
+          "proposedNote": "The cross-domain allowance under Rabbi Shimon is limited to utensils that began Shabbat outdoors, as specified on 23b.",
+          "heSha256": "6f21a8160076ba5e8c03a69d03085fdeeb817a161a7fc383c81e4e2dec20c86c",
+          "enSha256": "57e56c9ed5c0780ebebcc04775fbde72739adca26f6b00db92364b798f78e9fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
