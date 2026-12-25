@@ -1,0 +1,410 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "c7f93cec1e814f5b5cc1e06442db3dd91ef9a6688bde0e777918dc2591982b24",
+      "proposedDraftSha256": "d729bb33e606cd90ad79aca88ea27922a1dd3f9c9df3f4549bd6699708083a98",
+      "textHash": "836ecb7e",
+      "reconstructedSourceSha256": "4459701bcab64e6a28e9977be39aee31ccc53e707ed083fc9a6f00989230be13",
+      "words": 158,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 7 pairs: permanent and temporary blemishes, pit case and suffering, wording challenge, successive hypothetical distinctions, Rabbi Yehuda HaNasi and Rabbi Shimon ben Menasya.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "בכור תם שנפל לבור",
+          "proposedNote": "The baraita speaks of an unblemished firstborn falling into a pit; the permanent blemish and timing matter, and the following page distinguishes the three cases.",
+          "heSha256": "d270d58a362e66b6f9b601e69c9678794968315686cc3dee42be36f50dffb048",
+          "enSha256": "cb516d4d94c98a65ca3d521f221090ea927b3a59e9136d2bd2fab47bdd136795",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "והא מוקצה הוא",
+          "proposedNote": "The concern here is initial preparedness, not whether a firstborn with permanent blemish is inherently prohibited.",
+          "heSha256": "ff39a7421e00b0627f71e65b914f0aef61cadfdbfc25a5556e74c94929536dd8",
+          "enSha256": "7f1d328b54445e9579aa9b8b6571691dde4fac9e36b13ecf8f4c27a51e2345b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1afd71da1a8c7b0497ee479e4a9e3cfcd99f163085f02e06afeda05bee0710a2",
+      "proposedDraftSha256": "d3ad22fee4b4b46cfdab815098f9f91be3857bf9e4d07de563f4aee6e77a432e",
+      "textHash": "8528c14a",
+      "reconstructedSourceSha256": "c3021e7acf6ef07615b6bb2246e9e8c63448c058d10b5e0b660c762dd7312b81",
+      "words": 431,
+      "rangeCount": 30,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: three blemish classes, conflicting baraita and exact wording, alternate reports of Rava about intermittent muktze, fruit qualifications, beans and lentils example.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "אדא בר אוכמי היא דמשבש ותני",
+          "proposedNote": "The Gemara attributes the conflicting earlier baraita to an inaccurate transmission; do not infer a general judgment about all his teachings.",
+          "heSha256": "8e399a66aa7cf79c28bc76add9360ec0fd7932627787d230d3e33248a39fbbe4",
+          "enSha256": "1936b014071185cebfe8607be9869cafb56427bca0c38f48cbd329547f091882",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "logical-scope",
+          "status": "draft-correction",
+          "heAnchor": "אי דאחזי בין השמשות אחזי",
+          "before": "it would then be fit for the entire Shabbat",
+          "after": "if it remains fit there is no question about its permitted status",
+          "heSha256": "0f6ce6a7d87d32bf5fb03e53a54be0bfb78dbdb2b6b77cce6b34f897c8de4e6e",
+          "enSha256": "300b36327c4c6c0504096a6d55d67119b88b04d075b8033cf1d77015403beeaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "lexical-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שזה מן המוכן",
+          "before": "among the animals prepared before the Festival for use on the Festival",
+          "after": "in the category of prepared animals for use on the Festival",
+          "heSha256": "b563f29df7cea4383c1195f26e048657f3daa4debefcccdc82102df46fd05449",
+          "enSha256": "935a324bce94dfa5671685a4ba6b4f8210ea9c1dcf610770cade50d446d029bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c8ff3dfcbe004737586633f524b86edf99efda02ecdde542b5c4c3a76d0f392",
+      "proposedDraftSha256": "de1ddd13a6317dd87ac61b1c1a3cfc3ff9a0f062374f45b80fc98bca5e6470ec",
+      "textHash": "aeb99420",
+      "reconstructedSourceSha256": "d5d662a8bcfec7929a903d5676d63ca630751801fc5ea5dc32067bcd81104d35",
+      "words": 363,
+      "rangeCount": 28,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: cooking versus natural readiness, firstborn examination reports, Rabbi Zeira’s qualified position, historical attribution, penalty rather than inspection analogy, actual practice.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "גמר בשולייהו חזו להו",
+          "before": "This demonstrates that",
+          "after": "This is offered as a proof that",
+          "heSha256": "54feb38c063eb8bef86274ff7c77c78f6ed672a1cf230928d7eda78500e01b74",
+          "enSha256": "b536553c0eff9ef43199a7e43d87265eb930f81af6d6818c444f23305414c942",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "ולטעמיך",
+          "before": "This demonstrates that",
+          "after": "Abaye challenges the premise by noting that",
+          "heSha256": "9a9ecd8a2ca608cb22ed06aea94792d5d803e7a6716ad29100907b55a8f1ae65",
+          "enSha256": "509e2497aaf38fabee78507a17d1b2631891723acb7278f15f67bac1de6eb5b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-interpolation",
+          "status": "note-not-correction",
+          "heEvidence": "הוה ליה ההוא בוכרא",
+          "proposedNote": "The source does not explicitly mention the household guests or plans to serve them; that is contextual expansion.",
+          "heSha256": "bdd911089fb41b830969a00006d6199169d750a3d0fbc1995b2c889347f8aeb8",
+          "enSha256": "631e8830f03868b3591e53b417b5a84de5511ff032ab2bf0784a189d603ee694",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "ומינה",
+          "proposedNote": "The inference equating inspection to judgment is challenged by Abaye, who explains Rabbi Meir as a penalty ruling.",
+          "heSha256": "3cc9cba0494825db968b81b18abf6dcf55f2c6ddbc788da60e1a9a28d7c2124a",
+          "enSha256": "8265b428f39bbedeb5a86bba06116e0cdc4c0c9f38e8696a8eab473a07734225",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4423cc95639a18cdfad5df1529e41b4edb51beda90233b177cef9ac40f55ffd3",
+      "proposedDraftSha256": "68f9a1810aefcf358f83d89a167f0d8092c72dae3b3d6bc721d151bbbd4859ae",
+      "textHash": "f56c57ad",
+      "reconstructedSourceSha256": "b2917a0d7ff718021f0e5b3eeec8c47aff822787797d19ef8311a7ab0d163774",
+      "words": 350,
+      "rangeCount": 25,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: prior visual inspection, source for prohibiting caused blemishes, impure challah and animal sacred status, alternate Rava reports and endangered animal, price-free portions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "witness-label",
+          "status": "draft-correction",
+          "heAnchor": "רבי שמעון",
+          "before": "The baraita, on the other hand",
+          "after": "The cited Mishna from Shabbat, on the other hand",
+          "heSha256": "6aa1bea0aa49c0f06373df66ae7284cfb4fd092e94ae21cd4e2e168739e6dea7",
+          "enSha256": "560ffdc6b6e293716ccfa71a5b0d4ebbac0311204583cdd0eee5c94ed5ba19ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "במסוכנת ודברי הכל",
+          "proposedNote": "The resolution concerns an endangered animal already contemplated for use; the sacred animal remains unavailable for benefit.",
+          "heSha256": "ff3edab700b6d2895292c468a991e2fcc52c92d36bea7b472e7a963d43213dce",
+          "enSha256": "f1a8c3725a9e0f3903143ee42bc9915efe0a9bf6f12e5727be51b4092576bb65",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7a99d7e994f1d67b597e53e003cd25fe4fcc2c830591f751e3450589285dd588",
+      "proposedDraftSha256": "8337845d64fea56a9f6d9f0cf8b82dd0947a502ad61e79c67c2a975bf67eaccc",
+      "textHash": "436bdf04",
+      "reconstructedSourceSha256": "973db9efe0bad46563ab8817b9397c2e2135e1e16c1a28680b93d93d74ce33aa",
+      "words": 448,
+      "rangeCount": 26,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs: weighing and expert estimation, marks, Rabbi Yehoshua and rejected analogy, corrected pairing, four sharpening transmissions, auxiliary food preparation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "physical-claim",
+          "status": "draft-correction",
+          "heAnchor": "לשקול בשר במים",
+          "before": "this procedure enables the butcher to determine the precise weight of the meat",
+          "after": "this was used to estimate the meat’s weight commercially",
+          "heSha256": "f03f32446dba117eddfff148624c0d7ee6a308fc21083cd7dba88b47ea42477f",
+          "enSha256": "49e7d9c6785379042592021c97861a25999ad14e70f190122ef4ce804d48ad08",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "משיאה על גבי חברתה",
+          "before": "thereby sharpening the blade",
+          "after": "a practice whose permitted purpose is discussed in the following Gemara",
+          "heSha256": "0222af286dcf5f0e758da047af1504efc5be8c818d048d35e63fce9b652b951c",
+          "enSha256": "c57128179f1ef66343665eee3344fdb63cc57d9939c50c1d08b727b925a669f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "לא שנו אלא במשחזת של אבן",
+          "proposedNote": "This is one of four reported formulations, not an unconditional final ruling.",
+          "heSha256": "e5fd52c9725f0cc7ff8ed38c7521da24e3536e9baf0924ab7eb2724254fa38c0",
+          "enSha256": "58a093e1157b3ae0156a008a69099dcfec936dcb41552d2e7d05e0c978ce08c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "34a9185e44c4135fe60c293ea3aefbc7033ed5d12441116362c9e9fd3850c39d",
+      "proposedDraftSha256": "53fa43d0670ca0bd5cd68f3ab972a615fb34045070416de48a0957b4e515a151",
+      "textHash": "a49cc0d5",
+      "reconstructedSourceSha256": "1a38423fb1af98b36c8b975c5188040e3b1d2dad6bb104c11e20b7030438ea9b",
+      "words": 318,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: named narrators and private ruling, knife inspection, damage distinctions, two verse readings, skewer safety, attribution mnemonic, price-free commerce.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מידי דהוה אקוץ ברשות הרבים",
+          "proposedNote": "Ravina’s analogy concerns preventing injury; contextual details of moving a thorn are not words stated here.",
+          "heSha256": "ffc967969dffbdc28f7812ae2eb38be5923e200f1906db11cc6eeae30cacad20",
+          "enSha256": "7ad7f878ada1c68ebd1db0ab131957943fd82cde88c6a89b74f49c25940a30ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "שפוד שפחות וגומות רב מלכיו",
+          "before": "but no longer has an olive-bulk of meat on it",
+          "after": "and moving it out of the way",
+          "heSha256": "0bcc85ebcc145d6f708d54d1a5882737bfd11fae4476f80753f31608a2ff6231",
+          "enSha256": "d74b3847672c42b93fd21dc49fbf247d4d9b8705a855c733981616d89e938021",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "בלורית אפר מקלה וגבינה",
+          "proposedNote": "These are three cited legal-topic labels; expanded examples concern distinct passages and historic circumstances.",
+          "heSha256": "975c28d21b9fb44db4e7b867f490f45b5dafde940ba2a67a75c6486f45cd18a1",
+          "enSha256": "fb8420fcdb5a1f8189b501a670024936478d856d1c02a105906013c5c2836f67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba6c9a32c1aced4a2a56c590235f46e94974574b19c74389562646a5a6be108f",
+      "proposedDraftSha256": "785bceb7c2414e14a1a8aa71ecb92a1a3626a6e8b5d542bdcb389d29076fa417",
+      "textHash": "aa4162a6",
+      "reconstructedSourceSha256": "4c226e952a4c873dec0644a8c689789e2fb874f89f868be53cf287cdb991e061",
+      "words": 436,
+      "rangeCount": 35,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: local portions, two interpretations of measuring, related contradictory positions and resolutions, careful grocers, communal good, barley scoop and spices, flour for challah.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "בשאינו עומד למדה",
+          "before": "a vessel that cannot be used for measuring on a regular basis at all",
+          "after": "a vessel that is not intended for measuring",
+          "heSha256": "c18d82fadba47e2ca90f864f714510709fe8efb43c33f983d8b59cb9fe3be3bd",
+          "enSha256": "846817a541fcd8b47ff8db3c61e2d9571c91cc707415b3f2ea16b0c19e4f5edc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הכא לא קא עביד כדעבדין בחול",
+          "before": "as the vessel is not a measuring utensil",
+          "after": "since filling the vessel does not resemble ordinary weekday measuring",
+          "heSha256": "4f4c50fe7959afbbc27811938a515f702b50f42c5fcd831e635708cd5c961963",
+          "enSha256": "2dbcfcdc10f8806265d6a085a6b3a8e6472909cb47449291597ab5306728e108",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "ethical-scope",
+          "status": "draft-correction",
+          "heAnchor": "יעשה בהם צרכי רבים",
+          "before": "thereby repaying all of the Jewish people",
+          "after": "so that the unidentified victim may share in the public benefit",
+          "heSha256": "3b910d39b6302b9d04fffc32f017ab519893e54b39fc8d4504471e1bb3695d56",
+          "enSha256": "d658491d279b1f1d17060b19a9504c2be116a9fab04bf7a8944d2e2d55b61fc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "257eff71c312a84f1af6ad124c6e43968024a16d8e97b702c6a203d2a4168548",
+      "proposedDraftSha256": "691045a95b33d78ac209dead5424d56c78edd1a8b49a6ea40a12569d82f5e154",
+      "textHash": "ceaf1114",
+      "reconstructedSourceSha256": "78dc6ea64ae86b73d23b57564d9a0f3e0c4256a1912b9a69f9270618a38a8045",
+      "words": 274,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 paired entries and chapter colophon: flour re-sifting, removed pebble, two household precedents and local practice, regular sellers and counts versus price or measure, new chapter carrying rules.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "precision",
+          "status": "draft-correction",
+          "heAnchor": "סכום מדה",
+          "before": "provided that he does not mention any measure",
+          "after": "provided he does not state the aggregate measure",
+          "heSha256": "f5125da8771a8fb2ec7eb9ed46babb67930ebbc094d9d5e210ad332c3243a76c",
+          "enSha256": "c95367b3eea6682a4b22eb55ca5fcb8242cff776dec575240ad0dec273b7068e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "אגבא דפתורא",
+          "proposedNote": "The two anecdotes concern different sifting methods; the second does not establish that the first is the exclusively correct practice.",
+          "heSha256": "3486db58c5083515dc583adfee3b3a95b8bcea0be93dfada805ca794a3fe547a",
+          "enSha256": "dc5ac80acf6e98d15d3be589182fe8aa29259f586848330ec103ffd1b78da708",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Beitzah 29b chapter colophon g239–g242",
+        "source": "הדרן עלך אין צדין",
+        "translationDraft": "We shall return to you, chapter Ein Tzadin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "74d19b100e4c5c1af9780c1be61ea016f3e976addd15abac74eed5ea0bcc059b"
+      }
+    }
+  }
+}
