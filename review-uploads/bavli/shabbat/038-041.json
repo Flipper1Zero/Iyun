@@ -1,6 +1,7 @@
 {
   "dapim": {
     "38a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "question",
@@ -9,108 +10,133 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Hiyya bar Abba first gives no answer.",
-          "end": "g13",
+          "en": "Rabbi Hiyya bar Abba remains silent and gives no immediate answer.",
+          "end": "g12",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Hiyya bar Abba publicly distinguishes unwitting and intentional active cooking, adding an ambiguous “no difference” for the forgetting question.",
+          "en": "The next day Rabbi Hiyya bar Abba publicly teaches that food cooked unwittingly on Shabbat may be eaten, but intentionally cooked food may not, adding that there is no difference.",
           "end": "g25",
-          "start": "g14"
+          "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What does “no difference” mean?",
           "end": "g27",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabba and Rav Yosef read it leniently: leaving a pot requires no act on Shabbat, so even deliberate leaving is allowed.",
+          "en": "Rabba and Rav Yosef explain the additional phrase leniently: deliberate active cooking forbids eating; leaving a pot before Shabbat is not itself an act on Shabbat, so the food may be eaten even if deliberately left. This addresses eating after the fact, not initial permission.",
           "end": "g50",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman bar Yitzhak reads him stringently: the forgotten pot is penalized even if genuinely forgotten, because of the possibility of pretense.",
+          "en": "Rav Nahman bar Yitzhak explains it stringently: active unwitting cooking allows eating, but because intentional leaving can be falsely called forgetting, the Sages penalize even a genuinely forgotten pot.",
           "end": "g71",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The baraita distinguishes unwitting and intentional leaving for unfinished food. For fully prepared food Rabbi Meir allows both, while Rabbi Yehuda distinguishes water that gets worse from food that improves.",
-          "end": "g147",
+          "en": "Rabbi Meir’s baraita allows eating unfinished food left unintentionally but not deliberately; fully cooked food and fully heated water may be eaten whether left unwittingly or deliberately.",
+          "end": "g111",
           "start": "g72"
         },
         {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rabbi Yehuda permits fully heated water because prolonged heating worsens it, but forbids food improved by reduction, such as cabbage, beans and minced meat; food worsened by reduction is permitted.",
+          "end": "g147",
+          "start": "g112"
+        },
+        {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rav Nahman can place the baraita before a later decree against claiming to have forgotten.",
           "end": "g167",
           "start": "g148"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The lenient reading of Rabba and Rav Yosef conflicts with the baraita either before or after that decree.",
+          "en": "The baraita contradicts Rabba and Rav Yosef’s eating allowance for intentional leaving before the decree, or even unwitting leaving afterward. The difficulty is left standing.",
           "end": "g185",
           "start": "g168"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Yehuda bar Shmuel cites Rabbi Abba citing Rav Kahana citing Rav: claims of forgetting led the Sages to penalize even a forgotten pot.",
+          "en": "Rav Yehuda bar Shmuel cites Rabbi Abba, Rav Kahana and Rav: initially accidental leaving was treated like unwitting cooking. When people intentionally left pots and claimed forgetfulness, the Sages penalized even the forgotten pot.",
           "end": "g221",
           "start": "g186"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How can Rabbi Meir’s and Rabbi Yehuda’s reports here fit their earlier stove rulings?",
           "end": "g231",
           "start": "g222"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Meir’s two rulings concern initial permission versus food already left.",
+          "en": "Rabbi Meir’s earlier restriction governs leaving food initially; his current leniency governs eating food already left.",
           "end": "g240",
           "start": "g232"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabbi Yehuda’s rulings concern covered versus uncovered coals.",
+          "en": "Rabbi Yehuda’s earlier permission concerns a swept or covered stove; his current restriction concerns an untreated stove.",
           "end": "g254",
           "start": "g241"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "If someone violated the rule and left a pot, did the Sages penalize the food?",
           "end": "g264",
           "start": "g255"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Shmuel bar Natan cites Rabbi Hanina’s account of Rabbi Yosei in Tzippori not forbidding the water but prohibiting the shriveled eggs.",
+          "en": "Shmuel bar Natan cites Rabbi Hanina: Rabbi Yosei found hot water left on a stove in Tzippori and did not forbid it, but forbade eggs left to shrivel on a stove.",
           "end": "g292",
           "start": "g265"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Was the prohibition for that very Shabbat?",
           "end": "g296",
           "start": "g293"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "The report can refer to a prohibition on leaving eggs the next Shabbat, so it does not establish a penalty for the same Shabbat.",
           "end": "g299",
           "start": "g297"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Does the distinction mean shriveled eggs improve with more cooking?",
           "end": "g306",
           "start": "g300"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Yes: a story recalls eating many very shriveled eggs served to sages.",
           "end": "g327",
@@ -123,270 +149,313 @@
           "start": "g328"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "2ea09b83",
-      "version": 2
+      "version": 4
     },
     "38b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Sheshet says the permitted return applies even on Shabbat itself.",
+          "en": "Rav Sheshet says the permitted return is even on Shabbat, and Rabbi Oshaya agrees.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rabbi Oshaya recalls returning a hot kettle after serving Rabbi Hiyya, without objection.",
+          "en": "Rabbi Oshaya recalls bringing a hot kettle from a lower story to Rabbi Hiyya HaGadol, pouring him a cup and returning the kettle without objection.",
           "end": "g39",
           "start": "g11"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Zerika cites Rabbi Abba citing Rabbi Tadai: a removed pot can return only while still held and not after it is set on the ground.",
           "end": "g55",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabbi Ami says Rabbi Tadai followed a personal stringency.",
           "end": "g63",
           "start": "g56"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Ami counters with Rabbi Hiyya’s report of Rabbi Yohanan: it may return even after setting it down.",
           "end": "g75",
           "start": "g64"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Two transmitters dispute whether Rabbi Elazar permits return after setting the pot on the ground.",
           "end": "g104",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "In the first report of Hizkiya in Abaye’s name, keeping hold of the pot plus an initial plan to return it are both necessary.",
           "end": "g123",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "That reading implies setting it on the ground forbids return even with prior intent.",
           "end": "g131",
           "start": "g124"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "In the alternate report of the same chain, intention to return suffices even after the pot is put down, while a pot still held does not require intent.",
           "end": "g153",
           "start": "g132"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "It then implies that a pot still in hand may return even without prior intent.",
           "end": "g161",
           "start": "g154"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What if the pot was hung on a stick or put on a bed?",
           "end": "g172",
           "start": "g162"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rav Ashi asks whether pouring into another hot-water urn breaks continuity. The closing teiku leaves the inquiry unresolved.",
           "end": "g180",
           "start": "g173"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "The mishna gives stricter rules for an oven and an intermediate rule for a kupah, depending on its fuel.",
+          "en": "The Mishnah forbids placing a pot inside or atop an oven even when fired with straw or field scraps. A kupah fired with those fuels is like a stove, but with pomace or wood is like an oven.",
           "end": "g203",
           "start": "g181"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Yosef initially permits leaning a pot against the oven while forbidding placement inside or atop it.",
           "end": "g221",
           "start": "g204"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Abaye argues that the mishna’s contrast between stove and oven makes sense only if leaning against the oven is also forbidden.",
           "end": "g267",
           "start": "g222"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rav Adda reads the comparison as involving swept or covered appliances, leaving the stove more permissive than the oven.",
           "end": "g296",
           "start": "g268"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "A baraita supports Abaye: even leaning beside an oven is barred. With straw or rakings one may lean beside a kupah but not place on top; with stronger fuel one may not lean beside it.",
           "end": "g335",
           "start": "g297"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Why does a kupah follow stove law with straw but oven law with wood?",
           "end": "g362",
           "start": "g336"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Its heat falls between a stove’s and an oven’s.",
           "end": "g370",
           "start": "g363"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "How are a kupah and a stove shaped?",
           "end": "g376",
           "start": "g371"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "A kupah holds one pot; a stove holds two.",
           "end": "g390",
           "start": "g377"
         },
         {
+          "arg": "a7",
           "cat": "proof",
-          "en": "Abaye, or Rabbi Yirmeya in another report, cites the different effects of splitting a two-pot stove or one-pot kupah for impurity.",
+          "en": "Abaye, alternatively Rabbi Yirmeya, cites the impurity Mishnah: a stove split lengthwise is pure, widthwise remains impure; a kupah split either way is pure.",
           "end": "g411",
           "start": "g391"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "A new mishna bars roasting an egg by an urn or hot cloth or sand; Rabbi Yosei permits the cloth case.",
+          "en": "The Mishnah forbids slightly cooking an egg beside a hot-water urn, heating it with hot cloths (Rabbi Yosei permits that), or insulating it in hot sand or road dust.",
           "end": "g432",
           "start": "g412"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "For the Tiberias channel the Sages prohibit both washing and drinking on Shabbat. On a Festival they prohibit bathing but permit drinking.",
+          "en": "The people of Tiberias ran a cold-water pipe through a hot-water channel. The Sages classify the water as heated on Shabbat (no bathing or drinking) or on a Festival (no bathing, but drinking allowed).",
           "end": "g466",
           "start": "g433"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "What is the liability if someone lightly roasts an egg?",
           "end": "g470",
           "start": "g467"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Rav Yosef says the person owes a sin offering.",
           "end": "g476",
           "start": "g471"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Mar son of Ravina begins citing the mishna in support.",
           "end": "g484",
           "start": "g477"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "4b3acc94",
-      "version": 2
+      "version": 4
     },
     "39a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "proof",
-          "en": "Mar son of Ravina’s proof: rinsing old salted fish or kolyas ha’ispanin is already the finishing step, supporting Rav Yosef that even light egg roasting can count.",
+          "en": "Food previously exposed to hot water may be soaked on Shabbat; other food may be rinsed but not soaked, except old salted fish and kolyas ha’ispanin, for which rinsing finishes cooking. This supports egg-cooking liability.",
           "end": "g30",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna forbids heating an egg in sun-warmed cloths.",
           "end": "g33",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Another mishna permits placing cold water in the sun to warm.",
+          "en": "A separate Mishnah permits protecting cooked food in a pit, cooling potable water inside non-potable water, and warming cold water in direct sunlight.",
           "end": "g53",
           "start": "g34"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Does that ruling follow only Rabbi Yosei and not the Sages?",
           "end": "g59",
           "start": "g54"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman distinguishes direct sunlight, which both permit, from fire derivatives, which both forbid. They dispute whether sun-heated objects are restricted because of fire-heated ones.",
+          "en": "Rav Nahman says both sides permit direct solar heating and forbid fire-heated derivatives. The Sages prohibit sun-heated derivatives as a precaution against fire-heated derivatives; Rabbi Yosei does not.",
           "end": "g89",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does Rabbi Yosei not also permit warming an egg in hot sand?",
           "end": "g97",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabba says sand insulation could lead to insulating in hot ashes.",
           "end": "g103",
           "start": "g98"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Yosef says the act displaces dirt.",
           "end": "g110",
           "start": "g104"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What case distinguishes the two explanations?",
           "end": "g112",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "With loose earth there is no concern on Rav Yosef’s grounds, but Rabba’s concern about insulating in ashes remains.",
           "end": "g116",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Rabban Shimon ben Gamliel allows a hot roof but not hot lime. The roof challenges Rav Yosef’s concern about displacing dirt.",
+          "en": "Rabban Shimon ben Gamliel permits an egg on a sun-heated roof but forbids one on hot lime. The permission challenges Rav Yosef’s dirt-displacement rationale, not Rabba’s ashes-insulation rationale.",
           "end": "g149",
           "start": "g117"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Ordinary roofs have no loose dirt.",
           "end": "g154",
           "start": "g150"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The Tiberias hot-water pipe resembles insulation, but where is displaced dirt to explain its prohibition?",
           "end": "g188",
           "start": "g155"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "The Tiberias incident can relate to the prior cloth case, not the sand case. The Sages then cite their ruling about Tiberias as a precedent against Rabbi Yosei.",
+          "en": "The Tiberias precedent may relate instead to the dispute over sun-heated cloths. The Sages cite the incident as a prohibition of warming via sun-heated derivatives.",
           "end": "g218",
           "start": "g189"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rabbi Yosei answers that the springs are fire derivatives because their heat comes from Gehenna.",
+          "en": "Rabbi Yosei replies in the text’s cosmological account that the springs pass by the entrance of Gehenna and are therefore a derivative of fire.",
           "end": "g227",
           "start": "g219"
         },
@@ -397,100 +466,115 @@
           "start": "g228"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "3249d85d",
-      "version": 2
+      "version": 4
     },
     "39b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Rav Hisda infers from Tiberias that heat-increasing insulation is prohibited even when arranged before Shabbat.",
+          "en": "Rav Hisda infers from Tiberias that heat-increasing insulation is prohibited even if put in place before Shabbat.",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Ulla rules like the people of Tiberias.",
           "end": "g19",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rav Nahman replies that they had already broken their pipes and abandoned the practice.",
+          "en": "Rav Nahman counters that the people of Tiberias had already broken their pipes, undermining Ulla’s approval of their practice.",
           "end": "g27",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does the mishna mean a whole-body bath? That would imply hot water heated before Shabbat is allowed.",
           "end": "g48",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "A baraita permits such water only for face, hands, and feet, not the whole body.",
           "end": "g62",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "If only partial washing is meant, why does the festival clause prohibit bathing?",
           "end": "g76",
           "start": "g63"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "That would make the anonymous mishna follow Beit Shammai against Beit Hillel on heating water for one’s feet.",
           "end": "g95",
           "start": "g77"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Ika bar Hananya reads the clause as pouring water over the whole body, rather than bathing in the ordinary sense.",
+          "en": "Rav Ika bar Hananya resolves both objections by interpreting ‘bathing’ in the Mishnah as pouring water over the entire body, rather than bathing in the ordinary way.",
           "end": "g104",
           "start": "g96"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "On full-body rinsing, Rabbi Meir prohibits both temperatures, Rabbi Shimon permits both, and Rabbi Yehuda prohibits hot but permits cold.",
           "end": "g128",
           "start": "g105"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Hisda first locates that dispute in vessels and permits ground-collected water for everyone.",
+          "en": "Rav Hisda’s initial report locates the full-body rinsing dispute in water in vessels, claiming everyone permits water collected in the ground. The next line objects.",
           "end": "g138",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The Tiberias water was in the ground yet the Sages prohibited it.",
           "end": "g147",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The corrected report locates the tannaitic dispute in water collected in the ground. In a vessel all agree here that rinsing is forbidden.",
+          "en": "The corrected report reverses the locations: dispute in water collected in the ground, unanimous prohibition in vessels.",
           "end": "g159",
           "start": "g148"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabba bar bar Hana transmits Rabbi Yohanan’s ruling like Rabbi Yehuda, and Rav Yosef asks if he heard it directly.",
+          "en": "Rabba bar bar Hana reports Rabbi Yohanan’s ruling follows Rabbi Yehuda.",
           "end": "g170",
           "start": "g160"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Was that ruling heard explicitly or inferred from a general principle?",
           "end": "g180",
           "start": "g171"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rav Tanhum reports the general rule about a mediating view through Rabbi Yohanan and Rabbi Yannai, with Rav in the fuller chain; the rag case is excepted.",
+          "en": "Rav Tanhum transmits the rule that a third, reconciling view normally governs a two-way dispute. The exception is Rabbi Akiva’s intermediate view on insignificant rags, despite Rabbi Eliezer’s strict and Rabbi Yehoshua’s lenient positions.",
           "end": "g221",
           "start": "g181"
         },
@@ -501,164 +585,190 @@
           "start": "g222"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "f9915e30",
-      "version": 2
+      "version": 4
     },
     "40a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The cloth-scrap exception rests on Rabbi Akiva later adopting Rabbi Yehoshua’s view.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Why does it matter if Rabbi Yohanan’s bathing ruling was inferred rather than heard explicitly?",
+          "en": "Why does hearing the ruling explicitly matter rather than inferring it? The answer is that the rule favoring a compromise may apply in a Mishnah but not a baraita.",
           "end": "g15",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabba bar bar Hana heard Rabbi Yohanan’s ruling explicitly. The Gemara had questioned whether the rule about a mediator could establish this baraita’s ruling by inference.",
           "end": "g20",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav allows washing the body limb by limb with water heated before Shabbat; Shmuel limits washing to face, hands, and feet.",
           "end": "g42",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita permits face, hands, and feet but expressly excludes the whole body.",
           "end": "g58",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav reads that exclusion as whole-body washing at once, not limb by limb.",
           "end": "g69",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The text specifically lists face, hands, and feet.",
           "end": "g74",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav reads that list as an example of separate washing.",
           "end": "g78",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A second baraita again limits permission to face, hands, and feet.",
           "end": "g90",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rav gives the same separate-washing reading.",
           "end": "g95",
           "start": "g91"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita expressly forbids even limb-by-limb washing of the whole body, supporting Shmuel.",
           "end": "g117",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rabba transmits Rav’s leniency as washing all but one limb. The same series of objections defeats that version.",
           "end": "g143",
           "start": "g118"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Yosef asks Abaye whether Rabba actually followed Rav’s bathing ruling.",
           "end": "g153",
           "start": "g144"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Abaye does not know.",
-          "end": "g155",
+          "en": "Abaye answers that he does not know.",
+          "end": "g156",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Why is this uncertain after Rav’s view was challenged, unless Rabba did not hear the challenge?",
+          "en": "Why is there uncertainty after Rav’s view was refuted? Perhaps Rabba did not hear the refutation; if so, why would his practice remain uncertain?",
           "end": "g174",
-          "start": "g156"
+          "start": "g157"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Abaye says Rabba follows Rav apart from three named rulings. The remaining distinction is that this pattern for Rav’s stringencies does not establish his leniencies.",
+          "en": "Abaye describes Rabba’s usual adherence to Rav except transferring fringes, lighting one Hanukkah lamp from another, and Rabbi Shimon’s dragging rule. But perhaps this pattern concerns Rav’s stringencies rather than his leniencies, leaving the question unresolved.",
           "end": "g202",
           "start": "g175"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A Tosefta permits a sealed bathhouse after Shabbat and, on a festival, sweating there followed by rinsing outside.",
           "end": "g221",
           "start": "g203"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Rabbi Yehuda reports Rabbi Elazar ben Azarya and Rabbi Akiva using the sealed Benei Berak bath for sweating on a Festival. The Sages said the boards over the water were unnecessary.",
+          "en": "Rav Yehuda reports Rabbi Elazar ben Azarya and Rabbi Akiva using the sealed Benei Berak bathhouse for sweating and then rinsing outside on a Festival. The Sages deem covering the hot water with boards unnecessary.",
           "end": "g260",
           "start": "g222"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Later misconduct led the Sages to restrict sweating.",
+          "en": "When transgressors increased, the Sages began restricting sweating in bathhouses.",
           "end": "g268",
           "start": "g261"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Walking through large city bathhouses remains allowed.",
           "end": "g272",
           "start": "g269"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What misconduct prompted the restrictions?",
           "end": "g275",
           "start": "g273"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rabbi Shimon ben Pazi cites Rabbi Yehoshua ben Levi in bar Kappara’s name: successive evasions led from restricting heated baths, to sweating, to the Tiberias springs; the springs were eventually restored.",
+          "en": "Rabbi Shimon ben Pazi cites Rabbi Yehoshua ben Levi from bar Kappara: misconduct led to bans first on hot baths, then sweating, then Tiberias springs; when the last ban could not stand, the springs were permitted again.",
           "end": "g345",
           "start": "g276"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The prohibition on sweating remained even after the springs were again allowed.",
           "end": "g347",
           "start": "g346"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Rava says a violator of a rabbinic rule may be called a transgressor; what is his source?",
+          "en": "Rava says a person who violates a rabbinic law may be called a transgressor, and the Gemara asks which tanna supports that description.",
           "end": "g358",
           "start": "g348"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "e6f63771",
-      "version": 2
+      "version": 4
     },
     "40b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "proof",
@@ -667,380 +777,439 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rava restricts that permission to large city bathhouses; small village baths produce too much heat.",
           "end": "g21",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A baraita permits warming by a fire then rinsing cold, but forbids rinsing first and warming the water still on one’s skin.",
           "end": "g40",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A warm towel may be put on the abdomen; a hot water kettle may not, and is dangerous even on weekdays.",
           "end": "g68",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "A jug may be placed near a fire to temper cold water, not to heat it fully.",
+          "en": "A baraita permits placing a jug of water near a fire to remove its chill, not to heat it to cooking temperature.",
           "end": "g83",
           "start": "g69"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehuda allows warming a cruse of oil without cooking it.",
           "end": "g100",
           "start": "g84"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel allows warming oil on a hand before applying it to a child.",
           "end": "g114",
           "start": "g101"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What does the first tanna hold about oil?",
           "end": "g121",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabba and Rav Yosef read oil permissively in the first tanna; Rav Nahman bar Yitzhak reads him restrictively.",
+          "en": "Rabba and Rav Yosef interpret the first tanna as allowing oil; Rav Nahman bar Yitzhak understands his position as forbidding oil. The dispute is then developed.",
           "end": "g133",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "On the permissive reading, the first tanna says oil is not cooked by heating; the two later sages differ over when warming oil counts as cooking.",
+          "en": "On the permissive reading, the first tanna says oil is not subject to cooking even at hand-recoiling heat. Rabbi Yehuda treats oil as subject to cooking but not mild warming; Rabban Shimon ben Gamliel treats even mild warming as cooking, permitting the atypical use of the hand.",
           "end": "g180",
           "start": "g134"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "On the restrictive reading, even mild warming is cooking for the first tanna, while Rabbi Yehuda and Rabban Shimon dispute that threshold.",
+          "en": "Rav Nahman bar Yitzhak reads the first tanna as prohibiting even mild warming of oil. Rabbi Yehuda says mild warming is not cooking; Rabban Shimon ben Gamliel agrees with the first tanna about the warming threshold.",
           "end": "g221",
           "start": "g181"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How then does Rabban Shimon differ from the first tanna?",
           "end": "g224",
           "start": "g222"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "On Rav Nahman bar Yitzhak’s reading both treat warming the oil as cooking, but Rabban Shimon ben Gamliel permits warming it on a hand as an atypical act.",
           "end": "g228",
           "start": "g225"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Shmuel sets the same rule for oil and water: heating to where a hand recoils is forbidden; less is permitted.",
           "end": "g245",
           "start": "g229"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What counts as heat from which a hand recoils?",
           "end": "g250",
           "start": "g246"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Heat that would scald a baby’s abdomen.",
           "end": "g257",
           "start": "g251"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yitzhak bar Avdimi relates that Rabbi Yehuda HaNasi directed him to put the oil into hot water in a secondary vessel.",
           "end": "g281",
           "start": "g258"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "The Gemara derives three points: oil is subject to cooking, a second vessel does not cook it, and tempering its coldness itself counts as cooking in the relevant first-vessel case.",
+          "en": "The three inferences are that oil can be subject to cooking, a secondary vessel does not cook in this case, and even tempering oil’s chill counts here as cooking in the primary vessel.",
           "end": "g300",
           "start": "g282"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "How could Rabbi Yehuda HaNasi discuss law in a bathhouse where even Torah thought is prohibited?",
           "end": "g319",
           "start": "g301"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Using a secular language would not solve it, because sacred content remains prohibited there.",
           "end": "g338",
           "start": "g320"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "A warning to prevent an imminent violation is different.",
           "end": "g341",
           "start": "g339"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rav Yehuda cites Shmuel’s evidence from Rabbi Meir stopping his student from rinsing and oiling the bathhouse floor.",
           "end": "g379",
           "start": "g342"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Ravina initially infers liability in Tiberias springs from the post-decree bathhouse incident. The next exchange narrows the “liability” to rabbinic discipline.",
+          "en": "Ravina proposes ‘liability’ for cooking in Tiberias springs, inferring from Rabbi Yehuda HaNasi’s secondary-vessel instruction after the bathhouse decree. The next exchange clarifies that he means rabbinic discipline, not Torah liability.",
           "end": "g400",
           "start": "g380"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Rav Hisda says such cooking is exempt from Torah liability.",
           "end": "g409",
           "start": "g401"
         },
         {
+          "arg": "a5",
           "cat": "defense",
           "en": "The “liability” here means disciplinary lashes for a rabbinic violation.",
           "end": "g415",
           "start": "g410"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rabbi Zeira saw Rabbi Abbahu floating and is uncertain whether his feet left the floor.",
+          "en": "Rabbi Zeira saw Rabbi Abbahu swimming or floating in a bath but did not know whether he lifted his feet.",
           "end": "g430",
           "start": "g416"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "A baraita forbids swimming even in a pool in a courtyard.",
           "end": "g444",
           "start": "g431"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "The resolution begins by distinguishing the cases.",
           "end": "g446",
           "start": "g445"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "cb6da91b",
-      "version": 2
+      "version": 4
     },
     "41a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
           "cat": "answer",
-          "en": "Swimming is prohibited in a pool without retaining walls; Rabbi Abbahu’s bath had walls.",
+          "en": "The distinction is between a pool lacking raised edges and one having them: the former is like a river, the latter like a vessel.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Zeira saw Rabbi Abbahu cover himself while bathing but could not tell whether he touched his body.",
           "end": "g25",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Eliezer’s baraita forbids such touching because it may prompt arousal.",
           "end": "g40",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Abaye compares the bather to soldiers too afraid to pour libations: fear may also prevent improper thought.",
           "end": "g75",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What makes the bather afraid?",
           "end": "g78",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Fear of the river.",
           "end": "g80",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Another teaching treats covering oneself as apparent denial of Abraham’s covenant.",
           "end": "g102",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Gemara differentiates going into the water, where concealment is not needed, from coming out toward others.",
           "end": "g110",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The sages’ contrasting postures when entering and exiting the water illustrate the distinction.",
           "end": "g129",
           "start": "g111"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Zeira avoids Rav Yehuda because he plans to leave Babylonia, contrary to Rav Yehuda’s reading of Jeremiah.",
-          "end": "g158",
+          "en": "Rabbi Zeira avoids Rav Yehuda because he intends to migrate from Babylonia to Israel. Rav Yehuda considers that a violation of a positive command, citing Jeremiah 27:22.",
+          "end": "g157",
           "start": "g130"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "He nonetheless overhears Rav Yehuda in the bathhouse request natron and a comb, advise exhaling, and advise drinking bath water.",
+          "en": "Before departing, Rabbi Zeira seeks a teaching from Rav Yehuda and hears mundane bathhouse requests for natron and a comb, then advice about breathing and bathhouse water.",
           "end": "g195",
-          "start": "g159"
+          "start": "g158"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The mundane requests show that secular matters may be spoken there even in Hebrew.",
           "end": "g208",
           "start": "g196"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Shmuel’s phrase “heat draws out heat” is invoked to explain Rav Yehuda’s instruction about opening the mouth and releasing vapor.",
+          "en": "Shmuel's maxim is that heat or vapor expels heat or vapor; the Gemara connects it with Rav Yehuda’s instruction to open the mouth and release vapor.",
           "end": "g219",
           "start": "g209"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why drink the bathhouse water?",
           "end": "g227",
           "start": "g220"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The cited baraita explains Rav Yehuda’s bathhouse-water remark by analogy to warming a stove inside as well as outside, amid several historical health sayings.",
+          "en": "The baraita cites several ancient health sayings about drinking after food, walking, bodily needs, and bathing. For Rav Yehuda’s advice, one who bathes in hot water without drinking it is compared to heating a furnace externally but not internally.",
           "end": "g290",
           "start": "g228"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A mishna permits drinking from a swept mulyar but not a swept antikhi on Shabbat.",
           "end": "g302",
           "start": "g291"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "A mulyar has water inside and coals outside.",
           "end": "g311",
           "start": "g303"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rabba reads antikhi as a double-walled stove, Rav Nahman bar Yitzhak as the stacked-cauldron type. The latter view forbids the stove all the more, while the former does not extend to the cauldron.",
-          "end": "g337",
+          "en": "Rabba identifies antikhi as a stove with a water compartment; Rav Nahman bar Yitzhak as a large cauldron having two bottoms with coals between. The latter interpretation also forbids the stove, while the former excludes the cauldron.",
+          "end": "g338",
           "start": "g312"
         },
         {
+          "arg": "a6",
           "cat": "proof",
-          "en": "The baraita includes both swept and ash-covered coals and ascribes the retained heat to the copper, supporting Rav Nahman bar Yitzhak.",
+          "en": "A baraita supports Rav Nahman: an antikhi remains prohibited for drinking even when swept or covered, because its copper retains and transfers heat.",
           "end": "g352",
-          "start": "g338"
+          "start": "g339"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The mishnah says not to add cold water to an urn that was cleared away in order to heat it, but permits adding it to the urn or cup for warming. What was cleared is disputed.",
+          "en": "The Mishnah says that cold water may not be added to a removed urn to heat it, but may be added to the urn or cup to temper its chill. The Gemara debates what exactly was removed.",
           "end": "g370",
           "start": "g353"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "How should the mishna’s two clauses be reconciled?",
           "end": "g372",
           "start": "g371"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Adda bar Mattana proposes that water was emptied from the urn: little cold water would heat, more would merely warm.",
           "end": "g398",
           "start": "g373"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "e2b0e52e",
-      "version": 2
+      "version": 4
     },
     "41b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Does the cold water not temper and harden the hot metal urn?",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Under Rav Adda’s reading this can follow Rabbi Shimon: the intent is warming, not tempering the metal.",
           "end": "g9",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye objects to the textual premise: the mishnah says “removed it,” not “removed water from it.”",
           "end": "g21",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye reads a vessel removed from the fire that still contains hot water. A little cold water heats, while enough cold water only warms.",
           "end": "g46",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye adds a separate emptied-urn case, prohibited on account of unintended tempering under Rabbi Yehuda’s view.",
           "end": "g66",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav permits adding water to warm it, not to harden the vessel.",
+          "en": "The initial version of Rav’s statement distinguishes warming water, permitted, from tempering the vessel, prohibited.",
           "end": "g74",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The provisional wording makes Shmuel sound as though he allows deliberate tempering; the Gemara objects and rewrites the report.",
+          "en": "The initial wording makes Shmuel appear to permit even intentional tempering of the vessel, which the following line decisively rejects.",
           "end": "g80",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "How could deliberate hardening be permitted on Shabbat?",
           "end": "g84",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The report is restated: Rav permits only an amount that warms, forbidding an amount sufficient to harden.",
+          "en": "The revised wording distinguishes the amount of water rather than a deliberate tempering intention. Rav allows a warming quantity but forbids an amount sufficient to temper the urn.",
           "end": "g100",
           "start": "g85"
         },
         {
           "cat": "statement",
-          "en": "Shmuel allows even a quantity sufficient to temper, not deliberate tempering. The basis for his distinction continues on 42a.",
+          "en": "Shmuel permits even a quantity sufficient to temper the vessel incidentally; the explanation continues on 42a.",
           "end": "g105",
           "start": "g101"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "95f8b1fc",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
