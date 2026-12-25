@@ -1,0 +1,47 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "25b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "65c2b6b45589860de91fb18e7a1313a342adf151887972105e359660904c896e",
+      "proposedDraftSha256": "0fc3ba58a7eb700060d732a667e32ef12247d5840897c1d0b534d5ff92a1fa4f",
+      "textHash": "162b722f",
+      "reconstructedSourceSha256": "0e9f3c61b28ab3b4fc28189a90254b67f14dd8c5475fbcbfebdccd079edd8097",
+      "words": 65,
+      "rangeCount": 11,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All three paired Mishnah segments checked; no definite English error. Clarified chamber list versus upper-story assignment, cut vestment clause boundaries at the actual words, distinguished younger guards from young serving priests, and marked incomplete final clause.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "printed-source-token-omission",
+          "status": "note-not-correction",
+          "heEvidence": "בשלשה מקומות",
+          "proposedNote": "The full Hebrew witness and English both specify three posts. The exact canonical Mishnah stream begins at מקומות; the annotation preserves the meaning without changing canonical token IDs.",
+          "heSha256": "dbab6449fa3331eb3f30b1c702dfbe1c35bdf4794e70f9e223c7e03b6710f9f7",
+          "enSha256": "a31a2775e6c2c449d68c7b27ec36e2a01b6b8e38b9c2e3c12452aad0c8fa8bb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
