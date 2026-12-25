@@ -1,14 +1,17 @@
 {
   "dapim": {
     "50a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabba explains Rav: the declared place beneath the tree is not defined.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Another version invokes the rule that incompatible sequential acts cannot take effect together.",
           "end": "g24",
@@ -16,59 +19,68 @@
         },
         {
           "cat": "question",
-          "en": "A declaration selecting four cubits from eight beneath the tree distinguishes the explanations.",
+          "en": "What practical difference separates the two reasons? Consider choosing an unspecified four cubits from a span of eight.",
           "end": "g35",
           "start": "g25"
         },
         {
-          "cat": "statement",
-          "en": "The undefined-location view still rejects the declaration.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The first reason rejects that choice because its exact location remains undefined.",
           "end": "g45",
           "start": "g36"
         },
         {
-          "cat": "statement",
-          "en": "On the simultaneous-designation explanation, specifying one set of four out of eight avoids requesting incompatible holdings at once, so the declaration can take effect.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "The second allows it because only one four-cubit site is designated, not incompatible sites simultaneously.",
           "end": "g65",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabba’s general sequential-versus-simultaneous principle is restated.",
           "end": "g78",
           "start": "g66"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye cites extra tithe: produce becomes permitted although two full tithes cannot be designated sequentially.",
           "end": "g98",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Tithe can take effect on a fraction of a grain.",
           "end": "g109",
           "start": "g99"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Animal tithe cannot be fractional, yet two animals emerging together can both be designated.",
+          "en": "Animal tithe cannot apply to fractions of an animal, yet both animals emerging together and called tenth are sacred, with distinct sanctities.",
           "end": "g127",
           "start": "g110"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Mistaken sequential animal-tithe designations can also have effect.",
+          "en": "Mistaken sequential designations are possible: the ninth, actual tenth and eleventh can each become sacred under the stated erroneous naming sequence.",
           "end": "g146",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Forty thanks-offering loaves among eighty challenge Rabba’s principle.",
           "end": "g176",
           "start": "g147"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explicitly choosing forty works; conditioning them on all eighty becoming sacred does not.",
           "end": "g205",
@@ -76,7 +88,7 @@
         },
         {
           "cat": "statement",
-          "en": "The remaining dispute concerns unstipulated eighty loaves and presumed intent.",
+          "en": "The actual dispute is about unstated intent. Hizkiya assumes the surplus loaves were brought conditionally as a reserve; Rabbi Yohanan’s position follows.",
           "end": "g216",
           "start": "g206"
         }
@@ -84,89 +96,104 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "cec4aecd",
-      "version": 2
+      "version": 4
     },
     "50b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yohanan takes eighty loaves as an intended larger offering.",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Abaye limits Rav’s tree ruling to a space of at least twelve cubits.",
           "end": "g23",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Huna asks why the middle four rather than either outer four should be presumed.",
           "end": "g43",
           "start": "g24"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The original distinction is revised: a span of seven leaves an overlapping portion no matter which four are intended, unlike a span of eight.",
+          "en": "Rav Huna reduces the threshold to eight: within seven, any possible four-cubit residence overlaps on at least one common cubit; at eight disjoint choices exist.",
           "end": "g66",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Two baraitot are introduced for Rav and Shmuel.",
           "end": "g72",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita supports Rav by rejecting vague tree residence but accepting a specified place.",
           "end": "g112",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A marked mound or depression qualifies; an unmarked plain does not.",
           "end": "g145",
           "start": "g113"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "One traveler may rely on a companion who knows the target location.",
           "end": "g163",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The baraita requires specifying the four cubits of residence.",
           "end": "g175",
           "start": "g164"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Does this refute Shmuel?",
           "end": "g179",
           "start": "g176"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Shmuel can place the tree just beyond the range if its far side is selected.",
           "end": "g215",
           "start": "g180"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Another baraita permits travel according to two mistaken eiruv directions but restricts both limits.",
+          "en": "The baraita supports Shmuel: where two opposing residences were designated by mistake, only the overlap of their limits is usable; if exactly opposite full limits, movement is barred.",
           "end": "g257",
           "start": "g216"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Does that refute Rav’s denial of ambiguous residence?",
           "end": "g261",
           "start": "g258"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Rav, treated as a tanna, may disagree with the baraita.",
           "end": "g265",
@@ -182,155 +209,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7e70e388",
-      "version": 2
+      "version": 4
     },
     "51a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rava requires the traveler be able to run to the tree before dark.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye cites the mishna’s claim that it grew dark on the road.",
           "end": "g12",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It grew too dark to reach home, but he could reach the tree.",
           "end": "g20",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Another wording contrasts leisurely walking with running to the tree.",
           "end": "g33",
           "start": "g21"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabba designates a distinct palm as the travelers’ residence.",
           "end": "g57",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Rav Yosef does not know which tree it is.",
+          "en": "Rabba asks whether Rav Yosef recognizes the palm; Rav Yosef says he does not.",
           "end": "g64",
           "start": "g58"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabba asks him to rely on his knowledge, citing a baraita on a companion’s designation.",
           "end": "g93",
           "start": "g65"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The attribution to Rabbi Yosei was intended to secure Rav Yosef’s acceptance, not given as proof of a historical chain of transmission.",
+          "en": "The narrator explicitly says Rabba did not receive the baraita as Rabbi Yosei’s teaching; he attributed it to Rabbi Yosei to obtain Rav Yosef’s acceptance because of Rabbi Yosei’s recognized reasoning.",
           "end": "g111",
           "start": "g94"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna’s traveler without a known landmark is recalled.",
           "end": "g118",
           "start": "g112"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Where is the two-thousand-cubit limit written?",
           "end": "g123",
           "start": "g119"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita reads the verse as giving four cubits of place and two thousand of range.",
           "end": "g140",
           "start": "g124"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How is the larger measure derived?",
           "end": "g142",
           "start": "g141"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rav Hisda links matching words across verses to the two-thousand-cubit city measure.",
           "end": "g173",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Another verse says a thousand cubits outward.",
           "end": "g182",
           "start": "g174"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "The derivation uses identical wording rather than a related form.",
           "end": "g189",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A teaching on priestly return and entry appears to allow nonidentical words.",
           "end": "g213",
           "start": "g190"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Exact wording is preferred when available.",
           "end": "g229",
           "start": "g214"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How can Rabbi Hanina use a circular limit if the source speaks of square city sides?",
           "end": "g253",
           "start": "g230"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "He restricts the squared sides to the Levite cities.",
           "end": "g280",
           "start": "g254"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The Rabbis apply that square measure to Shabbat resters.",
           "end": "g290",
           "start": "g281"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Aha adds diagonal distance to the four-cubit carrying threshold.",
           "end": "g303",
           "start": "g291"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Rava asks whether a four-wide public-domain pillar needs a diagonal width.",
+          "en": "Rava asks whether the four-handbreadth width required of a ten-handbreadth-high pillar includes the diagonal measure.",
           "end": "g320",
           "start": "g304"
         },
         {
-          "cat": "proof",
-          "en": "The answer appeals to the same square-resting derivation.",
+          "arg": "a5",
+          "cat": "answer",
+          "en": "They answer by applying Rav Hananya’s square-measure teaching.",
           "end": "g335",
           "start": "g321"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The pauper’s foot eiruv dispute is recalled.",
           "end": "g350",
           "start": "g336"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Nahman places the dispute at the declaration of residence where one stands.",
           "end": "g360",
@@ -340,89 +393,104 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "7eed6b0e",
-      "version": 2
+      "version": 4
     },
     "51b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "On Rav Nahman’s reading, Rabbi Meir allows verbal foot residence only for a poor traveler.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yehuda makes foot residence primary, while remote declaration is limited to the poor by all.",
           "end": "g26",
           "start": "g8"
         },
         {
-          "cat": "question",
-          "en": "Rav Nahman assigns the mishna’s pauper clause to Rabbi Meir and bread leniency to Rabbi Yehuda.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "On Rav Nahman’s reading, the initial “this is what they said” is Rabbi Meir on present-location residence, while bread as a convenience is Rabbi Yehuda’s view.",
           "end": "g52",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Hisda instead puts their dispute at a remote location and accepts present-location residence for all.",
           "end": "g83",
           "start": "g53"
         },
         {
-          "cat": "question",
-          "en": "He accordingly reassigns the mishna’s clauses.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "On Rav Hisda’s reading, Rabbi Meir’s clause concerns the traveler designating a remote place, and both Sages agree that bread is a convenience when designating one’s actual position.",
           "end": "g108",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita supports Rav Nahman’s account of Rabbi Meir.",
           "end": "g139",
           "start": "g109"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yehuda calls foot residence primary for rich and poor, with bread a convenience.",
           "end": "g176",
           "start": "g140"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "An account of villagers receiving famine food illustrates poor travelers at the limit.",
           "end": "g206",
           "start": "g177"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rav Ashi cites a mishna where only a traveler turned back may continue to another city.",
           "end": "g231",
           "start": "g207"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why may he go when other townspeople may not?",
           "end": "g239",
           "start": "g232"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "He had set out between his two homes and became like a poor traveler; others remained at home.",
           "end": "g265",
           "start": "g240"
         },
         {
-          "cat": "statement",
-          "en": "The contrast supports Rav Nahman's reading: a traveler is treated as poor for purposes of designating a remote location, unlike those who never set out.",
+          "arg": "a3",
+          "cat": "proof",
+          "en": "The mishna’s distinction supports Rav Nahman: a remote designation is allowed for a traveler legally treated as poor, not an ordinary person at home.",
           "end": "g274",
           "start": "g266"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav tells a teacher to complete Rabbi Yehuda’s rule with the legal ruling in his favor.",
           "end": "g297",
           "start": "g275"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "A case involving Rabba bar Rav Hanan begins and continues on the next page.",
           "end": "g306",
@@ -432,115 +500,134 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "73ba60ce",
-      "version": 2
+      "version": 4
     },
     "52a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabba bar Rav Hanan designates Tzinta as his remote residence.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Abaye challenges his reliance on Rav Hisda’s account against Rav Nahman and a supporting baraita.",
           "end": "g23",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "He retracts the practice.",
           "end": "g26",
           "start": "g24"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rami bar Hama asks whether a deposited food eiruv grants four cubits at its site.",
           "end": "g44",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rava argues bread should not be called a leniency if it loses those cubits.",
           "end": "g67",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "The convenience can refer to not having to travel personally, so calling bread a leniency does not settle whether the deposited food provides four cubits.",
+          "en": "The designation of bread as a leniency can refer simply to saving the trip. Rami bar Hama’s four-cubit question is not resolved by this proof.",
           "end": "g76",
           "start": "g68"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna permits a traveler turned back to proceed while forbidding other townspeople.",
           "end": "g95",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Meir treats an uncompleted possible eiruv as pulling in two directions.",
           "end": "g107",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why is the traveler different from the others?",
           "end": "g113",
           "start": "g108"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "He has two homes and, having set out, is treated like a poor traveler.",
           "end": "g139",
           "start": "g114"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "A baraita says setting out between two homes establishes the eiruv.",
           "end": "g159",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Rabbi Yosei son of Rabbi Yehuda permits even one persuaded to stay before departure.",
+          "en": "Rabbi Yosei son of Rabbi Yehuda extends the permission to a traveler persuaded to stay overnight because of conditions.",
           "end": "g183",
           "start": "g160"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rabba requires a verbal declaration but disputes how far one must set out.",
+          "en": "Rabba says verbal designation is unanimously needed; the dispute concerns whether actual departure is necessary.",
           "end": "g194",
           "start": "g184"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Yosef requires setting out but disputes whether a declaration is needed.",
+          "en": "Rav Yosef reverses the disputed issue: departure is unanimous, but verbal designation is disputed.",
           "end": "g205",
           "start": "g195"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Which view fits Ulla’s statement that the traveler is both returned and set out?",
           "end": "g219",
           "start": "g206"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Taken literally, those descriptions conflict.",
           "end": "g227",
           "start": "g220"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "He returns home physically but retains set-out status under Rav Yosef and Rabbi Yosei’s view.",
           "end": "g240",
           "start": "g228"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Rav Natan waits until a visitor takes a step before inviting him to stay.",
+          "en": "Rav Natan waits until Rav Yehuda bar Ishtata descends a step before inviting him to stay; the next side considers whether this establishes one interpretation.",
           "end": "g266",
           "start": "g241"
         }
@@ -548,119 +635,139 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "297147a5",
-      "version": 2
+      "version": 4
     },
     "52b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does the one-step case establish Rav Yosef and Rabbi Yosei’s view?",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "It could also fit Rabba and Rabbi Yehuda if the visitor declared his intention.",
           "end": "g12",
           "start": "g8"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why repeat Rabbi Meir’s donkey-and-camel rule for an uncertain eiruv?",
           "end": "g31",
           "start": "g13"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Sheshet distinguishes the two mishnayot: Rabbi Meir treats the person as constrained even when failure to establish the intended eiruv is certain.",
           "end": "g72",
           "start": "g32"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The mishna bars reentry after even one cubit beyond the limit; Rabbi Eliezer gives a narrower exception.",
+          "en": "The first tanna prohibits reentry even one cubit beyond the limit. Rabbi Eliezer permits at two but not three, distinguished below by step counting.",
           "end": "g89",
           "start": "g73"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Hanina bars one foot outside, reading the verse’s singular form.",
           "end": "g111",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A baraita permits reentry with one foot still inside.",
           "end": "g121",
           "start": "g112"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "That baraita follows Aherim, who look to where most of the body is.",
           "end": "g132",
           "start": "g122"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "An alternate Rabbi Hanina reading permits reentry based on the word’s plural reading.",
           "end": "g153",
           "start": "g133"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "A contrary baraita forbids it.",
           "end": "g156",
           "start": "g154"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "His rule can still follow Aherim’s majority-body principle.",
           "end": "g164",
           "start": "g157"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rabbi Eliezer’s two-cubit allowance conflicts with a one-cubit baraita.",
           "end": "g179",
           "start": "g165"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The baraitot count the person’s stepping position differently.",
+          "en": "The sources count the transition of a step differently: moving from the first to the second cubit versus the second to the third.",
           "end": "g191",
           "start": "g180"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "A third baraita forbids reentry even after one cubit.",
           "end": "g199",
           "start": "g192"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "That case concerns one measuring an exact limit.",
           "end": "g215",
           "start": "g200"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The mishna gives Rabbi Shimon a fifteen-cubit allowance beyond the surveyor’s marker.",
           "end": "g239",
           "start": "g216"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Surveyors leave a buffer for measurement error.",
           "end": "g243",
           "start": "g240"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "The chapter concludes.",
+          "en": "Traditional return formula closes the chapter Mi Shehotziuhu.",
           "end": "g247",
           "start": "g244"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A new mishna begins the rules for extending a city’s boundary around protruding structures.",
           "end": "g266",
@@ -670,155 +777,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "77bdbdf7",
-      "version": 2
+      "version": 4
     },
     "53a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The mishna includes inhabited bridges and grave monuments when squaring city limits.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav and Shmuel differ on the spelling of extending cities.",
           "end": "g27",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "One spelling evokes limbs added to a body; the other a pregnant form.",
           "end": "g37",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "They also offer two layouts of the Cave of Machpelah.",
           "end": "g57",
           "start": "g38"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why call two rooms in sequence double?",
           "end": "g76",
           "start": "g58"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The pairs buried there provide another sense of doubling.",
           "end": "g97",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "They differ whether Nimrod or Amraphel is the name and explain the other as a title.",
+          "en": "Rav and Shmuel offer two homiletic name derivations for Nimrod and Amraphel, based on casting Abraham into the furnace or fomenting rebellion.",
           "end": "g135",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "They differ whether Egypt’s new king or only his decrees were new.",
           "end": "g153",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Each view reads a different implication of the biblical wording.",
           "end": "g166",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The old-king reading must explain his not knowing Joseph.",
           "end": "g180",
           "start": "g167"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "He acted as though Joseph were unknown to him.",
           "end": "g194",
           "start": "g181"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "A mnemonic introduces teachings on study and understanding.",
           "end": "g202",
           "start": "g195"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yohanan recalls learning one mishnaic spelling from Rabbi Oshaya in eighteen days.",
           "end": "g223",
           "start": "g203"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "He elsewhere says he learned the character and wisdom of twelve students in that period.",
-          "end": "g255",
+          "en": "Rabbi Yohanan elsewhere described learning each of Rabbi Oshaya’s twelve students’ character and wisdom in the same eighteen days.",
+          "end": "g247",
           "start": "g224"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Understanding the students' dispositions and abilities is distinguished from learning Rabbi Oshaya’s formal teaching.",
+          "en": "Three explanations reconcile the reports: character rather than tradition; learning from students rather than their teacher; or only one matter specifically in this mishna.",
           "end": "g273",
-          "start": "g256"
+          "start": "g248"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Accounts describe the density of students studying with two teachers.",
           "end": "g301",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yohanan compares Rabbi Oshaya’s subtlety to Rabbi Meir’s.",
           "end": "g331",
           "start": "g302"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "He compares successive Sages’ understanding to progressively smaller Temple openings.",
           "end": "g372",
           "start": "g332"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Abaye, Rava, and Rav Ashi describe difficulty learning, reasoning, and remembering.",
           "end": "g394",
           "start": "g373"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav initially contrasts Judean and Galilean retention through precision of speech.",
           "end": "g417",
           "start": "g395"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Does verbal precision alone explain retention?",
           "end": "g421",
           "start": "g418"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Careful language together with memory aids explains the contrast.",
+          "en": "The discussion proposes precision of language together with mnemonics as the reason for stronger retention.",
           "end": "g445",
           "start": "g422"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Learning consistently from one teacher is another proposed factor.",
+          "en": "Another explanation credits consistent instruction from one teacher rather than multiple teachers.",
           "end": "g463",
           "start": "g446"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Ravina emphasizes announcing the tractate in advance.",
           "end": "g481",
           "start": "g464"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "David’s announced study is contrasted with Saul’s unannounced study.",
           "end": "g513",
@@ -828,161 +961,188 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "28525936",
-      "version": 2
+      "version": 4
     },
     "53b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The verse’s description of Saul concludes.",
           "end": "g0",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yohanan finds evidence that Saul was forgiven through Samuel’s promise of being with him.",
           "end": "g21",
           "start": "g1"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rabbi Abba seeks the precise Judean spelling of two disputed terms.",
           "end": "g42",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The Judeans retain the paired spellings as legitimate variants; the answer does not choose just one of each.",
           "end": "g57",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A Judean seller’s concise color description illustrates precise speech.",
           "end": "g82",
           "start": "g58"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A Galilean request with ambiguous pronunciation invites several meanings.",
+          "en": "The text illustrates divergent pronunciation by recounting a Galilean’s ambiguous request, with four offered meanings.",
           "end": "g115",
           "start": "g83"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A woman’s imprecise speech turns an offer of milk into a different phrase.",
+          "en": "Another story contrasts an intended offer of milk with a mispronounced phrase about a lioness.",
           "end": "g128",
           "start": "g116"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Another woman’s distorted complaint illustrates the same point.",
+          "en": "A third story describes a complaint whose pronunciation changes its meaning into words about the judge.",
           "end": "g152",
           "start": "g129"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yehuda HaNasi’s maid uses riddling phrases to dismiss or seat students.",
           "end": "g185",
           "start": "g153"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yosei bar Asyan uses wordplay to request food and ask after lodging.",
           "end": "g215",
           "start": "g186"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Abbahu uses riddles to request a fire and roosters.",
+          "en": "Rabbi Abbahu uses wordplay for heating coals and preparing roosters, with an alternate phrasing specifying roasting on the coals.",
           "end": "g242",
           "start": "g216"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The Sages ask Rabbi Abbahu where Rabbi Elai is.",
           "end": "g252",
           "start": "g243"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "He responds in a deliberately layered riddle.",
           "end": "g260",
           "start": "g253"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The riddle is read as referring either to a wife or to a tractate.",
           "end": "g266",
           "start": "g261"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The Sages ask Rabbi Elai where Rabbi Abbahu is.",
           "end": "g275",
           "start": "g267"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "He answers with another allusive description of a journey to southern Sages.",
           "end": "g281",
           "start": "g276"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehoshua recalls being bested in speech by a woman, girl, and boy.",
           "end": "g294",
           "start": "g282"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "An innkeeper deliberately oversalts beans after he leaves no leftovers.",
           "end": "g327",
           "start": "g295"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "She asks why he does not eat the beans.",
           "end": "g334",
           "start": "g328"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "He says he already ate earlier.",
           "end": "g340",
           "start": "g335"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "She says he should have left room and recalls etiquette about leaving food on a plate.",
           "end": "g368",
           "start": "g341"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A girl points out that a worn path through a field was made by trespassers.",
           "end": "g403",
           "start": "g369"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A boy describes two routes as short-and-long versus long-and-short; the first proves obstructed.",
           "end": "g442",
           "start": "g404"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The boy reminds him of the full description, earning his praise.",
           "end": "g471",
           "start": "g443"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Berurya rebukes Rabbi Yosei for a needlessly long question about the road to Lod.",
+          "en": "Berurya answers Rabbi Yosei HaGelili with a sharp example of brevity, applying a quoted rabbinic maxim to reduce his question to two words.",
           "end": "g504",
           "start": "g472"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Another Berurya teaching begins with a student reciting too softly.",
           "end": "g512",
@@ -992,7 +1152,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "60199d33",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
