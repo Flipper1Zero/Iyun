@@ -55,7 +55,7 @@ Run 532 failed at annotation validation: the newly tracked reviewer registry was
 
 - Keep deployment restricted to main through the manual GitHub workflow; local deployment is disabled. No deploy has been run.
 - Restore the required backlog and deployment table, and record human decisions in NEEDS-REVIEW. Archive earlier evidence rather than losing it.
-- Existing maintenance branch predates the supplied rules; finish its corrections without rewriting history. New work uses separate draft PRs on claude/ branches. The current PR stays draft pending CI and review.
+- Existing maintenance branch predates the supplied rules; finish its corrections without rewriting history. New work uses separate draft PRs on their own branches. The current PR stays draft pending CI and review.
 - No new feature flags, paid service, reviewer approval, Hebrew wording or Torah source changes. Full formatting, browser and integration checks are pending; do not claim compliance beyond the checked scope.
 
 ## Remaining

@@ -1,6 +1,6 @@
 # Historical branches and runtime audit
 
-Snapshot: 2026-12-14, main 4a7a719. 26 branch refs: main, active editorial review and two active draft implementation branches, plus 22 historical branches. One historical branch (claude/hopeful-fermi-43qqc7, fdaedac) is fully contained, 0 ahead and 34 behind. The remaining 21 diverge; old squash/merge metadata is not proof of equivalence. Keep all until an owner confirms archival and patch reconciliation. No deletion or rewrite performed.
+Snapshot: 2026-12-14, main 4a7a719. 26 branch refs: main, active editorial review and two active draft implementation branches, plus 22 historical branches. One historical branch (fdaedac) is fully contained, 0 ahead and 34 behind. The remaining 21 diverge; old squash/merge metadata is not proof of equivalence. Keep all until an owner confirms archival and patch reconciliation. No deletion or rewrite performed.
 
 Run `git fetch --tags origin '+refs/heads/*:refs/remotes/origin/*'` and `node scripts/maintenance/branch-audit.mjs` from a full clone. Report includes exact heads, ahead/behind, unique commits and patch-equivalent commits. Exclude active PR heads/bases before retirement. Review remaining patches individually, including renamed files and squashed commits; patch equivalence is not semantic proof.
 
