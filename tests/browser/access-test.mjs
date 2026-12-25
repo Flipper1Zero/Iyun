@@ -46,7 +46,7 @@ try {
     ['home', '/', 1280],
     ['daf reader', DAF, 1280],
     ['book reader', '/book.html?name=Genesis&category=Tanakh&ref=1', 1280],
-    ['Daf Yomi', '/daf-yomi.html', 1280],
+    ['Daily Learning', '/limud-yomi.html', 1280],
     ['glossary', '/glossary.html', 390],
     ['verb practice', '/verbs.html', 1280],
     ['notes', '/notes.html', 1280],

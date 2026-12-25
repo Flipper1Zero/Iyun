@@ -27,7 +27,7 @@ const pages = [
   '/gemara.html?tractate=Berakhot&daf=2a',
   '/book.html?name=Bereishit&category=Tanach&ref=1',
   '/index.html',
-  '/daf-yomi.html',
+  '/limud-yomi.html',
   // states a reader reaches by using the page: marked, selected and found words, a finished daf, an error, a live banner
   ['/book.html?name=Mesilat%20Yesharim&category=Musar&ref=1', '.word', () => {
     const w = [...document.querySelectorAll('.word')];
