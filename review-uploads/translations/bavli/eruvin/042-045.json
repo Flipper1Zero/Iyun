@@ -1,0 +1,385 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb5de3900045552237b222dbc29812471a2d23a4f0efd3148ff9852bff50b875",
+      "proposedDraftSha256": "fb48e6973cec19017bc00298c00c856769b3c84d17783b349f687520e7dc4b21",
+      "textHash": "61fd22b4",
+      "reconstructedSourceSha256": "c44dc3c360841558e199378af692c8b6201f7820b9719c49be06c99e530af298",
+      "words": 243,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed. Competing readings of produce baraita and support for first view, measuring via strides, new valley enclosure walking vs object transfer, fear of following object and breached-area restriction, corrected Hiyya ruling.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כמחיצה שנפרצה",
+          "before": "carrying is prohibited in the entire area, even by means of throwing",
+          "after": "ordinary carrying is restricted to four cubits; throwing beyond the walking limit remains barred by the earlier concern",
+          "heSha256": "b9b435d0ec3b2bdb265bb6d662bfde4b6008a427c587110b774f39cbc098b72c",
+          "enSha256": "96fe03ab32bf1237c26b3bea13819b75d2988405d2e05c36c0b0fad97d403483",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "והקיפוה נכרים מחיצה בשבת",
+          "proposedNote": "The source does not itself expressly specify that the enclosure was made for residence; that is the supplied explanation of its legal status.",
+          "heSha256": "e4f156cb7bd26b7213c6317c37c0c9621569b86a1152870e556cbfeacd11023f",
+          "enSha256": "d123300c7e8218828beaf6f65ca37eb793520b22bcf1fabc38c998b19d1ec41a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "65118d637e01803e8a241491a24f58848d84c4f088a8cc71a670579d70080cf3",
+      "proposedDraftSha256": "7abadd3d81ada885136c4a484342d908544bacd7483c562358afd29fb67f5e8c",
+      "textHash": "167c2f15",
+      "reconstructedSourceSha256": "d25bb153d9776a09bbedf15e6788a3fbe2cb70acafa27f7f18b5fa9294ba97e9",
+      "words": 319,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs reviewed. Pulling vs throwing, half courtyard and roof edge, proposed tannaitic parallel and objections in each direction, Rav and Shmuel boat ruling, alternative rationales and practical differences.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "reasoning-scope",
+          "status": "draft-correction",
+          "heAnchor": "טלטול אטו הילוך לא גזרי",
+          "before": "they would certainly not prohibit carrying in a pen due to the limits imposed on walking in a field",
+          "after": "the proposed analogy suggests that they would not restrict carrying on account of the walking prohibition",
+          "heSha256": "8cf631008a54b5d5d3f89df201e6072baf7a0a0a768904b56147e854da0e04d8",
+          "enSha256": "1f0878bc972242f07f7ccac704942bac72506ec533eef58f687e42bc380d4ad4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "heEvidence": "אמר לך מחיצות",
+          "proposedNote": "The reason the boat walls may lack residential purpose is Rabbi Zeira’s objection, continued on the following side; not an independent universal ruling.",
+          "heSha256": "55909485a7057951bb6c12b5d48199420b7f253fdaa39d5303431e46e0660e31",
+          "enSha256": "6d3cad94c97cdfdc1dffd0cee41c21e6734fbed554c27fbcc64f0bdaae8c14ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6218404b4b89c62f6a9341b845bccea21cb9b713fa2477eab5ef9c48d4444be7",
+      "proposedDraftSha256": "693d21a1056ef298fbf9c0e14f987883efa4460a55b9ff992f1b5abc8387ae97",
+      "textHash": "ab2c45b7",
+      "reconstructedSourceSha256": "03b4ef85caf1c4f3da451352b42807886776ec7726361f97524eff14113ace05",
+      "words": 293,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs reviewed. Residential purpose objection, stationary/moving distinction and voluntary-stringency evidence, ruling of Rabbi Yehoshua without added qualifiers, above-ten narrow post/boat alternatives and rejected shallow-water and supernatural-story proofs.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "אין והתניא חנניא",
+          "before": "it is referring to a boat that is stationary",
+          "after": "it refers to a moving boat",
+          "heSha256": "a000b9c58b3ea66fc6781d0f1df515947c8bc98ae9bd482558db81b469eae107",
+          "enSha256": "ddd353f4cb7ce422489d06a526a31b10d159a4fce50806c153b19d316d6ab016",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "unsupported-qualification",
+          "status": "draft-correction",
+          "heAnchor": "הלכה כרבן גמליאל בספינה",
+          "before": "with regard to a moving boat",
+          "after": "with regard to a boat",
+          "heSha256": "a000b9c58b3ea66fc6781d0f1df515947c8bc98ae9bd482558db81b469eae107",
+          "enSha256": "ddd353f4cb7ce422489d06a526a31b10d159a4fce50806c153b19d316d6ab016",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "unsupported-qualification",
+          "status": "draft-correction",
+          "heAnchor": "והלכה כרבי עקיבא בדיר וסהר",
+          "before": ", and the same applies to a stationary boat",
+          "after": "",
+          "heSha256": "a000b9c58b3ea66fc6781d0f1df515947c8bc98ae9bd482558db81b469eae107",
+          "enSha256": "ddd353f4cb7ce422489d06a526a31b10d159a4fce50806c153b19d316d6ab016",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "876cd83421cb95d0eb64019eeefb3ecf65d4b446b8b33cba11cad62ebfb58009",
+      "proposedDraftSha256": "74e10c2d1712bf498667764e065e748fbf2e3aea2c3e6b1cb1a1b9d158cd4937",
+      "textHash": "90386064",
+      "reconstructedSourceSha256": "62a4658d47590d9e3c8f331fe126700ed829d3b310bb45a1d9f11e408eaab9a2",
+      "words": 310,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs reviewed. Doubt over Elijah’s possible arrival and Sunday, vow day and subsequent activation, ship-distance tube and shadow proportions, human partition and question beginning.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מודד קומתו וצלו וצל קומתו",
+          "before": "the length of the shadow of the height of the palm tree",
+          "after": "the length of the palm tree’s shadow",
+          "heSha256": "8c9ea03e1a6249bcfff2c0120d6b7caf0140ef8cf83382d178d122ff75f4dcaa",
+          "enSha256": "a2a27a3b3f5ee9c29f48f2d0b7f20fe38ea73386638db21c6f6349193a292f93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "time-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "בארבע שעות ביום",
+          "proposedNote": "These are seasonal daytime hours; roughly ten o’clock is only an illustration dependent on season and locality.",
+          "heSha256": "b0b21cd867ca8c7bdc7d876a492680b76f541753b202534302feb32c286be8c3",
+          "enSha256": "7af81b002da56925474e080c605da1960afc8026a44dc474f64868e7df2b01f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "הכל עבדים הן לישראל",
+          "proposedNote": "Attribute the statement explicitly to the text’s traditional messianic expectation, not a general claim about present-day members of other peoples.",
+          "heSha256": "2f5466fdd4e853fd74a4570d1f42150a1e79d47dbbbc770199dcc665effb36ee",
+          "enSha256": "254919fa68cc798583018b46e30b901aa0ed5a59bfda7b20894c5e123bba3635",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a7acfae4e708d2f7e5f730251dbc1b16f358364de7d6f8956c7268e924361dc6",
+      "proposedDraftSha256": "24ff179a79a1077de9e54a43485bb300a7c27bb4fe926164c9d97a1ab7012a1e",
+      "textHash": "a64034b5",
+      "reconstructedSourceSha256": "153ff4c6045ad91a31c61b3a1039b89b66df2bda7192e1c830419299db80f65a",
+      "words": 297,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed; sufficient vs insufficient human partition, Rav’s ruling, human/sukka wall contradiction, two unsuccessful tannaitic explanations, third and fourth wall resolution restricted to utensil cases.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "בלא מחיצה",
+          "before": "those two additional two cubits",
+          "after": "those two additional cubits",
+          "heSha256": "36e7e7fd78fc8da1b9a5e4cebf22cfb2e7b004b7229224864cc9536458499a38",
+          "enSha256": "9828cda61054ac7e23851e7897930ddbd6017cadda1b890000541b089ebafe0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "אהל עראי בתחילה",
+          "proposedNote": "The source addresses a new temporary tent and the special wall that creates a halakhically usable structure; it should not be taken as a blanket ban on every upright partition.",
+          "heSha256": "3a022dbf9e01b71b04040fe74dc086c6256371bd7e556fe551aeb02c4f06b6af",
+          "enSha256": "2bfe81a5dc997974a4cb2c56cba3311bf8d424e15c5f4696ec30f83500543b2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e0331c8d66a41feb9918eac85c7b1d8ee6db49715c7a995969717791b1cb5682",
+      "proposedDraftSha256": "59bfae7f10b6a8f40f87100f43c167e5f6dda025816b462d1f30505467e19c9d",
+      "textHash": "ddaa498f",
+      "reconstructedSourceSha256": "4d28d9b86a11baa1d0de1ef2b7328ee439a5b577fdf6ce922191523910a2a2ea",
+      "words": 233,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs reviewed. Human wall awareness and organizer exclusion, repetition and examples, rescue mission interruption, original residence retained vs newly granted range overlap, cave geometry and pre-Shabbat distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כאן לדעת כאן שלא מדעת",
+          "before": "it is prohibited in all cases",
+          "after": "awareness cannot itself distinguish utensil cases; those were distinguished by the wall’s function on the preceding side",
+          "heSha256": "41e53618078f49df21ef1e21e46898802ab217b5aa76334edaca27fd273f7fc4",
+          "enSha256": "7e845f9b167696aab2d4f962be8282b457ca8b954f7ab08b44da961b946010a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "מובלעין בתוך התחום שלו",
+          "before": "is subsumed within his original limit",
+          "after": "overlaps his original limit",
+          "heSha256": "a741e5dec8b601cddc57c57ec19aa239b6b6d3cbba448ebf95b2c5b2f3c5e158",
+          "enSha256": "9e039c1918e7acca25166f425ca650bc111e833132452b13e52b781b2c240ca9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הבלעת תחומין",
+          "before": "if one’s original limit is subsumed within the new limit",
+          "after": "if one’s original limit overlaps the new limit",
+          "heSha256": "6740c12ca5d6d5a5fc967ed151f24b045cde8a2047c307def310bb0fd9faadc0",
+          "enSha256": "aaed5e1a75243b0727e208c7df1c4920cf5ef9bf7bee755b918f78be714522d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3701374fb4d80bbf2c5814e8e387ca9910ac37f36d42c104c049929c515a6632",
+      "proposedDraftSha256": "206b0f1228d6dcf603aac12fb81ec32b5a8702f53669efeeb732fa5e310b9b34",
+      "textHash": "47e3a75c",
+      "reconstructedSourceSha256": "724a5de153252d60408d95d8b671b34b83c33f5488575b152be3d2b510b0c8d2",
+      "words": 542,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 27 pairs reviewed. Rabbi Eliezer overlap and mitzvah exception, rescue mission return and competing readings, life-danger qualification in siege discussion, biblical proof rejected as legal proof, traveler intent, sleeper’s limits and overlapping four-cubit areas.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "logical-reversal",
+          "status": "draft-correction",
+          "heAnchor": "ומדרבי אליעזר קמותבת ליה למר",
+          "before": "But isn’t the halakha in accordance with the opinion of Rabbi Eliezer?",
+          "after": "But Rabbi Eliezer’s position is disputed by the Rabbis in ordinary cases.",
+          "heSha256": "37f0a82f5bb60c61ffeac21e6ef71413ec688c6b5cc99c463c228f96c6d0110e",
+          "enSha256": "ac9d7785357a279676ff96a33efe23bb931a3f026af9b7acc62e09f560fb1a75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "כמאן דמיבלען דמו",
+          "before": "being subsumed within his original limit",
+          "after": "overlapping or reaching his original limit",
+          "heSha256": "0b8d15db52c1aa66e207e2b918b0e7107a736cddf780c8394a2e67cb19e204d2",
+          "enSha256": "6a70e5a7825b91af5251cde9974fdb576e4f00920d9967ff0ba3aee454f8ed5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "נכרים שצרו על עיירות ישראל",
+          "before": "but rather they must wait until after Shabbat",
+          "after": "subject to the ensuing distinction between property loss and danger to life",
+          "heSha256": "35df44b8364b26a944b60412bc75c7b8145c1c8e9558ba5edb134fcb40fd80bf",
+          "enSha256": "2d9169b76e090a54c207e36cb4eae6944218bec99d468acd39964b42b2eade33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d7c8cc7c0e75336b4d9e88d44f1cd6bc03803b642f83e2b12f493a5dc1f8aa0",
+      "proposedDraftSha256": "7f18dde8ff9863b5c428935de9222719f90a5c0f1224dcf2860bb34f417eb7b1",
+      "textHash": "7af02e9a",
+      "reconstructedSourceSha256": "f85040355d69c90733f71d1c237861015992d6413154dfe381e727b337ba08be",
+      "words": 350,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs reviewed; shared-area eating and courtyard analogy, two theories of sleeping residence, pre-Festival rain and public wells, Rav Yosef’s direct proof, cloud origin/identity and unresolved above-ten issue.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אלפים אמה לכל רוח",
+          "before": "within a radius of two thousand cubits",
+          "after": "within the halakhic two-thousand-cubit limits",
+          "heSha256": "68af468bec67f2e44b91ac8d93c49672ba1301d2236c4e60ad8354c09f49fa1c",
+          "enSha256": "ef39ae6821d31ffc1f9877f5b5291e24cad812c551d7be4ea51d201adc473fdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אלפים אמה לכל רוח",
+          "before": "within a radius of two thousand cubits",
+          "after": "within the halakhic two-thousand-cubit limits",
+          "heSha256": "66d2cf2b7879caea2809f4502efc650848869393119928bb72c29aa712e9aa17",
+          "enSha256": "51556bb2b8ac0af46648cc8589b9051b10b3caa63ca1dfde75a5d6b76acebeb6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
