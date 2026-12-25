@@ -1,0 +1,411 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5cfd3a48bd820ca15cbffd3c333b70c1b03ba8dcc2a2ac42f2945b6d9b1a4d71",
+      "proposedDraftSha256": "bcf912a33ca240eb2487877f0cbcf5a9d2055c25b16d2d4ad43b3d22a2eb443a",
+      "textHash": "bdd12da7",
+      "reconstructedSourceSha256": "ed4890551ca7baa0e11dd063427879ba98069624089ab9eec1900c069d83de93",
+      "words": 289,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: Rabba’s carrying decree and five exceptions, rare cases and reminders, Rav Yosef’s wringing theory, Rav Beivai’s delay rationale, Rava’s appearance of repair, personal bathing and water quality.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "carrying-scope",
+          "status": "draft-correction",
+          "heAnchor": "ביום טוב מאי איכא למימר",
+          "before": "when there is no prohibition against carrying from one domain to another",
+          "after": "when carrying for permitted Festival purposes is allowed",
+          "heSha256": "8624f02a2f7d9cb9d1897333cbc7176914f6392650e2fb557bdd4a0d33254a32",
+          "enSha256": "10ce9a9da8c7105c61a696c01667b4762588168380a1b3990cdc4c54062555f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "heAnchor": "טומאה ביום טוב מילתא דלא שכיחא",
+          "before": "when all are ritually pure",
+          "after": "when participants commonly maintained ritual purity",
+          "heSha256": "0a96dc027410c5e3b834ea7f6107d039521815dc87d77ebc0c8f915e600fc514",
+          "enSha256": "6511ddb8eada9a8a1fd2a0a61f7b8c2a3d4a3bd0fdac09f29a2b45ed12bac7d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "ritual-purity-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ולד הטומאה",
+          "proposedNote": "The derivative vessel-impurity example is a technical rabbinic category; do not generalize to physical contamination.",
+          "heSha256": "d9d179fe861023553217b9c643c4ff971782c2dc0a84271b24a692e120ef538c",
+          "enSha256": "623b6e0007c1ffe6c5ec85cb306542e81ac4bd9551550c99d80e3767117b6fae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc52599782f66e9842f62f44d5248b8736bad7aee1ca83172c1b6f6ab59204ae",
+      "proposedDraftSha256": "b58ff0764cf3bc7e944bae4732cfb3cb21ed7ffaf62a87810c790f35d2b0f4fb",
+      "textHash": "dee746ec",
+      "reconstructedSourceSha256": "1c5a07f97a3dddf86c408999377d32a651e2e6a2068bc2755afbf32e2565286c",
+      "words": 229,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs: immersion appearance in various seasons, Yom Kippur, vinegar comparison and Rava’s retraction, Shmuel defines immersion of vessel with water, Rabbi versus Rabbis and day-based reconciliations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ביום הכפורים מאי איכא למימר",
+          "before": "when all bathing apart from ritual immersion is prohibited",
+          "after": "when ordinary pleasurable washing is prohibited",
+          "heSha256": "32918a9161372a1058391cb7f5f38c35502a8a78543feefd8b3a3a4869ed0be8",
+          "enSha256": "2379e38688c5ee223c8f286b266e4dca42e3fd4d6465ccf412cf8ed12e9f7ce7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-health-context",
+          "status": "note-not-correction",
+          "heEvidence": "החושש בשיניו",
+          "proposedNote": "The vinegar example concerns the appearance of medicinal activity under Shabbat law; it is not current dental-treatment advice.",
+          "heSha256": "e8ed58998e19b5f3528d3549c28b90c4d881a18c61ed283e81a40fd6e547e21a",
+          "enSha256": "670a8dd62ad30a5ab1a15e6607e9f0823242c0c3801129f5c7099b37e20166ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "איבעית אימא רבי איבעית אימא רבנן",
+          "proposedNote": "Two source harmonizations are offered, the Rabbis’ version continuing on 19a; neither should be treated as the only possible attribution.",
+          "heSha256": "f55834fa04ec2736144c6b21ef5b6b83cd3c530881684a464c1f322cdb700440",
+          "enSha256": "50cc278c99d19693037e34138005f0e3113c161b3d97b67c5243a28d0bfd0d1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a718cbe153e1a6251b6d4d4b9422406e3417bb90badb5b77fec78fdd0f22e817",
+      "proposedDraftSha256": "2e2238f1dcefd24c566b2ab551dcaf455f14332f0821299fce06dd699354b3a8",
+      "textHash": "bc7e5ee0",
+      "reconstructedSourceSha256": "6952f21234675e5c7d022326e62a6f4ab39f79ca80845edf86f2e9714dad9d74",
+      "words": 359,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs: weekday twilight and sunset requirement, school of Rav’s inference, Rava’s alternative, immersion for changed purpose, Festival sacrifice Mishna, Ulla’s scope, contradiction and alternative tannaitic accounts.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "logical-status",
+          "status": "draft-correction",
+          "heAnchor": "דאיטמי בפחות מכעדשה",
+          "before": "a vessel became impure through contact with a creeping animal less than a lentil-bulk in size",
+          "after": "a vessel had contact with less than a lentil-bulk of a creeping animal and its impurity status was queried",
+          "heSha256": "27d7231822f8f6177e4bd76a9d094a411c82db0094385fe7046f6db5d8ca68d0",
+          "enSha256": "74d125d054b19d2f93b2b78eec6da348f019b120c12c5c4cd5245428064f698c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "technical-terminology",
+          "status": "draft-correction",
+          "heAnchor": "מגב לגב",
+          "before": "from one principle to another and from one group to another",
+          "after": "from one intended ritual-purity use to another and from one group to another",
+          "heSha256": "8f683d6dd43ee0791ec84647c77d1df9f26cd9a23e83274f371d32cfb7903482",
+          "enSha256": "8e5c118cd5229cde7ee78ba2952e01a6e379e211d3f3f79056f9967eefde27ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "לה׳ כל דלה׳",
+          "before": "anything brought as an offering to the Lord may be sacrificed throughout the seven days of the holiday, even on the actual Festival day",
+          "after": "the required offering of appearance, as well as Festival peace offerings, may be brought on the Festival day under Ulla’s interpretation",
+          "heSha256": "9721f986b95db23189191fa98d25d9ddc6e42f3d384c362bf17dfb9ea3b9e0af",
+          "enSha256": "e1d54326b73171ccf52dd5fdfae0573b5e7653e36323fa9f97147dc4277cc2e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "63274f3caeabcfbd22ce74ffdd7c4257cf794961a003d46341e7be743a908aae",
+      "proposedDraftSha256": "cb4a5525046e6368a0b2d105d3796a4c120dcbd229ab4c3e91c8dec80abe59e3",
+      "textHash": "dee1391a",
+      "reconstructedSourceSha256": "c94f106ccf70fcb1f4d8058b25ca433c1c314997651f922708d3cff3483599e8",
+      "words": 331,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs: thanks offering and chametz timing, actual day vs intermediate days, Rabbi Shimon’s rule reinterpreted as delay, three deadlines and Rabbi Elazar’s permissive view, joy vs obligatory Hagiga and conditional vow puzzle.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "threshold-precision",
+          "status": "draft-correction",
+          "heAnchor": "בארבעה עשר",
+          "before": "until the sixth hour of the fourteenth of Nisan",
+          "after": "only during the permitted portion of the morning of the fourteenth of Nisan",
+          "heSha256": "3f2a9cbac4f9e11cb933bbad335c68e8c7cc038b344462d61f4df1b6dd812e7e",
+          "enSha256": "ee9815d070e804688e483f24877ee8f59eff594be8c7c42836d02d0df0e444db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כל שלא בא בחג המצות אינו בא",
+          "proposedNote": "The apparent exclusion of offerings from other festivals is reinterpreted as the order of festivals for the delay prohibition; it does not prohibit intermediate-day sacrifices.",
+          "heSha256": "bff0a0736a940976fb731257c799cbfad8b051359397dfaa3c6978d2fc3fd460",
+          "enSha256": "e0dda62dcb8aa34a4860d4ca38336ea6f924f321f0f2b59b6a7e1595b9f235f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f3e02c0aa24c37d0a9464cefc2b3f1630812b5bb1a253e2ab675996150931041",
+      "proposedDraftSha256": "c8c3df5f3f75ca901101952f8d48d6d6600eda2618bddc422aeb9588ed84de22",
+      "textHash": "0437cf22",
+      "reconstructedSourceSha256": "6044d43d9a3b7b8f42fda95aa30e43ff8797f600b70ea5320f65161c5064a40c",
+      "words": 310,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs: conditional vow, gift sequencing, Mareimar’s transmission, obligatory burnt-offering semikha and combined analogy, Rabbi Yosei vs his son’s accounts, Hillel and Bava ben Buta narrative.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ולנסיב ברתי",
+          "proposedNote": "Rav Pappa’s ruling concerns the relation of a gift to stated conditions; it does not dispense with the daughter’s own consent to marriage.",
+          "heSha256": "17e603396fe4017f1c34a9249ee57a1a472e5801f0c1244315f081c57f310d8f",
+          "enSha256": "fb9038222f48a52a9ca26dcc02d30aa0f57ce4f445e00e65138efeada1fb6d6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "אתיא מבינייא",
+          "proposedNote": "The combined-source derivation defeats the attempted exclusive Beit Shammai attribution, rather than establishing undisputed derivation for every offering.",
+          "heSha256": "d188e368372a6d5e944e39b88f5b6a0d0073b1f731530322ec7f7874c3734e36",
+          "enSha256": "1956d091d717fb2648a37630f5d51ff2ce4d9b0f4b98cd651e83ed3ab3bce371",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b43348a3b7d7239c6ba6a784f572bbb256563e5a3c919bc5ae3a9c09c70252d",
+      "proposedDraftSha256": "1d191014bb2831961166404a69da4b2687e04821b940f61244ebd5e0b42d8dfc",
+      "textHash": "fe444e96",
+      "reconstructedSourceSha256": "64f9a677b79eae1a24065889f368705c016ba4b0d9b41cc99ab8dd4a71c85f9e",
+      "words": 387,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fourteen pairs: Bava ben Buta and Hillel’s ruling, proportionate response, a fortiori arguments and fixed pilgrimage window, alternate Abba Shaul account, Torah-level exclusion argument, disputed intention for sprinkling and Shavuot analogy.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "שתי הלחם דחובת היום נינהו",
+          "before": "anything that need not be performed on the Festival itself may not be done on the Festival",
+          "after": "Rav Huna uses the preparable Shavuot loaves to show that this sacrificial restriction is not explained solely by a decree against delay",
+          "heSha256": "e58a66f1fc53b7448312097a1e3e411f3dfccb6c6448187b908e5d9d53a85382",
+          "enSha256": "8048f975514db2241fac1cc280df6141cd40a92c24f029f4d261117e9cb18046",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "ואם היתה שבת לא יזרוק",
+          "proposedNote": "The baraita challenges the claim permitting sprinkling for the sake of evening altar service under Festival rules; Shabbat-specific stringency is raised next.",
+          "heSha256": "a3530b8b3e7878f7b0ef604be8d6a5f86775c997fb58cab0301059df2a3d666a",
+          "enSha256": "32b8ea14321eb8fc0ca31d48927dbc5969e4f68676c99e068740e0aeb6cd133d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "לכם ולא לכותים",
+          "proposedNote": "This is a specific ancient legal derivation about labor on Festivals and differing groups, not a general ethical judgment about persons.",
+          "heSha256": "e1bdf35de4b5f718f51ad8ed3c401f6591f23b1bb5157b48a84871243fe27597",
+          "enSha256": "718080a3bf89ad3ed5552e32600b6f21fd812432c3a2f4200389fdbf76d9fa2e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f9254cfd3b42d8de07d985c6bcfef64fd9f3ddfb1de9a372e3329b0adac3ff4",
+      "proposedDraftSha256": "171792504868c8da3051f46415b5e6dcd10ae7dc361af4586c1c5e5bd651ade3",
+      "textHash": "d2c81733",
+      "reconstructedSourceSha256": "14d98955a6c243dcbef31b104a4de2bb7573e652fd3a9178e4e0a66b1a3e7e59",
+      "words": 404,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs: Shavuot lamb proof and possible Shabbat distinction, joint ownership and sacred portions, Rav Hisda animal/dough distinction, dog dough and actual available carcass, soldiers’ quota and historical calf narrative, animal sustenance dispute.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "biblical-lexical-precision",
+          "status": "draft-correction",
+          "heAnchor": "סמכוני באשישות רפדוני בתפוחים",
+          "before": "Let me lean against the stout trunks; let me couch among the apple trees",
+          "after": "Sustain me with raisin cakes; refresh me with apples",
+          "heSha256": "3e656efab532a1c5098c966068a5622e0bb3918cf7020cee25d9be1741e05a2f",
+          "enSha256": "3889b0fb24df2600029f015aa5f1bf588ae576f037d94af96dcecb08dedb7a83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "tentative-explanation",
+          "status": "note-not-correction",
+          "heEvidence": "הואיל ואפשר לפייסן בנבלה",
+          "proposedNote": "The possibility of an animal dying is only the first proposal; the next exchange requires an existing carcass.",
+          "heSha256": "a97980229d750c3434823419639dbd22a484b8a6b6e62b7117b4e4add7a86da0",
+          "enSha256": "ba39edcb56d6eefb6662435b66abfc9db2304e94ede49d2c6bf76b88e722fc04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-legal-classification",
+          "status": "note-not-correction",
+          "heEvidence": "עגל טרפה",
+          "proposedNote": "Tereifa is the ritual-law classification in this narrative, not a veterinary prediction; the episode is not a general emergency rule.",
+          "heSha256": "81132d3d7d7b9fb1b531bda2c779861a8360d0524b5329ec965bc5f7c9209e0e",
+          "enSha256": "8693c47fc929fd8912e28d0908c6fd3ef2e6db6641bc4a57e97eed9dd4ec178a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ad7ab0f22908e04aae16e33bda5d04bd2e33a96d8ad6aee840c4b3160647836",
+      "proposedDraftSha256": "eb33a5eeaa51bc0343010ccb7b0e16c15104594e5c5dae239901cd0332baa8ce",
+      "textHash": "f18a833c",
+      "reconstructedSourceSha256": "512daa28afd3488b62d814726302cf644f8f37a1a7a806cc94fa970e87ef6a4d",
+      "words": 410,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seventeen pairs: animal food responsibility dispute, moving date stones and bread, competing invitations and wine remnants, public ruling and unexpected guests, washing feet and bonfire, Rabban Gamliel’s three strictures and Rav Huna’s basic-sustenance interpretation.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "ritual-wine-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שיורי כוסות",
+          "proposedNote": "This is Rav Aha’s argument from a specific ancient wine prohibition; contemporary classifications of wine and contact are separately qualified.",
+          "heSha256": "3bca3e64676e28b9c3a73f4e7b1169f1fb319a94bada7ab313a65788786027cb",
+          "enSha256": "6e8751394ae668ed4c4abb54e270aadfab184083f4dcc5e3e80fa608758eda48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "וכי עושין גרף של רעי לכתחלה",
+          "before": "The Sages ruled that one may not invite a gentile for a meal on Shabbat so as to avoid such complications.",
+          "after": "This is the response supporting Rav Aha’s restrictive position; the ensuing public teaching permits Shabbat invitations.",
+          "heSha256": "2507f50c684f078e9951240270dd9d59165ec987fe4058748cb0672a4257dc8e",
+          "enSha256": "4cd291d47ce51a6290f4a6038e560c1773ea6078da4ec577716326e7118d2f92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "מזמנין את הגוי בשבת",
+          "proposedNote": "The source contrasts invitation that may lead to extra Festival cooking with spontaneous arrival and offering food already prepared; it is not a blanket prohibition against hospitality.",
+          "heSha256": "e4d75f2b65949351c78fd74b7ed924bb440a06260235351410d04a9ca38d8a28",
+          "enSha256": "8981a0d881833fff5ee82274c1357cd9bd4ea964ef784a60d218740d64dab1e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "ובית הלל מתירין",
+          "before": "But Beit Hillel permit one to kindle a fire on a Festival even for washing.",
+          "after": "Beit Hillel permit heating water for washing the feet even if it is not intended for drinking.",
+          "heSha256": "a1842861fd376699522a9e6241f8b37d88d6cb615a5f53bee5017ae5dc6036a7",
+          "enSha256": "e090c0ee7f43a8089d9c5204593a15a4a5238f017a17e4b39f6b68d48c756a09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
