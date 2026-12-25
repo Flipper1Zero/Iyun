@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Pesachim",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/pesachim-3e3d6e.json",
+  "witnessSha256": "432101ee6d5d739eea76970dff7c5638c5f3b262db21896b10e863d1d75e2e20",
+  "readerURL": "https://orbitdodge.com/texts/daf/pesachim-3e3d6e.json",
+  "readerSha256": "866121ad52266c3926a206a6c9710e9a4703b88267adc5076471c34dbed5c86e",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi (and Rashbam where Rashi ends), Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "2a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "2b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "2a:1",
+      "kind": "reader label",
+      "proposedIndependentCorrectionOrNote": "Exact daf shard labels every translation GEMARA, including the opening Mishnah; book witness marks Mishnah. Text pairs match; fix metadata, not text.",
+      "referencedSegments": [
+        {
+          "daf": "2a",
+          "segment": 1,
+          "hebrewSha256": "32ccba27225f6564149e62cc1c00827a5fece2bafdbf1a673170940773e40110",
+          "englishSha256": "a7f9cd86bc96cefacea7314bc6ecc318d761fc395e0c87914599780ee4588ac2"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "2a:4",
+      "kind": "commentary distinction",
+      "proposedIndependentCorrectionOrNote": "Davidson describes morning light at its peak, expansion of comparison. Rashi reads initial morning illumination, Tosafot preserves Rabbeinu Tam's broader morning through midday; annotation avoids choosing unsupported precise time.",
+      "referencedSegments": [
+        {
+          "daf": "2a",
+          "segment": 4,
+          "hebrewSha256": "3662008e5d5870270b765cb0307a656572b920b51420713affbab64ad1d71a1d",
+          "englishSha256": "1c543111e6ebb9e05729595f007724c06e63d49a2e873fa6fd7b4b794a01d5ee"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "2a:7–8",
+      "kind": "reasoning",
+      "proposedIndependentCorrectionOrNote": "Current annotation combined defense with rejection as a defense; split at אלא מעתה to preserve question structure.",
+      "referencedSegments": [
+        {
+          "daf": "2a",
+          "segment": 7,
+          "hebrewSha256": "427d6305e46dcb854e1820e5378a1dd251d59f7cbf328a395dba3d96147aadb1",
+          "englishSha256": "c633f072711bd2be2e260deb1754576e1faeeee4f00b2992892186964bcfb6f3"
+        },
+        {
+          "daf": "2a",
+          "segment": 8,
+          "hebrewSha256": "3faeb712781958b3159e753b758cfd6d89b46e9345bb7e9982aa05b74ba28e8e",
+          "englishSha256": "6bd52bc40bef5059d52ca8eeff89ecc118fbc892b5bf44cfe60394ca99b6f6b4"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "2b:1",
+      "kind": "interpretation/safety",
+      "proposedIndependentCorrectionOrNote": "The translation expands the thief scenario into a broader practical rule. Rashi and Tosafot distinguish presumptions about a father with a son and other cases; annotation retains historical reasoning, not present-day self-defense advice.",
+      "referencedSegments": [
+        {
+          "daf": "2b",
+          "segment": 1,
+          "hebrewSha256": "8c3d82bf61e2ee915892e3a79d4bfefc94f5004165fb1e814fe13f46cd6388d1",
+          "englishSha256": "b307cfee60489e3b230fd4e16ca6b099f839fb8d7fb12c5e398d5a3b44fd2b99"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "2b:5",
+      "kind": "commentary distinction",
+      "proposedIndependentCorrectionOrNote": "Davidson follows Rashi's local custom explanation of no Erev Pesach labor; Tosafot disagrees and reads a prohibition in Galilee.",
+      "referencedSegments": [
+        {
+          "daf": "2b",
+          "segment": 5,
+          "hebrewSha256": "652c88fb1792fd8d82286928092cdd03f64fa5dda541dd27c73fddcda5e15d27",
+          "englishSha256": "5c7aff248aa664172a361594745ee59710b713356dda8562f439f619242a48df"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3a:1",
+      "kind": "meaning scope",
+      "proposedIndependentCorrectionOrNote": "Davidson's introduction generalizes an eighty-day childbirth interval without specifying the prior daughter birth. Rashi explicitly distinguishes birth of a daughter; biblical interval for son differs.",
+      "referencedSegments": [
+        {
+          "daf": "3a",
+          "segment": 1,
+          "hebrewSha256": "17ba1a2bb7f74a2b07de1a573f87186bc1b0f6ad3e87f561d63bfde0e1d21f16",
+          "englishSha256": "c4dc71af248fc6ec7723f6ff6156c6408c8d207ccaec011e07dcd4438ff4bdc8"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3a:10",
+      "kind": "commentary distinction",
+      "proposedIndependentCorrectionOrNote": "Rashi notes leilei itself is not an indecent term; the choice reflects preference for dignified language. Avoid declaring the word night improper.",
+      "referencedSegments": [
+        {
+          "daf": "3a",
+          "segment": 10,
+          "hebrewSha256": "6c4030fe713b7c7c9f0781b04811c6af15778a0f4be6762774e60f6112812624",
+          "englishSha256": "1e3fc4d8801cce53230aa7b08fffe7c0dd1a780e032686bd3acd4b6ee0986c0a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3a:12",
+      "kind": "commentary distinction",
+      "proposedIndependentCorrectionOrNote": "The saddle and sitting terminology has different laws in Tosafot's explanation; do not treat all implements as halachically identical.",
+      "referencedSegments": [
+        {
+          "daf": "3a",
+          "segment": 12,
+          "hebrewSha256": "c19a5feb223facea2fb0fee055a9967c832a3964e84c4182860b0c55d8048671",
+          "englishSha256": "a26464cdf94417ff258cf2d266a62fbc4a78980261079a6db23a207f44e82224"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3b:6",
+      "kind": "attribution",
+      "proposedIndependentCorrectionOrNote": "The text gives two alternative teachers and one named student in each version but does not identify the careful speaker; preserve this instead of assigning him to Rabbi Yohanan ben Zakkai or Rabbi Yohanan.",
+      "referencedSegments": [
+        {
+          "daf": "3b",
+          "segment": 6,
+          "hebrewSha256": "49ba47746e761673ce451389c1dca1572a0a8f40b5dfd3c975de3c9dec7513e3",
+          "englishSha256": "938c451e37bd55171f4b0149e0d8fabf22c2de28074ff3c02f5956c343fdeb33"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3b:9",
+      "kind": "meaning nuance",
+      "proposedIndependentCorrectionOrNote": "Davidson's 'disqualified from priesthood' for arrogance is broader than Rashi's unfitness to serve; alternate reading remains a renewed lineage inquiry.",
+      "referencedSegments": [
+        {
+          "daf": "3b",
+          "segment": 9,
+          "hebrewSha256": "9d3f782346e08b8591a798870be4b367c92c77142060a17fa9cbb68156e666ca",
+          "englishSha256": "4442e42fc5b00a8343fc02bd575b092b4ce6b353a8ee94f72a75565604f229c5"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "3b:12",
+      "kind": "narrative",
+      "proposedIndependentCorrectionOrNote": "Current short annotation omits that the historical story reports the impostor was killed; revised text records outcome neutrally, not as endorsement.",
+      "referencedSegments": [
+        {
+          "daf": "3b",
+          "segment": 12,
+          "hebrewSha256": "008f9109f83819378ce9e2fde62502bcec3cf8191b7870f00dbcdf9538ba7a2d",
+          "englishSha256": "736a3bb9e1174ab625d201609857fc96610b2983fa8ed249481576aac1fc1a5f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "4a:1",
+      "kind": "commentary distinction",
+      "proposedIndependentCorrectionOrNote": "Davidson adopts question-form answers per Rashi; Tosafot records alternative transmissions about whom the question concerns. Rashi rejects interpreting Rav as lying.",
+      "referencedSegments": [
+        {
+          "daf": "4a",
+          "segment": 1,
+          "hebrewSha256": "e35bd9b7fc58cc5580e15066a10937b1dd77e0c63a05f9dad59cc22427667ae9",
+          "englishSha256": "e444444d5d237e919bf2a0ea1f636998e27ec148ec0a958da893ae7edfd41c22"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "4a:4",
+      "kind": "witness variance",
+      "proposedIndependentCorrectionOrNote": "Davidson gives coastal bushes like cypresses, following geonic variant in Rashi. Rashi's other reading concerns building palaces beside the sea. Avoid presenting gloss as unanimous.",
+      "referencedSegments": [
+        {
+          "daf": "4a",
+          "segment": 4,
+          "hebrewSha256": "9c0fc5551035689f9f0482a24ba7340156fa17d74f012563c7de4a3165a43329",
+          "englishSha256": "5b445f85cb7730938ec9fd20ab015829549e016058b5819e6f70166400948e14"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "4a:5;4b:8",
+      "kind": "meaning precision",
+      "proposedIndependentCorrectionOrNote": "Davidson's 'from the sixth hour' can mislead: Rashi explicitly says after six elapsed hours; beginning of sixth is earlier rabbinic precaution. 5a:17 Davidson correctly states end of sixth. Annotate exact distinction.",
+      "referencedSegments": [],
+      "status": "draft"
+    },
+    {
+      "ref": "4a:10",
+      "kind": "interpretation",
+      "proposedIndependentCorrectionOrNote": "Rashi treats key transfer as rental acquisition; Tosafot rejects that and treats actual access when the fourteenth begins as decisive in this case. Separate commentary opinions.",
+      "referencedSegments": [
+        {
+          "daf": "4a",
+          "segment": 10,
+          "hebrewSha256": "8753c605ef4681f70af7921cb25c05b2de387e60d7639028f60344f01d98d2d0",
+          "englishSha256": "56e9f2eb728891431cef3641952e6b3c917be9c7c256103f3117dfc128819641"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "4b:2–5",
+      "kind": "reasoning and historical context",
+      "proposedIndependentCorrectionOrNote": "Davidson's broader rhetoric that women/slaves/minors lack credibility reflects a provisional testimony objection, not final determination. Tosafot distinguishes matters in their power where women and slaves may be trusted even in biblical law; final search rule accepts testimony.",
+      "referencedSegments": [
+        {
+          "daf": "4b",
+          "segment": 2,
+          "hebrewSha256": "1a2305c8c9c332e092d8b2cc9c90af983b5fff20a06e262aee02d67e712e00fc",
+          "englishSha256": "de531a5011a9e49072cadaf68914c0f2f5f5a7197fe0b41a05fd9c34463f67e7"
+        },
+        {
+          "daf": "4b",
+          "segment": 3,
+          "hebrewSha256": "91364049a903088e518cbb073a50bed0c360e4e13ba47ae8b96ae9a541511dcc",
+          "englishSha256": "b983a3481b2a4ff9bee9a07233d880e16e12bb84f3a8a33c6f3053f1409e0620"
+        },
+        {
+          "daf": "4b",
+          "segment": 4,
+          "hebrewSha256": "d19eedf5e177f603f90cef45e56dd4c02c3ecff9cd06e1bb0d4c45c1aa59f8a2",
+          "englishSha256": "f82864fd9c97173c79c89658b3646ae7f4f320e96bc905d66b69319a51eb7eb2"
+        },
+        {
+          "daf": "4b",
+          "segment": 5,
+          "hebrewSha256": "a94c8e783fc0ffee824e67f16cc6825e74581da4e62b75e6f9259573ea32a89a",
+          "englishSha256": "2cf7a8d4a2f032e7b069905ff9f7845eb1f1628a99fea373982e096c84caa2ba"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "4b:7",
+      "kind": "meaning nuance",
+      "proposedIndependentCorrectionOrNote": "The discussed presumption of willingness to perform mitzva personally or financially addresses mistaken rental transaction, not a general obligation to bear all costs.",
+      "referencedSegments": [
+        {
+          "daf": "4b",
+          "segment": 7,
+          "hebrewSha256": "a58b065d49e7caa0527989983632fcc353a54ed88c89008ff725c9e9a62cf932",
+          "englishSha256": "eaa8f29bacf041cc64af8e8527c2aa1ef8458fb4296c0967abb99879e19645e7"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5a:11",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "Davidson says labor is not prohibited on intermediate days, but the disputed derivation concerns the full festival-rest category; other intermediate-day restrictions are not negated.",
+      "referencedSegments": [
+        {
+          "daf": "5a",
+          "segment": 11,
+          "hebrewSha256": "6e545a6801a8476b440703287f314032a3de5f101d5e7cdb3acd638afa792efe",
+          "englishSha256": "57e054614c4527f1890156229305aa53b4becda9d0133b0cb2059fb2b6ce22ee"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5a:12",
+      "kind": "typography/meaning",
+      "proposedIndependentCorrectionOrNote": "Double-negative wording appears corrupt; definite article is presented as excluding intermediate days, despite the conjunction.",
+      "referencedSegments": [
+        {
+          "daf": "5a",
+          "segment": 12,
+          "hebrewSha256": "f1832ba72ac9da735a92048a51f41af931c32e0c3080c4d381eeee2e66c90642",
+          "englishSha256": "d9203d1a6fa63f53d9cbb1ef280c0ccd4452e8d03dff4004a06624a817b5c009"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5a:17",
+      "kind": "range boundary",
+      "proposedIndependentCorrectionOrNote": "The last two words of existing attack (זמן שחיטה) belong to the answer. Move boundary to place g337–340 in defense, with question g331–336.",
+      "referencedSegments": [
+        {
+          "daf": "5a",
+          "segment": 17,
+          "hebrewSha256": "7c68471532193302a140fad2c0f6a8f5a0a724e6e255ee502670ea2be8a8649a",
+          "englishSha256": "5646f2a9d212754a387c567ed0a75a9712d082a0b8b386be71e53d824dcbbae8"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5b:3–8",
+      "kind": "reasoning",
+      "proposedIndependentCorrectionOrNote": "Opening apparently unconditional deposit ban is preliminary; verbal analogy carries ownership exception into houses, and 5b:14 distinguishes accepted liability.",
+      "referencedSegments": [
+        {
+          "daf": "5b",
+          "segment": 3,
+          "hebrewSha256": "3761df729cb8912efe31f6e2dde3b26c9ba3caea59e668bf235e33b9b253b1e3",
+          "englishSha256": "3164d11438a2609fbea72365eb34cd06d38e5099923298051bae8948066e0d42"
+        },
+        {
+          "daf": "5b",
+          "segment": 4,
+          "hebrewSha256": "cbacb54695e126ae10ff46aaade7584d6acd6cfebcdc246eb1611703530dd94d",
+          "englishSha256": "b8ee6c11c662cc1cc6b97558096838681e693b4cc71a9be2df08eff9762530a3"
+        },
+        {
+          "daf": "5b",
+          "segment": 5,
+          "hebrewSha256": "ca2121341771a1493362565dff46697937f285ac434a8494592d27656b825996",
+          "englishSha256": "33b4ce89b85d777562a486052b90264da2dc3194e50ee4734244143b1b777184"
+        },
+        {
+          "daf": "5b",
+          "segment": 6,
+          "hebrewSha256": "b571c778cede83c07ecd1f7350aecc01e8bd2c35d3ee5f560e5d904e66fc0c77",
+          "englishSha256": "76580b13df9779f6519ab484fea27699c78a96c2a8fc99e4909b91b8eec0f1eb"
+        },
+        {
+          "daf": "5b",
+          "segment": 7,
+          "hebrewSha256": "44f06179f3e375466e102f85ca381fd446d100320f8da4eef7cfe1db08f7e970",
+          "englishSha256": "a751d5bd93fc39390d99259aa0183c5c64d30de805aab63e0184c0f0b872638f"
+        },
+        {
+          "daf": "5b",
+          "segment": 8,
+          "hebrewSha256": "ac129afd01f5d5f0e551472e52babb2947417516ad938855dff2adfed803df77",
+          "englishSha256": "5c5445d046a45f47e2a848e289095dce40df87397fc31a8a89d542f7ac70bd61"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5b:11",
+      "kind": "meaning",
+      "proposedIndependentCorrectionOrNote": "Davidson says first clause deals with 'the time when leaven is permitted'; Rava actually reattaches the case to permission to retain another's chametz, not a temporal distinction.",
+      "referencedSegments": [
+        {
+          "daf": "5b",
+          "segment": 11,
+          "hebrewSha256": "34c4b2b7fa0952f6701dc33b404630d8754f29767bc77c639322f349786caaa7",
+          "englishSha256": "d711991bd98d5cc9053ec8f5cca9ddd73bb82f84e2c7f0d5a358d88618c0e7f0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "5b:17",
+      "kind": "meaning reversal",
+      "proposedIndependentCorrectionOrNote": "Davidson's English asserts even when the Jew is not required to pay for loss. Antecedent is precisely accepted responsibility in 5b:14–16; the verse includes that liability here despite the opinion that contingent liability does not constitute ownership. No basis for overriding the prior explicit no-responsibility exception.",
+      "referencedSegments": [
+        {
+          "daf": "5b",
+          "segment": 17,
+          "hebrewSha256": "7dd0b74ae4379419cd2677882d9bc741cbea80a5653d982a29869c9e2d79ef2f",
+          "englishSha256": "f45cf3ac85dda85884838809ac4d4e2a7b92fa586163778a1eda6f62257ccf68"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
