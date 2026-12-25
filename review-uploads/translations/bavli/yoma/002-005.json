@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Yoma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/daf/yoma-a087fe.json",
+  "witnessSha256": "5f9f67b7cded858559fd58d6f55d367121abb9b1c64082b4f659cbed3eefbb69",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "2a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "2b",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3a",
+      "segments": 6,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4b",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "2a",
+      "kind": "overextended ritual detail",
+      "proposedIndependentCorrectionOrNote": "חטאת טעונה צפונה refers to slaughter in the north; the text separately specifies the heifer's sprinkling facing the sanctuary. English includes ordinary sin-offering blood sprinkling in the north requirement.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "b935b33a0e7205cb7af2824ec2268893620a294e1589d8c2cfaa9fdc2852ae27",
+      "englishWitnessSha256": "96260938adeaa130fa9356c8759644f89f8f287141741b3c6453513a05f18c14",
+      "independentCorrection": "The heifer is called a sin offering, whose slaughter requires the north, and its blood is sprinkled toward the Tent of Meeting's eastern entrance."
+    },
+    {
+      "daf": "3a",
+      "kind": "incorrect discourse role",
+      "proposedIndependentCorrectionOrNote": "אפילו תימא is a defense of Rabbi Abba's comparison even under Rabbi Eliezer's opinion, not a rejection of the solution as English currently says.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "7cd293b02223ae3b901b3209013dda02c489cead2f309de91d106d72e4b8c176",
+      "englishWitnessSha256": "9e1adfa1434eeca846016ade84ec460334da00e0be44b77f436829189d168613",
+      "independentCorrection": "Even according to Rabbi Eliezer, one Yom Kippur ram is obligatory for the day's service and one is additional; both Shavuot rams are obligations of that day."
+    },
+    {
+      "daf": "4a",
+      "kind": "misidentified biblical context",
+      "proposedIndependentCorrectionOrNote": "Leviticus 16:3 is the Yom Kippur service text; the baraita interprets its בזאת by reference to the inauguration. The English calls the verse itself stated with regard to the inauguration.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "c85d4059dcfe6176c08c83bed626229218bb91ffb0f79b96e2dd0d8d88dac42a",
+      "englishWitnessSha256": "580f5c8b92a997e5dd98599288bc876351be0417b71fcc5f189913cff06ff02d",
+      "independentCorrection": "The baraita reads the Yom Kippur verse 'With this Aaron shall enter the Sanctuary' as referring back to the inauguration passage."
+    },
+    {
+      "daf": "5b",
+      "kind": "speaker attribution",
+      "proposedIndependentCorrectionOrNote": "בשעת מעשה אמר להם is Moses speaking to Aaron and his sons in the quoted Leviticus 10:18; English says God stated this verse at the incident.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "afeb70717a9f15b8b1eaf9a09051180cad5df188d926600dca7c504c5a1d74d1",
+      "englishWitnessSha256": "9b932b44ef84a0557357ef641c2d110707a092b2e05766f0dc90930a48c4871d",
+      "independentCorrection": "The phrase 'as I commanded' refers to what Moses told them at the time of the incident."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
