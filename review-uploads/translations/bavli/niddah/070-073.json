@@ -1,0 +1,242 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "4e86aaba2fc9674179bfb41096a6c471844b1fd91608751d625749349ab3ed3b",
+      "proposedDraftSha256": "d7bf443017c90ada988b0e536170e285b58b98bdc7f0227f281ed787665228c8",
+      "textHash": "1d3703b8",
+      "reconstructedSourceSha256": "04f8a6a77d0e313ee7f59a4baaf25dd779ddd93d55ecadff678618c99c481619",
+      "words": 152,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs checked. Reviewed remarriage inference, mixed offerings, conditional property transfer, competing determining offerings and Rav Sheshet’s objection to Shmuel, and conditional sacrifice continued on 70b.",
+      "translationIssues": []
+    },
+    "70b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "f8c8ac899825d08e66cf268ff0cd28d6bf428950205342603f563ac7ab331d26",
+      "proposedDraftSha256": "0f323b84bf275e5d9534bceefa93c1298164bcd595d097b66dfddd9b9c4f4f8a",
+      "textHash": "2dc90b14",
+      "reconstructedSourceSha256": "b382060faed846da54ce39d1944f5b3e50be58f0158bbcf8622312fafea442fa",
+      "words": 303,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fifteen pairs reviewed. Combined sacrifice restrictions, Shmuel’s partial agreement, three scriptural reconciliations, resurrection questions and practical advice. English wealth paragraph mistakenly substitutes wisdom; corrected.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "wrong-requested-benefit",
+          "status": "draft-correction",
+          "heAnchor": "ממי שהעושר שלו",
+          "before": "receive wisdom",
+          "after": "receive wealth",
+          "heSha256": "5555f6507f3a5c6027b5c3e3245e1990b1b343ff598b9dea762fd134b7ac4e10",
+          "enSha256": "51f06d5df3907ce1c052bec3ffa1bd545811caf93844f3df050c4825756882d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "edc249283084bba5ebb15393d94e75baf08cf199109e37db649c3c40d24fbf1c",
+      "proposedDraftSha256": "d309d6894825c78711b8e9c48a7bc07c38358a2c6da62396d18849f6cce36a7c",
+      "textHash": "914475b1",
+      "reconstructedSourceSha256": "5110ae45236cc8cf49c23bb449d90988c076381bd76dfc738514e3f00938c916",
+      "words": 343,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs reviewed, distinguishing rejected and accepted reasons for mortuary enactment, displacement vs discharge in childbirth, source impurity and the competing definitions of mixed life/death blood.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "edition-variant",
+          "status": "note-not-correction",
+          "heEvidence": "שתזריע אשתו תחילה",
+          "proposedNote": "The unvocalized source uses a singular wife, while the vocalized alternate reading uses their wives. This does not change the discussion.",
+          "heSha256": "5108845822c36471634eac4c8b7286f414d968ec9584103de936184465109c2b",
+          "enSha256": "cce7998b3d4df6e053ad453658e2027740b3bd4e0aebea88de193adb85184bd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "displacement-versus-emission",
+          "status": "note-not-correction",
+          "heEvidence": "ונעקר משמתה",
+          "proposedNote": "Distinguish the time blood is displaced from the time it exits the body; the concession concerns blood displaced before death.",
+          "heSha256": "e5587ff577ef01b27973728c70366aa14e66cf74996e17d8682a14d926a2bfc0",
+          "enSha256": "92641d66dbb899b3eeebcef855ef8eaa4f884dfc3004b00d6dfdab6fffc6007b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "e28d5ca26a957eff54f64b503993ab8613c948f0a85acd77c38d5b86114d089f",
+      "proposedDraftSha256": "f4334f641a3571811e15f2b39649ea769c541911a413ffc56ff0dbc143d14653",
+      "textHash": "d92e262b",
+      "reconstructedSourceSha256": "f72692aa1f2d4e250266e27855d75792417b8b6d0217fe3662afabf14bba9d83",
+      "words": 257,
+      "rangeCount": 29,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs reviewed. Separated sequential nullification and Rabbi Yehuda’s refusal, tree vs bed, conflicting Mishnah inferences, Abba Shaul attribution, challah and tevul yom rules.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "category": "duration-reference",
+          "status": "note-not-correction",
+          "heEvidence": "טבול יום ארוך",
+          "proposedNote": "The thirty-three or sixty-six days refer to the interval after the initial immersion, not the total number of days since childbirth (forty or eighty respectively).",
+          "heSha256": "a19d16d70f16a70f20307a1d3584480efbd9c6edc439b0ea6732e0bcf85666f8",
+          "enSha256": "01ef3c8b94a38f333372f00c74d214f5b1e37a1399e30a961d3de95d6dc39291",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "166ad05de7515ee6f7688d89aabe5e5466d2fa70b368f4f1effce2ac44fd2a9f",
+      "proposedDraftSha256": "07be86c347b3f42700a95b72b1916c179c71c38868452ef92a7adb38749d7852",
+      "textHash": "7c7b112b",
+      "reconstructedSourceSha256": "ee3ef6a699e35eea8dd3a49eaa8be1f026c824c3ae1b3a4186449963e041b1c8",
+      "words": 313,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eighteen pairs checked. Beit Hillel concede impurity but not sacrifice on eleventh-day night; partial clean day and retroactive status, schools’ mirrored challenge and Rav Huna’s decree analyzed.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "wrong-initial-purity",
+          "status": "draft-correction",
+          "heAnchor": "ומגען ובעילתן תלויין",
+          "before": "ritually impure items with which they came into contact",
+          "after": "ritually pure items they touched",
+          "heSha256": "b7e01c2efc1d8f114d10bc2bfa885bbba296cccc62c96f0275a17e2244f8c847",
+          "enSha256": "0a872aea78bcb868514051899eefb3781ff9b5ba50d43ccebd8d0d2e0862f9f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "9d1af98f172e862344abe7187913d8e7c572f907b5a96746338c4780a54f43dc",
+      "proposedDraftSha256": "06691a198f59f7805e93dafa4aff4e98f3cac288ecf2cd7ebbdbe21ca3cce268",
+      "textHash": "6380fbe4",
+      "reconstructedSourceSha256": "83c45bc0089602947648e7d45d183bf16b73ce44b8430a4c5e9d1f9315473bfa",
+      "words": 312,
+      "rangeCount": 25,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nineteen pairs checked. Distinguished contingent male status from definite rabbinic impurity of the woman’s bedding, and rare/frequent grounds. Corrected wrong eleventh-day context of the final Mishnah clause, and separated both alternative formulations and hypothetical baraita.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "wrong-day-of-cycle",
+          "status": "draft-correction",
+          "heAnchor": "טבלה יום שלאחריו ושמשה",
+          "before": "If she saw blood on the eleventh day",
+          "after": "If she saw blood during the eleven-day period, before its final day",
+          "heSha256": "6a32fddd990efdece34c9e2ba4623c57d4f2168be8580ed72ed7cd8a535fea6f",
+          "enSha256": "52a19bedbb51a25b431121f4d1c99c17ca3de263ceda577c30c1efbb0f9af624",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 4,
+      "proposalVersion": 5,
+      "baselineDraftSha256": "130d8e1ad9c4a4fec9205ba6eea92819db147facca5b3e1e45d0a4f5f05fc042",
+      "proposedDraftSha256": "93e369d17fd70ae7efdbc23d546b1cfb1b53e48f1dcf38b1dc1a4d58f15ada96",
+      "textHash": "c08e32ad",
+      "reconstructedSourceSha256": "d859eac70da8e29c944fa5a0ef54e8a3d8efc15cb2913d2758349b519492b02a",
+      "words": 310,
+      "rangeCount": 39,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All fifteen pairs and final Hebrew-only colophon checked. Derivation range day 1–11, one/two/three day impurity, explicit gender distinction, counting and bedding rules, Sinai vs verse attribution, nighttime ziva, final learning teaching.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "male-discharge-unit",
+          "status": "draft-correction",
+          "heAnchor": "סופר שבעה לשנים",
+          "before": "sees a discharge on two days",
+          "after": "experiences two discharges",
+          "heSha256": "d528e28d80df85a2b10a64e2eaabebdd6a598f77f1e93c5bbfc87fa9c1c65519",
+          "enSha256": "680764fa4511fade3733edcc780c4d2c89aa6519b2b1be8dc249528bcc1a2e04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "counting-context",
+          "status": "note-not-correction",
+          "heEvidence": "ראוי לספירה וראוי לזיבה",
+          "proposedNote": "Clarify the distinction between eligibility for counting and for a three-discharge sequence. The later argument expressly counts seven clean days after discharges that end on day four.",
+          "heSha256": "85e4fa3813069446ed1b372fc930ea8f9ae4e0e10617d3e2fb2d9dd532f8e52e",
+          "enSha256": "49eaf273e128068c381a2d0fed0e9be47727d989057adad4ed7b7bb04c6f9f4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Niddah 73a final merged Hebrew leaf; g303–g309",
+        "source": "הדרן עלך תינוקת וסליקא לה מסכת נדה",
+        "translationDraft": "We shall return to you, Tinoket; tractate Niddah is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "ada963eebc43a9267e037c8bf1823cc334ab1339ae4ecea07080d7efab568a48"
+      }
+    }
+  }
+}
