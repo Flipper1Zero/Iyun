@@ -1,0 +1,214 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "79b6565fa2acb142cb79f7b061e1c2f2f4dd977437334fb49033d69b92578809",
+      "proposedDraftSha256": "e9bda99f1056b07710fe47a1e4f008c91ce25ef8defe1ebd9f20b7ef1631a794",
+      "textHash": "e4d5bb42",
+      "reconstructedSourceSha256": "592f1f9b591e06896db420298023476bc5a4797fb8e54597f7afd0c9d230fb76",
+      "words": 354,
+      "rangeCount": 31,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 20 paired lines and all main ranges; corrected question/answer boundaries, clarified separate Adar and Sivan rationales, the Av day thirty challenge, and the source of Rabbi Yohanan’s tradition. Continuation Rava’s pen case at 58b.",
+      "translationIssues": []
+    },
+    "58b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "31b40f6b2bf5dbd4115bcf5e24997fa7b7d6dc50438a332b8a55ebbdbd8c06f7",
+      "proposedDraftSha256": "2fc97430787feeeed0fc5e1f09c91b85eb6a9823c897f21bbc09b8585be324c8",
+      "textHash": "bea7f562",
+      "reconstructedSourceSha256": "77b51f82b60044030115650b2310e9f59037703c4112d751777d3bf976a43b3c",
+      "words": 291,
+      "rangeCount": 27,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 12 paired lines, distinguish Rava’s answer from objection, long Mishnah clauses, pushing-vs-luring two questions, and baraita individual derivations. Abba Elazar equates ordinary terumah and terumah from tithe, not all animal tithe directly.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "source citation variant",
+          "status": "note-not-correction",
+          "heEvidence": "Vilna text inserts parenthetical Leviticus 27:9 at יהיה קדש, while Davidson cites the “tenth shall be sacred” argument around 27:32 without repeating that cross-reference.",
+          "proposedNote": "Retain both evidence streams; do not replace the Hebrew parenthetical citation or call the difference an established text error.",
+          "heSha256": "818e6b78bcb60d11410a2e8934e98ace1a912b0b17121a3bbb0323e975d816ed",
+          "enSha256": "4f042c0d7c5a14b72607e2c81dc0449d5f369a2b46cbc9d7b1331fc0b0ef6e45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "78a30cb62eece760c3b1b4e234620cda65a70109cb42fb14ca1a86ea8f09dd01",
+      "proposedDraftSha256": "0aeb41446df95321cba155eafd526aa4db037a2c6993c0e23eb2953b428d160c",
+      "textHash": "0b95b4d2",
+      "reconstructedSourceSha256": "33284165bcfa544c1c0bd75ba60dbcaed7c1a167bca4744a0621834f1be9578b",
+      "words": 170,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all eight paired lines; distinguish the ninth’s restricted sanctity from the tenth’s sacrificial tithe. Corrected false non-sacred assertion in main range 11, clarified competing baraita concerns the ninth, not Rava’s principle, and corrected exact final speaker/context.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "ambiguous level of sanctity",
+          "status": "draft-correction",
+          "heAnchor": "התשיעי נאכל במומו",
+          "before": "the ninth animal is not sanctified and is not brought as an offering. But since it was called the tenth, it may be eaten only once it develops a blemish.",
+          "after": "the ninth animal is not sanctified for sacrifice; it has restricted sanctity and may be eaten only after it develops a blemish.",
+          "heSha256": "ff770012ad9f5097fb58541eb314a0bbac0ac3c0c8e98f0b904cf9467c486c57",
+          "enSha256": "893ab43ab0b12bd775a292b2cd5236d4585627bdbcf663ca055838414f65f0d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "ca13312468be62283019c7956ebd9dc45d774b53884701590899e304e8868689",
+      "proposedDraftSha256": "333edc1620430a751677e7e5965f9c38781a7390b60b1a6c5e4a3d6eaa118274",
+      "textHash": "860bef05",
+      "reconstructedSourceSha256": "a8483c1f3ed926d12d27470e404238843b0135635d8d6f5994e96e7e5f4281aa",
+      "words": 370,
+      "rangeCount": 28,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 17 paired lines; preserved complete kal vachomer through g42 and distinguished its refutations, fixed Rava statement/question boundary and correct tally-count verse proof, annotated the three 14-lamb cases separately. Read continuation of 15-lamb baraita into 60a.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "English typo",
+          "status": "draft-correction",
+          "heAnchor": "מאי שכבר עבר",
+          "before": "What it the meaning of:",
+          "after": "What is the meaning of:",
+          "heSha256": "cf1992d42a023c05792ef3caac694bd90e393f3e038cb197849b99e622e223b8",
+          "enSha256": "57942aaf61b7b090afa5af8ab052010a740a5620c0289d2986924d59a801a950",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "df54565ea4c46e1b86a3f05b46712696ac056ca8c6ba990b485d1535ff882655",
+      "proposedDraftSha256": "fcf5fa58d4142d523e9b889b8dcdd1e6db423f3600dd9c3749e0a8a39fef77ce",
+      "textHash": "f48aed38",
+      "reconstructedSourceSha256": "d46b48cbc03105f704f9e78b0a09cfa9847334631b316baccddbc4986430a018",
+      "words": 318,
+      "rangeCount": 25,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 aligned Hebrew/English clauses and all 21 old ranges; followed prior baraita continuation from 59b. Corrected positive sanctity of the eleventh according to Rabbi Meir, Mishnah two-versus-one miscount, and pairwise deliberate-versus-accidental distinction.",
+      "translationIssues": []
+    },
+    "60b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "9706fd7059621f83884c69ff45befb1b4060990e3705f56d57cb15b8893344ca",
+      "proposedDraftSha256": "ae8ffa403231eaafb1b4ed8fcc56100dff4d93355ebb89ab71fcb55ee25ab26b",
+      "textHash": "1c58e719",
+      "reconstructedSourceSha256": "edb7937131da61e2ea01bb9904fdfe4b89a2855ba7f87ad9b76d43bb16c1c8da",
+      "words": 455,
+      "rangeCount": 35,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 21 paired segments, all old ranges and continuation into 61a. Scoped simultaneous sanctity to both called tenth, corrected role of supporting baraita for Rav Kahana, distinguished silence and actual displacement, and flagged wrong peace offering attribution by cross-reference to 60a English and the source’s animal tithe/peace offering contrast.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "scope of simultaneous designation",
+          "status": "draft-correction",
+          "heAnchor": "דכל בת אחת תרווייהו קא קדשי",
+          "before": "in every case where two animals emerge as one they are both sanctified",
+          "after": "when two animals emerge together and both are called the tenth, both are sanctified",
+          "heSha256": "bc99b257e2052a65caea120315fbaebe8debbd76c15c31de80360093cb948e75",
+          "enSha256": "635ff37a6169f536739022748e83643941cabcf951c80a2eb882fea99ab82258",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "offering-specific requirement reversed",
+          "status": "draft-correction",
+          "heAnchor": "אין מביאין קדשים לבית הפסול",
+          "before": "the breast and the thigh would be given to the priests, as in the case of an animal tithe offering",
+          "after": "the breast and thigh would be given to the priests, as is required for a peace offering",
+          "heSha256": "81a8f08b40a81e49d976937b57c01d07f3dcaef0f3e65b88b580873a3ef58dce",
+          "enSha256": "16db0a66ac9c46a0e8fa9add5a6ba5abbb73966b6029b2b0fbef51872702bdd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "b64816d4daf0d27476cd2f3812256dd11495776fe45702c97ec53dbb4e9f2165",
+      "proposedDraftSha256": "10748a002db878b9801fd3c2d4b0694da176fb6f8a1cd179e702a29dd0e344be",
+      "textHash": "38c2c23a",
+      "reconstructedSourceSha256": "b924cda5ea402f03885eb0b32ac4ca2dcf8dbc59e99ac77053cec3bc2532bec3",
+      "words": 265,
+      "rangeCount": 21,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 13 aligned English segments and independently translated the 14th Hebrew-only closing colophon. Clarified how the provisional Rabbi Yehuda attribution is rejected, the correct current-era explanation, and the one-fortieth/one-sixtieth denominator issue.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "missing final colophon",
+          "status": "fresh-draft-missing-witness",
+          "heAnchor": "הֲדַרַן עֲלָךְ מַעְשַׂר בְּהֵמָה, וּסְלִיקָא לַהּ מַסֶּכֶת בְּכוֹרוֹת.",
+          "after": "We shall return to you, Animal Tithe; tractate Bekhorot is complete.",
+          "note": "Explicit verified Hebrew merged source has 14 leaf entries, while English Davidson has 13; the extra final leaf is the colophon, not missing substantive Gemara. Draft translation from original Hebrew/Aramaic.",
+          "heSha256": "f27fc2b4bbb353b2bb68ea4ecbe662fd4d25f9bccb7ffcdbb3240fce538e41e7",
+          "enSha256": null,
+          "credit": "Independent draft translation of Hebrew/Aramaic colophon; Wikisource CC-BY-SA"
+        }
+      ]
+    }
+  }
+}
