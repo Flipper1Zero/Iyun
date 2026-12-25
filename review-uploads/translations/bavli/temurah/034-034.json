@@ -1,0 +1,44 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "505685484204eecebeb42b98782b5f6d90d0ff54e11741f74d2e66fda80df1db",
+      "proposedDraftSha256": "a77023e31ba5055c771b0851ca32e1ceed8834b3d89bbc788fff03a39f6ed830",
+      "textHash": "8bb31eca",
+      "reconstructedSourceSha256": "73e6656107fc243776e868e1a1a8a939e02648d97f4fa253b98f77c6cbf96257",
+      "words": 386,
+      "rangeCount": 42,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All twenty pairs and Hebrew-only colophon read. Corrected drain term, distinct Tavi/Rav Nahman dialogue, bird motif removal challenge, separate purity versus permission and misuse versus permission rebuttals, two ash exceptions. No definite English errors.",
+      "translationIssues": [],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Temurah 34a, final merged Hebrew leaf; g377–g385",
+        "source": "הדרן עלך יש בקדשי מזבח וסליקא לה מסכת תמורה",
+        "translationDraft": "We shall return to you, There Is in Altar Consecrations; tractate Temurah is complete.",
+        "sourceClassification": "traditional colophon, not a lost argument of the Gemara",
+        "sourceSha256": "ab7cd1881250a8885b39b372ac722ea2c0ac2a415caed8f4ccc536501e0695d0"
+      }
+    }
+  }
+}
