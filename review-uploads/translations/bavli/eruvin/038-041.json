@@ -1,0 +1,359 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "149bfb67a74ae9e0b94ff643a9798266abb570f24484a2cbbc3731ce46a26174",
+      "proposedDraftSha256": "f71ac4b42b92ad4110dedbeb3b53127cfe0f5700a9067421c8c164ff6323111c",
+      "textHash": "8fe9097e",
+      "reconstructedSourceSha256": "f1f18c82aa8c195fc1515d602d42a3e09c3725872649ca789c6a6000c2fa43df",
+      "words": 253,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs reviewed. Burst flask rejoinder, both possible day orders, same-direction and renewal constraints, opposite sanctity assumptions and stringencies, preparation distinction, opening baraita.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "קדושה אחת",
+          "before": "impossible to impossible to divide",
+          "after": "impossible to divide",
+          "heSha256": "40a21e96dad6655f7610470617be12a16d346ac291749383190400b3160ce931",
+          "enSha256": "f94ea672b18c169367bb5d8b8b8864dd127a18a90360f1a58dd797fe1a56a24a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "contextual-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מוליכו בראשון ומחשיך עליו",
+          "proposedNote": "The explanatory Festival-then-Shabbat sequence is not a permission to carry food on Shabbat for an immediately following Festival; the opposite sequence is subject to its own access and preparation restrictions.",
+          "heSha256": "14e408b2df6aa227c4944fd26ef5c1a6ab55131ec54faa49a9f4ef0aa499447a",
+          "enSha256": "e0157e83ff295aebe921b1819eb21f07ea1b5c66b16ce3ff5168829c4cfce1d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ad53ec0af036e74268a855e1c6e05c071766074e00775fa99a9679fb321bfe65",
+      "proposedDraftSha256": "e74479263bf74477e96e268539ce0967912107cd388e5115805db16868789fe2",
+      "textHash": "d5108a67",
+      "reconstructedSourceSha256": "e2cb88152a678dfa3e946d44a6c923ba53bc319ecbf4a6047b6d60c9204c5ef2",
+      "words": 370,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs reviewed. Conflicting elders and alternate list, teacher versus personal opinion, egg preparation rule independent of sanctities, acquisition time and fit meal, accessible opposite deposits, silence vs speech, field-walk objection begun.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "לכאן",
+          "before": "in the this direction",
+          "after": "in this direction",
+          "heSha256": "3987022caec03fe2c01bbca49fea50c27c69b813c6e0c20d86739fd5f5b59be3",
+          "enSha256": "7184c6efe3b4f76d735c8f56a99693a06f9f91457b94b6f7d744fefbeeefa0b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "סעודה הראויה מבעוד יום",
+          "before": "a two-thousand-cubit radius of that location",
+          "after": "the halakhic two-thousand-cubit limits from that location",
+          "heSha256": "5b1d04c76b10e8cee290a8eab5702a6295cd362c5c2eae3160bd18097389a3a3",
+          "enSha256": "2a3c804cbbd73281a35513c2a64c7cdd31fa2f034654c9f5c1322b1417e7ac63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9c6c22f628130e3b6334a28cd3e825b5e183e3e3b738a0c39eb244036e2aa5a8",
+      "proposedDraftSha256": "130b8695c14e9353302dba72456580e7da3b5a65e42e2229b07613189186ccbb",
+      "textHash": "3164353e",
+      "reconstructedSourceSha256": "00d29c8eda21cb2bcf14122ce4c458f9b613dea7377b16e4026c96ee91706b1f",
+      "words": 278,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs reviewed. Visible versus unrecognizable preparation, sequence of bread and foot eiruvs, same-loaf rule and rejected proof, historical witness calendar, conditional prayer and basket/egg disputes, Rabbi Yosei’s late-witness challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-terminology",
+          "status": "draft-correction",
+          "heAnchor": "עם הארץ",
+          "before": "an ignoramus",
+          "after": "an am ha’aretz, someone outside the scholarly group",
+          "heSha256": "dc12d8fa4f80e08466f27a4016a2b87813ae774284279d4567307e8babf3a077",
+          "enSha256": "4a7afe37c49a6e6d421cd3180a0ede4b8e98e36c777653ade46839e2d1876e9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "calendar-context",
+          "status": "note-not-correction",
+          "heEvidence": "שמא תתעבר",
+          "proposedNote": "The ancient calendar account is contextual. Late witnesses created a distinct two-day observance even when testimony arrived on day one, as explained in the final passage.",
+          "heSha256": "cdc06f6bcf8b478328eca809d61bb5875529f20edca38fcdd69738b08bfa93e1",
+          "enSha256": "2bbd6b2e714fbefe0d04238eb30d9495e006ad9009dc599d4e73a436af98592a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8cb0a05a8cec0a96bcd940439fec63745028dc81bacf58b9be04a42d0ce183e3",
+      "proposedDraftSha256": "14a70d8a960151bd273c7fadc3a74ac442efe25664947e59ee98d76850804045",
+      "textHash": "91fda02a",
+      "reconstructedSourceSha256": "430096d83ea3e13d3d246fb4b07cc6882fcc46204f8ae9da2454ea95341cad64",
+      "words": 280,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs checked. Late witness decree, three necessary legal cases, conditional basket procedure, deer incident and report, Rava’s proposed wording and Rav Asi’s alternate interpretation, explicit concession and alternate catch chronology.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "וקורא עליה שם",
+          "before": "And He bestows",
+          "after": "And he bestows",
+          "heSha256": "aaf2a38129deb1f20a1d92e753932733ed86ab0011c903f58f13d9cfca5cec43",
+          "enSha256": "66585e8dfd4ff3ea94557447a295599a7abb19e5b758f4ad753e1a6e8ac5fc39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5560a451699c03c587b909cb54fead857c9ac7d1fc192526fd12d72c16750de1",
+      "proposedDraftSha256": "1865a6232e8fe827de1b1005754ec0cf2efca8348c4975b76e23fa29e3059410",
+      "textHash": "63b1c1d7",
+      "reconstructedSourceSha256": "72eb0efc0061e47c1bf7cda8a6a0275730f3d00dcaf8011427473e32186a3a07",
+      "words": 290,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs reviewed. Alternative deer account and intended recipients, turnip conditions and changed market practice, myrtle waiting requirement, New Moon mention vs conditional wording and necessity of two cases, blessing count objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "הבא בשביל ישראל זה",
+          "before": "we do not prohibit them to derive benefit from something that a gentile did for another Jew",
+          "after": "the boundary-transport restriction in this case does not extend to a different intended recipient",
+          "heSha256": "954e0ad0921b914799d1aaf139191789450fc17804062ad855571ba039403278",
+          "enSha256": "935bcc6fd1d7bd101363619d9edfad28004ee3a3a060ee76c4aa082ce7b0372e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "number-agreement",
+          "status": "draft-correction",
+          "heAnchor": "האי",
+          "before": "this delivery of turnip",
+          "after": "this delivery of turnips",
+          "heSha256": "e8222c73f628e1746b94b00cb56bca91e122833bf75bb8e25b48f29f26ccd084",
+          "enSha256": "4575b7bc72df8b45b2b01f4b57c3b20cbea00f971c793e374fff48f1e5ed0942",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5926796bca796e9d6a68c2c06a577f8822d9faf5cd92faba43a5611c792dfaab",
+      "proposedDraftSha256": "e385133d2bfe201ae74f1ba33ba8d42aa14d1c46455e60a64d42f9a6b48f6351",
+      "textHash": "d68c5703",
+      "reconstructedSourceSha256": "48c66ceb138c1ca32bad5d34c5b77c6f131256f0581294b7f64a3c93d294ce3d",
+      "words": 407,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs reviewed. Prayer inclusion and service-specific wording, one remembrance resolution, time blessing obligation versus permission, competing proofs, cup and fasting questions, observed practice and final ruling, Friday fast question begun.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "ואם לא אמר מחזירין אותו",
+          "proposedNote": "The source requires returning to correct an omission; the precise point of return depends on the prayer situation and is not stated here.",
+          "heSha256": "e34575d636ea0541a2616687e85b16d316e57fbf7a7154c50d61a89455d8cabe",
+          "enSha256": "548cb54f76106f21f9c7ca109c6f8449b0ff415021db5477c4c1ff29331427c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "provisional-inference",
+          "status": "draft-correction",
+          "heAnchor": "דאקלע ליה כוס",
+          "before": "but without a cup of wine, the blessing may not be recited",
+          "after": "so the example does not yet prove that the blessing can be recited without wine",
+          "heSha256": "0c193404854e74f948e1016c46895ba9b97059f203d6cc8bf33cb5329f70efba",
+          "enSha256": "fedfcd914c268873a011588b97e39cc00ff45f84baa17636eec237a27f8d1d76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "66622732a9053135047f08b32fb8841f36c5c2ad935fc1a15023bc839670e0dd",
+      "proposedDraftSha256": "d2807d3cfcba6730ecd6a6c12cfc2f1e200965db5e994b0dbdf49cc2827e5e2c",
+      "textHash": "44e09032",
+      "reconstructedSourceSha256": "228da9ab7a9da11cd9c04523ec16247102b4f8ba12e6e420b5260818fd5bb577",
+      "words": 354,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs reviewed: historical Friday Ninth of Av and Saturday meal, Rabbi Akiva example and Rabbi Yosei distinction, Ulla and established-ruling objection, changed generations, rabbinic family festival, Rav Yosef and Abaye and provisional narrow reading.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "source-variant",
+          "status": "note-not-correction",
+          "heEvidence": "לאחר פטירתו של (רשב״ג)",
+          "proposedNote": "The canonical unpointed source has a parenthetical variant Rashbag while the vocalized and English witnesses read Rabban Gamliel, consistent with the rest of the passage. Preserve and document the variant.",
+          "heSha256": "c4d50196fcac5b3ef37a91dba2de2884aa48e1227209faff0a787c93f0b22cb8",
+          "enSha256": "360d7d7356db3522c5833c7221a3dea1d758dbf20035b12887edcd29efeb8dab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "כשהוא מעונה",
+          "before": "so as not enter Shabbat",
+          "after": "so as not to enter Shabbat",
+          "heSha256": "9863b6c8d1e7ec500cf1b79f7a58d3787923125638277cce85694d984fa6c8d2",
+          "enSha256": "ccd839bf1c6916a932f69b9240c07a92ba7f186315e8ca75ff7e9e5fbbeb4b66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5fa2804a46fa20732ffed1b0eee5a2fb18146f013c08ed8aeed41a6803bdde22",
+      "proposedDraftSha256": "d65520db7d7f1f94d309c488f67214062fb21f575e945c78a2e4348c9bb7e854",
+      "textHash": "dcfe5444",
+      "reconstructedSourceSha256": "541366ab42a7090a3ee65579c486cbd15e5464116ce70dff5b76c511cb3283a8",
+      "words": 422,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 29,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 29 nonempty pairs and missing chapter colophon checked. Concluding fast ruling and teachers’ chronology, forced/voluntary departure and return, ship and port cases, attributed religious and historical suffering discourse, human dignity and produce distinction; remaining dispute follows.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "contextual-clarity",
+          "status": "draft-correction",
+          "heAnchor": "נכרים",
+          "before": "they are: Gentiles, and an evil spirit, and the depths of extreme poverty",
+          "after": "they are: coercion by outsiders, an evil spirit as described by the source, and the pressures of extreme poverty",
+          "heSha256": "44c8435ed2951807a340add329932e220b985f295593eeb58461dd77eaf8656b",
+          "enSha256": "3380b25d34d13b9e07c21ca9026cc73af09607979f83355d27f72ffcfa323e92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "technical-term",
+          "status": "draft-correction",
+          "heAnchor": "והרשות",
+          "before": "those oppressed by creditors",
+          "after": "those oppressed by ruling authorities",
+          "heSha256": "bf5444b37064b794eca3469d926ba5874da7a6afd28f580d920ae9bdf3839668",
+          "enSha256": "afb0b6873bea6b57a84278edcb64de8f5b828289039426ce9760350d1ec21116",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "heEvidence": "לקבולי מאהבה",
+          "proposedNote": "The source expresses a religious response to suffering; it is not advice to remain in an abusive or dangerous situation.",
+          "heSha256": "5651ac4a4bc8a057e025bb4edd35ed3ba308f9bb9d9ca5b3e14755ea86696062",
+          "enSha256": "fbfd130a6ccae78628a74c1bbaf26e031f89bf3ee592bb04f72085bfd87446ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-medical-context",
+          "status": "note-not-correction",
+          "heEvidence": "שלשה מתין כשהן מספרין",
+          "proposedNote": "This historical assertion about illness and childbirth is not a diagnostic criterion or medical risk estimate.",
+          "heSha256": "80674c8217fc52a213d37ba94f1fc04cfdfd481b06777fad6dc984f8be52cf68",
+          "enSha256": "8b893d4aa58d2a3b85b69888690e77330483bd25c4abb36c7380c978d4a5135f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Eruvin 41b chapter colophon g57–g60",
+        "source": "הדרן עלך בכל מערבין",
+        "translationDraft": "We shall return to you, Bakol Me’arvin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "06c5f5ba0f73cb8413750cf35d3db73651406c9ed1057efb3d3c207c8af93b9e"
+      }
+    }
+  }
+}
