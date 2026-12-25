@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Berakhot",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/berakhot-08783b.json",
+  "witnessSha256": "7b8713aff36a37e0586ac2f1c792581e61538370641b5f2b2a8df838e11fd961",
+  "hebrewEdition": {
+    "title": "William Davidson Edition - Vocalized Aramaic",
+    "license": "CC-BY-NC",
+    "source": "http://sefaria.org"
+  },
+  "englishEdition": {
+    "title": "Tractate Berakot by A. Cohen, Cambridge University Press, 1921",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+    "nc": false
+  },
+  "reviewed": [
+    {
+      "daf": "34a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "34b",
+      "segments": 32,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "35a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "35b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "36a",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "36b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "37a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "37b",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "referencedSegments": [
+        {
+          "daf": "34a",
+          "segment": 2,
+          "hebrewSha256": "22071398307e13fa7df7feabd36f24c41eea4dccf44fd7f782119bf2ec955776",
+          "englishSha256": "48db7b1dcb7e8eb3b22069716693f79cb5384a450af01349a626f8ab57588eb5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "34a:2: Cohen's way of error understates מינות, sectarianism.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "34a:2",
+        "type": "meaning nuance",
+        "detail": "Cohen's way of error understates מינות, sectarianism."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "34b",
+          "segment": 18,
+          "hebrewSha256": "fabf4c6463ee179615ae5d35ec5e560ca037b32059942c34076d17b666e8de91",
+          "englishSha256": "90dceb73bebc95e41d315b5c4b222d41676698232ea29aee3227159954029869"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "34b:18: Cohen's 'Every prophet prophesied only to marry his daughter to a scholar' misstates who marries the daughter. Hebrew למשיא refers to the beneficiary who marries a daughter to a scholar, conducts business for or supports scholars, not what prophets do.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "34b:18",
+        "type": "meaning/agency",
+        "detail": "Cohen's 'Every prophet prophesied only to marry his daughter to a scholar' misstates who marries the daughter. Hebrew למשיא refers to the beneficiary who marries a daughter to a scholar, conducts business for or supports scholars, not what prophets do."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "34b",
+          "segment": 22,
+          "hebrewSha256": "c85fffdda2eff37c043e652d3e8b6790ded4c49f8d18e7fe4b9ee2d00edb537c",
+          "englishSha256": "a53d20b33ec49895857bc9e5eeb6c85d709f908db1be385decb18bd09a735787"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "34b:22,29: Following attribution begins at the end of the prior English leaf.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "34b:22,29",
+        "type": "alignment",
+        "detail": "Following attribution begins at the end of the prior English leaf."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "34b",
+          "segment": 27,
+          "hebrewSha256": "0cc64bcf715d2a02b4a0f4f63d2c4f4ea1ab0861d685a44908f8cf5df4dc21be",
+          "englishSha256": "bc8cbe93af6403b8765eb40b6bb5302fff0866754589c910f49bfb74d5d43d68"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "34b:27: Rashi offers alternatives: the ill person's fate, or prayer itself being rejected; avoid treating narrative as a reliable clinical prognosis.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "34b:27",
+        "type": "ambiguity",
+        "detail": "Rashi offers alternatives: the ill person's fate, or prayer itself being rejected; avoid treating narrative as a reliable clinical prognosis."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35a",
+          "segment": 2,
+          "hebrewSha256": "132053aa007d06083703d97411a9991a7b5082969a7f5ae900b6acf9d285e160",
+          "englishSha256": "0c201711633b3d8e807b033560b244891fceb74bd7303500d1801cab68e75b10"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35a:2–3,7–8,17–18: English occasionally begins the following Hebrew question in the previous leaf; whole argument remains present.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35a:2–3,7–8,17–18",
+        "type": "alignment",
+        "detail": "English occasionally begins the following Hebrew question in the previous leaf; whole argument remains present."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35a",
+          "segment": 3,
+          "hebrewSha256": "991c12f5171896be0dd9da6291490de14e8d95397effbc53963a7d9b14056a4e",
+          "englishSha256": "bd3d383545c076e2d3b342bd18d9c81810108765f875671b284ee0f8377f90de"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35a:3: The not-translated marker accompanies repeated attribution; the wine-song proof is present, not a missing complete passage.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35a:3",
+        "type": "edition note",
+        "detail": "The not-translated marker accompanies repeated attribution; the wine-song proof is present, not a missing complete passage."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 8,
+          "hebrewSha256": "0287bcb73d772025499d1a3e2dbb9bf65dd76330adf0bc23635237525ca076d9",
+          "englishSha256": "46e7b5463e6adb4c4a1d839f70ef8bfed7ab1fe4ecbb486d5a1639006f7eb60e"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:8: Hebrew הרבה did Rabbi Shimon's approach without success; Cohen shifts to a singular person, implying universality. Keep the many qualifier.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:8",
+        "type": "meaning",
+        "detail": "Hebrew הרבה did Rabbi Shimon's approach without success; Cohen shifts to a singular person, implying universality. Keep the many qualifier."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 11,
+          "hebrewSha256": "8f18ae5ac335722bb6b2f27263605ce0f93916fe8e0578ef81d1d314a0bbd12e",
+          "englishSha256": "ac03f4e01a297f560c5779850d92929ffaef03de27db9346b261c7c462a74773"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:11: Cohen's kitchen-garden for טרקסמון is inaccurate in Rashi's reading of the ordinary courtyard and house gateways.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:11",
+        "type": "meaning",
+        "detail": "Cohen's kitchen-garden for טרקסמון is inaccurate in Rashi's reading of the ordinary courtyard and house gateways."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 14,
+          "hebrewSha256": "d9561e235c94b19c8fb7f76435aca69ddd9594e75770fbbded958f9212e4e71b",
+          "englishSha256": "7b7ed865ddf65b8fca03cfcada5dc5795d3f9959771ab2ae7c82aff70d58ea0b"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:14: The objection is that the fruit itself is called olive, not that an olive is called fruit.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:14",
+        "type": "meaning",
+        "detail": "The objection is that the fruit itself is called olive, not that an olive is called fruit."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 16,
+          "hebrewSha256": "bf4ff6403ad2ce066bb7a186f416257c574fe2556d50f021774326552eb5a163",
+          "englishSha256": "662018aa35da380f1ad63bfd1a0734d5879edc311920f594842e112713b6c3aa"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:16–17: English begins the subsequent comparison before the corresponding Hebrew leaf.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:16–17",
+        "type": "alignment",
+        "detail": "English begins the subsequent comparison before the corresponding Hebrew leaf."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 18,
+          "hebrewSha256": "8dd4c16606c51a3dba98e2406457a1e17339c782e0355b8dbb9eea307c75c520",
+          "englishSha256": "279701687d1abbff00dc261c8c51bd763eae4753d4f4b8af4d5163e203842743"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:18: Embedded Vilna begins גריר פורתא סעיד without explicit טובא; Davidson has טובא גריר פורתא סעיד and Tosafot supports the much/little contrast. Preserve correct annotation.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:18",
+        "type": "witness variant",
+        "detail": "Embedded Vilna begins גריר פורתא סעיד without explicit טובא; Davidson has טובא גריר פורתא סעיד and Tosafot supports the much/little contrast. Preserve correct annotation."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "35b",
+          "segment": 22,
+          "hebrewSha256": "782c84cfde933314928e9b991d8049a3e8548e8b21d303e3536575cf9c9dc15f",
+          "englishSha256": "c24426e58513f6c1663955abef29d0ffc5fbe07fb11c480d5dd23e1f768c69db"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "35b:22: Oil of an offering should be understood as teruma, priestly contribution, not generic sacrifice.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "35b:22",
+        "type": "meaning",
+        "detail": "Oil of an offering should be understood as teruma, priestly contribution, not generic sacrifice."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36a",
+          "segment": 8,
+          "hebrewSha256": "70bf5e576dd0bc2b0c200416e8f3014c7fed1b4958caacbdc6c10aa340ec2846",
+          "englishSha256": "6557ad842dc75be7f6ab4fc225485e60c264783a6564aa6dff9ecae5f9670f22"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36a:8: Cohen uses raw cabbage for קרא חייא; the ordinary reading is raw squash/gourd, not cabbage.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36a:8",
+        "type": "meaning",
+        "detail": "Cohen uses raw cabbage for קרא חייא; the ordinary reading is raw squash/gourd, not cabbage."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36a",
+          "segment": 12,
+          "hebrewSha256": "5bb0e3e21eec08a41bb975759878df2eb822b1569208a6ded9799252a4f37593",
+          "englishSha256": "03decff8eb684305adb9fe0ecef2b0a22e6568164a630c5de50aef900ad469b2"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36a:12: Cohen has the unrelated fragment 'item, the rest being accessory; consequently it is established that there is a circumstance where oil requires a benediction' inserted into the barley-flour reasoning. No corresponding Hebrew.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36a:12",
+        "type": "extraneous English",
+        "detail": "Cohen has the unrelated fragment 'item, the rest being accessory; consequently it is established that there is a circumstance where oil requires a benediction' inserted into the barley-flour reasoning. No corresponding Hebrew."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36a",
+          "segment": 15,
+          "hebrewSha256": "3f0027c431b0b40b45b6d20fc62cfb6c243b4cf3e9e7bc7bc6ca7a65496048ed",
+          "englishSha256": "dce443357bf2c84dcb855c97e158b070f4630ade1999c3171f43940f2475bd32"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36a:15–16: English begins the following question early; 'we do not pronounce the benediction' refers to the particular produce blessing, not all blessings.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36a:15–16",
+        "type": "alignment/meaning",
+        "detail": "English begins the following question early; 'we do not pronounce the benediction' refers to the particular produce blessing, not all blessings."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36a",
+          "segment": 21,
+          "hebrewSha256": "11da9e88c8d6779b1e2e669feac0e39862dd88634ead036aad79810a1d9cc953",
+          "englishSha256": "930384413c8dc47f14ea21a4cbcca7f47c26369e19c3c4982374faba2a20400f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36a:21: The rejected possibility is a rabbinic precaution for orla outside Israel despite lenient tree tithing, not that all biblical Israel rules automatically apply abroad.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36a:21",
+        "type": "meaning nuance",
+        "detail": "The rejected possibility is a rabbinic precaution for orla outside Israel despite lenient tree tithing, not that all biblical Israel rules automatically apply abroad."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36b",
+          "segment": 11,
+          "hebrewSha256": "15b5bafba050446a88ab67b0bb58214bff7c5fe925ba6368b9184bbfdc7f94dd",
+          "englishSha256": "9cf96f0f42dbe70ffca7bf81864b314a660a3a758ee2ed8f7c21120e75301f36"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36b:11–12: English gives the final caper survival clause at the start of leaf 12 rather than end of leaf 11.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36b:11–12",
+        "type": "alignment",
+        "detail": "English gives the final caper survival clause at the start of leaf 12 rather than end of leaf 11."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36b",
+          "segment": 13,
+          "hebrewSha256": "684b2ff9bb85fd58474ea3a747e8018b9fcb3df5ecf5c13b3b9a2d2864cdba63",
+          "englishSha256": "78e7b51d9dcf4ddbb9fc9020988b1b655399bc6bb92ef4f87e42693391d15453"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36b:13: The parenthesized ruling's inference that caper coverings receive ground-produce blessing is disputed by Tosafot, who distinguishes orla abroad from blessing classification.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36b:13",
+        "type": "edition/interpretation",
+        "detail": "The parenthesized ruling's inference that caper coverings receive ground-produce blessing is disputed by Tosafot, who distinguishes orla abroad from blessing classification."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "36b",
+          "segment": 20,
+          "hebrewSha256": "e08b8f5a54f99a8fe61a5df6777bf5b98add9a934e3afb0619d781ec8aa6c29e",
+          "englishSha256": "0ad80cd3e9d014bc1e1de34e044b88f286b21163aa3d432e723a203cea67d577"
+        },
+        {
+          "daf": "37a",
+          "segment": 1,
+          "hebrewSha256": "441f34efc129010c2f3b0537ae718157bdd1a75a60e9ae8cbe7be71cab3e2f84",
+          "englishSha256": "d7be4d32df697f5c2329d8138244d1871de01cbfd8a16d541ee262571c115c5f"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "36b:20 and 37a:1: Cohen uses 'appearance' for בעיניה; the distinction is food in its own right versus in a mixture, not visual appearance.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "36b:20 and 37a:1",
+        "type": "meaning",
+        "detail": "Cohen uses 'appearance' for בעיניה; the distinction is food in its own right versus in a mixture, not visual appearance."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "37a",
+          "segment": 5,
+          "hebrewSha256": "8f37fee1b843c5d730de798cfad82847614c474018e212762f9375ef4c47d072",
+          "englishSha256": "ddd7507bc3ef7353e40bf80b838baeed8ff01b3fb9cbf02add81d713690f4db5"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "37a:5: Rice leaven liability is incurred by eating such leaven on Passover in Rabbi Yohanan ben Nuri's view, not merely fermentation as Cohen's wording might imply.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "37a:5",
+        "type": "meaning",
+        "detail": "Rice leaven liability is incurred by eating such leaven on Passover in Rabbi Yohanan ben Nuri's view, not merely fermentation as Cohen's wording might imply."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "37a",
+          "segment": 13,
+          "hebrewSha256": "1a740258e6cd715ad20ac54653aa8d0fe8d57d73387fc40f510c8a271234f73d",
+          "englishSha256": "124b8307162db82f55d9da53286082edee03c514e806c7cd975c589ca962d9cd"
+        },
+        {
+          "daf": "37b",
+          "segment": 1,
+          "hebrewSha256": "9977a6e0196d9d43659ae1926a947f6e925ef0d1d6bd637e1365b03af3da96be",
+          "englishSha256": "62f227161ade05dd0c7d2ebb1f759c5513a72473ae44eead99f8eac7f55ac96c"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "37a:13; 37b:1,3: Cohen's 'no benediction' renders ולא כלום literally, but Rashi explains no specialized fruit-of-Israel blessing; borei nefashot applies. Avoid treating preliminary resolution as final.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "37a:13; 37b:1,3",
+        "type": "meaning",
+        "detail": "Cohen's 'no benediction' renders ולא כלום literally, but Rashi explains no specialized fruit-of-Israel blessing; borei nefashot applies. Avoid treating preliminary resolution as final."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "37b",
+          "segment": 6,
+          "hebrewSha256": "0b9ee70099c1ede26eede408cf6dee82813a36bf5729e74145373b6b45c77fbc",
+          "englishSha256": "7648f52481dbb98076c1b0f410cdb01ed1efc971fc58884d3ba98e1beb29d3a8"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "37b:6: Rashi interprets the offerer and the priest who takes the meal offerings to eat as distinct; Tosafot interprets the passage as the priest. Cohen leaves the subject vague; preserve distinct interpretations.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "37b:6",
+        "type": "attribution nuance",
+        "detail": "Rashi interprets the offerer and the priest who takes the meal offerings to eat as distinct; Tosafot interprets the passage as the priest. Cohen leaves the subject vague; preserve distinct interpretations."
+      }
+    },
+    {
+      "referencedSegments": [
+        {
+          "daf": "37b",
+          "segment": 11,
+          "hebrewSha256": "c4f618a0d8cdb587a97dcf906c2e2eabe540c7fcee5677424c12f2b88156fdf4",
+          "englishSha256": "9f6ad5f89ba3173246d3d303f4991b55fcfe65f9e4df345c04846c6514f5e89a"
+        }
+      ],
+      "proposedIndependentCorrectionOrNote": "37b:11: Ravin reports Rabbi Yohanan's exempting opinion, not a separate independent declaration by Rabbi Yohanan upon Ravin's arrival.",
+      "status": "draft",
+      "agentIssue": {
+        "ref": "37b:11",
+        "type": "agency",
+        "detail": "Ravin reports Rabbi Yohanan's exempting opinion, not a separate independent declaration by Rabbi Yohanan upon Ravin's arrival."
+      }
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Source-first independent draft corrections and witness-variant notes; original attributed translation unchanged."
+}
