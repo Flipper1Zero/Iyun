@@ -1,28 +1,33 @@
 {
   "dapim": {
     "70a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why does the mishna count liability by Shabbat in one clause but by labor in the next?",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Safra distinguishes whether learning the day or learning the labor’s ban would make the person stop.",
           "end": "g18",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Nahman rejects Rav Safra’s stopping test: learning today is Shabbat matters only together with knowing the labor prohibition, and vice versa.",
           "end": "g33",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman counts the unwitting matters themselves: one missing fact about the day, or distinct missing facts about labor categories.",
+          "en": "Rav Nahman counts the errors for which the Torah obligates a sacrifice: forgetting that the day is Shabbat is one error for that Shabbat, but ignorance of separate labor categories constitutes multiple errors.",
           "end": "g49",
           "start": "g34"
         },
@@ -58,13 +63,13 @@
         },
         {
           "cat": "proof",
-          "en": "Rabbi Natan reads the Shabbat passage as alluding to thirty-nine primary labors.",
+          "en": "Rabbi Natan derives the count of thirty-nine labors from the wording אלה הדברים in the Shabbat passage: אלה contributes thirty-six, דברים two, and the added definite article another one, as the traditional explanation specifies.",
           "end": "g151",
           "start": "g106"
         },
         {
           "cat": "proof",
-          "en": "Plowing and harvesting suggest separate liabilities for two named labors.",
+          "en": "The baraita first suggests separate liability for named labors based on the verse specifying plowing and harvesting.",
           "end": "g167",
           "start": "g152"
         },
@@ -82,7 +87,7 @@
         },
         {
           "cat": "defense",
-          "en": "Shmuel follows Rabbi Yosei regarding kindling: it is singled out to reduce it to ordinary negative-prohibition status, not to teach division.",
+          "en": "Shmuel holds like Rabbi Yosei that the separate kindling verse makes this a negative prohibition without the usual severe penalties of a primary labor. Rabbi Natan instead uses the verse to divide liability among categories.",
           "end": "g234",
           "start": "g214"
         },
@@ -111,80 +116,93 @@
           "start": "g283"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "a3697ab9",
-      "version": 2
+      "version": 4
     },
     "70b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The readings include a complete name versus a meaningful partial name, primary categories versus derivatives, and one day with multiple misapprehended labors versus multiple acts in ignorance of the day.",
+          "en": "The derashah includes Shem as a meaningful two-letter subset of Shimon, primary categories and derivatives, then two contrasting cases: knowledge of Shabbat with ignorance of many labor categories, versus knowledge of the labor prohibitions with ignorance of the day.",
           "end": "g19",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Shmuel does not use the last one-versus-many derivation, even if he agrees with Rabbi Yosei on kindling.",
           "end": "g29",
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "How many offerings if both the day and the prohibited labors were forgotten?",
           "end": "g39",
           "start": "g30"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Naḥman treats it as forgetting Shabbat, requiring one offering.",
           "end": "g48",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rava notes that the same case also involves ignorance of each labor.",
           "end": "g58",
           "start": "g49"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Ashi revives the practical test: see whether it is becoming aware of the day or the labor that makes the sinner stop.",
           "end": "g89",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Ravina rejects that test: stopping ultimately depends on being aware of both facts, not on treating one as an exclusive cause.",
           "end": "g105",
           "start": "g90"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The conclusion rejects distinguishing the simultaneous-lapse case by what eventually made him stop; it is treated as a lapse in awareness of Shabbat.",
+          "en": "Ravina rejects the proposed distinction. The simultaneous lapse is treated as forgetting Shabbat, imposing one offering, as Rashi explicitly explains.",
           "end": "g108",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The mishna’s count of thirty-nine labors shows possible separate liability for all of them in one lapse.",
           "end": "g132",
           "start": "g109"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "If simultaneous ignorance of Shabbat yields only one offering, how can someone be knowingly observing Shabbat yet ignorant of every labor?",
           "end": "g162",
           "start": "g133"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yoḥanan can say the person knew the labor ban but not its karet penalty.",
           "end": "g181",
           "start": "g163"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "On Reish Lakish’s view the person may know the Shabbat boundary law, according to Rabbi Akiva.",
           "end": "g204",
@@ -192,227 +210,263 @@
         },
         {
           "cat": "statement",
-          "en": "Rava sets up two full measures each of reaping and grinding: first ignorance of Shabbat, then ignorance of the labor bans, with awareness of the first pair arriving before awareness of the second.",
+          "en": "Rava sets up reaping and grinding each a full dried-fig measure, first in ignorance of the day and then in ignorance of the labor prohibitions, without intervening knowledge of the violation. The first pair becomes known before the second; the consequence follows on 71a.",
           "end": "g243",
           "start": "g205"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "7b1daad1",
-      "version": 2
+      "version": 4
     },
     "71a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "With awareness of the Shabbat-lapse pair first, reaping and grinding each draw their counterparts. If awareness begins with the later reaping, it draws the earlier reaping and simultaneous earlier grinding, but the later grinding remains independent.",
+          "en": "If the first pair (ignorance of the day) becomes known first, one offering covers both and their corresponding later acts. If the later reaping becomes known first, its offering covers earlier reaping and the earlier grinding paired with it, but not the later grinding.",
           "end": "g24",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye says the second grinding should also be drawn in because both acts are grinding.",
           "end": "g34",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Does Rava even accept atonement by drawing another act along?",
           "end": "g40",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Three forbidden-fat portions form overlapping pairs across a lapse. Rava originally has the middle offering reach both outer portions, but an outer offering reach only the middle.",
+          "en": "Three olive-sized portions of forbidden fat overlap in awareness: after discovering the first, the person ate the third while still unaware of the second. For Rava, an offering on either outer act also covers the middle, while an offering on the middle covers all three.",
           "end": "g86",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye allows any one offering to cover all three through further drawing.",
           "end": "g96",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The Gemara says Rava accepted Abaye’s basic principle of drawing atonement. The next exchange limits the extent of that acceptance.",
+          "en": "Rava accepted Abaye's principle of including an associated act, after hearing it from him; the scope of that inclusion is tested immediately.",
           "end": "g100",
           "start": "g97"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Then why does the second grinding not follow the first?",
           "end": "g107",
           "start": "g101"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rava accepts one step of drawing; unlike Abaye he will not let an act covered only by drawing then draw a further act.",
+          "en": "Rava permits drawing in another act but rejects further drawing by an act itself included only through drawing; Abaye allows the longer chain. Rashi distinguishes repeated acts of the same category in one lapse from this secondary inclusion.",
           "end": "g113",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "A similar overlap that Abaye and Rava resolved remained a question for Rabbi Zeira.",
+          "en": "The related question about combined half-measures is transmitted in two ways: Rabbi Zeira asked Rabbi Asi, or Rabbi Yirmeya asked Rabbi Zeira.",
           "end": "g134",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Can half-measures of reaping and grinding under different kinds of ignorance combine for liability?",
+          "en": "The question concerns two half dried-fig measures: reaping and grinding in ignorance of the day, then reaping and grinding in ignorance of the labor bans. May the corresponding halves combine?",
           "end": "g153",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "They belong to separate offering units and do not combine.",
           "end": "g159",
           "start": "g154"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Does separate offering liability always prevent half-measures from combining?",
           "end": "g165",
           "start": "g160"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "A mishna contrasts one and several forbidden foods and says halves of one type combine while halves of different types do not.",
+          "en": "The cited mishna says two full amounts of the same forbidden fat in one lapse incur one offering, but forbidden fat, blood, notar, and piggul incur separate offerings. Half-amounts of one type combine; different types do not.",
           "end": "g213",
           "start": "g166"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why state the obvious rule that halves of one type combine?",
           "end": "g220",
           "start": "g214"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "In the first-clause reading, Reish Lakish cites Bar Tuteni: two dishes may divide full-portion liability under Rabbi Yehoshua without splitting halves for exemption.",
           "end": "g256",
           "start": "g221"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Thus separate offerings and combined half-measures can coexist.",
           "end": "g263",
           "start": "g257"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Rabbi Zeira says that argument depends on placing Reish Lakish’s explanation in the first clause rather than the last.",
+          "en": "The respondent explains that the objection assumes Reish Lakish's teaching interprets the first clause, whereas their tradition attaches it to the latter clause.",
           "end": "g276",
           "start": "g264"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Zeira explains the final rather than initial clause as one food in two dishes; on this reading Rabbi Yehoshua lets the dish distinction prevent halves from combining.",
           "end": "g316",
           "start": "g277"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The argument turns to what the final clause implies, continuing on the next page.",
           "end": "g321",
           "start": "g317"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "22b03f6b",
-      "version": 2
+      "version": 4
     },
     "71b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If the second clause uses one food in two dishes, why state the obvious first-clause case of one food in one dish?",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Huna makes the opening clause a case of awareness between two halves. Rabban Gamliel does not let awareness alone divide half-measures.",
           "end": "g30",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Two full portions of forbidden fat were eaten in one lapse, but discovered separately. Rabbi Yohanan requires two offerings, Reish Lakish one; the timing of designation is then tested.",
           "end": "g58",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Each cites a different phrase about an offering for, or atonement from, one’s sin.",
           "end": "g78",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "How does Reish Lakish handle the phrase that seems to require another offering?",
           "end": "g84",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Reish Lakish uses the separate-bringing verse for discovery of the second act only after atonement for the first.",
           "end": "g87",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "How does Rabbi Yoḥanan handle the verse that seems to allow partial atonement?",
           "end": "g94",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "For Rabbi Yohanan the partial-atonement verse covers a full portion and a half, then discovery of the full portion and another half: atonement for the part prevents the halves from combining.",
+          "en": "Rabbi Yoḥanan reads the partial-atonement verse as covering one and a half olive-sized amounts, followed by awareness of the full amount and another half eaten while unaware of the earlier half; after atonement for part of the violation the halves cannot combine.",
           "end": "g117",
           "start": "g95"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Do the sages disagree before designating an offering, so later designation would split liability for both?",
+          "en": "First option: they differ when separate awareness occurs before an offering is designated. Rabbi Yoḥanan says awareness separates liabilities, Reish Lakish says designation separates; after designation both would require two.",
           "end": "g147",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Or do they disagree after designation, agreeing that earlier awareness still leaves one offering?",
+          "en": "Second option: they differ when the second awareness follows designation. Rabbi Yoḥanan says designation separates liability, Reish Lakish says actual atonement separates; before designation both would require one.",
           "end": "g177",
           "start": "g148"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Or do they disagree in both timing cases?",
           "end": "g184",
           "start": "g178"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Ashi infers that awareness before and after designation are both disputed, from the two narrower verses each side could otherwise have used.",
           "end": "g191",
           "start": "g185"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Otherwise Reish Lakish could have placed his limiting verse after designation instead of after atonement.",
           "end": "g216",
           "start": "g192"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Likewise Rabbi Yoḥanan could have used awareness before designation rather than the elaborate half-portion case.",
           "end": "g241",
           "start": "g217"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Ravina says the exegetical answers can be conditional on alternative timings and therefore do not settle the precise scope of the dispute.",
+          "en": "Ravina counters that the verse explanations might be conditional: assume for each argument one of the possible dispute scopes. This undercuts Rav Ashi's proof of disagreement in both cases.",
           "end": "g278",
           "start": "g242"
         },
@@ -423,76 +477,88 @@
           "start": "g279"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "71290fc1",
-      "version": 2
+      "version": 4
     },
     "72a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Ulla says repeated acts can be covered by one definite guilt-offering if prior awareness is not required, even where there was awareness intervening between acts.",
+          "en": "Continuing Ulla's conditional statement: in the view that a definite guilt-offering needs no prior awareness, even five transgressions involving the designated maidservant can be covered by one offering despite intervening knowledge.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Hamnuna asks whether even a new act after designating the offering would be covered.",
           "end": "g30",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Ulla excludes a genuinely new act performed after designation, not merely a prior act later discovered.",
           "end": "g40",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Dimi says a view requiring awareness for a definite guilt-offering would count each act separately.",
+          "en": "Rav Dimi initially reports that under the view requiring prior awareness for a definite guilt-offering, each of five acts incurs a separate offering; Abaye challenges the premise that knowledge necessarily divides the acts.",
           "end": "g62",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Abaye notes that prior awareness is required for a sin-offering yet Rabbi Yohanan and Reish Lakish disagree on whether staggered awareness divides offerings.",
           "end": "g78",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Did Rav Dimi mean only an act after designation, as in Rav Hamnuna’s case?",
           "end": "g87",
           "start": "g79"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rav Dimi confirms Abaye’s reconstruction: his report referred to a new act after designation, as in Rav Hamnuna’s case.",
           "end": "g89",
           "start": "g88"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ravin reports two agreed cases and one disputed case concerning the designated maidservant.",
           "end": "g104",
           "start": "g90"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Without required prior awareness, many acts before designation need one offering.",
           "end": "g113",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Acts after designation need separate offerings.",
           "end": "g124",
           "start": "g114"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Under the view that the guilt-offering requires prior awareness, Ravin imports the separate-awareness dispute over whether intervening knowledge divides pre-designation acts.",
+          "en": "For the view requiring initial awareness, the unresolved Rabbi Yoḥanan–Reish Lakish dispute over separately discovered earlier sins applies; it is not a blanket requirement of separate guilt-offerings.",
           "end": "g140",
           "start": "g125"
         },
@@ -503,388 +569,450 @@
           "start": "g141"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "8b46aae6",
-      "version": 2
+      "version": 4
     },
     "72b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "For intending to lift detached vegetation but accidentally severing something still attached, both Abaye and Rava exempt; the disputed case begins with intending to cut.",
+          "en": "Both agree that intending to lift an object already detached but actually cutting attached growth incurs no sin-offering: the person did not intend an act of cutting at all.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "For intending to cut a detached plant but cutting an attached one, Rava exempts and Abaye obligates.",
+          "en": "If cutting an already detached object was intended but attached growth was severed instead, Rava exempts from a sin-offering and Abaye imposes liability.",
           "end": "g19",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rava requires intent for the kind of cutting that is prohibited, not merely intent to cut a detached plant.",
           "end": "g27",
           "start": "g20"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Abaye says the person did intend cutting as an act.",
           "end": "g34",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "What supports Rava’s view?",
           "end": "g39",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita contrasts separate Shabbat labor offerings with nonintentional acts that can incur liability in other commandments but not on Shabbat.",
           "end": "g81",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Gemara restates the baraita’s claim that two Shabbat acts can bring separate offerings where other commandments do not.",
           "end": "g102",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Reaping and grinding match eating forbidden fat and blood: both examples bring two offerings.",
           "end": "g121",
           "start": "g103"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Repeating one forbidden food matches repeating one labor: both bring just one offering.",
           "end": "g145",
           "start": "g122"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The first half contrasts reaping and grinding with different rites of idolatry, for which Rabbi Ami counts one offering in one lapse.",
+          "en": "The first clause compares Shabbat's distinct labor categories with different idolatrous rites performed during one lapse, for which Rabbi Ami requires only one offering.",
           "end": "g169",
           "start": "g146"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Does the baraita’s second clause also work if “other commandments” means idolatry?",
           "end": "g187",
           "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Mistaking an idol for a synagogue and bowing with intent to worship Heaven is no transgression.",
           "end": "g204",
           "start": "g188"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Bowing to a statue either deliberately worships it or does not worship it at all.",
           "end": "g225",
           "start": "g205"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "A proposed case is bowing because of affection for another person or fear of coercion, without accepting the object as divine.",
+          "en": "The proposed case is offering worship because of love or fear of another person; Rashi explains the offender mistakenly believes absent inward acceptance makes this permissible.",
           "end": "g228",
           "start": "g226"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "That works under Abaye, who holds such worship liable, but Rava exempts it. How can the baraita fit Rava?",
           "end": "g239",
           "start": "g229"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "A final proposal compares thinking idolatry is permitted with thinking Shabbat labor is permitted.",
           "end": "g246",
           "start": "g240"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rava’s question about simultaneous ignorance implies at least one Shabbat sin-offering, so the proposed “thinking both permitted” reading cannot establish the baraita’s outright exemption.",
+          "en": "Rava's earlier question about forgetting both Shabbat and the labor only asked whether there is one offering or several, not whether there is complete exemption. The proposed reading therefore fails as a proof for Rava.",
           "end": "g264",
           "start": "g247"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "1f404501",
-      "version": 2
+      "version": 4
     },
     "73a": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The first clause compares Shabbat with idolatry. Rava reads the second as forbidden fat mistaken for permitted fat versus cutting an attached plant while intending to cut a detached one.",
           "end": "g27",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Abaye instead compares swallowing forbidden fat mistaken for saliva with intending to lift rather than cut on Shabbat. This allows his liability when cutting was intended.",
+          "en": "Abaye reads the greater stringency outside Shabbat as swallowing forbidden fat mistaken for saliva, and the Shabbat exemption as intending to lift but actually cutting. His rule of liability when cutting was intended remains compatible with the baraita.",
           "end": "g56",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "For a throw intended to travel two cubits but reaching four, Rava exempts and Abaye obligates based on intent for a prohibited distance versus intent to throw.",
           "end": "g82",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "They likewise differ when someone throws while mistaking a public domain for private property.",
           "end": "g110",
           "start": "g83"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Intending two cubits is included in the four-cubit throw actually made, so the initial cutting dispute would not have proved that Rava still exempts here.",
+          "en": "The first dispute was intending to cut detached growth but cutting attached growth; the later distance case is different because an intended two-cubit throw is part of the four-cubit throw actually made, so Rava's exemption had to be taught separately.",
           "end": "g138",
           "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Mistaking the domain differs from mistaking the distance: the actor intended the full four cubits, yet Rava still exempts because of the domain error.",
           "end": "g162",
           "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The mishna’s count of thirty-nine labors implies separate liability for all of them in one lapse.",
           "end": "g185",
           "start": "g163"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "For Abaye the person can know that Shabbat labor is forbidden but misunderstand each legal measure, leaving room for distinct unwitting acts.",
+          "en": "On Abaye's view, a person can know the day is Shabbat and know the labor prohibitions, yet intend acts below the requisite measures and instead perform full measures in error, incurring distinct liabilities.",
           "end": "g204",
           "start": "g186"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "How can Rava find such a case if a mistaken measure is exempt?",
           "end": "g215",
           "start": "g205"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Under Rabbi Yoḥanan, knowing the labor ban but not karet suffices for unwitting liability.",
           "end": "g234",
           "start": "g216"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Under Reish Lakish, the person can know the Shabbat boundary ban on Rabbi Akiva’s view.",
           "end": "g253",
           "start": "g235"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The mishna begins its thirty-nine categories with agricultural and food-preparation labors.",
+          "en": "The mishna begins its list of thirty-nine primary categories: sowing, plowing, reaping, gathering, threshing, winnowing, selecting, grinding, sifting, kneading and baking.",
           "end": "g270",
           "start": "g254"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "It continues through wool preparation, weaving, tying, sewing, and constructive tearing.",
+          "en": "The next thirteen are shearing wool, bleaching, combing, dyeing, spinning, arranging warp, making two heddles, weaving two threads, separating two threads, tying, untying, sewing two stitches and tearing to sew two.",
           "end": "g299",
           "start": "g271"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "It lists trapping, slaughter, and processing hides.",
+          "en": "The next seven are trapping, slaughtering, skinning, salting hide, tanning, smoothing and cutting hide to measure; the Gemara later analyzes how salting and tanning are counted.",
           "end": "g309",
           "start": "g300"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "It adds writing two letters and erasing to write two.",
           "end": "g318",
           "start": "g310"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The final group is building and demolition, extinguishing and kindling, the finishing blow and transfer between domains. The mishna totals thirty-nine.",
           "end": "g334",
           "start": "g319"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "6a2fc0f1",
-      "version": 2
+      "version": 4
     },
     "73b": {
+      "argSource": "Preserve main argument metadata; copies of original arg should accompany splits. No argument-group reassignment in this pass.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why state that there are thirty-nine primary labors?",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yoḥanan says the count teaches possible separate liability for all in one lapse.",
           "end": "g14",
           "start": "g3"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The mishna names sowing before plowing.",
           "end": "g16",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why reverse the usual farming order?",
           "end": "g25",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The mishna follows the practice in Eretz Yisrael of plowing again after sowing in order to cover the seed.",
           "end": "g33",
           "start": "g26"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "A baraita groups sowing, pruning, planting, layering, and grafting as one labor category.",
           "end": "g43",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What does the grouping add?",
           "end": "g45",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Several related acts under one primary labor still bring only one offering.",
           "end": "g57",
           "start": "g46"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Ami assigns pruning to planting and planting, layering and grafting to the broader sowing category; the apparent omission of planting liability is challenged.",
+          "en": "Rabbi Aha cites Rabbi Ḥiyya bar Ashi citing Rabbi Ami: pruning belongs to planting, while planting, layering and grafting are also liable under sowing; the Gemara clarifies that planting is not excluded.",
           "end": "g75",
           "start": "g58"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Does that exclude planting liability for tree work?",
           "end": "g81",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The point is that sowing applies too.",
+          "en": "Read the statement as 'also because of sowing'; since planting and sowing are related within one primary category this is not a claim of two separate offerings for a single act.",
           "end": "g85",
           "start": "g82"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Kahana finds two liabilities when the wood is needed: harvesting what is severed and encouraging growth of what remains.",
           "end": "g99",
           "start": "g86"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rav Yosef likewise assigns two liabilities to cutting alfalfa.",
           "end": "g113",
           "start": "g100"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Abaye assigns two to cutting beet leaves.",
           "end": "g127",
           "start": "g114"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Plowing, digging, and furrowing are classified as one labor.",
           "end": "g136",
           "start": "g128"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rav Sheshet classifies leveling a mound as building in a house and plowing in a field. Rava parallels this with filling a hollow.",
           "end": "g151",
           "start": "g137"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Filling a hollow has the same location-based distinction.",
           "end": "g164",
           "start": "g152"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rabbi Abba treats a hole dug solely for its dirt as destruction of the ground; even Rabbi Yehuda’s liability for labor not needed for its own sake does not extend to that.",
+          "en": "Rabbi Abba exempts from a sin-offering digging solely for the soil, because the resulting hole damages the surface. Even Rabbi Yehuda's rule for labor not needed for its own sake requires a constructive result.",
           "end": "g191",
           "start": "g165"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Reaping and several forms of fruit picking are one labor.",
+          "en": "A baraita groups reaping, grape gathering, date harvesting, olive gathering and fig gathering into one primary labor category.",
           "end": "g202",
           "start": "g192"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Pappa assigns both severing and extracting to dates knocked from a palm by a clod.",
           "end": "g219",
           "start": "g203"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Rav Ashi disputes Rav Pappa’s two liabilities: knocking dates down by throwing a clod is neither ordinary reaping nor ordinary extraction.",
           "end": "g230",
           "start": "g220"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rava includes collecting salt within gathering.",
           "end": "g241",
           "start": "g231"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Abaye limits gathering to growth from the ground.",
           "end": "g248",
           "start": "g242"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Threshing, beating flax, and removing cotton seed belong to one labor.",
           "end": "g257",
           "start": "g249"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Why separately list winnowing, selecting, and sifting if all separate food from waste?",
           "end": "g267",
           "start": "g258"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Abaye and Rava start a joint answer: the parallel processes are separate because each was independently practiced in the Tabernacle.",
+          "en": "Abaye and Rava's joint answer begins by referring to activities performed in the Tabernacle; the next page gives its implication for distinct category counting.",
           "end": "g275",
           "start": "g268"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted QA of Vilna Hebrew/Aramaic, Rashi, corresponding Davidson witnesses; awaiting human editorial review. Source pinned https://orbitdodge.com/texts/daf/shabbat-59b49f.json. Vilna digital text CC-BY-SA, Davidson CC-BY-NC; do not overwrite attributed edition without separate correction track.",
       "status": "draft",
       "textHash": "ef7a394c",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
