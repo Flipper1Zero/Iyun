@@ -1,0 +1,364 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "88d4fcc914e692908d539c7f143a6f231eb50bb160c271d7118c307bca3a8d4d",
+      "proposedDraftSha256": "ba641f3c023339d67b793b0f4856411c47d7566e2d432ac5684877d9b6439db2",
+      "textHash": "41b5f9c8",
+      "reconstructedSourceSha256": "9ed597d9d928885d2d0242de441339a3fb597a821437a4bde8f3f3191a1e22ee",
+      "words": 464,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs reviewed; regional custom, individualized thresholds, exceptional physical constraint and rejected proof, raw food quantities, nourishment vocabulary and story, competing vow readings and Rabbi Eliezer transmissions, Beit Hillel’s opening argument.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "לא דאמר זו",
+          "before": "only is referring",
+          "after": "refers only",
+          "heSha256": "c9512ba1c03bce6b5ec466779c2d23a1dbe64a6048ee2342ba8c3bf0b39b9216",
+          "enSha256": "ef135b73d3dec8f905d6e5ca98758164844f083a2a24be089c749d376ae50eb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "מערבין לו בה",
+          "before": "the eiruv services",
+          "after": "the eiruv serves",
+          "heSha256": "cec85b32fcf5a49e43880ea1a5b0d580eb9bd1b9ae8ff1e8c1d40edffb2fb592",
+          "enSha256": "258b91585aad766073a8d2435b94d465b11155b4be3f373218b86131c6759b89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "heEvidence": "מערבין בבשר חי",
+          "proposedNote": "Ancient legal food eligibility is distinct from modern recommendations about consuming uncooked meat or eggs.",
+          "heSha256": "f51c366689e22ee6a070d64f627a7ca79d962f276dbbc7622a62027fbab832b4",
+          "enSha256": "709591981745297c060fcf01ff8dea0f3cc74ac749d0a0a314bcf335eb280745",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8a72bec21c8444f793a15dede81f2415c20d31eac9d135cc59b00a4c930fc206",
+      "proposedDraftSha256": "ea92f5d530968c9ea2670bdcb5f67308e9f79e7b98acbfdf2a2afba56f62946c",
+      "textHash": "ce95debd",
+      "reconstructedSourceSha256": "33990447c98d1ccc58395eac9085b9e1d591abe1100aba836ff28c23185efc61",
+      "words": 323,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 pairs reviewed. Beit Shammai/Hillel timing analogy and Hananya’s contrary account, garments correction, annulment vs tevel and twilight answer, personalized meal measures, priest access and moving-cover dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "contextual-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "עירב בשחורים לא יצא בלבנים",
+          "proposedNote": "The initial interpretation in terms of garments worn is rejected; the next line’s revision concerns necessary garments taken to the new residence.",
+          "heSha256": "e56f34b25d4c42d92761064d56149f597b89be386c779f99674c82c111199697",
+          "enSha256": "4f8ea205e1ca21349767221e92c2e094fd1ce774e63741d2c3086eaae20b49f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4cd87952485933649cc856b17876172011562c73db966a78bcb6513ac0a9b858",
+      "proposedDraftSha256": "749c158c8b7590837ac184c0f9e55342fcd3c5439094ba1fa6bfa37d1e41ef68",
+      "textHash": "25db5f1b",
+      "reconstructedSourceSha256": "3e4fb3113ee13128bd0c9f46f125f58698997fbb7388f0098763e7be09bf5e82",
+      "words": 202,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs reviewed; approach and retrieval of teruma, impurity qualification, forbidden benefit from grave and distinction between mitzvah acquisition and later safeguarding, food status list and contingent fitness of demai.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "ritual-impurity-scope",
+          "status": "draft-correction",
+          "heAnchor": "בשלא הוכשרה",
+          "before": "as it had not yet come into contact with a liquid",
+          "after": "as it had not yet been made susceptible by a qualifying liquid",
+          "heSha256": "f6a8de2cd198410e5164b0b4b8da1648997d8acbfe70c0bfa26cfe5641eacb62",
+          "enSha256": "984d08b5692588e27b35c2d0de5fde23ca7b6617dca8a914dd200ccf82dc1217",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ritual-impurity-scope",
+          "status": "draft-correction",
+          "heAnchor": "בשלא הוכשרה",
+          "before": "Produce that has yet to come into contact with a liquid",
+          "after": "Produce not yet rendered susceptible by a qualifying liquid",
+          "heSha256": "f6a8de2cd198410e5164b0b4b8da1648997d8acbfe70c0bfa26cfe5641eacb62",
+          "enSha256": "984d08b5692588e27b35c2d0de5fde23ca7b6617dca8a914dd200ccf82dc1217",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "911c8325f6d49a860b154a337f22738549eef721cffc273e43a7bf48abc2d911",
+      "proposedDraftSha256": "f1f2f655002b33ff1b7585700c772b82975062f4be21f178c588b50b310c5c4b",
+      "textHash": "30f26465",
+      "reconstructedSourceSha256": "25408dd103d7acc8b1e1658d7565da0fa32c0f9cf42f2afe133a49c1d7729976",
+      "words": 360,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs reviewed; demai disagreement, stalks versus pile timing, redemption principal and fifth, improperly redeemed assets, historical agent categories and distinct courtyard collection role, visible delivery versus legal presumption on qualified receiver.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "שנתן את הקרן",
+          "before": "paid the principle",
+          "after": "paid the principal",
+          "heSha256": "6096bc0393a7d2f1471c07d760a58c5521d4185ea510b3e1ce566ab1840597da",
+          "enSha256": "5025b707e3c69beff2f2691f3bb660ce42194c8b16d8c69106124f7a8054f632",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "אין החומש מעכב",
+          "before": "Once the principle is paid",
+          "after": "Once the principal is paid",
+          "heSha256": "6096bc0393a7d2f1471c07d760a58c5521d4185ea510b3e1ce566ab1840597da",
+          "enSha256": "5025b707e3c69beff2f2691f3bb660ce42194c8b16d8c69106124f7a8054f632",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "חרש שוטה וקטן",
+          "before": "a deaf-mute, an imbecile, or a minor, all of whom are regarded as legally incompetent",
+          "after": "a person within the historical halakhic category of ḥeresh (deaf and non-speaking), a person classed as shoteh, or a minor, categories not eligible for this agency role",
+          "heSha256": "405d4bbc89cdbb1c20f78727dee7374477d25cf3b98d1a0a8ef8a1e2afa77c44",
+          "enSha256": "e1c8f9cb906c2b081e19f1b77946ce454e37afb205efc0c172174e53749c3f4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "אבל לא בטבל",
+          "proposedNote": "The text disallows eating or using tevel for this eiruv; the supplied expansion any benefit should not be read as a general conclusion about all uses of tevel.",
+          "heSha256": "670d922b39a8eefe87bb58dd2bef1e7e45bb1ae604f9241fe61e467c21df7ee1",
+          "enSha256": "86a8be256648231164efe3bd3b37f4210c07878af29f3da4daf7b324df230e50",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "84a30815b94665fe2944bdf6288cbd2e8a2f2b862af8d355656c1890e271b434",
+      "proposedDraftSha256": "896d202c25390bc69e87668feeb3e4285e279669d4afb1db45c15a14d086a419",
+      "textHash": "7753efb3",
+      "reconstructedSourceSha256": "ab4285b34c7c983315a5bccde62d38edd5a826e62337278504258af1b523cd5e",
+      "words": 347,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs reviewed; two versions of omer proof and deadline, priestly court’s specific presumption, fig basket and ownership cases, proposed agency inference and rejection, Ravina’s distinction between recipient and listening third party.",
+      "translationIssues": []
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb9a65f8e1ed1b823f8edde58b2472c8d26ea361936f3e060786830cfbe2e553",
+      "proposedDraftSha256": "7834d72bd2ed2b02c819261d7e14220a6c25ff4f7df4644ec9bb213d5cdf332f",
+      "textHash": "d26958d8",
+      "reconstructedSourceSha256": "85e39da367e934942ab554909cbeae50aba34eba6dab2062b08c9d7437ebb514",
+      "words": 310,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All ten pairs reviewed; ethics of owner and recipient, tree/pit height, private vs public domain, two candidate rest sites, twilight shevut, corroborating Shmuel report, city extension and bent tree.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "הוא ועירובו במקום אחד",
+          "before": "even if is at a height",
+          "after": "even if it is at a height",
+          "heSha256": "853cd09d9ca79883a48e0edffb7c6fa8e4340f3e395885d36d5044bc3cf7ef66",
+          "enSha256": "7718c8724a781ba60afa9e1f51789a1c9f0198e15d9d6b5f36a7b8ebed563848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "והא קא משתמש באילן",
+          "before": "should invalid",
+          "after": "should be invalid",
+          "heSha256": "853cd09d9ca79883a48e0edffb7c6fa8e4340f3e395885d36d5044bc3cf7ef66",
+          "enSha256": "7718c8724a781ba60afa9e1f51789a1c9f0198e15d9d6b5f36a7b8ebed563848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "geometry-clarity",
+          "status": "draft-correction",
+          "heAnchor": "חוץ לעיבורה של עיר",
+          "before": "outside a radius of seventy and two-thirds cubits around the city",
+          "after": "beyond the city’s halakhic extension of seventy and two-thirds cubits",
+          "heSha256": "3a14f7e80175bf63176b2ba34d7d335d9633841a46ef2dacfd3b5a2516445b93",
+          "enSha256": "8ce12a07894a49d2e05858704e0ccb84a2140ae9babd69144b69aa480ecdbf98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cf8d729df1081e7e070eda0256d422af756107639e707fa9e9664ceb159b68fc",
+      "proposedDraftSha256": "946e26367ac2d56651c65c3cc0ec8a70a87093251b7e930c0ccee3d3eb0e431d",
+      "textHash": "afe3621d",
+      "reconstructedSourceSha256": "8696ac0bebee5bc3703b3204c9bbcc4a0af487bd5a65e008c6d0eba5fabb297b",
+      "words": 123,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eight pairs reviewed; leaning tree and intended base, physical access challenge and public shoulder-rest exception, Tosefta’s three height cases and basket, scope of Rabbis’ objection and width distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "boundary-clarity",
+          "status": "draft-correction",
+          "heAnchor": "בתוך שלשה",
+          "before": "within three handbreadths of the ground",
+          "after": "less than three handbreadths above the ground",
+          "heSha256": "77017d2788cfa51901b0fb99b287abf05298c5d7897388cc21726b40ca0d8d5d",
+          "enSha256": "eebd2aedd7eb9733e58429ca4ac8d28ea13658f203aba41707d15e9864a735ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90fd612ed1de4ac9ba1b38cd2a3fe647cc5d640090b03da1d7b816e93648f903",
+      "proposedDraftSha256": "14aebf6dc05e7db45aef5431f8b8796f0376706a710cef6bd5d4d97802ec4ac8",
+      "textHash": "7e33237d",
+      "reconstructedSourceSha256": "4bbf6591097548497b6aa29ef09eb5b2c969a0bf090a24f8f80fee34f1a2c6b5",
+      "words": 152,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine pairs reviewed; constructive completion versus requisite resting width, correction of vertical beam source, surrounding partitions distinction and independent tilt explanation, two-day eiruv challenge continuing next side.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "structure-label",
+          "status": "draft-correction",
+          "heAnchor": "נעץ קורה ברשות הרבים",
+          "before": "a cross beam into the ground",
+          "after": "a beam upright in the ground",
+          "heSha256": "7a2e61271a4a2b0070c7ebe54450a1175e655ed571ab945b87ee0aace0dad9c5",
+          "enSha256": "389bbd4cb2988696ce6a8fdc8712c1f04736bdda8ed22bf6c17cd5ab9d6cfa30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "structure-label",
+          "status": "draft-correction",
+          "heAnchor": "גבוה עשרה ורחבה ארבעה",
+          "before": "if the cross beam",
+          "after": "if the beam",
+          "heSha256": "7a2e61271a4a2b0070c7ebe54450a1175e655ed571ab945b87ee0aace0dad9c5",
+          "enSha256": "389bbd4cb2988696ce6a8fdc8712c1f04736bdda8ed22bf6c17cd5ab9d6cfa30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "structure-label",
+          "status": "draft-correction",
+          "heAnchor": "אין גבוהה עשרה",
+          "before": "the cross beam is not ten handbreadths high",
+          "after": "the upright beam is not ten handbreadths high",
+          "heSha256": "190dc4bc29b152dbb7cf359867f5c8f907d394e2c5a9280fadc1af96c8e1f707",
+          "enSha256": "ac1cde332331dc02d80e139fa814e84f59b45e7ac943640503883193d3a2d52d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "minor-editorial-typo",
+          "status": "draft-correction",
+          "heAnchor": "ואוכלו ובא לו",
+          "before": "and then he may then eat",
+          "after": "and he may then eat",
+          "heSha256": "c47be7cbb1b28fc6dcf3b648b992b0cab596e5a7b5f800e97767191aa2d08861",
+          "enSha256": "1558ed5cb74586a1f92b6ed994912cbf0d31050735194b89d7984a4ee535fe26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
