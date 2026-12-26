@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c172c5474dd8e49329a05dca006d89c4ecc5410c211199842be1a4fc3a825ef7",
+      "proposedDraftSha256": "806cc3cf4787c0fedcc4d2ae1843a439950236d529ad5b1ae51b17f612a6874c",
+      "textHash": "b28bd666",
+      "reconstructedSourceSha256": "9e272169b93ff15b9dd0e36c0e5df0f9e39a99cf464195b0848a616700a79279",
+      "words": 317,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: intent to leave blood, Yosef’s recovered tradition, conflicting attribution, mishnah and preliminary reading of omitted pouring.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "intent",
+          "heAnchor": "גזירה מקצת דמו",
+          "before": "when some of its blood is left over until the next day",
+          "after": "when there is an intention to leave some of its blood until the next day",
+          "heSha256": "cd6093ace65e80c574e20b970cd0955e60ac1c78035e25602147f03616bda14e",
+          "enSha256": "3fa96c6df397bdfb5b1e126fcec0a86b1ce5b7010b3936ed03755bdb1f6af0e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "שלא כיווננו שמועתינו",
+          "proposedNote": "The plural refers to the discrepancy between received teachings, not necessarily an admission of error by Rabbi Elazar.",
+          "heSha256": "7a03094bf719f344f058bf5c4558ebd69e3d7fdffe4e5374680753a78aa2546d",
+          "enSha256": "2d047a8f2d1424be22176c3a279fb48cd0e32e672b904b622b9945968267e2c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "ambiguity",
+          "heEvidence": "פתים מרובות",
+          "proposedNote": "The exact meaning of the unusual pieces is debated on the following side.",
+          "heSha256": "ed589891a8787747d9b490a85dd29b54fc808cf6036550c8ff75b998517f7f02",
+          "enSha256": "537a2917283a5787788be4ccac58e285f3fcb8faa5081c80a42dfd3ca175f64d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c6e307c27b202ecde9e123af12ae47cd35f6ad39d96460ac3498e1fd3edc0c13",
+      "proposedDraftSha256": "f0dae4bc450f629142ab6e73eb8f5afff1cbef4ad73f30b5aa48d2118e684f8d",
+      "textHash": "1d079a01",
+      "reconstructedSourceSha256": "78881475115a73a58c31d75388d9a75af5f33e83984b2860e2ac61a78bd03be9",
+      "words": 319,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: suitability for mixing, two meanings of the pieces, priestly gifts and fifteen services, two rejected distinctions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "ששים ואחד",
+          "proposedNote": "Sixty-one is the total number of tenths; sixty is the maximum in one vessel under the cited mishnah.",
+          "heSha256": "9b92bb3e523767397486b3ff5ac4717905a7732cba9fc255f65316d159dbf461",
+          "enSha256": "bee14f2f6d2195a139b71382cdb1f1e1a0f9542ab776ea7ac4012039640bce2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בין מבפנים בין מבחוץ",
+          "proposedNote": "The list expressly extends outside the Temple, not solely sacrificial actions inside.",
+          "heSha256": "de7fbfbefd5238d365a8ec9bf3b6d502e87790c9638e19d5438d272287dd64bb",
+          "enSha256": "e29baeff08a53832b6cbe20a562c9c5f3e25deeffddfe3a504c634d5e096d96e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כאן בנקמצות כאן בשאין נקמצות",
+          "proposedNote": "This is an alternative version of Rav Nahman’s proposed distinction; Rava rejects it too.",
+          "heSha256": "c25e0071e861e8892532b7a9c7b3f3f873065365ca250e07b73d7acb26f1eedd",
+          "enSha256": "f4882aa18b1226ed7920be3dcfe2a9734dc403f0056ffb68c97b40cb3d996101",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "90d4f63294c35554c275ed5b0934c974b90e6bc9ecbf5ed9d6466a3f5ec2e404",
+      "proposedDraftSha256": "699d793b45685bf1e95d72e9db3f64b698b5bb8641dceabbaf8b0ecb13ebe43d",
+      "textHash": "2b02ee56",
+      "reconstructedSourceSha256": "3bd703799d126f822c118a9726888a872af8e9f67facc04b25b64f2561401a54",
+      "words": 421,
+      "rangeCount": 31,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: two interpretive rules, owner requirement, law versus statute, mnemonic, exceptions and repeated meal-offering provisions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(ויקרא ד, כה)",
+          "proposedNote": "Pinned marginal citation gives 4:25 while English cites 4:34, a close parallel; preserve the verse witness rather than silently normalize.",
+          "heSha256": "8b8c0ba1db0ea095700f1a804d6a74a8cbce073b532613ca4f78bb3e4fc06f2c",
+          "enSha256": "7c308d7099a5a718cdfb932a276f07941434c7d0af3856b6684dc6e8ad4a153b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אף על גב דכתיב תורה",
+          "proposedNote": "This reformulates the prior provisional either/or reading, not a second independent rule.",
+          "heSha256": "b4afb081b8b0675ca9f9aa61090f1b80cf20d802013d19a807eacc504c866ae9",
+          "enSha256": "c24413ebcb04464ab748678ba711d6390c76f726c8349cab3046bb84fcd89852",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "מגרשה ומשמנה",
+          "proposedNote": "The limiting inference continues on 19b.",
+          "heSha256": "8d99bcb05f106edab59ce660833bc4a270b95733154a5a8c062f1d6f8f876d07",
+          "enSha256": "a6003efb8468383dc6e07f7be3b3da2a12697781a924f47d0149c4de7f8749c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1e9b7ce6efdf4698bb3025fce565a57476e841a46f2904b9ce5668acc2aa41d6",
+      "proposedDraftSha256": "ca3b876b28b7b2887d4e47ca398060b4ed7d03bdf405d48c5adfbfccf7a0e168",
+      "textHash": "cb5a127a",
+      "reconstructedSourceSha256": "7add23b86420f84a1f5be6006c0ff8fb1deb2394eb0672470fa9a4cd42fba3ca",
+      "words": 289,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: repeated verses, Rav/Shmuel disagreement, one-time versus enduring rules, location derivation, salt challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא יליף שמואל",
+          "proposedNote": "The cited mishnah alone does not prove the contradiction; Shmuel’s interpretation and the princes’ example follow.",
+          "heSha256": "9edce0f94f75078da796b424db81a6b99359cdcc403da10fe397f72edae40d2a",
+          "enSha256": "6bf84cdfed3b4d4b211eaffd611ee15f4f1b9a88f4508c161dbe8246f8b4cdc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(ויקרא ז, א) זאת תורת המנחה",
+          "proposedNote": "Pinned citation differs from English 6:7, which matches the quoted verse; preserve this as a reference discrepancy.",
+          "heSha256": "8971b455189981132fdf56d2572517bae7e87e0383589cb714ad7f10f02040db",
+          "enSha256": "56b3573b4661cdc5c8c4f33a7592b5790cebc932edb0d59755e6f2dd073b6704",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ברית מלח עולם הוא שתהא",
+          "proposedNote": "The covenant proof is unfinished and Rabbi Yehuda and Rabbi Shimon’s positions follow on 20a.",
+          "heSha256": "da20079d477c1d87ce20f64494afbfab2f2fc0865f912528b61df0431e9e388c",
+          "enSha256": "07c6e45132d0a4bae7050f061bda89769cbf0ad265b31078a53f93bd6acd65d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa82c41f5ceaa3f5cef841875eacb7bb4f359cbb061ae8d8ed649c42f8de807b",
+      "proposedDraftSha256": "be84afbc973e6f16554e231f9a7fc75551791e1dcb34ce6caae7bbe7997cbc9d",
+      "textHash": "8be21be2",
+      "reconstructedSourceSha256": "46eb6d1a8c6030dc7007e69881b6eaf38143b1783493e83afb877ebb39a6bd14",
+      "words": 437,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: salt covenant, competing readings of mishnah, inclusions/exclusions, general-detail-general, alternative similarities and mnemonic.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי בעית אימא",
+          "proposedNote": "This is an alternative explanation of Rav, making covenant function as repetition, not a conclusion shared by both answers.",
+          "heSha256": "d4c3e467db3c2ac4f53e9d2e60e942d1176678181e048cf0e7fb8319f813a941",
+          "enSha256": "6540c8cb156f72e75aab78ca055f9dc32fc83f920f70679d62a06a72a5ba3094",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "[נסכים אין באין בכלי אחד]",
+          "proposedNote": "The pinned witness explicitly brackets the contrast; the English explanation supplies it without brackets.",
+          "heSha256": "3b04d11b2c4f9ab90707b1435d9b93e5448335b63f72584b5f6e39986e68f257",
+          "enSha256": "c353b54deeb89001b0b5c2fd1303bea4352aad3e568ef0ceae4223446d888d2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "בחד צד",
+          "proposedNote": "One shared feature suffices for the analogue, while blood itself is expressly excluded.",
+          "heSha256": "2a0b1e0137a41edc0fe631ed239b0ce035d6aa045c52b7df6f6678caedc26e45",
+          "enSha256": "d43ac5fe9dfca0bc7f1dfaf6e6e2484ef551185ac38978b4df41a3b0f434b03d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4d54878e6b525b76c8633234e6723e7ef72412ea6c7a13230ce00bd1e830d031",
+      "proposedDraftSha256": "be7a8823ef14aa66f88fe6ba16c70e041b402a48216e423cf7c62bdbc48dc8a1",
+      "textHash": "a3427b3c",
+      "reconstructedSourceSha256": "dfef8f2a323295a3694d509948fb252ad55f46776971cc77ca7d27a3d9a7c7f8",
+      "words": 92,
+      "rangeCount": 7,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: comparative similarities, wood offering, Rabbi Yehuda HaNasi’s rule, emendation and exclusion question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מאן שמעת ליה",
+          "proposedNote": "The inconsistency targets attributing the prior baraita to Rabbi Yehuda HaNasi.",
+          "heSha256": "813fb4f23d5e06ffef2609fa20d5bcbebff112f0fece34006cb265f77c469929",
+          "enSha256": "2e7dcc61cd967722307df8d295643a8868744630891def7d6326f92f85771ff3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "קרבן (מנחה)",
+          "proposedNote": "The pinned witness parenthesizes mincha; the derivation rests on korban, not on silently resolving the variant.",
+          "heSha256": "ae9f86a8772d5673ba5145e50a76e1b3971f9d795e838523039561689a75a6db",
+          "enSha256": "4fbdba2917c1dc108883c8f686e84d20c42b6f4a1aab3f2e247b84d3e1388d9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "ואלא קרא למעוטי מאי",
+          "proposedNote": "The replacement exclusion is supplied only on 21a.",
+          "heSha256": "a339f19c8d513deded839ffa59517d187bd57a70552c6e1e860ea42a24211b4d",
+          "enSha256": "da9ae14bc08132b1b5c329b06bb26a67fe75ac7e32131d38aa177cb396fcdb71",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f76c8fe19bd0d6212fb1d2ac14e563c166be32e1e38f5ac6af412fe69c9207ea",
+      "proposedDraftSha256": "378c176263278ab0b030988eac77743d058a7994a810ddd5aadcadda6e5cb7d3",
+      "textHash": "398913f8",
+      "reconstructedSourceSha256": "ffb162f4c7ffd150ff8e2b424b86fa6cead733d5b85d95724f5d08e73ea0198f",
+      "words": 423,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: competing tannaitic exclusions, legal status of altered blood, distinct positions, immersion barriers, lexical debates and historical salt discussion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יצאו דם ויין שאין עולים לאשים",
+          "before": "but rather are sprinkled on the corner of the altar",
+          "after": "since neither is burned in the altar fire",
+          "heSha256": "6380e1c604b96a29baf7c197903157e6a8a8592a239fd970950913361943c5c0",
+          "enSha256": "2fca5c7ad214728ad56cc6df445bd19f0291abe0283ae0c342758168bd162308",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "רב חסדא",
+          "before": "Rabbi Ḥisda",
+          "after": "Rav Hisda",
+          "heSha256": "ead00222d0399fb16394d642ae4eb74e091c7bdd976ecb1f8bc404323d1bbab8",
+          "enSha256": "aed602f87a9a4ce6d40a57ed4b695b63a791aa37f8efbe0888f8c3a6b2cf4286",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וכן לקדירה",
+          "proposedNote": "This brief ancient legal comparison is expanded by the witness; it should not be treated as modern food safety instruction.",
+          "heSha256": "44c7dea1346e5b370380dd266540c17cf2cbea6cc3a8a73df662cfa1f9182ac7",
+          "enSha256": "f6a44f226edf7e54250cc9276de36160261507edb12482d4637144935c9973ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7d06ebc78012b2c7abc120a07edee333480b8f1bf82cac556ea4922f8be00c44",
+      "proposedDraftSha256": "fc5ae30c1d573fe53fcfd863489afe7f9260a1f3bc0b248015594c5d1677c727",
+      "textHash": "15bd433e",
+      "reconstructedSourceSha256": "ce0379db8d27340191b4f3d2716e2c2bb542d5a4b578d16c97dd4d2da87313d1",
+      "words": 401,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: sacred salt liability, two readings of Shmuel, communal funding, priests’ half-shekel dispute and transfer.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "ששם מולחין עורות קדשים",
+          "before": "Evidently, it was permitted for the priests to add salt to their portions of sacrificial meat.",
+          "after": "This establishes that priests received salt for their sacrificial hides; the permission for eating is the inference under discussion.",
+          "heSha256": "fd310373e9286efd433eb305590567d430160e399d6bf445a0fa6375ae21814f",
+          "enSha256": "a0b998bb6d9304d02b4d8d0623dd7429f370afc8036310721be27a56efb8f1c2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא נצרכא אלא לבן בוכרי",
+          "proposedNote": "This restores the initial reading for ben Bukhri specifically, not for all opinions.",
+          "heSha256": "b40d6d360efdc7cd077d3794564388b64bbc8804b46b5df7eb5d8425604b9e5e",
+          "enSha256": "dc7457ab3add6bc70d8bb46bf88d27d2de3e5627615d36fd8dc956c01263245c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "סלקא דעתך אמינא",
+          "proposedNote": "The anticipated implication continues on the following side.",
+          "heSha256": "8cd99d8aa865a8965260852126058024cd23d27569f7caf82703659763ebf323",
+          "enSha256": "2d619ae3ba1f76e57e758bd941058a1d00ab77f803635ccc5b34cce1352fa37b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
