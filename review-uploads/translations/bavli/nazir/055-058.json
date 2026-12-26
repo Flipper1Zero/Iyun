@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "45c280792f1fe5f2775ed554fe9bf056e3755104fa50a96315cc05875b9c55f2",
+      "proposedDraftSha256": "cbb2d0f6f1259949c35be88a29ba6c6e9af16826c2807679f1526352dbd146a0",
+      "textHash": "aac3f348",
+      "reconstructedSourceSha256": "2db079c08b4b8e9f7e9d3e633b4001f8d005fb86143f374dc4c15e4bfd002246",
+      "words": 160,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: shelter dispute, thrown box, uncommon conveyances, protrusion, long versus short naziriteship.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא משום אוירא",
+          "proposedNote": "The air-based interpretation is one explanation, not necessarily the final ground of the decree.",
+          "heSha256": "808a7a4c4073802dc1c662be10acfc1edf9c56ea41f1ad06bb73eac49b1f6fbd",
+          "enSha256": "02cfcd960ee749a8df1d1ed5149fdedf251072518e80df845e43eb0698936552",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שמא יוציא ראשו ורובו",
+          "proposedNote": "The alternative reading states head and majority, whereas its cited baraita uses head or majority.",
+          "heSha256": "25e4753ea2d03974e25f15b106980776d5638c6140131c42bec2fb5c82d7792f",
+          "enSha256": "848ad5fc5c829835b21421c5c4aefc225a21283d36d12bbfe49c7de7cacaa7ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בנזירות מרובה",
+          "proposedNote": "Rav Hisda’s proposal is limited to lengthy vows with remaining regrowth time and later rejected on 56b.",
+          "heSha256": "60539310d546faa2b9814f832c9e34a4f5c5d18678623a55fb6c2ef599420fdf",
+          "enSha256": "e6a5393f516f4452492196d92d2fea76661432fd12af7709101bb4855bf6310d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "406e8d06501d017625987b552681864aec30a8103655ee8ceb1d2a6a2e84efd5",
+      "proposedDraftSha256": "d54333947226823ce27bb4acb23ae531a3e0a8ebe5a39d7e016905eaa58a7d6f",
+      "textHash": "cf58766d",
+      "reconstructedSourceSha256": "bac027dc4faef9c0139170abbb0d11ff7b728e61bce13afd4006627fb8c2c690",
+      "words": 45,
+      "rangeCount": 3,
+      "oldRangeCount": 3,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 2,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "2 pairs checked: fifty-day case and Rami bar Hama’s new objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דהא אית ליה גידול שער",
+          "proposedNote": "The remaining thirty days supply hair growth without an additional penalty; it does not establish that confirmed days count.",
+          "heSha256": "44adcac50aa0665332e8762691d62b842a193569fd83f5dbc0a7435a515b1609",
+          "enSha256": "4dc4e6ed09cb8d6b5c420de4de0f4f90c0262efa2d1a63cba8dbddf2bd0ce5de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טמא בספק ומוחלט בספק",
+          "proposedNote": "The dual uncertainties open the next argument and are not resolved on this side.",
+          "heSha256": "a2154bbdaffe5fd2068ce88f353a0ad3101bef187610f2759744031591dc4af5",
+          "enSha256": "6d34e2564a792a190bd6161bcdfc24e41dbcbeb03cc94e1df4669d60d0318046",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3f560bebdda69ee40f967a01d865ce132829c217897628840c979e122acc6e97",
+      "proposedDraftSha256": "5800a6546bb58a29598567847d2d71c8e8190eac6ea2a52a7068cbe3f794864b",
+      "textHash": "b7d34eec",
+      "reconstructedSourceSha256": "1e5b363f5b2cfca90303f4828ba0d681177146e63b89405bfe8ca326cf3835b9",
+      "words": 147,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: dual uncertainties, two/four-year timing, counterexample, rejected analogy and alternate inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "אוכל בקדשים לאחר ששים יום",
+          "before": "and when he has completed all his obligations of naziriteship",
+          "after": "though the remaining naziriteship restrictions are not yet lifted",
+          "heSha256": "1a7415a54cd9340aaaf153ce1fdb517d896182b9050c11bddc21576577581c49",
+          "enSha256": "acbe3ca73c98dca43b9043f0d5f0e06a31c818a9b6a51bc4c5641e65f539770d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "סלקין ליה יומי",
+          "before": "the days during which he was ritually impure count toward his naziriteship",
+          "after": "the days of confirmed tzaraat count toward his naziriteship",
+          "heSha256": "ccf09f0e0e51dead4b5e44a9e617a550848e1f69afa9ee3392214b4dd68bac63",
+          "enSha256": "264cbc81199a1142305d9db8393e092f996803be499d46ff7c24b548ba65696f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאין מבטל בהן את הקודמין",
+          "proposedNote": "Not counting the intervening days differs from losing the days already counted.",
+          "heSha256": "c3117e41d13c67bbee90345016e93ecadc058f65e97fff29d9bc0fbddd8811b4",
+          "enSha256": "9f2477ea62517dfe4cd88c9b4f14171ea120245fe65a191696a078630b6a6b8e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b096e8c79eea6344cae24fc98e5f31afec0017ad1f41c059cccec1fe41f64c3",
+      "proposedDraftSha256": "5ee82c87592b33255672af0e7d6d66c25c15b9398954eb6e51abbcfd86a0a19e",
+      "textHash": "6364483a",
+      "reconstructedSourceSha256": "2af2db564f8873e86593233e1054b68cafe598f889c0913e9f2a90858ce1d933",
+      "words": 419,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: counts and exclusions, refutation of Hasda, entry liability dispute, transmission chain, Peah example, Akiva’s inference.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ימי ספרו וימי גמרו",
+          "proposedNote": "Confirmed and purification-count days do not count; quarantine, zav and zava days do.",
+          "heSha256": "ce754da433ffb36baa954ae6e45973730d483f4007aa6a1e1a8fc9276280ede5",
+          "enSha256": "6b5c31abebb8f7b3b88f978a4ed241948cc89126fa7816680719cbcba6428686",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "חייבין עליה על ביאת מקדש",
+          "before": "he violates the prohibition against an impure individual entering the sacred space",
+          "after": "he incurs the specified liability for entering the sacred space while impure",
+          "heSha256": "52b576ad514c958eda0821cb75c7535e6f4dea3a22d0285638a989d2c1eeca1f",
+          "enSha256": "0987c9ade432a0b447c278a387ddc137fb6f4c5bf4c78163eb7b8130698ebd7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "קדמאי ובתראי אמרינן",
+          "proposedNote": "The omission of the intermediate transmitter does not imply there was direct contact between the first and last authorities.",
+          "heSha256": "954e2a5efe6d95f6b58da3092fba97188bdea4cb3b3e4f8cef0b215f4833a4a3",
+          "enSha256": "0f954f7f803696c039d8d17b526f64bc84a8119d653619d44acbe273d75cde34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5c5e18ebabc104627726e3521de4e38c6f65a0365e56a9140616b04df4a82444",
+      "proposedDraftSha256": "6f2dd6800528bd3b97fcbfca1d965399626e552ca06696f79d608982dabdf8f7",
+      "textHash": "69f1cdef",
+      "reconstructedSourceSha256": "c3a6e0c013e5e620094f994f476df29ff4928375396fb7c35da2f37f1bc4ae62",
+      "words": 192,
+      "rangeCount": 10,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: received rule/logic distinction, joint uncertain offerings, private/public objection and remote witness.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עצם כשעורה הלכה",
+          "proposedNote": "The premise of the attempted inference is the received bone rule; the baraita settles the discussion.",
+          "heSha256": "a702904c0a46a8ef9ba4d5a9f057914037b02469c6664160903aea68dc07dd31",
+          "enSha256": "28012467b0c9d3fda893fb96a7ebf00ae7f3afffa05d18800bdaf820fed74352",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ספק טומאה ברשות היחיד",
+          "proposedNote": "Private/public domain refers here to ritual uncertainty rules, not ordinary property or Shabbat domain law.",
+          "heSha256": "82c1c7f247f1348d1a11488847a2109674d7cd881557b734870f0249fb296241",
+          "enSha256": "87cc8a3bcdc1a6b60a7b65d8dd45afd484424c6db6793c989ed18a34be249ef8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא תלתא",
+          "proposedNote": "The three-person objection presumes the witness was present on site; the next answer places him at a distance.",
+          "heSha256": "9d4a64eff2c8c4017f81581e604666b4db62d6c129728b433957d898d058f105",
+          "enSha256": "5c2df0f7a61caa91e0d6c99dd3d5c679297796f3309edd8b6399222b954427d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 57a g41–g45",
+        "source": "הדרן עלך כהן גדול",
+        "translationDraft": "We shall return to you, chapter Kohen Gadol.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "d8621e471846564c2393c010b9b6e0e6b672231664e37d05022db80528bbc480"
+      }
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81d3f09f33713c3b0b5aecea83787ce6056da218408132f48bda7717b59ffb4e",
+      "proposedDraftSha256": "336d1d0f2ab4abf08dd3c4302b074d4a271261c77a4f3ef719853d2504bff7ca",
+      "textHash": "38538b09",
+      "reconstructedSourceSha256": "993f6cd29a84a2b82110064d345639f5359d497d9b11f572de66bfd39fcfb532",
+      "words": 203,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: remote witness inference, rounding concern, alternate mishna placement, liability dispute, historical story, verse comparison.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "דילמא לאו טמאין אינון",
+          "before": "Perhaps both of them are not impure",
+          "after": "Perhaps one of them is not impure",
+          "heSha256": "2a32896a05dce1cb4c10dc5b72b28c87f20a22233ba3d1d2ef2de89834760cb6",
+          "enSha256": "b5358d476134ed296deda36095931f116ca59c917e92038d28d8070ec4b5380c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "לא אקיים ליה זרעא לרב הונא",
+          "before": "His children died due to the curse pronounced by Rav Adda.",
+          "after": "The narrative reports the deaths in connection with Rav Adda’s curse.",
+          "heSha256": "33662d20f61e1991f4ba21a5fdd3ac508681efc9f75de145a330794281ef785e",
+          "enSha256": "11ab60d364943f0d4d26f0e09df7968bb608e0c5f7f25163092797c1cbe08898",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ליתנהו בהשחתה",
+          "proposedNote": "The exemption is a historical legal category, not a universal biological statement or a modern grooming recommendation.",
+          "heSha256": "aacbf0fd19677e805e1c22a7df0dadc8bd6da448cad9be75d2c87a889bbd4d4f",
+          "enSha256": "3be2729e92030210f443dcbc656e231bb8aa38e0626ac0d8339f0ca53d314901",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14f3fa6ac33c6f69975e4ff031f5d91b5ad4f0a7e00478834fe879b6f7910c15",
+      "proposedDraftSha256": "9599ba7d8058fc2092036d917c1075787c24a0a14b6a92bde7689c6ee2cddc50",
+      "textHash": "bb96c98e",
+      "reconstructedSourceSha256": "8e09af30681cf72086c391f769321f4350e44162be9fddf441a84fb021a96cf1",
+      "words": 259,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: rejected tannaitic mapping, Reish Lakish, full-head conclusion, fringes derivations, separate head and beard texts.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי הקיף ולבסוף גילח נמי לא מיחייב",
+          "proposedNote": "This proposed exemption is challenged immediately by Reish Lakish’s rule; not a final permission.",
+          "heSha256": "88c2cbd3d7e7ae1de069aa7461d7a00b41385a0cf0dec872e7c940dee481f00f",
+          "enSha256": "182a4fb9d7fc409fcf8e9b2d9a855884b0525b7d9b221bd243647822846c9c63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "צמר ופשתים יחדו",
+          "before": "ritual fringes must be made from wool and linen",
+          "after": "wool and linen are specifically recognized materials for ritual fringes",
+          "heSha256": "2e2586bb0d5ec9d952e5ee74fd53c6af4a087be74969e4eedadda5d610331315",
+          "enSha256": "caf2b919cdd25d4fc918c74be27226d831eaad7e16453b622bdda072968aaaf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בין במינן בין שלא במינן",
+          "proposedNote": "The answer describes the material eligibility derivation, not an instruction to combine both fibres in every garment.",
+          "heSha256": "f2dabbf89aa87fea53d3c6e66c0ab5851a865bd4d85d9fb83119c7d2d6658175",
+          "enSha256": "7d3882de03709df2954f455e868b4738f1147421c46bec0fedd1ea3a7654f670",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f80c586dc4730802ef567de42ac910ccf3fb3947c00efcaac614dd1d3b1b2afa",
+      "proposedDraftSha256": "98d36c3f8a9f7a07135693b9e9f62790efa3c489a8d85801c15680fee810f79c",
+      "textHash": "f3ef741b",
+      "reconstructedSourceSha256": "597a2b915364f4ec116e17d8c3590da136316f3a9354adb10f37c0f3a0b79c55",
+      "words": 203,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: distinct overrides, beard text, razor versus scissors, body hair discussion and rabbinic liability.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "ולא תשחית",
+          "before": "destruction of the beard from its roots",
+          "after": "destructive removal of the beard",
+          "heSha256": "10b44d3f2867f28acc9e121ef0ac271cee14e882b45608fd0ba91c61bcc0bd5e",
+          "enSha256": "1c6763b9093e4ff4960ca8a8438f5d478cda33d566aec5bab3ee24018df38e30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובעלמא לא ילפינן מינייהו",
+          "proposedNote": "The priest and nazirite are exceptional cases; they do not generalize to overriding both a prohibition and positive command.",
+          "heSha256": "347104dc6569a4f0633650f9c792b64812894bb321d35db2903f7be4ed5a2484",
+          "enSha256": "de7ba278d2ab4deb716001a828d5e208bd8dc2f72fc9dd645c083c207c423fac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מדרבנן",
+          "proposedNote": "This response classifies the historical disciplinary liability as rabbinic; it is not contemporary grooming or punitive advice.",
+          "heSha256": "77d665783998f5e03585e429f022128519b40d5fdd6b7f3eef153bc304eec7ee",
+          "enSha256": "e1c54e249bd06874591966d7ce4df4775fcca35c86c74d5ca96b92aaede4eba9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
