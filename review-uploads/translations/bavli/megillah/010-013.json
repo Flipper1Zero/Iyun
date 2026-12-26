@@ -1,0 +1,543 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "643625dfbb32a671e79ed147a7379d21c32fd37c852b8ba6f94bebac9f0639e8",
+      "proposedDraftSha256": "23585eb524396832f0b9e8d0fb8fccdf69bc8f4ec34fc00b40ae03689e0e16ed",
+      "textHash": "3dcda7a9",
+      "reconstructedSourceSha256": "3c27dcbf5b3ac4079558a1a8146b49d77c8e2c755e2f8e46e75cc819c08387f5",
+      "words": 283,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 aligned pairs: local altar prohibition, Rabbi Yitzḥak’s retraction and reasons, curtains inference rejected, city sanctity dispute and second baraita’s challenge.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "מקיש נחלה למנוחה",
+          "before": "The Gemara cites the source of this halakha.",
+          "after": "The Gemara cites the basis of Rabbi Yitzḥak’s reported position, which he subsequently retracts.",
+          "heSha256": "066af99b095316d9fc31b25bffdf0d2a63be167ba80f0fbd1b70413f8c95e0df",
+          "enSha256": "d7c7f52d164dd6af86d80282d96cc12e674f4b8354cee737c2b04f3f4c4f9527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "קדושה ראשונה קידשה לשעתה",
+          "before": "The initial consecration sanctified Jerusalem for its time only and did not sanctify Jerusalem forever.",
+          "after": "The first consecration, here discussed in relation to the old walled cities, did not endure indefinitely.",
+          "heSha256": "082f23387df822ae12f6ce283d5570d5932f753424b86bd4d47461422b696105",
+          "enSha256": "ccccf2d3596db8617e8019cde38222b2e2391afd3d3600bf159a1094865a96f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מכלל דרבי אליעזר",
+          "proposedNote": "The inference about Rabbi Eliezer is provisional; curtains might have served privacy rather than reconsecration.",
+          "heSha256": "2cca0e9d00dc2afa435282a6092e87203e93be529742f486c4a011bad84aa059",
+          "enSha256": "b9ef0dba1a84d02f3bd7f48ef5b01005639f88c5b93f27d64e440676f46730c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c3e614e301f388e290adaac5031339fd76d6fd3d0f8f0c27812b6adde17bc2a",
+      "proposedDraftSha256": "5682773e1f038a97190ca63bdb41907245ab4bb8cd06d8d8cd221e6b30f3135a",
+      "textHash": "e67dbd2c",
+      "reconstructedSourceSha256": "3cd7958a5307d24da32756f50a7a6f870ac83ea6e9e9c8014055bb44ed93dd6e",
+      "words": 846,
+      "rangeCount": 52,
+      "oldRangeCount": 52,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 30,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "30 aligned pairs: enduring city sanctity, vayehi qualification, Tamar genealogy tradition, Ark homily, multiple Esther openings, divine rejoicing question and grammatical answer.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope-clarity",
+          "status": "draft-correction",
+          "heAnchor": "אף על פי שאין לו עכשיו",
+          "before": "the first consecration sanctified Jerusalem forever",
+          "after": "the earlier sanctification of the walled cities remained in force",
+          "heSha256": "868d5666cd9dc831e2d54488579d2575607bc4feda155c13ac54e23835592896",
+          "enSha256": "c3b56475b36f4b6e75631e91e9b3b9a5843641c1ba426b113a0a476e60a699f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "כל כלה שהיא צנועה",
+          "proposedNote": "Identify the connection between modesty and descendants as Rabbi Yonatan’s homiletic teaching, not a universal prediction or assessment of individuals.",
+          "heSha256": "d0e51c8af5f3c126550b5f2ebd383610236a5b5eae18117d4be240090e0874bb",
+          "enSha256": "b8d73fa2a08a3ac4e0c230412f5eb0890f580ee606800e63f8bd8a4895594b1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "כן ישיש להרע אתכם",
+          "before": "so too, the Lord will rejoice to cause you harm.",
+          "after": "the verse appears to say that the Lord will rejoice in bringing harm; this reading is challenged and revised below.",
+          "heSha256": "ff9d69d4e81bc89f7ec633f2c1700c025d0a1fa898bfc1d9ced608c9dd9a917f",
+          "enSha256": "6c960394f0d77977bd81654c86fd87a3fc80a3b24cd3c760576cbab495357aac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 24,
+          "category": "narrative-context",
+          "status": "draft-correction",
+          "heAnchor": "בצאת לפני החלוץ",
+          "before": "Since this song was sung in the aftermath of a military victory",
+          "after": "The thanksgiving is associated with the anticipated downfall of the opposing force",
+          "heSha256": "77cd5823f8b9941ae182d974c350a392b13915ab0618f8bb8ee6228d98ff8322",
+          "enSha256": "1b7f0b5ae8eea6f013c2e2978aa76acf1e0cf0ffeb5f51bcf8dafa2c1b8971dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d68bcff606b5501250bf6a5f7abefde958d849ceebda7536c3e8dd3a55b97a51",
+      "proposedDraftSha256": "df5c80bc41bfc15bbec1f97d94a647afcc3f146e381c44f344c43231a6344390",
+      "textHash": "48256805",
+      "reconstructedSourceSha256": "aee1b31edb41f6de17c0e353147ab1ea40a11c128b07253b74444a5f7cd8ed42",
+      "words": 855,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 aligned pairs and pinned source checked: Esther prologues, explicit Nebuchadnezzar/Vespasian mismatch; separate Persians/Romans textual variant, homily on king names and universal rule.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attributed-metaphor",
+          "status": "note-not-correction",
+          "heEvidence": "אלו פרסיים",
+          "proposedNote": "The comparisons belong to Rav Yosef’s homiletic depiction of ancient imperial power. They are not factual claims about modern Persians or Iranians.",
+          "heSha256": "960123722ea3a6f4fe56d56fe62fb5f37fbba58a610fb42e0ed9b6b7dab00d8f",
+          "enSha256": "24a7319a779a8c638812507a952ec3266876de299ee4a939b8f1f15b874f6961",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "witness-mismatch",
+          "status": "draft-correction",
+          "heAnchor": "בימי נבוכדנצר",
+          "before": "in the days of Vespasian",
+          "after": "in the days of Nebuchadnezzar",
+          "heSha256": "8ae18ed7ec5eba06c09a4ece7c6505c488bce0800510d39fce6f541d17fc5709",
+          "enSha256": "9fc265fdfee6291a7eaa163d1cdc374cf373e0b941f2bb144b541859d872d1fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "בימי רומיים",
+          "proposedNote": "The aligned pointed Hebrew and English say Romans; the pinned reader’s unpointed Wikisource text reads פרסיים. Preserve both witness readings and align an overlay to the reader rather than claiming a translation error in the paired English.",
+          "heSha256": "51b59b2df57ce45a7d868a0403ae873c0d4d6c9e6da0844b55f6f0c6dd8d3659",
+          "enSha256": "4e83e8e120aef5443ccb7cbab3ff6a5133c6b2750df4c5001fbea6dc276abea3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-attribution",
+          "status": "draft-correction",
+          "heAnchor": "אחיו של נבוכדנצר",
+          "before": "the brother of the wicked Nebuchadnezzar",
+          "after": "the counterpart described as the brother of the wicked Nebuchadnezzar in Rav’s wordplay",
+          "heSha256": "5a8df92363bd091c7698299308692429a2cdf65d503440a5a8a6973dbc3e378b",
+          "enSha256": "ba6009edeadd952ed52e0de249e6907d999cdd66c04d2d1fef4dd544d894af9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שלשה מלכו בכיפה",
+          "proposedNote": "The baraita derives the world-rule category from scriptural language; it should not be presented as a verified claim of modern global territorial control.",
+          "heSha256": "7258e1750a7bd20a4849b99b091e42d6ecfa990264b30c6a31c5eb5eaad7bc38",
+          "enSha256": "dbe28a3ce2dd5eec804685269e362d812edfef06dff16335821b8e7a416fd9d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e58efa860be21bc8b329e8d6124353a2a9ea83847a48891943300edfe455710",
+      "proposedDraftSha256": "83d28ff691dcfee079498f6844821d700a3d81a0177c42220468f7466bf33df1",
+      "textHash": "f9870ac8",
+      "reconstructedSourceSha256": "1428964411a2969e8edfbfe46c026db6c686fdd7ffd91436b0063a26d0780eec",
+      "words": 446,
+      "rangeCount": 43,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 aligned pairs: proposed additional rulers, symbolic category, Belshazzar and Ahasuerus chronology, distinct starting dates, fragmentary regnal years and Ezra’s rebuilding verse.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "historical-precision",
+          "status": "draft-correction",
+          "heAnchor": "הא איכא שבע",
+          "before": "for his son Ahasuerus ruled over a hundred and twenty-seven provinces",
+          "after": "compared with the 127 provinces attributed to Ahasuerus in the preceding discussion",
+          "heSha256": "59ff96fd8f34b84eb91f0a1f877f1a5e767846595f75bf0dfdb07e1f9d6af70b",
+          "enSha256": "af55416919e4b710fe190de12b11403f168bb716cfc2d61db2a14a9a60c3378f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "אשתבוחי הוא",
+          "before": "although in fact there was no truth to his words",
+          "after": "and therefore the statement is not accepted here as proof",
+          "heSha256": "8625431c5175487a88ca39a5e7e4c155caae4920029fb471bc7c88e64af0345d",
+          "enSha256": "5f4bb5c185cd73c2f944d4fdb8daf248e9bff1eb2a5c715f6f8766ebb1abe32d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "שנה ראשונה כיבש נינוה",
+          "proposedNote": "The sequence and regnal totals are the chronology used by this sugya, including its reported traditions. Do not equate these automatically with modern historical dating.",
+          "heSha256": "17f1d9ca606f84bc4403e4078dd6d0b525d5013a2ab39b293dc862c0cbc46b8a",
+          "enSha256": "2bde5e8fb3eb5d47a95b57f2964b5cb6b6678a1ea6b74a14112452931c260877",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "chronological-identification",
+          "status": "draft-correction",
+          "heAnchor": "שנים מקוטעות הוו",
+          "before": "the second year of the rule of Darius II",
+          "after": "the second year of the Darius mentioned in Ezra’s verse",
+          "heSha256": "5f0af85deafa3efca1214a5390235da9a798fb24ac6a3d9193b02e09be697e33",
+          "enSha256": "7421f4dbd6019efd9b64a1572b5e949ce71545553f3bb2c1ea4163163646ff6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4ac16c790648db1bb4432af52a9e80b8961d061aff730fe4fc0cd4e798eb8959",
+      "proposedDraftSha256": "e8314c334c8a03e6cb06264f2375dc00d5f6c8bc764c4da51eae92d38972b59d",
+      "textHash": "405b2156",
+      "reconstructedSourceSha256": "30a19081e46ee1f3ee47d8699dcfc91fe9fc16d2af6d7c5cafacf17d01bb4480",
+      "words": 582,
+      "rangeCount": 55,
+      "oldRangeCount": 55,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 aligned pairs: Daniel chronology and remembrance vs rebuilding, Cyrus complaint, Persian/Median word-order, feast order, Rabbi Shimon’s dialogue, court furnishings and drinking homilies.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "chronological-context",
+          "status": "draft-correction",
+          "heAnchor": "עוד שנה אחרת לבבל",
+          "before": "from the exile of Jehoiakim",
+          "after": "under his regnal-year calculation",
+          "heSha256": "2435251609c42811806dc1a7e24c1d662ed9e18fa0e45e270ccca0fd5dbee861",
+          "enSha256": "9e86b6ac2f6cc29326e7a13f619904a7372a36bd58f80b7cf526c05c7ed78939",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "argument-precision",
+          "status": "draft-correction",
+          "heAnchor": "לפקידה בעלמא",
+          "before": "allowing the Jews to return to Eretz Yisrael but not to build the Temple",
+          "after": "marking divine remembrance and Cyrus’s authorization, rather than the completed rebuilding of the Temple",
+          "heSha256": "c0eb4a8e0b141cbc0d28cc2ef6242ed9f72ae4e5dcaf45c8948b199b3249e283",
+          "enSha256": "0bfcd9225f893bc1a3579fa1f938a68e3962e89ab60e458b89340cec86623b49",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "מפני שנהנו מסעודתו",
+          "before": "and they partook there of forbidden foods",
+          "after": "(the students’ proposed explanation, which Rabbi Shimon then challenges)",
+          "heSha256": "3b462f632817fb087cc1aeb1ede09600b2c6f8bba60be2a3e812cb94d8bf551c",
+          "enSha256": "75cc4e67e5ddcf7d22907c12bd4bb0c2805c27741c9a56c1c615ebad8563b688",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "exegesis-scope",
+          "status": "draft-correction",
+          "heAnchor": "לעשות כרצון מרדכי והמן",
+          "before": "Rava commented on the literal meaning of the verse",
+          "after": "Rava expounded the verse homiletically",
+          "heSha256": "ecbfcb5347b81c6a14b9ef888cfb8109c9432e716aefb6b7e6bbd75a8208d1c4",
+          "enSha256": "afe3f2a52650cda8c1664795513d6d5d7476070f0bdf9c3da95b98cf40dd2f63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-attribution",
+          "status": "note-not-correction",
+          "heEvidence": "אתנויי אתנו בהדדי",
+          "proposedNote": "The Persian-Median agreement is Rava’s interpretation of the changing word order; do not represent it as separately verified constitutional history.",
+          "heSha256": "73a66152c4b0443b4d5e8caa264f66ef9d95f9c6882d45e7d41db0e53069ec58",
+          "enSha256": "c788aa85bd10bf989cbd7d7adfa65fb57b1255f28508a77544921e57d5d0c09b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1ffd2c880659a454201a097fb6b7b78ac4b4d1bf4440838a786012be3f5d1f97",
+      "proposedDraftSha256": "c6eca5e283b702d9a995e9654e56e59ebf94f993bba323ef47b6e39ccb26d1ab",
+      "textHash": "e3d4c2ab",
+      "reconstructedSourceSha256": "a21b57b016cfbd0bd90eb1e3b63f930d163f9ae74949689a4a6f2bc8bb4ee5d9",
+      "words": 577,
+      "rangeCount": 47,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 aligned pairs: banquet contrast and Vashti traditions, court deliberation, advisor-name wordplay, first letters, royal search and Mordecai lineage/name question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "attributed-characterization",
+          "status": "draft-correction",
+          "heAnchor": "אבל אומות העולם",
+          "before": "But the nations of the world, when they eat and drink, they begin only with words of licentiousness.",
+          "after": "The homily contrasts that ideal with what it portrays as frivolous talk at the feast of the other nations, illustrated by Ahasuerus’s banquet.",
+          "heSha256": "ef8163c04462295dd446f3c9c6fdbd2cb6d42ec0c7b329546377adb283b14996",
+          "enSha256": "f737aeb3272737b83f32800431deda97cbf3345a6536c9b2cf04801841c1b707",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "שפרחה בה צרעת",
+          "before": "she broke out in leprosy",
+          "after": "she developed tzaraat, as described in this homily",
+          "heSha256": "0430241b8c99c08ed2d88d4ec5f767cd0c00566ae90887efc3a9cf81f78027e5",
+          "enSha256": "9a6a152aee84e3517863d5da572b7b4dd5ce35514ed4d6b35a2a8705d2d406b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "א״ר מאי דכתיב",
+          "proposedNote": "The reader abbreviation א״ר is ambiguous; the paired pointed witness explicitly has Rabbi, and the English Rabbi Yehuda HaNasi. Do not silently assign Rav to the reader.",
+          "heSha256": "8a989d893dd4c2db95fcfcf856db90d892202b07939737f5bbaaece5f4999a9e",
+          "enSha256": "5364f5bcb082927162554f400ba2a1b6ec021847d9d9260a84126301fc01b9e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "narrative-context",
+          "status": "draft-correction",
+          "heAnchor": "יבקשו לאדני המלך נערה בתולה",
+          "before": "David, who also sought a wife for himself",
+          "after": "David, whose attendants sought a young woman to care for him",
+          "heSha256": "dc44144d20d5ffc7d8cd8783229d97b3beab9a1034050ccd194d0d7af9db7dda",
+          "enSha256": "67f44af40068dfd9c917424fd7e8b2cba42ecf84a44c95701ac3b89137ca1978",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "30b90e9463d9d84183255895552c5f467b1dff8e3e81aad52aeaac794a70bef0",
+      "proposedDraftSha256": "44f8f823ea5c8c2429b6dbcffe9a7aa4125485353264b116d6063895d39bc813",
+      "textHash": "e918b5f1",
+      "reconstructedSourceSha256": "4f3f0467bd31c91614fa3240710210b188658fce34afb7ef220e5160f3ca9daf",
+      "words": 599,
+      "rangeCount": 68,
+      "oldRangeCount": 68,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 aligned pairs: contrasting lineage readings, Bithiah and Moses names, orphan-raising credit, Esther name origins and upbringing, attributed marriage interpretation, attendants and food, oils, concealed identity.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "דלא קטליה דוד לשמעי",
+          "before": "The grave consequences of this failure included",
+          "after": "In Rava’s alternative homiletic reading, this led to",
+          "heSha256": "450f6acbd7a967a5b795bf143b4d0737e3b1bb86ce54b9b1c8ed06ba83999604",
+          "enSha256": "57397db7151bee04b4152457fe65eb2955a2e8bebbf1ac91aae2adc04063fb19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "כל הכופר בעבודה זרה נקרא יהודי",
+          "proposedNote": "Rabbi Yoḥanan is interpreting an epithet in Esther, not setting a general legal definition of Jewish identity.",
+          "heSha256": "9f66e56f629ed90f828f925957bfd49a0cbfa9d00ba2f7124610f55c8da995cf",
+          "enSha256": "9ca0ce8506e13f2f3d2a11db299bd645915c4bb30f0b4c518d67e0e75c8c4608",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-uncertainty",
+          "status": "draft-correction",
+          "heAnchor": "על שום אסתהר",
+          "before": "Istahar, Venus",
+          "after": "Istahar (a name traditionally associated with Venus)",
+          "heSha256": "7d06c7ad9b8e128b3ded3027d07db6b456b2afdf6a79e600ba4a46e511a61c2b",
+          "enSha256": "3d8c011cf32f0a62d0ecce4ecf96bb52fa0c3f7e2f3e6baa487c854970ef2dc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "זרעונים",
+          "before": "He gave her vegetables, which did not pose a problem with regard to the kosher laws.",
+          "after": "He gave her seeds or pulses.",
+          "heSha256": "f9f102074cfd9aaaeb324c6179153596a3cd2f8735402746333dd208ff712140",
+          "enSha256": "32814a46274fd25e9ae71575ec4fb396bc139d46b05344fb032dd738bd3f2c8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "attributed-characterization",
+          "status": "draft-correction",
+          "heAnchor": "אין אשה מתקנאה אלא בירך חבירתה",
+          "before": "As a rule, a woman is jealous only of the thigh of another woman.",
+          "after": "In this account, Mordecai suggests trying to provoke Esther’s jealousy through other women.",
+          "heSha256": "a32df4b9c86e134e8671295b10e2816d7377c736fc40ffadab03a18c6ee37781",
+          "enSha256": "a2dc9b5723c8fddc5c6455a22b17bd89f7af388468aea3ef6bc88ba995184f29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7db55fc309be32bc665a0c2274806777910f2013493f976129421934d99b0fe3",
+      "proposedDraftSha256": "ec9adf054b11b04013d184ee0e0db9e049b542bf9caba470fd34f5843485cfe9",
+      "textHash": "35573297",
+      "reconstructedSourceSha256": "175135ae92076e01f1b11da9cea0829e69e4ccbc97c91cbd87f42f2633c76f45",
+      "words": 628,
+      "rangeCount": 57,
+      "oldRangeCount": 57,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 aligned pairs: Rachel’s signs, Saul’s discretion, inherited greatness homily, Esther and Mordecai traditions, guards discovered, prior remedy, Haman’s accusations distinguished as slander, shekalim announcement and next-side introduction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "spelling",
+          "status": "draft-correction",
+          "heAnchor": "מיכספא אחתאי",
+          "before": "embarassed",
+          "after": "embarrassed",
+          "heSha256": "0b895edaa338ed1ddf8161a5f17a8ae1b984e66d4b65339255e69a8542ab45bc",
+          "enSha256": "ab765f43f9b1ae1d4a3f2d98b7ba78056eaa598b2bc9e7623b42a11e52bda132",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "עם נבר תתבר ועם עקש תתפל",
+          "proposedNote": "This is the narrative’s response to dealing with Laban’s deception; do not turn it into an unrestricted permission to deceive.",
+          "heSha256": "632e55bd56ef5824c201a0004963d343ab282f5891837f5191d64b77b4af7e14",
+          "enSha256": "d523e63cee5c4ba5672a912c81083e5c219ec2874d55974288cac86e79bf7af5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope-clarity",
+          "status": "note-not-correction",
+          "heEvidence": "רפואה תחילה",
+          "proposedNote": "The sequence of blow and remedy is an attributed theological homily, not medical advice or a statement about individuals’ actual health outcomes.",
+          "heSha256": "57eda3127c6b3d44e5898b22fb93d7d0c5759329b76f2c0f02f0a484a9b0630e",
+          "enSha256": "76a1e9d964d0bad030196f2a98cb2cdd504c539ecb01a9dddc94e47774d9d301",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "date-and-obligation",
+          "status": "draft-correction",
+          "heAnchor": "באחד באדר משמיעין",
+          "before": "the Jewish people give the shekels on the first of Adar",
+          "after": "the public announcement about the shekel contributions is made on the first of Adar",
+          "heSha256": "8ebfa0535f3dec741868f6865acbdd0400bbe527091cb2735b1cd6848c36600d",
+          "enSha256": "d2b3994ec3f318ff143e4ce76630710429813140d67eaedabb279b9f895a4bae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "context",
+          "status": "note-not-correction",
+          "heEvidence": "הכסף נתון לך",
+          "proposedNote": "Rabbi Abba’s exposition continues on 14a. Do not supply a resolution in this side’s closing range.",
+          "heSha256": "24a0dd25662967602397988fec181d600a50b3f3ee6d202860072f04f120afb4",
+          "enSha256": "6612343a5377c6b66ed8526b43e635fc383cc9b1af9e5e1830b43ab9d2128888",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
