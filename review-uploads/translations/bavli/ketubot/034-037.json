@@ -1,0 +1,416 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5810e8c828a7bccb48ed5667bf768ef6739cb2ce301b4f737b93d8658358a577",
+      "proposedDraftSha256": "d451e3ab93f5fa941abcdfd48525a550c09388de58a646c357d3f8d06ee5ab1a",
+      "textHash": "fcea29f3",
+      "reconstructedSourceSha256": "e7f79749fe9b1bd4278afcedd6d70f49d7cb3826b9bcb965320702a8a7d1167d",
+      "words": 259,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: ritual validity, food restriction, prohibited benefit and ownership, Torah/rabbinic alternative, bailee’s monetary stake and Rabba’s alternative.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שחיטתו כשרה",
+          "proposedNote": "Ritual validity is distinct from whether the resulting food may be consumed under the subsequent opinions; Yom Kippur does not carry the same court penalty as Sabbath.",
+          "heSha256": "516245efccef56bbc95a7b02e826c4763e6d4a636b47d0e361849d9474a5bff9",
+          "enSha256": "69cfd6eb5e01df492d0c259c156b69011ab9ccdc019dc9a114e085d47d32d75a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "במזיד לא יאכל",
+          "proposedNote": "Rabbi Meir’s clause is not identical to the explicit permanent prohibitions stated by Rabbi Yehuda and Rabbi Yohanan HaSandlar.",
+          "heSha256": "4a02f7728cbbc171dab15252760031dbd3413631ae21e88b18cd17c2db208bfa",
+          "enSha256": "1de8f7ba6d68c556b46ab451cc3fcf6d1d538b6eae4822895cd95ce96e0b8c28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דבר הגורם לממון",
+          "proposedNote": "The object’s capacity to avert a financial liability supplies the relevant valuation in this specific hypothetical.",
+          "heSha256": "ba81a0be269186dea8c3030b28091b5d05b8514f0a25f4c24a33a39842ba10b7",
+          "enSha256": "1b66b1e450c596b5015a39245d4d1d93662a33b61723ff08f23279b249ec96b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4d100bc59eb1b756dc08a32518ea8d9d4404ff857eccca70f6c6f71527c4a193",
+      "proposedDraftSha256": "7c27c385bb703f94c3858df59663b3e843b90ed7b36f21abf640bbbd7a125e51",
+      "textHash": "8fa488f2",
+      "reconstructedSourceSha256": "81e0f6927c489beb27f69d2f1e46fb20d492e9bbcbc44ffc69b35792f507f668",
+      "words": 326,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: earlier theft, distinct payment categories, borrower liability timing, heirs and lien, alternate report, cases without warning.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "number",
+          "heAnchor": "גדי גנוב",
+          "before": "five times the principal for slaughtering the kid",
+          "after": "four times the kid’s value under the statutory schedule",
+          "heSha256": "0921258eb4a19d5864c63b65a9910b8139ee6b7cafadf35153369fd74ab0275d",
+          "enSha256": "854aa84bda37b625e7fd29a4c1b01702af5f7b7e36c0c890456578530e32995d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מחתרתו זו היא התראתו",
+          "proposedNote": "The comparison describes a particular ancient legal presumption, not modern burglary or self-defense advice.",
+          "heSha256": "f756aa4c1e30a629c4544ed372058eebd3698c9ee621d9b41140bd8e6612f33f",
+          "enSha256": "d5770dff12afbdc879b4cd1032739db66082ffce6e128185a91842648f6f67fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חייבי מיתות שוגגין",
+          "proposedNote": "This initial report is narrowed by Ravin on 35a; lack of formal warning is not itself proof of factual inadvertence.",
+          "heSha256": "1205e9679d1fa731d6c0c2a28158b5cc47cd2d65fc9abe2743e75bec98faf423",
+          "enSha256": "99ae64feecc1dd28407a59451a2ffb973eccc9c51f7a8dfea5dc5468422b6c2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e2401eb8d1bbb936fe0b4fab49a33ae496a6896dd5c52dfbd375f82fd4373d34",
+      "proposedDraftSha256": "6aa82c1623d6ccc33ec2dfd75325b37349f8b5f65e0cc77e93e40d52ccb4defe",
+      "textHash": "327c4a47",
+      "reconstructedSourceSha256": "8ac8774d32c81a38cf44e5eaee07bd82ee0b042877cac6273d61b429cac2d84e",
+      "words": 234,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs reviewed: two versions of verse argument, capital category consensus, lashes dispute, two textual derivations, conceptual analogy and scope.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The exchange is recorded in two forms with reversed speakers; preserve both instead of combining incompatible replies.",
+          "heSha256": "b9fc604cde9c8c75fbb9e86ab3a04b03050c6d5cad00533785d6fa2f2b684403",
+          "enSha256": "b5f28adf0b4918c38f7f142f56d2027ee2ea3cec2917530d6eee6cad5ae791d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אף מכה אדם",
+          "before": "when he smites a person he is always exempt from payment",
+          "after": "the human capital-liability case exempts the concurrent payment regardless of these distinctions",
+          "heSha256": "fa06e27d18d6c655636b7d743d5af9cc3ff006bcfe9368be96587ea237b6e137",
+          "enSha256": "41e00898138c2bacb1a2a031f38c9f43f4df1663653c6adba5e641f4f5593f02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאין בה שוה פרוטה",
+          "proposedNote": "The relevant strike is below the threshold for its own compensable injury; the ensuing example supplies a different simultaneous monetary claim.",
+          "heSha256": "dbb114d8e6fcda0d5a33dd4aa989b76896b2d54d19054108b587f82997b6c127",
+          "enSha256": "c352222d75f935d354a51090388a1f3514d458433ad4dc9e83b2a5ae4d53e296",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "29927480a1e620d945497db74094bff78c329598b9dd03b38e83de7cb597757e",
+      "proposedDraftSha256": "5f95a4be422ab491d179e540b8116979a820cfa272d06e09cb860dbfc2f1b30e",
+      "textHash": "7c254dd7",
+      "reconstructedSourceSha256": "472118cd639440b498e41f6a07df4d6ee9d5510245edc7f60d2023e76723dff7",
+      "words": 198,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: simultaneous damage, weekday assumption, Rabba and Rabbinic attribution, Reish Lakish’s alternatives, baraita of exclusions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קרע שיראין דיליה",
+          "proposedNote": "The clothing loss is an independent concurrent claim, not an assertion that the minor injury produces compensable damages.",
+          "heSha256": "cbaae23d4ecabfb99f89b770183148baf62f0bef147f9054a49c675c1fe0d738",
+          "enSha256": "74c63625ace45de3e8a78e73fabfc3af43a1b453ee87753a57c03002bd9b9086",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קשיא בתו",
+          "proposedNote": "The questions concern priority among ancient legal sanctions for abuse, not its legitimacy or total consequences.",
+          "heSha256": "162a0717e9afc13230decbba89fa16777e54474d69024dbb47f769812164ccf0",
+          "enSha256": "a470de42ec4d2cb172874d27b252c17d6130513d44e8e9bee3ad9d3e39425825",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הממאנת אין לה",
+          "proposedNote": "These historical marriage and developmental categories are not current medical or legal criteria, nor do they establish consent.",
+          "heSha256": "145919811731b518af30f27043a26858b0057e012704804aac09e0fc559eab39",
+          "enSha256": "2c83aa2eccb696095aa21505c47407f329b93c905e748c3b15b8da3b400d8b39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "36ba882779cc63423e0c6da9b1439add3bb3bfb2a8201a7a77c5cf25b11d98af",
+      "proposedDraftSha256": "06b7d7ac643f32fcbd5d0ec2a3225570e7a1c6d1f4f57a2e994ecaa63bdb371a",
+      "textHash": "a22e17b5",
+      "reconstructedSourceSha256": "b3d6510b8bfacc8ff7ecb3eff6ee43dd0d7d4909b07e6e4bcb865dcde2b00fc8",
+      "words": 283,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: technical relative categories, competing views on minors and refusal, ailonit, disability and court advocacy, mature-woman claim.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "האי תנא סבר לה כר״מ בחדא",
+          "proposedNote": "The mixed opinion is attributed to this baraita’s tanna, not a definitive conclusion that Rabbi Yehuda himself shares Rabbi Meir’s position on minors.",
+          "heSha256": "e29f3fd779a56c6203a1f56c10868d0b0110b72b8d1e9ccbaeadfd360bce805f",
+          "enSha256": "bcc2101e77977268264fbd50520154b96f9a651fe54504b2eee7546f84cc5fa6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "language",
+          "heAnchor": "פתח פיך לאלם",
+          "before": "in a cases like that",
+          "after": "in such a case",
+          "heSha256": "cf7af1422668896249df47f5879f07b47efa0fc93e5bd847588ba657b824b563",
+          "enSha256": "4b1a9ec6320addaa6dd796b4eda74d64bfc417466d0f778da2d02ce054bb7dc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הבוגרת אין לה טענת בתולים",
+          "proposedNote": "The ancient discussion distinguishes legal allegations regarding a marriage contract. Physical anatomy or bleeding cannot reliably establish sexual history, and disability supplies no basis to presume abuse or consent.",
+          "heSha256": "3cf519ed92f43e343b27212e667b81052e8d2e9fe21a86f9bf3d771dfee5e5fa",
+          "enSha256": "211643d3978f21d73a1fc81050d2c92834522b16e265b2b669e000f557f74af5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "47bd568df96698e5601c2fb788480bde1ee767cfec4dc779834b61ad665505a0",
+      "proposedDraftSha256": "beb5efaba2036fb977f2b943ddb09bc0f3a4f389feb4994173744a6003aa206d",
+      "textHash": "128fa758",
+      "reconstructedSourceSha256": "2f8860d62cffee5c794be8249ec4833e5d8b96fc27a44f48496499e169c94e53",
+      "words": 488,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: different evidentiary claims, attributed disability and rumor presumptions, forged-document analogy, captive status, Yehuda and Dosa, alternate interpretations.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "אינה מראה לאמה",
+          "before": "does not show it too her mother",
+          "after": "does not show it to her mother",
+          "heSha256": "ba21e2678709a08610ec7369df1d839f94e51873b9dd2daf21c7170ca6b0b5eb",
+          "enSha256": "8e848cdc3158dde6d82837ce0d2d62025432554647a9c0fb85366f8064f054a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "evidence",
+          "heEvidence": "דאתו בי תרי",
+          "proposedNote": "The comparison requires actual witnesses to a request, rather than mere rumor; the text’s historical sexual presumption is not proof of consent or conduct.",
+          "heSha256": "30c63b941c3cc84cbe3c3a1ee4092822c1d665ade58f8726bb5be13561250633",
+          "enSha256": "42dcf81544f1f022b87aa3b2f4fadbbefefe00c7449e416ad001a69a0b2fa421",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פסלה מן הכהונה",
+          "proposedNote": "Rabbi Dosa’s argument concerns ritual eligibility, not whether unwanted contact is harmful or whether a survivor is culpable.",
+          "heSha256": "6f4dbcf09d89079262c2338933cf40968542e7e298b5d9dbe501398536f851d9",
+          "enSha256": "ab09e55672c1ad4a207d8452d31bcf6ae04b7fa924ab5ad0bc13cea13cc6b2ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "02f8eca8d8927cbdf616f250946061be85670f4b48b813889d121fb842a183ec",
+      "proposedDraftSha256": "4fc975b2ff9294657d152ee095672ffd46f276e44f4ca33375de21dfa40457c5",
+      "textHash": "b1816453",
+      "reconstructedSourceSha256": "026a9acabb7a14009d32841377fc622c5df7cc50cf29eb1595735969986fe3b7",
+      "words": 265,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: conversion and captive waiting rules, actual witness distinction, ancient reproductive assumptions and objections, two verse derivations.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבויה מנטרא נפשה",
+          "proposedNote": "The statement distinguishes presumptions in ancient law and does not imply that a survivor can prevent assault or is responsible for it.",
+          "heSha256": "57d1968f3d0567343ac418d5f28558071e564afec715853893eaf11825d3c454",
+          "enSha256": "30073de104cb83d4a0d9fb6750760a23c8b2f0aa410884f5ef9b725c24ba1649",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "medical-context",
+          "heAnchor": "מתהפכת כדי שלא תתעבר",
+          "before": "she can take steps afterward to prevent unwanted pregnancy",
+          "after": "the proposed rationale relies on an ancient, medically unreliable belief about pregnancy prevention",
+          "heSha256": "32d09ccf33790162f79a419117a0a4d8bc01fefe99bd5406d94898868f46b7fd",
+          "enSha256": "ef6d3df3b3e0bdae423db8668eb7505b0616452d3971e6556dca3bda1631ceab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חדא במיתה וממון",
+          "proposedNote": "The two verses address distinct concurrent sanctions, with Rabbi Meir requiring an alternative allocation.",
+          "heSha256": "638fb827f21a26a9ddd50d300293de395adbd1096fa7799cd955cacf91418975",
+          "enSha256": "f3ac4409e259c6f55aea05ea2be93aa49098f346d79a264ae189292af21a9caa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d33671cd61b4f6ba845decce6e7fe6fcfcc79490da72fc02a6d8cc837b460e02",
+      "proposedDraftSha256": "ca34c5155a449b4a083ecb9caf01131ca87fac4ce908577b3b4cb649f8a8ab23",
+      "textHash": "0b571758",
+      "reconstructedSourceSha256": "c922eadf38f0c3356549d230c7e49fbe335887a3a225eb414fb3b712899bb3af",
+      "words": 374,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: sanctions distinction, no ransom, ritual and court judgment, valuation vow before/after judgment, heavenly penalty and broadening verse.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דליכא איבוד נשמה",
+          "proposedNote": "The argument concerns whether the killer himself would lose his life under the sentence, not whether the victim died.",
+          "heSha256": "9713e5704edff4210c459de6a28b908293926557716e37381a880b77fe0fffcd",
+          "enSha256": "663c7c9541ded8cdd3be91a3570e8e00c183c915b26fab98620dfe85d61dbe43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "ולארץ לא יכופר לדם",
+          "before": "(Numbers 35:32)",
+          "after": "(Numbers 35:33)",
+          "heSha256": "14649110375deb8b9205289edfca7a8a92c3db3e2e3343cc9bacc8cf56347b9e",
+          "enSha256": "21a8e328466502f84872c5d6af92c6847177dcdc3b53a0e2fe12cc175bad0730",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואהבת לרעך כמוך",
+          "proposedNote": "The passage limits a ritual analogy by invoking humane treatment even in discussions of historical judicial punishment; it is not procedural guidance.",
+          "heSha256": "30efb77e57f26bcbe67385b7fefa5854db2ef750a85479edf5d33a77d7aa0afe",
+          "enSha256": "f3f49d211bf1a12306b124cb8288fbfca42d4abb4dcf714edf4aa1eb45e91911",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
