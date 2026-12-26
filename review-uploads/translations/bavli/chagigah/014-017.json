@@ -1,0 +1,513 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fce32ace92c6cabe52d472640e13ede68c40f4819f584fbc99ad5176cbdc4bda",
+      "proposedDraftSha256": "68832e2a77e8c97bf606374a5da3af5541305f60b8bea3bf2c35ed92fbc5eea4",
+      "textHash": "e9387277",
+      "reconstructedSourceSha256": "42286a0c5d70c467ad26b61a36f3e9448aa2d40814e5f0761295ba4397d71a82",
+      "words": 759,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: 974 generations, alternative Job reading, angel origins dispute, divine images and thrones, eighteen curses, qualifications and wordplay, Rav Ketina’s honesty argument and Rava’s objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "נגעים ואהלות",
+          "before": "the impurity of leprosy",
+          "after": "ritual impurity from prescribed lesions",
+          "heSha256": "14753ad4bd1a02822a5d89879474e2a1bc461eada7bd86863437a6a47b4c5d03",
+          "enSha256": "c47e4ed0ad42f8305103eb216fb2b785430c07d888372b6f87cf6962e684c2fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "שבע מאות סדרי משנה",
+          "before": ", only six of which remain today",
+          "after": " (the statement does not establish the contents or survival of those orders)",
+          "heSha256": "f696acdebfcab6753a741865aeea28e52a1c3c5b0a46a615529e7a1606944da0",
+          "enSha256": "6e310b732b90ed9bd9987575b77ce21a54eb0d7eb09c6cf07f5b96d27d85fe7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "תעלי בני תעלי",
+          "before": "In other words, inferior people both in terms of deeds and in terms of lineage.",
+          "after": "The wordplay disparages the rulers in this prophetic homily through the image of foxes and their offspring.",
+          "heSha256": "1b22917879990a447ebc45e80c5adf1cd66d815a857858fe38cc0c7c093f7324",
+          "enSha256": "61948905a955bc7bc368a0961ec1d1ad0a525e4191071ebb3de0ba114964c09d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ba8ea857adbddf7ef790e767abf4d7c208378dd87a73e90166a97b8e4927919a",
+      "proposedDraftSha256": "45bdb76e771bd6cb98389a4af8733e63e1a4ab94cfe58bb1884f9f35be98966c",
+      "textHash": "f7cabe12",
+      "reconstructedSourceSha256": "f4e8ba916e29d5902e423d8f5df5be58036fe80d674dd326ece223370f8f0044",
+      "words": 469,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: commerce vs Torah honesty, narratives of Elazar and Yehoshua, three lectures and inclusion criterion, pardes four outcomes, Ben Zoma legal questions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "lexical",
+          "status": "draft-correction",
+          "heAnchor": "מחמר אחריו",
+          "before": "was riding a donkey behind him",
+          "after": "was guiding the donkey behind him",
+          "heSha256": "a2579d8238649271bb130122f3d0729d8dbf435cb88c97ac1f0e70b42fdfa543",
+          "enSha256": "8dc800a71f26ce0d680140154d7f989416613056a2ae84a08112f1c52cb14be5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "תקופת תמוז",
+          "before": "when there are no clouds in the sky",
+          "after": "in the summer season",
+          "heSha256": "db693f4c9c98ce9549a0466f842c21bd1324b2f534f2cdb457a2fdd17d110a1f",
+          "enSha256": "2e1c3252d75134859610703908f33adb50807f656aa5ba79024d1596d7e83278",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unsupported-diagnosis",
+          "status": "draft-correction",
+          "heAnchor": "הציץ ונפגע",
+          "before": ", i.e., he lost his mind",
+          "after": " (the text itself does not define the harm)",
+          "heSha256": "04bcb2c8da9772f0772a63db4c309dc81a414d32e2f98a100bc10eb18103401d",
+          "enSha256": "eb270c0a9e0b2a52a0ea4414455c9bcbd6803c757d237eec2897aa9fbfd9d74a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "ארבעה נכנסו בפרדס",
+          "proposedNote": "The orchard narrative is a traditional mystical account. The excerpt gives no basis to equate it with a physical journey or a diagnosed illness.",
+          "heSha256": "a7fb93f6cf185cc33dfd347721816a1ed26a1d6a3f3058232640da856fdc15f8",
+          "enSha256": "7b1ee3fa4f57f062d53b47e40fa3224b2dd9bd386711e08872fc6a65e6a03c75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c33c5637959557b22b21294e8160f792ef1d740f07168d413adf3fe264eb6cd",
+      "proposedDraftSha256": "44f811accafe3bebfc1f0deae101d731886a385eeb9e67bb28758694577b74bc",
+      "textHash": "1d6a6a9b",
+      "reconstructedSourceSha256": "c644d03ac505a688d2885dea03cae67e384b7e7193e23e0e326fb4b6fcfbb860",
+      "words": 547,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: Ben Zoma responds to ancient legal hypothesis, waters and creation day challenge, Aher misreads Metatron, divine voice, two paired metaphors, invitations to repent and synagogue narrative.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "ancient-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "יכול אני לבעול כמה בעילות בלא דם",
+          "before": "In other words, I can have relations with a woman while leaving her hymen intact.",
+          "after": "The remark concerns intercourse without bleeding in the ancient legal discussion; bleeding is not a reliable indicator of virginity.",
+          "heSha256": "61862db0c9ee95117e85dbec8227605116d75ef0027a0f0ad63a6097e0ff99b0",
+          "enSha256": "8a821149ba8be004956e5060c03893c9de78d75637bdb4af82342fc337ce8136",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "ancient-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "שמא באמבטי עיברה",
+          "before": "Perhaps she washed in a bath that contained a man’s semen, from which she became impregnated while remaining a virgin.",
+          "after": "Ben Zoma raises conception in a bath as a possibility within the ancient argument, not a medically established mechanism.",
+          "heSha256": "61862db0c9ee95117e85dbec8227605116d75ef0027a0f0ad63a6097e0ff99b0",
+          "enSha256": "8a821149ba8be004956e5060c03893c9de78d75637bdb4af82342fc337ce8136",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "ancient-medical-context",
+          "status": "draft-correction",
+          "heAnchor": "מעיקרא נמי יורה כחץ הוה",
+          "before": "it can also fertilize a woman at a later moment.",
+          "after": "the discussion treats the initial discharge as sufficient for its proposed case; this is an ancient physiological assumption.",
+          "heSha256": "6714cf7c764bfdde964aa0c3ba0b44f179d70e6ac3d74e4a1d39277f8b4b5246",
+          "enSha256": "7cd258331917c4b4dfd0e2ac429200354ae654f312727f610c4d4e524b6f86cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "למימחק זכותא דאחר",
+          "before": "and cause him to stumble in any manner",
+          "after": "in the narrative",
+          "heSha256": "6449176248c7b8034f0a94d84bdea127216a79f0aac6c2176b1dbf1f2ffd061b",
+          "enSha256": "75e65ab42c5bfbd8fa74d5bbe50273a81ee3c9248f9419562452a823be101e5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "citation-witness",
+          "status": "note-not-correction",
+          "heEvidence": "שובו בנים שובבים",
+          "proposedNote": "Reader cites Jeremiah 3:14; English cites parallel 3:22. Both use the phrase. Preserve pinned reader marker.",
+          "heSha256": "6449176248c7b8034f0a94d84bdea127216a79f0aac6c2176b1dbf1f2ffd061b",
+          "enSha256": "75e65ab42c5bfbd8fa74d5bbe50273a81ee3c9248f9419562452a823be101e5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b1e9cd7821fc364ec80ee8e24854e9be2325527358c95158b30ca340fd2ba7aa",
+      "proposedDraftSha256": "1a0ac5a7020fb5ebd299299c7d5aa2dc3b47cdda47830c4e9292e6984aab1581",
+      "textHash": "b7819047",
+      "reconstructedSourceSha256": "98d8438dbd7a001b7eafcb3ad99f0d3fdf523ec2dc98ed6515a4b93c1985866b",
+      "words": 631,
+      "rangeCount": 49,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: alternative versions of child encounter, Aher posthumous remedy, daughter’s plea, teacher qualification and mature learner exception, date/nut/pomegranate metaphors, cited compassion, Doeg and Ahithophel, Aher background, Akiva outcome.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "unsupported-inference",
+          "status": "draft-correction",
+          "heAnchor": "אשתמע כמה דאמר ליה",
+          "before": "This made Elisha think the child was deliberately insulting him.",
+          "after": "The narrative reports how the words sounded, not that the child intended an insult.",
+          "heSha256": "5a2a34c941e6f34b582adbf7acad62d0e47d9fe420a5ba73f88e1a05f14a6a32",
+          "enSha256": "18c7724bb2ce30d7a6b3f89edb189d70773d75596693ec6d01e27ba1e09ca1ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "speaker",
+          "status": "draft-correction",
+          "heAnchor": "בעיי בעו דואג ואחיתופל",
+          "before": "Doeg asked Ahithophel three hundred questions",
+          "after": "Doeg and Ahithophel raised three hundred questions",
+          "heSha256": "e269f3fab53abc727037991f0428c32152bc735bde56b2d82ccb8c808377a77e",
+          "enSha256": "ae37ae2418eda4deb36393d28a3572322e5b5579f323299871e509a1927094bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "unsupported-gloss",
+          "status": "draft-correction",
+          "heAnchor": "זמר יווני לא פסק מפומיה",
+          "before": "This shows that from the outset he was drawn to gentile culture and beliefs.",
+          "after": "The account presents this as part of its description of Aher’s conduct.",
+          "heSha256": "a4f371cba0049676b4aa4d8051938b114e63207b303d2cb88b2e2178c7a79402",
+          "enSha256": "e01edcd26513e39e5651a8ccb9b72d374ed0b5d9a0510c45981c24db0cb9937d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "כל מאן דהוה נקי אגב אימיה",
+          "proposedNote": "The wool/dye analogy has a pedagogic purpose in the story, not a claim of hereditary moral worth or irredeemability; the preceding discussion emphasizes repentance and salvation.",
+          "heSha256": "847a505c8c5b2252192dc0e24c6103fea7211ea1e524476cdb7e47eb4fe5167c",
+          "enSha256": "76f9f6f564281c3379961aff4123c404a160f81a7ba6d22abf82dbc9fee4dbfc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be49d37f36a1b20144d0a7f72f414d5006a03b0babd5eebc9724f77397ec8aaa",
+      "proposedDraftSha256": "954be7d9742c0e2dbe435359691ff8c6719acebf338fc3cb28a509659bd5937d",
+      "textHash": "a4797ab6",
+      "reconstructedSourceSha256": "a72e4296986d361eeedcd88cf5d417893e7dd63ac700b82835cb57f05ca0ab15",
+      "words": 598,
+      "rangeCount": 59,
+      "oldRangeCount": 60,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: Akiva readings, supernatural beings and human analogies, creation boundaries, rainbow and private-transgression discussion, testimony against private sins, semikhah pairs.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "speaker",
+          "status": "draft-correction",
+          "heAnchor": "ורבי חייא בר אבא",
+          "before": "Rav Ḥiyya bar Abba",
+          "after": "Rabbi Ḥiyya bar Abba",
+          "heSha256": "0d4c67c8d19079c208ac2f6faa3738f000d0ae661b791e7c21171d25a90f30b0",
+          "enSha256": "94ba5f6aaf1e06e9a1ef4c4dc622a2acc5956c21b7b5c4b121d6f7ce708ae63e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument-reversal",
+          "status": "draft-correction",
+          "heAnchor": "הא דמצי כייף ליה ליצריה",
+          "before": "where one who commits a transgression in public has no concern for the honor of his Maker",
+          "after": "where Rav Yosef condemns transgressing in private",
+          "heSha256": "fcf495b318ff5221171efc8ac37259dfd79dcd7135d6dfe1ba8e831ee7b8d505",
+          "enSha256": "c5dbe1a25c43c19819f1a70bda84f1233a5a3b8a8ba6d904e21bc812ce455efb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ואל יחלל שם שמים בפרהסיא",
+          "proposedNote": "The contrast concerns avoiding public desecration in a difficult case, not a blanket permission to commit wrongdoing or evade accountability.",
+          "heSha256": "fcf495b318ff5221171efc8ac37259dfd79dcd7135d6dfe1ba8e831ee7b8d505",
+          "enSha256": "c5dbe1a25c43c19819f1a70bda84f1233a5a3b8a8ba6d904e21bc812ce455efb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "עיניו כהות",
+          "proposedNote": "The warning belongs to an attributed religious teaching, not evidence that looking at a rainbow or people causes vision loss.",
+          "heSha256": "d3eb17494de66fe4cefdcb12d8bbd370de7b7756c046653e2be49736b2fd9f20",
+          "enSha256": "47cac1c7fab2507843ad31591c5d225cf246dec653f7db9b8e18901f2dbb07f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "aggadah",
+          "status": "note-not-correction",
+          "heEvidence": "מספרים בלשון הקדש",
+          "proposedNote": "The baraita uses analogies between humans, angels, and animals; do not treat its traits as universal physiological, linguistic or medical criteria.",
+          "heSha256": "e59ff143f46c9c8e6ef396a6ee2d254df1e5a611555c1f75e59f392505f2e07a",
+          "enSha256": "e0fccad38ec5df9fd1e4dbc907104388c832f309e351d973eeed60895e100eed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "634faf0c517f148a6cc06a39328c4f435532df1cc32b5b3c6b56ce369444049e",
+      "proposedDraftSha256": "f6152bfa9112b5050b302d4fd0e27aa67030ea073e32c7861e9bf49cbceec4fa",
+      "textHash": "53036074",
+      "reconstructedSourceSha256": "108b71ae87d602e05332c237cfa7a28fb4078750813771f6c4c1baf4e5fe43ce",
+      "words": 448,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: offices of pairs, erroneous execution and remorse, baraita consistent with either office tradition, Menahem departure, rabbinic restriction, semikhah force and women’s participation, sides proof qualified.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "office-title",
+          "status": "draft-correction",
+          "heAnchor": "אבות בית דין",
+          "before": "deputy Nasi.",
+          "after": "heads of the court (avot beit din).",
+          "heSha256": "4368a84b79d7f925684cbc7863224cd983ce7156d75e5b65a860438bcadd976f",
+          "enSha256": "033c821bb70db758fd09dcceebccf4a2dd278cd12da1ef22d49eb5884fa84262",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "לא מפני שסמיכה בנשים",
+          "before": "by allowing them to sacrifice an offering, in all of its particulars, as men do",
+          "after": "by allowing them to participate in this particular act",
+          "heSha256": "1d7ff666010ccae9188818b9ad7d8470ece350e9dd668bee970a08fdfc9cccee",
+          "enSha256": "cf221d80488bc73f9022c87ac79785c20a525fe2fb4d3f53b3b1f8f29a6086bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "source-witness",
+          "status": "note-not-correction",
+          "heEvidence": "רבי יוסי ור׳ (ישמעאל) [שמעון]",
+          "proposedNote": "English follows Yishmael in the pointed witness, while pinned reader explicitly marks Shimon as corrected. Show both without silently identifying them.",
+          "heSha256": "715bc22e6ad4ea1b7e9ac3aabf015e0d138e35e1423e5ebd185af3452a29b67d",
+          "enSha256": "ccfdd3544e4b503da9e0dcb3824634a29bd80d668ade605998735539995b11b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שמע מינה צדדין אסורין",
+          "proposedNote": "Rav Pappa’s inference is limited by Rav Ashi at 17a; not a settled result of this proof.",
+          "heSha256": "c3bb8a547641d6be0d91c15eed3d0fea2e722b38cbbf9934bfe8b4c65eca704a",
+          "enSha256": "c0368fb7a0c1198cc7dc8a7af5bb76f747d8036f5b1375c4da964de77cac0242",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a56b7cf6a4fb9c1d3ab8f195ebde87c0e7315ce89f458fe56d4b02e24b036419",
+      "proposedDraftSha256": "5048c2f9801593d2e21a4e7b0938030ee97c9ba22c25c03cb89bab485728711d",
+      "textHash": "3d315ae5",
+      "reconstructedSourceSha256": "45151cba81312cf9db3c8480f06d69da387060ae175f6df8cfe90ac68b959c3e",
+      "words": 204,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: Rav Ashi rejects sides proof, Festival sacrifices and Sunday slaughter, anti-sectarian practice, seven rather than eight total days, lodging derivation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "day-count",
+          "status": "draft-correction",
+          "heAnchor": "תשלומין כל שבעה",
+          "before": "all seven days following the Festival",
+          "after": "seven days in total, including the Festival itself",
+          "heSha256": "a5c8b493ce759817df87ad0005b5f76bb0b1debd01fb135a699dcc4c199ee3c1",
+          "enSha256": "d72b89fcd3bea033dafe31b9575c440ca7b950c1efcf0b88fd7e9b61cd70fa09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "timing",
+          "status": "draft-correction",
+          "heAnchor": "חג המצות טעון לינה",
+          "before": "after the conclusion of the Festival",
+          "after": "as required by the overnight lodging rule",
+          "heSha256": "16eb998aa5d4889d4c891581fb390cc27b604bf349e80f7ff048742312c9e083",
+          "enSha256": "2b40f304a41b2f85c94049efa8e38874e017c3ee5428d8d3c64579b2d8ac6355",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "timing",
+          "status": "draft-correction",
+          "heAnchor": "אף חג הסוכות טעון לינה",
+          "before": "after Sukkot has ended",
+          "after": "under the corresponding lodging requirement",
+          "heSha256": "16eb998aa5d4889d4c891581fb390cc27b604bf349e80f7ff048742312c9e083",
+          "enSha256": "2b40f304a41b2f85c94049efa8e38874e017c3ee5428d8d3c64579b2d8ac6355",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3fc559015f971eceed0876799f8468a81a15b12dc7e3b0a909e4803bc2f2a13e",
+      "proposedDraftSha256": "3b75f32643fffa8726adb986740982dc4753811f537332783fba0ad731f2877b",
+      "textHash": "dc7f7411",
+      "reconstructedSourceSha256": "3a8e2bb453def2b7572d5c73fdbe264f0e46bed43cb4a8721c8541dbe637c0fb",
+      "words": 279,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: lodging verse, necessity of both Mishnah clauses, baraita about slaughter days and month analogy rejected, days and weeks count, harvesting analogy and permitted work on makeup days.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "דמקרבינן ביומיה",
+          "before": "that all offerings are sacrificed on their day",
+          "after": "that the festival offerings under discussion may be sacrificed on the festival day",
+          "heSha256": "82031b4f1ccec94b4ad9db2a7b0f4ac799049849ccf6c4c876eb874d0e1b45d9",
+          "enSha256": "56c10cc61886aa35523c6000479fa73eb731513d3ab3767f45ad21716ecd9893",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "timing",
+          "status": "draft-correction",
+          "heAnchor": "ופנית בבקר",
+          "before": "after staying there for the night following the Festival",
+          "after": "after the requisite overnight stay",
+          "heSha256": "0244e55e93fc67648848ec354870f301b45559ee986ed8895c8353bc5a359837",
+          "enSha256": "1867a56502d21fe7b12ac68d04e3d1beabd2241e45184be091c506c83f134356",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "איזהו חג שאתה קורא וקוצר בו",
+          "before": "i.e., which Festival occurs in the harvest season?",
+          "after": "that is, a festival associated with days when harvesting is permitted (the Gemara tests which days below)",
+          "heSha256": "5bc0079f788dfd809e8faf102b76d643bde0d52a08f4119d35663e67e3fc55f4",
+          "enSha256": "7ec88f176df1ec6ecb04ae691c9baa233b934c1abbd34be454b33a8346e33e6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument-flow",
+          "status": "note-not-correction",
+          "heEvidence": "מה חדש למנוייו אף עצרת למנוייה",
+          "proposedNote": "The first presentation tests the month’s one-day analogy; the week unit is Rava’s rebuttal, so distinguish the initial inference from the conclusion.",
+          "heSha256": "e31e2764470db808ec3a1eed067f56f132d17a2f8bdf58e192d4cdbfa5ecd4a6",
+          "enSha256": "67ee87d2725f737b46489aca8440649efad5014f634734fa2cd5d8ee442cccaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
