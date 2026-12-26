@@ -1,0 +1,417 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9bb38a5d9fceb5d7f65253d00a231050b3bfe4c021a531c6316790afde7954a2",
+      "proposedDraftSha256": "c0f47e2791f8e5f3404f361b1efe058b24d73bc7a69463210b2decf131160057",
+      "textHash": "dd42f099",
+      "reconstructedSourceSha256": "fb8c045b6adeedee3085bcc2ed8fbf8e0fad6c237b8c8987dec70e1e34c0428b",
+      "words": 504,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: proposed proofs for unstated intent, consecrated agency, disclosed move, appointment place, vows and blemishes, gifts.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כופין אותו",
+          "proposedNote": "The text discusses an ancient court ruling and its proposed evidentiary significance; it is not general authorization for coercion.",
+          "heSha256": "0237e637e707f041898674ecac3ca9fd77f306caca855bf1d1152164e282594f",
+          "enSha256": "80a4b43c9dbf257de235d928c51ae58f2ca54adce8f6107c35bc794313137c4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "אי בעי לא סליק",
+          "proposedNote": "The two transmitted wordings of Rav Ashi are distinguished by an obstacle beyond the seller’s control; punctuation in the second reading is interpretive.",
+          "heSha256": "dab88baeba543eda6a08673c757fafa8850626b6269172a2da42df552e79df11",
+          "enSha256": "d4fbc8a2cd7b2778017b222ab0daec0f45d8ebaff89192e8ce077f9224d7f95b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מומין",
+          "proposedNote": "This is the historical legal terminology of the mishnah, not a medical classification or a statement about anyone’s human worth.",
+          "heSha256": "578da1c3b8bfd9d03318253103525a8eb57086364f75c4936decf70031edc720",
+          "enSha256": "28d716188e00f519d97b7a88fb1da01733d8e1abdaaa33d484a280587211919e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55812db27f716ca9b80cd3c88bd3fcfdf83d05552423c40dc5af843408075a08",
+      "proposedDraftSha256": "fbb3f63ac6a1fcb9236ec6074481ccf4ef8288452afd349ee7fa4968bc365f61",
+      "textHash": "63f94deb",
+      "reconstructedSourceSha256": "ec797f92952172970d7f8850e4504a6cad3bb7f2c323acb7742c84c5ba462872",
+      "words": 381,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: ineffective first betrothal, later gifts, local custom, marriage contract, forbidden pairs and sequential/simultaneous designation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא בעלמא הוו קידושין",
+          "proposedNote": "This is Rabba’s proposed deduction from the particular mishnah, disputed by Abaye, rather than a blanket rule for every gift.",
+          "heSha256": "3c3975c8330efcf2d545633d3f21dc3d1658b65cc4f09a99db4bcd88fd4b91ab",
+          "enSha256": "f5f5938aa11b319e8cf12cb92779aebbf59b8a9374e77aba9204e25a79f50681",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "certainty",
+          "heEvidence": "חיישינן",
+          "proposedNote": "Rav Pappa states concern based on local order of customary events, not conclusive proof that a betrothal has occurred.",
+          "heSha256": "55a87516d7af567eb697d87da3f9134cb3a36db21088ac2e33e93d96a9996e0b",
+          "enSha256": "4d7df4bfcc2138b1a38b536e71c1b15e4c5132dd8cf6a31b77cf939cea32853c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "חיישינן",
+          "before": "he must already have betrothed her",
+          "after": "An earlier betrothal is sufficiently plausible to raise concern in the place where it normally precedes the gifts; the ruling does not conclusively establish marital status.",
+          "heSha256": "df4f9b3e468f018547ee18d9032a56cd49af26970fa0cfb32c2f7f117f3ac765",
+          "enSha256": "6962df45813a01cade8e635fc97ce5acf84192d984894e2f1723b95b92707926",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "678eef36e76a54e1f15d5275d878c8001283862e3b5a60781fb1a6266d5fd51d",
+      "proposedDraftSha256": "42883b368f230dfbb99a186849bc82691138d6acfc29711a57b1c99e24dc5e99",
+      "textHash": "44e05346",
+      "reconstructedSourceSha256": "fa7244e3ffb721a958bf3be8d684b62c265f53fb76c29d5edaf43e73e1f314f0",
+      "words": 278,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: fractional tithe, erroneous animal designations, thanks-offering loaves, Rava and Abaye, five women.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שלשתן מקודשין",
+          "before": "consecrated as the animal tithe",
+          "after": "All three bear sacred status under the special law of erroneous numbering; this does not mean each has the identical legal status of the actual tenth animal.",
+          "heSha256": "e2f3b793fc66ab070761a834387efb048c17e39d0980153bdeb5832f69b60d84",
+          "enSha256": "f24cafb45482548f0fdcf7b7a45165be4bd686e6fb5331d92ff05d13b81689be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "certainty",
+          "heEvidence": "לאחריות קא מיכוון",
+          "proposedNote": "The intent is to have adequate reserve loaves. The text does not identify a determinate first set among the eighty.",
+          "heSha256": "674545a0288496f0aaed0b6e1390a41bb03d308cfebffdaace86186fc15d3ab0",
+          "enSha256": "b2313c693efbfb8dee944baeb80a704594c30afe986b5dba53a43422abdc92f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קידושין שאין מסורין לביאה",
+          "proposedNote": "The dispute concerns the validity of the specific kind of betrothal creating uncertainty over permitted consummation. It does not mean that all relationships subject to a prohibition lack legal status.",
+          "heSha256": "9a5d0801297fb499d408e719b8f213a571d9890dde57b77ea81557fff6065341",
+          "enSha256": "18742b6c43c736dd58f121b254af5ce3173db2c4a0a0a4d993e26e74ef13a426",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5418dba1a8140bc44b83ed8e25c4e687864e8c1f64d9bbfd5c4516b493446f3c",
+      "proposedDraftSha256": "a24eae99cb233ad6067265e3d2340cfbcb12ee6453418a62dd62eb113f869f08",
+      "textHash": "2b37d933",
+      "reconstructedSourceSha256": "c6f79eca89c6126ba95e4ecda62163150cf687aef9f49c9bbf58a4eb5ada2407",
+      "words": 405,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: rival readings, unspecified daughter, prior identification then uncertainty, Rabbi Meir and Yosei, levirate cases.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כולכם ואחת משתי אחיות",
+          "proposedNote": "On Rava’s reconstruction the broad reference includes the three unrelated women and one unidentified sister; it does not include both sisters plus a duplicate.",
+          "heSha256": "fba1be679890717b6a5d37f9bdbabe39ec6484a8527c1125b3349333d14ff16a",
+          "enSha256": "dee0ab30e867967f994e0f407103b4dfebaf07861f46277af904bc61cb2a0682",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצוה דרמיא עליה",
+          "proposedNote": "This presumptive argument about the father’s role belongs to the ancient marriage-law discussion, not instructions for arranging marriage of minors.",
+          "heSha256": "40b6158bc2784c357119f5a65395848787457f67344a21264b9c8806fe6c438a",
+          "enSha256": "aba0a25052bf5d51dcb548855fe1b53a7a563ab6c2c44c813efbb0083a9c42dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דוקא מיחליץ והדר יבומי",
+          "before": "would not take effect",
+          "after": "The prescribed order is release first, then levirate marriage. The reverse order risks a prohibited relationship; the preceding clause separately specifies the treatment of marriages already entered.",
+          "heSha256": "b373a386e4e36e7512e5f3259bf5071bbdb22e056f6471725b0c883821d10517",
+          "enSha256": "898d5489c80c03b90f380409d8df1f9048864215c8cdeaaa0356e7aae8c5118c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "296cb3dfc581cdba0ed9b025d09588d616dff72e129eed41e066fab8580dd924",
+      "proposedDraftSha256": "6859747f0d3ee49a7d31a1068c4a90b65f6bedc092d03724126675338266c35c",
+      "textHash": "247e06b5",
+      "reconstructedSourceSha256": "83e1afeb134246abaf8a02114cd8e919c290b23d4643448c6d0e017a8566879e",
+      "words": 232,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: levirate sequence, decisive five-by-five objection and ruling, four deductions, stolen property and proposed distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יבומי והדר מיחליץ לא",
+          "before": "would not take effect",
+          "after": "The prescribed order excludes levirate marriage before release because she might be bound to the other deceased man’s brother. The preceding mishnah has a separate rule for unions already made.",
+          "heSha256": "90a0b5921b24fd539f97d9616c0dd80a4591929ed214206606c961c5acac3327",
+          "enSha256": "562677e94b350ef37a984d6e7fab8720284433fd365a8ae2a1ae63d74843971e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אחת מבנותיך לאחד מבני",
+          "proposedNote": "The hypothetical is evidence about initially indefinite identification and legal status; it is not advice to arrange marriages for minors.",
+          "heSha256": "e782602a99c7c0d7bc9dacfad60dccdfb3372760a5aa9419856038743e7fcbbf",
+          "enSha256": "b17cb66b596cf84d7bd27ab3867401f0f73b69646bcaa5df0e2b19872023bda1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בגזל דידה",
+          "proposedNote": "The proposed distinction concerning her own property is limited further on 52b, where the presence of an earlier match arrangement matters.",
+          "heSha256": "02a5942653755b5d57c958f3f68742891a4562d548673d63a024c7861c3f6002",
+          "enSha256": "00ddf9d38349d4adb07abd637971243f22c94d612cb734708fcacb718b8830e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9731570497a6f3fa447687db6fdeba7ce6e1b7e8880c18860724c4645e199bd8",
+      "proposedDraftSha256": "c8c49b3abe471a477e0a57a6614e77be9db4b0b12103139944d4edd3c5e84dca",
+      "textHash": "a9e9e555",
+      "reconstructedSourceSha256": "77ab4c037b91c8cee5afa4e3df7dba8e7addb11d0d5190c6a7f5ec709765b56b",
+      "words": 459,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: stolen items, sharecropper and beer cases, authorization for teruma, mishnah tithe/consecration, living offerings and allotted portions, Sumakhos debate.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא דשדיך",
+          "proposedNote": "The text uses a preceding match arrangement as part of the specific inference about acceptance; such an arrangement is not itself a general waiver of property or personal consent.",
+          "heSha256": "4059cc07b1660552cbce2645618526ee1899e112d5f16a67c8d4771e9dd69b69",
+          "enSha256": "ff888f1c3d9b0e78db3bf2e60d2ac66402de82937d5ac9ea567f0ee0a9f772ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "קדשים קלים שהן ממונו",
+          "before": "the portion of an offering of lesser sanctity that the priest receives belongs to him",
+          "after": "The objection initially extends the owner’s property status in a lesser-sanctity offering to the allotted priestly share. The next statement rejects that extension and distinguishes the living animal.",
+          "heSha256": "14c862e94742c648d5934fce13cbfe6bfd363bef395865a413f1d14ce7efa909",
+          "enSha256": "32b459d9a924cb55c2d7000cc42f3ed40e49716ae6f12e2af38b1eb2f58166f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכי אשה בעזרה מנין",
+          "proposedNote": "This is Rabbi Yehuda’s rhetorical objection, not the conclusion; Rabbi Yosei immediately identifies possible cases.",
+          "heSha256": "76bf1068a405971c15055fef80797e31ded5c851cd0257e01cd14aec40823715",
+          "enSha256": "8b983be3f19e3d0e84f5af2f2323ebdbdc88477b1effe1e8b39f16beffff1b74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c2ab94907c9f0d7786d02f45c33e176e02a200e8116f7878696de34fe067828",
+      "proposedDraftSha256": "a87c2aaeec437c6f2c74aba10b975c3dfb1447f2b2eac5ed6abd477c88a970e8",
+      "textHash": "3d0a35c3",
+      "reconstructedSourceSha256": "c3a1e18a658860a3e59050881b472e009404772daa67f4cf385b37cfd17ffadd",
+      "words": 420,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: competing reports, priestly allocations, Sifra and Rabbi Yehuda, snatching, second tithe and textual counterexamples.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא קמו תחתיהם בדלות",
+          "proposedNote": "The comparison concerns the specific place of meal-offerings and bird-offerings in the graduated offering requirements, not all possible sacrifices.",
+          "heSha256": "48768d7c6e6aa5baaa0d4f3f0aff622d1a689c682968117963199d132915997d",
+          "enSha256": "1caad68a302470f794b03f260d99dd3ba705bee880c82cc8958f22d612432bcc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דלית בה דין חלוקה כלל",
+          "before": "no law of receiving a share applies to it at all",
+          "after": "In this context the denied entitlement is apportionment by exchanging one offering’s share for another, not the priest’s basic allocated share itself.",
+          "heSha256": "26a47214b3f2f9e5324bc122c5ab36a2b412d54916b2355bf38d194c6c875555",
+          "enSha256": "7c0d290999991e729f4a7318670750f21247bb813da57de1d0ee889f61717fbf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scriptural-reference",
+          "heEvidence": "יובל הוא קדש תהיה לכם",
+          "proposedNote": "The verse explicitly names Jubilee; the discussion relates its produce-sanctity terminology to the Sabbatical produce case.",
+          "heSha256": "30c0522af527debbc7dafcb43d9ba64dc4d983576ace0b9bcd469a53f5110aaa",
+          "enSha256": "0a047090d161891287e680329b3f268e3b991c9c777122304c302cb4206da8b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b1a3985ac1eadb2dafe6c164d90ba8fd75b190737c6856eda6874004ede5c9d8",
+      "proposedDraftSha256": "d98aca8fcb15dac7225cdda8e5df1da27ae89561716e7588d9c82c60057d08cb",
+      "textHash": "8f5110f0",
+      "reconstructedSourceSha256": "15a31968282cc5fb2049507ec002e61baa7318fe72444a52aeec20c8d837472d",
+      "words": 230,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: second tithe permanence, inadvertent consecrated property, alternate intentions, unsuccessful sale, deposited money and dialectical response.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא ידענא הי מינייהו",
+          "proposedNote": "Rabbi Yirmeya proposes one allocation of reasons, while Rabbi Yaakov favors the reverse; no definitive identification is established here.",
+          "heSha256": "9522c4067eb7a65c2cd4eef863c2514ef2ee0c0f3e3797e285a2e9fe24c188b5",
+          "enSha256": "cab685ba0933343d991a20313b06761589494cfd30de2730852a7b8723c0211b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אשה אין מתקדשת",
+          "before": "a woman cannot be betrothed by receiving consecrated money",
+          "after": "The question pertains to Rabbi Meir’s case of inadvertent use, in which betrothal fails; his intentional-use ruling is different.",
+          "heSha256": "2c18bc8789ed406f90b5e97f66a59501fe77208fbf65204e03898a38081c1abf",
+          "enSha256": "dd06b28fa964a0122940892a40299685bb9a807668cb6541fa8ae8a2cb965950",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לדבריו דרבי יהודה",
+          "proposedNote": "The apparent common ground is rejected by distinguishing Rabbi Meir’s own position from his argument within Rabbi Yehuda’s premises.",
+          "heSha256": "1179adb2a59f12a16626887dcbbbd1ed1d188c45d2603c47a712bc49a318d698",
+          "enSha256": "a7df99576d848140354b7855c8a3ed571e8a2b2b60220fbc5ad539dca826b695",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
