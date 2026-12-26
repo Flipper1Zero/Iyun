@@ -1,0 +1,305 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3fcdc5a2a03471e3544df77dcef8bbda81b0a6a5f45516c53d4a6183b0e503c9",
+      "proposedDraftSha256": "c419084e37fca39e258ac75ec1c1b0204f0b55dd4166b76642687b73e3cd9710",
+      "textHash": "9e77f8f7",
+      "reconstructedSourceSha256": "a3323a7962f279ad0eb37ab431738a3b0233707f0703c9d4c2f833e2dad96b20",
+      "words": 477,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 22 aligned witness segments and all 24 ranges, preserved conditional three-case chain, limited first result, and historical kosher-status rather than food-safety guidance.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "formatting",
+          "status": "draft-correction",
+          "proposedNote": "Separate the adjacent sentences after 'detail' with whitespace.",
+          "heSha256": "ef3c394da531f20de765e240e0acc089a2da1e5fe745974257a6f0a2852cf15c",
+          "enSha256": "aae75f22ca1988857a9f9c0160beac9eb64a034c12e0816617da0fa6f1052d24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "inference-scope",
+          "status": "draft-correction",
+          "proposedNote": "The argument asks why a horse-like offspring lacking maternal signs must be explicitly exempted. It does not establish whether maternal signs would suffice.",
+          "heSha256": "21d2309d6f402c17492b50f5f2207b46157eebeecc37d35c5217f4eab2c93ace",
+          "enSha256": "0510a683c7689211f504ca48e5f2047754437552909c8a2ddac07f1b60d6c7f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "55be121ca2962063702aa69373ccca66d144c2c391bcf7baea57e83b498151c1",
+      "proposedDraftSha256": "f8b9a62304127d7af14f8fbe25792ddbc9153623141a62ef9b2398a1f090dece",
+      "textHash": "42b701a4",
+      "reconstructedSourceSha256": "f94a69ad6f297249f46e724d461bd3c40487b618b674e3530a28e15dfaf237a0",
+      "words": 458,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 24 aligned segments; corrected unsupported alternate attribution in Shimon narrative, clause scope, rejected milk derivations, and ancient physiological framing.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "historical physiology framing",
+          "status": "note-not-correction",
+          "proposedNote": "Present these competing ancient explanations as textual views in the argument, not as modern medical or physiological findings.",
+          "heSha256": "77d2ed039591b7762e192f0c63dc07187adfe8b75a5afbdbc66a05d12d9e2910",
+          "enSha256": "c2b0be71d9937bd337062e2fe100ffe9a74e2524b6ed56d5a182a610066aee77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "citation variance",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned Vilna source cites Exodus 3:8 while the comparative English cites 3:17; the phrase appears in both. Retain the source's citation.",
+          "heSha256": "94cc714ea65540a45bfa8788ebff92f85a97ba2d209ac6a164e7ff08bb50995b",
+          "enSha256": "ff85a79f00e5d2dc8de517fce9dea2db5e0f865dd661785733ab91c3379bb8a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "order mismatch",
+          "status": "draft-correction",
+          "proposedNote": "The listed Hebrew order is shafan (rock badger), arnevet (hare), then hazir (swine); preserve it.",
+          "heSha256": "3a37fa303a2c9b9b58b0d09f484d21f5ae958e5cae3a5016d7206aec3c04e917",
+          "enSha256": "0a2f5156c7eed9cc91708a81c7546868854cc4f3bdc7c97151b077c9b832ca9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77589d37792daf9f4eca96163276ec5c799720d0abf4e1de5df0258e145f8939",
+      "proposedDraftSha256": "240cee97b4e39d1a7402e6e9cc58c778a3f015c03b1fd4d537bdfe9362a376c5",
+      "textHash": "3bc868d8",
+      "reconstructedSourceSha256": "cdfb1482a07be5f6a579218ec48acd5f6a310c57b5f85351815ca7344a53a380",
+      "words": 476,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 24 pairs and 22 ranges, separated preliminary proofs from explicit resolution; historical food and physiology material presented as legal-text discussion.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "formatting",
+          "status": "draft-correction",
+          "proposedNote": "Remove the unmatched inner opening quotation mark around the biblical list.",
+          "heSha256": "f41771d83a09f9330955b4c0206306381b85730b882379e19b7bee4d1096589f",
+          "enSha256": "73a7c196dc03e3de5ba490b92a093ab177b87b6c4f51e144c0dd90ad83d34eb7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical zoological framing",
+          "status": "note-not-correction",
+          "proposedNote": "Tereifa is a classical legal classification; do not treat the witness's survival-time explanatory gloss as universal modern veterinary prognosis.",
+          "heSha256": "5b897d692e429c89f7f6d283ca3645204987d186862e510db75c102f1eddda17",
+          "enSha256": "82acbcbfed42c473439a75e62351ff3ae1067705816f3590ba78b0de1e40021c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6253734dd583cb208a06efecfa5d02af3b956175812f0934dba1769bea0c4615",
+      "proposedDraftSha256": "c6fb1084512de62874cca8f287471af9e7493a7dac71b9aed2c4c40399508e71",
+      "textHash": "e860a300",
+      "reconstructedSourceSha256": "d12dc975681d4dd82c6c22fc3c84e4c959927c9bc2f31decea6cf660b2370e68",
+      "words": 367,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs checked; separated two transmissions of fluid classification, historical therapeutic claim from advice, honey dispute and ritual food-susceptibility rules, three fish readings and Rav Ashi's alternative.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical medical claim",
+          "status": "note-not-correction",
+          "proposedNote": "Treat the reference to ancient medicinal usage as the stated background of the legal dilemma, not a verified treatment or advice.",
+          "heSha256": "5b7ce887a19c5a48bdbe86e311b7488e6ffe7f5628fd248e04dfaffaab0dcf68",
+          "enSha256": "79263f2a16260146db614aae2587c8427f1f8d5b6979bec55106a081ed18654a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "historical natural-history framing",
+          "status": "note-not-correction",
+          "proposedNote": "The reproductive generalizations and egg-laying bat claim are historical assertions in the baraita. Preserve the text while clearly distinguishing them from modern biology.",
+          "heSha256": "936d3fdf8bcf68d73bc14024f83b27468121708dd477031c468c62eaffebf312",
+          "enSha256": "15a4879dafb62f840eba404aef8c5505c615bad6584848d80da519b47cd7806e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "61a1e0b2cfccaeed54ba4c57baa5623ae1d36ae89edbc5fd0ff8b0460ef5e5ed",
+      "proposedDraftSha256": "b9a7dcccfc0b591a6173b9bab1bc0efcf43bead20b000638662a19301f293f1b",
+      "textHash": "62044be9",
+      "reconstructedSourceSha256": "fe10ee03a26df52a4db68ee57171b3574699f7db2ffdfdc34cff3a77dd8e8fc4",
+      "words": 374,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 17 aligned segments and 21 ranges; distinguish source's initial/revised categories, festival legal inference, aggadic explanation, and numerical textual comparisons from scientific claims.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "species uncertainty",
+          "status": "note-not-correction",
+          "proposedNote": "Preserve the transliterated ancient term dulfanin and Rav Yehuda's ‘sons of the sea’; do not assert a precise modern taxonomic identification solely from this phrase.",
+          "heSha256": "a91fae203f36b31509a282beb3b3b35e2721bc4cd1f690553349c7c2bd193e12",
+          "enSha256": "837890add4bf53a2c344ca24ea792e170bd326219972f48124731a252dbc0055",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical biology framing",
+          "status": "note-not-correction",
+          "proposedNote": "The numerical intervals are ancient baraita claims compared with tree development, not empirical modern animal-care or botany data.",
+          "heSha256": "4e84ff36602220e20585bb6ee06ad6af9a19be1d9bf932c973072a97d6d80345",
+          "enSha256": "ed730a12a7ebbf448165f5cac222bf135da8b9f83c6ab1274525715c15d1ac91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical biology framing",
+          "status": "note-not-correction",
+          "proposedNote": "The carob and snake/viper intervals are the baraita's historical claims, not established modern biological facts.",
+          "heSha256": "2fa88f24aea2bd671438c3875c5525cca259c0c04bc880d058daf59338ae142f",
+          "enSha256": "df1e938f04537f2ae615226ed9a317ab0f4a23dba1c93665dab301499465f9bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81766b7e9eb1592aa059809d1557c3cabd8e5aa46e45d3e19ca0de327fb20357",
+      "proposedDraftSha256": "65619cde517a6f8467b2e576b3595592a75a162c99ed88112eec342cc9c4714f",
+      "textHash": "0777d37e",
+      "reconstructedSourceSha256": "bb6a5d9943b360306a4013f63820d4489c465ad8e1aa998bfd3faec39c5fc922",
+      "words": 520,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs read; preserve narrative voices, aggadic nature, and question/answer logic without presenting the story's harmful acts as instructions.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "aggadic framing",
+          "status": "note-not-correction",
+          "proposedNote": "The mule anecdote is explicitly presented as a deliberately impossible tale. Do not extrapolate it as a categorical modern biological statement.",
+          "heSha256": "57ad51223c70a9e4543c1acdce571c420239f63110f23767ececca8c670527ad",
+          "enSha256": "11c40a55a3fa97c04b3877e9fc07ed553efc99120b53ae42425bdaad900f8d74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92acecd102b64e058571460b2d5934ee696286b8e9c179832bdd8eae30cf3358",
+      "proposedDraftSha256": "b1e5d767cea9501518ce112966c657c41ab95fa8de4bb3ea4051bb1fb2127d30",
+      "textHash": "642aaea9",
+      "reconstructedSourceSha256": "68b3c265c9dab46fb9d17b1b1750380cb61cd6ba5cc530160b94451635ffd057",
+      "words": 281,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 paired segments checked, narrative framing, certainty vs doubt across delivery cases, two transmissions regarding simultaneous emergence, and conclusive refutation clearly distinguished.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "citation variance",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned Vilna has Exodus 13:13 whereas the witness references the identical-theme Exodus 34:20, corresponding to the quoted wording. Retain both as evidence rather than silently rebasing.",
+          "heSha256": "9608afc4f95f2244c0e413dcab552a7e8634154817775aa33b441d72f277d1bc",
+          "enSha256": "c058e280fcec8d516b44a6ba9011c72c8055ecf8e5c135567cda5aecb686343a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b8ea218c6479fd0b55970d320943337d310b04ea8d3da5f5f5465abb764f87c",
+      "proposedDraftSha256": "e188629fb7d9429b9c78dc9fdb27ab1382bc1eab15ad930f94294b94a2ccb068",
+      "textHash": "71463ee2",
+      "reconstructedSourceSha256": "371f7e88ce65d24fbbacc8b6a640bf6c3b0f198c8ca3c0819e794bd95d2b9711",
+      "words": 429,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs read; the two opposing Ulla arguments and counterexamples, joint-ownership derivation, unresolved possessives issue, and historical ritual categorization distinguished.",
+      "translationIssues": [
+        {
+          "index": 17,
+          "category": "word substitution error",
+          "status": "draft-correction",
+          "proposedNote": "The witness says ‘flock and donkey’ when the argument refers to the two written terms שורך וצאנך. Read ‘ox and flock’ in the proposed shorter wording.",
+          "heSha256": "e168e3e285f8c3dfea88ef3a406f9692dfae406f667ddee53bfa9dd67ef4a751",
+          "enSha256": "4be4b970c762d39b10360bba8900354978acc758917dd99cb1cf206488eac0f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
