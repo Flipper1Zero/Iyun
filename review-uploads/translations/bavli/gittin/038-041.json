@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33db133dff3fdf70ba3d6005fd18d922c9460fca9b2e93ea69653666611305d3",
+      "proposedDraftSha256": "404456dad1dd36d9ae61fa81469b1e0d31717c65525e48969a8669dc73c10ad8",
+      "textHash": "8efa2c05",
+      "reconstructedSourceSha256": "f07f9cc615ec45587d2eabbebd3bec1c7596fd273170e4081a1d5c067936335a",
+      "words": 416,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: labor claims vs personal ownership, captivity derivations, escape, conflicting rulings, two redemption narratives and the Pumbedita case.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "עבד איש ולא עבד אשה",
+          "before": "Does this apply only to a slave who is a man, and not to a woman slave?",
+          "after": "Does the phrase mean the slave of a male owner but not the slave of a female owner?",
+          "heSha256": "0aae9f44cff007068cf2f538d22569e03bc0f63b64afb62540501c6f0d2c0d0d",
+          "enSha256": "cd5c29d8b9b9ab150599849def38d895c85bfd178a850f96a04925f1c29df461",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חביבה להן בהמתן",
+          "proposedNote": "The passage preserves an ancient polemical generalization, not a factual description of non-Jewish people.",
+          "heSha256": "dcb1bbc1d83efbc562756c8c9a83d9b7c7394edc9e17ca9a2e1b753899896e9d",
+          "enSha256": "990be6d212e32f0a4d0a4f54c21b75260d4b88c156cd83d9ac6804b14edef351",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "agency",
+          "heAnchor": "דקא מעבדי בה אינשי איסורא",
+          "before": "which would ensure that she would cease her promiscuous behavior",
+          "after": "which Abaye regarded as a way of addressing the prohibited acts committed by others",
+          "heSha256": "de9964cd96b26d7613c5ed829da32a6365f1098a42dcf7a828880c5c6ce1fe1f",
+          "enSha256": "75dd86a2f94a47c5594deeadfbd9fd57242d0d37e2308fb64cb233f656b25741",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "93bee8d792e5be3ebbccaeaf172648df1ff39f294a1b51407a5227d0fcaf535c",
+      "proposedDraftSha256": "ef8496aba2edd99b2bf8b2d3ef91c5df4f99f03ee7d9678422877d7b2f27c65c",
+      "textHash": "8e69b68a",
+      "reconstructedSourceSha256": "3c2485735cef1c931fdefedb8839b3f3a274bac99aafd0c9aba30e75789e99cd",
+      "words": 326,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: half-free woman, competing readings of service verse, minyan exception, household admonition, consecration and objections.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אפשר דמיחד לה",
+          "proposedNote": "This ancient treatment of enslaved women is not permission to impose marriage or deny consent or safety today.",
+          "heSha256": "4681548f416ab86db1433d2939447075b777b77e682da0290652d89722c93102",
+          "enSha256": "9e23f7f5a7c6bdd80bbb30737bd931e2f966b280acaf6be80c36439bd558817a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם בהם תעבודו",
+          "proposedNote": "This is Shmuel’s interpretation; the passage then preserves Rabbi Yishmael’s opposing reading and the mitzvah exception.",
+          "heSha256": "7dc0236c174ea6ad09999a5e57f33cc47042f9f452f6035e9ab7b2037c6ba865",
+          "enSha256": "83ec84e52f20e90186a45d2cb8f34236e1942db0766807f32a9ad7bfef42fe8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אחד זה ואחד זה",
+          "proposedNote": "Rav’s requirement for a release document contrasts with Shmuel’s view on the preceding page.",
+          "heSha256": "1d869bf2419c0609070c488e27d5dd891651565309a9c5e516e54eecdef2ff3e",
+          "enSha256": "1447f9465261f5ebd83c0cad66527c810b1485ccd5cfd730c0e6b1e81b2a4235",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c0999945597f9fddcddb52bfb6a161a183bf260576b9753cade0a16041c59f3",
+      "proposedDraftSha256": "148d1aac6b3873fdfc986753f6ea1a0e875c8c04d19b3e289bcfc7df3231c32f",
+      "textHash": "fd957f0f",
+      "reconstructedSourceSha256": "776b8288c9743f8e1ec3078ef3a751b2f1e8b3202632dd35a2f5a4cfd71b91a1",
+      "words": 404,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: consecration interpretation, detached hair/grapes analogy, two reports of Rabbi Yohanan, heirless estate, death analogy and unresolved challenge.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא קדוש",
+          "proposedNote": "The land-versus-movable distinction is an intermediate explanation that is revised in the next exchange.",
+          "heSha256": "6c65ae75d1a8b5ce17d3372f79a57cfb36d73d5fbdcdcd0b72dec0d102e6fca3",
+          "enSha256": "59949dab170ed3bccb43e18158c9121bff55c32daa61b4dcec8d9a2082a441ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטנים כל המחזיק בהן זכה בהן",
+          "proposedNote": "The competing rulings concern an ancient slaveholding estate and cannot justify ownership of children or any other human being.",
+          "heSha256": "0ff1a476e6a9fbe04418d9add61ae0623d615d47a668dc44aac55c319e0df960",
+          "enSha256": "f9c5a15ab25cfaf578252ff0737b36f0d477acfc00c579cd13123e6c814f1274",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאמימר קשיא",
+          "proposedNote": "The analogy is challenged by Ameimar’s rule; the passage marks the difficulty without settling it here.",
+          "heSha256": "8ec95364b54effc9524b21ee42472daac85b0ea851b88b855e03a5e95c462684",
+          "enSha256": "70344a9305140f0c1dacbb88f2b8400e7ace5ca1c3cf57a19e09840720eedc8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "87b69657a74b397b45c4fd35e9b5b3f34403bc85ce2318ddc0ba64b8c3543d70",
+      "proposedDraftSha256": "14d5f5e0ae8c59dfae9b5bb5ed5a8ce1a992cbe8ca496d3467a4549a39d4ee7f",
+      "textHash": "6c4d8197",
+      "reconstructedSourceSha256": "4eb5621074ef5086fb0806adcc249a8cf1d058c839072ad234d132cf2a581732",
+      "words": 447,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: competing explicit reports, two analogical inferences, modes of release, competing rulings and the hat incident.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "או בכסף או בשטר",
+          "before": "by paying money in addition to receiving a bill of manumission",
+          "after": "by monetary redemption as an alternative to a deed of release",
+          "heSha256": "aeab9df60942466cc67eace82b860281450ddbdcef1475533fa5c74b12de0ea5",
+          "enSha256": "0ffb7552bc82516ef67debf99f72567c48d5f91ac8b3c65d5277d32718ac040e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "והפדה לא נפדתה",
+          "before": "emancipation of a Hebrew maidservant",
+          "after": "emancipation of the maidservant referred to in the verse",
+          "heSha256": "07a15bbad24bdb5bde41f3f4f0d543aeeddae39e3f2fabba5d2113e98c5b9eea",
+          "enSha256": "aafd16ba4aec53da020dd24ff73e67b55f05d4270efb54c6f694073b41ced6fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא היא",
+          "proposedNote": "The hat incident does not prove the rule favoring Rabbi Shimon; the explanation rests on the defective form of exchange.",
+          "heSha256": "bcc471f35f1eb5a094a8058927f3abc806ef35025ef6ec47dd3ae0468a1986da",
+          "enSha256": "3192a1afa810a048bec82d00dae1661c7de6096462c08d83f6887e987af3494d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "01c31864b4e92d9358f77b123980a7c3ed0286c9f9a47ffcf5feb64fd16b3f7c",
+      "proposedDraftSha256": "e7f967a329e38c73156aac3701c8b1824046a83d6b342ccedae433ee39ff59da",
+      "textHash": "ad3c3863",
+      "reconstructedSourceSha256": "d1c7894f57f62807dfa7927ed56ef3c1ef4f8b795d277285598b1c1d772b716d",
+      "words": 421,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: evidence of prior emancipation, testamentary reports, Ameimar variants, Ravina’s ruling and manipulated partial release case.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אחד זה ואחד זה",
+          "before": "one who betroths his slave",
+          "after": "one who consecrates his slave",
+          "heSha256": "ee9ec5d403c89aa43303f2bbfd827509e50ff9273b823c92bed7fa71e7cc63cc",
+          "enSha256": "7f11fd7a8e8fe26d15ee99eabdd8d9c53f8206bf4a6a61cef238775e35488e3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אבני מרוותא קמאי",
+          "before": "the original masters can write a bill of manumission",
+          "after": "the descendants of the original masters can provide release documents",
+          "heSha256": "d8630ab9502d52230f6e972f9983f0827c1440afdc502edb70e153c33722f8ff",
+          "enSha256": "8a1b658be0749b5046fffc2ced281539384119e67e1b5843d0627d014dd57fc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יעשה לה קורת רוח",
+          "proposedNote": "The alternate report concerns fulfilling the deceased person’s instruction to satisfy her, rather than necessarily a direct order of emancipation.",
+          "heSha256": "e26bffec241e48b13a3ee57b238bca0a33d1b74c2fc5f2789b28d05820011e40",
+          "enSha256": "2aef7b331f9dbe552a56127de49f9773d84d69b9c4d7965ec0151b6a52e92861",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "95498315d93fc0a22ec4aea1923c288026033160b622da798e8d42f98f060ede",
+      "proposedDraftSha256": "02355ed439be9e2d581add862ccfba297ec61254c22603196fdde410934844ec",
+      "textHash": "d731e7aa",
+      "reconstructedSourceSha256": "b88358793cec22f07ac1e6b5e519b87d14f4c0f06d1ddc9019c279d8636a9070",
+      "words": 224,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: conclusion of prior narrative, release and gift formulas, litigant admission, produce dispute and lien case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי אומר קנה",
+          "proposedNote": "Rabbi Yehuda HaNasi is named in the emancipation formula; Rabbi Meir is named in the analogous field-gift dispute.",
+          "heSha256": "1d6dbe57eb786155270da0e9e843e97e788cac31d17fa1cddf96f6f1e10a013d",
+          "enSha256": "5a06116da11d006bd3522ebc9c4e14391becb9cfd9b269af205319d6afb66197",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "certainty",
+          "heEvidence": "חיישינן שמא זיכה",
+          "proposedNote": "The source expresses concern that an acquisition occurred indirectly, not direct proof of the recipient’s actual knowledge.",
+          "heSha256": "33718ab809ef31de50cf9c8be0ead377b8eeb801d93a8ccec2c4ada5bc48a913",
+          "enSha256": "2096376be9ed6d9d2d68be33e4c299abedc4608a2500a721b6f211bda4651658",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "אינו כותב אלא משחרר",
+          "proposedNote": "The following side identifies the party charged with payment under the competing explanations; the abbreviated Mishnah should not be read as saying the freed person emancipates someone.",
+          "heSha256": "100b06eca0aecdf9af585fd01bfd2f29a1c4bf1a075cf6d6e6a110c7c87f78c4",
+          "enSha256": "de30ca7f4faf54dfbc6d07c3f3c5c86d23eb4c8a9c51f8e102751dd46646b9c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0704e9dc99a52b77bc8de0c8d6e57db3cec34ef78302c0aca76054aa9dd01c13",
+      "proposedDraftSha256": "8bc468397ba62f8ea29b1aae69ad09e5658e55210b40bad233b05de1bb9e146b",
+      "textHash": "7ef738f8",
+      "reconstructedSourceSha256": "204533f7a2072821dc9a22b58f2598a51292a96e8fd5185599d7e5f0c5cceb62",
+      "words": 265,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: competing lien interpretations, different compensation theories, designated field, special collection clause, half-free Mishnah.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין העבד חייב כלום במצות",
+          "proposedNote": "This means no additional obligations resulting from the creditor’s purported release, rather than no religious obligations in any situation.",
+          "heSha256": "ccd09d74c6db9b51d31ed469a0f4d280104afa573486b91c7900dafe2cf7bc7f",
+          "enSha256": "6aea4c35deb8c54d015d418ad5299b0029efa5059f4f0cbd5d8697c6ea2315e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שני רבו קרית ליה",
+          "before": "the term employed in the mishna to describe the one who emancipated the slave",
+          "after": "the term used in the Mishnah for the party whom the court compels to grant release",
+          "heSha256": "ac9eb328eb2a854f83ddc80b65ba26ed79edf5c1b2c2987985e769a094a0c1be",
+          "enSha256": "76186dbcae9ab91d3bcf411136de74743ee174e5a21f80e33604304fbcef2e9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אשה אינה גובה משאר נכסים",
+          "proposedNote": "The explanation preserves her claim to the designated field, rather than leaving her without a remedy.",
+          "heSha256": "3e2d91fba2f401140fa5b52ffd7eb1faa8fa3c8bc3bdb91cb54a9398da1d5d2e",
+          "enSha256": "a3446eccae834968b29ebdcf16f42d67600319194c13830458140dae5ce481ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8db240f41a1b2822981e43cd6603dfdb3e596ef1efd478e730acee6c9d7ad54e",
+      "proposedDraftSha256": "747dd8fe75b58593362ab542d67e0676521f97c4e3bd2e7318cf767660048247",
+      "textHash": "6aac0739",
+      "reconstructedSourceSha256": "42668fc6a21fa4df3647641fb5ff7c8458c0cc1267fbe99123dac8e566527d20",
+      "words": 365,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: half-free remedy, competing derivations, refutation, residual money question, extended baraita, attribution and Mishnah challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כופין את רבו",
+          "proposedNote": "The ancient legal remedy concerns ending partial enslavement, not an authorization to impose marriage or reproductive choices.",
+          "heSha256": "965f172ed8acfca811506cedf6f394e23200c090767b728633f0e287b572e022",
+          "enSha256": "2793f237c60144ca40b30a12cd9fff88cd0e7adf4d668776f7da16b2457482ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "אבל בכסף לא פליגי",
+          "before": "the baraita gives no indication that the Rabbis would hold that the slave can be half-redeemed with money",
+          "after": "the proposed reading of the baraita implies that even the Rabbis accept partial monetary redemption",
+          "heSha256": "a806b7d6befdb7a5f6bccbfbc18b649d345b47a2381589a804390e89629325c9",
+          "enSha256": "170382939a62e28926c348ddb14cc95e8f9f445873848da2889a01eec045afd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רב אשי אמר רבי היא",
+          "proposedNote": "Rav Ashi gives a different attribution of the baraita from Rabba’s split reading.",
+          "heSha256": "929df25b495f0025546eb5ba24c09b5fe594731f0a9c3273b1febb4b0e5d418f",
+          "enSha256": "da5949571539f3fa0c036a6e92aed83d5c3f7e0f9d286b187ef493b01d57ad13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
