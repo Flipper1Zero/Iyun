@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "102a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0692a4902d2903d1c579908b449fd0be72750f9b3e7f087c68a3333ae4e438c",
+      "proposedDraftSha256": "76dda64e103f1bffd0ce3da5de75c61f10947bb9b496dac5d4e4316a6903aa94",
+      "textHash": "006de8c6",
+      "reconstructedSourceSha256": "500c5a7d8aba1c1012e072e0643de1f3aa9370f450e13531882c4fb223358e05",
+      "words": 542,
+      "rangeCount": 60,
+      "oldRangeCount": 58,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: Miriam and Moses’ priesthood, opposing biblical interpretations, kingship and inheritance, three inclusive verses and unfinished Rav Ashi response.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "שאני מראות נגעים",
+          "before": "examination of shades of leprous marks",
+          "after": "examination of ritual marks of tzara’at",
+          "heSha256": "ccc2e90bdce734d29b2e5d5e0296f721fe09bdfb5cb3b7b0c8a8e383f5817ccb",
+          "enSha256": "8d16d442ca13c82585b7cd8c8a68574273c88d86710e34887b46079f178298b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "ויצא מעם פרעה בחרי אף",
+          "proposedNote": "The cited clause is Exodus 11:8; the Gemara supplies an interpretive narrative beyond the plain verse.",
+          "heSha256": "d4ffe0bf6d618dfcaad3e9429f0bf4695e4d9f3b8fef50b9b5606052da789d5f",
+          "enSha256": "81d9489bdfc81da4e33337b3b45bbbf54cd695cdd5f5435b07a8525a86c5261d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "לעולם לא תיפוך",
+          "proposedNote": "Rav Ashi’s justification follows on 102b; retain both competing readings.",
+          "heSha256": "e6c63827bf4b2fa4963757e295c9af2dbd4f249c5c69ec76744e4f604c12831a",
+          "enSha256": "c675795c1d175af8322e926742a45a786e1d1a32abb29689f25eb8bdb36b6cc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "102b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af12d0425e19b3c53b6d8f1ebfe3dca1b060afbe4c8602ca9a7c539c02b2fff5",
+      "proposedDraftSha256": "c0b79a1c156e7ea75584398e18126a9c32d11f8ba032649e6409aec25175391d",
+      "textHash": "a594c5be",
+      "reconstructedSourceSha256": "8713aa583ea73d740f243d14e783d2988c969d3d2c7b036bc72e55213d95070e",
+      "words": 471,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs: temporary impairment comparison, rule and inverse distinction, unresolved Abba Shaul issue, three dialogue proofs, rejected firstborn extension.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "טמא לא קתני",
+          "proposedNote": "The final reading does not imply its converse; avoid claiming that every priest fit to serve receives an allocation.",
+          "heSha256": "afa809f856f8699cbd45050ccaf1e930153c7203203ffea57ee63e97f1e3ca90",
+          "enSha256": "038fc4ff681ea93461e7067d30a5e704bf08c98a874a84cee84f6a6e98cd7d78",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Whether purity must be uninterrupted between the two service times remains unresolved.",
+          "heSha256": "3aad7c2cf7c7cd9126d1b23b9caa46dda292997a6da3dfddf3a8cc17d361eb4a",
+          "enSha256": "8db9a93003593ec0cdb876e5dffd6392708520dce93f86bd694146c20f822479",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשיי ועבדיי",
+          "proposedNote": "The historical household eligibility categories are used in a comparative legal argument, not to endorse enslavement.",
+          "heSha256": "fbaf08e02b3ee048351632a6eb572590b2bc2ad7fbabcde94c14ec3c1c45262f",
+          "enSha256": "fcc421df30b1ab823a22a337fba61eca6b2aa75526d04978c699a12f696d1549",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c156e7bfe0bca928f12a163e7df7066f0b03842b0a17614dc65d93489c64eced",
+      "proposedDraftSha256": "c7b14a37cc50c36426488747c61051b314e5572c668d0005f2fe68a808d2521d",
+      "textHash": "b3c4de6a",
+      "reconstructedSourceSha256": "88fe3a29508b891378980f4103763d557f226155815c03b85846c16f04cb9f8a",
+      "words": 384,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: hide allocation, alternative exclusions, Rabbi Yehuda retraction, Temple maintenance property, restricted convert case and inclusion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פרט לעולת גרים",
+          "proposedNote": "This initially broad wording is subsequently restricted to an ownerless offering after a convert’s death; do not present it as a general exclusion.",
+          "heSha256": "b4185536ef9fd8c87677152643c0605509489c567d4764e118228cca32c84fcd",
+          "enSha256": "8cd95bf8b3f772a56ae20544f4089803c95421b430e88fe24426bbcb237a17cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי נחמיה ואמרי לה ר״ש",
+          "proposedNote": "Preserve both transmitted attributions of the objection to Rabbi Yehuda.",
+          "heSha256": "2733ecb7bdb65638bc9ae0620861870a8a288cd20150e512a37eb863fefc4173",
+          "enSha256": "b75bd33897d05df3d54ce709a5b9d6693da2614b3fa9d3044996d311d511e0c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עולת גרים נשים ועבדים",
+          "proposedNote": "The baraita explicitly includes these historical categories within the offering-hide rule; not an endorsement of slavery.",
+          "heSha256": "e4eb4b2826e1b2e21dab362a834c5d66925e83c2318053b0ceb9d12c2fb55eb4",
+          "enSha256": "d3f4702eab03c19a53f1ec4933d50a22ea67e8846455f3dfeb9c0c6d5fea5634",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "103b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "61879cea43a79c948b082c6f9ce0caa0aea7c8e2b97b6be339d7402b22667364",
+      "proposedDraftSha256": "15118c9f3fac39df30e382e3ddb3eec93d16b2a20b62df1ce4413ce9207c179e",
+      "textHash": "d907fd1c",
+      "reconstructedSourceSha256": "9d024da966c43df9da48a00b80ca3d681e8a6d0703cfb086c43ffaedb329fb87",
+      "words": 409,
+      "rangeCount": 37,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: alternative hide derivations, allocation exclusions, competing accounts of disqualified offerings and opposing Mishnah reconciliations.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "wording",
+          "heAnchor": "אוכלין אותן ע״ג עורן",
+          "before": "if they do not want to use the hides, they may eat the offerings together with their hides",
+          "after": "if they do not choose to remove the hides, they may eat the flesh upon the hides",
+          "heSha256": "064370123754e8f2cebfb8d78bcea3ec9f8893c48b9fe3f3c7aeb9419e874f82",
+          "enSha256": "356686a6adcc0b77517482be9fb0a21007a2470b6746cea34101294ede732d38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין לא ראינו ראיה",
+          "proposedNote": "The Rabbis explicitly reject proof from mere non-observation; the tereifa classification is a historical ritual legal category.",
+          "heSha256": "3af6b3cdc31efdf5b345ea27ef96eca1de7e733974c6a44b22042adb2da2aa75",
+          "enSha256": "486354af5a639969e84dc94a2f8463727391677790ee44d1fa389c5eafc9777c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומודה רבי שאין הפשט קודם זריקה",
+          "proposedNote": "This is Abaye’s reconciliation; Rava’s alternative is introduced afterward.",
+          "heSha256": "6c344f67d3779118085e935a30287b6e9aa32a11a5c21bbbcc016b16c9bfacbe",
+          "enSha256": "36acaf494ed654a929751b4bf2b7eadf799bb1cda909722593ebd341a1850d83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3839d0feb87b164776581f70a86638d7d6983842913ddfc5c6dab870a59cd1c5",
+      "proposedDraftSha256": "9e4386390d78333cc29b3299efbc8bd9538a3ccec2a24deb03c30f082f550c7e",
+      "textHash": "62c8e7d4",
+      "reconstructedSourceSha256": "7b4dc93a7be579df900e62f27fc628559df0db5560580a3e774f15d03d20c9c7",
+      "words": 353,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: contrasting acceptance of hides, relationship to earlier tannaitic dispute, limits on Rabbi Hanina’s observation, final ruling and new Mishnah.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומודה רבי יהושע שאם זרק הורצה",
+          "proposedNote": "The precedent concerns acceptance after the service was performed, not initial permission.",
+          "heSha256": "29a4c6c4a8556a838391458ea34b2880505272ce9a894eeffd972ecd1d7bc168",
+          "enSha256": "ec739633862ff9cd104fc2c4f6f983bb6019e0f429447b6794cccd391a368ce6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הלכה כר״ע",
+          "proposedNote": "Rabbi Yohanan’s reported ruling is distinguished from the following explicit concluding ruling for the Rabbis.",
+          "heSha256": "69ff0fc7d3ba074c0c2ba5f11f7be82b7162af56b799da6a6dbe46dd8b3098ed",
+          "enSha256": "95f39c94c3bf774aa038f75768ea2d136981710d523a2a4906ac14d0af8d6bf2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(בשר בקבורה והעור בשריפה)",
+          "proposedNote": "The pinned version marks the disposal distinction parenthetically; comparative English states it explicitly.",
+          "heSha256": "0faf69652bbf18b9707cec50d3a3699dca99ab523916a801d0f44fa3289c09e6",
+          "enSha256": "97d24b5b72b2336cf373b00a76e8e167cb2c187bce1363fcf1d1f16294f6b4da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "104b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92f889fbe5f2c057f90492b02fc63ac50df31d66f1df329365fb62c9c0868d34",
+      "proposedDraftSha256": "ca9dfb1c2f13a22fab51c99cb609d66c127d7fe737fd9d8b6314b8be4753ddcf",
+      "textHash": "c744dee3",
+      "reconstructedSourceSha256": "03393c80eafdd9e5600392423a24685eb49eed295ab57c2807d743abfe961464",
+      "words": 413,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: carriers and burning distinction, three sites and variant report, unresolved delay and departure questions, corrected majority-case formulation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תני לוי",
+          "proposedNote": "Levi’s account differs from Rabba bar Avuh’s on which disqualifications belong to each location; preserve the competing reports.",
+          "heSha256": "d6fa18728d67fc86b9d73c43b42b946aba3f9e39a2c8443d23ff0bb59b76e461",
+          "enSha256": "c064bb3451b0e8731310378d5f5f5b3c840b3786ae10bda1538db1bcc0267c9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא פסול טומאה ופסול יציאה",
+          "proposedNote": "This proposed reading rejects the inference about delay; it does not settle either dilemma.",
+          "heSha256": "e9e36f38dcacaf1a0c8aa9d00c33966748624e2eff4964ec08354b96e760fbb4",
+          "enSha256": "b351825b9f2b54f7545387ea17cb849b207a4cc223c829f0bf1e43bcfb3acc9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שיצא רובו במיעוט אבר",
+          "proposedNote": "The initial case has a majority outside only when the minority of the limb contributes; the following revised half-body case reverses which part of the limb lies outside.",
+          "heSha256": "1dea43b31504eb5625d6d57ef7c0a2d6dbfa91b118cd834a06b6196c4f7ab974",
+          "enSha256": "491c4919639f74ffbb319350316a6e53cb762e53a7928a713ab89d75eb228eb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "105a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7f73f55c06575975c5815dc512a00b1960b725dd15065392a97f50447d74f9a",
+      "proposedDraftSha256": "60063e09fa68a703d9ecf21978e4c5ac843cc92d34363617ca5fa9a95718859b",
+      "textHash": "07edd569",
+      "reconstructedSourceSha256": "7e3278f5bcf03bbc09060e5950043fc1287c79ef347343aa0231bf092985e8b2",
+      "words": 316,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: unresolved majority and returned-offering questions, rejected proof, competing food impurity views, two different missing-action dilemmas.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "Both majority formulations remain open.",
+          "heSha256": "42549842200988ef7c2d171aa501586404a1448cb03764092f5829e60ab8046c",
+          "enSha256": "80a78dc5f3fb2d4e1781838ed4e84dc8780489ca81967a362c833b3fb769153a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "ואחר יבא אל המחנה",
+          "proposedNote": "The comparative witness cites Leviticus 16:28 in context; pinned inline citation is 14:8, which also contains related entry wording.",
+          "heSha256": "1dfdbc8bb7133bf70da022163974b506e243a900e5513af56c52089f336ca04c",
+          "enSha256": "f512228c1eac3b1a49c0cc9f10f18fbcb5566a59b39ab6df76e048a5652c6931",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "הכשר טומאה ממקום אחר",
+          "proposedNote": "The argument concerns the ancient legal category of ritual impurity, not physical contamination.",
+          "heSha256": "e6e3678480508349a2495b4584aedbdde1d5f86a1dc10810d03a455edabeec05",
+          "enSha256": "489182c397b95aa1b6af75b83c6bc9d659968560d0cdb2ea7953dfe7a56d56a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "105b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "778640899bfac7df71ecb3c756ce3628bb2eae83ebfd325c15e9cf23deee87ef",
+      "proposedDraftSha256": "7b8fc8b0208bed6a75bab5ce88d4bf4bb1fb34268e5e5a83df1ea3e7c3528c14",
+      "textHash": "6dbe68ea",
+      "reconstructedSourceSha256": "4331d5720bfac16f89bb6e2f76e5f937d01bb0f74cbf4cd268fea05769ba10fd",
+      "words": 323,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: reserved measures dispute, mixed tannaitic attribution, two impurity-count discussions, distinct departure requirements and incomplete verbal analogy.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רישא וסיפא רבי מאיר ומציעתא רבנן",
+          "proposedNote": "The final answer deliberately attributes the first and last clauses to Rabbi Meir and the middle clause to the Rabbis.",
+          "heSha256": "ffd007643f69c5204e41a838bf487d2dc1d240f1c9766ab7593813f4c0d8169a",
+          "enSha256": "ad67d6b97c853bcfe121d7ac6200965f3e75b541c1e39b5b8a79c71dd354782f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "בעא מיניה רבי זירא מרבי אמי",
+          "before": "Rabbi Zeira said to him:",
+          "after": "His interlocutor answered him:",
+          "heSha256": "0174ddde7b8f8823fe34382922d75e19d12a81df4c4dfe2241888fef0cbcc6aa",
+          "enSha256": "b8d518cfa673dfcf41fb876ba7589130b6c841765cfc9cdc3f30746a1cd21158",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "ומה להלן למזרחה של ירושלים",
+          "proposedNote": "The verbal analogy exchanges features between the two ritual categories; its second comparison continues on 106a.",
+          "heSha256": "504ce495e8d11cc41d02bbe56288ceb165239bde91f0622ab91959955ded19f0",
+          "enSha256": "3739b421140d7464aafa37541cc158283196a8fb57abbb148965553d0f61b286",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
