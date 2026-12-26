@@ -1,0 +1,426 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6926ee1e99ac2e8e932bacc8697ecb83b8003393f8c7d49319310f982a3da104",
+      "proposedDraftSha256": "777f59ffaebd51dacaab27408d5eda91fc34792078f17a64f7dc0a0516d9ee23",
+      "textHash": "659d7bc5",
+      "reconstructedSourceSha256": "be2a03349394e7934408bad9c06f6dab97aed7ef2b3857da81212ea2879cdb4b",
+      "words": 237,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: two legal transmissions, garment interpretation, attribution, disputed grooming, anecdote and two garment questions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The alternative transmission gives Torah-level liability according to a particular tanna; the prior version gave rabbinic discipline.",
+          "heSha256": "d03d3257d9f6a29d3c2a52b7608658518ce3f77cf7510c9a50a093c289901627",
+          "enSha256": "cc03f284956fcca407b13ef07915a15434b76b0601d7d0f59187c31c679b8b8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא יתקן איש בתיקוני אשה",
+          "proposedNote": "This is a historic interpretation of gendered dress and adornment, not a modern judgment about anyone’s identity.",
+          "heSha256": "1d23fabd13c7c99afd107c96bd87d02a1f74135a36a04f87d82501970e30ef2d",
+          "enSha256": "bd121f042da836e4385d542cb095f9d8f3d86a01b4c709a5d36bbd0098fd320a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולית הילכתא כוותיה",
+          "proposedNote": "The closing rejection concerns the alternate prayer-time ruling, not both versions indiscriminately.",
+          "heSha256": "c9dc3f7188877a62ddbfc007b70e8b91d6f79198784eef31cdd97ddea1502c39",
+          "enSha256": "35146f4e671f85cd323e538d735708e5a6b2736523f896455b7fba6d29dd91bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "73f02ea98d18aec9b2940232ce5579029415dfbbc480037ec251fd938de9438c",
+      "proposedDraftSha256": "a119f86d964998da291baecd0d09f053988abdff646f5f102f09faf737171260",
+      "textHash": "fdc8c853",
+      "reconstructedSourceSha256": "bdae409d719ba03196fe3b2e6a5c043fe269ef6ae63778d878552d6984ec05c9",
+      "words": 221,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: volunteer arrangement, Ben Zoma’s conditional gifts, staged offerings, pedagogical objection, dual uncertainties and timing.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קרבן טומאה בספק",
+          "proposedNote": "The volunteer’s start time differs according to the survivor’s original status; the first doubtful offering is not assigned to the volunteer if the survivor was pure.",
+          "heSha256": "1d8461d5c496ca60bdd6540450015f0495659da5532803dcf268853a625066ae",
+          "enSha256": "b72d71f3d9730d0d0210ec8de706b6b6854687a125a745b0f5f47c0daa37f0ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לחדד בה את התלמידים",
+          "proposedNote": "Shmuel explains Yehoshua’s objection as pedagogical, not an enforceable requirement.",
+          "heSha256": "7b427c03911103e9f978e1024142c0422d7f092f37f4ba7bac9f221fa72145e4",
+          "enSha256": "8d2055820482a2d9b1c54e4ec776cbf3189d29f2563e0820f1192c04e767eb09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בזמן שהוא ודאי",
+          "proposedNote": "The historical override depends on certainty; this is not practical medical guidance.",
+          "heSha256": "c94493a26ac7ce1fb82dbaad996a76e024a480f7c845f6608c2f09abd0aa3650",
+          "enSha256": "da83a199736ca62049c1f1f129912740ce58dd5ce1a35696b0bcf93a33e8c4be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb6303d4c33b58e7b729b1e65ffe4ab6bdc803fa4a15e4b045d7cb2c936faac4",
+      "proposedDraftSha256": "b82dd397ff23d06889d39eca2307331e6c9d2d7f2791777e932338e168de2a5e",
+      "textHash": "fa52883e",
+      "reconstructedSourceSha256": "5b876e78f68d6892922741da402a7caa362804a4113389d2019e504411b7fa2f",
+      "words": 171,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: short and annual terms, four distinct shaves, competing statuses, separate birds and animal offerings, Shimon’s stipulation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ועולה הויא נדבה",
+          "before": "bird burnt-offering that he brought in case he was an impure nazirite",
+          "after": "animal burnt-offering brought for the possible pure naziriteship",
+          "heSha256": "9251dee8e68be3acfbbbe54125de43abd9a169c42c860f000d8438602340e3a3",
+          "enSha256": "4e4f81cb51b0836394fb3f9b3f5bbd59cf0a7fe0054e1f71bf94a4fe65a2be2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי שמעון היא",
+          "proposedNote": "The conditional guilt-offering solution belongs specifically to Rabbi Shimon.",
+          "heSha256": "af9a46f328b727638e426abb57fb193d0c06f3177f4df3c1a6858184de6b4dee",
+          "enSha256": "ba003d7ddb7040a235385fe621dcbf3c6684568cb35a04334512bdb1e5add3ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ציפורין לא צריך",
+          "proposedNote": "The pair of metzora birds differs from the bird sin-offering that is still included in later cases.",
+          "heSha256": "22decf7f3fe4ad7a0c28a2c134148c622dde4a6de22fa0716651226101f218fb",
+          "enSha256": "a325248e6e2d696ac6b40ab6547d2ed930ed96e7a4c9535e9c70b93175fa6471",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "74f8345fa43286de0b840efb3cce235714b69630679fbed146e0cb8c7dfe5b83",
+      "proposedDraftSha256": "56330d11903e97bb3824da00eae8c7014eecc059d72b361e82203068dfd904c2",
+      "textHash": "6647f7fc",
+      "reconstructedSourceSha256": "aa57964725e3ed741847794d3fdd860d6c3aa777b1a4180ca76cb2e8d465c4be",
+      "words": 226,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: conditional gifts, three mixed certainty schedules, four student questions and distinct aims/ritual timing.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "וזה שאר קרבנו",
+          "before": "the guilt-offering and peace-offering",
+          "after": "the sin-offering and peace-offering",
+          "heSha256": "606fbaa348bb466249638278f2a468ea6cc9944eb267aaffd5b5d74f8125d261",
+          "enSha256": "77af00dd256d5a07cc43f2b60964c762f6a5da314d95a58ecd21bfd17cd710ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "לאחר שבעים וארבעה ימים",
+          "before": "observe a further thirty days for his naziriteship of purity",
+          "after": "complete a further seven-day impurity period and then thirty days of pure naziriteship",
+          "heSha256": "d2b693eea9d8b14448cad8861f257e93dbee8a7b736ad3ee8ee0c0c3fa4a34d0",
+          "enSha256": "6f2f3d0c5ab6bc8e094f7d305ec91eeed955811dd79b2fa3c65bab65319aebf4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נזיר להעביר ומצורע לגדל",
+          "proposedNote": "The initial distinction concerns a pure nazirite and first metzora shave; other pairings require the later timing argument.",
+          "heSha256": "5aae079b3d7c06ac927de5d6085030925f24dd770e569ed2cf45e33be46c6c04",
+          "enSha256": "c75a0e5df12c7b10ef6535931b35da6e09442e25e223b7c2397ee97d9bd065be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13a2439fd8ce5a13ddd85b5cadddfde88be4933d36f1fde579e08c1e9b4d4c15",
+      "proposedDraftSha256": "f1710e50d30d8f3412a30dda0f5d8450c1b2c363b610148fdf727ef2e9fc00f0",
+      "textHash": "e901e81e",
+      "reconstructedSourceSha256": "7767e0b6c3efdc6c8ebf0e401eaf58441be5e89444c9d1f20911778d296cc44c",
+      "words": 295,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: distinct shaving mitzvot, chapter closure, women and enslaved persons, inclusion, vows and valuations, rejected paternal explanations.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הוא כופה את עבדו ואינו כופה את אשתו",
+          "proposedNote": "The mishna’s historical institution of slavery and distinction of coercion versus annulment do not justify modern coercion.",
+          "heSha256": "fc6e4e6fc91a835d055dd3a5f32e2de2cdd044e458d32c90a85cf643ca1b643e",
+          "enSha256": "72ce9f584f30d2711326a6fcf4d451f5a3b852ed9c9485f5d642e58db40c76dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "קמשמע לן",
+          "before": "The verse from Leviticus is necessary",
+          "after": "The additional inclusion in Numbers 6:2 is necessary",
+          "heSha256": "f94c8c43ab09b36662ef6edb7db093d164ac4979eb6229dbe22e01f9bd6839de",
+          "enSha256": "827aa3b10d059c4b234b87560150fcd515b9627b41a3df8fef67f48c9f786f68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יצא עובד כוכבים שאין לו אב",
+          "before": "who does not have a father",
+          "after": "whom the proposed interpretation excludes from the particular legal category of fatherhood",
+          "heSha256": "d11bbb2c8eecd73ba528a0a28efd48840622a7e92086a5a43094d66fb2329efb",
+          "enSha256": "54fa127d84d773af986614945f8b18bdb0390c25e8fdb9d3d4c4f121acc1e87e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 61a g85–g88",
+        "source": "הדרן עלך שני נזירים",
+        "translationDraft": "We shall return to you, chapter Two Nazirites.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "5c7a6d46cbc9926ad7b136c759ecc9d79f2a156595b26bf4a338ace257ebb55a"
+      }
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c0853b4fc52f02ec59e3880816d732305da3f3793af8b2945d0d55b3ada4c10",
+      "proposedDraftSha256": "6374bfebbe513af4879faf51b5ae96e0526f0fb9bc650e8fac59531ba0206c17",
+      "textHash": "57cff714",
+      "reconstructedSourceSha256": "bb31eb0895390d029c84927ae5f9d7f65f1a57b206a05a1a2a3f211707967784",
+      "words": 241,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: ritual impurity eligibility, rejected inheritance link, valuation analogy, offerings, permanent vows, minor son and inherited funds proposals.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שאין לו טומאה",
+          "before": "who has no potential to become ritually impure",
+          "after": "who is outside the relevant framework of human corpse impurity",
+          "heSha256": "f9a8b6c183d1186f217c7370630c6d7802d7eb7251a9a003a8c4b5dfe40c3cd9",
+          "enSha256": "6577cbf8a8c0f547f6a489e97f79c9feda71f966ebc24b8ec4e1dd48519e8161",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי הכי עבדים נמי לא",
+          "proposedNote": "The inheritance proposal is challenged and displaced by Rava’s argument. It is not a general assertion about family relationships.",
+          "heSha256": "c3c400028e432fd90d272b5e21f7c16e9f03d15c8b2c1a0c1c4e605d2c747a0a",
+          "enSha256": "b9dbe252796729712e8e44293390aa71deb4692780ca39cc4dfe2ecf820a950e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הלכה היא בנזיר",
+          "proposedNote": "The father-son rule is treated as received law rather than as an instruction from the verse under discussion.",
+          "heSha256": "eec77747526da49f454d746c1b7be0af3d20cb027fc9373db72e219ee1724815",
+          "enSha256": "0dbdaac4c02ab261ce5c9cd25005759f403ad939038077ef23d58edcd7193fd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "209e2faf32b7716fe13aaf3f47ddb79640c985a2d52ab6950afd592c1526b89d",
+      "proposedDraftSha256": "747b5b305c2ffc522c2b3133cb665e3a2bcc1af8e74e0471fe1c7369ce31698f",
+      "textHash": "fdd67e26",
+      "reconstructedSourceSha256": "5c86b685b09fc8fe05d9a5984f395ea23802e9fb671b2dd2a94859ee9cb5a0b8",
+      "words": 264,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: inherited-offering rule, valuation inclusion, discerning minor proposals, adult comprehension, ambiguous words, Tarfon and vow dissolution.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איש איש לרבות",
+          "proposedNote": "The pinned offering citation is Leviticus 22:4; the comparative witness identifies the wording in 22:18.",
+          "heSha256": "3d2eb14e036a052eb47470b82b7ef239e9ba61c17cbe9680f3f3f59ff5a464a7",
+          "enSha256": "1045a2547e885b6ee0b30ae3cd2cd6206b883cfee995fd9c43c46ed35a591484",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תינוק בן חדש בר עירוכי",
+          "proposedNote": "The age threshold concerns being a subject of fixed valuation, not making one.",
+          "heSha256": "26ec92544600e52f021d2376ed15eec48b8051cc37942025560cfbe9de711b0d",
+          "enSha256": "13445867cc9d548e8ba2be1d0e630f59e3d8973c5249bce00356aa0f472631c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאביי ניחא אלא לרבא",
+          "proposedNote": "The ambiguous-intimation derivation is presented only as fitting Abaye; it is not accepted as Rava’s solution.",
+          "heSha256": "40c9547e3e23a4328997c703c88a73cda4a6c7b64381200dfe68d6c220f6675b",
+          "enSha256": "cbe9576f9682acacc92300e08579b0ea051b24a0a60b61bc7f55686b155d77e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "039a4f6a8557ecf5bfd6da0ac3bb13e298de5ee7b705841efad2b4aab2cf9df1",
+      "proposedDraftSha256": "144b6a944a74272f54aa896447864d35957ec2c6eaeedb12d01a4b432bde32c7",
+      "textHash": "da82b6a2",
+      "reconstructedSourceSha256": "7f7a5e166bde384889567a3ddea2199be964e08e3cf2ac14eff0a69d85ea4541",
+      "words": 252,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: permanent annulment versus compelled nonobservance, two rejected food examples, Abaye’s reading, oath limitations, historical escape case and Shmuel distinction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "יצא להרע לאחרים שאין הרשות בידו",
+          "before": "as these do not take effect at all",
+          "after": "where these interfere with obligations to the owner, as the following explanation specifies",
+          "heSha256": "a99831e9c6fdc85c798f5d5fdddb7a2243d9e59b72fee9771d0a23dd7e6ab0ee",
+          "enSha256": "87d94b53c053fd8de3e053e30ac3b96b8815ed2703552f3643e2488f225df129",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "המפקיר עבדו",
+          "before": "if a slave is free in practice, he no longer requires a bill of manumission but is automatically considered a freeman",
+          "after": "renunciation by the owner removes the requirement for a separate act of manumission, not mere physical escape",
+          "heSha256": "7ac45c31f1c3895437fd3e7b1ba2a6f3600f596d19e31cb0c58399491451877e",
+          "enSha256": "57d9a00030fdf8fb19d6d884d1daf29cfa112f526bf83d6bf2ffc8bfb40d8838",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ליהוי ליה צערא",
+          "proposedNote": "The historical text reports a coercive rationale within slavery, not a permissible modern means of controlling another person.",
+          "heSha256": "8a1b4cefdc82b0cf412ef379cb3159601d43a9a62c73a6d7fe60a4a6e9b9c349",
+          "enSha256": "6e65a9c85d6d3b0bea2da262100f4d3191fc7b3dbdd7f99924d66dde47ce7b68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
