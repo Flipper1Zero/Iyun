@@ -1,104 +1,135 @@
 {
   "dapim": {
     "54a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: a vow on vegetables permits gourds, but Rabbi Akiva forbids them.",
           "end": "m6",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The Rabbis cite an agent who reports finding only gourds when asked for vegetables. They take the distinction in his report as evidence that gourds are a separate category.",
           "end": "m23",
           "start": "m7"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Akiva takes the same example the other way: an agent would consider gourds but not legumes. The mishna then permits dry cowpea and forbids fresh cowpea under the vegetable vow.",
           "end": "m49",
           "start": "m24"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Citation of the mishna on the vow about vegetables and gourds.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "But how can a vow on vegetables include gourds, which are fruit?",
-          "end": "g8",
+          "en": "A vow against vegetables seems not to include gourds.",
+          "end": "g7",
           "start": "g4"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Ulla: the mishna concerns a vow on vegetables cooked in a pot, which includes gourds.",
+          "en": "Ulla specifies the formula pot-vegetables.",
           "end": "g13",
-          "start": "g9"
+          "start": "g8"
         },
         {
-          "cat": "question",
-          "en": "The Gemara considers vegetables eaten with food in the pot, then narrows Ulla's wording to vegetables actually cooked in it, before asking how the two sides differ.",
-          "end": "g26",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Could that formula refer just to vegetables used as accompaniments within the pot?",
+          "end": "g18",
           "start": "g14"
         },
         {
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Specify vegetables actually cooked in a pot.",
+          "end": "g23",
+          "start": "g19"
+        },
+        {
+          "arg": "a3",
+          "cat": "question",
+          "en": "What accounts for the remaining disagreement?",
+          "end": "g26",
+          "start": "g24"
+        },
+        {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbis hold items needing agent consultation are a different type; Akiva holds they are the same type.",
           "end": "g47",
           "start": "g27"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Abaye says Rabbi Akiva's inclusion is not certain enough to incur lashes if the vower eats gourds.",
           "end": "g56",
           "start": "g48"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Mishna on agents: a principal who misuses sacred property is liable only if the agent acted properly.",
           "end": "g69",
           "start": "g57"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Who is the tanna of the mishna that the Gemara is asking about?",
-          "end": "g74",
+          "en": "Which authority taught the misuse Mishnah?",
+          "end": "g71",
           "start": "g70"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Rav Hisda: the mishna does not follow Rabbi Akiva.",
-          "end": "g77",
-          "start": "g75"
+          "en": "Rav Hisda says it is not Rabbi Akiva.",
+          "end": "g78",
+          "start": "g72"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Mishna example: an agent who gives liver instead of meat is liable, not the principal.",
+          "en": "The Mishnah makes an agent who substituted meat for liver or the reverse liable.",
           "end": "g95",
-          "start": "g78"
+          "start": "g79"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "If it followed Akiva, his principle would make the principal liable, contradicting the mishna.",
-          "end": "g113",
+          "en": "If Akiva regards consultable substitutes as the same kind, the principal seems to be liable instead.",
+          "end": "g114",
           "start": "g96"
         },
         {
-          "cat": "answer",
-          "en": "Abaye allows the misuse mishna to follow Rabbi Akiva. The agent's obligation to ask about the substitution, despite its related category, explains why he departed from his assignment.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "Abaye nevertheless allows the Mishnah to accord with Rabbi Akiva; his rationale follows on 54b.",
           "end": "g120",
-          "start": "g114"
+          "start": "g115"
         }
       ],
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "c57f68e5",
-      "version": 2
+      "version": 4
     },
     "54b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "answer",
@@ -107,176 +138,212 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Who is the tanna who disagrees with Rabbi Akiva in this mishna?",
           "end": "g17",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It is Rabban Shimon ben Gamliel, per a baraita dispute.",
           "end": "g26",
           "start": "g18"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Baraita: vowing meat forbids birds, head, feet and organs, but not fish or grasshoppers.",
           "end": "g45",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel permits the listed cuts, organs and bird meat under a generic meat vow, certainly fish and grasshoppers. The ensuing comment on purchasing innards is narrower and should not reverse that enumerated ruling.",
           "end": "g85",
           "start": "g46"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the first tanna forbid bird meat but not fish, since both are consulted about?",
           "end": "g114",
           "start": "g86"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye's first proposed case is a person who recently let blood and would not consider fish. This explains expected substitutions in the historical discussion.",
           "end": "g122",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "If so, birds would also be forbidden, as Shmuel says bloodletting then bird meat harms.",
-          "end": "g139",
+          "en": "The objection cites Shmuel’s historical belief to argue that poultry would also be excluded from the bloodletting patient’s expected diet.",
+          "end": "g138",
           "start": "g123"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Baraitot: after bloodletting one may not eat fish, birds, or salted meat, nor milk or eggs.",
-          "end": "g171",
-          "start": "g140"
+          "en": "Two baraitot supply historical dietary restrictions in the setting of bloodletting.",
+          "end": "g169",
+          "start": "g139"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The historical premise allows thoroughly boiled poultry in that setting, keeping it a plausible alternative for the agent when fish is not.",
+          "en": "The historical discussion distinguishes poultry because it was thought to admit a different preparation.",
           "end": "g175",
-          "start": "g172"
+          "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye: the case is one whose eyes hurt, since fish harms eyes.",
           "end": "g184",
           "start": "g176"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "If so, he should eat fish, since fish is medicine for eyes.",
+          "en": "Would the eye ailment not instead favor fish under Shmuel’s historical account?",
           "end": "g188",
           "start": "g185"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Shmuel's acronym: nun, samekh, ayin means fish is a medicine for the eyes.",
-          "end": "g195",
+          "en": "Shmuel’s mnemonic links fish with a perceived benefit for the eyes.",
+          "end": "g197",
           "start": "g189"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The Gemara assigns Shmuel's contrasting fish statement to a later stage of eye illness. The distinction belongs to the ancient rationale for what the speaker would eat.",
+          "en": "The text assigns that statement to the later stage of the eye ailment.",
           "end": "g200",
-          "start": "g196"
+          "start": "g198"
         }
       ],
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "895f6ecd",
-      "version": 2
+      "version": 4
     },
     "55a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Meir's dagan includes produce piled after harvest, such as dry cowpeas, but excludes fruit of trees and vegetables. The Rabbis limit dagan to the five grains; the mishna distinguishes tevua from Rabbi Meir's broad dagan.",
           "end": "m36",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Is Meir saying grain means any produce harvested at once and piled?",
           "end": "g4",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rav Yosef objects from II Chronicles 31:5, that listing both dagan and all tevua is redundant.",
           "end": "g36",
           "start": "g5"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye: tevua includes fruits of trees and vegetables, which are not piled and so not dagan.",
           "end": "g42",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Meir's ruling is repeated: a vow on tevua forbids only the five species, not everything.",
           "end": "g49",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yohanan says all agree a tevua vow covers only the five species, per a baraita.",
           "end": "g74",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Isn't that obvious, since only those species are called tevua?",
           "end": "g76",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "It is needed to exclude the reading that tevua means any ground-grown item.",
           "end": "g87",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Yosef again objects from the verse on tevua of the field, which includes all crops.",
           "end": "g96",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rava distinguishes tevua alone, meaning the five grains, from tevua of the field, meaning field crops more broadly. The same range opens the bequest to Rava from the alalta of Nehar Panya.",
-          "end": "g122",
+          "en": "Rava distinguishes the unqualified tevua from the broader expression produce of the field.",
+          "end": "g103",
           "start": "g97"
         },
         {
-          "cat": "question",
-          "en": "How is the crop from the river fields named, what is alalta?",
-          "end": "g124",
-          "start": "g123"
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Mar Shmuel’s son directs payment of thirteen thousand dinars to Rava from the yield of Nehar Panya.",
+          "end": "g116",
+          "start": "g104"
         },
         {
+          "arg": "a3",
+          "cat": "question",
+          "en": "Rava asks Rav Yosef which kinds of yield are included in the term alalta.",
+          "end": "g124",
+          "start": "g117"
+        },
+        {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Yosef applies the tevua baraita to alalta and limits it to the five grains. Abaye challenges that equivalence immediately afterward.",
           "end": "g138",
           "start": "g125"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Abaye objects: tevua is limited to grain, but alalta means any crop.",
           "end": "g152",
           "start": "g139"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The messengers return the answer, and Rava's reaction is reported to Rav Yosef.",
           "end": "g155",
           "start": "g153"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rava: the alalta question was not a real dilemma for him, since it covers all items.",
           "end": "g165",
@@ -289,36 +356,42 @@
           "start": "g166"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The Sages report Rava's reaction to Rav Yosef, who grows angry.",
+          "en": "The Sages relay Rava’s response to Rav Yosef.",
           "end": "g194",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Yosef wonders why Rava sent a question he could answer himself.",
-          "end": "g201",
+          "en": "Rav Yosef becomes angry, asking why Rava sent a question if he did not need an answer.",
+          "end": "g206",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rava goes to appease Rav Yosef on Yom Kippur eve and finds him being served.",
+          "en": "Rava hears of this and comes on the eve of Yom Kippur.",
           "end": "g215",
-          "start": "g202"
+          "start": "g207"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rava takes the cup from the attendant and dilutes it himself. Rav Yosef recognizes his customary dilution and identifies him as Rava son of Rav Yosef bar Chama.",
           "end": "g256",
           "start": "g216"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Rav Yosef asks Rava to explain the verse on the wilderness journey, Mattana and Nahaliel and Bamot.",
           "end": "g276",
           "start": "g257"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rava connects the wilderness to humility and Torah granted as a gift, Mattana; divine inheritance, Nachaliel; and elevation, Bamot. Pride brings descent into a valley; returning to humility permits elevation.",
           "end": "g339",
@@ -328,9 +401,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "bd8a2ab1",
-      "version": 2
+      "version": 4
     },
     "55b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "proof",
@@ -339,78 +413,91 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Baraita on dagan, produce of the year, and growths of the year: which foods each vow forbids or permits.",
           "end": "g43",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Land produce in the vow excludes truffles and mushrooms, but the broader expression 'growths of the ground' includes both.",
           "end": "g61",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "The blessings mishna uses a category for food not growing from the ground, and a baraita applies its blessing to mushrooms and truffles. This appears inconsistent with calling them ground growths for vows.",
           "end": "g84",
           "start": "g62"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Abaye distinguishes where these foods grow from what the text considers their source of nourishment; the blessing is keyed to the latter category in the next answer.",
           "end": "g94",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the distinction matter, given the blessing for food not growing from the ground?",
           "end": "g102",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Emend the mishna to read: food that does not draw sustenance from the ground.",
           "end": "g109",
           "start": "g103"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna distinguishes garments from sackcloth, sheets and curtains, and fabric from fleece or bundled flax. Rabbi Yehuda interprets 'shall not go upon me' by whether discomfort came from wearing or carrying.",
           "end": "g155",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Baraita: a garment vow permits sackcloth, sheet, curtain but forbids belts, sashes, leather items and hats.",
+          "en": "The baraita excludes sackcloth, sheets and curtains from the generic garment term but includes the listed wearable articles, money belt, sash, footwear, trousers and hat.",
           "end": "g172",
           "start": "g156"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is iskurtei, the sekurtiyya mentioned in the baraita?",
           "end": "g174",
           "start": "g173"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabba bar Hana: it means a tanner's apron.",
           "end": "g181",
           "start": "g175"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The Shabbat baraita treats coarse coverings worn for rain as garments, unlike boxes, baskets or mats. The example of shepherds illustrates usual practice, not an exclusive permission.",
           "end": "g214",
           "start": "g182"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yehuda's rule: everything is determined by the one who vows, per the mishna.",
           "end": "g221",
           "start": "g215"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "For Rabbi Yehuda, wool already worn in discomfort points to a ban on wearing, while flax carried in discomfort points to a ban on carrying; each permits the other use.",
           "end": "g254",
@@ -420,35 +507,41 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "cde20f3e",
-      "version": 2
+      "version": 4
     },
     "56a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: a vow on a house permits the upper story per Rabbi Meir, but the Rabbis include it.",
           "end": "m17",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Who is the tanna who includes the gallery and upper story within the word house in leprosy laws?",
           "end": "g1",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "The verse in Leviticus 14:35 is cited, where the word house includes the gallery and upper story.",
           "end": "g12",
           "start": "g2"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rav Hisda: the tanna is Rabbi Meir, since otherwise the verse would be unnecessary.",
           "end": "g30",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Even the Rabbis may need an inclusion specific to tzaraat: 'a house of the land' could otherwise limit the rule to a level attached to the ground.",
           "end": "g56",
@@ -461,60 +554,70 @@
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Huna bar Chiyya cites Ulla about the unusual expression 'a house in my house.' The Gemara first takes aliyya literally as an upper story and tests which view would support that reading.",
           "end": "g86",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Could this be Rabbi Meir's view, that the upper story is not included?",
           "end": "g90",
           "start": "g87"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Rabbis can agree: here aliyya can mean the superior house, while an unspecified house can still be an upper story.",
           "end": "g97",
           "start": "g91"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Meir excludes dargash from a generic bed vow, and the Rabbis include it. A vow specifically naming dargash leaves an ordinary bed permitted on both views.",
           "end": "g115",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "What is a dargash?",
-          "end": "g118",
+          "en": "What object is called a dargash?",
+          "end": "g117",
           "start": "g116"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Ulla: a dargash is a bed of good fortune, used only as an omen, not for sleeping.",
+          "en": "Ulla identifies it as a luck-associated bed, not a sleeping bed; this definition is tested in what follows.",
           "end": "g121",
-          "start": "g119"
+          "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The Rabbis object: the king sits on a dargash only on the funeral day, which seems anomalous.",
           "end": "g148",
           "start": "g122"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "Ravina compares the king's exceptional use to the fixed meal of comfort: meat and wine normally are optional, yet they are specially provided on that day. This does not disprove Ulla's definition.",
           "end": "g170",
           "start": "g149"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A baraita on overturning beds: a mourner must overturn all beds, so the dargash should be overturned too.",
           "end": "g202",
           "start": "g171"
         },
         {
+          "arg": "a3",
           "cat": "defense",
           "en": "The Gemara dismisses the overturning objection; the analogous non-sleeping bed begins on 56b.",
           "end": "g205",
@@ -524,47 +627,55 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "3af94999",
-      "version": 2
+      "version": 4
     },
     "56b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "A baraita: a bed designated for vessels need not be overturned, so a bed of fortune likewise.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "If a dargash is a bed of fortune, the objection is that the baraita on Rabban Shimon ben Gamliel is difficult.",
           "end": "g19",
           "start": "g14"
         },
         {
-          "cat": "statement",
-          "en": "Rabban Shimon ben Gamliel: a mourner loosens the dargash loops so it collapses on its own.",
-          "end": "g30",
+          "arg": "a2",
+          "cat": "proof",
+          "en": "Rabban Shimon ben Gamliel describes a dargash with loops that can be loosened so its bedding collapses.",
+          "end": "g27",
           "start": "g20"
         },
         {
-          "cat": "question",
-          "en": "If a dargash is a bed of fortune, does it even have loops?",
+          "arg": "a2",
+          "cat": "attack",
+          "en": "Does a luck-associated ceremonial bed have such loops?",
           "end": "g36",
-          "start": "g31"
+          "start": "g28"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ravin reports asking Rav Tahalifa, a tanners' market frequenter, about the dargash.",
           "end": "g54",
           "start": "g37"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Ravin asks what a dargash is.",
           "end": "g56",
           "start": "g55"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rav Tahalifa: it is a leather bed.",
           "end": "g58",
@@ -577,114 +688,133 @@
           "start": "g59"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yirmeya first proposes that ordinary bed-straps overlay the frame, while dargash supports are fastened through it. The next source tests that distinction.",
           "end": "g75",
           "start": "g65"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "A mishna in Kelim on smoothing with fish skin seems to contradict this distinction.",
           "end": "g96",
           "start": "g76"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The corrected distinction is holes in an ordinary bedframe versus attached loops on a dargash. Loosening the latter appropriately collapses its bedding.",
           "end": "g108",
           "start": "g97"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yaakov bar Aha, citing Rabbi Yehuda HaNasi: a bed with protruding posts is stood on its side.",
           "end": "g119",
           "start": "g109"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yaakov bar Idi cites Rabbi Yehoshua ben Levi as ruling like Rabban Shimon ben Gamliel about releasing the dargash loops.",
           "end": "g130",
           "start": "g120"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A vow against the city excludes the outer Shabbat boundary but includes the close outskirts. A vow against a house bars only from the doorstop inward.",
           "end": "g150",
           "start": "g131"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "From where do we derive that the outskirts of a city are like the city itself?",
           "end": "g155",
           "start": "g151"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rabbi Yohanan cites Joshua 5:13, where Joshua is in Jericho, meaning its outskirts.",
           "end": "g167",
           "start": "g156"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "What does in Jericho mean?",
           "end": "g169",
           "start": "g168"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "If it means Jericho proper, Joshua 6:1 says Jericho was completely shut.",
           "end": "g179",
           "start": "g170"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "So the verse means the outskirts of the city, since Joshua was there.",
           "end": "g182",
           "start": "g180"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Perhaps Joshua was only within the Shabbat boundary, not the outskirts.",
-          "end": "g188",
+          "en": "Could the verse place Joshua within the city’s wider boundary rather than its outskirts?",
+          "end": "g185",
           "start": "g183"
         },
         {
-          "cat": "proof",
-          "en": "Numbers 35:5 says measure outside the city, so the boundary is outside the town.",
+          "arg": "a6",
+          "cat": "answer",
+          "en": "The cited verse describes the measured boundary as outside the city, rejecting that reading.",
           "end": "g194",
-          "start": "g189"
+          "start": "g186"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: a house vow forbids only from the doorstop inward, so entry from the doorstop outward is permitted.",
           "end": "g208",
           "start": "g195"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Rav Mari objects from Leviticus 14:38 on the priest's quarantine of a leprous house, read through halakhic midrash.",
           "end": "g247",
           "start": "g209"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The priest ab initio stands beside the doorjamb and quarantines the house.",
           "end": "g253",
           "start": "g248"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "What shows that the quarantine works after the fact even if the priest declares it from his own home or while under the lintel?",
           "end": "g265",
           "start": "g254"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "The verse says he shall quarantine the house in any case, shown from the verse's wording.",
           "end": "g275",
           "start": "g266"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "The tzaraat passage has a special instruction to leave the entire house. It does not establish that the area beyond the doorstop counts as inside in ordinary vow language.",
           "end": "g285",
@@ -694,7 +824,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "07269d62",
-      "version": 2
+      "version": 4
     },
     "57a": {
       "ranges": [
@@ -730,7 +860,7 @@
         },
         {
           "cat": "statement",
-          "en": "For-me wording permits benefit from her handicraft's replacements and growths.",
+          "en": "The wording restricting eating or tasting rather than the object permits substitutions and growth, subject to the seed distinction that follows.",
           "end": "m55",
           "start": "m49"
         },
@@ -784,7 +914,7 @@
         },
         {
           "cat": "statement",
-          "en": "She went to his house before Passover, so she is forbidden to benefit from him until Passover.",
+          "en": "If she visits her father before Passover, the conditional restriction on benefiting from her husband applies until Passover.",
           "end": "m126",
           "start": "m120"
         }
@@ -792,101 +922,118 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "d8eff337",
-      "version": 2
+      "version": 3
     },
     "57b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "If she took benefit before Passover and visits her father after Passover but within the condition's window, the visit activates the earlier prohibition retroactively. The range then opens the reverse-deadline case.",
-          "end": "g8",
+          "en": "A visit after Passover, within the stipulated window, triggers the previously applicable restriction retroactively.",
+          "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Conditional case: if she goes to her father's house before Passover she is forbidden until the festival, but may go after Passover.",
+          "en": "With the reverse deadlines, visiting before Passover triggers the prohibition through Sukkot; a visit after Passover lies outside the condition.",
           "end": "g26",
-          "start": "g9"
+          "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Quoting the Mishnah on a husband's konam-upon-me vow over his wife's handicraft.",
           "end": "g40",
           "start": "g27"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Case: Yishmael of Kefar Yamma has a Sabbatical-year onion whose eighth-year growths exceed the original.",
           "end": "g58",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "The dilemma: do the permitted growths neutralize the prohibition of the original Sabbatical-year onion?",
           "end": "g80",
           "start": "g59"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Yishmael first brings the dilemma to Rabbi Ami, who has no answer ready.",
           "end": "g87",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "He then brings it to Rabbi Yitzchak Nappacha, who resolves it using a teaching.",
           "end": "g95",
           "start": "g88"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Source cited: Rabbi Yannai's teruma onion, where growths exceeding the original leave it permitted.",
           "end": "g112",
           "start": "g96"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Yirmeya, or Rabbi Zerika in another transmission, asks why Rabbi Yitzchak Nappacha relied on Rabbi Yannai rather than two apparently contrary rulings.",
-          "end": "g122",
+          "en": "Rabbi Yirmeya, alternatively Rabbi Zerika, asks why the Master sets aside two authorities in favor of one.",
+          "end": "g123",
           "start": "g113"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks who the two Sages are whose opinion was set aside.",
+          "en": "Who are the two dissenting authorities?",
           "end": "g126",
-          "start": "g123"
+          "start": "g124"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Abbahu cites Rabbi Yochanan: permitted growth even at two hundred times the original does not remove the pre-existing orla fruit's prohibition after the graft.",
           "end": "g139",
           "start": "g127"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yonatan's ruling on an onion planted in a vineyard shows the growths do not neutralize the prohibition.",
           "end": "g152",
           "start": "g140"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Yishmael returns to Rabbi Ami, who now resolves the dilemma from a different teaching.",
           "end": "g161",
           "start": "g153"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rabbi Yitzchak cites Rabbi Yochanan: a crop from already-tithed onions is tithed on its entire yield, suggesting the new growth can override the original's status.",
           "end": "g179",
           "start": "g162"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "The tithe example may impose a precaution in the stringent direction. It does not prove that growth can remove the original onion's prohibition leniently.",
           "end": "g182",
           "start": "g180"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "The Gemara turns to Rabbi Shimon's baraita for a different proof, whose content follows on 58a.",
           "end": "g189",
@@ -896,7 +1043,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "0b5d5665",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
