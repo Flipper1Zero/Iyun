@@ -1,0 +1,416 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ea7dc4ee2f0fde70ac830213b2fc00e00c96c4faff280ac0476d1797b576eff2",
+      "proposedDraftSha256": "2edc9475c136267e7d90997effcb4f338e4663e48a894755c898d33f9d7ab065",
+      "textHash": "c276847a",
+      "reconstructedSourceSha256": "5d2fb2c32298abcb840c2f290d7d833c68be918511d93aee2aaf63a597141457",
+      "words": 105,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: Mishnah’s three opinions, fixed-cycle case, examination comparison, counting distinction, presumption.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל הנשים",
+          "before": "For all women who do not have a fixed menstrual cycle",
+          "after": "For all women",
+          "heSha256": "59009896838e372d33fdc9f5aa21ef6560a74dfadea2a49853e5de214acc252b",
+          "enSha256": "fb9c6b7a84c50a34f48bb510e81109868d9542142861df84efe2958ca6c0fdaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אינה מונה אלא משעה שראתה",
+          "before": "a woman with a fixed cycle counts",
+          "after": "she counts",
+          "heSha256": "2629ebf7d2d80e02cbacb68d76fbb46c9bf84131e73183e13641e8f45c7bae32",
+          "enSha256": "d6acac7585660f9173a54ba0fd8cd54fa5ce2ddce780fab4429ff760c2851268",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אבל איתתא",
+          "proposedNote": "Hillel’s application of the weakened presumption is completed on 2b.",
+          "heSha256": "11148bcfa2d1472f453a552d4d8e6fc5c6fdaaa30d877669016817a29a436047",
+          "enSha256": "6176e1c009a555f080b789ba2ef952d540c1574ce38cb0e64c5f62edc0aa7602",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d0cb864912ad80b4391a759b28f19ea4eb84548a366a8e47e0d2ece7d77aee0",
+      "proposedDraftSha256": "51068fc999b94c26d163ba75a5d80408f71bb8f13cf00efe4676749659bf019c",
+      "textHash": "eda0d0e2",
+      "reconstructedSourceSha256": "859837a7d68d3e0e522468866b625f2544c2d6f17398122836a1ced3f66bd0ca",
+      "words": 249,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: bath, opposing presumptions, rejected gradual-change distinction, barrel, definite versus doubtful impurity, Rabbi Shimon.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מגופה קחזיא",
+          "proposedNote": "The claim is Hillel’s response concerning a specific legal presumption, not a general medical statement.",
+          "heSha256": "6127a02613379a76d579a9523b77a9a80c6d385b7529441bc21433af0e6c77b9",
+          "enSha256": "5ab2e3f24daa98253173df623cf77e48bfcfb6be7ca9f5be27bc869371544b83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "תרתי לריעותא",
+          "proposedNote": "The two factors concern the currently soured barrel and the prior untithed status of the other produce.",
+          "heSha256": "d5f3f10de21abd40714222a6c47f3a5bde0809df5d78c77c0a5f791eaacd078a",
+          "enSha256": "853bfeee0cf9ca54224b3ceb36f3d1ba2713fe668ee83f2f386d41fd5e77ef23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(הראשונים)",
+          "proposedNote": "The parenthesized reading is retained; the following discussion addresses the possible chronological interpretations.",
+          "heSha256": "b3efba6102102b4e7b658790c851c2c15350f533151280c639eb0b3277731f72",
+          "enSha256": "ec161453b9a706210a264002864b7080646fd9ac0edb76296b66765e0058e9b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2c118b1465990d40e33b1836fafe1b91e2fc8b692fcc9e15c55c1b2a7c4a77cb",
+      "proposedDraftSha256": "14b26991117ca448077845aa8b7016bb6685ac7ed66eb228a657ff7e45e0204d",
+      "textHash": "52cbf857",
+      "reconstructedSourceSha256": "a6b289570c60a40987507d690baaf14104dadd1c2ef10e639595d1d57380723f",
+      "words": 335,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: sota analogy, domain rules, alternative beginning/end derivation, alley, sensation rationale, exceptions, alternative historical explanation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "ברה״ר טהור",
+          "before": "undergo to rite",
+          "after": "undergo the rite",
+          "heSha256": "ee410ce10d8244cc800a6b254352f6fff3e6961008287ace0f7d13239c72c8f9",
+          "enSha256": "b10c10b7b093113496e383fbb4ffe2dee6306fd7ee21da564447cb5975b24879",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "אשה מרגשת",
+          "before": "a women senses",
+          "after": "a woman senses",
+          "heSha256": "cfdc03b2d82cd5d13a9cb1e73b68bbd1a583db63b1a70047329aa78af5e06fcb",
+          "enSha256": "025671b466f35fa92a490bd03edcdea768f7a6295d5788b28e45505376a15a18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כותלי בית הרחם",
+          "proposedNote": "These are competing historical explanations of a ritual-law distinction, not medically validated anatomy or health advice.",
+          "heSha256": "ca3ce35d84ef5725ca02bd8fb3e3e2788061f35d7be8c27cccf033ed8e775a7a",
+          "enSha256": "d691c22dc4e73fd867efcb4ab9af7ab67a96d1831415a952d5c0d307fa630456",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9be01a2a1ae16afb768824c831a33826705046552dfecb60399b5ebbdf238413",
+      "proposedDraftSha256": "3a8811808612860543839104b6a9fc261dcb61bb6bdd7d359ba555bb68a5eb74",
+      "textHash": "8d0e8df3",
+      "reconstructedSourceSha256": "469dab361fac6fdf5ad7d28381aad412066481f42601cb2c781c6de6529904a0",
+      "words": 346,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: rationale differences, basket proof, procreation concern and safeguard, divergent basket rulings, rim and contents, next explanation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לאביי איכא מוך",
+          "proposedNote": "The historical example tests the legal theories, not the efficacy or safety of any contraceptive practice.",
+          "heSha256": "3558b77aa91aa85980a4d3fe214148327b56c677e6900c0dadfe7968449af8db",
+          "enSha256": "d0a41df80097fa38572450ea2a64e1152ae0ea92a1146ef3ebb8ab927f5d3a3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source",
+          "heEvidence": "תניא כי האי לישנא",
+          "proposedNote": "The introduction uses a teaching formula; the comparative edition identifies the parallel Mishnah. Preserve both source signals.",
+          "heSha256": "df99e6bd8bf20de6f6029e3678c779c1287f604af0d1cafce41a6824f889c2e7",
+          "enSha256": "57ba1880d99370f21a6f1a6c4014271dc9db96d16922dd0744666b5512fe2f34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לטהרות הוא דקאמינא",
+          "proposedNote": "Hillel expressly limits the rule to ritual-object status, distinguishing it from marital restrictions.",
+          "heSha256": "fbc2bcf0358aaacc8d98d019bd20f8a6947038f524eefc6e0a0f6d5e213cbe11",
+          "enSha256": "0b4b3879239d02d5d930b12269e80840de9048bfec6af568d3296f54bcce7bc6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e44e4f1f5c45f1ffd453e5a6389fd635c39861d89470c66e39e6d53a53cb8fdd",
+      "proposedDraftSha256": "f273af815f46653e428494279041f034ba2d85549d8f9beba86c9177f8caa833",
+      "textHash": "9c111b30",
+      "reconstructedSourceSha256": "5303026fba98bd12b703ac0d27580b302c96dac343c445a8d7486b194e4562b4",
+      "words": 252,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: examined and covered baskets, movement, death discovery, needle and rag, shelf ambiguity and rebuttal.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "האי מעיקרא מחט מעלייתא",
+          "before": "from the nail at a previous time",
+          "after": "from the needle at a previous time",
+          "heSha256": "c4d0698f4712fefcd4323cb4ed03bcf29f1da3e41fa1b8d24aec83e0ef814ac3",
+          "enSha256": "c71c02564c6a0c07d4ff8c9d1828455cfd53cf3bf1d2b4c90481b577f8a9e4bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכי תימא",
+          "proposedNote": "The distinction between same-place certainty and other-place uncertainty is a proposal under examination, not the final outcome.",
+          "heSha256": "33d4a5bccf71ac02befed684b58b150cd5776e271cc20d2d6bbdc38d3430c152",
+          "enSha256": "242d3b9185a6959ac40eef53251d0597361fd4bf5fd02380c4d3d00b841877e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "כדקתני טעמא",
+          "proposedNote": "The stated reason for the loaf ruling is repeated and evaluated on the following side.",
+          "heSha256": "5beedb128caf5822822561966438017bd6f5a0efc6cd92f003781abf7a33ad77",
+          "enSha256": "c8935d57e7281d6e18cba624f1ca6c1af9fb78166b2759c93094a28ffdb807b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a313d0d43726de73cd136cff230218b82e4d4de0de09c2d97bd9fde04e0f9ed",
+      "proposedDraftSha256": "cec00f36593e03f3eca30df4130a9806dfc63f50a9ac77c75b96cb7a1944c18f",
+      "textHash": "6a152ca4",
+      "reconstructedSourceSha256": "a6918af164dc66b7a15d602c7a15ca4bf10bfae9c37b5b2cdde211afc858a5d5",
+      "words": 412,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: loaf rebuttal, capacity for inquiry, compromise, examples, Rabba and Abaye, uniform measure, involuntary case, alternate Dosa reconstructions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "ולא כדברי הלל",
+          "before": "And is it not in accordance",
+          "after": "And it is not in accordance",
+          "heSha256": "ef34921f3c8393d8fafb7b1c3e05d27a4150f2f5654be8631c8aa5d7fc5b9adc",
+          "enSha256": "363567c04199538bcd96b5efb0cb255b8a2254c5a98b35ecbf1b44ed6f174810",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "להכשיר טהרות",
+          "proposedNote": "The discussion concerns a historical schedule for ritual-object status, not health-monitoring advice.",
+          "heSha256": "21e8350f2a09f08a6dcedf704f439f83ba31e6a47b3194457184ab139a02bb70",
+          "enSha256": "9f3ce51526a7274b8f1c45e7a3577d84f91224febe9702adf2667fa4783c7673",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומתניתין בשעת וסתה",
+          "proposedNote": "The alternate resolution reverses which view the Mishnah represents; retain both rather than conflating them.",
+          "heSha256": "56b326cf9878d60581cf9a0408eed92f0677cd7b3389ff2abab112d365bc558f",
+          "enSha256": "a3cbe6213ef07ac0af1608bea1fc893b125881d9cfdc9698b147aa6795a31a0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6bb469087104eac7027d48a8f517d44e91450e47a1e0c852b415f421e95f7b56",
+      "proposedDraftSha256": "d896364070b2e3fdbe7e8c93fd6c8ab39e91e50fa730a5241a70352d3be94393",
+      "textHash": "0fefec8c",
+      "reconstructedSourceSha256": "3e3e6c8447c8ff7fddb4fd98ab6a6242a7a4de4eb60159c3ac1eb7cec44daa2f",
+      "words": 334,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: stringency, stain categories, Meir and Hanina, age classification, qualifying examinations, alternate wording, next question.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין להן כתם למפרע",
+          "proposedNote": "The answer distinguishes absence of retroactive stain status from absence of any stain status.",
+          "heSha256": "98b557a6dbf9b14b46384f01caf79ca300772160adff791619739264639105f2",
+          "enSha256": "b271b8045afce87bacd10e4b173aac46a9bdf59c4d42e32aeabb9a44b9cf8293",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ימי הנעורים",
+          "proposedNote": "This describes an ancient legal category for ritual stains, not a medical puberty criterion or guidance about a child’s health.",
+          "heSha256": "d40c4d0b3d7c60b99ed8aa20802d79375ca3513479c169e399669747945da7f4",
+          "enSha256": "baa9df4c4f9b36f91a4860eaae1ea67d1583677d8b3970907a340ec83277c7ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תני ומשמשת",
+          "proposedNote": "The textual emendation concerns the historical status of an examination requirement, not a requirement for intercourse or overriding consent.",
+          "heSha256": "a9439ee04b2ca40038e41102900b78c24c2e89f396efcd7f5dd4175101bde23f",
+          "enSha256": "601b9ee67c01271a1f628d85bd25aea8ab19ac1d166c82e9cf9754a78b297ea7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f6d209a7b7cc62f7c8655f85482c61a295150ce7bc46093e2260630b6f90aa1c",
+      "proposedDraftSha256": "10f0bd35673fcdcc449c075ba90afe65f93150a8c73ead4715a2acb29f272ea8",
+      "textHash": "f6b7de0a",
+      "reconstructedSourceSha256": "ce2df5655a336676e5313c16382c7e90f49ef338545f888a35ee3d25cc57df00",
+      "words": 274,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: examination interval, bed detail, capacity for inquiry, cloak counterexample, domain, Ze’eiri and Avimi, argument from sealed vessel.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נשאלים עליה",
+          "proposedNote": "The classification does not itself make every case impure; the following public/private domain qualification limits it.",
+          "heSha256": "65347e40f607d621205c3365287c69333809aad57bf6b5393333719d03c3b2c2",
+          "enSha256": "b5e30f5e49d31b0a195ff0249a6a4379f3639aaf720a99d08d5bf0f3abfe44ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כמגעה",
+          "proposedNote": "The challenge concerns the level of onward transmission from an object, not a direct assertion about personal status.",
+          "heSha256": "33fe22be80fa24f1d244d9072df47a5a547c3122481e761d5c3468c782fadb30",
+          "enSha256": "093decdcbfc896a959021cb4efba42d37013a2698bb3a78574c14251277e0577",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "אימא משכבה ומושבה",
+          "proposedNote": "The revised interpretation is incomplete until the next side.",
+          "heSha256": "0e7680d595792c8600a44e9aa7b924107e39af7c88f9d3cb923b7fee32a7cc3a",
+          "enSha256": "f6f488b852c10ab3dbfa2d66053404c3d5b7e139a6d65466bbb629e65c51d7aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
