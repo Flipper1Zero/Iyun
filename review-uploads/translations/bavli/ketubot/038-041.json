@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "69a247f4a31eda27bd300c2b5618d59885bbeabd013402fdd79e2dcbec0dd368",
+      "proposedDraftSha256": "f254f0c28050e0b83fb5a2308a3b759bd6239e301d2206dc3ee8615229fc660f",
+      "textHash": "78e1a961",
+      "reconstructedSourceSha256": "c88579381293e4af2bd60a919b07bdbee5112a16616dd5af3fc7b3425cdf1e54",
+      "words": 336,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: rejected herem rationales, distinct fine, valuation vow, two Akiva reports, textual analogy and recipient.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכה אדם",
+          "proposedNote": "The contrast concerns concurrent payment in the relevant capital category, not a general exemption for all harm to humans.",
+          "heSha256": "eec0ba3c1ac66a3c922e963b027758d07c123bf859f888f45cae5cb3dc822448",
+          "enSha256": "b66961327828260a7e32877a9239f2481699fc1633bf8e3e6f8de98fe2eaa329",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וקנסה לעצמה",
+          "proposedNote": "The disputed payee for an ancient statutory payment is not a statement about consent or the severity of assault.",
+          "heSha256": "26736fb1832ee3e2c640e3ed44d112b6279f566831eea07d69e546e64a579dc7",
+          "enSha256": "92cab393330fb69bdaac72ac22407e09c8a3dea905ecc68d7feaea815efb6745",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "וקנסה לאביה",
+          "proposedNote": "This baraita attributes the payment to the father, contrary to the Mishnah’s version; preserve both explicitly.",
+          "heSha256": "1f433b7597ccbcb0866bfa36af140a69deb59ec4c16432a8ff1814d8d6872c16",
+          "enSha256": "647e3706f74f487857953c8c2fb6ad674f82615a52e7dee358c34e733494dbac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e9e7c71fcff3693e92b73f87dac823aa55b2f9a571cc8a89a684a03614cae07d",
+      "proposedDraftSha256": "9346a2d6bed469e433fa9e9ed85618db924aa02e0f5561588411ef0388dbaa1c",
+      "textHash": "05c54a82",
+      "reconstructedSourceSha256": "310968022814e9f1515d5e6b881a55e4bc8199151ddef35e67193725ff2b666d",
+      "words": 206,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: textual choice, alternative analogy, two traditions, current versus former betrothal, Abaye’s conclusion and Rava’s unresolved question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא אישתני גופה",
+          "proposedNote": "This is an attributed ancient bodily-status argument in a legal interpretation; sexual history cannot reliably be established by anatomy.",
+          "heSha256": "a06b4d10055c6a31df25b18c6b6f5b239ee4e27f09ab3937665b61dc53fe9a52",
+          "enSha256": "ec77238329c6c0ba3fac036ec4e1ef9340075dd5907161f1dff4e2e2a4eee2ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "תרי תנאי ואליבא דרבי עקיבא",
+          "proposedNote": "The divergent reports are by two tannaim in Rabbi Akiva’s name rather than a single unified ruling.",
+          "heSha256": "4d0f4f89ae7cc8b2b6ed5dca49c24da353b5c05a1517d152fd809fe605de575e",
+          "enSha256": "373453b59e1794fdf356994b91e8a48b688cadd6705bf0b8fe1195b59dd9b29e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "יש בגר בקבר",
+          "before": "did not pay the fine until she became a grown woman",
+          "after": "the liability was adjudicated only after she reached the legal status of a mature woman",
+          "heSha256": "20844bf8a151ddba6da59f03c262f4aa1848c0d3e6cf74be26efa80068520215",
+          "enSha256": "4ec502cbec5db91981ef8df84e22ad12a51894cf4c91b48e86b7a6c2e447d412",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "578341d5c6981572beeecfe0bd09d773f7716d6263d011daa97aba651be4d995",
+      "proposedDraftSha256": "c7980ff2cc0c39bc432b8975f0a17f50b6c59909cc683d31b455a7966b1d63bd",
+      "textHash": "1efcabf8",
+      "reconstructedSourceSha256": "669a7fc94ade87918d15fd398967ce9256bbec694b0690284daf55ae194356d7",
+      "words": 334,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: hypothetical age interval, ancient reproductive assumptions, unresolved posthumous status, betrothal and marriage distinction, compensation categories and pain question.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעוברת שמא תעשה עוברה סנדל",
+          "proposedNote": "The ancient reproductive explanations are not reliable medical information, and age-based categories do not establish capacity to consent to sex.",
+          "heSha256": "c1a9fcf977dca35843c63548fa354e4ad2a5bd8d01c536b46e382dab504d10f6",
+          "enSha256": "0d37dbc7fbf0221f9788bb53e36d43808cda0966e26cd3f91aa88b5b63d0be8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין בין נערות לבגרות אלא ששה חדשים",
+          "proposedNote": "Shmuel’s six-month interval is an ancient legal classification, not a universal biological development schedule.",
+          "heSha256": "d03960f8a96bb1a307165208aba7cb33afb63c844a70f7fbc8eafa7b4f474515",
+          "enSha256": "a1c593d6450ef61be5a9d8cdb84816b9c628c0625daac15f33947db1c906afdc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "האונס שותה בעציצו",
+          "proposedNote": "The marriage provision concerns an obligation imposed on the offender, not coercing the survivor; her right to reject the marriage is explicit on 39b.",
+          "heSha256": "58f62663617071090b071a2116cbafa7066a970747cdc5885bdc150a726ac541",
+          "enSha256": "aa8e58e56d7dc6a116103098c8a750520b7f718dd5e93b912a6f9d47a6f58640",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f35cf60149901ed0fe054b924edf465432b49ad9d384cd4631159eb5898ef697",
+      "proposedDraftSha256": "0dede9d01043b8277e95ddc761102a1444e70769c7f69f31836202ed68672447",
+      "textHash": "46ba70b0",
+      "reconstructedSourceSha256": "3b67be3ff39a023ea7a69fd8870b52f4a4d5a7e3ec0bf10eb5cbc22a740c71da",
+      "words": 342,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: pain and rejected property analogy, timing and refusal rights, two grounds for father’s veto, marriage settlement and risk of coerced separation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "payer",
+          "heAnchor": "אי הכי מפותה נמי",
+          "before": "a seduced woman should also be obligated to make that payment",
+          "after": "the seducer should likewise owe that payment for pain",
+          "heSha256": "2772193c230d8a7fd5b97c20620642a03fcdb0e86b953d65c82984396a7f03a7",
+          "enSha256": "4ddc964992e8e8514f4ebfe9f14adff7b87dd4fcec254277551039954006610a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והא קא חזינן דאית לה",
+          "proposedNote": "The passage itself challenges the pain assumption. Actual pain varies and willingness cannot be inferred from pain or absence of pain.",
+          "heSha256": "4597380477a7853ef9284ba9f9550a261c5e5be130eeaff7b23e54d773aa8f99",
+          "enSha256": "76778ffe80249a63117586bbd56612465fae41236c31996096f540e48d857e68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אביי לא אמר כרבא",
+          "proposedNote": "Abaye’s criticism of Rava’s inference does not retract his own independent rationale that the father can prevent the marriage; her own veto stands in either account.",
+          "heSha256": "3b3da9c5e51108a9fd7a7066a97ff397a195297e6e6e17f3d26f964ce3be4758",
+          "enSha256": "242af0541f7b52118f3580a53e9c8f91a308f4f79dd3caf1b259bd1e4e532443",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c03e67e75287de9703941f9589ab760ecd789bab07da0c060496f4a377f08a16",
+      "proposedDraftSha256": "e9863f13a8fe6707ecfb4f77deee5572809dcdaa183f2a1a9699bdeb7d66826d",
+      "textHash": "20ff463a",
+      "reconstructedSourceSha256": "9abe0f8cca00292825ea392ab02a0f0af8608b1cbb88b45531e7c742f6f9e096",
+      "words": 206,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: distinct obligation and consent, positive command limits, recipient of fine, transmission of ruling and compensation assessment.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי אמרה דלא בעינא",
+          "proposedNote": "Her refusal negates the purported positive obligation; it cannot justify an unwanted marriage.",
+          "heSha256": "59ce9cff4ba8c14ae6ed06e35d28bc5d87755ab5f491f53e6e34d093c01045f3",
+          "enSha256": "aa2078f051c32692a636b3124c725563fdd357bbe3aefdb8e9863b0bcac8fb5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כנערה שנתארסה ונתגרשה כיתומה",
+          "proposedNote": "The comparison is about the recipient of a particular payment. The ancient classification does not establish valid consent by a minor or deny the harm of abuse.",
+          "heSha256": "c91b0fe0ec2be519c447033100b4d3723c0992c0005a24c8ebda3390c04fa6a7",
+          "enSha256": "8f29c64ad0f3c4935c5f54fd7b8cd29fd7671515ca54ca25105becb2d83924f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כאילו היא שפחה נמכרת",
+          "proposedNote": "The historical market analogy is a valuation device in the source, not an endorsement of slavery or measure of human worth.",
+          "heSha256": "a66eec9062e03897f353e3a444d5ace5fa1cf1a50e9a21dadc603bb4df0c4383",
+          "enSha256": "93403eca13882d57fcb29c30d19f55ec79ae284f96f26fec7174c7d46e799e09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1dcdf25da78d7995f42c59da3a943ef7b1e20e71523ceacb889cdea50a507ccd",
+      "proposedDraftSha256": "af75d0ee5b57d2102f76758343cccd134a0031580fae2d1ece3cd83495ce4da1",
+      "textHash": "28acf11a",
+      "reconstructedSourceSha256": "2676b8f70dc21b5b90557b4ee572821fe60b1cd1bf7975b2e7ac59e2cca4f09b",
+      "words": 448,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: fixed sum versus distinct payments, competing derivations, monetary versus vow category, valuation analogy, Rabbi Meir and Rabbis, defective spelling distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל שלימה חמשים",
+          "proposedNote": "The argument uses ancient statutory valuation categories; no survivor is morally tainted by assault.",
+          "heSha256": "1038e2806475c234807681815f1d14c1a0b243b49fac8242f7d940d37467c447",
+          "enSha256": "b1bb33275004c4e5a75ec1870c1a5006db72be7891ad6dfceaca407de733e8d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לעבדו",
+          "proposedNote": "The passage’s historical coerced-labor and marriage valuation assumptions are not endorsed or recommended.",
+          "heSha256": "84a7a6cc27adccdec28ca670a4d519fe8edd6d1af86a9d2a51d41a61b006cdf6",
+          "enSha256": "dfc8a7bc8cb4b49be4b93d23b6987352a5368d3f18ce71e833ccb96376d5a042",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יש לה קנס במקום מכר",
+          "proposedNote": "These ancient statutes about minors and sale are discussed solely as legal history, not as permissible conduct or grounds for denying the harm of abuse.",
+          "heSha256": "aa825714f7cceaade513f163899423b07018d5bf8a8e66912bdeac24c3daadb0",
+          "enSha256": "5256f2bfc42ad38305c388503b994e44efebb65d7a57cefca39fc4726bc4490d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fde9a393f76f2d94195bd39de61c2b8d599a6b767818b4772995cc921d1b6928",
+      "proposedDraftSha256": "4986519c7c8fc4e6a3de0be259abded4e6edecf40bba768f33769c2d0b743704",
+      "textHash": "4e3e2960",
+      "reconstructedSourceSha256": "6d5db9e44919278cbd142c5b9d55d675325218fe32f16c144c20a2b170e39981",
+      "words": 356,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: admission versus statutory penalties, competing reputational concern, half damages classification, carcass depreciation and omitted difference.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דלא קא פגים לה",
+          "proposedNote": "The distinction is about what the admission alleges regarding her participation, not blame or loss of dignity from assault.",
+          "heSha256": "75f4da62c994ffc9c9b6ce9eb68423c775589fb47cd219d415d92807b040523e",
+          "enSha256": "bff47e70c5db9276673971d21edf6f209ec28239c0039f8bc31ec8bf88e86a1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "סתם שוורים בחזקת שימור",
+          "proposedNote": "The two views differ on the legal baseline against which the statutory half payment is classified; neither is an instruction for animal handling.",
+          "heSha256": "1f8a29291fc9cb327f58e977263c43ee053ddeb5790f693bf180dd3ad681ae2d",
+          "enSha256": "a586111faaa0263c3f9d5af014c613b80f1370fe55b82196b4cd82ea7ab98028",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "פחת נבילה",
+          "before": "value of its carcass when the owner of the ox that gored the other ox stands trial",
+          "after": "value of its carcass at the time of the damage, before subsequent depreciation",
+          "heSha256": "c293dfaf4c321c1173283d6d8799190a8a41a068e78a1070174fa11da8a91476",
+          "enSha256": "f4e9a47d8d4343468b6e60da6da3f015689a99ae0dac9b05ac6495bf393e9bfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cf72548f0114d49ffd514752ca5b610916aaa949441d961d375cf6b0652a47fc",
+      "proposedDraftSha256": "bd4c52a269bbac8efd6c9ba2407a52824e6e5a389a8094010f766402adbcf8a5",
+      "textHash": "98628e29",
+      "reconstructedSourceSha256": "1ed760ccbfdba6d870cde4d0a6c720ff5f9d571d5264127d9f3e5ec411584942",
+      "words": 316,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 aligned pairs and one unpaired closing formula reviewed: half-damage ruling and pebbles exception, jurisdiction and hazard removal, chapter boundary, timing and inheritance of payments.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "חצי נזק צרורות",
+          "proposedNote": "The apparently conclusive challenge fails because the rule would have wrongly included a separate ordinary half payment.",
+          "heSha256": "684283bc0bb5cd13481d6d3b3aa305b481291ef2b341019fc335df99fb4a8c54",
+          "enSha256": "f87b74b37845a79504c917b0c8339852038b2e4ea28d27f03e7d4303813cc8ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואי תפס לא מפקינן מיניה",
+          "proposedNote": "This is an ancient procedural rule about particular monetary disputes, not modern authorization to seize another person’s property.",
+          "heSha256": "bebbfb4d8b23906eb6f48bde095e7f2f4462368a403a3e0eed848578dd5ef8aa",
+          "enSha256": "460268c9993e2948de57335067a60e2e6ac121be699bcb5e71c3a199a7a8ce4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "stage",
+          "heAnchor": "עד שלא בגרה",
+          "before": "If she stood trial before she reached majority",
+          "after": "If adjudication occurred before she attained the separate legal stage of full maturity",
+          "heSha256": "bf3bd16f0b22de558b02afbb631497444bf5b5246a4a4fbb587691e96b6efa4d",
+          "enSha256": "3b9362b5c03326278041536b1fcda324daad13afd83893287fe8fdf0a64a498f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 41b g236–g239",
+        "source": "הדרן עלך אלו נערות",
+        "translationDraft": "We shall return to you, chapter Elu Nearot (These Are the Young Women).",
+        "sourceClassification": "traditional chapter colophon; raw paired slot English blank",
+        "sourceSha256": "a83c1a16f252a1e45171321387f238df8126e78a59b21bab31d897a8e60c5c41"
+      }
+    }
+  }
+}
