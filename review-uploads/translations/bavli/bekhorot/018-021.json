@@ -1,0 +1,396 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9cc5fd2d7ffc2f2910058298808a173ffaee68006e215357fe296d7825590e70",
+      "proposedDraftSha256": "8c2d5fccb09b41a46b15f6f6a9ecfe49f8872c782973193a36d3ba8f612b5b79",
+      "textHash": "a3f80b32",
+      "reconstructedSourceSha256": "6a7c59df572960999dacbd0b2429ce50a2303f6740ae1e47724e00b488776669",
+      "words": 382,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 aligned units and 30 ranges reviewed: competing exact-coincidence proofs, final inference, tentative animal claims and priestly gifts.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "tentative interpretation",
+          "status": "note-not-correction",
+          "proposedNote": "The first proposed assignment of views about coincidence is rejected immediately; distinguish it from the final proof.",
+          "heSha256": "cf31972b77f81872fca91014428f5619152b4b943314be407360b197b5400dc2",
+          "enSha256": "95792808395123a5be213002957317dbee10a4cf154b14aad76c2d60e0c83ca7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "idiom and interlocutor",
+          "status": "draft-correction",
+          "proposedNote": "Retain the pointed reference to eating dates in Babylonia when explaining how Rabbi Yohanan answers Rabbi Hiyya.",
+          "heSha256": "ead73cb9ce934c8fcf8715a10adab85ef8d6aa52a0550e44d253eda38ad9aa7c",
+          "enSha256": "59737a1ee65468d5173e2a42c9cbf79e8c4a6acec501e76c3a6ed55a3226b381",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "wordplay",
+          "status": "draft-correction",
+          "proposedNote": "The contested amount is the extra value denoted by shuman, not a division of both lambs' total value.",
+          "heSha256": "64039b3d0ec490ffbd83674ab728c5faefd2549b28a3e62edc7e0f49965647f9",
+          "enSha256": "e3a6864f53655deee271ec956273d1922dd5d21df1be7a7a0a93a4851ddf2793",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8f7f435bc69cfe7c11df211d7192c3f8c8f0f2703f41ea06bdbc6baa46160fbd",
+      "proposedDraftSha256": "6bb141192e587338cf97743c7ae321b9c64ac6b3644a54274f3ecd6bc1d6ff0f",
+      "textHash": "e57e38dc",
+      "reconstructedSourceSha256": "289cdfd5312d65679cdde1447fe158d79de095a28ad429f7211b50a5a741bad9",
+      "words": 515,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 19 aligned units and 31 ranges reviewed: replacement, uncertain tithe, parables, specific ewe combinations, and why each case was needed.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "opposing positions",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Meir obligates gifts even when the replacement is held by the priest; the limiting condition belongs to Rabbi Yosei alone.",
+          "heSha256": "72108e012b60b28c3195e92be4c400ef4c43daf8162d8d8165f53fe605c4ac98",
+          "enSha256": "a227fb06cb0823771bfe307328d98a53b6cbf99e30ef6778900a01025b706c40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "burden of proof",
+          "status": "draft-correction",
+          "proposedNote": "The depositor is the claimant who must establish ownership of the surviving animal, not the homeowner already in possession.",
+          "heSha256": "3209fc37117d7be92e2f7da55a4127d4f3ce275a46ea1b3e69d2cdf5e4c3d202",
+          "enSha256": "21d90c97616e6a89a99c6d506ac8d6f36136853fb1c02edb7c594d19f6a628cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "three separate cases",
+          "status": "note-not-correction",
+          "proposedNote": "The first case is one ewe with twin males, the second two previously unbred ewes with three offspring, the third mixed prior-birth status; retain the distinctions across sides.",
+          "heSha256": "8c022ca1ddd810e0307df1753b25ef89845b6973929ee9dbb540461426850976",
+          "enSha256": "d9d4c1754d078c187327489ade34b90cf58837950f5e3c54c66972c36d63b3ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1d7aff48d9240f19cb7e684d515bea64825c146a1ca4d0df2444e421f57cede3",
+      "proposedDraftSha256": "2778ef7605d9d3da84b4cec83aba7d3b83093012f3a111e3e1acb5a7b9e05866",
+      "textHash": "9c649d69",
+      "reconstructedSourceSha256": "d4bb0e516e25d23fbbd702734a49480d3441c39105070b85d1b28d33830128c0",
+      "words": 184,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 8 paired units and 9 ranges read, comparing firstborn in one respect, scriptural phrasing, and the rival Abaye/Ravina readings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical legal context",
+          "status": "note-not-correction",
+          "proposedNote": "The caesarean case concerns historical animal firstborn status, not medical or animal-care instructions.",
+          "heSha256": "f490c77622f2fa68874433bd377b4b852e8a30b913c07142d6ebd18cad01ced8",
+          "enSha256": "94104cd23ed0bab8863403435cf7d92321aaeee9b4b1294b0bc90c048a59269e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "specific exegetical rationale",
+          "status": "draft-correction",
+          "proposedNote": "Abaye needs petter rechem for the animal born first by an alternate route, not simply a generic omitted qualification.",
+          "heSha256": "d496e9b47d61f4767d20dd4fc1001b059ea718263cb9098a5aa64c43ccfd0e12",
+          "enSha256": "251861a6d2a8635100e586fd279f44feeed4e220afe7530781eebac4b4d506d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0f561bc5263bbc60db4a58b673e4cff502aa6fcd7fabf0ff860f7e51af6bb196",
+      "proposedDraftSha256": "090ed47d8a36178fe96204a28cef789c2426396e3e3ec45d3d2febfc6ff5966c",
+      "textHash": "fb7a3286",
+      "reconstructedSourceSha256": "e31ededc9d8a98ba001821ffb2ecf0b30362d2b64e9100edb4e97d9113005981",
+      "words": 280,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 aligned entries and 16 ranges reviewed plus separately verified source-only raw index 3; no invented paired translation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical biological context",
+          "status": "note-not-correction",
+          "proposedNote": "The text's evidentiary categories for past pregnancy are historical legal terms, not modern veterinary or medical diagnostic criteria.",
+          "heSha256": "325d00988c981fef2bda3776d233a7adeda58a10db5f2d66b7050fddf1268ca2",
+          "enSha256": "d1760763eb02a4067614f8e5c43f9a3834d208e5d5cdc0e833c36916964ee2fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "provisional premise",
+          "status": "draft-correction",
+          "proposedNote": "The distinction between directly countable and statistical majorities is only a proposed explanation, explicitly rebutted below.",
+          "heSha256": "00d6b6829594036d3e51c6bda93461746aa4ff98f7c6011ede260a668091d2a7",
+          "enSha256": "1670e1ff52a749699a5cf49adbe13144e77b7bfe527125cec89b393df53a9db2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "source citation type",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned introduction uses detnan, marking a Mishnah citation; the English calls it a baraita, so preserve the source's citation wording and avoid unverified correction of its bibliographic identity.",
+          "heSha256": "bdfdbdc6326e11e32754c456ef83b6184fb94984a4abedd1932ddeede2186da6",
+          "enSha256": "077ca8e012d6a6b669c75602175576cc8660d912c6a007fd276ff6ba4db33a0c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "technical historical status",
+          "status": "draft-correction",
+          "proposedNote": "Preserve saris and aylonit as rabbinic status categories in the historical levirate-law dispute; avoid treating them as contemporary medical classifications or a general statement about fertility.",
+          "heSha256": "c3dff9f7cce3b1474bbc9b6502c1f365251a2d6aadc9fb8839550dc4234713a2",
+          "enSha256": "427f6de146f31247c7b7198f2058bc7e938aedab1a5909d6bf37413798a6a07a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": [
+        {
+          "rawIndex": 3,
+          "category": "blank-comparative-English-chapter-closer",
+          "status": "separate-unpaired-source-note",
+          "proposedIndependentCorrection": "We shall return to you, One who purchases the fetus of his cow.",
+          "evidence": "Raw parent array index 37, merged Hebrew/English each 13 segments: raw index 3 is the Hebrew colophon and English is the empty string; 12 matched units after filtering. Pinned range g72–g76 contains the colophon only.",
+          "hebrewRawSha256": "9a1d37101913e3d011084eaf3f8933d4d20f83cfd8b688bb64cdd49cafe198b0",
+          "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pairStatus": "unpaired"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bb5713d20a8f09c32c9c36ca5afaf4b6d41d208727990a8fcab6a92aff952d28",
+      "proposedDraftSha256": "2f8b17db84fdc350c696160d2447e3bf649cd5b7d347f86c4aef3e34a7e46e3d",
+      "textHash": "5a6dab0d",
+      "reconstructedSourceSha256": "9af5df91a12ad627684a5bce45aee524f29168ba0d1f92e509776e10c478ae6b",
+      "words": 302,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 18 ranges reviewed: action-dependent majority, thresholds and prior pregnancy indications, stringency versus leniency, and alternative readings of timing.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical scope",
+          "status": "note-not-correction",
+          "proposedNote": "The donkey's four-year rule is specifically attributed to Rabbi Yosei son of Rabbi Yehuda, rather than the initial cow-equivalent three-year rule.",
+          "heSha256": "28ab756ceb7ed2633ab6f8572560efd4371a6190680e9c62cb99f19b175e58b7",
+          "enSha256": "844673d4aed3264e724c09e842e13960f55aff2eecd29ebbd8a6f539565704e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "timing specificity",
+          "status": "draft-correction",
+          "proposedNote": "The leniency at issue is uncertainty despite an early birth within the first-year threshold, not specifically an animal born after the year.",
+          "heSha256": "9397b401af1296663074fbe1baf2ad70c124b1d12f5f5e7eb0a4387124221c6c",
+          "enSha256": "b7f6cf0ebe08150299439cd920ee9fa022a7e422646fee3737c41130e91a3216",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "historical interpretation",
+          "status": "note-not-correction",
+          "proposedNote": "Ze'eiri's interval is part of the historical textual argument, not modern veterinary guidance.",
+          "heSha256": "565c4a91610eee81c6d02cbcd4f6187bc03e36ec836a572f159bcc9b77169f72",
+          "enSha256": "c62b7be1d1c3b099261b54d21a687fa6651f9819ecd15567aad4ea6a1d489f80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "64bcae3fc9bfffb9a488a5b5427cdb3048ac17e4616befe2a196e241205836d3",
+      "proposedDraftSha256": "9c8b2d5b460739715a37a3f9d0347efe0763c3432a1658274c32a8961535d71f",
+      "textHash": "e2655023",
+      "reconstructedSourceSha256": "444f40ce49061124bcd2e875c093d2f761130423133679fd2e6112cb94006394",
+      "words": 204,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 9 pairs and 13 ranges reviewed, keeping reversed milk attribution and tithe arithmetic explicit.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "referent precision",
+          "status": "draft-correction",
+          "proposedNote": "The reversal concerns the initial attribution of the milk dispute in Rabbi Hanina's explanation, not a change to the cited Mishnah in Yevamot.",
+          "heSha256": "ff0166bbf98e45ef50183a094a7963231525e48db97759db1d1541d8e5aca84d",
+          "enSha256": "8366a54105c80c676b41340b3a73dc1fc20f37601e69ac4b1d719ac434abf54e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "arithmetic scope",
+          "status": "draft-correction",
+          "proposedNote": "The minimum ten is the three daughters plus seven grand-offspring under the suggested alternative; the initial three-plus-nine example contains twelve.",
+          "heSha256": "ecaa7873200dd3a3c02686cffc5f68add87e52ab4d6cb37aba89a3d958add5b2",
+          "enSha256": "5aa74d02e2f613b7a9b8f022b15d48dc384f0d7da9c71bcf168ee4650e306bd0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical probabilistic premise",
+          "status": "note-not-correction",
+          "proposedNote": "The reproductive proportions are premises in Rabbi Yehoshua's ancient legal argument; do not present them as verified modern statistics.",
+          "heSha256": "930be49612356ae661ee65b01ff31ab7e4ba4b31bbe6d0d9d21c932e12e2f048",
+          "enSha256": "a579c1ba13526e0c385ef0b10cbeccbf74458bcb44c34a9195472ff848ef6c91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b4b3d358840d12b7a8bc1b4657799fbd35745f9e0c18ff85239a7d99c68c8d9b",
+      "proposedDraftSha256": "fe69163ce791905a890fd114d7e5e11587ed566de4d29719b514271925addbdf",
+      "textHash": "2855bfc8",
+      "reconstructedSourceSha256": "321778b9bf6ee5986675e36b4c24f3b5ee40c20dfbbe0db057b30d681a20a562",
+      "words": 108,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 5 pairs and 11 ranges reviewed; four independent explanations and their differing premises remain distinct.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical premise",
+          "status": "note-not-correction",
+          "proposedNote": "These are proposed ancient reproductive assumptions used in the legal calculation, not a modern claim about animal fertility.",
+          "heSha256": "34c03a2dae874dc7cc5a63580b943a6335bc21c4627b497fdb5ee126c50a2ad7",
+          "enSha256": "c0d786274f98230c13ad2d7ee55a6b3d8a6f9f63a4aaaccf170d5c8386950934",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "age threshold precision",
+          "status": "draft-correction",
+          "proposedNote": "Use the technical category mehusar zeman (not yet at the required sacrificial age) rather than adding a potentially off-by-one age gloss to the pinned wording.",
+          "heSha256": "216eba85f85ee2925e219a280c3464aa0be4c95b7ac9ad8ece7ec8a0cb09a620",
+          "enSha256": "3286e866bdf6ac5fa138c6d725b05c12dae794701b4501dcad023a20ed8f859d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d50809dd88eb219574c731ba370f87e3cf2fec05a775cc080519ebb63945fd41",
+      "proposedDraftSha256": "0c83144c966047c63991860889ab0ba2ce0a525961707069e763cfa96da7deb6",
+      "textHash": "dc3119de",
+      "reconstructedSourceSha256": "ba9dff5c8535c7e76a6010405c1e4d1a222dd77c35bf1d258b03ffe3c0b0471b",
+      "words": 228,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 10 aligned pairs and 30 ranges reviewed: mnemonic analogies, historical biological categories, competing seller-disclosure presumptions, and the incomplete impurity question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "mnemonic boundary",
+          "status": "note-not-correction",
+          "proposedNote": "Pashut belongs as the fourth comparison word despite lying at the start of the next annotation range; do not mistake it for a discourse cue.",
+          "heSha256": "33bc0903052cc4cca979e6c893dbc808c5bcdb2703bac178f268415b76af98a3",
+          "enSha256": "16316eedb548a333b0cc2c68f486674e77297aa8c7e42131f5b2180f532f3e03",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical medical context",
+          "status": "draft-correction",
+          "proposedNote": "State Rav Hisda's forty-day premise as an ancient received claim, and emphasize the unanswered animal-formation question. It is not a contemporary developmental timeline.",
+          "heSha256": "89d1724a96baffaccfc85928c580444637b38c27c382a7919d06b4782b200565",
+          "enSha256": "452e7aa67c8f9305c6dfd28ffa754ae336a311b4dbfbcbff631af9e66702f12f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "seller assumption",
+          "status": "draft-correction",
+          "proposedNote": "Shmuel's reason is that the seller may have assumed the animal was bought for slaughter, making prior births irrelevant to the immediate sale.",
+          "heSha256": "5fb7749e72439a1db1e58bf76e599ed2961870bb01b7096d7ac67b1fb9f4c1f0",
+          "enSha256": "6fc415305c5538c976da3c4b8819366431711ea7aba147d940af4b7a20c7d2ae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
