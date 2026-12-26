@@ -1,0 +1,434 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0a8530e244328f5756728faf5c27c09a78be0b6ab3db569d70e655a2c71bdf13",
+      "proposedDraftSha256": "e53fb9e481e867444235962434605a56ceff006193b87a1c791266b19cd237ba",
+      "textHash": "871019ff",
+      "reconstructedSourceSha256": "97d76275120a905ab1e752d9fe5baa79b39f5135b02f99c5a4764468c658b1d4",
+      "words": 386,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: outside analogy, both disputes necessary, time/place/owner cross-rite inferences, Rabbi Ila’s opposing verse argument, retraction and Eliezer guilt-offering argument.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לעבודת כוכבים",
+          "proposedNote": "Ancient religious classification concerning benefit from an animal; not a practical ritual or animal-handling instruction.",
+          "heSha256": "617e9774007f39ead8f8ff3601f972966b78ca62f375a14cf09a78458c753504",
+          "enSha256": "59f27c1b66666b9d5c9acbc9cbb52201e392ba36cd43b91d32e7bce95628355a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הריני שוחט חוץ לזמנו",
+          "proposedNote": "The utterance is about an otherwise timely act, not an actual act performed beyond the appointed time. The inference is rejected and reformulated.",
+          "heSha256": "a32e227d42dba7590b316c9eaf2d6843a4d22c564f57c93f94e224b9ff78c677",
+          "enSha256": "f41e2d34e5cf1e40fd4d6e70dfe8f80d62ccc6384736170b7e6f3cf348ce8011",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לזרוק דמו לשם פלוני",
+          "proposedNote": "The contrast between owner intent governing slaughter itself and owner intent for the later blood presentation is the comparison here.",
+          "heSha256": "d6ce6a72654cde0349403aba4f676799ab0452167b86ee6495dd798ba5359402",
+          "enSha256": "0dc5c4c2bbcf1daa5f02ca06e4fb9eaf0cdbb2b7ec2b6b4d2373fa6f3c3de8b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b59897789bbb01510bbe59be34df1adcf46cd4dc8ed70def1f4dc6996a3b0102",
+      "proposedDraftSha256": "5d5570d98179e32beb76c5499d38e929989af6762129a6d4e7b83e4af8eea3f2",
+      "textHash": "3ef5f12b",
+      "reconstructedSourceSha256": "6996f38d6bf7c0d3deed2f7e5d71c75fdf7daf0abdea6d2e04f302f022bed8d4",
+      "words": 464,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 34,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "34 pairs: alternating objections, guilt offering pronoun and juxtaposition, distinct location categories, rejected common-feature inference, upper-zone exclusive reading and sanctuary-entry dispute.",
+      "translationIssues": [
+        {
+          "index": 24,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "ואין דמו של אחר למעלה",
+          "before": "not claiming that the blood of a guilt offering is presented below the red line",
+          "after": "not claiming that the blood of a guilt offering is presented above the red line",
+          "heSha256": "ffd1da933ca51e375a8068bfdf1c2fdd9c1ccf5166c947f5394c61e3981073cd",
+          "enSha256": "19c9e1a0a011f8c5c10c0baf65b8a299442784d515f6c84ace7dff1018858c12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "צד כרת",
+          "proposedNote": "The two cases associate karet with different matters; this is a shared-feature objection, clarified in 13a.",
+          "heSha256": "46fda9882dc43ee2920df90e9bb2ef40498c132bcaa978d301b874cb809a5889",
+          "enSha256": "b2b6b1087ad66241e62705920991be92d664a13795308fb0fcdce8b3b3cdd30c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 30,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דמים התחתונים",
+          "proposedNote": "Historical Temple categories, not current procedural directions.",
+          "heSha256": "3d5fe1be20a83bf71358ec39be7850cb316ec6881362b7a2b8fbad55f8793341",
+          "enSha256": "a71cb0721ddd5ee226dcaca16766b2b70f46ead7a64abd218fde4f33452288b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "664c0f98f43efe21a378992ba037ad6d290a1f79ced623fec9366b20290b808a",
+      "proposedDraftSha256": "b4ec91a36a82184138958f38f7bff364b618bcc6fca889974b242b36035a0766",
+      "textHash": "da94b433",
+      "reconstructedSourceSha256": "c1281fa412c447bb3d9ca1024f982d3118595e13f73f957c3114365274eb8f5e",
+      "words": 439,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs: sanctuary entry and rejected proofs, meal offering juxtaposition, owner and type comparison, Yosef/Yosei variation and competing Passover arguments.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "speaker-name-variant",
+          "heEvidence": "יוסף בן חוני",
+          "proposedNote": "The pinned citation here reads Yosef while 2a reads Yosei; witness follows Yosef here. Preserve variation rather than silently changing source.",
+          "heSha256": "c1b2804dd971496e7c783cc07fcbd87656a0d9826adcd2ac184268bada36f19a",
+          "enSha256": "96392cc163691b4c1bd1abed2b944b7ab420877025e3512e0cbaf2ec340c9a7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בא לעובדה ביד",
+          "proposedNote": "Ancient Temple service classification, not practical directions.",
+          "heSha256": "bcfb81d696c3da5ed645244391ed4af1130bf57cfb817196ab7dcd3f8288b6b4",
+          "enSha256": "e0d8b3d6f2d6cdd05cd1619b04dfab9c872fa73756e20fba4a815146cdf55314",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 27,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מותר פסח בא שלמים",
+          "proposedNote": "Eliezer’s inference is subsequently challenged by the sin offering and burnt offering analogy on 11b.",
+          "heSha256": "5e84f0502dd4a70ccf92051c21605fb7c615b091639e5a3c63b838a2240c011b",
+          "enSha256": "ea128b59f05307c1bde7607ab2b14ddde4693a50e526bcb8bd8aaef9cbd60772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "024952f1baf58c13539bdee8e37c0babef5b434b7c5bf40b84326caa3ad4ca24",
+      "proposedDraftSha256": "122d72784debe42f09c8bd10b00ad36336243d3e51619af7a2ef1dc294ba5006",
+      "textHash": "ed4a844c",
+      "reconstructedSourceSha256": "fccec4ec9706ebb197b3e416f1a3be845de489d28e1d4a41b06ced1e603ca7ed",
+      "words": 507,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 32,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "32 pairs: Yehoshua’s rebuttal, Shimon’s unresolved fulfillment inference, Ben Azzai tradition and dissent, Oshaya’s provisional morning interpretation, time analogies.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "speaker-name-variant",
+          "heEvidence": "שהושיבו את רבי אליעזר בישיבה",
+          "proposedNote": "Pinned text names Eliezer; witness identifies Elazar ben Azarya, consistent with the installation narrative. Preserve textual variant.",
+          "heSha256": "05c29c8210f943b2100cc23839c0ba3eedd874f6010a852ff26bf26ae8e78494",
+          "enSha256": "23add714c429dc65c22d4d97fd81b4e83e6dc059d274f6127316dd4112cc0242",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכוליה יומא זימניה הוא",
+          "proposedNote": "Rabbi Oshaya’s interpretation is subsequently explicitly rejected at 12a, not the final reading of Ben Beteira.",
+          "heSha256": "2e1d9eb3789888629b95cf72272cc3664517b7398826f69121146ddcc377ed61",
+          "enSha256": "45249e45711d26ab309d71f5a6dd10c651b7d9f74157b89d85573c0989b2689d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 28,
+          "status": "note-not-correction",
+          "category": "source-citation-variant",
+          "heEvidence": "נרות דכתיב בין הערבים",
+          "proposedNote": "Pinned citation repeats Exodus 29:39 (daily sacrifice); lamps wording belongs to Exodus 30:8, correctly identified in the witness.",
+          "heSha256": "67e7790014830103f88c4928cd0eba4c0be6d2fe40d3654fcfb4290dd04bcfd9",
+          "enSha256": "73ae8ee79cbdb98531c4af59cf202eb2118d4942a01952bc6855645cedbbbf36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0768bfeb6ea79303db0bb11646ff3efa9fcc961bffdfaa68e8945c5678158c5a",
+      "proposedDraftSha256": "ff3e3fb2364cd7ad99628d6cf76db693e9ad8a8a5f447495c196b0ef641054ee",
+      "textHash": "9bdd13ca",
+      "reconstructedSourceSha256": "388b0903aa531a781e2d48239658ef4b39a61a0e58a0473e7f314273a0805b79",
+      "words": 261,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: incense linked to lamps, evening priority versus validity, all-day hypothesis rejected, early designation alternatives, living animal disqualification.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מתפלל של מנחה ואחר כך",
+          "proposedNote": "Used here as an analogy concerning overlapping valid times and priority; it is not an exhaustive practical prayer ruling.",
+          "heSha256": "852fada433b071b2d7c32fc1343a2aedc408a607b41c54280449b5c445e89ac4",
+          "enSha256": "3239bab5bf1b0dc87f8f38af1ac7ed724ee4d877c518553ec2f755a0509658e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כולו ראוי הוא",
+          "proposedNote": "Reductio of the preceding all-day reading, abandoned by Rabbi Yohanan.",
+          "heSha256": "a49ee40559a09c700338b9cd816161f99c74a52c7a2c5c688b3e4f381fcbbcb6",
+          "enSha256": "c98ea0713ee69fe8e00654d97e1b1c4b63778af4dfd12fb6930e1dc9403e5ffa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבעת ימים תחת אמו",
+          "proposedNote": "Temple eligibility and consecration distinction, not contemporary veterinary or animal handling advice.",
+          "heSha256": "52cf584dce9a6af0344de94bbcfb25b5578ac62b24bf836a2c4b1108e448f96a",
+          "enSha256": "f730e44ee8b6e01d8958a7728c76d8776d0d9f5644605c39f6438d9b885a3096",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1a54a446d8fdc9e4f6a1ca358615bf4bc8e51497ad66773d807232ff05ecc70d",
+      "proposedDraftSha256": "5b0c124e76726dd51d8ae5353e7f3f45ec7f50578ce24c5c330da95f1c52401d",
+      "textHash": "891f8e08",
+      "reconstructedSourceSha256": "af9dd4b4d00c42ace150eb1586d9d07ed9d38a136a51808f44d8550a733862cc",
+      "words": 266,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: permanent rejection categories and reversal, court ruling, seventy-two elders and Ben Azzai, rejected pronoun derivation and common-feature argument.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "ונשתטה וחזר ונשתפה",
+          "before": "became an imbecile",
+          "after": "entered the ancient legal category of shoteh (lacking legal competence)",
+          "heSha256": "990c2284538fcbf3142ff1bfc33e88f6d20a12fa42cc7d40d9e2d11a578cc62e",
+          "enSha256": "47314e1fc4a0db63d2f2d23ac9a3f860379063008fac01685daece6ede88e6be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "דאין בידו לחזור",
+          "before": "became an imbecile",
+          "after": "entered the legal category of shoteh",
+          "heSha256": "f82a3c0bc1ad76d3a705d1013bb58900e2c581f38e201fa7cc3396ccf22c31a2",
+          "enSha256": "94d26f186e81b58e43bcd19e98378d3c1f382314667d007ee2f5192a3d38b921",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "דממילא אידחי",
+          "before": "became an imbecile",
+          "after": "entered the legal category of shoteh",
+          "heSha256": "5c4930c22f9722df3e6f4055a0498ffb8ad13cc931d19dc486013bd26c5a00a1",
+          "enSha256": "daf0a8ce7c94acf3821943e0a20224dee9c75462d7f8940c4eea38bdcae9373c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כישן דמי",
+          "proposedNote": "Ancient legal competence analogy, not a contemporary psychiatric diagnosis or treatment claim.",
+          "heSha256": "5c4930c22f9722df3e6f4055a0498ffb8ad13cc931d19dc486013bd26c5a00a1",
+          "enSha256": "daf0a8ce7c94acf3821943e0a20224dee9c75462d7f8940c4eea38bdcae9373c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והמיר דת וחזר בו",
+          "proposedNote": "Ancient ritual eligibility argument, not a basis for modern religious discrimination.",
+          "heSha256": "b034102e624047b2a5f3f0f26dec0790e474592da43041feb082ffbe7899eb17",
+          "enSha256": "c5c699e5605181525c03cc5f5c937177931092007e570726f086122004cf7860",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "350a7628aa3bd0ba0011c21684994f6adb03bba05b8b3b633da62444f8cd060f",
+      "proposedDraftSha256": "14df7fb78af912fffe1d22c9b8593a8371840338c5a76cbef345eda1d82936ad",
+      "textHash": "60461ea3",
+      "reconstructedSourceSha256": "187fcc64c69443ee45693c330f475b6203af21fc8d2986f9674ef40a507cec9c",
+      "words": 390,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: Ben Azzai competing sources, four rite designation mishna, conveyance dispute, Rabbi Akiva distinctions, piggul objection and indispensability.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אקפח את בניי",
+          "proposedNote": "An ancient emphatic oath formula in a narrative of scholarly praise, not advice or a threat to act on.",
+          "heSha256": "588804682010dd8f9e1af9a97c7afb206f378ab19ef20388c6a0dd029e79a051",
+          "enSha256": "c62f1c918324f0789b7908b26b4bf4b3da61b8048f11cb00538445104b7d5321",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קבלה לא עשה בה מחשבה כמעשה",
+          "proposedNote": "The next side narrows this principle to which later act is intended, and distinguishes actual time-disqualifying intent during collection.",
+          "heSha256": "d325802add733939c4b47fd6eeb627a5c6a80c7272e912543c10502cfa905912",
+          "enSha256": "10eec5bbfff34616fb7cb1f7a83285542869737027c97279e00095ba76d6478d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעכבת כפרה",
+          "proposedNote": "Ancient ritual classification, not performance guidance.",
+          "heSha256": "477020ec6141f3a5af45570b6d242118824f68ff7c849e65e0f1b460c00bff10",
+          "enSha256": "f087ed9ddf5c91b483e98f54cbf68bd8b7094d973866d7902aca388ca8fa164e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "56ab5da7b6413f4c64beba32810f4fdc849da354888f8c6cb87e5c76b1307765",
+      "proposedDraftSha256": "dbeeadae3dfbee983b9d79af98aa1e213709ac33f4ee2f8c40f25143dd5f7634",
+      "textHash": "daf43d3c",
+      "reconstructedSourceSha256": "a9855d370e40fd3f389ae8d397b0dbcba2cdc99865d5221fe88b18bbbd4bf6b1",
+      "words": 417,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: scope of piggul intention, actual rite versus intended later action, finger-dipping analogy challenged, individual disqualifier and indispensable act principle, meal offering and conflicting baraitot.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ע״מ לקבל דמה למחר",
+          "proposedNote": "Distinguish during collection from intending collection. The former can create piggul if the later intended action counts as consumption; the latter cannot on this reasoning.",
+          "heSha256": "4cf292759f89565a8043e783a816e1ca04acb148f73bbfa5acef3e971290d48b",
+          "enSha256": "d1c82ffdfe684971a8d3866b9a0748eb8b8fdd526397c2f010b1131a8b595c8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מרבויא דקראי קאתיא",
+          "proposedNote": "Pinned text includes an alternate reading of the amplification clause, as editorial evidence rather than an additional conclusion.",
+          "heSha256": "69b32e5ec4f9774a67fbd80c391e9707d2c21e1b64ca5d3afc25dd6b23181448",
+          "enSha256": "796d760f41c6a301c5d546e3f85a7c7a03630c4dca9a32ad342b53f0ed94e683",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טבילת אצבע מפגלת",
+          "proposedNote": "The apparent disagreement may instead follow competing views on conveyance; the following side challenges it.",
+          "heSha256": "0d21af865f6c8829570262b76747c46e5acb898b9a3fa681006ecbc960e0050c",
+          "enSha256": "9984ba51641d39517dc14c850f3cad00c99172d6b5c36b11693502bde38565f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
