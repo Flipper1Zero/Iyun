@@ -1,0 +1,426 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d2e505d9e839d08a4462ef878dcd1b8ef38a25e90be87bf2945cb7d7af353edc",
+      "proposedDraftSha256": "50bc8db204157b3ff9c0abebc8db0412ecfed12fe5450eb696ca2375a14144dd",
+      "textHash": "a80a3a27",
+      "reconstructedSourceSha256": "50ddc633183038010d0324f6965d92404e639c09017c35bd9e094de8cd54a2c9",
+      "words": 130,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: liability contrast continued, two bird offerings, Rabbi Elazar HaKappar, decisive dependent-woman baraita and Rabbi Shimon exception.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בעל מיגז גייז",
+          "proposedNote": "The bird-offering argument is provisional and is not the decisive resolution of the annulment question.",
+          "heSha256": "191243973ac78a81602724b1bce7835965dc4f2463c1979a1e5915a1130a426a",
+          "enSha256": "8f7650f8e3a5cfef0fbff180a2cb1d19b8173efba9b23b7c6b4dd14692d792a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מפני שציער עצמו מן היין",
+          "proposedNote": "The original reasoning ascribes atonement to the experienced deprivation, independent of the later vow status; the ascetic comparison is religious interpretation, not health advice.",
+          "heSha256": "0ead4e604b4aec5d0e17abc107fe320f4c2a556d6865363585271eea052e8879",
+          "enSha256": "0199ad0671cd00ccc0a40ef31fae60d150c811020eb57d668c5174a92fa85e77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הריני כמותיך",
+          "proposedNote": "Rabbi Shimon’s exception turns on a stronger dependent wording, not a reversal of the general distinction between severing and uprooting.",
+          "heSha256": "e04c93e1b1ef100cc6b166b8e304b128d9a39d4b0468c8b6bc1b06367edfc6b5",
+          "enSha256": "cc3db9065326bfb6fbd57c0bf530d25d4f8741f516a04b5d1635acf3c7cd3c22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "57cc4d8c76e4e3c66ae078dcd5161d153c093bb75db82845cb43bf54b222ee4d",
+      "proposedDraftSha256": "9b1151e7ccd0e27dcd3ec6eec197081fae341b73f0e5ce4b0a59de74a5280e97",
+      "textHash": "b98e65ee",
+      "reconstructedSourceSha256": "f97b104eb695d0084bee481bfdc7725e7a9127bbc53a0fb7c928766bc2930ca1",
+      "words": 204,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: peace-offering analogy, alternate transmission, footsteps, dependent linkage, confirmation, apparent baraita contradiction and two answers.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "The two transmissions disagree about whether the analogy is valid; both are preserved.",
+          "heSha256": "50a37b60c80ae7985b42247e4213d38156ebf58e430ff5746e63eb734e395d5e",
+          "enSha256": "e6b6d5f71163d9a85c88d80f2e7225b8d4a27451fedae7c87de889bfab23c957",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כמן דאמר קיים ליכי",
+          "proposedNote": "The alternative explanation relies on an act of confirmation and separate dissolution rather than resolving the scope of in your footsteps.",
+          "heSha256": "e9a4e41a445927cd8e6f41ad0e8370035c2e5c6fe531379ccf9fd7dee20fe41f",
+          "enSha256": "0fb6c1ea183419c30450993ff433dbea787737352be90f93f33e5c9709f1c4c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דקא תלי נדרו בנדרה",
+          "proposedNote": "Abaye distinguishes the dependent clause from an independent vow followed by a question, as the next side explains.",
+          "heSha256": "bde741bc4e84fc4549b2d8d5b3dc21bc8499b3b18798373c785b394fe2b9edbb",
+          "enSha256": "385717bc8ba8edd55f9573e7030f7f6cf7dc67f5f7dfab7c1d1d11ff1ceda918",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "19605f84b10e98c230abd50b1e2853aca3983e13dc56f4cb16af89310a890ef6",
+      "proposedDraftSha256": "1826732fb9c1860ea7c4b95ee322c294dcf6504f124934ace549728c7d8c764c",
+      "textHash": "f01a3725",
+      "reconstructedSourceSha256": "071a4780c5aa6417c4efb6d6e661ed631e11bfee3a26716ef67b7360e0586a1f",
+      "words": 557,
+      "rangeCount": 28,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: unheard annulment, intent versus action, one and two uncertain pieces, three independent examples, competing aggadic parables, Lot narrative and Rava opening.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכת מרדות",
+          "proposedNote": "This describes a disputed historical disciplinary sanction, not contemporary advice to apply punishment.",
+          "heSha256": "b34ea6c782430dbba4fc94be300612283e75f77a6baad2378f3b1082d7ba176b",
+          "enSha256": "d7bf71c9f53659493d741b8820f8e4efd3ec56942101257b33a0149da5262dbc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הן שנתכוונו לשם מצוה",
+          "proposedNote": "The aggadic passage attributes differing motives within a biblical narrative; it neither excuses incest or assault nor establishes consent.",
+          "heSha256": "f1fa349e933526844bef15f6bac80fa17d43b6363735a2d64770a23cd00e1a00",
+          "enSha256": "172a605680d35be6eeaa3ea58ab79dc6cae3868d4b757a1732b078735666d156",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דלפניא אחרינא לא איבעי למישתי חמרא",
+          "before": "By allowing himself to get drunk a second time, he showed that the end result, engaging in sexual intercourse with his younger daughter, was something he desired.",
+          "after": "The Gemara interprets the later choice to drink again as bearing on responsibility in this particular biblical account. Intoxication or unconsciousness does not imply consent.",
+          "heSha256": "80fa1fac851f64aa1b4fecb858b1eb686d84967e860551020587084c012f334a",
+          "enSha256": "48a29bc239e549b32a48cbd691c8ada63c61cd1bc4e79dbcf6641098eae05c72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2026246a7bf98e97c13514dde2d96572be1126fdc10976fef697ac3d7b027013",
+      "proposedDraftSha256": "70fc8daf49f0fdeeef8603cf53014edbd85a12e62271183088f012cbac7c8132",
+      "textHash": "9db6e5db",
+      "reconstructedSourceSha256": "50240381dd738bff1e339f832f787f77e86839c8e7847e8c5287ee723b2e810b",
+      "words": 314,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Lot interpretations, Tamar and Zimri contrast, motives and corrected ranking, Yael and matriarchs, Laban, Balak and Ruth, naming and promptness.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גדולה עבירה לשמה",
+          "proposedNote": "The initial ranking is explicitly revised in the next passage; it should not be presented as a general license to transgress.",
+          "heSha256": "6ee76def7006c19535d524ba12a20fdb63d6fead1b0de47672ebece34395670e",
+          "enSha256": "759666da1ce0e160a3bdea7f38b9c732387769dddd9d2db0ec830983194dd0e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "והא קא מתהניא מבעילה דיליה",
+          "before": "But Yael at least enjoyed the sexual intercourse with him; why is the verse so effusive in her praise?",
+          "after": "The Gemara raises a question about presumed benefit, which Rabbi Yohanan rejects. This is an aggadic discussion and does not imply consent or establish the experience of any survivor.",
+          "heSha256": "9e9a4137b79a715b41afb2bc716bcb7df1a129d205befb6a4f34e3ac8cc50915",
+          "enSha256": "95c9ea94ea33d0fed187daeb35fce2ac57f643b3f8fa846cdca9da879d09a5a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו צעורי לא תצערינן כלל",
+          "proposedNote": "This is the text’s interpretation of two biblical passages and named ancient peoples, not permission to harass contemporary people.",
+          "heSha256": "36f710681d9795bbd115307efca1daa3141f4604aa6e1f9f089771891fac2bf1",
+          "enSha256": "e45f45fc3987b508b9a4b2cf54aad80ea32a671a110947b239b2f9c64e1aef90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd1a85eb0a0f57fc63a2f31d63d5f9c6f1c31a8cc16b769d3d3cdc0cefe8d617",
+      "proposedDraftSha256": "711458a8dc76ca0c2cf1b359eba263be657b3f5993491941fb5dc419a3b6eb32",
+      "textHash": "6933585b",
+      "reconstructedSourceSha256": "beaf4a3c07b52dfb79a22734543ec7596856524ef1688067a5de73c06a76ad4c",
+      "words": 182,
+      "rangeCount": 12,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: genealogy, husband’s and wife’s ownership, three animal statuses, designated and undesignated funds, obligation and two versions of attribution.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "historical-reference",
+          "heAnchor": "ארבעה דורות בישראל למלכות",
+          "before": "The descendants of Ruth the Moabite ruled over the Jewish people for four generations: Obed, Yishai, David, and Solomon, before the reign of Solomon’s son Rehoboam, whose mother was Naamah the Ammonite.",
+          "after": "The lineage associated with Ruth runs through Obed, Jesse, David, and Solomon before Rehoboam, whose mother was Naamah the Ammonite; the four are generations of lineage, not four reigning kings.",
+          "heSha256": "55e5390dbe78d4f03221f17f73d275e37398a52eac984a1c9bee76ece81da74d",
+          "enSha256": "a67f7f988579f33d9a9c5e7977cda532d6df44dc871b63d38a41c60d522d2c5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "source-alignment",
+          "heAnchor": "תצא ותרעה בעדר",
+          "before": "until it becomes blemished, like regular non-consecrated animals.",
+          "after": "as ordinary unconsecrated livestock.",
+          "heSha256": "1a676e659dcd7ec04ba2ac271dcf95cda67109e68587d0d375010eecd64b4698",
+          "enSha256": "a6b09481dd3f9d9d04d7697096fec05bb7b0cf0d3eadd5c7aeb6e1281a26171e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "source-alignment",
+          "heAnchor": "תצא ותרעה בעדר",
+          "before": "graze among the flock until it becomes blemished?",
+          "after": "return to grazing with the ordinary flock?",
+          "heSha256": "9dff685d435b98fe269df553791d281e6e1ce65f62d61d67717c19736a79e788",
+          "enSha256": "69c55df7e37b197f6579cf8f1a2dd988ea0001b7b4d7373c024b1a2037e9181a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "החטאת תמות",
+          "proposedNote": "Historical sacrificial disposition only; do not reproduce the explanatory witness’s operational animal-harm expansion.",
+          "heSha256": "fd890f2f8fd9b2dcdfa68d594c7b55643b04375fa8a922ffca0fd7b67d3012fd",
+          "enSha256": "8ecd3b5312a4170a75dd7894d379233aea3356ddb03d8f655ead81d7d6898bdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b3888ca9e491e9837936bdcd825710ff9d7737c3b91382361e2cb38aeecab99f",
+      "proposedDraftSha256": "026e989f1ce7163d324126626b321967dea9790b54a53a1749ae2dbe0175a537",
+      "textHash": "ece03fc1",
+      "reconstructedSourceSha256": "425f9172081d14ceb4a3f410b5ee98052242001de9c59c8eb661f30378582e3a",
+      "words": 248,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: conditional transfer, independent property, four rams, child’s vow, death and after atonement, improper offering exception, unallocated funds.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה שקנתה אשה קנה בעלה",
+          "proposedNote": "The discussion concerns the historical legal presumption of acquisition and exceptions, not a contemporary rule for marital property or food restriction.",
+          "heSha256": "83c44778f5dd4f9f6a93a65d980853eb1fc3dd1382cd807b5a74d227b6aa4176",
+          "enSha256": "912c574ccfeb368bb19c2f812bad9973c4ddbfcf68ca05555c986801d0a37da5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מיחה או שמיחוהו קרובים",
+          "proposedNote": "The child’s or relatives’ objection is significant under this historical naziriteship framework; the rules are not modern guidance on imposing religious practices.",
+          "heSha256": "dc374f29dc2ac43f624e0246b46a94abb411219d9ee0695c6eaa40c41840345b",
+          "enSha256": "0387e9df2abfe8cf30bc1f94cc59c0caebe468d15395ac4e44171fe83596048a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שחטן שלא כמצותן",
+          "proposedNote": "The omitted categories concern offerings not performed in accordance with their prescribed rite; the text distinguishes ritual eligibility from discharge of obligation.",
+          "heSha256": "f00786a8e3c792d55601bfd4677c646b6df8290fb5466b4e66d8e68ce20ca8b2",
+          "enSha256": "40e73439f6805cee0895a264ef4293965bc98d81fbcf89725f45a80f98eedd79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6ee26ad8f1ba5b29c87d02568abb428142b3962531cb2ce3fa868ccb2a128300",
+      "proposedDraftSha256": "968cd8e2b7827c491c0cfea170b340e27e8a3a5077e4d3dedceb0e58cef44c77",
+      "textHash": "728a1fe5",
+      "reconstructedSourceSha256": "452b6bb371807456156775d5111a684c999424ec005dfac01e51f565cc7dc181",
+      "words": 172,
+      "rangeCount": 24,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: unallocated funds, received rule versus verse, dedicated funds, offspring and substitutions, alternative exclusion, historical counterfactual.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפילו מפורשין",
+          "proposedNote": "The apparent application to allocated funds is raised only against Reish Lakish’s textual derivation and is answered by the baraita.",
+          "heSha256": "88e0776f98fa316546de1c50f83ee2c55c3539d4e5ee01874fa090a0c6fb5cc2",
+          "enSha256": "10214474c7b0ca9b0f3b98e35f9e8c38c4502b261d687b93e450a040aed5c4cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יכול יעלם לבית הבחירה",
+          "proposedNote": "The historical hypothetical disposition is immediately rejected by Scripture; summarize without operational animal-harm details.",
+          "heSha256": "e81149c82569182e56046bdf884cf335fb808b7983a115bde894673a0b0b6a44",
+          "enSha256": "9c022b0c303e22a1041791222492c00e332d0b94d71d9f1a8b9337dd3680e6f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אשם הוא בהוייתו יהא",
+          "proposedNote": "Rabbi Akiva’s verse excludes the substitute from the ordinary guilt-offering status; the basis is further clarified on 25b.",
+          "heSha256": "83942732dd494830f11d4c798cc72b94d967c73926cd9c5752a33d539d845d3a",
+          "enSha256": "b57e5c643a579cbe929758bc83e461bc955a0497fab38d8d6e28f9f6030a69c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e045afcf8d60cb478e5bbfdfb0cc27d8a35e3230974a088ad157360a9d2c6d93",
+      "proposedDraftSha256": "72f38fbe81c7f6b27c6fc7da9f270d82f1f30f58b188d4e933cdddb13869bd56",
+      "textHash": "f082f338",
+      "reconstructedSourceSha256": "9a913c80483bd9a4d5e48d9badeccbe02392fa51fc3caeeb99b92c1e66cf3e11",
+      "words": 127,
+      "rangeCount": 14,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: rejected analogy, traditional dispositions, added positive-commandment rule, Rabbi Akiva and Rav, status transition, other bird obligations challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וקרא לאשם הוא דאתא",
+          "proposedNote": "The proposed answer does not equate the two animals’ dispositions; the next exchange distinguishes the received rules.",
+          "heSha256": "3a2f20c537dd923c3ce616d5b83ea0918628c8766667be001902b9a461c2e812",
+          "enSha256": "6dd106b0459e5d6c62de9dd5520e39968d494e7908782e719f227e7ca26e9b1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ולד חטאת ותמורת אשם",
+          "before": "if he sacrifices the offspring or substitute of a guilt-offering",
+          "after": "if one sacrifices the offspring of the sin-offering or the substitute of the guilt-offering",
+          "heSha256": "da4114e97b222fdde7f2f25f5ea5ffb211374fa64ca6c694d439ff2825266a9c",
+          "enSha256": "24e565495265148f47e24dbe37245a081814c5c8f689c5a582d98c7dfa1a0f36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא לא ניתק לא",
+          "proposedNote": "The eligibility distinction turns on whether the sacrifice has first been reclassified; it is a historical ritual legal discussion.",
+          "heSha256": "f43c36315878c0e5c277e4396a3c5710e6f9a314171deb863928374dec48bb35",
+          "enSha256": "c28d7315de529f1e9559a66d86b7bb356479a6936ce3fdb200c4f45d9ea15e74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
