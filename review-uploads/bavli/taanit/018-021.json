@@ -1,24 +1,28 @@
 {
   "dapim": {
     "18a": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "The Passover mention is needed only to prohibit eulogy on the day after, as the Megillat Taanit lists days.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Just as including 1 Nisan forbids the previous day, including Passover's end forbids eulogizing on the following day.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "In accordance with whose opinion is this ruling?",
-          "end": "g12",
+          "en": "Whose view is this?",
+          "end": "g11",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Yosei, who prohibits eulogy both the day before and the day after the listed dates.",
+          "en": "Rabbi Yosei, who forbids both adjacent days for the eulogy category.",
           "end": "g19",
-          "start": "g13"
+          "start": "g12"
         },
         {
           "cat": "question",
@@ -27,92 +31,107 @@
           "start": "g20"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Baraita from Megillat Taanit: on the twenty-eighth of Adar good tidings came, and the Jews were no longer restricted from Torah study, circumcision, and Shabbat.",
+          "en": "The 28 Adar commemoration marks the annulment of decrees against Torah study, circumcision and Sabbath observance; Yehuda ben Shammua and his colleagues sought advice from a matron frequented by Rome's leaders.",
           "end": "g83",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Yehuda ben Shammua consulted a Roman matron, who advised them to cry out at night; they cried out and the decrees were annulled.",
-          "end": "g121",
+          "en": "On the matron's advice they protested at night, appealing against their unequal treatment. The decrees were annulled and the date made a festive day.",
+          "end": "g122",
           "start": "g84"
         },
         {
-          "cat": "statement",
-          "en": "Abaye: the reason for the prohibition on the twenty-ninth of Adar is the case of a thirty-day Adar, which makes the day before the New Moon.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Abaye says 1 Nisan is needed for a full thirty-day Adar: the thirtieth is the day immediately before Nisan, not the day after the twenty-eighth.",
           "end": "g129",
-          "start": "g122"
+          "start": "g123"
         },
         {
-          "cat": "statement",
-          "en": "Rav Ashi: even if Adar has twenty-nine days, the twenty-ninth lies between two commemorative days and is itself treated as one.",
+          "arg": "a2",
+          "cat": "answer",
+          "en": "Rav Ashi says even a twenty-nine-day Adar fits: the day after a listed festival forbids fasting but permits eulogizing; the twenty-ninth, sandwiched between two listed festivals, is treated as a festival itself, forbidding even eulogies.",
           "end": "g156",
           "start": "g130"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The Master said in Megillat Taanit: from the eighth of Nisan until the end of Passover, eulogy is forbidden.",
+          "en": "Returning to Megillat Ta'anit: from 8 Nisan through Passover's end, the Shavuot observance was restored, so eulogizing is forbidden.",
           "end": "g168",
           "start": "g157"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why mention the eighth of Nisan, rather than the ninth, since the eighth is already prohibited as the day the offering was established?",
           "end": "g184",
           "start": "g169"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The date is named separately so that the eighth would remain protected for the Shavuot ruling even if the commemoration of the daily offering were canceled.",
           "end": "g201",
           "start": "g185"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The same logic applies to the twenty-ninth of Adar, which stays forbidden even if the twenty-eighth were canceled.",
+          "en": "The same independent basis protects 29 Adar if the observance of 28 Adar is canceled, since it precedes the first day of the daily-offering commemoration.",
           "end": "g224",
           "start": "g202"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Hiyya bar Asi, citing Rav: the halakha follows Rabbi Yosei, prohibiting eulogy on both the day before and the day after; Shmuel holds Rabbi Meir's view.",
+          "en": "Rabbi Hiyya bar Asi in Rav's name rules for Rabbi Yosei; Shmuel rules for Rabbi Meir. Their adjacent-day restrictions differ for the two categories in Megillat Ta'anit.",
           "end": "g239",
           "start": "g225"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Did Shmuel really say this, since a baraita attributes the permission to Rabban Shimon ben Gamliel?",
           "end": "g244",
           "start": "g240"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Baraita: Rabban Shimon ben Gamliel derives from the repeated on them that the day itself is forbidden while the days before and after are permitted.",
           "end": "g260",
           "start": "g245"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Shmuel ruled that the halakha follows Rabban Shimon ben Gamliel.",
           "end": "g267",
           "start": "g261"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Shmuel initially followed Rabbi Meir, since no other tanna was as lenient, but later adopted Rabban Shimon's more lenient view.",
           "end": "g291",
           "start": "g268"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Bali reports that Rabbi Yohanan ruled in accordance with Rabbi Yosei.",
           "end": "g304",
           "start": "g292"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rabbi Hiyya bar Abba limits the report about Rabbi Yohanan to a preceding day under the fast-day category, not a blanket ruling for both adjacent days.",
+          "en": "Rabbi Hiyya bar Abba clarifies that Rabbi Yohanan follows Rabbi Yosei only for the dates prohibiting fasting: the preceding day is restricted but the succeeding day permitted. Regarding dates prohibiting eulogy, Rashi explains that Rabbi Yohanan follows Rabbi Meir instead.",
           "end": "g319",
           "start": "g305"
         },
@@ -123,70 +142,81 @@
           "start": "g320"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "77c17ad9",
-      "version": 2
+      "version": 4
     },
     "18b": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Although the Sages decreed that certain places read the Scroll of Esther early, eulogy and fasting are permitted on those days.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "When does this apply, and does it permit fasting and eulogy on the fourteenth in walled cities?",
           "end": "g12",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Megillat Taanit states that the fourteenth and fifteenth of Adar are Purim days on which eulogy is forbidden.",
           "end": "g29",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "defense",
           "en": "Rava explains that the listing extends the ban to each group’s other Purim day: the fourteenth in walled cities and the fifteenth in unwalled cities.",
           "end": "g43",
           "start": "g30"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The difficulty continues: if the mishna refers to reading on the thirteenth, that day is Nicanor's Day, which is already a commemorative day.",
+          "en": "Two alternatives are rejected: 14 Adar readers advancing to the thirteenth encounter Nicanor's Day; advancing to the twelfth encounters Trajan's Day.",
           "end": "g63",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rather, the mishna refers to reading on the eleventh, which is the day before Trajan's Day, and it still permits fasting.",
+          "en": "The apparent remaining option is the eleventh, when the mishna allows fasting and eulogizing despite its preceding Trajan's Day, challenging Rabbi Yohanan's ruling.",
           "end": "g73",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The Gemara answers that the Mishnah is about an early reading on 12 Adar. The annulment of Trajan’s Day is explained in the next range.",
           "end": "g81",
           "start": "g74"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman's fast on the twelfth was challenged, and he replied that Trajan's Day had been annulled by that event.",
+          "en": "Trajan's Day was itself annulled because Shemaya and his brother Ahiyya were killed then. Rav Nahman gave the same explanation when questioned about his fast on 12 Adar.",
           "end": "g122",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why not derive that fasting on the twelfth is forbidden as the day before Nicanor's Day?",
           "end": "g129",
           "start": "g123"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Ashi: since Trajan's Day itself was annulled, one would not decree a fast on the twelfth for the sake of the next day, Nicanor's Day.",
+          "en": "Rav Ashi rejects imposing a new prohibition against fasting on 12 Adar for Nicanor's Day when that day's own observance had already been annulled.",
           "end": "g141",
           "start": "g130"
         },
@@ -197,1444 +227,1681 @@
           "start": "g142"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "A baraita: Nicanor, a Greek general, vowed to trample Jerusalem, and the Hasmoneans killed him and hung his thumbs and toes on the gates, on the thirteenth of Adar.",
           "end": "g190",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is the origin of Trajan's Day?",
           "end": "g192",
           "start": "g191"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "When Trajan threatens Luleyanus and Pappas, they distinguish Hananiah, Mishael and Azariah as entirely righteous and Nebuchadnezzar as a king worthy of having a miracle performed through him, not as a righteous king.",
           "end": "g245",
           "start": "g193"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Luleyanus and Pappas argue that Trajan is a commoner, not a real king, so a miracle should not be performed through him.",
+          "en": "They say this wicked commoner is unworthy of a miracle occurring through him; their own position continues in the next line.",
           "end": "g256",
           "start": "g246"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "They add that the Omnipresent placed them in Trajan's hands only so their blood would be avenged in the future.",
+          "en": "They say they are liable to destruction by Heaven, which has other executioners and wild animals. They were delivered into his hands so that God would exact vengeance for their blood.",
           "end": "g291",
           "start": "g257"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Trajan killed them regardless, and two officials from Rome then clubbed him, establishing the day as a commemoration.",
           "end": "g306",
           "start": "g292"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Mishna: one may not decree a communal fast starting on Thursday, or on New Moons, Hanukkah, or Purim, and an ongoing sequence is not interrupted.",
           "end": "g320",
           "start": "g307"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "How many fasts count as a beginning that cannot be interrupted?",
           "end": "g323",
           "start": "g321"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rav Aha: three fasts before the festival; Rabbi Asi: even one fast.",
           "end": "g331",
           "start": "g324"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Yehuda, citing Rav: the mishna's rule is Rabbi Meir's, in the name of Rabban Gamliel.",
+          "en": "Rav Yehuda in Rav's name identifies the mishna's rule against completing the fast with Rabbi Meir's report in Rabban Gamliel's name (the witness includes a parenthetical Shimon ben).",
           "end": "g346",
           "start": "g332"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The Rabbis say a communal fast that falls on such a day is fasted and completed until nightfall, which is the practical halakha.",
+          "en": "The Sages require fasting and completion; Mar Zutra teaches in Rav Huna's name that this is the halakha.",
           "end": "g360",
           "start": "g347"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The chapter closes, and the mishna on the order of fasts applies when the first rain has not fallen.",
+          "en": "The previous chapter closes; a new mishna begins.",
           "end": "g366",
           "start": "g361"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Mishna: if vegetation was damaged by disease, or rain ceased for forty days, they cry out immediately.",
+          "en": "The graduated fasts concern failure of the first rainy period. Changed crops or a forty-day break between rainfalls call for an immediate outcry because of the developing drought.",
           "end": "g392",
           "start": "g367"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Mishna: partial rain for vegetation but not trees, or for both but not cisterns, is cause for an immediate outcry.",
+          "en": "An immediate alarm is warranted if rain helps plants but not trees, trees but not plants, or both but not cisterns, pits and caves.",
           "end": "g412",
           "start": "g393"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Likewise, if one city received no rain while the surrounding area did, this is considered a divine curse.",
           "end": "g417",
           "start": "g413"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Amos 4:7 is cited: I caused it to rain on one city and not another, and the portion not rained on withered.",
           "end": "g434",
           "start": "g418"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "3300cb22",
-      "version": 2
+      "version": 4
     },
     "19a": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishnah rules a city fasts and blows the shofar, while Rabbi Akiva reverses the two for pestilence and collapsing buildings",
+          "en": "For the city without rain, and likewise a city with pestilence or collapsing buildings, that city both fasts and sounds the alarm. The surrounding communities fast but do not sound the alarm; Rabbi Akiva reverses the rule for those surrounding communities only.",
           "end": "g36",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what counts as a plague of pestilence that requires fasting and crying out",
           "end": "g39",
           "start": "g37"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Five hundred able-bodied men and three deaths on consecutive days make a plague; fewer deaths do not",
           "end": "g60",
           "start": "g40"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Blight, mildew, locusts, caterpillars, dangerous beasts and the sword call for crying out everywhere, since they spread",
           "end": "g84",
           "start": "g61"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Elders decreed a land-wide fast over a little blight in Ashkelon and wolves seen in Transjordan; Rabbi Yosei says only sightings mattered",
+          "en": "Elders returning from Jerusalem decreed a fast over oven-mouth-sized blight in Ashkelon and over wolves that ate two children in Transjordan; Rabbi Yosei says the wolves had merely been seen.",
           "end": "g117",
           "start": "g85"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Crying out is allowed on Shabbat for siege, flood or a ship at sea; Rabbi Yosei and Shimon the Timnite differ, and the Sages reject Shimon",
+          "en": "The mishna permits an alarm on Shabbat for a besieged or flood-threatened city and a storm-tossed ship. Rabbi Yosei permits summoning assistance but not an alarm for prayer; Shimon the Timnite adds pestilence, against the Sages.",
           "end": "g147",
           "start": "g118"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "General rule: cry out for any community trouble except excess rain, and the story of Honi whose prayer for rain failed",
+          "en": "They sound the alarm for communal distress except excessive rain. Honi tells them to bring in their Paschal ovens lest they dissolve; he prays, but rain does not fall.",
           "end": "g180",
           "start": "g148"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks what Honi did after his prayer for rain went unanswered",
           "end": "g182",
           "start": "g181"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Honi drew a circle, swore an oath to God, and insisted on rain that was neither drizzle nor destructive, but generous and blessing-filled",
+          "en": "Honi draws a circle, invokes his closeness to God and swears not to leave until mercy is shown. He rejects the initial drizzle, asks for enough to fill the reservoirs, then rejects the torrential rain and asks for benevolent, generous rain.",
           "end": "g232",
           "start": "g183"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rain fell in its proper measure until it flooded Jerusalem, and the people went up to the Temple Mount",
           "end": "g242",
           "start": "g233"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "The people ask Honi to pray for the rain to stop",
           "end": "g253",
           "start": "g243"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Honi asks whether the Claimants’ Stone has dissolved, a deliberately extreme indication of truly excessive rain.",
           "end": "g261",
           "start": "g254"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Shimon ben Shetah rebukes Honi, saying he would excommunicate him but that God obeys him like a son who nags his father",
+          "en": "Shimon ben Shetah says he would have ostracized anyone else; Honi appeals insistently to God like a beloved child whose father grants his wishes.",
           "end": "g291",
           "start": "g262"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Supports the rebuke with the verse in Proverbs saying the parents should rejoice in the child",
           "end": "g302",
           "start": "g292"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The first tanna permits ending the fast if it rains before sunrise, but requires completion if it rains afterward. Rabbi Eliezer sets the dividing point at midday.",
           "end": "g326",
           "start": "g303"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Lod fasted, rain fell before midday, and Rabbi Tarfon told them to eat, drink and celebrate with the great Hallel",
+          "en": "When rain fell before midday during the Lod fast, Rabbi Tarfon instructed them to eat, drink and celebrate; they returned in the afternoon and recited the Great Hallel.",
           "end": "g356",
           "start": "g327"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The Gemara recalls that the order of fasts applies to the first rainfall, as the mishna states",
           "end": "g362",
           "start": "g357"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Raises a baraita that appears to contradict the mishna on when the third period without rain requires fasting",
           "end": "g369",
           "start": "g363"
         },
         {
+          "arg": "a5",
           "cat": "defense",
-          "en": "Rav Yehuda explains the mishna: fasting follows three missed rainy periods, but crying out is immediate when crops sprouted and then deteriorated",
+          "en": "Rav Yehuda says the graduated fasts apply when all three rainy periods have passed without rain. If initial rain fell but sowed crops never sprouted, or sprouted and then deteriorated, they cry out immediately.",
           "end": "g402",
           "start": "g370"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Nachman limits the rule to crops whose appearance changed, and not to crops that dried out completely",
           "end": "g408",
           "start": "g403"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objects that this is obvious, and points to the mishna's own use of the word changed",
           "end": "g413",
           "start": "g409"
         },
         {
+          "arg": "a6",
           "cat": "defense",
-          "en": "Rav Nachman's ruling is needed for stalks that grew after drying out, which might otherwise seem salvageable",
+          "en": "The ruling is needed for dried crops that later extend stalks: one might think this growth makes them salvageable, but Rav Nahman rejects that.",
           "end": "g423",
           "start": "g414"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The mishna adds that forty days without rain between rainfalls also calls for crying out",
           "end": "g430",
           "start": "g424"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks what the phrase plague of drought means, since it seems to be simply a drought",
           "end": "g433",
           "start": "g431"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Rav Yehuda, quoting Rav, says it is a plague that leads to drought; Rav Nachman adds that crops must be carried by river from elsewhere",
           "end": "g447",
           "start": "g434"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "4592ac21",
-      "version": 2
+      "version": 4
     },
     "19b": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Drought and famine are defined by the price and availability of grain, as Rabbi Hanina teaches",
+          "en": "Rav Nahman distinguishes river-to-river grain transfer (drought) from province-to-province transfer (famine). Rabbi Hanina calls one se'a per sela with grain available drought, but four se'a per sela with grain unavailable famine.",
           "end": "g13",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Yohanan limits the previous rule to cases where money is plentiful and produce costly. If money is scarce even though produce is cheap, the alarm is raised immediately.",
           "end": "g31",
           "start": "g14"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yohanan recalls a time when grain was cheap yet people starved in Tiberias, showing the point",
           "end": "g47",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Mishna: if rain suffices for vegetation but not trees, or for both but not for cisterns, cry out immediately",
           "end": "g52",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Gemara shows how each partial rain case can occur, such as gentle or heavy rain alone affecting only some crops",
-          "end": "g84",
+          "en": "Gentle rain alone helps plants but not trees; heavy rain alone helps trees but not plants; both kinds in insufficient quantity help plants and trees but fail to fill reservoirs.",
+          "end": "g87",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects that the case of rain filling cisterns but not trees is hard to find, and cites a baraita",
+          "en": "But consider the following baraita.",
           "end": "g91",
-          "start": "g85"
+          "start": "g88"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita teaches that rain can fill cisterns, ditches and caves yet not benefit trees or vegetation",
           "end": "g99",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks how such a case, filling cisterns but not benefiting plants, could happen at all",
           "end": "g102",
           "start": "g100"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "It happens when rain comes in one heavy downpour that fills cisterns but does not soak the soil",
           "end": "g104",
           "start": "g103"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Baraita: cry out for trees until Passover and for cisterns until Sukkot, and at once if there is no drinking water",
+          "en": "The Sages prescribe alarms for trees around Passover, and for cisterns, pits and caves even near Sukkot. If people have no drinking water, they sound the alarm immediately.",
           "end": "g127",
           "start": "g105"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains that immediately means on Monday, Thursday and the following Monday after the court learns of the crisis",
+          "en": "Immediate in these cases means Monday, Thursday and the next Monday (rather than waiting through the graduated fasts).",
           "end": "g133",
           "start": "g128"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Such outcries apply only within the district affected, not across areas where rain falls normally",
           "end": "g141",
           "start": "g134"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The baraita distinguishes lethal cases of askara, which warrant an alarm, from nonlethal cases, which do not.",
+          "en": "For askara, they sound the alarm when deaths occur and not when there are no deaths.",
           "end": "g155",
           "start": "g142"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Locusts warrant an outcry in any amount, since more are likely to follow",
           "end": "g160",
           "start": "g156"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Shimon ben Elazar says grasshoppers too warrant an outcry because they can cause great damage",
+          "en": "The first tanna excludes grasshoppers; Rabbi Shimon ben Elazar includes them.",
           "end": "g168",
           "start": "g161"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Baraita: in the Sabbatical year cry out for cisterns and caves, but Rabban Shimon ben Gamliel adds trees for the poor",
+          "en": "The first baraita permits alarms for trees in non-Sabbatical years and for reservoirs even in the Sabbatical year. Rabban Shimon ben Gamliel includes trees in that year because the poor depend on their produce.",
           "end": "g194",
           "start": "g169"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Another baraita repeats the Sabbatical rule and adds aftergrowth, since the poor eat it",
           "end": "g227",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Elazar ben Perata says rain has been meager since the Temple's destruction, with four kinds of years",
           "end": "g263",
           "start": "g228"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Analogy: a servant whose master gives his weekly bread on Sunday eats it properly, like rain falling on time",
           "end": "g279",
           "start": "g264"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A year in which rain does not fall on time is the next category described",
           "end": "g284",
           "start": "g280"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Analogy: a servant given his portion on Shabbat eve bakes and eats it improperly, like rain arriving late",
           "end": "g301",
           "start": "g285"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "A year of abundant rain is the next category described",
           "end": "g304",
           "start": "g302"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Analogy: a servant given all his grain at once grinds it in one batch, so less is wasted and the flour keeps",
+          "en": "Receiving grain all at once reduces proportional milling and dough losses: the quantity lost from a large kor is no larger than the loss from a small kav.",
           "end": "g332",
           "start": "g305"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "A year of scarce rain is the next category described",
           "end": "g335",
           "start": "g333"
         },
         {
+          "arg": "a8",
           "cat": "answer",
-          "en": "Analogies: a portion given little by little yields less dough; plentiful rain is like a kneader with abundant water",
+          "en": "Receiving grain in installments repeats the same loss for each small kav; alternatively, abundant rain resembles clay kneaded with plentiful water, while too little water yields poorly kneaded clay.",
           "end": "g396",
           "start": "g336"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Baraita: once all Israel went up to Jerusalem for a festival and had no water to drink, the story begins",
           "end": "g409",
           "start": "g397"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "Nakdimon ben Guryon borrows twelve wells of water from a gentile officer and promises either the water or twelve talents",
-          "end": "g445",
+          "en": "Nakdimon ben Gurion borrows twelve water sources from a lord for pilgrims, promising equivalent water or twelve talents of silver. They fix a deadline.",
+          "end": "g446",
           "start": "g410"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "The final date arrived with no rain. The next ranges record the officer demanding the water or money at successive points that day.",
+          "en": "The deadline arrives without rain.",
           "end": "g452",
-          "start": "g446"
+          "start": "g447"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "In the morning the officer demands that Nakdimon send either the water or the money he owes",
           "end": "g464",
           "start": "g453"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "Nakdimon replies that he still has time, since the whole day is his",
           "end": "g475",
           "start": "g465"
         },
         {
+          "arg": "a10",
           "cat": "question",
           "en": "At noon the officer repeats the demand for the water or the money",
           "end": "g487",
           "start": "g476"
         },
         {
+          "arg": "a10",
           "cat": "answer",
           "en": "Nakdimon replies that he still has time left in the day",
           "end": "g494",
           "start": "g488"
         },
         {
+          "arg": "a11",
           "cat": "question",
           "en": "In the afternoon the officer again demands the water or the money",
           "end": "g506",
           "start": "g495"
         },
         {
+          "arg": "a11",
           "cat": "answer",
           "en": "Nakdimon again says he still has time left in the day",
           "end": "g513",
           "start": "g507"
         },
         {
+          "arg": "a11",
           "cat": "attack",
           "en": "The officer mocks him, saying no rain has fallen the entire year, so his claim to time is empty",
           "end": "g524",
           "start": "g514"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "15895089",
-      "version": 2
+      "version": 4
     },
     "20a": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The first words complete the officer’s mocking question from 19b, whether rain would suddenly fall now. He then goes to the bathhouse in apparent triumph.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Nakdimon enters the Temple sad, wraps himself in a prayer shawl and begins to pray",
           "end": "g21",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Nakdimon prays that he acted for God's honor, so pilgrims would have water, and the rain immediately falls",
           "end": "g51",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The twelve cisterns fill and overflow before the official leaves the bathhouse",
           "end": "g63",
           "start": "g52"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Nakdimon asks the official to pay for the extra water that the rain supplied",
           "end": "g82",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The official says God shook the world only for Nakdimon's sake, but he still has a claim",
           "end": "g93",
           "start": "g83"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "The official maintains his claim: the sun had set on the due date, so the rain fell on his property",
-          "end": "g109",
+          "en": "The lord argues the sun had already set, so the rain fell within his own legal entitlement after the deadline. He claims the agreed silver.",
+          "end": "g110",
           "start": "g94"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Nakdimon returns to the Temple, prays again, and asks God to reveal that He has beloved ones",
+          "en": "Nakdimon returns to the Temple, wraps himself for prayer, and asks God to demonstrate that He has beloved ones in His world.",
           "end": "g127",
-          "start": "g110"
+          "start": "g111"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The clouds immediately disperse and the sun shines at that moment",
           "end": "g134",
           "start": "g128"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The official says that had the sun not broken through, he would have had grounds to collect his coins",
           "end": "g149",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A Sage teaches that Nakdimon was really named Buni, and was called Nakdimon because the sun broke through for him",
           "end": "g163",
           "start": "g150"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Three people had the sun shine at an irregular time for them: Moses, Joshua and Nakdimon ben Guryon",
           "end": "g175",
           "start": "g164"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Joshua's miracle is supported by the verse in Joshua where the sun stood still",
+          "en": "Nakdimon's miracle is known by the transmitted story, and Joshua's is attested in the verse describing the sun and moon standing still.",
           "end": "g192",
           "start": "g176"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks from where we derive that the sun shone out of the ordinary for Moses",
           "end": "g195",
           "start": "g193"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Elazar derives it by a verbal analogy on the word I will begin, linking Moses and Joshua",
           "end": "g216",
           "start": "g196"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Shmuel bar Nachmani derives it by a verbal analogy on the word put, linking Moses and Joshua",
           "end": "g239",
           "start": "g217"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Rabbi Yohanan derives it from the verse itself, since the nations trembled when the sun broke through for Moses",
           "end": "g263",
           "start": "g240"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: a city on which rain did not fall while the surrounding area had rain is under divine curse",
           "end": "g270",
           "start": "g264"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Yehuda quotes Rav: both tracts suffer a curse, the one through drought and the other through excessive rain.",
           "end": "g277",
           "start": "g271"
         },
         {
-          "cat": "proof",
-          "en": "Supports the claim with the Lamentations verse saying Jerusalem was among them like a menstruating woman",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "A separate interpretive teaching begins with Lamentations comparing Jerusalem to a menstruating woman.",
           "end": "g284",
           "start": "g278"
         },
         {
-          "cat": "defense",
-          "en": "Rav reads the menstruating-woman verse as a blessing: Jerusalem, like a woman, can be made permitted again",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Rav Yehuda in Rav's name interprets the image favorably: just as the woman's state can end and she becomes permitted to her husband, Jerusalem can be restored.",
           "end": "g301",
           "start": "g285"
         },
         {
-          "cat": "proof",
-          "en": "Cites the Lamentations verse on Jerusalem becoming like a widow",
-          "end": "g304",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Another verse in Lamentations says Jerusalem became like a widow.",
+          "end": "g306",
           "start": "g302"
         },
         {
-          "cat": "defense",
-          "en": "Rav Yehuda reads the widow verse as a blessing: she is like a wife whose husband is abroad and intends to return",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Rav Yehuda reads the comparison as hopeful: like a widow, not actually widowed, but a wife whose husband is overseas and plans to return.",
           "end": "g323",
-          "start": "g305"
+          "start": "g307"
         },
         {
-          "cat": "proof",
-          "en": "Cites the Malachi verse saying God made Israel contemptible and base",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "A separate verse from Malachi says Israel was made despised and lowly.",
           "end": "g332",
           "start": "g324"
         },
         {
-          "cat": "defense",
-          "en": "Rav Yehuda reads the Malachi verse as a blessing: the nations do not appoint Jews as river or government officials",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Rav Yehuda interprets this favorably, since Jews were not appointed to onerous posts (Rashi explains the roles as tax collectors and soldiers).",
           "end": "g344",
           "start": "g333"
         },
         {
-          "cat": "proof",
-          "en": "Cites the verse from Kings that God will smite Israel as a reed is shaken in water",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "Ahijah's prophecy compares Israel to a reed shaken in water.",
           "end": "g356",
           "start": "g345"
         },
         {
-          "cat": "defense",
-          "en": "Rav Yehuda, quoting Rav, reads the reed verse as a blessing",
+          "arg": "a3",
+          "cat": "answer",
+          "en": "Rav Yehuda in Rav's name reads this as a blessing.",
           "end": "g362",
           "start": "g357"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rabbi Shmuel bar Nachmani quotes Rabbi Yonatan that the curse of Ahijah is stronger than Balaam's blessing",
+          "en": "Rabbi Shmuel bar Nahmani transmits Rabbi Yonatan's teaching introducing the comparison.",
           "end": "g370",
           "start": "g363"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what the meaning of the verse in Proverbs is",
           "end": "g372",
           "start": "g371"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the Proverbs verse about the wounds of a friend and the deceitful kisses of an enemy",
           "end": "g381",
           "start": "g373"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains the verse: Ahijah's curse of Israel is more effective than the blessing Balaam gave them",
-          "end": "g396",
+          "en": "Ahijah the Shilonite's curse was better for Israel than the blessing of the wicked Balaam.",
+          "end": "g393",
           "start": "g382"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Ahijah cursed Israel by comparing them to a reed, saying it is said to them",
+          "en": "Ahijah cursed Israel by comparing it to a reed.",
           "end": "g400",
-          "start": "g397"
+          "start": "g394"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites the verse that God will smite Israel as a reed is shaken",
           "end": "g407",
           "start": "g401"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rabbi Yohanan explains the reed's qualities: it stands in water, regrows and survives every wind, so Israel will survive",
+          "en": "The reed stands in water, renews its shoots, and has many roots. It bends with the winds and stays rooted when they subside; the comparison is favorable to Israel.",
           "end": "g437",
           "start": "g408"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Balaam, by contrast, blessed Israel by comparing them to a cedar",
           "end": "g442",
           "start": "g438"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Cites the verse from Numbers comparing Israel to cedars beside the waters",
           "end": "g449",
           "start": "g443"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "The cedar does not stand in water and is uprooted by a wind, while the reed merited to supply the quill for Torah scrolls",
+          "en": "The cedar lacks the reed's aquatic habitat, renewal and numerous roots in this comparison; the south wind uproots it. The reed additionally merits use as a pen to write Torah, Prophets and Writings.",
           "end": "g495",
           "start": "g450"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Teaching: a person should always be soft like a reed and not stiff like a cedar",
           "end": "g506",
           "start": "g496"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Story: Rabbi Elazar son of Rabbi Shimon rides a donkey by the river, swollen with pride because he studied much Torah",
           "end": "g536",
           "start": "g507"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "beb242fe",
-      "version": 2
+      "version": 4
     },
     "20b": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Narrative: an extremely ugly man greets Rabbi Elazar, who does not return the greeting",
           "end": "g14",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rabbi Elazar insults the man, calling him worthless and asking how ugly he is",
+          "en": "Rabbi Elazar addresses the man contemptuously and insults his looks.",
           "end": "g21",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rabbi Elazar asks whether all the people of the man's city are as ugly as he is",
           "end": "g27",
           "start": "g22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The man replies that he does not know, and tells Rabbi Elazar to say to the Craftsman: how ugly is this vessel you made",
           "end": "g41",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Elazar realizes his sin, dismounts, prostrates himself and asks the man to forgive him",
-          "end": "g52",
+          "en": "Realizing he sinned, Rabbi Elazar gets down from the donkey and prostrates himself before the man.",
+          "end": "g50",
           "start": "g42"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Rabbi Elazar requests forgiveness from the man",
+          "en": "He says: I have wronged you; forgive me.",
           "end": "g56",
-          "start": "g53"
+          "start": "g51"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The man refuses until Rabbi Elazar goes to the Craftsman and says the same words about the vessel",
           "end": "g72",
           "start": "g57"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Elazar follows the man, trying to appease him, until they reach his city",
           "end": "g78",
           "start": "g73"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The townspeople come out to greet Rabbi Elazar with titles of honor, and the man asks them about it",
-          "end": "g92",
+          "en": "The townspeople come out to welcome Rabbi Elazar as rabbi and teacher.",
+          "end": "g91",
           "start": "g79"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "The man asks whom they are calling rabbi and master",
-          "end": "g96",
-          "start": "g93"
+          "en": "The man asks whom they are addressing as their rabbi.",
+          "end": "g98",
+          "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The townspeople say they are calling the man who walks behind him",
+          "en": "They answer that they mean the man following him.",
           "end": "g103",
-          "start": "g97"
+          "start": "g99"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The man says that if this is a rabbi, there should not be many like him in Israel",
           "end": "g112",
           "start": "g104"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "The townspeople ask why he says this",
           "end": "g116",
           "start": "g113"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "He explains that Rabbi Elazar treated him that way",
-          "end": "g121",
+          "en": "The man explains what Rabbi Elazar did to him.",
+          "end": "g122",
           "start": "g117"
         },
         {
-          "cat": "defense",
-          "en": "The townspeople plead that Rabbi Elazar is a great Torah scholar, so he should be forgiven",
+          "arg": "a4",
+          "cat": "statement",
+          "en": "The townspeople nevertheless ask him to forgive Rabbi Elazar because he is a great Torah scholar.",
           "end": "g131",
-          "start": "g122"
+          "start": "g123"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The man forgives him for their sake, on condition that he not become accustomed to such behavior",
           "end": "g143",
           "start": "g132"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Elazar immediately teaches that a person should be soft like a reed, not stiff like a cedar",
+          "en": "Rabbi Elazar ben Rabbi Shimon teaches that one should be flexible like a reed, not rigid like a cedar. For that quality, a reed merits use as a pen for Torah scrolls, tefillin and mezuzot.",
           "end": "g172",
           "start": "g144"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Mishna: the same applies to a city afflicted by pestilence or by collapsing buildings",
           "end": "g180",
           "start": "g173"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Baraita: the Sages referred only to sturdy walls not ready to fall, not to dilapidated walls ready to fall",
           "end": "g193",
           "start": "g181"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what exactly sturdy, not ready to fall, dilapidated and ready to fall walls are, since the baraita seems repetitive",
           "end": "g208",
           "start": "g194"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Two cases are distinguished: walls that fall due to excess height, or walls set on an unstable riverbank",
+          "en": "A sound wall may still be liable to fall because of its height or its position on a riverbank; the two qualifications therefore are not redundant.",
           "end": "g218",
           "start": "g209"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav and Shmuel avoided a dilapidated wall in Neharde'a that stood thirteen years, until Rav Adda bar Ahava arrived",
           "end": "g243",
           "start": "g219"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Shmuel asks Rav to come with him and walk around the wall so they do not stand beneath it",
           "end": "g250",
           "start": "g244"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rav says this is unnecessary today, as Rav Adda bar Ahava is with them and his merit is great",
           "end": "g265",
           "start": "g251"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav Huna needed to move wine from a dilapidated house, so he kept Rav Adda talking in halakha until it was all out",
           "end": "g286",
           "start": "g266"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The house collapses just after they leave, and Rav Adda realizes what happened and becomes angry",
-          "end": "g295",
+          "en": "The house fell after they left; Rav Adda bar Ahava understood the situation and was angry.",
+          "end": "g296",
           "start": "g287"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Yannai teaches not to put oneself in a dangerous place expecting a miracle: it might not happen, and if it does, it is deducted from one’s merits.",
+          "arg": "a7",
+          "cat": "statement",
+          "en": "He followed Rabbi Yannai's teaching not to enter danger relying on a miracle: the miracle may not happen, and even if it does, the person's merits are diminished.",
           "end": "g327",
-          "start": "g296"
+          "start": "g297"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Rav Hanan asks what verse alludes to this idea",
           "end": "g332",
           "start": "g328"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Cites the verse from Genesis: I am diminished by all the mercies and truth You showed Your servant",
           "end": "g341",
           "start": "g333"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks what were the deeds of Rav Adda bar Ahava that brought him long life",
           "end": "g351",
           "start": "g342"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Relates that Rav Adda's students asked him, or Rabbi Zeira's students asked him, about his longevity",
           "end": "g362",
           "start": "g352"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "The students ask to what he attributes his long life",
           "end": "g365",
           "start": "g363"
         },
         {
+          "arg": "a9",
           "cat": "answer",
-          "en": "He never raged at his household, never walked ahead of a greater man, and never slept in the study hall or mocked his colleagues",
+          "en": "He recalls never being angry at home, walking ahead of a greater person, thinking Torah in filthy alleyways, walking four cubits without Torah or tefillin, sleeping even briefly in the study hall, rejoicing in another's mishap, or using a colleague's nickname or, in an alternate reading, his family designation.",
           "end": "g411",
           "start": "g366"
         },
         {
+          "arg": "a10",
           "cat": "question",
           "en": "Rava asks Rafram bar Pappa to tell some of Rav Huna's fine deeds",
           "end": "g427",
           "start": "g412"
         },
         {
+          "arg": "a10",
           "cat": "answer",
-          "en": "Rafram recalls Rav Huna's old-age deeds: he surveyed the city on cloudy days and had unstable walls torn down or rebuilt",
+          "en": "Rafram remembers Rav Huna inspecting the city in a golden carriage on cloudy days, demolishing insecure walls, having owners rebuild when able and paying for rebuilding himself when they could not.",
           "end": "g465",
           "start": "g428"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "Every Shabbat eve Rav Huna bought the unsold vegetables from gardeners and threw them into the river",
           "end": "g484",
           "start": "g466"
         },
         {
+          "arg": "a11",
           "cat": "question",
           "en": "Asks why he did not simply give the vegetables to the poor",
           "end": "g486",
           "start": "g485"
         },
         {
+          "arg": "a11",
           "cat": "answer",
-          "en": "If he did, the poor would rely on his handouts and stop buying, ruining the gardeners' livelihood",
+          "en": "The poor might rely on leftover produce and fail to purchase vegetables earlier. Rashi explains that if none were left, they would then have no food for Shabbat.",
           "end": "g492",
           "start": "g487"
         },
         {
+          "arg": "a12",
           "cat": "question",
           "en": "Asks why he did not feed the vegetables to the animals",
           "end": "g494",
           "start": "g493"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "Rav Huna holds that human food may not be given to animals, as that displays contempt for the food",
           "end": "g500",
           "start": "g495"
         },
         {
+          "arg": "a12",
           "cat": "attack",
           "en": "If he could not use the vegetables, he should not have bought them at all",
           "end": "g503",
           "start": "g501"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "Otherwise he would cause a stumbling block: sellers would stop bringing enough produce for Shabbat",
           "end": "g507",
           "start": "g504"
         },
         {
+          "arg": "a13",
           "cat": "statement",
-          "en": "One account says Rav Huna set out new remedies for anyone who needed them; another gives the historical story of a remedy for shivta and the concern about failing to wash hands.",
+          "en": "One report says Rav Huna made a remedy freely available in a jug at his door. Another says he provided washing water against shivta, according to the historical belief described by the text.",
           "end": "g544",
           "start": "g508"
         },
         {
+          "arg": "a13",
           "cat": "statement",
           "en": "Rav Huna opened his door and invited anyone to eat; Rava says he can fulfill all these customs except this last one",
           "end": "g567",
           "start": "g545"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "8591ed4f",
-      "version": 2
+      "version": 4
     },
     "21a": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The opening finishes Rava’s reason that the last practice is hard for him, owing to the many soldiers in his city. The next story begins: poverty led Ilfa and Rabbi Yohanan to consider business.",
           "end": "g21",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites the verse that there should be no needy among you to justify their decision to work",
           "end": "g30",
           "start": "g22"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "They sit under a dilapidated wall; Rabbi Yohanan overhears two angels planning to topple it on them",
+          "en": "While the two eat under an unstable wall, Rabbi Yohanan hears an angel propose bringing the wall down on them because they abandon eternal life for temporary livelihood.",
           "end": "g61",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The other angel replies to leave them, since one of them still has his time of achievement ahead",
           "end": "g71",
           "start": "g62"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Ilfa did not hear the angels. Rabbi Yohanan infers that he himself is the person whose time for advancement is approaching.",
+          "en": "Rabbi Yohanan alone heard the exchange; when Ilfa says he heard nothing, Rabbi Yohanan concludes the promising future refers to himself.",
           "end": "g99",
           "start": "g72"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yohanan resolves to return to study and fulfill the verse on the poor for himself",
           "end": "g106",
           "start": "g100"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites the verse that the poor shall never cease from the land to support his return to study",
           "end": "g115",
           "start": "g107"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yohanan returns to the study hall, while Ilfa goes into business and Rabbi Yohanan becomes head of the academy",
           "end": "g127",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Ilfa's colleagues object that had he studied instead of going into business, he would have become head of the academy",
           "end": "g137",
           "start": "g128"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Ilfa hangs himself from a ship's mast, vowing to fall into the sea if he cannot answer a baraita question from a mishna",
           "end": "g160",
           "start": "g138"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "An old man teaches a baraita: a dying man's instruction to give a shekel weekly lets the court give a sela if needs require",
           "end": "g190",
           "start": "g161"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "The baraita continues: if the father says heirs should take over, the court gives only a shekel per week",
+          "en": "If the father designates other heirs to take over after his sons die, the weekly payment is limited to a shekel regardless of whether he said 'give' or 'give only'.",
           "end": "g208",
           "start": "g191"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Ilfa identifies the teaching as Rabbi Meir’s; the underlying principle about honoring the deceased’s instructions follows.",
-          "end": "g213",
+          "en": "Ilfa asks: whose teaching is this?",
+          "end": "g211",
           "start": "g209"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "It is Rabbi Meir's view that it is a mitzva to fulfill the statement of the dead",
+          "en": "Rabbi Meir, who holds that fulfilling the deceased person's instructions is a mitzvah.",
           "end": "g218",
-          "start": "g214"
+          "start": "g212"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Describes Nahum of Gam Zu's suffering: blind, limbless, covered in boils, lying in a dilapidated house with bed legs in water",
           "end": "g261",
           "start": "g219"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "He tells his students to remove the vessels first and his bed last, guaranteeing the house stands while he is in it",
           "end": "g298",
           "start": "g262"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "The students ask why, if he is wholly righteous, such suffering befell him",
           "end": "g311",
           "start": "g299"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "He explains that he caused it himself: a poor man asked him for food on the road, and he died before he could give it",
           "end": "g364",
           "start": "g312"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "He cursed his own eyes, hands and legs, and wished his whole body be covered in boils to atone for his failure",
           "end": "g397",
           "start": "g365"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The students lament that they have seen him in this state",
           "end": "g403",
           "start": "g398"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "He replies that it would be worse had they not seen him, since this suffering atones for him",
           "end": "g411",
           "start": "g404"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks why he was called Nahum of Gam Zu",
           "end": "g418",
           "start": "g412"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "He would say about every event: this too is for the good, which is the source of his name",
           "end": "g427",
           "start": "g419"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "The Jews send Nahum of Gam Zu with a chest of jewels as a gift for the emperor",
           "end": "g453",
           "start": "g428"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "At an inn the residents steal the jewels and fill the chest with earth; Nahum says this too is for the good",
           "end": "g472",
           "start": "g454"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "At the palace the chest is opened and found full of earth, and the king plans to execute the Jewish emissaries",
+          "en": "At the palace, the chest is opened and found filled with earth.",
           "end": "g480",
           "start": "g473"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "The king thinks the Jews are mocking him",
+          "en": "The king wishes to execute the emissaries, believing the Jews have mocked him.",
           "end": "g489",
           "start": "g481"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Nahum again says this too is for the good",
           "end": "g493",
           "start": "g490"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Elijah, disguised as a minister, suggests the earth is from the earth of their father Abraham",
           "end": "g507",
           "start": "g494"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "Abraham's earth turned into swords and arrows when he threw it, explaining the earth's power",
+          "en": "Elijah explains the traditional miraculous account: Abraham's earth became swords and his straw became arrows.",
           "end": "g516",
           "start": "g508"
         },
         {
+          "arg": "a9",
           "cat": "proof",
           "en": "Cites the verse from Isaiah that God's sword makes them as dust and His bow as driven stubble",
           "end": "g526",
           "start": "g517"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "A province the Romans could not conquer was taken by testing this earth on enemies",
           "end": "g535",
           "start": "g527"
         },
         {
+          "arg": "a10",
           "cat": "statement",
-          "en": "The emperor fills Nahum's chest with precious stones and sends him off with great honor",
+          "en": "They fill Nahum's chest from the royal treasury with precious stones and pearls and send him away with honors; he returns to the same lodging.",
           "end": "g551",
           "start": "g536"
         },
         {
+          "arg": "a10",
           "cat": "question",
           "en": "The residents ask what he brought that earned such honor",
           "end": "g561",
           "start": "g552"
         },
         {
+          "arg": "a10",
           "cat": "answer",
           "en": "He says he took from here and brought it there, so they conclude their inn's soil is miraculous",
           "end": "g568",
           "start": "g562"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "The innkeepers tear down the inn and bring its soil to the king, but it has no power; he executes them",
           "end": "g587",
           "start": "g569"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "Mishna: a city sending out five hundred infantrymen with three deaths on consecutive days is a plague of pestilence",
           "end": "g597",
           "start": "g588"
         },
         {
+          "arg": "a11",
           "cat": "statement",
-          "en": "Baraita: for a city of fifteen hundred, like Akko, nine deaths over three days count, but not all in one day",
+          "en": "The baraita defines pestilence for a village of 1,500 infantrymen such as Kefar Akko as nine deaths over three consecutive days; nine in one day or spread over four days do not satisfy this criterion.",
           "end": "g627",
           "start": "g598"
         },
         {
+          "arg": "a11",
           "cat": "statement",
           "en": "For a city of five hundred, like Amiko, three deaths on three consecutive days count as a plague",
           "end": "g647",
           "start": "g628"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "dd470993",
-      "version": 2
+      "version": 4
     },
     "21b": {
+      "argSource": "Exact baseline annotations/taanit-b3ada8.json; retain existing arg associations unless source boundaries specifically corrected.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna continued: if all three died on one day or over four days, this is not a plague of pestilence",
+          "en": "The baraita continues: three deaths in one day or spread over four days do not satisfy the stated pestilence criterion.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Example of Drokart, a city of five hundred infantrymen where three died in one day",
           "end": "g20",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Nachman bar Rav Hisda decreed a fast on account of that plague",
           "end": "g27",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Rav Nachman bar Yitzhak asks in accordance with whose opinion the fast was declared",
           "end": "g33",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Nahman bar Yitzhak identifies the early fast with Rabbi Meir’s analogy from repeated goring, where clustered events count all the more. He notes that this is the minority view, not the accepted threshold.",
+          "en": "Rabbi Meir reasons that if widely spaced acts of goring establish liability, closely spaced acts should all the more establish it. Rav Nahman bar Yitzhak identifies this as the reasoning behind the fast.",
           "end": "g42",
           "start": "g34"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Nachman bar Rav Hisda invites Rav Nachman bar Yitzhak to come and lead their community",
           "end": "g57",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "He declines, citing Rabbi Yosei that a person honors the place, not the place the person",
           "end": "g72",
           "start": "g58"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Supports this with the Sinai case, where the sanctity of the mountain depended on the Divine Presence resting there",
           "end": "g107",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Supports it with the Tent of Meeting, whose site was sacred only while the Presence was there",
           "end": "g133",
           "start": "g108"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Nachman bar Rav Hisda proposes that he come to Rav Nachman bar Yitzhak to learn Torah",
           "end": "g143",
           "start": "g134"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "It is better that a lesser scholar come to the greater, not the reverse, since one is the son of a scholar and the other is not",
+          "en": "Both scholars are compared to a hundred dinars. Rav Nahman bar Yitzhak, son of an ordinary man (half a maneh), should visit Rav Nahman bar Rav Hisda, son of a scholar, not the reverse.",
           "end": "g161",
           "start": "g144"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "In Sura a plague spared Rav's neighborhood, but a dream shows it was due to a man who lent his burial tools",
           "end": "g195",
           "start": "g162"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "In Drokart a fire spared Rav Huna's neighborhood, but a dream shows it was due to a woman who lent her oven",
           "end": "g226",
           "start": "g196"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Locusts came to Rav Yehuda's region and he decreed a fast",
           "end": "g234",
           "start": "g227"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "The people object that the locusts are not destroying anything, since they eat only a little",
+          "en": "They object that the locusts are not damaging the crops.",
           "end": "g239",
           "start": "g235"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Rav Yehuda replies that they will surely eat the crops later, as they have brought no provisions",
+          "en": "Rav Yehuda asks rhetorically whether the locusts have brought provisions of their own; the danger is future damage.",
           "end": "g244",
           "start": "g240"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Pestilence among pigs is reported to Rav Yehuda, who decreed a fast",
           "end": "g253",
           "start": "g245"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "The Gemara asks: does Rav Yehuda hold that a plague affecting one species spreads to all species",
           "end": "g264",
           "start": "g254"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "The Gemara rejects the inference that every species is implicated: its explanation singles out pigs because of an asserted resemblance in their intestines to humans.",
           "end": "g271",
           "start": "g265"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Pestilence in Bei Hozai is reported to Shmuel, who decreed a fast in Babylonia",
           "end": "g280",
           "start": "g272"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "They object that Bei Hozai is far from Babylonia",
           "end": "g283",
           "start": "g281"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Shmuel replies that no barrier blocks passage from the affected region; the discussion later specifies the regular caravans.",
           "end": "g289",
           "start": "g284"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Pestilence in Eretz Yisrael is reported to Rav Nachman, who decreed a fast in Babylonia",
           "end": "g299",
           "start": "g290"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav Nachman reasons: if the lady, Eretz Yisrael, is afflicted, all the more so the maidservant, Babylonia",
           "end": "g307",
           "start": "g300"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "The Gemara infers that a maidservant and a maidservant, two Diaspora places, would not warrant a fast",
           "end": "g314",
           "start": "g308"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "But Shmuel decreed a fast for Neharde'a regarding pestilence in Bei Hozai, which is not a lady relative to it",
           "end": "g324",
           "start": "g315"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "It is different there, because caravans travel regularly from Bei Hozai to Neharde'a and could carry the pestilence",
           "end": "g332",
           "start": "g325"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Abba the Bloodletter received greetings from the heavenly yeshiva daily, unlike Abaye and Rava, which troubled Abaye",
-          "end": "g356",
+          "en": "Abba the bloodletter receives greetings from the heavenly academy daily, Abaye on each Sabbath eve, and Rava on each Yom Kippur eve. Abaye feels distressed about Abba's greater distinction.",
+          "end": "g360",
           "start": "g333"
         },
         {
+          "arg": "a8",
           "cat": "answer",
-          "en": "He was told that Abaye could not do what Abba did, and so did not merit the same honor",
+          "en": "He is told that he cannot perform Abba's deeds.",
           "end": "g366",
-          "start": "g357"
+          "start": "g361"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks what the deeds of Abba the Bloodletter were",
           "end": "g371",
           "start": "g367"
         },
         {
+          "arg": "a9",
           "cat": "answer",
-          "en": "He separated men and women in treatment, used a garment with a slit, and took fees privately so no one was embarrassed",
+          "en": "Abba sees men and women separately, covers women in a garment allowing access only at the treatment site, and accepts payment in a concealed place so poor patients need not be ashamed.",
           "end": "g420",
           "start": "g372"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "For a Torah scholar he took no fee and gave money for healthy food afterward",
           "end": "g440",
           "start": "g421"
         },
         {
+          "arg": "a10",
           "cat": "statement",
           "en": "Abaye sent two Sages to test him; he fed them, gave them drink and spread mats for them at night",
           "end": "g454",
           "start": "g441"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA of exact Vilna Hebrew/Aramaic, public-domain Rashi/Tosafot, and cached William Davidson Edition English CC-BY-NC (non-commercial), used for comparison only. Pinned https://orbitdodge.com/texts/daf/taanit-b3ada8.json SHA256 5f43a4a2f1727d737b19b889d2147c08d5b77722256e356b99431c692f3f8a35; preserve Vilna digital Hebrew CC-BY-SA attribution. Independent English corrections and editorial flags, not wholesale copying or human editorial certification.",
       "status": "draft",
       "textHash": "668d4271",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
