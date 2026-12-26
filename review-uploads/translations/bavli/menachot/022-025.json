@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4773948b21f995f21ea5f4e5da9b401f084a5dac73be349dbda7344d16076a59",
+      "proposedDraftSha256": "181b5568df8d91ee3a53e7c1440f351e95ef2106afa73a498d8b60f02a82405f",
+      "textHash": "a404da1d",
+      "reconstructedSourceSha256": "dcd2f576794ec4302101082f912eec5c36808821464e75e66f5c47448ac6521f",
+      "words": 244,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: ben Bukhri, public wood funding, used versus unused wood, lexical explanation, new mishnah, nullification dispute.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "כי זכי להו רחמנא",
+          "proposedNote": "This continues ben Bukhri’s exception from 21b; the supplied English reads eating whereas the previous alternative discusses salting offerings.",
+          "heSha256": "60fd10bcec91e0d26ad945c19fb894bdf3375c2162f08bc37e6dfdb5b9b1bb51",
+          "enSha256": "7da96debfdb31148cd2baf40911822511bbd94a5393a823126267df18d34c6b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(ויקרא א, ח)",
+          "proposedNote": "The parallel wording in 1:12 is cited in the English; the pinned marginal reference is 1:8.",
+          "heSha256": "fa8c05b88de3ea9431b4899d89ffb121d791e740f99ec1b56e84c024bd85d4ce",
+          "enSha256": "ba49c4316e9a9c6e0ac1632063ad28d015716509039c3ff690d7c8feaf8d0c7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שזו בלילתה עבה וזו בלילתה רכה",
+          "proposedNote": "The stated distinction concerns mixtures with the anointed priest or libations offering, not all priestly offerings.",
+          "heSha256": "344d595eed51a5c7b96b0d1724a48323c4cd90e3e037355ec46e241aff34bb79",
+          "enSha256": "3c412f7d380528312d978bc1e96f664f8ac1fda34e803ac194ed2a1c3e36e70b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b62403e923fa0b0e9bab7c1b6add5ef617ba5bf4e69e4a893f63ded2502839da",
+      "proposedDraftSha256": "c019e654f746d090eed8e062cbed87052a14f0da95f52f5254e39670347a7a1d",
+      "textHash": "7d5ccbfa",
+      "reconstructedSourceSha256": "d29a5464947fc8e4cfb553ebfa6df8134f511ab36fa0e8e929613b9bedcb66bb",
+      "words": 115,
+      "rangeCount": 10,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: mirrored challenges to both derivations and contradiction from different oil proportions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מכאן לעולין ... למין במינו",
+          "proposedNote": "Two distinct explanations are attributed to different authorities, not a single cumulative test.",
+          "heSha256": "f3526ab7a59421b124ad41e9ace1c0606c6d2d320d2dc86edc2ab386617f9513",
+          "enSha256": "aa399ff7888c58f38e88acd5876abf540f5cc6252846e17832b1d5ce38149fd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "Both derivations remain challenged; this is not a definitive rejection of either underlying position.",
+          "heSha256": "48f68bf5cdf2f2822f0c2edd28083344c73ea3de9ed1bc77bf342f0084b964c4",
+          "enSha256": "78cf9b881aacaec1f852a7e181a6bada08ac9c15e531c0771e6ace21ab81dacc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(במנחת כהנים)",
+          "proposedNote": "The pinned witness parenthesizes the priests’ offering, whereas the English lists it without qualification; the earlier mishnah excludes it from Rabbi Yehuda’s stated objection.",
+          "heSha256": "cfb0a7274b38488f483ad57f1b5ca20842e615dd0add71fe682d7c28033043cf",
+          "enSha256": "2ac1f1cfbae7a7ab3b36dd3761bd46fcb6b6c29f14d34b2c29eb4a1755efbc1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fedac5f7b0933cec1c5c26320e6309c12734c35a45a5aae9ecc48bead4e26778",
+      "proposedDraftSha256": "42793c1dd772b9c78c6ca64a2eb067035bb122eda8e6a349e3ff0294a69f482d",
+      "textHash": "fefe4bdd",
+      "reconstructedSourceSha256": "b5b5c14cef706d986f0373cf247bb6ae998debd32f9a773e3ce4bec1181068f5",
+      "words": 341,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: same/different substance, oil dispute, unresolved attached components, mixed offerings, directional nullification.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "שלא יקבע לה שמן",
+          "proposedNote": "This defense belongs to Reish Lakish’s side of the dispute; it does not establish unanimous acceptance.",
+          "heSha256": "3554817dc6880b61c2e88ddda563117ebadcada6805bb1b232cf8050fe37b0b7",
+          "enSha256": "b731d1c38a7906ee6c3ddf8819070023f4ef1e78667dd931473725222639b853",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The analogy of contiguous oil and bone is unresolved under either opinion.",
+          "heSha256": "29074026bd9eb1e777d26d198554c057b07c3d496edc094ee95ed3dc3979b643",
+          "enSha256": "e1bddbda45ab219176b61b8f5175d2e555a7fd932e49bfd258e546718315b03e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פרחה טומאתה",
+          "proposedNote": "The change discussed is ritual status only, not a biological transformation or a modern safety claim.",
+          "heSha256": "a61877f0a6b9424f9a1ac21c98def291fdf3c63ba7bb9d865482458fe44c74ae",
+          "enSha256": "e14cb850ba68f53f65c5d82c356a2d8389368fd5d98a2a3d9a2d26c00245d023",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "95ea8514913c87e754f06cdb001b822486bf617a519450b97763eb7db87c1c77",
+      "proposedDraftSha256": "45aae123b457f8c5f25e1c815ab555c8f64cdc98d639bf3ab23ff7f61bff2106",
+      "textHash": "15bd4edd",
+      "reconstructedSourceSha256": "82ceae0cf20b3454e36cf1c39395a61f87ce6bb89d6b98a25d6d0431e0504783",
+      "words": 427,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: Rabbi Hiyya’s qualification, two nullification directions, meal-offering objections, special verbal analogy and seasoned matza.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאפשר ליה למיהוי כוותיה",
+          "proposedNote": "This qualification is Rabbi Hiyya’s understanding of Rabbi Yehuda; the next passage distinguishes two possible directions.",
+          "heSha256": "1f2ec0ccb21eb7497cd23e73591b730f73c8d29d39fb534216c84f0f42254e29",
+          "enSha256": "fc0326356882c0c094c619b43883a18ec3119d685779ef6734c6bd9ab0de3ad0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "אי רבנן וכו׳",
+          "before": "Rabbi Yehuda apparently holds that nullification takes place",
+          "after": "Rabbi Yehuda apparently holds that nullification does not take place",
+          "heSha256": "b9184fe5896f5baa3b3651a0fb290d4c96840a1d821e3dc9dce50ef0d812042c",
+          "enSha256": "47ad5a07bfc7449dc69c1240c6a20f3caaf07d09e22ef0fa8f172c367d355de9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "קא סלקא דעתך דאפיש",
+          "proposedNote": "The majority-spice reading is explicitly provisional and rejected later.",
+          "heSha256": "5b9b457239daa5aabc4c44b023b99003af757352eb2375277b2f07c3044adf7a",
+          "enSha256": "1b815c62f5ec59109138f8dbaddb38840e0704d094e60d336647b4b2e6588141",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e6dd83da5abfd3092b9690a6fbf7778f0609b2cbc455964f27e5bcf7a0bf5c2e",
+      "proposedDraftSha256": "96f27ec66210ae5fa7d7786b8175fe2a28662dde2af10c7bbcdc5c1a7541a626",
+      "textHash": "ae761f99",
+      "reconstructedSourceSha256": "55a21f355fe69f9c1fa6c0b2fa62a2d9c0ca0791cd19f66e6de1e9f55f8435e2",
+      "words": 289,
+      "rangeCount": 21,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: vessel joining, required portions, airspace, proposed proofs, water connection, separate saturation question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "צירוף דאורייתא או דרבנן",
+          "proposedNote": "The already established impurity rule does not necessarily establish joining for removal of the handful.",
+          "heSha256": "dc7d5fa8ccf8c95e8c788c17c4db5279ad4803a2f8d9e30f615d34850c16e42f",
+          "enSha256": "c1cc82369c8580dca3a2cc6bae42644d2067e68c8fa0147d55e6bad8e20c8e63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיבעי לך",
+          "proposedNote": "Abaye rejects the proposed proof, leaving the original question open.",
+          "heSha256": "8f071d5409ad412fca5a11cdbda880f865c4def9a135f515fec4d61deeda7654",
+          "enSha256": "acb64229268bea13724920b0a411a24c72c74bf648d2b5ff85a40a3446355f1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "תיקו",
+          "proposedNote": "The second direction of transmission is left unresolved, distinct from the preceding vessel question.",
+          "heSha256": "fae8f7937b1a9f199a57ac408e34ba815c0a4a57e2f7046560fbeb862ccc04a3",
+          "enSha256": "abdb581025f5f834c2559b649ca56967633b560150286bc756b3aba85673b277",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "453fd379e9f9d94a93da1e031b1d3c8bf61d149c90b67a77d5238b2798c64a73",
+      "proposedDraftSha256": "9c4c664ce61aa6ca37cce1534b2dcd244aeae0c49505c2158151f364ec5c08ae",
+      "textHash": "11d48137",
+      "reconstructedSourceSha256": "9466b5eedd91a40d71c62a9c5427fb8e92d5a16457d200534f3f60513e4a29d1",
+      "words": 239,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: sequential and simultaneous impurity, original/lost/replacement portions, opposing joining opinions, fractional objections and intention.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(כטמא מדרס ואח\"כ מגע הזב)",
+          "proposedNote": "The sequence after the parenthetical mark is present in the pinned witness as a textual qualification.",
+          "heSha256": "0fa9cb55a036e94a343e4a65a0b3067dc2656ba0e87d061e09c0cfb5dfa38d4d",
+          "enSha256": "75c3f368b8b98b7e8b8fcea645771c7ab97d3e69dca1e731f86b6200b0fa1ff6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בבת אחת ... בזה אחר זה",
+          "proposedNote": "The simultaneity distinction deflects the proof rather than giving a final rule about successive impurity.",
+          "heSha256": "2d403722999d66fb3cf1f5c90b83fd795c29fa30569d1551c4c42e29817e1555",
+          "enSha256": "bd1103ce6799eabcfa853602653b219e14e67a4df0fa58c0d09e5da9c5fabdab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "דנקא דקומץ",
+          "proposedNote": "One sixth is the shortfall in the hypothetical allocation; the separate objection refers to one third.",
+          "heSha256": "98f132b4c704be58b30fe9a77c5d7ef8449552153d7d07f31a35f840366eb2bc",
+          "enSha256": "63a3919997b6565596cded4d5a59a306b496b74bbea5f378b460410b13e008e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3a742b902fea6201641a8385485d5cf9a7dfde125388109e8aa419fdc4879cae",
+      "proposedDraftSha256": "f799b4732334652e1d7f1f2b60ddb426ad9c6723a158cc9ae3abd01c4f18c67b",
+      "textHash": "811c10b6",
+      "reconstructedSourceSha256": "ee68bb1e05b469d8d67f1a2eefd56986b8ec97c5031bc8a3472aa2842fac5ed2",
+      "words": 202,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: frontplate mishnah, exclusions from acceptance, objections, priest versus object distinction and baraita onset.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שהותרה מכללה בציבור",
+          "proposedNote": "The exception is a collective sacrificial context, not a general permission for all impurity.",
+          "heSha256": "60743623ff1635a61d3edf3ef59026cc5ae08f3c6d7a915c6167806132f32604",
+          "enSha256": "f5b2ae044c0d8e7258f3a9017427e271da659531a9c72f51516497764554a21f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "ולא עון המקדישין",
+          "proposedNote": "Rav Ashi contrasts a defect of the offered object with a defect in the officiating person’s conduct.",
+          "heSha256": "6e3dce6324658ea314135583fdeb485d4bc56a86c5726565e2f4b6bc59e2e9ab",
+          "enSha256": "51c7d747a18ea06f6f20d616cc885696461b6d4c466fd53e1c1d270da526922b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "ואמרי לה רב סימא בריה דרב אשי",
+          "proposedNote": "Both transmitted attributions should be retained.",
+          "heSha256": "b4ac4788fa0c7c4a0f8d235cc0f1e2d2f9b4d6200597be6ab0cfc359119ccf95",
+          "enSha256": "afbf12ffe685dd2edd1b9a275cf16bb33d49064909a7e193cc218b25a33fdd83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "93ed5e3cee7705dd8c88ab5d273e056e2056189d9b030b8c221029859bbf6287",
+      "proposedDraftSha256": "e908925db89083843a9200fce9e4b6cfd17ddde07da5eec07f7db88b3ef64899",
+      "textHash": "c59c1092",
+      "reconstructedSourceSha256": "5375978f37cc9f962e33a867bc7e35ccd1e344512ea90c2305a9d1a6caaa8acc",
+      "words": 384,
+      "rangeCount": 37,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: competing baraitot, provisional reversal, prior eligibility, frontplate and liability, distinct intentional impurity and presentation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "בשר שנטמא לפני זריקת דמים",
+          "before": "one who partakes of impure sacrificial meat, i.e., one who partakes of the meat while in a state of ritual impurity, before the sprinkling of the blood takes place",
+          "after": "a ritually impure person who consumes sacrificial meat that became impure before the presentation of its blood",
+          "heSha256": "b3c718bc715e7fc535fbb860a5d3d6d4e0a3fa8f5b6de0bb0f59498e818c4fb4",
+          "enSha256": "a81a36c1877afe969a0b0fb93526179db78daec90a6eaf88da1d9ee5184b61c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איפוך",
+          "proposedNote": "The reversal is proposed but subsequently refuted by Rav Sheshet, so do not present it as the final attribution.",
+          "heSha256": "9e0cfb806f55bc63efcb76948ad50c21ae73f0e3bb62b962cda43e72d397f86d",
+          "enSha256": "3b7179eef7e7929c6f24da3b8896ab1589d2a489a1c48566b3380be52309c36b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "ורב שילא",
+          "before": "And Rabbi Sheila",
+          "after": "And Rav Sheila",
+          "heSha256": "f46e5d4767b3b662313863d93e9b61bdb53a0186e059ad32ef22b053cad5ca81",
+          "enSha256": "46f53aec3ce5bc29912f6996003d6fae005de8da02d14027cce150e02ee8c07d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
