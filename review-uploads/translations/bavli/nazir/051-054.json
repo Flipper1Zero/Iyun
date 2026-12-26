@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "35592fc230f872243a3fb7026acd8d2d5b7408740e6a920b31501fb0d084099d",
+      "proposedDraftSha256": "83965aa1ec93e811bf462c30078fdc83f2216097e8564479a66f7158fd4b13a0",
+      "textHash": "49596ace",
+      "reconstructedSourceSha256": "5897ba793f095aaf4d07b469703b0273990de4a06a77ee38e61198d70f84947c",
+      "words": 307,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: distinct source composition, separate decay, detached hair, ready-to-cut question, heel and fetus admixture.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "ועמדו על מלא תרווד רקב",
+          "before": "they both stood at, i.e., yielded the amount of, a full ladle of dust",
+          "after": "their separately formed remains together amounted to a full ladle",
+          "heSha256": "f81a730854cf484c92ab6e2211ac42a63d6505b0deb2525e769be1a7552954e5",
+          "enSha256": "d133d40ea5258b18fb401e0c5d65acb3e7374423de37967d7fa4c8c6707ce654",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נעשה לו גלגלין",
+          "proposedNote": "The cut hair disqualifies the mixture as rekeb; this is not simply a statement that the detached hair itself does not convey impurity.",
+          "heSha256": "97f3d864cadc4e86190bea7fc7a138ee560bf9e8226539a7beaf20b3ffead454",
+          "enSha256": "f60af8ab62b99e8eb568cbefada1e6edd97733383bd7360fc09b667f47d06d2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אלא הכא כגון דאירקיב חד אבר",
+          "before": "here Rabbi Natan is referring to a case where one limb decayed",
+          "after": "the unresolved question concerns a case where one limb decayed",
+          "heSha256": "4035428496512455dc9a3690adc12d993c72f7e315f248ce9ff64f10f2fdffad",
+          "enSha256": "866f4c43041d97b183765cd2f2c7dc14df36870ca2f61867e47109a9acbcabfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ec604314cad774ad7c69b637554ae4e45c47df3f40a9ce997d003c28b164c6d",
+      "proposedDraftSha256": "3e4f1a8703bdd88b186e641cec08e71a03e94c162b2fa8d7b386e049246e35f1",
+      "textHash": "e5d7736e",
+      "reconstructedSourceSha256": "8ff92566b846f296c950469b3da0d1109503a3bca7ca1ef4531778c219cc1409",
+      "words": 253,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: admixture dilemmas, hypothetical exception, grinding/decay, deficient body, two rejected category inferences, ant question.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רקב דמטמא היכי משכחת לה",
+          "proposedNote": "This is a historical hypothetical about ritual classification, not practical instructions for treating a living person or handling remains.",
+          "heSha256": "f644d44135154b4efb7f48468cb344d64c6f679b3e14feadf5352c4dd9a1f67c",
+          "enSha256": "b1712047ee81ffc5b637d26d54f15923d8529dededdd750194bc54a43e0bdb4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שום מת יש לו רקב",
+          "proposedNote": "The source speaks about a general category rather than establishing the disputed individual limb case.",
+          "heSha256": "01cc409400c70410e581a8770c2b866dfa5accf546f631a0e3d56fb5c34e8294",
+          "enSha256": "8ec901fc8c561217e11a3bf226ecc7e3434f2425b3e406b203b9a9806c99b316",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שיעורא גמירין לה או בריה",
+          "proposedNote": "The ant question concerns minimum liability versus a whole creature, not a claim about modern food safety.",
+          "heSha256": "2a15fdc91a12ad1c46f109515b4460fdea39ea2671cba6881941b94bfc4f921a",
+          "enSha256": "cf5a2325b6f229248a658938b1c4afc18f6bd3634fbf5a88c7bf58e3b6fdabd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d0a622c1a0b0e07fb7de1987d47d800055a082b4d22220fab7bead1e37b51c20",
+      "proposedDraftSha256": "51711f74280a55bba8ba9bec0255cc8bb9da29f6ef1fec8dc35d548d550d88f9",
+      "textHash": "5ea1ff57",
+      "reconstructedSourceSha256": "7ef8fcac8af530adfb6e2eb1b1306fa93b7f7247496e2a639c50baa4f67f9fc8",
+      "words": 238,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: creeping creature minimum, rejected ant analogy, spine/skull issue, doctors’ testimony and six-item tally.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שיעורא גמירי לה",
+          "before": "the amount for a creature to be considered whole is a lentil-bulk",
+          "after": "this impurity derivation uses a lentil-volume as the relevant minimum measure",
+          "heSha256": "12a8c0ab65e65e8cbe045df0c15ba54a4a2e3dd59027f57b6ac25de64825489f",
+          "enSha256": "00cb7aea1a7f058780b41d802dd079c14753f9e5c7739edc05104fbc8091c4d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אבל נפלה בה נשמה לא תיבעי לך",
+          "proposedNote": "The initial-size measure does not decide the different question of a previously living creature lacking a part.",
+          "heSha256": "6de5845f32df44e952bd80f69cf6fdb2c64f79899e3e21355d05af7d6421c1a2",
+          "enSha256": "a0468239b128a822e6496559e6836a42a0b0503a91f8845717ef8c90ed4d0d7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא מיבעיא קאמר",
+          "proposedNote": "The rejection does not decide that either a complete spine or a skull alone suffices.",
+          "heSha256": "51ddecb366d30fc392b4fb53152ceb9bb381af28d1ed21b8c2fec0a251334def",
+          "enSha256": "81e2ac25dbc0b24f0cf61933af0733de8833ece5c3cd67de254ede7df67a88bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b57a3d36294e3990cf7ce8409117e850d1a4a7cfb8d89e3896dc050c9963a6bf",
+      "proposedDraftSha256": "001601489a09bef1e771be26a38f31a57a7e9e225932e77270c1889d211b3ed2",
+      "textHash": "9e25756b",
+      "reconstructedSourceSha256": "c7b81b0212c993794cc30566f085bdb5fc6d0fb075aba874d064550803837a0a",
+      "words": 290,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: alternate tally filters, retraction exception, Yehoshua’s reconciliation, Shammai’s stringency, quarter-kav issue.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי קתני",
+          "proposedNote": "The suggested grounds for counting only six are alternative explanations, not a decision that there are seven separate categories.",
+          "heSha256": "4a57e66f251e8096975117c67f607dbbc058945dbbada024aeb5d080096c262a",
+          "enSha256": "2dee95754dd07360db5a335a48b686f3acce8d9e3fe111096d7e4ce6c3a6cb9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הושחרו שיניו מפני תעניותיו",
+          "proposedNote": "The fasting report refers to Rabbi Shimon, not Rabbi Akiva.",
+          "heSha256": "78af581d6af4b9dec1f17fb26e8341e91cbe9a933573edf90ab1c916e836679c",
+          "enSha256": "dce03eee4744f3bbc8fa6b951335b15fe56be680f6611850d0093743e8deb064",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "היכא דאיתיה בעיניה אפילו חדא מינהון",
+          "before": "even if the bone is from one of them, either the spine or the skull",
+          "after": "even if just one complete organ is present, either a spine or a skull",
+          "heSha256": "8167269dbbaa24df18ded5f91c0e5a1da99143a10d27bac8c1d2380357323365",
+          "enSha256": "6cb6ca5323623d71bda0cb14a13b4ea45dec2370fbfc292be966bedce1cf5f77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "74767b65d68f154ec772c32b0edf3831e27d06e29fccae2ce0f9b51adfc40704",
+      "proposedDraftSha256": "845c2e32d048fb1cb7541d0e0f9f84d6740f7dd21759e8f78512a8a14a223414",
+      "textHash": "ebc64623",
+      "reconstructedSourceSha256": "6b0a97a1f7be08fc75c99e48a62616eb4c782eec25c98592d3d8dd62cf332bd1",
+      "words": 154,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Rava’s revised reading, speculative inferences, early and later courts, prophetic tradition, exclusions and half-kav.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא",
+          "proposedNote": "Agreement with the quarter-kav is only a possibility, not a conclusion.",
+          "heSha256": "2b5b1c9d4ec2b453a85409fd6a234bea3f3a18f6df0db1a95c952228e74e6e7e",
+          "enSha256": "df8f82d54482defda5e8e2f7559e694d2f1fc1843152c8c5fa76beddf1e38f04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא לכל",
+          "proposedNote": "The smaller measures are not applicable universally; the next teaching specifies the distinctions.",
+          "heSha256": "c17ff132ee78d31218c83ab84bbe27b1b118d9f8c56da5474ccae2040e3ce6fe",
+          "enSha256": "8113b14c5e45adea33516721cb2e12ac1581ef34ae268a9867f567a92815f2e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל לא לנזיר ועושה פסח",
+          "proposedNote": "The distinction concerns nazirite shaving and Paschal offering eligibility, not a general finding of ritual purity.",
+          "heSha256": "3e4de7291d12cfd22ca56c86904a1b5c72a9f20a50600c831084314745bb2a7e",
+          "enSha256": "a821ce67833f588eae4ba63a23d910e3fe2c88a4c2a6cc9d318396b760a15dfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8fc6b3f07a76d737ad53dcffcef2273a99135d4f29494d1ca7ac9a56d323044e",
+      "proposedDraftSha256": "2f71ad4c292d9b850fd46e6191dfe80cba1445da48343289ce045c5378398191",
+      "textHash": "832001ba",
+      "reconstructedSourceSha256": "326f0cb7c0e59156ecd85b137e871b82b6e8e7833788fb7d9d557524bb564d03",
+      "words": 257,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: ground bone distinction, flesh requirement, later list arguments, Reish Lakish’s baraita and six phrase allocations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "כזית בשר",
+          "proposedNote": "The pinned argument says olive-volume while the earlier mishna says fitting flesh; do not silently equate the phrases.",
+          "heSha256": "4a9b1406ec6b32d737d181604bbd3ede8d3d3ee4ab787421b73a84f90dccb53a",
+          "enSha256": "061f3f36060a44c16001b0ef342497ca287ed6bd0e3180c261098e4c057a49c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאפוקי מדרבי עקיבא",
+          "proposedNote": "The quarter-log discussion distinguishes the combined-source case from one corpse; does not erase the difference between ritual impurity and shaving.",
+          "heSha256": "69c0d9fa163af7edb28e885e7203c7f40c07cc9420e1d989f8c56552dedeb417",
+          "enSha256": "a684030d3c2d481f1217d1dee5eedc01b2d5f62b24f72fcce742068ee846262a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חרב הרי זה כחלל",
+          "proposedNote": "The metal implement comparison is a historical ritual impurity status, not a physical risk equivalence.",
+          "heSha256": "91f6fccbec34836aaa231ad48543f9763be9b12fa0a594b53b91b9733ba9f478",
+          "enSha256": "2af8f7d184a27b85c7724b658bfd9fe1daf8f0c1c7890038695e4338b52610e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ceca7ba3285cb38ba4504c44f5df4302b8a7d0a5b48dac744781f47bd3ac8444",
+      "proposedDraftSha256": "cb9e472fbfd9c20c5d6ce2efbc7bacd44fc76c3d160edb8ccb80c5e927aad043",
+      "textHash": "81542d11",
+      "reconstructedSourceSha256": "3ddece7d6104b955378bb33bfc4a0dac40cccdd1243605500534b3e5d135524b",
+      "words": 177,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: sealed grave, contact verse variant, opposing limb proof, resumption timing, sources not entailing shaving.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "הנוגע בעצם או בחלל",
+          "proposedNote": "The pinned reference is Numbers 19:16 while the wording corresponds to 19:18 as in the witness.",
+          "heSha256": "89f732990368633f3a88dfd124b2788ad06bb8dd13505e0f51c196d74a7a36e4",
+          "enSha256": "34ee8c220e4fccda5e031d5f637ae3d94b177a05d736390adff4dcc561ce611b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בשביעי קאי עד דעביד הערב שמש",
+          "before": "starts counting from the eighth day",
+          "after": "starts counting with the close of the seventh day",
+          "heSha256": "1e79df4e0779043d4a6d4007f8e0d2fed6d6f61328ab7d218c11789115305c5e",
+          "enSha256": "2ea8af9dc09b6d8d8304cb3922709af30cb4309ff5b6615b64d995b6f7161f0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובימי ספרו ובימי גמרו",
+          "proposedNote": "The phrase concerns the days of confirmed tzaraat and its purification count; distinguish from confinement days that count on 54b.",
+          "heSha256": "ddcf0c4525cbe55fa305c225eeebd8f973dc1e3b16f0e6c5a6b25f53d1c3d957",
+          "enSha256": "342b2bac359f194c7a8adc215de16c163512c398798e32aefc252bd059ab5934",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4a12f96d23da3129fe56fe0e8d730d1fda037a20f6e23eae44d68a1ad6158d5",
+      "proposedDraftSha256": "ed5a3c89ae3e6119f30071fa74817eb6db7154298c5a26ff4897e7d0f134f2d9",
+      "textHash": "4dac047b",
+      "reconstructedSourceSha256": "066abc204030cee3dd27d1581c913d9b0b3eaaeb429c08347f258f88b5822a50",
+      "words": 90,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: counting resumes, confinement distinction, trees and projections, land question, rejected sprinkling proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ימי הסגרו של מצורע",
+          "proposedNote": "Only confinement days before confirmed status count under this clause; distinguish prior confirmed days.",
+          "heSha256": "2938d32bf35cfb7898a04877f5c2400d3963a0a3e848f1d851f05ed266e3c4cd",
+          "enSha256": "66906ad1f128543432540bce1f9e02406630fcc252e08a53449724295353fe32",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום אוירא או דלמא משום גושא",
+          "proposedNote": "This is a historic ritual decree distinguishing categories, not a claim that air or soil outside the land is physically unsafe.",
+          "heSha256": "2e1b5931cd569b3c0a08dc4bc875faef3a3509cc9483ec7c0427199ade331999",
+          "enSha256": "547fed9ba903e340e966c9a15c7be468307cfadf058dd756a5ce7ae8c0152f6f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה אשארא",
+          "proposedNote": "The sprinkling phrase does not apply uniformly; this does not prove that air rather than earth is the basis of the decree.",
+          "heSha256": "8a7143ffe3faab20d96bbd6ec500483898f5bbe769956805724f6868795ebbe9",
+          "enSha256": "fdc0bc70a105e4424ed98ff83284f9b8680373eccfa0667138ec09e97ae13dc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
