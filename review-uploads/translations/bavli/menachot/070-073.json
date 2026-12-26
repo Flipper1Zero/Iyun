@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0364491fed98427a4963cf2af0c1ee26606648b636748b97e24d1d1a17c0a7e7",
+      "proposedDraftSha256": "4b12a547792553efb4e3d48789721e65f11b2b73c431eed4304b183989820dfe",
+      "textHash": "c0f100bb",
+      "reconstructedSourceSha256": "86390422dca88b177af36cea53eb614686a5018879e9ae43a93350a9655c3505",
+      "words": 287,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: renewed tithing, onions, perforated pot, attached teruma, abnormal consumption, rabbinic diverse kinds, five grains.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ותנן ... כי תניא ההיא",
+          "proposedNote": "The passage introduces the teaching with tenan but later describes it with tanya; retain the source language rather than imposing a particular classification.",
+          "heSha256": "d3169702a5e8fdd8da95ea95cf12807d8c9e360dae813a0b8bd06e17a00e658c",
+          "enSha256": "e7b7255db3b6d2fd002467a9436c02de40cc8c51197ab7d53a5481b680e67b79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התם היינו זריעתו",
+          "proposedNote": "The normal-versus-unusual sowing distinction rejects the onion analogy, not a conclusive decision on the grain case.",
+          "heSha256": "8c2b44109d49898b159f759b6af48ef2cf429b2539846efd41e7d5bfd91b0314",
+          "enSha256": "0c5c03af11e07103e03ade705dce1e7f492f954e1fe9086f225668607e043995",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ביצי נבלת העוף הטהור",
+          "proposedNote": "The illustration concerns ancient ritual impurity and ordinary consumption classifications, not food-safety advice.",
+          "heSha256": "b1aea375ba206a176e4d41fad01d01b42218cec3c167f747d2ede795d21bbd4e",
+          "enSha256": "915a33ea2622953e5797de01704f10d82d53c1911a2c18cbab14655e0cfca917",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e3cd0cea985b252082d6009b636f37c1707ff35afddcab179417db94a1e5840",
+      "proposedDraftSha256": "8f5925bb603623dbf9764be7f875b66cd3f86a5856a3d4680e192a03c2eab6f0",
+      "textHash": "15bc99bd",
+      "reconstructedSourceSha256": "30b2c0664b4da82b1b7be956ba32d670b22210826305c19e3d55cae434b02b6c",
+      "words": 304,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: grain identification, verbal analogies, food measurement and shells, proposed and relocated cutoff dispute.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "תבואה וקמחין",
+          "before": "grains of barley produce and flours",
+          "after": "grain and flour",
+          "heSha256": "b87cf0b0dacc92ce0f5f4395982cb51bcf1d2a00571db8dfa28bf1a5b09ca61c",
+          "enSha256": "060ae7069ef3a907fc6dc16a716f122489fb9be00ab0046df70e62940843ef1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי יונה אמר קודם הבאת העומר",
+          "proposedNote": "The final placement of the dispute is about the rooting cutoff and reverses the named assignments in the preliminary statement.",
+          "heSha256": "e39beebcfd01c2bbee3eb8c513356012b698c5f8b7f52b81c7d0cec0cddc0d2d",
+          "enSha256": "0cd9180c7debfaede4c9dcb2654a37378ceccfed12e27277b495abc117964245",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לידי חימוץ ... לידי סירחון",
+          "proposedNote": "The distinction concerns rabbinic leavening classification, not a modern microbiological assertion.",
+          "heSha256": "7977e130b4628d013b41afe7a23deda2f64a29094cdde5e9cf38f7e270e55eba",
+          "enSha256": "78e7fc5039a02a2d1660469001f887266d90cffaa54065f629fd6c1476df4690",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e4a3a61c4b4472828fb43cc87b647acdfe40d9465fa44e108bba7dfaf24eb175",
+      "proposedDraftSha256": "f9802856fb567be24ca26bab8d51bc86b5fe04853229da3fb2a7d4fcd177ac97",
+      "textHash": "6dc42777",
+      "reconstructedSourceSha256": "1538a760fe51107502f82d25aad9405f0ea8d33960e369a7c7bcb54d9fbad7c6",
+      "words": 369,
+      "rangeCount": 19,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: four derivations of rooting rule, irrigated field, fodder, preferred omer conditions, Jericho and competing lists.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "מדרבי יוחנן",
+          "before": "On 70a it was stated",
+          "after": "On 70b it was stated",
+          "heSha256": "b868233239164e20dcc3b01ac3af908ab64448b789da1642238d2481d70e41fa",
+          "enSha256": "d000475983e68ee907f7e4633c35fe393a0432f4cdb113edc6fcce56820daa02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "וקוצרין וגודשין",
+          "proposedNote": "Reaping remains part of the quoted wording here, though the Gemara removes it on 71b to reconcile the list.",
+          "heSha256": "80f1d1cf2e438729cacd8e4def0cddd107c5f7ae27ab2c233eacc978148f4c6b",
+          "enSha256": "b0dcd28df17c713d1c12ea3e838371d8bff3ed23abb039262370930fd897ea14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בזמן שמתחיל עד שלא הביא שליש",
+          "proposedNote": "Rabbi Yehuda’s criterion concerns when fodder harvesting begins; Rabbi Shimon expressly allows beginning later.",
+          "heSha256": "a0f63c3d4a31ed1e09fba0b3c46cc8a25669d26e9a2f3ab4aa491fd66fc0fcfb",
+          "enSha256": "504fc803caa95d3b39e420496ba0d6621ccdfcc442ab650765913433adaa5718",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6c25d966576e1b1c5aaa509ad6be8c19128cb4134f8fc6ca278568c71a1abea9",
+      "proposedDraftSha256": "ceb21c62cf378f0a548d8c1d502c93de24790f8bf7853c770a0dfea728f3fc66",
+      "textHash": "b2124987",
+      "reconstructedSourceSha256": "eff914c57272d00c93746f97ffb014dc0188515186816cef38a07e4df8568b2a",
+      "words": 278,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: six versus seven customs, field divisions, insect and wind damage, three proposed alignments of Rabbi Meir.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "יתיב רבה ... לרבא",
+          "proposedNote": "The transmitted names differ within the sentence itself: it introduces Rabba but addresses the objection to Rava. Do not silently harmonize.",
+          "heSha256": "9c76ab77cda4372198d58f0b2db35802e6fdf3dcfdaaf1977a3201b02546128f",
+          "enSha256": "8687b63bc0fd6d753a580bff0f9c6804b2c8fb2012fea93b7bce23cdef3ede50",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "word-choice",
+          "heAnchor": "במנמר לאוצר",
+          "before": "fully grown fodder in alternative sections",
+          "after": "mature grain in alternating sections",
+          "heSha256": "c7359075cfa30cffde5dab162940ffa3c81f823cd1bdf1dc58d2163e049da7f1",
+          "enSha256": "db5752f5c9d1968bb48f7822e750d8beb17ad77aedd0bae4a7975c137f9c8b48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אימתי ... תלתא תנאי",
+          "proposedNote": "The rejected interpretation would make Rabbi Yehuda a third opinion rather than a clarification of the first tanna.",
+          "heSha256": "5083ddec5c8866e0a95115112671a4354e480d752c581cf843817d582b72c917",
+          "enSha256": "df391e9c17d898ba5b9e032287cf5e8b2562d45e5890bab8aae055135ff5d7ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "af238c36d8dc2a83874976072edeebab6d74ebd63891fd411e1b2307425814b7",
+      "proposedDraftSha256": "10294655447ad76c8cc5d0e859efce36af00d2877e955bd5ba0f69dce9be07d1",
+      "textHash": "a87abd6f",
+      "reconstructedSourceSha256": "b5d8dd49002bb9d5b8f0621eed55b7eff503db076e739083cdff0d4af152dab1",
+      "words": 365,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: partial agreement for pe’a, special-purpose harvest, scriptural inclusions, nighttime validity dispute, prior labor, student report and proper-time principle.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם יש אחרת",
+          "proposedNote": "The source merely says if another exists; the English witness explains this as replacement material that could be harvested by day.",
+          "heSha256": "10626ac67daa8eafa467ec79491cb0e58b8ba884932dd2d9ade44b104a739e25",
+          "enSha256": "186b0b0ff36411d86f6b34e67753206d04fab6555d631346cc30572acaa5b6a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "מדדחי שבת שמע מינה",
+          "proposedNote": "The inference relies on both Rabbi Akiva’s restriction and Rabbi Yishmael’s required harvesting principle.",
+          "heSha256": "823ad43e5addc634395a7378ddebbd5818cfbb34f04ac493445ec2b799414966",
+          "enSha256": "c8bb70bca7b7d7861cd2ab85c128e6066e711b9cb913c46d3daac39ccf62192f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כמה חביבה מצוה בשעתה",
+          "proposedNote": "The proposed analogy between prompt burning and omer reaping is reconsidered at the start of 72b.",
+          "heSha256": "520a5715934e195a4793eba77d373f4522bf9f2ce9723ba6c15bae884040dd92",
+          "enSha256": "180a496e74f0b88110481bcbd0facd3fe10ce7b8abd3c6076957f07e48c8e51f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bbb0345ac2bb819ab7cab77eb351c77299df86f12a94bc368ba11e8c123e3f9d",
+      "proposedDraftSha256": "74b2b92203afb430c3b65ea2b5dd2cab682bf640db845fa7f545c34cc992c752",
+      "textHash": "10b84e23",
+      "reconstructedSourceSha256": "184452a0f4aeadba4b829b93cfefbc73f9b3f5ccfd71287284906cb66b0a9085",
+      "words": 457,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked plus untranslated colophon: Shabbat override objections, oven versus designation, new chapter, ten-item rule, priest portions and barley offerings.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "עומר והקרב עמו",
+          "before": "the omer and the lambs that are sacrificed with it",
+          "after": "the omer and the lamb sacrificed with it",
+          "heSha256": "f56d294fb3c0c8222093363a35a2e17abb270a7fc4c47896e1565c829ca461b4",
+          "enSha256": "2b93d61e587724cd91e1ad4ed811a4508bd3a5a70a741b49bb50e0c204f65029",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "הוקבעו ולא הוקבעו",
+          "proposedNote": "The lamb service fixes the designation; this is distinguished from initial consecration in the oven.",
+          "heSha256": "ea7bb25124138a1a41ff3fdcc4dd87b5a9f9d12fc0b54c115b299d29b7fa26a4",
+          "enSha256": "a0ebccaa91159b211984de456ae1b27254f8a1c9517c2bd0456405409fc16144",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מחצה חלות ומחצה רקיקין",
+          "proposedNote": "Rav Pappa’s ten-item rule is interpreted as excluding mixed-form oven offerings, not claiming all meal offerings have ten individual baked pieces.",
+          "heSha256": "538d102459610eed1808a05ac05366c99a92a4be2863df5985e56284fe533028",
+          "enSha256": "28970c6ae7862cc93e3435c911927c645b1749a486efac268a97b65887d170f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 72b g261–g265",
+        "source": "הדרן עלך פרק רבי ישמעאל",
+        "translationDraft": "We shall return to you, chapter Rabbi Yishmael.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "69c3e5cfb5c5de4978f893a56a5fdc12a9da92c84902dbc5209020f593dc75e8"
+      }
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "81cd815d380e56623b5862c8b7c892ae164bbf6acf2036fc0c64abf7e490f8f8",
+      "proposedDraftSha256": "25a1bb735cfeec79598c0c233a0f85ca8ce67d8b8e6d3d93d152e423988ff6ea",
+      "textHash": "be677ccf",
+      "reconstructedSourceSha256": "985ab4ff9ee4483a4f1901d87ecf4c0911016791615d080d034f5b42dc5f128d",
+      "words": 338,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: successive no-exchange derivations, eligibility for shares, alternative inclusions, special priestly gifts and restitution.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איש כאחיו ואם על תודה",
+          "proposedNote": "The extension to offerings of lesser sanctity rests on juxtaposition to the thanksgiving offering, not the equality clause alone.",
+          "heSha256": "a51335ad6e9900718b17d2782063a91462e86b60fa2860b25766c45a600294ff",
+          "enSha256": "a2ff54605af440acb967a1705c6c33ee015a4befa08782903c165c338987101f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אשם מצורע בהדיא כתיב ביה",
+          "proposedNote": "The apparent inclusion of metzora guilt offerings is challenged because the priestly portion already has an explicit source.",
+          "heSha256": "d72c89378ed3797d8e7d7ea3def15a4102a99eda9a2c4069f69c64e6bfa4edc4",
+          "enSha256": "f25a0134b553379595763d9ab74de112fdae550d0bfa8b3f5f3d1f980fbe4166",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלך היא ולבניך",
+          "proposedNote": "The property ruling concerns restitution to priests in this special historical legal case, not general temple assets.",
+          "heSha256": "62a1f23f8ada2dc699ecba12c524ccb97a248d64f5d78ac8e2cb2c6a68e9a911",
+          "enSha256": "71b1966cc4f82daebd058fa471b7484da0271eb2f92ff9718cf68075cbbe5444",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9132dea88e7fa142059b47a05976998f006648b66842d8573aea0b6b0de84020",
+      "proposedDraftSha256": "ab858b39099134832a92a41bafb4b47a7bf0058b146730cabcd7055484ba1b9e",
+      "textHash": "4b469fe2",
+      "reconstructedSourceSha256": "f16c3b5a2b924e1a11cf5534af59e5d1c17fa02b0ac24b1e15c8ecaa8de612a6",
+      "words": 419,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: own versus sponsored offerings, alternative tannaitic attributions, nazir status, court funding, accessories and priest sinner-offering comparison.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "וזה אחד מהן עובד כוכבים ששלח עולתו",
+          "before": "that the cost of the libations accompanying the sacrifice of a found sacrificial animal is borne by the public, is one of them. These are the other ordinances:",
+          "after": "concerning the financing of libations accompanying a gentile’s overseas burnt offering is one of them:",
+          "heSha256": "f2df165dfa9c5e127e650fbf2b76527b361fb8226df687b3eec9bd1eee4289ed",
+          "enSha256": "de5683efce45d5b0ccee7a13fad6805b0527272cfbbb718184fbb2cc1e2c2659",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "עובד כוכבים לבו לשמים",
+          "proposedNote": "The statement about donor intention is Rav Huna’s historical interpretive rationale, not a generalization to impose on modern people.",
+          "heSha256": "46b2e7de30b58cfbfaf002bba1770f4871154090dddfece7409f968b09ee4ad2",
+          "enSha256": "850ffa181e31cbdac51eb928bef420635c411b3dd6d2469a364a7919133da84b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "סמי מההיא יין ... עולה וכל חבירתה",
+          "proposedNote": "The two explanations are alternatives. One proposes omitting wine from the quoted baraita; the other includes accessories under Rabbi Akiva.",
+          "heSha256": "f2ac1f09fa2e18ab2e7b0ce060e328d586e176dfd524adae66c129c38d3f2ca3",
+          "enSha256": "7050dba6fe368efcb891b1657eb76a2a9a5fb8aec8979ec9abd558ca9e63cd28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
