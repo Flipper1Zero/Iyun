@@ -1,0 +1,448 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "860bade6bde7c725b74dafebf9d9e1aae3ca40b2a4e67474c9f369a27e036943",
+      "proposedDraftSha256": "b1be48618d75961919501f5c4879632f8524b414278f3dcd74c0a6a51bbb7412",
+      "textHash": "6408cda5",
+      "reconstructedSourceSha256": "2d1be32f4b98b79d354c500055065423dc19b69be138c7b4281a4d2cb9414810",
+      "words": 352,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs, 34 ranges; shared legal threshold, Rav's status, disputed inference, category-list boundary and new mishna.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The reason reflects the ancient legal account of clawing, not a modern zoological or injury claim.",
+          "heSha256": "e757920b3638f69db3293a9389dd541f2049e8a2dac3f2ef36d78ba7eb604dca",
+          "enSha256": "c1c5d1ce6ebd7657f28b58bff8a3ed0052574e35a0c3e913193361faf31a7822",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-legal-not-operational",
+          "status": "note-not-correction",
+          "proposedNote": "The point is whether observed animal death adds a new legal category; the summary does not need the reported injury method.",
+          "heSha256": "e8565c405435f7cd3e0804754b195277cb868f11412423aed6506de4a318adfa",
+          "enSha256": "c4b5607f12c2ed64ba0470d1f39faba26bc988c58b7e9c543b4155449b8e69e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-medical-claim",
+          "status": "draft-correction",
+          "proposedNote": "The text attributes the possibility of recovery to a received tradition; it does not establish the effectiveness of any treatment.",
+          "heSha256": "c31cea6c8b7d9106a43d7bfd25d9823ec425945c9915daa55776b881f518eb6f",
+          "enSha256": "66c8a5cecf140e9c97ed508e4501d4cac211b4a0e80e813b5026777147912fb1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The dispute is over the force of each introductory phrase and its relation to the list and general principle.",
+          "heSha256": "b61d0f2565471270781df1701eef4bddb31aabb08ef9c2691b1085c7e67fa04b",
+          "enSha256": "ebe0ae8a7e917097371f77e429e036d0b2d5c9de6a6630399b0aac9d989411fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "736d6c40980e1fae9c642dce8c5b7e8bcd9bb6aa6e6918c16f3d8ffc052e0733",
+      "proposedDraftSha256": "722051190a763c3640e8cff8e92fa0e8a84ac7e51743ca04569171668dd1ab50",
+      "textHash": "171297ec",
+      "reconstructedSourceSha256": "a549e3c6edf4bf427c77b28ef417f2a34bb11b106ec08c9284e06075ca28baf1",
+      "words": 258,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs, 23 ranges; two list readings, final classification, coin measure and etiquette, provisional threshold answers.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "exclusive-rule-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Reish Lakish's explanation concerns why the opening wording is needed despite the general clause, not a wholesale rejection of earlier categories.",
+          "heSha256": "256d32358feea6a4a4b3e30a0c5f575d0387abba0aa1983128d6d9a90e405357",
+          "enSha256": "73649004d91bc8249a5c3826d79441330c48c25d49e5ba74645a772ea876ae31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "conclusion",
+          "status": "note-not-correction",
+          "proposedNote": "The final ruling distinguishes decomposition from mere severance, rather than adopting Rava's intermediate ruling unchanged.",
+          "heSha256": "60a0cb665325d0309fe35bda42eb413bc64f96f3379ac7027cc97da222de20b2",
+          "enSha256": "f1b27844cd8e3149e430fdf99db4acd6bcb5ba1fd47cb771e7697fc438fd5935",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "provisional-answer",
+          "status": "note-not-correction",
+          "proposedNote": "The treatment of exactly ten as above is only the initial reply; 55a cites the opposite explicit result.",
+          "heSha256": "925ab17181100c3d93fcb5749d22734a76e649be4b8b76718188595f5bdf6c9e",
+          "enSha256": "0eea0a30dbf1b97fcdf60e5ffe7b41922a5130699c2fd7a419e03f6d6ff8769f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd78669bf5b9e1661999c295d4042c1ccde7f83bddc38ae88e7b2c332c97f5b5",
+      "proposedDraftSha256": "d1a5558093fcf0d3ba5cff703f4f8d20f36d9955ad898ede4126a27aa7475ac1",
+      "textHash": "ed4f9c2f",
+      "reconstructedSourceSha256": "eba0ddb2c885ff9d7254a5c50e87437fbcb0d8bfcb058e36cd0ab9c0d589dc9e",
+      "words": 147,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs, 11 ranges; explicit exact-limit polarity reversal, spleen objection/responses, kidney continuation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "polarity-error",
+          "status": "draft-correction",
+          "proposedNote": "For the windpipe, stringency means excluding the exact permissive limit: a defect exactly at the issar measure is treated as above. The comparator's final 'including' explanation reverses that logic.",
+          "heSha256": "b5da0279201a983a97dd800587c11f4089d17cd294cb3fac2826c16c3c5373af",
+          "enSha256": "c0e98a0a9f6708a66336d76e3eaefd374bff4355889a44c4115451319a6405e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "threshold-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The rope baraita treats five as above and ten as below, making both exact measures susceptible within the same middle interval.",
+          "heSha256": "c60778cb4b43cfc745954e3b8175161590062148096e57a22768ea511f51a933",
+          "enSha256": "c0a66ef4df7ac293133a34cacde32a33cc031b7c3761d06f312cf0d2bc5c4bd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The final qualification concerns disease reaching the crevice, supplied on 55b.",
+          "heSha256": "791ef23975438de9bfa2d2cb97220d49e90352c58fa064872ebd5823506ffa2d",
+          "enSha256": "8793cd78f31abab4c82dac93b4c4f50798c8add16e3a869bf37451d244406bdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a1dffe2446293e757e8d704f7930d86f2fef94973ad026655c0ef1eb85a56b02",
+      "proposedDraftSha256": "74cf63c9a0e415b5bb712685a4b8d036f418ee90e0c80a337227844208976635",
+      "textHash": "47a1fa91",
+      "reconstructedSourceSha256": "3fb8b81ffaa93038f8bf6dbcce5abf205c47f0b87392cdbb5fe1afecc3df0f61",
+      "words": 562,
+      "rangeCount": 46,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 22 pairs, 46 ranges; corrected segmentation, rejected analogy, shriveled-lung debate, geluda terminology, remnant questions and hide classification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "cross-range",
+          "status": "draft-correction",
+          "proposedNote": "The words beneath the loins complete the anatomical answer; only thereafter does Rav Nehunya introduce his report.",
+          "heSha256": "395946eeb957cfa58ec4f35c80ded84f44b7f1b0046885c6d16366728376a5c9",
+          "enSha256": "1c108deb284273104539995700f1d80735a462bb0d16e9dea2f7b6495ec5380d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "rejected-generalization",
+          "status": "note-not-correction",
+          "proposedNote": "The purported general comparison between lung and kidney is rejected, not accepted alongside its counterexamples.",
+          "heSha256": "01cc42c6bba91cf0510dbfa8c1893215ad9fae0a7a1d9ee9efbee6512d30945f",
+          "enSha256": "20be46c437ef74dc098aaf160d0071d21f53b7397dbf47e7ee88f75705ee2131",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "lexical-error",
+          "status": "draft-correction",
+          "proposedNote": "Geluda denotes the stripped-hide category, not a scab.",
+          "heSha256": "3ca3be7de745ad978308b6ed7c698f309c88eef25fe3f71ce2d889d478e2a0cd",
+          "enSha256": "fbe62800defd273624949e58edba8a6328d2384822c30ebec4071f8c520fa598",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "unresolved",
+          "status": "note-not-correction",
+          "proposedNote": "All three inverse remnant-location cases are left unresolved.",
+          "heSha256": "f4376ae5e1206cb1b285b91e8f5ec25470367a9d3116b1fc407b3f5ef6a07f77",
+          "enSha256": "eca5083877815157fe3aff2530a542c754b9c6aba6ce4f8ea9bbe52fc0fe1cdf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "proposedNote": "The liability distinction concerns the ancient sacrificial legal rule, not a punitive recommendation.",
+          "heSha256": "81ee0c9f9e1127081100c37ce304825a4dac9d76df52876a66f0c41d51abf8fb",
+          "enSha256": "fe19e86daf47c69c81231f8c945bcb584e3bd8a296158b68d62114ad52234e11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f23e1c25d59aa890ea0cb37e6f188fd2f2b84236b3d5f0568d23280ae1a85358",
+      "proposedDraftSha256": "fdbb79fd14ed67167e0014170662a4992ac953dc0c8a97fb14b07419de99aa94",
+      "textHash": "4d5158a9",
+      "reconstructedSourceSha256": "10e6caed45ebdd457dbd7fb957b444e7e4a2b64d3af9e36d6bd6147942f740ce",
+      "words": 411,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs, 27 ranges; new mishna, competing evidentiary rules and exact term correction, membrane clarification in repeated cases.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "attribution-ambiguity",
+          "status": "draft-correction",
+          "proposedNote": "The implicit subject of 'when he went up' is not named in the pinned phrase. Context permits a Ze'eiri reading, but avoid confidently assigning the retraction to Rav Oshaya.",
+          "heSha256": "275a55eb48aa382c32994f751c742175a806560e0cc663cc9c50a8e3b065fd36",
+          "enSha256": "06b5392e779e70125dcf50c446a3bd625ee0f903b26de94ce8a831e0e4f4fdbf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "legal-term",
+          "status": "note-not-correction",
+          "proposedNote": "The Gemara expressly corrects nevelot to tereifot, since the bird had been slaughtered.",
+          "heSha256": "94f22c6ed8e214b02de8f80c5a820153d55f378b078b231b18f3e3a2691a785e",
+          "enSha256": "b968e0b2d07c69d7a2875554c064795ca5a7923e511c5b50451ba7b3b1fbc439",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "rejected-literal-reading",
+          "status": "draft-correction",
+          "proposedNote": "The phrase 'no membrane' is immediately challenged. The accepted explanation refers to a soft membrane, not anatomical absence.",
+          "heSha256": "9bd765c8a532a014b3e0c03b87e7718f097c9d97eb024bd36777c8b207de3863",
+          "enSha256": "2f322acaae63d1c5a278e2c01ba3f0482be0a4b0da72599982a9ac9ca3e2bee5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e601d3c792dec17e77a870421d8376f822e89aa3a0729e722312a30fd9965102",
+      "proposedDraftSha256": "dbcead8a93522414e920b06f96e029b43b29f58622ee09595a3678cca851cd97",
+      "textHash": "14cb5187",
+      "reconstructedSourceSha256": "b9f5ac0401bf111edf57c12e1de581242b1d48b2db3e377f73dfb3e7297adabc",
+      "words": 395,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs, 32 ranges; color-rule distinctions and corrected authority, rejected general checking requirement, teiku, two readings of verse and narrative continuation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "attribution-error",
+          "status": "draft-correction",
+          "proposedNote": "The second hen was sent to Rabbi Abbahu, who gave the ruling and response. The comparator incorrectly names Rabbi Elazar HaKappar, the authority in the previous case.",
+          "heSha256": "a90e69823565d770d703f129d4738e968622e0248c8edadb472acb184cb635b0",
+          "enSha256": "b8847fb97a07b4ad8292f16554a2b3b0ea756047d0f824db02e2281bd158e835",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "rejected-requirement",
+          "status": "note-not-correction",
+          "proposedNote": "The suggestion to require the additional check generally is explicitly rejected.",
+          "heSha256": "7c872bd58fdaaa7c8c3d1f8763177f2b8ff4cabc118c72d681e45d1fb47fa53a",
+          "enSha256": "bc406c28f20c8ad2eaee8fa41466505f1a75d5e73f60310eb46040fbfad76876",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "unresolved",
+          "status": "note-not-correction",
+          "proposedNote": "The two readings of the transmitted report remain unresolved.",
+          "heSha256": "80dd505f73e0d5b676d318c4101571793dbec8da02424ec6392e399d0774a9c6",
+          "enSha256": "ef1dda2438f49c6b5e6b2d8035126e13c246ae732aac943ff5760d1d2e873b23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "metaphor-referent",
+          "status": "draft-correction",
+          "proposedNote": "The second exegesis refers to Israel as a city containing its own priests, prophets, leaders and kings, not the anatomical structure of a person.",
+          "heSha256": "148bc5dbc7ed11946d0291c60992505a3694c56e2bc4f237cdee79984d30d993",
+          "enSha256": "ab8fe4137880e80b631d3de22012cf8df3166579370f7735165eeb04edb44e67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f2d4afed6f5af2d881a58b92961901db4c251b301c9b9278dad81ce340cabef4",
+      "proposedDraftSha256": "c1f477feed142e9d3cefee445302d362a61cd29259c9a22af02ba81982886e34",
+      "textHash": "f2663d6c",
+      "reconstructedSourceSha256": "7a443f52e55f4a507add9a692bbb5242c2213aaf7155087e91bde275d4fd043b",
+      "words": 303,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 10 pairs, 24 ranges; narrative closure, rejected lung reading, rival local transmission and explicit classification distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-not-medical",
+          "status": "note-not-correction",
+          "proposedNote": "The narrative describes a deception and reported recovery, not instructions for managing a serious wound.",
+          "heSha256": "4f4ce3c3bdcbf61f5c57711340f538dac4d5e832178e6944f85f8d4d8de2e4f7",
+          "enSha256": "087d3dc6ab6080974b49c6a571e56706200e6afe8fbc9ada9d09f959019a1cf1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "rejected-literal-claim",
+          "status": "note-not-correction",
+          "proposedNote": "Hizkiyya's assertion of no lungs is challenged by observation and ultimately attributed to unfamiliarity.",
+          "heSha256": "e7afc653a641ee6b834f14c266889396074bbad0aaa5b9c53c5a945d4e8ce331",
+          "enSha256": "a8f341fe998eebe6746b01c793903ecedc00de896179c4e80b9f58eab6b880a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "dislocation-versus-removal",
+          "status": "draft-correction",
+          "proposedNote": "The proposed inference concerns dislocation, not removal of the entire thigh; the subsequent reply explicitly distinguishes dislocation from severance.",
+          "heSha256": "4afcb7cd35c503fbf435b838339c98df9f4056e282c7f94f51652e9aab162069",
+          "enSha256": "a61f0461b9bfbedda488e165185d6fe18033806951c6a77206dcaaaa40d63e60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ca64e92c0979f8ab05d4d7db24c0544d3776f1808ad78c4e84cc0c5c7eead08b",
+      "proposedDraftSha256": "b9ecce613247c064cc24a584fabd7294864abf65e37ef5a35a6316329cc415e8",
+      "textHash": "b7c62939",
+      "reconstructedSourceSha256": "416e1abc438743c758ec9f29a4b90b72b1d69c10b7c58a6b53d99237e296feda",
+      "words": 548,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 15 pairs, 33 ranges; local disagreement and authoritative ruling, historical survival comparisons, down-loss referent, ant observation challenge, final reproduction/improvement ruling.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "historical-survival-claim",
+          "status": "draft-correction",
+          "proposedNote": "The speaker proposes that the two examples were within twelve months, not an independently established report of their later deaths. Later discussion explicitly disputes survival criteria.",
+          "heSha256": "2422a6e2e043593cbb9ef030469edb606d97d58bb58a6f331dade8ce5f9ebc7a",
+          "enSha256": "bff7a34ec23751f3273a44295dcfee20a1f2510b1c666947a48c01f16ca0b179",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "referent-error",
+          "status": "draft-correction",
+          "proposedNote": "Notsa refers here to the down covering the bird's body, not loss of one feather.",
+          "heSha256": "1421e956346d2e8718f81adee19e7d9e773eb7080f7fb584c738d1599df0a17e",
+          "enSha256": "b5ad3e022fbe72c51747f330a6047d0ac352c11a3b0cc1a43cdb49facab80093",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "competing-criteria",
+          "status": "note-not-correction",
+          "proposedNote": "The baraita gives different possible signs, including ability to bear offspring, changed health and time; the text does not imply Rav Huna's criterion applies without dispute.",
+          "heSha256": "fdfc9620d6ad5ace50b55841b7949dbf5bba80e4464bb3873a7f7c4a74afa730",
+          "enSha256": "7bc981a33e65fb1ff33a8e8e161f06c10704e68ae14aac45c8e7d79ebade01ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "proposedNote": "The skull source provides a historical measure and disputed survival example; it is not an independent modern medical determination about an identical animal injury.",
+          "heSha256": "412ac788b39a21f04ccbd5e2df68dd7dc1f4aecbe7d136bbdfa964e03e5a6756",
+          "enSha256": "9744b4b6c9a59c59d0dec0db8eede096ffdf5e6d508c57a8ed3bfcdb4b57d5c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Aha's ruling is explicit; Ameimar's eggs statement is only introduced on this side and completes next.",
+          "heSha256": "848e4803da2b66dcdcc1cbb71cf238c7eecd6be4c5c8d0ea3f0b265b36d7785d",
+          "enSha256": "283c6ffcaf115799db5b4070802c59bc2d1b2000c43b4d1d76334415e8898ec1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
