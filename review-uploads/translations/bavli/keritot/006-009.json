@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1b530fa66a09555a2ce58b474e877663127c19e02fd8b7fe37f3244c1299188a",
+      "proposedDraftSha256": "e371800ce3c88c09b31cd8055dafd7ee0f1587224fa881723d3f410f7bb13193",
+      "textHash": "63d195a7",
+      "reconstructedSourceSha256": "99d3a4f5508a7840278677bc5562dd95ac9e550f0b3d7c314166d26ba0b70c6e",
+      "words": 589,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed travel-omen qualification, symbolic customs, mentoring, horn imagery, compounding versus smelling, the post-service threshold, paired exceptional verses, incense and leftover wages.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-omen-caution",
+          "status": "note-not-correction",
+          "heEvidence": "ולאו מילתא היא",
+          "proposedNote": "The source expressly cautions against the preceding test; its prediction is an attributed omen, not evidence for personal safety.",
+          "heSha256": "253c2c696c39bd1cab90758977b4c9a16b6e99a90eddaa2232101a6dcc56189f",
+          "enSha256": "abb6f0b7083f519eeabedf358f355dd67cde26c2141a0abc73afa075e9dcf94f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "symbolic-custom",
+          "status": "note-not-correction",
+          "heEvidence": "סימנא מילתא",
+          "proposedNote": "The New Year foods are customary signs, not experimentally established predictions.",
+          "heSha256": "8e5170187f871609dee9c8d03b437e307297ae69d83aacc30dc620883869fb74",
+          "enSha256": "2d890742e10c31ba28a24b0c18f92bbdddb0441cd008f23709408f502464897c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-ritual-sanction",
+          "status": "note-not-correction",
+          "heEvidence": "חיסר אחת מכל סממניה",
+          "proposedNote": "The sanction concerns the historical Temple ritual and its prescribed incense, not household fragrance preparation.",
+          "heSha256": "0eced0229373d7f96200c2ba8846a08a3f5c38a469770c99c3ca95292ab67bd6",
+          "enSha256": "94fa9abad4d98033ef68d848c8ba212f2c18dc215504249818f6cfaa3806ec19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b209a4a513a5f814cbc04b94f0a9e00154671d4672a6d087f3059365c483758",
+      "proposedDraftSha256": "39c6df6fff81a0cf3693fb7855521e37324869dd4d843b2fd5045a9eb87576ef",
+      "textHash": "a27273ee",
+      "reconstructedSourceSha256": "74c43204820e84d3508e8dd7bb46c269222144be0aa4879426ead858473269ff",
+      "words": 771,
+      "rangeCount": 44,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed half versus lesser quantities, grinding and calendar, eleven ingredients and competing derivations, communal inclusion, oil recipient categories and their objections, measure and repeat-anointing dispute.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "category": "legal-category-not-humanity",
+          "status": "draft-correction",
+          "heAnchor": "אתם קרויין אדם",
+          "before": "but gentiles are not called adam",
+          "after": "but this reading restricts the term within the oil-application prohibition",
+          "heSha256": "be98b558dde6b98e27bc6cbbb4bcc26eaed8c198dda0e06d03310d408c53b3fe",
+          "enSha256": "4adc1cb0767361885f6263d7385cc44f90154a334ff217a48a3dfc1a3687e815",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "lexical-objection",
+          "status": "note-not-correction",
+          "heEvidence": "ונפש אדם",
+          "proposedNote": "The scriptural counterexample confirms that adam also denotes non-Jewish human beings; the discussion is limited to ritual-liability classification.",
+          "heSha256": "35bcdc04b84cece1bbd903919c14722a96fae87aab5fe858d1e35902c9ba01f2",
+          "enSha256": "9bd6d5938a3ff3064ea69d67cd831f2f60f14ffd8ba7d9a6ced84c7b8b9a4d44",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "lexical-objection",
+          "status": "note-not-correction",
+          "heEvidence": "ואני לא אחוס על נינוה",
+          "proposedNote": "This second objection further confirms ordinary inclusive humanity, notwithstanding the narrow interpretive argument.",
+          "heSha256": "6f1f44276d13640d91d6897ccf0006bfc94396ca4582dca9a877cee7bed0835a",
+          "enSha256": "1e28b26d1fcdd3b7e0e129fed836f9da9264cf45eaad507883bcd34382f934af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "43b169bef375c5dc0ff0c5574f2dcaacd3a3dbe142ce86cbd1c3178dec6f5299",
+      "proposedDraftSha256": "cabe638b7d1f150d026753452046d3bdfeca1c0212423eebd1ca1235a3a207d8",
+      "textHash": "b7ec5cad",
+      "reconstructedSourceSha256": "798f5ba021eaa16c7afe09d1992ea2967b7e0f13de5981e41a9a5363872d68bf",
+      "words": 682,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed priesthood status analogy, different application measures, teruma versus oil sanctity, Yom Kippur and provisional-offering cases, disagreement on refusal of atonement, alternative Sifra harmonizations, and blasphemy offering.",
+      "translationIssues": [
+        {
+          "index": 19,
+          "category": "provisional-reconciliation",
+          "status": "note-not-correction",
+          "heEvidence": "רבא אמר הא והא רבי",
+          "proposedNote": "The proposed exception is Rava’s alternative explanation. The subsequent Gemara objects and supplies cases without opportunity for later atonement; it is not an unqualified conclusion.",
+          "heSha256": "8067c3017faee1d5d72b13e344f1de5f0d30c8ad6250579a5d91abe9d56df56b",
+          "enSha256": "11ac4fa50a08a3ca02160cce58d20004a188251406b1a413f547748573123208",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "historical-judicial-context",
+          "status": "note-not-correction",
+          "heEvidence": "נשאת לישראל",
+          "proposedNote": "The ancient comparison concerns teruma restitution and classification of judicial sanctions. It is not present-day legal advice or a characterization of human worth.",
+          "heSha256": "3e4f2a54ad5223a2e204d239d35e97af50c3ae93b17a880771793b0bc274626f",
+          "enSha256": "4f4c6a1b008b96e5a81c9610bb43d65c70032047e96e8101d76a24225ddbdd52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd0387cf422782928c51336115aa2f08e977ffa667ce44787e18f4c29876105b",
+      "proposedDraftSha256": "ad86f964a48362f4ac8411680f7875f95dbc2b48e4df6bfaff5e3e78e1bcc2cb",
+      "textHash": "f9484229",
+      "reconstructedSourceSha256": "2e64bcd77b060a5c6087ed56ee218bafb9d7ce0f9402e34a20ce0235531b9690",
+      "words": 586,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed alternative megaddef readings, postpartum offering categories and their uncertainty, inclusion of enslaved women, stipulations, childbirth by Caesarean dispute, and night/day comparison.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "wrong-offering-object",
+          "status": "draft-correction",
+          "heAnchor": "חטאת העוף הבאה על הספק",
+          "before": "the animal is hers",
+          "after": "the bird sin offering is hers",
+          "heSha256": "b05b94f3035fd0fdde14f2894b003fc20420e2b698374aa1a411781942aa8977",
+          "enSha256": "8c7fead1257275dd1c091ea72c77c174953f509262bb9e3c7724df86a9fb80a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-ritual-not-diagnosis",
+          "status": "note-not-correction",
+          "heEvidence": "סנדל או שיליא",
+          "proposedNote": "These are ancient offering and ritual-status categories, not modern obstetric diagnoses, judgments of personhood, or medical advice.",
+          "heSha256": "d1b3803d87f032d07872c852d06d4ecaa600296dadcf0abcf85ef490fd384460",
+          "enSha256": "3f66ef9639bdfad5d36cf4e6fc9b1bf93ff98e5a12b702143eba336ff8231061",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "night-boundary",
+          "status": "note-not-correction",
+          "heEvidence": "לאור שמונים ואחד",
+          "proposedNote": "The phrase concerns the evening beginning day eighty-one, which is differentiated from the daylight offering window.",
+          "heSha256": "d0035f993668167a2f48994ccf4ed2a9280d22ff7a4023927c7ffc776e662683",
+          "enSha256": "fd40f7a96251231046b3bb369ebec5cbb96dc104cfe7c3ff3d4f3af69eb1d80b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "989360f913b38fddc2fddfd2a114a668d4e19c6a339562b1ad80cbc28dbf05e7",
+      "proposedDraftSha256": "b6111261c5da1845af4d0f9356dc5ac4e347278cfdcf2d22f03592d1dc709178",
+      "textHash": "cd07ea59",
+      "reconstructedSourceSha256": "b2f8c4087d29f747984fe82a0daf0ad5871b13f2a9058dc187d5097c2add6b2f",
+      "words": 555,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed textual inclusion of the night, different zav histories, mixed sightings and attributed view, definite/uncertain obligations, cost-relief rule, and provisional analogy.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "category": "attributed-position",
+          "status": "note-not-correction",
+          "heEvidence": "לדברי האומר",
+          "proposedNote": "The nighttime/daytime split was expressed within another opinion; Rabbi Yoḥanan’s own view is expressly distinguished.",
+          "heSha256": "4d474959117c68ff63fe0913ef25fbbfe55a05345abe3233b07bbcef87bafb9e",
+          "enSha256": "62b8cd744c8b39426fb13b509a7817d0511af5645950678d0d6e91fd54cd5d01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "attributed-reform",
+          "status": "note-not-correction",
+          "heEvidence": "נכנס לבית דין ולימד",
+          "proposedNote": "The price reduction is the Mishnah’s reported historical example of a relief measure, not a general rule about markets.",
+          "heSha256": "c7a3bcaf6b2c04dfe42a076980b57bd83c33a7388db71434cc0fb73d9c330140",
+          "enSha256": "be900a418920e7b2628523f8303da8b804081d7fa4f93a88dde9d6871431d258",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "rejected-explanation",
+          "status": "note-not-correction",
+          "heEvidence": "אימא לך משמיה דרבא",
+          "proposedNote": "The proposed split between offering and immersion analogies is challenged at the end of this page and withdrawn on 8b.",
+          "heSha256": "a1a596b230f51c27b5786c5c3229f423bc2b3e0b1f73699cc54fadfc01ae3b95",
+          "enSha256": "d7a3cbd5e1bfce00749f203e0c97393b65f3914d03ed572c3c08587ad42cf582",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7355596a85141d145a19065be6059a7e9618b9003eb96ebd7e719249b1134c12",
+      "proposedDraftSha256": "1a13215af81257ef7d9a50cfbbc680831a119c9aaf3a1a1f0e1783c09df8079d",
+      "textHash": "c3d0de02",
+      "reconstructedSourceSha256": "6dd5873d1e8105619f56d6258053ad53ca90b7a4481e833a1c60812717d65962",
+      "words": 421,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed final analogy, colophon, four categories, criteria for separate enumeration and additional convert/nazir cases, offerings and blood inclusion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "ritual-lesion-not-diagnosis",
+          "status": "draft-correction",
+          "heAnchor": "והמצורע",
+          "before": "and the leper",
+          "after": "and the person classed as metzora (ritual lesion impurity)",
+          "heSha256": "775c6ba265197705df20353598b0e2e44fbcf9614db5b00d6bbca2a203bf2cf7",
+          "enSha256": "bb040720982dadaa187cda4f1caa0ca35eedeaf85f3fc93c15e92c71461eecbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "primary-function-not-exclusive-effect",
+          "status": "draft-correction",
+          "heAnchor": "לאכשוריה למיעל בקהל",
+          "before": "not to permit him to partake of sacrificial meat",
+          "after": "rather than being primarily classified as a purification offering for consuming sacrificial food",
+          "heSha256": "bdd4687bc6555b1ad09a14abcc6a1deae91f1639b7c2149976b8e1faa720b779",
+          "enSha256": "4730a82d6ff25340e69b9c8a3c4c898a3e77b17942178b285ccff72e4268c0b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "temple-era-context",
+          "status": "note-not-correction",
+          "heEvidence": "גר מעוכב לאכול בקדשים",
+          "proposedNote": "The baraita concerns Temple-era sacrifice; the text does not impose this requirement today, as clarified on 9a.",
+          "heSha256": "e73360059cc5e675c88f037edd3963f2004b55716a7ec56a2868fac6dd3e5205",
+          "enSha256": "57dba66367438f4415c60217a251627cc847fc6d9b7be7c300441aea68ed14b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Keritot 8b chapter colophon g38–g41",
+        "source": "הדרן עלך שלשים ושש",
+        "translationDraft": "We shall return to you, chapter Thirty-Six.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "0f5a81cc27ab0d901e60f6f90b5f950129362d9f8ea38436b848cb95a58a91c7"
+      }
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "79726abf0c3e196004b3b5d80f4f0ab7520b09eae0ea1023bf98f2a094713eb1",
+      "proposedDraftSha256": "019d873852f552f50db581762d59a8761ca6e9fe94221a5ef6a829939f1bc1e1",
+      "textHash": "f81a52e4",
+      "reconstructedSourceSha256": "b95a6c7a60dd6387c7c3106a24774a07f131196b26bd579f6ae4f66ce6ae59e1",
+      "words": 673,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 31,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed single bird and obligatory distinction, covenant comparison and current-era exception, annulled set-aside requirement, alternate teaching, four deliberate/unwitting cases and repeated offerings, separate persons.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "provisional-generalization",
+          "status": "note-not-correction",
+          "heEvidence": "שלא מצינו בכל התורה כולה פרידה אחת",
+          "proposedNote": "The next two objections narrow this claim to a complete obligatory offering, not voluntary single birds or birds accompanying another offering.",
+          "heSha256": "904cfe9ee0726f2ad0754dcfa25218d3e50c8a129c69de4d897f21d088acc50a",
+          "enSha256": "89a776ea18ccec6a9bba679f0830b148a89f7815dc00cb8aa2b8e455dfec6167",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "initial-ordinance-annulled",
+          "status": "note-not-correction",
+          "heEvidence": "כבר נמנה עליו רבן יוחנן בן זכאי ובטלה",
+          "proposedNote": "The cited initial ordinance is annulled in this same segment, and the preceding passage expressly accepts conversion without Temple offerings.",
+          "heSha256": "6278b297913ab3abda4c03747ec8749b5a9b36088ba1598c64b1b92b5626ebfe",
+          "enSha256": "644f23be8f570895874fd31bc47dd3a27bcb1f947f49595e31f19eefd7e090c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "markup-residue",
+          "status": "draft-correction",
+          "heAnchor": "גמ׳",
+          "before": "gemara The",
+          "after": "GEMARA: The",
+          "heSha256": "6ca1cc5b26843472f554cb1558197911b81c4c48ee38c5954523c2307dfddc01",
+          "enSha256": "a47f528f3f02fc70286f7b2470e962ad77228133f0f313ba5e4c40daf0968b68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-status-context",
+          "status": "note-not-correction",
+          "heEvidence": "שפחה חרופה",
+          "proposedNote": "Use the ancient legal-status category and preserve the offering-liability context; this is not an endorsement of slavery or coercion.",
+          "heSha256": "7a037d2c75d350e077d6c0bcbc59f87906fdb9d61d3dec40a521170e7313f95b",
+          "enSha256": "de03b9f1f84937d45b8d02372390f9bb4ddfaa5e9a182a81c0e376db64ba5c97",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "53fd1fbf6cc28a3e95ab2010f930f0e6680093e8ce555d4f044366d737e32341",
+      "proposedDraftSha256": "f3b427772b9d851cdaa2d7552e1bb3a0f6ef616966c1695bafc102ff320d0cdd",
+      "textHash": "327cbcb5",
+      "reconstructedSourceSha256": "50eeea77188424eb1e229f27f3044cf90f6ddcd32d279134e81354078444306d",
+      "words": 426,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed nazir renewal, suspicion-offering category, repeated lesions and financial cutoff, three source interpretations, childbirth obligations and the different calendar anchors.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "historical-ritual-context",
+          "status": "note-not-correction",
+          "heEvidence": "המקנא לאשתו",
+          "proposedNote": "The text describes an ancient ritual procedure, not evidence of wrongdoing by a spouse or present-day advice about relationships.",
+          "heSha256": "a6c73ea7af6cab793860f679ce741bec766389f170222878dd03389feb7f0035",
+          "enSha256": "52db91c931b838c9817c69d150794501bd3179fc06255870e121e9749b1f282a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "birth-not-transgression",
+          "status": "draft-correction",
+          "heAnchor": "האשה שילדה ולדות הרבה",
+          "before": "one offering is brought to atone for several transgressions",
+          "after": "one offering covers several ritual obligations arising from childbirth",
+          "heSha256": "f978a00a86729aa061222a5091a053309f0266cbfaa721945c4842b7e923a4ef",
+          "enSha256": "7af02a811f315de348ac126dc008393e83546edf85347fb67c74820ea7bdb772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "period-anchor",
+          "status": "note-not-correction",
+          "heEvidence": "חזרה והפילה בתוך שמונים",
+          "proposedNote": "The relationship of successive dates is the question at issue; preserve the Rabbi Yehuda and Sages distinction explained later rather than infer an independent medical timetable.",
+          "heSha256": "f978a00a86729aa061222a5091a053309f0266cbfaa721945c4842b7e923a4ef",
+          "enSha256": "7af02a811f315de348ac126dc008393e83546edf85347fb67c74820ea7bdb772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
