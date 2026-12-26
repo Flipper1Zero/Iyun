@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2f4bfd4a382cda4b41bd9627f90d89a36086903f0a8bbe711d82c9276fde8244",
+      "proposedDraftSha256": "189ce993276a915ee45ee71945e657e6540a261580ea4bff24637aec8f2e57d9",
+      "textHash": "db81d415",
+      "reconstructedSourceSha256": "92b48080f17e5926279c25aedae522700259c58af106d5d4277da170d4737c99",
+      "words": 293,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: incidental testimony, Ezra, first tithe, disputed lineage, inheritance and one-witness sequence.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והעלהו רבי לכהונה על פיו",
+          "proposedNote": "This is evidence through a spontaneous recollection; it is not a general rule accepting a self-interested claim.",
+          "heSha256": "8e683bf62845a1b470e8328529d936b42800d4decec6144ad7867b866673d30a",
+          "enSha256": "012150cfb77e626ce2d35aea4335fed60a89d66ea501afac636836bd0fe88212",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתורת חלוקה",
+          "proposedNote": "Distribution as a recognized share is distinct from permission to eat or receive food.",
+          "heSha256": "16059b8a5f4a595a285b8849bbb2641a6bf3dc220e6db04db57d0d3a0f6b6414",
+          "enSha256": "011d7b33a1e31bd88a10e7a3580e5977149556f4fe3e2c66dd81426a6ecce66d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "האי לזבוני",
+          "proposedNote": "Inheritance can establish ownership to sell without establishing eligibility to eat.",
+          "heSha256": "1c2cf1988c586ed984b3211f7dea11a52d00e917c443c28b09d52ec7bb9c3896",
+          "enSha256": "f849995bfeffa401523d0f05a25f8fd843dd1bd1906d524071dd9c74cd7d35f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7beecd2d4c25af61639ef92e2fd1f838997646f14c3c1e3ad4ca37e6c243b19c",
+      "proposedDraftSha256": "2b4f7672bf5c45239a21863b613e616621c47b1dc1ddd139744be4fc99a1a5bb",
+      "textHash": "2b472e60",
+      "reconstructedSourceSha256": "7933bdbbed50c4df60bebba38d2d7552ec37d908aef42581142b3cde98a60f41",
+      "words": 215,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: alternating witnesses, court reputation, observation versus testimony, detention and Ashkelon challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ודכולי עלמא מצטרפין לעדות",
+          "proposedNote": "This shared premise belongs to the initial theory and is superseded by Rav Ashi’s alternative.",
+          "heSha256": "84c8666a627e173ee0b3d572f45ccb73d304f5b9e859c2b5231d11333af4b9dc",
+          "enSha256": "60d558335b9b40babda40182a2d0b0ab116c640ac78407ec176e94a94e234a70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואין עדותן מתקיימת בבית דין",
+          "proposedNote": "The baraita’s second question concerns how witnesses appear in court, not whether they observed the event simultaneously.",
+          "heSha256": "44c8b89c3e761cf6b47e4b5666dca5794315c03003d0575e85f0cc408aa6c40f",
+          "enSha256": "4f8226b07c3aed2cdb1d11a526c9227ae2d5e2abcab8449419fd77b14361b0b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על ידי נפשות",
+          "proposedNote": "The historical rule treats captivity risks as evidence for marital eligibility; it does not establish consent or blame for sexual assault.",
+          "heSha256": "552f419a16587c6fbd5c63de878c70145fae495301aa3578b7f25494c01962b3",
+          "enSha256": "4f269b071e636030c61008a14dc12417185152f460300d1a3b0c15baae7c0976",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a63c5df27c9b3319f7b11843e27a8cddc5ea164fc20e338b00c5156e91661395",
+      "proposedDraftSha256": "398131bf440daf94fef3b32de34e23467521e770c70e381d026ec0dda0710c98",
+      "textHash": "dd2530a8",
+      "reconstructedSourceSha256": "b2054ba7c8d2ad2b072bcd490fa87f8e303ade5e8111e2764de6cb6ef0cea132",
+      "words": 471,
+      "rangeCount": 37,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: three reports of Ashkelon, capital charges, siege and wine comparison, alleged risks, hideaway, two paths, credibility dilemma.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "והא אשקלון דע״י ממון",
+          "before": "But this is not the case in Ashkelon",
+          "after": "Yet the Ashkelon case also involved a financial matter",
+          "heSha256": "b417e3bc8ba21a2fd72bb28e323967ae435b74a0482cd0224fa021ec9240e011",
+          "enSha256": "455ee8fa7268979a82d55b4cec215bfb4add1ddc6c3bec25ca4de6b0f97898e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשי גנבי",
+          "proposedNote": "The dispute describes exposure to violence under ancient authorities, not a judgment of the wives’ actions or consent.",
+          "heSha256": "8589f18982b5d3231821e4507cfab18f4c35ae61c2272ac13967cc546144903e",
+          "enSha256": "1d9572ec5305448ff7145438dd54a7879209903dc16c1c3ff67dcffdb9116b40",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הכא מי יימר דאיטמי",
+          "proposedNote": "Unlike the path analogy, there is no established violation among the group; the possibility of assault is not proof that it occurred.",
+          "heSha256": "9f762883aab8e094141c4d679aed7dd839501682bd56a67cb68847391d6d26f5",
+          "enSha256": "e68a2ac084a9d338f8bb2250d2406c287edb5e1dfab8d8e857b0d3cd3602a8c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "42b6c8e54ebcef3713563950500155ebd5fbed21defd830d94847455833130b3",
+      "proposedDraftSha256": "84769a90d490794aa28e3c068aae38b35858d8739507cb86b33b601c635759a2",
+      "textHash": "50e5edb5",
+      "reconstructedSourceSha256": "ca7b51f786c9e45ce7fcc5e1081c136c41bfe1237f7372633a1e9a7194dac1e9",
+      "words": 447,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: miggo comparison and distinction, three explanations of attendant testimony, inheritance intimidation, two baraitot, incidental recollection and Zekharya’s case.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "certainty",
+          "heAnchor": "הכא ודאי איטמי",
+          "before": "it is an established fact that the women taken captive were certainly raped",
+          "after": "the proposed analogy treats the suspicion arising from captivity as if it were established fact",
+          "heSha256": "3496df4a60294843e0a46fa902790e3710f1c6d1b85efc4982165282dac6215e",
+          "enSha256": "80dbcb6b94c8958001d0ae648d951e816aaf1aa751483941066e196fc6e45b8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שתיקתה אוסרתה",
+          "proposedNote": "Rav Ashi differentiates silence from active false testimony under the specific case assumptions; the presumption is not a factual claim about all enslaved people.",
+          "heSha256": "d88f116a65758f96cf2d6c94a050a4a579694c2e45cdadd60a3c5a9ddedfccc1",
+          "enSha256": "8f152d98d4f367bf8a3060a2d2d6bdb5e60a9d20ac6169eaac871731bac331e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לכולהו אלמי חברך",
+          "proposedNote": "The procedural response to witness intimidation does not itself establish the claimant’s kinship.",
+          "heSha256": "c6099a880868aedf84d3bbbe1fe2890d71a232ac576d6686ae06304024756a4c",
+          "enSha256": "387d5848a90df486a2c058ba3b549a8ddc85b5d1422940677c68ca9931b985df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "78563c2252e712049a77b8dcabfe2d73c049b62d5a9acb2e68adc47c18e52cbd",
+      "proposedDraftSha256": "2cb491a6384a9886c1e548c8825ee5c87b3640be6c170c210f14593219a3fb3a",
+      "textHash": "eede8a3f",
+      "reconstructedSourceSha256": "5c835daf31bb5a62a56ebd7115cf0edfdc1b82347aa766f5c702d3f1644ff0c3",
+      "words": 410,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: housing and displacement, debt intermediary, alternate incident, childhood testimony, ownership, authentication and school inference.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טלטולי דגברא קשין מדאיתתא",
+          "proposedNote": "Rav’s argument is an attributed historical assumption about relocation, not a modern generalization about gender.",
+          "heSha256": "db81cfcf146db03128c2edb61390ec7e6fe20db5ddfe6802842817f6923186ef",
+          "enSha256": "aee3fef3861a9fa378233d8ce871e405c1dcb9f16125c39d62ccb8f2877c693c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא אוקי רבא שליח",
+          "proposedNote": "The alternate version reverses the report of Rava’s action and shifts the familiarity objection to Rav Adda.",
+          "heSha256": "a62b424933cf20b317fbfc23d99c27c3646268aefea05a51447d392931ac4da6",
+          "enSha256": "1fa8855cee0c1e16139aa911a133e5b58023ddc62902ec0dfc2b5e68d662c848",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אסור לאדם שילמד את עבדו תורה",
+          "proposedNote": "This cited ancient restriction on teaching enslaved persons explains the evidentiary inference; describing it is not endorsement.",
+          "heSha256": "dc0875963df968a6e585c18f682f6c370f662b0390c69c0a58579ec76665cea7",
+          "enSha256": "6912f16e08843dbef238b96623e6c88d8f94c35b3666d8bba950cf026b043878",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d216a131e55be05c60104855e2c5bd18ddaedb03bba6daba75e541e8c528f2e9",
+      "proposedDraftSha256": "5cf89e0a7ade21e320636aa624cd67c1e36d5ac2e85dfd7ca15664c327d203c7",
+      "textHash": "a3f80a46",
+      "reconstructedSourceSha256": "119d5162cb1450883fe9ecadd1b0dbf2154c8f60ae16c9cb66a705f45005479c",
+      "words": 412,
+      "rangeCount": 33,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 aligned pairs and one exact unpaired closing formula checked: emancipation, rabbinic teruma, distribution and locality, ritual fields and boundaries, conversion/emancipation testimony and ketzatza.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתרומה דרבנן",
+          "proposedNote": "The first clause permits only rabbinic-level teruma on childhood evidence; the distribution clause raises a separate concern.",
+          "heSha256": "a9b9278106dc3a97a96c3d63e75c890a5e9a4f7307a5e049efd0ebb29cc75891",
+          "enSha256": "f40b1aae5e372feb0a492790d0d201679e4d2c17d51316d9c4608301ced3e5af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא ארישא",
+          "proposedNote": "Rabbi Yohanan ben Beroka’s disagreement attaches to recollections from before conversion or release, not a property transfer.",
+          "heSha256": "4de137a5cfd70ddf556a3467db76abf019680132280450d81367c9fd33ca2f31",
+          "enSha256": "3a1ccd82ecfffde9e7285b06ea16883807faa1829480f51a168f0ab61215a0a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאי קצצה",
+          "proposedNote": "The ketzatza is described as a historical public notice about lineage restrictions, not a recommendation to stigmatize families.",
+          "heSha256": "bfd3ef8393c29d8756883d0adf9c63a91f4c889037c2f86a13e231d3fdcc8170",
+          "enSha256": "cd90050bd748d4279e259c422fe8d7d3f6c2e3575a497bc4493bc713e9410d1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 28b g408–g411",
+        "source": "הדרן עלך האשה שנתארמלה",
+        "translationDraft": "We shall return to you, chapter HaIsha Shenitarmela (The Woman Who Was Widowed).",
+        "sourceClassification": "traditional chapter colophon; Hebrew 14 segments, comparative English 13; standalone unpaired final Hebrew preserved",
+        "sourceSha256": "9ca1fbb4a7b2e77a6e311852a20b901675427b3f93819bc578b388b1300729af"
+      }
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "57a675892ae9b138012e220dd74c573210aaa4719b87c095ff01fce0997c1ae6",
+      "proposedDraftSha256": "4c4db0237512a8942f1cb5913c66b69abecb153dad0168006e157c90b67c050a",
+      "textHash": "4d963147",
+      "reconstructedSourceSha256": "6dee1351f7d18c2299f20dfa58da475b862a2c6841b6ab2f62654df3fa238c95",
+      "words": 159,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: listed statutory fine cases, exclusion inference, Rabbi Meir and Rabbis on overlapping historical legal categories.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נערות שיש להן קנס",
+          "proposedNote": "The Mishnah discusses a specific statutory payment for sexual assault; lineage and age classifications do not imply consent or diminished harm.",
+          "heSha256": "f6050043fbf1e8cde5a241b8bb3b491472ac6cbb003b5270d1255489dfee1e67",
+          "enSha256": "c964eeb2a758fbd45b6600880aff84462303ae96e59f9ab22ba51338bb68b41d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יש לה מכר ואין לה קנס",
+          "proposedNote": "The baraita categorizes historical paternal-sale and payment laws. It does not establish any modern right to sell children or exemption from responsibility for abuse.",
+          "heSha256": "ca9f96c9ce10e422a577adb30fd05399ff6c31cf38dc6ca36e652d46935c6c56",
+          "enSha256": "727a9af57097ffa2a95790aa786ab674ee9a310e7cb1c7608bdfd09aa9cf99ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קנס אין מכר לא",
+          "proposedNote": "The question challenges an inferred exclusion; the answer continues on 29b.",
+          "heSha256": "9740526694a8aec9ce1116b133ef7398758385a2521db4c5b0b4703cf8726bc3",
+          "enSha256": "34f523d9275e3648e20d6795842b0971aa06fedca3bb90c9e59905852386a4ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c3fe66a67fbf4f19b3cca99329cb6356e00aa366697290c5031f21747820a25",
+      "proposedDraftSha256": "142eb666a75cb3652be8382f2003f28d5b9eebcff6439ac41a6e740a8da74361",
+      "textHash": "d95f3216",
+      "reconstructedSourceSha256": "645ebb2109b1d1e0ae2b3a0db1cdefc74cdfe711c4b567434e83e835418f3810",
+      "words": 272,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: two derivations, Abaye, analogy, six-occurrence reconciliation, two criteria, Rabbi Akiva and opposing reports.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אף קנס במקום מכר",
+          "proposedNote": "The answer asserts overlapping ancient legal classifications, not permission to sell a child or a modern assessment of abuse.",
+          "heSha256": "2549b48e8a8208e91285ed784866d4a08181746b20bee1b4cd29e23f7aac1e82",
+          "enSha256": "989da163138b62a0e8074f10783cddcf392d749f5897bb6ae4927ce1cd7b390a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאבי נערה ולא לאבי מתה",
+          "proposedNote": "Abaye’s exception concerns a particular historical statutory fine and not the wider consequences of assault or death.",
+          "heSha256": "533194fb40b18607122a083e27b5eab5485ebe54a321a6490439ee0dabe798b3",
+          "enSha256": "99a86838b855a752aca3fa9042775f164015cce356bbe9c91f004f61eb38b7e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חילולין הוא עושה ואין עושה ממזרין",
+          "proposedNote": "The argument concerns offspring classification and effective betrothal in the ancient legal framework, not a moral judgment of children.",
+          "heSha256": "de087a88fbb129d600632401cd9774ddb43745adbce136bbe640c3e85c77adb1",
+          "enSha256": "42f832138b7a23505f3ef9db00c9e359a4f826d2f81c1d9101b8d999828c1147",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
