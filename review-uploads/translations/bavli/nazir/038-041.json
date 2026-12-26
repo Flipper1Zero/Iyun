@@ -1,0 +1,405 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8f077699eb75d52844301a812e89e99dc6b86f4330d111cc0e176d3abe965535",
+      "proposedDraftSha256": "bca00491756875793971c86cb2d3814f2696c0e843c98c63624a21eb1ad7a030",
+      "textHash": "b369536d",
+      "reconstructedSourceSha256": "d56ff23b108a2da4c96751cbc2c31f1c3c3e6a2dbf4c2d0d822c497e50745f97",
+      "words": 228,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Shimon’s full vow, liquid versus food combination, ten quarter-log mnemonic, omitted disputed and abolished examples.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ונכנס למקדש חייב מיתה",
+          "proposedNote": "This is the historical Temple-service restriction, not a general contemporary prohibition for entering buildings.",
+          "heSha256": "12a7f6243bd161ac5dbe41da86f9b1eb8ed8d0ee0d6a856203503141ba8e570f",
+          "enSha256": "462c88e9e503525a9b9926b557e393c93e09ca01a7f9d8d6d0a270679a4d04b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "דתניא",
+          "proposedNote": "Pinned source introduces a baraita while the comparative witness identifies Oholot as a mishna.",
+          "heSha256": "9d79ad4c6412b030be326a1b06ed970ffdd22f5b2e9f9d2e5229a2b73f72c8c5",
+          "enSha256": "9cacbe21a2b2e532dd6eac8d38d184cdffaf40b39b3e37fe43dde4110be7e279",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "רביעית שמן לחלה",
+          "proposedNote": "Here the loaf means the thanks-offering loaves, not ordinary dough separation.",
+          "heSha256": "764e52d3f57091d74eccb67059840384a8dedbfa0d48e505e185cb123d805a83",
+          "enSha256": "b80faf37a8e74e089222c668dd416b2a4efb3f582c3e684b26fd901807c621c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e5096d12e0fb451a76dbaf7c2381fc92d8b5c02c5406addc707b4a30b5bd833",
+      "proposedDraftSha256": "742df4b54dd8e70816e1be10c77fce332d1758106a82070f546c62716a7916df",
+      "textHash": "d02b3124",
+      "reconstructedSourceSha256": "0d44cdce5df762129096bd393685f8b7624a79fc5d06626ec3cc7bf456bab57a",
+      "words": 230,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: eating versus drinking threshold, separate names, general prohibition disagreement, counterexample and omissions, amended count.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מין אחד והן שני שמות",
+          "proposedNote": "The rule derives separate liability for separately named prohibitions, not necessarily for every distinct form of food.",
+          "heSha256": "e401816973fb50d1908f398462a938f13f1d2d5a1fafd94b178f8a915279e77e",
+          "enSha256": "838dbf54968a189072731fbb19ec4c6284ba9080c1b0da2d833f81380b5e5c75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו לוקה אלא אחת",
+          "proposedNote": "Rava rejects an extra set for the general prohibition, not the distinct specific violations.",
+          "heSha256": "1f2df44a41768f6dadfdbfe541b2d6cbd1053fdcb5e36a62e27ac4fecc7c4665",
+          "enSha256": "6729d5d131a91e10c5928178fe269558c52fe148bc8d5328686d030dee34b7dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא תניא מידי חמש",
+          "proposedNote": "Rav Pappa explains that the baraita originally did not specify five; the next side addresses his deliberate test.",
+          "heSha256": "97b60e712326e5d7c339ac9a54a9f7e26348b7903e10e542a9ace032143373e7",
+          "enSha256": "670eed932e2f953072bdcd30f7f3cd67af32ad912427518b9edc6d9069a59542",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c02382d390e1e60d765887d36bbee6d7e9843c79dfe771fe48ef620f2ae57010",
+      "proposedDraftSha256": "f2a21f28c2b033f1848895e4875f7da9494c40d96ac969abfc0946a402316299",
+      "textHash": "32cec3c7",
+      "reconstructedSourceSha256": "4c828fc042cce85cc2d513656b75e746d814fc2d4bd08c9bf0cc9d6bbdb64d68",
+      "words": 178,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Pappa’s test, translation of grape parts, shaving, hair growth question, lice and braid tentative proofs, dyed wool/beard.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "שרוגי שריגא ואזיל",
+          "before": "it is caught where it was when it died and goes up with the growing hair",
+          "after": "it may slip along the hair because it no longer has strength",
+          "heSha256": "67db95cdd0fe455773f5007378a1c9ad121e16da993087c9d0c60acf785b7362",
+          "enSha256": "9785e15ea823dfe98f3cddb61d263448a5e295f7bfae801df01466563c2ec474",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דכושיים",
+          "before": "of gentiles, which is grown for idolatrous purposes",
+          "after": "of Cushites",
+          "heSha256": "940682bf95e5b8332449d6eccb400510828e41518cf8c312f7378e0a2e27c294",
+          "enSha256": "46949e9c2ef6d4ecdd66ac4430de28a9c2defc091864efb7fa6ca48a84674289",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ותו כד צבעי סביא",
+          "proposedNote": "The decisive beard observation is completed on 39b; do not end the sentence before the root reference.",
+          "heSha256": "9e80b8011b19e7d9eb65490d16f47deca619063ca9aea9f4f80ffa048aa4d92d",
+          "enSha256": "8d732359dd6ec1688555ce4dbbb3ae1837d407b23c54bf13efda2cbe985b9270",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22193f0b63dec16ab99f3708f515be6b3993e2cb42b2bc088392bab21d7f867e",
+      "proposedDraftSha256": "d7484f5562ff566a72abb97fa1ab832da96608c4100e3634a8406207cf3ab480",
+      "textHash": "5f322b98",
+      "reconstructedSourceSha256": "d30dee9e3dc09a960283f3bcd6d30fd408dd26e6cf5ba089d6cefdef973f2cb8",
+      "words": 176,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: root growth conclusion, after-term exception, seven-day analogy, hair-removal liability, razor derivation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל אחר מלאת ז׳ סותר",
+          "proposedNote": "The seven-day rule is specifically Rabbi Eliezer’s view after completion, not the ordinary midterm shaving rule.",
+          "heSha256": "7a71d99cb53722ecac4f046d46e58e678f22a4ec8f4c8fa3ec8eca30ec53e95c",
+          "enSha256": "e27bd5f9b148f8ad1fe0ae16f456dc7d925cf056e4ef4208acba403ecfe9d78a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כדי לכוף ראשו לעיקרו",
+          "proposedNote": "The seven-day growth benchmark is a statement of historical ritual law, not a biological guarantee for everyone.",
+          "heSha256": "ef322d7ef5ad27a402a887e2859e65ae09c7427f0f3e01f2dd26c7acf886b3f7",
+          "enSha256": "2b3cf0e0c5fc977bda62e0d2601f50374d8a06e36111ec6a11dadd17cba46dad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פטור",
+          "proposedNote": "Exemption from the stated liability is not permission for non-razor removal.",
+          "heSha256": "db84c7cced27b64593eabe0b81ac2f773ac9f69d73ba1c7d7d3f8250c2189803",
+          "enSha256": "963325a745356a364e2f15019f2fb5567f29989b3546e8d3d9372383e08a058c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3d5092fed14a4d6ffcb85ed9b5293d54b3490954440dff66744a3321eec4c4e6",
+      "proposedDraftSha256": "4b368ea9b66c5abf08f9e3265b4236add7cd2b4aca32d3527d1bcafaa4a8de61",
+      "textHash": "08a3747d",
+      "reconstructedSourceSha256": "ac1c5dfbf868b490bfac28fcd2750f9ff9f83e84785f8e2bb3d82d2df5915082",
+      "words": 281,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: razor rule, two prohibitions, three thresholds, three shavings, common-feature inference and counterargument.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "argument-polarity",
+          "heAnchor": "כך שתי שערות סותרות בו",
+          "before": "leaving a mere two hairs negates days",
+          "after": "removing even two hairs negates days",
+          "heSha256": "74ba691e8e99ab9e5fbe9482abd704feb0bc12951a028c7eec2e9a8a17c81a81",
+          "enSha256": "c18d2afeb72c155d81d93f79464b81c37a47ad8de6db01e73ad4ee7462386843",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תנופה בגופם",
+          "proposedNote": "The comparison concerns a distinctive historical Levite dedication requirement, not a general Temple-service condition.",
+          "heSha256": "9e899795c1edd477f55074caeb6b429b20283590b2d02710e4f143af2725f5eb",
+          "enSha256": "78c696bb8ada2b2f8f53bd94ff6c5e299b60bd04c1979cc9f14c939b555de2dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הצד השוה שבהם",
+          "proposedNote": "This joint inference is initially proposed, then challenged by the poverty distinction on 40b.",
+          "heSha256": "e3b4448635bfdaa6972f292e5e306b0ad7967a462badb53bb7f292c0956fe499",
+          "enSha256": "2fa5fd98ea1c07b2835b708500224bfc5b8a3a04638d91f676bdfab42af342d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8ab04b22f3472ba5f156d9f3e64eb621d436f642f779255f79004873ff3f0bc8",
+      "proposedDraftSha256": "c0fa4e7fd904cbe3e4f8ed83d43e9e9f35d554cc0463f215b3a5940e36afb3f0",
+      "textHash": "6b5fb3a9",
+      "reconstructedSourceSha256": "eb959f1e9b7a9ae81a6723d08c94019e39823a3059abf02ce839b07e87a0e181",
+      "words": 170,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: poverty objection, competing authorities, beard verse, destructive shaving, alternative implements and redundancy response.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שקרבנו בדלות",
+          "proposedNote": "The poverty alternative refutes the shared-feature argument; it does not establish the required implement.",
+          "heSha256": "6e80085b47600d89566942071b189a939250da5fa33897e2f913a28f86c37236",
+          "enSha256": "0b07ecd53ef0b21702d8809ab91e4d27de8f165d9cc5a91f234c1d0a553229a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "ולא תשחית",
+          "before": "uprooting the hairs entirely",
+          "after": "cutting the hair close enough to constitute destruction",
+          "heSha256": "3d79496ea650831e0bc1b21959f34e854f62cc58c5757267f70c0acfaae8835a",
+          "enSha256": "a2b1c0321f23bad301d64897a10b30ee2a5c7c04455d1cb18d4f150a0eb80521",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו בתער לא מיחייב",
+          "proposedNote": "The challenge distinguishes exemption from liability using a razor from an affirmative requirement to use one.",
+          "heSha256": "301d2949f287b11ab997675d24bf18e4db5a684c3518aea5123b417e59df2d3b",
+          "enSha256": "74dbd1839c213be312663cdadad3517466e1b416017219109ce7384b85239bb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "64cbdedb6a521fef75949a4599692f66aa1f280fc40b7311a9ed741f4e01fe75",
+      "proposedDraftSha256": "005fce0e4597f27cfb1657544a6ce229b542a22b659151043495e8b6aaa72ada",
+      "textHash": "a5761163",
+      "reconstructedSourceSha256": "4f306a9e7e6088c52194d2f3f6151d4513b2aa521d77e443dea68dbf8dd2cf7f",
+      "words": 192,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: positive/negative command clash, Reish Lakish, head shaving, alternative implements, separate verses.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יכול אף נזיר מצורע כן",
+          "proposedNote": "This reference concerns a person who is both a nazirite and subject to the purification ritual.",
+          "heSha256": "7bf353279c76ff5de9d9e39ed74aa9d3cf7fbca8de01740791336a9175c2526e",
+          "enSha256": "705e53ad379cf41d24dd3692663fbece9ee40542fc66e69c8fc981f69f81afad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "תער למה לי",
+          "before": "superfluous term “his hair,”",
+          "after": "additional term “his head,”",
+          "heSha256": "817c285e6292ed2e378d5bd2d9803fccf319110f57dabe209cd3ed9bce318891",
+          "enSha256": "87f15893d07aa1118e515ef8b66d95bdf2a358dad151d1581385920e2b9ded9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "צריכי",
+          "proposedNote": "The head necessity is explained here; the converse necessity of beard follows on 41b.",
+          "heSha256": "0f260b50273b4e811932eb2209276f536d57792ffec938936eed7535890a3c63",
+          "enSha256": "768ee5ba9d98336abd350b1b4b5abf5ee4a3b8f48ddf03f447dcdbe95cf49962",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7bff910e0b898f99acfffd584fb0a81c29abeb1d99262a9c8777e9c6146667a2",
+      "proposedDraftSha256": "406fafca9b5881ee754177c0c32688c6a3ddef8474bd0fb871f90fb60a565641",
+      "textHash": "d7a4e76c",
+      "reconstructedSourceSha256": "bd99cc652134f8d7f6d4fb40a46f413f29c924d3963821f05cbafaabec730401",
+      "words": 46,
+      "rangeCount": 3,
+      "oldRangeCount": 3,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 2,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "2 pairs checked: separate beard requirement and Rabbi Eliezer’s next derivation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאתי עשה ודחי את לא תעשה",
+          "proposedNote": "The override is the specific rule under discussion, subject to the prior Reish Lakish distinction.",
+          "heSha256": "d5787c9d35a694b0e4e65c8466be508b3e9d4d95125d041fd868c8c9c0abc145",
+          "enSha256": "163f7a977e1801b3b0e62430208aa839d5a5c093d96d150b69240b7f7b0bd663",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יליף מגדילים",
+          "proposedNote": "The fringes derivation is incomplete on this side and continues on 42a.",
+          "heSha256": "43c666a9ce89096a4afeb037f55b30c3cc7be691568b75bb8b19edebfb8fd7eb",
+          "enSha256": "ed23df38acb4f252922d08d30f55d9bb0e38714a7df16c140bd84993d6277679",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
