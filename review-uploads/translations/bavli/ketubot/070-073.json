@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b2c849ebf8abfde431e61b3ed93fd26246762613ce59970d513787e1841d45c3",
+      "proposedDraftSha256": "2577719b6f014e01378199d51d652d4f511498ff589ee4af8942622b2000eceb",
+      "textHash": "1494d7e6",
+      "reconstructedSourceSha256": "c42bf5407f89ba42c19c68b85c4fcce281200b1737d115f4c37985fbf12db33e",
+      "words": 244,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 paired segments checked, plus colophon with blank English raw index5: Ilfa attribution, testamentary allowance, guardian and trustee distinction, vow Mishnah and prior obligation challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שמע מינה אפילו בעלמא",
+          "before": "even generally, without a specific steward, a minor may not conduct transactions involving real estate",
+          "after": "the rule extends beyond that particular trustee case to an ordinary guardian’s supervision",
+          "heSha256": "45732edf634835e69a97c55e65641d527ac8bdeebb4758cc6a49a02dcc80989a",
+          "enSha256": "9afb13494906668c1cfff493c4acb5e4fb21b393ad315cbef00934d6430435d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לזרוזינהו",
+          "proposedNote": "The rationale concerns an inferred purpose of this particular allowance, not a general license to disregard wills.",
+          "heSha256": "b6e57e8fe7a6503fb50ef035e958fde31373ce4795c353648c2409516b6da94a",
+          "enSha256": "0e413a83406aa1964a439f97abbc4ab393d9f39377075dced14e4c56ec72eabe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מתוך שיכול לומר",
+          "proposedNote": "The initial explanation is challenged and refined on the next side.",
+          "heSha256": "19dbcc2c3d9c353d83bcd54a763e5e09dea7519b23d4f9813e2d00858c578e4a",
+          "enSha256": "6179da08174f3d716da734276803b8ba603198e1ef8f9afa8a4e14604ebdd47a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 70a g106–g109",
+        "source": "הדרן עלך מציאת האשה",
+        "translationDraft": "We shall return to you, chapter Metziat Ha’isha.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "7c25db44a4a367a83bd7aec1ef1f49d91b6909646c28909392358fae70a32012"
+      }
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "409333e44b2a5e1d962d4be17b4905ebcc55bc8a5639bb3e8e999e3ac90a9478",
+      "proposedDraftSha256": "124e370b012cb834f74a7212334e73ed7de5e215f8c3a257c690a0c4984bfbdb",
+      "textHash": "8090a40c",
+      "reconstructedSourceSha256": "9faa46a26185779b4d034bbb62ea49378b497c371b1204d91e18a6c7c78ae982",
+      "words": 474,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: explicit versus implied substitution, support gap and accustomed standard, thirty-day reasoning and alternatives, voluntary provider versus agent, rejected inferences and indirect transfers.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "דברים גדולים ... דברים קטנים",
+          "proposedNote": "The proposal distinguishes basic support from supplementary accustomed provisions, clarified in the following answer.",
+          "heSha256": "46fa88d57470cbe4f21008a89373bac6f5bffa99b8ee83377889fef4f622f77a",
+          "enSha256": "6939118a9c39125a25614bd5dced6f8dc1983e207381befd40f59c17cb59f238",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כדשנינן מעיקרא",
+          "proposedNote": "The alternative involving a wedding after the vow is abandoned in favor of earlier explanations.",
+          "heSha256": "5f901f728119614b5ec4059b3bcbdaa982b8df4ed16c38b54395cfa16eff883f",
+          "enSha256": "fef379fe3cad780c034345f64d33bfc4e76af4831f836add0f972ee347831ca0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "לא מיבעיא קאמר",
+          "before": "the one who took the oath",
+          "after": "the person who made the vow",
+          "heSha256": "edae0dfed2e5c0b7478bfcae096ddd0cd9732f600f90e00e649cf70dabd7879c",
+          "enSha256": "7a026ba16a889a05eff8d46775e3b0dfeab5d1e2ec6a6c426c29596673d1c7c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "756aeee3fd18d963ed6a4a70afd6cd403f06a950cb6b5cf7170f94237d28397b",
+      "proposedDraftSha256": "da1330853a4f682261bc9338f1db4fff33cd85bcab042d5c7c6645d18adf73f4",
+      "textHash": "6b6e5dbb",
+      "reconstructedSourceSha256": "859bd0d02457257f4774b83e4e9047883c5b552d9bd5adc56b6209faaa9f9e9e",
+      "words": 374,
+      "rangeCount": 27,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Beit Horon, calendar months and priest contrast, repeated Rav/Shmuel dispute, vow authorship, disputed responsibility and successive reconstructions, affliction-vow contradiction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "כהנת",
+          "proposedNote": "Here the contrast concerns the wife of a priest, not necessarily a woman of priestly descent.",
+          "heSha256": "df19f05db06ee0735a9bd5f95f58c3b113648ed931bf3a26a757f82835d41d34",
+          "enSha256": "f88f18d7e8becb269918097164b9dd63094ff4a83bea8d431d9f96b5c704a2b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "איפוך",
+          "proposedNote": "The reversal is provisional; the subsequent exchange considers different reconstructions.",
+          "heSha256": "6ce527b4b87c988ba0454b508e37d1a13209a9d3cf7cdf17e78cf70216ed2ead",
+          "enSha256": "7b8fdba56dee6fe8a95125f1e284ae9e21af442a109266d484ce8e6e47083b3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "והא סתמא דלא כרבי מאיר",
+          "proposedNote": "The final alternative explicitly allows the unattributed opinion to differ from Rabbi Meir.",
+          "heSha256": "4cb95e8fa5d2aaf03157d78ff129e4f10a254eb0f96d98e625f8fc7e27062e38",
+          "enSha256": "1b53845bcb6bf3f407dc84970da744d648997219dbf74f7d3d6d7466a940e84d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2bf7d35d871e404fa8595de2687aab45317b85e401a9611c781bef001ffd7247",
+      "proposedDraftSha256": "036ea1fb6fc30cbb2077146c345ca02cd7c29e663e7e55f050f7991bf0c24383",
+      "textHash": "d207c41f",
+      "reconstructedSourceSha256": "3efce3144aefb5bfd40e3b57aa41cf799f9a8b642b22fb202a9bbcce0cdf972e",
+      "words": 348,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: competing vow classifications, conditional adornment and prior obligations, distinct vow responsibility, time limits, social access Mishnah and two interpretations, scriptural metaphors.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כופה ומשמשתו",
+          "proposedNote": "The text discusses what effect a vow has on an ancient marital obligation, not permission to force sexual activity. Consent is necessary.",
+          "heSha256": "3688832f5302069df6d75936f217cc6fcd42744c18fe9ad40fd3854a3f24d02b",
+          "enSha256": "7b2f8ab8c025cc197aefe892f4805c7ad7804786716b1fe85504ef683f05bd4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "בזמן שהוא עמה בעיר",
+          "proposedNote": "The pronoun is interpreted by the comparison to her father’s home; the issue concerns where her father lives.",
+          "heSha256": "7f8084e8fc2dd0958e528c8273e67e041201bbe4a36ceb962e334022243c163a",
+          "enSha256": "3648017610b22fd86db50b7ff9b50c50d9fb236f90f510018eb083d5098f2895",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "ברדופה",
+          "proposedNote": "Here eagerness refers to visiting her father’s household, not being chased or pursued.",
+          "heSha256": "0f5502f34d2ebaa72ea264f8e20c3d7936c55e530108a3c41c4badd5e916f81f",
+          "enSha256": "ec87f30673a6889eb52810c5197d681c82b0c41b541390f5f05b93e7994fd6f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a2fb7eccbf8964f5cd4ffa46fe6b2757bc92257146a37b7d8187841597546958",
+      "proposedDraftSha256": "dd6037ddabaf14f7bf7da9e8ec4d785a8f71bec14172f2f668db8230fe8dbcb2",
+      "textHash": "c7a880b3",
+      "reconstructedSourceSha256": "537d8d807f62c852e825619794526ae712bec712588766e9f072d4422c331ba4",
+      "words": 552,
+      "rangeCount": 42,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: social access and reciprocal mourning, degrading conditions and alternate readings, household reputation, two categories of practice, verification examples, historical homilies and corrective suggestions, covering distinction.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "שתמלא ונופצת",
+          "proposedNote": "This is an ancient euphemistic reading of an imposed reproductive restriction; it does not establish a safe or effective contraceptive method.",
+          "heSha256": "fa51cb1de705a63fde08a6364bbe2157270a7aa94f6d627810868d3b6580fead",
+          "enSha256": "f05119a9b77564e08962e73f320aafd8fcb57bceae1bcfa11424a034ca0de02e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעון נדרים בנים מתים",
+          "proposedNote": "The claim is homiletic, not a medical explanation for a child’s death or justification for blaming a bereaved parent.",
+          "heSha256": "31a4bb6aebd4ffe1655709e4d95f4a6bf401b43d59c7d2adec0ce7813d293d55",
+          "enSha256": "5497bf76c3622070fce56f22cea47f06999711cde277557dfb9d9931ebb17d6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "זימנין דמקרי ואכיל",
+          "before": "eat untithed produce",
+          "after": "eat from dough whose halla portion had not been separated",
+          "heSha256": "cc84919281d9e5a7ee209a0447b51d0e146238fb01f3165fb6424461acc72a53",
+          "enSha256": "c165eb0d6e6cc00eea617358f9db7315f1dc0f33d62a5341abd0b4eb35d7416a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c14e12c0451dc9730ab97ada756378e607041fd584cf0a8aecccd0579059c6b",
+      "proposedDraftSha256": "8691e54fcd3db66c19404c6c91dfb3a8090aa1840405007320799e79f08cf0db",
+      "textHash": "4fd18712",
+      "reconstructedSourceSha256": "8c6ff19aa8fbf2f2157e88801ed1fa729c94da7a75b9c15959056f8b39bbd111",
+      "words": 374,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: covering levels and places, spinning and speech interpretations, generational curse example, discarded loudness explanation, conditional betrothal and settlement, vow scope and dispute opening.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "location",
+          "heAnchor": "מחצר לחצר ודרך מבוי",
+          "before": "from one courtyard to another courtyard or via an alleyway",
+          "after": "from one courtyard to another by way of an alley",
+          "heSha256": "c229fadea450f09b7a4de4e57cb947b38ed2c812bb682ab37ac829045695048a",
+          "enSha256": "31908cb074a7ace23087c0565f66bc3baed6b6f67e509389ace493fab4cb12d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "במתניתא תנא",
+          "proposedNote": "The alternate explanation concerning a voice during intercourse is challenged and not accepted; pain is not misconduct.",
+          "heSha256": "29c8606c80ffd5c863ae04a77dfcaf5ebe2a3d9430ac5ba2710a9522776f9ef3",
+          "enSha256": "fd7d26e511c63107dc477cff9f8eb29233d4c2beffac945bd54bdce44630f0a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל המומין הפוסלין",
+          "proposedNote": "The classification is an ancient contractual discussion, not a judgment on the dignity or eligibility of people with disabilities today.",
+          "heSha256": "6e788b3be2fecd5fc19102883f372c4f606ff2e8415dc922f071a370af2c51b6",
+          "enSha256": "c3f687aaf0a09b271f2eefb649c1ac16d1560cd0b8988dba4a9ad1e978007568",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f86d947fbf62cce73128c019ae202a7105c8ad9c6093cc5be9b9d13f9802a32c",
+      "proposedDraftSha256": "c5e756c2a2322b0c54a270d83b08f5534e376613dd80ba2c7f50202752b1b314",
+      "textHash": "a2484d0a",
+      "reconstructedSourceSha256": "91fe808d2a163237e15a89742c571b7ee43ebf181db659cc8d706e019ad66fab",
+      "words": 99,
+      "rangeCount": 8,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: rejected waiver theory, separate case after majority, why both disputes necessary, provisional Mishnah challenge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אחולי אחליה לתנאיה",
+          "proposedNote": "Abaye does not equate presumed validity of the marriage with entitlement to the financial settlement.",
+          "heSha256": "32db55718190e0fd480890066c84e177e2439c366d40284387e93ab9b93f1e65",
+          "enSha256": "a60baadc08d5b1ec630c51640ce248a9a5b50b982ce027290d28a28f7a33b5e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קטנה שלא מיאנה והגדילה",
+          "proposedNote": "The comparison concerns historical marital status after adulthood, not permission for child marriage or coercive intimacy.",
+          "heSha256": "829e15815cde847a0d42242b9deb162510c85108d3d08fa8e2e9237cdbb672b5",
+          "enSha256": "aafa2cd17a5fc9e829797b0577ab3e8b9347383cb118fedba901f4a1b0d882ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא דשמואל",
+          "proposedNote": "The apparent refutation is answered on the next side, so do not mark it conclusive in the study outline.",
+          "heSha256": "b1e721c1a6c4416ed98bd7b9c4cbdf5ab5cb8cbc04529743d112f96eb5ea9d5a",
+          "enSha256": "0a9653677e1fb65c76ecf1ab9a874b140416574dec76f287c752ed20c378c8ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f2ee4a2395522c9626207553a50847906ce30e2a7104d694ab29535ec5005ba",
+      "proposedDraftSha256": "fc07ab28bea82aa1247e0786cc71e2e9fdf530fb83ac459f2de25214486d6946",
+      "textHash": "6215f0a7",
+      "reconstructedSourceSha256": "605dcb4d462d2967a454dcf1a1c29e0760f1223b6fd56239930806727f18b2f6",
+      "words": 386,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Shmuel reconciliation, two explanations of divorce versus settlement, revised scope of contested error, peruta and paternal assent examples, historical minority and levirate law challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "וכל שכן הא",
+          "before": "where he betrothed her conditionally but did not repeat the condition when marrying her",
+          "after": "where the original betrothal was conditional and no subsequent ordinary marriage occurred",
+          "heSha256": "b138e9000becd4f152ab62080a29a5799a533e48172e52210429e9386e256699",
+          "enSha256": "a42ac8f01623a26aa69e30f4ea3ed8cfb121d478b28da095992a4c3fbbd41f2c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על מנת שירצה אבא",
+          "proposedNote": "The reply interprets the condition itself rather than assuming a subsequent act waived it.",
+          "heSha256": "4d26bb5ea12a5a82ee97e0ff2a6fd098745a42de669d2a141cff9c15546d240d",
+          "enSha256": "8d74de9f3df459042a2b8927a686b63cd550fce054ead230f45c16847a0a6e2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וגדלה אצלו",
+          "proposedNote": "This is a historical legal discussion of whether an earlier bond becomes effective upon adulthood, not permission for child marriage or nonconsensual activity.",
+          "heSha256": "d2f456e715538e1a8fb731ce7357d1354142bc8bc779b7588754d78b9ccf4660",
+          "enSha256": "3cbc37c1ac34a3e9aea8da9a040f44498ee1cedb2f54e1f24294acc7e3a77b64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
