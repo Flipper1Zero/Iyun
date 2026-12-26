@@ -1,0 +1,367 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c28d3593cacc55ba1b8bbaaefb4d61803b03b4cb5e9b20238625e961be9def44",
+      "proposedDraftSha256": "f961b4bc5ee67e55f20cbd33d22478b8b2548f53a53279626473f98416d5d2d5",
+      "textHash": "7b4720ff",
+      "reconstructedSourceSha256": "91b43992d534f47b377549d46601948c4a761b742f6281b1f2c4eaf81c26bc70",
+      "words": 216,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 21 ranges; continuing attachment reading, rival derivations, incidental day requirement and asymmetric right-hand derivation, age-Mishnah introduction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "Here Rabbi Elazar's distinction requires the two simanim but allows the majority of each; the first tanna requires full separation. Do not collapse their separate criteria.",
+          "heSha256": "d4e47b9a016ac02ee296257c6bfc9225fd670e311cf4c3ad151bb1932891f5d3",
+          "enSha256": "977df94ef68486689bbe0b4ac4f7af33efc6918b909b3865f618e7fc50dd5b59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Daytime is independently derived from Leviticus 7:38; its presence in the analogy's list is incidental.",
+          "heSha256": "18690825fbb4312b2b19d72bd3ad2f874aaaaa03a12f2ceda3caf3d4ff537441",
+          "enSha256": "5fa1016390a957bc2d71c65896165f5daeab27fbba0325c105aab78059cc54a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "The tanna's rule is asymmetrical: mention of priesthood requires finger, while mention of finger alone suffices.",
+          "heSha256": "5ce4489062c756c4a273f77bf6cced9d642e319dd083a1a36a7158c1b7de725f",
+          "enSha256": "cf862fe3fbbd1efc3b29427e56b6a7a21926116ef5c90eb726ea9f8717b23aee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f78e6988fb8feb1c0e6d3878a6d4946cce4dabee8db1feacc4e32fa5b3b5d18f",
+      "proposedDraftSha256": "cc13c13ef3e5a0f38867b9390e9393232ceba1370b3e69f98b2e2ec7dfd577d8",
+      "textHash": "f43ad7a7",
+      "reconstructedSourceSha256": "971d7734321c3eb72624e2491cb841fa1e2c7fe7d2693e91caad14cf3590c1d1",
+      "words": 224,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All eight pairs and 20 ranges; mirrored a fortiori arguments, Rava's challenged juxtaposition, developmental distinction, both-bird vow and unproven category.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "The text does not identify ye'alu as ruffled feathers. Retain the transliterated term and its association with Job 39:30; the following line explains a developmental sign.",
+          "heSha256": "7b32ca31a0cf79145ffb934a2a7d341700746c73a70b3330017e4d4ca409b640",
+          "enSha256": "9bf188476f6763c6c81a4be1b22b0d467baf6dd92f748d4fb68d5c9b3601d437",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "number",
+          "status": "draft-correction",
+          "proposedNote": "The hypothetical concerns bringing both types at the transitional stage, not a single bird. Its logic depends on one necessarily qualifying if the stage is only a doubt.",
+          "heSha256": "e6a932fe1397f5716d18237d8b8aa291422fb488e6bf1751ee3e39499f3405ec",
+          "enSha256": "188810480c8b2dd69e5b39fcda91aa8566f6af93bb48fd83984944f0c7c3cfec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "Rava's attempted proof is not conclusive; the rejection follows on 23a.",
+          "heSha256": "801836a6a0730e639586da09f096983949e74be715cda6b8bba0125e63d84502",
+          "enSha256": "56b62f5bbca40b0cae7d31990c028d9e4b9bdc4158ff52afb6755c2cab4541b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2816844ae47daa8c24cfd38c68e3556b8229f97fa66951b8e6bf42666a0d73f2",
+      "proposedDraftSha256": "6f22c4a4787a5c864e83e42d82f17246810992580233bca8247cc40628f92083",
+      "textHash": "3282b391",
+      "reconstructedSourceSha256": "e7d9c8a0d8658929d54c5db9d3b885a9257b5e337d25a78eaff6b1b2c28ee4c2",
+      "words": 159,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seven pairs and 12 ranges; previous exclusion independently necessary, hypothetical correlation, palges separate-category view and pending Bar Padda interpretation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The correlation between blemish and corruption exclusions is hypothetical, specifically rejected for bird offerings.",
+          "heSha256": "a02dd7fa3e203b3ea4dec855a208bd2ef2803a7169785209058ce1e9160c5c59",
+          "enSha256": "b216568df9b3a5baab0cbd97b059ff400c0966d080499a4cd3c8b7722a9feb29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The ram-equivalent accompaniment does not establish that palges is a ram or fulfills a ram-or-lamb vow.",
+          "heSha256": "b368f54a3e623fcd5431f276d02b02f2795418350396723511fe71486bf36b37",
+          "enSha256": "bbc0c425747c341d26680e0e6638638b3771c780df2a14915d727c1b516de686",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c89a8e7647d840015bcc6834a324233b8d2df4bf9c44ed63751b7f284f12e8cb",
+      "proposedDraftSha256": "1c8990609e672743961b92719dc446f02281f6c248134daa29c8e5dc668a747c",
+      "textHash": "6795f773",
+      "reconstructedSourceSha256": "f7f9eca6c7b055879fee062ea9b8a407bf58edf97481f41a90327e5ee3797605",
+      "words": 202,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and nine ranges; both explicitly unresolved dilemmas, distinct siur definitions, two rejected formulations, separate heifer rites.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The first teiku applies only to the extent of Bar Padda's condition and the resulting vow, not the new siur question.",
+          "heSha256": "c980af32e28f0f6f7ad32701cfeded829fd31ab3098bdb7e4048c6324cf1644c",
+          "enSha256": "2e1933c9ca97a27dee4c0271b2df19c8002ae3b7ada785c2d274bdd9eec64dd2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "Ultimately the text asks whether the donor fulfilled his personal vow without an undertaking to exempt the beneficiary's obligation, and leaves the question unresolved.",
+          "heSha256": "64a035f0ee3c336c3997483cac21a0d8da67cd4f0e64b1dfc1ea677de34fb095",
+          "enSha256": "7ffc2a8428fe5f09faafcf671ba5db8d0d656493156f9820f0157c67781ab97c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9596f22046f4bc7e43eaa9f9f53aad41afacc7ecd2781dbbc60df943f0fdaa0d",
+      "proposedDraftSha256": "351a3861016641d0f87b64e925af39b3b408b7c60d0a69e73212722656bbf02d",
+      "textHash": "acbf19e5",
+      "reconstructedSourceSha256": "50db19d7cab301effbdc2473cd07b24854edf6413cdca36b3a55e1ee26aae57b",
+      "words": 372,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 23 ranges; explicit restriction versus statute, paired ritual roles, scope of age rules, training ages and disputed pedagogical analogy.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The thirty-to-fifty rule is for wilderness carrying service, later explicitly distinguished from fixed sanctuary service. It is not a general Levite age limit.",
+          "heSha256": "5063aadc99e6c410f72e1c1a7d5453d35b1a72903dc978326fa25207d27c795c",
+          "enSha256": "835dea430c132a86fe2a3831a77dba40578e1c3d6e4ee9da3fa9f2e92550c700",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned source quotes Numbers 4:3 for thirty; the comparator cites 4:47, also mentioning the age. Preserve the source reference and note alternative corroboration.",
+          "heSha256": "c8730baab938375d0d248712e42cc709d8008d4554e13feee133fe5c40a9b5ef",
+          "enSha256": "908fbe38bec4a67235e2fc30cfb2e46da432fc4a73bcccdc7fc24506689f99ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The study intervals are ancient pedagogical claims debated here, not a reliable modern prediction of a student's potential.",
+          "heSha256": "6a0d92ac78c2c3e5eef2ff18caacf97a55a12972b5df49c2164897ebe1772a65",
+          "enSha256": "5482efde9f4c923d227a63770f96463d5424a9e9e6cf6104fbebf4344b362306",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1be9c83f914d8401126a4ecb177dfb14628043229a6a1db47026be757464b74a",
+      "proposedDraftSha256": "ca75cd80fbb98de9a60269ea7eec23f0cde2cc99c1c48cb2cc50801a46a89068",
+      "textHash": "3e0b6c09",
+      "reconstructedSourceSha256": "546a84e5703ec3e3a0709fd6dfdcfd9d523843eb89dae8100434ddc7263830cf",
+      "words": 327,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 17 ranges, specific capacity criteria, two alternate age interpretations, two distinct directions of tokho inference.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The age-and-health classification belongs to a specific ancient ritual-impurity rule, not modern physiological advice.",
+          "heSha256": "92dafbccdaee07df68ab574b1feaf9fef0906e69b9dd12b43eb01a33fca1f809",
+          "enSha256": "4a5bf569bf92ce48fec5b922c336664d81a23f4ffe164bb8380454fa9f420dcc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Hanina's personal attribution of his later fitness to childhood treatment is an anecdote, not a medical recommendation.",
+          "heSha256": "0777598b703722bbb961d8b5cfc907e668d783363be9339273ce939c0402a90a",
+          "enSha256": "1d4aaacb18773ba32adc57ed3738d6d9c307726cb311262b4fdb23e3899aaacf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "direction",
+          "status": "draft-correction",
+          "proposedNote": "For the outbound transmission inference, the food does not touch the impure vessel, rather than the impure item not contacting the vessel. The reverse application then concerns impurity entering without contact.",
+          "heSha256": "12ef35fcccfbe1bb43855dbe980039b564e5cd1786533dcfa4cb09282820bec0",
+          "enSha256": "ed1317cfe93efb6b02233bcc98e40bcfe7fca2133135cee9d21e7dc9e98ca57d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "715116fea8ccc5121ac64198cc7df9212276d02548d2ca480db65895142c88e6",
+      "proposedDraftSha256": "a680047a48efe5e6d05c0c5d5a8e6c95d653c3243731a286ed3f13cd0e79aa52",
+      "textHash": "dc98fada",
+      "reconstructedSourceSha256": "af685ea3ffa5f394fe9d16333d07b53448d9eb792f49ddf8e126dc5dba6dc5d0",
+      "words": 282,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 18 ranges; vessel exterior/airspace a fortiori objections, four derivations, nested container and unfinished-vessel rules.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The example establishes outward transmission from the vessel to non-contacting contents; it is used for the reciprocal inference of the vessel receiving impurity.",
+          "heSha256": "fae71090469a449b7fdd10a6a72f6de699772f61b4a9b13c49e4a796e6aa7b61",
+          "enSha256": "b5478f2c7eb92e1bc0dbbc7793d68bd8231eeef6272ba6bcdfde25dbce4c35b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "There are two literal occurrences of tokho and two additional derivational distinctions from possible shorter forms, not four literal occurrences.",
+          "heSha256": "f1744b01fdca2f0b522e23fbc0ac2e7d38fa98f7d033e295f18c9b09209d2485",
+          "enSha256": "56ee3aa486d1ec56f69f6850e73ef4ad07d0742fc872beb00efb4cb4dd4d56ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "21149d68833f2616ef6b1f84cf5cae97952abbea9ac4ab09ab2c0ef99cc34bae",
+      "proposedDraftSha256": "393775c70d0af9c49208c9622a0a968f8b63db556b8d83f690b3e356d083f8c2",
+      "textHash": "542cd953",
+      "reconstructedSourceSha256": "a55111068b4f448fc1d1b3bc4604791834d47936c995ae4413b88c4a695d1179",
+      "words": 234,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 18 ranges; honor/value divergence, bone inclusion/exclusion, alternate bitter-almond rulings, two independent Mishnah topics, pending temed reconciliation.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "This is an ancient ritual-tithing edibility rationale, not advice to consume or detoxify bitter almonds.",
+          "heSha256": "95e9af152590e4c2a4fd902d372dbd2cad3a6d9e8ae5edc16758667dc9aa02ab",
+          "enSha256": "77ee5f7984a0ff330890f5b6f45b3dc69e04b078212a01b8a58d8f5d0a7c2365",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The source introduces the citation with detanya; the comparator identifies Ma'asrot 5:6 as a Mishnah. Record the distinction without changing the pinned source.",
+          "heSha256": "9320f482d60e9b0b40002fd4ca8352e5ef5665fc41bc15f7e9cf72c3595534d4",
+          "enSha256": "e8e2e9027f17afd9818737dc8f7a022420913d21127ac2a74b4bcd3d6a866ff4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The conflict between fermentation and volume criteria is proposed here and will be answered on 26a.",
+          "heSha256": "5abbaa55e617908af342a434b0f39ffe7c00c9c008a526502724c0527c0467df",
+          "enSha256": "16b5f790fa7dbb719f5f80102541d4ff68c8b787f2c9f25e4da579e26f18f281",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
