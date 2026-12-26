@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "22a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "22b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "23a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "23b",
+      "segments": 16,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "24a",
+      "segments": 29,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "24b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "25a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "25b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "22a",
+      "kind": "commentarial legal category error",
+      "proposedIndependentCorrectionOrNote": "Pinned Hebrew says no meilah liability; English gloss names a sin offering as the liability for meilah, rather than the guilt offering associated with unwitting misuse.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "cb7515763dca95190fa803802ad2dee9318d795f8f92d0370669e385f6293a18",
+      "englishWitnessSha256": "d5b07c8f63a02d485360ab8c01e77c11ed830fc9d824dd7c69c250a6943de7cc",
+      "independentCorrection": "Benefit is prohibited, but these items do not incur meilah liability; if the owners have not atoned, the applicable offering grazes until blemished, is sold for a replacement, and retains substitution and meilah status."
+    },
+    {
+      "daf": "22b",
+      "kind": "witness expansion",
+      "proposedIndependentCorrectionOrNote": "Pinned Mishnah has parenthetical והפריש rather than explicit והקריב; subsequent Gemara quotes sacrifice as condition. English supplies sacrifice explicitly.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "1d223e67b7a0cdcba84af57864eb38a977452201f82594d32e5c76c3b7785300",
+      "englishWitnessSha256": "50911b4dffafbfd9d8fc3642e5570d1adca405213c8bd24e499e7e5721f649d9",
+      "independentCorrection": "One designates a replacement for the lost sin offering and subsequently finds the original; it dies. The following Gemara's citation specifies sacrifice of the replacement before recovery."
+    },
+    {
+      "daf": "22b",
+      "kind": "witness expansion",
+      "proposedIndependentCorrectionOrNote": "Pinned money clause has parenthetical והפריש חטאת תחתיהם, without explicit sacrifice; English adds sacrifice as context, consistent with atonement condition in later clause.",
+      "status": "draft",
+      "translationIndex": 14,
+      "hebrewWitnessSha256": "751deedb0b558d9cc49c9b031a1c9f294a2422e6058ac1e37ea7beb97bee0c5d",
+      "englishWitnessSha256": "27bc67e943fcc70fd99ac7cd7c62e10d6ce682c0a873bf2b48fe7d85b670e73d",
+      "independentCorrection": "Money designated for a sin offering was lost and an animal designated in its place; subsequently recovered money is taken to the Dead Sea. The later Mishnah clarifies that this disposal is after atonement."
+    },
+    {
+      "daf": "23b",
+      "kind": "contradictory comparator inference",
+      "proposedIndependentCorrectionOrNote": "English treats use of a single fund as the unconditional case, but the Mishnah states combination as unconditional, while allocation on using one fund depends on the dispute.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "1b817171924a1090bce2af154f5e56466549567f714c6dbf0dfd2b3b0898b1d5",
+      "englishWitnessSha256": "8c6742f3a505e3f54c0ee451e920b9d7b51e673473c140b2e2446e066168fa1c",
+      "independentCorrection": "Here too the tanna teaches only the settled case and omits what depends on circumstances: combining both funds leaves surplus for gifts, but no universal inference follows for using one fund alone."
+    },
+    {
+      "daf": "24a",
+      "kind": "absent raw English chapter closer (excluded from segment count)",
+      "proposedIndependentCorrectionOrNote": "Reconstructed Hebrew has 30 raw paths, English has 29. Raw H and merged H index 29 explicitly contain הדרן עלך ולד חטאת, no aligned English path.",
+      "status": "draft",
+      "rawSourceIndex": 29,
+      "hebrewRawSha256": "112e41c0ed7dd267de5e7859c6788e133a19123b2a247cce8a108031eea50988",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, chapter Velad Ḥatat."
+    },
+    {
+      "daf": "24b",
+      "kind": "terminology and interpretive scope",
+      "proposedIndependentCorrectionOrNote": "Comparator gloss describes tumtum as unknown gender and uses older terminology for androgynos. Distinguish bodily sex characteristics from gender and leave the ruling's scope to Gemara.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "5d30f338c3dbe7bcfb3058d4a9747f951e25d9ce615513c042908a169ba60a23",
+      "englishWitnessSha256": "229c5e32f25a6ac01552de7bfb71634eec26c9bb1dbdbd7e6095eae6c4669dad",
+      "independentCorrection": "If the offspring is a tumtum, whose sex characteristics are obscured, or an androgynos, with both male and female sex characteristics, Rabban Shimon ben Gamliel says the stated sanctity does not attach."
+    },
+    {
+      "daf": "25a",
+      "kind": "explicit source versus explanatory gloss",
+      "proposedIndependentCorrectionOrNote": "Pinned alternative says שכן קדושה חיילא עליה, contrasting שכן קדושתו מרחם. English supplies more stringent sanctity as the reason; this is explanatory, not a literal repetition.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "408de0cdf098ae64151763446f2afe16ac5a1e2d2f7cab579e996c3f6be9d2d6",
+      "englishWitnessSha256": "10ac1a43a8a4663d29e968546f7db603c030171768fcbd848f6a7a15541cf72f",
+      "independentCorrection": "Another version asks whether the burnt-offering status applies because its sanctity takes effect on the animal, or firstborn status prevails because its sanctity comes from the womb."
+    },
+    {
+      "daf": "25b",
+      "kind": "provisional attribution corrected immediately",
+      "proposedIndependentCorrectionOrNote": "Raw placement of the verse can imply it supports Rabbis; next segment explicitly reassigns to Rabbi Yosei HaGelili. Do not present initial citation as settled attribution.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "14f4180be28f776553b4388d5e05533df649da5327bef9247081add02cf61f2a",
+      "englishWitnessSha256": "6deabe254b53f884cc7a02ea80510d4af2e36b0c1e00a3850883c8bf4780095d",
+      "independentCorrection": "Rabbi Yosei HaGelili says the child follows the emancipated mother, while the Rabbis uphold the owner's reservation. The verse concerning the woman and her children is cited; the ensuing discussion explains that it supports Rabbi Yosei HaGelili."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "24a",
+      "kind": "absent raw English chapter closer (excluded from segment count)",
+      "proposedIndependentCorrectionOrNote": "Reconstructed Hebrew has 30 raw paths, English has 29. Raw H and merged H index 29 explicitly contain הדרן עלך ולד חטאת, no aligned English path.",
+      "status": "draft",
+      "rawSourceIndex": 29,
+      "hebrewRawSha256": "112e41c0ed7dd267de5e7859c6788e133a19123b2a247cce8a108031eea50988",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter-closing formula: We shall return to you, chapter Velad Ḥatat."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
