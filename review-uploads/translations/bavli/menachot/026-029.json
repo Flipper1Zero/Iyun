@@ -1,0 +1,419 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "686ab3e99ed238ff46265282c584355b7e8f893b55ba3654e23e2f5b066f5e52",
+      "proposedDraftSha256": "e57e4d80f235d6320a1daf8b963294e2d15369db22a98fa33ffc86bc82602fb1",
+      "textHash": "a789eabb",
+      "reconstructedSourceSha256": "e9e73299dbd52b12b8455d7c49fd2d49df82110e4c021b0285dfd4a019f9cf70",
+      "words": 456,
+      "rangeCount": 33,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: Rav Sheila, remainder validity, combining quantities, two scriptural terms, vessel and hand dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שיורא מילתא היא",
+          "before": "the rest of the remainder is sacrificed",
+          "after": "the handful may still be offered on behalf of the remaining portion",
+          "heSha256": "f8dbb30fef6f9cb08ace74aac2b90e90a1f768291c570a7081402c09ead848ba",
+          "enSha256": "45df8b2d8bb87b1429c29f5a433f422aa33e52526886138e2237f24572d9e54f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "כדתניא",
+          "before": "Rava’s statement",
+          "after": "Rav’s statement",
+          "heSha256": "9e4d70bef2d788bf4d502ea93623791bb67dc440063f78468e08ce9277636ead",
+          "enSha256": "30736df36bb967c46f999012035501e6decb9faac64a3067d8f941d9a07fc278",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "יותרת ושתי כליות",
+          "proposedNote": "The term yoteret is rendered lobe of the liver in this witness; preserve its anatomical interpretation rather than treating the English as an exact synonym for caul.",
+          "heSha256": "3af17ddf4d82b7650fc91d652da545179d01d40e242b0da5f21dd15b51aabd86",
+          "enSha256": "f100ccb156b433e13c8c0ca8122e137b71dcb8727afc7346012f21f787a8c2dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d617400ef3519807a80340c7b4cfc192ed01824367f06f19548c449eda27f489",
+      "proposedDraftSha256": "0434f08e4f131756ab03b54d3e53a582705a94e3d9036c179020fedf87df3562",
+      "textHash": "f13af6bc",
+      "reconstructedSourceSha256": "467978425365c18174075e5c4c0d4d051ff61cd0576747a44a4519e0b25e0bb1",
+      "words": 438,
+      "rangeCount": 36,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: alternate intent versions, refutation and support, portion sizes, when fire qualifies the remainder, nighttime distinction and unresolved placement.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "(ל\"א) חישב עליה",
+          "before": "while the handful was in his right hand",
+          "after": "while the handful was in his left hand",
+          "heSha256": "5b23514d45786b6ad1075ebe022c36a5893f301706f538904feb4d06c35b3516",
+          "enSha256": "545314251f7e994ce13aaafd5b348e5646955888d217dee138dbac34d710aab0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "rite",
+          "heAnchor": "משתצית בו את האור ברובו",
+          "before": "the fire consumes most of the handful",
+          "after": "the fire has caught on most of the handful",
+          "heSha256": "e628b7611e5db3d5fe51082bc9a3a79a686442b3db02bf1c473b0d55b488a78e",
+          "enSha256": "e5501ceddf57816e7d9130ba8339be6fc3f021d8d3464d769581b432c8f95dfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "rite",
+          "heAnchor": "עד שתצית האור ברובו",
+          "before": "the majority of the handful must be consumed by the fire",
+          "after": "the fire must take hold of most of the handful",
+          "heSha256": "59948a8a0522535aaa4db50ff336fa50c6bee68b8f8af239fca64c0b9c5e5ac7",
+          "enSha256": "20540f495f516bcad9e92a01e71d97ae4893789f97dfd7ab2bde85ea44ec79f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7708dd37efacd5a789c4ba3b99bf96c8aeac73ad132c260455aa857324434739",
+      "proposedDraftSha256": "f91c50fa59869d91a1ce5089f34082aa9bc2c555e34daa3852f9a1fdd1198540",
+      "textHash": "6ae6339b",
+      "reconstructedSourceSha256": "fda7ee4752d4adc3c5209f0f298e362949bb6f4c47b24bbd6639b83589865dc3",
+      "words": 488,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 31,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "31 pairs checked: unresolved adjacency, completeness, paired and grouped requirements, statutory language, lulav binding dispute, sprinklings.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ואת כל הלבונה אשר על המנחה",
+          "before": "with regard to the meal offering of a sinner",
+          "after": "in the repeated law of the meal offering",
+          "heSha256": "a4b5fc362399fc966cdd93dbd8029cef132434fb03453659b7497d3a85d9fbf0",
+          "enSha256": "68300073bf440c8f34de23cab236f7d3631cfb69b17ad14ad20c5232c1282e69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל יש לו אין מעכבין",
+          "proposedNote": "Having all four permits separate taking according to Rav Hanan; it does not remove the requirement for all four.",
+          "heSha256": "46ea216a8aa49dd5737dd49f8ebb6d65057666833d9d779c60746fd6af0b455d",
+          "enSha256": "c3b90051749dfdadaab56d1b4fc41a3858381cfeb0d2b6acda7a800091c45b6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 25,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ורבנן לא גמרי",
+          "proposedNote": "The Rabbis do not accept this verbal analogy; the later binding preference follows a different source.",
+          "heSha256": "359f56468f59d25848f88215db25831bffd2da2e1389f70e5e8abb39dcb424bc",
+          "enSha256": "426ef32650405cf92d4d3946ab8f5b3dbaa4a23a9d20c8f5b321e8a851fce91e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ad0160741a942bc10ff3584d87b1c99341aa6ac68a1a078fb4cd86a48bb6ad74",
+      "proposedDraftSha256": "52246c0b708db58deef4bc28ef4a1721523bd03b1c0041b57a1ccd197887351c",
+      "textHash": "03679f70",
+      "reconstructedSourceSha256": "e09034f1a35084755eca134745948ca439234001cc34935eb7f77a463bebab04",
+      "words": 386,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: direction and designation, sanctuary entry legal classifications, competing readings, absent Ark, two reconciliations.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "הא רבי יהודה הא רבנן",
+          "before": "this second baraita is in accordance with the opinion of Rabbi Yehuda, whereas that first baraita is in accordance with the opinion of the Rabbis",
+          "after": "the first baraita accords with Rabbi Yehuda, whereas the second accords with the Rabbis",
+          "heSha256": "d0f45bf6919421daf19c384dae77bad629453bc4db9d1a2156365c1ac47873cc",
+          "enSha256": "33701e71629913d8fab3d95b2ed15d3333a7c1a05e0b51611c30b2f3da7f2344",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(אל נכח) [על]",
+          "proposedNote": "The English follows the bracketed al reading; the pinned Hebrew records both options.",
+          "heSha256": "7283bed1c9da18fa16c47ea1db7aabae9879ae04bc18a0ea1bb20602874eb29b",
+          "enSha256": "b11673ddfe4d61e01f88ac34c6a0dfd36c56a7853a88374686d79d55aabc9297",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא והא רבנן",
+          "proposedNote": "Rava’s alternative explanation begins here and is completed on 28a.",
+          "heSha256": "423bd7e820ae45586672356f636cece6ba046839a9bb038387a073a7d3986415",
+          "enSha256": "d76af0e8deed3969a3bc615100fb9f32e1e7f381cc60b64b085580f42a953f3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6f975b00ac338da16d2a411de275786d154c45b40433de8331a856b76fd6ab8",
+      "proposedDraftSha256": "b5c132d7a32f7672b1173e6d945b6797f8a71c5e8d82a0f28c9384cd7e9251c1",
+      "textHash": "d74f01c9",
+      "reconstructedSourceSha256": "143c86d94256b745cd44ac546b2ef41ce1d96af8005fd746c7d8431cdddfee1a",
+      "words": 352,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: direction reconciliation, validity versus fulfilling obligation, complete ritual objects, menorah material and workmanship, trumpets.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "הא דקאי מזרח ומערב",
+          "before": "which teaches that the sprinklings are valid only when performed precisely toward the entrance of the Tent of Meeting",
+          "after": "which teaches that the sprinklings can be valid despite imprecise direction",
+          "heSha256": "549113da77ec0f937ae2a329d4442ccbb7886178475f9591f918e33046b049c5",
+          "enSha256": "98379e9c6eb0959289d721acd0760e22c96a144e86456c086054a7774e4d9135",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "דבר הלמד בהיקש חוזר ומלמד בהיקש",
+          "proposedNote": "This question challenges Rav Yosef’s two successive analogies rather than accepting them.",
+          "heSha256": "810dd8f7d9e199f1ee0e571556dce5351d16229e1177cfe8fda4aa3b3bd21419",
+          "enSha256": "8dbaac98e45b76eea3de011bd5683b9c27c0eabee468bf729e4441c0dd9c008b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינה באה זהב אינה באה מקשה",
+          "proposedNote": "The single-block requirement is specifically attached to gold; branches remain necessary regardless of material.",
+          "heSha256": "4591ac4ce97758ec973101985e4e6fdf93d720287f3bd8d827f94cd5fdd34b4a",
+          "enSha256": "961a3473dccae749f18be1ed087203fc081574ce4d6d64e48927afc68d05173d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "91c4c967d06af9ddbc64bbb2d5017ea86c2cd8a6d5cb52105e1141d0b5f0ad4f",
+      "proposedDraftSha256": "496c86ff0c06615818acfb52f63d5905d998405e639a3d9afa3668ff11841295",
+      "textHash": "ba7960c1",
+      "reconstructedSourceSha256": "4a77acd6f361b51081ae138329817a309d815e242d5a603c2f3a493d518903d4",
+      "words": 514,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: personal trumpets, conflicting materials baraitot, interpretive principles, replica dispute, Hasmonean traditions and dimensions.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "דברי הכל פסולה",
+          "proposedNote": "This is Rav Pappa’s transmitted baraita; Rav Yosef rejects it using other witnesses.",
+          "heSha256": "1b366401f355f545e16ce0b6da104f0ba065fa5125fdeb4786bb7ca8b11c8a52",
+          "enSha256": "25e27c24e4b2322b79fcdc9168fabd25197176df2a71a48910b951291121b1a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מר סבר ... ומר סבר",
+          "proposedNote": "These assignments are Rav Pappa’s proposed interpretation, not the later revised attribution.",
+          "heSha256": "5513d111a0947d2f0304ca2df1fd1d07c431546b324298463b6d9eda9da52621",
+          "enSha256": "a7896559505bc23dd2066e0976ea4e3bb8b4130cb3f79e68275bddbc8abfd67e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "עשרים ושנים ... אחד עשר ... תשעה",
+          "proposedNote": "The three totals refer to distinct ornament types; the arithmetic continues on 29a.",
+          "heSha256": "49d81ce317e19845f343c82c3918db7177b5912ce6df9eb204ebd51b95241e0c",
+          "enSha256": "659231bbabd10800b6eafe20334612aaca41e7317ef0bc05b056ae8df8262c01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "497e3be42590668e607aa4eb359b79924b5c884e2f0893bf7f34694a9efa0360",
+      "proposedDraftSha256": "db326ecf78f3e5c30a548554da738a08afaff9e0542d7b662a04652a40f615fc",
+      "textHash": "aefd307f",
+      "reconstructedSourceSha256": "e4d434c3c996554dd7fdcf08476bca42b5de4957b4eb739b8a03b0f310db79d8",
+      "words": 550,
+      "rangeCount": 36,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: ornament arithmetic, height, refining narrative, table impurity, heavenly models, writing and letter perforation.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "(מלכים א י, כא)",
+          "proposedNote": "The English references the parallel in II Chronicles 9:20; the pinned marginal reference and quotation match I Kings 10:21.",
+          "heSha256": "22db9ce587fa26353db910f7ab74aee0d7d48e9b946708639c87dc5479b27f3f",
+          "enSha256": "d3bfdbb39c3ea78ce4ba0b92f3825d0a5871ae4092acf2b004abe6f9d2550ce5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ויש אומרים אף",
+          "proposedNote": "The fourth item is an additional report, not part of the initial count of three.",
+          "heSha256": "a866cc8d55108b12c996079c2a61c62ab8acbe9d33b84d4db41eeb6354dd1372",
+          "enSha256": "67eddf9a67e1fc1b4b515bb65c8542b8d2fa49ed3db7b50d21f1b27e99eef61a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לדידי מפרשה לי מיניה דרב הונא",
+          "proposedNote": "The two teachers report the same qualification through differing authorities.",
+          "heSha256": "d450999155682bc6cb15db3d4a961540aa6207c32d159ec861c7e38560881820",
+          "enSha256": "f9439e1b02540fcf6fc79f455380bfadbfae134ef6414730fe5558277c64fcdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4daa0fcf3face977234716256e4a923056cf4e60aa15529bed13d6d26e4e03c5",
+      "proposedDraftSha256": "fb3063aab97b5bef01af68d5e4948bef7f71d031933bccf455283f00371f2bad",
+      "textHash": "1ff7f381",
+      "reconstructedSourceSha256": "c2466bac3e52e3902ac3edd4de63b19d875861f67de5784151e050edc70185b7",
+      "words": 536,
+      "rangeCount": 38,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: two damaged letters, Akiva narrative, crowns, symbolic letters and repentance, differing righteous, scroll repair thresholds.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זו תורה וזו שכרה",
+          "proposedNote": "The narrative contrasts Torah greatness with suffering; avoid graphic elaboration beyond the historical source.",
+          "heSha256": "b1cc28b2ff46c630f90e9361ec2ebe046f403aed5aaf7e1e6f70858e89af2d8e",
+          "enSha256": "024f8c7914605fe7bd7938bd52faf1d2eb061fb83d015c3608ee0919cba1530e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "כדדרש רבי יהודה בר רבי אילעאי",
+          "proposedNote": "The Hebrew here introduces Rabbi Yehuda’s exposition without naming the respondent; the English adds Rav Ashi.",
+          "heSha256": "6fafc6f9680fef2ebf4d9b84e99fa6130cb80d2898cc9a9a18d02563bc71d58c",
+          "enSha256": "5a7c9510e927a99fc81e5b5c1d1e0311ebdc464c6f9366b6633e343d7d77163c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שצדיקים שבו מועטים",
+          "before": "the righteous of the world are so few",
+          "after": "the righteous in the World-to-Come are few",
+          "heSha256": "6c6bbe4d40a05113c390c1f4f598eccc00346ee6d42834fc87d99076f113e4ae",
+          "enSha256": "62b42ba058d8055fd4a87f1e969f0fcbc060117e70927e78781fda382328b41e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
