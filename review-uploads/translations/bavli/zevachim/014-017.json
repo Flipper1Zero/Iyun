@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1896ae0cc95a1589860a083135e0a7fa24e5f820496325f430c22abf22cd84e7",
+      "proposedDraftSha256": "295852adae4f0e39e793554fd24d5fab711ed9f37eed13c8e4ef38febbcccb85",
+      "textHash": "c41d8cf6",
+      "reconstructedSourceSha256": "4d8165ee33a1c9a9e9534d325797c860c3c6a3ca1eaa852a986137dbd69be639",
+      "words": 291,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: conflicting baraitot, inside/outside offering distinction, invalidity versus piggul, conditional sacred-space analogies and Rav Hisda challenge.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מודה היה לפסול",
+          "proposedNote": "Distinguish invalidity from the separate piggul liability category.",
+          "heSha256": "7fd45aff15bb55ff050615bfc10cfc0dfe8bb915fa33b4efd478f2740f62c98a",
+          "enSha256": "97aac7f1f754fc08e3c50126942c30e1bda2c81c8fe40c3c5b56c03abe215351",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם תימצי לומר",
+          "proposedNote": "Rava’s statements are successive conditional assumptions about Rabbi Shimon, not independently established rulings.",
+          "heSha256": "f93ab2fd38466cd9a7445ad7a60fc1466f4fbafa3e136826aed6de15d3f0bdb1",
+          "enSha256": "79e8bcf72e6104db0ee52597cee8aed33027c8168a7b9b6e4c293d6ac1d14931",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מידם",
+          "proposedNote": "Historical textual argument about priestly eligibility, not performance guidance.",
+          "heSha256": "6a0dff37c1735bc28190d890791c99f00f9ad881fb0cb237836f339091f922bf",
+          "enSha256": "363ace830e30b5177320c6fb1552d6222d6a9483d7534170a42cad7e084098d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c5155d294087c092e1c0e81c5d549877d8ace38216d5baa41f971ca0a32134a9",
+      "proposedDraftSha256": "320125eceec7e668a0adf3c5269b020568696caa92afaff0b335ec48bcf18152",
+      "textHash": "ea29c2d2",
+      "reconstructedSourceSha256": "4067c0ffa9fe20e24d4d9acbfeedcc2004fd3efb3d0570ab3be3029770047804",
+      "words": 251,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: baraita refutes Rav Hisda, holding contrasted with conveyance, indispensability vs eligibility, red heifer comparison, movement tests.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מראות נגעים",
+          "before": "shades of leprous marks",
+          "after": "appearances of marks classified under the biblical ritual category of tzaraat",
+          "heSha256": "020167ff65a12777d6149cb75528afaf0fd93410d877291ca4862df0955aa658",
+          "enSha256": "11fb2d82a34e6df658cdc0a03c6fa1a304d7459f90ffb3f4f952ea0c1e8af292",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שחיטה לאו עבודה היא",
+          "proposedNote": "The act is indispensable yet not treated as priest-only service for this specific distinction.",
+          "heSha256": "2476b8ccb2797f3e83c39458d38aa642ebbe555a3c194acf8786c4dde51961ea",
+          "enSha256": "360afc1532b1b422e308e0d7a7f95e73df1b0b468099d15dde2ff4af9da109bc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפילו לרבי שמעון",
+          "proposedNote": "The new report rejects attributing permission for non-priestly conveyance to Rabbi Shimon.",
+          "heSha256": "3f14158e569ce151acdc1e1151bb2cbbff121b3c4f2cc46405ff851f46ea4939",
+          "enSha256": "155290a61990de4e07000cca5d08c49ae5fc0221b22baa23d96b7d8a929cf226",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6b5b162f20314f55f95febffd1a770245eae85c30b7ddccc6bd7b492519a5e4",
+      "proposedDraftSha256": "79fda1e1625d3d9fa08ef17e7b7873810456b2d1d0f4279d36559f7f5a89ff71",
+      "textHash": "f994503d",
+      "reconstructedSourceSha256": "0806ad9a6670e8dae0fb4159f7159deeca2696e4987a4eb3794309ca832038c9",
+      "words": 276,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: correction of non-walking conveyance, spilled blood objections, Western challenge and reverse report, repair dispute and reverse case.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עד שלא הגיע דם לאויר המזבח",
+          "proposedNote": "Historical eligibility and completion hypothetical, not injury guidance.",
+          "heSha256": "2d9a93fb41dc29fb2128edf85808cff22801ec5bd44fee43dd7a2fdb7202223a",
+          "enSha256": "5207046526ec23fe7388c9b29b2ce1f57e1d472f45628b5684b82ee655009706",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הולכה רבתי",
+          "proposedNote": "The report is reversed after challenge; do not treat its initial assignment of disputed and undisputed cases as the conclusion.",
+          "heSha256": "7678367f8137c0782723778b40f42d81888996ce674cf4bc1f06c09e9be3527b",
+          "enSha256": "5ec40e489394e03c19c12fc909585b1f9fc01d217a471fa3de4b21f261a6764a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפשר לתקונה",
+          "proposedNote": "The named scholars transmit competing opinions about correction, not a unanimous ruling.",
+          "heSha256": "d268912b2968ef0c5e211c6d770e6f8dad836f1247762e9de54ccd93b0bc68d4",
+          "enSha256": "21ac9479c9a44386bd201028ced61b0f0ed77b54dac2ce9c11d60838c67d9a87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa2a82692c8b31bd676ce26de73ae44025c49c5d58b78e507b798d4f3f323cb8",
+      "proposedDraftSha256": "0e50cf4c2a1ff03b37d86cae289df4c8d83393c4924ecfbb5c214704d8e0d860",
+      "textHash": "e2bf363c",
+      "reconstructedSourceSha256": "c4b78d9fffd40ea1b7e99c58e91d57374b20cac10c9b19c456807c31712645d0",
+      "words": 226,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs plus colophon: necessary conveyance, explicit baraita accepted, new mishna’s status and stance exclusions (not collection directly from floor), priestly eligibility derivations.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מחוסר כפורים",
+          "proposedNote": "Zav and metzora refer to biblical ritual classifications, not specific modern diseases.",
+          "heSha256": "adecedd0e7d62935a20f9e97e24ba712b7f014343097ab56f260516e15d85261",
+          "enSha256": "bf120d0f5bfee95e6a4cf3d03b74c91b4de7f95a2512f3f0e9ce28be2427de26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זר אונן",
+          "proposedNote": "Ancient eligibility restrictions for specific rites; not judgments about people’s status or worth.",
+          "heSha256": "adecedd0e7d62935a20f9e97e24ba712b7f014343097ab56f260516e15d85261",
+          "enSha256": "bf120d0f5bfee95e6a4cf3d03b74c91b4de7f95a2512f3f0e9ce28be2427de26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ציץ לא מרצה",
+          "proposedNote": "This is the rejection of the proposed exclusion from the verse, not a final general statement about sacrifice.",
+          "heSha256": "e1990bb44a2934a5d03c47458f767c770df917129d395b4f54a8b8ed9f36944b",
+          "enSha256": "49df593147683ab1f386e887d24a1c77e646d6114a2538e636592a6802d531e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Zevachim 15b g112–115",
+        "source": "הדרן עלך כל הזבחים",
+        "translationDraft": "We shall return to you, chapter “All slaughtered offerings.”",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "876e6acdd3e4c674e98eed5c695dbce154ad289c509fd0381e11d8a7cc54967b"
+      }
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2ba2fa5ffd9e0b91cf2dc50c7579dc18b679d6872db689838668848c028558d2",
+      "proposedDraftSha256": "502d051e2684be58560c944594969ceb44b1a5ad729f803892a351e911724074",
+      "textHash": "57c966f8",
+      "reconstructedSourceSha256": "1082f6d32161dc22a93b4cf0dade44ac49df2c87acebb803e23b304cb8316605",
+      "words": 266,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: non-priest prohibition and desecration, attempted shared-feature proofs, private altar challenge and seated scholar, acute mourner textual derivations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זר שאינו אוכל",
+          "proposedNote": "Non-priestly restriction concerns the most sacred class here, not all offerings or all eating.",
+          "heSha256": "693bbdda095024926b0fafd221552b17161bbc2577bc7ec3a77cf1e8574f6932",
+          "enSha256": "bf6a7ac0964864c5412166bcdc0dc6e12f0452305a7830b7d33110957e9c1448",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פסול לעדות",
+          "proposedNote": "Ancient testimony posture requirement with the scholar exception, not contemporary legal eligibility advice.",
+          "heSha256": "656832806718692a84bea3ea1d18ee5e795ade43d307a1b2018cf2ee7ead1a93",
+          "enSha256": "bdb1457799aefaf547836949234779ef45adadae62e77f3842056b0625ce6dc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הן הקריבו אני הקרבתי",
+          "proposedNote": "One reading of Aaron’s explanation; the alternative relates burning to impurity.",
+          "heSha256": "5117a7d23aca8f16f168c4437ace6ee8049dd81d062bd37b5d1a6b75fd86699c",
+          "enSha256": "913c9d05eef07bb13c0bacc2ef55944a8447bda8be235c507cbe7797447f8aae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "602eb88e320bd2c7823f35cdea2744c93ea38f18f5fc640159d77be52392f655",
+      "proposedDraftSha256": "b75012af20b4f4891040134eac098aa48cc4d58137a57a347b62adf60f18dd02",
+      "textHash": "7caa43a0",
+      "reconstructedSourceSha256": "e896617a109a78faf623856146c5004101fa66126d4a145b0d193437d628f6ce",
+      "words": 353,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: mourning derivation distinctions, sitting comparator, Rava’s communal proposal and competing mirror inferences.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין לו תקנה",
+          "proposedNote": "The phrase concerns eligibility for a specific ancient priestly rite and not an individual’s worth or capacity.",
+          "heSha256": "dc0f9e672f37cce9808f58e16cd4f2a6ea1683f4646252a8e8a1bc843206febf",
+          "enSha256": "5d8ba37b476ad4ae1005a9dcda123f2bceb3ee1522d3eefa4b8bdb36f10aa332",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בקרבן ציבור מרצה",
+          "proposedNote": "Rava’s proposed inference is challenged by multiple counter-inferences; the next side leaves each established category in its own place.",
+          "heSha256": "b0ab9571e28dba1b2e4c5ec3f5528c88f97443d76a88f764232d8e2eeca7ec8b",
+          "enSha256": "84c586f86eccdf24b723874c284e4c36ed3d641f12455d551c8d39e1208949df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "textual-mnemonic",
+          "heEvidence": "סימן",
+          "proposedNote": "Printed mnemonic indexes objections, not additional legal propositions.",
+          "heSha256": "6c44f1920c6f225779316e6c3d07aabc40cfc5a23340f6e3ae3b2591a035a2d8",
+          "enSha256": "b8cfc7dae2d23b8b68a6d00c45f6fe7fe4407f72f070dfe381be85386925b0ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "addc8d4c75872291439ceaa1c108a40204459ee335403c750a1eb9fd6fc99167",
+      "proposedDraftSha256": "f156fca823b0eee02d8e7fed799b6eac7f123f1cfbdad0a1eb3cf7d1d7337773",
+      "textHash": "59c6c315",
+      "reconstructedSourceSha256": "7c8c8509d8894452084a287f21148ff27a0281cb2fdbe2cea7bcd1a93f3dc6cb",
+      "words": 155,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: mirror-inference resolution, immersed-priest source and exclusions, three disqualified ritual statuses and proposed paired derivation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל חדא וחדא תיקו בדוכתיה",
+          "proposedNote": "The reciprocal inferences do not independently change established categories; this rejects treating the previous proposal as settled by the analogy.",
+          "heSha256": "1f50d09d7e31c604434a0e7f162f740c71211cb1bd3ab831363021e131a02d34",
+          "enSha256": "b85fa1d84dc0c0ba46c8c51fc769aae28c9b62e6fc7b9b11bb6728cbfb0c5911",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חילול חילול מתרומה",
+          "proposedNote": "Ancient religious liability derivation; no contemporary penalty advice.",
+          "heSha256": "305913da633c9a9f849e4c01e69fab6a1f9f6ca2a2bcba589b2451edd8076162",
+          "enSha256": "c746802f3ba70d736dfac955d4885dab97b67aab59dc5326990908a085111cfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קלישא לה טומאתן",
+          "proposedNote": "Relative ritual status in this derivation, not medical or epidemiological severity.",
+          "heSha256": "eddfcad07ad2163a3d3c69a82042444be651af37a5a0d193d52e0963708b850e",
+          "enSha256": "97749a15cb7cebdde3c3042acf6c4d218955e2f3c45f2cf4057005b009ea4994",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4aac4671fdb36616473b6b14dfc8cf259ba5e53820140aefbc3d63f3e7cdbd39",
+      "proposedDraftSha256": "fde6da94a2a7f2de565eec1b312f729336683fd284197b00613f4cedbf915df1",
+      "textHash": "fdecfd28",
+      "reconstructedSourceSha256": "e9af47873532be7f4a13dc3374821546e77b8cab2c03adf13a5f125f0b8fc8d8",
+      "words": 183,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs: zav category distinction, conflicting red-heifer baraitot and competing scope, priestly vestment source and second derivation continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מחוסר כפורים דזב",
+          "before": "a man who experiences a gonorrhea-like discharge [zav]",
+          "after": "a man classified as a zav under the biblical ritual category of discharge",
+          "heSha256": "dce22ac86fed6df45f4f51cc5e1bf29fe40614ab7d340a3f34fe280dedb7b41f",
+          "enSha256": "2bb56eaffe328fc38d82bb9b2975f4d56e4d1fc7e47f1d4968c39bd92d387c4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי לאו בהא קמיפלגי",
+          "proposedNote": "The proposed dispute about remaining zav status is not the only explanation; both positions may agree on that classification.",
+          "heSha256": "bfeb523326196412b886d6e60749eb22bb32b0d8494af71bde5c33ae1a4ed244",
+          "enSha256": "2f9a84136c9ff8b5f1ba93ed8e7ed23d371d10a25a36d134e43f2144b24f89de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טומאה יוצאה עליו מגופו",
+          "proposedNote": "Ancient ritual hierarchy, not a clinical diagnosis or claim about disease transmission.",
+          "heSha256": "d17800be203335467138938223e192da89d00d0b1d09f30486b4f1b8b23ae9fa",
+          "enSha256": "148447bca4768f182cb251f30571e7aa908dc0b4195e7f6880342fa9d34c1987",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כהונתם עליהם",
+          "proposedNote": "Specific ancient Temple service eligibility associated with vestments, not a general statement of identity.",
+          "heSha256": "0a1655418f2bd48fc890ed0a9e197d514a91fd1a712f9134f71e78a1a3d7359f",
+          "enSha256": "d1bdf2cb23faa89a35481f2c57509dd6ce8f214ad1cc1b5e5944ece1f824b679",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
