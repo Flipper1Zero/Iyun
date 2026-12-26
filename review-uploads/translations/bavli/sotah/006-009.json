@@ -1,0 +1,417 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c1f3811d96774a1ebb130d42c1e39c12ca07ee86ba012863e7f46cc7fc64253",
+      "proposedDraftSha256": "7c6d88d01904935aa4973d07afe5765886171de83beb454998dbdaa670d69f70",
+      "textHash": "09c80480",
+      "reconstructedSourceSha256": "cfaf8a23918885c672c1e1185a1135d1c9b309508afb87e3b5b73e7adfdca76f",
+      "words": 384,
+      "rangeCount": 24,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: levirate arguments and rejected comparisons, five teruma cases, timing of witnesses, merit controversy and reputation objection.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "אונס בישראל מישרא שרי",
+          "proposedNote": "This concerns a historical priestly marriage-status difference. Sexual assault is not misconduct by the victim.",
+          "heSha256": "14b445940db80cb317037001e46d0ec154fba9021afa78c7dd8f4b3083dabadc",
+          "enSha256": "b387e08bd4cae6b09f0939300c2c2e2b695567789d34e06e68d9ffee2d60c42c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אינו רוצה להשקותה",
+          "before": "does not want to force her to drink the water",
+          "after": "does not wish to administer the ritual water",
+          "heSha256": "f3fc6667164c59741f597cea9dea6ed7194221054a8dc787e818919a17c3cb04",
+          "enSha256": "eb01617f9fd364dbcd14817b3393041277b6c21c2c1455bd2810d2641c92e09c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "לא הויא מתנוונה",
+          "before": "she does not begins to deteriorate",
+          "after": "she does not begin to deteriorate",
+          "heSha256": "2f2b4446b4b4fb8a5aa5828664ad4d9b62cc22452ba943d1fc2cdb3789c8d05b",
+          "enSha256": "db8dc57da274d254e8a199470c575fb3efa698ba6caeb5409ec337b6c458589f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "9ae3560d470951545da9e89f15ab606dc10fd5de32fb4a7bb6fe7805aefe7952",
+      "proposedDraftSha256": "3a2e8256d57ef9f8d8b758fb0d1a90e9e321e1a96046a97b526072f1a1b1f21f",
+      "textHash": "c99dc380",
+      "reconstructedSourceSha256": "576166f4504b50353161d93e9d6af46fe93234d83580644ce91f76be841a7f0c",
+      "words": 227,
+      "rangeCount": 13,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: mistaken consecration, alternative cases, rabbinic safeguard and publicity, three scriptural exclusions and continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "enumeration",
+          "heAnchor": "האומרת טמאה אני ושבאו לה עדים",
+          "before": "One who says: I am defiled, and witnesses came forth",
+          "after": "One who says “I am defiled,” and separately, one about whom witnesses came forth",
+          "heSha256": "1737923e95b635cb9063013be59992c45e4b5a933c0867c870934ebbeed4332d",
+          "enSha256": "441141da112585d20f338d46ce2e1abee6f44a666114873d063a70add5a3c0b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "legal-scope",
+          "heEvidence": "נמצאו עדיה זוממין",
+          "proposedNote": "The latter case is formally discredited testimony, not merely disputed or doubtful testimony.",
+          "heSha256": "5ec99fd2f8963de7af3643b6e238728c84fb72949ec82aeffb30ef109126760f",
+          "enSha256": "59f58cc3541f45b663f812fbff43bf0647cc092d1516e8dc76f9350e41c2e41e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולאו מטעמיה",
+          "proposedNote": "The baraita supports the conclusion but uses a different verse-based rationale; the proof does not validate the earlier reasoning.",
+          "heSha256": "3e7a60e60a64fdd4b0d32d58edd855702f72608dd96ca593e6b5ce1dba321a72",
+          "enSha256": "dbd577c3f44ec438407eba61353d365a1f6f73be1d3f87b5fe439735a98ebb55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f1cc637ebd60dcaf31f0f72924ff40e2db0da822cfffddc0ec82c6375e74a0f7",
+      "proposedDraftSha256": "6077690d2a89c4da7ce8d3b6f1682039efad6c4c58cf5ff2ee22a42c94248f32",
+      "textHash": "6438f8ba",
+      "reconstructedSourceSha256": "d3bdb3450c3b24f9d3a5efd4184df969ea8e3ee94e31b065362ffa8f11046dfc",
+      "words": 392,
+      "rangeCount": 21,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: overseas witness rarity, two escort inferences, competing comparison and scriptural source, court stage and historic humiliation narrative.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "דליהוו עליה סהדי",
+          "before": "two witnesses with regard to her",
+          "after": "two witnesses concerning his conduct",
+          "heSha256": "b61211c6eb3d7b41267f33c53653531cd6f531c599dc6d37c7438514424ff380",
+          "enSha256": "96a2330b19cf8cdf11d1c0ff106c9787a74f7094451eab11eb5c71e68bc33d97",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאין לה היתר",
+          "proposedNote": "The contrast concerns absence of assured future permission in the historical case, not a claim that every accused woman is guilty.",
+          "heSha256": "28b7d7ec94620c6dd905ade9d4fa87cdb7927a1a47a9cc8db99420b083d4d1a8",
+          "enSha256": "fa181cf6cf2a33bf7bb581e866141b2465ffbdb8b8bec74deec4f23c7b158219",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "ומאיימין עליה",
+          "proposedNote": "The account describes historical institutional pressure; it is neither evidence of guilt nor a recommendation to coerce admissions.",
+          "heSha256": "549e0755293f31a0578653ae610ada54dd9d86020a859d888840c94d7eaf53dd",
+          "enSha256": "ab244d8cb09eb02a80c1fa6f1177a33c12800cd21550f99aea59691802735997",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "552f89d738d987f3b0eb5d0705f9a26ac7f8fea5df3295db4d0c5b724d93e307",
+      "proposedDraftSha256": "276c2327a5b6ffe4c0a9d3a0e9df84fa0ebb132871cf260268ed5d8713126294",
+      "textHash": "7f3cf9ab",
+      "reconstructedSourceSha256": "21c4466420eef24893436c089ae487bc563f9df292438aea40cc9b5dfad235ae",
+      "words": 392,
+      "rangeCount": 31,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: ritual spectators, Sanhedrin analogy, timing of scroll, Judah and Reuben homily, receipt dispute and gate continuation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "לסם יבש",
+          "proposedNote": "The medicinal comparison is a historical analogy in the baraita, not a factual diagnostic or safety claim.",
+          "heSha256": "bd7c874ce9b33e3abafc88d08cc0982072c9610eac340b8a6c4a563a35e947a7",
+          "enSha256": "8c413fe84f2c894ea7ceede0517acc73a810d2786d2a788254f23c120929dfb9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "ראובן הודה ולא בוש",
+          "proposedNote": "The text states Reuben confessed and subsequently asks for its source; particular details of the underlying offense depend on interpretive tradition.",
+          "heSha256": "5d74d0fb1930c23b656c9f0e93b1222e657e382a54dd5b6a85d128b0c1acffcb",
+          "enSha256": "8b90a85f73899a164a16133575d812b71bf902d7708c03f29b8211bb78501429",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "legal-scope",
+          "heEvidence": "כותבין שובר",
+          "proposedNote": "The receipt question concerns documentary evidence of release of a claim; it does not mean the marriage-contract amount was actually paid in this case.",
+          "heSha256": "0c49787bc6c4e450ca249d31cdcf41d08b47ca0391c2449f82e99de7f35ec44d",
+          "enSha256": "cffcc5f3bb1bf0fe5230983fb720a8c7aa4ac0e9577f37386ca15dd20036d6f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7111b74944f770ef1f0042a0c17086e644c606bff642617ac9ed6ae1f7b835c4",
+      "proposedDraftSha256": "6f571b52e57dc71ce17b9f1bab0a9fa785d8dec7b6b7f987f3576ab6ecfa00d9",
+      "textHash": "c7fd67ba",
+      "reconstructedSourceSha256": "b4498f067445fc750fb3ec4931d95d6326ed12be410221800a92a526de055312",
+      "words": 319,
+      "rangeCount": 18,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: court movement, gate categories, individual rites, bundle exception, competing historical exposure and capital-law arguments.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-legal",
+          "heEvidence": "כדי שתטרף דעתן",
+          "proposedNote": "The baraita describes an ancient court practice, not a reliable or acceptable modern method for eliciting testimony.",
+          "heSha256": "6aa8100b671158a75f177c8a6b49be49c4ea3e0d53af8eeea75044f2352cbc31",
+          "enSha256": "81999f6eaa7d3a12ce91dccd37a6ae8913faa6e3f547b19263d2b4a06179ffdf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין עושין מצות חבילות",
+          "proposedNote": "The examples express a rule against bundling rites; the following answer distinguishes between one and two officiants.",
+          "heSha256": "81e350599c7a1961474d45dd813aa49e61e009f7b185bcc167e785684c6e6c18",
+          "enSha256": "4c72c523cdd507abf70a246e5db6fb5cda124e2b3d65321ea948c6a0713265be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-social",
+          "heEvidence": "ויתגרו בה פרחי כהונה",
+          "proposedNote": "The concern is the observers’ possible conduct and is part of the historical argument; the woman is not responsible for harassment.",
+          "heSha256": "6fdfa5ca7c1b2a8c59e6e6b14c1621947d70d87fe18e4de137344664e8465a06",
+          "enSha256": "0d754ab1fad0dc487c217efd8deb17da98904141d4f3e8d51a494896a402ddae",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ab056b05003bf07efb189bcc2dce781c9a1e4991249f6a7425f5fcc6b9739832",
+      "proposedDraftSha256": "4246d54e8254db9be9579572ef8f67339592b795d724cbd55124b70ac70650cb",
+      "textHash": "07bdb2c4",
+      "reconstructedSourceSha256": "aa18651fd5e94ae46dba09bf5d53f133f83db576ab2d6699678d0e78940895a0",
+      "words": 471,
+      "rangeCount": 23,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: compassionate-death argument, ritual garb rationale, spectator contradiction, aggadic measure-for-measure distinction and cumulative accounting.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "תרגמה אנשים",
+          "before": "as pertaining to women, but men may not be onlookers",
+          "after": "as pertaining to men, alongside the separate clause about women",
+          "heSha256": "fa241518ebcca88215c6a97dc361346888200ae93a95faec635c916a5e4c6f04",
+          "enSha256": "aecf008e22508c9fe2ea7410a4ec67acda9b8587a653bcb899735c5a597287f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "דין ארבע מיתות",
+          "proposedNote": "This is an aggadic account of divine judgment, not a basis for judging actual victims or a continuation of judicial execution.",
+          "heSha256": "7b6cdda2a2011d67abd9208f99b3cdc471bedf1e0a28c5ecc3dace8034cf169a",
+          "enSha256": "9c12c42074076a793093d867fbcab47f69346326a52f59f3d936273b2030287c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "מצטרפת לחשבון גדול",
+          "before": "each and every peruta combine",
+          "after": "each and every peruta combines",
+          "heSha256": "ea857e1e0ff4e529b417c7c9452fb85e37615197f300b3b765c6bdcc51aed18b",
+          "enSha256": "3b3cc26a82d25066be8161a694107dacf844eacedd612baa8c4d6d2259df6b47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5377ca6db3fe23a956b3824ef31e898b27fdb15ab020d23e0b37e3315818dff5",
+      "proposedDraftSha256": "3de9262e35ddcb6e0cafc79da64deab0bbac249597c50d361c82dde2a00f3fce",
+      "textHash": "84fe110e",
+      "reconstructedSourceSha256": "59692f43a2869130165376b394cb3e34fcf8cd973cd6d733561a59217e40c693",
+      "words": 424,
+      "rangeCount": 28,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: historical ritual analogies, multiple scriptural themes, corrected attribution about kings, alternative report, Moses and David traditions, desire maxim.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "ingredient",
+          "heAnchor": "קרבנה מאכל בהמה",
+          "before": "as it is from oats",
+          "after": "as it is made from barley",
+          "heSha256": "80893353afcb71acd9c60f14328f8a0d46aa994272257abfecfc67fd4da665bf",
+          "enSha256": "45e990b891cb14211b0454a4da28fabec92bfc5a94e53be9d6b38d3847f49477",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "tentative",
+          "heEvidence": "אין הקב״ה נפרע מן האומה",
+          "proposedNote": "The nation formulation is challenged and replaced by a formulation about a king.",
+          "heSha256": "73faac0f39f1280eb188a23acfda97628fa8a2e7572c6695b55a9ad86b351537",
+          "enSha256": "c815a034a8ea2f7471d8684b4ac02178c3d5314ee48b0d2a32a43891b5c889a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-tradition",
+          "heEvidence": "תחת מחילות של היכל",
+          "proposedNote": "This is a reported tradition about concealment, not independently verified archaeological evidence.",
+          "heSha256": "286d91c68d0a59439fdbef5fe785e58f5bb468a9a0dd852bd949962e8831b582",
+          "enSha256": "601ace915b6e2599d5ebd11fbf0c7801f5ac60b06497d1d957f7d34d2fd24f11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ceda3700bcf48ba8c63a7cfcad02a7d30453c804ed1e4e1506e1021608c7357",
+      "proposedDraftSha256": "2fb161a1c5a4d562a9dffa3d6cd7421eb6b513ca04c5ffb41bfc4b2adc139e24",
+      "textHash": "be3bb8ae",
+      "reconstructedSourceSha256": "e3e448a8e73adf732534bab2f0c5453807908ef31a69b175ea7cedc6e6919332",
+      "words": 749,
+      "rangeCount": 61,
+      "oldRangeCount": 73,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: biblical examples and scriptural ordering, beneficial reciprocity, burial traditions, Samson narrative and attributed homilies, continuing prophecy.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שעה אחת",
+          "proposedNote": "The mishna gives a brief interval, rendered as one hour; this traditional expression need not establish modern clock precision.",
+          "heSha256": "5661dc794d91419c5a96c8805840898e185e86db1fa284026d2d8e350f7bb77c",
+          "enSha256": "dcd5f3feb3da508d6aec511b06e928c8fe3ac39a2a47e135a17a2ddc446c982e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "narrative-scope",
+          "heEvidence": "משה זכה בעצמות יוסף",
+          "proposedNote": "The statement emphasizes Moses’ distinctive participation, not necessarily that no others ever assisted at any later stage.",
+          "heSha256": "9999e86e88f7008fa978171cb128f735dbe8c2abbcc801f55f1a8b22406251df",
+          "enSha256": "271fa1f519a9b5f623000a3811e10b61d55a08d3ec2896af7ea512c301eb2b56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-narrative",
+          "heEvidence": "ותאלצהו",
+          "proposedNote": "The interpretation records pressure within the biblical narrative; it should not be taken as an endorsement of intimate coercion.",
+          "heSha256": "adc7208bdc205fd31f414d9de489347daf78513471d49837c454e9741f73582a",
+          "enSha256": "2f2340dcc83394e5177a439d292b61db771c8c72bbd4181a963e7be06da6f4ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
