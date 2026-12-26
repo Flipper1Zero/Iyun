@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "70a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "92f2f3e265d950c3901bf4520ff85537dcd70a5d8e33f053816da9aa61f75e2f",
+      "proposedDraftSha256": "f13e48c86e326a3620e5a4edcc43b1ce6281988395d997728faab484c4a9835d",
+      "textHash": "9bac3910",
+      "reconstructedSourceSha256": "f53db5247ac64dceb0bbf282214948d0c4a1e03a535e792c46f149ec7e2c8a7d",
+      "words": 576,
+      "rangeCount": 37,
+      "oldRangeCount": 46,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Ezra categories, alternate Nehemiah proof, homiletics, wealth, insults, summons and vocabulary dialogue.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "וישמע סנבלט החורוני",
+          "proposedNote": "The pinned reference Nehemiah 2:10 differs from the comparative witness’s 2:19; the actual quoted wording is the former. Preserve and flag.",
+          "heSha256": "d2761e9617a8e77b9612bd7777f0cafb52952cb4dce5237706eba351528e3271",
+          "enSha256": "ee94cffcb5310c01c8326ac267781e4afee29dcbae6a74c673089d1799a940c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל הנושא אשה לשום ממון",
+          "before": "a woman of flawed lineage only for the sake of money",
+          "after": "A person who marries for the sake of money; the Hebrew states the motive directly without explicitly restricting the woman’s lineage in this sentence.",
+          "heSha256": "647b5e316ddfcfc7c6b8f29ec776a31c8331386e770fac0870baa3790c38d855",
+          "enSha256": "7419587045db930e06418a488c376b7154a12aaac379c135767ed04d769e1ef5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "במומו פוסל",
+          "proposedNote": "The aphorism is contested as a basis for publicly labeling someone on 70b; it is not proof of ancestry or a license for prejudice.",
+          "heSha256": "f643f9fdf77dd856b916736ead6f914c98174be0f42e12f7b1c2a02d7e3e1906",
+          "enSha256": "1ccf40007fe1f9d722d918dcd2892521deabbc3547cc74beec943640ace557f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "70b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa844eefa63da021eadbd316ffc2892be08cf3ece90d1d3ac0f6aa52be27e3dc",
+      "proposedDraftSha256": "39d1d9151a1822403e213e4c1ed7f7063fc273341bcddba5e63fa4665ec31e33",
+      "textHash": "54ad92ee",
+      "reconstructedSourceSha256": "8d505cf3b8dd4b8d0f47d559cbe614c2786405914719c8b0a8955a74ea08be5c",
+      "words": 586,
+      "rangeCount": 43,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: greeting, judicial exchange, source corroboration, Hasmonean account, public declarations, disagreement and homiletics.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למיחש ליה לאכרוזי עליה מי אמר",
+          "proposedNote": "Rav Nahman explicitly distinguishes suspicion from a public declaration; both are ancient evidentiary claims, not a modern ancestry test.",
+          "heSha256": "73d050c226fb55ff3ed46c990be0771046b0fced6027f45e97518ee0aa4596fb",
+          "enSha256": "5d0cbeb50c7b28a02a15171a761cd3988dd69a05b949c84c6eba9dc172fbccd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ופליגא דרבי אלעזר",
+          "proposedNote": "Rabbi Elazar expressly rejects the inference about a priest’s ancestry from insolence; retain this dissent against the preceding claim.",
+          "heSha256": "760df308cb906cfd28c1bfee348bfbf631d366142581da15b352c030c8764261",
+          "enSha256": "1872b3f33224627c0b4a37fc8c439a599d90c7047b6d34a88619cc02c173d874",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "קשים גרים לישראל כספחת",
+          "proposedNote": "This is a reported homiletical wordplay and historically harsh characterization, not a medical claim or an endorsement of prejudice against converts.",
+          "heSha256": "cd07703ee529f62b12a4a0f7f91ad87a741f1a816b4d11890cdcb0c6e5beffba",
+          "enSha256": "9fc44e9cf5a6b2ec743aa49ea7f49fe23211a5c7c643daa029026151440ed8fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0589946c08d7cd65c97109418a73ee18685dad7a3a8b534ee635d095e3efe6f6",
+      "proposedDraftSha256": "926d1a375e16d5264c43632d7fbb16508a5d0a985d69a6aeb5a559166a69f160",
+      "textHash": "d7169358",
+      "reconstructedSourceSha256": "3ab583bb493f76b107b61b1945ab6720ea2e0a7b4987da99f2300253251360a5",
+      "words": 518,
+      "rangeCount": 29,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: refining metaphor, non-disclosure, geographical tradition, Divine Names and presumptions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משפחה שנטמעה נטמעה",
+          "proposedNote": "The passage favors leaving integrated families undisturbed rather than public exposure; it does not recommend using wealth to evade legal obligations.",
+          "heSha256": "96875fb0dda546eb7a69d03e7a99ca0bcf5b62c1c00563b35f42dbfa3a919333",
+          "enSha256": "0fe7d904aadf904460d4c38d8071e8b56636be4eb2c8802541c7adecc017bcd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פעם אחת בשבוע",
+          "proposedNote": "In this context shavua refers to a seven-year cycle, not an ordinary week; the source also preserves the twice-per-cycle version.",
+          "heSha256": "4a2d370ca297ff811dc754c17d9b0d67294113f80a7850f5a139ed6d0de5f667",
+          "enSha256": "9fe96e903b3cea1aae2653e7f73a5b60168430286848c0619bb486056617f889",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לעלם כתיב",
+          "proposedNote": "The interpretation concerns concealment of a traditional sacred pronunciation; it does not itself specify that pronunciation.",
+          "heSha256": "b6757eb49a613ec4dc718fcf20fe00400f80ae063b9d1261eea15d2a3efb3a86",
+          "enSha256": "47af73df8400cfabd7f4a3b652f27c7009dc23c13f1f43dcd7c3712e172fd38c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "71b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b2f043dce73f3eb57d2d42865b6ead34d6732d77ef6bd47ec6157a0309de552a",
+      "proposedDraftSha256": "5a6d4a79dd90f235618ea304d628b45a3a44ed7c113432ba7b0e67131aeb42a0",
+      "textHash": "e1ddfa5e",
+      "reconstructedSourceSha256": "06bd2d1958018222c8612d38171da0aeebe6c04c1cde2c5f1199d09635648669",
+      "words": 490,
+      "rangeCount": 39,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: marriage presumptions, Zeiri, Ulla, interpretations of Amos, silence, geographic metaphors and boundary disputes.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והאידנא דאיכא רמאי",
+          "proposedNote": "Even the accent-based presumption is expressly qualified; the ancient language-based claim is no reliable modern evidence of ancestry.",
+          "heSha256": "6b61f7da43e4879a63468be28bad1022b7a1e36b2a8b965ed0362e5f94253473",
+          "enSha256": "483c490ce80f0c5ecd9d0f68e086f290d94d92b19418d8dcc0ab62e24f4551d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זיל בתר שתיקותא",
+          "proposedNote": "This is a reported ethical and genealogical heuristic, not scientific evidence of family origin.",
+          "heSha256": "7e6db556874c1ab2599ae7f4274cfdf18cd25091cd95ec01f9145d8ab81a2ca8",
+          "enSha256": "45c98adc35cab40b2b5c489f1ec9d4da537b4ebc6bc60398d42dcc7640707317",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בבל בריאה מישון מיתה",
+          "proposedNote": "The medical vocabulary is metaphorical and describes the speaker’s historical legal assumptions, not disease prevalence or contemporary population characteristics.",
+          "heSha256": "19c1a823a50bbaffc259461daf308f8cc1d44408d854bcfb86266105dcb9aa28",
+          "enSha256": "db4bb4354734a90071fd601ce533506cca2cf2a78eb64f7e2086b9a651014a13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c21dc8035a95398c3f4bb5782f62795c5f4910356feaf6ec1e6f4213ead7c990",
+      "proposedDraftSha256": "4fb3ed8b19c9abc97b8004b9fc4d076b20721b71cbe11169c8947e096553e7be",
+      "textHash": "19e53a18",
+      "reconstructedSourceSha256": "428f5689a86b8e0fed145deabcb948443e4a04af530ac0e930fd3ab04848ceda",
+      "words": 440,
+      "rangeCount": 34,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: moving border, divorce distinction, regional traditions, rumor correction, independent corroboration, Daniel and deathbed narrative.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ולא היא",
+          "proposedNote": "Rav Pappa’s allegation of intermixture is directly rejected and must not be presented as fact.",
+          "heSha256": "7c1a5340d6a40272e1c261daae03f1c2c13397f8e9c6e0df9d333cb2a7fdc83e",
+          "enSha256": "6ccd56d22c26cc15a29ebd25808dec844ae5517a5c1fcc7c790e848c11aa45c4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דרב חננאל היא",
+          "proposedNote": "The suspicion of personal interest leads to independent corroboration from the named transmitter.",
+          "heSha256": "ca11280eccfa6cba1cc25bc1e4906efb17390bf53b4bbe950cac03e5c067fc98",
+          "enSha256": "6357fd756cd678cb10d779a295296ace991354c54bb201b02247f54fbdef1975",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דמיה לדוב",
+          "proposedNote": "The animal similes are attributed ancient literary stereotypes, not factual generalizations about Persians or other communities.",
+          "heSha256": "8773c8e4b429d7b627c37edfd31bc53855b0803b52df3dc652abd52ab7ba21c3",
+          "enSha256": "fca257a2db052bcf7b1f7608e4a4fdc3635b195763836a5646d91135a62133d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "72b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f0ec44b500fa21bd6a91a66688b92cc78dfa8735449745b09a196cbad15b3a5",
+      "proposedDraftSha256": "fcefa034f30ef572887cd785bad415e9258e029608bb25e0a071e5d853be999c",
+      "textHash": "3106d536",
+      "reconstructedSourceSha256": "fb56e290102bdd22ee59f470a6d50266dc042fb5fa638674ee418ce64ef8bdf2",
+      "words": 561,
+      "rangeCount": 42,
+      "oldRangeCount": 44,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: continuity of sages, two readings of Pelatiah, Mishon, emancipation, presumptions and future status.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ועבדין ניזלו להתם",
+          "proposedNote": "The favorable narrative concerns preservation of one group of captives at the expense of enslaved people; it is not a moral endorsement of that practice.",
+          "heSha256": "832413892ba915265edc853de35ab8851420ae2c873d34f92262144683bb1664",
+          "enSha256": "6156637c5136232fbb4725e4beb6f4be170779e5917ce4654dbe09d4f9ba34d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "עבד איש ולא עבד אשה",
+          "before": "Does this apply only to a slave who is a man, and not to a woman slave?",
+          "after": "Does this mean a slave of a male owner but not of a female owner? The response instead focuses on whether a master has legal authority over the enslaved person.",
+          "heSha256": "d7ea69f360e75a9377e023a53a16a6b4ea845a9413450a080d6dc5c125fb954b",
+          "enSha256": "b5bc03eed19f0df5b604dd4b928c5ed0bac4cba6fe2e36109d74abb70b60d82a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הלכה כרבי יוסי",
+          "proposedNote": "The ruling concerns the future removal of restrictive lineage status; it does not treat the persons themselves as impure in a medical or moral sense.",
+          "heSha256": "0748c56f439a1a48ba0898d046040f7619d76f39641af91d9bbf951284aa2f67",
+          "enSha256": "c4884ac38b31e39e823f96004039108b8283ddc837cf845c302bd65bbe1663d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1507bdab86cd5cc9d94c571360bd73901876bbe1b617ceb508e9b16f026a6bd6",
+      "proposedDraftSha256": "e0100af970f77922d418942346f938803be6162a941ccfe645aa81a18fe8e42a",
+      "textHash": "9fd2ce91",
+      "reconstructedSourceSha256": "45e148f73daddbd4315663c9932406e8b6f1bce8e5c789d1b91c26ad5a666368",
+      "words": 404,
+      "rangeCount": 31,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: five assemblies, Rav, Rava’s paired rulings, definite and doubtful status, additional lineage standard.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קהל גרים לא איקרי קהל",
+          "proposedNote": "This is a narrow interpretation of a technical marriage-law category, not a denial of the Jewish identity or dignity of converts.",
+          "heSha256": "44d7b902d5d48e4299c1f8a140c2e5206f90e2d070f64e41574eb83e1e44928f",
+          "enSha256": "d6541d08a62fe22737eba59f90b06be2901fb70bfbbf4b82edd5eeed03622148",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממזר ספק יבא",
+          "proposedNote": "The inference identifies a person whose status is uncertain, not someone known to belong to the restricted category; the rabbinic distinction follows.",
+          "heSha256": "593c621b2788e5dfa02e1bc1f661d33bee85da9f9c431838a8e3b070315bc51b",
+          "enSha256": "c940283b49274812c52f3527a657ac0d63d8a0f660a64be35c98378d6a19a361",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא שכיח",
+          "proposedNote": "The ancient argument about the rarity of shared parentage is not a statistical or modern genetic finding.",
+          "heSha256": "28b81b25a07bc6825218ebdb396361864a4a79c0da6e5784517349b049441a63",
+          "enSha256": "8a8706524fed247579d687a9828e051c6f3550b7289233f88f5c62ef566369a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "73b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3fd8b89e7968f7bbb2f9b47274a9dc9fc36a6c212507e4e56993abd87542d2b5",
+      "proposedDraftSha256": "1082001d8b58a0cfefb5799ea5fa296dc0268d298f6467b57dadc9d35d849c16",
+      "textHash": "2093c85c",
+      "reconstructedSourceSha256": "f2fa740222d7b0eb960900a98d5165887000ece9d1adf020f614cd53fee33e16",
+      "words": 366,
+      "rangeCount": 26,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: foundling signs, famine exception, three immediate witnesses, midwife, ritual timing and seller testimony.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משלטי הדמיה",
+          "proposedNote": "The signs of care are historical evidentiary conjectures; they provide no modern guidance for newborn treatment.",
+          "heSha256": "7b2234b14dfadb4fb1100e070b7593d543f599465ac88ea71a9a493fe97128f6",
+          "enSha256": "48bf06c9436c07b2a980e447dce3734b7f7aa3650cc62f46da57d74d9b3b06f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חריפתא דנהרא",
+          "proposedNote": "The location examples are ancient legal analysis, not safe infant placement or abandonment advice; an infant found alone requires immediate appropriate safeguarding.",
+          "heSha256": "c9f038507e0d5896c6a6d375d851f80c406a88a4f4dc21d0cc9bdedbdb7cab69",
+          "enSha256": "4d1f4f1bfb13ed9c99eedfa24b7ebae89670d1f11d1e5b4b2807a74a0721c9f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כשיעור ווסת",
+          "proposedNote": "Here the measure denotes immediate examination within the relevant ritual-evidence interval, not an ordinary menstrual-cycle length or medical diagnosis.",
+          "heSha256": "9a6b3a0c0b690186ee6827d28a4aaf09a5eb5b2de3221ed76d3e4498fb78e8e5",
+          "enSha256": "972f22d1b47f18d59c0a4b72274c6f9d4243ef273b1c74dbfaf7dba6e82a978c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
