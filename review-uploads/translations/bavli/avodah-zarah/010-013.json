@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7f1726a96aa5e536b66d4f57183a8785f59ead4b395a7aa8fc5041a5b0e4caf",
+      "proposedDraftSha256": "494dfad077b21f156c4d5effdca8aa25192617f7839dd73929eb8abb8343dd72",
+      "textHash": "c34fff14",
+      "reconstructedSourceSha256": "0ab1a457f614bc1b53e3ebcab036683b3263c6c73f461db32025822ca29d51a1",
+      "words": 387,
+      "rangeCount": 40,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: six-year dating variation, Exodus objection, Nisan/Tishrei distinction, royal festival alternatives, succession exception and Antoninus anecdotes.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "chronology",
+          "heEvidence": "שית שנין דמלכו בעילם",
+          "proposedNote": "The six-year discrepancy is explained through two different starts of the same traditional era, not a new date on the document.",
+          "heSha256": "63dd16f59fb3a48c29967731e658c19b76206888bef5cc94bebeef34b7e5f283",
+          "enSha256": "556bfc6be051329548a51a0706997a00bd3d27483cbd99f87e5b2b3e76c4d1a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאין להן לא כתב ולא לשון",
+          "proposedNote": "Rav Yosef’s description is an ancient polemical interpretation of Obadiah, not an accurate general statement about Roman languages or writing.",
+          "heSha256": "e83887df7609a0a2944eccec1c52c2603049cfe6f5c7d51baef813133f616a63",
+          "enSha256": "86509d007fe74829d7b09c9bd3843a8306cce8e70edbd17c6e7bd211167f6d6c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר שמע מינה",
+          "proposedNote": "The violent interpretation is voiced by Antoninus within the story. Do not turn the historical narrative into advice for action.",
+          "heSha256": "62c8da4a097337840ad8fcf3f8ef27f6ce124cbbec909afc8e57a1190c134921",
+          "enSha256": "d0896f5eb2ef42fa1aac93fef0412e36105538fa690499d6a6b04fdeb058e55e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "37521630bf9800ebb6575f09f0d5c657b2fc08e82ff8effdddf639deded82436",
+      "proposedDraftSha256": "a5478e1544c32a8045dcb9005b6acae691f943b6fbc60447724f57f181c52b6f",
+      "textHash": "254db74a",
+      "reconstructedSourceSha256": "3b643e56ce55b75514cbfa0bc8479ff15658f3cc5a84c42dafbd1e9b9a075d4e",
+      "words": 485,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: indirect speech, gifts, miraculous narrative, final-world eligibility and exceptions, Ketia’s arguments and estate, deaths and continuation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "קעבדה איסורא",
+          "proposedNote": "The Hebrew describes an unspecified prohibited act. The exact offense is an interpretive gloss; the account ends with the wordplay expressing mercy.",
+          "heSha256": "a6ec9cc8f05c838cbd344fc0b8a07c8f536503df90c8958eec66bda15519057f",
+          "enSha256": "5a835a65c113e4b2f0018bfd716a6aa396cb9f80c89ac2d4c66b53c506d4e922",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "הוה ליה ההיא נקרתא",
+          "before": "anther anecdote",
+          "after": "another anecdote",
+          "heSha256": "16a24a27ef4455277f38fc11b05824f52e5c967e4301766aa8fcd32d16740c3d",
+          "enSha256": "0b3d0842ab862573a1fb9fc05fcd3e25408e8952e867a80d3ed15f8b8c35ebe6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יהבית מכסי",
+          "proposedNote": "The story uses the metaphor of toll and covenant in a narrative of persecution; it is not a model for self-injury or ritual practice.",
+          "heSha256": "138992a2e5cc4b0503d8057c384e7e91ce209d748990865a66c5689e823912fd",
+          "enSha256": "48b2f14dcfb659af9bd44a4aec3f45d6ac62f84fed3775b68aa6039e7bcc7f19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d4c328a88c083ef5a84aa153e3a8824e8598330d0e6e33b521b4f109f64f7a55",
+      "proposedDraftSha256": "5d705f4e6aef689d665b19e6b0ac51e78d407c4f25c043cc34528d83a80c5c20",
+      "textHash": "8cf7ef64",
+      "reconstructedSourceSha256": "0f1d48592ebaab5f603a0eaa1c7b0019bc482efda8bdd271d3521c50125a062c",
+      "words": 410,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Onkelos and troops, Rebecca wordplay, ancient dietary account, royal death and burning distinction, Onkelos honor, animal question.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא ברברבי הא בזוטרי",
+          "proposedNote": "The distinction between large and small cucumbers belongs to ancient dietary theories and wordplay, not contemporary medical guidance.",
+          "heSha256": "87ff7ac728043bd064f5850e52d3ad6e2fe60716012a3b4d9824eaf4683f4187",
+          "enSha256": "959027c0203a4274093e4b15cf9af4f3b6044dc59c4d16616958a346ee89c003",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא חשיבותא היא",
+          "proposedNote": "The passage concludes that the public burning itself is not the prohibited practice; the disagreement concerns the accompanying observance.",
+          "heSha256": "2c72a8300715f7b4dd9f0f1997831307aea1a9531b649b9fd45df124596174ee",
+          "enSha256": "4a74b272b6dedbfbfc06706bb391cc8283bc86faeedd2f84a4dda43f6a14026a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "amount",
+          "heEvidence": "בשבעים מנה צורי",
+          "proposedNote": "The prefixed bet clarifies the figure as the value of the goods, not a sum of money literally burned.",
+          "heSha256": "568c2772125476f43a35be5b50170134c54fc12a54babbd95abc2dbc12a6edae",
+          "enSha256": "00f3f63ab58a84a0441a22c0f0a731c10aab4f8979d11422c86f7de23edab8df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e6c5f9b19e4775d999f9fff4a613b3a1aae8a9008e58066cbe2ede11e4b7f76",
+      "proposedDraftSha256": "3ea1f5f1b02fe825fe882a3dae5158cc20b438ae3efa4bc4837453c9ba02def6",
+      "textHash": "602b62a0",
+      "reconstructedSourceSha256": "d8f2be0c93adad169550d2b006279dae6aa1695fbff57bccc4c9abfee8fb40d9",
+      "words": 354,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: continuation, two hair customs, infrequent Rome festival rhetoric, Persian/Babylonian lists, site alternatives, fixed-date exception and Tyre analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעגלה המושכת בקרון",
+          "proposedNote": "This is a historical ritual-animal classification, not instructions for harming animals or veterinary guidance.",
+          "heSha256": "5be7261e62ba1f4d4663c3838d20becba9e04cd48d1134ae768ccbcd60deb9b9",
+          "enSha256": "b4db46bb97a85f00ca17c9936611cec9e1ff7496e28039026b47eced5627d36c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דחמי חמי ודלא חמי לא חמי",
+          "proposedNote": "The translation’s explanation of the proclamation reflects the infrequent occasion previously described, not a separate law.",
+          "heSha256": "bf6b55ae05d295cc286e5666c35de4beafd602df1ec6913e4fabfb35bf946aab",
+          "enSha256": "6d612a69ca94365af9a2364f84b0c590bb769ee7a7f69d13eab97663fec0466d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "בית נבו בכורסי",
+          "proposedNote": "The merged witness includes a variant Bursif reading, whereas the pinned source preserves Khursei; the two Rav Dimi accounts also place the additional sites differently.",
+          "heSha256": "7796441ad58b1083fe8f3e2e7437b516b0b3bc87817dd80a8a03ef99cf062bf0",
+          "enSha256": "d4dcf12cc99f704fcea4f806b397f015ffc4b50189a563f436a4916904f7facd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e9ac173b8fada9878e0204b45c369eb04a2e09e61b216afad7e969646949a1f",
+      "proposedDraftSha256": "ce6be569d66ca774af0ec8415048f5e0fd67dba96355365dd0617e38d54731fd",
+      "textHash": "febe4d75",
+      "reconstructedSourceSha256": "b6bbb72b5e339ce32a566d1bd18b01c94b77aa4a75fab53fb0bb5ce7034fa585",
+      "words": 267,
+      "rangeCount": 20,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: three distinct analogy scopes, two travel positions, appearance cases, private setting objection, necessity of all examples.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "מאי לא חשו להם חכמים",
+          "before": "relate the issue here",
+          "after": "relate to the issue here",
+          "heSha256": "3abd2ee43411d18e6e245186bceb978e814c6223fc58e2e0fdc2152c23fe000e",
+          "enSha256": "a382d6f9aa9c628d0edb2c5305d819232f6f838ab3e598a309e60c514c00b1e2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משום לפני אידיהן",
+          "proposedNote": "The third interpretation is the narrowest: temporal and geographic distance, unlike the preceding two readings.",
+          "heSha256": "32690ddcd7d8ff98c3daf03ba9f92fd7243bff24025e464acc9aed56089f48d6",
+          "enSha256": "9fc93ab8ce450aeaed5923bf32e6076a632433da6af0f9ba2c135704b3bf77c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "אם אינו נראה כמשתחוה",
+          "proposedNote": "The conclusion concerns resemblance of the gesture to worship, not the presence or absence of witnesses.",
+          "heSha256": "4e61520cd583aa6378cae74a62b4c9193724746b3b57a2d69c3d58ae47ac0508",
+          "enSha256": "e8fc3e109f9bd870a072551240c9bbfb7a8827f910db9ffa670dcd23ee68cc2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3dbfcf313182b5163651e9498c27f7a4dcf2a4de239a33b8de6b4a5a97487ea2",
+      "proposedDraftSha256": "e76777336dcff2c9b99aea37ab19823481835ee8cdfb9309810f3d62ca71917b",
+      "textHash": "80bd60d6",
+      "reconstructedSourceSha256": "b14f90911abdc7845eecf13fe76d8888fa63955f90e50db3ef071b4dfbea6787",
+      "words": 213,
+      "rangeCount": 22,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: fountain distinction, ancient danger and Shabbat rules, historical remedies and protective belief, decorated shop ruling and benefit issue.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הבולע נימא של מים",
+          "proposedNote": "The source describes an ancient medical claim supporting an emergency Shabbat exception. Neither the remedy nor its effectiveness should be treated as current medicine.",
+          "heSha256": "efb60c0891fb758941cb889452b0eb6993907d4eb041d2680eb254fd3c4211a9",
+          "enSha256": "15f2662c1bf2991d19e9de0a89701908649eb2921538d32f15bd229071cd7587",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מחייא לא חיי",
+          "proposedNote": "The categorical ancient prognosis about swallowing a hornet is not a reliable medical conclusion. Do not provide the historical treatment as practical advice.",
+          "heSha256": "a42bb215db89de59f10337a56b4add7ebc1c47393a31af6f4542f39bd7a25f89",
+          "enSha256": "194fe09aa0460a83f960ef779afdbb5d2cd343efdf9dcee00d6e083e95c50e62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סכנת שברירי",
+          "proposedNote": "This is an ancient supernatural folk belief and protective formula, not evidence that drinking clean water at night is unsafe.",
+          "heSha256": "135835efcdc8686fe68a897a9886835581bc8bcf388cb2fbe0a16357fbcc2894",
+          "enSha256": "42961c73cbad6a8c8b75ebbc393269970c8c33954f1098b720839afd7617790a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f395965f8c5d4a1bbbf397e53fe25d8ed84d697a7ac48ab7ad46ac814f4d680",
+      "proposedDraftSha256": "b9f4c93a94a6ee752bb84942395f48b5a16d6a461ff96bfb0bcb2fff466b3f22",
+      "textHash": "24ad8c9d",
+      "reconstructedSourceSha256": "ce73c45485a96a97b33afd4b41e28e266799a794ec37bb20d6af8519d0c45d18",
+      "words": 296,
+      "rangeCount": 23,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: two benefit readings, tax dilemma, disputed baraita and limited priestly impurity, teacher preference, vendor tax distinction, animal suffering challenge.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "קסבר רשבל",
+          "proposedNote": "Rav Mesharshiyya explains the positions of the two earlier sages rather than issuing a third independent ruling.",
+          "heSha256": "c77c5d4d535eef161b44159284635e4dbbe13a23f77ea316815a2d5b08db3b43",
+          "enSha256": "11e1eb8f61830c1e929179d9b37b0e9bff2b93aa31844fe0bb94da7735fc5fc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבדים ושפחות",
+          "proposedNote": "The baraita includes people held in ancient slavery; this is a description of that historical institution, not endorsement of buying or owning people.",
+          "heSha256": "f44dc3a07ddf4c61a4387753d7510e19e50dbac46b05289efff0b5d9666b2739",
+          "enSha256": "89273e6f0fa54720e3f04e8545c62f2d2f351ea158167af4b33af7c9f517abc3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "את סוסיהם תעקר",
+          "before": "it is permitted when necessary",
+          "after": "Abaye cites the Joshua passage as a response to this particular objection. The text does not state a general rule permitting animal harm whenever someone considers it necessary.",
+          "heSha256": "1766a69d7edace2f42937fd24ff4976cd9b0fedceedd306873bd5ab6d1b825ed",
+          "enSha256": "f81ff7f737c176cac90a3fedc563d590674f0732963be795c18518406b5b2cab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f7edaf1401ce69562451bcb8e06fb7d8093e2b67c75786eaadf28d4803cdb2a0",
+      "proposedDraftSha256": "c218813507e7783e677f9d16c934ef7b4fef6f79e9f8a20007e15491d37965bd",
+      "textHash": "be5dfea4",
+      "reconstructedSourceSha256": "446e10211be6f7f1bc974c527b1630b03e5c4304abe3dc16373fb4baa88bbd33",
+      "words": 348,
+      "rangeCount": 29,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: consecrated property distinctions, ancient slavery and active-harm question, alternative acquisition rationale, fair purchases and listed ritual goods.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ואיזהו עיקור",
+          "proposedNote": "The conflicting baraitot concern ancient rules for disposing of prohibited or consecrated property. They are not instructions for harming animals.",
+          "heSha256": "6c33b9c2be3785aacac2b22a6344ce9f21f7bdbea621b48783ef62c85013b3e5",
+          "enSha256": "3fece7c1fbd19888f2dc872cf12efc053aecd834f6b0c805d70c92e6644fb09a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לא מעלין ולא מורידין",
+          "proposedNote": "This discriminatory ancient rule is cited as a limit on active harm in the argument; do not treat it as current guidance about rescuing people or withholding assistance.",
+          "heSha256": "de7d3b73691a010a9ff70b650d38f801c6f38e00229e64d165e2b96c2044e9a1",
+          "enSha256": "ba320f30e85685786f272d62db52051d5de26372d4f86d771886615c1013f97c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תרנגול לבן בין התרנגולין",
+          "proposedNote": "The dispute concerns historical suspicion of intended ritual use. Do not present the animal-injury provision as practical guidance.",
+          "heSha256": "cc32451057e87297db6f05ba435b88afd9c48c2f4dd17d6ba1b4abeb645c8b13",
+          "enSha256": "84dff7d0ab6719a60ccc5b685768ba05549f8b79d69b3418757f528a659bb0ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
