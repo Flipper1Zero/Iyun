@@ -1,0 +1,358 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "959900d53a6022b41772d0e9d31d11a2378916ccb2bb050f026634418fc598ff",
+      "proposedDraftSha256": "3765af6942bb517a2bc0bb806c9cf2a6e4213ee2ba04ac4a8cb339647a60914c",
+      "textHash": "0005eea6",
+      "reconstructedSourceSha256": "d3000626124711ed7042bfdc583937c2a30d071602776374b1a9c46c6808e209",
+      "words": 165,
+      "rangeCount": 11,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All seven paired segments and 11 ranges, including prepared food vs animal, two designations, and provisional wine proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The historical punishment statement is distinct from ritual validity; the application to deliberate versus unwitting labor is clarified on 15a.",
+          "heSha256": "f4381e54e9ec9544024fa9b84d8e32891e8c01bb2b18cb84fd16e227b19f6786",
+          "enSha256": "0260980810399604a6bf84090cde7e5c7e338c8855fd04ba1d3af0986aac06e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The wine example is only a candidate proof of Rabbi Yehuda's rejection of bereira; the Gemara challenges that inference immediately on 14b.",
+          "heSha256": "5364bce8a1e8aab1edb001ce6ee36fef818f5bbe7605ea8a2e473ccfb5751302",
+          "enSha256": "9d33889b90c980b4d024905090bcbaeb7d2b65bd638b1e56f32926c0b25bbeec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b437073646130e1e0839da4ae401bc1c4222dba2cfb548c59a0ad8610388c63",
+      "proposedDraftSha256": "68b29d8bd19cd414d2b17809bff6fb72eebbad9883d7034254bb276de8a67371",
+      "textHash": "7d26a9dd",
+      "reconstructedSourceSha256": "014f4eb203fe53702e44c6b272d714f2e265a56e19eb17f167dda0e97cd89248",
+      "words": 282,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 20 ranges; real versus retrospective choice, first tanna versus Yehuda's shard rule, Shmuel/Rav different transmissions, repugnance/prohibition muktzeh.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The source introduces Ayo's teaching here; the detailed description of permissible later choice is contextual and should not override Rabbi Yehuda's explicit rejection in the next unit.",
+          "heSha256": "37228a43e8505dbaeb5bc6e3ad14d812acb344659a8259804e2837c31077f669",
+          "enSha256": "c3a02fe1c80b9429ff3791e94f3168e886718b16ed9638e351eb2a063e154d84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The vessels explanation is tested and rejected, not the final rationale for the same-day eating restriction.",
+          "heSha256": "02975355f2c3c910026405d1c507c3879aad09c75578796aef6871e0801bb9ff",
+          "enSha256": "7ccb21455bfab4889803c748c8f94d39ebfead62c55187a6d61d8ba6533989c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a3eb01156743060803431da801472a24faffd9042ecfb698ef2dfcf91c09ccd7",
+      "proposedDraftSha256": "36964a6b03e24e0ab9fa4af41947b4ce5e5160131aa2c31f00de87009f65e110",
+      "textHash": "9b2b5aa8",
+      "reconstructedSourceSha256": "2823c8257eb2909ea8b705ad502982c9bdfdea4a625b0c494e477549892d465b",
+      "words": 309,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 20 ranges; indirect lamp analogy rejected, three cooking views, lecture distinction, Rav's silencing case corrected, interpage condition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "citation",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned source introduces the cooking teaching with detnan; the comparator calls it a baraita. Preserve the introductory wording without silently normalizing the citation.",
+          "heSha256": "d5721bade42c092477c5fa07afb94ccb6d8f8886cbc1ee2eb96643e4fad6df80",
+          "enSha256": "5245836eceee3042e6e1755691a8524a1b98bae666f0116b3024bf9ec152c8b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "terminology",
+          "status": "draft-correction",
+          "proposedNote": "Rav's public teaching accounts for audiences less knowledgeable about the restrictions; avoid a pejorative label for amei ha'aretz.",
+          "heSha256": "5b3b82a06ac23a0428f6166f81a03dc40284fe2b032c53796e24a424f7c2af73",
+          "enSha256": "f08d894080297f6c40b049019b42816711406fe5a968493eea1edb271e8fa42d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Raw-edibility here denotes the historical availability classification, not a general safe-consumption claim.",
+          "heSha256": "bba7d57295fc0f684d49d3612efc44602fdebc278361547c19a9f4be247dcd0b",
+          "enSha256": "d1cfb14e18e92bacff3de4daff585ca498ed403b2b1d4ca5c0ea8e78adcfcfd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "59eb684cbeb5e930b10839cb6e17e97b09f3bdafc839e6f4d371bf4907601454",
+      "proposedDraftSha256": "d5e7473680deeaf173c7663fd6f2db573c5c2bd4e04a5818f9f748639b6525ba",
+      "textHash": "e3bc9362",
+      "reconstructedSourceSha256": "d2bc29c0ae63f967f3acf3385fd8361699d192780facc736f96af8aafd6fb61e",
+      "words": 329,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 22 ranges; preliminary Rav distinction, Rav Dimi's contrary distinction, Rabbi Hiyya/Rabbi reattribution and integrated/re-attached categories. Historical ritual summary only.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The legal question is third-party benefit from permitted emergency labor, not a recommendation of uncooked meat or current food-safety practice.",
+          "heSha256": "a615e4a4ae96f07a011250b8170947bdaf1056a19e25e530c183845620f9e5e7",
+          "enSha256": "8f8b252957ba698edfcc07fc5d9dd89e0e037021782d3c973dd952d3be0d4a07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The initial attribution to Rabbi Hiyya as only retrospectively permissive is reversed later; separate proposal and final distinction.",
+          "heSha256": "510b2c4c8d2300b21daae26bbb7d33e9abc786674a8a2fecfb9ae3310129cfde",
+          "enSha256": "2335557dfd42d2566c6db4a75d43ae33a9b465de35eb845167321ac2b2144cef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "02eba2a9140ad866a751869e13bb23ff19e77d42f8b3fcafb7dc738983ed54e0",
+      "proposedDraftSha256": "fe9ca21693918451914c3ae34e69cdf92bd72530ee07c0f5235c76cf9160d712",
+      "textHash": "0cd6b3fe",
+      "reconstructedSourceSha256": "b25d5ac0d1ed77fbad14074d43b6db5453e96024086aa2a6fe67384cf4b7bf57",
+      "words": 266,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 20 ranges; attached distinction confirmed, two causation reconciliations, Abraham derivation rejected, attached-idolatry vs produce susceptibility.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "citation",
+          "status": "draft-correction",
+          "proposedNote": "The Master is quoting the baraita on 15b, not a separate Mishnah.",
+          "heSha256": "a0c970c097c9370281aec5fd458e4d7071aee7369f8d32e4cefd632dd02665cb",
+          "enSha256": "8210740a1998bad7b8bfd3973b3fdab15bd865bdb719e9a62425d4523a4fc409",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The analogy demonstrates a legal distinction between direct and indirect causation; no operational description of causing injury is needed.",
+          "heSha256": "895cf6877cb638640c4c7c74fcb4f5e15bc4c1fb30616ea0c217473defee66c9",
+          "enSha256": "05d1faf472d6248fc64869df1702fd122043442e647656dea75c1eec6988d1f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The initial tannaitic-dispute explanation is not the only reading: Rav Pappa reconciles both clauses under one tanna.",
+          "heSha256": "df1bae32ba77a6097f02f22962f08fee695b20174e2996ac6335245ded3dcba4",
+          "enSha256": "390c1e1ad04e531dfeae82abf8f639f2582925a54bbc216fedca25b4a3de9f56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eb4e505b534e6692a34d2e10e23119b58761fb878820be2daa18604f236809a5",
+      "proposedDraftSha256": "e555174756e4941d5c3ac9f6a6fb6e846917c6af258c37b487f1b758fc0ec125",
+      "textHash": "4e57fbd0",
+      "reconstructedSourceSha256": "2997e1007e8cbf81fd250b62cdb89cea9f4b17f59d8cc1a12c6e0c0d3569877b",
+      "words": 320,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 17 pairs and 26 ranges; three attempted proofs fail for generalized reattachment, two reconciliations, reed distinction and proposed Yishmael reading.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "reversal",
+          "status": "draft-correction",
+          "proposedNote": "The rejection does not establish that an integrated flint is valid. It limits the evidence to a utensil not subsumed into the wall; general integration remains uncertain.",
+          "heSha256": "54526f4a95812fc67c56b850c5e78ea3cbdca0b456525187b2874fcf60649513",
+          "enSha256": "d4d9737493b3ecd20707cf539dae526718c92f70f90427e13e1ba85c01348397",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient physiological idiom is not an established medical claim or wound-care recommendation.",
+          "heSha256": "3bb6bb210f8d722390b2d6cbb2f1e5e6f5a855e2b64b2cdedd6aac2a9cdd19d2",
+          "enSha256": "9c9aedacc821600cf5c633ba3d805955213667afd9f2e31eb901fd5c437acac5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a0e2de1f0227c9b27b7c1fa5bb51a5f968749acda72ed807713bcdf88defa0c1",
+      "proposedDraftSha256": "dea4124a322977999cbc13e9d9b074c68ed3fb6c68453d34d5e9e772e7333f96",
+      "textHash": "718aed21",
+      "reconstructedSourceSha256": "3088c2a5ef0a60c0f4903e0b754096abd76cc73ef514bd686998452129003e62",
+      "words": 342,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs and 40 ranges including one partial opening/closing, Akiva/Yishmael disagreement, four challenges, unresolved historical transition, Rabba/Rava alternative readings.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "This lexical explanation concerns the wilderness legal category and is not authorization for a modern method.",
+          "heSha256": "3cfdadc256d120d16b264942b45a07a5d3c3b4a719edfef41b6af25d62652806",
+          "enSha256": "add3d868531361d26ba2e14fd9cfca2f0fc35fcc8d02832cb1e988c8a312ab88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The two time-period formulations both terminate in teiku; do not treat either as a resolution.",
+          "heSha256": "7bc0712e9537888de52ac0744ed4e4e34a600415a50752d46f94d6047b03d206",
+          "enSha256": "b1e1a7e20a74068c72d2c174cc451dfc73ded6ce2b49d2c405c72c9b0f032f23",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "Rava replaces the preceding explanation of the first two clauses; earlier answers cannot be combined as though all are final.",
+          "heSha256": "9bba3813f338c9134dfb534877b9787da229a1947c4ae4ad69488c67d181fedd",
+          "enSha256": "6e7cf7f0a9b5e1288e06c7b06bdf55034642340738c37d9325498c58300cb671",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1da47e053c360894c8457fe264458217dd7ef53e1aab8a1a840ebc18a9e3291a",
+      "proposedDraftSha256": "bba04e0bcaf2bca2d438f1dfc0b4ad9cc392d3c796939ece528770e12a59de4a",
+      "textHash": "581a0ce0",
+      "reconstructedSourceSha256": "8deb68171033372463a6d5aa63821201ff6385f5a6e77ef9bd410a2f1b9d7236",
+      "words": 374,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 15 pairs and 42 ranges; distinction between defect categories, reconciled reports, rabbinic deference, transmitted inspections, and three vs four deficiency categories. Nonoperational descriptions.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The initial scriptural derivation is narrowed and finally classified as rabbinic practice with scriptural support, not a Torah-level obligation to present the implement to a scholar.",
+          "heSha256": "333d51e3b224955e3e6f29c29766204d97037569ce4fc4167841080317b9e263",
+          "enSha256": "ced25d72c3b926c574d5d2fcc63bce9321ce8b758a84edcdab537650ae03a091",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Reported ancient inspection customs are historical evidence, not safe contemporary instructions.",
+          "heSha256": "b6721d2c0ac3d09269148f3638bc9d2de54d2b5473c81e5a475b11bbeff1dcb0",
+          "enSha256": "54eaffecbebcc3c835b997c65fd5de229a963ab37bd050d422cb20e52e5eb4d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The two variants disagree whether the third component was stated at all or simply misattributed; preserve both separately.",
+          "heSha256": "ad0c3cc3daa37fe4124bc48a9e5bc74a9161001f0e0040c8882b64075583ff45",
+          "enSha256": "79dac0db86af627877c5bb61ce725f09ada91e3c025455d7dc1d68981fabae42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
