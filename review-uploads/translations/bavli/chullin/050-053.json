@@ -1,0 +1,430 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "169ed75bcc941439a25c564a5ad8b4634648cbd2a73f40d2cb74d0023fde76e8",
+      "proposedDraftSha256": "8956e0b908efcd461cd4966d87b29e79f6bd059ac11437d5620e1b1570bd0148",
+      "textHash": "89c50c07",
+      "reconstructedSourceSha256": "a184df609cf92a4dd3d991252bbc537ebbb6f1d6efb891275e39ffdbc8d5620d",
+      "words": 403,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 18 pairs and 23 ranges; rival fat versions, correction of a transmitted ruling, mourning principle, comparable-evidence qualifications.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "rhetorical-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The phrase completes a rhetorical question on 49b, not an independent assertion of ineffective sealing.",
+          "heSha256": "ac356c083961fe54b7ad616efb58ca3a4bbbed8b0ed33a581a1ae35dd56d0d15",
+          "enSha256": "a8810072dcb9a2d120668ac0f6ceb877782410eb9447672460258f7267426829",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "source-kind",
+          "status": "draft-correction",
+          "proposedNote": "The mourning source is introduced as a mishna with detnan, rather than a baraita.",
+          "heSha256": "5de159582313c3e205e484fd4f1435450a67f03565368b6bf518eb341449512f",
+          "enSha256": "d4e2dd6f0e32973a3551235a42f08ca318db8ca4472c486bcd8e32abbd4f7b21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "polarity",
+          "status": "note-not-correction",
+          "proposedNote": "The final ruling is against Rabban Shimon ben Gamliel in tereifa but for Rabbi Shimon in mourning.",
+          "heSha256": "311f9e311f31e78c0f0112bc32d295d04600ae9068e00e5f9e080195da5f0814",
+          "enSha256": "5dde47d0712026ef781a0eb96a64503c38e112e2e681fb387657c98b65926710",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-evidence",
+          "status": "note-not-correction",
+          "proposedNote": "The incident concerns the evidentiary influence of intervening handling, not instructions for creating a defect.",
+          "heSha256": "e7c90aa3c78a46ef6d81003d85e9d6431e77b02dffc9c3c592cc913e6fa8fd00",
+          "enSha256": "de091fafe4c9166aa853f01b5a3039cb3b18e461b10167924f2fa600cff2efbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6ad2f3af701e20277f83a282b8e92dada678e762960dd8d923d99e662155e5c7",
+      "proposedDraftSha256": "b8ff7308814fb73bd10c5f36fd98959ccd61a66c701de6814a620a4ae95683a2",
+      "textHash": "50c229eb",
+      "reconstructedSourceSha256": "2ce15f2fa94306ac89b7e5290dbbd3409d944db3488d6ee5c7a786e11b5eff54",
+      "words": 322,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 11 pairs and 17 ranges; corrected attribution, rival anatomical definitions, threshold and cross-side continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The opening 'empty bottles' completes Rava's criticism of the attribution on 50a.",
+          "heSha256": "18fd4910898dec0e68c3676d47a236f433efe713ba716fb48dd1ebc3627979ef",
+          "enSha256": "186b35a5521a544f129b7fad878c2d44a68905f4aeb8b3a5bebdad5a650cf7a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "exception-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Ameimar excludes precisely the Avina and Western traditions from the attempted harmonization.",
+          "heSha256": "2962195310bc96d239f2469830dd594d15ef240d07887f4ac66ab9c2f67be842",
+          "enSha256": "83204ecebf1d56a6297b4b5b1a95ffbde671aa3bc8701c5f79c62f24ad76fc3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "threshold-clarification",
+          "status": "draft-correction",
+          "proposedNote": "The first formulation is clarified by Geneiva himself: precisely the sela measure is permitted, whereas a larger measure belongs to the disqualifying category.",
+          "heSha256": "7d6b6eb1ea28de99caf13f1f87f1fc5733d7ca4335243dce1b8f4cd9d57576bc",
+          "enSha256": "77f593d67804ab62fb997741a9d0019bfff010b91792a9cf15ab466d6f7b3afd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aceb259f40b3a8a45afc3ef71a0ec1f064c7975f027e9aa608d9d585f53e109f",
+      "proposedDraftSha256": "3f16e3a73e5ec4e64035ff3de2d251dbcccf875efc5dff020fcb1464be7e8d88",
+      "textHash": "b6e7eb56",
+      "reconstructedSourceSha256": "f5d4a2372725214f4edda6137f6e5855b32b342e3a6ee3312ee2aa64658b9e2f",
+      "words": 402,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 13 pairs and 17 ranges; evidence and transaction burden, resolved apparent contradiction, historical presumptions and birth-proof opening.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The three-day presumption and burden of proof address the historical transaction dispute, not a modern wound-dating rule.",
+          "heSha256": "914cf7e77222de99a019a002bd1d1b126706e319d8c4ae30eb7af55517a660e0",
+          "enSha256": "dfea75ad5a99061e49fdc8efd42862884ca4c2f57bcb6901a5499b2c2dc102f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "evidence-location",
+          "status": "draft-correction",
+          "proposedNote": "The cited account concerns evidence on the outer surface opposite the one-sided needle, explaining why the mishna's outside-perforation rule already covers it.",
+          "heSha256": "f1fdcf94ccbcea9c990587cd6d0bb729a06ffb1bd8bc1a6ed814eb9ae10b86b0",
+          "enSha256": "c14ea1a19d41d1d22dc9b9dc887776f4f873dc1d0444d20401b10f2d44e1aa3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-not-clinical",
+          "status": "note-not-correction",
+          "proposedNote": "The particular ewe was found to have the less common condition. The textual legal presumption does not establish a modern veterinary diagnosis.",
+          "heSha256": "d070a200870657c56542734ced187e1785bd9d00806b8a1cc26eda949074e98f",
+          "enSha256": "a1ce9851ac8dd63d3d3ad82539149a23c26c1c5072ded20d8563277001a2ea01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The passage classifies suspected injury; it supplies no contemporary animal-handling advice.",
+          "heSha256": "8e6a9301cbb6dd55c58a6bec550798d84004fc922148a75f95f8527dfb6f363d",
+          "enSha256": "4d684efe13193b059b675ab9088c93ac9c4bc3e4053dbfb962700da4fa48579d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b62933bef4395c21326dc3f71f8c5d5e309330253e9b78a18bf2e8ba5c5111f",
+      "proposedDraftSha256": "9be7d7d5f4a0a0322471ce0aea1e02135cd228098e7df642a51999cd2b449563",
+      "textHash": "c6cb9c20",
+      "reconstructedSourceSha256": "9891bb4109178bcb01347291c8efab7f72423e2eb51490f914402c1e7cec5812",
+      "words": 334,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 18 ranges; sequential rejected proofs, distinction between candidate rules and explicit outcome; historical surface and injury categories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "rejected-proof",
+          "status": "draft-correction",
+          "proposedNote": "The alternate case defeats the proposed proof; it does not establish that all ordinary-born infants necessarily have a different impurity status.",
+          "heSha256": "515263ceb15e703d868071036f14b73f26825362b64ee750aaa4f03455d38ac6",
+          "enSha256": "b8352201e13d7b607d09eb1a86c3789961d80d1528ce5989d418d11b08ba1dd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "rejected-proof",
+          "status": "draft-correction",
+          "proposedNote": "The response supplies a possible interpretation of this baraita, not a definitive blanket waiting requirement for ordinary births.",
+          "heSha256": "10e9575d8c822dc13090a19a771d21ffa0d3bb07aec04c52ea0339619ab77b5a",
+          "enSha256": "7cdaaf6c02185b80a65087542b6f6f05bac4401a45ad4d3c04d1a9428028cea5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "final-ruling-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The explicit concluding distinction applies to an inadvertent fall, and is a historical legal rule rather than a veterinary safety test.",
+          "heSha256": "f206f9b7418ce80962c70eb8a064f0993f33b545bf9a80962888058e632b3e6b",
+          "enSha256": "3a7eb8ef3abc64b1c8b2120ed923ce1360bc33e4d8040e9d91698229c43e73af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e599c489a633ddf10b190eabed0d38a561505c773dd6c6ee8a0edc526d304707",
+      "proposedDraftSha256": "a7d84f33ed2a83a1e38f9971793b02a6e3557c51a0eedcc5b81b4dac098f6192",
+      "textHash": "d2c746a7",
+      "reconstructedSourceSha256": "e16bbfb8532f1791729447cbd1784a60559659def0af0fcefec76b1e33e6572d",
+      "words": 417,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 21 pairs and 23 ranges; trapped-wing variants, count and dislocation distinctions, question strategy and cross-side objection.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "proposedNote": "The list is an ancient ritual-law presumption about impact surfaces, not guidance about preventing or diagnosing bird injury.",
+          "heSha256": "715ceec28d302b249e0368020f43743bcbcdc2b80897f820b1a6e2baf6190734",
+          "enSha256": "74e3f7f05b7b6fff2a047d7a87419aa0d3fd4c8004c1f745a0e7fbf5f11e5563",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "provisional-wording",
+          "status": "note-not-correction",
+          "proposedNote": "The initial phrase about the vertebra is clarified by later discussion; do not treat it as the final exact anatomical formulation.",
+          "heSha256": "192324075640739b6b92bd41aa5c8778e73ee90e0adb95491b4f0a476deee887",
+          "enSha256": "0c5db472b71f9173b59e1adfa06cc957660c34a3bf22a6cb3c8e40f352ba349b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-distinction",
+          "status": "note-not-correction",
+          "proposedNote": "The pestle/mortar terms are analogies distinguishing joint categories, not operational injury instructions.",
+          "heSha256": "6c101ef9720e7792926ed728a272d8d0f4f1d3d96d5299ebd4cc88f875649918",
+          "enSha256": "c447f7bc9bd830950206ef66f29895ed422a7be754b4e0a6f9c89f1e14098833",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39ec72551c4f654ac4cee5f1fad0be7261ea85f381e351517713241503bc5aca",
+      "proposedDraftSha256": "62791962e326fa7a8df777958b757d1488d12df6377642823d8d2788a8a0596c",
+      "textHash": "19a04381",
+      "reconstructedSourceSha256": "25b1143cf5762d9681d5aeac5f14193fb7c779364502ea33e6a1e3cfdeede9d7",
+      "words": 397,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 20 pairs and 25 ranges; impurity versus tereifa source, rejected proof, conflicting predator classifications and historical inference.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "proof-rejected",
+          "status": "note-not-correction",
+          "proposedNote": "The cited mishna cannot establish Shmuel's intended meaning because its supporting anatomical definition is disputed by Shmuel.",
+          "heSha256": "22fca5836b2f6fa732264d40745ca5c393eea5e643f7f7d755f487a055e65a79",
+          "enSha256": "73435d4c384e1222e212efdd3465ce5bb3053b42c9d6452860b8624de7edc544",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "source-wording",
+          "status": "draft-correction",
+          "proposedNote": "The Hebrew says five drops of blood were found; interpreting them as venom is historical explanatory commentary, not a literal translation or scientific finding.",
+          "heSha256": "82fe113381521bd584fb81af31a0185d061dd3c5322ec68ea28b94195e05544a",
+          "enSha256": "e45dcdbfa119a2dbcc861ef9b95fff2a69fa14935a8476b9ceb42fa262447ab0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-zoological-claim",
+          "status": "draft-correction",
+          "proposedNote": "The text ascribes differing effects to the cat's clawing within the ancient ritual-law discussion; this should not be presented as modern zoological fact.",
+          "heSha256": "f9bc309befd8ba8285cfdf182d1f8ea940386a36b68e1635a5d09994a4d42567",
+          "enSha256": "8ad2b645b2641e3cfbf5a67c43d51e6323fe722e1ee70177446ebe18d16d7870",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c141d3a9cec6f02d614ff5f448df638171a821f370d8dea36300d27832187a06",
+      "proposedDraftSha256": "18819bca2c012d977682697ffc9e643c64d445be951503d69accb9d085a8bfcf",
+      "textHash": "08e9f6f9",
+      "reconstructedSourceSha256": "1c65776176c9f2b71b92197853c4051b993caa2e475cbab7707c580dc2fd8206",
+      "words": 430,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 19 ranges; competing versions, legal definitions, competing presumptions and cross-side classification.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "question-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The two species are contrasted, not established as acting together.",
+          "heSha256": "d6c5b1e78d086a5a71cce01bb99db6cf71a64543ba61b3bd5c9c04ea9353cdf9",
+          "enSha256": "53d99bb66d8b96aba22f6664389650262b5e266863fb640934f9a7692236d4e8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "rival-transmissions",
+          "status": "note-not-correction",
+          "proposedNote": "The second version changes both the fox statement and identification of the animal in the incident.",
+          "heSha256": "3a7decdced11debf64a8a7ee251ee94f0ce659843562bdaa83c5c6ffba06a988",
+          "enSha256": "92ff18c02a811a5723059ba8eacc7f0cba5a06a7843c503a49b6b8901aad208d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "historical-zoological-context",
+          "status": "note-not-correction",
+          "proposedNote": "The account supplies an ancient legal rationale; it is not a scientifically validated description of venom or animal handling.",
+          "heSha256": "632b6e6388aaed0edd24c07538be371b1cde97cc1cb361c56e824e90a3390db2",
+          "enSha256": "33f83b639724fc18d3180f8f1343bb67e497a697eeb7536df74c019344d7baa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "cross-side-continuation",
+          "status": "note-not-correction",
+          "proposedNote": "The final phrase completes on 53b before the disputed scenario is introduced.",
+          "heSha256": "7d2e884cccc4c15921b6355dacaddd759f7602d12e04162054f7b05854577415",
+          "enSha256": "51cbd73455c85ff8f03022ae8adb07fe3eebed31a5799ac77c49ebbf5a1f24f8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0a4e40b250bc67dc1ec59ebb6b7a605806a43a8ecd8a5a7df6874443a8095422",
+      "proposedDraftSha256": "5ae255cf6a013ecabddb651701c8aaa5eba54c174dcdeb0535376b0b2260c487",
+      "textHash": "ad3c8753",
+      "reconstructedSourceSha256": "8ed027125171fc05bb03dcd6bfdff48a536c7f31f767408f7c6b9e40c67e2ce7",
+      "words": 362,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed 16 pairs and 35 ranges; disputed presumption, alternate explanation rejected, public notice rationale, simanim referent and historical tissue categories.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "unexpressed-species",
+          "status": "draft-correction",
+          "proposedNote": "The pinned words say 'it' and 'they'; specifying a lion is interpretive and not required by the disputed scenario.",
+          "heSha256": "83f0d1e0b7417cc941080169bd5e4074e4fec4b64da7576d45c781e2da774201",
+          "enSha256": "9cf2cdf0f79fb96e2e355b5af1077e3507bd8f5893e01349910b3010365710bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "rejected-inference",
+          "status": "note-not-correction",
+          "proposedNote": "The referral provides no definitive proof that Rav retracted; the text explains it through Shmuel's locale.",
+          "heSha256": "6ca0186da7679c34ad6ff487d6069a32be48880d9ff3b5d47e27e0cb99745321",
+          "enSha256": "3a59aa5b174ce66d50857d85176f6c214a2f0e7338fccd79104d6f7c2d1b46a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "referent",
+          "status": "draft-correction",
+          "proposedNote": "Simanim denotes the windpipe and gullet in this discussion, not sinews generally.",
+          "heSha256": "3f4d865f03b5970a175c3557b23404a4052c9e43f297223f3d782e8227f244f2",
+          "enSha256": "714a832665b523884bdb727817e315d1bc7bc7d2ac6f8a324dc16d3a9273669c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-not-medical",
+          "status": "note-not-correction",
+          "proposedNote": "The text compares the legal classification of absent and decayed tissue; do not convert the physician analogy into modern clinical instructions.",
+          "heSha256": "109d452e9936bffcf1f938628bb1cf606edced572751984690cbcfdb59bd2dcb",
+          "enSha256": "26b996beb68cc17e52bde780d0c839066c8fd70952ad4370e9b6a1204d329a7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
