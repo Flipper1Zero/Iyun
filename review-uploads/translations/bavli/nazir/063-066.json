@@ -1,0 +1,424 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b1eb029970ad05b88cc3c6be3ea7c525bbc5d9df9aa9efa737f7d05233c3ba06",
+      "proposedDraftSha256": "ba112eed0365cef71afa96b09af87b6cfef4e2177b5c1b74e5efc5f45f2d9fb7",
+      "textHash": "0090eac1",
+      "reconstructedSourceSha256": "ffffc6aa1faf84e80dcd37b5c72196c8940bee54df23a0843b04eabd71a611dc",
+      "words": 193,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: unknown burial, prior presumption, competing verse supports, tradition, indispensable shaving, time of discovery.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "עליו במחוורת לו",
+          "before": "one is not impure if the presence of the corpse is unknown",
+          "after": "the proposed derivation limits the nazirite consequence to impurity that was known",
+          "heSha256": "e5e7c5040620c78bdbe31e95ea25270a3956163560f01484dcb912695392a4d5",
+          "enSha256": "7071fcaf580dc543a4fafb6250a2a17bf34a8823a976ef6678648ebb47a7014c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל שאינו מכירה אחד בסוף העולם",
+          "proposedNote": "The distinction is whether anyone knew at the time, not simply whether the nazirite knew.",
+          "heSha256": "cc9ae2c489d2df5d17b8878903d4b40ed3360a59301353a75eecff34f1e87d1d",
+          "enSha256": "173e05f734154d49a28f20db5be0ffdc36715dbfa8f6bd2656c8b307b4912c55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תגלחת מעכבת",
+          "proposedNote": "This attribution concerns Rabbi Eliezer’s distinct view of completion.",
+          "heSha256": "57bc90e5910eb74ad0ba8f1e2e3e030e5cc60807c95c2fc3492ab12074c11656",
+          "enSha256": "29f73abaa6ed94a6f94b30973e5ac087a3047e3de4ec01c9b0a593dfcb7396c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1aa48187c5b7680eb907f45ba9cd09983d9f40f01e80889e07849e46ecd5115a",
+      "proposedDraftSha256": "f863a121e892d3f223d328900790466552a67c7cffb4851cdf96bea2c876e78a",
+      "textHash": "77f3e29d",
+      "reconstructedSourceSha256": "70ee25333a0cf6bf62ff71b2cf1a4be36aff826785719fd6735e6a8c06caea85",
+      "words": 227,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: discovery date, seven-day inquiry, road qualifiers, depth definition, floating uncertainty.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולא קמיפלגי",
+          "proposedNote": "Seven days follows in Rabbi Eliezer’s case, not the competing Rabbis’ view.",
+          "heSha256": "794bfd50d1a6c14ebb8515faef2bff164f8e3480a5e9223548d5b317150e4b23",
+          "enSha256": "7ad6c71a8223ecd19dcdd8d826fb2b21278592c6e7603c698336bdf44e3fa91c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "אי אפשר שלא יגע ושלא יסיט ושלא יאהיל",
+          "before": "it is impossible that he will not touch the corpse and will not move it and will not pass over it",
+          "after": "he cannot be presumed to have avoided every form of contact, displacement or overlying",
+          "heSha256": "6183b6d6253cd75e10b500be7e7c3f6f2364c424d04c25bdd0428faa445dfb8f",
+          "enSha256": "2e611e5e68ca51a945162a1018328e9470d453345b00f1ca8968710e21f7cdee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין זו טומאת התהום",
+          "proposedNote": "Potential discoverability means the depth exception does not apply in these situations; actual prior knowledge is not asserted.",
+          "heSha256": "677ee775d24fbed736dff0617612d378396a1b5c6176be13ab0c70d1e23c458d",
+          "enSha256": "b1f1574f74435d094b66da022244fa8eb7b8ff2793898b2b9e98200984e41c75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d8eee77db9dd9c232c0038fd113c5218d5c23e642bb547401f1c2ef6ebcc45e2",
+      "proposedDraftSha256": "eaea5ec12392de23c2cefcf47a6befe29d0888cdfdac064f7585783002108279",
+      "textHash": "e7802b6d",
+      "reconstructedSourceSha256": "afde6f571e05787ed04daa37689f38a2af88b90a04741ae3b62613c1ef043feb",
+      "words": 225,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: definite versus doubtful contact, vessel versus ground, thrown and carried sources, unresolved stacked/material scenarios.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "צפה בכלים טמא בקרקע טהור",
+          "before": "the item it touched is rendered impure",
+          "after": "doubt about touching it is treated as impure",
+          "heSha256": "a3063e1b060e1e07fa2a9e75dc49cbf974c320c4e814da61d601e6930af3d2d7",
+          "enSha256": "214087d799e98d225743ef950e720212c2bef1dc3364ef41f4d57db43d198afb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מטמא מלמעלה כלמטה",
+          "proposedNote": "The exception relates to specific ritual transmission categories, not a physical contamination rule.",
+          "heSha256": "0cc243558c7037fa350146057675dc99ed725ecfcfd8d07de9943f1da3fdb41f",
+          "enSha256": "aaf515b957597ba93ce6b53f3426f9e0bf819242e332e7c1dd0d65bcfbca5309",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא ידעינן תיקו",
+          "proposedNote": "All of the successive hypotheticals remain open; each if-clause is a provisional assumption.",
+          "heSha256": "41df1fe79363fff90e5c55a44301e1ab558f077d484e466ea15f0e6760c191dc",
+          "enSha256": "fa2ff626db8ee9efa111a0be084fd38bf30a1c543404a731008f6a67e4c376f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d977637f7207bbcffd692de3831b2e6683ccf1c094376417b54fc543b610c539",
+      "proposedDraftSha256": "87998b003d3ac0393b220edb6b8159c657d6924c3a7a13b2240988acf7517466",
+      "textHash": "85487871",
+      "reconstructedSourceSha256": "7a5d0a0c7675e2a125a4f2d73976cd5458be9afeb1df44647ddede2fa3fbfc70",
+      "words": 145,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: purity presumption, seventh day, sunset, postpartum offering distinctions, graveyard classification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נזיר ועושה פסח",
+          "proposedNote": "Hamnuna concedes the not-yet-shaved nazirite exception; the Passover case is separately sustained.",
+          "heSha256": "894ddcdec6ebf126f24073ed385bd2f44b19dcd907130851507e8ff8769f81ab",
+          "enSha256": "4b3cff09f52061add06a85af32671eeb0b319b41135cd4910d9cda7498037304",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "יום מלאת",
+          "before": "for forty days following the birth of a male and eighty days following the birth of a female",
+          "after": "for the remaining days within forty days from a male birth or eighty from a female birth",
+          "heSha256": "952495f96ebb3ea38fea2445b6a7ce272adec73e2826946817630ca22c4b0410",
+          "enSha256": "c91a7e93df204de31cd918819d3b27cfd3d3e24d79e34d18a64b31c5d49259f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שכונת קברות",
+          "proposedNote": "This is a historical ritual classification; do not present it as modern authority to disturb remains or a burial site.",
+          "heSha256": "4c308c1d849008c82aff50e96a78f2e166e70a32bb1d3e0e8bfc21912fb4b4b1",
+          "enSha256": "a3b1eec1ab27a1ad1c174eab1ee78d4d5d318a8de0a1e4a0c8225755c54f76ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85b3803df56c5c70362f93688dec01884bda6984ea42960ad72ca3240c36489c",
+      "proposedDraftSha256": "b81270bf9f89c5d87f55c5626b15e1269c83cc0311140cad9a5c337bbc36640b",
+      "textHash": "6abeadd9",
+      "reconstructedSourceSha256": "6e536a8111c6b0437cdfaef101195ebb3ef59427d948903512f4fe22b330dcbe",
+      "words": 219,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: cemetery concern, burial orientation, known/new groups, Yeshevav, surrounding earth, competing measures.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "או שנים תחילה ושנים ידועים",
+          "proposedNote": "The pinned numerical phrase is awkward; retain its wording rather than silently reconstructing a number. The following example clarifies the mixed-status principle.",
+          "heSha256": "8e44638039f02511b4083c64d5081bc39c75e6372fefb2cdc6e3a6f37bca60fa",
+          "enSha256": "988496981ad3d0d637af4a34d7843c449f99aacda41a32753f5fd0994dfe77c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשלשה ידועין או לשלשה תחילה",
+          "proposedNote": "This is the stated historical burial classification, not present-day guidance for relocating remains.",
+          "heSha256": "868696709dd723c8e2ee0a943916f84ce26ded0183cba0ed74c4d06c2c7ad862",
+          "enSha256": "17596a1d1c12a5f6b34e1d311fe39c94d5193b4905352fe8d78ada4d5ad881b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "והשאר מצטרף",
+          "before": "The remains of a corpse impart ritual impurity in a tent only if they meet one of those three qualifications",
+          "after": "These are the qualifying measures being discussed for this collected material",
+          "heSha256": "18badce0e54fd49351c5bd389a5856e60f1b37979bd030526f6e30a58810eb54",
+          "enSha256": "c7519785db7d3866e9f9a7cb198f7bafd7658fefeeb59f875e554c42cef47de6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "33d7795fb34e87e89d7e7fb45d03e71ef1f21c9ced45306cefefe75b949742a1",
+      "proposedDraftSha256": "39a55dde6dd24e24a0e064febf5632794e0dba704e702a1169306fc97ae32913",
+      "textHash": "f0611a3d",
+      "reconstructedSourceSha256": "d597e52fc857acc4d47fd8d5368c213031626c99f1a06bf2b6b646ac3436e6fd",
+      "words": 254,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: three burials, two variants, extent of concern, purity presumption, white spot order, zav examination, causation example.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הואיל ופתח בו הכתוב בטהרה תחילה",
+          "before": "any case of uncertainty concerning leprous sores is deemed pure",
+          "after": "Rabbi Yehoshua treats the disputed order of white hair and bright spot as pure",
+          "heSha256": "7466d27efc7a3ddfae44ee14e78defed27d7335a3a760d2c03616c4da712c5ce",
+          "enSha256": "5242997969fefed2ce9b1e9a9fa58ee037e81e947771c189ad222afc66156afc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשבעה דרכים בודקין",
+          "proposedNote": "The ancient ritual categories are not modern diagnostic criteria for illness.",
+          "heSha256": "c2daaf6408c5d616e91230dd35e00de120565f6aeb2163b423e338da90b730d7",
+          "enSha256": "da8654e778e3892f676359766c9de1a763cec1a3e849bde3e80628ffff61de01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שרגלים לדבר",
+          "proposedNote": "The case contrasts historical standards of proving causation; it does not prescribe modern legal or medical conclusions.",
+          "heSha256": "4b5f20fa778a18dafc28bf1779f2ad971b9e938c44824281ae74fdfbce90dd27",
+          "enSha256": "688ec680b77a3df789f8fbf75e858cf899225e0a655aab54024524aa25c66b3c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b46fe17798485f45a096c550fca73763218ca2539c0b437e73580edfd974af8",
+      "proposedDraftSha256": "126ffdbd16bf0822dbe072703738e6e97127097bc25c42576a4b2802babf95b6",
+      "textHash": "aad208b3",
+      "reconstructedSourceSha256": "1134ee06c349f40185d93b70a43b6e96203c5d1a577adbafb7261761e7530144",
+      "words": 259,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: discharge uncertainty, carrying vs association, convert analogy, twenty-four hours vs same day, Samuel’s naziriteship and fear/razor.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין לך חולי גדול מזה",
+          "proposedNote": "Rav Pappa uses a figurative analogy about the burden of new commitments; it is not a claim that religious conversion is illness.",
+          "heSha256": "6abb20423436dd4e0c73c56f0d7e67064d83641885e38e5fe09ce472bc3c0cf9",
+          "enSha256": "f526e580e67e97ca5e1194fd6783e77f57b1c85e61a7ef7fdd7e0725e45a3f42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ורבי יוסי אומר יומו",
+          "proposedNote": "The disagreement is between the anonymous tanna and Rabbi Yosei, not Rabbi Eliezer and Rabbi Yehoshua from the earlier baraita.",
+          "heSha256": "66437f303456319ca16f29ef9df614a827e599a84541362409b59597360d4a42",
+          "enSha256": "4285475d8e02189971386d1595ee53c56726d3f670bce389fe7e587231655f7e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "והלא אין מורה אלא של בשר ודם",
+          "proposedNote": "Rabbi Yosei’s fear reading is challenged by Nehorai’s citation, preserving both positions.",
+          "heSha256": "63364f8fc9a33aec83ff44bdff04cb39999e8cf59e926a037fcf5635aca48867",
+          "enSha256": "4d804bcc5d1afce64c939b5facd5085619eb0858274881a44ad08c7cc877e281",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3346aa0a6ce50cdeb34dba55acd96698f3987939be39d8662398e17b52d51374",
+      "proposedDraftSha256": "1fd152d5a64f70ec1abbbecb898832b8892e3d6881c672beae0cd19a442d70cc",
+      "textHash": "3fe32174",
+      "reconstructedSourceSha256": "c456e77ac396cec079c15b968d16de82f5ec03c2b123cd886e2835c4fd2734dd",
+      "words": 80,
+      "rangeCount": 9,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: blessing and amen priorities, alternative opinion and peace homily, independent final colophon.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גדול העונה אמן",
+          "proposedNote": "The preference for the responder is Rabbi Yosei and Nehorai’s view; the next teaching distinguishes reward order.",
+          "heSha256": "99e7708e1112b19b03f070012448b692ac5fe6dd8914195ddc101f38f93f020e",
+          "enSha256": "4b67d9057e0f9066eefc26bdb992731a005d7010ddb3fe5b3cd2d82eb37b7a6f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שממהרין למברך תחילה",
+          "proposedNote": "The opposing teaching includes both parties, while assigning first reward to the one who pronounces the blessing.",
+          "heSha256": "bdf057b50fd8d883b2a99344e2b3b37c1e3f9e104ceaf2669f11370345d15364",
+          "enSha256": "a2e87f7de0acb6ec8c674a58ea2d32effbe5264124557122085ca35afd0dbdac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ורב שלום בניך",
+          "proposedNote": "The comparative witness adds the builders homily, not explicitly written in the pinned line. Do not silently add it to the primary source.",
+          "heSha256": "609fd2fd58e19c868fd1dba2c6328f2463a49228d8a216f502c0374f1fa2443f",
+          "enSha256": "5ddaa565cc4390ab9dbbaa2961ca5c28eef6e7dc735f8a9bf49b92b7364f660a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nazir 66b g70–g79",
+        "source": "הדרן עלך הכותים אין להם נזירות וסליקא לה מסכת נזיר",
+        "translationDraft": "We shall return to you, chapter The Kutim Have No Naziriteship; tractate Nazir is completed.",
+        "sourceClassification": "traditional chapter and tractate colophon",
+        "sourceSha256": "bc5a49c99ec1198b43bff11aa153a81731beb6bcd47636370e538858894d548c"
+      }
+    }
+  }
+}
