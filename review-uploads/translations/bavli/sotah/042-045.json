@@ -1,0 +1,432 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "578e85f09caa9b462c622b13df5fb051343004caa3c431afea54bcd90bebf9d1",
+      "proposedDraftSha256": "98d8a3c4544043ff8e3a892a09f15ac2bf31b22016192f0c6f075a45dac37b57",
+      "textHash": "25d66016",
+      "reconstructedSourceSha256": "842ac56e806f7445c811de5164788fea208b833649b6551fc0e0f378da8f5ced",
+      "words": 536,
+      "rangeCount": 38,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 paired segments and colophon checked: flattery, chapter transition, language and designation of priest, Shema and two addresses.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גמולה מבעלה",
+          "proposedNote": "The attributed metaphor rests on a traditional designation of separation, not a characterization of menstruation as disease or diminished human worth.",
+          "heSha256": "d074de118b856ae7db7cae457d6b4e176f9f29d979b2f913d0d62a87c7b78be5",
+          "enSha256": "963ce605585f1f3525976175b3fdf5418a781d55f60a716ba106bf5c74a85caa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "שנאמר ודבר",
+          "proposedNote": "The verbal analogy concerns the shared expression of speaking.",
+          "heSha256": "6d6d03a4af06fe3b109bee957c6fc3a4efeb8707ba6a5578f3e85e763ae7e710",
+          "enSha256": "92bb2301fb29e4c3bb21e7e6acf695a6a11edf3cb28eb986765e226da5b64e27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בעבודתו קאמר",
+          "proposedNote": "The relevant rank is within the priestly function, not political authority.",
+          "heSha256": "2afded58e23b86232ee8e0b3dd4302bf27c828314afdc115ce8f734f5c9b4632",
+          "enSha256": "f4c270690e2d04e75eaf758ef06af089c68627be886f4e45bb542cde7216bd6e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 42a g178–g181",
+        "source": "הדרן עלך אלו נאמרין",
+        "translationDraft": "We shall return to you, chapter These are recited.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "75f086e0a1b8ec134f0a255db2f1fc5b81474a9266d915e0470cb300ad3875f4"
+      }
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8694d2b06101eab0b4935a3354cb18f40732f0b7ed0a971172f7a78fb9ba8157",
+      "proposedDraftSha256": "796d3918227fa70572d8d5fe3b951cab4a0dc5c98c0f18cd23e1769eaf50127f",
+      "textHash": "0e8a5075",
+      "reconstructedSourceSha256": "852955f8de9140d267fcc51e5db8f6d6659cb236b4d420f13e09ff23a2a0158a",
+      "words": 548,
+      "rangeCount": 49,
+      "oldRangeCount": 49,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: biblical homilies, alternate word readings, historical observation, worry and Ark continuation.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בר מאה פפי",
+          "proposedNote": "These are rival aggadic readings of a biblical term, including a disparaging lineage polemic, not historical proof or endorsed treatment of a person.",
+          "heSha256": "967caa6ceb3fe36cb2501770a7f6007d9e8f1b593e893ecf8a24ee6d2f54cbbb",
+          "enSha256": "8df58ccf11fe443f6438483bfbddc6d8a99a779f03b366a044f82ef6dc1d3ad2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-medicine",
+          "heEvidence": "חולי מעיים",
+          "proposedNote": "This is an ancient medical inference within the narrative; it is not a sufficient basis for diagnosing a modern symptom.",
+          "heSha256": "fd4c9371ed6f1327197def95a2850fc3f2f58f9c4dfd512e123bb7246d8c542f",
+          "enSha256": "1eb0fad5170c385bce0b9f919687b0654f5275e985ba5425266b4c641874d79d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר",
+          "proposedNote": "The two readings of the verse are not individually assigned to Rabbi Ami or Rabbi Asi.",
+          "heSha256": "81276d2aab54f75aa256a3587335971023c7c4d49e787e5272cf443cf63ffed0",
+          "enSha256": "fe8b472b66b07f2b0dbc31a3cd2a6341780647d6954ab1cb33510fae53c14b6d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3e76d556b3707a6d5e13d1f635c4114cca3bc3b0932716f728effb2bebd30c41",
+      "proposedDraftSha256": "206cc1f4d4b90d256b657a66f0928698a4657764ce2f4e1bdc4aafd66885d85c",
+      "textHash": "05119359",
+      "reconstructedSourceSha256": "4ff23bf022cb345cd7bde5bc92372a24317f858d148d015f554a1276778fe786",
+      "words": 528,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Ark, ancestry, three exemption statuses, three speech pairings, building categories and theft question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "genealogy",
+          "heEvidence": "אבי אמו",
+          "proposedNote": "The discussion is concerned with maternal ancestry, not necessarily a direct grandfather; the resolution explicitly has both ancestral lines.",
+          "heSha256": "f07d9688c382d04fb8eec9f2444a76d5107a67f25a1347ae0698f6d47aa0807a",
+          "enSha256": "e162fa1cbfa8de828e6e4baf75d475010b6a11a6e32396616c22e36963038491",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "status",
+          "heAnchor": "הכונס את יבמתו",
+          "before": "although he has not yet married her",
+          "after": "following the marriage of the yevama described in this clause",
+          "heSha256": "a595d0afd063cef20e4e0c280767727600059b4ac8f593bbbb281a44f4a1a4d7",
+          "enSha256": "d80378aa6a7a070c00965ff0a5c359d547ce4ad1d39a444e1ec09ce4bae48ae5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מונגש ועד ודברו",
+          "proposedNote": "Abaye resolves rather than chooses between the three reports by assigning each a distinct textual interval.",
+          "heSha256": "55cfb951a1d6326d9ef32e3f8afe2d863b9ec8c6e869b4b35a17ee0192b5534a",
+          "enSha256": "7f4990dfab5565f3491ca19fca4fda4c7812bfef4a57f1cc797dccc8d95cf902",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b3ad1cc8ad2259088e32279e155eacb18bc2ed2faf732eaefe4c1ef3ab8d790",
+      "proposedDraftSha256": "67b1cdd612aa1030b91dcb9fc8b5a086fda1417f718182450c00650ae2cab82a",
+      "textHash": "d47ea1f4",
+      "reconstructedSourceSha256": "ffb53d9c5dd6f0344ee19caab020b50616a117bb0b90fe348a6a1cf8585a8082",
+      "words": 481,
+      "rangeCount": 35,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: theft, vineyard inclusion, grafting alternatives, shared ownership, appearance rules and four cubits.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמר רבי זירא אמר רב חסדא",
+          "proposedNote": "Retain Rabbi Zeira’s transmission of Rav Hisda’s proposed reconciliation, not the final alternative attributed to Rabbi Yohanan.",
+          "heSha256": "76f84c4294fb6b7eb6eca5677c37a231f28fe9ed8ea1030b5225f2270433b81b",
+          "enSha256": "26916e49ed227d7c8f05fdd01bcf2c95f5ca5d19b6156f2b6894ffaaf37b7e60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אי מימליך עלה",
+          "proposedNote": "The test is whether a changed designation can restore the first planting’s fruit status, unlike an old tree’s age.",
+          "heSha256": "d316c80600cc5dae956df0bfd32ad92d6e06cbff5d38d9bd6a14781de8a48be2",
+          "enSha256": "5ce473b8126be91921d1140714af49a6290725347dd755837b25252406b222d3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל כולי כרם מקדיש",
+          "proposedNote": "The rule about short vines and adjacent seed is distinct from the appearance-based orla rule earlier on the side.",
+          "heSha256": "041e52917490912eb3d1667bb6d15a11e43a6923335fab13b755c83b34d7da68",
+          "enSha256": "17cd20ef07c2ae3793d079669d0f8eed8e490bba3855d0c0d996f7a181d15bc7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ad41e79aa23247dfbdda28f335ff3d1c313fa9a849b30d33e5700b5185394727",
+      "proposedDraftSha256": "20752917860703069aa1cb42f7144c8301c34744423404d65fbf30c62f4a9fe0",
+      "textHash": "edad6388",
+      "reconstructedSourceSha256": "262b3acfe21d1834c02c33eb58d5d284039c19906707d77685e9c14dce301033",
+      "words": 528,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: ritual space, betrothal, study sequence, building renewal, separate exemptions and fear interpretations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שפתחה מלמעלה",
+          "proposedNote": "This is the initial reversed formulation; the Gemara immediately switches the entrance conditions.",
+          "heSha256": "ab473bf7981f4ec9248020ced5dd02de6aef613794984e6847308f29546dad9a",
+          "enSha256": "eaa0cfece53fd56ed155d32c4b9e28ac6fe860cdaeb99f6c62e601d6600cff8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "liability",
+          "heEvidence": "אינו לוקה",
+          "proposedNote": "Rabba distinguishes legal liability from mere betrothal, not the general permissibility of such a betrothal.",
+          "heSha256": "5355a4a254267364f13801caef1f9ebde7b102bf62cddc534c16e88a036fa000",
+          "enSha256": "25e745d5f0e6deb86c5064f980c745fc7b1811e132ae4f5e1a50520093fad2de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "time",
+          "heEvidence": "פעמים בשבוע",
+          "proposedNote": "Shavua here is a seven-year interval rather than a week.",
+          "heSha256": "8571bf9b62a1a6324961caa8596a02c7b137a80afc88eddb474d87af7e21cf80",
+          "enSha256": "4aef0fb7cfc668c8a183625e52738b71b3ba9f0ebc9c801c96e5f5396ce6daea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a5505b6f20a26456bee54522a3363944ea3385727a96f1d08028f82e8f7345bf",
+      "proposedDraftSha256": "cd27743447f7f2bc8aa4206277117af13398aa3bba2c15695b239bbf1bb0f965",
+      "textHash": "364b9cbb",
+      "reconstructedSourceSha256": "ec08aebe2f65bcd269bcc5f6faee6e50e02bcf4edf1681596e53b927b9804e9b",
+      "words": 477,
+      "rangeCount": 41,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs and colophon checked: fear and offense distinctions, wording reversal, classifications, chapter transition, court count and qualifications.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "spelling",
+          "heAnchor": "הלוים",
+          "before": "Levities",
+          "after": "Levites",
+          "heSha256": "d251f35e1d926423fdc7896b75ed7940a1af38e555c0d55ffcf257f2e997c7c1",
+          "enSha256": "efed2f65224dbd152998e15e7a3591919f6cbeed06bf559982c18bf56a08be7c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ושופטיך",
+          "before": "additional word “Elders”",
+          "after": "additional expression “your judges”",
+          "heSha256": "6e8109a60298e17f8ec3fe5995aff35ae29b34db9724ae3d9706afd4be22d1fe",
+          "enSha256": "e9d1aba69e1f18fbc29bf8302ed29e858c6f261cc891cec119135447653f449b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נפקא מינה לעוסק במצוה",
+          "proposedNote": "The explicit consequence of the historical classification dispute is a competing religious obligation, not a modern policy or instruction.",
+          "heSha256": "51004dd552ddd8cd6f475bd1911eaa2561ad134551f2f4868debad9640c27dfa",
+          "enSha256": "48008132ea55fa262bc43b4192784e61c2d477ef1c38deec4147812e43b2ba15",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 44b g215–g218",
+        "source": "הדרן עלך משוח מלחמה",
+        "translationDraft": "We shall return to you, chapter The priest anointed for war.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "7ed0b26c094b4abfc9ded297ef6eeba19c9642a71ae29f966bf719f513bec4c4"
+      }
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "03ef27e4d8c0c9fea3d45b265dfd8a83f8bf88d20ae35a6b4d8e070ed725b366",
+      "proposedDraftSha256": "1f2bcf5a5edf69a1b04e668c63514be182fd3d9837cdb557970a3c3b84a785d7",
+      "textHash": "4d52c044",
+      "reconstructedSourceSha256": "704f28ee0160ca6aef53b8b6973678c208189e0446195d56ce310882f3f20955",
+      "words": 619,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: court count, attendance, context of concealment, field derivations, sheaf dilemma and related measurement question.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "תניא כוותיה דרב יוסף",
+          "proposedNote": "The second report explicitly includes measurement and therefore supports Rav Yosef after Abaye challenged the first inference.",
+          "heSha256": "8be402fec8e9f1f87ee09f26698a50c56e3e7b8e0d469dd0d99776582c7d20c3",
+          "enSha256": "b16e80aab2fce18ecc7e878355076c80348e23907332e3267ced927a1346c73c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "source-reference",
+          "heAnchor": "באדמה פרט לטמון",
+          "before": "“in the field” it excludes a concealed corpse",
+          "after": "the expression “in the ground” excludes a concealed corpse",
+          "heSha256": "8c26dc22d5ad21b73209b1954c7cd3cc2f87e7d4b3f57d8189eb410f74b0c259",
+          "enSha256": "67a32282c2d8f4c51993d5a00d856b8475afba1722d3a73d63f4f56c295b9ea2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כיון דאחזיק ביה זכה ביה",
+          "proposedNote": "The proposed inference about the upper sheaf is subsequently rejected because prior acquisition can account for the rule.",
+          "heSha256": "cec77af7eb3e7f5542ef7cd37f4afabf1b00ad6e6db546754047f5c9cc0655d3",
+          "enSha256": "9bab9e23f0a3e5eef8ea0eab6d81aabdcd16f549e6cb9b5df6af5fdac8c5ca9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a764dfc3bddde9f140534c364cfb04e31b0f3f8c28337f249884c51133778901",
+      "proposedDraftSha256": "9091a23f76a58681ea9eb6c167a5670f231bd0169203f9c77dec6886029d59b7",
+      "textHash": "a3890709",
+      "reconstructedSourceSha256": "90f5cc69cc6e85a9e5cfb70d0714e765e03f63ba53ecb06b1fd4c9b32bdc3c64",
+      "words": 620,
+      "rangeCount": 37,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: sheaf inference, exclusions, eligible cities, equality and Jerusalem, burial vs measurement, ritual and declaration.",
+      "translationIssues": [
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "במת מצוה קנה מקומו קמיפלגי",
+          "before": "the question of whether a corpse with no one to bury it",
+          "after": "the application of the rule that a corpse with no one to bury it",
+          "heSha256": "dbb5143306cc647362dcda385f3ce5704ad2c7007c831abf2ee60c09e6fc0ba4",
+          "enSha256": "c493603d8b6d311bf027d2ab7765cb738d909d17bea4abd408d41c443fc1ed5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-medicine",
+          "heEvidence": "לענין יצירה",
+          "proposedNote": "The source rejects an equation between ancient accounts of embryonic formation and the location of life; neither is modern medical guidance.",
+          "heSha256": "94676f50f0879b04d9ac0b0949b13368890ae8dc910a21cedd64b08f53c96113",
+          "enSha256": "3a1ce17fe8ce158142d4318302456278d67ae22e5d4d0bc5969913a7e0309e18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "איתן כמשמעו קשה",
+          "before": "Eitan in this context means as the word generally indicates, powerful. The stream must have a forceful flow.",
+          "after": "Eitan here is explained as hard or firm, describing the valley.",
+          "heSha256": "7db253bfc6156593893254def659460cd1aafd7b425e9b7898996c1bd2c033a0",
+          "enSha256": "691378f23ecbbf9c93c2690c6b6da904f4dba2ce74e62a1f7cd1f91aa9e6a066",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
