@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5d6859e30fce0cfef0344f7803b639ce988d740172fad10be16c780239f9be54",
+      "proposedDraftSha256": "62045b8b51eb4a236cd8b9a9258353868d698259562aca4aef9d4b8b248a7c2b",
+      "textHash": "18fc786d",
+      "reconstructedSourceSha256": "93e1caafe415d46f1134befa5357dfa3d12e2be0dc90fbc8f3dea031d9fe530d",
+      "words": 535,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: seal continuation, drink definitions, cooked/diluted wine, competing evidence, safety objection, sleeping guard, household variants and souring.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יין מזוג אין בו משום גילוי",
+          "proposedNote": "This preliminary view is superseded by Rava’s later ruling in the passage.",
+          "heSha256": "0ae88f1604f26cb4ae58960d70b6f72a37f9a5342c5b5743c4fc6b5e703391d8",
+          "enSha256": "871e96dc95a19e69f7742aee06e5531b7f9afdb84daa1b6026d1c7a55e92fdfe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא היא",
+          "proposedNote": "The anonymous response rejects the proposed reliance on a sleeping guard, by day as well as by night.",
+          "heSha256": "213c766ca688d0990584bb163f9b23f1507cf22852a2e6a7e21b353a242749e9",
+          "enSha256": "ced197c4e643c83a58eedf9c0609c12c316c72f4f960bebf9fad45e67a4f5fb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלש יינות הן",
+          "proposedNote": "These beverage categories reflect historical beliefs about exposure; they do not determine present-day food safety.",
+          "heSha256": "a223f0d78a68db2d529ff45aaad3baff26737e44068629aeb65f56158eabe24a",
+          "enSha256": "1728c4dab044681c2668159a51fc9a6b0fe7ef411849c1912337768350a55422",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ac006ca25d1443f196934de91b1bbdd3992fcdf2ee848c15cf62519dfb49c19c",
+      "proposedDraftSha256": "0abe67b58816dd67826cab4f747900d61d152cd37345167f22985ae31402355d",
+      "textHash": "9c31ab5f",
+      "reconstructedSourceSha256": "4476db42d28cedce38256c7c8a4e537b487cd2e24e6ec4bd3ae3432247990361",
+      "words": 355,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: souring, cress and kutah customs, dripping, figs, ancient venom claims, exposure incidents, animals and wine classification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חיישינן משום גילוי",
+          "proposedNote": "The Nehardea sages explicitly maintain the exposure concern, not both prohibitions.",
+          "heSha256": "18ccfe56fd4a81bc0646a3952e70d1d643b226c61d2e65e31409a2cce6281240",
+          "enSha256": "82a5d74c7f4dded49ac9fc637e6f3a55c8581e68502ac88522719804ace3b7b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלשה מיני ארס הן",
+          "proposedNote": "The age and venom claims are ancient natural-history assertions, not reliable toxicology.",
+          "heSha256": "e799ad57550f4be6c4fce2cae85acd4a7f6dfcd43e0efa401b36e0ba1f244198",
+          "enSha256": "6e657ba2efca230cc8cf4de3720add6adf0ba2759994704cda5885c8ea66300c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "לשונרא",
+          "proposedNote": "The animal discussion distinguishes ownership and potential harm under historical assumptions; do not expose animals to contaminated water.",
+          "heSha256": "59e8afbe13ab043578d8b63a8fd13ffb730988e423f17e4dce42a5df3ee1442f",
+          "enSha256": "4532f983ca7e6dc643f549356cef6052530ba339a944d664f58a1f94a45bd6b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f571c694c32aca01c99af9da082a576a2c64edfc09976e1380e58422b4c5c76",
+      "proposedDraftSha256": "c93d55f422b794f271cb57f81d3b1dfcb6f0afd58ca9b5215f510ec748bff759",
+      "textHash": "fc55ce34",
+      "reconstructedSourceSha256": "6557363b049da3c1c6643e919d4e41a9628ab06ac5020622b25e6512f83a4e38",
+      "words": 342,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: wine classes, custody objection, bar Kappara, three transmissions, one/two seals, locality and open/sealed barrels.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שייחד לו קרן זוית",
+          "proposedNote": "The actual phrase specifies an assigned corner; exclusive access is explanatory detail.",
+          "heSha256": "8b8e27310aef835e4983f4ecdf3a278eeec7c0516bec696871152b676bd235f4",
+          "enSha256": "3d80c3bb4e1cf2354508d3d69cb38760bf9f6ccd80f912ed1eb0b6cbe4559eef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא כרבי אליעזר הא כרבנן",
+          "proposedNote": "In the first report the two amoraim adopt different tannaitic positions, rather than disputing their interpretation.",
+          "heSha256": "656e5239234d6acd2e6d6aae8b2575828d0db786e5c6cb94159439731ffda3f8",
+          "enSha256": "6f8bf9cdab2c46347ce65ad9978cd7f1212e38a3aa5bfd8db96ec1179b9cdc2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ותרוייהו כרבנן",
+          "proposedNote": "In the alternate account both adopt the Rabbis, disagreeing about whether the restriction extends to two seals.",
+          "heSha256": "8d6dbd608f38cc4648675375bce0121fcd1110cd21524b5b1c08510c6450fafa",
+          "enSha256": "6b663b27bdbe02128e71bfdb1b0387bd8770e0ba843acf7fa08b231ce3b1b779",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9ec46c1efab54f7658ddb754c41e8a21d80453e91db4b2ba7a260242a62f13c0",
+      "proposedDraftSha256": "dacfcf05849127e6d85ff30b6c5cdee048a9fabcf107a28421620e46354781db",
+      "textHash": "816372fc",
+      "reconstructedSourceSha256": "9454173119465255c7d188b970b4631a3768a5841be9013daebfc257e6756fb8",
+      "words": 260,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: sealed shipment, winepresses, beer rationale, aged/new decree, personal practices, weak constitution and ancient venom beliefs.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין מניחו ליישן",
+          "proposedNote": "The aging claim is part of the ancient exposure rationale; spoilage and aging are not reliable tests for venom or safety.",
+          "heSha256": "535d2b5064a7bcb1044316fed3eda3e45dd77d64500aa4a3a6316f099f5e3e2b",
+          "enSha256": "5e3b50d7545cc355b7abbfcf9bb4b895d7369f7e32e1cbdf06b352b7e533a174",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הרחקה יתירתא",
+          "proposedNote": "Rav Ahai’s additional precaution is described as greater distance than Rav Pappa’s practice.",
+          "heSha256": "4fe11b3fc8fc924c280d0e5654fa6db88e311cd57a09b8e1765d62ce6c737c77",
+          "enSha256": "bdc6f63e601e5abb82fc6edbd1f3f9574df86e7bc60cd1c84b785d15d07b1d27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מרורא דכשותא",
+          "proposedNote": "The claim about beer bitterness and venom reflects ancient beliefs, not modern toxicology. Do not consume possibly contaminated beverages.",
+          "heSha256": "5f1f296ae5b1c8c09aaf46942fa8f81f6ba6b8df2481a52c65829badab07aa56",
+          "enSha256": "52cab66aa2d3921320795f3d7f31c9679c97439538e55e47afbae48f92d492f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8298a2bcd501dc2163ce800946637fce1802289bc78d687e7e63328e6b51cdcb",
+      "proposedDraftSha256": "902fcc146d7fe4647eda20b2214a3166d850fa23f1e2e201a5774564705a6b14",
+      "textHash": "97c26fa6",
+      "reconstructedSourceSha256": "e32521ac3fb42eae12bc65b26f462f8afca98ac08c222d6e7fc5a8e45cd7c7ae",
+      "words": 264,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: vinegar admixture, Hadrianic earthenware, indirect benefit, jugs and wineskins, divergent testimony and marked hides.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "דורדיא דיין נסך",
+          "proposedNote": "The term can denote wine lees or sediment rather than an isolated modern yeast culture.",
+          "heSha256": "6f02d9cc92ec8dbd4e9e62afafbfc250c23c2e5e51ed1f37f9b8cc5a7fc6397d",
+          "enSha256": "87f881cf7281bbb4efba918a0be49cf9430407a3d6606a21b3eb24656096a62a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אסר וחד שרי",
+          "proposedNote": "The text adopts the stricter position without assigning it by name.",
+          "heSha256": "384d5d7a31233913b9a2e3867c5a4696b4ae8858eaeebe01b61cd37cd4493d58",
+          "enSha256": "11cfd1c0e08a31a9502731307db2ad87f6d7fd2922d5d1e842c26ab529147d1b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "גודא לחוד וגודע לחוד",
+          "proposedNote": "The alternative resolution distinguishes two names ending in different Hebrew letters; transliteration alone obscures this.",
+          "heSha256": "60952ec4ba92cd8f0fc3208b8d61c38f2d9c5a7527d96594be0082109cd59ccf",
+          "enSha256": "eb2bc100352473d7489c8673be5f8531d50b16c573380d5f415809262e8eb10b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60a88ace328b0ddc3bec7a236dcd261647c75b004767895d7f0a33973aff6636",
+      "proposedDraftSha256": "33458dab5c1067388f3e95f88a703f6fd1d54826c70e7dab362d51d22bac651b",
+      "textHash": "eea19599",
+      "reconstructedSourceSha256": "d1504fe633857e28366d313288938e9110c4fea99e8e9e264b9f82536950f851",
+      "words": 168,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: salting and hides, named ruling, learning, meat and offerings, ritual impurity and outward/returning trade.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הלכה מכלל דפליגי",
+          "proposedNote": "Abaye raises a question rather than establishing either consensus or disagreement conclusively.",
+          "heSha256": "12ca4b3ccae34d74544703c6486e7bd908f880167a4edc7eaba18cfac5c4c304",
+          "enSha256": "8c6fd4f91a6761bf682df9b500887d84aacd4086cae9c2a10ad31bd1291bcbaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מטמא באהל",
+          "proposedNote": "The quoted derivation explicitly concerns impurity under a common shelter; the application to benefit is contextual inference.",
+          "heSha256": "7130083e3b78430500b6c2189b8fe350b06392e8422b5d94dd94df5254aacadf",
+          "enSha256": "f26e585bc59f14f7a84bd52679ff872ebb7a8d5d2b0aaa72641300b5f07457c0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דלמא הדר ביה",
+          "proposedNote": "The outward allowance in this particular case is predicated on possible reconsideration; the returning case is explained on 33a.",
+          "heSha256": "50847fff9664a570729f320926ceecf054859a077d8c7871ac7850d2eacae413",
+          "enSha256": "f8120304c94beb84f9810583e6affed02307548a7059469bc3b9c477684203dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "18daea70e64399e748b784a0afde00601403687b4b54d9243dcea56355cf77d9",
+      "proposedDraftSha256": "925648122f9857776e4364ad9a5ded9707757a23ae14ce187f55a63c6c68727a",
+      "textHash": "9f468718",
+      "reconstructedSourceSha256": "b9895563b67bfd5edbb030a41f018e11ec7c087dc79b6e442dc887bc70043dcb",
+      "words": 346,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: travel direction, fair versus ritual festival, group travel, two preparation readings, rejected salt analogy, vessels and brine.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמי עבודת כוכבים איכא בהדיה",
+          "proposedNote": "This is the passage’s proposed concern about proceeds in a particular fair, not an established fact about a trader.",
+          "heSha256": "7b9ea64be98a0e7bf9c33f06d4ade2ffc67c9caf1ea3a7c04b0560c060bb0dd9",
+          "enSha256": "0c78a73d45ddbbf55830725111a41ed1b85dfba9a2279c1159c73c98278528b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אחד שלנו ואחד שלהם",
+          "proposedNote": "The restriction to Jewish-owned containers is overturned, as is the later proposed restriction to wineskins.",
+          "heSha256": "63f43c574de4f33817f0fe8e16d19abcd20d3bffca8bdd00e404be532460914c",
+          "enSha256": "b21051b284ace4557fc36ceccfbdfadae77fe7f3b5e2fe278997d8adf7e77227",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "קנקנים של עובדי כוכבים",
+          "before": "With regard to wineskins of gentiles",
+          "after": "With regard to jugs belonging to gentiles",
+          "heSha256": "dd07c01df3ef7b826901424137d5090136c9a9e26fa410d04d5c7677a9d910c5",
+          "enSha256": "07067408d2ecd09880723da7f7e7ac8640c8bd28cd2ca6a46d57e848fcc0f6c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "14035c75606126a99eea80500e041c86e9e2816d1f26508e0f18150366125c3b",
+      "proposedDraftSha256": "8ce367b089373ea8f6de6790dbe99ca8cc999a4dbf56986982cf1ee4ac20da19",
+      "textHash": "4c1f7ad5",
+      "reconstructedSourceSha256": "423ce394ef759089a93854719dd40ca66fb17388ec02297af033db1015526cbe",
+      "words": 348,
+      "rangeCount": 33,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: brine initially, furnace, internal treatment dispute, beer, damaged vessels, natron, absorption, cups, glaze and Passover.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "הלוקח קנקנים",
+          "before": "fish stew in the wineskins",
+          "after": "fish stew in the jugs",
+          "heSha256": "b6e9140c78a5c01a59644476f04460c75c8198e6ea29ad39387d75e5522f6297",
+          "enSha256": "24637a929139b117043a8d62acb48a42d38d6898f198afcb6ec571dd8ce83687",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "והלכתא כמאן דאסר",
+          "proposedNote": "The stringent outcome is reported without assigning either named sage to it.",
+          "heSha256": "cf1a2afaab69306d84ba88c70c9dd08947b0a3ff376c2896254f2b61a40f214b",
+          "enSha256": "116b71f2e34aec361c5054700c53f78e57c559dc21383256b6269c714018c53e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי שנא מחמץ בפסח",
+          "proposedNote": "The passage distinguishes the wine case from Passover absorption; the last narrow question still awaits the answer on 34a.",
+          "heSha256": "64ef63e88106467cd0fb7d01886e5e39df98bc16495a69a400b39f52aacf5d6b",
+          "enSha256": "f8226266d29f0f7d7912b9ccee81c92e4cca87fffe548f49e572209e6b4a526c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
