@@ -1,0 +1,413 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "214f0a7faa0ec3dfccf44a04fee8789d234f70e8cb04ef1d725f3810a1342631",
+      "proposedDraftSha256": "1a190d120b295932466ed0ca7037d44df60c585dcfe15bd529750f73324ef9b9",
+      "textHash": "d6c3c66d",
+      "reconstructedSourceSha256": "fcc91c87c35c7af0b40ebfe99b5110a88755f127fecb5a4a108bc8614b783236",
+      "words": 329,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Rabbi Yonatan, agency without share, minors, tribal allocation, stewardship and court appraisal.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל ישראל יוצאים בפסח אחד",
+          "proposedNote": "This is Rabbi Yonatan’s exposition, not an unqualified practical ruling about all aspects of the Paschal meal.",
+          "heSha256": "5db4dce2e10af1149144e2efe0f4afe2a84ec69af289dfe66f500cfab025f471",
+          "enSha256": "4583e59f8e6215e62114fe832e47f9be496c3fd1f36e219e875bd317b64112c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היכא דלא שייך",
+          "proposedNote": "The second verse is redirected to a case where the representative has no share; the next challenge tests whether the text is actually redundant.",
+          "heSha256": "d0bf35ad07079c1e2b39bc2c8b3ccd17aa3148295563b25a389a389ecd63b98d",
+          "enSha256": "acd14e773036435996a1d762b7fe8d67f6ac390df1a26745dbccc33bbd83ae9f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "זכות היא",
+          "proposedNote": "The suggested identification with purely beneficial acquisition is rejected because the allotment may not suit all recipients.",
+          "heSha256": "8e1de1f3f9b51cd72fa69a8cc9a9d5706d1ba67c3bbba16ee280002e5ed1dba4",
+          "enSha256": "f5a616a7daa36d973005a14e012e551029fb3f7cd088f2fd403ce9956a733c14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "18787cd247ea6bec8e089a12b3253202ee56b52ac1defdd894f1ddaa09b29a1c",
+      "proposedDraftSha256": "5f3ecaae4a88270c7452b9f37381288151323da7fafb770a83a7c7af1e58e39b",
+      "textHash": "00da90da",
+      "reconstructedSourceSha256": "8dea63d978701f6b54b84a7d1349bbf91d08f2cbbba787d3e43d9a444063c114",
+      "words": 323,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: appraisal, inheritance division, agency limits, fire liability, consecrated property and bailee dispute.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "אין אונאה לקרקעות",
+          "before": "there is no fraud with regard to land",
+          "after": "The particular price-discrepancy remedy of onaah does not apply to land valuation; the text separately addresses errors in measurement.",
+          "heSha256": "7beb81ee0b7712664f00441cfd840fcc5be79ec4409f959a38aeee233d0f5788",
+          "enSha256": "eafa944ceeeff64af276aa24e9140ced446911c041ed5d0223b5b614c29b5219",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין שליח לדבר עבירה",
+          "before": "bears no responsibility",
+          "after": "The general agency rule does not transfer the direct liability for another person’s transgression in this case. The separate question of accountability before Heaven is discussed on 43a.",
+          "heSha256": "bad8a35cfde322bd76f39bf0eaee3b10c9f10cb6b10fb4e24e669769f8a763a9",
+          "enSha256": "0089c1505d2195a6915de8d310aaa3234d7b528fa29cf87d64858d08613b4bb7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לחייב על המחשבה כמעשה",
+          "proposedNote": "This is the specific dispute about misappropriating a deposit, not a claim of general liability for thoughts.",
+          "heSha256": "5a66c9702b37378e3094bb62c74a0751c3970c40ef2d948bdb8f917d58f9dd25",
+          "enSha256": "09a33c34edd00840e550d731a6a27871d0705da00f45fc4a3a3a0448bc6b3c59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc79c227fabdc442417a6e252ef30149a9791e6f0b908447454d4b67c155f225",
+      "proposedDraftSha256": "1c5b5811fc591406f8c685d86494909a26b3779f77d9fc3ceab263a2c7a0703c",
+      "textHash": "cafe5979",
+      "reconstructedSourceSha256": "49ac817c807dcc7146d76ad41a842f6371c97018e4ba4bb65291ed9f49a96434",
+      "words": 482,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: paired exceptional statutes, outside offerings, Shammai/Haggai and alternate readings, personal benefit, agency as witness and variants.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואיבעית אימא",
+          "proposedNote": "The explanations of Shammai’s view are alternatives, not cumulative assertions of a single position.",
+          "heSha256": "0893919f97508bbfd843245519ffc5ba3375481f2171d063bbf96799834388d8",
+          "enSha256": "19ea174de427c9f90e9857494d1c9716a7e3d58be3490247df4e4416cbffcf4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מורד במלכות הוה",
+          "proposedNote": "This is a case-specific interpretation of the biblical account attributed to the opposing tanna, not a general claim excusing violence.",
+          "heSha256": "2a7fb5160bd4b9fe584d905753aeac937312efec2b817dfc4db2bef06e26ad2f",
+          "enSha256": "9ec626efa2ba9e25cefbf82a858d9239392a5e0feae1e98d5c20ef30f82b781f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זה נהנה וזה מתחייב",
+          "proposedNote": "The distinction concerns direct personal benefit and formal liability under the stated legal discussion, not permission or moral responsibility.",
+          "heSha256": "fa4414c68e834fa5aef40223a7cbcd0587578538ea944e2ae931cf347f65d65f",
+          "enSha256": "27e918f201662b7ca9fcc5beb375450f3ff470839f10112895f97bcb4d23b5f1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7bce74a3e0aeec3da0ff246526bbbc619d7f828bd31c89c825b45fdf6321ad85",
+      "proposedDraftSha256": "cfaa8c9458223220fb42de3e19ef4c025c9b39347681bc0cc42a5af73359aeee",
+      "textHash": "ff6e7b2c",
+      "reconstructedSourceSha256": "c6a54704bdb07f2d9755124b49bdc6d5f5375fd5a67d8be03d21cbc0cf2a6dd8",
+      "words": 181,
+      "rangeCount": 13,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: financial testimony, oaths, adolescent divorce reception, Rabbi Yohanan/Reish Lakish and first rationale.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "contradiction",
+          "heAnchor": "אלא אביה מקבל את גיטה",
+          "before": "her father cannot receive her bill of divorce",
+          "after": "Rabbi Yehuda rejects concurrent receiving capacities and rules in this case that only the father receives the document; he does not offer the conditional alternative that her independent capacity eliminates his.",
+          "heSha256": "3f8a66bfce8a592ccbb18d9312334034e03e867e0d106e030b9578d25ac879fa",
+          "enSha256": "2a1a71b848d23e7bc87bbca6ef157ba1c4812bf3dfb9a1e678946f2ae18d6798",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "procedure",
+          "heEvidence": "שבועת היסת",
+          "proposedNote": "The later rabbinic oath alters the agents’ financial interest in their testimony, leading to separate oaths rather than acceptance of their testimony as neutral.",
+          "heSha256": "5dbda6cf6dff8ba61cc1446198c74974eecf49a1348492da48275792cf2f22a3",
+          "enSha256": "ddcb23ac7744b92d47d24575ea87b2573b1565f8b2464aa77a56adf5779046a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מכנסת עצמה לרשות אביה",
+          "proposedNote": "This initial explanation is challenged by maamar and revised on 44a.",
+          "heSha256": "48a35d44f75d2d1ecb44ecc0d577e1891763fd314c8cd5fb5b0faca2295f49f5",
+          "enSha256": "9d9c523169a0f9233baa4d60d527e6a248dee938d72d1670df0af5e90a17ab74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "74c4abf46ec5276f7bb4476522968102d5b603a0f96ba82c00f00ec1703c57f9",
+      "proposedDraftSha256": "12306cf30db700e7bc3024620568bfcbd778be020c5f20806e5dff9cead22f1a",
+      "textHash": "6245e553",
+      "reconstructedSourceSha256": "e57d8e89372390a881761f7f2818a0dc9ec1ac12f7043ea61bd6ac51dab3df9e",
+      "words": 424,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: maamar and the bond, Rabbi Yehuda’s view and agency, individual formula, four oath positions, reported academy discussion.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא מדעתה",
+          "proposedNote": "The ancient legal dispute concerns whether an act takes formal effect, not whether coercion is permitted or acceptable; the Rabbis reject effect without consent.",
+          "heSha256": "618d284bfad973d4fd01b0dd5716d73e8a212f91dedc4391d02431a0755e5ef0",
+          "enSha256": "58735895865679c52964b53db3d9e86baf48f3766ebfcda1dd08b2c84f10ed8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ביאה דיבמה",
+          "proposedNote": "The analogy is an ancient legal argument about status, not an endorsement of nonconsensual sexual activity.",
+          "heSha256": "b03a4d43554c49ba12be9af82d0639e11b6781ef276c5280b547a8733b926707",
+          "enSha256": "5e55880bcf4c47aa4fd3ab0df047111969d1b5b3b4332cad66698f10b0107bd9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רבי אבין סתם",
+          "proposedNote": "The name is intentionally left unidentified to avoid a spurious contradiction with rulings attributed to a particular Rabbi Avin.",
+          "heSha256": "a575a70d52a0af42f429210d0f6348af92f18b2ae6846281e32aa5b15272650a",
+          "enSha256": "9f26f453d077e3b8004e04b6e07f58b5184f8bef9f6b550511fdebf69b6dc077",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2e4183d8c6949a6dd571e1ac3d72c646816fbdd99595b88ef5f8abd9abaf63ff",
+      "proposedDraftSha256": "852c61b32a4e5e93b82db9b153912070de14633a219d044f5161ff7c466482dd",
+      "textHash": "66ab0477",
+      "reconstructedSourceSha256": "c1395d54f203eb80e92ebd465869cceab608dd699da63e20b182a7c2e7c474a1",
+      "words": 362,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: hand and courtyard, agent status, divorce reception, uncertain minor betrothal, exchanged attributions, Ulla variants, Yevamot objection and maidservant dispute.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "מאן דמתני הא לא מתני הא",
+          "proposedNote": "The first report separates the transmitted statements rather than explicitly answering yes to the prior-arrangement question; the second wording gives the broad rule.",
+          "heSha256": "057a83237d1c399c06ce2ee0615baa7b2934c968f095ec3ea07cd0ecbb4856f9",
+          "enSha256": "b713f7725ca5bae06f92cc9bb7243838543802ea7361893677527a28cbf03822",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא נתרצה האב",
+          "proposedNote": "The double requirement reflects uncertainty in the historical legal framework; no conclusion about actual consent is drawn.",
+          "heSha256": "ecb11732104d72edbce1d6e8ee3d35f4568011abe539dc858ba80229971ce722",
+          "enSha256": "8249a31bd11e3567498ca97efc83b2393e1e84cef59a8d841e1c3a786230c7bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעשה יתומה בחיי האב",
+          "proposedNote": "The analogy means a particular legal status despite the father being alive, not literal orphanhood or general advice about minors’ marriage.",
+          "heSha256": "e61202ab82e5aba7868cb9f002cd78834207e0e900ee27ac8d1844a95b41b0b9",
+          "enSha256": "d80af626df28c676afdd1c0bad87d0a3056fcc38ccc11dd5eca8b922cef6b523",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae45a02250e766efb4acd0965ea86d7cadb87e2a55506a92f8b72044bcd5e25f",
+      "proposedDraftSha256": "950bb5c0a86b8e2b16544f43bd113d7a2b18ccf2138771358c5a8cb6e8ef2eea",
+      "textHash": "fb2f7553",
+      "reconstructedSourceSha256": "e761ec2b99685f3741375100c5f6678cd5d1f34afa3bf9645ee67f1c9431b300",
+      "words": 185,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: designation, maamar versus bond, precautionary requirements and the final story.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מוכרה אלמנה",
+          "proposedNote": "The baraita addresses an ancient institution of servitude and the priestly marriage-status categories. It is not an endorsement or modern legal guidance.",
+          "heSha256": "1dedf79fac7472946df365885f91139ff87f35d59ab82e098eae64bfaff0d33d",
+          "enSha256": "3a6170788ab866d51b2f53c49cc9cc35266d23c1ce3326fcd2dda84bb7a88339",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "בקידושי ראשון",
+          "proposedNote": "The first and second men have separate uncertainties; divorce concerns the second betrothal and halitza concerns the first bond.",
+          "heSha256": "8b6efe70a1f90167b187e9163cf6f819bd3ba19a4636bb7d8e1cd3d2728a5fe4",
+          "enSha256": "36251dc216f519c27f16705cba306492ad5dea86ff982b52d148ef3b3a70bf01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "אפילו למאן דאמר",
+          "proposedNote": "Ravina’s comparison is incomplete until the beginning of 45b.",
+          "heSha256": "8be5472ab95c49130f7be1c7d4370c4f0b914d0a5df1c929d17c8182edcaac21",
+          "enSha256": "f7722e1d36babf42402612abba9b0d09fdd6238658ea246fed381c5163f208ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bfe2e3ca0f52f83deb45d9095cc7c11152e9833205f63d5d32a013a0ec668531",
+      "proposedDraftSha256": "24c797781eeeec992ae6756bf37761858fcd6bd5a715cb79c4ebd067916fd295",
+      "textHash": "e9093025",
+      "reconstructedSourceSha256": "1dc909d85d9cbe9e8e1157f0712e174ad83645642e8da4dd610bcf1020b6df60",
+      "words": 296,
+      "rangeCount": 32,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: father representing son, dignity and uncertainty, two presumptions, teruma and inheritance, disputed paternal silence.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלא סבר להא דרב ושמואל",
+          "proposedNote": "Rabba bar Shimi is reminding Ravina of his own stated disagreement, not introducing a new independent ruling.",
+          "heSha256": "39a39cd4b8feac89b90687e7cd832bd6ae90959ed68aebef4692e0caeba19c1c",
+          "enSha256": "aec33d1021072c19c50802b5b4449d14ec99d916483e42a5a6bcacf2b4c4768b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ועמדה ונישאת",
+          "proposedNote": "The possible objection concerns the later marriage; the earlier betrothal received the father’s consent in this case.",
+          "heSha256": "629f7f156b8eaf61de21dd15b7c6b1559a87398296761300a6bef26d4e387e03",
+          "enSha256": "749f967113df31186b5357d0580692ba53079718b8b23f7145296a94eabe6b6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא דרב הונא",
+          "proposedNote": "Ulla’s comparison attacks Rav Huna’s apparent inconsistency and does not settle the question on this side.",
+          "heSha256": "002f9046c072c4e01597141ef30516f771dbe133aadf021fffac0709c57378c7",
+          "enSha256": "b00ea4dc2f59a2a3c2642f40ad59ef4f5351d2eb3489cd8875c5768d4eb09049",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
