@@ -1,0 +1,411 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "501472058cd80a9835bae9001e71451852832a5f2e1e8afa7dd8a4dd43423a20",
+      "proposedDraftSha256": "8c10597de30107c4cb73d5973a651d87063287bab23c03994c1ea2bf0e5931d4",
+      "textHash": "591639b9",
+      "reconstructedSourceSha256": "ad04181800512e609299e732f46f30e3dce8f16eb75324ce1aa71896ddbf5db2",
+      "words": 190,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eight pairs, disjunctive challenge, alternative whole-act interpretation, Rabbi Eliezer disagreement, Rava and Rav Ashi alternative scenarios.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כגון שפיגל בשחיטה",
+          "proposedNote": "Replacement animal context is explanatory expansion, not explicit in this line.",
+          "heSha256": "edcf9af8e07111245cfcdb464948ac8949c5ffe242f32e9543a6547fc8eb52c9",
+          "enSha256": "ea39c2944e6505e01366493494135b44169edc336ba6b3f06a6dec1ab33a5f9d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ושתק בשניה",
+          "proposedNote": "Rava proposes a silent middle stage, which Rav Ashi rejects for lack of textual support.",
+          "heSha256": "936d55eb994542521ef71fc7a69b8341c5afdc455e6390c9b85c8f3f9c22572e",
+          "enSha256": "c6d2ccbac5ce7c81b1a38eeb52362121fca198b9b2e3188869333060a376eadf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בָּרִאשׁוֹנָה וּבַשְּׁנִיָּה וּבַשְּׁלִישִׁית",
+          "proposedNote": "The interpretation is not final; the next side leaves a difficulty from the disjunctive language.",
+          "heSha256": "e3edc9850a5b377373dc7b7dcae9044d97861cac1e9de72bc3da4390e8cbcb2e",
+          "enSha256": "cb87fe2c2a5ca38aedea344101fa8565b76b0e1ed65b7a2867927a028a13f0b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "0f0c262a9975a7d97c67485e489ca2c055c1124f3083f1d74073dd992d5e0808",
+      "proposedDraftSha256": "ff9d137629c62e6e719d9517d31d99eedb5385a2f0adfc87e06cb26aff6e2f28",
+      "textHash": "a101bf26",
+      "reconstructedSourceSha256": "f43af87610ec29565d52ffe91780ce9c4d156a3dcafcbc5fd02faa776355b75b",
+      "words": 190,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twelve pairs: continuing objection, two different answers to completion requirement, count differences, independent objection from meal-offering baraita and unresolved difficulty.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בין בין",
+          "proposedNote": "Unresolved objection to Rav Ashi, not a successful resolution.",
+          "heSha256": "4993f6ff41f8c13446a8949dfc6d91dc754b3de9a26a4b4caa1a6907fc64e435",
+          "enSha256": "67c84c2902c562664805a0bb7536ddec847907068ac20dd9ec06d43a6d53934e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לפיגולו מרצה",
+          "proposedNote": "Acceptance specifically for the legal classification, not ordinary validity of the offering.",
+          "heSha256": "a66265a55c3a5d3d7b7dcb0c906759e49933b079dc3798b1ac2779e3e234a67f",
+          "enSha256": "a0ae0ed99555bf0db2cd7784a9b05f7696ef38acb0a9582dfe79b1f257e21756",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין בו כרת עד שיפגל בכל המתיר",
+          "proposedNote": "Ancient ritual liability discussion; not contemporary advice about punishment.",
+          "heSha256": "bc2e029d5d77c8a8fdffb47648a48ad39bed30fe451454edea678a81a2f17c01",
+          "enSha256": "88b45ffc5b29ea7dcc0fd6f463b650741f7eca15aff6b1528212d063bf7819f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3f8e6d59b7a15c575d406016d71b44be210aa2cfdcd611b924ad06fbe2790636",
+      "proposedDraftSha256": "6e6168a8092d00d1ca2594f8044e44106b69769959d5e62917e5ca807e6101d7",
+      "textHash": "0e7c2dec",
+      "reconstructedSourceSha256": "1c600e50dab0aa8b0ad79f032bd3717c8fbc2df216fc0907baa40351acd02a71",
+      "words": 224,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Nine pairs: completion of Mishnah and competing views, Ulla limited acceptance, three redundancy challenges and partial-fire qualification.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לוג שמן של מצורע",
+          "proposedNote": "Tzaraat-related biblical ritual, not a diagnosis of modern leprosy.",
+          "heSha256": "ac6554672525d34eee36ffa4fc5bf4d69c666a1b4964bef532052f5a0ed322a6",
+          "enSha256": "9c630726f9b8117f14c56a047be6aa96dd323af4b61e2c6c5855fecacd230117",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אם אינו מתקבל",
+          "proposedNote": "This limited acceptance relates to legal classification, and need not remove all disqualification.",
+          "heSha256": "1d214678f564357c7c4555fb2a0cfa8ef914f8c87c736d072782e314786da150",
+          "enSha256": "183b4f6ffa0cb6307631745a0e31b1a898dee1636b6b2e22ef77df3901aa1fc1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמשלה בהן האור",
+          "proposedNote": "The narrowly qualified rule is tested against Ulla’s earlier formulation, not an unrestricted principle.",
+          "heSha256": "0fd5de095f0438c29fadfc2559bb0b15ba063aa0733fa79a9a084eb45d428417",
+          "enSha256": "234ed1077133afe362dc6b54c032c98f381a387c0a162990afc2070f6cb6dff0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d10aa68ea4212e08792d2c272bb51a6ebdf8f54097ae241771991cf0563ff012",
+      "proposedDraftSha256": "b717ddddc934d8d71135b336bafba44829e1355b24791cfc2ecba15f74578b60",
+      "textHash": "69a2d280",
+      "reconstructedSourceSha256": "54380b30df8cf28b75378236ae93b337da25943bc373d649a46d58bf1e40834b",
+      "words": 368,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: Ulla extension to the handful, objections and alternative interpretations, bodily impurity verse, grammatical reasoning and ambiguous baraita carried over.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פקע איסור מהן",
+          "proposedNote": "This is an ancient sacrificial legal classification, not a claim that fire makes food safe.",
+          "heSha256": "fb7017f1c09cd38b3cc9dd6b3f8fb342319038b22dbc71e23f3478f067e968b7",
+          "enSha256": "49c81cac9abe6d35e798eaa6f61b17334ab71c40a00c55238a03e042ba1b8a5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "טומאתו (עליו) [בו]",
+          "proposedNote": "Preserve the alternative prepositions. The shared word underlying the comparison is his impurity.",
+          "heSha256": "b386ca9f5c109fb2b4a6bf96495f1d022588c20695c3617955d3f2fa410c3108",
+          "enSha256": "eb751e682a3f1a87e0a1bdb6779b7ad199003bfc84450ac5be533f2d57ba9ed8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קלות וחמורות",
+          "proposedNote": "The baraita is initially obscure; distinguish actual conclusions from successive challenged explanations.",
+          "heSha256": "96c90ff29a20bf011476e6f8a3a8de2b5d3eeaef51688a33220ba12301077d69",
+          "enSha256": "e0ae55527d7568f99057bfc070f496c1bea697513bbddeb6b054bcc6a92945d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ce59ee08558b13f93fb3d6379fff546e3e2666d5c3d9fc2de114a58ddbea7776",
+      "proposedDraftSha256": "a3746613cd9b9d5240b05f3f2341118565efe07e23a9f6bcbe3811673c540e23",
+      "textHash": "8850a3d3",
+      "reconstructedSourceSha256": "94a53f31b9ec88c1b44e78124db208e65fd27f4cc572d3709075ff7da0503013",
+      "words": 461,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twenty-two pairs: Ze’eiri resolution, piggul inclusion and exclusions, general-specific-general reasoning, two inconsistent clauses in baraita and proposed attribution.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ומדקלות על החמורות",
+          "proposedNote": "The hypothesis derives from crossed severity categories rather than merely repeating the single-axis inference rejected above.",
+          "heSha256": "bacb9839f087e5eed3c72bf0e30f75818fd2b5c8ed78ac03a8f80fa8162fac99",
+          "enSha256": "85fed2cb4ab540f2395a530e220058ed11020b4ed99540257ba8dc68ddf97e0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הטל פרט ביניהם",
+          "proposedNote": "The interpretive reordering is a stated rule of textual analysis, not an alteration of the biblical text.",
+          "heSha256": "78ba147aeb5d8b9dcb6c23eb722ee7a7c3befed969955ff82deb07afb615d679",
+          "enSha256": "afb92c75d8db4db4000127f413e237d38366563d3cb93eebcdf4ef50fa1e43ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מתנותיו מפגלי ליה",
+          "proposedNote": "Rav Yosef’s inference is explicitly challenged and superseded by alternative explanations on the next side.",
+          "heSha256": "8a77110eb2f205a1320bb140ebc7692f89d4139a853f031d8e92ee4e9a1e3977",
+          "enSha256": "6baae3f91d1d3cfef3654ca472010172c26f25f798e2fe4d3240f0a708e103cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f1c478e1a03cab951370d73246e22eaf5441e74d64c38ef16872fd49ae4a1fe",
+      "proposedDraftSha256": "09ae2d4fc7d2ab41866bc63ee783747a267b7e8fdb837e4c868d0f615ddaff2c",
+      "textHash": "46015133",
+      "reconstructedSourceSha256": "1d4009764aca877df3ac8a31223f6db5f5e9216075b2b3287f7a4f6c7932774c",
+      "words": 348,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: rejection of oil-placements inference, preservation versus deletion, confirmed witness wrong offering and added skin, Levi priestly-gift derivations, outside/inside distinction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "wrong-offering",
+          "heAnchor": "חטאת העוף דמה מתיר את בשרה לכהנים",
+          "before": "With regard to the bird burnt offering, its blood renders its meat and its skin permitted to be eaten by the priests. The Gemara asks: From where is this matter, that the meat of a bird burnt offering is eaten by the priests, derived?",
+          "after": "The Mishnah states that the bird sin offering’s blood permits its flesh to the priests. The Gemara asks for the textual basis of that entitlement.",
+          "heSha256": "4b78b04a642c36171e491eb62c0480baf81021f3d89c65fd4ee3a750c65db106",
+          "enSha256": "8e5a87e6cc1cd731f318da6c5f2b20c22d387d1981d5f96186444f7ab8479bba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם לא תסמי",
+          "proposedNote": "Abaye preserves the received wording instead of adopting Rabbi Yirmeya’s proposed deletion.",
+          "heSha256": "389d54d60bdd0b0d487adbb466271fbefba4e7ee7638b0b9bee02fe1594a3ebd",
+          "enSha256": "31b462855d19d564da144a08e4125101621c92365e382df6f1e6f1ab605d79cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פיגל בדבר הנעשה בחוץ",
+          "proposedNote": "Ancient sacrificial categories; not a present-day ritual procedure.",
+          "heSha256": "5d26095bbd992ece31db62bed81ce86a91a0324382aa21a4fc40eea8e7978983",
+          "enSha256": "8e3f3485ad7e3a0dd3461e3dc47c0317b5a9d263b3b604f6c2c62837b47641c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "629813a835875d439621676ad03fee8bf558bdac4051d2126126dc782e0f751b",
+      "proposedDraftSha256": "a9fd0e9404bf16e0e5f3a6d55806c48d83ae8cc112a0590af65b2387ac948086",
+      "textHash": "c047ec2e",
+      "reconstructedSourceSha256": "94dbaae410c9ed51ae0de1d87fa45aa2a757e20f77f39ea9514c8d97312852a9",
+      "words": 275,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: Rava/Abaye methodological exchange, Mishnah disagreement, derivations for ancient offerings, chained analogy objection and alternative, intrinsic versus monetary classification.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הלכתא למשיחא",
+          "proposedNote": "A methodological exchange about studying future Temple law versus issuing formal decisions.",
+          "heSha256": "968b84c22775bb24338594613cc4a01d2f6c36d56e6c7cc79dfa1889cff4ea4e",
+          "enSha256": "800ec6c892766ce0c3c0cf5cb1d1c163a60e5ad076d57a8b1a1e395a4eb10472",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איתקש תמורה למעשר בהמה",
+          "proposedNote": "The chained analogy is challenged; an independent reason is provided for the animal-tithe category.",
+          "heSha256": "524eadd65cde6dd63a344d401e91cf97300d78032bb04cbd487d66ba5d27c5aa",
+          "enSha256": "424030144c18b74abfdbaaa317c2b3bb4ff46638246ff44e6a6fdda6c48ba998",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "קדושת הגוף וקדושת דמים",
+          "proposedNote": "Inherent status and value-based dedication are distinct ancient legal categories.",
+          "heSha256": "c897c58372a55f16e256b83d7510f70c997368e19747f59955b06c1f679df277",
+          "enSha256": "5a65439ea04b6f45b6e07eb70cee586821b9a2e32a2e4ea3d87add2ce2a6ea01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4e9548d0d0d40917721b0f4035f23e0cedd4713947a59e41c9df064da68b2fc",
+      "proposedDraftSha256": "7d79c392b4014de15c7f9d0ef10b4824c57d4e06fa23dd14794e24b009590781",
+      "textHash": "88e9c81c",
+      "reconstructedSourceSha256": "38012b167419322bab65d2963deee4ed61dc244d87ea5b511ee8b3355aebdbd5",
+      "words": 284,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: three acceptance cases, challenged pronoun reading and narrower answer, Mishnah exceptions, rebutted a fortiori and competing analogical sources.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאו בני הרצאה נינהו",
+          "proposedNote": "The local issue is the frontplate’s acceptance function for impure sacrificial blood; avoid a broad claim that all offerings by non-Jews are rejected.",
+          "heSha256": "09aefff0a3a5f637e9ec55726ed099721444afe64f6ae8f03786c211ed1d1ff9",
+          "enSha256": "8fc69c09a08428591f0f0196b9d7cebb11d40c25ff250b3fc5db213f7bc3836d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בידיעה אחת",
+          "proposedNote": "A single subsequent awareness in an unwitting transgression, distinguished from two awareness states in the comparison.",
+          "heSha256": "b4458c3319579da8575705f12a37e8a2827d473cd34055d0dfbae51b4d71daa8",
+          "enSha256": "4732dd566b1a22c50c6a79c2ac79391ea2726ea4e153b3131fc13620c97742fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "בהוכשר [בשר] ליקרב",
+          "proposedNote": "The bracketed word flesh is a textual reading; interpretation covers the broader eligible sacred items just enumerated.",
+          "heSha256": "f419634f90b978b7a61ab65ffa238cd4333dc75962d21cdfe6426bbbfbdfd3e3",
+          "enSha256": "146417555d92175f25fcd23af2b3f5118b8aa60061cdcf06d95c729674e707fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
