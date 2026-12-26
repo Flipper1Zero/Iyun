@@ -1,62 +1,73 @@
 {
   "dapim": {
     "66a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "The comparison of the two baraitot turns on one case, a long-headed grasshopper: the study hall prohibits and the school of Rabbi Yishmael permits.",
+          "en": "The question asks how the two baraitot differ; the answer locates the dispute in the long-headed case.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "The study hall treats the named kinds and their qualifiers as a detail after a generalization. The qualifier extends only to sufficiently close relatives; a long head falls outside that reading.",
+          "en": "The school of Rav reads the named species and qualifiers as the detail after a generalization; inclusion requires similarity in two respects.",
           "end": "g42",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Yishmael’s school treats each “after its kinds” as a second generalization, including long-headed grasshoppers that still share the four signs.",
+          "en": "Rabbi Yishmael's school treats the qualifier as a second generalization; similarity in one respect suffices, identified here with the four signs.",
           "end": "g74",
           "start": "g43"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "The first generalization mentions jumping legs alone; the later one takes in cases with all four signs. The challenge asks whether such unlike generalizations can frame the same detail.",
           "end": "g101",
           "start": "g75"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The school deduces from such patterns even when the generalizations differ, and this principle is derived from the earlier baraita.",
           "end": "g125",
           "start": "g102"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Master infers that a ḥagav lacking all the signs is excluded by the verse's words after its kinds.",
+          "en": "The baraita considers and rejects a possible inclusion of a named ḥagav lacking the required signs.",
           "end": "g149",
           "start": "g126"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "From where would one derive that a grasshopper without all the signs is kosher, since arbeh and ḥargol are written first?",
           "end": "g154",
           "start": "g150"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Because solam extends the rule to long heads despite the listed examples, one might likewise admit anything named ḥagav. The qualifier keeps the other signs necessary.",
           "end": "g171",
           "start": "g155"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why does one baraita call solam the rashon and ḥargol the nippul, while the other reverses them?",
           "end": "g192",
           "start": "g172"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Each Sage uses the names customary in his own locale.",
           "end": "g197",
@@ -64,111 +75,128 @@
         },
         {
           "cat": "statement",
-          "en": "The fish baraita includes both species that later develop scales and species that lose them when they come out of the water, not merely fish with scales currently visible.",
+          "en": "The fish baraita covers delayed development of scales and their shedding on emergence; its examples continue on 66b.",
           "end": "g227",
           "start": "g198"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "19310953",
-      "version": 2
+      "version": 4
     },
     "66b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "These five species illustrate the previous clause about scales shed when the fish rises from water, rather than a new list of fish identified by their names alone.",
           "end": "g6",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A mishna teaches that fish with scales must have fins, and fish with fins alone are non-kosher.",
           "end": "g38",
           "start": "g7"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "If scales alone mark a kosher fish, why does the Torah also write fins?",
           "end": "g47",
           "start": "g39"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Writing only scales might be read as fins, which would wrongly permit non-kosher fish, so both signs are written.",
           "end": "g67",
           "start": "g48"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "The coat of scale armor supports the meaning “scales” for kaskeset. That reopens why the Torah also needs to say “fins.”",
+          "en": "A lexical question is answered by the scale-armor verse, which reopens the redundancy of the word fins.",
           "end": "g91",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Rabbi Abbahu and Rabbi Yishmael’s school attribute the additional wording to the Torah’s deliberate abundance, with Isaiah 42:21.",
           "end": "g104",
           "start": "g92"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The baraita distinguishes the positive formulation from the prohibition: both are textually stated so both apply to eating fish lacking the signs.",
+          "en": "The baraita treats the positive and negative formulations as separate legal obligations, despite their apparent mutual implication.",
           "end": "g138",
           "start": "g105"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Leviticus 11:9 is cited for the permission to eat fish that have fins and scales.",
           "end": "g145",
           "start": "g139"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why is the phrase these you may eat of all in the waters necessary?",
           "end": "g147",
           "start": "g146"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The verse includes aquatic creatures in pits, ditches, and caves among those permitted to be eaten with the water.",
+          "en": "The additional water clause is read as including the still-water category in the ancient dietary classification.",
           "end": "g182",
           "start": "g148"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Where did the Torah permit creeping creatures in vessels?",
           "end": "g185",
           "start": "g183"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The verse says in the seas and rivers, so creatures found in vessels may be eaten even without fins and scales.",
           "end": "g210",
           "start": "g186"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "One could say the opposite: fish with fins and scales may be eaten only in seas and rivers, not in vessels.",
           "end": "g217",
           "start": "g211"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "That cannot be, since Leviticus 11:10 restricts the prohibition of fish without fins and scales to seas and rivers only.",
           "end": "g247",
           "start": "g218"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Read the phrase as a generalization and the seas and rivers as a detail, so the restriction does not cover pits and trenches.",
+          "en": "The proposed general-detail reading would already exempt channels and trenches, undermining the need for the added inclusive phrase.",
           "end": "g266",
           "start": "g248"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The doubled “in the waters” supplies the second generalization for a broader possible reading, so the additional inclusive clause is needed to exempt pits, ditches and caves.",
+          "en": "The repeated water term supplies a second generalization; the precise application of that pattern follows.",
           "end": "g269",
           "start": "g267"
         },
@@ -185,122 +213,142 @@
           "start": "g276"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "9f2f3697",
-      "version": 3
+      "version": 5
     },
     "67a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The Western method positions “seas and rivers” between the two broad water clauses. Flowing channels are like the examples; still pits, ditches and caves are not.",
           "end": "g43",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why not read the detail as water that grows on the ground, which would include pits and caves in the prohibition?",
           "end": "g70",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Were ground-based water the main feature, vessels would already be excluded. The additional permission instead sets apart pits, ditches and caves from channels.",
           "end": "g76",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Yishmael’s school obtains the parallel division by expansion, restriction and expansion rather than by generalization, detail and generalization.",
+          "en": "Rabbi Yishmael's school here uses expansion and restriction rather than generalization and detail, arriving at the same division.",
           "end": "g115",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Why not include pits and caves for prohibition and exclude only vessels? Then the phrase in the waters again seems pointless.",
+          "en": "The challenge would include still-water collections and exclude only vessels; the additional permission would then serve no purpose.",
           "end": "g131",
           "start": "g116"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Perhaps one should reverse the rule: forbid fish in pits and caves and permit those in trenches and channels.",
           "end": "g134",
           "start": "g132"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Mattitya bar Yehuda taught that pits and caves hold still water like vessels, while trenches and channels flow, so the reverse does not hold.",
           "end": "g165",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Aḥa and Ravina disagree only on designation: either the positive fins-and-scales clause is explicit and the negative implicit, or vice versa.",
           "end": "g190",
           "start": "g166"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is the reasoning of the one who calls the fins-and-scales verse the explicit source?",
           "end": "g197",
           "start": "g191"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "That Sage could say the vessel permission is derived from this verse, as stated on the previous amud.",
           "end": "g204",
           "start": "g198"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What is the reasoning of the one who calls the no-fins-and-scales verse the explicit source?",
           "end": "g211",
           "start": "g205"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "That verse proves the other verse permits fish in vessels, since the restrictions apply only to fish in seas and rivers.",
           "end": "g226",
           "start": "g212"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Huna says one should not pour beer through a straw at night, lest a creature fall in and the drinker violate Leviticus 11:41.",
+          "en": "Rav Huna discusses an ancient dietary-law concern about a creature's emergence during filtration, not a modern food-safety procedure.",
           "end": "g252",
           "start": "g227"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "If so, beer in any vessel should also be suspect, since a creature may climb the side and fall back in.",
           "end": "g263",
           "start": "g253"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "There the creature's normal growth is to cling to the sides, so it is not considered to have emerged from the liquid.",
           "end": "g266",
           "start": "g264"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The baraita permits drinking from still-water pits without avoiding their creatures. The following exchange applies the normal-growth distinction to climbing on the sides.",
           "end": "g287",
           "start": "g267"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Perhaps the creature climbed out, became forbidden, and fell back in.",
+          "en": "The objection asks about ordinary contact with the wall and is answered within the same normal-growth distinction.",
           "end": "g296",
           "start": "g288"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Since that is the creature's normal manner of growth, it does not render it forbidden, and the same holds for beer in a vessel.",
           "end": "g299",
           "start": "g297"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Rav Ḥisda adduces the filtered-gnat baraita for the filtering distinction, not a blanket ban on creatures in beer.",
           "end": "g322",
@@ -313,32 +361,37 @@
           "start": "g323"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "6b6b0e97",
-      "version": 2
+      "version": 4
     },
     "67b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Worms in a cucumber attached to the ground are forbidden, because the cucumber counts as part of the earth.",
           "end": "g9",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "One baraita excludes specified insects found in produce; the other includes worms in olive and vine roots. Whether the first is about detached produce is the hypothesis being tested.",
+          "en": "A possible support is offered from two baraitot; the proposed explanation is examined and displaced.",
           "end": "g39",
           "start": "g10"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Do both baraitot not concern insects in fruit, so that the contradiction would support Shmuel's view?",
           "end": "g49",
           "start": "g40"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The response reads both baraitot as about attached vegetation, but distinguishes fruit from the tree itself. The explicit roots in the latter support this reading against the attempted proof.",
           "end": "g69",
@@ -346,175 +399,203 @@
         },
         {
           "cat": "question",
-          "en": "Rav Yosef’s cases involve death before landing, partial emergence or flight. Rav Ashi asks about the date’s outer surface, its pit and direct transfer to an adjacent date. All remain unresolved.",
+          "en": "Rav Yosef and Rav Ashi raise separate sets of boundary-status dilemmas. Both remain unresolved.",
           "end": "g94",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Sheshet says kukeyanei worms in an animal's organs are forbidden, since they came from outside through vegetation.",
+          "en": "Rav Sheshet gives an ancient legal classification of kukeyanei based on their asserted external origin.",
           "end": "g106",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Ashi objects: if they came from outside, they would also be found in the digestive tract.",
           "end": "g117",
           "start": "g107"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The alternate report identifies the speaker as Rav Sheisha son of Rav Idi and records permission based on the worms originating inside.",
           "end": "g131",
           "start": "g118"
         },
         {
-          "cat": "attack",
-          "en": "Rav Ashi says that is obvious, since worms from outside would appear in the digestive tract.",
+          "arg": "a3",
+          "cat": "proof",
+          "en": "Under the second transmission Rav Ashi supports the internal-origin inference as obvious, rather than objecting to it.",
           "end": "g143",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The conclusion rejects the digestive-tract inference in this case and prohibits kukeyanei. It separately contrasts worms between an animal’s flesh and skin with worms in fish.",
+          "en": "The conclusion rejects the inference from absence in the digestive tract; it distinguishes kukeyanei from the separate meat and fish cases, within the ancient legal framework.",
           "end": "g158",
           "start": "g144"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Ravina asks his mother to hide the fish's worms so he can eat the fish without seeing them.",
+          "en": "The narrative records Ravina's practice, not a recommended way to serve or consume infested food.",
           "end": "g166",
           "start": "g159"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rav Mesharshiyya asks Ravina how this differs from the baraita making worms in animals forbidden, given Leviticus 11:11.",
           "end": "g187",
           "start": "g167"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Ravina distinguishes the animal’s prior prohibition and the fish’s lack of a ritual-slaughter requirement; the animal’s slaughter does not independently permit its worms.",
+          "en": "Ravina explains the difference through the distinct ritual legal status of animals and fish.",
           "end": "g214",
           "start": "g188"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "A baraita on Leviticus 11:42 assigns the belly-walker to the snake and the four-footed to the scorpion, with inclusions for similar creatures.",
           "end": "g253",
           "start": "g215"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Rabbi Yosei ben Durmaskit says the leviathan is a kosher fish, citing Job 41 for its scales and fins.",
           "end": "g288",
           "start": "g254"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The closing formula marks the end of the chapter, which begins with the words which are tereifot.",
           "end": "g292",
           "start": "g289"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "3af105d1",
-      "version": 2
+      "version": 4
     },
     "68a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "A foreleg going out does not itself make the whole fetus a newborn; emergence of the head does, even if it returns. The mishna goes on to distinguish severed parts of the fetus from parts of the mother.",
+          "en": "The mishna distinguishes partial fetal emergence from legal birth through emergence of the head, and the status of fetal tissue from maternal tissue.",
           "end": "m35",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rav Yehuda cites Rav that the foreleg which went outside is itself forbidden even after return, not that the case requires severing it first.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Exodus 22:30 on flesh outside the field makes a tereifa forbidden, so a fetus part outside the womb is permanently prohibited.",
+          "en": "Rav derives the boundary rule from the Exodus verse; flesh outside its legal boundary becomes forbidden.",
           "end": "g25",
           "start": "g8"
         },
         {
-          "cat": "answer",
-          "en": "The objection reads the first clause as permitting even the foreleg. The reply restricts that permission to the remaining fetus.",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "The first mishna clause appears to contradict Rav if it permits the limb itself; the response confines it to the fetus.",
           "end": "g43",
           "start": "g26"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the mishna specify that the foreleg was brought back, if it would be permitted either way?",
           "end": "g49",
           "start": "g44"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The ruling applies even without bringing it back; the tanna mentioned it to parallel the head case in the latter clause.",
           "end": "g61",
           "start": "g50"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The Gemara restates the mishna's two clauses and notes the tanna taught the first clause with the brought-back detail.",
           "end": "g77",
           "start": "g62"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What does the latter clause teach, if not something new?",
           "end": "g81",
           "start": "g78"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Bekhorot distinguishes inheritance from redemption. A later son can be firstborn for inheritance after a full-term fetus whose head emerged dead; emergence alive supplies the contrasting case for the inference.",
           "end": "g108",
           "start": "g82"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The reason is that the head was dead, so a child born after a living-head birth is not a firstborn even for inheritance.",
+          "en": "The cited firstborn rule implies that emergence of a full-term living head counts as birth for inheritance.",
           "end": "g121",
           "start": "g109"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Perhaps the Bekhorot ruling defines birth only for humans, and the mishna here teaches it for animals.",
           "end": "g132",
           "start": "g122"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Human birth cannot be derived from animals, nor the reverse, since an animal lacks the concealed opening and a human face bears the image of God.",
+          "en": "The discussion gives separate ancient rationales why the human and animal legal birth classifications would not automatically establish each other.",
           "end": "g144",
           "start": "g133"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The partially emerged placenta case already indicates concern for a fetal head emerging before the mother’s slaughter, undercutting the claim that the second clause introduces animal head-birth.",
           "end": "g159",
           "start": "g145"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Keeping “brought back” merely for literary symmetry leaves neither clause independently necessary unless the first clause teaches something new.",
           "end": "g182",
           "start": "g160"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The new point is the boundary at the cut: if the foreleg never returned, the location of the cut is also prohibited. The reply does not permit the foreleg itself.",
+          "en": "The new distinction concerns legal status at the boundary of the exposed limb, not permission for the limb itself.",
           "end": "g202",
           "start": "g183"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The baraita’s contrast turns on whether the limb returned before or after slaughter. Its use of “permitted” appears to challenge Rav and is analyzed on 68b.",
           "end": "g226",
@@ -522,197 +603,228 @@
         },
         {
           "cat": "statement",
-          "en": "The baraita adds that a foreleg extended and cut off before the mother's slaughter is impure and forbidden, while the inside part is permitted.",
+          "en": "The baraita contrasts the ritual impurity and dietary status of exposed and retained tissue under two timing conditions, continuing on 68b.",
           "end": "g246",
           "start": "g227"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "60e22bd3",
-      "version": 2
+      "version": 4
     },
     "68b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "If the mother was slaughtered before the limb was cut, Rabbi Meir finds carcass-contact impurity; the Rabbis compare the contact to a slaughtered tereifa, without Torah-level carcass impurity.",
+          "en": "The baraita distinguishes Rabbi Meir's carcass-contact classification from the Rabbis' slaughtered-terefa classification; its initial permit then becomes the focus of the challenge.",
           "end": "g25",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Is the first clause not about the limb itself, contradicting Rav? Or if it is the fetus, why does the latter clause prohibit?",
           "end": "g42",
           "start": "g26"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Why is the fetus forbidden in the latter case?",
           "end": "g46",
           "start": "g43"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Naḥman bar Yitzḥak's explanation applies: the ruling concerns only the cut location on the fetus, and the limb itself stays forbidden even if brought back.",
+          "en": "The response concerns the legal status of the boundary area, while Rav's earlier prohibition of the limb itself remains.",
           "end": "g63",
           "start": "g47"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Avimi’s singular/plural hoof exposition appears to permit whichever of two hooves returned, against Rav, and the Gemara challenges that reading.",
           "end": "g86",
           "start": "g64"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "It means the rest of the fetus may be eaten, but not the hooves.",
           "end": "g90",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "If that is the fetus, why mention the hoof being brought back? And why are there two verses, one for the limb and one for the cut location?",
+          "en": "The returned-hoof wording and doubled scriptural form are challenged independently; Rav Naḥman bar Yitzḥak addresses the boundary point.",
           "end": "g118",
           "start": "g91"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "One mention addresses the cut boundary; the other permits a non-cloven fetus still inside a slaughtered cow, despite Rabbi Shimon’s normal restriction after birth.",
           "end": "g131",
           "start": "g119"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Shimon requires a specific source for this, and Ulla says Rabbi Yoḥanan permits even the limb itself through the mother's slaughter.",
           "end": "g157",
           "start": "g132"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "Rav Yehuda objects that Rav and Shmuel both hold the limb itself is forbidden.",
           "end": "g170",
           "start": "g158"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Ulla replies with reverence for Rav and Shmuel, but follows Rabbi Yoḥanan's view on the boundary verse.",
           "end": "g180",
           "start": "g171"
         },
         {
+          "arg": "a2",
           "cat": "defense",
           "en": "Rabbi Yoḥanan starts with the broad boundary verse, then reads the separate sin-offering rule as narrowing permanent prohibition to that offering; other flesh could regain permission on return.",
           "end": "g217",
           "start": "g181"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita objects: second tithe and first fruits are permitted again once returned, so the boundary rule might also permit returned flesh, yet the verse says it is like a tereifa.",
           "end": "g246",
           "start": "g218"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rabba reads comparison with tereifa as making loss of permitted status permanent. The Bavli here declares the baraita a conclusive refutation of Ulla’s report.",
+          "en": "Rabba explains the permanent prohibition analogy. The text explicitly refutes Ulla's report.",
           "end": "g270",
           "start": "g247"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The baraita's premise: second tithe and first fruits regain permission on return, and the question is where this is found in the Torah.",
           "end": "g279",
           "start": "g271"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Where do we find that second tithe and first fruits regain permission on return?",
           "end": "g281",
           "start": "g280"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Deuteronomy 12:17-18 limits the eating of these to Jerusalem, so by inference they become permitted again when brought back.",
           "end": "g302",
           "start": "g282"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "In the West they taught the dispute: Rav holds there is birth for limbs, so a limb can never be permitted; Rabbi Yoḥanan holds there is none.",
+          "en": "A distinct Western transmission formulates the dispute as legal birth of limbs, rather than using the same boundary argument.",
           "end": "g316",
           "start": "g303"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "What is the practical difference between these two positions?",
           "end": "g318",
           "start": "g317"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The difference is between the two accounts of Rav: birth through an exposed majority affects the whole limb; leaving a boundary affects only the exposed portion.",
           "end": "g324",
           "start": "g319"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Can successive exposures add up to majority-birth, first where each limb returns, then where each is severed? The Gemara asks whether a single simultaneous majority is needed.",
+          "en": "Two hypothetical accumulation cases test whether majority emergence for legal birth must occur simultaneously; the argument continues on 69a.",
           "end": "g388",
           "start": "g325"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "The Gemara begins to bring a proof from the mishna.",
           "end": "g390",
           "start": "g389"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "04485e30",
-      "version": 2
+      "version": 4
     },
     "69a": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The principle: a severed body part stays forbidden, while a fetus that is not part of the body is permitted by the mother's slaughter.",
           "end": "g10",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "What new case does this principle add, if the mishna already allows the fetus after severing?",
+          "en": "Does the general formula settle the cumulative-majority dilemma from 68b?",
           "end": "g14",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "It includes a non-cloven fetus inside a slaughtered cow, which Rabbi Shimon would otherwise forbid if born before the slaughter.",
+          "en": "No; the formula can instead include a non-cloven fetus under Rabbi Shimon, so the proposed proof is rejected.",
           "end": "g40",
           "start": "g15"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "The dilemma asks whether the courtyard can act as a broader boundary for a sacred fetus’s exposed limb, or whether the womb is its sole boundary.",
           "end": "g69",
           "start": "g41"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Abaye argues from offerings of lesser sanctity in Jerusalem: if the city were another boundary, exposure there would never disqualify the limb. The womb remains the relevant boundary.",
           "end": "g96",
           "start": "g70"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "If a limb emerges between the two simanim, can cutting the first and second combine to remove carcass impurity even though the second cannot permit eating that limb?",
+          "en": "Ilfa asks whether a fetal boundary transition between the two legal slaughter stages affects carcass impurity.",
           "end": "g117",
           "start": "g97"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rava argues a fortiori: if the first siman helps permit the fetus, it should also help make the limb pure.",
+          "en": "Rava's a fortiori answer distinguishes the legal effect of the combined stages on the fetus and the exposed limb.",
           "end": "g135",
           "start": "g118"
         },
@@ -723,186 +835,215 @@
           "start": "g136"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Even a ben pekua fetus raises the question, since a male of this type with a female of another type cannot be permitted by slaughter.",
           "end": "g177",
           "start": "g155"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The proposed case is mating with another ben pekua, avoiding the mixed-status defect. The first question is whether the prohibited parental limb corresponds to one limb or affects the whole offspring.",
+          "en": "The proposed case concerns two benei pekua and asks whether a parental prohibition carries over to one corresponding limb or the offspring generally.",
           "end": "g194",
           "start": "g178"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Yirmeya says it is obvious the father's seed is intermingled, since otherwise blind fathers would produce blind offspring.",
+          "en": "Rabbi Yirmeya rejects a literal limb-to-limb hereditary correspondence using an ancient analogy about acquired bodily conditions.",
           "end": "g211",
           "start": "g195"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "After accepting intermingling, the analysis asks whether the analogy to forbidden fat and blood permits another influence too. The following comparison asks whether any tanna has all three prohibitions at once.",
           "end": "g254",
           "start": "g212"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Baraita: Rabbi Meir and Rabbi Yehuda disagree on the sciatic nerve of a fetus, and both prohibitions cannot apply to the same animal.",
+          "en": "The cited mishna distinguishes Rabbi Meir's and Rabbi Yehuda's rules on fetal sciatic nerve and ḥelev; it removes the proposed simultaneous three-prohibition problem.",
           "end": "g278",
           "start": "g255"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "The offspring is permitted; the surviving dilemma concerns milk. The analogy to ordinary milk is challenged because the limb’s prohibition here cannot be relieved by slaughter. Unresolved.",
+          "en": "The offspring issue is no longer the question. The remaining milk-status analogy is unresolved.",
           "end": "g311",
           "start": "g279"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "The mishna: severed pieces of a fetus left inside the womb are permitted by the mother's slaughter.",
           "end": "g314",
           "start": "g312"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Deuteronomy 14:6 uses the phrase every animal of the animals, which includes the fetus within the mother.",
           "end": "g329",
           "start": "g315"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "If the phrase includes the fetus, the same wording in the substitution law would consecrate substitutes, which the Temura mishna rejects.",
           "end": "g350",
           "start": "g330"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The first reading of “in the animal” was challenged from Temura. This answer instead uses “and every” as the inclusion for the fetus and its severed parts.",
           "end": "g361",
           "start": "g351"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "If so, severed spleen or kidney pieces should be permitted too, yet the mishna forbids them.",
           "end": "g384",
           "start": "g362"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Deuteronomy's phrase that it is whole, not lacking, restricts permission to the whole animal, not its severed parts.",
           "end": "g390",
           "start": "g385"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "If so, a dove-shaped fetus found in a slaughtered animal should be permitted, yet Rabbi Yoḥanan forbids it.",
           "end": "g413",
           "start": "g391"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "e62f5533",
-      "version": 2
+      "version": 4
     },
     "69b": {
+      "argSource": "Existing main argument associations retained unless explicitly corrected",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The fetus is permitted only if it has hooves, and a dove-shaped fetus has none.",
           "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Then a fetus with non-cloven hooves inside a cow should be forbidden, yet the baraita permits it.",
           "end": "g8",
           "start": "g3"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "The school of Rabbi Yishmael cites Rabbi Shimon ben Yoḥai for reading the hoof phrase independently: an unsplit hoof suffices, whereas the dove-shaped fetus has none.",
           "end": "g23",
           "start": "g9"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Shimi restores the “animal in the animal” reading and attributes the contrary Temura rule to Rabbi Shimon’s analogy between substitution and the animal tithe.",
+          "en": "Rav Shimi offers an alternate reconciliation by restoring the first interpretation and attributing the Temura restriction to Rabbi Shimon.",
           "end": "g56",
           "start": "g24"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "From where do we know that the Temura mishna reflects Rabbi Shimon's opinion?",
           "end": "g58",
           "start": "g57"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yosei: if one consecrates a leg as a burnt offering, the whole animal is consecrated, and the same holds for substitution.",
           "end": "g82",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Who is Rabbi Yosei answering, since Rabbi Meir and Rabbi Yehuda would not accept this reasoning?",
           "end": "g96",
           "start": "g83"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "A baraita says the words that it shall be sacred show only the given part is sacred, against Rabbi Yosei's view.",
+          "en": "The baraita's first view reads 'from it' as limiting sanctity to the designated part; the ensuing view differs.",
           "end": "g123",
           "start": "g97"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Meir and Rabbi Yehuda retain sanctity only on the designated limb; Rabbi Yosei and Rabbi Shimon read the words to include the whole animal.",
           "end": "g167",
           "start": "g124"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Is Rabbi Yosei answering Rabbi Shimon, as suggested earlier to resolve the Temura difficulty?",
+          "en": "The question tests whether Rabbi Yosei necessarily addresses Rabbi Shimon; the inference is rejected.",
           "end": "g182",
           "start": "g168"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Yosei can be giving his own reasoning rather than answering Rabbi Shimon, so his formulation does not prove who authored Temura’s first ruling.",
           "end": "g188",
           "start": "g183"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Firstborn sanctity turns on the emergence of a majority. The mishna contrasts no majority, requiring no burial, with a majority that confers sanctity and exempts later offspring.",
+          "en": "The mishna determines firstborn sanctity by majority emergence and distinguishes the corresponding burial requirement and exemption of future offspring.",
           "end": "g205",
           "start": "g189"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "After one third emerges, a sale precedes the next third. Rav Huna applies sanctity retroactively and invalidates the sale; Rabba begins sanctity at majority and treats earlier non-Jewish ownership as preventing it.",
+          "en": "Rav Huna reads firstborn sanctity retroactively; Rabba reads it prospectively. The difference affects whether a sale between stages had legal force.",
           "end": "g260",
           "start": "g206"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Where the first third emerges through the uterine wall and the rest normally, Rav Huna uses the first majority and does not consecrate; Rabba uses the later majority through the opening and consecrates.",
+          "en": "A separate legal birth-classification hypothetical distinguishes the first majority from the later majority, consistently with the earlier dispute.",
           "end": "g304",
           "start": "g261"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Both cases are needed because an inference from the sale alone could mistake Rav Huna for consistently choosing stringency rather than following the retroactive rule.",
+          "en": "The two cases prevent treating Rav Huna's position as merely a preference for one practical strictness; the opposing outcomes reveal the underlying timing rule.",
           "end": "g321",
           "start": "g305"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Machine-assisted fresh source review of exact reconstituted Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "23b4ed80",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
