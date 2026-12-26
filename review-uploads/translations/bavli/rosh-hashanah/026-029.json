@@ -1,0 +1,595 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "26a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "040be55a3e4d2e87076ecde2293825121192d727e1e29ac8bc68ea5a37bd0252",
+      "proposedDraftSha256": "4664726918b7915235f5dc8300f5da6d1a5791aa07c4d09cb78f38af56228277",
+      "textHash": "ea4f84b0",
+      "reconstructedSourceSha256": "4e2bc12bfb4090b3bb7eb20a0f46cedb33828e8489b5ef53d9fce85d00059096",
+      "words": 478,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twenty-one pairs: capital witness/judge distinction, cow horn terminology and two alternate reasons, gold garment objections, linguistic traditions and scriptural words.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "opinion-specificity",
+          "status": "draft-correction",
+          "heAnchor": "לא מצו חזו ליה זכותא",
+          "before": "they will be unable to find grounds to exonerate him",
+          "after": "Rabbi Akiva’s rule treats them as unable to impartially seek grounds for acquittal",
+          "heSha256": "9bcdd52ba990e18fdb4b8ada328463be63dea5823bc24187e191fd7fe6acceac",
+          "enSha256": "f33cbd1ec331bc6ad9ead76d1b14030924dbd90bf43525a8a8ef1b15494ee51e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "animal-term",
+          "status": "draft-correction",
+          "heAnchor": "דם פר",
+          "before": "do we not use a cow in the Holy of Holies",
+          "after": "is a bovine sacrifice not used in the Holy of Holies",
+          "heSha256": "f43ee22c30249836104c92f5992435c5057407533e9d3285ab63f7bb37e34e1b",
+          "enSha256": "53c45f19da7b6bdf12567d9190cd08c5d9ee342ce98b4ad7221958ef826d2846",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "typographical",
+          "status": "draft-correction",
+          "heAnchor": "קרן היובל",
+          "before": "a the horn of a ram",
+          "after": "the horn of a ram",
+          "heSha256": "41a94edd39dba2cc59369dfd607d3936043dd3b4ed6b8fa301ab11bb5048c2f7",
+          "enSha256": "3b69a49cfbdfe00ff056816de4c8baf40a7789a4be1c8e58b3befcf591f60900",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "מי שת בטוחות חכמה אלו כליות",
+          "proposedNote": "The identification of inward parts and rooster is a traditional lexical/homiletic reading, not a claim about modern anatomy.",
+          "heSha256": "eef850a53675c738faef876332b2ca99c65f82e34edd844fecc5143694598e93",
+          "enSha256": "125aea50b73841cd4cb96ca6b5523aae3785f3beef0ee78dc94a7e8ee2679ef5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "26b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fc1daec4e6329ae48e7bd5505c8ce9c15dfd5b2997cc1bb1b0f0f565ca693762",
+      "proposedDraftSha256": "6bfca8a7ffcc8da13f2b741f1a01be00eac9cc2461b482ec734581862f7bfd42",
+      "textHash": "cca6037b",
+      "reconstructedSourceSha256": "9a35a0ffceb83446a2eefc3d49da05dd63ed8c3345f49a42e3f98e82cd34b6a8",
+      "words": 339,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twelve pairs: kava and household maidservant’s lexical evidence, traveler load, Temple horn/trumpet arrangement, Jubilee comparison and distinct opinions, spiritual symbolism.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope-of-inference",
+          "status": "draft-correction",
+          "heAnchor": "מילתא דאיסורא",
+          "before": "they are relevant only to monetary matters",
+          "after": "Levi thought those questions would not clarify this kind of prohibition",
+          "heSha256": "fafb19ceb33302e8e6a9b9692366af2163567f94caef2a51b9ddf65b5cafaa11",
+          "enSha256": "6a5ba79b11c34b4904288e8d046525e241d8fd3f4a2b6c81347c3e37e8aebf59",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "mouthpiece-precision",
+          "status": "draft-correction",
+          "heAnchor": "פיו מצופה זהב",
+          "before": "its mouth, the mouthpiece into which one blows, was plated with gold",
+          "after": "its mouth area was plated with gold, as distinguished on 27a from the point of lip contact",
+          "heSha256": "a5d2e6590e04f1f83488a9022672c0b7b9a247b0332b168ce2b79bcd3e147c74",
+          "enSha256": "50c1bdac17fe622986e9c28e179602c21ebdafc099eedd628418827ed4d684b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "opinion-scope",
+          "status": "draft-correction",
+          "heAnchor": "הוא דאמר כי האי תנא",
+          "before": "in accordance with the opinion of that tanna, Rabbi Yehuda",
+          "after": "in accordance with Rabbi Yehuda’s position for Rosh Hashanah",
+          "heSha256": "6265a33d9022f0ff574fb9d4e573affa09ff31f55fa960ddf0fded720701a828",
+          "enSha256": "fd5c82e948c85a49ff3b0587fffb71b87f9f4f011f813d5ee5debc05edcb7c8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "ritual-category",
+          "status": "draft-correction",
+          "heAnchor": "וביום הכפורים",
+          "before": "But on Yom Kippur,",
+          "after": "But on Yom Kippur of the Jubilee year,",
+          "heSha256": "1503e08eb2e99da7722262cd9336d46030236b8cc944c240a9a707e4cbb50248",
+          "enSha256": "636b101e20bd0daa3e698472fdaa7bb5fac90c629937aba92f73a9162fe3feb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "78d3148bd675cba9a32cac8e2fa7ea57453871e0137f969114af0794b66420b5",
+      "proposedDraftSha256": "80d187c0d41c31f516551fb115141f41d11ae6de2b5ba8e1e10fddee2f378648",
+      "textHash": "208221d9",
+      "reconstructedSourceSha256": "ebcd704fafc6b7f9c6995ab253c19e8aa663ea102b1925e2efcea08e4120e936",
+      "words": 415,
+      "rangeCount": 39,
+      "oldRangeCount": 39,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eighteen pairs: mouth plating, simultaneous sounds and rejected partial-blast theory, attentive listening, gold vs silver, Temple-only combined sounding, creation wording and Jubilee, cracked horn.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לא פסקינן",
+          "before": "he has indeed fulfilled his obligation",
+          "after": "the provisional theory would allow fulfillment",
+          "heSha256": "3973f4d6ebb6c9ac30e46d0b65ea954ce4a9a5bed1c786e1b44e1dad149de1a1",
+          "enSha256": "e57ffe74a8cf7fe37199b608c3818e41886e56deb8b94344413cb75a050976d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "echo-distinction",
+          "status": "draft-correction",
+          "heAnchor": "אם קול הברה שמע",
+          "before": "if he also heard the sound of an echo",
+          "after": "if what he heard was the echo instead of the shofar’s own sound",
+          "heSha256": "a95726cf8d1e65db288b0e9847e3710aee6b43003e0efda647fa5283d1d29b38",
+          "enSha256": "87f16ab280f19cc0a0fc7a084a94735aa498b13eb7b171070a4cd2f0ac60de93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "מתרי גברי משתמעי",
+          "proposedNote": "The broad two-source claim is immediately challenged and qualified by attention to the beloved reading or sound.",
+          "heSha256": "5fddcbb646ff83e51cedb53d23241be7d46cd6cc21c057630af680c178efa33b",
+          "enSha256": "68b6466fb4c1a505338e746bf9a8228c33dba6cc36f7c2ce45dd53e6bd0720b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "instrument-material",
+          "status": "draft-correction",
+          "heAnchor": "כל כינופיא דכסף הוא",
+          "before": "Any shofar made for the purpose of gathering people together is made of silver",
+          "after": "The instruments used for public gathering are associated here with silver",
+          "heSha256": "b9d535ac39d987b94f8b9af3908e94a7e9e47ad757a082befdbc5d5b4a681289",
+          "enSha256": "29fa8c963cbbabf0bbe3ca75b3415fe87c6a337389dfcdf790c4d367ce52ef95",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "ritual-scope",
+          "status": "draft-correction",
+          "heAnchor": "אבל בעלמא לא",
+          "before": "we do not need both",
+          "after": "the combined ritual is not used",
+          "heSha256": "5070ed15c0cbcfeb205ff559f8ee18af415ec89e97fa3d637d01fdb64978eb16",
+          "enSha256": "2deb2d909e13f0276c9c62a45fd6e2f99144125d5e366d6a5fdd71940480f0d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "27b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fe3fb3920ae8e9d726028d56f768264103beefa03c3394dc0564cb1d13ca4c0e",
+      "proposedDraftSha256": "e3955e57da63437989771d54dd307645dfa2abe445debed0ac0e9ae2e59b57d6",
+      "textHash": "2682c1a9",
+      "reconstructedSourceSha256": "6cb366250436d07d12c401abdaf2195dcfad23614d3d829c4b303ba237bb33ca",
+      "words": 402,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Seventeen pairs: hole, echo, attentive listener; horns and plating, reverse orientation, patch disputes, cracks and audible length, pitch and timbre, retained bone, pit/rim distinction.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "scope-of-inversion",
+          "status": "draft-correction",
+          "heAnchor": "דרך העברתו",
+          "before": "and if a change was made, it is unfit",
+          "after": "so reversing the horn’s natural narrow and wide orientation invalidates it",
+          "heSha256": "389d6be9f897fd7a76c9d1c8c759e0237f0b622b068bbf4320910e08bceb0e2d",
+          "enSha256": "0a61eb3ec7a3c3cd72533067d36a753afc81e732e77a1535fb43345c6a45ac43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "opinion-scope",
+          "status": "note-not-correction",
+          "heEvidence": "איכא דמתני לה אסיפא",
+          "proposedNote": "These are rival transmissions of Rabbi Yohanan’s qualification, not simultaneously applicable independent patch rules.",
+          "heSha256": "b1373c715e328756be43e7ef745cec360ecea9fadf5c995d1b68f79e42b736ee",
+          "enSha256": "8214d15b657980040badc06651d6c2a048f6cf59287c77302c09a1124a862878",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "sound-description",
+          "status": "draft-correction",
+          "heAnchor": "צרוד",
+          "before": "high or deep or dry",
+          "after": "high, deep, or hoarse",
+          "heSha256": "051efa75f064392f6eef0ce46af0121f9180887803164ebfad670eac770c2d8f",
+          "enSha256": "ded8177fae6707b634e8c1aeef8c719746f7dddbae71c1e7f94df2293660c61f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "echo-distinction",
+          "status": "draft-correction",
+          "heAnchor": "לא שנו אלא",
+          "before": "since they initially hear the sound of the shofar",
+          "after": "since they hear the shofar’s own sound",
+          "heSha256": "ac8d8d5a7ccd8ba65d84a9b9f22bdf351a4c13b74a2bef4baa8551b4e40a445f",
+          "enSha256": "d39e1becd8bad0b9459ecb726b1f8c7335114c8adb82fd7cb471b6ae40f7b558",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e5443ff395c48418d1fd84145f073fa4097194cdeea961ec2fc4c88e5604d07",
+      "proposedDraftSha256": "e4a25911f6d88e7f28d008ad11675420cad124501b258e04bb965c957c1d5f0f",
+      "textHash": "a8cfee52",
+      "reconstructedSourceSha256": "2ce390d9fd6e0bd513fb5910812185cb47a0586b400049e86f9c34b98e172986",
+      "words": 352,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eighteen pairs: partial blast and pit case, sacred horn and benefit rule, condemned object’s measure, vows and incidental benefit, coerced matza and Rava’s intent inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "case-scope",
+          "status": "note-not-correction",
+          "heEvidence": "שמע מקצת תקיעה בבור",
+          "proposedNote": "The final explanation limits the first case to the blower emerging from the pit while hearing the whole direct blast.",
+          "heSha256": "e02a0a217395b0d6ec0d467c77323d4e2a7deb43abbbd936ca35387b3012b438",
+          "enSha256": "985bcdf64d0db132856532cd14528bdd541d9caa661523e1e9aad05c93f25ecc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לילה לאו זמן חיובא",
+          "before": "sounding the shofar then has no meaning whatsoever",
+          "after": "sounding the shofar then is outside the time for this obligation",
+          "heSha256": "e0cd3c0abf9f0a00cd6dcca5c7ca74b3b6f6f1028f755d046c386d5bc570bb26",
+          "enSha256": "9831ca8dc8f25ebb84d950e4ebcfbd5dc1682afbeed2ff9c867a82f8bd25ff98",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-status",
+          "status": "draft-correction",
+          "heAnchor": "לא פסקינן",
+          "before": "he has indeed fulfilled his obligation",
+          "after": "the provisional theory would count the hearing as fulfillment",
+          "heSha256": "65560a2fabf3620ff728235ac755e32c950f05bed3b78fffa13041df6bc1b4dd",
+          "enSha256": "bdddae924723864df2f97b39061eacb2db1c59f298d187eb114254643d0084f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "כיון דמעל בה נפקא לה לחולין",
+          "proposedNote": "This is the proposed rationale for Rav Yehuda’s distinction, not the final ruling; Rava objects and reconsiders.",
+          "heSha256": "8f2e0e761e6010f39edf5d23375679353cde6c5dff7172e01bb5fab52eee047f",
+          "enSha256": "3a9d95f961e068151f0778db2e01ce895779375483cc5efdda8e4373681b8867",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "עתים חלים עתים שוטה",
+          "before": "at times sane and at times insane",
+          "after": "at times legally competent and at times in a state classified as shoteh",
+          "heSha256": "56c2a29c4a2a0785a2eec0480a8580c7128f957a136f194c70fa31e8b1df63e9",
+          "enSha256": "50fae15ee3bb3081f6606fc9680cd6f9f22823a92fa6d67dd7df99b1e7763119",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "intent-opinion",
+          "status": "note-not-correction",
+          "heEvidence": "התוקע לשיר יצא",
+          "proposedNote": "This conclusion is Rava’s position on mitzva intent; the subsequent passage records competing views and does not settle practical law simply by this statement.",
+          "heSha256": "6b55ef01ef829d145f9b664ddd225bc64f78b50c55e250d66c0fc9d01f4acbc5",
+          "enSha256": "0eb2be81e96990a72167196d847e003063bfb00da14e553875f13c8974bc498e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "28b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9a1bc7bf02d25ad293b4026e3263d957c6197e56fb560f68e40ba4f6225b1f8",
+      "proposedDraftSha256": "583019e8d2f8a4e10a4086f0e1af23ea1c3ffd890f149e89463ea6121a423ab8",
+      "textHash": "a24ada5c",
+      "reconstructedSourceSha256": "f491d35eabc154300def74a803a0dcd525f5079703683fa12bcb45c66a09edeb",
+      "words": 463,
+      "rangeCount": 41,
+      "oldRangeCount": 41,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Twenty-five pairs: Shema and shofar intent objections, proofreading, mistaken sound, deliberate blast, addition after Sukkot, priestly blessing and blood sprinkling dispute, Rava’s final distinction.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "intent-specificity",
+          "status": "draft-correction",
+          "heAnchor": "דקא מנבח נבוחי",
+          "before": "merely acted unawares without intent to perform the mitzva",
+          "after": "produced sounds without intending to make the proper blast",
+          "heSha256": "08bc7867d154a680f063e9a658297e03a8e0912615c560955417a0755fc58e9b",
+          "enSha256": "89ecfcea341012ddacb4d0bba5172e3d16d13ae9928fb97fc23ec32ce94440db",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "calendar-observance",
+          "status": "draft-correction",
+          "heAnchor": "בשמיני בסוכה",
+          "before": "in the Diaspora one must observe Sukkot for eight days",
+          "after": "in the Diaspora sukkah dwelling may continue into Shemini Atzeret because of the calendar observance",
+          "heSha256": "a5afc55e3e5cefd0d15a1b620c96b56105526a282ddce80a37f7e24ff796fc4f",
+          "enSha256": "fe569c7ad7797e1ff215d38d54855a4341a4f385962c76aec34d7b49d30d7fdd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "אלא בזמנן",
+          "proposedNote": "This restriction is provisional and is refined at the end of the side to distinguish intent outside the time.",
+          "heSha256": "288f3cb893704e51243391ab8907f979723c33b9f7316559f84174b5fcd9f69a",
+          "enSha256": "a5c3b4c74145c2be190aba76fa9d402e189ce65f69be091b55c7be9e86552f96",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "category": "opinion-status",
+          "status": "draft-correction",
+          "heAnchor": "לצאת לא בעי כוונה",
+          "before": "The fulfillment of a mitzva does not require intent",
+          "after": "On Rava’s view the fulfillment of a mitzva does not require intent",
+          "heSha256": "14d6d12310511a189eb316d1ae05ff88ba22ddaed4f51eeeb2e76232bb6b1d0a",
+          "enSha256": "2338cabe04db807dbfd7fde0b37ed58f65366f44c94cfcb6caee3ef472c1523e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "61fdd0945aaaa50072f4370468c2f59fcb7e4b260c118df88f3f97f1a0fd19fb",
+      "proposedDraftSha256": "0b4807c9b2fd9389e51e220f5f3895a600d214fd1e1625e1523556df9a441303",
+      "textHash": "ed09188d",
+      "reconstructedSourceSha256": "1ebf86bd6c49d2d27cfe68b47204d94dc55da66a73d394d204914e909f24acce",
+      "words": 460,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Eighteen pairs: blower intent and congregation exception, two scriptural illustrations, obligation-based eligibility, priestly instruments and Jubilee rule, half-free legal status, blessings for others.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "intent-condition",
+          "status": "draft-correction",
+          "heAnchor": "דעתיה אכוליה עלמא",
+          "before": "anyone who hears him sound the shofar fulfills his obligation",
+          "after": "a listener who has the required intent can fulfill the obligation",
+          "heSha256": "58590f7e7abb8e3bcd2de3233d4636653084eaf36cd00eb9dfa74f3f575b0dd6",
+          "enSha256": "0672b7c59fe5c3a2d711d51c72edc84da62258703fdaeebc90bc85c13b6a6f3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "attributed-theology",
+          "status": "note-not-correction",
+          "heEvidence": "היו מתרפאין",
+          "proposedNote": "This is a theological interpretation of the biblical serpent episode, not practical treatment for snakebite.",
+          "heSha256": "385dcdbab543ed4d35beee6124f3b8b72167ae589c390e94a63b00faed250ed8",
+          "enSha256": "84b4f8f4eb6c21d351b01e263972b702970f3092e5c7d5b05512c81b9eb6c616",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "historical-legal-terminology",
+          "status": "draft-correction",
+          "heAnchor": "חרש שוטה וקטן",
+          "before": "A deaf-mute, an imbecile, or a minor",
+          "after": "A person classed as cheresh (traditionally deaf and non-speaking), a person classed as shoteh (legally incompetent), or a minor",
+          "heSha256": "8e9bdcb15a1f8aeb8ac4960cafdfd4b32569477aa47e8f46956c37ce5914ddb7",
+          "enSha256": "5436d7b66cc9f2403eeb5ac38b46d8ba3414a9a2ce96bd07d1ba8b3e1c67d4aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "respectful-terminology",
+          "status": "draft-correction",
+          "heAnchor": "ואנדרוגינוס",
+          "before": "a hermaphrodite [androginos]",
+          "after": "a person classed as androginos in rabbinic law",
+          "heSha256": "79457780f3473e3640f7b51366ff28e9b1d4717f7e0611b1fcfee4a8fbf36fb1",
+          "enSha256": "d5bda9cfb839d7db304c080ae003d3e8273572072b216b256a55a959b854c27f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "respectful-terminology",
+          "status": "draft-correction",
+          "heAnchor": "אנדרוגינוס מוציא את מינו",
+          "before": "A hermaphrodite can discharge the obligation of one of his kind, a fellow hermaphrodite",
+          "after": "An androginos can discharge the obligation of another person in that same rabbinic category",
+          "heSha256": "5d70f06998ca59ff625a37b94633ca0da230a2a631102ba306795f03a2b81dfc",
+          "enSha256": "315c5d6b738d6880cdce1ceb20126ddd0a81dd52150b0feb0a1e11192e48e739",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "jubilee-scope",
+          "status": "draft-correction",
+          "heAnchor": "מוכרין לעולם וגואלין לעולם",
+          "before": "they are not bound by the halakhot of the Jubilee Year",
+          "after": "they have distinct Jubilee-related property redemption rules",
+          "heSha256": "149469f3d17df06b1359f2f3e37a3037f5d9793b6be8375245e7c40ddcc72604",
+          "enSha256": "50c3b97a3427e10c8cf61154751ac5a4c28a632f8391e39a9165d73d06e3977f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "29b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f747b24a57cc74ba959a84fda78cc6f96d56e123eeb003c16e07d8bc6f8541ff",
+      "proposedDraftSha256": "2712e785f995100d1bac6ff9aecf1cd616b40bb0d1a14ef22ad44f4b1fae84f5",
+      "textHash": "2549d232",
+      "reconstructedSourceSha256": "5af896039b6574fd122e566fff814208da75a4f5240e060252968e03e5a295dc",
+      "words": 363,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Fifteen aligned pairs plus missing colophon: bread and wine ritual blessing exceptions, chinnukh and repeat obligations, Temple and court enactment, Torah vs rabbinic Shabbat explanation, Beteira incident and court-types dispute.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "court-scope",
+          "status": "draft-correction",
+          "heAnchor": "בית דין",
+          "before": "a court of twenty-three judges",
+          "after": "a qualifying court",
+          "heSha256": "9950d2989f65f9ed95e5f421198177d18cc1c372f3f99e6b66486bc94edee994",
+          "enSha256": "28bb12d02771cb4440ad795fd183942edacd687d62630b8f1203f9825826835b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "רואה ושומעת וקרובה ויכולה לבוא",
+          "proposedNote": "These four conditions are separately analyzed on 30a; the plain description here is not yet the detailed rule.",
+          "heSha256": "610a6a3be8d713c52d3a52042777b85caaf626d89241287c4e13bdffe3c38268",
+          "enSha256": "6d58f2dc835d320e7eb0a6d01c37ca354bd1cfcd70c14c48f59b30ae1cf2a397",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "argument-status",
+          "status": "note-not-correction",
+          "heEvidence": "כאן ביו״ט שחל להיות בשבת",
+          "proposedNote": "The verse distinction is the rejected initial explanation; Rava identifies the rabbinic carrying concern next.",
+          "heSha256": "8b60caee45c9d6963bde3923d1958b9ab60b1d336d97d109feefe609943e40ad",
+          "enSha256": "d0340c84f5237cc613b4fba6395890132f8118241d66231c40d4b61cf63b9e5a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "citation-precision",
+          "status": "note-not-correction",
+          "heEvidence": "כל מלאכת עבודה לא תעשו",
+          "proposedNote": "The wording is Numbers 29:1 at the Rosh Hashanah labor prohibition, but the derivation concerns the category of melakha rather than a general permission to play instruments.",
+          "heSha256": "5276f152b8d5eb06dcb8a3c4f7c55540db12a53b436775cfd703e82de95022d9",
+          "enSha256": "2da3c6d5589965edbe13c2b26d31aef7abe08f5e02a09658819ce6b4170827ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "court-scope",
+          "status": "draft-correction",
+          "heAnchor": "בית דין",
+          "before": "a court of twenty-three judges",
+          "after": "a qualifying court",
+          "heSha256": "f83289bf7eb56335d324a5451064a916153e0c088da967dcbb04b3bb142da412",
+          "enSha256": "5292d82f236cd77d045871498f6083e71349a7b63ef643db6df34fcb599aca19",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "heEvidence": "אין משיבין לאחר מעשה",
+          "proposedNote": "Rabban Yohanan’s reply concerns that historical communal action; do not read it as a general ban on correcting mistakes after the fact.",
+          "heSha256": "46710bf9c8f96c5757279edb13a97f7348841d73c9d892f5a9c1992493ab691f",
+          "enSha256": "0060fbc6fff165aee3b71e5f309165fabef885d51bfb3f451e9f5caffd23296e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Rosh Hashanah 29b chapter colophon g67–g71",
+        "source": "הדרן עלך ראוהו בית דין",
+        "translationDraft": "We shall return to you, The Court Saw It.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "fab66bef05164a0e559b7e1333b819d297c8ee815c0050fc3b35f346a03ecc92"
+      }
+    }
+  }
+}
