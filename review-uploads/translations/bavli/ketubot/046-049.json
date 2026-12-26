@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d1f86bab36db723efcb114efad3465116b61d6503c53989aae5f59f54a7016c",
+      "proposedDraftSha256": "adbe8df0b450517205bc34f5a7fabdb9e3cdfc4aefd3daeb92b19100757be105",
+      "textHash": "cce5f50c",
+      "reconstructedSourceSha256": "cd5423061a43598b11918fdeca99ee5537b7116674d19f37bfe7f1d2aacb9031",
+      "words": 579,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs checked: two reconciliations, textual penalty sources, court impartiality, witnesses, hiring questions, prior marriages, conflicting reports and interpretation of the cloth.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממון",
+          "proposedNote": "Rav Pappa’s alternative reads the term figuratively as a financial sanction, not an additional physical punishment.",
+          "heSha256": "2c8d3c34c477bdbb93092391a9e556ffa28a88306f356e760ee22ceab0f5af95",
+          "enSha256": "b2742587a426f3d2b75c0a1a491662b39ef3e0e8e93951e96e447a39377127dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "היינו דכתיב",
+          "before": "this is at it is written",
+          "after": "this is as it is written",
+          "heSha256": "6c5fdca57fe16545f9c9b2802891b8ac7811627d86c849dbe01bb7179449b047",
+          "enSha256": "4b9b0a57d8d763f4a487e9f539b9c64bdb9e1c252a9bf00ea5e316f020ffd8eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שמלה ממש",
+          "proposedNote": "The authorities disagree over literal cloth versus examination of testimony. Blood or physical anatomy cannot reliably establish sexual history.",
+          "heSha256": "a63e9604c36ffed18a9d3ea74d1fe8270147356ee70fb9ef81206d97ae646dff",
+          "enSha256": "30c7f7e8641f17b2de2b939f1bbcb092bb0b562fafdafbcd67ae4e5ddc807711",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e7512974431b70be44c403412ff531bad27155d5403b05e5743b841dc35f6f3",
+      "proposedDraftSha256": "356fa2688e4f346fdd7fa174c9b084566b2591e910826c39f6bb83aaaca750fa",
+      "textHash": "d792769a",
+      "reconstructedSourceSha256": "7c065d668af126a1054841da47a95aa41b4c9eea5b298d07ca32dda9054cd0bd",
+      "words": 263,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: corrected report, Mishnah rights and duties, alternative monetary interpretations, vows and fine distinctions, departure analogy and betrothal modes.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אידי ואידי כדרכה",
+          "proposedNote": "The corrected report supersedes the previous transmission rather than adding a second accepted rule.",
+          "heSha256": "e4aae916382c284d70557f7fd0b5ae4dbb32302783a1f22a8bcf9800388f602f",
+          "enSha256": "498ddaedfaf8987d89d67edf56c0023c1a660617335a15132769f61864ac2d7f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האב זכאי בבתו",
+          "proposedNote": "The source enumerates historical legal categories of authority; it does not endorse coerced marriage or sexual acts involving minors.",
+          "heSha256": "db5f31b7e046ad8da4874fa3cc3034caa9633e51167b6652e3d470529db6eae0",
+          "enSha256": "d2fc7e2aaf3c335cf3d5a3ecbc681c920bdc4877084117e9d9a43ca1d0001b4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בנעוריה בית אביה",
+          "proposedNote": "This initial proposed general monetary source is rejected because the verse addresses vows; the subsequent reasoning uses a different analogy.",
+          "heSha256": "eca451fe96e86391c25ceb5ea7bd5dda45308e247cd07eca2795682b301a071d",
+          "enSha256": "a35b7bcd9073447646cea6af130efcbd83afec329f304436656375ec8d1d96d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aeea178e382faddbd3f06f320088a1c4c32813d6777e69c32632638917b977d9",
+      "proposedDraftSha256": "3caf198e5b18ecc0973cae94c89fe5fc1f42ba44412ab4de1d5bf73228b106b1",
+      "textHash": "fdbfe663",
+      "reconstructedSourceSha256": "4d959af8989ffa65e5bc110404dbbc30a75596e091be6d7339a17fa586e83ca8",
+      "words": 270,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: found property and wages, failed proof, vow/divorce source, produce and obligation to redeem, dowry analogy.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "פריך רב אחאי",
+          "proposedNote": "Rav Ahai’s scenarios are objections to the proposed earnings proof, not a ruling setting permissible wedding times.",
+          "heSha256": "882a6d372b03d42aaed9c388ccdd5ea646b1d738a4675fb4f1691ef42e86a5dc",
+          "enSha256": "3faa95b7242c996f155bce2e812edec6f9988204b14f6a27029c44e5185bff66",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זבוני מזבין לה",
+          "proposedNote": "The ancient sale and earnings analogy is historical legal reasoning, not endorsement of selling children.",
+          "heSha256": "dcba566fd95fe2f500730ed20167d1333ca3c0991ec73239ef68ee98a7a6a22e",
+          "enSha256": "3257e81af73e1f8a99f7da4a4f335fba7aa9361e8ef941e850da6769375580be",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מתה לא זכה הבעל",
+          "proposedNote": "The disagreement concerns designated dowry items if death occurs after betrothal but before full marriage, not ordinary inheritance in an established marriage.",
+          "heSha256": "ea7eaa9c4ebdd88b3bfd625a1dbc5b118630db6a04a8de06aba887521eabe3c5",
+          "enSha256": "5a9149956b83e64bdd730fa72492f889905ecdc7b03793cb2c7c8300bf709a75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9074fa0185d09e5462bb18e313e9c5ba1b23dff282e42c64e0791ba7703f9a7",
+      "proposedDraftSha256": "9fc8b46439a9c91e835898d419ea5cb58d3c80a389840daa6e88d7a586679862",
+      "textHash": "113e3d8d",
+      "reconstructedSourceSha256": "2f9366512f677969d379d3e37a1c8180e8e182ff405055d84302a69f3965a88c",
+      "words": 220,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs reviewed: alternate dowry interpretations, reconstructed exchange of rights/duties, redemption funding, frequency, differing biblical readings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא",
+          "proposedNote": "The response establishes compatibility of the two dowry positions with one underlying view, not agreement on the dowry outcome.",
+          "heSha256": "94d21316f0b230e5ed7044383c240c5199f19aab78f1a9bf0e2e613357400eac",
+          "enSha256": "31723d491cba2e8571e924f63534a7059d4d7db35950b6ce36ec98ac233a752f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זימנין דלא מלו",
+          "proposedNote": "The argument contrasts reserving produce with assigning the full redemption obligation regardless of its yield.",
+          "heSha256": "651d8e8db886d12c842125e91554c02103d7cae139f9c84f87117db53d2e6470",
+          "enSha256": "d83e3291104c4b5265102f0a7263a636c2aacfb4f68ebb20942a90c8edd3738f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שארה זו עונה",
+          "proposedNote": "Rabbi Elazar reverses the previous interpretation of two terms while retaining the clothing term’s ordinary meaning.",
+          "heSha256": "aa41b3acd9c26824503bbcfb8f42206ac58bdc9328ab20383479c636873c4cc2",
+          "enSha256": "a2259b0ee9f5535e6d991791577d048c5f60dcfcee2f841a25e2d5ce4f06b15e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cabd705dc9428722989e44057df0b3f8edec4e5f0bbd9b360ef9669559974b70",
+      "proposedDraftSha256": "a2c427fdf58859df4ce022d26300fa5b58f3494b43c98ea25707b03c17356244",
+      "textHash": "a9f629e3",
+      "reconstructedSourceSha256": "24b9ec777796ff6b676b94669753fbe0820424b60d427afb8e6a063b90d3c68f",
+      "words": 313,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: clothing interpretation, intimacy and settlement rule, funeral custom and dignity, incapacity versus travel, ornaments/charity, corrected funeral instruction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מנהג פרסיים",
+          "proposedNote": "The text attributes a cultural practice and discusses a historic settlement obligation, not a universal claim about Persians or entitlement to coerced sexual activity.",
+          "heSha256": "e7622278307dbf557a7f2c741eb30c67869a95c195cdd254a380acdef0f34b0c",
+          "enSha256": "03e872733493de3ae039ab6edba62d4a1f386e038cc8cbc8fcc7bc38cfc34a42",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יוצא לדעת",
+          "proposedNote": "The distinction is based on presumed intentions in these specific court-administered property cases, not a modern rule allowing parental neglect.",
+          "heSha256": "d0450cd52104f4f13e4a84d01518fd4c3d3ae7519d29d139f2ccc302e60464d8",
+          "enSha256": "f1eb81d3825d25106e27c863c59fbd5c7c09864a626f2dca7ebb14724f53263e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אם מתה",
+          "proposedNote": "The initial report is corrected in the next line to if he dies, with the opposite outcome; preserve the correction rather than merging the two versions.",
+          "heSha256": "01c118fefb6b5854e2b489e0f53c252f5718856d02a709c72e4960ca8c840edc",
+          "enSha256": "504e675b54890d75bea94eb3946bec392e2c7d987dd03229d63243939b7bc403",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3571a62d555db3fb52effcd0e7152119c88e8a01ff49b462b08cd0b0528248ee",
+      "proposedDraftSha256": "06540a91af217477cac40340b1d780b6a5756b4b8515d6269f5d7c32b3bddab6",
+      "textHash": "d125f94f",
+      "reconstructedSourceSha256": "9ebe8a1db428085e5a29b51deb53be2b30f17720360df55f9cd3b1385959be6b",
+      "words": 318,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: delivery opinions, inheritance and teruma distinction, courtyard presumptions, textual exclusion and legal stage.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה חייא בר רב",
+          "proposedNote": "The objection is attributed alternatively to Rav Huna or Hiyya son of Rav.",
+          "heSha256": "3a581aaaa0863eaca88c9822779ef6484f50bdd27ed118afbf851a5273e6735b",
+          "enSha256": "1c796165be40bacaa1dddefb7dd967955945d9dc34eeaa7e62ec5b8d4a14d2c9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא דכולהו",
+          "proposedNote": "The refutation concerns the earlier views extending handoff to teruma, not every legal consequence of handoff.",
+          "heSha256": "6336e79b914c22d6768e8624ee5acce9e8c12c54cb7fee293058b5e6fea22f7a",
+          "enSha256": "3096db5d781f816d824d2031dbe9fc013e7ec2b6a48bdea1c1a5a3be566af092",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אמר לי אמי",
+          "proposedNote": "The cited verse distinguishes legal status in an ancient judicial category, not a moral judgment of survivors or a modern enforcement rule.",
+          "heSha256": "ee1dc4d3be9b3d494770a491db46d64ce64c1e3fa5ed3a45fa958ae71e5e1296",
+          "enSha256": "0879a820caaf916ef269d80f58021e66348ed54a558551c8d7a1c52d14b6e105",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "aa748bb23e6d2df209ff858777b025c89b171b76eac398cc051f631dc2c49e90",
+      "proposedDraftSha256": "6a373366b8b3e1aaa463a681dc0251be7cfd2a1fa09cae0c4a83c9add62fee16",
+      "textHash": "bcc227bd",
+      "reconstructedSourceSha256": "16a2b6d37265ac77e4728d38556aab7e9d4d41a7ea409485eed4ed0143007ee7",
+      "words": 338,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: status after handoff, vows and judicial classification, estate support, three positions on lifetime maintenance and alternative readings.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שוב אינו יכול להפר",
+          "proposedNote": "The stated proof specifically addresses the father’s authority to annul vows after that legally effective transfer.",
+          "heSha256": "b41417abc5d4975f31c89fe4678ea065124f9705aeb28a0481a7e6c1630c8981",
+          "enSha256": "98b6d3d1a02f454652521c267d756c8a45c5363fe2fa8c71f8d72e0863468ae5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הבנים יירשו והבנות יזונו",
+          "proposedNote": "The comparison concerns the prescribed estate provision after death. Later discussion addresses lifetime maintenance and charity obligations.",
+          "heSha256": "a1d01a2fcddfe262a94e6abca84719c3c86c8ad7f3bc79af78321aeb04bd1354",
+          "enSha256": "55760729c638bd4d021ed54eb4e246d1815648bf788cbc5d65d8184e2bbbc737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצוה לזון",
+          "proposedNote": "The ancient dispute concerns the legal basis and enforceability of child maintenance, not a modern license to neglect children.",
+          "heSha256": "a20d49970db97fac8d241200f1c142fdd108afc578f992a70fb7b44e3cd6a20b",
+          "enSha256": "d9cb63e72e2ef0af46fed8f9397cb0846fe2a2a1110236dd6832095184ff96d1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ff6570560536024808a3ad743cb565e6c74a1d9ec53d0dc7c14479b148722c9d",
+      "proposedDraftSha256": "94ece36457281c2037f5865749a64a062d262eba7da16be4c9fc31cbe28c854c",
+      "textHash": "5b1f7f9f",
+      "reconstructedSourceSha256": "51ce6b2eef450925e60d21ddadd519cb789e26e542b09e1b8ff3c0b8bdd0f530",
+      "words": 313,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: remaining three readings, Usha support enactment, enforcement and charity, transfer of estate and sustenance, unresolved precedent continuing next side.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "והכי קאמר",
+          "before": "and this what he said",
+          "after": "and this is what he said",
+          "heSha256": "0eed90b813ec0302a478c8c38bd2259d45da2c154a815114680796e087615f1e",
+          "enSha256": "6f22c866e902a1dbdcc76f12dac1f2e7aa3fc14e203b69582180c7e47bc12617",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הא בחיורי הא באוכמי",
+          "proposedNote": "The raven distinction is a traditional interpretation in a moral analogy, not a scientific claim about bird behavior.",
+          "heSha256": "25e53bfc8745e50e067ad03c7563f3f97166dc509e56e507f0bd5595030b66c9",
+          "enSha256": "52da9aefd378db584623a36387f9b720492dc7ef5337462083ad05048c937532",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל אמיד כפינן",
+          "proposedNote": "The affluent-parent exception rests on a distinct charity obligation; do not generalize the preceding noncompulsion discussion to every child-maintenance situation.",
+          "heSha256": "8a8e9c158e44c0a6a4d677a71aa6a3ca99c4458c2f2f8c4331d1819a761b0341",
+          "enSha256": "f01903902785e69cfed75a99783c6f7109deccb0aa328939ad12b641f37dabaa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
