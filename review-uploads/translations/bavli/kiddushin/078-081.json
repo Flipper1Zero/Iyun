@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "78a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5cbe9a0555ad8dea0319c7614d5432368ddd2fef0cac5554837204b100126118",
+      "proposedDraftSha256": "c695da34d789cc61c366ad75df23e90f5a4b9da80c96c388cacf70f794ffdca3",
+      "textHash": "aeaaa980",
+      "reconstructedSourceSha256": "e4ed897d3fc9900d02723ef9e5dad802d8145325b4fc5c2a4559c6b675a15f73",
+      "words": 447,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: separate priestly prohibitions, concession cases, two successive common-factor arguments, and four Ezekiel readings.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולעולם שני שמות",
+          "proposedNote": "Two prohibitions may attach to one operative divorcee category; the rabbinic halutza restriction adds no independent Torah penalty.",
+          "heSha256": "00d918f1ebf95fdec7d17194000c23334bdd82d0be6f2fe04a33ac1c02e8602d",
+          "enSha256": "eb7dfb02157b6b33dfc6c294c995c37c726a648b068370e5f1a744910822d3df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גיורת פחותה מבת שלש",
+          "proposedNote": "The dispute concerns age at conversion, not a permitted marriage age or permission for sexual contact with children. The competing historical interpretation involves enslavement.",
+          "heSha256": "5eb65589f8ffeab8b2a77cd82a68e5ff71941f9e0b31211c532dd7612283fce3",
+          "enSha256": "9d46583aa555b10819d25e7abd5de69e4dd514dbcb2711c73bdd2c418fa3092c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מי שנזרעו בתוליה בישראל",
+          "proposedNote": "This is an ancient exegetical status criterion, not a medically valid account of anatomy or development.",
+          "heSha256": "0564ea0ace3e2f231ce84e192c9e731d3391e64f9f9e28c483562ac44d89e82a",
+          "enSha256": "56f99986d7ff3d0aeba94f1cb348be1160e64fdcb116782711fe7d7882e11559",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "78b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4e2236b5a15bf75963912ec5b3c2028d4de5211bf531f342b4aff458a2514377",
+      "proposedDraftSha256": "630d197cdaebb96f76df413be7350a1577c70189a5e27d6cc0f8625af4e86197",
+      "textHash": "625ff7c9",
+      "reconstructedSourceSha256": "f6bb16918aeee73dc199f9b15019cd1d22273e6d3f01dc2b0cd50092d06d0224",
+      "words": 356,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Ezekiel syntax, competing widow readings, lineage testimony, firstborn and later-acquired property, competing agency.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נהגו כהנים סילסול בעצמן",
+          "proposedNote": "The text distinguishes the reported legal rule from a later priestly practice adopted as a stringency.",
+          "heSha256": "9ea2a673187bbe883031b48d064c2028301b836d7139c4f020f073ef664e503e",
+          "enSha256": "761f9d7a73da61d95bec13713e577789aa3592a38bc02e8bfef72d4a9d87ee67",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יכירנו לאחרים",
+          "proposedNote": "Rabbi Yehuda extends paternal identification beyond firstborn status; the Rabbis reject that extension.",
+          "heSha256": "6156e6c0349cbdc0f47723cbe34e43f2bf4e2105e48f5d085e821b43993809a9",
+          "enSha256": "1a22cc37c955b82a114f42a4dc6749539b350818b3d07b73b5588dd43bdddee4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשהוא גוסס",
+          "proposedNote": "The question concerns a specific historical inheritance and transfer distinction, not contemporary estate law.",
+          "heSha256": "5d6aaf4abf967f93a888046818a497dfdf9b92b4b29ac62c895f7c8406c9eb94",
+          "enSha256": "c7c68e311f5ce29154a6209d434067241ab5f028d33f96b7cfbe4512795e205b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9077730fb0cb0923384d68cb936982c46297e3a7e24a9d54b4892cb616efaf61",
+      "proposedDraftSha256": "68a659a795ad17220ceadeb8d566b424a29e4771fa0ceb129fdfc9f33a2cf66e",
+      "textHash": "bf2fa192",
+      "reconstructedSourceSha256": "8c5fab77e4c4cdeab4690cae90315885b2b7ee2f4c8ec4b7141236d5f1d62b66",
+      "words": 345,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: agency priority, date of maturity dispute, bath and barrel analogies, Rabbi Shimon’s distinction.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "reversed-outcome",
+          "heAnchor": "והרי היא בוגרת",
+          "before": "the second betrothal should not take effect",
+          "after": "On this proposed analogy, the father’s earlier arrangement would not take effect; her own later betrothal would stand.",
+          "heSha256": "9d7eb26a3a70c58c7c99fca46cfb40659821b1996488592248fe99b3785c1fe9",
+          "enSha256": "b1eb53f05bc17ac40b4f6bc2f417759a8f20de09b410101d3e58e386ddbbd1c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תרתי לריעותא",
+          "proposedNote": "The two adverse indications are the present bath deficiency and prior impurity of the immersed item, as opposed to one present observation in the disputed maturity case.",
+          "heSha256": "490b01107d8614eca34d56243fa3fd1dd18cd2204be6dca380471b8695ac7d7f",
+          "enSha256": "d42056710a13eee8c3625df1532ebd0840aa3433d7ad21fbf6cb6cba4be35250",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ברשות היחיד תולין",
+          "proposedNote": "Suspension is an intermediate ritual status, not a declaration of definite impurity.",
+          "heSha256": "9e856c77fb08e6b035873cdbbb2fd0eee3ddf9fa5fc6e3348aacbab713c363d7",
+          "enSha256": "c4e1fd9df6a9907264d0f56218542d8bf82297162427d2227a8682e7cf78219e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "79b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "52c0bbb0ae0f7cff62163c333c0f7db3d55ba4428d690db9aca8dfa34dfd8d6c",
+      "proposedDraftSha256": "4de4a6a4ee5f62dd4101236765391244b4644a8e49b67ea9dbec334ff1af63b4",
+      "textHash": "e381167e",
+      "reconstructedSourceSha256": "6516349bb01ecc9bef1223e5582104680c4e7750b6f5bbd565628b359f45f5ef",
+      "words": 345,
+      "rangeCount": 19,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: deathbed gifts, proposed parallels and distinctions, final Rav ruling, returning family proof.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הוא מוציא מידם בלא ראיה",
+          "proposedNote": "Rabbi Yaakov favors the original giver’s claim even where the recipients hold the property, not simply whoever physically possesses it.",
+          "heSha256": "e2b9902d455da7dafdf65923ed872047f6e1eaf2c5d7538a69bbf324f008075f",
+          "enSha256": "ce7ada680e29d39ee5aefa3884d9dadde58a3d92a451c2603a3848fbc0fe76b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מי קא מפקא נפשה מחזקה",
+          "proposedNote": "Shmuel distinguishes a predictable transition from the usual presumption of health in the gift case.",
+          "heSha256": "c39a86e9128b46ce3d9ac6841dcf2e5363aa3276bbe68f66be4adc46605d6315",
+          "enSha256": "242689aaf1333bec6185f9edc07b6cf9b1571768d7c8d19d8caee03c7ccc21ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשתי נשים",
+          "proposedNote": "The baraita distinguishes a known mother’s apparent relationship to children from a household in which children of another wife could be raised by her.",
+          "heSha256": "146ada5e34ff3881d231bf063eb18c8fd3a6850ddc84de698644b956d517b4ff",
+          "enSha256": "0d2c0a63c915974fe701a9e30735c6297f9ce79c7cbc658e7ee5fb86d92a5be1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a6f76242c7060861b9c332600d4da0d1c43b457ba5325fc7ece937070bcb2b95",
+      "proposedDraftSha256": "cdde70bf6499c5bad5921390b785e058738690a218e3841e5f5f7da399f1a056",
+      "textHash": "6be94cf4",
+      "reconstructedSourceSha256": "bdbb5ff7fb966b41dea625d11a73dbfa96a51b7cf28d2e552d25ee698174e64a",
+      "words": 264,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Reish Lakish versus Rabbi Yohanan, historical status presumptions, majority and prior purity, supporting baraita and continuation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "לא שנו אלא בקדשי הגבול",
+          "before": "The Sages taught",
+          "after": "Reish Lakish, whose name closes the preceding side, limits this evidentiary presumption to priestly dues.",
+          "heSha256": "840ee7814402a2b851c83889afda6323133adad9382aa4564c4ef8aa6dd0e772",
+          "enSha256": "29f1535a73ee31fa7fbe1d523cbf0fd40e6b41152dfd598a6fc49e116673fc16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מלקין על החזקות",
+          "proposedNote": "The historical principle relates to proof of underlying status, not authorization of punishment without evidence of conduct.",
+          "heSha256": "6f4ccc7c23f7fb42451469f58f723511aa36473c8c8fb5acb4eed951512a17c1",
+          "enSha256": "bd685f78dfdf984ed36c2637c003ee2455642803c7e20341f33724df7c3028e4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אין בהם דעת לישאל",
+          "proposedNote": "The technical category concerns capacity to be questioned about ritual impurity; it is not merely any event with missing evidence.",
+          "heSha256": "af8258ae43de172fd5a10c1e17a575353f9e468c07f49b8ad64e09280ba6be50",
+          "enSha256": "3637b3dc364b667b8096ec9ea4e775ea459fffb4e688abaf787978567be1ebea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "80b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef7552d07c9bac6d0a08c6e10b0652ef789fd30a5058393c794ec62e482ed391",
+      "proposedDraftSha256": "6dabfee1e20df6e403b3cb04ffaa6bd7ab1d35c504d3f33b9b9a9360290f065b",
+      "textHash": "e9ef352c",
+      "reconstructedSourceSha256": "79d725ba01b9f2d469a813d853ccfab8a71e2696c61a15c9a76805e53017f09a",
+      "words": 338,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: ritual dough suspension and liquid evidence, seclusion mishnah, textual derivation, mourning dispute, limits of group safeguards.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משקים צלולים",
+          "proposedNote": "Rabbi Yohanan refines the criterion to clarity rather than simply color; this is a ritual-evidence discussion, not food safety guidance.",
+          "heSha256": "e26da0bc6842456b4eb5983e6050f3ec6cfae71c28ecda604911ce01242608f0",
+          "enSha256": "407aa235af4b8a96b31aeccb54b93bd85ee063c2829fc0839fff6cd9317250fb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשים דעתן קלות",
+          "proposedNote": "The explanation reflects an ancient gender stereotype and should not be read as a factual claim about women.",
+          "heSha256": "ad4a2d8bca38c6d1bf62e1241d048c5ebd2eb99b57daff1f1d366f782d761660",
+          "enSha256": "de3e1f377c41f779e95e659620ff68654db4ab17015a2ba363f90e2e5ccfb6aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אפילו בי עשרה",
+          "proposedNote": "The anecdote illustrates the limits of group safeguards; it is not a basis to normalize or excuse sexual harm.",
+          "heSha256": "5c1275b671c89bf67a23eb91e9aadcba930640a785593b556423df4ac0315426",
+          "enSha256": "4e6e4c72aecf25ae968eb8047564ca27d4e4ffe496346023107c6146e8e893e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40d395400cf977e2b3d27a77d5176f4b4c2e94e044b8248ccbca74d3125e43cd",
+      "proposedDraftSha256": "ab4882b1848c527fd017308ecd9f2a560e881f2ae442e22da6babdfcc288800d",
+      "textHash": "6f8970c5",
+      "reconstructedSourceSha256": "f4ce27b51b1dfb768b03da691552f96eef7d3d22aaab8164f6495ac925187ba0",
+      "words": 485,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: escorts and travel, exemplary trust, sanctions and reputation, access conditions, opposing room rules, temptation narratives.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי היכי דניהוו עליה סהדי",
+          "proposedNote": "The passage rejects the proposed numerical proof because the escorts have a distinct evidentiary function.",
+          "heSha256": "0b0f44222cfc1eef2a553fe6016ac6cc0c7afe0496d3d986bd3bc1e4ba240d5b",
+          "enSha256": "c28c95ee7286ad1f6534c0cbccd3d1f1288589951295dbaac59718301118b4e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "איכא דשמע בהא ולא שמע בהא",
+          "proposedNote": "Rav Ashi’s concern is the reputational damage if news of a penalty circulates without the explanation.",
+          "heSha256": "c172e94e0c37432ab69c31ad4993147bfc7a1956f5d4e8e6207b6ad2cf50b05f",
+          "enSha256": "5187baa49da58955c261fdeeab96c625e68cfd96a94f5385576c13bfadc930df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "מוטב תיכספו",
+          "proposedNote": "The story uses dramatic religious imagery to contrast seeking help and accountability with concealment; it is not practical safeguarding guidance.",
+          "heSha256": "c0cc3beb03853d3728de40a94e8ea470b0c80a8ccad87622ed0ac23e985454fa",
+          "enSha256": "a5349216b5e210cbd2b858f76c7fbf192df31c3c059d59b824fae35acf76f044",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "81b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e0ed9d8a3b57cf7ee08aa30005ad7f4f100e82ac4b5cbb4d3802b195479a261",
+      "proposedDraftSha256": "c2f305133ecdecc47fa8826888cc53ff231ae1be06f14c35d1284ee232c5bc0d",
+      "textHash": "c6810c89",
+      "reconstructedSourceSha256": "c8e20fa5445ee28519edc61bac0f23cac9ea35acc5a1515e822602dc29cad16b",
+      "words": 623,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: Peleimu narrative, intention and inadvertence, familial seclusion dispute, animal clause boundary, historical age variants and explicit daughter’s choice principle.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אנא מיהא לאיסורא איכווני",
+          "proposedNote": "The narrative introduces a distinction between intended and actual wrongdoing, not a recommendation for self-punishment.",
+          "heSha256": "d0582c690f5f507d8499a8831bb2dc318d93129252886199bd309b3c5656bd25",
+          "enSha256": "dee79d98b55a6448b655f8261ee72853fad7ce66728676a3da4b622fc8c3e6d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מתייחד אדם עם אחותו ודר עם אמו",
+          "proposedNote": "Rav Asi distinguishes temporary seclusion from a permanent living arrangement; Shmuel’s disagreement follows.",
+          "heSha256": "5760da16b079ecda59cb0b146645dca82b303021cb9615602a15f9cf5c4efc99",
+          "enSha256": "2ea92b72cbd244fa19a54a8a445f90f78ea4c855a89a356f78b75ee745e1f8d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וזה וזה כדי שיהיו",
+          "proposedNote": "The age variants are historical categories within the discussion of family privacy, not modern child safeguarding standards or consent to sexual conduct.",
+          "heSha256": "30fb30261d713028ae77ad64c15956f617b1965db7a178e99d9a18326d285cc3",
+          "enSha256": "a47619199663da10b612a9dee9620d1fa03db211f0f48b2c64c8dd3f9167bfaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
