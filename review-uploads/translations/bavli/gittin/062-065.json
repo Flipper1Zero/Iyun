@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "72df713640b0644bcd4382d6861db776adf9b56b2ead4f5cb9a1482719a10776",
+      "proposedDraftSha256": "76565608ce1f6de1e3fcbd8194807af22bd194259270832b4a3f109048799fec",
+      "textHash": "9dedf584",
+      "reconstructedSourceSha256": "0bd84418b9cd500fbdcd0e31b0e6dba257baaf3b6e44b20263a18d1a60f0e5ba",
+      "words": 439,
+      "rangeCount": 39,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: food substitution, kneader and oil presser, livelihood, visible distinctions, greetings, Geneiva and chapter closure.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "אין עושין תרומת זיתיו בטהרה",
+          "before": "while keeping the oil in a state of ritual impurity",
+          "after": "while maintaining the oil in a state of ritual purity",
+          "heSha256": "80fe9a10453664616cf1f11fa95ac620aec3ad932427f24677a17f82e5d74a84",
+          "enSha256": "397bc4c3bfe52fba8dd6145783d1ebf519800d423567bf1caaea3d31232a0c29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הדרא לטיבלא",
+          "proposedNote": "This is the warning used to protect the separated portion in the stated scenario, not a general principle that touching separated dough reverses separation.",
+          "heSha256": "0ee8fd68b83f17238e6d4e2fe9f619591134ebcaedb6764ea3e57494fc268e0e",
+          "enSha256": "ff5afc2ef5d916d1a25c5bf316b4676c950375d119e3083c2618894ee3a34178",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אחזוקו בעלמא",
+          "proposedNote": "The discussion explicitly distinguishes verbal encouragement from direct farming assistance.",
+          "heSha256": "cd245123f8eade36ede341b11a71ded65ba77e14c3bbdc4dad95f9b7e25846f0",
+          "enSha256": "b2fb81313eeb3b24693e1c463cfc0426d86f949ee2203d30e954c53fc0d5cf17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 62a g436–g438",
+        "source": "הדרן עלך הניזקין:",
+        "translationDraft": "We shall return to you, chapter HaNizakin.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "ad8ce59a27b77b1bbbc9274b36d7390bf21690c87543ed66c845b0018c5ed461"
+      }
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "656b90a2c1df6af370b13e8ffddd5adcf17e9c88879bc6bfbc00985100faedca",
+      "proposedDraftSha256": "72732352fede24d9e9496e40b30d383203ff37bf54831393c11676a579f5dd7e",
+      "textHash": "8742b3c0",
+      "reconstructedSourceSha256": "060ab3af013bd8059e95c00497ba276a5745b79ed4ad6af80fdecc9727f7971a",
+      "words": 374,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: receipt/delivery agency, retraction, wording, male and female agency eligibility, misreport and initial inference.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הולך כזכי דמי",
+          "proposedNote": "The initial inference is disputed; the subsequent baraita discussion distinguishes holekh from heilakh.",
+          "heSha256": "22d123399e45ff4cb29db2dbd2fa60a8fe566f93ecfd805dd1bf206501e52b1b",
+          "enSha256": "62545fe264496ffd60b57682e40ce5517c1cd8b4801ff0f9300527586bd0ac87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פשוט מינה איש הוי שליח לקבלה",
+          "proposedNote": "The first argument establishes a man’s eligibility for receipt; the evidence for a woman’s delivery agency follows.",
+          "heSha256": "173d3c5defc65a83bff057720d799c639e57a9b3ce8d3ea6ab1b5142211380aa",
+          "enSha256": "82040b6edbc5bb5cb76184c2b25c4327e3aa4f94dd50f90be85d47601731ce68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה אדיבורא דידיה",
+          "proposedNote": "This is a proposed inference about reliance; Rav Ashi challenges it immediately and explains the disputed agency separately.",
+          "heSha256": "b4fcbed250b0a80f5708f755b5ceee162f7a34a062fca6704b80534810e1d9ac",
+          "enSha256": "8c084b33f12542701ced6ae93200861a974f8afe4d0352e09cdbfd3d6d2cda92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f7a0fe2d638aaa9549e0823982eee29fb70e04f1242f435952a964f3e7ebf348",
+      "proposedDraftSha256": "db4951b61d07112a144275db57745d921b7342c6cb346bb1e21ab7697352271c",
+      "textHash": "af237174",
+      "reconstructedSourceSha256": "7bf82ed417a875ee817e7dd5829bffe5516bde23a73ccabfd5c495e48acf21bc",
+      "words": 385,
+      "rangeCount": 22,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: reverse hypothetical, misrepresentation, Mishnah objections, alternate instruction pairings, tannaic dispute and heilakh dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי איתמר איפכא",
+          "proposedNote": "This is Rav Ashi’s hypothetical reverse case, not a second independently reported ruling by Rav Nahman.",
+          "heSha256": "a7a9a2111899d443d9d13c0f345c7e753588f389351f46cfd396f5a173f3bb0d",
+          "enSha256": "b3ceac8d6bc1ce6df237bccbb7831b4579b7d82f35e2494bc7ec23605e794d22",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דעקריה שליח לשליחותיה",
+          "proposedNote": "The explanation concerns the agent’s rejection of the assigned role, not the resolution of which words the husband relies on.",
+          "heSha256": "108bef48fe43703eb1e1566e700d5b11b5d9a7977ec60b99c581a61e292a5dd0",
+          "enSha256": "b3b9d970fd391c8bb7c5ed7b3d9a0d0564afda15fb99a7d60c43d0729201a3b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הילך כמה שאמרה",
+          "proposedNote": "The express reference to her words is central to distinguishing the reported case from the baraita; the inference does not carry across.",
+          "heSha256": "a756adf1d06fefe22fdedf1f37913a6e4ff334072252b86dcbcf8b859874741b",
+          "enSha256": "253888e8391827a10e7943f29d380f36371721edfb5bdafa778f0d3e99249cd7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7dcf63813c2e5aa278a24df9bf09f136ae3ab008c5b7c3956e5b051bf034d863",
+      "proposedDraftSha256": "3c91cb8509114a2a656406cd8a9349bd8fbca7bce98a23b08eb8ce38a559b3ba",
+      "textHash": "2bb3c4ef",
+      "reconstructedSourceSha256": "72a91c4c50db6e4d039f5d885f3b8417e47cb3867b7181a74afe1f6a940182d4",
+      "words": 440,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: Rabbi Natan resolution, Rav’s uncertainty, agency from another agent, incomplete delivery, repeated document writing, unresolved commission and witnesses.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמע מינה הילך כזכי דמי",
+          "proposedNote": "The final supporting baraita resolves Rabbi Natan’s heilakh position, distinct from holekh.",
+          "heSha256": "95d2372f0a6ff29727f895852c8beecbfdcbd29c5d79177f7fd67e3ddc7fd1ef",
+          "enSha256": "d9ddf36cb7f2817ff99947ff1c05b68284cca469b9b042dc5116fd7eecbda91c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חצרה הבא לאחר מיכן",
+          "proposedNote": "The analogy is specifically to later acquisition; the next clause distinguishes an agent appointed earlier.",
+          "heSha256": "49a072423dc893aae01044177248f67b6c3e7cd2ed8f5864989c8efff1a0b897",
+          "enSha256": "97179754e4272ae6be00b1798e22dfab7d2761bfd18ea4ed521c443a513ea089",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "unresolved",
+          "heEvidence": "תיקו",
+          "proposedNote": "The question of continued authority under the express delivery instruction remains unresolved.",
+          "heSha256": "cfd75aa6fe3faf3e69e2a297f6aa96c8077a011cf13849337bf16a76e756e848",
+          "enSha256": "ba003873b2f9b7e9e3186a44d86a6e57d1b19f8b510e05cfd75e19abffde3734",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bdfe3a0ce7fa564f53ebf3324d9376d521253ae8aebfe4dc0bcbf7b33b099dd7",
+      "proposedDraftSha256": "f2853449de1abdde9f5f788b3c18ec1ded551742d0cfbe9bfd0542b47000feb0",
+      "textHash": "718aeb95",
+      "reconstructedSourceSha256": "1b17c1cb51350959835c6cbdfc2901f48bb9034d2f16e3f6f5e73bd5c9e95022",
+      "words": 260,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: witness combinations, disputed entrusted deposit, monetary analogy, torn document, wife’s personal testimony and presumptions.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ממון דאיתיהיב למחילה",
+          "proposedNote": "The monetary analogy rests on voluntary waiver of a claim and does not itself establish marital status.",
+          "heSha256": "4e7a17a0e82f100021fee8d0833ad746859c96d35e0fa4d79f7e4834db250afa",
+          "enSha256": "38298061f2ad5bb16e0ee0da455dc73833fd2032a85cd1785e868734b6e69e72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שליש גופיה לא מהימן",
+          "proposedNote": "Rabba’s first concession based on hearsay is challenged and revised in the following segment.",
+          "heSha256": "be3c599021a983157ef23c2327dac82fca00ab7c3fd82c3de6f6251cd43f3f58",
+          "enSha256": "bcf8e27cea90be9467f07b08e518b05db68abbd67183472633053efa5248c429",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "חזקה שליח עושה שליחותו",
+          "proposedNote": "The proposed presumption is restricted on the next side to its stringent application.",
+          "heSha256": "e0da59740c04a8da9ba7fe2f9f6b35c962c725075ac46dfbe8de4936a5da3b43",
+          "enSha256": "8663c4a4e4f691dffa6fe7f1622717b61b10df7d65d03fecfed83261e7cf3808",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c89ae1ab5833510718eb4b027055e42246db5a834fa09b7bf721c2f1fe6ac1fc",
+      "proposedDraftSha256": "6d58820cc1605c71a007e312cb0535aeddd5d711fc8538c53ebe0864828bcca9",
+      "textHash": "b10d5f76",
+      "reconstructedSourceSha256": "1761732d38d5a5ede9b0ef62cd7dd55df67dd2b35cad43d2a7f96147cfd4bb68",
+      "words": 271,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: stringent presumptions, father and daughter receipt, safeguarding test, minors’ acquisition and rabbinic eruv exception.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מעיזה ומעיזה",
+          "proposedNote": "This is an attributed historical evidentiary presumption, not a universal view of women’s credibility.",
+          "heSha256": "39ddb14d9cf51805b3d0e89e7a21f0fb4a92f34003165fef922e05348cc016f1",
+          "enSha256": "93b1012040168a0ca280e940da9a364e160e4a6786ab51f05028eaadf9e0fd07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "הא שוטה בעלמא היא",
+          "before": "That minor girl is merely an imbecile",
+          "after": "That minor girl would fail the ancient legal test of capacity",
+          "heSha256": "151a9cfb87b3dfc6c6ac8dac6be5eaf39b21d94c81b40ebf27a601ec0d3f386e",
+          "enSha256": "f27c6209ba57464016a0a720a31da75f5e76db0098bcba32cc24a796d0ea53ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האי שפחה",
+          "proposedNote": "The proof invokes historical status rules concerning Hebrew servitude; it is not an endorsement of coercive labor or child servitude.",
+          "heSha256": "c1af4136bddcaa5b7896d3a22c4e746a04766ce0defe8574fad50193ad7734d1",
+          "enSha256": "4d1d4d5c45585051b567833cfcef505e54c15cd7e7a1239d9dbced1b30f2030d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b5f9b4edffc524172ad34649b32fb3e062f991811ea5df3f7f607eb60b143f83",
+      "proposedDraftSha256": "e37e42e046b23614a4947d680e58bdae1c90421c4be3e44cd3edd598ce63a48e",
+      "textHash": "434747fe",
+      "reconstructedSourceSha256": "a3492c288930dab51b9abf08192faa0b3a15bab152ab95506abdb8b6b51e52de",
+      "words": 308,
+      "rangeCount": 19,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: ordinances, second tithe analogy, minors’ developmental categories, agency, location and teruma.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא בעציץ שאינו נקוב",
+          "proposedNote": "The earlier explanation involving contemporary tithes is rejected; the final answer concerns a rabbinically obligated pot-grown crop in the Jubilee era.",
+          "heSha256": "ce9b9751233dfcfafc9fb3e6429d74f4cf1ab4d91073414e2ebbf02b23a3187f",
+          "enSha256": "6757feb4b9cdedbd13e9f3ced1231db9f32090522b6c6b6c263cd83d9300acc0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ולמכור בנכסי אביו",
+          "proposedNote": "The age-twenty rule concerns inherited paternal property; it does not delay every acquisition or sale until twenty.",
+          "heSha256": "5764e4cc6d8603f9688820824ebb9f18ad0674fdacdc1ef3c83ab59999a6d31c",
+          "enSha256": "a5bd422e36d3dee59316356c026d36dad2ce15405a9ab7a1c346379384168863",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל כרחה מתגרשת",
+          "proposedNote": "The historical argument explains Rabbi Elazar’s distinction about instructions; it is not modern advice to override consent.",
+          "heSha256": "2a2bb09e625a904455b89d61c53778b13515b9b96eedec4ab46e26631b4474fd",
+          "enSha256": "f51d40e90c7d4e4dee31b1adb937f33c4785682473c2cf5468f1260b569309f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "08d25fc95ba33f72fd77423f558faa5b6e4e4687fc4f6465c897f5cd4c7b2537",
+      "proposedDraftSha256": "8bab7d7a31296969f00f432fc86ac9d325cf434eb0813839b9c981c1a63e24f6",
+      "textHash": "4356094c",
+      "reconstructedSourceSha256": "c9d8851d21d2e1a888314fc8161dcd42b825ea1a7d7fb4560eb4b332f5c57cdb",
+      "words": 287,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: location, substitutions and ownership, divorce expression distinctions, partial resolution, emergency commission and Geneiva.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ערב לי בתמרים",
+          "before": "establish the joining of the courtyard with his dates",
+          "after": "establish the joining of Shabbat boundaries with his dates",
+          "heSha256": "883e4e5292f07f130f38dc9d95b16800f9a125aac2017a264b14f2a2d5091c0b",
+          "enSha256": "f1ca93bd289b7acf6d1459be6c3112811f9cf635cb937b88b1ce95ac935ea577",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "פירי דמגדל ופירי דשובך",
+          "proposedNote": "Rav Yosef’s distinction refers to the source of the produce, not the actual resting place of the eruv.",
+          "heSha256": "131fbd4fd4342a51611d9ef36351f6d228a15ee3681a83e10d2f4a0f7cfba7bf",
+          "enSha256": "05eeca0cf1b8210b3aeafc1ed830cdd450abcc090b26940593be5f2c58c79457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "unresolved",
+          "heEvidence": "פשוט מיהא חדא",
+          "proposedNote": "Only one of the six doubtful expressions is settled by this particular citation; do not mark the other five resolved.",
+          "heSha256": "d8edfd0850fe95fe508334d01be633982a8e3aa754cde760a372dbdb05d68d17",
+          "enSha256": "86bb9e226bc97f6a527a5e1b59429615e3f3f6583c5139fba45c4d516903eba3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
