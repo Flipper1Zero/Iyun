@@ -1,0 +1,426 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "46a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "681708eb67ff6272a44c0b373fc1e9bfc98a2e5201d8b003dbae4f95e8742d3f",
+      "proposedDraftSha256": "5e4eb636df88d990b3582d7d8ce81c722e2c28bc659e33f80ae7a38b0ee04842",
+      "textHash": "b3f11ac8",
+      "reconstructedSourceSha256": "02863d46090137d66528f418c17382ed0c2a98742260701da5ec0f26147bdad6",
+      "words": 640,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: atonement wording, blemishes, labor, interpretive methods, measure and fruit metaphor.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שנים פוסלות בה",
+          "proposedNote": "The objection distinguishes age-qualified offerings from offerings without that requirement; it is not a universal age claim.",
+          "heSha256": "da0027fb477e46fc00021fc8b0f747d82489afbfb7045beb20bd78f9a85aef6d",
+          "enSha256": "f0cabbc78b5401af6f743ca98a6a6ef5a3c13ba2792a5b889713d49591f708d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "distinction",
+          "heEvidence": "עול פוסל",
+          "proposedNote": "Retain the earlier distinction between the two heifers and the pulling requirement rather than silently resolving the tannaitic variants.",
+          "heSha256": "3573ee86b032593233cf0c6e94082eb8309a9ab9602603c81ce357c7383cd03d",
+          "enSha256": "67d7769e0620a952830f122973d2e8309373f3cf37a14af4b1162e6bd79312bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "איתן כמשמעו קשה",
+          "before": "Eitan in this context means as the word generally indicates, forceful. The Sages taught: From where is it derived that eitan is forceful?",
+          "after": "Eitan here means hard or firm. The Sages ask where that meaning is derived.",
+          "heSha256": "02735855967409a9ff97c28b0933ee11929c894ed65c44641f5082283f4bc5d9",
+          "enSha256": "f1c9dce771d45eab60261bbc4711656ffa64e48e0e47f44c3a223c1da244204b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "46b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "28d8a77d2f1bf776a1cb5e3268264fd446efc13eda01e5109ffbc0b919dc7ede",
+      "proposedDraftSha256": "79365ad809a61dc8bff5091c221c48cd4e0b5005739b07cc6e9c8964d76428b3",
+      "textHash": "e646a847",
+      "reconstructedSourceSha256": "599f3ee52407eda2d6528cfb754e67194eda3388a1f33e30faeda1f5093558ca",
+      "words": 818,
+      "rangeCount": 45,
+      "oldRangeCount": 45,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: valley interpretations, elder declaration, accompaniment, Luz, travel stories and Elisha narratives.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "כי פליגי לשעבר",
+          "proposedNote": "Both prohibit future cultivation; the disagreement is limited to prior work.",
+          "heSha256": "b7d90913574cf65c7fbf5d88ca156e215a015226c61155244d6ee5fac6a30526",
+          "enSha256": "635ffcde178d32b0d7c86e0efa45f9da27152eefd9ec0a288a30abff8c7438d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "אינו ניזוק",
+          "proposedNote": "The statement about accompaniment is an attributed aggadic teaching and not a guarantee of physical safety.",
+          "heSha256": "1a01984ec21e6a392a3d52193e54a8686f22303f84dd3ebfe66385e0b2e1f80a",
+          "enSha256": "ea4d0b0df6842232110704df77537ca93f4fdd91cc87527759325e6c536e5175",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "כאילו שופך דמים",
+          "proposedNote": "The severe metaphor emphasizes communal care; it does not establish actual homicide liability for failing to accompany someone.",
+          "heSha256": "80c19709cc40495881be440a33f4fe75dec7d862a9585fe7114b808c11c4aaaa",
+          "enSha256": "57ad61f8274a8e9bb74a5ab7d53d2f6bc813b7898ca30f62abaeb84acec31a83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4d4f38d3062a5288a16d691360e21955077fa6d720821bafa127834a40e5bc3",
+      "proposedDraftSha256": "51e3f95399d00af7cd518f8b29cf4de50d8289736bb6e6b61e99b5c5a8c1db40",
+      "textHash": "f803491a",
+      "reconstructedSourceSha256": "e95db37b6d7db26dfba32dc6a9d2a122dc4bfb06794877ac378ad6d2cd18bdc8",
+      "words": 708,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: miracles, reward and intent, rebuke and return, textual variants, witness rules, and cessation notices.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "להנוצרי לאחד מתלמידיו",
+          "proposedNote": "Preserve the alternate printed names and anonymous-student variant; this is a rabbinic polemical narrative illustrating excessive rejection, not a verified biography or judgment about contemporary Christians.",
+          "heSha256": "b0aafcc00d295b4fee1099d7b1c2c158989d321afb3be6630b796818914f7876",
+          "enSha256": "ee381c03197e3f18442c93062f763b445bc49ae801edd399fde37219d3e7f2a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "צרעת נעמן",
+          "before": "the leprosy of Naaman",
+          "after": "Naaman’s tzaraat condition",
+          "heSha256": "32b44df8075ab2fbd9f5e23af48865d3d5c9f75a72989a4b5b48cf0d7362c6aa",
+          "enSha256": "3ea0e21748844185e776e14ea9f1f1a4dc7dc2ced5725b9fa21b64fbdd132e2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "ורבי יוחנן בן זכאי",
+          "before": "Rabbi Yoḥanan ben Zakkai who nullified it",
+          "after": "Rabban Yohanan ben Zakkai who discontinued it",
+          "heSha256": "5747f5888b61d1ccf425ae973c3803132114f3df227621afd0ec57734d081258",
+          "enSha256": "8affe6302d81f086a9d8122f4ab5c5a5324b19f03b0ce343663d907729798746",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "47b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9f9367820340c4348b21d5a274372e5cbd82f849825cb2242330f43bf7777c74",
+      "proposedDraftSha256": "a13b7dc5eac0ac8bdd0efb0644daddd269299f6f231ac583d65292a5b73b2e65",
+      "textHash": "713fb798",
+      "reconstructedSourceSha256": "f80345144f6bb07a6152e0a47366c2da2e07a1072edb87d4d2d547ccd16fead3",
+      "words": 713,
+      "rangeCount": 47,
+      "oldRangeCount": 47,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: witness timing and majority, cessation and grounds, corruption, arrogance, gifts, and tithe declaration.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אין צריך לשאול על הדמאי",
+          "before": "as everyone was careful to tithe",
+          "after": "because his ordinance specified how to handle produce of uncertain tithe status",
+          "heSha256": "f2d60735a04204531734fb8d26802ecbb02bd092ab71a20cacdcaa60db88778c",
+          "enSha256": "cb9995fefd546fc2cf2d394eef9ece06a46cf3549b16bddad6fccb3ad8cfd1f2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי פלגא ופלגא דמי",
+          "proposedNote": "This is explicitly the alternate version for a defined historical proceeding, not a general rule about witness credibility.",
+          "heSha256": "20e497aa86b741d59bd500163333492e3e06487b22ee174dcebc7eb9ff670e82",
+          "enSha256": "a069629026027ee85114be71aab46663efdf2a90a877eea2704989e9e6f2916e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עון דפנויה",
+          "proposedNote": "The argument extends the inquiry to the male partner’s conduct involving an unmarried woman, not the marital status of his wife.",
+          "heSha256": "16d3744c9a44bb5c0e3ebe06594902bb2bccede34f809ac21f397c1024dbf877",
+          "enSha256": "88e7565525522fada78b275483e3e8dca951d1868f348cffaac932a6ae04d901",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27751064bc141f8250ac8fa607626b3ab7c1248f52c4b086f1af2c87472a894c",
+      "proposedDraftSha256": "b7605d25f2c2bfced01d56c7cce22863c515444c5a1b8b9e98ce8ad11ffc3d27",
+      "textHash": "0b9550d6",
+      "reconstructedSourceSha256": "7c6138a91dcd4d677f2aa2e1d32d5aa9ca3c49332af4aa97909c25055f109df1",
+      "words": 612,
+      "rangeCount": 41,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: tithe declarations, ordinances, Temple changes, songs, and five consequences.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אף הוא ביטל",
+          "before": "Rabbi Yoḥanan canceled",
+          "after": "Yohanan the High Priest canceled",
+          "heSha256": "6840bc7f5d508853593cc9957d96465021568c797a527bf24dcdf3f7d36d5c0f",
+          "enSha256": "c41fa77ce26d96eb05e04a5e609967c43ab58e3545ac06df4f0d0529edd1be2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תרתי תקן",
+          "proposedNote": "The two ordinances address different groups: a declaration inaccurate for meticulous observers and uncertainty concerning others’ produce.",
+          "heSha256": "de7cad9ab27c7e93307e3984378e4ee23643f07dee1fcd6b0b72327c3ebe5781",
+          "enSha256": "6a96b31c5e076184e53ab45b2a577ac9cecc9cdee29b5fa73efb85aa2cbe1ea6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "אווזי",
+          "before": "one hundred ducks",
+          "after": "one hundred geese",
+          "heSha256": "e19381e09e316a1aac53fb883a356b1dae1c4be8ef62d8bac5443644ef26c017",
+          "enSha256": "95bb8f36b1ae9b638615d9aaa06708ea74651f3e190f1a09abcfc6e0f41d571b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "48b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "38071dff8fc62954a51c1e50a59502cd70b6fe6804a1ca1f6e0036cfc556af22",
+      "proposedDraftSha256": "658ee16dc503352919e017faccde56d436271ed47b3e06ec5c810de64815d03d",
+      "textHash": "38c00b9e",
+      "reconstructedSourceSha256": "a8dfdd593f75944eb72a0cce58f9a539d85cceb4b7c1b4cd7397593632c462dd",
+      "words": 652,
+      "rangeCount": 40,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: Urim VeTummim chronology, heavenly voices, shamir, materials, honey and faith.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "chronology",
+          "heEvidence": "לאפוקי מחגי",
+          "proposedNote": "Rav Nahman bar Yitzhak offers the final broader meaning of early prophets, as distinct from the three late prophets.",
+          "heSha256": "c3cc1114ab09073d1edf302fb882e505749027824a90d9823502301a9d65261b",
+          "enSha256": "1f0dd6bc173531d86b5985f7786a740c0e8167d2987a44de402d849cf334501b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "citation",
+          "heAnchor": "מלכים א ז, ט",
+          "before": "II Kings 7:9",
+          "after": "I Kings 7:9",
+          "heSha256": "4241ae495f1b3ef8a2b8a0d62fd908e4d0ff3b5c94696e81d1bf3a3a5104dca0",
+          "enSha256": "dc317b00efdc01a79c8245fd03ab46d877477936488a48931665db4f92cdb4a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "lexical",
+          "heEvidence": "דבש הבא מן הציפיא",
+          "proposedNote": "The third explanation relates honey to elevated regions, unlike the flour and bread interpretations; do not silently choose one.",
+          "heSha256": "f8a6bafc6d4167d96aabe6a1c0f0e0b16dac704069cc6c00b2b006af3230b7b4",
+          "enSha256": "c61b927e5308bde7a5b2a8e6663c3a2c69fc64c33ab0b90ca4549e4288b94f62",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d8936b95b2f05239bbd910f2265050ea4495517097d2a5098dfeded53a78c73d",
+      "proposedDraftSha256": "de760402d6a059ec7b6e0d9343b1e1a2db91a7300b46585d955cdca2c72cd693",
+      "textHash": "9fa83c20",
+      "reconstructedSourceSha256": "dd0f17afdd906ffcc1ad73ff44549f6d6425341b8e2e48de0e35326122eca38b",
+      "words": 572,
+      "rangeCount": 35,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: prayer, scholarly discourse, hardship, prayer and study, family sayings, mourning decrees and sages.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "genre",
+          "heEvidence": "ראויין לישרף",
+          "proposedNote": "This is an aggadic warning based on Elijah and Elisha, not an instruction to harm scholars.",
+          "heSha256": "6d235f13153b6fc82825ba95f3315b839d319eb3ef2882f52fb3d6b4de15f1da",
+          "enSha256": "1c50f46b030e262bffea59d7dd44f7137a5448ddde0a913e3097d7b4938230d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "הא יש סדרים",
+          "proposedNote": "The answer uses a word association with the order of prayer and study; it follows a separate question about the world enduring.",
+          "heSha256": "0654860cc69cee25f8a529ccc41eb3973ba5534eaf283b3d87e54e3aeb025c44",
+          "enSha256": "c37c591f9b607d78104989562bb5e7ede8c322a8335d9139c645aea74874a311",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "name",
+          "heEvidence": "קטנתא של חסידים",
+          "proposedNote": "The closing baraita on 49b gives a related name variant and describes the diminished number of pious people.",
+          "heSha256": "6cf25112ca4533aaa82345c6803301f488f885a0f4053ee6ed6788fd37c5fd6e",
+          "enSha256": "3f2c0f8475c80cef9e065bbe731a4534ef053be5ad8d9c81fa9ba5ffb0279485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "49b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0e3417cc9b320d9675a049bdc83a30c6c667bff32d3b090a3597535f8ef08675",
+      "proposedDraftSha256": "7b21953bceea049395d2b8cf466e58a48436d19fc57f95a87dd564e4b6466dfa",
+      "textHash": "43cf58ac",
+      "reconstructedSourceSha256": "8c2005b1ecedaa6e5e72749e224ad4f39b46c5178e05e071e57d57e0c4445453",
+      "words": 572,
+      "rangeCount": 26,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs and missing final colophon checked: social signs, ornaments, language and wisdom, government exception, sage notices and concluding counterexamples.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשון יוונית לחוד",
+          "proposedNote": "The next reply expressly separates speaking Greek from Greek wisdom; the language is not prohibited by this teaching.",
+          "heSha256": "c5a6ec36c30a62b79ad17558a5fbb18345fc3a846b1efd3501c3a796c2dc20e8",
+          "enSha256": "750248cdf6594c8a54de02e1ef157599ec89dfb33d93dd46037124d02e57ec36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "lexical",
+          "heAnchor": "בטלה עצה ומחשבה",
+          "before": "council and deliberate thought",
+          "after": "counsel and deliberate thought",
+          "heSha256": "9366c940e3b8f988ca0f2519f5502cc5da99cbafdfe6d298579664dec76dd8a4",
+          "enSha256": "6661254d52a16c25a9aeb6dd89a619dd190113a2d2324b70bf7b9ad8d55928bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "source-gap",
+          "heEvidence": "הדרן עלך ערופה",
+          "proposedNote": "The Hebrew source has one extra final segment, an unaligned traditional colophon, independently translated below; no English witness text is invented.",
+          "heSha256": "fd869599dbe5f2ef5b2a4dcaa01339cec390797726e39b3367b362acd7afdf89",
+          "enSha256": "ede0d2b2ba8fb57ee2bd997a175bdb4659441d96ab90ca2abc9253a0294d0a3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 49b g565–g571",
+        "source": "הדרן עלך ערופה וסליקא לן מסכת סוטה",
+        "translationDraft": "We shall return to you, chapter Arufah; tractate Sotah is now complete.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "d1d65e497d14d3836af7e586fa244c56182eba4dbf95b7aba2d429d909ee0839"
+      }
+    }
+  }
+}
