@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "90a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "30ce1ff0b719286beed63de98dd56e110d5bac9626958cc2232f399c15f045ea",
+      "proposedDraftSha256": "801818eb6d58507e2c0f67f6f236c0a0b7b0cfd2dd70606ccefa3c41879bd126",
+      "textHash": "04a7ce4c",
+      "reconstructedSourceSha256": "46f18d52d94cb1c4e8090d50c27b797edab233b559db84c3a4bdef71d6765c72",
+      "words": 302,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: altered guilt offering, heaped and leveled vessels, three overflow rationales, intention, decree challenge, treasury surplus.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "source-variant",
+          "heAnchor": "בין מבפנים בין מבחוץ",
+          "before": "were anointed on the inside and were not anointed on the outside",
+          "after": "were anointed both inside and outside in the pinned Hebrew reading",
+          "heSha256": "973bb29d3e1643e6a590fa3b92c47d85401f402a8c3d46694d2a68101abe8a13",
+          "enSha256": "f4881e91fa409163ab48aa7738860f9d83ceff513c022a2da565390daa263518",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גודשה לתוכה",
+          "proposedNote": "The larger high-priest vessel contains the ordinary heaped volume below its rim; the subsequent Gemara distinguishes vessels from measuring operations.",
+          "heSha256": "bd423031e82135a47b877dd44e0700ccfe26760a368caf2fe030b53bf03cf610",
+          "enSha256": "6e68890ae8aee1a03561849fe6f737d96d63422ec8f5c6969227c5a645e0aa45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבינא אמר לעולם אימא לך",
+          "proposedNote": "Ravina provides an alternative decree-based explanation, not a continuation of Rav’s no-intent principle.",
+          "heSha256": "0d101b8f0763feadc4ecd6c81c19d2a675ec38aa2376c95d14ca546259c2ae4b",
+          "enSha256": "f2af0c756f8345c95f17327860fc8efd305dbf66b002221cbc36fd8aeeb658e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "90b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5f8ea8a7f27e5b54eed8cdfc206e40dd0af328b23c0a9f25412dc3c1594aa914",
+      "proposedDraftSha256": "eaf08d22eca26f7500513a576973a390b49eb7ac88557e3078a21170268e6592",
+      "textHash": "71626fca",
+      "reconstructedSourceSha256": "c91652d66c926a0e6f94d2c57526c7a601edc019395e7cfa537fccf7d3606569",
+      "words": 346,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: treasury favorable rate, two supporting accounts, exceptions to libations, Festival and bird exclusions, Yonatan and Yoshiya.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "תנו רבנן",
+          "proposedNote": "The English supplies contextual biblical verses absent from this short introductory source segment; the subsequent derivation begins with Numbers 15:3.",
+          "heSha256": "6f5f4d93dd69d65b08b8ef209685c6c4d885ebab660ebb365e09c74340afe555",
+          "enSha256": "e0fb8aaa3f56545ee39499ebe41fe4e63f6b59f7f753d08537301948e1fd239c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל הבא במועדיכם טעון נסכים",
+          "proposedNote": "The Festival inclusion is immediately qualified: the next derivation excludes the obligatory sin-offering goats.",
+          "heSha256": "83679fefe0b7978a2f8b41d6f9992563a944260fae0a1b5031ea3ef54d7bb4af",
+          "enSha256": "7a883a1f973cad7cba0d155a19cb2809a209070e8ef81e84f23c1dffbd1ccb8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "רצה אחד מביא רצה שנים מביא",
+          "proposedNote": "The contrast is one or both types of herd and flock animal, not a mandatory two-animal vow.",
+          "heSha256": "52dcfdebc562d6f121ef04f3810e92c1c4c45721c76a169e770dec56c50015a9",
+          "enSha256": "7aa866d9b72ac4ae90cb65438cc4852e972315febea5682e6cb2ae39460e67ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5ccf8e6c6d8254d61c6be4b2e7634825249898ca5e530a6fdc1223110ff1f92b",
+      "proposedDraftSha256": "70d71e5670b40b9a94f458e28bb5dcbdb781c4483b7df2f95792851802f6ae39",
+      "textHash": "efb92888",
+      "reconstructedSourceSha256": "5b937e541fcdb4d1fbe097db77bea45128424e7f9ca1a3517f8d482d37bac7d9",
+      "words": 578,
+      "rangeCount": 34,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs checked: alternative vow types, thanks and nazir bread, hermeneutic general/detail, separate libations by commitment and kind, metzora accompanying meal and wine.",
+      "translationIssues": [
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "שתי עולות ... שני שלמים",
+          "before": "in the former case both offerings are of a single type of offering, i.e., a peace offering, and in the latter case both offerings are of a single type of offering, i.e., a burnt offering",
+          "after": "the first example contains two burnt offerings, whereas the second contains two peace offerings",
+          "heSha256": "6e60d4ce0be1abdf7738a377b8d231074db4e6329a6dfaff1130d219efbfbd72",
+          "enSha256": "671e6c283c9e0b4f3b1c83b98d0fc033226027821eecea0c29cfb2d4dffbc58e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "reference",
+          "heAnchor": "וכי תעשה בן בקר עולה או זבח",
+          "before": "(Numbers 15:9)",
+          "after": "(Numbers 15:8)",
+          "heSha256": "74f7897846898fd9b04608174132b66d7464247951ee64760e4a0ace2d104483",
+          "enSha256": "4c703f5a8a10874ad23936e41fd9b0818e34e45c62c9c1200007193af5b88dbf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "ואם מן הצאן קרבנו",
+          "proposedNote": "The quoted flock verse is Leviticus 1:10, as in the pinned annotation reference, rather than the witness’s 1:9.",
+          "heSha256": "b774effac403f145eec9e52218509e1d1cc1a476379219790084ea1f5999d99c",
+          "enSha256": "8e5c53d29b6ce18496decf0cc2ee5a2ba987e11bb402ff675500c14f6497276a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "91b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7813fbb756dd20a64ef782249c3b80b65990874ea39fc2ad991c5b3108e14f8b",
+      "proposedDraftSha256": "c8cfb20888490c49df6bb3ca7f037fdd32e52c102864decfef2764d774d3d293",
+      "textHash": "4aac7639",
+      "reconstructedSourceSha256": "d32d8731bf876b42db31cef11cfca0d3141a8c196d449cef06f8d9d278fe92fc",
+      "words": 358,
+      "rangeCount": 30,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: nazir versus metzora, childbirth burnt offering, mistaken eleventh tithe animal, Aaron’s ram, palges unresolved challenge, animal age classes.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "זבח זו חטאת מצורע",
+          "before": "but not the burnt offering of a leper",
+          "after": "rather than the metzora’s sin and guilt offerings under discussion",
+          "heSha256": "23ca45c4f0d8b2faf024e3e5c0e3292742a6641734aa187695736bf79e273e2b",
+          "enSha256": "ea358c261d6c8c8f810d53c43bb4e71df9c4b0fa2e34ecd28a1775d0ce41c981",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "או אינו אלא אפילו חטאת",
+          "before": "the sin offering that a nazirite brings if he becomes ritually impure",
+          "after": "the sin offering named alongside the completed nazir’s burnt and peace offerings",
+          "heSha256": "0577276420bcf429f5c8e75c7d96835ab1461044c375eda1f82fa93a3a4b105b",
+          "enSha256": "d1d20467b449bf6b16e55360a72fba69a345a0d5eccd7b66f03dd3b9c02581ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "לכבש זו עולת יולדת האחד",
+          "proposedNote": "Rabbi Natan assigns the distinct word for lamb to the childbirth offering and the word one to the eleventh animal.",
+          "heSha256": "a5ebdd9c1884b91a23412278f25b40b7c20f21300a87e063dce0b0d2676536aa",
+          "enSha256": "13a0523cdb768da96630cd3b6b080204fd50a215ed2f310795a34a4e20e7a2d9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "774cbfc314013eefcc3fe7098d81e0e994a69f65a1e34f09ddcffe36c1ba46a1",
+      "proposedDraftSha256": "20e3a92755e2dac28c2aa5ab90d7b33b5fa6b0f639fe54072a91341a3e0f8ea5",
+      "textHash": "8f621dfe",
+      "reconstructedSourceSha256": "0bda897059a5d0a37bfdc6e84127bb2066298c65c81d9d0182646f90d16864e0",
+      "words": 387,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: ewe libations, ownership and two communal instances, confession and blood atonement distinctions, conflicting baraita wording.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "רבי שמעון אומר אף שעיר עבודה זרה",
+          "proposedNote": "The apparent addition in the mishnah must be read with the two-instance distinction in the ensuing discussion; it does not establish three owner-performed communal semikhot.",
+          "heSha256": "20045cf08b0221a4ca9254ebf4b8612d34f6f8073d9370d2617a9ab90f97d0fb",
+          "enSha256": "47da0490a6c32c89e6bd9b5f992d41e9968f85d49e5c3ab6fe72e65f36a0eed6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "אהרן ובניו סומכין בו",
+          "proposedNote": "Aaron and his descendants are cited in their priestly office; the argument is whether they count as the beneficiaries, not whether all priests simultaneously place hands.",
+          "heSha256": "94328d573357a2dc8fec7c921918e81e83723c11a1a4e5adb2de02a2591f8c97",
+          "enSha256": "fc95de0143ffbecbc9a19ab40722bfabb05d761b9e936e6be0a1daacc4b24737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא באהרן",
+          "proposedNote": "This initial baraita wording is challenged and emended on 92b, not the settled assignment for idol-worship goats.",
+          "heSha256": "604c7f890c17d03a735f6512c8f9d7b4d8c70b9c241bfb347f0c1551e8c9803b",
+          "enSha256": "e2ea86c5242f48d6935a6f11bf90a1e2f211257d2674fa383721676f7e3d747a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "92b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "60faa0306654ed3ea81ffa3c5f2b66c556714b95003b94559ab4f92c4e81d61b",
+      "proposedDraftSha256": "bf80bb8fc11127ae914d2616eee9e2b68f4a57a4cec24f95c3187434f48aaca5",
+      "textHash": "d547f8ca",
+      "reconstructedSourceSha256": "772e13c93af0bf78bd2b069c871ec065cbdc74981dd7161e67f7a0d74fb1ed16",
+      "words": 348,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: corrected baraita, owner requirement, received limit versus verse, comparison with ruler’s goat, individual offering exclusions and alternate verse uses.",
+      "translationIssues": [
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "קרבנו ולא הבכור",
+          "proposedNote": "The pinned editorial citation is Leviticus 1:3 while the witness associates the sequence with Leviticus 3:1, 3:2 and 3:6; retain textual provenance and distinguish the parallel references.",
+          "heSha256": "3eaf6f9b261ec89f3ddfbf015338d4080bea2af7afd3584a8c12fe76fb4ec1aa",
+          "enSha256": "79c5264a4f16a72f118ef2e60a0b2ca24a05995138b06dec391948e4df7bc56a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כל חטאת שנכנס דמה לפנים",
+          "proposedNote": "The Gemara treats the broad formulation as a mnemonic, not the independent source authorizing all such communal semikha.",
+          "heSha256": "c1323b16d824a9b2857185238ae0330a9be56077feab832f80173acba829c53b",
+          "enSha256": "0bec1599ec608ca294c74cdfd0f4133d68327676525006ad43758ee7d0c37e45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "קראי אסמכתא בעלמא",
+          "proposedNote": "The three citations are termed supports in the specific rebuttal context; the next page identifies other substantive uses of those terms.",
+          "heSha256": "420bed8fdd2e650e9de58358040a01db287d40b0b10e554a32d059ec995241c0",
+          "enSha256": "eface17cfb64bca6595daf3332fd3887c48d18295dfaed54dcd0943c6388adee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c8647639b45a42be8ea5a5840d74b0b6ef351af76c42949a01ab97138cd7a828",
+      "proposedDraftSha256": "6ab2898b41fe52522f7321d843ac7ff44308f74da953f62b2b00db419fa713e5",
+      "textHash": "9d1d71fe",
+      "reconstructedSourceSha256": "8f4ea4daedcf1d56b0e3cf466834a3f1fb1122af7de881587ff6909b8d7fbc92",
+      "words": 292,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: ownership terms, internally difficult heir attribution, substitution direction, woman inclusion, semikha categories and two exclusion analogies.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "מתניתין מני רבי יהודה היא ... רבי יהודה אומר יורש אינו סומך",
+          "proposedNote": "The introductory attribution and the quoted ruling conflict in the supplied source itself; the subsequent contrary derivations clearly align Yehuda with denial and the Rabbis with permission. Retain rather than silently emend.",
+          "heSha256": "d36e29aa917309cc3890f1fd741a8019ed43384208ef55ea0f480e70490532d9",
+          "enSha256": "4f1d581332470bc4a06e6034cda659754e6d548b6f3d8fa152bef3836c0ccf41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן דלאו בני דעה נינהו",
+          "proposedNote": "These are historical rabbinic legal categories regarding ritual eligibility, not present-day claims about disability, intelligence or capacity.",
+          "heSha256": "b77eb50970040a3860331bfcfbaeba37a6084b32c4fa69efcb48f4c1b976fa6e",
+          "enSha256": "a5fb71e11368f2e2d2ac89ec1bce4deb8ee2521c2b5fd74683468c5d5891eb14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואי נמי אית ליה",
+          "proposedNote": "This is an alternative explanation of Yehuda’s allocation of the three occurrences; do not conflate the two exegetical possibilities.",
+          "heSha256": "c365263e2961f31218ec44b8c7cfb4cc63d019405a688fcb020c93bbd5b01325",
+          "enSha256": "1e21bf16695420128b59239a242cd10b00e9d7ac900380996e4017c58a9fc0a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "93b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f5d2abe885bc0d4883d46448ff82ec1dad685532b1ac389e4d83ed29a2aa54c9",
+      "proposedDraftSha256": "ef549c8a9b4100301cccda360e0b8f0a5e8aad3dc300b6a917d89d48d20b5bb9",
+      "textHash": "6df2d120",
+      "reconstructedSourceSha256": "6f590841d21c0bfbbf35a3e8f16f90de8b3274d43af3111d5c447ebbe28eafa8",
+      "words": 466,
+      "rangeCount": 31,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: analogy selection, agent and spouse exclusions, atonement despite omission, hand positions, interposition, two-hand derivation and partnership.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבד דלאו בר מצות",
+          "proposedNote": "The phrase concerns the historical ritual role and exemption in this argument; it is not a blanket statement denying all obligations to any person in this legal category.",
+          "heSha256": "09e6cb817943524145ed819f4c944ab4c2a8fbfc2ca8700c61942c864c0a378f",
+          "enSha256": "1d63c9b255c62c820723276b125af871d6da72a8a22f6c341734db7e08f978b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כאילו לא כיפר וכיפר",
+          "proposedNote": "Omission is censured as though atonement had failed, although it actually remains effective. Both clauses matter.",
+          "heSha256": "232df40e15fd277a2af799b230bb18713896b0bab0d934d3d0b7d8b7f54b8598",
+          "enSha256": "12b468f658e00991a239a145f659500d58f355187b5b45145ad93179449901e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ידיו דסמיכה קאמרי",
+          "proposedNote": "The initial restriction to semikha is further narrowed in the next segment to semikha on animals, not ordination.",
+          "heSha256": "1f437130514c66b8875e94a3185ff14a5403b53e6ae896540323f395191b0989",
+          "enSha256": "7ec025fde0e465ba0e4aee9d03fc1379141d143654dc366adcec697817211a64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
