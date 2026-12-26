@@ -1,0 +1,411 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d9de812024a22a1f7e1693417f9bfc160e48dfd9f1c62ffb988591b4759f0486",
+      "proposedDraftSha256": "48cfaa5153d23d5b99a9d8bcd070d74c8002ff8acd6c8c3f1fcae0334f3d7340",
+      "textHash": "f6c9ae6b",
+      "reconstructedSourceSha256": "948d970485b533cc236a1ff32c0585c8b12202cb6875c85ea93616e7d358c245",
+      "words": 332,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: substitution rights of heirs, primary/incidental atonement, misdesignation and second offering, designation timing question and hand-laying analogy.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מקיבעא לא מכפרא מקופיא מכפרא",
+          "proposedNote": "The Gemara distinguishes primary ownership and incidental benefit; the two-heir rule is not proof that heirs acquire the offering.",
+          "heSha256": "42826715cbf5e77b0856d6f772fdee3dca9a157466d0d1b6875a32a5e3229bc5",
+          "enSha256": "e936e8b2930e8b4085e154c064d1cd4d31a71c1711930c59c4197ab04c2bfec1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "speaker-variant",
+          "heEvidence": "רב שישא בריה דרב אידי",
+          "proposedNote": "The prior speaker is Rav Sheshet in the pinned source; Rav Ashi refers back as Rav Shisha. Preserve both spellings as a transmission variation.",
+          "heSha256": "322c601604fed0b25dd1a38a0297dd43b46ff8c46a425beb8fcf8be8133c004c",
+          "enSha256": "b8ab7416bf646435f6bae1ce1f09fcbfdedfb0884b7a04e2f185ea288537220a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וסמך ונרצה",
+          "proposedNote": "Historical Temple ritual classification; not practical animal-handling guidance.",
+          "heSha256": "735f9f3f8f1f2b60403b92628514c6673e9a63b2c3e3db6c9d21f2b544b6b810",
+          "enSha256": "e2e96aab801c649618729fbbf3daf41c3ee22476fa9305e42a8041524fdb14da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "727e650e19457c04a5ff672e9e7253fb3350fb87e8c2c25ae1d46bd131a5474e",
+      "proposedDraftSha256": "2f3f7e6cfe0208af8215471b4b1f8140b276a3d1a81c452f91f955d192b2354e",
+      "textHash": "97375d35",
+      "reconstructedSourceSha256": "2a0aae022dda6da1edb9aeac73b91c42b5448853baa7b0eeec250893ff4ec9c9",
+      "words": 231,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs: imperfect atonement analogy challenged, Shavuot goats correction, court reservation versus Rabbi Shimon, unneeded public offerings continuation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "המטהר",
+          "proposedNote": "Metzora designates the biblical ritual category of tzaraat; the older English word leper should not be taken as a diagnosis of Hansen disease.",
+          "heSha256": "34781866519ed3f8d8661a6042de00607c55eb5858c6377fab295758bffd152f",
+          "enSha256": "c1177761ef513259c07269b292bfceb454716d853e72f2fee5808f6c2f3dc3a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "טומאת מקדש וקדשיו",
+          "proposedNote": "Ancient ritual impurity, not contagion or medical safety.",
+          "heSha256": "71a55f653ebbb37cc9b18fb54ced941db00aa307e614ce5d1f1335391a010411",
+          "enSha256": "4b385c0fdfe2b9ec224c58a4a86b78da1f01f50fae56620031f92356e390bdde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עשה דלאחר הפרשה",
+          "proposedNote": "Proposed inference only; communal-offering conditions and sequential designation are tested.",
+          "heSha256": "d8f2f7c8250b36982563137788a12b4f69e171809bd74e70bf77a234e8fcaaba",
+          "enSha256": "2a4837dd2c4b3cfde82a6628596a6b1da927bc1d87bd578fa330f4c6b10f19ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8f7240bdd311cc2778061d40285697870f238b77368774e02b8a8f44ec922c58",
+      "proposedDraftSha256": "10b12c8066952e4d7c28b9ef3a31a000891fcfe511ed740a1f96eb65770c4389",
+      "textHash": "77bd01e8",
+      "reconstructedSourceSha256": "e0d3479856a34116cc0c1ac1a1f661698f23da6b117180a44283b67e6bc6de48",
+      "words": 312,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: communal proof rejected conditionally, thanksgiving owner/type distinction, Rava’s same-category rules and challenge to incidental atonement.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "status": "draft-correction",
+          "category": "scripture-phrase",
+          "heAnchor": "וכפר עליו",
+          "before": "“And he shall be forgiven” (Leviticus 4:26), indicating that it must be specifically he, the owner, who shall be forgiven",
+          "after": "“And he shall make atonement for him” (Leviticus 4:26), indicating that the owner is the designated beneficiary",
+          "heSha256": "402b9b8a6e5943468c74256f65410368bee6018607c2d2ed7996a10e49f8ed70",
+          "enSha256": "a395b533aa499d04ee572725d731569dffd782db22c3fbb7b88579a32be1b1d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "פסולה",
+          "proposedNote": "Here unfit refers to non-fulfillment of the owner’s obligation in this discussion, not necessarily invalidation of the offering itself.",
+          "heSha256": "6535e4cea0c2358eb08a0b2a61abb3b983632e7fa8dca8187547b7c4b94df503",
+          "enSha256": "8fd6746545f06f9d4f3c76456ad31de8e1cca7a46678358bcfe9c9e82b443745",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין לך אדם בישראל",
+          "proposedNote": "Rava’s premise in a ritual liability argument, not a modern empirical statement about people.",
+          "heSha256": "4675011726f0dd5e5303d022fa78f735baece2b53c7904a0e3465075a0b42cfd",
+          "enSha256": "1922cca74f02e72ff2bed663641d7a628287a947d216ee11a4e93aee3ca6a948",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a487c4d1a0315be6e121c5487f10c4fa7fe6e2654ac72fe90a11b94a0b901de1",
+      "proposedDraftSha256": "38f50bfcadb3f338e1d98c67478947cce9d288fe31984afe8195f9fb3cfbcd2f",
+      "textHash": "8cde1b67",
+      "reconstructedSourceSha256": "e01d686eff5b20994363932a7b166d5e5181a53a4e593e59ab729da62ab257b7",
+      "words": 451,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 26,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "26 pairs: incidental atonement, beneficiary after death, gift after repentance, mnemonic and advocate analogy; Passover derivations, competing uses of verses.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "בשינוי קודש פסולה",
+          "proposedNote": "The witness explains that unfit means failure to discharge the obligation, not necessarily disqualification for continued rites.",
+          "heSha256": "eceac334332685866d0afe5b91d5eaca841499a9fec8ab39959eecbe2c4abb1a",
+          "enSha256": "d21f1408a1daebfc0beb389077d23b37c89cd91ffbf286016bdd70745d8c089f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "textual-mnemonic",
+          "heEvidence": "חטאת על מי מכפר עולה לאחר דורון",
+          "proposedNote": "Mnemonic keywords rather than fluent legal statement; use solely as an index to preceding topics.",
+          "heSha256": "718e87bfed86c91cf7285a3dd70285b5df9ad85b5cf65501e84eddee5a05bc19",
+          "enSha256": "6a4945100405be5bef063334983207f1420cc1bee83a215b5b6ef1c63f816431",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מותר פסח",
+          "proposedNote": "Ancient Temple category, not a contemporary ritual procedure.",
+          "heSha256": "c820dce95f7367b21c88f68580952852525b7142327d7c097e8f490ce287a1ad",
+          "enSha256": "0553e112b673155f84b8a827ad6ce338a6c23867151ff06ad1eeab7ebc95109f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "96fe9f3a1fb4498ab042f1f0414e0d48423dec716ea893345bc9b46f79352e9b",
+      "proposedDraftSha256": "854159b326551e2b5b5b7e0c3b05fc48dc05e5aa77a5dbf49e56568aa011215f",
+      "textHash": "a32b84fc",
+      "reconstructedSourceSha256": "c11ee3809c71a0fa9907ff072870f49740de6f4382d1711731fba9cfc5de4f96",
+      "words": 351,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs: type and owner designation, indispensability, alternate nazirite and metzora derivations, three cases cannot be omitted, comparison with peace offering.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "speaker-variant",
+          "heEvidence": "רב הונא [בריה דר״י]",
+          "proposedNote": "The fuller patronymic is in the bracketed/expanded reading; retain the attribution rather than assuming this is the earlier Rav Huna.",
+          "heSha256": "b8ec13052fb3af16a97fc7fdcb35040a34b62eff694e2e714ba2cde8bd32c5c0",
+          "enSha256": "6b7e569e2a511a157e14cb63f2067afb3a5ca117c7c4bbd3c5d9bf86517a02d2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "חטאת מצורע",
+          "proposedNote": "The biblical metzora is a ritual category associated with tzaraat; the older English leper is not a modern disease diagnosis.",
+          "heSha256": "afd5531a09c881d561546c1dc8756d3a167ee62f1bf57026cc6ed8620a52f9a1",
+          "enSha256": "16277fadbbeceac06450b892baf8c147aa7cfc421b92cf5a14916cf25d25d067",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין להן שאלה",
+          "proposedNote": "Distinctive annulment possibility applies to the nazirite obligation under this attempted comparison.",
+          "heSha256": "3cdb2c57e59727d5c75218162783ae53f57ebac7995952368ad4e121d48cb1ef",
+          "enSha256": "4998e5ddf4486bff4967b5a728a49c54cdeb3e314bfd891403e2221901a39b6b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fde39e340642900d22beeb554dbda80e095aee1f898ddbb36505701a782f1d8e",
+      "proposedDraftSha256": "af30d280a7c965e835cc8d8e106b3268c768bb94837aa0f62c7ea2f8dbd6c43e",
+      "textHash": "7573bf2e",
+      "reconstructedSourceSha256": "639eb5aa54193115544effd7f39feb9e2c7b478550465f93424358e8526a52bf",
+      "words": 223,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: scope across sin offering types, Passover timing, correct quoted verse vs wrong pinned citation, amplification after rejected generalizations.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-citation-variant",
+          "heEvidence": "ואם מן הצאן קרבנו לזבח שלמים",
+          "proposedNote": "Pinned source embeds Leviticus 1:10, which concerns a burnt offering; the quoted words are in 3:6, as the witness and 9a confirm. Do not overwrite source text.",
+          "heSha256": "bc2d3a8b4be1063a108d1bb7c284e1f03564f6cfebfe275183349c6eea1aa8eb",
+          "enSha256": "fefe4244a6141fcf181c36fee8e15af6a3e395646cce38e65c888bcb5dbfd522",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כלל ופרט וכלל",
+          "proposedNote": "This is a provisional exegetical method that the following argument abandons for amplification.",
+          "heSha256": "420e856b39b27adfb9cbb277cc28d79c0f9034c548e8dea9ede088886b74751c",
+          "enSha256": "43f97616ec07a59c98f643a331c5442d011a7087885e45ec38ef555d7a1348ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "textual-mnemonic",
+          "heEvidence": "סימן",
+          "proposedNote": "Printed mnemonic is an index, not a legal proposition.",
+          "heSha256": "bdf5473bf2f4f553003004fc86f03a384e528110bbca5be03011ab8e68957373",
+          "enSha256": "3b3504205f78ab71dfec744271aad82269e1a6cdd3a7e47902d026109432a0ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "97dc5eef435c211b17d25544f911883773acd55d26f26dcca81f1a3b65cd03da",
+      "proposedDraftSha256": "6ca2c4d3448c3dfe59267941e04990e2b64384f27ee02b967b6d1a9071f33c41",
+      "textHash": "ea71ed8a",
+      "reconstructedSourceSha256": "5570d0feeac47e8607d96288afb8c3d2f8f8cc017f7ef1735553abb39852cd61",
+      "words": 436,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs: edible versus priest-restricted categories, sanctity hierarchy, actual tithe, firstborn and substitute exclusions, thanksgiving comparison, flock word and three sources.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולמלקא עליה",
+          "proposedNote": "Ancient judicial-sacrificial liability comparison, not modern authority to punish.",
+          "heSha256": "ddb9e12d8620fc89e1e9f8057b1dd132a0085bc223e55cb4265cbdad962ad17a",
+          "enSha256": "3fda3d101961e02011d6006d626cda8ea90cce8217f1cc9eb987a302333a5a61",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מן להוציא",
+          "proposedNote": "This exclusion is a response to the lexical objection, not an expansion of every sacrifice type.",
+          "heSha256": "a9a7693f6e4ad5f5a6ea510443d9ab71d54c0636b68a929b7aef651cf52d910a",
+          "enSha256": "d99ae3e7fbed8a17e9e86422854f9961269bb24b04004599e99585f57e4ea7c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סמיכה ונסכים",
+          "proposedNote": "Historical classifications are not directions to perform ritual procedures.",
+          "heSha256": "bd8caccb0a750dfb7c259f18cf1364ce53e5930fc33d8404273d7b48f400d448",
+          "enSha256": "9d38c127a7bfbbd656577a00eda104daf6ce08ea896bad04e7e2bd83c498934b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1498940e940cbcf80e2b961b9048d490dc933c8fc106cc2b361d67440bb05cba",
+      "proposedDraftSha256": "1053b2a88f36c5095a102d6d7513252c05d0d456e1aa6f12e3a61e70cf4cb8bc",
+      "textHash": "d2b049a7",
+      "reconstructedSourceSha256": "6955188d458a6f924147bf8f955e43e6f85f29f352de2ea1b8473e6cd575c5c3",
+      "words": 416,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs: three Passover leftovers, rejected and alternative Mavog transmissions, type vs owner analogies, unresolved sliding-scale question, Rabbi Yohanan and Reish Lakish intent dispute.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הני עולות נינהו",
+          "proposedNote": "This analogy is functional for the designation/beneficiary issue, not literal reclassification of the animals or every law of the offerings.",
+          "heSha256": "f2b4c97a80be8646bcb5ff2dbbc0a69f2e708db7cc42be79cc55d3dcab88641f",
+          "enSha256": "fa37a2c8ccbc7be94f92bc6cecd4d90da9f834c276ee81d7ba7566fae6ed50a9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "חטאת מצורע",
+          "proposedNote": "Metzora is a biblical ritual category of tzaraat, distinct from a modern medical diagnosis.",
+          "heSha256": "4c9ae244f46bfe53aa9215c66e1b0b088722d698995c4be1d397c8df2c572822",
+          "enSha256": "cf3a4d28eb8cc7d88c12200520c593c77d42d9280e39c6b024e18bd5092baa84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 23,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The owner-deviation dilemma is unresolved; distinguish the other reported version concerning type.",
+          "heSha256": "ed109688501fa1f5431fdacd727672090179c21f525febc421b97f9c92c799f3",
+          "enSha256": "fd68c0d4e203ef9ffa526000c950785f02db83e609a478d13442d038576b3e1a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
