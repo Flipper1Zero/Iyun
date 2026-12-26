@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "34a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "34b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "35a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "35b",
+      "segments": 24,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "36a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "36b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "37a",
+      "segments": 27,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "37b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "34a:2",
+      "kind": "semantic direction verified",
+      "proposedIndependentCorrectionOrNote": "Native English correctly explains that the injured claimant could still collect the damaging ox even if it were in the creditor's possession, not that the claimant could never collect if it were gone. Existing annotation reversed the counterfactual; corrected.",
+      "referencedSegments": [
+        {
+          "daf": "34a",
+          "segment": 2,
+          "hebrewSha256": "6784cf1d2a03c1c5d686f2133061d2b1d9ced438540b39dba5f5dcaed312f807",
+          "englishSha256": "12343db4eed38e03f0e46c30a6f535da6e7454468f4797566a0e5c6b3a40c408"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "34a:11",
+      "kind": "valuation clarification",
+      "proposedIndependentCorrectionOrNote": "The owner's own work may not shift its resulting additional depreciation onto the damager. The native witness correctly states the objection is to paying extra. Preserve wound-related depreciation as distinct.",
+      "referencedSegments": [
+        {
+          "daf": "34a",
+          "segment": 11,
+          "hebrewSha256": "2b0096a0998059058e2a5624aa1ae524fa37a2801ec7f04770951aafcaf4d053",
+          "englishSha256": "f25aeb061ae9805b75b1b46f9666d8b7399c9f7e8ae779d04e94fa029d2f85c3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "34b:17",
+      "kind": "liability versus permission verified",
+      "proposedIndependentCorrectionOrNote": "Native witness correctly describes purposeful acts as liable; the previous annotation called them permitted. Corrected the Shakla annotation and retained historical ritual-law context.",
+      "referencedSegments": [
+        {
+          "daf": "34b",
+          "segment": 17,
+          "hebrewSha256": "bbb1754f04c39730525e2ac2221935db0fb5418c6978cb86658f99f2aee26a0f",
+          "englishSha256": "e04e3ac19b062e50a6ba9c838ed310ea0120ee89914743a3ca044252aeef755c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "35a:3–5",
+      "kind": "historical narrative framing",
+      "proposedIndependentCorrectionOrNote": "The source reports unusual animal conduct and a healing anecdote; not verified medical or veterinary advice, and no practical treatment should be inferred.",
+      "referencedSegments": [
+        {
+          "daf": "35a",
+          "segment": 3,
+          "hebrewSha256": "3fcde1901684c3e3600952f21113a9558d560a5ab764a7916241d8bfa4543f08",
+          "englishSha256": "7ac053e92e56ce4568eaaea13afb242488459b8036c5afb38db9c1ac73624998"
+        },
+        {
+          "daf": "35a",
+          "segment": 4,
+          "hebrewSha256": "4c5dac6f160b0fdd46b2349e9708965edb8752923a710398e9de8f6f0c924cf5",
+          "englishSha256": "b2389b793f1b002a74b4145f89f4546f9e53ed1333ba8758745054fa0ac77041"
+        },
+        {
+          "daf": "35a",
+          "segment": 5,
+          "hebrewSha256": "a51a1bf8ce9effce09754faa8d4c8b3f062557932f270591cdee25f4f115fd2c",
+          "englishSha256": "f118e04522c2b4c0be5ff51637fb21eb1c2cea39d3a876469b815c61b39a3e64"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "35a:6–7",
+      "kind": "provisional premise",
+      "proposedIndependentCorrectionOrNote": "English 35a:6 states intent to humiliate is required; the very next unit teaches intent to injure suffices, even absent specific humiliation intent. Preserve as provisional objection.",
+      "referencedSegments": [
+        {
+          "daf": "35a",
+          "segment": 6,
+          "hebrewSha256": "ed7820d6bed71cad8ebce703292808584a6c1bea5395334ccdb2814d99c17fcd",
+          "englishSha256": "f2aa8a7e79dcb90bdec566cb32df25d6e6d06bb015e933a91ca43dd385d4c2ad"
+        },
+        {
+          "daf": "35a",
+          "segment": 7,
+          "hebrewSha256": "51cd76a862a955de6971cbe8a9f9ef4cb67889d8a8f671e1972e1783c2c6e56e",
+          "englishSha256": "210acfecf0f468b13a240c5f990e1baa6aa06899968b3a500e9b8b94cb24333f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "35a:10",
+      "kind": "logical polarity verified",
+      "proposedIndependentCorrectionOrNote": "Native witness correctly contrasts liability for animal death with exemption from monetary payment accompanying the human-death category; previous annotation incorrectly stated exemption 'as with' killing an animal. Corrected.",
+      "referencedSegments": [
+        {
+          "daf": "35a",
+          "segment": 10,
+          "hebrewSha256": "bee9dfc2ed876b2c393d39fdbee8d6d57e6f9229bd0e0b04981b232f072fde91",
+          "englishSha256": "897d80fb21fb1d7a78d229d1ab2f12e65a8607ffed89512d7f754ec36e5b79b6"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "36b:10",
+      "kind": "textual-variant",
+      "proposedIndependentCorrectionOrNote": "Vilna marks consecration statement in parentheses; Rashi explicitly reads it as absent. Preserve source and attribution as a printed-witness variation, not a universally attested passage.",
+      "referencedSegments": [
+        {
+          "daf": "36b",
+          "segment": 10,
+          "hebrewSha256": "959df3b1de50fcf71bf8e0f7fb7d5626352ef23146293630ad1df0f2fb977b28",
+          "englishSha256": "3d394bcf5311529386cb764cbcb6694bbd7c079299dae9d2b29f22ed5844725e"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "37a:24",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "English confines the warning to three individual species; Hebrew לכל and Rashi's explanation indicate that three distinct species establish broader warning, as subsequent 37b dilemma confirms. Independent annotation retains broader cross-species implication.",
+      "referencedSegments": [
+        {
+          "daf": "37a",
+          "segment": 24,
+          "hebrewSha256": "4db47fd36cee752c38d33124ce07933fe63f77adfd3a1224afe5767112dae7ce",
+          "englishSha256": "b9ad0b2e78cc8adbac47cd8e010791e3999ebcf4406ae42e437d6cb7f2d5ef08"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "37b:2",
+      "kind": "scope",
+      "proposedIndependentCorrectionOrNote": "English 'all of the species it gored' narrows the unqualified לכולהו מיני; the competing grouping determines broader warning. Preserve the aligned witness but flag the limitation.",
+      "referencedSegments": [
+        {
+          "daf": "37b",
+          "segment": 2,
+          "hebrewSha256": "df999e11b651bf970b5ffa3da72c327a6d5b0d853486c8ad1906bde2bfae57fc",
+          "englishSha256": "25d7206b0884ee43a2a4cf18d711f95582c9b0f6f1a32151d6b1478b728987ba"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "37b:8",
+      "kind": "scholarly-context",
+      "proposedIndependentCorrectionOrNote": "Menstrual-cycle language refers to a historical halakhic pattern of shifting calendar dates, not medical diagnosis or contemporary cycle prediction.",
+      "referencedSegments": [
+        {
+          "daf": "37b",
+          "segment": 8,
+          "hebrewSha256": "52bbe8088eae67bc6c117715c3fea6422b5b33d1e5ddebbc08c6ede60d554714",
+          "englishSha256": "98ab9844c4c890bc6c849e05f687401f0b2e459ba305856750ef56368d2f3476"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "36a:8",
+      "kind": "Hebrew-only colophon",
+      "proposedIndependentCorrectionOrNote": "Ancient Hadran present in Hebrew; aligned English witness empty and reader filters this leaf.",
+      "referencedSegments": [
+        {
+          "daf": "36a",
+          "segment": 8,
+          "hebrewSha256": "8bf805b2c6522e8a506e35e0eeed7c545f71e19b72a97c28e3a4f7f446e98b2d",
+          "englishSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "independentHebrewOnlyDraft": "We shall return to you, One Who Places.",
+      "status": "fresh-draft-missing-witness"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
