@@ -1,0 +1,435 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "14a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4fd32c40315d97da97983bd005ac1809809be4cc742715d78c56a1033afd8463",
+      "proposedDraftSha256": "5e5a66463fd048dcc526823daaf8184e3a6e8f0a4af108e9fec1f898f81b2f0c",
+      "textHash": "d3328fc8",
+      "reconstructedSourceSha256": "2de7b2ab31c1bb58e0bd36af26db6dfecad0ed42daf796f7d8eacd341568286a",
+      "words": 385,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: three-party transfer mechanism, exception challenge, saffron, mistaken accounting, liability and withdrawal, cloak proceeds.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בההיא הנאה",
+          "proposedNote": "The new creditor’s potential benefit is a proposed explanation of acquisition, challenged and replaced by Mar Zutra’s rule.",
+          "heSha256": "f746aae9c1368202966f8436bd30b0d653e9e06a16b15b0dc8f62b46fff1a9a4",
+          "enSha256": "97d4a00bd4e865f8249b85351bc485888cf47b887325296441fbcf7b8010ed3e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מנה לי בידך",
+          "before": "that third person has acquired it",
+          "after": "the named recipient acquires it",
+          "heSha256": "70d1df6cfb07b78cb38afe898e93b9182684ae6576f2e4ad2e4cd6cda7987ecb",
+          "enSha256": "22a9a2392a4fc1c38ce02503efccf000ef40dba5a0c9f06bd3ecffbc011af3e3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כשהוחזק כפרן",
+          "proposedNote": "The cited deposit exception is specifically for a bailee established as denying obligations.",
+          "heSha256": "a428b06fe400754d02b5bc11d1d4ad9bb3382ae456d78234cca19aedb2b41fc8",
+          "enSha256": "5863b90257d0b09098ba390e6389271228c39a7df921c8b641f78389267dd5a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "14b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0bc1c4136405b29a058ddaff245d719e51a1f5611fa2e0f33b02c21b29bcd856",
+      "proposedDraftSha256": "9c9aac882c98f685172487236bc77dd1a0531bda61e632f1f0ee525b12167bf6",
+      "textHash": "6ff86509",
+      "reconstructedSourceSha256": "663377b1bee03ef4cccc4066fad82954d00ea892c6f653c75c22f34db72faf65",
+      "words": 402,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: agents threatened over vessel, gift after death, three alternative reconciliations, tannaitic mapping, deathbed acquisition.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אילו הרגו את דוסתאי",
+          "proposedNote": "The narrative depicts dangerous coercion; the later assessment is tied to that threat, not approval of violence generally.",
+          "heSha256": "8e6473dd7c33e29a49a53479f99cb772b78df4b3b1a4cdb62667af21090729bf",
+          "enSha256": "fcbad8d7ab63055345fb04865d2a19133cf10ae4e5850d3292731f4bd7011141",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הא בבריא הא בשכיב מרע",
+          "proposedNote": "This is Rabbi Abba’s reconciliation of gift baraitot, distinct from the debt transfer cases on 14a.",
+          "heSha256": "cc2c9c50e27ea976b9a8fa871fe8e1c319cd9a3976841ffac53f27a08410a92d",
+          "enSha256": "31234ab88d9d7b762ebe4f562cd646a68a514dd9710ca3ad5b612eee03f36498",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "הא והא בברי",
+          "before": "both dealing with a healthy person who subsequently died",
+          "after": "both concerning a giver who was healthy when the instruction was issued",
+          "heSha256": "6147b20c98db7bebe4311e604718319204779415ff90657e435ac5583d2993d6",
+          "enSha256": "bb07fe3f5a0705115d37ee3a5af485fc0bfe886950fbe9cfe5b1e2baf8704f26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "15a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f0b26569c8025cd2bcb91c72061429d13ec7e2f629d68ae6f48d43c8baa3661b",
+      "proposedDraftSha256": "a8cab4cbd607e06b46ac28ba182bad7ef9e4dcdec254077856d9e031a26448c8",
+      "textHash": "416fab0a",
+      "reconstructedSourceSha256": "1e74e4ac355a37bac76aff61d4b20d979c85a078cf38955c7be724e654b7b955",
+      "words": 294,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: deathbed interpretations, Nasi question, Rav Yosef, chapter colophon, incomplete testimony combinations, Rav Hisda and Rava.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בני רוכל תקברם אמם",
+          "proposedNote": "The insult is part of Rabbi Elazar’s rejection of this precedent; the explanatory characterization of the sons is not explicit in the pinned line.",
+          "heSha256": "81c982fc44dc8bf4c7a17dcddd7bbdfcb7e59aa7a797624280181ed766bbce28",
+          "enSha256": "440550dc5a81f2c21e74f15f067b3f97477000131f2b6d2d389a0775230d6d4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "תני יחזרו למשלח",
+          "proposedNote": "The Gemara offers an alternate reading of the incident; preserve the previously transmitted text.",
+          "heSha256": "192ec8c975b20d85cdce9f554d2cafbe9a94256a4a1923df6e0f3bc0d6c8ed8a",
+          "enSha256": "c9dab4a9d313ae4016a742fd196dcea618f7083cbb46370e64969e3e6b708a43",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "אחד אומר בפני נכתב",
+          "before": "If one agent bringing a bill of divorce says",
+          "after": "If one person says",
+          "heSha256": "8248a92feb4863c337db8c9a58cacea26ab07c0526a0af285b59858e135ec2fc",
+          "enSha256": "7d4ad7ce0153a5ccd6290880756436f28384d56e04b935dc08d84d32b546dff3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 15a g124–g127",
+        "source": "הדרן עלך המביא גט:",
+        "translationDraft": "We shall return to you, chapter HaMevi Get (One Who Brings a Get).",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "17bfa238ba8c3e929938f79587dc51c180fab500235c390e966cd6aff96f6ed9"
+      }
+    },
+    "15b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "28892a67dd1eeea12bad4d3c89b85e603d95e1aa66cce8995ca99b0984d6bf1c",
+      "proposedDraftSha256": "2f1ec560f8f5cadc02eb78cc06c3305f277f7f0ebcf3fc1e89fbfb9873adff8d",
+      "textHash": "ea11309c",
+      "reconstructedSourceSha256": "afeedaa7f76af49e1e1756c55cfe4e00a3244aedad414065f296c94fde9c4251",
+      "words": 227,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: mixed authentication, Rav Hisda rebuttal, partitions, Ilfa’s successive handwashing hypotheses.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נכי ריבעא דממונא",
+          "proposedNote": "Three quarters describes the hypothetical evidentiary contribution in the ordinary-deed analogy, not money awarded in the get case.",
+          "heSha256": "7a461537489c1aff20c07da6eea1f99e630b68089c61777a52e1293edd56db11",
+          "enSha256": "6266926bddd6148fe8d1d1442c22db56c5d98c1f7d791000ed2292b1b2f11400",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "או כדרבא או כדרב אשי",
+          "proposedNote": "The two alternatives are a proposed inference, which Rav Hisda rebuts by invoking progressive Mishnah style.",
+          "heSha256": "a951e5f416b1508ad61439fb2d00ec2db9b2acb8c44f4b544f8024fbf515c22a",
+          "enSha256": "955756f11062532069cb413921c9b4e28d4732de53bff865f147e60044946b60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משקה טופח",
+          "proposedNote": "Ilfa’s ritual-washing question moves from simple wetness to transferable moisture on 16a; it remains distinct from physical sanitation.",
+          "heSha256": "bae5c41820178a0eb19a339fb67cf8610efba24e3883f32b5bb79a79f137f76d",
+          "enSha256": "9bc5a16cdae88a10f69564855e1db4e87d259005e14276d45f1d84b656c3feba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b3c9255fc06fd77be061bc10f0b6e084dfb3e99079abe498d0cdd4fe72022478",
+      "proposedDraftSha256": "d2d81cf308f2a2a5223ff5aec4e34eb9c1f8f598ca798dadeaa83461d6de33b4",
+      "textHash": "a8f577d5",
+      "reconstructedSourceSha256": "e61ac4febb9f83ca15c8de8fae917d2a88edcd664e3e422ac66ae95110c6308d",
+      "words": 144,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: connection by moisture, bath variant, unresolved drawn-water and nine-kav dilemmas, joint bearers.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שניהם בבת אחת טהורים",
+          "proposedNote": "The simultaneous immersion clause is parenthetical in the pinned text; preserve it without silently normalizing.",
+          "heSha256": "3e83a72a7f0ab248690c9246ab8b4b7a3afd601ec855475ddd28b725ce710b51",
+          "enSha256": "cb27d841eaec3183481de0f7a41af983ae5a2dc78c60ab32304f054216bcfbd6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "חציו בביאה וחציו בנפילה",
+          "before": "If half of a person became purified by entering into drawn water and half of him became purified by having water fall on him",
+          "after": "If half underwent entry into drawn water and half had drawn water fall upon it",
+          "heSha256": "74758a0948fa7202586066e284a13faf52f3e587d9e9418ec545a36c5979f596",
+          "enSha256": "e2f9defb65347b3dae46956c2dbdf00de6c45c1ee8c72ff4602da7a2c546e4d6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל קרי חולה",
+          "proposedNote": "This is a historical ritual-purity rule, not medical treatment, and the combination question remains unresolved.",
+          "heSha256": "ade619647fe5c161a602b653cc3cbab671ad41f5f4f51720cc03e8b9be941293",
+          "enSha256": "3225b35e432e1de0da44bd348c04446235f36c91e465c7b190d4d5e0b6346c14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "16b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f9b28710dd1c68f6174865727ad4d8612ba4fa1b6bbd46027899b0bccba1d9b9",
+      "proposedDraftSha256": "2014ab21a5c93a607bcdef776798cd474ec6b23737b6a26132f12f8a1039d2bd",
+      "textHash": "74258102",
+      "reconstructedSourceSha256": "e79233387f8855e78544c14e5ce6077f5d447f0f8a2ca470d575a65a6c16971d",
+      "words": 319,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: two joint-delivery versions, Rabba/Rava allocation, retained safeguards, Ulla, two bearers and sickbed narrative.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לישנא אחרינא",
+          "proposedNote": "The two reports of Rabbi Yohanan give opposing joint-delivery conclusions; both remain explicit.",
+          "heSha256": "67a7c16b73611bd07ae616a64466864479fde30fdd8bedbe97e5f1f6ef75e18f",
+          "enSha256": "773d8ad91a0d5525147ddf7f214fb2c0a57ac2fb878df0b3e53b9693c5109f0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאחר שלמדו",
+          "proposedNote": "Rabba’s explanation turns on the later period and a precaution against forgetting, not a still-universal lack of knowledge.",
+          "heSha256": "8a986d192f7b5214473e57df0bb91d722f605add9223fd23b63394bb96aa24f6",
+          "enSha256": "d2e4a7b0fd4091ce229dd0f5f2d71b95bbdfdd7f311af5ac8404539d1f719997",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בעד אחד נמי לא גזר",
+          "proposedNote": "The hypothetical conflation of two safeguards is rejected; Rabbi Yehuda retains the confusion concern in the one-witness case.",
+          "heSha256": "cf423749a1ecacfb7edeced35858900c18427d427470c7640d06680a8d87f46c",
+          "enSha256": "603eb85191b0508c4879ddde2ace5489225d03dbdcf882b6b1aa975d048fb718",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c8815cb741645e34dec236ca40f3f2a4558545faa83a42f1f1f09f2dd5f3e1a",
+      "proposedDraftSha256": "c8dc888a99927c5c82235214031975603830ce86724c5a116ce7692a219d347c",
+      "textHash": "353efb7e",
+      "reconstructedSourceSha256": "6fc4b8003202a739db2c2f4b044551c0c502f8a49bb13ea5e238d0cc606ec3c2",
+      "words": 270,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: lamp incident, comparative imperial conditions, Rabbi Ami’s reversed ruling, document date Mishnah and rival reasons.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "מקמי דניתו חברי לבבל",
+          "before": "before the Persians reached Babylonia",
+          "after": "before the Persian priests came to Babylonia",
+          "heSha256": "e856ff0045cc2d2d8dcccab5ace47f2eaf275c5eb4da3b850489c53b9be9990a",
+          "enSha256": "3a2d3b980bab535a0aa3cdd7cdb9b3a386e008091bbcbfe2b5c86fbfa6057c2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לבתר דאתו חברי לבבל",
+          "before": "after the Persians reached Babylonia",
+          "after": "after the arrival of those Persian priests in Babylonia",
+          "heSha256": "e856ff0045cc2d2d8dcccab5ace47f2eaf275c5eb4da3b850489c53b9be9990a",
+          "enSha256": "3a2d3b980bab535a0aa3cdd7cdb9b3a386e008091bbcbfe2b5c86fbfa6057c2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "עדי חתימה",
+          "before": "produced by the signatory witnesses",
+          "after": "produced by the witnesses to its signing",
+          "heSha256": "b18a04b25d69ea132a65c64dcde34f90418e5267c5e519db3da89d8ca9da9ccc",
+          "enSha256": "bf09e80b9d4b9819c95a4f6387f090e9eec44ae6b935cde8e47a6724e8db6db5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום בת אחותו",
+          "proposedNote": "The concern is fraudulent dating in the historical adjudication of marital status, not a recommendation concerning punishment or deception.",
+          "heSha256": "a3aa24cb40d2f883e4a7201e499351cb58092c1676d9d77749b3f425d1979268",
+          "enSha256": "3507b95736ec540ca9aa8a7e3db4e1cbb2221e67542b0cafbd7df693686c54cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "17b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9980927722a1cec59aabaa510560ff4e5860cd5a0968a8293361a716e30697fb",
+      "proposedDraftSha256": "e7a2fc3e226bd972c993aaf8fcc304d541b47b5af471cd562846f2a6676b784f",
+      "textHash": "ae30a5ae",
+      "reconstructedSourceSha256": "a6de566d06f32b423fa5e0243fa0468e69ecf3c1090e88b248ee7e1088341238",
+      "words": 169,
+      "rangeCount": 19,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: produce rights, reverse attribution, undated get, precise versus broad dates, next question.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "איפוך",
+          "proposedNote": "The Gemara reverses the quoted attribution; preserve both earlier report and explicit correction.",
+          "heSha256": "aa068e49532f7c924794bd26f4207484cfb8ab1066e2276389a199d388df8dfd",
+          "enSha256": "1a8dc2450444626f8f11ed456156a1a1da7091d21d022fbd44ed58a0d985e872",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ואם ניסת הולד כשר",
+          "proposedNote": "This is a historical offspring status classification, not any statement about a child’s moral worth.",
+          "heSha256": "506456379a98d6c8df6114af87c1049ad22db835ec9734137063c88b9504025f",
+          "enSha256": "66aa23c64cff93f2fc68d4b84c24c6fbd7b2fb933125b34f4544d34defd7cbd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לרמאי לא חיישינן",
+          "proposedNote": "This is a challenge about the scope of an ordinance, not guidance to alter or falsify documents.",
+          "heSha256": "1a9b8ae8ee7f589819bbf46b3901d8e6dcab9f39334505c6e047f3892ace7d00",
+          "enSha256": "bc987e110b21cb8fd979a716531f112c02b1d025b60299359d6dbf26c2c0313e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
