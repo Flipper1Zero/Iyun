@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Horayot",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/daf/horayot-67b175.json",
+  "witnessSha256": "83b8c53275e867416e92999297587a5cc54c7c56f4647296749fdec89652e7a3",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "reviewed": [
+    {
+      "daf": "2a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "2b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "3b",
+      "segments": 23,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "4b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "5b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "2a",
+      "kind": "reversed liability",
+      "proposedIndependentCorrectionOrNote": "דלמא או שוגג או על פיהם occurs as rebuttal to proof of liability; English says 'liable if he either ... or ...' contradicting the competing exemption reading.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "c06bbd29ecc5d9866383d95fc10d304125f939e18c20db77d88f7a148821b3e4",
+      "englishWitnessSha256": "e1eda4c047ad9988e982a866d1649c794bff7c1583afaba88934d33515318005",
+      "independentCorrection": "Perhaps the Mishnah grants exemption either for the substance-confusion case or for actual reliance on the ruling."
+    },
+    {
+      "daf": "2a",
+      "kind": "citation mismatch",
+      "proposedIndependentCorrectionOrNote": "Pinned source explicitly labels ויקרא ד, כב preceding אשר לא תעשינה ... או הודע; English says 'same verse' and cites 4:27–28. Similar formulation appears in multiple verses.",
+      "status": "draft",
+      "translationIndex": 15,
+      "hebrewWitnessSha256": "eb6e3d344cc5468ede8b37c889929fd32f207b4c9fbcd218b26aa9016ba68d9d",
+      "englishWitnessSha256": "e9371b4fdb8c369c6a41dd5ee3580e7fda6f528aec6711bde7d15c7111c74150",
+      "independentCorrection": "The awareness formula is used in the baraita; identify the pinned citation separately instead of stating it is the same verse."
+    },
+    {
+      "daf": "2b",
+      "kind": "interpretive overstatement",
+      "proposedIndependentCorrectionOrNote": "כי האי גוונא מזיד הוא; objection specifically about the scholar knowing error, not a blanket claim that such scholars never make errors.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "ea17ea7bb4f535815ae1aef8d8ef173d9ebdb196a631fc20d86a96e2ff8bf8dc",
+      "englishWitnessSha256": "576a82096f41c2deeb3e975e1855e66c7a70d5105a417f8a949d1c57dfc7e47a",
+      "independentCorrection": "Abaye asks how this can be inadvertent when the scholar recognizes the court's mistake."
+    },
+    {
+      "daf": "3a",
+      "kind": "premature actor assignment",
+      "proposedIndependentCorrectionOrNote": "הורו ועשו; next question מאן עשו explicitly leaves actor uncertain. English immediately says judges acted.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "57190bb58df6bbfdbc839d042b517c440f51d8c697535967f08fa65fe379c00f",
+      "englishWitnessSha256": "d70b557fed2e3a54c89345a3ebe023ef9cc2b8c3ef78a6b3fa54b0e0b610b802",
+      "independentCorrection": "The court gave a ruling and a transgression occurred; Rabbi Meir exempts and the Sages impose liability. The Gemara asks who acted."
+    },
+    {
+      "daf": "3a",
+      "kind": "interpretive overprecision",
+      "proposedIndependentCorrectionOrNote": "כרת means excision; English identifies exclusively 'from the World-to-Come', a specific interpretive gloss.",
+      "status": "draft",
+      "translationIndex": 19,
+      "hebrewWitnessSha256": "68e84d4ce8411c921bbc6d19d7082a2a5c33aa883460895f5012a3da4d3f7a4c",
+      "englishWitnessSha256": "e6c1dfbe470ccd5f3b8e612acdb48c80260c9de8d9f05f4e4a463fd11a21bd42",
+      "independentCorrection": "Both intentional violations entail karet; the Gemara asks whether that shared consequence permits combining."
+    },
+    {
+      "daf": "3b",
+      "kind": "unmarked legal exposition",
+      "proposedIndependentCorrectionOrNote": "The source only says הבא על שומרת יום כנגד יום פטור; English adds extensive technical immersion details not expressed by the line.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "b44c477806ea872ea173bb88dd45d38b91bff0dba4927b4169da1bb1036cd1b8",
+      "englishWitnessSha256": "e591dc775d3c66bd95f645f41bbdc9fcb851cef6a5d50fa86d7ab47615bcca33",
+      "independentCorrection": "The example is a court recognizing niddah law yet erroneously exempting intercourse with a woman observing the corresponding clean day."
+    },
+    {
+      "daf": "4a",
+      "kind": "scope mismatch",
+      "proposedIndependentCorrectionOrNote": "דאמרי העראה שריא ... concerns the shomeret yom question; English initially says 'with a menstruating woman' as if the initial proposal targeted all niddah.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "fa5bb740f16f3e3555c3ea6c8a1cc1b402c3e3ce437ae5013fd157dffb607bde",
+      "englishWitnessSha256": "5327df578934cb5cffd5b7f3f25bbc06a49c2cbe770ef0b648bd14274f6cc701",
+      "independentCorrection": "The proposed mistaken ruling permits the initial stage in the specific case under discussion; it is challenged by the verse governing niddah."
+    },
+    {
+      "daf": "4b",
+      "kind": "liability subject mismatch",
+      "proposedIndependentCorrectionOrNote": "הא שוגג דומיא דמזיד חייב ... נתחלף לו בשומן ואכלו; Rami bar Hama's 2a question concerns the individual, whereas English says 'the court is liable'.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "8693009bf79757f881937b81dd8d365e2af5fdea4bc5275ef73d3294a76704d2",
+      "englishWitnessSha256": "b77d5e9d51f224df68dc09427494553fc7be6734c1319f4cd0d5a1ace0207eac",
+      "independentCorrection": "The proposed inference is that the individual in the confused-fat case is liable; the stylistic explanation rejects this inference."
+    },
+    {
+      "daf": "5a",
+      "kind": "conditional context",
+      "proposedIndependentCorrectionOrNote": "חטאו שני שבטים ... seven tribes and nonoffending tribes; translation may suggest definitive final count for two without distinguishing the later discussion of High Court authority.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "9989633fa84943470389ea2ca8a3356d676a39d3bcdf53def6e27e93bf764bc3",
+      "englishWitnessSha256": "9c5d5e7f98e0171a598144ac327b984a0f5c4bdd51705b2ec6a23544da1cc83e",
+      "independentCorrection": "Rabbi Yehuda's baraita derives distinct tribal offerings and discusses liability of nonoffending tribes; the following analysis determines the court context."
+    },
+    {
+      "daf": "5a",
+      "kind": "technical distinction",
+      "proposedIndependentCorrectionOrNote": "פרט למתעסק; 'with intent' may conflate intent to do an act with intent to transgress.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "7aa7461769cde5a4dbf70a9a42aa5dad06728b8fb42f155b58e4bafea983ba96",
+      "englishWitnessSha256": "1908324e72027620ab7398ba6fb626ffaddcd26c4f849d372a16f8c206f91aec",
+      "independentCorrection": "The exclusion is of mitasek, lacking intent for the relevant act, rather than the ordinary inadvertent sinner who intends the action but is mistaken about its prohibition."
+    },
+    {
+      "daf": "5b",
+      "kind": "unsupported contextual expansion",
+      "proposedIndependentCorrectionOrNote": "ופר שני בן בקר תקח לחטאת in Levite consecration; source itself does not place it explicitly 'in the aftermath of the sin of the Golden Calf'.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "b38be9d71362a4d35417cfbe854f777e304e07a2d82a1b54d65f559f0ecde9e5",
+      "englishWitnessSha256": "810a8228702d51a1109a7b0791cb4ddb6b8fe28d6ac209d6d8952a799226db73",
+      "independentCorrection": "Rabbi Shimon interprets the second-bull verse in the Levites' purification offerings."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reviewed each aligned segment with independent notes; attributed edition left unchanged."
+}
