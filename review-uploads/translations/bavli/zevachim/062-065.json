@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "62a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "badef4afe835c7a013ccb6cec7a367c2c287ddeccf8ca9e56a3fd8808f3833a3",
+      "proposedDraftSha256": "4d3f08a2b138c33ba1b506a43c60233e9103d90b1833f3ff12fa7950f5ea5ad6",
+      "textHash": "ae88828a",
+      "reconstructedSourceSha256": "ca21b026816dc2ecbe4db4dec3403f34432646f5deb3ec5bf9dba8f8d7739afa",
+      "words": 383,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: expansion source and location traditions, differing prophet accounts, indispensable altar features and corrected wording, two kinds of karkov, contested cubit measure.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "measurement-scope",
+          "heEvidence": "מה בית ששים אמה אף מזבח ששים אמה",
+          "proposedNote": "A cited allowance for expansion to this extent, not a claim that either historical altar actually had sixty-cubit sides.",
+          "heSha256": "ce0dfe8f4eb7b35c245c751b1d4f9ab024c05bc2d188dec0df8e3a3d196ba4ee",
+          "enSha256": "5677ef1d4d365127149ab3409ae28e77a31858bbc7979e8f4db7fbd52847a2ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אפרו של יצחק",
+          "proposedNote": "Three attributed traditional accounts appear; preserve their status as rabbinic traditions, not an archaeological determination.",
+          "heSha256": "60ed41c59697b3a85908ca5a52b0e63f4d4c482f08c0a518141b51f0cc0f8dd3",
+          "enSha256": "e063c5ef035ed1d77071c7b5df898b355e86ff584b60ee58b2e756d55be9ead3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמר רב יוסף אמה",
+          "proposedNote": "The answer initially draws ridicule because the reference area is not stated until Abaye’s clarification.",
+          "heSha256": "450a03104719abb193c5832814afb64c175537828a76fdd966bd50e9dac13fd9",
+          "enSha256": "5ebf6c38a42acfdbe5b8bef2c3c5d59684f76436d2ca7f2dbbc57ab8813bc31d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "62b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ce114fbf5aa9219d76bfdfcbb6e660a981fd8312c506fffc7de912d590aed2cc",
+      "proposedDraftSha256": "878759f9a393d3d5e621b961e7fee0cbf654310df7793ff87a73ce4b14fa5a1e",
+      "textHash": "8b65a71c",
+      "reconstructedSourceSha256": "8c51e9eac1ea73d9998a712fbf580423edf8f99fb00db12e2906096dc30f2ab4",
+      "words": 396,
+      "rangeCount": 33,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs: attributed Keturah narrative, logs and shortened measure, ramp direction wordplay, right-turn inference, separate ancient altar-space analogies, combined geometry.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "רמי בר (יחזקיה)",
+          "proposedNote": "The witness marks an alternative name reading; do not silently standardize attribution.",
+          "heSha256": "be32834dc657db7266edfafc03703e1988b64add1554869d9f00ec03a30efed9",
+          "enSha256": "0d203f88d4e113f1676d75a45f9001be46ad1c6e8601c1d130bde809e9096c4d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "analogy-scope",
+          "heAnchor": "אף בשר אויר קרקע מפסיקו",
+          "before": "he stands on the ground next to the altar and tosses the flesh onto the altar",
+          "after": "the analogy concerns the intervening gap, not standing on the courtyard floor",
+          "heSha256": "c57a42f3a50d381ca53908968c4aa2cf30f1b65d0ef8db7949686b325075ff0d",
+          "enSha256": "37cf2467cf337d0a21682fcf8efca3987f1a339fcfb23ea43f92f44469191475",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "draft-correction",
+          "category": "measurement",
+          "heAnchor": "הכבש והמזבח ששים ושתים",
+          "before": "resulting in an aggregate length of thirty-two cubits",
+          "after": "resulting in sixty-two cubits altogether",
+          "heSha256": "9e92471245baac2577986455293d64532e75a9250397a3cd52cd0cd14dabd2b0",
+          "enSha256": "2940cb94c521fb6d393880f788da56cca4b5e58f730ccd5deaabf12e97e20d0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9b2424a4fbeec6e9d8bea310db5b9685cf38c5ae259663d9f7bf7486c36d84ad",
+      "proposedDraftSha256": "fa0c4bcfc4b41a86e3099cd7597a3a4a5fa3e2040716e810da78873fb1c81508",
+      "textHash": "32ce8653",
+      "reconstructedSourceSha256": "05d5821d0139653bc55672da98cbbd3a9e21349ef5da6778af6c096962f4fc74",
+      "words": 314,
+      "rangeCount": 18,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: slope report, Mishnah meal offering, Sanctuary inference and objection, failed northern comparisons, alternative verse rationale, distinct service versus consumption logic, new Mishnah categories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "מנחות היו נקמצות ונאכלות",
+          "proposedNote": "Consumption refers to the remaining meal offering, not the separated handful.",
+          "heSha256": "627eb886f192cfbab0e99ab2c997407813ef751e1abd060d3da257a97031e2ec",
+          "enSha256": "c13083783acbe5cfac9caf334c271de25fc04f160b357ebb5ca0711a3fd62a17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי הוא מותיב",
+          "proposedNote": "Two transmission variants identify the resolving speaker differently; preserve both.",
+          "heSha256": "ddcbc0d00d682cb7933098c832a025fe85d51cf0909341ff0e1abcb5fa871690",
+          "enSha256": "3c5095d3e0778142ca84efd751ebd6a73086d16ef2edc28d55e2a5e28e007090",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ובכל מקום היתה כשירה",
+          "proposedNote": "Rav Ashi subsequently distinguishes the wider validity rule from the designated location.",
+          "heSha256": "05e0967414dab6c5c2360897abe4beff1bed12fbe5f8c046d4992c5819e0641f",
+          "enSha256": "e821bb7be432a7b7484d564d07097d6986987ffff5e48df7f74b2f8970f0ace6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "63b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1c4d33e7f3e72f64008aa25a51ba135770db64dbbceaf7b9859fb3f910edcf02",
+      "proposedDraftSha256": "b0a687077081017da96441b76042aad0ae1182bbd1927ba3b2281da116674c9e",
+      "textHash": "bdee40f9",
+      "reconstructedSourceSha256": "78b9e76048944b1f52c4d21db32eb88286ecef73330402474169567643a68354",
+      "words": 227,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs: usual route and exceptions, two-way analogy, textual reconciliation and northern location assumption, different components of offering validity and corrected baraita.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף חטאת בקרן מערבית דרומית",
+          "proposedNote": "The second part of the analogy concerns the bird sin offering, not the animal sin offering in the first part.",
+          "heSha256": "94199d0f65ac163579ffcbd0850be77afc9dccd5af2b80d65cebce5c0bd61b32",
+          "enSha256": "5c06171def7bbc76b116758dd7c5822a11f19709f81259ccede603bfb8b37e47",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי אליעזר אומר",
+          "proposedNote": "Rabbi Eliezer’s proposed choice between two sides is not the same as the first quoted opinion’s wording.",
+          "heSha256": "b036d6365359f70058a4e670d76f02f433849572e56d4be64995be6577916cfe",
+          "enSha256": "a437cf4b65df7292fe922b3d9794eb9f8a98a7c3bd9c42802f47686d74945fb0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "היזה דמה בכל מקום",
+          "proposedNote": "Preserve the initially inconsistent baraita; the Gemara then corrects its wording rather than accepting both statements literally.",
+          "heSha256": "5a4d424a69da81cfc196951b198a3d3ff48f2014332b353feb2aabae0db484df",
+          "enSha256": "7c061f03c60503895b25dfa33baf656a5afd6425a026b1fc4bc6647cc9cb1d76",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8b36b6aad2acb65d9f50b1a55985ece299a9b7e8cc201a2fc47223aa3fc75cbe",
+      "proposedDraftSha256": "afae63ce3bd36878f9ad6833b56b530d154e10115d7152ab37330f849b409b98",
+      "textHash": "58829e38",
+      "reconstructedSourceSha256": "8dde71f9befc761c84bfec87b505cec6576fc6a2823458a68c5a7afd254c227b",
+      "words": 180,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: completion of previous baraita, location citations, traditional distance account and calculation, smoke rationale, opposing High Priest passage.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאם היזה ולא מיצה",
+          "proposedNote": "This completes the corrected baraita begun on 63b.",
+          "heSha256": "17b1b677b1564f7fc5afa962c586fcbfd456180419ddfe8f2a497c8d3a9707ca",
+          "enSha256": "85f2d3d11c584ca051b87ce88dc8478041089de234498a1e8af1de4313cd8457",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "והגישה אל (פני) המזבח",
+          "proposedNote": "The parenthesized reading is an editorial variant; preserve it when documenting exact source.",
+          "heSha256": "113958481db039d2034fb63cb6d76d972e7b158b4952b540e3aaacc136a34ea3",
+          "enSha256": "fec9632e30fa7394bb192c811885187146820f5291aa97182394b92aaa7a695c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ונותנין לו יין לנסך",
+          "proposedNote": "The apparent contradiction is resolved on 64b by the distinction between circling and receiving the wine.",
+          "heSha256": "dc3b53d0aa60e6e137459eb325ac7726070cea6827b73afcfea0c5b518aa8bda",
+          "enSha256": "5f76a105004d37397dc454e0826bb3985e1032fc66953bb1f0d1d24e2076690b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "64b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fc09224b88b43946f3037ec7e075a4418d69e28d38dcc2d8d5c83e3b08934e72",
+      "proposedDraftSha256": "3f434441c89574b3613bcceb02f9574e097939958877dd2274d9248ab07172de",
+      "textHash": "277f7775",
+      "reconstructedSourceSha256": "8daefc54e378de3104b705443ae19f1a5bf2e297911a4b9cf738033060c156af",
+      "words": 494,
+      "rangeCount": 32,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: earlier contradiction resolved, alternative wording remains difficult, ancient ritual categories and textual argument over locations, variant Mishnah phrase, comparative validity and intention classifications.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קשיא",
+          "proposedNote": "The inconsistency objection remains unresolved here; do not classify Rava’s perspective explanation as settled.",
+          "heSha256": "9f70ae97340d6b78bd463b19e799730e5acc8ae15d21914d5991e3e991766126",
+          "enSha256": "9a2a82fc5a3f92963611a56c72854a582542498c0e08760be5e0290f5ed3bd1d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "(עלה לכבש ופנה לסובב בא לו לקרן דרומית מזרחית)",
+          "proposedNote": "The parenthesized phrase is present in pinned Hebrew but not translated in the witness and differs from the earlier southwest designation. Preserve and flag rather than silently import a conflicting reading.",
+          "heSha256": "cf0e656d2a28f778ada03a0b67f989958301c51d2dfe70a2ace761dbbde448c3",
+          "enSha256": "acd6fc2a91387335a98e2f5b15c6f44a2c12ec3f63a8dc84af28987693c0d40b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וזו עבודה קשה שבמקדש",
+          "proposedNote": "The following discussion explicitly modifies the superlative to one of several difficult services.",
+          "heSha256": "e4eb3052c463b56414f7030120a55a669f1d44d566a849f67a6df34c732a6f55",
+          "enSha256": "32b8f24672de277b4172f76991c0e13946b10b350d932ed9ff6aae609389404f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7607f4b8d93c6cbca55a4e466727251cda29854e835d1ef733becd7b3143e0f0",
+      "proposedDraftSha256": "1c36df62939e47779a427f10dc44058f965ed76bf18e945f332d362b72dab035",
+      "textHash": "26c05d13",
+      "reconstructedSourceSha256": "b120ccabb2ed313f3b2d47d82ab497b10c0723d2cf75259bade94d0e5040dcaf",
+      "words": 489,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs: mixed intent and attributed disagreements, repeated and juxtaposed scriptural language, ancient ritual distinctions, alternative location categories, lexical interpretations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "שמלקו שלא לשמה",
+          "proposedNote": "The witness corrects the pronominal form, but the subject is clear from the Mishnah’s category.",
+          "heSha256": "987f9d486f496f25fb85f99e4f2e5e60239bfeebef3c0148e40038de49da1268",
+          "enSha256": "6eb39450dbe7b697b8b3b22500f6e0dbbb8be6f34596a524b87dcaaa1e643725",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "variant-reading",
+          "heEvidence": "[וחכ״א זה וזה פסול ואין בו כרת]",
+          "proposedNote": "The Rabbis’ dissent is bracketed in the pinned text. Preserve both its bracketed status and the substantive disagreement.",
+          "heSha256": "931e296b5bac4bb8c55cba2e4012b6d39b96adf47045d0f40d23894ba70fcab9",
+          "enSha256": "fda89c4d01605fe47ccb188e261f09b6088a2ec6541cb25ee69a71d498780abc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "עושה מערכה על גבי סובב איכא בינייהו",
+          "proposedNote": "The practical distinction belongs to the two attributed ancient legal positions, not a single uncontested rule.",
+          "heSha256": "c8d7e8343fb8b8b9f685efa53ab95135d796362b064a5286bb479fbec56eb35a",
+          "enSha256": "23678488f9a837535657025455689c22fd1495f97d679a70ef41d787e0135ef6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "65b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "57c8c1f86920926d851df448c831d49bccb02e1ec96929bec938662472124e8f",
+      "proposedDraftSha256": "bf593f98c26d8e6967abb6d1f3a1ee36b14536a6b14a78279d7104cd230d8a7f",
+      "textHash": "47541258",
+      "reconstructedSourceSha256": "02be8d9b7099ce8d20a737b5f63fb64f4ef92b567049c12b850b93e0b226a237",
+      "words": 217,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: textual analogy, three rival explanations of the Tannaitic disagreement, anonymous mapping, preferred versus indispensable distinction, attributed counter-tradition and continuation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מיצוי חטאת העוף מעכב איכא בינייהו",
+          "proposedNote": "Rav Hisda offers one explanation, not the definitive basis of the dispute.",
+          "heSha256": "f9282137ca29f6292d25908de4b0c9f0e130e0b289432181f0d33be17ade83d5",
+          "enSha256": "2f1aba3f9cefbd677b45902361173e3a2bbab8f59b22017c0b0bbb0fb955cb80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "חד אמר וחד אמר",
+          "proposedNote": "The respective sides are left unnamed locally; do not infer which named scholar held which view.",
+          "heSha256": "413d26218367d6625420cf8ed00bbcf76b1d7ac0f6d456608c0d40090ac261d8",
+          "enSha256": "e5a0fb3a85a083644909f68c81ad04ef9b80c90cbaf6e7967af31b64f829edd3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "ומאי לא יבדיל",
+          "proposedNote": "The reported competing tradition ends with an unanswered question whose resolution is on the following side.",
+          "heSha256": "9c8a73822ee8088e0beb6c73eb6d3841fedb705ca928085e0d18271916be68f4",
+          "enSha256": "1f1686422ed31deb76788e32a79ef0c8ff53edcd574e50b3f775320d8bcb7bdb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
