@@ -1,0 +1,465 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "88e47ad6b9dddff0dbe422a1e518fac786488151938c16212ef59d2305b7f2f7",
+      "proposedDraftSha256": "3fe6f75897ceeea8ba9f4ff2139c5689c7fc64fa0ee5cb558fb1aafc1c0707eb",
+      "textHash": "bf0ae56e",
+      "reconstructedSourceSha256": "07b462ce4d9c935f1ee2f3e14c556be97c6cd43a614a12049c85f047c7d1d397",
+      "words": 351,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: auditory observation, scribe interruption, Babylonia, academy availability, boundary exception, market direction, Mehoza and Rav Kahana.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מתיבתא בגירסייהו טרידי",
+          "before": "they cannot be used as witnesses to confirm a bill of divorce",
+          "after": "their preoccupation with study makes them less readily available for signature authentication",
+          "heSha256": "ae7b5a3668c4b5321d7ed4c2fd1df75d51d03ff22134caab35ae08a4c1517830",
+          "enSha256": "cf9988548065975c380efcdef4d9098a25220161c478919f571b635e2b5b100e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מחלוקת ליוחסין",
+          "proposedNote": "The comparison concerns historical lineage classifications, not inherent prestige or modern boundaries.",
+          "heSha256": "a9f6de2bee860d25987b1344aa0f7ec06ffb985950e42bc261126cb29bf1248a",
+          "enSha256": "e006b65b32d1fbfb17d8fa1b7b23e18e668a7e5b09f6a0b121453aecf115250a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "דהני",
+          "proposedNote": "The market visitors are from Bei Ardeshir and the signature recognition is by Akteisfon residents.",
+          "heSha256": "7af05a0dead4869f9efe9209b55a03e2c79ae10ad704715c57cf89cb167ae5de",
+          "enSha256": "777d169a7f5119bb6dc1f930eb3395ca7951e16dabaf2f70392b8efd8f93b426",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec2b4fea4f7884e187ffe8beb2dd1a70a1d44ab32bde7e797f275b3c16aa27b3",
+      "proposedDraftSha256": "842736a98e57e9aec5b1e9054c5c4a671fc39637fa5cc0da943b9bcbf5581f3a",
+      "textHash": "482082a2",
+      "reconstructedSourceSha256": "29a7944be9d8742f0a36261d530e7d0a0dd383f06b498beea85e206dfa535a37",
+      "words": 411,
+      "rangeCount": 29,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: optional declaration, Sisai, Rabbi Evyatar letter, ruled parchment, Abaye’s defense, Gibeah versions, household intimidation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא משגחינן ביה",
+          "proposedNote": "The benefit is protection against the husband’s subsequent challenge discussed here, not universal immunity from all evidence.",
+          "heSha256": "37ed5e6e0e08666432e7c9beea1cf40477adc2bfb4102f49ee25663ced5ed022",
+          "enSha256": "516e767805945fbddb45a106753119c3bdf012397474225563fd780abc5fba4f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בעינן לקיימו",
+          "before": "everyone agrees that we require the declaration to ratify the document",
+          "after": "everyone agrees on the need for authentication when relevant",
+          "heSha256": "f60e81628b918764a19b61261afb75b96064b38a44b02a03f12f7eecd6b88fa3",
+          "enSha256": "0e47ac2ae55773fbd88fa3d3d3f1840c60d04cc9e93af1625c07b15fcfea92f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נימא סכנתא",
+          "proposedNote": "These alternative historical interpretations are not medical advice or justification for coercion.",
+          "heSha256": "eea172d55d4ffedb1be3487ad8a289ef6108565e60f6ea4d5d823e5e125d431e",
+          "enSha256": "f384996a87b8fcf7a908a9df0a77e178c9c3837a24265a1ce459a88fae05b6c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אל יטיל אדם אימה יתירה",
+          "proposedNote": "The explicit lesson condemns excessive fear in the household; do not read the story as excusing abuse.",
+          "heSha256": "b174746bfa651d3836764040987ab0b37460e9879aaebd56e65ffb757657f1cc",
+          "enSha256": "65eb8ec92f016e648199c9c20999306239355540cd80e69e962a962f294479f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7d2b1f5a6e7cfdaccbba11a864fbfc89e2b1737c600ff9c42b65619776b78e9",
+      "proposedDraftSha256": "543d4a07c4c81989930d32512b19e755e5c55a5a5695f94e2e7517e261cbd26e",
+      "textHash": "9b63c012",
+      "reconstructedSourceSha256": "1100d639a81837cdc326fb4f751fe1b180157bfd5ef2c1743571640c0606b252",
+      "words": 531,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: calm speech, household fear, Mar Ukva and restraint, song, homiletic city names, garlands, charity parable.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בקשו להאכילו",
+          "proposedNote": "The text corrects the claim that he actually consumed it; the extra narrative is not stated in the pinned line.",
+          "heSha256": "90e9bfca140512703c226448f631ace1cdac566b657361e7fa352c894526f4bb",
+          "enSha256": "aceb13b6c7e97aea7dfe33c3458a03c2ad8c791138bc19de7e8ce02e83587a52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "דום לה׳",
+          "proposedNote": "This account counsels restraint in the particular historical conflict, not a general prohibition on seeking protection or reporting harm.",
+          "heSha256": "2ba54de9b0e7464b08f8fbde036ab4ad09b0913cf99dbb528c0a603a275a76d7",
+          "enSha256": "26d782d3b3a97df29bba31afc774279f2f87bed95919ea13824b2a8c53285387",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זמרא דמנא אבל דפומא",
+          "proposedNote": "The discussion interprets mourning-era restrictions; it does not settle all the later exceptions for music.",
+          "heSha256": "e978f5edf23e77319eb6fbce8b1bfaa54e83e02d786c3b73498fbd0a4834165f",
+          "enSha256": "19ba744d6585a9d9859e90f85291873a70a182956c14a4da0f0d7bf2ed103d17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "הסר המצנפת והרם העטרה",
+          "proposedNote": "Pinned parenthetical citation has a different verse number from the witness; the quoted wording is the basis of the exposition and should not be silently altered.",
+          "heSha256": "5100b024d4158cace3913227913119b3f6c92b7e7648185ac0414a01660ad6c3",
+          "enSha256": "a025ac1676fb301d82522e9791bf00befb9f2028b9a70db059b51147d115186b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שמזונותיו מצומצמין",
+          "before": "if his livelihood has finished",
+          "after": "if his means are limited",
+          "heSha256": "80c04341fb703d131beaa5032b602e5cbb924b6010fe12bd4acef5be04c5f041",
+          "enSha256": "0aa6941d83d92f9d6ea62caf28a9cc3631e940b0b27ba3ae350be0041fad7a72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "298b35826aa90c7147b4c4ae5a8bdc79d33da8b4995eb9120d47076577095e01",
+      "proposedDraftSha256": "74ed7d22648267ee489a16c12f4df017ae41614abd4440fd81d9f1fdbe765481",
+      "textHash": "1d10e9ba",
+      "reconstructedSourceSha256": "582e5ab973c9751a51cfbcd8b4c15bf9fb821445315c3a215ee2d05eb95ab65e",
+      "words": 214,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: charity, Akko road strip, Shiloh landmark, boat and transported soil, perforated pot analogy.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו עני המתפרנס מן הצדקה",
+          "proposedNote": "This is the homiletic teaching about charity; do not imply an unconditional guarantee of financial improvement.",
+          "heSha256": "9480b827e0a9dc9825084fdf615a5c2c367ae6699e4fd6a6befe927e11d6c623",
+          "enSha256": "731dbef2c2b5fea5effe7d924c7bd5768fed841d4a1772f50a596f55d95105ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא רבי יהודה הא רבנן",
+          "proposedNote": "Rabbi Yirmeya’s allocation is Rabbis for the boat counted as inside and Rabbi Yehuda for the contrasting case, as clarified by the soil teaching.",
+          "heSha256": "946aa14f7cb44b0d16adef025530827608c3b90a9bc460066a0db30ed827d80e",
+          "enSha256": "27886517843c7a9cb0787eb05f7f6e68e945fe5dcb39b8eb88a9cb351a04e904",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "באנו למחלוקת",
+          "proposedNote": "Rabbi Zeira proposes the pot analogy; Rava immediately supplies two possible limitations.",
+          "heSha256": "25227b7017d00204d4cc32b2c3887ec456e9ba9fe68186eaea095560feb25ac4",
+          "enSha256": "28112ebdfaafc63a584adbbcf72ffd3a8c6c540deaa8c2a41f87db2f634f26a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "172050d0183445c0bbc78154736a3278d593002500098645892aa5ce322e68ed",
+      "proposedDraftSha256": "d10080eff80d6375c4151f0a293d3a6c62a8a0e7209453e670a94896ab7bc7dc",
+      "textHash": "aeef1804",
+      "reconstructedSourceSha256": "86cd964498207481b5ce37ebbb0048e5e87dfb559711ef43cb9dbbcc34db716c",
+      "words": 230,
+      "rangeCount": 11,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: two pot distinctions, rivers/sea, islands and boundaries, Syria emancipation question, sixfold comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אבל עציץ",
+          "proposedNote": "This is one possible argument against the pot analogy, not a settled soil-attachment ruling.",
+          "heSha256": "92f3c1b06a1e58b63775112195afc92e7495f1be238c7b712ff16c82bcd24674",
+          "enSha256": "9896b728b7ec8aafb28d1882f7217c90ad8077787ca4efe3b758c92926e2a16d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מטורי אמנון עד נחל מצרים",
+          "proposedNote": "The passage uses ancient territorial landmarks for ritual legal classifications, not modern borders.",
+          "heSha256": "00f44f6ba3865ec794425a1b1dfe7fc7f6da1158cfd48244a3eb0efb292eae79",
+          "enSha256": "c8d4576f465540bdebe153645343300f9c65854a8967298ab9310ef8e693c8a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "המוכר עבדו לסוריא",
+          "proposedNote": "The ancient slavery discussion concerns whether the transaction triggers emancipation; it is not contemporary authority for treating people as property.",
+          "heSha256": "29822187e33a760212ff3311a4de4f2eb2f1ec0a8851bf8026f96f0fbe3420aa",
+          "enSha256": "6ee34211ba33f0073fb88046ffee6b163e6df741c3369b8d5cbbed377b92ae97",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3f1ace9cac0a414b110fd58d15f6113d5eed66929351e4ff3942abb28c77bc3",
+      "proposedDraftSha256": "6dd2f521e2951a22786bf2852ca4d4a80d55dcb8c2bd2d50231e972795b79ff0",
+      "textHash": "094228f4",
+      "reconstructedSourceSha256": "79af890314451253bd353a331d05570a79e197a9d608d959a9e699bc979594a5",
+      "words": 216,
+      "rangeCount": 20,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: Syria soil/air, purchase deed qualification, emancipation versus asset authentication, Abaye reverses, Rava divides effects.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על גושה גזרו על אוירה לא גזרו",
+          "proposedNote": "Syria’s distinction is between decreed ritual impurity of soil and air, not physical contamination.",
+          "heSha256": "a6138634d2258bc7ca9f64f6e92f06cd61b88dbb924dbdc058df856f905e8ede",
+          "enSha256": "7699de7a4af6ea7a68287250f10de22207673a2fcc6b0efbc8f3d48811cc47cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "משום ישוב ארץ ישראל",
+          "proposedNote": "This exception is tied to a particular rabbinic prohibition and the stated purpose, not a general permission to write on Shabbat.",
+          "heSha256": "c56f6faf084aced2dbc1b7aba2e3947ce3512950ae5ef71e2640f0f56ddaf53a",
+          "enSha256": "0ecf422d42ea6c44e64d74da128bcb18eb219a789f9091bdd894c91028dcd2af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עצמו קנה נכסים לא קנה",
+          "proposedNote": "The distinct documentary effects are emancipation and separately unratified assets; no modern ownership of persons is implied.",
+          "heSha256": "8e26038c42b0e782ff24c3a96c630cbc713513292175f18152a268d5d7af35b1",
+          "enSha256": "754684bd68b83342ccf1a6a109454c577acff6b454fb4062768299c9df8e0737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27bab022370d43d8911c8e22835d5a9ea8ce9b9da30999cc625d705678cd9b30",
+      "proposedDraftSha256": "feec33c62b8a4b7dd7ef79578c227478889be25fb7f27d856d4f7edd06fa2aed",
+      "textHash": "ee25a655",
+      "reconstructedSourceSha256": "6ce582523415c147de0f3dc3ea0dc147dff4bc0c88c2ea89dac39cf689ba337e",
+      "words": 245,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: Rabbi Shimon, Meir ruling, deathbed gift, severance, contested get, inability to declare, shared rules.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חוץ מאחד מריבוא",
+          "proposedNote": "The specified one-ten-thousandth is an unspecified reserved share of all assets, potentially including the enslaved person under this historical law.",
+          "heSha256": "d62138e66a07de663a94646f4ad8be12554f24f99b953ba39c7dfb68c7e1b759",
+          "enSha256": "12eca5656a82e866e4568752569143042637b154a0bd7668ea388a7cd709fd10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאו כרות גיטא",
+          "proposedNote": "Rav Ashi explains the reservation by incomplete severance, rather than rejection of splitting one statement.",
+          "heSha256": "5ae0b0775d3fb622cdb344d98c26626efbd6ae21ab8a62fe21fbe16ff8a156a9",
+          "enSha256": "9326a68b0c035f50ddde7bec38121ff63217e7db961a39202f6722af2517dd2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "role",
+          "heAnchor": "יתקיים בחותמיו",
+          "before": "The witnesses themselves or someone who recognizes their signatures should ratify it",
+          "after": "The signatures are to be authenticated in the ordinary way",
+          "heSha256": "306fb0a2942948515e76d8793055ace378d565d527ff392339da776fa98a60c8",
+          "enSha256": "4f311ea9cc5e061d626f3d1a49140b414e4facd736af4f1db5040b8157fcadc2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן",
+          "proposedNote": "These categories are historical legal capacity distinctions, not a modern presumption about disabled people.",
+          "heSha256": "9c6357a8f0f6eca9b35d4da3b356d135304a1558fe6ec4b50a20e65984d49feb",
+          "enSha256": "44519fac0db106577d5091ba6cc0736c56c2496a93c9ede124540e2fff357906",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b91cd513bffea348c5411c0fc381b3b0a44a5ce8737dcfd1d1046b4ef13f1bce",
+      "proposedDraftSha256": "92d2d41b197d1170ade709c57b3c99def6a28b95efec94fe2171accab312dddf",
+      "textHash": "58117e6a",
+      "reconstructedSourceSha256": "9bb3a00e0f81e9ef4d88bfc68ccd72cf3832c5f3bd784a7aad5664146c05a370",
+      "words": 237,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: court documents, three/four count, reading/signing accommodation, posthumous deed, specific intent, attached writing, delivery witnesses.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וכדברי רבי מאיר בארבעה",
+          "proposedNote": "The fourth similarity is specifically Rabbi Meir’s position, not the Rabbis’ shared view.",
+          "heSha256": "eec3fb447ceaecbc41bc178e7a10baec0289aa64b58c8a9e91b19b6ca5587321",
+          "enSha256": "05e35b22e528c28baa3a6883d1aeb351d5d5b8deccf9ed3a6d2225ce130fb62a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "חסורי מחסרא",
+          "proposedNote": "The Gemara supplies a reconstructed reading and signing distinction; this explanation is not an instruction to silently alter the pinned baraita.",
+          "heSha256": "6ff1d532b3bac09e34e37db9929fe959240a59b9821186c4fe45b50e3e60e52e",
+          "enSha256": "11f3fab4a5ade51b29e38ccd7d69f4838067a521d910944c4899a03523456651",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לשמה",
+          "before": "must be written for her sake",
+          "after": "must be written for the particular recipient",
+          "heSha256": "a2b712abe852b343fc6c89d1995594b1174c99c4449ca3eb5e610d621d1ff78c",
+          "enSha256": "3add560d163a2dc29d24461ae99473230fa927afb07633898b9b12aa1e639643",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בעדי מסירה וכרבי אלעזר",
+          "proposedNote": "The proposed Torah-level validity depends on Rabbi Elazar’s delivery-witness theory; the next line challenges the attribution.",
+          "heSha256": "78962e74ffa19af556d582e7398a1ff47b998f4fd2df8662a569ebc6677cb058",
+          "enSha256": "1671faeaf8ad20d5ba5fab6f53e0b54017438b45c77e0f844ee5829ce23a4194",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
