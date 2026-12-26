@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Arakhin",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/arakhin/build-review-source.mjs; not live reader readback. Loop i=2..65, cwd adaptation and stdout-only map SHA256 56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa. Input SHA256 Hebrew 1a25d9524ec1d35eee64749794e158a24bfa10177bc9c6db56b4fca6adbc9ed4; Davidson English b578acdff2fb375387393da1a17ed0474dbd4cd1555a4357300439d218d2c139; merged Hebrew 9b39eff71aae736aecb994f03ed3dad4d55b19fe27b4525c667956766ae9b25a. Davidson CC-BY-NC contextual compare only; independently worded corrections, preserve attribution.",
+  "witnessSha256": "56b6861e0628b6ae3f24a517f839dd30d554f2a5fb299400573acc01e26420aa",
+  "reviewed": [
+    {
+      "daf": "2a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "2b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "3a",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "3b",
+      "segments": 17,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "4a",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "4b",
+      "segments": 28,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "5a",
+      "segments": 21,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "5b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "2a",
+      "kind": "terminology",
+      "proposedIndependentCorrectionOrNote": "Comparator uses older terminology for androgynos; Hebrew names tumtum and androgynos as distinct classical legal categories.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "7f96782ad878b642aa74e705f264642b3bb99381770312eca2693c201fad77d1",
+      "englishWitnessSha256": "53fe84698adaefa1e9548d9d66ff48d19fdad1d126d8cd43513cefe0a53ad95d",
+      "independentCorrection": "A tumtum, whose sex characteristics are obscured, and an androgynos, with both male and female sex characteristics, may make valuation and assessment vows and be assessed, but are not subjects of the fixed valuation schedule."
+    },
+    {
+      "daf": "2a",
+      "kind": "pinned biblical citation discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned parenthetical cites Lev 1:3, comparative English Lev 3:2; the latter explicitly has korban-o in the laying-on-hands verse. Preserve source reference rather than silently normalizing.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "cc4e5dcdcff04c94d858325044ccb9ac6b83187e3a8a9ed7e61d4e7ef3f89d71",
+      "englishWitnessSha256": "b56d02ca911aaf8c496d6252b8a770e50fe9fa2b0cba4e7d151cbf2485aabd27",
+      "independentCorrection": "Rabbi Yehuda derives exclusion of an inherited offering from the language of one's own offering. The comparable laying-on-hands passage is Leviticus 3:2."
+    },
+    {
+      "daf": "3a",
+      "kind": "ritual procedure gloss requires care",
+      "proposedIndependentCorrectionOrNote": "The English gloss describes sanctifying red-heifer ashes as pouring water over them, but source only says לקדש. Standard kiddush involves combining ash and water; avoid importing an unsupported reversed procedure into the summary.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "c38bd0e697ae824021204665363395cc402a2fb15a9abbf444e84368e9640251",
+      "englishWitnessSha256": "e5e84a55e3846ed9c0802f536e900f28e8ea3f16c61d8c52b58b7026299a89ae",
+      "independentCorrection": "The question concerns qualification to sanctify the purification water with red-heifer ash; Rabbi Yehuda and the Rabbis differ about a minor and a woman."
+    },
+    {
+      "daf": "3a",
+      "kind": "interpretive penalty gloss",
+      "proposedIndependentCorrectionOrNote": "Comparator defines karet as excision from the World-to-Come; source gives כרת without doctrinal elaboration. Multiple interpretations exist.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "e098f01879d16279a8a1fa0c38f4d5f78dcbf1778af80ee2c455b4dc832b6283",
+      "englishWitnessSha256": "1e5bb932056bd09b58878402a4dbcf6e475fb3606b55fe44f6b3313cd7fcd440",
+      "independentCorrection": "The term man excludes a minor from liability to karet in this impurity-related Temple-entry case."
+    },
+    {
+      "daf": "4a",
+      "kind": "release-cycle gloss",
+      "proposedIndependentCorrectionOrNote": "English describes release of money and release of enslaved persons as both occurring in Jubilee; source merely lists השמטת כספים and שילוח עבדים. Debt release belongs to the sabbatical cycle; do not conflate.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "5a3f972df1071b2f407cd5bd7b689a31d13e26916c504ffe39e0f79783c6ff74",
+      "englishWitnessSha256": "7d7f0bea15f100b1220afd6f4644de3d41a6e441862b15df0b6b7b6f513a7a55",
+      "independentCorrection": "Though priests differ regarding land release, they participate in the laws of debt release and emancipation, so the shofar obligation applies."
+    },
+    {
+      "daf": "4a",
+      "kind": "legal scope of standing requirement",
+      "proposedIndependentCorrectionOrNote": "English literal 'who cannot stand' could imply physical disability excludes fixed valuation generally; here the immediate example is a moribund person.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "ec40ba997ad835f9419d875345510e5197fdec0b5cb945013e20d87b1863090d",
+      "englishWitnessSha256": "457713700ca29894d2ead46413217f8133452282b69d9a7074d3bb8a9e4c3d1d",
+      "independentCorrection": "The statutory standing-and-valuation condition excludes the moribund case under discussion."
+    },
+    {
+      "daf": "4b",
+      "kind": "inconsistent shorthand in comparator",
+      "proposedIndependentCorrectionOrNote": "Comparator describes slave/donkey head alone consecrated, while previous paragraphs and Hebrew say הקדש שותפין בו; only the cow head is independently consecrated. Do not collapse partial shared ownership into literal head-only consecration.",
+      "status": "draft",
+      "translationIndex": 26,
+      "hebrewWitnessSha256": "9f46dc66aa20c66635c510b442dc3daac69cbda3a3e09adb1a63b37a0e1fc37b",
+      "englishWitnessSha256": "be7e50383f251d50e638d2a5c4fab9b72922320be3f5b9adb647bcd57848c8ea",
+      "independentCorrection": "One source concerns altar-purpose value dedication and gives either a share of the entire entity or the separately traded head, while the other concerns maintenance valuation where a vital-part assessment can entail the whole person's value."
+    },
+    {
+      "daf": "5a",
+      "kind": "argument status and unresolved reprise",
+      "proposedIndependentCorrectionOrNote": "Rava answers that hearing the baraita removes the dilemma, yet subsequent dedicated treatment of Rabba's question explicitly concludes תיקו; retain both as transmitted rather than declaring resolved.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "e1ef0626043bc56d60df203285b0dc59ac0068ec52bc55a84f133bc5da7640f3",
+      "englishWitnessSha256": "486fb63ebd2625484f3c3c3a815467eba07499893a0d7d4e8459e2c921eb490f",
+      "independentCorrection": "Rava suggests the baraita answers the earlier difficulty; the independent reprise of the question concerning the monetary value of a human head for altar purposes ends unresolved."
+    }
+  ],
+  "untouchedGaps": [],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
