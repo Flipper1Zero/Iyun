@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1e725d17a86c802b1fbb25d35ee401ab8a07f4528c35028e022cbcc854b8879a",
+      "proposedDraftSha256": "f71c97f334024fe6b6cc4d68a5b0a3792b5038fbba043e80c6953161e6c8e658",
+      "textHash": "085054aa",
+      "reconstructedSourceSha256": "94b424b6198ee6fc680c8ab9d6b1b8a6baffc67eb89fbe5c2b49605be5d34949",
+      "words": 199,
+      "rangeCount": 22,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: compliance distinction, Shabbat and orla partnership variants, unresolved unstipulated agreement, chapter transition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חדא ועוד קאמר",
+          "proposedNote": "Both rationales remain, rather than one replacing the other.",
+          "heSha256": "471f6f76ce811d95df50c1dc279ad6844fc1456b34050b71486d09c1c0e9cb7c",
+          "enSha256": "42f017f6a1d9a7c2370f4eab8550406187ab01b89640c1b92348cfa23244bb46",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לא היו דברים מעולם",
+          "proposedNote": "The alternate account rejects the embarrassment episode rather than the original account as a whole.",
+          "heSha256": "4e09a274bb512789c504765e8bbd212f995446f691200459fb958ab721f09b18",
+          "enSha256": "c86d52624a1bea6cb48f13ea2db1527d24cfeb6510671ad803317252946aaa63",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מהא ליכא למשמע מינה",
+          "proposedNote": "The unspecified agreement remains unresolved from this source.",
+          "heSha256": "82eb3b533f5b677f1ddf6b9a60f24bf2b1e2c404d77ca3130815a5b387e2b513",
+          "enSha256": "c257506f2667c72c658dd3a479f085516178f644d6964c860ef757f080c4f495",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Avodah Zarah 22a g165–g168",
+        "source": "הדרן עלך לפני אידיהן",
+        "translationDraft": "We shall return to you, Before Their Festivals.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "de316901bda15b4f584a2ac9843633f8c14e3a278c5b76ac48719c8c6a33c5b9"
+      }
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd5d4dc359b82035331f00d63c46747d36b5644a06e0cc6687ceece4e03fde90",
+      "proposedDraftSha256": "864ec7eeb36119e0acd28e0106ee34f280ce952c9601ef0b15e042f5ad22be36",
+      "textHash": "525a362c",
+      "reconstructedSourceSha256": "1dc9ebe3c7daf7d4b909950359c3399822fed8c9a21d00ff565d561a0de35693",
+      "words": 293,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: sacrificial purchase, owner versus shepherd, deterrence arguments, third-party access, theological narrative and fowl.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "typo",
+          "heAnchor": "ולא משום נרבע",
+          "before": "due to is being",
+          "after": "due to its being",
+          "heSha256": "088de476c9e66f459376501e0f19deecedaaf54d8b59fd2f2c8f4f85d14ef560",
+          "enSha256": "cac679fbce41a459cf28df186c95ff73191c550e97eca6d367403bb68767516c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פסקה זוהמתן",
+          "proposedNote": "This aggadic theological distinction reflects the ancient polemical context; it must not be treated as an empirical characterization of contemporary groups.",
+          "heSha256": "8af16d46f2c150331158fa2de36b2043b0c370a05869914b0531d8503271d080",
+          "enSha256": "40a0b59d0f835a9f28152c72931f135e0e40b16ed235c9c523e8c7d4c59f4661",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ירך מן השוק",
+          "proposedNote": "Only the first incident specifically concerns a bird; the second involves meat. Neither justifies stereotyping or animal abuse.",
+          "heSha256": "a459d6a8b9a4d951458ac88bf1d301a8ede8f4f8d407cbae5f0a4da188cc66a3",
+          "enSha256": "49e4dd05100501dcf7db4d05048aadc7db5ddce13c3421c9c53b847a42b1cfad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f858d34c9af4b7cd05f98ad1717f0896294c02b4ac6c234d87130d9533562ebf",
+      "proposedDraftSha256": "334e05b3b4406f2cd6a7674827dc42ad4c4f1c358c17d1582a72748aff5932a1",
+      "textHash": "97fd5ed6",
+      "reconstructedSourceSha256": "01697d5ef2071a64feea52917c8b087cd9fe453014778bd62dc124de6f5f1c85",
+      "words": 236,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: initial versus retrospective, detained woman, red-heifer dispute, labor alternative and scriptural alternative.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האשה שנחבשה",
+          "proposedNote": "These ancient captivity rules concern a disputed presumption for ritual-marital status, not the culpability of victims of assault.",
+          "heSha256": "55e0463986810c1ba2e281ade2f22ca82034fdf5ab5000b321f137ec1024e047",
+          "enSha256": "87440ce1a14f401830fb41a6d3efcf6d8c744ad7828e5533c594ab20ae3b9f58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שתמשוך בה",
+          "proposedNote": "The two animal rites have distinct disqualification thresholds; the second concerns actual labor.",
+          "heSha256": "ed99d73d419bb6ef6039de25926d8b0ce36d7f9223b3e886aedaa8d85bfb38f7",
+          "enSha256": "a2439253d1648b5801833110cc7af0a82cb107d04ab3baf3a2ecb174ac64f3e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכן היה רבי אליעזר פוסל",
+          "proposedNote": "The reason cannot simply be specific wording about the red heifer because the baraita extends the disqualification to other offerings.",
+          "heSha256": "aa3c6106d1ca878c11c1a372a76675f4e482ee8c4ec54beb8bc60dcdaa0c9e32",
+          "enSha256": "54b684afa39e468afbd1211eb758f46cc0854ed991d224623404cfb89de52ad6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "717d7129475eee7036b463ae2cfea995807725e16aa38c5f1867ff6b25382a8e",
+      "proposedDraftSha256": "059a819e53eca94f8fe8dd7b3b26ff5ce85986dd8f4829eb11c0bfa651eebdc8",
+      "textHash": "1e4a0661",
+      "reconstructedSourceSha256": "6d117b07100ef9e62ee62e4448b0919078c282bd7a036578d53ed47f805d8545",
+      "words": 257,
+      "rangeCount": 12,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: ordinary offerings, certainty versus suspicion, status and blemish analogy, acquisition and Dama narrative.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ועוד תניא בהדיא",
+          "proposedNote": "This explicit rebuttal defeats the proposed limitation of the disagreement to expensive red heifers.",
+          "heSha256": "789c7bea2c46a2b2275cb639d99b49f0d973ae7d23b5adfbfec0b21c9ae52fc1",
+          "enSha256": "8a2f08d179c6057b097b8c6db62728488462fe2bbb076b4c09bf54a0ebaf91e7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חטאת קרייה רחמנא",
+          "proposedNote": "This explanation is provisional; the following birth-status objection replaces it with a narrower blemish analogy.",
+          "heSha256": "fbbe0e68136cceb3c32a45b70c71b7d51591cdf6e2e6d470f365325217dc2310",
+          "enSha256": "40785fb118c1dc3194047d7d575f88909dadd52b2a41cf43c1b1bf8f050da60e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כי משחתם בהם מום בם",
+          "proposedNote": "The derivation links corruption to an ordinary blemish without placing the red heifer fully in the altar-offering category.",
+          "heSha256": "ee8ec207caa1fe656f94b5e15411ffe4a5f41efaea7ea26eabd584b6a5cada46",
+          "enSha256": "397d930d50c12a232fefaf6b9b7ec86751cb1a127c081b800b197418b45726f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e700bb806cc840670721bcb365e4470b5d508b432dcb558e773dacdff272e7a7",
+      "proposedDraftSha256": "765f022cb1a9b79409eeb7fbc0bf89038bfe640fee3037b7b9abe009dfe41b33",
+      "textHash": "5147fc04",
+      "reconstructedSourceSha256": "5535014e7a84fd244b69e0a6d58285afa91f052c52482ce2f81527f167d67701",
+      "words": 451,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: Dama amounts, acquisition and safeguarding, inheritance of disqualification, breeding tradition, two transmission chains and biblical challenges.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואמרי לה רמץ שמו",
+          "proposedNote": "Both Dama and Remetz appear as alternate names in the report; neither should silently replace the other.",
+          "heSha256": "c078040595eb959b6c4042c32720653074e85ebd242ee59af1be1137bb91774c",
+          "enSha256": "a26336dc1955361eeaf38f7a267fe89ce55d36066367b60c44828f52e9c8db2d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כוס אדום מעבירין לפניה",
+          "proposedNote": "This is an ancient account of an alleged breeding influence; it is not modern genetics or a reliable animal-breeding technique.",
+          "heSha256": "173dead5c0214faaa2c152d1707ec809e4c477de069e230df897f46adfa0b825",
+          "enSha256": "4273ed5c91b2240f5bd017e7902374c7f6cd742dcc471d0feb899432dae1139b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מתקיף לה רב יוסף",
+          "proposedNote": "In the alternate transmission Rav Yosef objects and Abaye replies, reversing the roles from the preceding transmission.",
+          "heSha256": "922a0f8a2b507b7449ed7f1aebde33948fd38e03af2bf151d8314b9fd742139f",
+          "enSha256": "e663e31546089e25439cb3f0228378aba7590486c29b6e73f65a3e91f5125f3a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40767ffd2651e8a281f63cfea11b0519c15543f59276e4c549609f1987848101",
+      "proposedDraftSha256": "4e2cef1367c1883ac2cc5108b21fbbb04b171afa4e130a4142a241f5319ef18a",
+      "textHash": "6b278ccf",
+      "reconstructedSourceSha256": "a92ee93ad79d223d5e9b6bfdbe9a7390649a6d859fe53decd40ee64ebac9ede8",
+      "words": 439,
+      "rangeCount": 48,
+      "oldRangeCount": 48,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: Yitro, Saul, Araunah, private altar, written/read distinction, rejected age distinction, singing and loanwords.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "טלה חלב אחד",
+          "before": "a milking lamb",
+          "after": "a suckling lamb",
+          "heSha256": "1350e92f5693d243dee6ba3c30ea4e5de9b778e97ec641333b8d8e5f3c4b09d5",
+          "enSha256": "bd1b8ca5640a0bbb7b6a53c52baf17ba96da6aaab1bada1599285d9b514905f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פחותה מבת שלש שנים מי קא ילדה",
+          "proposedNote": "The ancient age and fertility claims are premises of this debate, not modern veterinary facts; the proposed explanation is rejected for the nursing cows.",
+          "heSha256": "bf26cd7679aceb90a609b5eeab93b7f9772912eb48d727c4a8a8eecdaa3ca87c",
+          "enSha256": "e74714941afe69d068761d950dbe7b78f44eeb612f6ebd78aa82789b82720667",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב אשי מתני לה",
+          "proposedNote": "Rav Ashi preserves a different setting for Rabbi Yitzhak’s song, associating it with the traveling Ark rather than the cows.",
+          "heSha256": "660225e97bc658c23a45c73e2237a9b7620f384fe15126d0f4f9ed65d5c4a8df",
+          "enSha256": "ee090c9c716faacd923f0915b716da9c6eaf3378d7dce9bfe432d60504beb544",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c3a6ad55c8bc79c91ae1691b883f63e995dca56a6512f898f6838fcd7f8360f7",
+      "proposedDraftSha256": "0437ea3ac8ac59ac5a3265771b9a7e2eb5c74d7ec1d68fb7c818ef8b796adec2",
+      "textHash": "b474db51",
+      "reconstructedSourceSha256": "c87577ad609432826d8e6e40e047477a638b805a7b6eafef20143036863207d6",
+      "words": 571,
+      "rangeCount": 62,
+      "oldRangeCount": 62,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: book of Yashar, two sets of durations, Moses and Joshua, three textual identifications, Saul’s meal and seclusion.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "וזרעו יהיה מלא הגוים",
+          "proposedNote": "The homily connects widespread recognition of Joshua’s wonder to the blessing of his ancestor Ephraim, not literal descent of all nations.",
+          "heSha256": "5e16bae2501094c08f7062f3e3407ba3f9f5cdcdd5fbe1feda284fb311e7f5e8",
+          "enSha256": "7203ca19db2c9cb32b19ff9a1e3bc291d05633c8f7fb6e8cd7a0b75cc3e9c0c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בתוספתא פליגי",
+          "proposedNote": "In the alternative version the numbers denote additional stationary hours rather than total elapsed duration.",
+          "heSha256": "a5844d529f00c45bfda6aa465c47e33332370f75f81fd8d5979ce11d02216850",
+          "enSha256": "7388593be51938a4cd25fb7cc508f2e9d2d5328496fb8af578c63b10ee0bbdc5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "הוי אומר זו קשת",
+          "proposedNote": "The passage identifies biblical allusions within a homiletic debate; it is not a practical weapons lesson.",
+          "heSha256": "f2ca08bff866ab01e1107923700cd28e7cf8b041a8b76bfbab7e97b26ec3af43",
+          "enSha256": "8aeb44bdac7326187485f1087bd090dc14c12ffcaeadf9a8c96caf9e49fd79ef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32c61f217da2c7bcab37c279cc2d3357de112aadaf02f8eaa7869c071274d5cd",
+      "proposedDraftSha256": "8e8855a517b2bc402f65c4e588f08d9d330662ab88a4771b32b077c9aca17da7",
+      "textHash": "7f36d24a",
+      "reconstructedSourceSha256": "094634956773b44695c412629f0e0ef5447dd43c360fe58080a1832731d82138",
+      "words": 226,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: seclusion distinctions, two vulnerability explanations, baraita, journey narratives and transition.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה כלי זיינה עליה",
+          "proposedNote": "The imagery reflects an ancient disputed assessment of vulnerability; it is not a reliable claim about assault or personal safety.",
+          "heSha256": "032faace0ade77718da44ee77d17905d7f1d07f62bd8c0ef7091e276c95496a7",
+          "enSha256": "7f215f54882411d817d8ac75fb95ac192d5d9ca885ef5e8cd438c05734081c21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאינה חשובה בין הנשים",
+          "proposedNote": "The case tests the distinction between two historical explanations, not a general assessment of risk from appearance.",
+          "heSha256": "ba673615dc15622bbebddbea3356ff96fc031035d072b459177cbdc47fa0d0be",
+          "enSha256": "6f66e9072c8f691ca589d1d71b310331764fca99392d94d13d16a08829d3572a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ישראל שנזדמן לו עובד כוכבים בדרך",
+          "proposedNote": "The travel discussion reflects ancient threat assumptions and is not modern tactical advice or a basis for group stereotypes.",
+          "heSha256": "e6f1481ba828f21abfb88b782d53880a10410ee8923f15dd7159b748f6731584",
+          "enSha256": "358892f49d1228d22f784a253cce9d89213412312406477cfae5f759410569a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
