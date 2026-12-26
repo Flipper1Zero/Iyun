@@ -1,0 +1,394 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "58a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "df6def5ef4d2f9f4bab58fda3b72e2889026c2dd4ea3a986f30112c1831c2e89",
+      "proposedDraftSha256": "da18d784e966880c063ab6df88e0cb0942a954fef4e9bbf252efad404c6835f3",
+      "textHash": "af731b4d",
+      "reconstructedSourceSha256": "ab03406774bb2753bc01143649f6ce873b348bc88af84975bce097354d3a7827",
+      "words": 278,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 15 aligned segments and 25 ranges; distinguish the two versions, first clutch and fetus theories, and two different rhetorical challenges.",
+      "translationIssues": [
+        {
+          "index": 14,
+          "category": "historical-zoological-context",
+          "status": "note-not-correction",
+          "proposedNote": "Rav Huna's claim is part of the ancient discussion, not an empirically established modern rule.",
+          "heSha256": "06fb9a7634e1696d4fedca70027b0225ba44f55c0cf80b3720c7856e8e3c007d",
+          "enSha256": "8e1af45ccccfc0f97d6ab2eacb69f232892a59aa39393eb00b939a406067fd38",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "historical-legal-context",
+          "status": "note-not-correction",
+          "proposedNote": "The ruling concerns doubtful status, not a modern test for animal health or safety.",
+          "heSha256": "c5c5d5c2956aa5709b372c911dd25121bfe75f787aed3def9d714aaf59c5ba2b",
+          "enSha256": "6205256691c3239f9bdad5ff9ef4e35856f8012b5c899c0c7611a31f36ace468",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "58b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dbcc2eedc6a19fb144ff0b3aec8f76185f5bf3c76f98a2f8f9d116db0aa4d96d",
+      "proposedDraftSha256": "8f82e1ece174e5a09fefb4b5a814848c11c643d3136a601768c086fdd2c1b862",
+      "textHash": "39732fde",
+      "reconstructedSourceSha256": "bb4ce3c3198dd11e82df45bc7f0bf928ae42d712e67d9fb6eabccb513cdc4de1",
+      "words": 438,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 aligned segments and 29 ranges; distinguish legal status from danger, two anatomical proposals, and two independent contradictions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "Do not use this ancient inference as advice for eating infested food.",
+          "heSha256": "688d5049868c01a01e7f09f2fc4405d5e5a3fcdf3d7e23b629d5711760f0eee0",
+          "enSha256": "6a7538b851e6f9a71952e0329e87385f622ffed64fa13d12f495caa0e03a61a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "numerical-source-ambiguity",
+          "status": "note-not-correction",
+          "proposedNote": "The exact wording refers to sixty maneh; the contextual conversion to dinars is an inference. Both sayings are deliberately exaggerated.",
+          "heSha256": "df77cf9ad0329788be919270e629e8969aa7b45d8aea1aec0444711dbf74bd0f",
+          "enSha256": "a9419650fd3b55a3934288b901b8db13267f71da352b88077f76b5bc4815909f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "logical-qualification",
+          "status": "draft-correction",
+          "proposedNote": "The dispute is over where the fingerbreadth is measured and whether early reunion is required, not a simple demand that both views require the same early reunion.",
+          "heSha256": "0142dc119587a6a76d27ec8594b8f62ed76925eab6a2279bab81b691d7b1c7c5",
+          "enSha256": "d60a7cf4a6c1df21126f281c0643c3da45e8e8761f8d539e16739515c1357787",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-toxicology",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient distinction explains the legal texts; do not infer actual safe exposures or preparations.",
+          "heSha256": "6bdb3415e87071c04f8b54b292de11d35b38dee8e42d05617d6fe8800e058400",
+          "enSha256": "5bd5b13692e259e2c09d81949c0a5633bd0bbb3bb0dc53122b6477e20fc55c09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "59a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "43c261eadd2bc1e7981acf810554abc1136f1f60f52d1a5b2c8ee735436072b9",
+      "proposedDraftSha256": "a3dd7219afad3907aeed5f6fec74d0ea54e591f3912e4e44ec58f0031418c5ed",
+      "textHash": "4eb9b561",
+      "reconstructedSourceSha256": "b6bf0ec0e3ebd2630858ca38ee20d1c12089859c8e40e4af0e5bdba69690993a",
+      "words": 501,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 17 segments and 30 ranges; distinguish objections, exceptions, Hebrew terms, ancient narratives and the contextual species classifications.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-toxicology",
+          "status": "note-not-correction",
+          "proposedNote": "This is ancient medical narrative, not dosage, prevention or treatment guidance.",
+          "heSha256": "67cc617e744c2ed0b20786b5c679af2c161645417e0005608ae6de7d260b7369",
+          "enSha256": "da3238b31e956b2d8fa696832aece0ae9ebb7477c0ef9e65d9fed2e160605c7b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "historical-medical-claim",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient account does not establish modern nutritional facts.",
+          "heSha256": "64d807cb609827c2c32add333f359939f6a18a4b58ff64e7a6ba8d8ef7b66163",
+          "enSha256": "cce3ab126b9968bc266ae6b23fc8fcce9aed3ad309647e070cf7ac7d83fad8aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The reported outcome is not a safe diagnostic procedure.",
+          "heSha256": "59be4a1949b0d2e8b51e86e7f43c3fd2eb51bca3654b58f4ec5ab6ca0c0800dc",
+          "enSha256": "53cd564fe51896b6adb2f46c27f263739c7131336a38875f07e005fa722f5ab4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "contextual-qualification",
+          "status": "note-not-correction",
+          "proposedNote": "The camel claim is the rabbinic derivation in its context, not an exhaustive modern zoological assertion; hyrax and hare were already discussed.",
+          "heSha256": "8939c1c7980c9367f94a796ca784f20ae6bf488027ba11e74fcf98044eb96631",
+          "enSha256": "9d22163a0478536350832e0f0cd1201fa995ae3f977c4282074e43fd951910f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "species-identity",
+          "status": "draft-correction",
+          "proposedNote": "Arvod is the wild donkey in this context, not an ostrich-like creature.",
+          "heSha256": "54f5ff30005b52ed37a1392616e1a66480bda6082d1dcf290d513c14e1692507",
+          "enSha256": "43847972207a825a33be75fdadde93152d9d2897c7512d7782ab0e866b79677f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "59b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e0d596bb3534b8ddb39b013cf3447a1fbb3b7e1b1ed3c100c14c802fc3b6141e",
+      "proposedDraftSha256": "5214002dea022291127bf5aa2d8bf385b1ad599dea20d70489bb898f137b53f7",
+      "textHash": "227aaac3",
+      "reconstructedSourceSha256": "51424e34debc601bcce039c3f09b08cbae6cde3320b32d9010a19d278ac210b1",
+      "words": 303,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 11 segments and 16 ranges; distinguish kashrut from ḥelev, the horn dialectic and the transition to aggadah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "legal-term-precision",
+          "status": "draft-correction",
+          "proposedNote": "Ḥelev means the specified fat forbidden from behema; not every kind of fat.",
+          "heSha256": "ae3a3da21caaf9ac84c6b69b982f9a08fd9adb07a8b0cbec60affe69d7300699",
+          "enSha256": "248c77fffc8e8c001f1bc2f7411a70ec2e93f33f19a856715c1d558361ed8fa9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "proposedNote": "The extraordinary animals and measurements belong to the aggadic account, not verified zoology.",
+          "heSha256": "abc84bdeba78425ca0783e5758a7ba180fc4e11fdd3164e753d02b12cbc56141",
+          "enSha256": "60dd65a1ee98e9640c97a39db40260311ab3868bc248165fb554d9d51d60187d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "60a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ad65f9c486da52c6fa878b96df0c79700b2d90e4ae71e53c4a27fd2c8fd762b9",
+      "proposedDraftSha256": "e180abb48ccbf80f25d030f08c48eed18451f163109e91eba1e574ed8f5cdfa9",
+      "textHash": "eb4b2f1b",
+      "reconstructedSourceSha256": "6cdd000f71256fadcb1565155c54a4444ea9f840d733730c2d32906ba78a527b",
+      "words": 363,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 13 segments and 19 ranges; separate aggadah from proof and identify the poetic spelling argument and grasses' inference.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "aggadic-safety-context",
+          "status": "note-not-correction",
+          "proposedNote": "The narrative's analogy is not an instruction to look directly at the sun.",
+          "heSha256": "76e37ce4d2fd990b14dd407ab5fc35387df2b1d50b70fcb116d6d078df294c5c",
+          "enSha256": "f9077fe2ec5b6a0afe325e105c1a27981b9aa5098bd570b304241e868b96246c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-affliction-term",
+          "status": "note-not-correction",
+          "proposedNote": "The narrative's affliction should not be equated confidently with a modern medical diagnosis.",
+          "heSha256": "9aac9ce0f7cfab2dee2c87a8f0cbe4c2f6aee05726172b915d1eed2cdb99e059",
+          "enSha256": "440f2800834b62483bff2dd55804378720ea66c3737afb877a858511c2dee84d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "60b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "154a0f7b51303d5f7b81d06e78052630f2a12aad862171e5eee0d78f93c4a6b4",
+      "proposedDraftSha256": "2ac53a10115c04d2e6d8716d7bf38a5f8d9b80a41e24efc1de935aad45d7c8d8",
+      "textHash": "70d2b1b1",
+      "reconstructedSourceSha256": "72f9d2107b4a4ed5f5cfb0f52adc9561abeecb82f0de143817f5b25172abe0f6",
+      "words": 531,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 16 segments and 35 ranges; unresolved grafting question, creation aggadah, separate vocabulary directions, ancient land interpretation and return to signs.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "citation-precision",
+          "status": "draft-correction",
+          "proposedNote": "The contrast is within Genesis 1:16 itself, not between two different verses.",
+          "heSha256": "754ffb131e0ea4fc164e5abc19a32a871273a8ea85eb3fff5597394a6fbf4d37",
+          "enSha256": "253b54df63b21460bb643f915df68fcb3ccad42cdbe9ad0e701c42d6165f77a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "range-boundary",
+          "status": "note-not-correction",
+          "proposedNote": "This instruction concerns the hunter and archer terms, distinct from the later arunkei instruction.",
+          "heSha256": "96c875459783b6c71446393a15e2bdde43143acdc89787bf1665390681cbf0eb",
+          "enSha256": "f88dcc603c325a9056a16ce7ca7c9149f166e4ed91cbc8694be0884c4819d4de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "aggadic-context",
+          "status": "note-not-correction",
+          "proposedNote": "The name derivations and fantastical teeth are aggadic depictions of the ancient group, not claims about any contemporary population.",
+          "heSha256": "ee65d9def104495634d6974a3fbb454cad8142a20678a7e80bcbfba7e40ece2c",
+          "enSha256": "31a541f2729749fe7fc81082c6432b5b05b5a38559f6f63187925322d43b96d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-scriptural-context",
+          "status": "note-not-correction",
+          "proposedNote": "The oath and ancient land narrative are the subject of textual interpretation, not a present-day rule authorizing conquest.",
+          "heSha256": "a28b605e32f087ced1c24c8d0faeb0d5f61e4b58bec05a8c937d1b05188d7558",
+          "enSha256": "92c7a85a98b70773272d41770dd55ed65c1334b7e1518509e7772f3bf921cb5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-explicitness",
+          "status": "note-not-correction",
+          "proposedNote": "The base wording says nations built and named cities; placing every city on Mount Hermon is contextual supplementation.",
+          "heSha256": "3b14f143a3e4f045f20431a668d55c32ecd4088fafefc791faac3fb5421f077c",
+          "enSha256": "49d3ee417e3bf8f60273b6e9bdf72b28f50b0d6dbf5ce42733fcdf3275959be0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "61a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b578d604eb70a2a842d9d0195e014bb4d84edebf208954d97f3fd165063e7742",
+      "proposedDraftSha256": "7a9906b0223d357bda5d407a17a6fdb4c3b6f9d7c65b743c9e83a8c78debdca9",
+      "textHash": "412574d7",
+      "reconstructedSourceSha256": "ee018896de5d004009a8de01c8663dcfb8d0405c67cc54afa3133c2eeb271cbd",
+      "words": 126,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 6 segments and 7 ranges; retain distinction between Torah examples and rabbinic interpretation, plus provisional exclusion of other prototypes.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "technical-term",
+          "status": "note-not-correction",
+          "proposedNote": "Retain nesher as a textual species name and distinguish the Sages' technical dores sign from a simplistic modern species classification.",
+          "heSha256": "2032ad63bb5632ae03da3574ea5e36223af5c98007ea23d993863bca819afb88",
+          "enSha256": "fd9e899f7dd52fbab7eb308010146d6455a2dad7cd86e9dba24cbfe1fcc6445f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "provisional-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The conclusion belongs to this derivation and continues with further qualifications, not a contemporary permission to eat any unidentified bird.",
+          "heSha256": "2ae7c06fc996e411ccaec25af0d999c6ff949dcbdf8d03d44945ab4a04e96320",
+          "enSha256": "e139613e7e0c902b258672e0a149bd01889882ec491d046e30c879e637e7fee7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "61b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ec69eb232c5a300a03786cce5515b247e9b4f94a7927eb2f4340338b673675f5",
+      "proposedDraftSha256": "5229f992e414f84995caf8cfe2d6935dba8f99e262b75785df6ab791de6ab0b7",
+      "textHash": "6722be08",
+      "reconstructedSourceSha256": "562e2786c08e08c3318ec1624812b3aefcadf43a67bdce9dc4f6b601dd7aa935",
+      "words": 174,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 7 segments and 10 ranges; distinguish the repeated-verse objection, fourth-sign exception, and separate sacrificial function.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "provisional-scope",
+          "status": "note-not-correction",
+          "proposedNote": "This reasoning excludes the named prohibited species and remains part of the developing discussion.",
+          "heSha256": "6eb789836027b6b766c6338378c8c7c727502d0ace8053adfceb866041184247",
+          "enSha256": "76c4635344bb9104470f2def64164bc36e6409b11a34d30bb86b9119ee4b7dba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "offering-scope",
+          "status": "draft-correction",
+          "proposedNote": "The purpose of mentioning turtledoves is to identify an eligible offering category, not to say that a dove alone, excluding the specified young pigeons, is the only eligible bird.",
+          "heSha256": "34cb8a02e81aa4e3a184a7501da693aabf85f41511f15c2b7b9166797c8397af",
+          "enSha256": "89d993dc91203ab7eb4624e7a43d77a3babcb52e06f74c5d3ef7f8076cdd5155",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
