@@ -1,0 +1,455 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e08826ecdbe4defd00fce317d3039b2498aef5f4b277825e7285c84725a436b5",
+      "proposedDraftSha256": "82bcb8391fbeaf72383763b81345ca9b172a50071e74a31d3bae7e33ffd35678",
+      "textHash": "f1fa2755",
+      "reconstructedSourceSha256": "49cb990528d2cabe1eef97b811e39a8409237eed068985c28d7f611a2effe214",
+      "words": 286,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: mat narrative, Akiva’s betrothal and poverty, two twelve-year intervals, his wife’s reception and father’s release, enumeration of wealth.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אדרה הנאה מכל נכסיה",
+          "before": "prohibiting her from eating all of his property",
+          "after": "prohibiting her from deriving benefit from any of his property",
+          "heSha256": "2fbf790e3dec93c37911b4ceb301764ed5155f5fea4cd3ea273305c82323722e",
+          "enSha256": "e89e5521e12438bf8539ddc60599347d885833791430f4fc6ac57abfa73bd476",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "עשרין וארבעה אלפין זוגי תלמידי",
+          "proposedNote": "The transmitted wording says twenty-four thousand pairs, rather than simply twenty-four thousand individual students.",
+          "heSha256": "c0802401a976bbd879f552edabe22fea10ebc5160c1c34d11a99e94d8fcb1d24",
+          "enSha256": "e6ea0c3adaac60b75ef7cfd7567bebdb99c83e95adce2677f0f091c5a2361f1c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "מן שית מילי",
+          "proposedNote": "The text introduces six causes but the received enumeration continuing onto 50b contains seven apparent entries; retain the numerical wording and list without harmonizing.",
+          "heSha256": "bd8ddcac9d07172a9850eafc698235b3f51cea78d9a39adf586e45fc31421cff",
+          "enSha256": "85e01a8dc7aa1db7a26d90cb1cbcf5b9da7c532cc5263c44985997e545086001",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "66185cfbda31ea9dbb6a41a74b83bbea6da630315f18fc2330b41a8ccb7c0a30",
+      "proposedDraftSha256": "c4db7cd9accdbf73b32b464d8c69c9a74fe0f5906c8b8a97f42678bc4c2e2911",
+      "textHash": "b9e2c666",
+      "reconstructedSourceSha256": "4d40a41593bc6a7ac4e9a3ad6bd3fa7fc1118fc9ad08b6e87a2c943421d28c93",
+      "words": 302,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: remaining wealth entries, monkey narrative, wine-vessel parable, litigant story, historical diagnostic beliefs, fig species, compote anecdote, wedding and laughter.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף אורייתא כן",
+          "proposedNote": "The narrative uses a rhetorical analogy about outward appearance and learning, not a universal biological claim about appearance.",
+          "heSha256": "ed75df08827b3db8c205a2c26da8ea205e0ad72c2e09a263994fbbc6abab7477",
+          "enSha256": "0a14572adb5934eec6ce271023bd57470d168029860f4729af9c72af24ed5724",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מאי ביצה טורמיטא",
+          "proposedNote": "The account attributes a historical diagnostic belief to Shmuel and is not an effective or recommended contemporary procedure.",
+          "heSha256": "d99e9207cbc860c82a2b2f315267c6aadc72ff6ec49d6482004cb1c14d093828",
+          "enSha256": "32060d5546aee2094591db4533b01292ad9f69f4e0f881a359b79cda480c27b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בדיק נפשיה בקולחא",
+          "proposedNote": "The episode describes self-examination and household distress; do not present it as a diagnostic instruction.",
+          "heSha256": "870789659022e443d939008b6c14a863340a86a76a055961b7abc660cf22c473",
+          "enSha256": "824892fe216f231ad0b4fd1189c3bc665de6996e215e26dede1cfd8c52c3ee5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "עשרין וארבעה אלפין ריבואין",
+          "proposedNote": "The received inscription uses twenty-four thousand myriads, not twenty-four thousand individual dinars.",
+          "heSha256": "b657222e3eae59a7d0012ee870d443c067400ee676d978b69806365ffae7cf68",
+          "enSha256": "46be4a7c4f2b0dbdd74be11c4415368f165b76cd65b4dae44a6ee1a2dfcd6265",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "936caad2639c2908611a5f51203415816a72ac1374d778f605b633e46836e6f2",
+      "proposedDraftSha256": "717e19cf9dac2e080d2b99dd1bcada99d9d51769e38161341ace3f01b6c0e1d8",
+      "textHash": "af6fd440",
+      "reconstructedSourceSha256": "94ac0152fe5ca2d403ac21f19c77ace75a34e84edd001fef70e82003639816e7",
+      "words": 319,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: Bar Kappara’s basket and wedding exchanges, scriptural wordplays, Ben Elasa haircut, remutza botanical interpretation and vessel/oven vow scope.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "(ויקרא כ, יג) תועבה",
+          "proposedNote": "The pinned source supplies Leviticus 20:13, while the comparison witness cites the parallel wording in 18:22. Both contain the term; retain the pinned reference.",
+          "heSha256": "08eda23c377b154f023da0bd98ff223d2b048ec11fadfbdb536710b11bdf67e4",
+          "enSha256": "45dd40dfbf5513234a2eeec7c32d91022ea915807365bede43c9203f58fc66b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זו מה היא",
+          "proposedNote": "This is contextual wordplay concerning the relationships in the cited biblical rule, not a literal general definition.",
+          "heSha256": "6ba765865582aefc0fcb4675a68457df9077382838509b07f95aa352d36ff54d",
+          "enSha256": "357bdc356602db9868bf6cc9a3f29e6bbeca6dfa76f14f64d741b0d87b383207",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תיובתא",
+          "proposedNote": "Ravina’s distinct plant-kind evidence decisively refutes Rav Ashi’s interpretation as a preparation in embers.",
+          "heSha256": "9407d6ce3273ae53f7cc1c5fd80b1a4777b9a92d8a5b7303fc06752b423b0e96",
+          "enSha256": "398a53254280ea909f5fc7482529f2fceaa7c150621b84db587e05b8485e7ab4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "היורד ... הנעשה",
+          "proposedNote": "Entering a vessel and being principally prepared in it are distinct formulations with different scope.",
+          "heSha256": "e57cff67f1b4a9ebd9f1694099a6b455840b4b65b8adc68e49b25e8ee6346d97",
+          "enSha256": "0b2926a7cf630c0130566dd7fe0e21f9019485789512af5036a7548dec6746ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "22b539d847c532a8544ccb60552c39e5f8a9170c7ffd0e85c5f2397b2b84af42",
+      "proposedDraftSha256": "ba64f3daf1756f28889ffa2a725b1b1d347e8cc918eeb10ded0baeac372c389f",
+      "textHash": "a10ffa29",
+      "reconstructedSourceSha256": "f66b71490af07cf6061229a415a2987346c3373cd36e5a008e1fca0a4bd40e47",
+      "words": 260,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: four food preparations, unresolved wording, fish kinds and products, dag/daga baraita, Jonah and Nile arguments, tziḥin and dairy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "היכין משמע תיבעי",
+          "proposedNote": "All four intermediate wording questions are left open.",
+          "heSha256": "21619526a27faf3c441701e0709e35ce989ca025490f7878c3ef8895ed790ad4",
+          "enSha256": "37fa8c79d033f327d1af463fc3654b21ec01af4cc85cd877d8f2360ed856049a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דג דגה שאני טועם",
+          "before": "Fish [dag] or fish [daga]",
+          "after": "Fish [dag] and fish [daga]",
+          "heSha256": "c7111735d00601acd120e4a2a3ed58c79083994736cc7abaaedfcff1b6e861da",
+          "enSha256": "2652ef13844da54420788e3c04939aeeec559a2ca3278085e5e67539971624ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ובנדרים הלך אחר לשון בני אדם",
+          "proposedNote": "The Jonah-based distinction gives way to evidence that biblical daga includes both sizes; the narrower category pertains to ordinary vow language.",
+          "heSha256": "0d747fb53f1ac445531d09383897e263cada63b9d3054de186a01855fa6ce385",
+          "enSha256": "c57a23cb2f84951675e0a4ab6df9781729c5c20fc690b13762ab8b0f067311d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e34ea6a92943ec27fb24b9b16883217d52f2c3e875fde96ccef84e2179789214",
+      "proposedDraftSha256": "ea32e951c881c11c5a54ae9c7781bbcf2c6de8142d64246d403f23b17c6033db",
+      "textHash": "e16e2bc0",
+      "reconstructedSourceSha256": "28dd0ebfac09d1eb9220f8146c7bbf6a89cd9d63d2742f35c58bc38f5bfc4200",
+      "words": 63,
+      "rangeCount": 4,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: generic meat and broth, Tarfon’s eggs and specific-piece qualification, analogous wine-flavor distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-side",
+          "heEvidence": "מותר ברוטב ובקיפה",
+          "proposedNote": "This completes the meat clause begun on the preceding side, with Rabbi Yehuda dissenting.",
+          "heSha256": "2b4fd19824c66d23b77d672b17daf72192421016e9f3e1a7de54902a292051bd",
+          "enSha256": "50a397cfeb62546afbcef3323c39bfdb84c35174da85b998ec9b484268793f58",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשר זה עלי",
+          "proposedNote": "The qualifying demonstrative is central; the Rabbis do not concede the same result for generic meat language.",
+          "heSha256": "d0559dd5ce4e3ab9b45e1de073de5a3ac6b064ba3ffdb554cdbcf430b95fe2df",
+          "enSha256": "6e0a702b7ff2655dbd6c9f049f21e6985abd4779ec945aa23322274213b1d8de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "יין זה",
+          "proposedNote": "The rule concerns a particular wine that imparts flavor, not every dish resembling wine.",
+          "heSha256": "be061ac883b99c1631b50342500e23e51e39c720828370e20473220a2846536d",
+          "enSha256": "6bc0d080f2a3253d8dc9d1a88a38c4dfcc2672924e8559d3f6652bdae30c1f64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13a232b872cfb753d8d253fa0b8a91e0ffc1be518b5ac9be662fdf044f6001b0",
+      "proposedDraftSha256": "30030f4661d63841dbfb10dcd13ffc7248f72b721b422afa016a87bf6b1803d9",
+      "textHash": "63d3f63b",
+      "reconstructedSourceSha256": "d2580d86b6a699db427a4d8d884914f4425b6541c74383eda3f31cf153abdfe7",
+      "words": 269,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: lentil contradiction, local whey usage, generic and specific vows, initial terminology dilemma and three proofs, remaining tasting-language question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "קומא דחלבא",
+          "proposedNote": "Milk whey is the identifying compound term in Rabbi Yosei’s locale; the ruling derives from usage rather than physical origin alone.",
+          "heSha256": "e0c99b62a3be88995300301e548ec9f214300a9a5ae605f9c82fd711a5eb0049",
+          "enSha256": "3f6d3c4e3b1e40fafaf0fc71e3725fa1965f16a74fdcdfd95a349aab0ba0bab4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "זיתים וענבים אלו",
+          "before": "Olives and grapes are konam for me, and for that reason I will not taste these items",
+          "after": "These olives and grapes are forbidden to me by konam, so that I will not taste them",
+          "heSha256": "efd0a18ae04878ecae310582b22cb974dbf8e80b65512597cf2ce67a25fdedf8",
+          "enSha256": "1f62ab449259ff26c27e9ebcc17c26f50d5d2ce4d9276373542e9a4098fd082a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שאיני אוכל ושאיני טועם",
+          "before": "This produce is konam upon me, and for that reason I will not eat them, or: This produce is konam upon me, and for that reason I will not taste them",
+          "after": "Produce that I eat is forbidden to me, or produce that I taste is forbidden to me",
+          "heSha256": "47915be162e1b1c6a9b08e931a9c04ad9363912c00dfc04a827eb7c1e51acd48",
+          "enSha256": "24ddb1722f424408539f97ddba81076b131a7e6c058c16ba6f3a8fba842e168b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "וכבר יצא מהן",
+          "proposedNote": "The brine may predate the vow; specific reference is sufficient but tasting language by itself remains unresolved.",
+          "heSha256": "5d7ed928a1128a06fb5d6c36c8c2148e76fc28dfb8d1cc1b3fcda5465f7ed9e2",
+          "enSha256": "e995d8b46666b07708860f57edd54e484fae1fdb53b4b8c9606841b4bf5c7ed3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c9696527b03e4abd3b22c1049f74b9a57e11f76bbe6a505ef5a90ea4c0a9d1cd",
+      "proposedDraftSha256": "1f38a8245fe382c88fff3992a0194c229a156c740001f68f6a3105ffa2f34727",
+      "textHash": "b695c9cb",
+      "reconstructedSourceSha256": "27f2ba4f734dc61ccdc082f5415aa0aee6375b7e7fcd325e45ad9e8959304505",
+      "words": 186,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: named derivatives, otherwise redundant opinions, customary consumption, qualified names, local oils and Sabbatical vegetable usage.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "נודר מיוצא ממנו אסור בו",
+          "before": "he is also prohibited from partaking of it",
+          "after": "he is also prohibited from eating the original produce",
+          "heSha256": "3016ee70493789767e77458370ec4ab4a6b08891019d94dbbff33a8e5ad624d9",
+          "enSha256": "50d2b3a9e5f0c26dc8da261c2e0635473ef208fa0fd256ee57c73b92cd2d29f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שלא נתכוון זה אלא ליוצא ממנו",
+          "proposedNote": "The distinguishing baraita concerns customary consumption; the detailed assignment of positions at the end of the witness is interpretation, not verbatim in this clause.",
+          "heSha256": "81619cedab40e07299596354e85b83e12b507510e8ec15a209e4e7a83ad267db",
+          "enSha256": "c50da3ca99eb2fdc303192b4190243e206b4b41307977d3c73b1b4ad9726ceed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ספק איסורא לחומרא",
+          "proposedNote": "This case addresses ambiguous vow language in a mixed-use locale, not a blanket rule about every factual uncertainty.",
+          "heSha256": "9f1d2695169c4aee6ea91ac67429540a500a59620e43c4028db9aede034041f7",
+          "enSha256": "078b5898b1f87c1938f11b6e91c7bd3bbf30d548e9da1355b2c12ee553d4afa9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3633adac6ea0a65cc21a61520e6ce85a200428d58d77ab1dbc282d3a185a327",
+      "proposedDraftSha256": "0b93fd250f79e3925e7cb9e83cff8275a6a8504719fdc6bea4760bfaffc6234a",
+      "textHash": "371ad52c",
+      "reconstructedSourceSha256": "30dab5e61943d292ecfce8f87b14ec4c528dafdaf22e6fc2f9927538529a9d44",
+      "words": 177,
+      "rangeCount": 10,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 aligned pairs and unpaired colophon checked: vegetable imports and ritual impurity, cabbage and stew terminology, lentils, singular/plural grain terms.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משום גוש",
+          "proposedNote": "The reported concern relates to ritual impurity of imported earth, not modern agricultural safety or import rules.",
+          "heSha256": "343e2d45280600954dec5c59a57e2c67771a5af43d2776ff6b8d7928144213be",
+          "enSha256": "b42d513c3d453e78187b63f4b99e49dd996d3a21b6acd76fbf89ccb3c6999af5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "חטה חטין שאני טועם",
+          "before": "Ḥitta or ḥittin are konam for me",
+          "after": "Ḥitta and ḥittin are forbidden to me by konam",
+          "heSha256": "f65468ec2001554877e4d8f7192efddcaa63bbc6627dea76e1dae4a75e2304e8",
+          "enSha256": "ceadf014d22d7a3df17846c5c6a7734e911ebe7b4e78199c889636e48cf2ee9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "גריס גריסין שאני טועם",
+          "before": "Pounded bean or pounded beans are konam for me",
+          "after": "Pounded bean and pounded beans are forbidden to me by konam",
+          "heSha256": "8b9be97838465272868167fd4be367e89d62fee7fb289e0f8d54c93f0dd5fde0",
+          "enSha256": "502ef3332993468e2457de60a740c3877da2ec24071f3ca3537638f94d424faa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 53b g172–g176",
+        "source": "הדרן עלך הנודר מן מבושל",
+        "translationDraft": "We shall return to you, chapter HaNoder Min Mevushal.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "b1e3f813e92ba1d3c2d159096e08c8c14de24e335c261c1c9497f23fe96248e3"
+      }
+    }
+  }
+}
