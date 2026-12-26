@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "70bb42aeef54eaf4a6e9bc65df841fc4757b4db703313a04405629f17af365c6",
+      "proposedDraftSha256": "cfcc6f9cd468191f48d90ad61a6ad3fa180e3965669320cd624a1f8d79cbe044",
+      "textHash": "f6742c07",
+      "reconstructedSourceSha256": "bcdace4f7874f1a8980d6f3a263dd46361c6315bbe4232fe561bdb385afd91cb",
+      "words": 200,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs reviewed: crisis, proposed loan analogies, partial repayment to father, oath dispute, capacity wording and Rabba’s rationale.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אינו צריך לפרעו בעדים",
+          "proposedNote": "Witnesses to the creation of the loan do not by themselves require witnesses to repayment; that makes the proposed illustration inadequate.",
+          "heSha256": "597ef4119277b698696b3f554038bd1ac6119e01c106723de0798fc5b5938034",
+          "enSha256": "fe0715b59c8c4233455d289965f53092ff9ecc0d8125413a565374beed07ed72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חרש שוטה וקטן",
+          "proposedNote": "These are historical legal categories of capacity, not modern clinical classifications or statements about the competence of disabled people generally.",
+          "heSha256": "cf1cb965d047c714792f9e3e8746b1cf1cf3bdbbdfc7ca8626fe11c8970829e0",
+          "enSha256": "46ad1a8996f7ac3742f18c710c240c09269fa31c82563d9e95462bb5f721f751",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מודה מקצת הטענה",
+          "proposedNote": "Rabba’s explanation concerns the legal significance of partial admission, not an assertion that every debtor behaves this way.",
+          "heSha256": "04e68e1b714ed5e88c1ebf254738154417363d0447ed8b2951c2844a1beb243e",
+          "enSha256": "4bdae1c886dad02b368a02bbe2ef83599ea4dd7959280ac7720f0ec560b1d1ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4fb83a2fd0ad7ba66cc039c3656e9202da33e255b54166e88d6171f61a9bf982",
+      "proposedDraftSha256": "09dedb722a48306147c208acd7b1a421d3466b016a62dec14e7de80508c765c6",
+      "textHash": "39ef966f",
+      "reconstructedSourceSha256": "fc3ba776a365eaa28860ba3b8b9a01cd84b09e10aeda3d4173b4492b01050e9f",
+      "words": 221,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs reviewed: partial-admission rationale, son dispute, authentication Mishnah, two placements of coercion rule, retraction and Rabbi Meir challenge.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בבנו מעיז",
+          "proposedNote": "The Rabbis and Rabbi Eliezer ben Yaakov differ on whether the presumption extends to the lender’s son.",
+          "heSha256": "7dd454283971a35cbf68c5e1ccb2a8a89fc5269455acc61849e1874541ee3a69",
+          "enSha256": "2bd15dad8171dc207f0715e65e127208fbc306438490b365d55835fc62e0b1b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא שנו אלא",
+          "proposedNote": "This is the initial, rejected placement of Rami bar Hama’s teaching in the latter clause.",
+          "heSha256": "713d55c1e27e42cfc8365da913717c52ace6ec0982c1b9572efd898531af06cd",
+          "enSha256": "19bc76686e02a2c0a498d2dbf94420123e08b586c4e44935ed3280abcf0e511a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין אדם משים עצמו רשע",
+          "proposedNote": "The distinction is an ancient testimonial rule about adverse self-characterization, not advice about how to respond to threats or modern court procedure.",
+          "heSha256": "2efc96c7166b65af00d5b80983bb39e6b2927fda7400a3d440fa26669fa339f8",
+          "enSha256": "7b9c331cd8f1a919b20a5d2f213951e8e0ab89dc781917d0ab627860eaec2a72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "503aabfb7fba1502ac0d4687872c93047145c72c58103fa5057ab46f0450dd9d",
+      "proposedDraftSha256": "aeec031f6506e7d962280ea5428cfd8c4b98a015a9be6eac6b103314fe7df3c8",
+      "textHash": "34403854",
+      "reconstructedSourceSha256": "f36e90bb939647b424558055e02b7c97919b6291184f1081314cf25178d8a4c3",
+      "words": 264,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: adult signatories, rejected life-threat reasoning, admission authentication dispute, three claimants for trust documents and indirect debt.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נעשה בגדול",
+          "proposedNote": "The presumption concerns adult capacity in the document’s execution; the Gemara invokes it to address a claim of minor signatories.",
+          "heSha256": "5528960a5da1c940b128caa8bc572f16405890a196c329a1c827b9d4a2e7ee32",
+          "enSha256": "ec3650f22af0abaf535eaafb6ebabdd7670d955b83a10825fe773c96b05599af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "יהרגו ואל יחתמו",
+          "proposedNote": "The statement is Rav Hisda’s proposed explanation, explicitly rejected by Rava. It is not guidance to endanger oneself; immediate safety takes priority.",
+          "heSha256": "2901ca747d273c25beb3ac526274ae2fbdfa855fe4821a25ba6ccd267ed8e6aa",
+          "enSha256": "abbdbc21475c88f67670be7006c78bd75edba55d99e8e9518511f93bd9c4a26d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שחב לאחרים",
+          "proposedNote": "Abaye’s reading limits the lender’s rejection to cases where a third-party creditor would be harmed.",
+          "heSha256": "052679b354060abf8ee25bbf8faf9ddaabe9c780c45fb753d953c7d07494f71b",
+          "enSha256": "55249d859dff3088b7f41c4f97d465e8ba415d7506f86836c582db571a5bc084",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc06b989912c5ca53e2ef6568606f5e280fa22dcee647142e85852d3cdb552f7",
+      "proposedDraftSha256": "59032b45c5c80ec26d71245c4a46b44cffb72dc710de2495b5f053fbcafe5539",
+      "textHash": "a1b9c0f4",
+      "reconstructedSourceSha256": "94d8f6df5b3d9e268e33356f9322d4eaeb39f01a5e8e03b6ed4801cca2156dda",
+      "words": 308,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs reviewed: trust and paid documents, textual correction, duress declaration, conditions, single witness, conflicting authentication and hazama proposal.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפשיטי דספרא",
+          "proposedNote": "The stated reason a paid note may remain is the unresolved scribe’s fee, not a continuing entitlement to the original debt.",
+          "heSha256": "8ae7b0a3443019eed611c91f76bd2e6b21c704c8cf5868676eef720bc70e0c6c",
+          "enSha256": "b38877fb251f2e9e878dc27a2922272554cd3d62be2b0ba4bb8c176c3761476a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תנאי מילתא אחריתי",
+          "proposedNote": "The Gemara distinguishes an unmet condition from a declaration that negates the underlying transaction.",
+          "heSha256": "ad26efa5fbb62e2073e0ed794b63d404b0214392f3d1e8fbf7ab1f02497513e3",
+          "enSha256": "e299ddf9807eb4b8ffdf7826b08ba313ab027bb9e1a536d0ceac8a260665469d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למיעקר סהדותיה",
+          "proposedNote": "The qualification affects the witness’s own evidentiary contribution; it is not an unrelated second testimony.",
+          "heSha256": "42453972a93cf3e728f9e1a258fd58a0e4556bb21b10ec927bd5177c97a0d12d",
+          "enSha256": "f1274549134c95a90b277441d0b31203b3adff16da4f50f0aaf40f05883e8ec6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d2ac2997f1e510b7583315395fb4ebdedc46b15f9dc7cd41ed6af286bffa397",
+      "proposedDraftSha256": "3bc1f2f37ab68b4778d2e8a2b43331dc9eafe7c2da83e6f6b7116236db06125c",
+      "textHash": "574ac171",
+      "reconstructedSourceSha256": "1ed1fbf53c872d4ac1c35fbfb08e1b060ec97c085ea7c59eb663c7f5a4d3d51c",
+      "words": 296,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs reviewed: conflicting pairs, possession, capacity example, contradiction versus hazama, authentication sources, memory and reminders.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כשהוא שוטה זבין",
+          "proposedNote": "The historical dispute concerns capacity at the time of the transaction, not a modern medical diagnosis or a general disability-based rule.",
+          "heSha256": "7be1dd981b129af2aaa9c28bb6d6154e55b5f66d72c9974540e76440b0f90aca",
+          "enSha256": "f2f95187f8b9fca66d0fcfca184ef3aa18b96e4707991ed9c4a562f4ca5d48b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הזמה שלא בפניהן",
+          "proposedNote": "Absence blocks the particular hazama consequences, but does not prevent the testimony serving as contradiction.",
+          "heSha256": "8d5a2ac54bcaccc02a659cf46717fcb5c8f1011b1851409dccdbfe4be8dcad21",
+          "enSha256": "e4adc2a00475a5baaa1f291a77b244e17b7ac8508f3263dcd88dde15d4a2292e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "אף על פי שאין זוכרה מעצמו",
+          "before": "even if he does not remember the testimony by himself at all",
+          "after": "even if his recollection is prompted rather than arising unaided",
+          "heSha256": "6c5521f1611a978eb180673a3740c27ab1a346e5a2c671d7df15aa901ee8b510",
+          "enSha256": "a5c9a5cc96b0d1fe42ddf3ef75d6ae728c531e89f421431df5101ca275cba747",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2a3638c8008ae4b941d3d046b639960f2f1ebdc439e3b62c6ad778623b505252",
+      "proposedDraftSha256": "dba9303bfb8eb2c66d170fd8c280f5718f49757ecd6a57800055c697eb701098",
+      "textHash": "a9be73b8",
+      "reconstructedSourceSha256": "8e28efb03c7818e1ee2cf3938ee2afcfd6bfdff23e9e68c10a58d267f8152c74",
+      "words": 266,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs reviewed: scholar-reminder exception, mounds, geographic qualification, burial practices, rejected sixty-year analogy and signature Mishnah.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דרמאי אנפשאי ואדכרי",
+          "proposedNote": "Rav Ashi emphasizes his actual independent recollection, not reliance on the litigant’s account.",
+          "heSha256": "6a579625bb4c34920f99a2458948116ab6bfe2d6db15295ba80e164b1de00565",
+          "enSha256": "feb91fff7cb375ba145c4f86c8573598870b8dff01333a880cd70a7a74cac6b8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשים קוברות שם נפליהן",
+          "proposedNote": "The passage explains an ancient burial-related purity presumption and is not modern health, burial or safety guidance.",
+          "heSha256": "4a9141130268bcb72a8a2e0112e0426e1cd2c7bd82c5d0a3a67b18ecbaf56e9e",
+          "enSha256": "42d3f98474fb26f9b1d0fc88594bf59d99125294c550a8a903b966c1fd947e9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולא היא",
+          "proposedNote": "The proposed sixty-year memory limit is rejected; it must not be presented as a rule.",
+          "heSha256": "b93150304062e58e7673dd35007c268742ef8e22098b6e02cde1cea13d2eb013",
+          "enSha256": "617b857381fc09622d151d3e308ce2c3da95e5dc47aeed36964560a843e426b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dcd54b23f111efaa9f256a8d433262f24664ac8a4677e6444c2a6bd49eb6822b",
+      "proposedDraftSha256": "804f303b37d1f725f1c1985fec41fa74dff1f7ecf3abd3c1f607b55519b92a52",
+      "textHash": "a38d6d5b",
+      "reconstructedSourceSha256": "6d62bbe3c19d687ec42161b2fc4b3e3b5bc5440a29131b0aab4fbff9e26dad7f",
+      "words": 329,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: evidentiary weights, death scenario, authentication precaution, Shmuel’s ruling and document, orphans, critique of witness-and-judge combination.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על מנה שבשטר",
+          "proposedNote": "The dispute is whether the testimony’s object is signature authentication or the underlying obligation. The Rabbis still use testimony to establish the document.",
+          "heSha256": "d4b050c0e5e7c61bce27403917d60ade395e105683065890e81ae79a4ee0d243",
+          "enSha256": "d0b31339a8abddbdf2bab56b8db458367b42ed46e290a8ea87585d102bb729cc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "number",
+          "heEvidence": "נכי ריבעא",
+          "proposedNote": "The fraction is the whole less a quarter, i.e., three quarters attributed to the surviving witness under the rejected arrangement.",
+          "heSha256": "e8951427df9a080c22d901a368a4dc4c25c4b46ba26fa79031374a0e6798fb87",
+          "enSha256": "d59ba164deb440b58a1931a92b576d97210c4643e19e2283bda8636569937d25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלא מפסדי יתמי",
+          "proposedNote": "The additional validation in Shmuel’s court is a protective precaution for orphans, not evidence that he changed his general ruling.",
+          "heSha256": "d96a47953abfda34844792a3b230c694e3611900929ae91e9edec25bc31b895a",
+          "enSha256": "d00a9a169d4cb1f9f72ca063efa89be3621e7d92b50e5fba81a2404a92fc22b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b9ac081d10349595627d19114aa0c78033d21727d69b38e8f91cda8f23afd867",
+      "proposedDraftSha256": "c0bc8945d058072bc51d7d08748f3b5b93be0146fa50fdce49f9c6bdd0ea34c5",
+      "textHash": "e01720b1",
+      "reconstructedSourceSha256": "0b901bda5ebfa80a5d9a807ae5f9a02d27b92a9f4bd9f84ab74a2508ffeb3735",
+      "words": 326,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs reviewed: repeated witness/judge attribution rejected, judges’ writing cutoff, three inferences and challenges, new moon proof, transmission chain and challenged judge.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "logical-direction",
+          "heAnchor": "למזבן שומשמי",
+          "before": "come and sell sesame",
+          "after": "come to buy sesame",
+          "heSha256": "d91274500e8bd5cb0089e85236972be04821e441c40578b32a29fb332160bc66",
+          "enSha256": "1827df39a7cdc9342731138c215bbfda18605e8906801f4e7d703229dcb01e64",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עד שלא כתבו",
+          "proposedNote": "The correction moves the cutoff from signing to writing the authentication.",
+          "heSha256": "6e9254b4b573df56cfcd14df39002743fef5b56e73efc0db8225eacaafdc68fe",
+          "enSha256": "c2114b2038be7a69e0785a37c330b4b86f3c59172c2e046f9c728de2c2caa65b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עדות החדש דאורייתא וקיום שטרות דרבנן",
+          "proposedNote": "The distinction limits the witness-becomes-judge inference to rabbinic authentication, rather than a universal rule for judicial functions.",
+          "heSha256": "6699c56b18d1463c4599ef38c4024a1355fd984bba3fa6b449155562ed752d6f",
+          "enSha256": "9b41d278168cf84917667252c774ee698baf93ee605e999a54d83aa1c11737aa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
