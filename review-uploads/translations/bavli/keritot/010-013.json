@@ -1,0 +1,401 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3773d72c20c4b2a24a6ff645194934f25280601ba7c11de06f4d0c43a9ac802d",
+      "proposedDraftSha256": "4f782d77f8fac8324a0dc60f021ae2e30ae8c859210d461d340b63b66fc4f606",
+      "textHash": "ec4abc16",
+      "reconstructedSourceSha256": "f35e9841cfa2278910e62628b9debcb97f7e176567e3846ac9914451660ca510",
+      "words": 443,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed both options, rejected proofs from Passover in ritual impurity, competing sunset and offering rules, conception-count hypothesis, consecutive-day readings and staggered twinning.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "category": "ancient-embryology-not-medical",
+          "status": "note-not-correction",
+          "heEvidence": "רבי ישמעאל",
+          "proposedNote": "The reported formation-day distinction is Rabbi Yishmael’s ancient ritual-classification view, not modern embryology or an obstetric determination.",
+          "heSha256": "efa7e2636a18cd4f771d853f1257672c0533875dc1e24d12c7eb220362f7c601",
+          "enSha256": "4ba94527ff8a2bb58af52eec8edd5c3530a9629a6f5c63550d4aa4f5baac7d09",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "source-context-not-diagnosis",
+          "status": "note-not-correction",
+          "heEvidence": "לידה יבישתא",
+          "proposedNote": "The discussion concerns the hypothetical absence of blood for a particular ritual status. It is not a clinical diagnostic rule.",
+          "heSha256": "71671d2c55113eecd41ab4b2be9957a120d93fc6c76fe8dc70bd3c0b9f3dd7d7",
+          "enSha256": "03c851e0ea76855d207dfe8c9bc859f23a685d27020a5a9fff761688b134336f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "rejected-inference",
+          "status": "note-not-correction",
+          "heEvidence": "אלא לאו רבי יהודה",
+          "proposedNote": "The proof is rejected immediately; the more decisive proof comes on 10b.",
+          "heSha256": "6d9ed7c66a75f3ff29f3921c9d86abacb9ed5b30eb9fda0d88f19e30d0a637f0",
+          "enSha256": "cd20da5e67a60df671f30d3a0b6788ab6db543d43d59146ee0ef07f90e438429",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b3f727667f4d509070a4a41b34fdd3ec3efbd2288eb2708c173c75b780a385ca",
+      "proposedDraftSha256": "d7ed59ffe1275f25880ab9468792b7cee672e81f7db56d34e1830c4791b3beee",
+      "textHash": "d0db91d9",
+      "reconstructedSourceSha256": "fd4834dddf887ddba58bea21dee46a6009c914d6151461e80ba4e950859881e3",
+      "words": 436,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed final proof of Rabbi Yehuda, offering tiers and substitutions, price unit ratios 48/16=3 and 24/32=.75, practical minimum, and opening comparison of historical legal categories.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "substitution-clarity",
+          "status": "draft-correction",
+          "heAnchor": "פרידה אחת תחת כבש",
+          "before": "One young bird, as a sin offering that she would bring even in wealth, and another bird as a burnt offering instead of the lamb",
+          "after": "a single bird replaces the lamb as the burnt offering; the separate bird sin offering remains",
+          "heSha256": "f58510228749135b3c23afc3de45e539db21299cb1ef478944de3f3952ae1f7e",
+          "enSha256": "c45f07dbb7415585748d224aa734e517bb784bc599dd3f33d8af6fa2fa6e490e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "mathematical-value",
+          "status": "note-not-correction",
+          "heEvidence": "נכי ריבעא דפרוטה",
+          "proposedNote": "The calculation is three-quarters of a peruta, while the practical offering minimum is one; do not report these as identical.",
+          "heSha256": "b2166ba55b0db4644b284153808daa58a20a41dbe3617988fdc434f9351183d1",
+          "enSha256": "1bc7db015e80ca7d5ca923071af868667680308b28bb969dbecb31666c131290",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "ancient-liability-context",
+          "status": "note-not-correction",
+          "heEvidence": "לא השוה",
+          "proposedNote": "The comparison concerns the ancient statute’s differing judicial and offering categories; do not read this as approval of slavery or violence.",
+          "heSha256": "d5d5f044b133b204fbace56e573b5964c4b786e323c597045cccac6d56f28af2",
+          "enSha256": "dd8bacc694545ff317bc1e1e2eeb526f74820393f17d235cc58206957db104a4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09d44e316d39aadd6afece16531e5dfe3f420d4ea51d24d62227fe46d5859205",
+      "proposedDraftSha256": "61f27d3b1f871c01cd05bdbcabe674d8a7501b373f11f9e5a1808fc311870473",
+      "textHash": "7cf53699",
+      "reconstructedSourceSha256": "87d977835ebaa73b6401f57e374ffb6e3e507fde8e8ef2ff02b10f89bd1f1bdd",
+      "words": 606,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed variant status interpretations, linked liabilities and philology, disputed attribution, ancient statute-specific exclusions, and Rav Sheshet’s critique of the recited baraita.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "attributed-inference",
+          "status": "note-not-correction",
+          "heEvidence": "אמר רב חסדא מלמד",
+          "proposedNote": "This is Rav Hisda’s interpretation of the biblical guilt-offering passage, not an independently verified historical allegation.",
+          "heSha256": "8a7d21732d44529ebb7a5d5d23c4c6506bf742e61208be7ed4ab25d9465f1566",
+          "enSha256": "2fcf3ffee066bf1709ae761963b5983866bf76fc29934eb0dd6839f2cc6c3f80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "statute-specific-liability",
+          "status": "note-not-correction",
+          "heEvidence": "והכא גדול נמי פטור",
+          "proposedNote": "The exemption concerns the particular ancient offering and sanction being discussed; it does not excuse abuse or address contemporary criminal responsibility.",
+          "heSha256": "f6c4c49009a43b27b9f945d7d4271b4ff0fe01ca574c2d30d164c1beb4afca74",
+          "enSha256": "75d6789d76346fe31311f4e322838c81ffb9e52c302dae6136ecf7f0e28b2404",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "statute-specific-liability",
+          "status": "note-not-correction",
+          "heEvidence": "וכאן אפילו ניעור פטור",
+          "proposedNote": "The text concerns a narrowly linked historical liability category, not consent or permission to engage in sexual conduct with an unconscious person.",
+          "heSha256": "510faff39a857a8af5cf80199fa08ae50ca91fba06b53df33b1c46e4d57b196b",
+          "enSha256": "45e1200b76be887fdf582fee2211355de7434bf11de7ffa34de58df7554da3bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "85732f08ec8dadf2ff4f029b56997f16eeca4410725be6bfd92e7c58e28fbd6a",
+      "proposedDraftSha256": "b01444e09efdda7a6a5b7d11ba0c0243898fc8e61e7b6e085de33f23c0d42e3a",
+      "textHash": "f361a12f",
+      "reconstructedSourceSha256": "bcf2eeca87cba2322e4d4743571ddddde67fc7e7c1570ef45c1daee22a985bb3",
+      "words": 427,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed Rav Sheshet’s reinterpretation, chapter close, conflicting witnesses and denials, single lapse and half-measures, alternative opening clause explanations, and scriptural source for knowledge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "opening-underdetermined",
+          "status": "note-not-correction",
+          "heEvidence": "אמרו לו",
+          "proposedNote": "The opening plural need not establish an actual plurality; the Gemara explores both a two-witness reading and a one-witness reading.",
+          "heSha256": "c622208b54c3ce15b75fdbbf0d4315af637742c01c5d136ba12c25beffedea3b",
+          "enSha256": "b7aae27cf88991b03e07db79ad5bc5ee30dd66c006eebda4bced56a9e08e8485",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "offering-specific-credibility",
+          "status": "note-not-correction",
+          "heEvidence": "מה אם ירצה לומר מזיד הייתי",
+          "proposedNote": "The alternative admission distinguishes intentional action from liability for an unwitting sin offering, not acquittal from the underlying violation.",
+          "heSha256": "16a06098eb21675d865df3ce70cb675309a16aa61d1e9249542fec586a1a344d",
+          "enSha256": "e375803b84b7dab6d6bbd077e88dae2b2f740ae94a4e2bd62a5d46dbee81346b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Keritot 11b chapter colophon g66–g70",
+        "source": "הדרן עלך ארבעה מחוסרי כפרה",
+        "translationDraft": "We shall return to you, chapter Four Who Lack Atonement.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "fb3f172f1b5ef3c055a832ff5e17bfc756e4934dc183559b108410820ecd2129"
+      }
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "62e3db8b32818287ceeaf33ead08595c7b38bc442b326ce81ea1e361e8e987fb",
+      "proposedDraftSha256": "c294f9a6a019c8a07283090ec6f987864ddf481da6503550a54244c7948a5021",
+      "textHash": "065214c6",
+      "reconstructedSourceSha256": "f536a631e8721d870c6d468a8d568a6d085c69227fd8958b07b7ad721145fcb7",
+      "words": 296,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed proof of liability in the silence case, Rabbi Meir’s inference, independent credibility versus alternative-claim rationale, previous and new impurity, apparent proof and response, qualified admissions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "provisional-proof",
+          "status": "note-not-correction",
+          "heEvidence": "שמע מינה",
+          "proposedNote": "Independent self-credibility is the suggested inference; Rabbi Ami immediately retains the competing alternative-claim explanation.",
+          "heSha256": "acd0191e6cd0b07d5f262f4bafd2feadca1506c0699b18f8a9f387760e128aa4",
+          "enSha256": "05167358329466222f010a5329f20fb3b4122edd8548999f8a3ff90395748b24",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "case-limited-credibility",
+          "status": "note-not-correction",
+          "heEvidence": "מודים חכמים לרבי יהודה",
+          "proposedNote": "The source discusses contested obligation to bring an offering, not a general doctrine that witness testimony is always overridden.",
+          "heSha256": "0c2122d26abbf2d72d83e241c3e01c16e50f09fbd8f94de8a7295aa11218e084",
+          "enSha256": "50bb14ac0459e81cd3064b1c8349c0cae6b25dc023332d5fe69b3af9b2a00341",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cc1900a7404adbd7629ea95ac83b0e67b357cd93df3281673890242ddef042ce",
+      "proposedDraftSha256": "e634f2ba29ce1bc2e1c2191e42c7d0ffac125c332f0c6b8af0af2c565cfb9bb6",
+      "textHash": "a33dfb89",
+      "reconstructedSourceSha256": "e797784314b1ca0c1a854204cc32157e36b7820020e845986943b5b1307b6687",
+      "words": 522,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Checked Ravina’s distinction, competing credibility scope, three concessions, the two alternative transmissions on dishes and their opposite implications, awareness between half-measures, and timing dilemma.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "half-portions-not-two-complete-amounts",
+          "status": "note-not-correction",
+          "heEvidence": "מין אחד ושני תמחויין",
+          "proposedNote": "The single olive-bulk is the aggregate of two half-portions, not an olive-bulk eaten twice.",
+          "heSha256": "d56819deeec9ed2290eb63114ea64a689c4e266d6f52fd10ec84b2e63a0a181b",
+          "enSha256": "7f2979f068f84d3a8a910cb7e1249fd0c3f1dc0695f2a3962e29267126f8c58b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "same-food-two-dishes",
+          "status": "draft-correction",
+          "heAnchor": "מין אחד בשני תמחויין",
+          "before": "if he ate an olive-bulk from two types of food",
+          "after": "if he ate the aggregate olive-bulk of one food in two dishes",
+          "heSha256": "84e065ce986f70264e322692299b2acdb92d88c38883bf2c8f2a7538704ff7d0",
+          "enSha256": "85f3fdf29877029d377f812abd7887597ce84d388d6e1a7bc9c6f3d177d25749",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "hypothetical-alternative-not-advice",
+          "status": "note-not-correction",
+          "heEvidence": "נשאלתי על נזירותי",
+          "proposedNote": "The alternative claim is a conceptual point in the offering-liability discussion, not advice for making a false statement.",
+          "heSha256": "da237b7bc2d6ad7f96e0d1772ff7b85cb4a962200e06253f77183fb9c16c885c",
+          "enSha256": "baf78aaa331e63b5a09b06007e44215ccfde05cd510f34690dd2601f94fa443c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d7086bc3d941044e89e4f515ec7b2a6d530379f15aca80289c210e577aa58822",
+      "proposedDraftSha256": "0f0a778c51218d288c463e965a32f761577229ea01485d0f354fe2efa3afefd1",
+      "textHash": "f8b627c3",
+      "reconstructedSourceSha256": "f04cad4142dd841f9e35cd87f77e2cd0fbda34eed4166511c72722a9feab0d43",
+      "words": 447,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed Rabbi Meir timing result, rejected Ravnai aggregation, immersion interval, danger illustration, child nursing and double uncertainty, and pending liquid-category objection.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "historical-danger-context",
+          "status": "note-not-correction",
+          "heEvidence": "מפני הסכנה",
+          "proposedNote": "The passage concerns the historical ritual-law measure in a danger scenario; it does not establish a modern nutrition or miscarriage-prevention protocol.",
+          "heSha256": "6d9c0cc031fc40c100f68c41ca87e725477b62b606e87b087356405ab3f1605a",
+          "enSha256": "c5b7d26ca90f1868641009be5b4e6292be3827e6fcef9d1dbd434f1116050ace",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-danger-context",
+          "status": "note-not-correction",
+          "heEvidence": "אפילו טובא",
+          "proposedNote": "Do not apply this quantity/timing discussion as medical advice during pregnancy.",
+          "heSha256": "c306724c5dccf0381321c8bbef455b75fe5b9ec42b0f44e48f4295962b31e512",
+          "enSha256": "24eeb0e977babe0b1990c6bdab82dea2276434670cddbf70fd4991fef14695ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "subsequently-rejected-premise",
+          "status": "note-not-correction",
+          "heEvidence": "מקום חלב מעיין הוא",
+          "proposedNote": "The spring-like impurity premise is a proposed ritual-law classification; it is challenged and rejected on 13b.",
+          "heSha256": "d001e1f9babc42721b081c1d9117a8bdafab2d4b1e42dcae6c4faf304d860a28",
+          "enSha256": "348ec4667cb360a90e0549828ed5ab92a81886b2d9bdfb6718ccb33e4c1bc4c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5417d8e4b4aa04c1f6d820becdc69cc15037f535033e98b2f06a79353e9ba691",
+      "proposedDraftSha256": "248e8cc58cf9ed3b5c78604f6a030de383d53eaae3d47d380577ec9f616d2fc6",
+      "textHash": "754b1c4d",
+      "reconstructedSourceSha256": "1c6490988f6073f4343b8e46c426a0eb19a224fd2570bf9ab0e38afc6f98b1d6",
+      "words": 460,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed final milk ritual classification, timing of consumption, three intoxicant readings and differing sanctions, authority anecdote, teaching versus rulings, and overlapping food prohibitions.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "prohibition-versus-liability",
+          "status": "draft-correction",
+          "heAnchor": "אלא כדי לשכר",
+          "before": "only the consumption of a quantity of wine sufficient to intoxicate is prohibited",
+          "after": "the wine-specific judicial sanction requires the amount characterized here as intoxicating",
+          "heSha256": "64fa7e90ababb5df30741904ec656847778310f7d0d73f3e5d352a9a7f9f5ea7",
+          "enSha256": "82ec5d12d46a5b8c7ae2d3000a0f8b0ef14eab210e99d819ecdf5f0f6d48acbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-intoxicant-classification",
+          "status": "note-not-correction",
+          "heEvidence": "דבילה קעילית ושתה דבש וחלב",
+          "proposedNote": "The baraita’s historical classification concerns the relevant ritual prohibition and does not establish that ordinary figs, honey or milk intoxicate.",
+          "heSha256": "d00f669e3e80b634b99e673f7123140bab933884c424cb03a0b0f3295114ed36",
+          "enSha256": "0ae0e7536d63c7a5ae50ab18baf2fcbf5c266d4714c3be447bb83cf035b5c6b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "not-safety-guidance",
+          "status": "note-not-correction",
+          "heEvidence": "יתיר מרביעית",
+          "proposedNote": "The reported distinction concerns capacity to issue a ritual legal ruling. It is not a medically validated quantity or a guarantee of sobriety after dilution.",
+          "heSha256": "6d3a6b82604b78345a397708ed26006522bf37d152157364750833ca7dbe4b04",
+          "enSha256": "3e4f6f370c6aad94f2b87aa3f6671d9a21ae34d3a370bc65edf0a0907e4c3726",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
