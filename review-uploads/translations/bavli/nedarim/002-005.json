@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5b30be0e189f82d2255d8833bc10e804b4a6fb4fbee282332ab4a972abb039fc",
+      "proposedDraftSha256": "7d74691ec8c5ae0543cfd0cad3be52d83bdc37ebb89b76ddf1007369253cb816",
+      "textHash": "3dabc6cc",
+      "reconstructedSourceSha256": "08a453d166fd94b112f0272509e5faadb5a9acfa5cf629347a7e451dd43f602e",
+      "words": 32,
+      "rangeCount": 4,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: four substitute categories, incomplete vow language, ambiguous ostracism and Akiva’s hesitation.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כינויי נדרים",
+          "proposedNote": "A substitute means an alternate term for the vow, distinct from an incomplete intimation discussed next.",
+          "heSha256": "552b4083da90a9b652ea3b8f179aba6d63a5503ed1b08d14822d6b31549bfcea",
+          "enSha256": "ac459beafbbcf3bcb4b356b647a1311f94270e0c74df48000f59c46538ebd851",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאני אוכל לך שאני טועם לך",
+          "proposedNote": "The relationship between the initial expressions and the food qualification is disputed and repeatedly analyzed on 4b–5a.",
+          "heSha256": "015f2468f136ce740f47591837739cd1ec4ca4c57bd26b10c22507d8cefc1b74",
+          "enSha256": "7e51a0beceb7555ca73e2277fd8b26b74a93fa3ae95f5f3651b30b4e24341fbd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היה חוכך בזה להחמיר",
+          "proposedNote": "Akiva inclines to stringency; preserve the hesitation rather than presenting a final unrestricted prohibition.",
+          "heSha256": "dd08aed91230bdb541c4596dff14f105bb81deffdc1a93969a3794d00f184507",
+          "enSha256": "d653a263be7c0f9b4115e70798378360736fbcadad44aa9ce3e049d88faaae3b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4c63d4b2acea2e794d4ecbda2178324ba8e96c859e127679fe1b291dea595dcb",
+      "proposedDraftSha256": "8221e8ffa464774fc6ec8191cfb62de453ade6f65618adbc276882014a72b356",
+      "textHash": "03255526",
+      "reconstructedSourceSha256": "cc37b460d082b186a161121967a61f5066d7559a01eb4df5828c3b284bc6d820",
+      "words": 207,
+      "rangeCount": 17,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: juxtaposition of vows and oaths, object/person distinction, incomplete mishnah, proposed order and counterexamples.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "דמיתסר חפצא עליה ... דקאסר נפשיה מן חפצא",
+          "proposedNote": "Vows attach prohibition to the object; oaths restrict the speaker’s conduct. This explains grouping order, not the omission of oaths.",
+          "heSha256": "c0071103024115d7b4456048751d213c1faab2dd1dea8f0cdbee26b3312e5a17",
+          "enSha256": "eac493f927f545b89b8b56025e844ef325031b5b7bd7c0214588ec26d1a4d736",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ההוא דסליק מיניה",
+          "proposedNote": "This proposed fixed order is challenged with examples and explicitly abandoned on 3a.",
+          "heSha256": "e40e58dfe3549c52584afe866038f99274a408644d0b649468428c290de31f91",
+          "enSha256": "46034d61a91f53f8264f7adfe4c06e66709ce99d4fdb5fec1d8e3be0d2bbd543",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "יש בכור לנחלה ואין בכור לכהן",
+          "proposedNote": "Five cited examples comprise the previous inheritance, marriage, two meal-offering rules, and firstborn passage.",
+          "heSha256": "15d65cd9fad5ae9e24c4b75bafb70b10d9ecd039893b8946107b9a8108cbf7ad",
+          "enSha256": "9279fc74d346aa23e519577b705116d5a473b0873559e67bea08ebe5e27a64ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "31870ce6992bfb8422fa1a0a667a8aa3b4e0dd03be4b4357369b3e3c674a153a",
+      "proposedDraftSha256": "2064c5e77dd2c9d17e011c92f0652963872251222c79447c42792691ca518aed",
+      "textHash": "f9afcd5f",
+      "reconstructedSourceSha256": "796786d000f195c308be6f25f8c4713c7366e08e6690a1d7d1718b226b22ee3a",
+      "words": 251,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: no fixed ordering, cherishing scriptural derivations, reconstructed sequence, alternative vow/intimation sources and reciprocal comparison.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כינויין דאורייתא",
+          "before": "which are written in the Torah",
+          "after": "which have direct Torah-law force on this explanation",
+          "heSha256": "79f2441efe07e6616a62682d969ec194641a68509eb4e435d15e07baf429d7a5",
+          "enSha256": "efad66465f530090de47b67731b906dd905e25b7c3b247d5b684a6d0977d777b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לשון שבדו להן חכמים",
+          "proposedNote": "This is one competing account of the origin of substitute terms; the reason for their invention is interpretive context, not explicit in the clause.",
+          "heSha256": "60dd2c507093332a9b5e46eca9ec53eb5a55532c3106f479dc3b5bb7b77f9ad6",
+          "enSha256": "a1f2759d6d19b0a377d7045688bc3879e2150f9e60dcf0af0ebbfa7b9d8ddc94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "האב מיפר נדרי בתו ובעל מיפר נדרי אשתו",
+          "proposedNote": "The comparison concerns the historically defined annulment mechanism, not an unrestricted modern right to annul someone’s personal commitments.",
+          "heSha256": "2156a15ccb9ac4cb688f593932c0701c32189455f05d5b350b3304f401ce44ec",
+          "enSha256": "b4c2c8993158a326177afa0891e121b737264735ceb25dec2b74609dbd719edb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7f6642623751c8faae3e801b5c711d06ab329d5c83f7e366d04316efa5274bcd",
+      "proposedDraftSha256": "3898997c42928c6622c9f6eb09b6c0b6c0ee587ff08b0e070fa5d9a2eaf62571",
+      "textHash": "2683d168",
+      "reconstructedSourceSha256": "98163f778db7b6c321be37a02f62372e7dad3295241b72b8b0d4b2da7d1d857f",
+      "words": 207,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: naziriteship stacking, western alternative source, overlapping prohibitions, delayed commitment and conditional divorce analogy.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל שעתא ושעתא דילמא מיית",
+          "before": "perhaps he is now dead and she is therefore already divorced",
+          "after": "death may occur during the next interval, so the conditional divorce might already be effective",
+          "heSha256": "fa82bb9abd8420bb1875943a403ec8d126a3be6aa84d7a679564189a25b810c8",
+          "enSha256": "832b3301ddf16b02358bc63041da2c5d4b481a49e8f15f9652fbda4c36f746fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ככר זו אוכל ולא אכלה",
+          "proposedNote": "This is the received example of an affirmative commitment; preserve wording even though vow versus oath characterization may require commentary.",
+          "heSha256": "23b39816516128cd3f8a6c85ef4cb1f54120ae49ece17c9c486802b43f9bfbe5",
+          "enSha256": "a529ae5e681094d16d9cd5f8ef29c59f4970b84fe5e5cce06f21058c3c500640",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אי סבירא ליה ... נזירות חל על נזירות",
+          "proposedNote": "The derivation is needed specifically according to the view that nazirite obligations can stack.",
+          "heSha256": "665944575b7183271007503766bd5d9affd5bfad3706611cc1c576495ba4ed90",
+          "enSha256": "0ed7ef70dc385b11309de9572518554f1c61b6d9a62bf57e24bc192d2f36363e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6b3cbe9aefca29b91e07c070c1d0a854c28b04d70b099b9b52540985b37ccd39",
+      "proposedDraftSha256": "c6270fc075d6380e49f2a2d02e016dc703125f6e1eb794b213af1a2556db66d3",
+      "textHash": "fe93d1aa",
+      "reconstructedSourceSha256": "d4e93ae1cdacd675e01e57daecf8d23c126a79156e137f6660b78f95b48daeb1",
+      "words": 194,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: cemetery case and purity delay, shaving and offerings, general verse challenge, forbidden fat comparison and rejected grape-seed novelty.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "כגון דנדר והוא בבית הקברות",
+          "before": "his term of naziriteship does not come into effect until he leaves the cemetery and ritually purifies himself",
+          "after": "he cannot begin the required term in ritual purity until he leaves and becomes ritually pure; the next question distinguishes immediate legal status from that term",
+          "heSha256": "1155a456691193efca3059a5994978d6d2975993349c32c855394c1c81a795ce",
+          "enSha256": "9648546a31eb0a4ac6a77381a7fb7c9b7a86eddddd9ecf7f6734acb3b2cb083d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אפילו מן חרצן הוי נזיר לכל",
+          "proposedNote": "The proposed novelty is challenged by Shimon’s contrary view and because it is a stringency rather than an exemption.",
+          "heSha256": "b49118f7bd7edc9fc5550d29f4002a564286a105d63229ada76c827b9873e973",
+          "enSha256": "1538e4aab015238ff2528defcdbe323929fa0ba7da6b5eba4345a7cf974799b1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מצות גילוח מיהא לא מיקיים",
+          "proposedNote": "The shaving duty remains even under the view that shaving is not indispensable to release from the other restrictions.",
+          "heSha256": "54c4b0f53aa339fd1815507afff70fbc367231f5f8059239508a36e9f8eb2cd6",
+          "enSha256": "5a41c98933ff48872b7bc9ba491c70209b2648b993d7bdf7c3e0826e6b8ce10e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "705b06bb784990f5d468af117a7ac35a718983d8fbbe3494942799d167586a30",
+      "proposedDraftSha256": "f8e394356a8a5a8274e542cfef9056e7d3878185eec2150e46b8bdb016ba56b0",
+      "textHash": "11462fd3",
+      "reconstructedSourceSha256": "345a5c773ebfa5a56f901fa2023447e27fca59b34e2a192cc67a573d9144b87a",
+      "words": 193,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: novelty of nazirite offerings, postpartum distinction, annulment analogy, successive interpretations of Shmuel, repeated prohibited clauses.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "לא ליעבור עליה בבל תאחר קמ״ל",
+          "before": "he therefore does not violate the prohibition: You shall not delay, for delaying the other offerings",
+          "after": "one might have thought that delaying the remaining offerings would not violate the prohibition",
+          "heSha256": "4653f19155f83381d1fd890a4b8bde4d60aeb7ed29df88e66e526e4acf52c012",
+          "enSha256": "e2b24a0033c6437444159f93ed7ebece2e796bac916a2153ea5baea4e434f597",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חטאת נזיר למאי אתיא",
+          "proposedNote": "The comparison is an alternative explanation of why the ordinary delay derivation might not capture nazirite offerings.",
+          "heSha256": "77873e3e738419ec832e9d7a101744d30c6809801e802efb8faa0cbad5c0f6cd",
+          "enSha256": "9cf19223429c13d95f0676ed27152a0e8a4812e1c8e619aa361acee338422e11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הוא דאסור וחבירו מותר",
+          "proposedNote": "This directional account of Shmuel’s food language is provisional; further questions and a final different formulation follow on 5a.",
+          "heSha256": "53013c69237b34a7e48255c390a753b1fa92d63851fcfb3d6bc392f7d50e5d5f",
+          "enSha256": "8db39b4dbbc57545c2b159058ea819ab83a91415186be13924858a946b04b8c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e400767e1e26cc6b95244e025cf6496fe0d97ae5a7c940f37f93eb866a27e973",
+      "proposedDraftSha256": "293ff6faea3915a6a5c985dc627764d0734c472d364b9f2c716cc681660391f3",
+      "textHash": "d7b1c2cf",
+      "reconstructedSourceSha256": "53cdb5ac3040947f1d08dec9374ab1b7a0b59637c48e04af51315d12f350cdef",
+      "words": 202,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: directional revision, explicit dedication cases, provisional benefit vs eating distinction, final account of distancing phrasing.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "מודר אני לך ... מודרני הימך",
+          "proposedNote": "The contrast turns on to you versus from you; the first is reciprocal on this corrected transmission and the second is one-directional.",
+          "heSha256": "2969b8ec3e86e32cf70c5bcbb2ca99bdb88f65f31402178e49ef34adde82a1c7",
+          "enSha256": "bb59e8d151a747cb63c4d78dec2bd8ad0c08febc929ecce26a2a0b2aceebda91",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אסור אפילו בהנאה",
+          "proposedNote": "This is an intermediate formulation, not Shmuel’s concluding explanation.",
+          "heSha256": "8fbc3f634e1ad817930c08a7858080f17e8f7b29a99c640259b8a0d63a5942b0",
+          "enSha256": "5a9ce292579432b20f5b65d0520a91b0d7e946775ef1fad22ddb52ebfd93e350",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא משמע דאמר אסור",
+          "proposedNote": "The unqualified phrasing does not establish a prohibition against eating; alternative meanings explain the ambiguity rather than establishing each as a binding vow.",
+          "heSha256": "0e41088d2af43d5a3c6a2307ae6dea5a25515315d54b29777e9bac6ad424a18a",
+          "enSha256": "5e19b24a30eb1fbc53482e2ef70c5f450919889d2bfd59e94a572707f5463d3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "819f527342a9545bcc5d4d86389dd65cb8d115694248c2f24da9509d07430dd6",
+      "proposedDraftSha256": "ac8b36b8505621c8a3595892a7ba7f1046021ed54f8417be302e18a1fbf4fe8d",
+      "textHash": "eab3a584",
+      "reconstructedSourceSha256": "53912817b1b085bd09c9aaed271ced6e879aeb2d19ccb09154276662a3bfdcd2",
+      "words": 195,
+      "rangeCount": 12,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: Shmuel’s mishnah reading, divorce formula, contextual evidence, Abaye and Rava, independent scope explanations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אף על גב דאין ידים מוכיחות",
+          "proposedNote": "The disputed issue is sufficient contextual indication through an incomplete expression, not the binding force of entirely unintelligible words.",
+          "heSha256": "5e9d3a4fd93366b3cb7a80c1c9287b4a45144c4852aa86b904b00d73784c6f4f",
+          "enSha256": "b035b82a244cc025f3e3429716a3290ea2f143f5118a8767b099c5856599c268",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מה נזירות בהפלאה",
+          "proposedNote": "The hafla’ah requirement is a clear articulation in Rava’s cited derivation; Abaye disputes the general conclusion about non-explicit intimations.",
+          "heSha256": "032811ee65f97b25de3b79cb255c353e7f8ea5ce5a71deb16b1b6650f8a5242e",
+          "enSha256": "fdd6e61bcbdff9b4cedbb87b6746707806a041483fc0574daae883162dd47d33",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דבעינן כריתות",
+          "proposedNote": "Abaye distinguishes the divorce document’s particular severance requirement from general vows. The proposed equivalence of tannaitic and amoraic disputes is rejected.",
+          "heSha256": "4cbcbfdd5435ca208424a6207a4c465bbe2ff8a3ac68158a4d8770a9f9d5f5cc",
+          "enSha256": "7bf3cda19ef36e9dd6c039c5d009e4cd1290ee972620f439f808d6074cafda92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
