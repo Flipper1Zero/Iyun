@@ -1,0 +1,390 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "30a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d7b1a81593412b3ed4b56704895cbe51ffa0b42bc11dbe37a5064ba728a37f3",
+      "proposedDraftSha256": "b09be110ba18915adc12c2b0d2e796e92799989b801999c24b535b7d1e5bc081",
+      "textHash": "55187223",
+      "reconstructedSourceSha256": "56c22ce98d4cf9e8381cd5e0d747cfbe652b53f4daa6289bc43a0d07912208f4",
+      "words": 378,
+      "rangeCount": 34,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: successor appointment, arrival, appeasement variants, loans on allotments, acquisition mechanisms, terms, despair, court-backed arrangements.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "יש אונס בגיטין",
+          "proposedNote": "The two versions of Rav Yosef’s ruling remain distinct and depend on competing legal approaches to impediments.",
+          "heSha256": "228c3befe1f11138e669286d377dbcd7556d6467b67d6b3947187baaef9b8f96",
+          "enSha256": "5fcf6097e9ba9848791fc0e7a2c316aa4db962deefcc8ecfe2f8ecf37393ab4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "הא פייסה ולא איפייסא",
+          "before": "he did fulfill his condition",
+          "after": "his failure to achieve reconciliation is excused under this version",
+          "heSha256": "43976eaf4099a8ae646018bc523ec7a2117d4a8d83f3d237ad27fd36e1a8c106",
+          "enSha256": "c195893d93fe29955a758ebdb0d9016126b2088d2c7aa61f708e943e757e52dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כי לית ליה לא יהיב ליה",
+          "proposedNote": "The absence of obligatory repayment without eligible produce distinguishes this arrangement from an ordinary loan.",
+          "heSha256": "cb6f8686de1041cdf7c750dd12d4b0cb6384ee15563d84ec0dcfa922644d617b",
+          "enSha256": "5803f8304de49a490ba456e0d499afe1970a8ee20f0905f942cd51b1d9357fb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "30b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f4d54110d7d9476ca8ae9e7dc78396346051e82bd85ce4628c279efa0577ec4",
+      "proposedDraftSha256": "09711d7cd1c213d39ec867ff3f9078432528b21663c89ff9c3d897aafe002e5e",
+      "textHash": "8a8a5949",
+      "reconstructedSourceSha256": "d2fa286f26f210146d560c2f0825ad89f2d9f79eb50b76f3dc5279c4f457e2d4",
+      "words": 290,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: wealth versus death, inheritance and small parcel, competing tithe readings and objections, authority to separate.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עניי כותיים",
+          "proposedNote": "The difference depends on the ancient legal disagreement over Samaritan community status, not a general claim about people today.",
+          "heSha256": "80ba3917098fea371be0a80d1e9e60607e087a78fd22fda1da286cfe5279af1f",
+          "enSha256": "9e6272e743526f87675b30d3fbe20b6c11ad2372b04bb414e8b8144a3c59b233",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אמר אביי",
+          "proposedNote": "The payment-based interpretation is provisional and is rejected by the next objection.",
+          "heSha256": "5226dadea3baaeea965b482dd23f61e2d5467ec9040d5debbb79e6a9602591a0",
+          "enSha256": "39e24541a6a31fed549157762e26c47169f8383c1a559b5c3f61a2d70afcac8b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כיון דקיץ",
+          "proposedNote": "Rav Ashi reverses the baraita’s initial apparent direction by distinguishing whether the owner could have separated the required portion.",
+          "heSha256": "9e6bd12740a63e0753c7aa33a1b17316139d7cda0f3959b3b22326a7e344ce8b",
+          "enSha256": "928d75e5bd2e73475fd38b8db82d7f6eb1c08fe956fb3168d2ea47f367a1450a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "451f2bc06e102b324cc6bcd62b0b7c101227a773f46c1da0aa2659d6fa25ca13",
+      "proposedDraftSha256": "e83a4ffab3170442f305ef0c6e96c69c5e7d5557ac54b24719ac14c1cf885a98",
+      "textHash": "6d2bd5d7",
+      "reconstructedSourceSha256": "bcca46b9185b3bd371bde26605ffb7a126ad908a907f9fb66a094d26d6b3599d",
+      "words": 107,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: dual contributions, loss presumption, seasonal wine checks and starting points of disputed interval.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בשתי תרומות",
+          "proposedNote": "These are the two distinct priestly contributions, and the comparison is Abba Elazar ben Gamla’s reading from the preceding side.",
+          "heSha256": "4e3bafb0e48b90008c48aeead5584af134caca8ff6c4d81a28290cb69d49888b",
+          "enSha256": "3010f3148b37e9e72ffdf0b51f5dea19b979cd6b06fc59e3aba2ce121404ddd1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מעת לעת",
+          "proposedNote": "The time expression is deliberately unresolved until the opposing interpretations are given.",
+          "heSha256": "1581706c031e84c245ab26bcc65517a15203bc01ec83b0f0a5e7f0949f7e447f",
+          "enSha256": "f7cfcc55ab7c9565c2d381716e5b0f42cae9d713b895c50a7a0a959a1240fd3d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "31b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "41f4c31d83166dd2f6358530d43be7b647e146785d4c521fe964466e1fc6ae7b",
+      "proposedDraftSha256": "f399086b36f0222f37ebe59ae10d546b2a97a7c3470b7eb0358e5508af9ddb45",
+      "textHash": "2a5445de",
+      "reconstructedSourceSha256": "442459e0dcbae49ef3aa6ab2c78bfb9f0e7c6a4d268ffa1c57a2a8b56da1b4e2",
+      "words": 440,
+      "rangeCount": 39,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: time dispute and difficulty, mikveh analogy, sale timing, wind interpretations, narratives and verses.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "למפרע",
+          "proposedNote": "The broader retroactive period is attributed to the opposing tanna rather than to Rabbi Elazar.",
+          "heSha256": "6780c9ee9a1ec87fe44dd215f4ec6111fcf6d00ac15fafa75b46761e6dc966af",
+          "enSha256": "91dd391b6433de8bc4e9351aafaff4deb73cf8b20c316f0c76a2a79b331dd324",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אשה מפלת בו",
+          "proposedNote": "These are historical wind beliefs linked to scriptural interpretation; they are not medical facts or advice.",
+          "heSha256": "17aeafc79c02a5480f7042d0dedf1c8c967ba403c87a78d33db8a1442026790b",
+          "enSha256": "f0d326d2d18d8008449ed6e2c61ee8feb3ffb7cd8706f9667b553e1c0a7f3fe0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "בר יצחק",
+          "proposedNote": "The patronymic is bracketed in the pinned reconstruction; retain this textual qualification.",
+          "heSha256": "077dce492f0a75feca85b3ea71e31add4676be17b2020c9377a9f2ee70c06eda",
+          "enSha256": "ca9000c500f9016c6def42551d2a72039380eb80f4531b5b95f77821791d1743",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "32a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dacafbef0137b523ef155b23238d9b480bcaf2660152d53f7cb924a31d34904a",
+      "proposedDraftSha256": "8323fd179c93b8ce2bfe2e2b38dbee32e1a7fd3c78c02b3ede719681b80b5379",
+      "textHash": "1f6eaee3",
+      "reconstructedSourceSha256": "cf638e69f8c5299181e96a03311cef0416fde6632afef7be6450ab70dbabbc8d",
+      "words": 249,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 aligned pairs checked plus the missing chapter colophon: wind conclusion, cancellation before receipt, ordinance, four clauses, contrasting declarations.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הגיעו לא קתני",
+          "proposedNote": "The contrast hinges on the exact Hebrew wording and distinguishes an accidental meeting from deliberate pursuit.",
+          "heSha256": "617aa7d46be4c8335f60958560b3344d12102c877a596e9ef613d7af99959a9e",
+          "enSha256": "c213f1e7d329d805a3d50e9ea92a7b4e31c9d0b416a7c2a062849968c38bea52",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלמא בטל מעיקרא משמע",
+          "proposedNote": "The gift example is a challenge to the prior reading; the ambiguity is resolved on the next side.",
+          "heSha256": "667fb5214cadbdb95dcba3efd081ea5264cca517da55d63c6693f9dd7f15a8e6",
+          "enSha256": "07a2359513b61e2d231cc6c956e46b694ebfa0f2db25e742346ab137320d1e5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Gittin 32a g20–g23",
+        "source": "הדרן עלך כל הגט:",
+        "translationDraft": "We shall return to you, chapter All the Get.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "a4b53c2905c7cfdabb21d3c3d80b7d05716c006cbafb1dba50857fc1c4c398e1"
+      }
+    },
+    "32b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "32e42e6adbb9260922724f42588197f944172fb3c1a853d7922c2319db1c10a0",
+      "proposedDraftSha256": "c69d03d77a2f46383d8613c99bf9c0f83d451d6bd86d13560e02f73f3530075e",
+      "textHash": "4eeaf702",
+      "reconstructedSourceSha256": "a72ad394d5681387f0b81d18c7c0a79f4e0f6f924e32bb4f1da15441ea6690a4",
+      "words": 219,
+      "rangeCount": 18,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: double sense of batel, gift agent, unresolved single word, operative formula, reusable get and two-or-three court debate.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בטל מהו תיקו",
+          "proposedNote": "The exact unresolved expression is the single word batel, without hu.",
+          "heSha256": "6b8b990f2d8d39a27a6e6567bb13c3deb92108fc9aaba53ee375bb7bbf05abef",
+          "enSha256": "083e7650c7aab8614ba2d9141d27c5bc83ea5c690d39152070521311c54d70e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גיטא גופיה מי קא בטיל",
+          "proposedNote": "The argument distinguishes cancellation of the agency from cancellation of the existing instrument, not an unrestricted rule about physical documents.",
+          "heSha256": "a813f5589ee37268e5e4ce5931dc8d446e825202fbdc0174f3ef7f48c23c6e34",
+          "enSha256": "48fa8074d5aa405b8ead4077aa464c6eec8701c4173246bf80e11204686650c3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9d722ecaf3bdaca5ff8dfe13f70627d32dd76cef5f05453b94299c74c80775da",
+      "proposedDraftSha256": "3465e86a6959b2e4ee7aeb1f682cf106ce47f1ad3249f204283f611d21dd473e",
+      "textHash": "035de6d7",
+      "reconstructedSourceSha256": "b61ffc1c2e67a9de83587e74d0a9000d06f5c4dc006fc7a5f1a99a2724052c02",
+      "words": 238,
+      "rangeCount": 21,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: prosbol proofs, witness signatures, competing ordinance purposes, post-enactment efficacy and ten-person commission.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולא שנא כתוב בלשון עדים וחתמי דיינים",
+          "before": "written and then signed by the court",
+          "after": "written and signed by either the judges or the witnesses",
+          "heSha256": "ee9bf59a0c974097cbe4926e405bfb4d22b2199bf30bc0f5be3d98aa6bfa886e",
+          "enSha256": "daf2e1039214cfd5b1ecf7c9bdf90d765c82484b38e4ff00c92f118f8e4bd741",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תקנת ממזרים",
+          "proposedNote": "The traditional lineage category is relevant to the ancient legal concern; it is not a judgment about the dignity of the children.",
+          "heSha256": "efb6caeeb078c6fb08d7d72c69d3cafc57a3e49d408f9ec53861bfed4bdfd431",
+          "enSha256": "5b7f966c91889319d59f6cc7fa63fac36fcde81edeb09249e2f8c140baf260ac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ושמעה וידעה ולא מינסבא",
+          "proposedNote": "Reish Lakish’s explanation concerns wives who learn of the cancellation and therefore cannot remarry.",
+          "heSha256": "282a714f28a40ca4b60fc638cb5d41931fa57685a2706542aa5fbfc67ecfe15c",
+          "enSha256": "71882a1433a0067ff984ab6e7a6adba1c4a05c452bdfad1265b7a6f7b3150791",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "33b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cb4fd3eedcb7b751aa9e5956e9ed8ef66347ada83498f5e1e43281bc5c40c037",
+      "proposedDraftSha256": "cf14d29930d2c9d02fd513e38772c50c2db7ca5ce440c4af507734f595299f16",
+      "textHash": "c1165c7e",
+      "reconstructedSourceSha256": "ae0b007747e2150965ba3d036c0766e82e9458b45ded42daaed40e981591230e",
+      "words": 348,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: partial agency cancellation, alternate rationale, all-of-you question, delivery versus writing distinction, reported rulings and challenges.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואיבעית אימא",
+          "proposedNote": "The ten-person revocation rationale is an alternative to the partial-invalidation explanation.",
+          "heSha256": "9b39d88826f21c3f90eef8b9c0c7abc1f2954f13b7bcb04a348a561029ab01c7",
+          "enSha256": "e85423eb0ff91f7290b41a87958aaa721e6a5124f60af9bb3e99146a5c8e300a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "על כורחיה",
+          "proposedNote": "The narrative is an ancient judicial dispute used as evidence for two rulings; it is not contemporary authorization for coercion.",
+          "heSha256": "8d6b40606e37e4de573ddee5d42d8cc3b54d64957543a842a98e467eb2eaa928",
+          "enSha256": "5199c115d89a7b38d549d12faee4528735b37fad4c8f4a4985a062bd34a6cdac",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולית ליה לרב נחמן",
+          "proposedNote": "The challenge to the ruling in both disputes continues on the next side; do not treat the issue as closed here.",
+          "heSha256": "e05b925273bbcd0ab8342f75111e504db6753ce7d8757531ba8d684c58246283",
+          "enSha256": "bc9f860c17a51fdd85d20ffc5b25b7c36808559312e716d60da638a726c77dfb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
