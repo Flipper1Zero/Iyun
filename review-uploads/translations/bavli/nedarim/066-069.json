@@ -1,0 +1,435 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "834aadefe7a9c18b7ab4776b1315da01db59ca750b5e818b0f0101cb269acdda",
+      "proposedDraftSha256": "4e667add91bebadc2b5446f418d4fe0125b6c33fa67546ca70b570c98afc5869",
+      "textHash": "06bf8cb2",
+      "reconstructedSourceSha256": "0559e0556dcb86433f61730a5592a7f6fb796577ae572297a2e04a85cb3df39f",
+      "words": 348,
+      "rangeCount": 24,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: debt support distinction, partial release and linked vows, historical health premises, honor opening, mistaken description and Rabbi Yishmael narrative and reconstructed alternative.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "(הותר האמצעי הימנו ולמטה מותר ...)",
+          "proposedNote": "The middle-member clause is parenthesized in the pinned source; retain it with its textual marking.",
+          "heSha256": "aa71e661dbc3e05bf4e6d599e24d24563795585c86f39b070f3e9574b69facc7",
+          "enSha256": "29cdb02cb4f25e6f4345c6222cd662742145c4352b95367530f0627abac1f2ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "המיושן יפה למעיים ... הכופרי יפה ללב",
+          "proposedNote": "These are ancient examples concerning the grounds for vows, not findings that aged wine or particular onions are medically beneficial.",
+          "heSha256": "cc549a2520c286dcd50c16bdd8f34ec946d8e5676c4d47bce193baa8a98b417f",
+          "enSha256": "56646cc943aff954e36873663c8a584e0c73198247387f02d7d8a7fb148564a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "והתירה רבי ישמעאל",
+          "before": "as he demonstrated that the vow had been made in error",
+          "after": "on the rationale clarified in the following Gemara, which distinguishes Rabbi Yishmael’s position from an initial factual error",
+          "heSha256": "c8f072184651810c2c1181095e2583139f08dce19eec40fbd147d1ac490eefb7",
+          "enSha256": "86161a33f2e95f8cd671d71ba4cb186133a9d5d1fcc1c5782ab08df9109e4f16",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "621fea5257f4167d76342e665520d204861fb7c78c39ac0d4fecfa392be94b3d",
+      "proposedDraftSha256": "06d91fef8a862769de25b2e7e79bed7d9cf012911e8437cee6471024f7804409",
+      "textHash": "34dd8be1",
+      "reconstructedSourceSha256": "bbba23129005fb77d52a7d05f824dc013b71bef25ea68489a0cb8c651affc5f2",
+      "words": 302,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 aligned pairs plus blank-English colophon checked: Rabbi Yishmael’s deed, competing responses to marital vows, spitting condition, semantic pun, dialect narrative and new chapter.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לעשות שלום בין איש לאשתו",
+          "proposedNote": "The comparison explains Rabbi Yehuda’s willingness to waive personal honor; it is not endorsement of coercive marital demands.",
+          "heSha256": "a0c312534dd3bda162dad37a107720902ada4a2f92507c7bf2afe6a4c13ddf77",
+          "enSha256": "36bb19f95a3ace5d5e6d0cadfe77be9d9a8b386d0a8d5c76c9608ee28bbeb2a6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "מום יפה שביך",
+          "before": "some beautiful [yafeh] part of you",
+          "after": "a fitting or attractive feature (literally, a good blemish) of yours",
+          "heSha256": "99218010f32065ca884af53930f263c6dc1368600d60464d840d7c3b4d1de538",
+          "enSha256": "7ff64bba9d377f7d0e3f26e769e3aa617a77f745003978f74569630ce9174186",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "גריוא ... בוציני",
+          "proposedNote": "Geriva is a measure (se’a in the witness), not two jugs; butzinei denotes gourds in one dialect and lamps in another.",
+          "heSha256": "77f452ff8dcceaa44f3d85041cc1df1f168ebf1306b59c4cf88ace150e8a23f5",
+          "enSha256": "d792c71b9576d4bb318f5d5964e0bd17b9c95085c06eac9cc13fd30f89e51630",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כך ציוני בעלי",
+          "proposedNote": "The narrative illustrates dialectal misunderstanding and Bava ben Buta’s reaction, not modern advice to obey harmful commands.",
+          "heSha256": "71b70452505bc7b3c055f0f95b16bc749e28f293c985b9a766e62256cbb31bf5",
+          "enSha256": "79bc2e4db9f45c5e221fb2c0f17f470f520e5703b3a2cb7fa99deb68fe1439ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 66b g291–g294",
+        "source": "הדרן עלך רבי אליעזר",
+        "translationDraft": "We shall return to you, chapter Rabbi Eliezer.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "049333f9484527b56125a64cf545a53e8effb033cdc19db031d352e086a8c0bf"
+      }
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a94b5ac6d14c6d090a3c88064fed3c9c326c1720baaa37d59bfaf427da68aea3",
+      "proposedDraftSha256": "3427e509bff33b3d5547803d76e7960f80fc3fc79287123c26b1145c7089258a",
+      "textHash": "b98197a8",
+      "reconstructedSourceSha256": "da6603d1eb48c5f7e0dcc87a4f116e44547c23d24959c2aa4f8cd6a6a0b1bdc3",
+      "words": 142,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: joint annulment, affirmation and dissolution distinction, scriptural derivation and provisional objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אביה ובעלה",
+          "proposedNote": "In this historical category of betrothal, husband refers to the betrothed partner, distinct from a fully married husband.",
+          "heSha256": "172c5f3178829de7338b5065d88f27fb9bc594de609cc6cfd8913d07b04a9733",
+          "enSha256": "fbb0a18c9415e502f868bee83439b1156fc412d7280616b7e67d1aa1119a9797",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דמפירין שניהם בבת אחת",
+          "proposedNote": "Joint legal operation is the issue here, particularly an intervening affirmation; it is not necessarily literal simultaneity of speech.",
+          "heSha256": "5efa058266545594e83c189e8723f8079e07da65f7ad44ad11915eabbd6dff36",
+          "enSha256": "b716ab62a0c87f0eac8196e53d3c457d75ab11e3eeeb6ed363fc2498b1105a6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שאין הבעל מיפר בקודמין",
+          "proposedNote": "The proposed use of both passages for full marriage is rejected on 67b.",
+          "heSha256": "9b935a2a27be7a7364e9f7dd2d302e02ebf08d5f8c82511efa9fddf2037a0167",
+          "enSha256": "2437975e45980ff05a709edaed6ce44c810e13c9c0a9a595e7c141a45da1b7c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c435529014805095f42a7ece570db4736190caa050072b1a1149ed4cfba357f6",
+      "proposedDraftSha256": "942c952a58ffe8f235b0e868a8e9c3fba4a2f06d3657f8a73f6830c61bb4a6cc",
+      "textHash": "679eb84b",
+      "reconstructedSourceSha256": "f221f2ddc713f613bec5c8b042761200aebbd4439f7b2c6cfff588e07ce4cacd",
+      "words": 94,
+      "rangeCount": 10,
+      "oldRangeCount": 11,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: scriptural redundancy and betrothal wording, two possible unilateral authorities rejected, prior-vow scope and partnership conclusion.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שאין הבעל מיפר בקודמין",
+          "before": "vows that preceded the betrothal",
+          "after": "vows made before full marriage",
+          "heSha256": "ff1dae98f5d5a57f45fdfc89735bde07ba26abaf9c94fe145b2a16e9162db006",
+          "enSha256": "c5677adef789ade50e4f9bb7f916181097e2d6c7baabdb743551ba7e81351668",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "וארוס מיפר בקודמין",
+          "before": "the full-fledged husband from nullifying vows that preceded the betrothal",
+          "after": "the fully married husband from nullifying vows made before full marriage",
+          "heSha256": "1789400bb44e1e563846094bf7e889ba02f446a1bb7f0ed231ea85a9c2753383",
+          "enSha256": "3c0f31c59d83d99625a816a18de62ccebb1f99876821879083db79dcd66aff2b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "משום שותפותיה דאב",
+          "proposedNote": "The conclusion reconciles the earlier-vow capacity through the betrothed’s shared authority with the father, rather than a unilateral power.",
+          "heSha256": "f1ab6d8e97792008e062d7e0fccda0c707f208ce00f67f9dbb7a1f8fa6242acd",
+          "enSha256": "d9b9be8aea93b081995b504bf6c172e34bd5968e75ea1c86408093ded59a1ecb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "da4ee9e42011b9f386c5859fc7daa26ee166d3cfbd854214c0518a6cb7b94d64",
+      "proposedDraftSha256": "506a9c1e150cf7d48585659b821c1cc1469826023ad6df2ec487c31019eb2de9",
+      "textHash": "ad523ca3",
+      "reconstructedSourceSha256": "7c2355d4f6c1ad47e278deaf29a490c01c1ab556c8eacaaacc7776026c3b7ae3",
+      "words": 117,
+      "rangeCount": 10,
+      "oldRangeCount": 10,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: alternative scriptural source, relationship-related vow authority, severing versus weakening case and initial transfer-of-authority baraita.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שהבעל מיפר נדרים שבינו לבינה",
+          "before": "the husband can nullify only vows that are between him and her",
+          "after": "the husband can nullify vows that concern their relationship",
+          "heSha256": "1a2daf2e4fd309160de0a5f14464633dedb2304f69d0996ae29c2ab5aae969e1",
+          "enSha256": "3a0b728e00d379355a35e27bd06aadfe7a6d219499d85c0041842887fe1f1146",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "נדרים שבינו לבינה",
+          "before": "but he cannot nullify any other type of vow",
+          "after": "in addition to the otherwise specified category of vows involving personal affliction",
+          "heSha256": "1a2daf2e4fd309160de0a5f14464633dedb2304f69d0996ae29c2ab5aae969e1",
+          "enSha256": "3a0b728e00d379355a35e27bd06aadfe7a6d219499d85c0041842887fe1f1146",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אימתיי אמרו מת הבעל נתרוקנה רשות לאב",
+          "proposedNote": "This is the opening of the long baraita; the decisive comparison of the two schools comes on 69a.",
+          "heSha256": "6c3600dd14fbfb267832db18dd0a1b3ee5d8684858b310bae3d2ffd4dfc609d2",
+          "enSha256": "2f8b25cf3c05e7fca2f96fb1aa03f424e3b51f6113fa2bbd035c0b5a7e1ddd5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f1e579ad4181aa47589eff3b929c3cc39928f988081810023e883f8bea6cd847",
+      "proposedDraftSha256": "ed661037fa065049b76baeffe65d56616a45a13f69551968a87592e40f996994",
+      "textHash": "a094957b",
+      "reconstructedSourceSha256": "c71842c4f1e51fd546251b57794ade19f09056fef15eb2718df7a49a6f70cc13",
+      "words": 71,
+      "rangeCount": 7,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: affirmation or prolonged silence, alternate deaths and foreclosed unilateral annulment.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "או ששמע ושתק ומת ביום שלאחריו",
+          "proposedNote": "The following-day silence is legally treated as ratification; silence and death on the same day are treated differently.",
+          "heSha256": "3160c31eefa52230c9b3bee9191293c47880f07bed1209779387dddf2dc58320",
+          "enSha256": "a6fb2e7accfd7bf65a5462eea0c5ad824d066cec7ab0c1c8011f3f23ad5f02e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "direction",
+          "heEvidence": "מת האב לא נתרוקנה רשות לבעל ... מת הבעל נתרוקנה רשות לאב",
+          "proposedNote": "The two transitions are intentionally asymmetric.",
+          "heSha256": "ff088809964089221860a960c5c4b1423c301b9b9e306b6e950ac477dcc8db19",
+          "enSha256": "0301c8fdbeb786ddaf1bea405282c0e2928866d694f7800822d924f4a3e15141",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמע בעלה ... עד שמת",
+          "proposedNote": "The final clause refers to the father’s death, unlike the immediately preceding case involving death of the betrothed.",
+          "heSha256": "625fb14e7e10f566ae751c193c0e7699c30856ebef8b0b162be9232e79c1ee1b",
+          "enSha256": "d4c06ddb80f257861bfcce285e0cac4f114a8a31ed4c82583edfef5074774e5d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "642fea51e7bcfda8cc423a3a3974024db36c00ba60aa9074d5f9f745763dc13b",
+      "proposedDraftSha256": "8566e9e4bc0684da2e7cbd8c09751211950ec0c7db2678c346517e3a3c684d82",
+      "textHash": "334f8155",
+      "reconstructedSourceSha256": "97c61596952c292c73e9ce1ef207be22e84ab5f69c683cc0237d761fa9ae38ef",
+      "words": 99,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: Beit Shammai and Beit Hillel, ratification dissolution, repeated affirmation and express conditional annulment.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין יכול להפר",
+          "proposedNote": "The received short clause is explained here as ruling out annulment of the remaining share alone, not ruling out every possible renewed annulment.",
+          "heSha256": "aaed18cc6ef6db075716faec8724f8e9ef56288af9ecd0f5fe6bf1df745095ee",
+          "enSha256": "d47f8c4d55c7eaf5e35cad857d248f6240c3216ccc2bf8642aa25bbea8610388",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ונשאל על הקמה ראשונה",
+          "proposedNote": "The dilemma assumes dissolution of the first affirmation only; the effect of the second is the question.",
+          "heSha256": "d58e898ff932fd8a09d6742122fedbfa6e365d453e9fae601a3db29b9c8ee302",
+          "enSha256": "a0cbb991fc30824235bc13769d83a769e7d2cf76fcb7b56e262b38f4e7517772",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא תיחול הקמה אא״כ חלה הפרה",
+          "proposedNote": "The express condition is essential to the next comparison; distinguish this from an unconditional simultaneous pair.",
+          "heSha256": "f790096cc972e44e4fc6c23c829ee045bac0bc8a619946248308dff71f712439",
+          "enSha256": "c16aa7a9b320ee1fab95817efe022cc179cede1828958e65f58b4423871324bb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fa4c8d0ed3b6dae9866f8419fe33f9f7e1177c5c84babd4c029b0ad8f3d1ee41",
+      "proposedDraftSha256": "8f40a0c447740ff9141f008947a50ce49c8c7d1d19e3d9c67a0eeea7cb6a77ad",
+      "textHash": "55867098",
+      "reconstructedSourceSha256": "ac84fed8781d685809fa6d85519271177df5999e6e5834a3b1f6a27010b63df6",
+      "words": 109,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 4,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "4 pairs checked: Temura analogy, express condition, incompatible simultaneous acts and time-limited affirmation dilemma.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "אם לכך נתכוין מתחלה",
+          "before": "Similarly, it is possible for him to intend to both ratify and nullify the vow and the vow is nullified, despite the fact that his first statement was to ratify it.",
+          "after": "The comparison concerns original intent expressed in sequence; here he explicitly conditioned affirmation on effective annulment.",
+          "heSha256": "6e76d524bcc537699a67dd10f549cca38b5bbd1d6939572a76bbbf2a0610f060",
+          "enSha256": "1b325604a7016bf828685be104b9a927cfb9d02157955c89209c86980f18d736",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל דבר שאינו בזה אחר זה",
+          "proposedNote": "This rule applies to legally incompatible simultaneous acts and differs from the express condition in the earlier dilemma.",
+          "heSha256": "2f996e90239e87a27f715304a2fb0191fa0209b8f80bd664f8b7b9afd152120b",
+          "enSha256": "625906ea26ebddd277e2f91d528aa205df428786d8235c10547988a65c84b6a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קיים ליכי היום מהו",
+          "proposedNote": "The question about a one-day affirmation is unresolved at the side boundary; do not infer future annulment as already established.",
+          "heSha256": "edf51e995fa8da2a7f188fb9965f1433824975dda598b602116938e26ab1937d",
+          "enSha256": "612e5a5da3b442e30d40ae123fd14c4d6342c305a3756c255223f3214d0eed57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
