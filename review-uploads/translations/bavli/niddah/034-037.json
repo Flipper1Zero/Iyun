@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "66c53904c55711682587670f00cdfdaee840aa2bb58bb80d8f70da36dc7f8cf7",
+      "proposedDraftSha256": "5ae48118ac6ba13f76508aa53c878e402a1c471aba504fd0d4b92fa89af8efcc",
+      "textHash": "0573b9f2",
+      "reconstructedSourceSha256": "144e3c004414052212351008836171fae9815b1ddbaa3bfc2f1ba2284c21806c",
+      "words": 248,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: festival resolution, Mishnah, scope and recognizability of rabbinic decree, Rava’s two rules and cross-page supporting evidence.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "גזרו עליהן",
+          "proposedNote": "The discussion distinguishes rabbinic ritual decrees from Torah rules, not moral or clinical qualities of communities.",
+          "heSha256": "3942485b1c5516a7946dc426f0633c15c69bd38c2d24a3aaafc9e54a8f54e7ce",
+          "enSha256": "6d68c614b46ee4189d65db5b41a360a677223e0a18114d5596b6e4d05e7a1226",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "ההוא בזכרים איתמר",
+          "proposedNote": "The introductory male/female distinction is parenthesized in the source; retain that textual qualification.",
+          "heSha256": "4f48ebd38da0e9243a753de7571a78b5264f82a8d399721fb682ee3441e0ac12",
+          "enSha256": "8a7e73d29acdce2d2671e65baffc1b1f3f6a28fc9461b2e566c4df1af50d81ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי לאו טהורה גמורה",
+          "proposedNote": "The first proof is inconclusive because the purity might be only by Torah law; the next proof addresses the rabbinic level.",
+          "heSha256": "053c4bc08fd671d2729105cc38388551f7cdada85fdeb1ca26d37c0795f211cf",
+          "enSha256": "a42e845074353c942360e990048a903e98fc2868cd0f045e5e14d5a47b4807de",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ce36fd51df57a59b64f99f631ea79a9e708ea06555c7e2eb84d071e66492a305",
+      "proposedDraftSha256": "0b9cccf4f7b80a9d652ab2ed347912d0ee72a38022806050d772504a52322a0b",
+      "textHash": "8a48d318",
+      "reconstructedSourceSha256": "485c4fd24012b3b5220f98669ac3b595f1e8c5d0b9e0a5879c9efa7ac03044bf",
+      "words": 375,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: final proof, limiting Rav Pappa’s question, unresolved assumptions, two-house derivations, adult/minor inclusion and Rav Yosef’s question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "תיקו",
+          "proposedNote": "Both theories are historical, group-based physiological conjectures and the question is unresolved. Neither provides scientific or medical grounds for distinctions between people.",
+          "heSha256": "b3ff5bd96b4ea1648a409fcb8c138392c434c667295839be58be145bfde21f09",
+          "enSha256": "c658e24eb2a1489f7cd59193c3a4a8e30af3641e7aa92a8a6abb621bf659506b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מצורעת",
+          "proposedNote": "Tzaraat is the scriptural ritual category under discussion, not necessarily Hansen disease.",
+          "heSha256": "101f813dfa54732459efdff8342fdaa570ba44c932d7821e3f2ac3207dead9eb",
+          "enSha256": "75825b22589ed4d4ff7ee0016471ec14b39a4a3ceb1cc168646ea15a2a26b1fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "או דילמא",
+          "proposedNote": "The first-sighting argument is an unresolved alternative at this point and the subsequent cited teaching answers it.",
+          "heSha256": "2c1af34199aad5a7eb1125c61a776dc0f6323e75bfb2cdf1932dc5ad1695fba1",
+          "enSha256": "3e09ad4410fd552bc76d92841b6bdfe23443989e0538a414e0a11efc4c4b7f60",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b4f9016dfd851d43c118ffb1e5cd9a9b72a41cf127feab0b7704739ffa40e496",
+      "proposedDraftSha256": "158ff186f6f15d6122bea7ef012b988f66cb3f293d285955b3878eda6519cf2d",
+      "textHash": "16b66c6e",
+      "reconstructedSourceSha256": "59f50cbd2aa5489bff4afd718852c292f9d7b71bfaff6b1bcf59fd88f7a9192d",
+      "words": 257,
+      "rangeCount": 19,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: attempted source proof, counterexample, Abaye’s separate derivation, first-sighting dispute, examination purposes and number of counted terms.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שעיר המשתלח יוכיח",
+          "proposedNote": "The counterexample defeats the proposed general inference, not every possible interpretation of the verse.",
+          "heSha256": "57c7e8cc6e1bc497ff6516810b4cb2e8aa1746edb5e27f0b2c89053a208a67f6",
+          "enSha256": "b328f3b07e8e42530574c8520a154bf49079293b383f2ed0a67936ad5cddd5f6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ראייה ראשונה",
+          "proposedNote": "Rav Huna addresses first-sighting impurity; the later examination dispute separately concerns combining sightings and offering eligibility.",
+          "heSha256": "31e9c8adeb8fa702a6611ad45972620aa90e212e446ad12fc2ad2b8d04711be5",
+          "enSha256": "705fbd410a508e570c30a08adc2a7927ae47e34695e8d4baa4dc702bc5923769",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דכולי עלמא לקרבן",
+          "proposedNote": "The rejected inference is replaced by a disagreement over the inclusionary particle et.",
+          "heSha256": "8f8618f718783a5a7f5201b4f322d69682fac3f5aeccb946490def4a108f0e2a",
+          "enSha256": "7f9bbcc6b5ee282092c3597a242dda29d32416cb62be4b1873c526b26a905bda",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "eebb0d98c147d5d419a923a671545b1008766a5a909aaa9b9d9ac574fea52b3f",
+      "proposedDraftSha256": "1606ebd195cd9dc4338b664262bad69788483ba7933df35c047a02dcbb3b044c",
+      "textHash": "a835ea6a",
+      "reconstructedSourceSha256": "cd871e6922c4e0374bb395a05185288923c5b14ee98be0a74d1c521d71f3416e",
+      "words": 436,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs checked: second-sighting conclusion, historical comparisons, dispute after childbirth, one versus two sources, competing case readings and cross-page proof.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "ביצה המוזרת",
+          "before": "a unfertilized egg",
+          "after": "an unfertilized egg",
+          "heSha256": "aa828390c5331a20429a2b634ec6ad37e5df9158de6d4c20bdf76aeb29dc7670",
+          "enSha256": "7ce8a850d22148b4d994ee4fca01d09317d76206735a85e00503f2040629ea69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כרוקה וכמימי רגליה",
+          "before": "does not impart impurity whether it is moist or dry",
+          "after": "imparts ritual impurity when moist, not when dry",
+          "heSha256": "0e637016083a6a904882580921ba369f1ec4e277b39f57a38a121dcb3def28be",
+          "enSha256": "380c671821989e8f6297205d615162861ad61bb0e1cbfe74d954c5a25df3fbea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שני מעינות הם",
+          "proposedNote": "Levi’s model is ancient ritual reasoning about classification and uninterrupted flow, not validated contemporary anatomy.",
+          "heSha256": "b7684171659c7489039d832746c04bfe8a3fd0bf4f73bf0c03ec7a7ced37bbdd",
+          "enSha256": "5351747136c746941233230118569107b66027e7b9d19fdb9faa6637d35605fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0d8aa701e3a8ac3c0947fa8b508b8d5e95bf43df359147546feccda7480fd35b",
+      "proposedDraftSha256": "f7ece2f759466053132f2f2362abe034630e09788504a07a2a12e1f6baa5a54f",
+      "textHash": "3f86f231",
+      "reconstructedSourceSha256": "e74e66c519dde8bb26befd78ee9e2d911416d13e998ed1f5b1d8c367a00ee257",
+      "words": 259,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: clean counts and breaks, combined periods, instant versus retroactive impurity, two alternative replies, and final ruling.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עולים לה",
+          "proposedNote": "The teaching concerns combining defined periods, not a universal medical rule about menstruation during pregnancy or nursing.",
+          "heSha256": "af72040b315472a9abbbb23c0b5acc61d52a662681edb97f46a343c775458c8f",
+          "enSha256": "44e0b3f37866b7ca2b438dacd16a3c0f906b512dcae63a6be2cf570e5a7f9917",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "דליכא שהות",
+          "proposedNote": "The answer removes the retrospective interval rather than explaining the new sighting as a different biological source.",
+          "heSha256": "7fc66fd82ffad77626c46681efa46e14d5da4290b2ff5234fdc15fe3be9797c6",
+          "enSha256": "6b725a7e4062ce8f7f7361dcc19ac1c6c03ac0283542b0679d9770a75236727c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בין לקולא בין לחומרא",
+          "proposedNote": "The final ruling follows Rav in both directions, distinguished from Mar Zutra’s earlier combination of stringencies.",
+          "heSha256": "619d03ff5af1f49cac1ef8b3ff1d34ff3b7518dc4b399ae9471237e9693c46af",
+          "enSha256": "2babaf625baac1b1f46157502c4ce4ed85d7b632ab7ac6ba70e493f9a30c91b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e033ddf8ee5f2f69901ef2ede84625fe72171a8ac7df7fe690d904c8b5c5410f",
+      "proposedDraftSha256": "f889b94353a038c4d42a34abf9129fbf44f32ccf45cf9d276fbd694ab68455a7",
+      "textHash": "00c97822",
+      "reconstructedSourceSha256": "e7686b118787621b93080fba366a97fb0ed33fa62bc65a3c0631cb4817271d04",
+      "words": 480,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: Mishnah, competing historical labor statuses, scriptural inclusions, rejected inference, two verses and narrative misunderstanding.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין קישוי יותר משתי שבתות",
+          "proposedNote": "The competing intervals delimit historical ritual classifications, not the duration of normal labor or a reason to delay medical evaluation.",
+          "heSha256": "fc39cd71944f0e2775918c181a2975b6c0857391b7478a8ac9872584f60973b1",
+          "enSha256": "1218c10c9c81cefce41161a8de4e00b2a13226b9232280c998f34fa425bf4d88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאתויי דחנניא",
+          "proposedNote": "The general principle adds Hananya’s special case; it does not assume that his ruling was already explicit in the preceding examples.",
+          "heSha256": "389551ecd667d4b32fe8d151a9504a76d8eb2c0443b587fc302c2a9994af5acf",
+          "enSha256": "d319bf235fd7ab0125583b440efc2527e00d1264a4bc2382538a186b0344350e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "גרייה ... גדייה",
+          "proposedNote": "The narrative depends on the distinction between the intended word and the word Rav Asi understood; preserve both.",
+          "heSha256": "53b506e78d3d709ba5e6209e62520d1aace56409da7177e52699d5667f3e27e5",
+          "enSha256": "4c830bfe4ada683a16395e1b6311497d637f9c0f3014ca84de55127bf697f8c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9fff086f99dddf5118b10ff04fdc8f026e90d7d4878442e2658dd8e39591e596",
+      "proposedDraftSha256": "65a8d01853c916ca1def1b255ce65c182b9175eb5698a06bc2112284d5ca4aa4",
+      "textHash": "7e92d346",
+      "reconstructedSourceSha256": "26d561211a8126cbb308473caa6a89558eb055e1b333b7de5f42138f7adec2b2",
+      "words": 342,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: closing narrative, causal distinction, two proofs, Abaye’s rule, counting versus interrupting, and Rava/Abaye derivations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נח נפשיה דשילא",
+          "proposedNote": "This aggadic narrative reports deaths and a symbolic reconciliation; it does not establish a causal mechanism or provide a model for acting on a dispute.",
+          "heSha256": "3bb7b4400ecfb14509c48ed001096017d375a468207807a42421239e3d416c29",
+          "enSha256": "447dcf6158421dca8d58e01afdf8c5fb13aeec47be8b1165a34fe8270e26464c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לרבי אליעזר",
+          "proposedNote": "The first resolved position belongs to Rabbi Eliezer; the next proof addresses the Sages separately.",
+          "heSha256": "f5610971675ed7d86e73c122407d354d6d56c14d06218e7b38866ae7bbbef31e",
+          "enSha256": "b919d2bee583c01e29c0890699510b161dc01ca99b78c9dc4db2743f7522e49e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "ואי משכחת תנא",
+          "before": "if you a find tanna",
+          "after": "if you find a tanna",
+          "heSha256": "02cb8e0f732c2b02579567463f349a69b19aaf676633718e8a4452b6dc987179",
+          "enSha256": "f3925da56143201c00d540662579e0df187eb2d9971bc3b5596f2e3205d20cb8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "220345580d6ec184dec105f60f0b3c63b8467527272fa27c15d4afd4f3ecb200",
+      "proposedDraftSha256": "ac5b36fbf33c0522870a21f2de23a5bc06d2b60bd7b723852f0d1a58dad0a6f0",
+      "textHash": "e0387452",
+      "reconstructedSourceSha256": "a8a4db93ea16ba6a342fa1f183d9c3435237d7134cf8a9b1bf925a03c70894b9",
+      "words": 376,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: two required verses, proof/counterreading, alternate names, Rav Hisda and Rabbi Hanina, attempted contradictory inferences, historical timing and Rav/Levi.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי",
+          "proposedNote": "Preserve the two attribution chains for the analogy and the scriptural juxtaposition.",
+          "heSha256": "1831dec2ca67b803095848a314a2679b636e2c2681c5267069ff61622d4e952f",
+          "enSha256": "f859f9db4bfab0ccae937f9205125612119fdae62211bcf14d54dc21b6e64b93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "כדקתני",
+          "before": "labors pains",
+          "after": "labor pains",
+          "heSha256": "604284dcbc9c42ed0fa8eda22f308bca9a4dddcdb62ea75492fbd893ad3ca3c3",
+          "enSha256": "ca70f24cbd9f74a031ac980db7187c60591524ec7a42bc8e9d5c28578f5f006b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כאן לחולה כאן לבריאה",
+          "proposedNote": "Rav Hisda’s distinction explains the ancient ritual thresholds; it is not a clinical estimate or pregnancy guidance.",
+          "heSha256": "438d9b234d5f31165b7da076fecdb5ca19724b675e4dabc38df3beac9d045a79",
+          "enSha256": "19527948814fb88e52fc8c78560f52a21383ca276201eb4318414ad1af55e454",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
