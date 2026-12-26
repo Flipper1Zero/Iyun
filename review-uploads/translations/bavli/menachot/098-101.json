@@ -1,0 +1,426 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "98a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "50a08dea6d8d193232d2cd2089ff9648d8e07af514a29cd6b2aee18974ca5b12",
+      "proposedDraftSha256": "2d8b3b0b522fdce6b5868d2768b5e4e2403cce9a2ebf79c6bccf057059682846",
+      "textHash": "b9e68989",
+      "reconstructedSourceSha256": "84f0178a6010fcb9637be1730ec2507b4241efa693a94532198e02a61f1ada7d",
+      "words": 495,
+      "rangeCount": 50,
+      "oldRangeCount": 50,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: revised altar height, measuring cubits, Shushan gate, deference, healing homilies, counts of loaves, rabbinic adjacent reading and Ark staves.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "כמה בציר לפלגיה דמזבח שיתא",
+          "before": "how many handbreadths is the surrounding ledge short of half the height of the altar?",
+          "after": "how far above the halfway mark is the ledge?",
+          "heSha256": "6efaa7535dd671efd674dcb307847918a68d54d58ad1ec2b1293763df561123a",
+          "enSha256": "55f5a361160e21400132dbe5a1bd6a6e920a37ab7ffcb9183deb8819ead35ea2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "יתירה עליה חצי אצבע",
+          "proposedNote": "The two measuring rods exceed the standard by half and one fingerbreadth respectively, not half and one whole handbreadth.",
+          "heSha256": "95b6a8e5d9dc274bde0283b7710bc41d837b4e47c5a50a3df0ccb60b533e4828",
+          "enSha256": "7c9788b5742213ff22d4e455b80c959ec261eb2a73f266dce90d5ff9e1be900b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "להתיר פה אלמים ... פה עקרות",
+          "proposedNote": "These are prophetic, homiletic interpretations of healing leaves, not medical claims or treatments.",
+          "heSha256": "19e13cb0933798bf7537353fadae6a8d4f1f88156d558887f0443ef32068f1ff",
+          "enSha256": "636bd6c0a44ff183cef3aa9a8c71ade2278f6b7cf034465e0e8aeedb3a055da2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "98b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "123ef2ce28cb1244648555ec0f3a7d79e69457c750d7f01502bee9fe822d2874",
+      "proposedDraftSha256": "ae310c0409171c5cb3b6fd40369ae2edb0e3f4eaf74aa3173aceb9945236e3ec",
+      "textHash": "89da73a8",
+      "reconstructedSourceSha256": "a789c9cee78c86c1157eae47070496d44b29426e24cf6b4834491f4eb97d0314",
+      "words": 389,
+      "rangeCount": 35,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: four carriers, ten additional tables and menorahs, inner placement, competing orientation analogies, central wick, two rows.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "אמר רבי יהודה",
+          "before": "Rav Yehuda said",
+          "after": "Rabbi Yehuda said, in the pinned reading",
+          "heSha256": "869346655876b49db73a2faafc2b805a76683178e8e38cf71b2b6d900729025a",
+          "enSha256": "058dd89093116bd0f7ab4defd68ce5b0230b58a4e27c4edd3b2f321575e12fb9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ותו כהנים היכי הוו עיילי",
+          "before": "the High Priests pass them in order to enter the Holy of Holies on Yom Kippur",
+          "after": "the priests enter and pass through the Sanctuary",
+          "heSha256": "ad05c6c305f310fe5747ecca8de6020b6db7c61e8c1c2b66da6865f71636fe9f",
+          "enSha256": "c54414da0ab14b2213f809bc1d024d9dc42b82d0434076c4d4c8dde892e1ce25",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "ויעש את המנורות הזהב עשר כמשפט",
+          "proposedNote": "The biblical citation is II Chronicles 4:7 in the witness, while the pinned editorial citation reads 4:2.",
+          "heSha256": "28d8cbf004afa7b8297148b59a0da40964e33fdee7414540a6a3d5473fb62eb0",
+          "enSha256": "463b6ce723948daa10e3efda9747267a230f80775b7481bc0552a7d10a7fd21a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1297a1aa2c7b687c67ebb38c95ea06a1dc1871a4a1928d6232aa9e5775d1568f",
+      "proposedDraftSha256": "3eee5b4cd4601e2d6c76907240dda0e40455c9e657b2a32f20c916741ba945a1",
+      "textHash": "b0e633b6",
+      "reconstructedSourceSha256": "227390ab5bbca732cbb9da45056c56fd7b6f475b55ee1fe85d138d5ff787bb2d",
+      "words": 311,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: table spacing, actual use of Solomon’s vessels, hall material variant, sanctity elevation, broken tablets and scholar’s dignity.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "interpretation",
+          "heEvidence": "דמידלי ליה ומנח ליה ומיתתי להו לדידהו פורתא",
+          "proposedNote": "The exact westward slope and terrain geometry are explanatory detail, not explicit in the Aramaic wording.",
+          "heSha256": "710e949dd6adbcbd29590e78aa3bbc7837469e925d0a06c1169b54e31b6e8036",
+          "enSha256": "02bd906ddf73635a5c22e83dc4e42e4f67aa7a604f354834dd4490315526aea6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אחד של כסף ואחד של זהב",
+          "proposedNote": "The incoming table is silver in this baraita; 99b’s mishnah calls it marble. Preserve both traditions.",
+          "heSha256": "d97f80717e4a9d992b92ad728c38aa77fc3cc5d3a70ec3444e79fbfb510dfc8d",
+          "enSha256": "808700769fcc7fc6b4491b38706fe491711fba019e1af2af1b12556ead91d187",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ששכח תלמודו מחמת אונסו",
+          "proposedNote": "The dignity teaching concerns involuntary forgetting, consistent with the qualification on the next page.",
+          "heSha256": "447a308649c4ad9a2b6d4f1bce9e47c59f5d6e03834c5108df2a83bd7a8bb554",
+          "enSha256": "dde825eabe020270db02dd179c4d316e8ef745f8233cc30990db69736c93daaf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "57292a6fa58ce072e3d68078400f2b3da51f32ebaa17abefdc9f2ee68572de64",
+      "proposedDraftSha256": "b37712c85fc8f79a01ba74546ee7c6e5ecb1d843c09671e2f2d36bd87a1189fa",
+      "textHash": "15849fd0",
+      "reconstructedSourceSha256": "442b210ff1863b7d8afe95d808e439b80b26a3b43d9d6fca06aadc15f519aa5a",
+      "words": 600,
+      "rangeCount": 36,
+      "oldRangeCount": 35,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: apparent interruption of study, dignity, voluntary forgetting and exceptions, parable, marble/gold hall tables, exchange, continuity and rival readings of Torah study.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "השמר ופן שני לאוין",
+          "before": "One who forgets his studies violates two prohibitions",
+          "after": "One who culpably causes his learning to be forgotten violates two prohibitions",
+          "heSha256": "c61d8860819f5d620d69317f0a6bf60cbebcca930d73c9fbd0dc155fbdc2f8e7",
+          "enSha256": "7a8194fef155944996e4db02fa378da0f138e541bd0954f0a18106b753b39682",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "נשמה נוצרה בארבעים",
+          "proposedNote": "This is a theological statement in an ancient conceptual framework, not a modern embryological claim.",
+          "heSha256": "d05195bcb9bc7daaf2679bdc9135d77b8e2049716182c2f68b0ff053da0f1dfd",
+          "enSha256": "153641ce71e2496ee19bdcbe848fc306fdb4be161dd4f32b1239f2bd6c888d81",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין מבזין אותו בפרהסיא",
+          "proposedNote": "The maxim concerns public humiliation; it should not be extended to conceal harm, prevent accountability, or discourage reporting abuse.",
+          "heSha256": "bc6a32fac83e5798464e74767930dd21e7ded2e2f60fb74f97232de805b09823",
+          "enSha256": "75d64ce09b069833caecdd6db1741da20cf40ab08177f41c93cd4bb39abb2b70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7772f930862f04fb820579e37f0be21cc7661feceab7761f3c4262ebd21e5c24",
+      "proposedDraftSha256": "3a77102874f43fd58c28340bb8c80b47d511033abc6b29182d77b81ba1d02a2b",
+      "textHash": "e59e8497",
+      "reconstructedSourceSha256": "bd732de003915e461336fb4ccf01154fada2ab5a50b31bc6d0be04f1ae7f6132",
+      "words": 393,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: Gehenna homily, disputed nickname, three bread-timing cases, daylight observation, night offerings and distinction of validity versus disqualification.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "tone-and-scope",
+          "heAnchor": "קורין אותם על שם בבליים",
+          "before": "the gluttonous Alexandrians",
+          "after": "these Alexandrian priests",
+          "heSha256": "170c8b365f046899b15a1af2d45e526437fbea728f69d8464900470570026e2a",
+          "enSha256": "442bbc598023ceb602985d54e2dd804fcac4cfc4ff795540014a47e397fb7f83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "tone-and-scope",
+          "heAnchor": "קורין אותן על שם בבליים",
+          "before": "the gluttonous Alexandrians",
+          "after": "these Alexandrian priests",
+          "heSha256": "97dde569bf9c21b0d8afaa7f003d90e66ba977bb94d8ead6b6912dab7f47c17f",
+          "enSha256": "c276d50bafc17dd0bb06109bbccca3f665f65e886ea8dbea816f019d6f9f0a74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין חייבין עליהן משום פיגול נותר וטמא",
+          "proposedNote": "The absence of liability under these specified categories does not mean eating the disqualified bread is permitted.",
+          "heSha256": "2d0e43d35a910fd331a97966f3e708ea61bb4bb33555e58af4e816406fb3f829",
+          "enSha256": "1c4f514e72566b5f639f877753b017fc45a3fcb3f6148c8be731935267e9ad2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b062b4d760de8503d4c9285f2d8e97a0c77a42c500a21070aa62b5dcd3062710",
+      "proposedDraftSha256": "8db5edc28872d26291ba3a4a835f968a843cad81f2532fd24a72de02b6d7e0e6",
+      "textHash": "29f3d6cb",
+      "reconstructedSourceSha256": "dfc84c6c05aec5aba0c1a4c9af8337d8ebc517b5c82b031266fb8c2c45ebfbea",
+      "words": 293,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs and untranslated colophon checked: premature arrangement, inclusive bread day counts, festival labor dispute, redemption before vessel sanctity.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "נאכלות אין פחות משנים ולא יותר על שלשה",
+          "before": "no less than two days and no more than three days after they were baked",
+          "after": "on the second or third day, counting the baking day itself",
+          "heSha256": "24f39333f68e288bde1f262a5f1eae628c782fdf9957a7d3103dc720a40be9c2",
+          "enSha256": "2775f5b7fbfc59bb2146861d1002948fe5f579bab59a4ffbe4cdbcb9687601ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "אין פחות מתשעה ולא יותר על אחד עשר",
+          "before": "no less than nine days and no more than eleven days after it is baked",
+          "after": "on the ninth through eleventh day, counting the baking day itself",
+          "heSha256": "5348d18c18f5de1e16babeaa679322a3fd0c3e8dad6d8a7e980e4b2665a540bd",
+          "enSha256": "3b4a425a284b371e5927b2a63ef64b2ca7b3da94be10e6a53eddee3d0cc7c846",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לדברי האומר",
+          "proposedNote": "Ravina explicitly qualifies the argument as the view prohibiting festival vow and freewill offerings, not an undifferentiated ruling.",
+          "heSha256": "84a562323dc9a211582de85b1f483a3edffdf5c0a65f749e14da5af46d12c16a",
+          "enSha256": "23bad82d54ad9d3c5a1a9389fe1df1fb721caed848916b40eabb638dd8853b29",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 100b g166–g170",
+        "source": "הדרן עלך פרק שתי הלחם",
+        "translationDraft": "We shall return to you, chapter Shtei HaLechem.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "79f515adc7af16bb2c0e026e59fed34eb8d2a38185630ff9e7bbd0365b80b70f"
+      }
+    },
+    "101a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77ef79ebdee9a96aab1b1be0c6f4840484ab0594fe15ea09f989fa5c3a03f0d5",
+      "proposedDraftSha256": "59b99978a4d3707080993ead631ecda344223bcc56f83cc86c838453647970cf",
+      "textHash": "08041426",
+      "reconstructedSourceSha256": "f1de10fafb67acdc4e90ef3ed299d08d4a5dcdd3ef545c8105ee85ca38278703",
+      "words": 350,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: permanent versus temporary blemish, wood and incense, scarce items and upkeep animals, pure redemption versions, sinner’s changing means, piggul.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לא מיתכשרי",
+          "proposedNote": "The term can express fitness or preparation for susceptibility in the context; the wood and frankincense examples differ from the vessel’s reversible impurity.",
+          "heSha256": "7ea34ae696cdbb42df2ea9bd232e48c9aefc5e1524f76b9075be32ac762f735d",
+          "enSha256": "acc815a3acd27baf02f9193f84a5706e8f0e93e01d8700446f27c564cbd3993a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אין פודין אותן אלא למזבח",
+          "proposedNote": "The baraita permits redemption only for subsequent altar use, not absolute non-redemption. Shmuel’s response retains that distinction.",
+          "heSha256": "f0419ecb95584bf593c75302bbb945d63ec2013d345d03a22ddfb8375b42f735",
+          "enSha256": "32dfe6a4fd0e740e814165c4e983a39e03d407021f618b12e1ab0f2c0755ad86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "איכא דאמרי אמר רבי אושעיא",
+          "proposedNote": "Both received reports of Oshaya survive, allowing or disallowing pure redemption before vessel consecration.",
+          "heSha256": "347ae5749bce1528b831c16ca32869dfa171beafa9f9069ef4f0b0af7e591ec2",
+          "enSha256": "f3a81b0af591f8c56e962f7ff16a55114385b2acaff71ab472e77eae8505457d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "160c0853bbece3c612b122411f2c976671f6e990f054ec0acb57d30c1abe45ee",
+      "proposedDraftSha256": "48dcd6bf12c2a780682aa1d80e8b8b501befbccaa7128cb8435b027d2a49f012",
+      "textHash": "860b42f2",
+      "reconstructedSourceSha256": "0211b5b25c2d162e550051ee1c6e13c88e251523ce842799efb7cc75592e1683",
+      "words": 401,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: prohibited substances, Rabbi Shimon’s two reasons, prior food fitness, grain consecrated while growing, two redemption versions, red heifer and availability of sprinkling.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ומודה ר׳ שמעון בבשר בחלב",
+          "proposedNote": "The stated general exclusion is qualified both by prior fitness and by Shimon’s separate permission of benefit in the case of meat cooked in milk.",
+          "heSha256": "05c2f419b8c5119e8a3d6e3e4b56969942b36f562d4d71c37b1d725c2ab23d3e",
+          "enSha256": "dd13690e41f0bbd9a789c5ba38cc615a79559af461f912d14d0de006ce091b8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "כל העומד לפדות כפדוי דמי",
+          "proposedNote": "Standing to be redeemed is stronger than mere technical redeemability; the forthcoming red-heifer versus meal-offering answer makes that difference explicit.",
+          "heSha256": "0a0252fc3e4d98a3f117cde304315ea9adf81357d53b56d523810294ec845e22",
+          "enSha256": "30705a68ba90b9deed831ea2eccfd70f688c806a53d48b824303d86f6dc6dcef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קודם שיראה לזריקה ... לאחר שיראה לזריקה",
+          "proposedNote": "The interpretation uses opportunity for blood application rather than whether the application actually took place.",
+          "heSha256": "998c425a2ac52d5e7f2659d9b3f97ec2c236f2765d3240af878ced5627abc204",
+          "enSha256": "7e0f6edcbe802eb12aa6e703f15fd8c737cd452ebd5b3d4ad248d36ab9d8dd97",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
