@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Meilah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/meilah/build-review-source.mjs, not live reader readback. Loop i=2..41, cwd adaptation, stdout-only map SHA256 b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715. Input SHA256 Hebrew 19676a143e57405bd2b099952515d0171a1f3e88f3455df4306fcef4ff2eaa6a; Davidson English 1678e79ab85120f3a472cfdb7ab376988570a4e6ec646b7134cdba6a24773727; merged Hebrew 924c9b38e36f62a3f1821e2865a1b991de08be835929d19860521d28b78fec03. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "b869518425cc462e88c125b4f9415ba3ed33987c790de55136776daedec44715",
+  "reviewed": [
+    {
+      "daf": "6a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "6b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "7b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8a",
+      "segments": 5,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "8b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9a",
+      "segments": 19,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "9b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "6a",
+      "kind": "timing",
+      "proposedIndependentCorrectionOrNote": "The surrounding contrast is collection sufficiently before sunset versus collection near sunset with no time remaining, not an assertion that collection itself occurred after sunset.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "51aa5fb6db0951e11b0faa48b3b3ac3523e1a0ddc4ed9e1bf56c22489fe3c9ae",
+      "englishWitnessSha256": "e729b7e5f79b067ab37c3994110fe4537386421d1df04bd2fd3d2dfd549e7c7d",
+      "independentCorrection": "The suggested wording distinguishes blood collected with time left to present it from blood collected so late that presentation could no longer occur."
+    },
+    {
+      "daf": "6a",
+      "kind": "timing and context",
+      "proposedIndependentCorrectionOrNote": "This is the parallel piggul case; the phrase 'left overnight' imports the earlier notar example and the decisive variable is whether there was sufficient time to sprinkle.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "f464c71601ed4ac043fbeb34674c9593b49ba1daa8d8f69ad9166935ce8b4134",
+      "englishWitnessSha256": "530865407120981c83a4bf05220dcb5a1b9dc16a8d131d1ee6b24b6f11c35381",
+      "independentCorrection": "Why not describe the distinction by sunset: whether time remained to present the blood or whether it had become too late to do so?"
+    },
+    {
+      "daf": "7b",
+      "kind": "wrong ritual object",
+      "proposedIndependentCorrectionOrNote": "Mishna 6b אימורי קדשים קלים; ordinary meat of lesser offerings remains outside misuse even after sprinkling.",
+      "status": "draft",
+      "translationIndex": 17,
+      "hebrewWitnessSha256": "60bba10422a98f7848c5218bd4e70ee0d017ef5e90a34251158bd3be7fd7bc58",
+      "englishWitnessSha256": "479c09ffff2f2bd9acc753afcb3043340bfa141067b3d29488a6fa5a1d3cf693",
+      "independentCorrection": "Akiva regards sprinkling as removing misuse from departed meat of most-sacred offerings and introducing misuse for departed altar portions of lesser offerings; ordinary lesser-offering meat is not brought into misuse."
+    },
+    {
+      "daf": "8a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN segment empty; H contains הדרן עלך קדשי קדשים, chapter closing formula; excluded from nonempty EN count.",
+      "status": "draft",
+      "rawSourceIndex": 1,
+      "hebrewRawSha256": "730b35cd54c997dcdb9d3da17364689a4df55ec574902ca4a7c9f571936071e1",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Most Sacred Offerings."
+    },
+    {
+      "daf": "9a",
+      "kind": "ritual material",
+      "proposedIndependentCorrectionOrNote": "פרט שחסרה ... excludes missing ingredients; verse states כל לבונתה, all frankincense, not edible frankincense left for priests.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "43d086e7da2847863251a3b5fa032114440276a91fcef55685db9bc9fd9a46f0",
+      "englishWitnessSha256": "c46e52a2c3a685e19de121ce23fca9e43a419444a6e9e0aa575323005bb0ecc3",
+      "independentCorrection": "The meal offering must have its required flour, oil and frankincense intact at the relevant stage. The inference is from a deficient offering, not a requirement that priests retain some frankincense."
+    },
+    {
+      "daf": "9a",
+      "kind": "location",
+      "proposedIndependentCorrectionOrNote": "עד שתצא לבית הדשן describes removal to ash place after altar burning; bird burnt offering is burned on altar.",
+      "status": "draft",
+      "translationIndex": 6,
+      "hebrewWitnessSha256": "1a8b456d3a45923450af3d4ebee6609e127ccf185a9bd38696ac017e35f5e729",
+      "englishWitnessSha256": "d8d9bdc190284b343f5868c620b1cccc2b9c39f2af4e0a785a7a0296200edfa3",
+      "independentCorrection": "Misuse of the bird burnt offering continues until its remains leave for the ash place."
+    },
+    {
+      "daf": "9a",
+      "kind": "wrong material",
+      "proposedIndependentCorrectionOrNote": "Meal offerings contain flour, oil and sometimes frankincense, not blood; ובלינה refers to overnight delay of the meal offering.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "57fe2d22ee4a26136d39f0f032406cf77dce45cf67bd5895f28667916b9341c4",
+      "englishWitnessSha256": "8e07cda5e53106c77fd3747eb4002ac4cfa1827a722cef9b666163198dc756cd",
+      "independentCorrection": "Once consecrated in a service vessel, the meal offering is susceptible to disqualification from the specified purification statuses and from being kept overnight."
+    },
+    {
+      "daf": "9a",
+      "kind": "location",
+      "proposedIndependentCorrectionOrNote": "בית הדשן here receives burnt remains, not the ordinary location of burning bird burnt offerings.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "ff89562fcf1acdcc41f7d0f06fa5aafc2e287ed8b4fd510f2c8a660db969446b",
+      "englishWitnessSha256": "5dede0cd0673fef4ad9c4f7042aaf662a4cea1cbb2703ef82effc9fedfc41f38",
+      "independentCorrection": "The mishnah imposes misuse until removal to the ash place; Rav rereads this as until the remains are ready for removal."
+    },
+    {
+      "daf": "9b",
+      "kind": "reversed inference",
+      "proposedIndependentCorrectionOrNote": "הוא הדין דאפילו אפר means ash still on altar likewise, and אפילו גחלת ... כי פקעה ... לא יחזיר explicitly excludes returning detached ember; translation says dislodged ash must be returned.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "2a5640032a74a05b530a87d8e3b46616967786544cc8b9385fb50af1985134b8",
+      "englishWitnessSha256": "22ac978db25db89c0ac2f8c8e37701980fdab15336a05a1864247c660766320a",
+      "independentCorrection": "Rabbi Yohanan answers that ash on the altar is likewise sacred; the mishna mentions an ember to teach that even one with substance is not restored if it has flown off the altar."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "8a",
+      "kind": "comparator gap",
+      "proposedIndependentCorrectionOrNote": "Raw EN segment empty; H contains הדרן עלך קדשי קדשים, chapter closing formula; excluded from nonempty EN count.",
+      "status": "draft",
+      "rawSourceIndex": 1,
+      "hebrewRawSha256": "730b35cd54c997dcdb9d3da17364689a4df55ec574902ca4a7c9f571936071e1",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, Most Sacred Offerings."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
