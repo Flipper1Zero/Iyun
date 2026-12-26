@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fad5d44430421050693e31cfcd2d28e50fd69eb7738a5af0d781f3b4c9e5ee6a",
+      "proposedDraftSha256": "1248f5dbfafc7d6562806de1ca99afe45dc5f21ed25b8f336672179a7b467d1c",
+      "textHash": "438de2db",
+      "reconstructedSourceSha256": "790f8d5bcffd0adfd7c6d9ec2a905c25f4e96ced7547a9bda4ec0da889d91491",
+      "words": 303,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: Yehuda attribution, pietists debate, three views on naziriteship, self-denial inference, substitutes and their origin.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "והקתני",
+          "before": "the mishna teaching that according to Rabbi Yehuda",
+          "after": "the previously quoted baraita teaching that according to Rabbi Yehuda",
+          "heSha256": "edc01b4b92cf9019e9d006271c2fc73e077a8aad3c608b0b2cf90eafe73b6916",
+          "enSha256": "d0cf2483e82b48068f62e20366a724f567f542dd483af15b8543bc362f5fa932",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל היושב בתענית נקרא חוטא",
+          "proposedNote": "The statement is Rabbi Elazar HaKappar’s inference about voluntary self-denial; do not universalize it into medical guidance or a ruling on obligatory fasts.",
+          "heSha256": "bc955ebc3455fea183ff317181a853059552ca32ed77517d09731eab6f8f4380",
+          "enSha256": "8120fb28367cce01bea1086d3435b6b9b40b2385adeb1fef250ee5bbdfba142e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא אמר לה׳ ולא אמר קרבן",
+          "proposedNote": "This is Resh Lakish’s explanation of the enactment and the risk of abandoning a declaration prematurely.",
+          "heSha256": "0c5fdb5efe5129c2a2114ccdbbe24390eea863076933368ece5aec881170b62d",
+          "enSha256": "071b95a7e2e58121f32e059be790aeaa5b3aa498225009d1e4472c7b4f4cc354",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "829716072b82b2b87490175186bb2a0615330614811511e787d573390c6287c4",
+      "proposedDraftSha256": "9d20f3a1f12352b2aee0d4ab48e038ce3aa9b20df66cfb7cf94940a4e3d8a86d",
+      "textHash": "ec78a5d7",
+      "reconstructedSourceSha256": "a6da061769479cc402ad8ed7a7e35a596e28accfc16cdbea94116410e9650647",
+      "words": 285,
+      "rangeCount": 23,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: word order, two school-dispute explanations, secondary substitutes, unresolved lexical questions, oath terms and prohibitory comparisons.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גזרינן כינויי כינויין משום כינויין",
+          "proposedNote": "This is the second alternative explanation of the schools’ dispute, not a definitive proof of either language-origin view.",
+          "heSha256": "a117c408bdb3bd4601935dc428b0a7d7c0d1aec9ed7d2f106b4384d6309c3278",
+          "enSha256": "6891ffc19bb90bb5f50795f386e6af4a3ce6229243a4c3bb283b4fd485c08a7d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אשיבתא ... אשקיקא ... קרינשא",
+          "proposedNote": "Shmuel rejects these particular words, not explicitly every previously proposed secondary oath substitute.",
+          "heSha256": "972f5ad4efe8d0bfd661eccd411f40e1d6b4469af72150cf615ea712b1c556b6",
+          "enSha256": "184cd2444d16d6def4cba86721235398a43955435d76781b1a0f55522528fde5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לא כשר ולא דכי טהור וטמא",
+          "proposedNote": "The pinned pure/impure sequence must be preserved; the comparative witness interprets the juxtaposed terms as not pure or impure.",
+          "heSha256": "a817f52905c2fdda2c6aaea8295318dc7a4c47cbdeaf83465acb61736c9f1154",
+          "enSha256": "0fbfafe4a0cb2079b66745cabaeddcc3c41148c5bd0d634181936be83671dabb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9fce2e10a9647ce7ebd368d60b4d06f8b687aef973f2db8c3e43f5ad7cce3fa4",
+      "proposedDraftSha256": "8fde6d7ce5cd1a3d8e047d6353e324e32fd187a287bcb649be165ffb0cc9ca73",
+      "textHash": "afc976bf",
+      "reconstructedSourceSha256": "8338fb297aec9674f1cb36c178fcc314cb7be2e5b4237f27bd3e99900a1820ac",
+      "words": 100,
+      "rangeCount": 8,
+      "oldRangeCount": 7,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: laḥullin reading, double condition, author identification, Jerusalem wording, competing traditions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "סברוה מאי לחולין",
+          "proposedNote": "This is an initial vocalization and interpretation, not the only possible reading of the vow formula.",
+          "heSha256": "cc599ec8a9c9899571ccd7d6fefe28cfa012dcf7626c157b243acba54e9a16ec",
+          "enSha256": "8d8dc3f9cabceda0e6ff0f74a3d3a41d739d77230238300a0cbfc49fd952a81f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל תנאי שאינו כתנאי בני גד ובני ראובן",
+          "proposedNote": "The cited condition supports the relevant inference rule, not a claim about all ordinary conversational implications.",
+          "heSha256": "6988fd475fff1f6a1334dac32b8eda582a5f28dcbd351c0bd01d400fd0fdf0dd",
+          "enSha256": "b1600a4e96711a846274b46bbcb90de6cf917eba1d68712eaf407592ca46d152",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תרי תנאי אליבא דרבי יהודה",
+          "proposedNote": "The two traditions disagree on Rabbi Yehuda’s teaching, rather than making Rabbi Yehuda himself state two simultaneous contradictory rules.",
+          "heSha256": "6ee8922589804a925046afc68503a42fb0a97cf47e5a80915d09aeda2927f373",
+          "enSha256": "8d51400a01ee6efd2ae45ce1eb05ae24b89c1ec28973d37734f707243e6fa0ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b54e99d9c7ca6c16a4c225875c93e7cf6b247fd0f3e4bdc37c0c0e70ebcb2595",
+      "proposedDraftSha256": "0ae4ce0bc954094b51a578601fa47ef0cacb3303669f7f69cc2f2e620f914a62",
+      "textHash": "bf2eca6c",
+      "reconstructedSourceSha256": "4387d8155f0b7bf5183f9607066bca1ba9aa98fa471ff7de1d38dcc93b495867",
+      "words": 173,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: ordinary-food formulas, rejected inference, causal reading, two reconciliations and uncertain referential status.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לקרבן לא אוכל לך רבי מאיר אוסר",
+          "proposedNote": "The offered negative reading is the premise of a difficulty, superseded by Rabbi Abba’s causal reading.",
+          "heSha256": "034fd5f33f806a434b0d61420149bbbb0686e6eec09548502e243a48a5f10c6b",
+          "enSha256": "9c6fe57536e86235863584f4e953877fd5848cd156cfd567f8362949d80e1bde",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לא חולין",
+          "proposedNote": "The pinned source has separate negative and noun; the witness has la leḥullin. Preserve the contrast of affirmative and explicitly negative wording.",
+          "heSha256": "a9d91b4815b4762f03483d78fee01084ed12af4eb4b6391d375313210643ac5d",
+          "enSha256": "a6badf45951fc3e155a0ecfe9f7b4f6dda821fa207f77127bcbea6d57f3a1ead",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בעיקרו קא מתפיס או בהיתרא קא מתפיס",
+          "proposedNote": "The case concerns a previously prohibited but currently permitted sacrificial item physically used as an ambiguous reference, not an expressly stated comparison to its permitted state.",
+          "heSha256": "ba4d45eae3cc644ea81406b3a692fc68ed38b15456f9c2cb02eb6241e4f7c77c",
+          "enSha256": "1c403df35ac5a29e6f77a43ff353cfad99d8d65fc32d087181d56e9cb246f642",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ccd74a6346d3d2582467b9e817cbb4787074560f2f10643bae71a3fb16acc2a0",
+      "proposedDraftSha256": "8f93c6a54d814a715e0801aca703965b9f6921a4ceb501ae990c75746f712ec6",
+      "textHash": "ea70c6a5",
+      "reconstructedSourceSha256": "b74ffaed0945ba5db988b693624831f34b96c026a518637b1b8e81517463aa4d",
+      "words": 143,
+      "rangeCount": 11,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: notar/piggul proof and exclusion, vow-created prohibition distinction, issar on repeated day, Shmuel’s corrected premise and Ravina proof.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נותר ופיגול לאחר זריקת דמים",
+          "proposedNote": "The argument assumes a relevant status change; Rav Huna’s burnt-offering counterexample defeats this inference as decisive proof.",
+          "heSha256": "be1b24a485d195018f570f8dff334fae196043124b106097e0601210b58b4814",
+          "enSha256": "d041cb7acf9b1d8fb50d427a5a9c7f432ecb3b1e6f505aac6a12e79c41817ba8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והוא שנדור באותו היום",
+          "proposedNote": "The key condition is prior voluntary prohibition, not that mourning or the calendar fast itself creates the new vow.",
+          "heSha256": "cdf6bf8d68340bc1c53a538895292aff70b09752885af8a29ac32023b316db37",
+          "enSha256": "b3fcb4e3cb681182d3b18bb80b14f308b8a7640a36958fc3c2fdadd8c5572faa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "שנדור ובא מאותו היום ואילך",
+          "before": "on the anniversary of his father’s death",
+          "after": "on the recurring day under discussion, continuously from the original day",
+          "heSha256": "f05f356908843bc4cac0e5c305e9ff5674b4d23b44390630388f8745d6e52175",
+          "enSha256": "8953a0c3ff6b8787ba01f5934fa08c663d07012fd2687b355d6787b5190f4b30",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e3c632b00cbbf71ab99f5a27c4d2df8232973e4d573d0f3fe05a205e85067053",
+      "proposedDraftSha256": "8443a18e0c4c4ae878a78f89c6a5793f4e99090ee90992284f914c10f43a6e2a",
+      "textHash": "4d5d877f",
+      "reconstructedSourceSha256": "7b166e4a1558ba79747972f60cd55aa938a733a2ffd59b6a85d27571ed0d6c8a",
+      "words": 144,
+      "rangeCount": 16,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: proposed bread inference, chamber alternative, kneading alternative, four versus forty, separate whole priestly portions, firstborn comparison.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לאחר זריקת דמים היא",
+          "proposedNote": "The assumed timing is explicitly contested by the kneading alternative below.",
+          "heSha256": "036a5c6b4805355df56befff29afc464a126ac624cc44b7ca9c048aa53c674c7",
+          "enSha256": "1fc4b4901c3957d1344d549cd1d2c3eeb2e0abc9e64f785a98c35d078799cdef",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והכתיב ארבעים למצווה",
+          "proposedNote": "The Gemara treats forty as the preferred number; it is not directly enumerated in the verse cited in the discussion.",
+          "heSha256": "674e1aab889d297fada2fed1b08cd7e63a7aeb728f58ca5ea0e34c6420dbd5aa",
+          "enSha256": "fa952d8cf7a0f86c423d5a3b21d79bea1b6a70ff181c7664073b0b6f80840ecb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דאפרשינהו בלישה",
+          "proposedNote": "The decisive point is early separation of each type of dough, not a requirement that finished bread be divided into pieces.",
+          "heSha256": "3b9fa65c11d292a6e38f66831f35b51612f475a6bc57023e6a4c859ff2e12293",
+          "enSha256": "5495eb50872d5fdd946e2a314fd9578a5f1f188f2cd68305f9c4e96b8bc51cb5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6ff11c23ac63dfc2e52e0839317e941effb1d04c6122232c80afb0a7aa6f1e52",
+      "proposedDraftSha256": "b01cf2950601e968ab0a5641718bf924c21d9f0ac7c01c6c0fc6101d456bc0cf",
+      "textHash": "d81ca2d4",
+      "reconstructedSourceSha256": "1f89c89e29a8e60663b06fe4e9eb665af0ce7e49f53dbe6b4a9920decf93cbe1",
+      "words": 264,
+      "rangeCount": 24,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: firstborn tanna dispute, obligatory offerings, dedication command, lexical forms, causal interpretation and separated article.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לה׳ לרבות דבר האסור",
+          "proposedNote": "The disputed inclusion is firstborn consecration here; it should not be generalized to every Torah-prohibited object.",
+          "heSha256": "cd15313c660d41e5ca7f0f7af6b12b81d43b5cf4b56384fc02f224bdf331b3f8",
+          "enSha256": "b1abaf609c2081c35078cac32c41690113e4c3347c5e4db1ac6b52bef5960c79",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמצווה להקדישו",
+          "proposedNote": "The command to declare consecration is distinguished from the automatic firstborn sanctity itself.",
+          "heSha256": "a1357f906fcabce2bb9c8e7482c484982f7e38e168841591df2cd6a2175a48ad",
+          "enSha256": "1c5aaebf5e9b4a9c91f79618193e71439f5d6ac34fada4555d781a1f9a586053",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "לא אימרא ... לאימרא",
+          "proposedNote": "The pinned negative formula differs slightly from the vocalized witness’s explicit la le’imra; both distinguish negation from an affirmative designation.",
+          "heSha256": "395e1a9bc7172ecd6c3aea4912dd0ae77d3e62d72fbe6addb0fd19a889b1bc4b",
+          "enSha256": "f57a336dda6bae439a248f28a4e03c07b9a3f98287d3223a53d2c3db0c3162c8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d001d9b3d192ae0d5ef260e7804ff95b277a016c426a5c4d7009cceea0f3e58c",
+      "proposedDraftSha256": "75dbc292ce0b156019f6bdb5f98990f00a6f1c7f84358a7b5da417f24a56c585",
+      "textHash": "f4cbdede",
+      "reconstructedSourceSha256": "aa1689601c66abf1e83899334debec3aa160a40a63ae3167d8c49856263ca659",
+      "words": 176,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: article distinction, Rabbi Meir causal formula, limb versus action, chapter closure absent in English, ineffective comparisons and rabbinic caution.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לקרבן יהא לפיכך לא אוכל לך",
+          "proposedNote": "The initial negative reading is rejected in favor of a direct causal declaration; avoid presenting both as independent rulings.",
+          "heSha256": "20bc35a6dd2665326b2920a46891f820d417bce4b263e46c18fbd573b2247769",
+          "enSha256": "758d90761534fa7ff7c531d1427b905564a8809644a0b163f6f5ed931f5834c6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "חולין שאוכל לך",
+          "before": "Although none of these items may be eaten, they are forbidden by Torah law",
+          "after": "Ordinary food is permitted; the remaining comparison objects are prohibited independently of vows in the relevant context",
+          "heSha256": "798e0f90f69c9bd5eb795f89bd1dee7b1f5cddfffb04ed37b9f788e2414408e3",
+          "enSha256": "d59b1e9d1753cf1097f5711e82ce8039a5b936f8ba1a1f00faa7488bde0cf559",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פותחין לו פתח ממקום אחר",
+          "proposedNote": "The historical discussion distinguishes the absence of a Torah-law vow from a rabbinic dissolution process; this is not individualized legal guidance.",
+          "heSha256": "c267172c17349276505b372524e66405132f279df3d01700bcfddf42a4564603",
+          "enSha256": "d3640fa9ec1658eeac30829873719c95791448f5fbf0bfe84eaeee8ef697b757",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 13b g112–g115",
+        "source": "הדרן עלך כל כנויי",
+        "translationDraft": "We shall return to you, chapter All Substitutes.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "3397044ce66bd15882abf8a72c8db20f6bd81a9345954ab4f1374bea6660ddbf"
+      }
+    }
+  }
+}
