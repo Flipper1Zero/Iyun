@@ -1,0 +1,367 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "38a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cacec344e85485f3eab79c19b5ac88f330131463d9abf0637b543729d2942e41",
+      "proposedDraftSha256": "83f0ed26786fc1e20f9b9bf662362175e2f9abe8ab99f4534773cb4c7ca62e50",
+      "textHash": "75222fc6",
+      "reconstructedSourceSha256": "2b9d0b63100d745387a923c733f22ec6868f918fbebdde2d317fdffa08125985",
+      "words": 379,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Reviewed all 21 aligned segments and 25 discourse ranges, including clearance analogy, rabbinic impurity exception, sack/midras distinction, failed drill explanation and final coin distinction.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The comparison concerns rabbinic liquid impurity; an outside-only contact does not render the inside impure, not a blanket claim that wooden vessels cannot acquire exterior impurity.",
+          "heSha256": "9b91d474010034bdd0068d9ae98834f70c87d1a1d81f63f7492370bf67158adc",
+          "enSha256": "22509d5bd7c893c6e3b51878811f88190641a23b19513310fb92b1ca91df9725",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "category": "implicit-reference",
+          "status": "note-not-correction",
+          "proposedNote": "The idiom refers to the canonical Eduyyot list of exceptions to the usual relative stringency of Beit Shammai.",
+          "heSha256": "aaaba751397076c3f1d56e9966a7ce58c3a81b83d3ddb314e715f8f9d5711013",
+          "enSha256": "ba0eef6e0dc64b875b7aa83aa21c042d9df46ab8bcef68e63b747a79bc9ac0e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "38b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "981b9fa74ec2b18604351e8fa061118bcecb0e34fed6b7ae3bcb1415b0086d6c",
+      "proposedDraftSha256": "0bb85cd3a90cbdbfd12b7f437b1620d00e1444b22a5329b0c1e386c2ff19c740",
+      "textHash": "b67b7221",
+      "reconstructedSourceSha256": "0565b96c1214fa8252e75d1b1d6ef22b27649fcefb61db1a01f1009ad1ed3a52",
+      "words": 461,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 19 aligned segments and 29 ranges; resolved color/location, teacher rulings, attributed views, emended mishna and rebutted seasonal inference.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "rejected-distinction",
+          "status": "draft-correction",
+          "proposedNote": "Both final cases are in the black eye region, differing in the color of the lesion rather than the region of the eye.",
+          "heSha256": "1748930b46743f0755ce99fc5fc98fb61a57a87b06e66e2173aca50565dd6c5f",
+          "enSha256": "0210b23ffc6c567e0b6128e2fa8bb402d439bd3c63e41daa5803f9d0dbec45b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "elliptical-mishna",
+          "status": "note-not-correction",
+          "proposedNote": "The transmitted wording is incomplete; the Gemara explicitly restores the distinction on this page. This is historical textual classification, not veterinary instruction.",
+          "heSha256": "0fda934d46f8d18ffccc5795540d9fce90a28bd7bb703166c04b492c2cd2ef64",
+          "enSha256": "97c468a4d41e0960d56074fc6c04b490bbafdf0fb983c189bcb7fd9fc21ee3d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "39a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fc5601a69409601d943b417c825b4e1a605bc9f30a80338ac855be6d6f929cc7",
+      "proposedDraftSha256": "c386c70cfb7db8e7514d8ad06b3e2256de1f412c5b1287ecad397d8eff8933dd",
+      "textHash": "683c5457",
+      "reconstructedSourceSha256": "96821d4ac5aa95fe81e908f5b7ca563aa532865f79a2a59786929d38bbaeb0e9",
+      "words": 477,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 23 aligned segments and 37 ranges; tracked all unresolved inquiries, retroactivity, three gum opinions, internal organ and redemption distinctions, rejected kidney reconciliation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "equal-intervals",
+          "status": "draft-correction",
+          "proposedNote": "The three checks must be evenly spaced within the prescribed period.",
+          "heSha256": "116caeecd3adfdb0939fb3d504caff94bdf61de4a843ea5883e959c13209a13e",
+          "enSha256": "248d2a7144c868aa036490e36fa4fdd4b76ade7eebfda0d07f00dc29e54867e6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The same kidney formula appears in multiple sacrificial verses; preserve pinned citation tag and mark comparative reference rather than silently replacing it.",
+          "heSha256": "b90f13a814c4f316e47d343d8da02e596afde7f49578c472ff588913831d25a8",
+          "enSha256": "5c0dd8561e980e81954b42b796d1c0239079df2b9707195e0a48a337b98a2527",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "category": "historical-premise",
+          "status": "note-not-correction",
+          "proposedNote": "The congenital-anatomy assumptions are positions in the historical argument, not modern zoological claims.",
+          "heSha256": "43023d9d830b58af157785a99becaf26d768308c9efb3d0e4b6a988800603e5d",
+          "enSha256": "a2c3d6f94401db88d1dd6040cc7b58218fb5f8be85460fdb40c7bede1ec2c307",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "39b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5eee2bff9cc3b1ceea5d2bddb3b4b072b9ff69d5ad8d061aae1e0c05180eaf59",
+      "proposedDraftSha256": "cf72df6d5d0e29ed19a45aeaf015386957d6c207dc8a8d3b16395327a6125c26",
+      "textHash": "78df675e",
+      "reconstructedSourceSha256": "0c5d9a06b1e938b39d01dde238b878f576903f48a4c299c968d54b043b7d5f23",
+      "words": 373,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 16 aligned segments and 21 ranges; blood collection boundary, age requirement, exposed defect debate, tail terms, and fringe measure.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The comparative reference is Leviticus 4:5 while the pinned range tag is 16:14; preserve the source tag and flag the difference rather than asserting identical verse wording.",
+          "heSha256": "9409a4ea5863984b312fd09bd508a915600eb46b96774aaa46c470cb8c27bb2f",
+          "enSha256": "6fb9eefc1ce57457febb17babcff60579c7ec6281ab114e622f4cd2c27327907",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-legal-classification",
+          "status": "note-not-correction",
+          "proposedNote": "Use nonprocedural legal descriptions of the three positions, explicitly historical; do not reproduce methods of inflicting injury.",
+          "heSha256": "625946eba5af653349766b66b7bd0c45d40435eca24bbe1b7e17cd0697898fae",
+          "enSha256": "c3129379d2d2c91cb168d7cceab6eb6359da0d9094e1eedc71146f4b8c20fe04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "historical-anecdote",
+          "status": "note-not-correction",
+          "proposedNote": "The story is introduced as a report about recovery, not a modern claim about regeneration.",
+          "heSha256": "9b76866f5efd2f558abb816d5c0fa08db4075339adf2ce67065533baf740c457",
+          "enSha256": "2b1372ba46e31bf6b157caae89a777af69099f758cee32d65500c7413148baa8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "40a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1430967879ac65ac7da3738cc88375c1ce036313a7aab843bb776441fc6dc320",
+      "proposedDraftSha256": "c4ad9735ce0c4ce4b2eebfa804c44f04357613f9da3fe9b89a43e5b73240e3df",
+      "textHash": "4abc5e84",
+      "reconstructedSourceSha256": "e85736b454f8e162a49d287d23f5b73606f2875e75151e4b3fabc2e7fd49ef2b",
+      "words": 575,
+      "rangeCount": 58,
+      "oldRangeCount": 58,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 24 aligned segments and 58 ranges, including rods, corrected mishna, rejected carcass and tereifa formulations, limb/hoof distinctions, Ila's list and lower-jaw consensus.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "historical-examination",
+          "status": "note-not-correction",
+          "proposedNote": "Summarize Rabbi Akiva's historical examination without procedural animal handling details; preserve the disagreement over certainty and the later finding.",
+          "heSha256": "3b1b5403c9851bf8745fa5663752a909593d816b21bfef729d90bf946049fb82",
+          "enSha256": "9dd152639888ba63805c244f038daf489855593a21ce969b7b80db6681cb4744",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "emended-mishna",
+          "status": "draft-correction",
+          "proposedNote": "The Gemara's supplemented reading distinguishes two testicles in one sac or one testicle in two sacs, rather than repeating the literal no-testicles case.",
+          "heSha256": "0f81c52357f910fce32ff2a9e59665ed97a540fb89b7d7bd901651be9bb961cd",
+          "enSha256": "8889a96f734d9e10820db430716f433b95e06bc906fc079c88cabf70877d8c56",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "region-scope",
+          "status": "note-not-correction",
+          "proposedNote": "The eye-region distinction resolves the textual inconsistency; do not turn these historical anatomical comparisons into modern medical guidance.",
+          "heSha256": "1faa1a4aa4bdd74390501f30709fa1fd07ef3d52396f470d8818c148d44c2c6a",
+          "enSha256": "a3f6be457445819decc3c7940d9a9af815966153ec9dbffa2094d48b727d5140",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "40b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b58e09bbd197bd9fcc97026cd7c6747d5ad54b9ae59d0c6495587593f0c65e1e",
+      "proposedDraftSha256": "a5ee45fc8817201d19bd4b13555c98943053e7a677d55c159c4ec23931644aee",
+      "textHash": "1dafd802",
+      "reconstructedSourceSha256": "dd4af8c6e3b0e09dacb142b1542cebf7419866e653f7139dc296d3cb4623b510",
+      "words": 414,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 18 aligned segments and 38 ranges, exact source distinguishes provisional and final wart discussion; compared cartilage terminology and refuted joint-count opinion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "conflicting-cartilage-gloss",
+          "status": "draft-correction",
+          "proposedNote": "Read the mishna in conjunction with the next baraita: the latter expressly assigns blemish to one cartilage and not two. The comparative gloss 'its own cartilage' is misleading; avoid reconciling it by altering the Hebrew.",
+          "heSha256": "edc5c689d8f9033f874b48b60eaa03fb5cb28c0c3ef7f803c6a32160f7c67bb4",
+          "enSha256": "8b8e4847399bb6bb6e8388ecb1e4db920e70cbc184dcf8951ea6ba9104fc9860",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "source-scope",
+          "status": "draft-correction",
+          "proposedNote": "The wording assigns the biblical case to a bony wart, and the mishnayot to non-bony warts, distinguishing eye from body provisionally. The comparative assignment of the present mishna to the bony case conflicts with that wording.",
+          "heSha256": "b13d2b45435d68c92e1408a4f2d47baa5ae324ea352f0dd8f5fdc22d86727ffc",
+          "enSha256": "f6d487617f5428838e97a0a99a988f8040fec540d9bc9e126ef327121e295e80",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "three-way-classification",
+          "status": "draft-correction",
+          "proposedNote": "A pupil wart is the full blemish; in the white a hairy wart disqualifies from sacrifice but does not permit outside slaughter, and one without hair is not disqualifying.",
+          "heSha256": "601777be09e1028c6246269543a42754e2cd1a13b65688483c577bb28793a489",
+          "enSha256": "d1673269f9cc8ebac50a2b5be953413b6674392fd51b671536b0ba9a61cd15a2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "41a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e77f88ab1d3f1279113333047b80667845fcc91f44271cb333ad3da9379bcc4",
+      "proposedDraftSha256": "06c5b321d4d9b8b57cddac995a867add27acdfbf61e3a220daed6e34d449666b",
+      "textHash": "433a7815",
+      "reconstructedSourceSha256": "185a0b0f1b6cca70c39859f8a63471ea04e079c067d285cf33e5f60e1169b6c0",
+      "words": 512,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read all 23 aligned segments and 31 ranges; confirms full vs temporary defects, distinct skin categories, independent scriptural exclusions and source variant; historical classifications not present-day advice.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "category": "attribution-source-variant",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned source has Rabbi Shimon in the mishna; merged vocalized Hebrew has Rabbi Yishmael, while comparative English has Rabbi Shimon. The ensuing source names Rabbi Yishmael. Preserve this variant, do not harmonize silently.",
+          "heSha256": "62275c31ae8e917aceb647dc71ea24ccfe7172e7945c1e1b6a9e0368b74756cb",
+          "enSha256": "13ab78b529796faa5fed88cbe794abc8d51bdcc5c07be9b15ffc895029f89191",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned reference tag is Lev 1:2 but the quoted three terms occur in Lev 1:10; flag citation discrepancy.",
+          "heSha256": "fd97ef48c4d5c944420a3ee7cc6a009bdba509434def10360ddc7edd88a1184d",
+          "enSha256": "a42bac191128ba0822d07f0c94ecaf09274073bd2096793f89d5508eaee32354",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "category": "citation-metadata",
+          "status": "note-not-correction",
+          "proposedNote": "Pinned verse tag is Lev 13:25, contextual witness gives 13:30 for a similar phrase; preserve exact source not silent normalization.",
+          "heSha256": "b7c4976bad4c11cb22421df0ab4f5304a0786d886d28252b29e89338b1d416a6",
+          "enSha256": "38f2e5452350d24e3463650c4e3fb06247552187779108a3dc7d0ce9d1f898d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "41b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3302dc7c4d943b1320e587a3fa9dfadd58175333bc94cbf8ae0e93d56690c3e8",
+      "proposedDraftSha256": "4c682638f47b5fc5549ff74e98e635b18de2163cf76da56675e4fe4dc638d2d5",
+      "textHash": "a76fd3c7",
+      "reconstructedSourceSha256": "fa22f95a72aca3a687e0459d258916344e803c4213400cca4daca98e440acaf2",
+      "words": 166,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "Read 10 aligned segments and 13 ranges; verified unresolved certainty dilemma, distinctions in liability and priestly entitlement, rejected proofs, and transition to valuations.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "doubtful-status",
+          "status": "draft-correction",
+          "proposedNote": "Doubt removes lashes and the enforceable priestly claim, not the underlying prohibition of shearing or labor.",
+          "heSha256": "f1b4efc334a2a53c72f2e40929a6df58779f66e02d1ac30b9b0726a80494844b",
+          "enSha256": "67102593711a32679f2ddbba849e5d0d555127fe77077d3fa288d1fa9f39d75a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "proof-result",
+          "status": "draft-correction",
+          "proposedNote": "The second proof fails after the two firstborn expressions are identified; Rabbi Yishmael's certainty remains unresolved on this side.",
+          "heSha256": "6539b90d452bb8e524abdfb2da9b683b94e823432adffd0b087fa04bdd6dee4e",
+          "enSha256": "5742240f619414b00a25456a82d41c663b61db2ee41aa6c4c29e94a774ca422b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
