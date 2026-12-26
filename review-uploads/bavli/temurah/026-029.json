@@ -1,6 +1,7 @@
 {
   "dapim": {
     "26a": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
           "cat": "statement",
@@ -10,19 +11,19 @@
         },
         {
           "cat": "statement",
-          "en": "Likewise, if the first designation is conditional on the second, the animal is consecrated as both a burnt and a peace offering.",
+          "en": "If the speaker expressly makes the first designation contingent on the second taking effect, both sanctities attach; this does not mean that one animal can actually be offered as two sacrifices.",
           "end": "g27",
           "start": "g20"
         },
         {
           "cat": "statement",
-          "en": "The dispute is about wording: Rabbi Meir holds only the first designation takes effect, while Rabbi Yosei holds he intended both.",
+          "en": "The Mishnah's repeated substitute formula is disputed. Rabbi Meir treats the repetition of the designation word as sequencing the two acts, letting only the first take effect.",
           "end": "g59",
           "start": "g28"
         },
         {
           "cat": "statement",
-          "en": "Rabbi Yosei reads both as intended from the outset. The speaker avoids the combined wording lest it sound like a divided sanctity that cannot be offered; despite his intent to make both apply fully, the resulting sanctities are divided.",
+          "en": "Rabbi Yosei interprets the repeated words as expressing initial intent for both designations. The speaker feared that abbreviated wording would imply a divided sanctity and an animal unfit for offering; the combined sanctities do attach.",
           "end": "g73",
           "start": "g60"
         },
@@ -58,13 +59,13 @@
         },
         {
           "cat": "question",
-          "en": "Asks whose view Rabbi Meir concedes in the case where both designations are agreed, noting this seems obvious.",
+          "en": "Who is conceding in the reverse-order case? Rabbi Meir concedes to Rabbi Yosei that it dies. Why state what seems obvious under the first-expression principle?",
           "end": "g152",
           "start": "g150"
         },
         {
           "cat": "answer",
-          "en": "The baraita is needed to show Rabbi Meir's reason is the first-designation principle, not the mixing of sin offering sanctity.",
+          "en": "The reverse-order clause rules out a different rationale: that an animal with mixed sin-offering sanctity could be sacrificed. If that were Rabbi Meir's reason, reversing the order would not prevent sacrifice.",
           "end": "g185",
           "start": "g153"
         },
@@ -82,7 +83,7 @@
         },
         {
           "cat": "answer",
-          "en": "The substitute is also not sacrificed, since the animal's sanctity is deferred from the altar, and its substitute takes that deferred sanctity.",
+          "en": "The novelty concerns the substitute. The original cannot be offered because its mixed sanctity is disqualified from the altar; a substitute deriving its status from that disqualified sanctity is likewise not offered.",
           "end": "g238",
           "start": "g207"
         },
@@ -93,276 +94,321 @@
           "start": "g239"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "e9a4bbff",
-      "version": 2
+      "version": 3
     },
     "26b": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Its substitute is likewise not offered. Three inferences: value-based sanctity can be rejected; living animals can be rejected; rejection from the outset is also permanent. The displayed Hebrew parenthetical has ‘blemished animals’; aligned English and the live partnership case read living animals.",
+          "en": "The substitute shares the original animal's disposition. The inference is threefold: value-based sanctity can be subject to rejection; the parenthetical reading 'blemished animals' is preserved, while the contextual comparison reads living animals; initial disqualification counts as rejection.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Abaye: all agree that an animal half burnt offering and half animal tithe is sacrificed entirely as a burnt offering.",
           "end": "g32",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Unresolved dilemma: half substitute and half animal tithe without their usual procedures. Substitution extends across offerings, while tithe can sanctify the ninth and eleventh if mistakenly called tenth.",
           "end": "g54",
           "start": "g33"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "The Mishna’s ‘in place of,’ ‘substitute for,’ and ‘exchange for’ formulas make a substitute; ‘desacralized onto’ is not substitution.",
           "end": "g73",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Mishna: a blemished consecrated animal desacralized and its sanctity transferred is non-sacred by Torah law, with an appraisal required by rabbinic law.",
+          "en": "The Mishnah states that a blemished sacred animal becomes ordinary property by redemption, with valuation or payment still required. Whether this payment is Torah-level or rabbinic is disputed on 27a.",
           "end": "g83",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Asks whether the phrase in place of is a term that transfers substitution sanctity.",
           "end": "g88",
           "start": "g84"
         },
         {
+          "arg": "a2",
           "cat": "attack",
           "en": "A baraita: for Temple maintenance animals, exchange and substitute terms are ineffective, so the statement has no effect.",
           "end": "g100",
           "start": "g89"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "The same baraita continues: in place of and desacralization terms do take effect for Temple maintenance animals.",
           "end": "g107",
           "start": "g101"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "The exchange and substitute formulas cannot redeem maintenance property; why can ‘in place of’ work there if it creates a substitute here? Abaye says it can express either substitution or redemption, with verses following.",
+          "en": "If taḥat necessarily denotes substitution, why does it work for treasury property unlike the other substitution formulas? Abaye distinguishes its two meanings, with scriptural illustrations continuing overleaf.",
           "end": "g131",
           "start": "g108"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "95009a08",
-      "version": 2
+      "version": 4
     },
     "27a": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The leprous spot staying in place illustrates retained sanctity plus substitution; gold replacing brass illustrates actual transfer by redemption.",
+          "en": "The Torah's white-mark passage uses taḥat for remaining in place, illustrating why substitution retains the original status. Isaiah's replacement of bronze with gold illustrates actual exchange, appropriate to redemption.",
           "end": "g15",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Taḥat means substitution for altar animals and desacralization for Temple maintenance animals, depending on context.",
           "end": "g34",
           "start": "g16"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rava: even for altar animals, taḥat can mean desacralization, such as a blemished consecrated animal placed beside a non-sacred one.",
           "end": "g49",
           "start": "g35"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Ashi: his hand on the sacred animal means redemption, rendering it non-sacred; hand on the non-sacred animal means substitution, making it sacred.",
           "end": "g70",
           "start": "g50"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Abaye asks: with no hand placement, are the two unblemished non-sacred animals substitutes for the two blemished sacred animals, incurring two sets of lashes, or does the declaration redeem both with none?",
           "end": "g107",
           "start": "g71"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Extends the dilemma to mixed blemished and unblemished pairs, asking which pairing the owner intended.",
           "end": "g141",
           "start": "g108"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Explains the dilemma: is he liable for one or both pairings, given the principle that one does not transgress when a permitted option exists.",
+          "en": "Like-with-like pairing gives one forbidden substitution and one permissible redemption. Cross-pairing could mean two forbidden substitutions, yielding two liabilities. Which intention is presumed?",
           "end": "g169",
           "start": "g142"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Assume a person chooses the permitted redemption for the blemished pairing and does not incur lashes for that pairing; this conditional premise leads to the three-pair dilemma.",
+          "en": "Conditionally assume the speaker chooses redemption when possible, so there is no liability for the blemished pairing; it does not remove the certain substitution liability for the unblemished sacred animal.",
           "end": "g183",
           "start": "g170"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "A new dilemma with three sacred and three non-sacred animals, one blemished sacred, asking whether substitution applies to all pairings.",
           "end": "g203",
           "start": "g184"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Explains the three-animal dilemma, considering whether the owner intended substitution for the blemished animal too.",
           "end": "g230",
           "start": "g204"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "If one provisionally assumes two forbidden pairings do not yet establish him as a habitual offender, one may still favor redemption for the third pairing.",
           "end": "g246",
           "start": "g231"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Ashi's dilemma: four sacred animals, one blemished, and four unblemished non-sacred animals, asking about liability.",
           "end": "g269",
           "start": "g247"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "First horn only: once three definite substitutions establish habitual violation, perhaps all four pairings incur lashes.",
           "end": "g279",
           "start": "g270"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Other horn: even someone established through three substitutions may choose permitted redemption for the fourth. The dilemmas are left unresolved.",
           "end": "g295",
           "start": "g280"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Mishna: a blemished consecrated animal desacralized and its sanctity transferred to a non-sacred animal is non-sacred, with an appraisal required by rabbinic law.",
+          "en": "The Mishnah says the blemished sacred item loses its sanctity through redemption and valuation is required; the following dispute explains the level of that requirement.",
           "end": "g303",
           "start": "g296"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yoḥanan: the desacralization is by Torah law and the appraisal by rabbinic law; Reish Lakish says the appraisal is also by Torah law.",
           "end": "g321",
           "start": "g304"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks what case the dispute concerns: a sixth-part exploitation difference, which would make Reish Lakish's view a question.",
+          "en": "Is their dispute over the ordinary ona'ah threshold, conventionally a one-sixth disparity? That reading is challenged by the Mishnah's exemption of consecrated property.",
           "end": "g335",
           "start": "g322"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "A mishna lists consecrated property as exempt from exploitation, so Reish Lakish's Torah-law appraisal cannot apply to it.",
+          "en": "The cited Mishnah excludes enslaved persons, documents, land, and consecrated assets from ordinary ona'ah rules. This challenges the proposed Torah valuation requirement, but the exemption's interpretation is revisited on 27b.",
           "end": "g346",
           "start": "g336"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Proposes that the dispute concerns nullification of a transaction with a difference greater than a sixth, asking whether Rabbi Yoḥanan would require rabbinic appraisal.",
           "end": "g357",
           "start": "g347"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "f1ac8f09",
-      "version": 2
+      "version": 4
     },
     "27b": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Both report Rabbi Yoḥanan as distinguishing one-sixth exploitation from larger nullification, but Rabbi Yirmeya applies this to non-sacred land and Rabbi Yona to consecrated property. Reversing Rabbi Yoḥanan and Reish Lakish would suit Rabbi Yona; the Gemara challenges whether it suits Rabbi Yirmeya.",
+          "en": "Two reports in Rabbi Yoḥanan's name distinguish ordinary ona'ah from transaction invalidation at a larger disparity. Rabbi Yirmeya applies this to ordinary land, Rabbi Yona to sacred property. A proposed resolution reverses the attribution of the valuation positions; it is tested immediately.",
           "end": "g34",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rabbi Yirmeya excludes consecrated property from nullification, so he cannot reverse into assigning Torah-law payment to Rabbi Yoḥanan.",
           "end": "g46",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rabbi Yirmeya replies: do not reverse the attributions; Rabbi Yoḥanan holds rabbinic law, consistent with his view on consecrated property.",
           "end": "g51",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Suggests the dispute concerns Shmuel's ruling on desacralizing a hundred-dinar consecrated item with a peruta.",
+          "en": "Is their disagreement whether Shmuel's rule stands: sacred property worth a maneh can be redeemed onto a peruta? The suggestion assigns rejection of this rule to Rabbi Yona and acceptance to Rabbi Yirmeya.",
           "end": "g75",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Both Sages follow Shmuel; they differ on whether his ruling applies only after the fact or also ab initio.",
           "end": "g99",
           "start": "g76"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Alternatively keep the attributions for a one-sixth difference. Rav Ḥisda reads ‘no exploitation’ as outside ordinary rules: even a smaller disparity is recoverable, supporting Reish Lakish’s Torah-law valuation.",
+          "en": "An alternative leaves the attributions unreversed and returns to ordinary ona'ah. Rav Ḥisda interprets the exemption as outside the normal threshold altogether, allowing recovery of even a smaller shortfall. This addresses the earlier objection to Reish Lakish.",
           "end": "g127",
           "start": "g100"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Ulla: the Sages required payment of the disparity only when two assessors were replaced by three, not when three already assessed the item.",
           "end": "g142",
           "start": "g128"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Objects with Rav Safra: a hundred witnesses are not like two for assessments, so the majority should govern.",
+          "en": "Rav Safra distinguishes testimony, where a hundred witnesses have the same standing as two, from assessments, where the greater number of opinions decides. This challenges Ulla's disregard of the later larger group.",
           "end": "g160",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "The further challenge cites treasury advantage with three assessors against three. Ulla nevertheless treats the supplementary appraisal as rabbinic and applies the Sages’ leniency.",
+          "en": "A further challenge invokes the Temple treasury's advantage even when both appraisals use three assessors. The answer is that Ulla regards the supplementary payment as rabbinic and accepts a leniency in its enforcement.",
           "end": "g182",
           "start": "g161"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "An unspecified ‘in place of a burnt/sin offering’ does nothing. ‘This burnt/sin offering’, or one I have at home if it exists, is effective.",
           "end": "g209",
           "start": "g183"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Designating a non-kosher or blemished animal ‘as a burnt offering’ is ineffective. Designating it ‘for a burnt offering’ has it sold to fund the offering.",
           "end": "g229",
           "start": "g210"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rav Yehuda, citing Rav: the mishna is not like Rabbi Meir, since a person does not utter a statement for naught.",
+          "en": "Rav Yehuda reports Rav: Rabbi Meir would not regard the unspecified formula as meaningless, since he presumes a person speaks purposefully and could mean a particular offering in his possession.",
           "end": "g246",
           "start": "g230"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The wording ‘for a burnt offering’ lets a non-kosher or already blemished animal be sold as is, but implies a female designated for a male-only burnt or guilt offering needs a blemish first.",
           "end": "g271",
           "start": "g247"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rav Yehuda, citing Rav: the mishna is not like Rabbi Shimon, who holds a female designated for a guilt offering is sold without blemish.",
           "end": "g284",
@@ -375,198 +421,229 @@
           "start": "g285"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "bd0f3de1",
-      "version": 2
+      "version": 4
     },
     "28a": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Mishna states that altar-prohibited animals prohibit any mixture regardless of ratio, and lists examples",
+          "en": "Animals disqualified from altar service prevent the whole mixture from being used for sacrifice, regardless of proportion. The list includes animals involved in prohibited sexual acts, set aside for or used in idolatry, given as a prohibited fee or dog's price, crossbred animals, tereifot, and those born through the abdominal wall.",
           "end": "m15",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Defines the set-aside animal: its body is prohibited, but its adornments may be sold for permitted use",
+          "en": "A set-aside animal is designated for idolatry. The animal itself is disqualified from sacrifice, but ornaments upon it are permitted.",
           "end": "m25",
           "start": "m16"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "A worshipped animal is itself unsuitable for the altar, and its adornments also cannot fund an offering.",
           "end": "m34",
           "start": "m26"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Both the set-aside and the worshipped animal are permitted for eating",
           "end": "m38",
           "start": "m35"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Gemara restates the Mishna: such mixtures are not nullified by a majority",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites a Zevachim mishna in which mixtures with a forbidden-benefit animal are not nullified",
           "end": "g20",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what the word even is meant to teach in that Mishna",
           "end": "g24",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Read the Zevachim mishna as one prohibited animal among even ten thousand permitted animals, not the reverse.",
           "end": "g36",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Explains that the Mishna needed to restate the rule",
           "end": "g38",
           "start": "g37"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "The Gemara explains the need for repetition: Zevachim’s initial cases forbid benefit; one might have thought a merely altar-disqualified animal is nullified by a majority.",
+          "en": "The novelty is that disqualification from altar use alone, even absent a general benefit prohibition, prevents nullification by majority.",
           "end": "g51",
           "start": "g39"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Replies that the Mishna does teach the stricter rule",
           "end": "g52",
           "start": "g52"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Cites another Mishna on mixed rovea and nirbaʿ animals sold for their value",
           "end": "g69",
           "start": "g53"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Kahana reports that he taught this ruling before Rav Shimi bar Ashi",
           "end": "g79",
           "start": "g70"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Shimi distinguishes mixture before consecration here from mixture after consecration in Zevachim; both rulings are needed.",
           "end": "g87",
           "start": "g80"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains why the sacrifice ruling is needed: such animals are disdained, otherwise chullin would be nullified",
           "end": "g97",
           "start": "g88"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites the Mishna on chullin mixtures that prohibit in any amount, including animals slaughtered in the Temple",
           "end": "g131",
           "start": "g98"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "If taught only in Avoda Zara, one might restrict non-nullification to items prohibited for benefit, unlike this altar-only prohibition.",
           "end": "g145",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "If taught only here, one might restrict non-nullification to offerings rendered repulsive to the altar but allow majority nullification for ordinary use.",
           "end": "g158",
           "start": "g146"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks how we know rovea and nirbaʿ animals are forbidden for the altar",
           "end": "g161",
           "start": "g159"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the verse from the animal in Leviticus to exclude rovea and nirbaʿ from offering",
           "end": "g172",
           "start": "g162"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks why the verse is needed, since the rule seems to follow by logic",
           "end": "g176",
           "start": "g173"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Builds an a fortiori argument from a blemished animal to rovea and nirbaʿ",
           "end": "g196",
           "start": "g177"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Counters with an a fortiori from plowing with an ox or donkey, which is permitted for the altar",
+          "en": "The counterexample is an ox used in forbidden plowing together with a donkey: wrongdoing involving the animal does not by itself render it altar-disqualified.",
           "end": "g206",
           "start": "g197"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Distinguishes plowing from rovea, since rovea is liable to death, so the argument stands",
+          "en": "The plowing prohibition carries no capital liability, unlike the cited sexual offenses in a duly witnessed capital case. This distinction initially preserves the analogy.",
           "end": "g218",
           "start": "g207"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The initial reasoning works where two witnesses make this a capital case; the verse is still needed for one witness or the owners’ admission.",
           "end": "g240",
           "start": "g219"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rabbi Shimon argues that two witnesses do not bar an ordinary person from eating a blemished animal, yet one qualified witness bars its sacrifice. For these animals, two witnesses even bar eating, so surely one witness bars sacrifice.",
           "end": "g273",
           "start": "g241"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The verse from the animal is needed to exclude rovea and nirbaʿ, so logic alone is insufficient",
+          "en": "The verse excludes both categories of animals. Rabbi Shimon's argument appeared sufficient, so the Gemara asks why the Rabbis still require the verse.",
           "end": "g279",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks whether the rule could follow by reasoning anyway",
           "end": "g282",
           "start": "g280"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "For the Rabbis this inference fails; their counterexample continues on 28b.",
           "end": "g284",
           "start": "g283"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "2cad13b4",
-      "version": 2
+      "version": 4
     },
     "28b": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "Rav Ashi says the a fortiori argument has a refutation from the outset",
+          "cat": "answer",
+          "en": "Rav Ashi supplies the Rabbis' answer: the analogy fails from its basic source case, since a physical blemish itself supplies a relevant distinction.",
           "end": "g8",
           "start": "g0"
         },
@@ -602,7 +679,7 @@
         },
         {
           "cat": "proof",
-          "en": "Argues the reverse a fortiori: forbidden hire has a permitted covering, so the worshipped animal's covering is permitted",
+          "en": "A reverse argument would permit the coating of a worshipped living animal: a prohibited fee or dog's price is itself disqualified yet its coating is allowed; the worshipped animal might otherwise be permitted.",
           "end": "g73",
           "start": "g62"
         },
@@ -649,138 +726,161 @@
           "start": "g146"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Could ‘from the animal’ instead exclude worshipped animals and ‘from the herd’ exclude those involved in sexual acts?",
           "end": "g170",
           "start": "g159"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Notes the verse on sexual intercourse with an animal says it is put to death, a context about animals",
           "end": "g186",
           "start": "g171"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites Psalm 106 on the cattle, linking cattle to the image of a grass-eating ox",
           "end": "g199",
           "start": "g187"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "The aligned English reads Leviticus 1:2: ‘from the flock’ excludes the set-aside, and ‘or’ in that clause excludes the goring ox. Displayed Hebrew repeats ‘from the flock’ and tags Leviticus 5:6; keep the textual difference visible.",
+          "en": "The baraita derives the set-aside animal and the goring animal from the flock language. The pinned text repeats מן הצאן and cites Leviticus 5:6; the comparator reads מן הצאן and the extra conjunction in Leviticus 1:2, a witness discrepancy.",
           "end": "g212",
           "start": "g200"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "R Shimon asks why both rovea and goring are mentioned if each implies the other",
           "end": "g225",
           "start": "g213"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Explains that rovea and goring each need separate mention because they differ in key respects",
+          "en": "Rabbi Shimon needs both exclusions: a sexual-act disqualification treats coercion like willing action for these purposes, while forced goring differs. The owner of a goring animal may owe ransom, unlike the owner in the first case.",
           "end": "g258",
           "start": "g226"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Introduces a baraita on rovea and nirbaʿ that the Tanna derives from this verse",
           "end": "g264",
           "start": "g259"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Quotes the baraita: such animals have a blemish preceding their consecration, and the verse says their blemish is in them",
+          "en": "The baraita likens animals disqualified by the stated acts to offerings whose temporary blemish predates consecration; they still need a permanent blemish for redemption.",
           "end": "g284",
           "start": "g265"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "What does this verse prove here? The baraita is incomplete; the Gemara expands its wording.",
           "end": "g288",
           "start": "g285"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Corrects the text so it reads: from where do we know they are prohibited, the verse teaching it",
           "end": "g302",
           "start": "g289"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "States the school of Rabbi Ishmael principle that destruction language means sexual sin or idolatry",
           "end": "g318",
           "start": "g303"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites the verses on destruction in Genesis and Deuteronomy to support that principle",
           "end": "g337",
           "start": "g319"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Concludes that any blemish disqualifies, and sexual sin and idolatry also disqualify",
           "end": "g351",
           "start": "g338"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks what the school of Rabbi Ishmael expounds from the three animal categories",
           "end": "g364",
           "start": "g352"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Says the verses are needed to exclude the sick, the old, and the defiled",
           "end": "g370",
           "start": "g365"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Asks how the first Tanna derives the sick, old and defiled cases for rovea and nirbaʿ",
+          "en": "How does the first tanna, already using the earlier animal terms for these exclusions, derive disqualification of sick, old and filthy animals?",
           "end": "g381",
           "start": "g371"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Derives those cases from the verses about sheep, lambs and goats",
           "end": "g389",
           "start": "g382"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Explains that the school of Rabbi Ishmael follows the style of the verse in its wording",
           "end": "g397",
           "start": "g390"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Quotes the Mishna on which set-aside animal is prohibited, and states only a seven-year set-aside is forbidden",
           "end": "g410",
           "start": "g398"
         },
         {
+          "arg": "a6",
           "cat": "proof",
           "en": "Cites the verse in Judges about the bull that was set aside for seven years",
           "end": "g430",
           "start": "g411"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objects that in that case it was set aside but also worshipped",
           "end": "g437",
           "start": "g431"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rabbi Aḥa bar Yaʿakov says it was set aside for worship but they did not in fact worship it",
           "end": "g445",
           "start": "g438"
         },
         {
+          "arg": "a6",
           "cat": "defense",
           "en": "Rava upholds the view, saying they did in fact worship it",
           "end": "g449",
@@ -793,584 +893,678 @@
           "start": "g450"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "8c81f90b",
-      "version": 2
+      "version": 4
     },
     "29a": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Continuation of Rabbi Abba bar Kahana’s exceptional permissions: no service vessels, ashera vessels and wood, an animal set aside for idolatry, and an animal actually worshipped.",
+          "en": "The remaining exceptional permissions are performing service without service vessels, use of ashera vessels and wood, sacrifice of an animal designated for idolatry, and sacrifice of an animal actually worshipped. Together with the three previous examples, this makes eight.",
           "end": "g7",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Attributes the following teaching on set-aside to Rav Tovi bar Mattana",
           "end": "g12",
           "start": "g8"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks from where in the Torah the rule of set-aside is derived",
           "end": "g18",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Rabbi Yoshiya reads Numbers 28:2, ‘safeguard it to sacrifice to Me’; the Gemara initially takes safeguarding literally, before his correction.",
           "end": "g30",
           "start": "g19"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Abaye objects that an untended lamb would then be unfit, and no verse disqualifies for poor treatment",
           "end": "g46",
           "start": "g31"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Yoshiya replies that the safeguarding is only against another master, namely idolatry",
           "end": "g66",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rava bar Rav Adda reports Rav Yitzhak: set-aside lasts until the idolatrous attendants work the animal",
+          "en": "Rava bar Rav Adda cites Rav Yitzḥak: the set-aside status persists only until the attendants use the animal for labor.",
           "end": "g80",
           "start": "g67"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Ulla reports Rabbi Yoḥanan: set-aside lasts until the animal is handed to idolatrous priests",
           "end": "g88",
           "start": "g81"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Baha cites Rabbi Yoḥanan: the prohibition lasts until the animal is fed idolatrous vetches.",
           "end": "g97",
           "start": "g89"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rabbi Abba asks whether Baha disputes Ulla's definition of set-aside",
           "end": "g105",
           "start": "g98"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Baha replies that Ulla also referred to feeding the animal idolatrous vetches",
           "end": "g115",
           "start": "g106"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Abba says Baha could explain this only because he went up to Eretz Yisrael",
           "end": "g134",
           "start": "g116"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Yitzḥak replies that Baha learned from both Babylonia and Eretz Yisrael, not from Eretz Yisrael alone.",
           "end": "g142",
           "start": "g135"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Cites a baraita taught by Rav Ḥanania that set-aside applies only after a deed is done",
           "end": "g160",
           "start": "g143"
         },
         {
-          "cat": "question",
-          "en": "Asks what the deed mentioned in the baraita means",
+          "arg": "a3",
+          "cat": "statement",
+          "en": "The teacher then gives the explanation of the baraita himself.",
           "end": "g163",
           "start": "g161"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Explains the deed as shearing the animal and having it worked",
           "end": "g169",
           "start": "g164"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Quotes the Mishna on what counts as worshipped",
           "end": "g172",
           "start": "g170"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Asks from where these rules are derived",
           "end": "g175",
           "start": "g173"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rav Pappa cites the verse in Ezekiel about the portion from Israel's share as the source",
           "end": "g188",
           "start": "g176"
         },
         {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Objects that if these were prohibited to laymen, the verse would be unnecessary, since tereifah is excluded from the altar",
+          "en": "If these idolatry-associated animals were already prohibited to ordinary people, an additional verse excluding them from sacrifice would be unnecessary. The Gemara then challenges this general principle with tereifa, which has its own exclusion.",
           "end": "g211",
           "start": "g189"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites a baraita: the words from the cattle below teach only the exclusion of tereifah",
           "end": "g224",
           "start": "g212"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The extra verse rules out the thought that only an animal already a tereifa before consecration is excluded, but one becoming tereifa after consecration may be offered.",
           "end": "g239",
           "start": "g225"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites Leviticus on tithes passing under the rod to exclude a tereifah that cannot pass",
           "end": "g254",
           "start": "g240"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Says the verse is also needed for the other case, which also must be excluded",
           "end": "g257",
           "start": "g255"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Suggests a case where tereifah arose in the womb, and where the animal was viable before, might be permitted",
           "end": "g285",
           "start": "g258"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Concludes that the Mishna teaches otherwise, so such an animal is still prohibited",
           "end": "g287",
           "start": "g286"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Quotes the Mishna: one who tells a harlot to take a lamb as her fee makes all the animals forbidden",
           "end": "g302",
           "start": "g288"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Quotes the Mishna's parallel case with a slave, and R Meir's dissent against the sages on hire",
           "end": "g319",
           "start": "g303"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what case the Mishna's hundred animals refers to",
           "end": "g328",
           "start": "g320"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Suggests the case where she took a single fee, so all animals would be forbidden anyway",
+          "en": "Suppose the agreed fee was one hundred animals: their prohibition would be obvious, whether the price was one or one hundred.",
           "end": "g337",
           "start": "g329"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "One lamb was stipulated but a hundred were given; all derive from the payment, not an independent gift.",
           "end": "g354",
           "start": "g338"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Cites a baraita on cases where payment and intercourse occur in different orders",
+          "en": "The baraita as recited permits fees when payment occurred without intercourse or vice versa. The Gemara objects to the incoherent wording: without intercourse what fee is it, and without payment what was given?",
           "end": "g381",
           "start": "g355"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks what the baraita means by the payment, and proposes the wording it actually teaches",
           "end": "g387",
           "start": "g382"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Corrected baraita reading: it permits payment made before or after intercourse. The Gemara asks why advance payment should not become prohibited retroactively.",
           "end": "g402",
           "start": "g388"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Elazar begins the answer to the advance-payment objection; his condition is on 29b.",
           "end": "g406",
           "start": "g403"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "7537942b",
-      "version": 2
+      "version": 4
     },
     "29b": {
+      "argSource": "Exact baseline annotations/temurah-a7154f.json; reconstructed 64-side map hashes validated. Retain argument associations.",
       "ranges": [
         {
           "cat": "question",
-          "en": "Rabbi Elazar limits the case to when she already offered the lamb before intercourse. What ownership arrangement permits that?",
+          "en": "Rabbi Elazar means the animal was sacrificed before intercourse; the Gemara now asks how she owned it in time to consecrate and sacrifice it.",
           "end": "g3",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Proposes that if ownership passed first the lamb is plainly permitted, since intercourse had not yet happened.",
           "end": "g15",
           "start": "g4"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Suggests the alternative case where the lamb is acquired only at the time of intercourse.",
           "end": "g24",
           "start": "g16"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether she can even offer the lamb as a sacrifice in that case.",
           "end": "g28",
           "start": "g25"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites the verse on sanctifying one's house and infers that whatever one sanctifies must be in one's possession.",
           "end": "g46",
           "start": "g29"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Replies that the lamb is acquired only at intercourse but may be acquired now if she needs it sooner.",
           "end": "g62",
           "start": "g47"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rav Oshaya raises a dilemma about a lamb consecrated before intercourse but not yet sacrificed.",
           "end": "g68",
           "start": "g63"
         },
         {
+          "arg": "a2",
           "cat": "proof",
           "en": "Suggests resolving the dilemma from a ruling of Rabbi Elazar about a lamb already sacrificed.",
           "end": "g75",
           "start": "g69"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Explains Rabbi Elazar: the lamb is permitted only if sacrificed, since it no longer exists at intercourse.",
           "end": "g83",
           "start": "g76"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Proposed inference: would mere consecration leave the lamb prohibited? Rav Oshaya’s dilemma is precisely whether to draw that inference.",
           "end": "g88",
           "start": "g84"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Restates that inference as a dilemma about mere consecration at the time of intercourse.",
           "end": "g101",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Raises a counter-dilemma: a mishna equates consecration with transfer, which might permit the consecrated lamb.",
           "end": "g110",
           "start": "g102"
         },
         {
-          "cat": "answer",
-          "en": "On the alternative reasoning mere consecration suffices, all the more actual sacrifice. The Gemara leaves the dilemma unresolved.",
+          "arg": "a3",
+          "cat": "question",
+          "en": "On the other possibility, a declaration to sacred ownership acts like actual delivery to ordinary ownership, so earlier consecration suffices and actual sacrifice all the more. The question remains unresolved.",
           "end": "g115",
           "start": "g111"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Teaches from a baraita that payment given after intercourse is permitted.",
           "end": "g123",
           "start": "g116"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Objects with a baraita that payment given after intercourse, even twelve months later, is prohibited.",
           "end": "g135",
           "start": "g124"
         },
         {
+          "arg": "a4",
           "cat": "defense",
-          "en": "Reconciles the two baraitas: the prohibited case involves a specific lamb designated for her services.",
+          "en": "Rav Ḥanan bar Rav Ḥisda distinguishes an explicitly identified lamb from a merely unspecified lamb promised as a fee. The former can acquire prohibited-fee status despite later delivery; the Gemara tests how acquisition occurred.",
           "end": "g159",
           "start": "g136"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "The objection is that specifying the lamb does not transfer it without pulling. First answer: a non-Jewish recipient does not acquire through pulling.",
           "end": "g168",
           "start": "g160"
         },
         {
+          "arg": "a4",
           "cat": "defense",
           "en": "Replies that the baraita speaks of a Jewish prostitute who acquires the lamb through her courtyard.",
           "end": "g176",
           "start": "g169"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks why the baraita mentions twelve months if the lamb was given to her at the outset.",
           "end": "g180",
           "start": "g177"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Answers that the lamb was pledged as security, becoming her payment if money is not paid by a set day.",
           "end": "g197",
           "start": "g181"
         },
         {
+          "arg": "a6",
           "cat": "statement",
-          "en": "Rav states that payment for every forbidden sexual relation is prohibited, except payment to a menstruating wife.",
+          "en": "Rav includes fees paid for male-male intercourse and for other forbidden relations, but excludes a fee given to one's own menstruating wife from this particular altar disqualification.",
           "end": "g211",
           "start": "g198"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Asks the reason payment to a menstruating wife is permitted.",
           "end": "g212",
           "start": "g212"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Explains that the verse says prostitute, and a menstruating wife is not a prostitute.",
           "end": "g221",
           "start": "g213"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Levi holds that even payment to a menstruating wife is prohibited as payment to a prostitute.",
           "end": "g226",
           "start": "g222"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "Asks the reason for Levi's position.",
           "end": "g228",
           "start": "g227"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Explains that the verse calls it an abomination, and intercourse with a menstruating wife is also an abomination.",
           "end": "g236",
           "start": "g229"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "Objects that according to Levi the verse still says prostitute, which a wife is not.",
           "end": "g240",
           "start": "g237"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Levi reads the verse to exclude payment by a woman to a male prostitute; the Gemara then asks where Rav learns that exclusion.",
           "end": "g251",
           "start": "g241"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Asks where Rav derives that rule from.",
           "end": "g253",
           "start": "g252"
         },
         {
+          "arg": "a8",
           "cat": "answer",
           "en": "Says Rav derives it from a teaching of Rabbi Yehuda HaNasi.",
           "end": "g256",
           "start": "g254"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Rabbi Yehuda HaNasi limits the rule to payments for intercourse that is not permitted with that partner. Payment to one’s menstruating wife, payment for missed other work, and payment she gives him are permitted for the altar.",
           "end": "g280",
           "start": "g257"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "States that although there is no direct proof, the matter is alluded to in the verses.",
           "end": "g288",
           "start": "g281"
         },
         {
+          "arg": "a9",
           "cat": "proof",
           "en": "Cites Ezekiel 16 on prostitution, where the woman pays rather than being paid, showing the reverse pattern.",
           "end": "g300",
           "start": "g289"
         },
         {
+          "arg": "a9",
           "cat": "question",
           "en": "Asks what Rav does with the word abomination that Levi uses.",
           "end": "g308",
           "start": "g301"
         },
         {
+          "arg": "a9",
           "cat": "answer",
           "en": "Rav needs ‘abomination’ for Abaye’s rule that payment to a non-Jewish prostitute is disqualified.",
           "end": "g316",
           "start": "g309"
         },
         {
+          "arg": "a10",
           "cat": "question",
           "en": "Asks the reason for that ruling.",
           "end": "g317",
           "start": "g317"
         },
         {
+          "arg": "a10",
           "cat": "answer",
           "en": "Explains that both verses use abomination, so payment to a prostitute covers women with whom betrothal fails.",
           "end": "g339",
           "start": "g318"
         },
         {
+          "arg": "a11",
           "cat": "statement",
-          "en": "Concludes that a priest who has relations with a gentile prostitute is not flogged for it.",
+          "en": "Abaye separately states that a priest incurs no lashes on account of the specific priestly prohibition of zonah in this case; he does not thereby declare the relationship permitted.",
           "end": "g352",
           "start": "g340"
         },
         {
+          "arg": "a11",
           "cat": "question",
           "en": "Asks the reason a priest is not flogged for relations with a gentile prostitute.",
           "end": "g353",
           "start": "g353"
         },
         {
+          "arg": "a11",
           "cat": "answer",
           "en": "Explains that the verse about not profaning one's seed applies only when the child is attributed to the father, excluding gentile women.",
           "end": "g372",
           "start": "g354"
         },
         {
+          "arg": "a12",
           "cat": "statement",
           "en": "Abaye rules that payment to an unmarried Jewish prostitute is permitted.",
           "end": "g376",
           "start": "g373"
         },
         {
+          "arg": "a12",
           "cat": "question",
           "en": "Asks the reason for that ruling.",
           "end": "g378",
           "start": "g377"
         },
         {
+          "arg": "a12",
           "cat": "answer",
           "en": "Explains that betrothal takes effect with her, so her payment is not prohibited.",
           "end": "g382",
           "start": "g379"
         },
         {
+          "arg": "a13",
           "cat": "statement",
           "en": "States that a priest who has relations with her is flogged for relations with a prostitute.",
           "end": "g388",
           "start": "g383"
         },
         {
+          "arg": "a13",
           "cat": "question",
           "en": "Asks why he is flogged.",
           "end": "g389",
           "start": "g389"
         },
         {
+          "arg": "a13",
           "cat": "answer",
           "en": "Explains that the offspring of that union are attributed to him.",
           "end": "g393",
           "start": "g390"
         },
         {
+          "arg": "a14",
           "cat": "statement",
           "en": "Rava rules that payment for both gentile and Jewish prostitutes is prohibited, and a priest with either is flogged.",
           "end": "g407",
           "start": "g394"
         },
         {
+          "arg": "a14",
           "cat": "question",
           "en": "Asks why Rava holds this.",
           "end": "g408",
           "start": "g408"
         },
         {
+          "arg": "a14",
           "cat": "answer",
           "en": "Derives each case from the other by analogy, so the prohibitions on payment and on intercourse must match.",
           "end": "g430",
           "start": "g409"
         },
         {
+          "arg": "a14",
           "cat": "attack",
           "en": "A baraita disqualifies both payments, apparently refuting Abaye. The next range gives his answer, not a final refutation.",
           "end": "g441",
           "start": "g431"
         },
         {
+          "arg": "a14",
           "cat": "defense",
           "en": "Abaye replies that the baraita follows Rabbi Akiva, who holds betrothal does not take effect with those liable for forbidden relations.",
           "end": "g456",
           "start": "g442"
         },
         {
+          "arg": "a15",
           "cat": "statement",
           "en": "Says the baraita teaches that under Rabbi Akiva the payment rule covers every prostitute with whom betrothal fails.",
           "end": "g471",
           "start": "g457"
         },
         {
+          "arg": "a15",
           "cat": "attack",
           "en": "Objects that according to Rava the baraita's example of a widow with a High Priest makes a different point.",
           "end": "g475",
           "start": "g472"
         },
         {
+          "arg": "a15",
           "cat": "answer",
-          "en": "Rava reads the widow example as requiring an explicit indication that the animal pays for intercourse, just as lashes there require warning. This excludes Rabbi Elazar’s view that any such unmarried intercourse itself establishes the status.",
+          "en": "Rava uses the widow comparison to require explicit identification of the lamb as a fee, analogous to the explicit warning needed for lashes. This excludes Rabbi Elazar's position that intercourse between unmarried persons outside marriage itself establishes zonah status.",
           "end": "g508",
           "start": "g476"
         },
         {
+          "arg": "a16",
           "cat": "statement",
           "en": "Rava concedes that a woman who was a prostitute from the outset has prohibited payment even if unmarried.",
           "end": "g514",
           "start": "g509"
         },
         {
+          "arg": "a16",
           "cat": "answer",
           "en": "Gives another version of Abaye's answer: the baraita refers to forbidden relations where betrothal fails, unlike the Jewish case.",
           "end": "g523",
           "start": "g515"
         },
         {
+          "arg": "a16",
           "cat": "attack",
-          "en": "Objects that the baraita's last clause gives cases where betrothal does take effect as prohibited payment.",
+          "en": "The second version is challenged because the baraita also includes a widow with the High Priest and a divorced or ḥalutza woman with an ordinary priest, cases where betrothal can take effect under the Rabbis.",
           "end": "g540",
           "start": "g524"
         },
         {
+          "arg": "a16",
           "cat": "answer",
           "en": "The Gemara begins answering by asking whose baraita this is; the attribution follows on 30a.",
           "end": "g542",
           "start": "g541"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
       "status": "draft",
       "textHash": "12298690",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
