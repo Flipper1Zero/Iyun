@@ -1,0 +1,349 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "31d80b60ba3c51b52b5317e849f549d0e1aae676a0221eec4914ff070948f49e",
+      "proposedDraftSha256": "f562e0b595795dacc238de90323480ec9c30c6b832dd862a0dee8696bbfa86e8",
+      "textHash": "731beb4d",
+      "reconstructedSourceSha256": "304aa338d1e53d89cbd46e9783c71723a28def118f32df9d340213097081ef79",
+      "words": 286,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 13 pairs and 22 ranges; altar material distinction, inspection discipline and reconsideration, implement classifications, purity/eating distinction, ring debate.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "omission",
+          "status": "draft-correction",
+          "proposedNote": "The discourse summary should preserve all three sanctions, the elder's request for review, and the reason that dependent children are affected.",
+          "heSha256": "28e2f6354c1f8d2209510a7c96bce64f0560fc6e703f5f7835671355af09926d",
+          "enSha256": "fe7a3b9dcd910f454f43f6c60b972c9d4e9316b657af91ffd5055ec74fbe37f5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The previous unit names Rabba bar Huna (רבה בר הונא), not Rava bar Huna; maintain the same attribution in the reconciliation.",
+          "heSha256": "4ad30819411f17f38195efdff22ce1298d710ebf6ada791754538a2fd87b46cc",
+          "enSha256": "aa53f8079e679076264012531c4d6af246f6c71433255691c540a1b4feae4be3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The rejected wording argument does not invalidate Rabbi Yohanan's independent rule.",
+          "heSha256": "6d25e7ec9e395c56b3f5e6a01bf27c304061c6b69afb1fbccb0792fe121fe20d",
+          "enSha256": "152617a0eb6eec192433aff08a59139ec6ef2867d4de847d0090cfd055ecab8a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5283ebb0a886a7883b00fb9a9b261a80974dfd980ea6f52d4b2130957358a3fd",
+      "proposedDraftSha256": "7d34d2e04335ff183d6d792a99911e1e8079d08a8e74516a9e15938986783671",
+      "textHash": "95667b53",
+      "reconstructedSourceSha256": "7d7ccee76fc9dd1825076f4eb25dbefb05406aba433c7ecce3eb5ab80051dee7",
+      "words": 308,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 pairs and 23 ranges; partial agreement of Rav/Shmuel, Zeira attribution dispute, two travel explanations, lexical dilemma and competing anatomical legal classifications.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "Misquotation by pupils is contextual elaboration of Zeira's accusation, not a direct factual finding; Rav Yosef explicitly disputes it.",
+          "heSha256": "046010230302207442b4343c19bd8f2bbf8eb184234b6eb291b543bd74b0fee2",
+          "enSha256": "569c7d3b54b6adafcbd3526344f9abbbd1773469d7223c4f5c1e0428e9ea2cb4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The two lexical analogies are alternatives for interpreting paga, not an established resolution of the term.",
+          "heSha256": "faa9dc5b2194c4d9924afcb40e3a6d3a7ebf0e8361779713b9eb195070a63a4e",
+          "enSha256": "2d12e0a574036d8f4e3732fb40d4d8eb7967888fed2adfb1f59edb505face114",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "77a464c92b5452ae399d392eea0d80372de0722cb83d18f95b992b1c5afb11bd",
+      "proposedDraftSha256": "869cac4ffee090f28dc3537a69567ca2c695881f4ea202f3bfc91b7212746979",
+      "textHash": "d6191c2d",
+      "reconstructedSourceSha256": "d962ab035004fcbb26fdd34eeb52bc79c895fbbc282abaf36376e5b441cb154c",
+      "words": 433,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 20 pairs and 30 ranges; explicit ruling, escalating tanna boundaries, two contrary transmitted allocations, and distinct total-majority vs decisive-stage rationales.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "The missing wording is specifically he'id aleha (testified about it), not merely 'testified'; the phrase would imply agreement with the preceding position.",
+          "heSha256": "dd036e23862e3a9c0df8dbb4908fa48f43d07fc1b74a9bb37e0263677c406df7",
+          "enSha256": "08a983c608ee97279d3363aba5f8e8e6da9d9b16be456763095d22f9ee55a7d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "version-distinction",
+          "status": "draft-correction",
+          "proposedNote": "The second transmitted version reverses the first version's opening allocation of the dispute and changes interlocutors; it is not a duplicate with identical conclusions.",
+          "heSha256": "32e8ac730c976858570dd92e737b0735de3e76438fea09536229f1bb04b09391",
+          "enSha256": "7407b093ecac6bd12d9ff02010c6e356c0e98fa27c79b4e9bd31e701fe5edfc4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "be22ae713ecf8fb9b4b7d9bdc0156e55dcd316dc842f6c51a48a05f24412dee7",
+      "proposedDraftSha256": "3f14b83fe5677e83eb49ea1093174a9f9253a004404e62dc1120f1e2cd4040bc",
+      "textHash": "05e25a44",
+      "reconstructedSourceSha256": "20f9ba5060bb3e1729baa5ca5998368235294f638eb941a8f3775f7e1ba4428d",
+      "words": 369,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 34 ranges; consistency challenge, uncertain comb analogy, four rulings, rejected actor-status analogy, oref distinction, optional/exclusive versions.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument",
+          "status": "note-not-correction",
+          "proposedNote": "The comb analogy is Rav Nahman's proposed proof; the following unit restricts its force, not necessarily its ruling.",
+          "heSha256": "9bdcd5ad09090f009cd1293f0945d7cf998c17e67059db73ba669c670846e1e4",
+          "enSha256": "d85f10007a69c8f54c7ae2337732437bcf65fc0d93bc9599ef94633edac1aa34",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-scope",
+          "status": "draft-correction",
+          "proposedNote": "This is a dispute over a legal comparison involving the actors under ancient ritual law. The quoted repetition is Rabbi Yohanan's criticism of the analogy, not a modern group judgment.",
+          "heSha256": "921517bb397f968c3a417f96de76aa921feab43779353313f2c9df31682fb592",
+          "enSha256": "eae7de833f2ccaa549e483df86f52ac98e8f78a6ff58105d633b8819b8490057",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "textual",
+          "status": "note-not-correction",
+          "proposedNote": "Numbers illustrates the word adjacent, while Jeremiah identifies the meaning of oref itself.",
+          "heSha256": "15f31feefaeb6abbff2044d27739f732ca362446a8e71b8ae1be58bcad6bb374",
+          "enSha256": "a4e259858703fff9829fca78da8f42ce34e1b6d5805d5a3024937ec75d83d3d8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cbebe961bf8fc0ea59814cc4fa7bac501cc89b2eaf2c594f4d914a45904391a1",
+      "proposedDraftSha256": "41974c5fdee84f051b18cdc301b369fcd7611a90dcb08bbb4cb354d5ff4edebe",
+      "textHash": "9007b8b1",
+      "reconstructedSourceSha256": "22bae080df6c729d49edfa31e35cb48d3cce3d3b2263fc35bef4443822dbc329",
+      "words": 226,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All nine pairs, 21 ranges, initial support and further objections, alternative exclusions, restrictive vs lenient form opinions, mirrored regions and interpage transmission.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The requirement asserted here depends on the restrictive opinion; the next exchange explicitly gives the contrary position. Do not convert the disputed ritual category into a universal instruction.",
+          "heSha256": "b2b104497c5ee3f31c5145dd7bc82c4b7a901aa47d5721f74b61b6d83e3db3aa",
+          "enSha256": "35f4320c6371d2ca533375bd7374fc7765b84c3a4383118e8d6112528a8dfd2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "note-not-correction",
+          "proposedNote": "The analogy refers to the first Rav Huna/Rav Asi transmission on 19a, not both versions.",
+          "heSha256": "08f6320ae18c4d9a738abdfc880453f06df9ab78d50ae4f0d37f73eb76f2a8be",
+          "enSha256": "03be233441748b2b5ec529f0d84f1c4a01cdf436c585c34308ab2f2eaa58e472",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a878471daa3e4bb5ee92b2f9fdd236ab75cf0d72903a32b595543c0f44d476c7",
+      "proposedDraftSha256": "ca3bdc57bfef529282e98857324200df4bff2423fd53739eec8082001df125c9",
+      "textHash": "470cc240",
+      "reconstructedSourceSha256": "61fac3141353e61213746589f68549534a999fdfb077509e9c12c240cc463576",
+      "words": 257,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 12 aligned segments and 19 ranges; two reversed correlations, independent melika exception, rejected proof for Zeiri, revised separation principle.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope",
+          "status": "draft-correction",
+          "proposedNote": "The rule is a historical ritual carcass classification, not a medical or veterinary determination of death.",
+          "heSha256": "680c80322042b6376351057d69724a77fbc38220fe0ff38343e5bfe5cc93c434",
+          "enSha256": "e0f820d4b050b2690ea1cccc1a86ab64646e5b7a2066040c8c8841169cd36f4c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "wording",
+          "status": "draft-correction",
+          "proposedNote": "The final revised criterion is whether the element belongs to the rite, not whether it independently invalidates the rite.",
+          "heSha256": "af31f3123ac59676cb1d424a46d88806ac444a45ee6293cebd66a8b7e4422990",
+          "enSha256": "224ffce16fa92dc059c6045afc25e21b1755722add0cbe6cc453387da15a8e88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b0edf054147cd335e8c16f74952c56e145b0006c1d6e3aa102a24b56e0ace994",
+      "proposedDraftSha256": "4cc8a54502b62004af3d456071ead0d0471318f9ff3e79d3e5a6564a5bd56495",
+      "textHash": "745dab41",
+      "reconstructedSourceSha256": "6c343604a3358ff88743834d0ba9e2eb1c012364319b8d48c9071b63346b75f4",
+      "words": 326,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 31 ranges; Zeiri reconciliation twice, alternative attribution for quantity, ritual injury categories, both reports on beheading criterion, ka-mishpat transition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "speaker",
+          "status": "draft-correction",
+          "proposedNote": "Rabbi Ami was astonished, then answered Rabbi Zeira; the comparator mistakenly says he addressed Rabbi Ami himself.",
+          "heSha256": "21c83d4c5c270016f8de0255e26f85ab178c1a7c0d922f03d9fb1bd37d6d9ad8",
+          "enSha256": "d9242935223c80075e1c13c5a6f5a4a0f03a44d49873eca6e1ef85d915506d39",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-scope",
+          "status": "note-not-correction",
+          "proposedNote": "Ancient ritual-impurity classifications of injury do not constitute modern criteria of human death or emergency medicine.",
+          "heSha256": "b5fcebb4fba65dfd1a1a7c47c1e9ae2eab7e2a7d198ac0bb2ea7ddcc6bd3835b",
+          "enSha256": "46962b409c24632326fa09ab3b14beff0e362dbe368427194ce774acd5934497",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument",
+          "status": "draft-correction",
+          "proposedNote": "The comparison is resolved by the separate word vehikrivo; the question is which ordinance ka-mishpat refers to, not two separate appearances of ka-mishpat.",
+          "heSha256": "628867ca7e1a3e1b9065fa7644e87a7da76b0ca7cbae13a4b97fd25115e67952",
+          "enSha256": "82b363731f7f115b957d7756b44141bdd9574ec37c7f0e3800fa5174475379ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "40c718860f4ef29e820dbfa72bcf93ac2b70c7cfe8f526b0653a7b43c139380c",
+      "proposedDraftSha256": "9bb1a98151908a7890c7567c30317f2df85d757f6a5aa98029ce8732e7b1c4b2",
+      "textHash": "8006ee5a",
+      "reconstructedSourceSha256": "1ec7e9d6aae7ff680c8f6195f90d3fec88062a606cf8638fc9b69dfc2fec85af",
+      "words": 96,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All five pairs and nine ranges; three transferred requirements, rejected majority inference, Yishmael's alternative and Rabbi Elazar's pending continuation.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "citation",
+          "status": "draft-correction",
+          "proposedNote": "Leviticus 5:10 concerns the second bird used as a burnt offering in the sliding-scale case, not the sin offering itself.",
+          "heSha256": "7c0df7b591a74228937b7020f943e383f0dc34d1b77bacb528a47a22ddceff5f",
+          "enSha256": "59973748452e7d9d7f49516fa1c1308b77fa55071de8e62849fa41b7f99da81b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "citation",
+          "status": "draft-correction",
+          "proposedNote": "Vehikrivo is Leviticus 1:15, as the preceding baraita explicitly treats it; the baseline's Leviticus 1:5 marker should be recorded as a source-reference discrepancy.",
+          "heSha256": "c88db4301d4b90ed12293786f9c75ff27538f270d10bd0e83d00eae18ddf37a2",
+          "enSha256": "7f27a55d659c1759973358cdc3f488ccebb99d5575ccd61b715c4b46bfdd92c1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
