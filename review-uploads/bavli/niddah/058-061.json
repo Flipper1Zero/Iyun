@@ -1,170 +1,178 @@
 {
   "dapim": {
     "58a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "statement",
-          "en": "The word ‘rabbinically’ completes Rav Yirmeya’s distinction. Rav Ashi instead explains Shmuel’s particular surface ruling by Rabbi Neḥemya’s view.",
-          "end": "g8",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Rav Yirmeya’s preceding answer specifies rabbinic impurity.",
+          "end": "g0",
           "start": "g0"
         },
         {
-          "cat": "statement",
-          "en": "The mishna quotes R. Nehemya: whatever cannot receive impurity cannot receive stains.",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Rav Ashi instead places Shmuel’s surface case under Rabbi Neḥemya’s rule about surfaces not susceptible to impurity.",
           "end": "g20",
-          "start": "g9"
+          "start": "g1"
         },
         {
-          "cat": "answer",
-          "en": "For Rav Ashi the principle fits the case of the ground.",
-          "end": "g26",
+          "arg": "a2",
+          "cat": "question",
+          "en": "Rav Ashi explains the ground reference directly, but why does Rav Yirmeya not extend Shmuel’s formulation to cloth?",
+          "end": "g35",
           "start": "g21"
         },
         {
-          "cat": "question",
-          "en": "For Rav Yirmeya’s reading, the Gemara asks why Shmuel picked the ground rather than a garment; the final words start an answer by grading the strength of the cases.",
-          "end": "g38",
-          "start": "g27"
-        },
-        {
+          "arg": "a2",
           "cat": "answer",
-          "en": "A robe may not have been checked carefully and could have picked up blood from outside, so the case concerns examined ground.",
-          "end": "g49",
-          "start": "g39"
-        },
-        {
-          "cat": "statement",
-          "en": "The ground was better examined, giving more reason to attribute the blood to her. Shmuel still does not apply Torah-level impurity without sensation on Rav Yirmeya’s reading.",
+          "en": "The cases differ in strength of evidence: cloth is harder to inspect, whereas checked ground strengthens attribution to her. Even the stronger case is outside Shmuel’s Torah-level rule without sensation on this reading.",
           "end": "g58",
-          "start": "g50"
+          "start": "g36"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The mishna rules that a stain on the heel or the top of the big toe makes her impure.",
           "end": "g65",
           "start": "g59"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Why is the heel case clear, while the big toe needs a separate explanation?",
           "end": "g76",
           "start": "g66"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The proposal is that the big toe touched the heel. The Gemara tests whether a secondary transfer can be presumed merely from position.",
           "end": "g86",
           "start": "g77"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Brings a baraita on a neck wound and hanging, arguing that impurity is not presumed to have been moved, against this reasoning.",
           "end": "g109",
           "start": "g87"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "One can raise the toe into the relevant position during a step, so its stain has a direct possible source; the case does not establish presumptive transfer from site to site.",
           "end": "g121",
           "start": "g110"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "A baraita rules a stain on finger joints impure because women's hands are busy, which implies transfer, against the principle.",
           "end": "g131",
           "start": "g122"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is the reason for this ruling? Is it not because we say she examined with one hand and touched with the other?",
           "end": "g136",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "The hand as a whole can contact the relevant region. No inference from one hand transferring blood to the other is therefore required.",
           "end": "g148",
           "start": "g137"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "The mishna quoted: a stain on the leg and feet, on the inner side impure and the outer side pure.",
           "end": "g155",
           "start": "g149"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Where does the boundary lie? The House of R. Yannai says up to the embrace area, and it is unclear whether the embrace is inside or outside.",
           "end": "g171",
           "start": "g156"
         },
         {
+          "arg": "a4",
           "cat": "attack",
           "en": "Rav Katina’s baraita resolves the boundary by including the embrace area itself on the inner side.",
           "end": "g181",
           "start": "g172"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Rav Chiya bar Rav Avya taught the House of R. Yannai's rule explicitly, supporting the inside reading of the embrace.",
           "end": "g199",
           "start": "g182"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Rabbi Yirmeya asks about ring-shaped, line-shaped, droplet and cross-thigh stains. The proposed generic proof is deflected and does not settle those patterns.",
+          "en": "Rabbi Yirmeya asks four questions about stain shape or direction.",
           "end": "g212",
           "start": "g200"
         },
         {
-          "cat": "attack",
-          "en": "Comes a baraita on a stain of doubtful status on flesh and on the robe, objecting from the teaching.",
-          "end": "g220",
+          "arg": "a4",
+          "cat": "proof",
+          "en": "A general baraita about an uncertain stain on the body is offered in support.",
+          "end": "g224",
           "start": "g213"
         },
         {
-          "cat": "question",
-          "en": "Is this not the same kind of case, which would make the teaching a matter of the flesh alone?",
-          "end": "g224",
-          "start": "g221"
-        },
-        {
-          "cat": "answer",
-          "en": "No, perhaps this stain was shaped like a strap, which is a different case.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "It may instead refer to a different shape, so the proposed proof does not resolve the questions.",
           "end": "g231",
           "start": "g225"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "A woman brought a stain found on the warp. Rabbi Yannai had her walk back and forth to see whether the position could have reached the relevant region.",
           "end": "g245",
           "start": "g232"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "The prohibition on repeating a purity test applies if it would create a leniency; a test to impose stringency can be repeated.",
           "end": "g257",
           "start": "g246"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A baraita reports R. Eliezer b. R. Yosei's ruling of prohibition in Rome, which the sages in the south confirmed as correct.",
           "end": "g278",
           "start": "g258"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "A tall and short woman exchange garments, not layer one over the other; the garment’s reach relative to the taller woman determines whether both or only the shorter can be the source.",
           "end": "g304",
           "start": "g279"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The garment lender inspected it before lending. The Talmud discusses ‘the other attributes to her’ and separates its monetary and impurity implications.",
           "end": "g315",
           "start": "g305"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav Sheshet says the mishna's ruling applies to monetary law, while for impurity she is pure and her friend is impure.",
           "end": "g328",
@@ -174,203 +182,230 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "1c9e9705",
-      "version": 2
+      "version": 4
     },
     "58b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks how the case of two women and one bird differs from the case of a stain found on the robe of a woman who sold or lent it.",
           "end": "g22",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "There are two stains of a sela each but only one sela available from the single bird; one aggregate sela is therefore unaccounted for, not one woman’s stain larger than the other’s.",
           "end": "g27",
           "start": "g23"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "A baraita: a woman wearing three robes may attribute a stain to an external source only if she could plausibly have gotten it there.",
           "end": "g46",
           "start": "g28"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains the baraita: passing a butchers' market makes an external source plausible, but otherwise the stain is hers.",
           "end": "g63",
           "start": "g47"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Mishna lists sources she may blame, such as slaughter or killing a louse, and how large a stain can be; it includes R. Akiva's ruling on a woman with a healed wound.",
+          "en": "The mishna lists permissible alternative sources in its historical stain-law framework and reports Rabbi Akiva’s case of a previously healed wound.",
           "end": "g150",
           "start": "g64"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rabbi Akiva justifies allowing an alternative source for the stain within the rabbinic law, not the proposition that the stain law itself was enacted as a Torah leniency.",
+          "en": "Rabbi Akiva explains the lenient attribution within the rabbinic stain rules.",
           "end": "g169",
           "start": "g151"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Brings the verse about a woman's issue being blood in the flesh, not a stain, to show that only blood is impure by Torah law.",
+          "en": "The verse is read as distinguishing actual blood from a stain for the Torah-level rule.",
           "end": "g184",
           "start": "g170"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Baraita on a cloth beneath the pillow: round stains are pure, elongated stains impure, as the view of R. Eliezer ben R. Tzadok.",
           "end": "g200",
           "start": "g185"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "The Gemara notes that this is taught in a baraita, supporting the Mishna's rule.",
           "end": "g203",
           "start": "g201"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "An incident where R. Meir and Rabbi attributed a stain to different sources, and a baraita on whether she sat or did not sit.",
           "end": "g218",
           "start": "g204"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "Cites a baraita that also teaches the rule about a stain from passing a butchers' market.",
           "end": "g221",
           "start": "g219"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The baraita rules that after passing a butchers' market a doubtful stain is attributed to them, and it also covers killing a louse.",
           "end": "g246",
           "start": "g222"
         },
         {
+          "arg": "a6",
           "cat": "question",
           "en": "Whose view is the Mishna's rule that a woman may attribute a stain to a louse?",
           "end": "g248",
           "start": "g247"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rabban Shimon ben Gamliel permits attributing only when she killed the louse. The Sages permit attributing in either case.",
           "end": "g265",
           "start": "g249"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "He compares two extremes: his stricter rule would leave practically no woman pure, with louse blood common in beds; his colleagues’ broad allowance would leave practically no woman impure, with such drops common in linens.",
           "end": "g313",
           "start": "g266"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel favors Rabbi Ḥanina ben Antigonus’s bounded measure, which neither extends without limit nor demands certainty that a louse was killed.",
           "end": "g335",
           "start": "g314"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "R. Nachman bar Yitzchak says the Sages set the limit as a lupin bean, attributing the stain to a bedbug.",
           "end": "g348",
           "start": "g336"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "A baraita defines a bedbug: its length equals its width, and its taste equals its smell, which matters for stains and terumah.",
           "end": "g369",
           "start": "g349"
         },
         {
+          "arg": "a7",
           "cat": "proof",
           "en": "Cites a Mishna on terumah: one who tastes a bedbug in his mouth must spit it out, since its taste resembles its smell.",
           "end": "g382",
           "start": "g370"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "The inquiry concerns recognising the insect through its taste and smell, not its being invisible.",
           "end": "g385",
           "start": "g383"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "The answer: a bedbug's smell is reliable because a bond has been made for anyone who crushes it.",
           "end": "g392",
           "start": "g386"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rav Ashi says that in a town with pigs, one does not attend to stains, since the stain could come from them.",
           "end": "g402",
           "start": "g393"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rav Naḥman bar Yitzḥak compares Dokrat to a town with pigs; the wording here is a place-reference, not an incident of a thorn prick.",
           "end": "g418",
           "start": "g403"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rav Huna permits attribution below a bean measure but not at exactly one bean measure.",
           "end": "g427",
           "start": "g419"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Rav Chisda rules that she may attribute a bean-sized stain, but not one larger than a bean.",
           "end": "g436",
           "start": "g428"
         },
         {
-          "cat": "answer",
-          "en": "The Gemara explains the dispute: whether the word up to includes or excludes the bean-sized stain itself.",
+          "arg": "a8",
+          "cat": "question",
+          "en": "Is the dispute simply whether the upper limit is included?",
           "end": "g455",
           "start": "g437"
         },
         {
+          "arg": "a8",
           "cat": "answer",
-          "en": "Rav Huna recognizes both inclusive and exclusive uses of ‘up to’; he chooses the stringent application in each relevant setting.",
+          "en": "Rav Huna allows both linguistic uses and applies the stringent reading in each context.",
           "end": "g472",
           "start": "g456"
         },
         {
+          "arg": "a8",
           "cat": "answer",
-          "en": "Rav Chisda replies that the rule is generally stringent but not lenient, and here he follows R. Abahu's principle.",
-          "end": "g485",
+          "en": "Rav Ḥisda invokes Rabbi Abbahu’s explicit exception for the stain measure.",
+          "end": "g498",
           "start": "g473"
         },
         {
-          "cat": "proof",
-          "en": "R. Abahu's principle: all measures set by the Sages are stringent, except the bean-sized measure for stains, which is lenient.",
-          "end": "g495",
-          "start": "g486"
-        },
-        {
+          "arg": "a9",
           "cat": "statement",
-          "en": "Some say this halakha stands on its own and is a separate teaching.",
+          "en": "A different transmission states the dispute independently.",
           "end": "g505",
-          "start": "g496"
+          "start": "g499"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "In the standalone report, Rav Huna treats exactly a bean measure like a larger stain, so it cannot be attributed to the presumed louse.",
           "end": "g511",
           "start": "g506"
         },
         {
+          "arg": "a9",
           "cat": "statement",
           "en": "Rav Ḥisda treats exactly a bean measure like a smaller stain, so attribution is permitted. The dispute remains at the exact cutoff.",
           "end": "g518",
           "start": "g512"
         },
         {
+          "arg": "a9",
           "cat": "attack",
           "en": "Raises an objection from a baraita against the reading of the dispute just described.",
           "end": "g523",
@@ -380,169 +415,190 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "ef01793a",
-      "version": 2
+      "version": 4
     },
     "59a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "The baraita allows attributing the lower mark to the known upper mark’s origin up to the stated bean measure. The next line tests which stain the exact measure denotes.",
           "end": "g11",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks whether a drop exactly a bean's size counts as small, which would contradict Rav Huna.",
           "end": "g18",
           "start": "g12"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Stated case: a bean-sized stain with slightly more, where a louse is squashed in the area, and the question of its status.",
           "end": "g28",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Hanina rules that such a woman is impure, since the stain is not attributed to a louse.",
           "end": "g32",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabbi Yannai rules that she is pure.",
           "end": "g36",
           "start": "g33"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Explains Rabbi Hanina's view: she may attribute only a bean-sized stain to a louse, and the rule does not cover more.",
           "end": "g47",
           "start": "g37"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rabbi Yannai's view: she is pure.",
           "end": "g51",
           "start": "g48"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Rabbi Yannai counts only the visible excess as shown by the crushed louse; the remaining bean measure can receive the ordinary attribution.",
           "end": "g79",
           "start": "g52"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Rabbi Yirmeya raises a dilemma about a woman occupied with a bean-sized item and a stain just over a bean, under both rabbis' views.",
+          "en": "Rabbi Yirmeya asks whether a known one-gris external source changes the ruling when the observed stain is slightly larger.",
           "end": "g98",
           "start": "g80"
         },
         {
-          "cat": "answer",
-          "en": "Rabbi Yirmeya tests a known bean-sized external exposure against each view: perhaps it suffices even for Rabbi Ḥanina, or perhaps even Rabbi Yannai needs stronger direct evidence.",
+          "arg": "a4",
+          "cat": "question",
+          "en": "The dilemma tests both named views: known exposure may help even under the stricter view, or the more lenient view may require direct evidence.",
           "end": "g134",
           "start": "g99"
         },
         {
-          "cat": "attack",
-          "en": "Brings a baraita on red and black stains and on small and large stains, as an objection to the dilemma.",
-          "end": "g147",
+          "arg": "a4",
+          "cat": "proof",
+          "en": "A baraita distinguishing colors and amounts is offered as a resolution.",
+          "end": "g153",
           "start": "g135"
         },
         {
-          "cat": "question",
-          "en": "What is the case of the baraita? Is it not like the dilemma of a bean and slightly more?",
-          "end": "g153",
-          "start": "g148"
-        },
-        {
-          "cat": "answer",
-          "en": "The proof is deflected to an actual stain of two bean measures plus additional blood, with an identified source of one bean measure. The suggested subtraction and splitting do not remove the concern.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "A larger hypothetical accounts for the baraita without resolving the original exact case, rejecting a proposed split of the remainder.",
           "end": "g183",
           "start": "g154"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "The first report concerns a known mark of one type found on the person, as distinct from having handled a source of a single color.",
           "end": "g193",
           "start": "g184"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects with the baraita: she may not attribute a black stain to a red item, which contradicts Rava.",
           "end": "g200",
           "start": "g194"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Answers that the case of an occupation is different from Rava's case.",
           "end": "g203",
           "start": "g201"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The alternate report allows attribution of several appearances to one activity only when the activity itself may generate those appearances, as the chicken example establishes below.",
           "end": "g213",
           "start": "g204"
         },
         {
+          "arg": "a6",
           "cat": "attack",
           "en": "Objects again to Rava's version with the baraita on a red item and black stains.",
           "end": "g220",
           "start": "g214"
         },
         {
+          "arg": "a6",
           "cat": "answer",
           "en": "Rava's ruling refers to a slaughtered chicken, which has several types of blood, so it is consistent.",
           "end": "g230",
           "start": "g221"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Cites the incident in the Mishna where Rabbi Akiva ruled a woman pure.",
           "end": "g233",
           "start": "g231"
         },
         {
+          "arg": "a7",
           "cat": "attack",
           "en": "A baraita: the Sages did not institute the rule of impurity from stains for leniency but for stringency, which conflicts with Rabbi Akiva's view.",
           "end": "g242",
           "start": "g234"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Ravina distinguishes the Torah baseline, which the rabbinic stain rule made more restrictive, from applying leniencies within the rabbinic decree itself.",
           "end": "g257",
           "start": "g243"
         },
         {
+          "arg": "a8",
           "cat": "question",
           "en": "Do the Sages dispute R. Eliezer ben R. Tzadok's view that the stain must be elongated, or not?",
           "end": "g271",
           "start": "g258"
         },
         {
-          "cat": "attack",
-          "en": "Baraita: an elongated stain joins drops, but separate drops do not join; this objects to the question.",
+          "arg": "a8",
+          "cat": "proof",
+          "en": "A baraita on combining elongated traces is offered to establish disagreement.",
           "end": "g280",
           "start": "g272"
         },
         {
+          "arg": "a8",
           "cat": "question",
-          "en": "Whose view is this? If it is R. Eliezer ben R. Tzadok, why does the joining rule matter if he deems any elongated stain impure?",
+          "en": "The proof assumes Rabbi Eliezer cannot require combination because he accepts any elongated trace.",
           "end": "g296",
           "start": "g281"
         },
         {
-          "cat": "answer",
-          "en": "The attempted proof is deflected: even Rabbi Eliezer son of Rabbi Tzadok might require a minimum for a stain proper, while any elongated trace on an examination cloth is different.",
+          "arg": "a8",
+          "cat": "defense",
+          "en": "The assumption is rejected by distinguishing an examination cloth from an ordinary stain.",
           "end": "g316",
           "start": "g297"
         },
         {
+          "arg": "a8",
           "cat": "proof",
-          "en": "Shmuel’s formula of ruling like Rabbi Eliezer son of Rabbi Tzadok establishes that a contrary opinion exists, resolving the prior question.",
+          "en": "Shmuel’s formulation of a ruling like Rabbi Eliezer establishes the existence of a contrary view.",
           "end": "g332",
           "start": "g317"
         },
@@ -556,161 +612,181 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "26e03559",
-      "version": 2
+      "version": 4
     },
     "59b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: R. Meir rules that a woman who urinates standing is impure with blood in the urine, and sitting she is pure.",
           "end": "m13",
           "start": "m0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "R. Yosei rules that she is pure in either position.",
           "end": "m21",
           "start": "m14"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Mishna: a man and a woman urinate into a basin and blood is found on the water; R. Yosei deems her pure, R. Shimon deems her impure.",
           "end": "m37",
           "start": "m22"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "R. Shimon's reason: a man does not normally discharge blood with urine, so the blood is presumed to be the woman's.",
           "end": "m47",
           "start": "m38"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Asks why the standing woman differs: the urine returns to the uterus, but the sitting woman's urine could do the same.",
+          "en": "The Gemara tests why Rabbi Meir distinguishes two circumstances of the same observed finding.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Shmuel gives Rabbi Meir’s seated case as urination in a steady stream. The next range still asks about blood entering after the stream stops.",
+          "en": "Shmuel gives an initial interpretation of the seated case.",
           "end": "g21",
           "start": "g19"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Objects: even with a steady stream, blood could come after the water has finished.",
+          "en": "The Gemara challenges it by proposing another sequence of events.",
           "end": "g29",
           "start": "g22"
         },
         {
-          "cat": "answer",
-          "en": "R. Abba answers that the blood was found inside the basin, not on its edge, so it came with the urine.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "Rabbi Abba identifies the place where the blood was found as the historical evidentiary distinction. This is not medical diagnosis.",
           "end": "g55",
           "start": "g30"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "The text has direct attribution to Shmuel or Rav Yehuda in Shmuel’s name, followed by Rabbi Abba’s agreement in practice for Kalla.",
           "end": "g79",
           "start": "g56"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Raises a dilemma: a standing man and woman urinate into the same basin, and blood is found. Does R. Meir still deem her impure?",
           "end": "g103",
           "start": "g80"
         },
         {
-          "cat": "statement",
-          "en": "Reish Lakish holds that R. Meir rules the same in both cases.",
+          "arg": "a4",
+          "cat": "answer",
+          "en": "Reish Lakish applies Rabbi Meir’s view also to the compound-doubt case.",
           "end": "g108",
           "start": "g104"
         },
         {
-          "cat": "question",
-          "en": "The case for Reish Lakish’s reading starts from what the mishna does not list, rather than from a statement that it lists both sages.",
-          "end": "g111",
+          "arg": "a4",
+          "cat": "proof",
+          "en": "He infers this from the absence of Rabbi Meir’s name in the list of those ruling leniently.",
+          "end": "g117",
           "start": "g109"
         },
         {
-          "cat": "answer",
-          "en": "The mishna mentions only R. Yosei's ruling, which indicates that R. Meir does not deem her pure in that case.",
-          "end": "g117",
-          "start": "g112"
-        },
-        {
+          "arg": "a4",
           "cat": "attack",
-          "en": "Objects: if R. Meir's view were so, why does the mishna teach one uncertainty at all? It should show R. Yosei's strength.",
+          "en": "Why then teach the single-doubt case? The first response invokes Rabbi Yosei’s strong leniency.",
           "end": "g134",
           "start": "g118"
         },
         {
-          "cat": "answer",
-          "en": "Given either a choice of teaching the strict or the lenient reach, the Gemara says the tanna preferred to convey Rabbi Yosei’s strong leniency in the single-doubt case.",
+          "arg": "a4",
+          "cat": "defense",
+          "en": "The Gemara says the tanna preferred conveying the reach of the lenient position over the strict one.",
           "end": "g152",
           "start": "g135"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "R. Yochanan disagrees: R. Meir's ruling of impurity applies only to a single uncertainty, not a compound one.",
           "end": "g166",
           "start": "g153"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects: if so, the mishna should say that R. Meir and R. Yosei both deem her pure in a compound uncertainty.",
           "end": "g172",
           "start": "g167"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rabbi Yoḥanan can agree that Rabbi Meir is lenient in the compound case, even if the mishna continues Rabbi Yosei’s name from the prior clause. That clause still teaches the permission from the outset, not only after the fact.",
           "end": "g202",
           "start": "g173"
         },
         {
+          "arg": "a5",
           "cat": "proof",
           "en": "A baraita is taught in accordance with R. Yochanan, quoting the basin case where R. Meir and R. Yosei deem her pure, R. Shimon impure.",
           "end": "g224",
           "start": "g203"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Raises a dilemma: a sitting woman in the basin case, does R. Shimon's view apply only to a standing woman, or not?",
           "end": "g248",
           "start": "g225"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "For the woman considered alone, Rabbi Meir permits attribution seated but not standing, Rabbi Yosei permits both, and Rabbi Shimon permits neither.",
           "end": "g273",
           "start": "g249"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Raises a dilemma: a man and woman sitting together, does R. Shimon's presumption apply to them, or not?",
           "end": "g302",
           "start": "g274"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Brings R. Shimon's principle that the presumption is that blood is the woman's, which makes no difference between standing and sitting.",
           "end": "g315",
           "start": "g303"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "The lender may attribute a stain to the non-Jewish or menstruating borrower. A shared garment or bench presents a separate case in which the women are all ordinarily impure.",
           "end": "g350",
           "start": "g316"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "R. Nehemya rules the stain is pure in the case of a bench of stone, and states that what cannot receive impurity cannot receive stains.",
           "end": "g365",
           "start": "g351"
         },
         {
+          "arg": "a6",
           "cat": "statement",
           "en": "Rav begins to qualify the first lending case, with the requirement relating to the borrower’s prior sighting stated on 60a.",
           "end": "g368",
@@ -720,9 +796,10 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "a6236746",
-      "version": 2
+      "version": 4
     },
     "60a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "question",
@@ -731,138 +808,161 @@
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Sheshet dismisses the reported restriction with a remark about Rav dozing, before adducing his initial reading of the baraita.",
-          "end": "g18",
+          "en": "Rav Sheshet criticizes Rav’s reported position.",
+          "end": "g20",
           "start": "g11"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites a baraita on lending a garment to a gentile: the first tanna is lenient, while R. Meir requires a gentile fit to see blood.",
+          "en": "He cites a baraita which he initially reads as making Rabbi Meir more restrictive.",
           "end": "g40",
-          "start": "g19"
+          "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "attack",
           "en": "Rava asks how R. Meir could be the stringent one, since he is the lenient one in the baraita.",
           "end": "g48",
           "start": "g41"
         },
         {
+          "arg": "a1",
           "cat": "proof",
           "en": "Cites a baraita where the first tanna forbids attributing the stain to a gentile and R. Meir permits it, showing R. Meir is lenient.",
           "end": "g56",
           "start": "g49"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "Rava reconstructs the baraita: the first tanna requires an actual sighting, as Rav held, while Rabbi Meir is lenient when she is old enough to see even without a reported sighting.",
           "end": "g72",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rabban Shimon ben Gamliel allows attributing to the borrower on her guarding day or counting clean days without immersion; Rabbi opposes affecting her count in that case.",
           "end": "g91",
           "start": "g73"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "R. Yehuda HaNasi disagrees: neither woman may be blamed, so both are impure.",
           "end": "g99",
           "start": "g92"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "They agree about first-day, blood-of-purity, and virgin-blood cases in which this attribution does not introduce the same new disadvantage.",
           "end": "g113",
           "start": "g100"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the baraita need the clause about R. Shimon ben Gamliel, since only one woman's status is ruined?",
           "end": "g123",
           "start": "g114"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The clause is needed so one does not think the status of the woman with the garment should be ruined, while the other's is not.",
           "end": "g135",
           "start": "g124"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Rav Chisda says the dispute is like two people who walked on a pure path and an impure one and handled teruma.",
           "end": "g151",
           "start": "g136"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Rav Adda objects that two paths can pose a comparable issue for the two walkers, whereas one garment borrower has an immersion requirement anyway; the disagreement may not extend across cases.",
+          "en": "Rav Adda distinguishes the garment case, where attribution affects the borrower, from the two-path case where assigning impurity to an already impure person adds no comparable disadvantage.",
           "end": "g171",
           "start": "g152"
         },
         {
+          "arg": "a3",
           "cat": "defense",
-          "en": "Rav Chisda replies that in the end she still needs immersion, so the cases are alike.",
+          "en": "Rav Ḥisda maintains the garment case is comparable because the borrower still requires immersion.",
           "end": "g178",
           "start": "g172"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Yosei son of Rabbi Ḥanina gives a separate unanimous rule: assign impurity to the impure or already doubtful person, and purity to the person known pure.",
           "end": "g202",
           "start": "g179"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Rabbi Yoḥanan asks Rabbi Yehuda bar Livai whether one stain may be attributed to a woman who is impure by a stain; the named disputed authorities are Rabbi and Rabban Shimon ben Gamliel, not Rabbi Meir.",
           "end": "g212",
           "start": "g203"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "The discussion sets Rabbi’s view aside as straightforward in the next argument and focuses the open issue on Rabban Shimon ben Gamliel.",
           "end": "g220",
           "start": "g213"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Raises an a fortiori question: if a woman who sees from the body cannot attribute, is an outside stain even less attributable, or is there no difference?",
           "end": "g255",
           "start": "g221"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "The unpointed phrase reads ‘one does not attribute,’ followed by the question asking the reason for that refusal.",
+          "en": "Rabbi Yehuda bar Livai says one may not attribute a stain to a prior stain; the wording records the short reason exchange without further explanation.",
           "end": "g263",
           "start": "g256"
         },
         {
+          "arg": "a5",
           "cat": "attack",
           "en": "Objects with a mishna: she may not attribute a stain on a stain, yet a loaned garment to a gentile or a woman sitting on the stain is attributed.",
           "end": "g279",
           "start": "g264"
         },
         {
+          "arg": "a5",
           "cat": "question",
           "en": "Asks whether the first clause, which says they may not attribute, and the last, which says they may, are not contradictory.",
           "end": "g292",
           "start": "g280"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Answers that one is R. Yehuda HaNasi and the other is R. Shimon ben Gamliel.",
           "end": "g296",
           "start": "g293"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "An alternative reads both clauses as Rabbi, distinguishing the borrower’s first day from her second. Rav Ashi’s distinct alternative follows.",
           "end": "g307",
           "start": "g297"
         },
         {
+          "arg": "a5",
           "cat": "answer",
           "en": "Rav Ashi says both are R. Shimon ben Gamliel's view, so there is no contradiction.",
           "end": "g315",
@@ -872,137 +972,153 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "8edceaa5",
-      "version": 2
+      "version": 4
     },
     "60b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
-          "cat": "attack",
-          "en": "Rav Ashi distinguishes prospective and retrospective attribution. A remaining difficulty is then raised from the statement about a previously stained borrower.",
-          "end": "g6",
+          "arg": "a1",
+          "cat": "answer",
+          "en": "Rav Ashi distinguishes retroactive from future consequences.",
+          "end": "g3",
           "start": "g0"
         },
         {
-          "cat": "answer",
-          "en": "Ravina resolves through a rereading of the borrower description, not a finding that the lender herself saw blood.",
-          "end": "g12",
+          "arg": "a1",
+          "cat": "attack",
+          "en": "A difficulty remains for Rabbi Yehuda bar Livai.",
+          "end": "g6",
+          "start": "g4"
+        },
+        {
+          "arg": "a2",
+          "cat": "defense",
+          "en": "Ravina rereads the baraita as permitting the woman with the newly found stain to attribute it to a non-Jewish borrower.",
+          "end": "g21",
           "start": "g7"
         },
         {
-          "cat": "statement",
-          "en": "Baraita: a woman who lends a garment to a gentile woman who saw blood may attribute a stain to her.",
-          "end": "g21",
-          "start": "g13"
-        },
-        {
-          "cat": "attack",
-          "en": "The words ‘sitting on the stain’ are reread as referring to a borrower in the blood-of-purity period who also has a stain.",
+          "arg": "a2",
+          "cat": "defense",
+          "en": "The second borrower is reinterpreted as one in the blood-of-purity period; the stain-holder is permitted attribution.",
           "end": "g38",
           "start": "g22"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mishna: three women who wore one garment; if they sat on a stone bench or a bathhouse bench, R. Nehemya deems them pure.",
           "end": "g45",
           "start": "g39"
         },
         {
+          "arg": "a3",
           "cat": "proof",
           "en": "Rav Mattana cites the verse about the daughter of Zion sitting clean on the ground as the reason for R. Nehemya's view.",
           "end": "g62",
           "start": "g46"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rabbi Ḥanina extends Rabbi Neḥemya’s rule to the exterior of an earthenware vessel; the text does not require that it be inverted.",
           "end": "g76",
           "start": "g63"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Answers why this needs stating: lest one decree impurity for the outside of a vessel because of its inside.",
           "end": "g84",
           "start": "g77"
         },
         {
+          "arg": "a5",
           "cat": "statement",
           "en": "Abaye says R. Nehemya deems her pure for small rags that are not three by three fingerbreadths, since they serve neither the poor nor the rich.",
           "end": "g102",
           "start": "g85"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rav Chiya bar Rav Mattana teaches in Rav's name that the halakha follows R. Nehemya.",
+          "en": "Rav’s reported ruling favors Rabbi Neḥemya.",
           "end": "g113",
           "start": "g103"
         },
         {
+          "arg": "a5",
           "cat": "attack",
-          "en": "Rav Nachman objects that his father taught a case where the Sages ruled against R. Nehemya, which conflicts with that ruling.",
-          "end": "g128",
+          "en": "Rav Naḥman cites a contrary reported decision, prompting the question of which case was meant.",
+          "end": "g131",
           "start": "g114"
         },
         {
-          "cat": "question",
-          "en": "What is the case the baraita refers to?",
-          "end": "g131",
-          "start": "g129"
-        },
-        {
-          "cat": "statement",
-          "en": "At the mill, the position of the blood and the women’s path of access determine which can be a source. The bath edge and olive-leaf reports form further cases where the sages declared impurity.",
+          "arg": "a6",
+          "cat": "proof",
+          "en": "The cited baraita gives shared-workplace attribution cases and rulings on the bath edge and olive leaf.",
           "end": "g175",
           "start": "g132"
         },
         {
-          "cat": "answer",
-          "en": "The response identifies a tanna dispute. The baraita names Rabbi Yaakov for impurity and reports an actual ruling like Rabbi Neḥemya on the disputed surfaces.",
+          "arg": "a6",
+          "cat": "defense",
+          "en": "The conflicting reports reflect a dispute among tanna’im and a recorded ruling for Rabbi Neḥemya.",
           "end": "g188",
           "start": "g176"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Mishna: three women sleeping in one bed, where blood is found under one of them; they are judged as ready to see, and attribute the stain to one another.",
           "end": "g224",
           "start": "g189"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "Rav’s qualification concerns a prompt examination in the defined interval, not a check timed to her usual cycle. Bar Padda’s scale of liabilities is used as a comparison for evidentiary certainty.",
           "end": "g253",
           "start": "g225"
         },
         {
+          "arg": "a7",
           "cat": "statement",
           "en": "R. Oshaya says that even if her husband was liable for a sin offering, her purity status is dependent.",
           "end": "g261",
           "start": "g254"
         },
         {
+          "arg": "a7",
           "cat": "question",
           "en": "The Gemara distinguishes the prior case where intercourse could have delayed blood from the bed case, then asks what delayed it there.",
           "end": "g275",
           "start": "g262"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "R. Yirmiyah's parable: a child and an elder walking on a road, where the child hurries to arrive, explains R. Oshaya's view.",
           "end": "g300",
           "start": "g276"
         },
         {
+          "arg": "a7",
           "cat": "answer",
           "en": "Abaye gives another parable of R. Oshaya: a finger in an eye that holds back a tear, which hurries once the finger is removed.",
           "end": "g327",
           "start": "g301"
         },
         {
+          "arg": "a8",
           "cat": "statement",
           "en": "Each listed category of a woman less likely to see may attribute to a counterpart outside that category. Equal-status cases are treated separately as if both were eligible to see.",
           "end": "g369",
           "start": "g328"
         },
         {
+          "arg": "a8",
           "cat": "proof",
           "en": "Cites the Mishna we learned: women who were not fit to see are regarded as seeing.",
           "end": "g377",
@@ -1012,119 +1128,146 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "833d9cf1",
-      "version": 2
+      "version": 4
     },
     "61a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "This range first completes the previous mishna, then distinguishes a shared bed’s middle and edge positions, paths of movement, and results of individual checks. The comparison to mixed piles then leads to Rabbi Meir’s rule.",
-          "end": "g96",
+          "en": "The opening completes the preceding comparison of equal-status women.",
+          "end": "g2",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "R. Meir's principle: an item presumed impure stays impure until one knows exactly where the impurity is.",
+          "en": "The new mishna distinguishes positions, movement paths, and results of individual examinations; it then compares the unresolved source case to intermingled piles.",
+          "end": "g96",
+          "start": "g3"
+        },
+        {
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rabbi Meir states the continuing presumption of impurity pending identification of its source.",
           "end": "g113",
           "start": "g97"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "The Rabbis allow a search to bedrock or virgin soil. The possibility that a raven removed the impurity is supplied later as their rationale.",
+          "en": "The Rabbis instead permit a sufficiently thorough search to terminate the presumption.",
           "end": "g121",
           "start": "g114"
         },
         {
+          "arg": "a1",
           "cat": "question",
           "en": "Asks what distinguishes the first clause, which makes all three impure, from the latter clause, which distinguishes by location.",
           "end": "g130",
           "start": "g122"
         },
         {
+          "arg": "a1",
           "cat": "answer",
           "en": "R. Ami says the first mishna refers to women lying intertwined, so one cannot tell the inside woman from the outside one.",
           "end": "g134",
           "start": "g131"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Why does the tanna need the analogy to piles of stones, since the ruling is clear without it?",
           "end": "g143",
           "start": "g135"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "R. Meir says to the Rabbis: why do you disagree with me about stones but concede in the case of blood?",
           "end": "g156",
           "start": "g144"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "The Rabbis reply that the cases differ: a raven could have carried away the corpse-bulk, but the blood must have come from one of the women.",
           "end": "g168",
           "start": "g157"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rabbi Meir cites the Kfar Sava tree, where a skull was found at the root after the tree came down; his opponents answer that the original search may have been insufficient.",
+          "en": "Rabbi Meir cites the Kfar Sava tree incident; the sages reply that the original search might have been incomplete.",
           "end": "g204",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "In Rabbi Yosei’s Shihin cave case, workers later uncovered a mortar containing bones. The answer again questions whether the first examination went far enough.",
+          "en": "Rabbi Yosei cites a cave incident with the same challenge and response.",
           "end": "g245",
           "start": "g205"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Abba Shaul’s Beit Ḥoron report says the sheets had first been soaked; drying patterns indicated where to search, and a bone-filled pit was found.",
+          "en": "Abba Shaul’s Beit Ḥoron account reports a search that uncovered human remains. This is a historical narrative, not forensic guidance.",
           "end": "g305",
           "start": "g246"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "Cites the verse in Jeremiah about the pit into which Yishmael cast the slain men as proof that the pit held corpses.",
+          "en": "The account identifies the pit with the one described in Jeremiah.",
           "end": "g322",
           "start": "g306"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "Asks: did Gedaliah kill them, when Yishmael killed them?",
           "end": "g328",
           "start": "g323"
         },
         {
+          "arg": "a3",
           "cat": "answer",
           "en": "Yishmael killed them, but since Gedaliah should have heeded Yochanan ben Karach and did not, Scripture counts it as if he had killed them.",
           "end": "g344",
           "start": "g329"
         },
         {
+          "arg": "a4",
           "cat": "statement",
           "en": "Rava distinguishes acting with caution on an adverse report from accepting it as true. The Galilean case illustrates that distinction.",
           "end": "g368",
           "start": "g345"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Rabbi Tarfon weighs the two choices of hiding them or not hiding them, and ultimately does not hide them himself. His final words direct them to act on their own.",
           "end": "g399",
           "start": "g369"
         },
         {
+          "arg": "a4",
           "cat": "proof",
           "en": "Cites the verse where God tells Moses not to fear Og, king of Bashan, as a source for the scriptural basis of the story.",
           "end": "g408",
           "start": "g400"
         },
         {
+          "arg": "a4",
           "cat": "question",
           "en": "Why did Moses fear Og and not Sihon, if both were brothers, sons of Achiyah, the son of Shamchazai?",
           "end": "g431",
           "start": "g409"
         },
         {
+          "arg": "a4",
           "cat": "answer",
           "en": "Moshe fears that Og could have merit because he informed Avraham; the source identifies him as the escapee from the Flood. It does not say Moshe knew Og would be spared.",
           "end": "g470",
@@ -1140,97 +1283,113 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "1e13d56b",
-      "version": 2
+      "version": 4
     },
     "61b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Rabbi Shimon ben Elazar examines a garment with a lost stain by sections. A separate rule for lost semen uses a needle on new cloth and sun on worn cloth; a section is at least three fingerbreadths.",
           "end": "g18",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "statement",
           "en": "Where a prohibited mixture is no longer locatable in a garment, the baraita prohibits sale or use as a saddlecloth but allows making a shroud.",
           "end": "g38",
           "start": "g19"
         },
         {
-          "cat": "answer",
-          "en": "Rav Yosef draws a conclusion about the future binding force of mitzvot. The immediate question is whether the shroud permission reaches burial or only eulogy.",
+          "arg": "a1",
+          "cat": "statement",
+          "en": "Rav Yosef draws an inference concerning the future force of mitzvot.",
           "end": "g47",
           "start": "g39"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Abaye objects with R. Yannai's teaching that a corpse may be buried in mixed kinds only for eulogy, not burial.",
+          "en": "Abaye, or Rav Dimi in an alternate report, cites Rabbi Mani’s distinction between eulogy and burial.",
           "end": "g65",
           "start": "g48"
         },
         {
-          "cat": "answer",
-          "en": "Rav Yosef replies that R. Yochanan permits even burial in such a shroud.",
+          "arg": "a1",
+          "cat": "defense",
+          "en": "Rabbi Yoḥanan permits burial in the case.",
           "end": "g73",
           "start": "g66"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rabbi Yoḥanan uses ‘free among the dead’ to describe exemption at death; the source gives that as his rationale for allowing even burial.",
+          "en": "His rationale is the scriptural understanding of freedom from mitzvot at death.",
           "end": "g92",
           "start": "g74"
         },
         {
+          "arg": "a2",
           "cat": "statement",
           "en": "Rav Ḥisda allows dyeing the cloth to test whether the lost mix is still there, not dyeing as a way to legalize an existing identified mixture.",
           "end": "g105",
           "start": "g93"
         },
         {
+          "arg": "a2",
           "cat": "question",
           "en": "Rava asks Rafram where the Elder, Rav Chisda, derives this halakha from.",
           "end": "g114",
           "start": "g106"
         },
         {
+          "arg": "a2",
           "cat": "answer",
           "en": "Since the dye behaves differently on the two fibers, the assumed lack of any contrasting strand after the test can support inferring the thread fell away. The rock-search ruling is the analogy.",
           "end": "g142",
           "start": "g115"
         },
         {
+          "arg": "a3",
           "cat": "statement",
           "en": "Mar Zutra’s case is a deliberate attempt to pull out a linen thread which had entered a wool garment, where it is unclear whether the removal succeeded.",
           "end": "g168",
           "start": "g143"
         },
         {
+          "arg": "a3",
           "cat": "question",
           "en": "What is the reason for the leniency? The Torah prohibition needs all three of combing, spinning and weaving, and the rabbis' decree does not apply.",
           "end": "g187",
           "start": "g169"
         },
         {
+          "arg": "a3",
           "cat": "attack",
           "en": "Rav Ashi raises a disjunctive reading of the conditions. The text nevertheless decides for Mar Zutra based on the Torah expressing them in one term.",
           "end": "g205",
           "start": "g188"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "The first tanna says a dyed garment can convey stain impurity. Rabbi Natan bar Yosef disagrees and links the practical availability of such clothing to stain leniency.",
-          "end": "g230",
+          "en": "Rabbi Natan bar Yosef disagrees with the first tanna about colored cloth, connecting its availability with leniency for stains.",
+          "end": "g229",
           "start": "g206"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "What enactment did the Sages make? Does the word permitted imply that colored garments were previously prohibited?",
+          "en": "The Gemara tests both the word enactment and the proposed replacement permission.",
           "end": "g245",
-          "start": "g231"
+          "start": "g230"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "The remembered decree was proposed, not enacted, for dyed garments; officials left them permitted to ease the difficulty of stains.",
+          "en": "The historical decree concerning colored garments was proposed but not enacted, because retaining their availability was considered preferable.",
           "end": "g268",
           "start": "g246"
         },
@@ -1244,7 +1403,7 @@
       "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
       "status": "draft",
       "textHash": "13f34800",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
