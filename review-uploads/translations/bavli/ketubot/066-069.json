@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "66a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f4f3c5477e03224a45ba5468d217405d44766bb7a2ca2d9e8a0c4966d189026e",
+      "proposedDraftSha256": "2b007e1422d3275bb261e6e03cafa39d445ffbf4485f73136fd8f697b352c966",
+      "textHash": "b370505b",
+      "reconstructedSourceSha256": "37625f7639a1d4708fb9e6af5a10fdd96c49015d319aa0a11dcaa5bdae734af3",
+      "words": 266,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: reversed found-property opinions, ordinary versus extraordinary earnings and unresolved multitasking, disputed humiliation compensation and analogies, dowry-specific pledge and appraisals.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שמא תעדיף עליו",
+          "proposedNote": "The initial inference about surplus is later qualified to earnings through extraordinary effort.",
+          "heSha256": "e35089f07c6de307b1033c9f3ae672e91d5f628690b7099705d129e35236dd80",
+          "enSha256": "4e35ec7f448b9e4cfdfaabef53180d682c1190de4a3c5273e3d0e6d270609977",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "שלשה או ארבעה",
+          "proposedNote": "Both counts are in the text and both questions remain open.",
+          "heSha256": "4dd7264782b6bb4629f213383b1f35deef59c318a785f47f947f6d6c414a0169",
+          "enSha256": "bf8db2ed578ebfa00b4a72336130ee6c56573da4016755d954d210f059e36658",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "calculation",
+          "heEvidence": "פחות חומש",
+          "proposedNote": "The example uses a deduction of one-fifth of the assessed amount; 125 becomes 100, rather than reducing 100 by 20.",
+          "heSha256": "442cfc924bdec62f95601f7dd6a1310632d2197aac665218296a31afabc10068",
+          "enSha256": "2ee7e0bc71f5176fb4efb9d0c0f021a16b5be0299595b37b4ea0223e1d06e4b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "66b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "181892f5813d70ea1798cf95cf648149ccce082d90bdd98b767d76b568b5ac16",
+      "proposedDraftSha256": "cf7a41bbf5e00042b107b3a1b89861c614c7baf23e98960ec56640450e455e7a",
+      "textHash": "e543b07d",
+      "reconstructedSourceSha256": "8b9c0bf585d4830d80bd9a97a6e2748556e6acb9cb9d159b2b6e2f1abf0d49c0",
+      "words": 398,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: appraisal and investment sizes, perfume fund custom and unresolved calculations, two contrasting accounts of Nakdimon’s daughter, proverb variants, lament and charity challenge.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "תיקו",
+          "proposedNote": "The base and successive recurrence questions are left unresolved, not established requirements.",
+          "heSha256": "889d52302bb16caa7f354a8ac9e831f238cd19575469e1e95226c873a54cd291",
+          "enSha256": "fd26c895b9af51014699cb521d40e34f1088e836a3c7255463015f59206bd1a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "wordplay",
+          "heAnchor": "מלח ממון חסר",
+          "before": "Salt for money is lacking",
+          "after": "The preservative of wealth is giving some of it away",
+          "heSha256": "123f838cb8df1cfdefed7ca89aeb3ed4464acb4e1dd64315bf658b5728a9a112",
+          "enSha256": "b31483284b171bafc22cc0fd36a3132d30edd1a7c7503e4503795fbd81f19046",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אומה שפלה",
+          "proposedNote": "The language is part of a historical theological lament about ruin, not an endorsement of ethnic contempt.",
+          "heSha256": "92dd5b99261cb2d1817093a377581c2e90047e7a9467b38d2f34c054ebb8b127",
+          "enSha256": "95c302ef1b6a9b1a6234391305b11dd58dd31274fc4a9d696379827471227bd4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b7f5366b5933969b5d583282e3b110e71dbc9c2c27eaa8ce1c49c817a9d2a79",
+      "proposedDraftSha256": "845c61f971b29bf6086a1af3de0956ba83b1d700dc25f426be232c37ee1b91c6",
+      "textHash": "efac965c",
+      "reconstructedSourceSha256": "e00f9335f9bd27d3d58edd3372e07fb47580ac53b2277f79c9c68bcb7f0493a8",
+      "words": 444,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: charitable motive and scope, lament and wordplay, gold valuation and textual variants, different commercial assets, clothing and dowry charity, minimum currency and priority.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "לכבודו ... כדבעי",
+          "proposedNote": "Two alternative explanations are offered, not two jointly proven motives.",
+          "heSha256": "edeed648a2d19a7f090f413d86047aad0f79f8196b0ad63b34126078c009a263",
+          "enSha256": "f22095bce733e2d7cc40d69fdc1117b48bd30f282029c13f611b080f8f2e7143",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "קשיא",
+          "proposedNote": "The textual objection remains difficult before the alternative explanation.",
+          "heSha256": "025eab32bc28d298c14b1b45b5865d994e7c97f3aa471488bcd6d2ae2412774b",
+          "enSha256": "ffd7d728cab33b36fce155b4ae14cb8b31d6955b9b26ddc93d47359c25acad48",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "כמה יהבינן לה",
+          "before": "how many standard dinars do we give him",
+          "after": "how many standard dinars would we give her",
+          "heSha256": "2dd1c11e4e45ae135cd06dd8ed3ef301ecc3bb4254a199aa3c8a0c97cdd6f8c7",
+          "enSha256": "55c1170882d25e58ebd2fd9cd0703dc51f0ec2670f55d54d8dec09375b832b53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "67b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "20f6ca2ba64e8bf62a1a303c0b945240579a2220e286bd443400b2ed26ddfde2",
+      "proposedDraftSha256": "c226e1540a3581d6cdfb69e26941328fb1e0671a1d260dbf4cfa44319e633761",
+      "textHash": "cb292348",
+      "reconstructedSourceSha256": "4300c0ce1d1875608d40d72eb707f31a76046939ed799f68cbc0e99c28da8b22",
+      "words": 701,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: orphan assistance, individual need and charity, contrasted narratives, loan/gift and estate collection, alternative scriptural readings, dignity narratives with non-operational caution, charity ledger and next story.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "גלגל עמו בעדשים ומת",
+          "proposedNote": "The narrative does not establish a medical cause of death. The ancient moral interpretation is not a reliable physiological explanation or warrant for victim blame.",
+          "heSha256": "0216f564bc86089a47d6b8384747c616b543e29e225161c508c448684b46cbab",
+          "enSha256": "cc25f9385dfc7fc129e3bb50e0934fcf2d4839aa87e214b7fbdacc4260a40c9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "ואל ילבן פני חברו",
+          "proposedNote": "The dramatic imagery emphasizes protecting others’ dignity; it is not advice to harm oneself or enter danger.",
+          "heSha256": "5f85d5c361caf548bc8a99eb6819653e7f4065d302dd930e2176de6e2839cae5",
+          "enSha256": "9af2643b373b36ba0ca22e59e32cbf591bda0e5951463e2ebfeb29e86b2e72e5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "calculation",
+          "heEvidence": "לבזבזיה לפלגיה ממוניה",
+          "proposedNote": "Seven thousand dinars refers to previous recorded giving; the new charitable distribution was half his remaining wealth.",
+          "heSha256": "b2527010184428aadcc747afd8ebb710255f6d87a88e9fff5094e0eb069e710f",
+          "enSha256": "e73003c591eb8b6ecdf1282cd6513dbd451c99f59d17d7134315de22ae3bce53",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e9660bf0ee665620f5264661d38e427d25a45467f52d1be0cff56c2ae319b7c6",
+      "proposedDraftSha256": "33c5c24bd76423b7ac6317109796ae8ced3f9aa6e2f874aa9ffb047b0a982e7d",
+      "textHash": "28c7aa92",
+      "reconstructedSourceSha256": "c83b27a073ad91269afd2caa75b1296f1e96dd8fbc5394a35f7987cb656f3717",
+      "words": 539,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: charity fraud and dignity, assets and two alternate resolutions, orphan settlement, father’s disposition versus estate valuation, default tenth and successive shares.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "medical-context",
+          "heEvidence": "עד שיבא לידי כך",
+          "proposedNote": "The historical warning does not mean disability is caused by dishonesty, nor is it medical advice.",
+          "heSha256": "d852b0d41cee20c25263596525f3ac0fbcc8b3596e2c8154f08804213f4c8d1c",
+          "enSha256": "e4de8cd1a8d6a4a7ee07854ae5cdd95491d95f19291825586ac885c451772b4a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מה שראוי להנתן לה",
+          "proposedNote": "The Mishnah itself states an appropriate amount, not necessarily one tenth; the later discussion differentiates assessment from default.",
+          "heSha256": "7c80f94815335dcf3dfbc2044f306212670e39684dcd43fe05dace503beafbe1",
+          "enSha256": "cefa62d812572dd7be931e0721dc8c4324df6949a0036dcac99cc7ade3a6a2b3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "calculation",
+          "heEvidence": "במה ששיירה",
+          "proposedNote": "Each share is calculated from what remains; equal redistribution applies when the daughters marry together, as clarified on 68b.",
+          "heSha256": "b5b38bcc2f4be2735ab30b19716ddfa1fc2cc4f797f1787758a8fcb7f8693845",
+          "enSha256": "0eac48892700ab03501b569d2530219e56f4664fbdb14fd8305956cd8a853ea5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "68b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db645f7686c0cc3e6ca94550219f507b52417ecb56984a0b2db1490231fa157f",
+      "proposedDraftSha256": "6fbfec4a01de3860fc6d9dc984177a26a563aaeeccab5defda984a90b49c6633",
+      "textHash": "21f26338",
+      "reconstructedSourceSha256": "2c72eb9fb0f1694856f5f5756b6e07cb9e3b59133a8beec938fe9f048a1dd045",
+      "words": 296,
+      "rangeCount": 18,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: simultaneous dowry calculations, maturation and marriage, protest and maintenance, distinct collection theories and final testamentary distinction.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שוכרות להן בעלים",
+          "proposedNote": "The baraita describes an ancient and contested marital-property arrangement, not advice to arrange marriages for children.",
+          "heSha256": "a661926df6041cf376a483f744555a26bd591f281ea5f0f22289ba4596557193",
+          "enSha256": "a3d93cb7b427d108f6c424700dcbf771cc5c373363fdba4e55eacdb72d5b60b7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לפרנסה ... למזונות",
+          "proposedNote": "Here parnasa is marriage provision and mezonot ordinary maintenance, not interchangeable meanings of support.",
+          "heSha256": "6d2dcff11ba35efdf08fb7e8293f25e1029a27f51389b1e4fc52691c202f3537",
+          "enSha256": "57d4858115284cb2109685b1e2a413eb5f3751e293fa97a698eecad21b69ffc0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "האומר ... שומעין לו",
+          "before": "and they may choose to reject the responsibility",
+          "after": "and the cited baraita allows the father’s explicit testamentary instruction to override that provision",
+          "heSha256": "a770226255597ebad6da9c37f14d2126cd3374ae803d74aeef46b439d8a09fab",
+          "enSha256": "594d5a56dd290558fa972787763e57258c22afec77298ee8fc9bc348de51e285",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "99ab5b60a49bf6ec1c3c37c68cbcd555539616e28b90f878bd0c088155c480bb",
+      "proposedDraftSha256": "8261c306dee202eb083c0175950c90a634dc68a679a202348a109faeaf2c8fb7",
+      "textHash": "489dc3ab",
+      "reconstructedSourceSha256": "7fd72a95fcc0d1145f91020651c4b1964b8e73cb974b61f256d3cfa3993b9239",
+      "words": 499,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: deliberately ambiguous inquiry and alternative responses, Yohanan’s disputed knowledge, independent wealth versus inheritance, creditor classification and proof, rental income and correspondence.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "שיעבדו",
+          "before": "they mortgaged it",
+          "after": "they encumbered the property",
+          "heSha256": "75775f4a749e1aa00d83c783c9ad66ed22d0e91999ab6eecbb49609025d13418",
+          "enSha256": "065896f2c91634ed1a61e9bc912128a4777456b3802a1d616f31155992d43c1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "ודלמא לעולם לא שמיע ליה",
+          "proposedNote": "The claimed evidence that Rabbi Yohanan knew the earlier ruling is rejected; the conclusion remains uncertain.",
+          "heSha256": "90710463864e5d144d16d6657ce5c138a3c09f4c47d125971b37b816935bc7c1",
+          "enSha256": "4f20c67268da9fc92c2bb5ca12af1e6f7a0e572c7e57c5c37b2127e4db2538c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "בינונית ושלא בשבועה ... זבורית בשבועה",
+          "proposedNote": "The separate recovery from a living brother and an orphaned descendant supports the debtor classification.",
+          "heSha256": "e46e700ef6f39eb2ee6808a5719bd648ea31263230f298dbe05cfbe66bee41ac",
+          "enSha256": "11fd7f7f56bf71e2a65b2e46c8c78a2b654b9ba585857df3b2b3b89bce3892d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "69b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2aa90b5b9d944fcc95be55804871c28d0af1f4859f0c6635dd861d25192206b6",
+      "proposedDraftSha256": "6d0cf11d74aed31acbbbc619404775865fccef6aaedd5a158a591a9dbab9554c",
+      "textHash": "c20d0b5f",
+      "reconstructedSourceSha256": "4a18732127f9d736a16bd1e43b9159d925d51aa398b6845773f5eb0ffef6a203",
+      "words": 382,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: mourning wordplay, land-only conclusion, trustee and adult/minor distinctions, reconstructed text and opposing rulings, scholarly narrative and testamentary allowance.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בד\"א בגדולה",
+          "proposedNote": "The attribution of this qualification is debated; the later reconstruction assigns it to Rabbi Meir.",
+          "heSha256": "45166c29f99a8b714fb7e520013b3a9af00986c41fe6dc6dee68f7a687203887",
+          "enSha256": "c394f381bc988bd45b1f8311626be3b8f925ba85edb2f77c9d0b25d63b632cd8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "literary-context",
+          "heEvidence": "ולא פשיטנא",
+          "proposedNote": "The story dramatizes scholarly rivalry using dangerous imagery, not a recommendation for self-endangerment.",
+          "heSha256": "d3d50a6d312ad7bc9f9fe86cc16e8b8914a548c641ef2bbabb66602c77b8166d",
+          "enSha256": "ce3c7ad4736dea61fdb5b9b57e5ebcab244b3659f77f104c1bc7569f2edaebe0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם מתו יירשו אחרים תחתיהם",
+          "proposedNote": "The designated successor makes even positive allowance language a binding limit in the quoted baraita.",
+          "heSha256": "0ada9e13c7db9474804be5b0aa94b5b06139b93f227be61c7ec27bc402170840",
+          "enSha256": "9605014be9fe9261627504e367b4f42a3e3dbd554e0bce8dff019f8dec2bb62e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
