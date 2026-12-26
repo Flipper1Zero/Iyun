@@ -1,0 +1,418 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7baed4a7d2b3568ffb9a6e0fd38c64254e17b46dd6e0fcfd152aa65ffc3222f2",
+      "proposedDraftSha256": "b4454209e5dd3d9bf8e6aee121bd7bcd539098da402478ab60c65828ed82c49b",
+      "textHash": "15b4acc8",
+      "reconstructedSourceSha256": "225136aa4551cd089543efceff939a088e0e32eeced7046e63e642a6634291eb",
+      "words": 316,
+      "rangeCount": 22,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: alternate reports, three ritual consequences, Sinai exception, attribution and childbirth immersion distinction.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דיה כבועלה",
+          "proposedNote": "The three ritual consequences are analytically distinct; the conclusion does not apply the analogy to all three.",
+          "heSha256": "adf5d9b6d17acacc1a718baf546eda0592a4021b00d0889fe5cd56366313eb49",
+          "enSha256": "ff0008c540b0bc54fdb9bff8f31792aed8c387e34db5650db3e276c65d016109",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "speaker",
+          "heAnchor": "שפיר אמרי לך",
+          "before": "I said well to you",
+          "after": "They gave you the right answer",
+          "heSha256": "dfebe755abc70906100d14940fd0d65312890785ec7fed4972f4e1d4fa089b75",
+          "enSha256": "dd6f0dc2fec6249bbfbfb6af7d99d60b676c7c4cd2990a0b91a36898c90fbaba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "draft-correction",
+          "category": "timing",
+          "heAnchor": "בירידה",
+          "before": "If the blood emerged on her descent",
+          "after": "If the blood was displaced on her descent",
+          "heSha256": "7c6f9cbd0507b92557a8e99a6219fe61dd8ab47d4011140272aa6ae81d07f2ec",
+          "enSha256": "bf70e382acf2473de18f806943b4f9908416a719d251e0c364509e788a5c5c01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "45dd002748943ab840f8f1236c5ed16000cf1d3f12c44e2897bfd994fbc4e29d",
+      "proposedDraftSha256": "15d6afff3d055c3eb9ea474aa7c34f972656e510e5dd2644b4658fcfa90e5978",
+      "textHash": "5b855ece",
+      "reconstructedSourceSha256": "5259b6aacc7650858d010bace6d18e900d10b23d46daa850835b622f3716f4ac",
+      "words": 426,
+      "rangeCount": 28,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: childbirth, legal birth timing, enclosed/concealed distinction, contact/carrying, verse limits and oven airspace.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "אי יצא לחוץ",
+          "before": "If the reason that the woman is pure is that the blood emerged outside her body",
+          "after": "If the blood had to leave her body to impart impurity",
+          "heSha256": "6b6ae84bce0932f335beb5f0239fc5256ba43d6f86754af55a4d766c6714cecf",
+          "enSha256": "f0d40273f401a8c25a5a053f8b6102df9e9f4bcfba677ea1ebad58a1f0665760",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "אי בימי זיבה זיבה",
+          "before": "both are which are already listed",
+          "after": "both categories already appear",
+          "heSha256": "3882333c3420400eb71c5452e3fde3631ab5c75c04c4084481252a9459645f61",
+          "enSha256": "69ade1bcae4496302b7f113884601fc8783a753b13b9fcb902c7b593e803f584",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "legal-context",
+          "heEvidence": "טומאה בלועה",
+          "proposedNote": "These are hypothetical ritual-law distinctions about transmission, not instructions for physical acts or health advice.",
+          "heSha256": "f3334298b33ce5a887843ce49f5bcf24321205daaa82e45ab0fe9659b0ba0991",
+          "enSha256": "dfb8e8d3d654f307fc1fb1e4131f084629d4c95e148feb7a1c9863b46e276241",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "36b91fe41f139a5375d11e6be6153ec750e0394aa404c61183f9054f083b03aa",
+      "proposedDraftSha256": "83b2df43f1f61d8b153a59ae9f59367fad2a9ec79a33efb4cf63f7bfa6b9b3c0",
+      "textHash": "430b2958",
+      "reconstructedSourceSha256": "c1085bd23b7d5a9501b46436c8d739999dad3f97b62a1fba34ddbd5f83f18361",
+      "words": 360,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: movement and touch, mishna citations, alternate Shmuel reports, unresolved prior-event dilemmas and conversion.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "היסט ונגיעה כידיו",
+          "proposedNote": "The exterior-action requirement is argued specifically for the zav’s movement of another; ordinary carrying of a zav is distinct.",
+          "heSha256": "ca12d3bcf9f910f64a9ffd934e38e3062e70b1a1608c47652824bf11d63d0fa4",
+          "enSha256": "28f3e37c74505e6eee1dc68c7303a0bfee3b861e6e1c26d2679cf7204294f0b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "אינה מזרעת",
+          "proposedNote": "The ancient account of fertility is not a medical criterion; the textual inference separates fertility from ritual impurity.",
+          "heSha256": "78d4f162bcbba5fe02aa3589df239faa2eab27bbccd81fbebcd68827b5f52155",
+          "enSha256": "a84a31b07af8c1b6a89f78b554df859fc81c3d63f1e05120ff53d5515838784c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "anatomy",
+          "heAnchor": "מימי רגליה",
+          "before": "like all liquids that she discharges vaginally",
+          "after": "under the ritual rules for a zava’s urine",
+          "heSha256": "61869d7dfb363d8c5778778b758ce0b01b0c8799c63277cbc5a58fa7024d4100",
+          "enSha256": "401cb33d991cf9eee9a42964b12164cec57746f5bc8dc42453f7e538e9809264",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "0be40a211468500dad8a64cfa4ee6952a18805c21c3bb511d3609975fe75a013",
+      "proposedDraftSha256": "d80aee53fb81b200d264478a110c662ceb70cbb03b5595584c538947c76a8199",
+      "textHash": "34512555",
+      "reconstructedSourceSha256": "beee02b616a6f93ac7c182400346d31efcd43b0230c3d4e4e6b23b14a0f069dc",
+      "words": 475,
+      "rangeCount": 35,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 28,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "28 pairs checked: conversion dilemma, quantity dispute, count derivations, comparison and competing verse sources, infant legal-status mishna.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "count",
+          "heEvidence": "שתים לטומאה",
+          "proposedNote": "Two emissions establish the relevant full zav ritual status; a third adds the offering obligation.",
+          "heSha256": "104e54ebfd3128a27aba461fb191e9fb5b8f5e66574096256832753854ada995",
+          "enSha256": "a42ec1941ed9c87c46020296718624f0d7370a00b7022899f0a02b9ab7167f75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בין קטן לגדול",
+          "proposedNote": "The age distinction is local to the baraita’s ritual classification, not a universal biological claim.",
+          "heSha256": "aeea7cececa8beb735cb12ccd14556f839fb815e91af98f93d639bb04e27fba4",
+          "enSha256": "e646db0445ab3416b87449798e7c6f95ace6bc400ad84c2f97ba21632b40e353",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 27,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "וזוקק ליבום",
+          "proposedNote": "The mishna describes a historical legal bond, not permission for sexual conduct involving children.",
+          "heSha256": "9b1fd50bec3251f0a736f4845189082d382b64dadb44bf1b9370261a59824897",
+          "enSha256": "fbdde53e14c3a212ab9c4e86e32fce9ee69bae63ebde97ce43fee59d94d83b37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e4ca03344b68658a3c95e59c3c6107cd06854238431578686cab3c4037f79e45",
+      "proposedDraftSha256": "6b115727d4e84f10594fc3909e46e9f9832a74a9ba92172e331b263e0e3a31b0",
+      "textHash": "13ab6aac",
+      "reconstructedSourceSha256": "8f8fa6e93de88e9b275200383e51f8c2bb0f6c266c2e80bfa2ecab597312f795",
+      "words": 367,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: infant ritual status derivations, familial legal distinctions, dual verses, shared inherited interests and succession.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "נגעים",
+          "proposedNote": "Negaim denotes a ritual category of lesions; it is not equivalent to modern Hansen disease.",
+          "heSha256": "6a3b73cdf4105f0ce944f202daba12f71fd3cc394fefcb9573bc9570926cdd9c",
+          "enSha256": "432a978bc8623c81eb5525d34e7ca1273843ed00d0ad0b8805d27b50378499f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "בעבדי אביו",
+          "proposedNote": "The argument concerns the ancient institution of slavery and inherited legal shares affecting teruma, not a justification of human ownership.",
+          "heSha256": "f6115eff08be20c3f978b3cd54b4dc2fd5b2919a30720db04805f5390950810a",
+          "enSha256": "ab27673a618a46a5eee59614978d5e3e90d4610b1eb6c164b6845a3016200c5f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "דהוא מיית ברישא",
+          "proposedNote": "The stated presumption governs the historical argument about succession; it is not a modern determination of fetal death.",
+          "heSha256": "98434136a7300dacbea5260079e7ec9ec763a6a6c041e5f5669627156c713aaa",
+          "enSha256": "0d5d4338ff9a52d32f7fe75200269bac5f9c6fd338ac42d0db4f3552daecf5c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dfdd9d0af8cf5d50d4af00d20299b05d3bc2da01dd779dcda5e3d4e70bce2761",
+      "proposedDraftSha256": "ba9c9c3557c35ef43c6f26041a14456ffbc062a760a2efffb8b994c74f4da899",
+      "textHash": "7e91013a",
+      "reconstructedSourceSha256": "7f9b39e64ba91980cba52ae1f159faf60be4f8ffe42bbf62a9c54c00695a924c",
+      "words": 261,
+      "rangeCount": 21,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: succession reports, firstborn distinction, homicide liability, mourning, historical age classifications and calendrical dispute.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "inheritance",
+          "heEvidence": "ממעט בחלק בכורה",
+          "proposedNote": "The ruling concerns the extra firstborn share, rather than denial of every ordinary inheritance share to a posthumously born child.",
+          "heSha256": "754a04a15b7b048cae357dd58be12f253cfcc23cedb23958d77d43138d39ac16",
+          "enSha256": "9bd96e7e7a4f5ca408fddfcaa74cda44c4ad8d57fa8992999711d4d933599765",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "כלו לו חדשיו",
+          "proposedNote": "Full gestation is treated as a historical legal presumption in the mourning discussion, not modern neonatal prognosis.",
+          "heSha256": "9b2554b09640e2cfc3e32595f580de9392d2ec57a92bf211d373cac8bb5b38bb",
+          "enSha256": "5ca6acbfe38d24bed7f4146e9f54691a51f3dd8d85b58171c79ec3410c484646",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "בת שלש שנים",
+          "proposedNote": "This passage records an ancient legal classification. Children cannot consent to sexual abuse; it does not provide modern permission or advice.",
+          "heSha256": "e3a0537c2af31b7038dbe02cf89c17a3a1836310a9d8e81b87377ae7f8819a64",
+          "enSha256": "9ac90b1ad2eafcff59e411d5efc4be97aa9af1411947f0d0b2743036a103fb5e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "70ff910e948aa79645a1518dd3a3d26cd01df369e459b01d3acdb4462314a1b6",
+      "proposedDraftSha256": "53dcbcc77ce3be9b241313c31e732eb0af3deade99dc48e8be147bd235bfbd8b",
+      "textHash": "e8315ae6",
+      "reconstructedSourceSha256": "e58166bcb1a85d7766f9e66238ecdfde93efb0516ad7f6f1f2d5314be85d0ea1",
+      "words": 489,
+      "rangeCount": 22,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 24,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "24 pairs checked: rival year computations, ancient bodily-sign argument, contested anecdote, historical legal categories, Rabbi Akiva’s pedagogical reply, levirate analogy.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "historical-law",
+          "heAnchor": "אשה בכמה ניסת",
+          "before": "at what age is it appropriate for a woman to engage in intercourse, which would therefore be the appropriate time to marry",
+          "after": "what age threshold does the historical legal discussion assign to marriage",
+          "heSha256": "3187d89eaac585a11999939b297442f8539796ab9320328c52521a4aaa088374",
+          "enSha256": "f31edd0cf7fc38f37212367cb5c5a89d7d185c8a2cd4993367934bcbcd26aa1f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "איבעית אימא",
+          "proposedNote": "These alternatives are ancient polemical interpretations, not evidence of ethnic biological traits or collective dishonesty.",
+          "heSha256": "63fe5328ba9ba8b9d42ece26661d6d755e9ea720c049f924c05a1b57537a1a8b",
+          "enSha256": "de379f831a30ad086e2470590f45f76f2d21715ec4ad65db439bf265918ea230",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "historical-law",
+          "heAnchor": "שלישית מצצה",
+          "before": "the third incident was with her consent",
+          "after": "the parable distinguished her reactions to the incidents; a child cannot consent to abuse",
+          "heSha256": "b59e54f92cc616a3d346e6bc3fd7ac996e0fddf84b36b4ff8d5ad6ca4a1f8cbc",
+          "enSha256": "f07f4152d693c7dc6f5d7023919b9a64ed20ecf19965e7bec367c2030c011577",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "db471143911ec5fe7c793bcf9da514bf292fe0394fad1907ae1f7de7c956bca8",
+      "proposedDraftSha256": "8ea3949b9131110549cb9c1c95c8cd460f2744d2347ab9f722d16cb859800210",
+      "textHash": "588d3cd3",
+      "reconstructedSourceSha256": "c481187b99466eb19f56804e8775bea5697fd289bc0e381ed93dd588c4de2be1",
+      "words": 456,
+      "rangeCount": 22,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: adulthood clarification, vows and consecrations, age-period rationales, signs of majority, liability dispute and Rav Hamnuna’s actual inference.",
+      "translationIssues": [
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "יותר מבאיש",
+          "before": "than that of a men",
+          "after": "than that of a man",
+          "heSha256": "fb20da92a4c5751b4afe88f599ef3d24ed0202dc8f44e490753738e2850c0d7b",
+          "enSha256": "2132708e133c587fa79d7ade169512ba51cfce1a0076366483e556f07b75059c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מצוי בבית רבו",
+          "proposedNote": "The rival explanation refers to the schooling context assumed by the sage, rather than demonstrating innate differences.",
+          "heSha256": "5fecd2245fe44c6f092190ddda6090757bfbf0254614ae1ad7a7ccbaa0e34e03",
+          "enSha256": "4f63cc2e0bb78fdba94448c44bc0b57a8319069dac5995f1ca090f6049d6d621",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-law",
+          "heEvidence": "לעונשין",
+          "proposedNote": "The disagreement concerns historical liability thresholds, not authorization of punishment of children.",
+          "heSha256": "1bf9a4fa7e7cc709d4752e4e268e4a71d9faa7d6ebacc0a3a130639bebb172f9",
+          "enSha256": "7756b2758362da207396e3ee3b8b33f2da18cafa7c5c4b587c99eee55778d2fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
