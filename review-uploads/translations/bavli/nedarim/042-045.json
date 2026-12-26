@@ -1,0 +1,402 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "42a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f082023dcfdac42e923ee1b9937d048b22cf9745107032189132eb47c4f339f",
+      "proposedDraftSha256": "5323a550b36e01cc13d2309db64d5300c643186f0a53e71955c19b2ae11ffe22",
+      "textHash": "5d579aad",
+      "reconstructedSourceSha256": "ba22aee70f52d0cf369734aef93f403df3e8c29b4f522d5ba5063caa24025592",
+      "words": 160,
+      "rangeCount": 6,
+      "oldRangeCount": 6,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: general and food-only vows over Sabbatical produce, different property formulas, proposed dispute, objection and inheritance precedent.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "נדר הימנו מאכל",
+          "proposedNote": "Distinguish a food-only restriction from the broader benefit vow, particularly for field entry.",
+          "heSha256": "89cc067ee7254dc9cf28d3b699beb10b2809dabe70cfe0898d2dcbd664bd8470",
+          "enSha256": "568486a89952ace53ee1d754dada99b06a6b87a0e8daa40700c942c99da8517a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לימא בהא קמיפלגי",
+          "proposedNote": "This alleged disagreement is provisional and rejected on 42b.",
+          "heSha256": "38cf15e676c59a5e64e074fc05ac3aacced04746c2589f2b8126f6e9a873f9e4",
+          "enSha256": "6a1b4722c00c088f548d02f32228ad4aff0afe49164a1e82f2a4b4c0b3b3242b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "reference",
+          "heEvidence": "האומר לבנו",
+          "proposedNote": "The citation was verified against the local Bava Kamma 108b source; its qualification continues across the side boundary in Nedarim.",
+          "heSha256": "8cdf26a40c7de9ac826dd9f86f941a2c3af723e3f141e5098660a3a5eb244ce1",
+          "enSha256": "44014c919b7a54c5e30a33ce989190f850982e4c6a81f475326f924378d60d21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "42b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3ac18b775a4337607bb093899bedbf0991b3c76f750f3296495d7cbc809301a7",
+      "proposedDraftSha256": "69f861cf3cb5b6eb59cb0ca2bd6b9dd145d6fcf247cc2b031ecd76e27afc454b",
+      "textHash": "4cb7b41c",
+      "reconstructedSourceSha256": "dea824584ee833e29124c64e61d76c9219b0a5fb2e54f64f99880ee4ceb0c41b",
+      "words": 147,
+      "rangeCount": 13,
+      "oldRangeCount": 12,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: inheritance distinction, renewed proposed dispute, house/field precedent, reconciliation, field-access question, two explanations, paired transactions.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "logical-polarity",
+          "heAnchor": "שאני הכא דקא אמר ליה בחייו ובמותו",
+          "before": "the prohibition would not remain in effect",
+          "after": "the prohibition would remain in effect",
+          "heSha256": "0b02c5add2249af7f43551a3e4b6ec9306703d2aac5f1932b316e1e9cf5d6931",
+          "enSha256": "e1f8e76be6331425615f38ca0da0d16fa1b4416ff9a06607d566f6391e62f09a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא שנא נכסים אלו לא שנא נכסי",
+          "proposedNote": "This second proposed dispute is also rejected; the final explanation assigns two different formulas to the two pairs without disagreement.",
+          "heSha256": "cef70b04fa7d0733400e95caf62f7d6804450bc8637eed8a0cb8699000942028",
+          "enSha256": "961261d902a176da796c2d0d6ce2554f26b539522d7c96b378626111ac446fb2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ארעא נמי אפקרה",
+          "proposedNote": "Field access is relinquished for harvesting; neither explanation treats unrestricted personal use of the field as permitted.",
+          "heSha256": "306e4e3d66ef7155cb5714d397bc21416dac3fc50273392d53dd9a43cdd25333",
+          "enSha256": "e7a6dea1d4e93fc584fcfbd3cc4fc8bb09c99d8701ce07eed5d7a4a96159d125",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cee39c47cde983dbc328b662db9803f2d98cefc51aed2aff35605334817588ef",
+      "proposedDraftSha256": "f47437652b5f25d28af76e37ed3dbb635891e82263ec76add415bc6d41c5bbdd",
+      "textHash": "9f7a38b1",
+      "reconstructedSourceSha256": "96244252d66754a566eb1b029e58f6d65078b809fdf4cd5c3b1b852e4a5fcb42",
+      "words": 211,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: transactional benefit and reciprocity, plowing vow scope, shopkeeper and workers, third-party gift, relinquishment analogy and Rabbi Abba’s objection.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאי קא מיתהני מיניה",
+          "proposedNote": "The inquiry concerns benefit from ordinary borrowing of the same object; the explanation about coin value and hard-to-sell goods is contextual.",
+          "heSha256": "ca21797da4ef2562f1b041ad1cd9bf30916b8423554720d3e64dd3d11a116fee",
+          "enSha256": "84a72c336a4d6e2945539dbf8a8a3fb6e933d07dd37e8308a5ac3e8e69f7b923",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "נותן לאחד לשום מתנה",
+          "before": "the one who from whom benefit is forbidden",
+          "after": "the person from whom benefit is forbidden",
+          "heSha256": "2345757781bcbc4000303600e50c63a80e4eb0556f91cd7b122e331b2aa66c35",
+          "enSha256": "e1be59272e9c30986be203e7e1018d973f10d67912c2af367dec18657c3fb5dd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הפקר כמתנה",
+          "proposedNote": "Rabbi Yoḥanan’s account of Rabbi Yosei is challenged and displaced by Rava on the following side.",
+          "heSha256": "1de829024bddecbecd00d4217fb5e6eb6cac5c1deedc69f615819e2c5d66b94a",
+          "enSha256": "f5c95f4b33d427cdadbca49471a4c2303750c279f4a5e142728942a20191c034",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "43b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d2c08b42d7b96b2204d57d034cb92695918ad6b6cceff309872e2ecf9a35bac7",
+      "proposedDraftSha256": "6064d80274c812b81901dca8890e4cd8b8fad8c8dea164a088a2308904d9599f",
+      "textHash": "6454cce0",
+      "reconstructedSourceSha256": "d0765bc83f554a9392bc172b07eeddd50513506b5210d837bf7c5401ef3e184d",
+      "words": 77,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: timing objection and response, deathbed allocation objection, Beit Horon precaution, three-day retraction baraita.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מה לי נדרו קודם להפקירו",
+          "proposedNote": "This challenge assumes the preceding acquisition-dependent explanation and asks why the timing matters.",
+          "heSha256": "832a897a686cf3b155a80ffa63024039286ce5c277bf9f824fbb56f22742d543",
+          "enSha256": "23fa603e019ce3d3ddd84ce315f149c1d489797ff5bd1ae6ea948d32da0d7255",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מקצתן לראשון וכולן לשני",
+          "proposedNote": "The second gift comprises all the remaining estate, not the portion already allocated to the first.",
+          "heSha256": "47a9e7b1a4c5885f85ee516f349f457c69e5f10c9b59c3b718d1b05d674b1f31",
+          "enSha256": "c076f4180c0128146c38e5297cafd761f64c31afb73a7ea1c48a878f203e0900",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "גזירה משום מתנת בית חורון",
+          "proposedNote": "Rava substitutes a precaution against an apparent sham gift for the preceding ownership theory.",
+          "heSha256": "1629f89b2233aa00725c7de6b1aff19e6bed939c014afb036a2c24bfa8dd1d8b",
+          "enSha256": "3015359434ecf9d2b2e171d9a9fb5557bc7613839ea0c2370329ace5cd7df717",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c961255ae714ee849134aa1dddb50eb693be3654669e31d7d0ec181c5bf2ed90",
+      "proposedDraftSha256": "1a6429984e60ce5b5c6746214f9d8e0e01898b2f3c58225b337416277b38b9aa",
+      "textHash": "158ee17e",
+      "reconstructedSourceSha256": "73c0dafb6125344bf0ca27a979c8e4d7e2c644ce8e8751c267a82f4663ef7719",
+      "words": 102,
+      "rangeCount": 9,
+      "oldRangeCount": 9,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: fixed-term category, disputed baraita attribution, Ulla and Reish Lakish, deterrence rationale and Torah-law challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "logical-polarity",
+          "heAnchor": "אבל דאורייתא לא הוי הפקר",
+          "before": "isn’t the item ownerless according to Rabbi Yosei",
+          "after": "is the property not still privately owned according to Rabbi Yosei",
+          "heSha256": "e0796a8c757ab2e993fe9b1cf594d1c74d9c8654719dfe1028832a2ddaeb869c",
+          "enSha256": "8d89c58f2135a9531ae8a404344164a840f6f33ada28b5da4f56475aec3e418a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "לשבת אחת ... לשבוע אחת",
+          "proposedNote": "Shabbat here denotes a week, whereas shavua in this list denotes a seven-year cycle.",
+          "heSha256": "d6ee5bc8be6993025f23ec19d95b7f27dfb57f661afba5b815dbbf2b569f91d8",
+          "enSha256": "ecf9e241c3b1daae7953eee943cb9c000f5d0133cf3ced6d24d7faa7e4fbe157",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מפני הרמאין",
+          "proposedNote": "The three-day rule is presented as a safeguard against sham relinquishment to escape tithe obligations.",
+          "heSha256": "cf612e50f5497550e79464e7c387c79641d3f6dfeadecbb946e888859566d85d",
+          "enSha256": "3b130e9f01130d46401c9098936511c5019d5c4f4c3700b94443ef03a742dc0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "44b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c7c12d9f2d15105093f7dbf0fb0082b063624ed1d0f4d6131fbeb61382b336b1",
+      "proposedDraftSha256": "582c3f977a7cb38cc34eba78c6888c915a059a26b0419aa202529dcb036f0689",
+      "textHash": "7f8e70e6",
+      "reconstructedSourceSha256": "ce2987ca915b9d78e621db3b7ed3d247301c2503961c8f45d07cc84be03efd7e",
+      "words": 58,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: tithe mismatch concern and answer, vineyard gifts, Torah versus rabbinic distinction and differing authorities.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "חייב בפרט ובעוללות ובשכחה ובפיאה",
+          "before": "those gifts from the poor",
+          "after": "those gifts for the poor",
+          "heSha256": "302d9674caeacf55f183878460cf2d8424f0c2d5a6dfefcd4859bcd8b4a27096",
+          "enSha256": "0afe77c9862848ce596c55b57ac5dad1f4187e2b6eb481a64e3ffc294486c752",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מן החיוב על הפטור",
+          "proposedNote": "The risk is treating two lots with different tithe obligations as interchangeable; the answer avoids cross-lot separation.",
+          "heSha256": "f202b3c75d511207ace6140481985c83ab2ee303e783677fa17b0ae22674a50e",
+          "enSha256": "1ecabd231cbba1ce549a3e5b04cfb4ce6219039f9b12c95fb93831bad6c6ce14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כי אמרי אנא לרבי יוסי הא רבנן היא",
+          "proposedNote": "The vineyard case is assigned to the Rabbis, not to Rabbi Yosei.",
+          "heSha256": "9afad03640294386b6cfcee95b3e2de145ed3e50254e1a80df8f56e841323ad4",
+          "enSha256": "2e8fc489aab8e47573e162e72c47b183be82a5e6b6a1f6e0ac43beafe157df75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "45a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fb06d6bd05259cfa5df47bc6a90e8338b6ef68b5f007c023fa0725400b5565fc",
+      "proposedDraftSha256": "c1e9eaa4fdf1aca51190fa519cf25dfcdd35b52760e86d289434119a441f2720",
+      "textHash": "d50eb566",
+      "reconstructedSourceSha256": "0c2497639194002660d4d548a5494d41648c5129ad9711b2337e7c5c6a560ab9",
+      "words": 55,
+      "rangeCount": 4,
+      "oldRangeCount": 4,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 2,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "2 aligned pairs plus the unpaired chapter colophon checked: two versus three persons, Rabbi Yoḥanan’s precedent and Rabbi Yehoshua ben Levi’s distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איבעית אימא",
+          "proposedNote": "An alternative resolution distinguishes the two cases by the number present, rather than different tannaitic authorities.",
+          "heSha256": "1717dbe257b172451408bdc8668eb918accee085c633892662dc585b003a6da6",
+          "enSha256": "3d2b0c4d9e9ee553ccde7ce3f98d232f12977c56f93d3ae29653fca520f0452a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דבר תורה אפילו באחד",
+          "proposedNote": "Rabbi Yehoshua ben Levi distinguishes the Torah-law minimum from the rabbinic three-person requirement.",
+          "heSha256": "acb7be5d0ce723215c44a642f5d531d2d964f17cb9a93cac26722b9c9847d01b",
+          "enSha256": "74ef31b8959e7d49f98f2412491953dbfa874e35b200543614713e6ac607b380",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Nedarim 45a g50–g54",
+        "source": "הדרן עלך אין בין המודר",
+        "translationDraft": "We shall return to you, chapter Ein Bein HaMuddar.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "c77139b0ec44c603ea9883f7aa3be592bbae9d344bd2e43f3b602692471f3977"
+      }
+    },
+    "45b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e2f2050fbe1fbc8280ed34f03389f08e2e6f2f1b5c9f1f5261a0b73cc58163b6",
+      "proposedDraftSha256": "ccf31f70c04a1d8f5b4216a516089e912992dac62ad1bb36a91b797c60e28ba3",
+      "textHash": "29c0c6d5",
+      "reconstructedSourceSha256": "f9e4507ceaf12ccd6f832434553ee622b3819f720966d33a8a7afe73d3fbc1ff",
+      "words": 19,
+      "rangeCount": 2,
+      "oldRangeCount": 2,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 1,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "1 pair checked: reciprocal benefit vows concerning shared courtyard and opposing view.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "שנדרו הנאה זה מזה",
+          "proposedNote": "The annotated range begins with the relative clause; the full Mishnah source and vocalized witness both retain the opening subject, the partners. Preserve the exact range boundaries.",
+          "heSha256": "ca18efe978fd822b8308773c0b6a90aa28aec1798cd649e3505e79781ee465c1",
+          "enSha256": "de3aac445c3f62f558fc6c347106a9e29c5eff9fd6c738258d901bf719b51a01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זה נכנס לתוך שלו וזה נכנס לתוך שלו",
+          "proposedNote": "This is Rabbi Eliezer ben Yaakov’s counterposition, not permission attributed to both authorities.",
+          "heSha256": "ca18efe978fd822b8308773c0b6a90aa28aec1798cd649e3505e79781ee465c1",
+          "enSha256": "de3aac445c3f62f558fc6c347106a9e29c5eff9fd6c738258d901bf719b51a01",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
