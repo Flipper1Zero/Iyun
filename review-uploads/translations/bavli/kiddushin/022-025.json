@@ -1,0 +1,423 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "821066ec49f1e923cc12fc0bd376d2b25864a8de9e02e523163008a89dfe8105",
+      "proposedDraftSha256": "f3fc4f60ec76f42375419fc98cec2d778b5ab4979d6b60d7cb443de79f050a87",
+      "textHash": "792aa754",
+      "reconstructedSourceSha256": "eb4a8ccc71fc1cc2120e7b3d7df25a577e610afc726fa9e1af191c294173f24e",
+      "words": 392,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: constrained historical interpretation, declaration logic, household conditions, unresolved illness question, support for wife and children.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שלא ילחצנה במלחמה",
+          "proposedNote": "The passage constrains an ancient wartime institution. It is not an authorization or instruction for sexual conduct with captives; genuine consent and modern protections remain essential.",
+          "heSha256": "d43d4a6c1c69cd8e68315bda0ca938f895e8c4dae03eca9cc0f1ba1f761e37f7",
+          "enSha256": "709e4d55c7361cfb24c05be356ad0b87966298dbbdec7b07ac6509983e7aa26c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "בתחילת פרוטה אחרונה",
+          "proposedNote": "Rava reinterprets the initial and final points as belonging to the concluding unit of service, not literally the first and last years.",
+          "heSha256": "2e98a021e7136288f3e6390d01220344de8f11e8e102f0daf11daa45cb246093",
+          "enSha256": "b941a74d4af07c2cfe374339547fe8439635af0b8e608ee8451276789e753152",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בניו ובנותיו מי נמכרים",
+          "before": "his sons are released as well",
+          "after": "the obligation to sustain his children ends with his departure; the children themselves were not sold",
+          "heSha256": "3ddb2f1744e41933a61211f1b2f083f6fb887f3034a6570639550bcfd1c5bb7b",
+          "enSha256": "d1e598a53f40d2a91056ee4d82aac9a149bbf622516956a3fe33cc73e147968a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cbac51a9baae30b7e34972b763ebd3f423d229e974bcabdb6545428acdc03a3e",
+      "proposedDraftSha256": "832baeaa64d35d42781c1afbd37e85b3afb70d852e340615123669819a32badd",
+      "textHash": "5aa7d4f0",
+      "reconstructedSourceSha256": "76d2e62cf00bd3fcc1c18f2007338786fe0cd94080e13087c09f03c31f90defb",
+      "words": 519,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: historical ritual interpretation, emancipation mishna, land and movable transfer comparisons, agency, possession and heirless estate narrative.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ולא עבדים לעבדים",
+          "proposedNote": "The homily expresses the contrast between divine service and human subjugation, rather than prescribing bodily injury.",
+          "heSha256": "ee31afb87acf16ef6517df7b4e0f4c909ff145d9c4f9a28b92afc7176a4bb1f1",
+          "enSha256": "32a0e9782a6577c4a53766e27acbabe4f55bcf679e47555304dfccd09f9dda36",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "עבד קטן כבהמה דמי",
+          "proposedNote": "The dehumanizing comparison belongs to a historical technical argument about slavery, not a valid statement about children or human agency.",
+          "heSha256": "9cca76f081295185409412e74c52ce658fe85b1e52f31de2d82897780435d3c0",
+          "enSha256": "c9c1e5813e44dc214b48d387e490d67d6da818431141c1ca986056ff93ba800c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "זה נהנה וזה נהנה",
+          "proposedNote": "The discussion’s presumption of benefit is an ancient legal argument, not a guarantee of consent or a justification for sexual exploitation.",
+          "heSha256": "79d6bf70b35940224de32becb5ea6e9d8a9b986b0ce40b3cf76b70f554243cfc",
+          "enSha256": "b33aa1e6c09e5eb558bbf57579d4f542e7e08e6536ca28879fffb9eea82133cd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ca5e5b0db3352201a7d0c28450d83f993572376cd4c0fbc11c69caa0b400c40d",
+      "proposedDraftSha256": "89a806110463f0eab0e7c0931fcbe0b869cb3d3cfb79f20360a178ef2760ae3b",
+      "textHash": "5597e228",
+      "reconstructedSourceSha256": "bc129c0978632e5023852b351c1a8b076d2c481c792fe338015fdfc4905cebb7",
+      "words": 370,
+      "rangeCount": 24,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: narrative variants, third-party release and benefit, alternative monetary/deed distinctions, three positions and verbal analogy.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בין גדולים בין קטנים קנו עצמן בני חורין",
+          "proposedNote": "Two historical positions concerning emancipation of adults and children are reported; neither makes modern ownership of persons legitimate.",
+          "heSha256": "0fac90f9a5d9ee8a0a4be907c94b1a095524d6e753d4a97f2ab7cad94b5551de",
+          "enSha256": "17eb51119ef5bc7edd9e220c405d1e1462b6f30251ccb843a9ed0fbb0e2319d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "direction",
+          "heAnchor": "על ידי עצמו",
+          "before": "money given to himself",
+          "after": "money he himself pays toward emancipation",
+          "heSha256": "cb8b825c0faf80c77fe6181c835097162e5512cff3a1f01a0f442d692e4e29da",
+          "enSha256": "8cca6e29ee8a00368940a79fd53bf000f7159cd6b248dda6b0ea1af2a5d3c871",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ושלש מחלוקות בדבר",
+          "proposedNote": "There are three positions, not three separate controversies; the exclusive deed clause is specifically assigned to Rabbi Shimon ben Elazar.",
+          "heSha256": "5e54efcf79dede34487edc5c9b3499815c1579f6b842f5bab5b9d121d5f4223f",
+          "enSha256": "0a4b15ea1e78f84959ce7230060e75314ce528b5a918e805e03f2109267cf9df",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6baf4cde4a5d899cf2825ab492cfcd79a57a6ba2a4e2ac60a43e41021ea9f189",
+      "proposedDraftSha256": "648ca60ac041eabdfb4830afb6c7e254ec9e28e92127a3b6589e91e8e2ea3f21",
+      "textHash": "60806e82",
+      "reconstructedSourceSha256": "d4bf35d3f9f6b67cc5c6cecda40233d35bb0c87ea289bcad92db1e170f0905d3",
+      "words": 288,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: agency competence, two narrower conditional gift readings and the cross-side objection.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "בתר דבעיא הדר פשטא",
+          "before": "Rava’s conclusion",
+          "after": "Rabba’s conclusion",
+          "heSha256": "b26322733fdc2d41cb33f89f183a39015ea0582eb662b0696e222224dd8f45f2",
+          "enSha256": "95d1eea17144c87a20b8c92fdaf8c67e34778bda26810abe1ffc5c99a0318b28",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נימא בהא קמיפלגי",
+          "proposedNote": "The broad independent-property dispute is proposed, then narrower explanations are offered; these are not modern rules of ownership over a spouse or person.",
+          "heSha256": "b4a7d46cb1539991a5f694b1d023745b6c222448a1d6cb0a6a6063b27f1349d4",
+          "enSha256": "f4d4d798426ac6295e17f7121c3c4494d7f4e933cb5a7cc515397866f4af6bbf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על מנת שתצא בו לחירות",
+          "proposedNote": "Rabbi Elazar requires a specific purpose condition, unlike the earlier explanation of a condition merely excluding the master.",
+          "heSha256": "3ff0ed0d3212c31e93e788e2d1429e43ae019256bcfc1d667043593f527536c6",
+          "enSha256": "f8d809dc4d5a2ee1999a43c241f59755f28c6d8410a0f94cecf2f829cc730e6a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4eefd1b689b5cfa0f02f62fbd5761d42a808c807db676300024ffe3b84e706bd",
+      "proposedDraftSha256": "5e6a98720093bf67889cf62568f2008c6c92786657909fba84b758a1951377ff",
+      "textHash": "25f0a4fc",
+      "reconstructedSourceSha256": "58993ff5e205cd187a981f45819dafaeb956111e0327557d4c3576d029205e4d",
+      "words": 153,
+      "rangeCount": 13,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: tithe and property classification, contradictory conditions, injury-based release analogy and opening redundant-text challenge.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לעולם לא תיפוך",
+          "proposedNote": "Abaye proposes reversal of attributions; Rava does not reverse them and instead changes the circumstances.",
+          "heSha256": "d8e69c00b3904ffb96f9a3929d05e9d8d91e277282d207e5d72adac82ef567d3",
+          "enSha256": "62111c7eae7c751ff76de68f3619066461054ad5c6fe26f94d877b9bc09067ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ממון הדיוט",
+          "proposedNote": "Ordinary ownership does not imply that second tithe has lost its ritual restrictions; the dispute concerns property status.",
+          "heSha256": "7c2213b1f4f1cd88334d88942d0fa3a156626b84a82a4c3a15ac77a7d117c175",
+          "enSha256": "496935091a498ef2634093d05647e9290c8afcea15dac1733774883d97e67ff7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מומין שבגלוי ואינן חוזרין",
+          "proposedNote": "The historical injury-based emancipation law concerns accountability for harm, not a method of treatment or a procedure to cause bodily injury.",
+          "heSha256": "c759be5f5248dea14567aff1cf8e319fc227bfd78a89358badde75d11bd08a3f",
+          "enSha256": "8db5a09fe9bf6d0807e5d710fef8adc22143fd79f91680e4a5acb01ee84ebc92",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e882b8f51d35e022ad4ea5e165d52bb169348b8ace324ff4c480eb718ae67e2d",
+      "proposedDraftSha256": "4297cfed008f86b6a11d917fcb5714df64f8e114c948ac4820bab05afb690aa0",
+      "textHash": "597bc1de",
+      "reconstructedSourceSha256": "6f11acc4f358663a32e685c64e0ceee46ba289bd45a11b5aa373e14da8b3255c",
+      "words": 512,
+      "rangeCount": 33,
+      "oldRangeCount": 33,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: exegetical scope, release-deed dispute, historical causation and accountability, function versus structural loss, intent and sacrificial comparison.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא הואיל ומדרש חכמים הוא",
+          "proposedNote": "The text expressly rejects characterizing the other limbs as only a rabbinic penalty; the distinction is explicit text versus derived Torah law.",
+          "heSha256": "39db9f46ebe863f93736948c9af8ad45d1ba0147ac3432fa50e553412db80684",
+          "enSha256": "cfaedacccb9d05e63b9a37f474abaac3cd14fcbe5aaef5dec072a8e263f79701",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "חייב בדיני שמים",
+          "proposedNote": "The ancient attribution of fright-related injury is a legal distinction, not an accurate medical mechanism, victim blame, or guidance on producing injury.",
+          "heSha256": "35e955bf2293f07abdb36d26f1c4cec37a3486d1958c1c4ebd9f1a5dfcd58a7c",
+          "enSha256": "a1e948313a5302f0e128dceedcf83e244cc7112d5cd9d0f22747112342110da9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעיקרא נהורא בריא",
+          "proposedNote": "The paired baraitot compare loss of effective function from previously sound versus already weakened organs; each hypothetical inference is distinct from the final rule.",
+          "heSha256": "e6c24c43fb97eed6a623977cb3b58efea9cb7bd8580d0d6824c4386d61736ace",
+          "enSha256": "c0a5385205beecff4cfd9934eaf7b5ca793c560d85d364addca7d9e40d079b5c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1d7a7865f65746aa98a7609bc6834952df493c7258210cf4bf64c087f517a4f9",
+      "proposedDraftSha256": "fd5ffa8b2d597ea398b392632843cd1d532f49296e13295da696bb2c0aeef79d",
+      "textHash": "b74a80d0",
+      "reconstructedSourceSha256": "a9ea90898c6d979c190c5a8ce2fcfd47d19384db19b090be9c8b19bf8cda37be",
+      "words": 405,
+      "rangeCount": 50,
+      "oldRangeCount": 50,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: extremity classification and textual alternatives, rebuttal and teaching order, three purity contexts, fitness versus actual immersion.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "עשרים וארבעה ראשי אברים",
+          "proposedNote": "The baseline count and the separately enumerated female and male additions should not be conflated into a single universal count.",
+          "heSha256": "a5b77990c61feae5d4a4a036764b7b813d7b0d7a4e0e3dc90efc07782e9f501f",
+          "enSha256": "1d3c0a62b204e5de7a6af877390a6c0812d604c8909ada6c55f27c649ac25d88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ורבי לשון לא",
+          "proposedNote": "This is an initial inference that the ensuing discussion overturns; Rabbi ultimately includes the tongue as well.",
+          "heSha256": "bc905b224ae0fd6b5ef7052c93200436a00a280dd6a9be608d47d1c10c422c06",
+          "enSha256": "a6be8f30b876afce5422548c9df70bf01a07f4d07a1db5092b89e301e9c3c546",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "source-reference",
+          "heEvidence": "אשר יגע בו",
+          "proposedNote": "The comparative witness gives Leviticus 15:11 while the pinned annotation marker says 15:5; preserve that source discrepancy rather than silently rebasing it.",
+          "heSha256": "44e6d11c57ecd08e5d5913492de3131c4b2ee987591f2ef35c21d961d2038344",
+          "enSha256": "aa6acb79f16600d7f14d198b313ca2a82908cf02a42114623a2bdfdce80ca7ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כל הראוי לבילה",
+          "proposedNote": "Fitness for a required action is distinguished from its actual performance; the ritual comparison is not medical advice.",
+          "heSha256": "47791d63e82329c0a361971ed5ba7a7115bbe6d588b0a00293201fd7356c60e8",
+          "enSha256": "411defbaaa3db0887dcc96c7342a96d27f6e4dd3fe305665e81b1efe181f3169",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c96cddc878aab1b7dcf3e2bf01a2bebed12d5d9a155c88ced6172b8dce6ca2c9",
+      "proposedDraftSha256": "7fa6cbed6b92adba1dc122a284b921fd306a044d2b6ec438cb6eccb687d7181c",
+      "textHash": "f5c6444f",
+      "reconstructedSourceSha256": "08de7029e250cd78908f5609bf87d3a56377cea25c87fc4eb16d27b283ba997e",
+      "words": 149,
+      "rangeCount": 21,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: three sacrificial classifications, animal transfer mishna, Rav’s changed ruling, elephant case and neutral domain distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כולן אף בביצים",
+          "proposedNote": "This is a historical sacrificial eligibility classification of injuries, not an instruction to cause them.",
+          "heSha256": "f071f22e28514b1fe7ef87dd736a59cc6e6e8caac8e829b4c70795f1c2aa3ebf",
+          "enSha256": "42f23bf8806a3cba69712cd7b55d40fe850dcebe2f7b7673e94dd74dfa71c0ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הדר ביה מההיא",
+          "proposedNote": "The reported retraction is interpreted through the subsequent baraita; distinguish Rav’s earlier position from the later one.",
+          "heSha256": "bfb2d376f5256012facce00ada74cf7106848dce44ee4e616b2b57cc277eb416",
+          "enSha256": "be8c65a1736397d10f71f5ecba0e7bd311cb5f3307735a45384e17b0241ea5ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכא במאי עסקינן בסימטא",
+          "proposedNote": "The case assumes a neutral alley, not the seller’s premises; it leaves the proposed inference about buyer vessels in the seller’s domain unproved.",
+          "heSha256": "f7b9f75af11b85cbd128112425ef8d758e5323878befa5358e97da6dc32697ce",
+          "enSha256": "03cd3aa087983b8f1d497bac375f403531b144e3862897f0097b23cba0ed097d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
