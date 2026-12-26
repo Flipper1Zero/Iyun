@@ -1,0 +1,403 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "90a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cd861dab5c118e58225fedb9d7e363e86cdec54c439207d7d33a1bc26f0ea4c7",
+      "proposedDraftSha256": "b7215c44b9f35a709b1149e33e16b98f05c45a5c6ffd119b42fecd746b8ed319",
+      "textHash": "b3fe7f3c",
+      "reconstructedSourceSha256": "b1db469da5199ee7edb1d11e2bef48a71e95c872d5d72a19cf358307dd26ba45",
+      "words": 280,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs and 29 ranges read, exact alternatives and attribution preserved.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "historical-embryology",
+          "status": "note-not-correction",
+          "proposedNote": "An ancient textual inference about the sequence of fetal development, not modern medical guidance.",
+          "heSha256": "160a3de33d68f629bdebbf918d794645b53f3ebca823d3ffde58438a58db68e8",
+          "enSha256": "923c50b55735b433f86d9830ee33aee16b79285b37b33f2836803ce54f8a80fe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "provisional-inference",
+          "status": "note-not-correction",
+          "proposedNote": "This broader prohibition argument is rejected; do not generalize to contemporary non-Jews.",
+          "heSha256": "e72ed6482c9cc9f7163a789b35312d2b78e6329fd83559bce4e04500557f0ebb",
+          "enSha256": "a86a26f6e8b907203e4d05f80bb28981c9da80e7fd9bcfd8fd6bfcf9c3dbd7d7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "proposedNote": "The immediately following inclusion of detached members is the anonymous first opinion; Rabbi Yehuda HaNasi’s dissent comes later.",
+          "heSha256": "edcdf080042c9fbd1586354b664d87cd5ff8ac1c2f8560d8a26640ec5fa90d0d",
+          "enSha256": "1e939f7e03251fb1ff8073016937a47b1c28052beab0e7635897f80a0cd75715",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "90b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "09d56c4cd5af196db845be6c9a405b84a3edd30474b33694183b8bddddda9eef",
+      "proposedDraftSha256": "615f6007d3ad818c752042e86e075f45bf227b7b9dd37c18bbc22b86db626472",
+      "textHash": "eaaa2dec",
+      "reconstructedSourceSha256": "6c292612f47684a3d9b6368c8a5d338114dbe27b251d40405eab615e4978a85b",
+      "words": 401,
+      "rangeCount": 30,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs and 30 ranges read; distinguishes uncertainty question, proposed proof and defeat via mixture.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "category": "citation-variant",
+          "status": "note-not-correction",
+          "proposedNote": "The pinned Hebrew cites Deuteronomy 1:28, while the comparison quotes parallel 9:1; both share the relevant wording.",
+          "heSha256": "392fb8f0f814733ef5fd9c117ae5423d290556319ab7aa70a5e63503790241e5",
+          "enSha256": "9082dfae8a6975eea49ccefbe3bb867e61da4e9862410815f66d91c7316598ab",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-expansion",
+          "status": "draft-correction",
+          "proposedNote": "The narrator lists a donated grape or cluster; an additional leaf appears only in the comparison's expansion.",
+          "heSha256": "b040301fb3a0225f86ed446ffd69b54a2c3e1a52fe093736a446ee5941ebe4a2",
+          "enSha256": "2ad2cd6ae9b4df40c1953aa34f69232694c9247306fe79ed461daba45426e16f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "interpretive-quantity",
+          "status": "note-not-correction",
+          "proposedNote": "The amount is eighty-two ten-thousands, with monetary units supplied by interpretation, and the cited passage exemplifies exaggeration.",
+          "heSha256": "5b6ab261ffbb273c9fab0f3d07fd05158345d94dde9eacb4703abf473a38cdaf",
+          "enSha256": "b1541519a6185a6b0b70905d2490fd375b9014f3528799e0498d794c4228918b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "91a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "51d7a3fa2bea039d545285500686f60a08a4f5a3a8c09e8c5c494e41150f88f9",
+      "proposedDraftSha256": "6a13df103991d48ad63431ae536a9b3b5ac461e044971ad04cbc2a3c95a6a96b",
+      "textHash": "4d01446c",
+      "reconstructedSourceSha256": "87541a1847a3978b18b60dde47373ff2756a3195f9f090dd2b00ce84e504633f",
+      "words": 496,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 23 pairs and 38 ranges read; separate rejected and successful right-thigh proofs, biblical narrative context preserved.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "category": "resolved-dilemma",
+          "status": "note-not-correction",
+          "proposedNote": "The argument is explicitly accepted: Rabbi Yehuda regards the right side as definitely prohibited.",
+          "heSha256": "b336544a14accac0079d850350d052c86a243838a5f6ffb7abb28a6426951827",
+          "enSha256": "bf9a5acdf2246f87c2ef78874ad99def2fddd458d59478ab8b2c9ea8f3db0258",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "historical-custom",
+          "status": "note-not-correction",
+          "proposedNote": "Ancient narrative interpretation involving travelers, not a generalization about modern non-Jews or safety advice.",
+          "heSha256": "e949779cfadd9d370bc008edd103a7a1cc9c1a7ba409123e75991e817f3b7186",
+          "enSha256": "13367648fe39cce1c0bbb49653351aefcc08c5d9b06443afaaa5d9e18dbb8a31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "historical-legal-classification",
+          "status": "note-not-correction",
+          "proposedNote": "Joseph’s narrative supports the historical opinion on pre-Sinai obligation, not operational butchery guidance.",
+          "heSha256": "03ea90a528a4ea161fe6c90265c4538be749c5baf2006ce3cf7f752d1e76c847",
+          "enSha256": "92ee71c36aa4facb060339648e6e2e459d36b70389fec1109127c282f3ca4e0b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "91b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "fd420b7378bf581b721d8a1911c174a3ec0c036785cc8bd6021fbe6d21b28c38",
+      "proposedDraftSha256": "3ab9aa757db808027e36a846e630af91e4453a8b12489f2ebbea5ed0ab855ec4",
+      "textHash": "3e2a320a",
+      "reconstructedSourceSha256": "a89e092cc3e2678eba07359038b1baf685a6cb55e8fd690be865cc31d3f1e917",
+      "words": 474,
+      "rangeCount": 37,
+      "oldRangeCount": 37,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 18 pairs and 37 ranges read; separate narrative sources, revised praise counts and chronology retained.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "aggadic-genre",
+          "status": "note-not-correction",
+          "proposedNote": "The numerical ladder width belongs to the narrative exposition, not a physical measurement.",
+          "heSha256": "69d2b04407e11189f0fbda765ef913efa0975b4ec50539fe66da94988230b2c2",
+          "enSha256": "a0a03320ccf432e172aded73faec6a215a4dca7034d0927e6830ef88312f09b6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "alternative-reports",
+          "status": "note-not-correction",
+          "proposedNote": "Keep the different frequencies as alternative reports, including weekly and seven-year intervals, not cumulative.",
+          "heSha256": "a7d4bbf1ad7e61399f6545ecee9212f760daa193a6c7c75d00eef0585403c38b",
+          "enSha256": "9effa97e87a3cecbd81b1fa0db33dd62b44c1ebacf08aacaa3616166f7538cdc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "provisional-revision",
+          "status": "note-not-correction",
+          "proposedNote": "The revised three-group formulation still faces Ezekiel’s praise objection, answered on 92a.",
+          "heSha256": "952576cfbabd6033ccfd47cf79c434ddd2f11eb087dbf4dbb7295020ce5039ff",
+          "enSha256": "3dba56ad2db209dfbf26033b2ee08e42fb1e72bef2a26eccb2afa874f28f82a3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "92a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "28e0521b6fd54b91fd3a6dedd19851817328942cc9c49919853fbb525b8c1b49",
+      "proposedDraftSha256": "0cb6a38331af8b71fb9b3cef79cdca60f4fff29166db33ea02b7495c7134ae9b",
+      "textHash": "f1d7b991",
+      "reconstructedSourceSha256": "186c880e6558f429462989da0e14a6e891d3729988e0b861beef1a3b22404df8",
+      "words": 590,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 21 pairs and 43 ranges read; multiple vine readings and two Zechariah verses not conflated.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "attribution",
+          "status": "draft-correction",
+          "proposedNote": "The preceding report is Rav Ḥananel citing Rav, not Rav Ḥanina.",
+          "heSha256": "bf636fb0e6d39e424528ce4ebda3994c20f5a8df068fa9f63685170c4caaec98",
+          "enSha256": "d4106ecda03aab415ecae47c4115991b2b7e5a431017bd4e65ce2baa5b2ed67d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "wordplay",
+          "status": "draft-correction",
+          "proposedNote": "The homily relies on overlapping sounds in the blossom and garment verse; independently convey the allusion without assuming ‘eternity’ is the verse's literal meaning.",
+          "heSha256": "916275d812219fd1227490a125052f144cf635e95b503c7cc495abb299f01b23",
+          "enSha256": "db61ba5e1d9f96c210cbcbb64efc3b5d954ea7fdbf1edafee98cf664a7e91375",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "category": "historical-rhetoric",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Yehuda and Ulla present different ancient homiletical readings; do not infer present-day conduct or moral character of populations.",
+          "heSha256": "864dd730c9e18e63086d299cdcaf61c0deb854aad9cf61c2ce3b74ac20d936d7",
+          "enSha256": "c01a602bd50999c8e9382e334929d0da0b14043b1af1607c6b0f922ea34cc003",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "92b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d52f6f065495b36a9cbe283c5dfbfc21737e10e03b29f2af03ca37ba87ce7246",
+      "proposedDraftSha256": "28c99429adc8def14bfef6cb2f600812cd0501624037ea169d345c2a9526d78d",
+      "textHash": "33143e86",
+      "reconstructedSourceSha256": "6e1910cb586a21a61e7c7b6c5235a2ac334b84903608731fd2f7d7b4db4463cb",
+      "words": 284,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 14 pairs and 27 ranges read; separates fetal fat and nerve fat, Torah/rabbinic levels and unresolved morphology.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "unsupported-expansion",
+          "status": "draft-correction",
+          "proposedNote": "The text lists absence of a particular marriage contract, public sale of human flesh, and respect for Torah. It does not assert the additional broad claims about actual conduct in the comparison; retain as historical homily only.",
+          "heSha256": "c7299cb296e8fd9a59a643c3abf6f7d558349b6dd01c9ca02d0c633348d72659",
+          "enSha256": "3c52cd6f974fec9fe668a848d1d95f84b5943dd831a7ebba669c2e9edd03eb13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "unresolved-question",
+          "status": "note-not-correction",
+          "proposedNote": "Individual form versus species is expressly unresolved.",
+          "heSha256": "460d64a26b2fe95dcc49229a2e70c7e7cbc37d9d476cab87c404b12a9e86b042",
+          "enSha256": "c408f51a2cf7d66b9f3e107f3ab448c4d751e5df9fd41bd398474ef48cea17da",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "terminology",
+          "status": "note-not-correction",
+          "proposedNote": "The wood comparison is halakhic reasoning about edibility, not a contemporary anatomical or nutritional claim.",
+          "heSha256": "c3774a7e93939570737882a7276038695d91fe85148f4ca9a4d86c374adbdee5",
+          "enSha256": "848159e73bfe7d2cba0620c01abdf6a83d2e01d84bb872041c15d87c75ecae86",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "93a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "18fa3b99c70e0bf23eddb2812ec4309f5b2f771d1cdc08ef21e7d6630bb8f0f5",
+      "proposedDraftSha256": "e8351681f954ad97330d4c8e6b69ef4d3e03010f80ecfde70a903a514a34b7f7",
+      "textHash": "070ec109",
+      "reconstructedSourceSha256": "5478d381b0b3ab684201d4b5471f9f7094dc0b910cf9bd45fab38b06236cc60d",
+      "words": 395,
+      "rangeCount": 25,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 16 pairs and 25 ranges read; distinctions of blood, fat and liability retained.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "historical-anatomy",
+          "status": "note-not-correction",
+          "proposedNote": "Rabbi Yoḥanan expressly disclaims butcher expertise; this is an ancient classification based on the reported movement of joints.",
+          "heSha256": "a924091ad9f1ba2905254d7adf9460fa92fa1abe0b1f322dd628ab8a72e22764",
+          "enSha256": "337262556c021e5f0bad61311ab2f9632f34e5585fa7509a6ea9c368aa9c586a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "historical-practice",
+          "status": "note-not-correction",
+          "proposedNote": "Retain the prohibition classification without reproducing detailed butchery methods.",
+          "heSha256": "5ba93116846819d9b53cd59449e37aedda30b1c736786f8a34474da1626ad8db",
+          "enSha256": "c9c312c863fa7d513d25b2bc923431ae269160f127fdb705c589c93edf5ccc94",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-animal-injury",
+          "status": "note-not-correction",
+          "proposedNote": "Disputed status of an injured organ, not a method of injuring an animal.",
+          "heSha256": "aa19bdce3063df2b5a3db3ada27ef46facdda10ecadd42953e656fd9049170f3",
+          "enSha256": "eb3ad471848342baa504c0de73f5f3a3b87b8eadf7afba4272a5e7fba192c759",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    },
+    "93b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "235485a7b6a87633faec4d936352192a178066dcd33306bd7db0b0217664fa55",
+      "proposedDraftSha256": "b3f9e49f78cfc7d9293c9280d4a93fb142400fe03c86ab197c214be6a046878a",
+      "textHash": "931dd226",
+      "reconstructedSourceSha256": "44a638edee5893d59f2d690cbbdc139f1054bd8692c478b92d3a8683284a40e0",
+      "words": 399,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "All 22 pairs and 26 ranges read; historical dietary differences, liability thresholds and opposite transmission histories distinguished.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "historical-animal-injury",
+          "status": "note-not-correction",
+          "proposedNote": "This is a debate on legal severance and ancient explanations of injury, not veterinary guidance.",
+          "heSha256": "96b13070fad21b7df123ec2224f8129cbe1d62981ef73a278b6c62db7888bad3",
+          "enSha256": "58ca7979619eaf5eb79320017b3d4a64955ff10fdf81bc219c3d7cbbda9a833b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The ancient age and visual classifications do not establish modern safety or diagnostic criteria.",
+          "heSha256": "1b9713e43ace9f9420f2c0be3c3d3bb5051726fc7ff11ae1339cb8f96de08c25",
+          "enSha256": "581f97c8b8595142417560bf6040e932823990a1233b168e2b511b89e13aa9d5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "category": "historical-food-safety",
+          "status": "note-not-correction",
+          "proposedNote": "The blood-removal debate is ritual dietary analysis; no modern safe cooking or preparation claim follows.",
+          "heSha256": "722d1ab8a0b6439312bb45e8b8dfe2f0802b8d241cb90ca3fa837baae6a9d104",
+          "enSha256": "95333c3a57d489c0204586a6856e96f4bab557b4d96074ebbf7408f4ed419798",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "historical-time-reference",
+          "status": "draft-correction",
+          "proposedNote": "Rav Naḥman’s ‘at this time’ describes his historical generation, not today’s actual butcher practices.",
+          "heSha256": "b284e2481a12431de156ba4f8f60d9c663804313c3db9a22ee5274d42a0e6a30",
+          "enSha256": "b7eb057b02ea784e016ca954ec6e9860b86e846e3c769a3b242478e066be9737",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "unpairedSourceSegments": []
+    }
+  }
+}
