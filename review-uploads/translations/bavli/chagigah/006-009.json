@@ -1,0 +1,496 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "6a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b28253d99c4ee9ffe4cb5a72d2b26d49aaaf3a7d73b9a643dd646343fcd1538",
+      "proposedDraftSha256": "1be9a2a00513aa58515bb1c438a98b94667723fa4049bcf8e4fdab1259851b39",
+      "textHash": "43131eb2",
+      "reconstructedSourceSha256": "52a64ab794f7fe575e88910441abd3cd4457dd73a7bd87841c4b94a58c803496",
+      "words": 366,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: arrival by mother, Hannah exception, recovering children and present eligibility, offering valuation and competing reasons, Sinai sacrifices and preliminary alignment.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "והא שמואל דיכול לרכוב",
+          "before": "This shows that only a child who is able to walk on his own is obligated in the mitzva of appearance.",
+          "after": "This is Rabbi’s proposed challenge to Beit Shammai; the next exchange explains why Samuel was an exceptional case.",
+          "heSha256": "cf1929ce425a82e00e24def0e22332f7bff93da89f4a7ccfd4b2daeec87dbfa7",
+          "enSha256": "71cbcc977d860d38c7ea99a70be41f81da2a511319d35221112ade50e3f57ac7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "currency-unit",
+          "status": "draft-correction",
+          "heAnchor": "שתי כסף",
+          "before": "two silver coins",
+          "after": "two silver ma’a",
+          "heSha256": "5a1010edd08aaa3fd68b49993f8c8a9ac4401eec6bff4ac561fa65e980430ebd",
+          "enSha256": "586d83cfad92a039540943a38d17fc64d5c24550896bfe59c1e06e325b93dc07",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "currency-unit",
+          "status": "draft-correction",
+          "heAnchor": "שתי כסף",
+          "before": "two silver coins",
+          "after": "two silver ma’a",
+          "heSha256": "f34cdb4a59b7a519b0691251b1b1365c8f41c1cbe0e629991a9ef1e99f7ab8a0",
+          "enSha256": "6f1f6f96c5a970c617696c5a17d85575ab88ddfe9e3738cb83db054421a00e17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "unsupported-generalization",
+          "status": "draft-correction",
+          "heAnchor": "עולת תמיד הואי",
+          "before": "as there were no individual burnt-offerings before the giving of the Torah.",
+          "after": "rather than the individual burnt offering of appearance at Sinai.",
+          "heSha256": "4653af27c787ec437c9cd2be982f0d27329ed85c6b91a2418a6ec4ffa059fb7b",
+          "enSha256": "24d01cfe28d492725f83a61a4d010979280bca7003b095e66d747e76c727367b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "6b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "dd6151b65b20a1e76a619ebdb987bec8b8b7c70ea9f3b7e1b47f66a6acacc8cb",
+      "proposedDraftSha256": "384f424da37bd0df95f9c726a64ad9ebe0fbed26ddf0883db0027c4a7e047b8b",
+      "textHash": "94647af4",
+      "reconstructedSourceSha256": "fbdee8b28cc617e1a41dcf6d477c7625598ae46366a63691e168ed47ee158d22",
+      "words": 306,
+      "rangeCount": 19,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs: general and detailed revelation, Rabbi Elazar/Akiva, Levi, special traits of pilgrimage obligations, rejected Rabbi Yishmael classification, unresolved sheep/bulls cantillation and vow question.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "מי איכא מידי",
+          "before": "Therefore, it is clear that according to the opinion of Rabbi Yishmael the Jews did not sacrifice the daily burnt-offering before the giving of the Torah, which means that the burnt-offering sacrificed at Mount Sinai must have been a burnt-offering of appearance.",
+          "after": "The Gemara initially uses this premise to classify Rabbi Yishmael, but Rabbi Yosei HaGelili’s explicit counterexample later defeats the inference.",
+          "heSha256": "f6879f709cdfe47dd16c5305296473a351820019dc6cf653b78baeb5fbfc866c",
+          "enSha256": "2bb01ed482a2b6b386483e87e5821c845d4b1e20135bb417fe95548eb97da797",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "שבטו של לוי",
+          "before": "This concludes the list of sources of the opinions of those Sages who hold that the daily burnt-offering was not sacrificed at Mount Sinai, and the offering that was sacrificed there was a burnt-offering of appearance.",
+          "after": "This resolves the Amos objection within Rabbi Akiva’s view that the daily offering continued from Sinai.",
+          "heSha256": "dd175ae678158cad8148cd74ed043008d1f2e8f72450b7dea3ecdb43ad0e1a1d",
+          "enSha256": "2af3dc758d6e89f0e8b7848232dde6b9811792aa67a2176f5d3a83f950f53c26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "שהשמחה נוהגת באנשים ובנשים",
+          "before": "the peace-offering of rejoicing is performed by both men and by women",
+          "after": "the obligation of Festival rejoicing applies to both men and women",
+          "heSha256": "736c61c5faaf10a60b410481a242f21cf4f8e456e0cac91646b07125540ebaf0",
+          "enSha256": "7a72cf749359d65ccc95361012f6684f2c2e72009579611927dfbfcf6582822a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "literal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "כבשים",
+          "proposedNote": "Sheep is the proposed implied species, not an additional word quoted from Exodus 24:5; question unresolved.",
+          "heSha256": "2aecc453fd6c2a9ad7b6a797bf3917edc3fbf2c16f72339c6c18be2e91d66e54",
+          "enSha256": "7386ee32532c796b7fd265b1c3907ca863906668974106fd4905fd1fb383faf9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1e062c100c8466ab3dd37212c040167cefd5d661b092b0c8d096a35d6c5de5f5",
+      "proposedDraftSha256": "78bb39250856e8c26137d156852b6f36a831c0d5c8a1202aabcd4f6c6ae2d8fa",
+      "textHash": "89f8e0f7",
+      "reconstructedSourceSha256": "36b652206c3e6655d658001c350c4a9fcaa8707eb16ba9ca8603b1f498683b37",
+      "words": 398,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: measure, initial versus later visit, rejected compulsory return-offering interpretation, animal and burnt-offering proofs, final dispute voluntary designation, offerings verse reconciliation and partial appearance proposed reading.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "ראיית פנים בקרבן",
+          "before": "as every time one appears in the Temple during a Festival he must bring an offering.",
+          "after": "which the Gemara initially understands as requiring an offering on each visit; it later explicitly revises this reading.",
+          "heSha256": "8221071e74aff85d54ebc57d6379e0c136f33a5c1b4272a79f8ea76bb2c1ee3e",
+          "enSha256": "1bbdb71d43218a0c15a4dd548479ae0712d9c6ad40ba62ecca8cd8d72b35ff26",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "דכל אימת דאתי צריך לאתויי",
+          "before": "which means that whenever one comes he must bring an offering with him.",
+          "after": "which on this provisional explanation requires an offering whenever he comes.",
+          "heSha256": "4022e3ee8f5e3d1d617ae6bcbba64ea9b8f32206469f83b095426232a079fd44",
+          "enSha256": "4da5f07bdc0c18388c5a444c0890d90025906ecb28d346e5cef3ca1aa3300eec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "אפילו קרבן נמי אין לו שיעור",
+          "before": "One may bring as many offerings during the Festival as he wishes.",
+          "after": "On his view additional offerings may be brought specifically as appearance offerings, without a maximum.",
+          "heSha256": "25a596d8398729765d60c8ee500620f3069b986e8c40bd543382d452221eca9c",
+          "enSha256": "4c0b0e091f082a888926bd46aaa2e4c11e61d9e5baf0ca89149061b49aafed3f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "category": "currency-unit",
+          "status": "draft-correction",
+          "heAnchor": "שתי כסף",
+          "before": "two silver coins",
+          "after": "two silver ma’a",
+          "heSha256": "e35f11e611e3c3bb7abaa9bffa67da8227bade452d799279722c78a0eb8c8ee2",
+          "enSha256": "d6a3471f630fbec8f59cb919a3e2049d03e328ff5e5d2e8aeaa316d1445fd698",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "7b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3184f85974796ffdafa1b0b9c3e11b1f697be4e7e113f75c2e6a4510853e0a5c",
+      "proposedDraftSha256": "22f632c85a4b309705a6a87d23c1346ec5cdbfa1befa7b9e1fceaf71a231f788",
+      "textHash": "3075f621",
+      "reconstructedSourceSha256": "57695aa20594fc518dd2310685cacd0c6c31e1ddff149b81667a6bcee1c8d99d",
+      "words": 267,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: rejecting separate arrival inference, occupational exceptions, funding/rejoicing types, problematic implication, Beitza dispute, restored mishna/baraita and fifteenth vs fourteenth Nisan.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "פושעים",
+          "before": "sinners, who are too lazy to ascend",
+          "after": "those treated as negligent for delaying",
+          "heSha256": "e4b793d3555b71ea22e2c48c6824d4776afe8accdaa176065559cef9c6440722",
+          "enSha256": "e21cfa0c2a8fd47dfdbda069ec730143d1acc27029eb2b055ec56a32330b719a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "אבל לא בעופות ולא במנחות",
+          "before": "as only the eating of meat constitutes rejoicing.",
+          "after": "as bird and meal offerings do not satisfy this Temple rejoicing requirement.",
+          "heSha256": "40d01803bc3d426aa2ae6fda51278259fb8ee9b39cd5b533eeb10a4cea7ca31d",
+          "enSha256": "633a706cc1dafae98fe49a35b4ab10b0858a4176c1e136fb2e1f979f4abede7a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "אבל לא עולות",
+          "proposedNote": "The rejection addresses the proposed blanket reading of the anonymous mishna; its reconstructed text distinguishes voluntary offerings and appearance offerings.",
+          "heSha256": "619bc20e49f268e6a73fd7a11e766c2e010ed45dee54e0128eb3f1d4eec2855c",
+          "enSha256": "8510c0708756dbf7fb0dfb323d5dc883805fdd30cadceabb2fcc2575cf33ff9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "660b8df86131c9b84d9087a61c2bbd46d370aa11c1dfd531054ff5a8831b20d6",
+      "proposedDraftSha256": "e7dd7ff393d21d71a62ff0090ed45bbf59029a6b630a3dc4e3df127c08a91aa6",
+      "textHash": "3c72bb10",
+      "reconstructedSourceSha256": "4b1bfd21c69b5f911aff42d96a7cd0f90c35fab1583a71cd00eee0e10644ec64",
+      "words": 200,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs: non-obligatory day-14 chagigah, Ulla supplementation, two methods and supporting baraitot, tithe on Festival restriction, tribute wordplay, rejoicing offerings.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "בטופל",
+          "before": "the offering is purchased with a combination of second-tithe funds and non-sacred money.",
+          "after": "ordinary resources are supplemented with second-tithe resources, with the exact method disputed next.",
+          "heSha256": "5cc608e8ecd32257121d579d17f4319bcd51657881cf2153d72b7a9158fb50dd",
+          "enSha256": "1f66d10d1474fd7a22c00cc81a5ff6709b8d56e5a34835929c65358e3acefc4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "funding-precision",
+          "status": "draft-correction",
+          "heAnchor": "טופלין בהמה לבהמה",
+          "before": "he may combine funds of second tithe to purchase a second animal.",
+          "after": "he may supplement the first animal with a separate animal purchased from second-tithe funds.",
+          "heSha256": "477421764543cb8de379d7e61309c0059f4279ba4612d405abd32d3820a8227c",
+          "enSha256": "96515d1a763ce831b108bc3401d025cd10293024a85290ffa1f0fc9b59726a8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "אכילה ראשונה",
+          "before": "The phrase: The first eating, means the first animal that one eats, which is in accordance with Ḥizkiya’s opinion.",
+          "after": "Read as the first animal, the phrase supports Ḥizkiya; 8b tests a different reading of its monetary value.",
+          "heSha256": "ad2886568830751b1dccbab92c94dec2d9fd4fe85a7fd2e80ca4cf1eaf026a9b",
+          "enSha256": "c9bf2b5c4a7393f76d3ae6975f30cea4fa6adfc7c29f341807b346f09d1d7b9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "8b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e1c666228653310579499cd786735b17a328261bab19c0b028e67d64aaae5f06",
+      "proposedDraftSha256": "95f2c1f4e3e39eadb8eb10926be578f1f252d06b507784d9e3fb1ae6341e0672",
+      "textHash": "632fb0bb",
+      "reconstructedSourceSha256": "e1e5beeb25b38efac8b4fd48368c9b0779c7cde19e944917298d3b13a5ca6631",
+      "words": 307,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: rejoicing source, wedding restriction, means and eaters, both funding options, first-eating monetary measure, ten animals and explicit vs unspecified designation, consistent Yohanan reports.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "יצאו אלו שאין בהן שמחה",
+          "before": "as the joy of eating is provided only by animal meat.",
+          "after": "in the context of qualifying sacrificial foods for Temple rejoicing.",
+          "heSha256": "a2382806ca8abbeb989beae89822345ec6d281481668dddffa901d539ad192c4",
+          "enSha256": "dd15a9ee72bbfce268bf1deeed757dcbbb809cfc1b2ade86de7ad87838b62553",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "ולא באשתך",
+          "before": "one should rejoice only in your feast and not with your wife.",
+          "after": "Festival rejoicing is the required focus here, as distinct from a new wedding celebration.",
+          "heSha256": "a0f2cbedef9a8bb722ea48653d568bdfaadb5af539d8a3fb0fdee70bba789796",
+          "enSha256": "f328314b51d871a5e5bebc17fd95cc36de7752668106df84aae13c10132fcf87",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "category": "currency-unit",
+          "status": "draft-correction",
+          "heAnchor": "שתי כסף",
+          "before": "two silver coins",
+          "after": "two silver ma’a",
+          "heSha256": "acd9fef1e98046150a4ed430a39d92695eda3bfea14fdefbf10f6f9d054b07f4",
+          "enSha256": "a41b938ff9ca321ffd0eb748b5116b5ba10e56eb776f907cc8eb930c7f94dc69",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "רבין אמר רבי יוחנן",
+          "before": "cited by Ulla and Ravin respectively",
+          "after": "reported earlier without a named transmitter and now through Ravin",
+          "heSha256": "16cb2f7229817aeb4e1f2db0f8dfd62cfaadc4e3a5fa46f938cba38d6fd3646f",
+          "enSha256": "5d1b2928aa33ebf8e7fb7a01c2c513f68afd47c1bd0a1ef3207804b5c9d29936",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "13b09b7aa72a5ea03e4505933b6fdeff6f97b7de64d120a9728e21358fc7051a",
+      "proposedDraftSha256": "0ab7815bce0757addcd9e129bbc58f4ce603555c09cfb4bbbd6690f8feab13fe",
+      "textHash": "f5e7c7f2",
+      "reconstructedSourceSha256": "b40ba35ab7b466fecebaef5bdbb78f9da0a3df91eebe0b91ca7f9fba87f1c3e7",
+      "words": 339,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs: end-of-day clarification, Sukkot makeup including eighth day, irreversible consequences homilies, atzeret verbal analogy and alternative verse, first-day vs mutual redress and nazirite challenge.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "ממזר",
+          "before": "the status of the illegitimate child is permanent",
+          "after": "the child’s technical legal status of mamzer persists",
+          "heSha256": "2ba684911f42e0cf9c20f6cb1276000f5c0451f48bf9b039d32b8babb0f5e7c9",
+          "enSha256": "edb56a89ccd78828b1869115d5915cddf2ef131ff6686ef7aff0d8a43f590dbb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "category": "literal-error",
+          "status": "draft-correction",
+          "heAnchor": "שאני טומאה",
+          "before": "there is redress for ritual purity.",
+          "after": "there is a later opportunity for one who was ritually impure.",
+          "heSha256": "8588f9a4d333ffafc040cdd9ccd6e1e2eb144405b96425eb78888c623b0e9ac4",
+          "enSha256": "92d7042bf1460bd266504f3ceb420c8aa5d40bbf9982c16d4c45493de2e159ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ומי אמר רבי יוחנן הכי",
+          "proposedNote": "The analogy to a nazirite is a challenge to Rabbi Yohanan’s first-day eligibility rule, not a final reversal.",
+          "heSha256": "29324b4a0c42706702412a90b1524fa205206d345ac19266d728c471505b0f54",
+          "enSha256": "faee4f46297745a294266625e7460982c501eac192114905e196b7adef1b5a02",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "9b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6c0324cd436182f10d428b38ecd530591b1593542e7028b20eaebfa5b05b0abf",
+      "proposedDraftSha256": "b810f63789a7fbe50524b680bf1cce781f19f0e8adffbc6d4fc2a821a4d9d7e3",
+      "textHash": "d4368bfa",
+      "reconstructedSourceSha256": "cf4dab5ef3517913f19eb71413fb16923e7a4380f763ab64d289936d414ce798",
+      "words": 420,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: Pesach Sheni challenge, nighttime obligation and zav exceptions, missing assembled group, 100/101 analogy, Elijah poverty homily, lasting consequences and alternative explanations continuing on 10a.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "נמנו חביריו לדבר מצוה",
+          "before": "whose friends reached a consensus [manuhu] with regard to a matter of a mitzva and he was not part of their consensus",
+          "after": "whose friends assembled for a mitzvah and who was not counted among them",
+          "heSha256": "33cb3da79b38bdce9325568e5f8bd40f5d7d87d426c4afcdbd45e39eebeb0c80",
+          "enSha256": "f1cde1942b4c008b1c24a43d0d70c1139cb35d5e7014ba9981091fbb88056b68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "נמנו חביריו לדבר מצוה",
+          "before": "whose friends reached a consensus with regard to a matter of a mitzva and he was not part of their consensus.",
+          "after": "whose friends assembled for a mitzvah and who was not counted among them.",
+          "heSha256": "645614e84d3e80382ddf05f9ee82d0915228cf614c212a505a9d55f179341275",
+          "enSha256": "2a7068573a74da3724eccc83a8f72898d13a8d5c4884c7f6dec52e0bdced4f77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "unsupported-generalization",
+          "status": "draft-correction",
+          "heAnchor": "ולא מצא אלא עניות",
+          "before": "capable of preventing them from sin",
+          "after": "in this homily about refinement through hardship",
+          "heSha256": "1637ebfff72fdab67095a17792047c5ccce3378e53551bbe3f6bfccd1bfb5c42",
+          "enSha256": "497902252e7e7fd330956f60840f20ecd2e6fc5a9adfdb46033901bc8b48a419",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "ואסרה לבעלה",
+          "before": "There is no way for him to rectify the situation and achieve atonement,",
+          "after": "The baraita describes the consequences as irreversible,",
+          "heSha256": "1561224d2e1e18c04a9f08f51c54271d72e139ee6cb300f0663f97e6e6e1bac1",
+          "enSha256": "fbc305a72ddee3317cc0d8d9b164bac779dae5cf2189599ea1794a4abec235af",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "יאה עניותא ליהודאי",
+          "proposedNote": "This is a historical aggadic folk saying about hardship, not a general claim that poverty benefits Jewish people or should be sought.",
+          "heSha256": "1637ebfff72fdab67095a17792047c5ccce3378e53551bbe3f6bfccd1bfb5c42",
+          "enSha256": "497902252e7e7fd330956f60840f20ecd2e6fc5a9adfdb46033901bc8b48a419",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
