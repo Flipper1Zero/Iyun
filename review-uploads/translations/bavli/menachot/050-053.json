@@ -1,0 +1,421 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "50a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c2478db52497cc487aad4142cfadefb317814b4e2cd28bb88409d9e674075de0",
+      "proposedDraftSha256": "2a421ee264c79b172ca798cb8201a203091e2644212fd2c71212e14b5cc86ad7",
+      "textHash": "9aaecb1d",
+      "reconstructedSourceSha256": "f913d9774facc660621b734798331bbcada19dc44ab7b5b166b85338518c907a",
+      "words": 374,
+      "rangeCount": 27,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: minimum inventory mnemonic, altar initiation, priest culpability, incense timing dispute, table sanctity, and provisional incense exception.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "מכל מקום שבעה הוו",
+          "proposedNote": "This answers the inventory challenge from 49b; six is a standing minimum, not an exact reserved supply for that specific calendar.",
+          "heSha256": "13a147f21a60a696a5bf95112a6ee281bf6e15bde8bb78e0b32d30a7836a8b1d",
+          "enSha256": "6ee3d3730e6a83013e983252daf084eb68c07b3f368ecdf41b1ca1c9eca6c1ea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לא יקריבו הן אבל אחרים יקריבו",
+          "proposedNote": "The penalty is directed against the offending priests, rather than canceling the public afternoon offering.",
+          "heSha256": "9c3da27c7314dee8cdf0abcb115663ad2aafa50aff83c1e2b9f4bf4de649b6b6",
+          "enSha256": "db55e1fe0cef332895c495d5885e1b9e5326bdfea643f0b392c235924b18b143",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "cross-page",
+          "heEvidence": "יכול לא יהא יחיד מביא",
+          "proposedNote": "The baraita’s hypothetical continues on 50b with the rejected distinction for the community.",
+          "heSha256": "bf699b22075a7e2d5b43902c68a4d9a1d2d5a8e03e9e9165adc49d8e63ab066c",
+          "enSha256": "c92669bbfb6c902eb09f2c1ecc2bb39c682d1b5c3b8335f9ea9cf027bd78fe77",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "50b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "20ffa584c819889c659a2fc7735773800b1491dabd61fb6f24328d8e5ea6584b",
+      "proposedDraftSha256": "fe2ab7158489c30f25adb87c45775332eccced940872e1973cc2bb3fb49d9644",
+      "textHash": "e9452134",
+      "reconstructedSourceSha256": "1bace197e29345debcbc162ef641648f7dd941e6d8204b006321dfa6738855db",
+      "words": 438,
+      "rangeCount": 23,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: incense scope, whole-measure and replacement cases, reason for delayed disposal, transmitted griddle-cake dispute, Shabbat derivations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הוראת שעה היתה",
+          "proposedNote": "The princes’ dedication incense is a one-time exception, not a general permission.",
+          "heSha256": "4f84870f92aac99748bf82514bedcba6c2e304e2b725670bf3cd5871d7dc37f3",
+          "enSha256": "7457d46b13d63bc45c32568d4c683aafe34e4995bd617f81bd7420f52e63c24f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "אי בעי האי מקריב",
+          "proposedNote": "Both halves were individually eligible before choosing one; Rav Ashi thus avoids attributing the rule only to the view about piggul.",
+          "heSha256": "9ceef6c795fcdd22cfbdf723742e8e5b0b5664c1eac183806a6f1036fa02f2cd",
+          "enSha256": "b72ef913124d79a9901ff854b0a10ff77b999dc14a5d3d76ec41e0e0b6581f35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "תאפינה רבה",
+          "proposedNote": "The double-baking explanation belongs to Rabbi Yosei, not to either of the earlier two exclusive orderings.",
+          "heSha256": "2f76c34eb7036f0312b2bc7a742d40661930e1c1b79161d9c53affc600cb7698",
+          "enSha256": "b7ba6a70b8438d0cf6dd49a027edfbb55a13107cddf8fe0f26fbaa3936ae293c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8c5b9e4646f16faa7f7244ff70221e59b01f3f71b95229badd46b2d550f4b4f7",
+      "proposedDraftSha256": "473047accc907ae913a579f7093c187b5de0bf45e41f32b3899856ecbc57d0cf",
+      "textHash": "d231e1d7",
+      "reconstructedSourceSha256": "42768083d0677c5d8835306740b455812d06182ebffec3947e3fa2c22f20963c",
+      "words": 362,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: vessel and overnight disqualification, two rival comparison groups, explicit tamid derivation, quantities per tenth, three explanations of the apparent contradiction.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלשת לוגין לעשרון",
+          "proposedNote": "The three-log comparison is to the sheep-related measure; the bull and ram measures differ, as the later discussion explains.",
+          "heSha256": "03ae722a16c6f7ced3257796c1320dff6e819b704f2b452ab6ffd619eb86aa53",
+          "enSha256": "811262ba2c1a8d330487d0e6b37fb488ae531597a9915bdadb84f432ac3257ca",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מאן ... רבי ישמעאל",
+          "proposedNote": "Abaye assigns different parts of the baraita to two authorities; Rav Huna and Rabba each offer alternative single-author readings.",
+          "heSha256": "d96ea2ab71155f34f40bd2c8c7369ceff253cd1f664ebad3e887fa2c10540833",
+          "enSha256": "ffeaf966386cc05feca7de0ff0b8d320020fcb4d545ef4f36413239b6dc890e1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "כמנחת פרים ואילים",
+          "before": "two log of oil per ephah of flour",
+          "after": "two log of oil per tenth of an ephah of flour",
+          "heSha256": "9db34dc8aa7c911ff346554278847d81e021b5543060a315651cbc272437f9da",
+          "enSha256": "a3e01572f92c2c034ac807c73e8a1e1a33220d4a0cc8bfa346c9119a1ed2fb5b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "51b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "00dc2009be947403c9eabfbdc9111fc23546599c772a5126b226f7e91fe70b94",
+      "proposedDraftSha256": "c2039328577099d366c5db20561c4d6dab963d1e261b87ce73ab2270e1e3a1a4",
+      "textHash": "00c426b6",
+      "reconstructedSourceSha256": "71b18b37aa44e659c13379e74bc7b28e8077222aee62511116a109afb38f3f45",
+      "words": 370,
+      "rangeCount": 20,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: vacancy funding, whole measure, separate initiation obligations, derivation of both priestly offering rules, communal treasury ordinances and ashes question.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "חק עולם משל עולם",
+          "proposedNote": "Rabbi Shimon reads olam as the source of funds; Rabbi Yehuda reads the wording as permanence.",
+          "heSha256": "b8004b04a1cee9ae459117eefafed884abdc2d55ddfd1e7d57df7960f8545c23",
+          "enSha256": "464706d7f79e4cf924d1e12c527e7c613a1cd29d3e720150b6bb2d0c9cd81d41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עליונה ... ותחתונה",
+          "proposedNote": "The two adjacent verses refer to the different classes of priestly meal offering; the verbal analogy exchanges both legal requirements.",
+          "heSha256": "fd2a236405ae701cd7fe0eaeeb5c486bc6af2a7bf7a7b3b34ceb19eb468eb086",
+          "enSha256": "940428b26f826d4a4c006f1b918541e94174456542259a5af6e44b16696e3882",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 20,
+          "status": "note-not-correction",
+          "category": "chronology",
+          "heEvidence": "אוקמוה אדאורייתא",
+          "proposedNote": "The second enactment restores the initial Torah rule after the first shifted funding to heirs.",
+          "heSha256": "94bcfff619ba2cfb144a5ca12ba290707f671675e597b621a6c9b94f52ea00f4",
+          "enSha256": "191430a9caaf0b3124dadf7da5098d3ef51b8f38e8474410ec4384f67b405a4e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4616fc65e04e46df337cf60f36182490cd566750b878da8662616bbde9cb06d3",
+      "proposedDraftSha256": "dd6bf026eccd1bcee9fddee130f2076252e84095e0de4140e7790acb2b42f7a5",
+      "textHash": "1a15bb48",
+      "reconstructedSourceSha256": "204e59b7af3d6aef5aad501075e027ce5b5d3eb7dfcd6c55ce31bb0547a09bbb",
+      "words": 340,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: two changes to ashes rule, competing attributions of funding, vacancy offering frequency, rejected roster proof and final baraita, frankincense debate.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "וקא עבדי מיניה למכתן",
+          "proposedNote": "This narrates historical misuse that prompted a decree, not a recommendation about wound care.",
+          "heSha256": "863cc4cef1a8de58ee211348286fbf8b338fb382b3712561279d6bd9b5fdcc0b",
+          "enSha256": "24ed2cafd277a33d8b060b86c2f2a109db244db440683e73bb2c280ea0facf2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אית להו כפרה בגווה",
+          "proposedNote": "Rav Ashi’s distinction undercuts that proposed proof of attribution. The later baraita resolves Rabbi Shimon’s view.",
+          "heSha256": "eab74eff2c6f837042e00353d75286dc6456cbaab4b24286a245a11abe6fe3f9",
+          "enSha256": "93fa30a43d455e6c978ec82ab4cdbcdfd19d15e2c81a71973a92de01dd1ac22b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "שביעי ... תשיעי",
+          "before": "the seventh and nine priests",
+          "after": "the seventh and ninth priests",
+          "heSha256": "256bcead6ab6c08af4297dd5fa8cc67779553a5a5ce7fe158246fd08e36bf716",
+          "enSha256": "912d2f068bdb299690d3c114e15f8d1a29d84ebd2bdc71b83e5b225ae0188b10",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "52b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ef19eae0aa596cc084901b11932be1b733e8ec57cc53cef850766faf387c3eb2",
+      "proposedDraftSha256": "3ef6646198eabca4f9fbd63ec6e57c28b0d21d2d7e64f5dfd3000227d1dfacfa",
+      "textHash": "34423d37",
+      "reconstructedSourceSha256": "629adcba7a2033546cfb692ecbcbe5d64b254ffba00a0d35e9cd0127d6ecec2b",
+      "words": 249,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked plus missing colophon: quantity doubling dilemma, five-handful proof, baraita and alternative reports, new mishnah on leaven and measure.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאי דגלי גלי",
+          "proposedNote": "The explicit doubled flour measure may not imply doubled quantities of other ingredients.",
+          "heSha256": "40f4c892319f6abb82f2ea99082d0ef5263e9fbb24b4499a5de4fcfc41eb5283",
+          "enSha256": "5094a7af8b41ad62b50eb07028c715c7f7ad35f4fc4830519198b259b622a2a7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לרבנן נמי לא הוכפלו",
+          "proposedNote": "This is the inference for the Rabbis; their normal frankincense quantity is one handful, unlike Abba Yosei.",
+          "heSha256": "b84edf41d36dc0ee71f51b15646cb7d8ee358301aa793f9817882d00f8598e94",
+          "enSha256": "0e701f5c8d9791287f8477e2d0f2c28d2582108324d40ad4de177c6fcdf3a68e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אמוראי נינהו",
+          "proposedNote": "The competing reports in Rabbi Yohanan’s name are preserved rather than silently selecting one.",
+          "heSha256": "cb8cbfb719e0c690095fb30a927b485ffc8a670d33235fc5879e2cbbe90983f9",
+          "enSha256": "15975861d33944a3378e3b71feea49f1df2f963f11c4ac726651e3e5d77c741f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Menachot 52b g178–g180",
+        "source": "הדרן עלך התכלת",
+        "translationDraft": "We shall return to you, chapter HaTekhelet.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "4020c7b244985732b8e4c732b74e5834f31717151931910d934b2886cf95a0f7"
+      }
+    },
+    "53a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8fef9f2402604f18410e68279161ab51a006cc06236c77aff4c6de97e6a39fb9",
+      "proposedDraftSha256": "9016f9e232025936eb59609bb8577c3eb38a02125e5e584711b94119a8991d29",
+      "textHash": "67f18b68",
+      "reconstructedSourceSha256": "67cc4b567bb3f1628d406b626a2f183c6fce44348783a30252fd143f0a3cdb91",
+      "words": 405,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: matza requirement and challenges, double derivation, ancestry narrative, scriptural wordplay on addir and yadid.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "לא תאפה חמץ",
+          "proposedNote": "This is Rabbi Ami’s initially proposed proof of invalidity; several objections prompt another derivation.",
+          "heSha256": "6d1b5e5a7ecb90dcd59d1b8ada3bb00177f041b0796a5094617af096d9fc9acb",
+          "enSha256": "8b101c3a54edbebcb530267bc76133337a5927bdf8873182e8f3f23cd628ad68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "logic",
+          "heEvidence": "שמעת מינה תרתי",
+          "proposedNote": "The word tihyeh supports both indispensability and preserving the unleavened state.",
+          "heSha256": "aef226cb42190b0eb835ae991f7e0b16d2fb252e16ca078f1b47f521f278ee22",
+          "enSha256": "eb732a399b06efbefaecb63422f2968b586e14451b6a854fc4f297a2a107f000",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "draft-correction",
+          "category": "verse-gloss",
+          "heAnchor": "צללו כעופרת במים אדירים",
+          "before": "The mighty [addirim] sank as lead in the waters",
+          "after": "They sank like lead in mighty waters, which the homily here also associates with the Egyptians",
+          "heSha256": "8e15d1411b925389baf9d712aa22485c70efde810a70814d723979c3dd432233",
+          "enSha256": "e14e3022a7f70ca342a652b048d1f897b7a76dc700c4b5fb5db8d27e35368320",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "53b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "17665e513193eae982328bc06f32656a0977be77d8420ec7740847a23f99a060",
+      "proposedDraftSha256": "7db89a7de2418a70a8ef8fd38cf5ee6a03055354a97139db42bde8d56fe07692",
+      "textHash": "65329103",
+      "reconstructedSourceSha256": "6caf53b76193534cde8dcef4c98841c59b71338f23202ae65663ee258c388732",
+      "words": 514,
+      "rangeCount": 17,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: yadid, tov, zeh homilies, Abraham dialogue, rival interpretations of exile, olive metaphor, flour-volume debate and decree.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אל תיקרי ממנו אלא ממנו",
+          "proposedNote": "The homily shifts the pronoun from us to Him to characterize the spies’ claim; it is an attributed interpretive reading.",
+          "heSha256": "4c1639a64385cdeb3d53402b2f09cb610a0c57b7db9941c35d15f493963593d2",
+          "enSha256": "1fe89fd694a73083a8fc60211f995cbf1dd81137ab848dfff9c49e4767ced734",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The two transmitted formulations differ between shorter separate periods and overlapping periods; preserve both.",
+          "heSha256": "0225022e1472d5fae25d4851ec61eb8118a82f8afc0ce965ae9969045f6d72b5",
+          "enSha256": "24208a852340616252d67f39625d3d90601b3122af97d53320fb3dbcc3aa83b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "measurement",
+          "heEvidence": "לכמות שהן היתה משערינן",
+          "proposedNote": "The issue is original flour quantity rather than the volume of dough with water.",
+          "heSha256": "ba92e1a40d31d879ebd7bed2673e99db69b2a00b498bdbed803cea4423d45f63",
+          "enSha256": "d139873412b1bc67dfda0463759c20e6dc8525e1398a22e0d3ec021c5e83d394",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
