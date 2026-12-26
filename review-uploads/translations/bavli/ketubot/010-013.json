@@ -1,0 +1,412 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "10a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "a01818b1b3a1501adf70f2268feea726de412dff157970a0e940892fb2e58beb",
+      "proposedDraftSha256": "4757faea38f919641ec6260de7ab23151ae90b4ab2d13d84b5b9ad945ce65ecc",
+      "textHash": "5c5de234",
+      "reconstructedSourceSha256": "402fc24133a77ae234af238f9954bf3a736b2a4ee159c8610fab4d89d12afe27",
+      "words": 342,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs reviewed: payment ordinance, challenge, presumption, land quality, Torah versus rabbinic origin, alternative attribution, claimant experience and historical narratives.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פתח פתוח מצאתי",
+          "proposedNote": "The historical claim affects a legal payment category; it is not medically valid proof of sexual history.",
+          "heSha256": "e1aa95c4c963472948b3af6d706a9f4a7c70b88efbc5a59270438626ce0f751d",
+          "enSha256": "f175752f5797b17ab706f94c07024cf092992f66b39dea0e87ca64924073f9ad",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "איפוך",
+          "proposedNote": "Reversing the latter attribution is one solution; the later alternative preserves attribution and distinguishes the type of settlement.",
+          "heSha256": "a071a5c6febbb33bd1181f6de18240f69ba1b07816b26680fc9f51c6669b10d5",
+          "enSha256": "9805b968a7a631b6db265a80d3031b8962606c1ee011251411945f194f68a3ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מצא עליו כמה טיפי דמים",
+          "proposedNote": "This historical evidentiary narrative is not a reliable virginity test. Blood or its absence cannot establish sexual history or consent.",
+          "heSha256": "64c9893348aa2a3d21323cdfa4eb7338fdaaf5aeec35e552baf47643f5008233",
+          "enSha256": "3724370a085f88c46eac74086fba61536d700f60f122a07dc468cadace50d976",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "10b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b5d64684aa062e38d0ce27892cd5ce64939136ce1190fc76b0ffe787ba65b8f0",
+      "proposedDraftSha256": "8ee9c08bf9349d27d831633b52ff5b9730f1a59784aa6fae9472fcd138afaacf",
+      "textHash": "81378bdc",
+      "reconstructedSourceSha256": "aa6506229c74c9fa17e13bca0ec34ef5af7f9361a0334d878f96f753dd581f8b",
+      "words": 495,
+      "rangeCount": 42,
+      "oldRangeCount": 42,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs reviewed: cloth objection, historical examination narratives, family dispute, famine, settlement, etymology, rain and altar wordplay, dates and temporary distraction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שתי שפחות",
+          "proposedNote": "This narrative contains a false and invasive virginity-test belief, involving enslaved women. It is medically invalid; no such examination can establish sexual history or consent.",
+          "heSha256": "c37fe3d36345eb428868ec292a2b9bbc324fe915b98cbd94454e5fe8bcdefa3f",
+          "enSha256": "b5ad22ef8866e14e640cfa47b9deedaf6286ae001e25503473ca974b8d4bffea",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כל אשה שדמיה מרובין",
+          "proposedNote": "The ancient fertility claim is not medical evidence; neither bleeding nor lack of bleeding determines fertility or sexual history.",
+          "heSha256": "11806cbb9def4d7cf87c113bac2ee30209a50ba7cc819ab55d836c8b06154642",
+          "enSha256": "5f862202d98278963b0ff97dcb8ddd23a3e86515d7416254f7f33feb6163cb70",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "ומבטלות שלשה דברים",
+          "proposedNote": "The passage records historical food and health beliefs; dates are not established treatments for intestinal disease or hemorrhoids.",
+          "heSha256": "564720393b537efce1275dd5c1a5c074e4b6427b388ce642bef21fe639096ef3",
+          "enSha256": "18868a2be256cdafaf5a04b0eeeb3489cff22475301486228fa7bcfad0d165ff",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6f0140663d7fb73d2c16c6b445e0f35df3d9a10d28bdf331aeee2303a869d275",
+      "proposedDraftSha256": "0ae56d08fd8e667cee42702a532afd5496749f10b587a027e828171fd366f401",
+      "textHash": "cd273a47",
+      "reconstructedSourceSha256": "0e2d4a8306b5a1d0f0b7e29404a55de6488e768f9ccb86e02ba8fb4f8b8b3c6c",
+      "words": 282,
+      "rangeCount": 17,
+      "oldRangeCount": 17,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: ailonit term, minor-conversion issue, benefit and protest, payment and fine objections, purposes of compensation, injury categories.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "פחותות מבנות שלש",
+          "proposedNote": "The passage concerns an ancient legal category and a false physiological premise, not permission for abuse or a modern medical test. Children cannot consent to sexual activity.",
+          "heSha256": "7df23f06e0075ac9595e2520829c475eca58a5ec5f6398368961c60f8dd6f7c8",
+          "enSha256": "c604c5e8a2fb73a1b38851378ad8240c93f72abce95a75bb413fc01643395c12",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בהפקירא ניחא ליה",
+          "proposedNote": "This is a historical argument invoking stereotypes about non-Jews and enslaved persons; it is not a general fact or justification for slavery.",
+          "heSha256": "c401106e528eb0eefbf0ff5c93d856e8d6b5653e12e5904a1c1e4d19f476f71f",
+          "enSha256": "b031f598d9ac7f3c2683f3661ce9730acaa180bbe4fb1c56f89b21701034b4eb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שלא יהא חוטא נשכר",
+          "proposedNote": "Abaye distinguishes the compensation question because the offender should not benefit from wrongdoing, regardless of the separate conversion question.",
+          "heSha256": "a6f62d7e6e11f74c87792eb4fb96e4fda007275e82c6fee9ba3c550b2e554e9b",
+          "enSha256": "21ee0d3c8fc51d2a4e448acf1f9af8606490e3bd5b15a3da5fb6a89c2b4646dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "11b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "827d3946022da30071196b4217372f704100043825ee44d2a8ed07c8621d6629",
+      "proposedDraftSha256": "9d1f4f619e411cc3d05fdb6dcd74ff037d3819dd4a0e75161aba663330786067",
+      "textHash": "66dbc8e0",
+      "reconstructedSourceSha256": "ce5c13fba793dc4b08abe0d267057923acfd88f866991e276eb929eb350da517",
+      "words": 438,
+      "rangeCount": 23,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: classifications and variant attribution, disclosure, Rami bar Hama, rejected Rava formulation, slander baraita, Rav Sheshet and mistaken settlement, prior marriage.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "ולא כלום",
+          "before": "has done nothing",
+          "after": "does not change the settlement classification in this ancient analysis",
+          "heSha256": "da6d50daa3d363a55907288361ddc800fc7f9cea5edea30d64f94f5a887485fa",
+          "enSha256": "f15b038847251c6765feaa05b7766e8e2e75f2f2c5b9a53b3df2fabe0c66abdf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אם יש עדים",
+          "proposedNote": "The baraita’s severe ancient judicial liability is discussed to distinguish settlement categories, not as modern law or advice about punishment.",
+          "heSha256": "07647a8104b63a64ab617ee834d1806e4a65648576ea30f3867bd3f0f9d7836c",
+          "enSha256": "4ee58ba25d44b75999a095da655d60b6c72845e81b2a83ad539c8a530f60504b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "נמצאת מוכת עץ",
+          "proposedNote": "Rava’s final reading separates prior intercourse from the injury category and reverses only his earlier denial of payment for undisclosed injury.",
+          "heSha256": "dff6ff7b8d05c10bf0e80f79789a098684de3717ae0feecf31d797719921a496",
+          "enSha256": "1f4afc5e4abe2ec3203162a6473f49e71ecdffe3a990b1e55ffaf0f60ae0fda1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7056036e27358362799ae9551aba7a0b409c6802eca80c7bfe2ac28311914e3d",
+      "proposedDraftSha256": "f97d96843cdd035af35bf696c1f5743d3a9e56efafcb23405f53254f05273cb8",
+      "textHash": "405d959a",
+      "reconstructedSourceSha256": "6df5c56263d869836500ea7ff7aa53fb41a3fdef519c7d62e24f9d92c354ec7d",
+      "words": 342,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs reviewed: first marriage and competing transmission, prior testimony, Judean and Galilean customs, interpretation of wording, priestly settlement and conflicting baraita.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אנא אעדים סמכי",
+          "proposedNote": "The two transmissions differ specifically because the baraita includes testimony on which the second husband might rely.",
+          "heSha256": "d176295dfbc81348474a62dfb04d0325e7d42d8c64a2b95fcc144876f2c956e7",
+          "enSha256": "48ffd2c1062bc278dd4b2bd2972be3015bbe5cded3443e416c38ea5f46087401",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "למשמש את החתן ואת הכלה",
+          "proposedNote": "The ancient surveillance custom belongs to a historical discussion of evidentiary presumptions; it is neither a medically sound test nor a modern model for safeguarding intimacy.",
+          "heSha256": "c9aa3d5074658579e9574f2055c077095e899c5810d7b2328532bbf9daa8b2d9",
+          "enSha256": "2a6f683eeaf879e50ffd8d35b9450b028210b9d195def89634ebe7958a8fd359",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "אלמנת כהנים",
+          "proposedNote": "The phrase refers to a widow from a priestly family, not necessarily a woman whose deceased husband was a priest.",
+          "heSha256": "4bae22de0bb937d9b5da8de49444afcbd96ea12db4a054297da0e57b40e65655",
+          "enSha256": "45cf33632bc2fee8f4cf4424a026a259616db26f4b93a9c3f67dd32df210520c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "12b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b7f02cb7cd38b458527c4177c663e74d15d00c6f5cfecda18b308678495ae87",
+      "proposedDraftSha256": "a015f6e07a8c26d3d0473da76b94db7c76f516a671be48e4e2d03fb78a15b0cb",
+      "textHash": "404795e7",
+      "reconstructedSourceSha256": "8c7d862721a5e52db771312221cf06c6eb68ac3cf3d34ed6fdfcbee1cc93b72f",
+      "words": 342,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs reviewed: restored settlement, extended family custom, conflicting assault-timing claims, definite versus uncertain claim, alternative explanation and presumptive status.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אהדרינהו למלתייהו",
+          "proposedNote": "The temporary increase for priestly-family widows was reverted after the unintended effect described in the narrative.",
+          "heSha256": "5626be1ba867733e3bac3e2b91630430cbb2a25bee69f842dd82f5ea1895e97e",
+          "enSha256": "b6164f93c054193c76e4294f24f8efa42d35a62aaea6812bf4e95a1a1b5ebd1e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "משארסתני נאנסתי",
+          "proposedNote": "The woman states she was assaulted. The dispute is an ancient financial-evidence question, not a judgment of the survivor’s blame or consent.",
+          "heSha256": "dc4cbfe7e30c971806e6688b7a8c2782e48a34708182979a95620ccaaea7cc07",
+          "enSha256": "b1f28efa77fed111d9de13b7c7c3bd7b4876bafa53d2607412eeaf38048d35f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דאיכא מגו",
+          "proposedNote": "Rav Nahman distinguishes an available alternative claim that supports credibility from an ordinary bare claim to money.",
+          "heSha256": "9d5d14dabbad7b32568f9dee45ec3a1d0e8023f7a107eb49b1ae2810e14d5aea",
+          "enSha256": "2929d38a4a4be84f10f1dd1c64833ec21e9e5a9b10974c8da741c7a2d8bf5e2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3da427aa274962bc8ffd63da257a74a4ceff727db53d974d4d8ee486864ad2ca",
+      "proposedDraftSha256": "a042899035ffd7d36a4733ecc70d739ef8467d957d16686ac9a8bcae59631bd4",
+      "textHash": "e38d2932",
+      "reconstructedSourceSha256": "89e02782d4884360f6c06f0b89898a8132f7c1e7ffe3fb1765a62ac29bb4e6cb",
+      "words": 404,
+      "rangeCount": 38,
+      "oldRangeCount": 38,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: reconciliation, two monetary interpretations, redundant texts, lineage testimony, meaning of speaking, mother and daughter, seclusion versus lineage.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מוכת עץ אני",
+          "proposedNote": "The source presents an ancient settlement dispute over conflicting physical claims. Physical appearance cannot establish prior sexual activity or consent.",
+          "heSha256": "cb2fbdc1a87f83f20a3938cf52234602e4e3f6b0aeae1d879fa763ae9b29278b",
+          "enSha256": "577f3d69acb1cc6c5f3fb72725a7c37968df913dadcbe7b45ffbf89d5fc62a27",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "קמייתא ולהודיעך",
+          "proposedNote": "The first Mishnah illustrates the extent of Rabbi Yehoshua’s rejection; the second illustrates Rabban Gamliel’s acceptance even without a stronger alternative claim.",
+          "heSha256": "caf99ebbac43f5044c0054a4a00552b357e8e173c6406fed7da001e1557ddd46",
+          "enSha256": "4bcddd6413e48637c9d78525e7547101fb25ef03fa7fa8a8d63b1f860334b39c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מעלה עשו ביוחסין",
+          "proposedNote": "The cited distinction applies the higher standard to lineage claims, not a blanket presumption of adultery from seclusion.",
+          "heSha256": "9e8b7f5eaca9ed52d9c5b5e343d89051d208a870aa1664391df6f952bae9d91c",
+          "enSha256": "45a9de0425107c1a986a87d3beee5284adfe626ed80d37079475c05cfed009e9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "13b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "358cfaef15071c0f72534f18f2375115d6b47f570ca2c2acdaaa666a0d5a8052",
+      "proposedDraftSha256": "5b1dd064271f1344e8db537ed7a270c7cbf59fb76bb8735ebd8276c65f4e4543",
+      "textHash": "9c178548",
+      "reconstructedSourceSha256": "86ed84a743fdd1d49419d7b5f44625c744af6e8ea2b2f6ca4b9acbabe66c43d5",
+      "words": 393,
+      "rangeCount": 40,
+      "oldRangeCount": 40,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs reviewed: two ruin settings, captive analogy, pregnancy and seclusion distinction, refutation of Rav Asi, majority and lineage, mother versus daughter, shetuki identified status and paternity narrative.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבויה שנשבית",
+          "proposedNote": "This historical comparison concerns captivity and evidentiary standards; captivity itself proves neither consent nor a survivor’s culpability.",
+          "heSha256": "1c03edc3c6931b7f27969a9fe0de28e139e0bb360e467618f7ead3ef0dfb733b",
+          "enSha256": "61d6d44d3af16509a99feed5c98f02f0cd82ba49937c6c8fad4430ebd4c41625",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "דברי הכל הולד שתוקי",
+          "before": "and to whom all the stringencies that apply to a mamzer apply, due the uncertainty of his lineage",
+          "after": "whose particular paternal identity is not established; the Gemara subsequently disputes whether this entails disqualification",
+          "heSha256": "90052e2aaff2b1dba245e727f6762575e31fe7e2576df178ada4ae76dd385ae7",
+          "enSha256": "dbfcde314cb8b272edece6c7f125c0af9e23cd1c181e9dfbaa8395c631797e3c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אפילו ברוב פסולין",
+          "proposedNote": "The majority terminology concerns ancient eligibility categories, not judgments of human worth or modern populations.",
+          "heSha256": "848409e67341a66653e27a8daa24e57032b34ebdc9dc352335f4e17c716408eb",
+          "enSha256": "19c20e47bbaf8f1688391fe7f223a474b6027439db7c281c74f6120e6b3b6b75",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
