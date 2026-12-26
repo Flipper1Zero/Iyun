@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Bava Kamma",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "witnessURL": "https://orbitdodge.com/texts/b/bava-kamma-f0f11e.json",
+  "witnessSha256": "4a062ea9aab999b7125f4d53014b1b81e76654437f7ef13e6a8a97b902e6d1c4",
+  "readerURL": "https://orbitdodge.com/texts/daf/bava-kamma-f0f11e.json",
+  "readerSha256": "15d4f793aae80af0c395a65966193794734ae07a4d4b9fb055e56498316ed608",
+  "editionCredit": {
+    "gemara": "Vilna Talmud (public domain), digitized on Hebrew Wikisource (CC-BY-SA), via the open Sefaria-Export dataset",
+    "rashi": "Rashi, Vilna edition (public domain)",
+    "tosafot": "Tosafot, Vilna edition (public domain)",
+    "english": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+  },
+  "humanSignoff": false,
+  "reviewed": [
+    {
+      "daf": "22a",
+      "segments": 12,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "22b",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "23a",
+      "segments": 11,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "23b",
+      "segments": 19,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "24a",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "24b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "25a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft"
+    },
+    {
+      "daf": "25b",
+      "segments": 15,
+      "status": "AI-source-reviewed draft"
+    }
+  ],
+  "reviews": [
+    {
+      "ref": "23a:7",
+      "kind": "classical commentary divergence",
+      "proposedIndependentCorrectionOrNote": "English counts four additional payments beyond actual damage and includes humiliation. Rashi explicitly enumerates four total: actual damage, pain, medical costs and loss of work; humiliation requires intent. Preserve as attributed interpretation, rather than assert all commentators agree.",
+      "referencedSegments": [
+        {
+          "daf": "23a",
+          "segment": 7,
+          "hebrewSha256": "91352ee50dfd3ae87027eb95e139c4c2c78114a063a3ce78ebe32e5ea51ffc28",
+          "englishSha256": "1de624f55e98d97453a894e21d37f0fe204c4a0fef2e666cc55c396799ddee3f"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "23a:8",
+      "kind": "wrong damage target",
+      "proposedIndependentCorrectionOrNote": "English interprets the question about liability as for the cake, but Rashi's heading מאן חייב בעל הכלב explicitly says it refers to half damages for the grain stack. Correction: the dog owner is liable for the grain damage; the question is why the coal owner does not also pay.",
+      "referencedSegments": [
+        {
+          "daf": "23a",
+          "segment": 8,
+          "hebrewSha256": "ee738d254674109be06926708baff492ab4691b79cc4160916c1aad5b8559921",
+          "englishSha256": "2d19e7a73527c8921cf579f6fdf54452ca2a7961e4769c56f3334d00c28c3cc3"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "23a:9",
+      "kind": "wrong responsible party in editorial explanation",
+      "proposedIndependentCorrectionOrNote": "English concludes it was incumbent upon the owner of the door to prevent damage, despite the coal owner exercising reasonable care. Rav Mari's inference establishes the dog's behavior as ordinary, hence the dog's owner incurs full liability for the cake; see Rashi זאת אומרת and סתם דלתות חתורות הן אצל הכלב.",
+      "referencedSegments": [
+        {
+          "daf": "23a",
+          "segment": 9,
+          "hebrewSha256": "fd2d9f41d5e298fde74ce96f70010cb9632bc0347fd3b420a614ea56e01b942d",
+          "englishSha256": "8f982f83da56464e3ba807f59267b634e43d0995c55e257a0a24b3d5e1db1f03"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "23b:9",
+      "kind": "historical legal framing",
+      "proposedIndependentCorrectionOrNote": "Treat the competing traditional explanations as the passage's historical legal attribution of liability, not as modern biological claims or practical instructions.",
+      "referencedSegments": [
+        {
+          "daf": "23b",
+          "segment": 9,
+          "hebrewSha256": "0839109de33e605e5961a8ddd50e4c507fa28860a1bf38544fc0278d96cbffda",
+          "englishSha256": "9507142a14b861c4b2b8b3994f01aa82b9e45e9bac911235f220b97f7607f3b7"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "24a:1",
+      "kind": "ritual impurity scope",
+      "proposedIndependentCorrectionOrNote": "English says same-day sightings leave her pure. Rashi specifies exempt from seven-day ritual impurity, but observes a day corresponding to the sighting; distinguish these categories.",
+      "referencedSegments": [
+        {
+          "daf": "24a",
+          "segment": 1,
+          "hebrewSha256": "891bb6c4f01cb174a8b5050667b17fa6d4fdf9e42545a840f29fa1653d41d27c",
+          "englishSha256": "ac555a26be1f6c1aa69139bacbeb95258ddd8c94fb915a473197b35364309d19"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "24b:9",
+      "kind": "wrong liable party",
+      "proposedIndependentCorrectionOrNote": "English's first clause makes the inciter liable, although the dilemma concerns the owner of the dog and the inciter is assumed exempt. Independent clarification: even if the dog's owner is liable for injury to another, Rava exempts the owner when the inciter himself is injured.",
+      "referencedSegments": [
+        {
+          "daf": "24b",
+          "segment": 9,
+          "hebrewSha256": "d4bc94548e715cd4b67e5f2ddfba259c4e306edfacd68762f027b3a87a5afca0",
+          "englishSha256": "30360f0413b48bbaf232896c7b8078a2f7578c8a3c822f69abf3a742f407765a"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "25a:13",
+      "kind": "source genre",
+      "proposedIndependentCorrectionOrNote": "The original says detnan, a mishnah, whereas English calls this a baraita.",
+      "referencedSegments": [
+        {
+          "daf": "25a",
+          "segment": 13,
+          "hebrewSha256": "d51df20276dfc88cdcea848c8d2f46132a30784bf66831c7a4e485c281e127e1",
+          "englishSha256": "7c6e38fe2c8aebe17f18929a932d0cb7db3daae69735c7eb1f2b35609d68c133"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "ref": "25b:12",
+      "kind": "wrong source of verbal analogy",
+      "proposedIndependentCorrectionOrNote": "English twice refers to semen impurity as the direct analogy source. Abaye's primary verbal analogy compares the creeping-animal and corpse rules; seminal impurity renders garment/leather wording superfluous on both sides. Independent clarification: import eligibility from the creeping-animal case, or import its duration as well; Rava cites seven-day rule.",
+      "referencedSegments": [
+        {
+          "daf": "25b",
+          "segment": 12,
+          "hebrewSha256": "53bd4785c8e5312032ad6750290d5273cd9d79034f12005e5d0c4215a3319953",
+          "englishSha256": "417fefccc94c157a16650bc31a920c0e4aa3321d52ab586caa4fa171117c73b6"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "method": "Source-reviewed every aligned segment; independent notes, original attributed witness unchanged."
+}
