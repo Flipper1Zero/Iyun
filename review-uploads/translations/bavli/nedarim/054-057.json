@@ -1,0 +1,429 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "12c70b0d8282b156b972d8d34ca9becbd71a0590540d7e4c8be06f03a410f685",
+      "proposedDraftSha256": "321a52ca73cc85bb55aa64805fdf2fbefd9e952247760e828780e783ae7b3106",
+      "textHash": "c57f68e5",
+      "reconstructedSourceSha256": "cb66042f12c5dd7d597288cd470e9e2d348120ba52d6073c6637e66f7a7a61a3",
+      "words": 171,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: vegetable category, agent comparison, fresh/dry cowpea, pot wording, liability certainty, misuse of sacred property, provisional attribution.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "והוא אומר לא מצאתי אלא דלועין",
+          "proposedNote": "The text says what the agent reports; actually returning with purchased gourds is contextual expansion and should not be read as authority to substitute without consulting.",
+          "heSha256": "fd61936e92092810f8cf542c28e3ed352307bba1d3aad1445190712be1795220",
+          "enSha256": "55d5b30f40d3d629eb7c3076d4d44e093bbebcf6a0de4dbc08ea594b3b6eae04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מודה רבי עקיבא לענין מלקות",
+          "proposedNote": "Abaye distinguishes inclusion for a vow from certainty sufficient for punitive lashes.",
+          "heSha256": "3ad606d0a4b7832ca32db6238a90d778e392e3dccbc91c4dc930b7e07f23cb77",
+          "enSha256": "7b57a0c9859afbefdabadde3f2cc134ae6074e61c49021e698007971ddb3a13b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "כל מילתא דמימליך עלה שליח מיניה הוא",
+          "before": "liver is certainly considered meat",
+          "after": "liver falls within the related category under Rabbi Akiva’s rule",
+          "heSha256": "e394d14efb3b02b39749cb13860703c2d84ee7f791dc081231705166a1fe0603",
+          "enSha256": "351253e4073d633db2a0d31157f3b360ace5c698c56caae4170572f07020a599",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b718865fbf65420637b257dda8b0b33d5e8624fe65690a485de6f33835bf2cc1",
+      "proposedDraftSha256": "6dd85865f5b3b7d7c8a6dcceaa4ac6310066ff2096a8fb1e1b2d651663fa1533",
+      "textHash": "895f6ecd",
+      "reconstructedSourceSha256": "8222cf8c0de7ada418fbcc9a523bedaebd17ee4aad079c5563f3bf03b15cf734",
+      "words": 201,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 6,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "6 pairs checked: Abaye’s agent clarification, Rashbag attribution, meat classifications, fish objection and two historically framed dietary explanations.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אוכליהן כבשר לענין זביני",
+          "proposedNote": "The innards remark discusses classification and purchasing; preserve Rabban Shimon ben Gamliel’s concrete exclusions rather than implying all the listed cuts are forbidden.",
+          "heSha256": "41e7f1add8688075f3c201985b333450d1371edc5f04f6728299ce4740de1a07",
+          "enSha256": "1ee99fb4a6e7cb1f6f4476aa7cc74218908028660b3ecee77af094a5fbb4c61d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שאני עופות דאפשר על ידי שליקה",
+          "proposedNote": "The passage reports ancient dietary beliefs after bloodletting; the cited preparation is not a verified contemporary safety measure.",
+          "heSha256": "a67c68a2cccc3170ff5530b345d9350c3ee824ee3abda1bd30f7869cf1efe827",
+          "enSha256": "2df089671fb536ace0597baf36cf8b080758591c15f24fc1787baacf518ace31",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "argument-scope",
+          "heAnchor": "כגון דכייבין ליה עיניה",
+          "before": "Therefore, meat of birds is permitted, but not fish.",
+          "after": "On that premise the speaker would consider poultry but not fish as an alternative; therefore the vow can encompass poultry while excluding fish.",
+          "heSha256": "db5f9bda08dd81c25a62eb2c954208665a68ce7abdca1c0d5ed90b92fb5d57fd",
+          "enSha256": "9b5392f7b7acd011198996a3fc8d149c972cd27b30413fdaea7166d22e7b4a37",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d0fb69f0d2a24ef10c7bae72cf4a4e24f45c05aa9e39c762cf3507592d7adb35",
+      "proposedDraftSha256": "a40c310102ba377f2a033c7a2617c15d2529f8bb138e2677df3cd2f5186900af",
+      "textHash": "bd8a2ab1",
+      "reconstructedSourceSha256": "46ad58f1f2cae8e046d109f0b6f2d9cf00e1035d1be8a7aac5875fc2ad341b09",
+      "words": 377,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: dagan versus tevua, Chronicles objection, thirteen-thousand-dinar bequest, alalta and rental depreciation, reconciliation and wilderness homily.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "[ראשית] דגן תירוש ויצהר",
+          "proposedNote": "The biblical citation in the received source includes bracketed text and an abbreviation; do not silently substitute words from the complete biblical verse.",
+          "heSha256": "f87fdbcb670351761c9ae8fba98da32263421820c6b2d75dc239773da73d1fef",
+          "enSha256": "4a1cf489ec7730aee2e17f5229f8f3b895e32f08fddaaf59cfe0f2e949aa149d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "עללתא כל מילי משמע",
+          "proposedNote": "The question broadens from crop categories to nonagricultural rental proceeds in the next exchange.",
+          "heSha256": "53c7e90126b804906493402c034b5c094f494797e686eb52d4bea31a0fc1815b",
+          "enSha256": "52993eefdaa92f53bdf16a0b7e3efecb4059ed4e74071abcaa50eb75e05d3113",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "לא תיתיב אכרעך",
+          "before": "Do not sit on your feet",
+          "after": "Do not sit down",
+          "heSha256": "c105eaf6f8c19a6316d244e38ee324d28629b4d77d3dc46884a6137776712bc0",
+          "enSha256": "b31c0b4fa39f025ed192040c8d6c026c5210351426bd01a26a8df5066d43168a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cdf72f5e73f07114e483052bca8e07c7f4b8acb5133b27ce0afbacd05e2bec26",
+      "proposedDraftSha256": "00e1f6a66be5d91d11482f63691db6f1ad5cfad77bbc6639308ec58fc00a82a0",
+      "textHash": "cde20f3e",
+      "reconstructedSourceSha256": "7b687ac433490e34ba218bc456e4e31da77c9f59512e3802bdd002043f70df6d",
+      "words": 255,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: Isaiah homily closure, produce and growths, mushroom distinction, garment categories, lexical explanation and contextual wool/flax vows.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מינק מאוירא ינקי",
+          "proposedNote": "Abaye’s account supplies the historical distinction between growth and nourishment for blessing terminology; it is not a modern botanical statement.",
+          "heSha256": "ce292081ee2d6372e86a6966947e817e0a724d97809f7bf2d6735f7b6eb43fd8",
+          "enSha256": "bb6935b4b653c9131f10b25b49d4ec1e9d9c0afd63520df86b91a2a6bbc9be9c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "אמר רבה בר בר חנה",
+          "proposedNote": "The pinned text attributes the apron explanation to Rabba bar bar Chana, while the vocalized comparison has Rabba bar Chana.",
+          "heSha256": "137824ab9c47d910869723a26a9d5cef756fb01d8cf69368c0c3e05f3fd4fbad",
+          "enSha256": "018600c295b12fea0f4e1a000bc3db413da80b6df583e0757795ccc03e0a7b2a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "שדברו חכמים בהווה",
+          "before": "the Sages spoke in the present, addressing situations that were prevalent",
+          "after": "the Sages described the customary case",
+          "heSha256": "13f627ddaad4fe9cf903d11b6cef644f705e85c054652051ef461e0b96717c2f",
+          "enSha256": "89d2ef1b27643ba2bf14b20a784c278ffcf8abc1e1e6eb51a1ea7e8e66e8998e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "880cd828a625a0a6e521cf55802c84bb01c7ba8a2323e358474a245a48e68ad2",
+      "proposedDraftSha256": "8e44ca45799ad4ed3adffd9f12405b2583f1357b563f067c4a138bbc96f3a650",
+      "textHash": "3af94999",
+      "reconstructedSourceSha256": "84c7759f47cbfae710629c1fd92613693f97a7030b250482082ab4d698b36f81",
+      "words": 224,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: house/upper story, scriptural inclusion, sale language, bed terminology, Ulla’s proposal and mourning objections.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "terminology",
+          "heAnchor": "בבית לרבות את היציע",
+          "before": "with regard to the halakhot of leprosy",
+          "after": "with regard to the ritual laws of house tzaraat",
+          "heSha256": "1dfd6881ed23acabf25656d0cfcce4c356a7f86c5b94240a0e237a5bed4026f5",
+          "enSha256": "de1c940bb1b38c9a62a392839c1d3a8f025e29cd8e865807a5513168179a21ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי עלייה מעולה שבבתים",
+          "proposedNote": "The sale formula is interpreted through aliyya as superior rather than upper story; the initial literal inference is not sustained.",
+          "heSha256": "c8684c7892eb0f294c2cb24d2cd8fad6028060fd3c8681c3349ebb9644690eff",
+          "enSha256": "9544ec7450127685595d92686987c6b08d44c21a446615f9890c4cc7117e2f9a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ערסא דגדא",
+          "proposedNote": "Ulla’s definition survives the first two objections but is challenged by the loop evidence on 56b.",
+          "heSha256": "6e06bd783b108d23f7c39cb8c8ebee1e541f2e063c84849b7e73f439ce58ba31",
+          "enSha256": "13ec284aa5d318a952961793b78a1f841d913bbc5a0de7c8680958e48115d37f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "f1d0e9a0f5da64123c3d0bd0a3e24a3c1a67190cf8bbeff8576693e409509643",
+      "proposedDraftSha256": "ce7841a287415ec673f1d46e79cde55e870676fa40e13cbd7ca4a2108d948dfa",
+      "textHash": "07269d62",
+      "reconstructedSourceSha256": "ac37941009ce9fdfd6e0b52b36d75ca89125afdae647c3d89df2cdd86ec0ade4",
+      "words": 286,
+      "rangeCount": 27,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: vessels-bed analogy, leather bed and support fastening, mourning rulings, city boundaries, Jericho and scriptural boundary, house threshold and ritual designation.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "physical-description",
+          "heAnchor": "אלא הא והא מגופן",
+          "before": "one fastens the straps through holes in the bedframes themselves",
+          "after": "the straps are attached at the frames themselves",
+          "heSha256": "ee7dcaf8902e5bb43419c5b6dc191f224a8e76f2ff4112c0a2275bcfdb91669a",
+          "enSha256": "8026259f1ab2311d57ba261de4886513a4e1e14cf775687d933c20e0e41cd06c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "measure",
+          "heEvidence": "תחומה ... עיבורה",
+          "proposedNote": "The source distinguishes the wider boundary and immediately adjacent outskirts, without giving a numerical measure in this clause.",
+          "heSha256": "be7f4886f0950300a1e8934955d80bb0b41d8df396890ebfbaf39bca13c52b13",
+          "enSha256": "08d8a2f9a92751de66ce66827a0539aa5eaa13458dfebfeeab615d24b5cca161",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ויצא הכהן מן הבית",
+          "proposedNote": "The source discusses ritual house tzaraat, not a modern diagnosis of Hansen’s disease or contemporary quarantine guidance.",
+          "heSha256": "070cbdd081a56db322cdc144e2d9d26ec17f71530d64cc4c820afa550ae2350b",
+          "enSha256": "10304ec26906f475a0119fdebb34f78dfe57ad2196226aaa6c29bcb12cb19d99",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 2,
+      "proposalVersion": 3,
+      "baselineDraftSha256": "20ca23062adad848c8bd6fbf5be4c889b36a0e949befe670ea6b4e63b8c3d7af",
+      "proposedDraftSha256": "45504fc14d0180b00e809d2134f6591fd0c315fb35b1b0c664c236cf49800df8",
+      "textHash": "d8eff337",
+      "reconstructedSourceSha256": "721b1c1098873f346f34620a0bb7d6520ef42d46cd426dd772dfe9f74c6de22a",
+      "words": 127,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 3,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "3 pairs checked: object versus consumption formulas for produce and handicraft, seed persistence, time-limited use and preparation, condition triggered by family visit.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בדבר שזרעו כלה",
+          "proposedNote": "The original seed ceasing is a qualification of the eating/tasting clause’s permission, not an unrestricted permission for every derivative.",
+          "heSha256": "59415063e7b1bf3a61ea6ff8f529174677e0bcddac1c007c5562e0a1ff071e80",
+          "enSha256": "e3cb1266ca9b6d3a063d034a1a5d5bcfc89d9569ef86fa03a5de61a19343e29d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שאני אוכל שאני טועם",
+          "proposedNote": "The formulation is an eating or tasting restriction; the similar expression on produce does not by itself resolve the separate 52b problem about expressed liquids.",
+          "heSha256": "e17b9a2afe8ce21fc1de6a179e7f6a86a5d9c7f6b531f2ddfb5f3621dc03b9fa",
+          "enSha256": "320970854c9b2add1f5e7f5752d67c179e3e12ba0d7a9661583e97daf9ccabe3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הלכה לפני הפסח",
+          "before": "she went to his house before Passover",
+          "after": "she visited her father’s house before Passover",
+          "heSha256": "f504ddf55cdcacda373c305a364c487cebe362758b3049f1a384743fe5500c94",
+          "enSha256": "698bf0d761502baa9cf597fbbd1fadef6fc3fbd07af9c60c7e178739284a20b0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "c80ebf22ec52cdfe3767808167ba3635f97ce308fbcad3d9b6d2e869c66f8ba6",
+      "proposedDraftSha256": "c29e4664886ef6546f766c921d9ed7f21b8c835fe8c6ee1f4fcc70b43b7ed628",
+      "textHash": "0b5d5665",
+      "reconstructedSourceSha256": "2c0bd0f3da367149ae8e7724e439cf32209f2ad68175a12c8bd5a0e503812993",
+      "words": 190,
+      "rangeCount": 16,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: conditional deadlines, Sabbatical onion, unanswered inquiry and teruma analogy, two contrary cases, tithing inference and distinction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "אם הולכת את לבית אביך עד הפסח",
+          "before": "she went to his house before Passover",
+          "after": "she visited her father’s house before Passover",
+          "heSha256": "0a9d42167d513cea181dd62e57b1a2bcae631fb1fe91d5c7ec3a6ae6f99374cf",
+          "enSha256": "91510513a0f738f84cf002dac9adf16de43b0384bd4df6542cceceec7a0037d0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "אף על פי שהוסיפה מאתים",
+          "proposedNote": "The source says growth increased two hundredfold; the question is the status of the original prohibited fruit, not a count of newly formed individual fruits.",
+          "heSha256": "7ad198bb2a08065a023f0a20c6d2de44099fc7d61a0cc8b8abc994af894bb206",
+          "enSha256": "c6dc1f56b747cda54a88983182cb27d0f91e8c3e61bca735f749019a56fe1531",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "logical-polarity",
+          "heAnchor": "אותן גידולין מבטלין עיקר",
+          "before": "neutralize the prohibition of the primary, original, tithed onions",
+          "after": "override the original onions’ previously tithed status",
+          "heSha256": "de01f7a69e9865c52fe9786fcaac8ca2b90018cb231167427704c4d5baab7ef4",
+          "enSha256": "b2a04ca91b87794899fac83e25f9f84e1cd16503bbfb1e9a7985925bce1c4ba5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא לחומרא שאני",
+          "proposedNote": "A stringent tithe assessment cannot independently establish release from Sabbatical or teruma restriction.",
+          "heSha256": "935add448d4e2a0f52fad0f5a3454aa7c5a65831ccd10279a3b729cf00c75663",
+          "enSha256": "753a50f6bcc47ea2b7190c3cd66b746c961df23a3a232348576e6690131442f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
