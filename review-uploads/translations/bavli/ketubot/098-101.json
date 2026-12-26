@@ -1,0 +1,420 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "98a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4160e7e82b7ee9db189d170fcf6f41f88dae69d9999e98631133e50905d4174b",
+      "proposedDraftSha256": "90089f495274f88e2e7fca008bd4d355a8da135e0b3d8253d45c8bb8af5c4764",
+      "textHash": "ff2a15fb",
+      "reconstructedSourceSha256": "53affb766d742d3939b549b38571fb177c6d61d2ddb854a44a3975458dc891ce",
+      "words": 241,
+      "rangeCount": 15,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: preceding textual analogy, continuing support, appraisal and announcement, final oath and sales with pricing errors.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שיהו כל בתוליה קיימין",
+          "proposedNote": "These are ancient legal classifications, not reliable medical indicators of sexual history.",
+          "heSha256": "86c868332cdc0b6eaf8aad73911db3518295122b22b61a55d51fcd8c1d5e9bac",
+          "enSha256": "862c56058e7f09bd1808a63d20e050b3d5350f1042fa168b67c87dc8e29743f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מאן שם ליך",
+          "proposedNote": "The decisive issue is independent assessment of a self-acquisition rather than publicity alone.",
+          "heSha256": "639c7fb1bd0950d09eaa7f2e708b9df48bf4eec3c0959a1391962172272b583a",
+          "enSha256": "2d4b08927bf48c8df4f860e4abdc0e13211d32caf6d7d551e2adb6c63e4f263d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "יפה מנה ודינר במנה",
+          "proposedNote": "The excess is a dinar’s worth of estate land beyond the last authorized hundred.",
+          "heSha256": "a72749f72e9e0e770e848a243090dd1c2ff9a7b9e00bd7ece7d1be50991223a8",
+          "enSha256": "bdcd243829f1259fb17f9446ef8c99336e3c53d1446eb8fa58fe474e1f1f74ec",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "98b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "27dbe023313753e7a2688ac61c54ea25ae3aab1f29b5fdf325a48621ee14b1cc",
+      "proposedDraftSha256": "7d84ee717bb332428f460783dd5e90a0c307bfde6178a2a3457d2156208125cf",
+      "textHash": "1d0ed6b3",
+      "reconstructedSourceSha256": "48ee94eed0fd8a8128de8679a91bf76fd8ab678840909dd6ff97d8e7d143487f",
+      "words": 214,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: fixed-price extra benefit, rulings, authority to exceed sale instruction, separate liability, unsuccessful proof from widow sale.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכל לבעל המעות",
+          "proposedNote": "The following baraitot qualify the allocation of an extra item by whether the price is fixed.",
+          "heSha256": "bbe4b4ac995090f0296a827f4e666ce4e781258d6484441b7343f2474c7d5085",
+          "enSha256": "24e96fa8eef742ed3f8c39d8ccca1fa2bb14d22a32f044d1f69673d421ed457b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "ושקלו אינהו תלת",
+          "before": "Since every piece of meat was taken with the consent of someone else",
+          "after": "Each of the three actors is responsible for a distinct portion, including the guests’ additional portion",
+          "heSha256": "ca71e48fb40795c9556164fd823050afaae71e9585c30319a16651ed622edc46",
+          "enSha256": "eaf4deb451b9b59b210e886c2004ae50686f69362e10fc4b78969750154c073f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "מאי לאו",
+          "proposedNote": "The full-price reading of the Mishnah is a proposed inference, rejected in the next sentence.",
+          "heSha256": "5a56450f0b362ae0ab686cadb44f8ac594953cc2e8d0424eb7c00e6e4b456dfa",
+          "enSha256": "58af18e233a2e5982d042b6d8db5f61322a9dced668a0bcb88bc87a26e927f8d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "335f9fc33f920cb197a8cef68aec90853adae88cbae066964af5b44aa62e57c2",
+      "proposedDraftSha256": "f73e5864e0634cc8c1c73a7f3f7f2ddf77f41fbe9c18d8775221827e5ed0e9ea",
+      "textHash": "9f903c2a",
+      "reconstructedSourceSha256": "83c0b49c5a7b7faaab6b1c4c413fde0f49edcfd5c06b6607c5065842e2b8ca5c",
+      "words": 263,
+      "rangeCount": 14,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: repeat-clause rationale, alternate under/over-sale dilemma, robe and cloak analogy and legumes transition.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "בדיתמי ... בדידה",
+          "proposedNote": "The distinction is whose entitlement bears the pricing error, not the widow’s ability to dispose of any estate property.",
+          "heSha256": "c2318dd043a9b84420b8171c4b011e6328c309b2f43a87a6b64694a4e7a0f9ec",
+          "enSha256": "380e39d5abc2be9b8a0bbe5e9b020f6bc4ff7ec8225ab3f3821a79a13e1aa06b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואיכא דאמרי",
+          "proposedNote": "The second transmission explicitly changes which direction of deviation is in doubt.",
+          "heSha256": "9e60fb4303d7cc2bcf3e21f6eedcf9702dbace2fe5dcad0be6a53eb13d9c51ab",
+          "enSha256": "fbfe8482a14a486970ef71b45d88103137d7d4ef4972881041ba81b28dcda9d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "meaning",
+          "heEvidence": "רע בדמים",
+          "proposedNote": "The reply reframes the stated defect as lost purchasing value rather than asserting physical inferiority.",
+          "heSha256": "95998dabe9c8d900eead6ac300553f6aa1d6fee1d12b82b767f34726a2253999",
+          "enSha256": "e90627537cd83afa6723ed7ad87fedf3c404fb6028a824550399085c79254dd5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "99b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2d73a5328d573203f0bdda970b8ba2907feedda03d17ca74cae188df0238eab0",
+      "proposedDraftSha256": "d374ae48db3fb3c43733f252c0fa8ebe05dbaed0345b9735ffc2d03fb13c356b",
+      "textHash": "ca48674a",
+      "reconstructedSourceSha256": "31484ee879f8345b7758d4116ac48157d7b232c2810453494d0fbdebf9e72d5c",
+      "words": 276,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: fixed price, separated plots, literal instruction and agent errors, teruma comparison, judicial pricing and new dilemma.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לאחד ואפילו למאה",
+          "proposedNote": "This reading concerns an unspecified instruction; an explicit prohibition against multiple buyers was separately addressed.",
+          "heSha256": "15641246178288adec1697eddc7501fd9a3012f3279ae69237c7493539135c10",
+          "enSha256": "9e067aed62e333be77d0148d5f44a60910d3eebb5965bb3de057074ceee259ba",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לתקוני שדרתיך",
+          "proposedNote": "The principle concerns the limits of the agent’s authorization, not a universal modern rule of land pricing.",
+          "heSha256": "389e8e3ce35fc25a9e782121ec003bde83d09ad1dff5c0e9c6d021cf5feb7a3e",
+          "enSha256": "21529e94a50a3d528587edf934ab301c48ebdfefba86a66b68b95e241074b5d4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "quantity",
+          "heEvidence": "פיחת עשרה או הוסיף עשרה",
+          "proposedNote": "The commentary interprets the ten-unit variation as a change in the denominator from fifty to forty or sixty.",
+          "heSha256": "22e5f859af218d93a7dbd56904fa3cac37109fb7307fa0a58247befd6765d440",
+          "enSha256": "dcdea3d6e55429070748e9084d8629f0b167d2184c987f61c69631a3dedbed72",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "415ce86510d76d039e20ab51746849e29311fd47566012e996b883c1fc76b377",
+      "proposedDraftSha256": "84d8f02a8c5b0f68bb9787bab77cf52c57656a89aad9cd3906301ee2bdcea3a5",
+      "textHash": "7904e41a",
+      "reconstructedSourceSha256": "05fad3662d9a0e9dd1ad05f90c857a1c3c30021fda6747824f1f12cd9a1ebc8a",
+      "words": 289,
+      "rangeCount": 19,
+      "oldRangeCount": 16,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: agent comparisons, distinction from estimated preference, court division, two incident reports and estate guarantee.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "דעת בעל הבית",
+          "before": "mind-set of homeowner",
+          "after": "mind-set of the homeowner",
+          "heSha256": "6e941e9fbcadff2915bb07b28019fd6a99c9c13377584007651de3feee6b49e1",
+          "enSha256": "ac4362e2d7debdb980433428c181d63fd05a1587e18e870275d611d5c18860f0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "הא דטעו הא דלא טעו",
+          "proposedNote": "The scope of judicial authority depends on whether an error actually occurred.",
+          "heSha256": "53de5fdad5eb03896b2af4239095c92dee27339a6ed64dcdf2fd0f8049933305",
+          "enSha256": "4bb99c1d375e12b776c70a7bd79dca68363630cd5135994881afa07b52c2b481",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "רב ספרא מתני הכי",
+          "proposedNote": "The alternate account says the proposed ruling was never implemented, not that it was implemented and reversed.",
+          "heSha256": "6e5c2cb5379936b91e8c23d2253c1003cabf5f4ab35cbdc7c37ad7c44aa5724d",
+          "enSha256": "d8549562758d39c8b8be4c4c6f3f33a11552a1f2db4142f1ec18d138327d5e41",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "100b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "bc57d1763118ffc770a1759fe70fb19964694776e3e557da990395fae0d4bc31",
+      "proposedDraftSha256": "b52ac5a1670adac261190f4dc1ddaa3acf96ed68510b1549bf4a3e8f23ffab5c",
+      "textHash": "377385fe",
+      "reconstructedSourceSha256": "10df3fdd568aaec36725b67fad28389645944fb885a795cfd714f1ee6345b1d7",
+      "words": 397,
+      "rangeCount": 32,
+      "oldRangeCount": 32,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 27,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "27 pairs checked: judicial sale thresholds, publicity exceptions and urgency, local practices, timing sales, historical marital categories and contrasting traditions.",
+      "translationIssues": [
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "העבדים והמטלטלין והשטרות",
+          "proposedNote": "The source describes historical slavery law, not a valid right to own people or control their movement.",
+          "heSha256": "b11e61f657ed08bb915b9c920a87cc2413000f1815a3d0a126d18882adcb1c30",
+          "enSha256": "869736bfba318505b74b3c064c3c969ec97ddddd72230e8a39d040c5d848cc11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "הממאנת השניה והאילונית",
+          "proposedNote": "The text describes historical child-marriage and bodily classifications, not permission for child marriage or medical diagnosis.",
+          "heSha256": "8e3c6b9a42d0274e5f1276cf85206e0cefd1f49a0226b4ba6a7dc64c9122f5b1",
+          "enSha256": "7dd9687a83cb797a909d904cfe166be34cf2cab5cd51de888af6ea243524e38c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 21,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "וחלוצה לכהן הדיוט",
+          "proposedNote": "The category of a woman who performed halitza is a rabbinic priestly prohibition; the listed categories should not be treated as uniformly Torah-level.",
+          "heSha256": "52a352729bbb8c6c3a58bbb19e420731fa32414cc9da3ddecbf11084965921a1",
+          "enSha256": "88647a3f1d14b5d69ea1e6fec8c3a29a10feba0bca7a867f52961d08d9ad4a8f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "36b12606d1b2e902cf86e0acb3a14c847d4db598818e02a851542cac00d99f22",
+      "proposedDraftSha256": "5909c77784b2c9fdb5efcfb6b2b2fd9be9c6ca01f7dc868af4a68b5430513302",
+      "textHash": "1f0efcdb",
+      "reconstructedSourceSha256": "cea5771cf19375f470f40c6eea9c6a67ae99604fe600f69d22d863450c336707",
+      "words": 308,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: cross-page waiting period, historical marriage status and differing claims, worn property distinction, disputed cloak, principal versus additions and next statement.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין מעשה קטנה כלום",
+          "proposedNote": "The passage concerns ancient legal status and dissolution, not approval of child marriage.",
+          "heSha256": "b52b10096f0885b1d9b632902a9a4e62294f61b10a4c8baf3a19b76131db6b1b",
+          "enSha256": "1edf05e083eea076e1eddd11f65ab95416443bd0d4a044eb2d4c03e5e6252275",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "נכסי מלוג ... נכסי צאן ברזל",
+          "proposedNote": "The discussion distinguishes still-existing property from missing property and whose responsibility the capital bears.",
+          "heSha256": "8bbd893134910e89c6b75e97d665f7c003e78b007daeecb6c64cef661714af52",
+          "enSha256": "b533be0c477c640396c794376facca820b9e295c88da7fbd77b06520c0d89896",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל תוספת יש להן",
+          "proposedNote": "The exception preserves voluntarily specified additions, not the basic prescribed sum.",
+          "heSha256": "f442ed0a0208dbf0c56d8c6254c93796c044ac1e7f261fb3fca746d68f6f7b13",
+          "enSha256": "cbb55674832032d0ee91a944fa050f55be3cd1e76e7823f1148016b74e6b7ead",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "101b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5eb9e96ef4bfa231d60826c4389b1ca93359adc023fbf4b6a10585687c3b585d",
+      "proposedDraftSha256": "202b15e470e610194a0c3677eb9b8df1af9de3e82e3217a5114220e021b236a6",
+      "textHash": "08d31b48",
+      "reconstructedSourceSha256": "273dfdf6079655b9062ba228a2d85c010fdecfc4c628fcc4bbd9405c409c267a",
+      "words": 393,
+      "rangeCount": 21,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 aligned pairs plus separately preserved raw blank English chapter colophon: extant articles, knowledge and rejected distinction, chapter transition, overlapping support agreements and written acknowledgment.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כליה מי זנאי",
+          "proposedNote": "The argument rejects forfeiture of existing property based on alleged sexual conduct; it does not endorse stigma.",
+          "heSha256": "62190b94e81459cdfc885222a2ac4247071f13a93dbc55b729de02a62ad8695f",
+          "enSha256": "65da8c159f51ca9007433a9a50500a9aede975e0d909ae9c7e68d065679dcc83",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בחזקת שהיא כן",
+          "proposedNote": "The source concerns historical contractual knowledge and prohibited-status classifications, not an assessment of personal worth or health.",
+          "heSha256": "d6b212218b4f2bac4bc8ed43c871f30066803dbfa1f6328b3ac11b100b4972fe",
+          "enSha256": "2cb93c76ac853d6b779ab8ac701e3e7f91bc3932df622bb7657805b1f7399c57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חייב אני לך מנה בשטר",
+          "proposedNote": "The disputed situation involves a written acknowledgment without orally designating witnesses.",
+          "heSha256": "4aeec2c8d627145eedafa1207eb1236996e0ade7d1953c975a226e5475043c90",
+          "enSha256": "c8512f186b67618e3eb9e37c3ddc7a7f358df4e2c9818fa6f2c7a71ee3279183",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 101b g205–g208",
+        "source": "הדרן עלך אלמנה ניזונת",
+        "translationDraft": "We shall return to you, chapter Almana Nizonet.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "7f4556602ae70461b2db0667b000675bf98736d8689dbf80ca8c778b986559ad"
+      }
+    }
+  }
+}
