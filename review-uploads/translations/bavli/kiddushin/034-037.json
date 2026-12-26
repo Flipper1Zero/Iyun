@@ -1,0 +1,414 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "34a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "45c2d72ef61763eddeb465b8e563ae7de231e873d7862a17e80481504b734a0a",
+      "proposedDraftSha256": "6de43bf08ced68f3b97d24380815e98de469701c323546997e7f485f1f63e1d0",
+      "textHash": "a09d8de6",
+      "reconstructedSourceSha256": "59bc953787b1c2cf5fabb77feb8e21ab977ed78af81bc997bcb50427080692e2",
+      "words": 199,
+      "rangeCount": 18,
+      "oldRangeCount": 18,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: generalizations, eiruv exceptions, tefillin study and mezuza, sukkah explicit exception and Abaye.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "גמר מתפילין",
+          "proposedNote": "The model is an inference from tefillin; the further link to Torah study is the scriptural juxtaposition.",
+          "heSha256": "68db3854ef6c000f9e2d0b6fcdcad0d674c922c33ba4c12c6fe12b941d1d83f3",
+          "enSha256": "5e0f3991ae51f463c133ec6facccc00ed8702480254c20e2f3232e294b7661b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "הא לאו הכי",
+          "proposedNote": "The counterfactual is a challenge requiring a special explanation, not a rejection of the general rule.",
+          "heSha256": "dbeb31ee0a8e6bca51ea1a034de8905a689e2697e99869f6aeed6c0b507240c2",
+          "enSha256": "ce419775b610c81fe4776a78a82170d949ec1061a735948df4dadb53f4addcdc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "context",
+          "heEvidence": "ותפילין",
+          "proposedNote": "Continuation of the preceding list. The classification of tefillin is disputed explicitly on 35a.",
+          "heSha256": "0b220e7f88211321b022d81a795f2f59af615d0281576069041632787edfa18f",
+          "enSha256": "51ad4b14fcf4913f4328e500c1c720ade9b501b5957d3744999f51a5655c79bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "34b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b50586823594b069ab312fbfa6c399a225ab088e9d646627086ca2e5ceb4f589",
+      "proposedDraftSha256": "4fb4f71656074b18d1b7b38269fb8998693c7a1e7cd3d9b25e3df5a0084816bd",
+      "textHash": "87471281",
+      "reconstructedSourceSha256": "b12d7c9bacd27aa4030f555549087f0ce625d8a8af4aa2f7feb087792cc722b4",
+      "words": 221,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: Passover–sukkah analogy, pilgrimage, rejoicing and widow, redundant texts, hakhel, parental reverence and Torah study.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "בשרויה אצלו",
+          "proposedNote": "Abaye’s approach assigns responsibility to a widow’s host; do not treat this as the only general view of festival rejoicing.",
+          "heSha256": "22521e561932e9c59515353fe159595e8b58d4bf66ffe95b0ea9f92c3cb39bda",
+          "enSha256": "721f32aed144fec7f5693ae445ddece652d37c0fc6bd0208e391d6db6b0e8d74",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "טפלים חייבים",
+          "proposedNote": "The argument concerns the presence of children at hakhel, not an independent command imposed upon minors.",
+          "heSha256": "98656b56662a9ac138186aa3e937b18cb19390f0231a72d59a93a05510975508",
+          "enSha256": "7ca34edf1a874b97bf6e0cb801cb52b40c6118bdeb6dea7ea735172e1b33a332",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למאן דאמר מלמדין",
+          "proposedNote": "The unanswered position will be addressed on 35a.",
+          "heSha256": "356d1687442430f1bd27436a5c56ee51692ec91928d85a41a2c6740d1e228021",
+          "enSha256": "f3cd549937db8b851dbf4b0f25ad69e598759c1ba08ad8569265e149e08fffa4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "7c9bb818f0a286c166e046406a2a0bbe9157180f774670b3f5353b0c68fb74ef",
+      "proposedDraftSha256": "a743e8fd8d3e9819aeae9212a1e2475284823b3366fce69cd0dd2c3e0dc46c23",
+      "textHash": "01310a08",
+      "reconstructedSourceSha256": "ae65d4059632302601cd5f71ecc8f8f9388ee2e846fbafc7084e295529d0ab8a",
+      "words": 352,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 11,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "11 pairs checked: ben Beroka, necessary verses, Rav Acha’s tefillin comparison, Meir/Yehuda, three texts, punishment, damages and deaths.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "תלמוד תורה ופדיון הבן",
+          "before": "exempt from only one",
+          "after": "His position removes procreation from the pair of exemptions, but Torah study and firstborn-son redemption remain two separate examples of exemption.",
+          "heSha256": "2f7c133b4d416d25b3c8a8f6f6c26cb676927233bdc6ea695e319c32f93a6785",
+          "enSha256": "e949ac034a76a7e0b0086ee64eeef6b72661b9c4a86f7d16ddd32d2de3c7495e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין סיפק בידה",
+          "proposedNote": "This is a hypothetical inference based on the ancient household obligations assumed by the text, not a general modern limitation on women.",
+          "heSha256": "2d7f7124e27ce71c504f6e4f259fc089cc9c315e3024eb6f4ff39d5485188826",
+          "enSha256": "5b991b6d63f89d7a2a25a3809d1fe7ab073419e74393573a0d370c2905db40fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "לכל מיתות שבתורה",
+          "proposedNote": "The final proof concerns the sex of the deceased victim, in contrast to the earlier proof about punishment.",
+          "heSha256": "6b9ad3b74f31baef8a3231892b02186bbbdedf17d1dce22b3b2c54bc109b2b38",
+          "enSha256": "ecb9fc86b79172bcf621dd5f2001bf07c4d04bcc62fa429b3b102f76673593f9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "35b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "44d4c0c6e4beb56a22cda19f0e2260113d74ab5831c32bbf786c6daf4e0e19bb",
+      "proposedDraftSha256": "99b208d9fffbcf97abd747246f536e49bf7501b4c1e0bc7ec8e3ce99c4f52a04",
+      "textHash": "f15d2f6a",
+      "reconstructedSourceSha256": "c73b63e4faf757546deb4df1961f186bcc6529b12fe66ec533ee94cb279b9c6e",
+      "words": 430,
+      "rangeCount": 28,
+      "oldRangeCount": 28,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: ransom equality, exceptions, beard analogy, ritual lesions, Isi’s baldness/cutting distinction.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בל תקיף ובל תשחית מנלן",
+          "before": "from where do we derive the prohibitions",
+          "after": "What is the basis for excluding women from the prohibitions on rounding the head and destroying the beard?",
+          "heSha256": "54a54aa0cf589940a2cdca5b9628a2671ee16974bdf4c2fed156cb58ec385c30",
+          "enSha256": "a7da6abecb41405df572931f1b97e62dca79eaed0540dee916dcdc4f5aade39c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "טומאת נגעים",
+          "proposedNote": "The biblical categories of ritual lesions are not a clinical diagnosis of Hansen disease.",
+          "heSha256": "5448de1904050a4b55767f3b2b2efd41a8821674ba36f5924577db36bd2bb41e",
+          "enSha256": "e04d12d7f724c6830c994eb9733949edfe8ead1e44491d3f26117f13a8406b89",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 18,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "שריטה וגדידה",
+          "proposedNote": "The sentence is completed by the first words on 36a; the two terms form one prohibition according to Isi.",
+          "heSha256": "53a5b7a901cea307ac5238a949213ba41181e8b2df6e3a43c95ee16e47649662",
+          "enSha256": "842e193945848743c81c0b2a40b51b9715871dadad1786fa97f7effa02a5c395",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8559702bc4da83e91c9b2f3c7bba52006049441dc1f02b605ee3cfd84e298882",
+      "proposedDraftSha256": "cf4d695063717cc5fc5c1a2c867cbc917bb66b782d8a861f138e14a450dd12e5",
+      "textHash": "3000eba6",
+      "reconstructedSourceSha256": "5dd78aa2f1f0c3583e9ca8fdcea0b389852724547a417a9b88fb6c1c1cd7c23d",
+      "words": 511,
+      "rangeCount": 34,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 22,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "22 pairs checked: baldness analogy and limits, Rava and Abaye, divine-child designation debate, mishnah and sacrificial roles.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "status": "draft-correction",
+          "category": "unsupported-expansion",
+          "heAnchor": "בני אל חי",
+          "before": "when the Jews repent",
+          "after": "The final verse supplies the favorable designation of children of the living God; the Gemara does not state an additional condition of repentance here.",
+          "heSha256": "d06b1f6313ae2dd137a2e89622fa729b6146a666229dd06e28e5aa64d68e6b7b",
+          "enSha256": "ace2805eb6587a82c091b6f8d4cced0025380b90f5dfefe850b6d590881116a5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "שהן מניפות",
+          "proposedNote": "The female participants’ exception is their role in waving, not permission to perform all these other priestly rites.",
+          "heSha256": "80c03d1168b697e59fa07040b01c936c2dd9054c8904537223ce9de47cc098c2",
+          "enSha256": "b03859dfac20a1498fda0cc1f3eb5167052f0c8cdf7d6b3e9e96ec57821a102f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "שמעת מינה תרתי",
+          "proposedNote": "The dual derivation applies within Abaye’s explanation; Rava rejects the word-form distinction.",
+          "heSha256": "e98efbfd22e32be3d7f3e1f3f92fb455b5acb3a97c26ed9af7bbe284cebaab6f",
+          "enSha256": "71969d8912662b70ac4d9ab4ba42602997fb49253f94330b046bb09397cca49d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "36b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "803992431e99208e5bf87b62dfdd0b65dfdbf9595ffff434b64ea2db08bbb75f",
+      "proposedDraftSha256": "3cff0911b90ae84d002ea3810276b42f71170743288cd603a6f571bbfefabfe2",
+      "textHash": "fe03cc18",
+      "reconstructedSourceSha256": "a41551618a7a3320c830f7d7139d51d90ff1e2e172c3dc3b53fbba5a647d27ca",
+      "words": 156,
+      "rangeCount": 15,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 8,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "8 pairs checked: blood reception and sprinkling, sota and nazir waving, land-dependent obligation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הזאה דפרה",
+          "before": "sprinkling of the ashes",
+          "after": "The red-heifer blood sprinkling named in Numbers 19:4; the interior sprinkling refers to the sin-offering section, not the innermost Yom Kippur service.",
+          "heSha256": "af767f07363e872305d2e5565a38b588ac64730cd373836923106f83c50eb93e",
+          "enSha256": "3b7c4db8cffb71d53c161aeabf00abc3d3a98f20dbd2848613aae7dc30a94920",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-variant",
+          "heEvidence": "רבי אלעזר",
+          "proposedNote": "The vocalized witness reads Rabbi Elazar while the pinned annotation text reads Rabbi Eliezer. Preserve the distinction rather than silently normalizing the name.",
+          "heSha256": "7a7450b869781d23006493ae7ddba51bda2861f35e0283475ff2eb424c805310",
+          "enSha256": "f6259f8a559ec219ebb2d51fe28a10fce0bc498c4b922e09438cd42ea657579b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "כף כף",
+          "proposedNote": "The verbal analogy concerns the female nazir’s role in the offering’s waving.",
+          "heSha256": "fb7f741e6ff4f81447491bbbfed179b147b59376eec77f5c91a3e61b54a3f524",
+          "enSha256": "44c7fb722280cd94aa7227a559cc5d9ff75c2844d0c2f1b4b8472aa8e723ebc8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ce64d0be97e77b0f6afca7bd3855bb8fd747b54500eade68c755cbbe964d8e32",
+      "proposedDraftSha256": "2d4217b1ece0bbb7e101d2f628ebc9495d8238c92eb8514383a8f8928af0e333",
+      "textHash": "9ea82399",
+      "reconstructedSourceSha256": "4cd45f18b2163152342dc1919468b08b8a06ebe6638b33881d6bd46155efb313",
+      "words": 324,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: land/person obligations, scriptural exegesis, orla and mixed kinds, new grain dispute, Abaye and libations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אף החדש",
+          "proposedNote": "The meaning of even is not settled until the subsequent discussion; the stringent interpretation ultimately prevails here.",
+          "heSha256": "c9275f29b13d96b8d9bb4fc411e0441250e5624b0f8c44138e2d3d744e0111ed",
+          "enSha256": "672f097e40c8f6fcb53c4c4ec3b4b4db4c7324efabab7e914fb90ee4bdece4bd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "ירושה וישיבה",
+          "proposedNote": "The terms denote the historical acquisition and settlement of the Land, not simply entry.",
+          "heSha256": "c3f1934921fa26784bae7fca14fd47328c7b4adf4ebc771d4935ee26885bdd9e",
+          "enSha256": "57f1bd49737077bcb108544d2d306ab6ac83c10a82d77918f3e6c1dfe21f4528",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "בנסכים",
+          "proposedNote": "The next side qualifies the rule to wording that includes both coming and dwelling.",
+          "heSha256": "ecbed375fafe86cea97fb41c85bd4e15507f81506fa806e7a12949b80ba626e2",
+          "enSha256": "e519eef8c4e476162cba7ed6ee6977c375d0e5a802012dbeb96fd3d7506b27cb",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "37b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8127219299345f9f9db359d0a39537928780b06337047daa3eadcbb577d67bc3",
+      "proposedDraftSha256": "aa167771164ba674776e4df2c34ba20e3e9bae117f6cbada57a063e1a786f925",
+      "textHash": "3d895ab0",
+      "reconstructedSourceSha256": "4b075b9f20b699b23fccfa4d074e96683025d88c7cf976f3bc735a27fb27ae23",
+      "words": 312,
+      "rangeCount": 20,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: coming/dwelling, two school traditions, king and first fruits, Shabbat, fat/blood, matza and maror, tefillin and donkey, Joshua date.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "על מצות ומרורים",
+          "proposedNote": "The cited dwelling verse explicitly names matza. This discussion should not be treated as an independent ruling about the Torah-level status of maror without the Paschal offering.",
+          "heSha256": "80886ae3d5ce04eeaf94212ce90c9df7994d4b41e1d077d5be09e5dae391b252",
+          "enSha256": "6b1be592b8010299c07497c629814596365f02777fe66289e09d6fe675a8b422",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "עשה מצוה זו",
+          "proposedNote": "The passage mentions both tefillin and firstborn-donkey redemption; the school’s succinct statement does not explicitly name which in this sentence.",
+          "heSha256": "fee919d46cfefc57158c35f2947cb09748a3f4b7d3fb995d0588881f47bf2e79",
+          "enSha256": "5ceb718bab5f8fe010a7a18b1151f7661c7a9a47275e9b243c896b20516a4d8c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "continuation",
+          "heEvidence": "אלמא",
+          "proposedNote": "The inference regarding the new crop at entry to the Land continues on 38a.",
+          "heSha256": "a07f42e682635334da525d4e00fa608c1705f3897b9ff517364189394c2d3bbb",
+          "enSha256": "b4da086c4314c59538b1f069fa3b45864ad7e10e3382ba83488f020c9e75afe1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
