@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Temurah",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Independent machine-assisted semantic QA from exact Wikisource Talmud Bavli Vilna Hebrew CC-BY-SA reconstructed using authorized local Sefaria-Export via iyun-audit-reconcile/temurah/build-review-source.mjs, not live reader readback. Loop i=2..65, cwd adaptation, stdout-only map SHA256 540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90. Input SHA256 Hebrew 5e3336dff6155a38eb0f82473821bd06657651a70f902ea152c0092ecbcd0405; Davidson English 674d8050b3e655a67fe65731cda1388adc8cb30e38cde525f5ec03921ff08013; merged Hebrew eee11a114fb1fa73fe38721db2753888020c0b959cd9f6da12a2f5d407497718. Davidson CC-BY-NC contextual compare only; independently worded corrections. Preserve attribution.",
+  "witnessSha256": "540abe7bff4717e8d153bbadb8dfcb593a1b058c363a3b0ecb253da9cda94c90",
+  "reviewed": [
+    {
+      "daf": "14a",
+      "segments": 24,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "14b",
+      "segments": 22,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "15a",
+      "segments": 9,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "15b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "16a",
+      "segments": 24,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "16b",
+      "segments": 8,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "17a",
+      "segments": 22,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "17b",
+      "segments": 20,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "14a",
+      "kind": "wrong offering and sex",
+      "proposedIndependentCorrectionOrNote": "Exact source והרי חטאת ... ונקבה ... האיכא שעיר נשיא דמייתי זכר; comparator says 'Although burnt offerings of an individual must be female,' contradicting preceding male-burnt-offering rule.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "7b487980033bcd5a203b2dba9ff17826456b8132f99fb6177535f934e0d82772",
+      "englishWitnessSha256": "07553708651e737e7f1bd1582ba4773a4f3cdb33e14dc19d299b9b36d8fd470b",
+      "independentCorrection": "The objection concerns ordinary individual sin offerings, normally female in this comparison. A ruler's goat sin offering is explicitly male, providing the counterexample."
+    },
+    {
+      "daf": "14a",
+      "kind": "source reference variation",
+      "proposedIndependentCorrectionOrNote": "Pinned reference Numbers 29:18 and comparator Numbers 29:37 both contain repeated phrase מנחתם ונסכיהם. Citation mismatch does not warrant rewriting the Hebrew.",
+      "status": "draft",
+      "translationIndex": 14,
+      "hebrewWitnessSha256": "fbfe03ea861a86a52f2419496119652947b732061ba320020b7bb504418de91f",
+      "englishWitnessSha256": "5db6018e59e5fa2c28a65702e69528b10245b579bb8cc1ffc54d5c30cb1bc4fa",
+      "independentCorrection": "The recurrent phrase 'their meal offerings and their libations' in Numbers 29 supplies the argument for bringing the accessories after the animal sacrifice, at night or the following day."
+    },
+    {
+      "daf": "15b",
+      "kind": "source numeral discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned Hebrew אילים תשעים ותשעה =99 rams, contextual Ezra 8:35 citation ninety-six rams. Keep exact witness, do not infer correction.",
+      "status": "draft",
+      "translationIndex": 0,
+      "hebrewWitnessSha256": "f7347bcad02dca6439b02404ae2002233bcb9908eac089c17b56acabdec5e8a1",
+      "englishWitnessSha256": "14bd2b9ca8abe17e2c92088b890de078c5f069048f21ef5fb2af51ef9d91b5e7",
+      "independentCorrection": "The textual witness lists ninety-nine rams, whereas the biblical citation in the comparison lists ninety-six; the sugya's argument focuses on the twelve bulls/goats and the unexplained additional lambs."
+    },
+    {
+      "daf": "15b",
+      "kind": "wrong count and animal",
+      "proposedIndependentCorrectionOrNote": "Comparator says ninety-six sheep; its own initial Ezra citation and pinned source show seventy-seven lambs, with ninety-six or ninety-nine for rams.",
+      "status": "draft",
+      "translationIndex": 9,
+      "hebrewWitnessSha256": "930b3a8110ab2d79c266b358f142bee993f34d5428891d1a9de1bdd34a13a516",
+      "englishWitnessSha256": "24232f41792bfe70c68cd4639c16bf8065ac82a8cb532f0e9c126fe7a0747010",
+      "independentCorrection": "The bulls and goats are associated with the twelve tribes; the additional seventy-seven lambs have no stated ordinary correspondence, supporting the proposed temporary ruling."
+    },
+    {
+      "daf": "15b",
+      "kind": "historical medical narrative",
+      "proposedIndependentCorrectionOrNote": "גונח מלבו ... אין לו תקנה עד שיינק חלב רותח is an ancient physician narrative and not modern medical evidence.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "6b42d8518630f0362761b6c9aeaf44ec39ef07af1f5c2d08b786d2bfc126e37a",
+      "englishWitnessSha256": "029878bc73a6faf91ee55eeaa8784a9caa851dd12a3a2c5e055bfe36fbce083a",
+      "independentCorrection": "The baraita reports that physicians advised an ill man to drink warm goat milk every morning. The point of the story is the ensuing livestock-law conflict, not a treatment recommendation."
+    },
+    {
+      "daf": "16a",
+      "kind": "homiletic attribution",
+      "proposedIndependentCorrectionOrNote": "The source is a homiletic reading of upper and lower springs and requesting sustenance; comparator casts it as a promise to every scholar.",
+      "status": "draft",
+      "translationIndex": 10,
+      "hebrewWitnessSha256": "f56e87f206787a7fd7ca4aad62e657025e7deb9e00b1ed8c58c7e94281ba54b5",
+      "englishWitnessSha256": "3c503f2f05e059acdbf51ee43ef56049e1b447406d7bec0e7057d81f1ceb9355",
+      "independentCorrection": "In this homily, Caleb connects the upper/lower springs to Torah and the need to seek sustenance from God. The story is not a universal economic guarantee."
+    },
+    {
+      "daf": "17a",
+      "kind": "scope of sanctity",
+      "proposedIndependentCorrectionOrNote": "לא קדושין ולא מקדישין subsequently explained by Shmuel as לא קדושין בתמורה ולא מקדישין לעשות תמורה, not categorical denial of any consecration.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "555b92f90579c9bb46aba0890d44d7123227393610ea5b68308a085e54f749e6",
+      "englishWitnessSha256": "804d821d15cef156fee3c0c786c5a686947d16014ff06ec12f505b0a2fef2f99",
+      "independentCorrection": "Rabbi Elazar excludes these disqualified animals from acquiring sanctity as a substitute or causing temurah; the scope of direct sanctity is discussed separately."
+    },
+    {
+      "daf": "17a",
+      "kind": "unrepresented source insertion",
+      "proposedIndependentCorrectionOrNote": "Pinned g344–362 contains parenthesized למיתה כסבור מותר להקדיש בעלי מומין לגבי מזבח גבי תמורה קדיש גבי קדשים לא קדיש; Davidson proceeds from 'becomes sanctified' to 'to die' without this additional variant. Preserve both.",
+      "status": "draft",
+      "translationIndex": 18,
+      "hebrewWitnessSha256": "ec729c430626bfde96c94809f6837d4ec3261fc60c7046b1a6e679782b76eb50",
+      "englishWitnessSha256": "570a7940d211a0ae11a099f8f78278c0cf094c263c5a545c3e8fbdeeadbdb76b",
+      "independentCorrection": "The main tereifa answer reads 'sanctified to die'; the parenthesized clause separately returns to a mistaken-consecration example, under which temurah gains sanctity unlike ordinary consecration. This is an unaligned variant, not a missing section reconstructed from conjecture."
+    },
+    {
+      "daf": "17b",
+      "kind": "empty comparator",
+      "proposedIndependentCorrectionOrNote": "Raw EN1 is blank, Hebrew הדרן עלך יש בקרבנות. Count only 20 nonempty EN segments.",
+      "status": "draft",
+      "rawSourceIndex": 1,
+      "hebrewRawSha256": "ddbbc90bf25240490723241a3c625177271d22e5521ede166531d71e0c83e258",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, There Are Rules for Offerings (chapter title)."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "17b",
+      "kind": "empty comparator",
+      "proposedIndependentCorrectionOrNote": "Raw EN1 is blank, Hebrew הדרן עלך יש בקרבנות. Count only 20 nonempty EN segments.",
+      "status": "draft",
+      "rawSourceIndex": 1,
+      "hebrewRawSha256": "ddbbc90bf25240490723241a3c625177271d22e5521ede166531d71e0c83e258",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "We shall return to you, There Are Rules for Offerings (chapter title)."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
