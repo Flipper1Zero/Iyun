@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "corpus": "Bavli",
+  "tractate": "Tamid",
+  "baselineMain": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceProvenance": "Reconstituted exact Wikisource Talmud Bavli Vilna Hebrew/Aramaic CC-BY-SA from authorized local official Sefaria-Export using existing iyun-audit-reconcile/tamid/build-review-source.mjs (read-only adaptation to indices 50–65). Live shard unavailable (404); not a deployed readback. Exact Hebrew hash and full range token coverage validated using main reader API, all 16 sides. Hebrew_export SHA256 d37fab6314d84a21da855c5b5d8b91f8bfc594b336817e13393e383ffdcd453d; merged Hebrew SHA256 aa87b76f0ea8927cd6a2415fa3639471059121e7f2a2dad16ee91ec6443be0db (William Davidson vocalized Aramaic); English SHA256 07eaf3f1aed111c00701de248da5ff5a893810906a53e388154c6a2bae9c474b (William Davidson English CC-BY-NC; comparison only). Reconstructed 16-side source-map SHA256 6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc. Independent machine-assisted semantic QA only; no reproduction or human editorial certification.",
+  "witnessSha256": "6acbffb643da339e93be18cc1d398d33f99cbd8b0f98d4ab7769f95e53f00adc",
+  "reviewed": [
+    {
+      "daf": "26a",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "26b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "27a",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "27b",
+      "segments": 18,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "28a",
+      "segments": 14,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "28b",
+      "segments": 9,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "29a",
+      "segments": 13,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    },
+    {
+      "daf": "29b",
+      "segments": 10,
+      "status": "AI-source-reviewed draft; comparative export, not live reader"
+    }
+  ],
+  "reviews": [
+    {
+      "daf": "26a",
+      "kind": "quotation boundary",
+      "proposedIndependentCorrectionOrNote": "Pinned Numbers3:38 quotation ends למשמרת בני ישראל; cached English quotes the verse's additional clause, not present in this source range.",
+      "status": "draft",
+      "translationIndex": 4,
+      "hebrewWitnessSha256": "e8295cfaf785c0901a0d63bb7644fe665ff46f1f71e668b302896b6fc7608834",
+      "englishWitnessSha256": "746e0d1756505ad7d5be584c4e093cdc52baab8c4b3e0d4ab7cc5913f76a52b8",
+      "independentCorrection": "The quoted portion describes Moses, Aaron and his sons keeping the sanctuary watch."
+    },
+    {
+      "daf": "26b",
+      "kind": "ambiguous proximity",
+      "proposedIndependentCorrectionOrNote": "גבי הדדי הוו קיימי; English says next to each other i.e. directly opposite; source establishes single watch visibility, not precise orientation by itself.",
+      "status": "draft",
+      "translationIndex": 5,
+      "hebrewWitnessSha256": "3ff096f6b12075a45f84284b2f1cac65fe33d34f88d2c93a801f9aec6f24214f",
+      "englishWitnessSha256": "eda8517390eb47d5da06707a2a996a16cc5bfdb36fffe9319317c6151039e616",
+      "independentCorrection": "Abaye says the two gates are positioned so one guard can look toward either."
+    },
+    {
+      "daf": "27a",
+      "kind": "interpretive specificity",
+      "proposedIndependentCorrectionOrNote": "תרי מינייהו לא צריכי שימור; identification of Spark and Hearth is commentary, not explicit in Aramaic.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "2feb5045c91ea1613071e76ba509f122f23b0c9e039ab6c236d3af024fb847b2",
+      "englishWitnessSha256": "240400446644d37a24c31b092429d5b276e07831e79bdc7e27c7270e944d82b4",
+      "independentCorrection": "Two of the seven gates need no separate watch, according to Abaye."
+    },
+    {
+      "daf": "27b",
+      "kind": "scope qualifier",
+      "proposedIndependentCorrectionOrNote": "עת לעשות לה׳ הפרו תורתך is an exceptional narrative justification; translation's generic permission to violate law overextends the case.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "0bd04ae3bae75905182f6763acb27f70010e78adf05e3c1ce3bfb5580c450cd8",
+      "englishWitnessSha256": "534fc22370c07035b0925808851d1935140dd7e4bb36b25671b5e922a6d66904",
+      "independentCorrection": "The verse is invoked in the exceptional narrative to explain the reported conduct under urgent circumstances."
+    },
+    {
+      "daf": "27b",
+      "kind": "ancient medical explanation",
+      "proposedIndependentCorrectionOrNote": "עמוד החוזר ... הדרוקן ... סילון החוזר ... ירקון; historical causal attribution should not be represented as modern medical fact.",
+      "status": "draft",
+      "translationIndex": 12,
+      "hebrewWitnessSha256": "530827aca39d40e864cc8ca564632fb84914cf74a98ef3515fdfaac3dfbbdd9c",
+      "englishWitnessSha256": "c491f4f717ceee129cccdea5c8c20a37a7de575c5e114f9075c2a404fcc40f40",
+      "independentCorrection": "Rav Safra's concern is explained with an ancient baraita associating retention with illness, not a verified diagnosis or cause."
+    },
+    {
+      "daf": "27b",
+      "kind": "ancient medical explanation",
+      "proposedIndependentCorrectionOrNote": "דכפתילה של אבר דמו is metaphorical; cached translation calls holding saliva dangerous as fact.",
+      "status": "draft",
+      "translationIndex": 16,
+      "hebrewWitnessSha256": "9b818e016ad9d14bf9c3e22050253bd82b74a3bd6342f11be250b1f92e0e16ac",
+      "englishWitnessSha256": "c1f5c9f64927427f28bed66a4e901e5ddaae0b10258c003cb8e9430e25fc1344",
+      "independentCorrection": "The historical teaching compares the saliva to molten lead and makes an exception to etiquette; this is not a medical claim about these foods."
+    },
+    {
+      "daf": "28a",
+      "kind": "commentary expansion",
+      "proposedIndependentCorrectionOrNote": "The Hebrew only lists allowed fingers and excludes the thumb; cached English describes the lottery mechanics and manipulation at length.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "61bba697779a35d0682c4688bc58f5d803d962f3bd9587923dcf72baeaf0cf7b",
+      "englishWitnessSha256": "4d40ff82d7ce15c283d7b59c6b152e821f36da84670e00eb0c852b7d1d8c258c",
+      "independentCorrection": "The lottery permits displaying one or two fingers, but not the thumb."
+    },
+    {
+      "daf": "28a",
+      "kind": "commentary expansion",
+      "proposedIndependentCorrectionOrNote": "אין אדם נכנס עמו ... לא היו רואין אותו; source states the priest goes without another or a lamp, but does not explicitly supply all spatial explanation.",
+      "status": "draft",
+      "translationIndex": 13,
+      "hebrewWitnessSha256": "e09f4542108a95f6c62540e6422c148c0afbe0cd00f3c2a332f13333c8fe2413",
+      "englishWitnessSha256": "8c8660b92fb5dd4b21400ce1667f8cdcdda0f973adce7e58e5ee289c1275ffc9",
+      "independentCorrection": "The priest goes alone by the altar fire's light rather than carrying a lamp; he is not visible to the others."
+    },
+    {
+      "daf": "28b",
+      "kind": "unaligned empty segment",
+      "proposedIndependentCorrectionOrNote": "Raw merged Hebrew index 6 is הדרן עלך בשלשה מקומות; English_export index 6 is empty. Reconstructed comparator filters it, so 10 raw paths but only nine English segments. No invented pairing.",
+      "status": "draft",
+      "rawSourceIndex": 6,
+      "hebrewRawSha256": "a78a64eede666c8e870bb72bc76b320a86f12ba444ab3d1a961e2aa58a3ff09a",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter closing formula: We shall return to you, Three Places."
+    },
+    {
+      "daf": "29a",
+      "kind": "source citation discrepancy",
+      "proposedIndependentCorrectionOrNote": "Pinned Hebrew marker Deut1:28, cached English cites Deut9:1; phrase cities fortified to heaven occurs in both.",
+      "status": "draft",
+      "translationIndex": 7,
+      "hebrewWitnessSha256": "ee7cc63ede36c7da85d969ccb7c6e203c48d6839a78f24ddc69da4794b3da455",
+      "englishWitnessSha256": "10bc12e38dfe637613783c37f758db18883cef75ead801b60a50d8343e43355e",
+      "independentCorrection": "Flag both parallel verses; the exact pinned reference is Deuteronomy 1:28."
+    },
+    {
+      "daf": "29a",
+      "kind": "lexical caution",
+      "proposedIndependentCorrectionOrNote": "עץ שמן translated 'pinewood'; exact identification is interpretive.",
+      "status": "draft",
+      "translationIndex": 1,
+      "hebrewWitnessSha256": "7304bc827a5c1ff10e2f64ec92b211a364304bb4751c42316ed0a83d5d9c191d",
+      "englishWitnessSha256": "1698f4f60083fec0baf9eb79b1f33e6e74ca048c6a7be9328c73c437a952a119",
+      "independentCorrection": "The customary timber list includes fig, nut and the tree called etz shemen."
+    },
+    {
+      "daf": "29b",
+      "kind": "supplied measurement unit",
+      "proposedIndependentCorrectionOrNote": "ומשמונים ושתים ריבוא נעשית; text gives 82 myriads but does not name gold dinars.",
+      "status": "draft",
+      "translationIndex": 2,
+      "hebrewWitnessSha256": "5410a9d90eff9b75eb86713445690ad4d8dfd880b68045e5c68152be68af644a",
+      "englishWitnessSha256": "d948dddc86467b00c6b2306ed1631591916c511b6a5a246bd507ac26ee5f985c",
+      "independentCorrection": "The Curtain is stated to be made of or at a measure of eighty-two myriads; the monetary unit is an interpretive gloss."
+    },
+    {
+      "daf": "29b",
+      "kind": "flattened dispute",
+      "proposedIndependentCorrectionOrNote": "רב פפא אמר משום דקטרי רב אחא בר יעקב אמר משום ישוב; English presents Rav Aha's position as merely additional to Rav Pappa's, whereas subsequent argument tests competing explanations.",
+      "status": "draft",
+      "translationIndex": 3,
+      "hebrewWitnessSha256": "31c1bf552f98dd00cca3f15b4b8858425977a24debaf620c3f40fe62033fdafc",
+      "englishWitnessSha256": "fef65825416dd0d2ea1333aff726add1e98f6da9f695ecb2032ffa096816b3ae",
+      "independentCorrection": "Rav Pappa explains the exclusion by knots; Rav Aha bar Yaakov explains it by preserving productive trees in Eretz Yisrael."
+    }
+  ],
+  "untouchedGaps": [
+    {
+      "daf": "28b",
+      "kind": "unaligned empty segment",
+      "proposedIndependentCorrectionOrNote": "Raw merged Hebrew index 6 is הדרן עלך בשלשה מקומות; English_export index 6 is empty. Reconstructed comparator filters it, so 10 raw paths but only nine English segments. No invented pairing.",
+      "status": "draft",
+      "rawSourceIndex": 6,
+      "hebrewRawSha256": "a78a64eede666c8e870bb72bc76b320a86f12ba444ab3d1a961e2aa58a3ff09a",
+      "englishWitnessSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pairStatus": "unpaired",
+      "independentCorrection": "Chapter closing formula: We shall return to you, Three Places."
+    }
+  ],
+  "humanSignoff": false,
+  "method": "Reconstituted exact Hebrew source and compared the licensed English export, independent corrections only; live shard unavailable."
+}
