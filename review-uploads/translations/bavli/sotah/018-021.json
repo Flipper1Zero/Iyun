@@ -1,0 +1,435 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "18a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3b0b7f1d6e1cac4f8714d0ade2010d52aa7d42df495e90d450e4ea55d9bc3675",
+      "proposedDraftSha256": "e526da1399247f8ed9694dd3e1d0d0e80fd7ae421a0aeb8a310040ab04c290d5",
+      "textHash": "b569ac20",
+      "reconstructedSourceSha256": "e1d850f6357af9fbabd61fa54b35cbfac8e5572e281bff00b5846ed6ca585557",
+      "words": 251,
+      "rangeCount": 17,
+      "oldRangeCount": 19,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: scroll integrity, individual designation, unresolved cases, oath attribution and Mishnah acceptance.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואם תמצא לומר",
+          "proposedNote": "The successive hypotheticals assume an earlier answer for the next question; they are not independent settled rulings.",
+          "heSha256": "cdf278cddefa50b9084b6b9ea09db43562cc34153ed3ca8f58e769844f67d6ad",
+          "enSha256": "492e116c9ff8ba94289530fbe607cd77d316a5953ad82b301e1ad649c6982ff1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "שבועה שיש עמה אלה",
+          "proposedNote": "The dispute concerns the logical form of an ancient oath and is not advice to administer a coercive oath.",
+          "heSha256": "fd3faaab2c3153e1c2f048cbad20d76e6dfd9f3f04f8391ed42763d5176441cb",
+          "enSha256": "34f52a14bbd9a7c264aa959952ba510cb1929bba6f68b350356c46898a4375f4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "draft-correction",
+          "category": "grammar",
+          "heAnchor": "על מה היא אומרת אמן אמן",
+          "before": "it includes of the following",
+          "after": "it includes the following",
+          "heSha256": "435aa6e9129d164b4de0e59f28a444934be70a800338566c30c57a67ea4de589",
+          "enSha256": "28ef89bb1070260461996eb1e5b5d09bfbd3bc1ecfad9233b36a5de257375220",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "18b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b94574eced494a4cb7f5063f4015f96d066540021b21e09e5040851556346344",
+      "proposedDraftSha256": "af9237098bcd554c52e21fa4ba55ddada7577d800c216510799430d5c8c62f4a",
+      "textHash": "a2eba492",
+      "reconstructedSourceSha256": "5e140e1f54c60e2d000489f48cdad01258541d5e3c8cb8aab5c8ecb58b5d62c0",
+      "words": 299,
+      "rangeCount": 22,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs checked: oath scope, levirate dispute, earlier/later marriages, Rabbi Meir’s timing, repeated ordeal debate.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "לא היה מתנה עמה",
+          "before": "her husband would become forbidden to her",
+          "after": "she would become forbidden to her husband",
+          "heSha256": "4bfa5935ee25f7703c0617e72fd0f885e92ac16a465891833e5d0a12c6235b79",
+          "enSha256": "5a3dd22bb7c271ebcd80254222f0e1612fceda519bc1b1fd8984a572556b9a18",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לית הילכתא כרב המנונא",
+          "proposedNote": "The source explicitly presents the western rejection before explaining the Mishnah as Rabbi Akiva’s view.",
+          "heSha256": "0269417d581c8e8647e5029125e65b18a3c7f7d046329518f3de3bfb4e9843a7",
+          "enSha256": "58a556b72775a4264c9235a952ecd4edb0d215854ce55fb48e96b31dbbb371ed",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-theology",
+          "heEvidence": "לכשתטמא מים מערערין אותה",
+          "proposedNote": "This attributed claim distinguishes timing in the ancient narrative; it is not a medical prediction or legitimate test of fidelity.",
+          "heSha256": "26a966c19106ec77d12298858ab6f71b5dfe50619469b5d21e1746c3d8243c7b",
+          "enSha256": "3c303818f1f23cff364cbadb0b4a9e2a73a7aef73b03c1cc769e4f4740e968fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "19a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d97622608f7eb82d88c56dee8e6c9475198ba2bc4467184de07f616639dfff3b",
+      "proposedDraftSha256": "1483a4be993271066b3ad97c4020d8acbb5f136f3c102ae39ab9d4fb20212922",
+      "textHash": "fd65d866",
+      "reconstructedSourceSha256": "b5e384d322c7027f2efb42693bcb159cb575a4e2f3cd715298930c81c062f2ae",
+      "words": 271,
+      "rangeCount": 22,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs checked: four repeat-case distinctions, colophon, meal offering and order disagreement, hand analogy and general sequence.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "איש אחד ושני בועלין",
+          "proposedNote": "Rabbi Yehuda’s distinguishing axis is the number of husbands, not the identity of the other man; the existing Shakla has the axis reversed.",
+          "heSha256": "035b38a0dd35ad5c71b29e7efc79d4feedadcc45404b006e878ec09519d0ca9c",
+          "enSha256": "da9ef5d620a69fbcf67ef920b47a599e8258b887157151b1224acf6fb560010b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "היה משקה",
+          "proposedNote": "The basic verb means giving someone to drink; explicit coercion is separately discussed in the following passage.",
+          "heSha256": "ee98fbda885d77b117beab131bdb2a96af9c5692c1323fc71c61004ffa871611",
+          "enSha256": "7ae92d2290b5d4b32603e139a93f8401e843181b1dd53967611dd30fef569ea6",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "draft-correction",
+          "category": "idiom",
+          "heAnchor": "לא תיתב אכרעך",
+          "before": "You shall not sit on your feet",
+          "after": "Do not sit down",
+          "heSha256": "4d37740b24ec36437cd3f2bbf0ed6a8dc92e20bbf0f121af6135757788c198fd",
+          "enSha256": "87ffce996a4ba44e88afcd1f4cd00e90e2cb918f1262de9937a314e3c27cba8e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Sotah 19a g78–g81",
+        "source": "הדרן עלך היה מביא",
+        "translationDraft": "We shall return to you, chapter He would bring.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "186c862f58380777a9956bb21f563d636b20522c3f7c0fdfd4c7e7281422c9fb"
+      }
+    },
+    "19b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6d61fec29e4b758d0050c8baa116588b4668ac662788086d587b0761d285c993",
+      "proposedDraftSha256": "0f2575aa94f7b0792b884236b102c46f9b4f0c49cf54dbf7ed18860529812974",
+      "textHash": "30fc46a6",
+      "reconstructedSourceSha256": "ed5e3a4de95643539b7536775940cfa75c69fe5763eb3ec69ab42ae2400a73cd",
+      "words": 311,
+      "rangeCount": 21,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: three verse occurrences, three conditions, after-the-fact inference and competing Akiva reports.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "כדי נסבה",
+          "proposedNote": "The third condition is treated as redundant, so it does not establish the contrary writing sequence.",
+          "heSha256": "2fd2315583a1599bdc5b89bbd5b7b6e4ca290c40b8e73635558893848932ad4a",
+          "enSha256": "d1941fa5caf42c4113bf61a7cb89ab42b6e0308fec3bae6d49dfd4cbf58c4571",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "בעל כרחה",
+          "proposedNote": "The passage records historical coercive ritual law and its internal dispute; forced ingestion is not justified by this text today.",
+          "heSha256": "0b6c3ebc622ed4282f759ef3884a96cdea48f6e0a9736a5591304254244a576c",
+          "enSha256": "60e11fd1dab5846d628739cba3040bb7defcaa66b333f394004b24a0c74b5cdc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מחמת רתיתא ומחמת בריותא",
+          "proposedNote": "The distinction is between fear and firm refusal in the source’s legal analysis; refusal is not modern evidence of guilt.",
+          "heSha256": "ddb97cdc69983d742ac025c19d9f7d748382cf0172e2228e5a568f8a5e198c74",
+          "enSha256": "d53eb9a44e857ee7e0cae53f05d815ac01cc50fc0629ab6a312a302b6cbe5e90",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9b97fa186f56fe5d7097c37f68c11482a6aefc571e72430f46f633f45ba64bf4",
+      "proposedDraftSha256": "1293758227e7a4bd1988d4e983e3fdeb6839eaa1a04b9df9466b3d5594c343ff",
+      "textHash": "d7beebe9",
+      "reconstructedSourceSha256": "0d7ae44cf660e6a3618ad9b49e67d73fe7a8a09a5b4b0faaaed88a5acc954cdf",
+      "words": 399,
+      "rangeCount": 21,
+      "oldRangeCount": 25,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: competing attributions, unresolved refusal dilemma, Mishnah, merit and learning, scribal ink traditions and unresolved contradiction.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "מחיקה מעכבא",
+          "before": "erasure prevents the authorities from compelling the woman to drink the water if she retracted her decision to drink",
+          "after": "erasure is the stage beyond which withdrawal is prevented",
+          "heSha256": "c4c8b4697ce945ad54e69e091072599af333e76ebf88cd587b574f412a962f8e",
+          "enSha256": "426346e4d2acc677e4a55edfa555184ad8b86ee6da47e2fef45d55264089d1fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "polarity",
+          "heAnchor": "קומץ מעכב",
+          "before": "the sacrifice of the handful prevents the authorities from compelling the woman to drink the water",
+          "after": "the offering of the handful is the stage beyond which withdrawal is prevented",
+          "heSha256": "c4c8b4697ce945ad54e69e091072599af333e76ebf88cd587b574f412a962f8e",
+          "enSha256": "426346e4d2acc677e4a55edfa555184ad8b86ee6da47e2fef45d55264089d1fd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "action",
+          "heAnchor": "מתפזרת על הדשן",
+          "before": "is burned and scattered",
+          "after": "is scattered",
+          "heSha256": "f6aeb089767bfdd283fb04574fc068b2c53453418f04da4dd047c3bd2d6addad",
+          "enSha256": "dc535adbacb34c38d25ec2341751e7779cfc9f875741a332485255d7af4f910f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "textual-variant",
+          "heEvidence": "(כאילו) לומדה תפלות",
+          "proposedNote": "The parenthetical qualification is preserved in the Hebrew; 21b explicitly emends the literal expression to an as-if comparison.",
+          "heSha256": "418aa07c8db121279a899e59933820d2e4c547c42f563a66b960fee49f86da8e",
+          "enSha256": "5c66ce64838c0a7e1df015e72e3def9376bd0b8a95c21370442f4ce8c2518171",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "20b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ed82d6d439bd6a257e7fc3363be53014a7bec391fbdb58860731c156dbc73267",
+      "proposedDraftSha256": "aa617e48d21b37c6f31b7309df31bf492d107eda90fc276657e7a8c4061c4b0c",
+      "textHash": "1be6d96e",
+      "reconstructedSourceSha256": "a92651aa1d97b315d749b3dd02a919b1a2d07434b680f469275e40412b38f3df",
+      "words": 384,
+      "rangeCount": 29,
+      "oldRangeCount": 29,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 15,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "15 pairs checked: Torah scroll distinction, rejected analogies, divorce document comparison, Mishnah attribution, ritual status and merit periods.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דילמא לא היא",
+          "proposedNote": "Rav Pappa rejects the necessary equivalence of the disputes, not necessarily one of their conclusions.",
+          "heSha256": "bb76dff8660a812fe058a0b813932d7309ca4c1bc57d8ce6d5ca0287dd27d598",
+          "enSha256": "28abb9ee30901a29df99b405c88705e2bb3020b38e6a7399153ff77aa2ea4dc0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "הא מני ר״ע היא",
+          "proposedNote": "Rav Ḥisda identifies Rabbi Akiva as combining distinct positions on order and merit.",
+          "heSha256": "0861705b284cf4a7f356fe27c708e71d69ff3a2ac9e07768a032d54d7da01920",
+          "enSha256": "30bbdb47e32f9449333c40545ee4a0e34abab066b8364b4f5468a19180a06f11",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-medical",
+          "heEvidence": "פחדא צמית ביעתותא מרפיא",
+          "proposedNote": "The distinction is an ancient explanatory claim, not medical advice or an established physiological rule.",
+          "heSha256": "823475cf7a484c6be4b63f92f37e8644bf21df927456e29e0a5cf481986620c4",
+          "enSha256": "fa0a8dd2a39656aedc273717f510ec6d19e9554558f2f58dd3d62ca666b23ed7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3742b63bb2e4a1663215e747def65d94c2eb0906c6bf4af6cdef9c93e89a2795",
+      "proposedDraftSha256": "31f3314f0a475bb1c1816f7ac86c7cdcd2d2fc6a08f4da5e873ed314dc63a6e0",
+      "textHash": "68c319e7",
+      "reconstructedSourceSha256": "856985279b47cf01b45ab3ddcc8a64b9f5befd904c7bbf99e8bbdc9a6b88352c",
+      "words": 492,
+      "rangeCount": 31,
+      "oldRangeCount": 31,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: merit periods, lamp/light parable, protection versus rescue, competing answers, crossroads and Hillel/Shevna.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "דלמא שאני",
+          "proposedNote": "The source gives a tentative distinction to limit the proof, not a categorical statement about peoples.",
+          "heSha256": "5d1a7dada6cfd91c337fff48b98af5f2f25385ff7375cb10c6b525db11e279a3",
+          "enSha256": "f92ce567d228befc9514835f1dde1a587e02e568045f7348386b52ece9825e35",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "מתקיף לה רבה אלא אמר רבא",
+          "proposedNote": "Rabba voices the objection and Rava supplies the revised distinction; the similar names must not be conflated.",
+          "heSha256": "bb0bf2006b2623b3f67cdf8985df8e245a0457b2612d1edd86d46c46c2090c38",
+          "enSha256": "26ec29d7ad6e2987d279b4f5a837381b2bc26359fe6bbb0d5d492ba529643b13",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "מי לא פלגאן בהדייהו",
+          "proposedNote": "Ravina’s answer specifically includes sharing merit by enabling learning. The earlier premise concerns the historical dispute about obligation.",
+          "heSha256": "f731299eceeed79a74b037a3b0286df479daa7932cd7e8c3effed3f774b9cf7a",
+          "enSha256": "70687494ae7e07b4d05f0540ea6b1b899ccdc80bd677fb62fabc15a9e17ec7fc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "21b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "4caf33af56c71604ef905e7e3633bdfc48d26cb6cfa3c8a47cb3021bee999a9a",
+      "proposedDraftSha256": "4224bc18664681a24c0674dd1055a74d2b9f5e5070c7a0ce73ffcdef731fbfb1",
+      "textHash": "f2dca0e2",
+      "reconstructedSourceSha256": "d3741b0e01a635802bf88d46b0b7813161f5b60fce2290f09191d1590dfce31c",
+      "words": 270,
+      "rangeCount": 20,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 9,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "9 pairs checked: attributed debate, alternative wisdom interpretations, foolish piety and exploitative legal conduct.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "כאילו למדה תיפלות",
+          "proposedNote": "The Gemara explicitly qualifies Rabbi Eliezer’s statement; Ben Azzai’s contrary position remains part of the passage.",
+          "heSha256": "1ebc0c0ea7cf3052f488c71b0341a322bd4940370ec1753cedc85f46a8965e8a",
+          "enSha256": "030b9a1a969df220fddfc9d18718d43944a7c6a7bc069a36765e6e5f234d13bf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "attribution",
+          "heAnchor": "ורבנן",
+          "before": "He requires that verse",
+          "after": "They require that verse",
+          "heSha256": "2fdc4a7f3eaca84925fcdaedeba8811c2cf5dc4e1f38dc8b50e4b356c9629b1e",
+          "enSha256": "cf8b4ef9babebd027d183531782b02fe419af85de13f24dd69c2898b0cf43a84",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "source-scope",
+          "heEvidence": "רוצה אשה בקב",
+          "proposedNote": "The text reports Rabbi Yehoshua’s historical opinion; the extended claim about Torah study is explanatory and not stated in this clause.",
+          "heSha256": "084ba046cfb0d7c113818c45b2e9853273e222103fb98ff9bbb492aa5ca416cf",
+          "enSha256": "5805e8d92c47be4d0e0fe5ec2b95a366bbc83a7b2c336bfffdbc3a3e8cb9a111",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
