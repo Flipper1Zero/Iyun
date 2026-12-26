@@ -1,872 +1,983 @@
 {
   "dapim": {
     "154a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Asks how the proof the recipients must bring is presented: by witnesses who saw the giver healthy, or by ratifying the deed's signatures.",
+          "en": "What form of evidence satisfies the recipient's burden: testimony about the donor's condition or authentication of the deed?",
           "end": "g16",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rav Huna holds the proof is by witnesses, and that Rabbi Meir and the Rabbis disagree on the point of the Rabbi Yaakov and Rabbi Natan baraita.",
+          "en": "Rav Huna's witness approach identifies the tannaitic dispute with the earlier Rabbi Yaakov and Rabbi Natan positions.",
           "end": "g28",
           "start": "g17"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Gives a mnemonic linking the tannaitic opinions: Meir and Natan align, and the Rabbis align with Yaakov.",
+          "en": "The mnemonic associates Rabbi Meir with Rabbi Natan and the Rabbis with Rabbi Yaakov.",
           "end": "g37",
           "start": "g29"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Rav Hisda and Rabba bar Rav Huna explain that the dispute over ratifying a deed matches the dispute on whether a debtor's admitted note must be ratified in court.",
+          "en": "Rav Chisda and Rabba bar Rav Huna instead read the disagreement as whether a deed admitted by its maker still needs authentication.",
           "end": "g69",
           "start": "g38"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Asks whether the dispute was already settled in a baraita on witnesses who disqualify their own signatures, where Rabbi Meir and the Rabbis disagree.",
+          "en": "Why repeat a dispute already expressed about witnesses challenging their signed deed?",
           "end": "g84",
           "start": "g70"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Replies that both cases must be stated, since each alone might suggest a different scope for Rabbi Meir's and the Rabbis' views.",
+          "en": "The two cases are necessary because a witness's ability to impair a deed differs from that of its maker.",
           "end": "g118",
           "start": "g85"
         },
         {
+          "arg": "a3",
           "cat": "attack",
-          "en": "Abaye argues that lack of the healthy-giver formula could suggest illness, but the same logic from the absence of the sick-giver formula could suggest health. The document alone cannot resolve the dispute.",
+          "en": "Rabba also requires witnesses; Abaye shows that omission of either standard condition formula can support the opposite inference.",
           "end": "g163",
           "start": "g119"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Rabba replies that the deed's formula supports both readings, so the property stays with its last known owner.",
+          "en": "Because neither inference controls, Rabba preserves prior possession.",
           "end": "g173",
           "start": "g164"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "In the initial report Rabbi Yoḥanan calls for witnesses and Reish Lakish for authentication of the deed. The Gemara later reverses their assigned positions.",
+          "en": "The initial Rabbi Yochanan and Resh Lakish attributions are witness testimony and authentication respectively; the later discussion reverses them.",
           "end": "g187",
           "start": "g174"
         },
         {
+          "arg": "a4",
           "cat": "proof",
-          "en": "Rabbi Yoḥanan cites a baraita on the Bnei Brak case, where heirs contested a sale and asked Rabbi Akiva whether the corpse may be examined.",
+          "en": "Rabbi Yochanan adduces the Bnei Brak disputed sale, where Rabbi Akiva prohibited postmortem examination and doubted its evidentiary value.",
           "end": "g230",
           "start": "g188"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "08e7bcf1",
-      "version": 2
+      "version": 4
     },
     "154b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Yohanan explains the Bnei Brak baraita: if proof is by witnesses, the buyers' question makes sense, since they could not ratify the deed.",
+          "en": "Rabbi Yochanan initially argues that the buyers' unsuccessful search for witnesses explains the request; authentication alone would make it unnecessary.",
           "end": "g31",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Shimon ben Lakish replies that the buyers held the property, so the relatives contested it and could prove their claim only by witnesses or examining the body.",
+          "en": "Resh Lakish offers a different possession history: relatives, rather than buyers, challenged the sale.",
           "end": "g62",
           "start": "g32"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Reish Lakish takes the questioners' silence as support for identifying them as the relatives. Buyers might have objected that they had paid and needed to prove the sale.",
+          "en": "The claimants' silence following Rabbi Akiva's objection could support the relatives interpretation.",
           "end": "g88",
           "start": "g63"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Rabbi Akiva's reply: one may not disgrace the dead, and exhuming reveals nothing since signs of puberty change after death.",
+          "en": "The contrary reading explains their silence through the independent objection that postmortem changes defeat the evidence.",
           "end": "g113",
           "start": "g89"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Brings a baraita from bar Kappara on a man enjoying a field's profits, where the deed must be ratified through its signatures if he disowns it.",
+          "en": "The bar Kappara case requires authentication where a possessor's deed is wholly denied.",
           "end": "g163",
           "start": "g114"
         },
         {
           "cat": "statement",
-          "en": "When the signer instead admits the deed but calls it a sham or says it was delivered on trust without payment, follow witnesses to that claim if there are any; otherwise follow the deed.",
+          "en": "Where the deed is admitted but its purpose or payment is disputed, the baraita directs reliance on witnesses if available and otherwise the deed.",
           "end": "g189",
           "start": "g164"
         },
         {
           "cat": "question",
-          "en": "Asks whether this baraita follows Rabbi Meir, who requires no ratification of a debtor's admitted note, rather than the Rabbis.",
+          "en": "Does this establish the baraita under Rabbi Meir alone on the initial attribution?",
           "end": "g202",
           "start": "g190"
         },
         {
           "cat": "answer",
-          "en": "Replies that the Rabbis would agree the admitted deed need not be ratified, so the dispute does not arise here.",
+          "en": "Rabbi Yochanan initially proposes universal recognition of an admitted deed without authentication.",
           "end": "g215",
           "start": "g203"
         },
         {
           "cat": "attack",
-          "en": "Objects that the mishna shows the Rabbis and Rabbi Meir disagree on whether witnesses can invalidate a deed, so the reply fails.",
+          "en": "The contrary baraita concerning disqualifying testimony challenges that claim.",
           "end": "g228",
           "start": "g216"
         },
         {
           "cat": "answer",
-          "en": "Explains that if witnesses are powerful and can impair a deed, the matter depends on the witnesses rather than the deed's wording.",
+          "en": "The reply distinguishes the witnesses' ability to impair a document from the maker's assertion against it.",
           "end": "g240",
           "start": "g229"
         },
         {
           "cat": "attack",
-          "en": "Objects that the relatives contested the sale citing the Rabbi's words, which an earlier statement attributed to Rabbi Eleazar.",
+          "en": "A reported statement attributed to Rabbi Yochanan about the Bnei Brak relatives is raised against him.",
           "end": "g248",
           "start": "g241"
         },
         {
           "cat": "defense",
-          "en": "Rabbi Yoḥanan says Rabbi Elazar attributed the remark to him and denies ever making it. Rabbi Elazar is not the speaker of the denial.",
+          "en": "Rabbi Yochanan attributes the statement to his student Rabbi Elazar and denies having uttered it.",
           "end": "g258",
           "start": "g249"
         },
         {
           "cat": "attack",
-          "en": "Rabbi Zeira argues that if Rabbi Yohanan would deny his student Rabbi Eleazar, he would also deny his teacher Rabbi Yannai, who holds the deed need not be ratified.",
+          "en": "Rabbi Zeira cites the further issue of Rabbi Yochanan's exchange with his teacher Rabbi Yannai.",
           "end": "g283",
           "start": "g259"
         },
         {
           "cat": "defense",
-          "en": "Rabbi Yohanan replies that this is not the teaching of the Rabbi and that proof comes only by ratifying the deed, as the Sages hold.",
+          "en": "The exchange indicates his interpretation of the mishnah's proof as authentication.",
           "end": "g303",
           "start": "g284"
         },
         {
           "cat": "answer",
-          "en": "Rav Yosef transmits through Rav Yehuda from Shmuel that the bar Kappara rule represents the Rabbis, while Rabbi Meir requires authentication even upon admission. The Hebrew says requires; the corresponding English sentence inserts a negation that contradicts its own surrounding argument.",
+          "en": "Rabbi Zeira favors Rav Yosef's Shmuel tradition: the Rabbis dispense with authentication of an admitted deed, while Rabbi Meir requires it.",
           "end": "g328",
           "start": "g304"
         },
         {
           "cat": "attack",
-          "en": "Objects that if all agree with the Rabbis on Rabbi Meir's view, the mishna would be reversed and the Sages' rule would fall on the claimant.",
+          "en": "The mishnah's apparent contrary attribution leads to reversal.",
           "end": "g348",
           "start": "g329"
         },
         {
           "cat": "attack",
-          "en": "Objects that a baraita shows Rabbi Meir and the Sages disagree on disqualifying witnesses, so the mishna must be reversed.",
+          "en": "The baraita on disqualifying testimony likewise receives a reversal of attribution.",
           "end": "g360",
           "start": "g349"
         },
         {
           "cat": "attack",
-          "en": "Notes that Rabbi Yohanan said proof is by witnesses, so the reversal would refute his position as well.",
+          "en": "The initial Rabbi Yochanan/Resh Lakish attribution is also reversed; the original objection is reformulated rather than reassigned.",
           "end": "g372",
           "start": "g361"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "c07baa2f",
-      "version": 2
+      "version": 4
     },
     "155a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "After the reversal, Rabbi Yoḥanan says that authenticating a deed explains how the buyers entered possession. He asks how Reish Lakish, who now requires witnesses, accounts for their possession without them.",
+          "en": "On the reversed attribution, Rabbi Yochanan asks how the buyers entered possession under a witness-proof requirement.",
           "end": "g31",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Reish Lakish says the challenge in Bnei Brak has no force because witnesses are presumed not to sign for a minor. That distinct presumption can support the buyers even on his general approach.",
+          "en": "Resh Lakish concedes this special relative challenge is ineffective because signatures imply the seller had attained majority.",
           "end": "g56",
           "start": "g32"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Reports the dispute on the age at which a minor may sell his deceased father's property: eighteen according to Rava's report, twenty according to Rav Huna bar Hinnana.",
+          "en": "Rava and Rav Huna bar Chinana transmit different age thresholds, eighteen and twenty respectively, for sale of inherited property; Rava's version is inferred.",
           "end": "g88",
           "start": "g57"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Zeira raises the Bnei Brak baraita as an objection to the age dispute, noting Rabbi Akiva's view that the corpse may not be exhumed to test puberty.",
+          "en": "Rabbi Zeira raises the same Bnei Brak episode with Rabbi Akiva's two objections to examination.",
           "end": "g127",
           "start": "g89"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "Rabbi Zeira starts explaining why the request for examination makes sense if an eighteen-year-old can sell. The argument continues on the next side.",
+          "en": "He begins explaining the relevance of the earlier age threshold, carrying the argument to the next side.",
           "end": "g134",
           "start": "g128"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "a4f01295",
-      "version": 2
+      "version": 4
     },
     "155b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "Whether the corpse of a possibly underage man may be examined to determine his status",
+          "en": "The earlier threshold explains why the disputed status could have prompted an examination request.",
           "end": "g5",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "If a man can sell from age twenty, examining him would be pointless, which challenges the view",
+          "en": "The twenty-year threshold initially seems to make that examination irrelevant.",
           "end": "g14",
           "start": "g6"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Cites a mishna: a twenty-year-old without pubic hair is an adult, so excluded from levirate marriage",
+          "en": "The cited Nidda mishnah recognizes a specified adult status under certain conditions at twenty.",
           "end": "g34",
           "start": "g15"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Rav's reading limits the mishna to one who already showed signs of a sexually underdeveloped man",
+          "en": "Rav's reported teaching restricts the cited rule to the requisite additional status indicators.",
           "end": "g50",
           "start": "g35"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rava supports this reading from the precise wording of the mishna about the sexually underdeveloped man",
+          "en": "Rava corroborates that restriction by the mishnah's definite wording.",
           "end": "g59",
           "start": "g51"
         },
         {
+          "arg": "a1",
           "cat": "question",
-          "en": "If no such signs appeared, until what age is he considered a minor",
+          "en": "What is the legal age treatment where those additional indicators are absent?",
           "end": "g67",
           "start": "g60"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabbi Hiyya teaches a baraita: he remains a minor until most of his lifespan has passed",
+          "en": "Rabbi Chiya gives the historical majority-of-years threshold.",
           "end": "g73",
           "start": "g68"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Explains Rabbi Hiyya's advice to make the man gain or lose weight, since puberty signs can come from either",
+          "en": "The ensuing historical account discusses changing body condition in relation to status indicators; it supplies no modern medical recommendation.",
           "end": "g98",
           "start": "g74"
         },
         {
           "cat": "question",
-          "en": "The issue is whether the threshold year for selling property inherited from one's father counts as before or after the specified age. This is not a question about ordinary age of majority.",
+          "en": "The question turns to whether the threshold year for inherited-property sale is classified as before or after the age limit.",
           "end": "g107",
           "start": "g99"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava, citing Rav Nachman, holds that the year counts as before the age of majority",
+          "en": "Rava reports Rav Nachman's view that the threshold year counts as before it.",
           "end": "g116",
           "start": "g108"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rava bar Rav Sheila, citing Rav Nachman, holds the opposite: the year counts as after",
+          "en": "Rava bar Rav Sheila reports the opposite.",
           "end": "g126",
           "start": "g117"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Clarifies that Rava's ruling was not stated explicitly but inferred from a particular case",
+          "en": "Rava's reported view was inferred, not directly stated.",
           "end": "g134",
           "start": "g127"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Rava rules that a sale of property by a minor during that year, in the case before him, is invalid",
+          "en": "The supporting narrative records his invalidation of a threshold-year sale.",
           "end": "g149",
           "start": "g135"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Explains that observers wrongly inferred a timing principle; the ruling does not rest on it",
+          "en": "The text rejects the age inference from that decision.",
           "end": "g159",
           "start": "g150"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "Gives Rava's actual reason: the seller showed excessive foolishness by freeing his slaves",
+          "en": "The actual reason given is a historical judgment about the seller's perceived competence in the circumstances, not the threshold year.",
           "end": "g169",
           "start": "g160"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Giddel bar Menashya asks whether a fourteen-year-old girl who understands business can sell her inheritance",
+          "en": "Giddel asks about a fourteen-year-old girl's demonstrated commercial understanding.",
           "end": "g189",
           "start": "g170"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "Rava replies that a girl who understands business has valid purchases and valid sales",
+          "en": "Rava's reply recognizes the validity of transactions given that understanding.",
           "end": "g200",
           "start": "g190"
         },
         {
+          "arg": "a6",
           "cat": "question",
-          "en": "Why did Giddel not ask about a boy or a twelve-year-old girl, if the question applies to them too",
+          "en": "Why was the actual question not framed for a boy or for the younger ordinary majority age?",
           "end": "g216",
           "start": "g201"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Replies that the incident occurred in this way, so the question concerned only that case",
+          "en": "The Gemara explains both choices by the facts of the particular incident.",
           "end": "g220",
           "start": "g217"
         },
         {
+          "arg": "a6",
           "cat": "answer",
-          "en": "Parenthetical clarification that Rava's ruling was inferred, not stated explicitly, from the case below",
+          "en": "A parenthetical report introduces an inference from another contested transaction.",
           "end": "g229",
           "start": "g221"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "A seller under twenty sold property; his relatives tested him with date pits, and Rava declared the sale invalid",
+          "en": "The relatives' staged conduct led to an initial decision against the young seller.",
           "end": "g261",
           "start": "g230"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "The buyers counter-test him by sending him to Rava about the cost of a scroll and a short writ",
+          "en": "The buyers supply a contrasting evidence of his understanding of the scribe's fee.",
           "end": "g276",
           "start": "g262"
         },
         {
+          "arg": "a7",
           "cat": "statement",
-          "en": "Rava, after hearing the seller's reply, rules that the sale is valid",
+          "en": "Rava revises his decision and recognizes the sale.",
           "end": "g285",
           "start": "g277"
         },
         {
+          "arg": "a7",
           "cat": "attack",
-          "en": "The relatives object that the buyers taught him to give that answer",
+          "en": "The relatives object that his response was coached.",
           "end": "g290",
           "start": "g286"
         },
         {
+          "arg": "a7",
           "cat": "defense",
-          "en": "Rava replies that when the matter is explained to him he understands, so he knows what he is doing",
+          "en": "Rava distinguishes coached wording from actual understanding when a matter is explained.",
           "end": "g301",
           "start": "g291"
         },
         {
+          "arg": "a7",
           "cat": "answer",
-          "en": "Explains the pit-throwing as excessive impudence rather than mental incompetence",
+          "en": "The earlier inappropriate behavior is accordingly read as impudence rather than incompetence.",
           "end": "g309",
           "start": "g302"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Rav Huna son of Rav Yehoshua allows testimony by someone who has reached ordinary majority but is still too young to sell inherited land. Mar Zutra immediately limits the type of property.",
+          "en": "Rav Huna bar Rav Yehoshua recognizes testimony by the person below the inherited-land sale threshold.",
           "end": "g318",
           "start": "g310"
         },
         {
+          "arg": "a8",
           "cat": "statement",
-          "en": "Mar Zutra limits this to movable property and does not extend it to land",
+          "en": "Mar Zutra limits that testimony to movable property.",
           "end": "g328",
           "start": "g319"
         },
         {
+          "arg": "a8",
           "cat": "question",
-          "en": "Rav Ashi asks Mar Zutra what distinguishes movable property from land",
+          "en": "Rav Ashi asks the rationale for that distinction.",
           "end": "g337",
           "start": "g329"
         },
         {
+          "arg": "a8",
           "cat": "attack",
-          "en": "Cites the mishna that minors' sales are valid, so their testimony should be valid too, yet minors are disqualified",
+          "en": "The validity of a young child's movable-property sale would otherwise wrongly imply valid testimony.",
           "end": "g350",
           "start": "g338"
         },
         {
+          "arg": "a8",
           "cat": "defense",
-          "en": "Mar Zutra answers that testimony requires men, per the verse about two men standing, which minors cannot meet",
+          "en": "Mar Zutra invokes the independent witness-status requirement, distinguishing ordinary minors.",
           "end": "g360",
           "start": "g351"
         },
         {
+          "arg": "a9",
           "cat": "statement",
-          "en": "Ameimar upholds a gift of inherited property from someone still below the special age for selling it, not a gift made by every legal minor.",
+          "en": "Ameimar recognizes gifts by those below the special inherited-property sale threshold.",
           "end": "g364",
           "start": "g361"
         },
         {
+          "arg": "a9",
           "cat": "attack",
-          "en": "Rav Ashi argues a fortiori: if the sale is invalid, the gift is all the more so; the reply continues on the next daf",
+          "en": "Rav Ashi challenges him a fortiori from the restriction on sales, arguing against transfers without payment.",
           "end": "g387",
           "start": "g365"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "852fda1a",
-      "version": 2
+      "version": 4
     },
     "156a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Ameimar presses the premise of Rav Ashi's objection: if financial advantage licenses a sale, should selling five dinars' worth for six be valid? The restriction addresses susceptibility to cash, not just price.",
+          "en": "Ameimar challenges the suggested financial rationale by positing a sale above market value.",
           "end": "g8",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "Sages hold a child's sales invalid, since a child is drawn to money and could be tempted to sell everything",
+          "en": "The protection from impulsive disposal of inherited property concerns sales, not merely the adequacy of price.",
           "end": "g30",
           "start": "g9"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Explains that gifts by orphans are valid so that people will benefit orphans, who can reciprocate",
+          "en": "The historical reciprocal-benefit rationale supports recognizing gifts by such heirs.",
           "end": "g52",
           "start": "g31"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Nachman citing Shmuel: minors are examined for puberty signs for betrothal, divorce, halitza and refusal, but selling inherited property requires age twenty",
+          "en": "Rav Nachman reports Shmuel's ordinary status examinations for four family-law categories, distinct from the twenty-year inherited-property rule.",
           "end": "g69",
           "start": "g53"
         },
         {
+          "arg": "a2",
           "cat": "question",
-          "en": "Once he was examined for betrothal, why must he be examined again for divorce",
+          "en": "Why require an examination for divorce if betrothal already required one?",
           "end": "g76",
           "start": "g70"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "It is needed only for the levirate case of a minor",
+          "en": "The reply identifies a distinct levirate status case.",
           "end": "g79",
           "start": "g77"
         },
         {
+          "arg": "a2",
           "cat": "proof",
-          "en": "Cites a mishna: a nine-year-old who has intercourse with his yevama acquires her, but cannot divorce her until he grows up",
+          "en": "The cited historical levirate mishnah distinguishes initial status from the later capacity to issue divorce; no explicit conduct details are necessary to establish the distinction.",
           "end": "g94",
           "start": "g80"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Excludes Rabbi Yosei's view that a woman may be released by halitza at any age; the passage implies adulthood, like the man",
+          "en": "The halitza application rejects Rabbi Yosei's different age view by linking the adult statuses.",
           "end": "g117",
           "start": "g95"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Excludes Rabbi Yehuda, who lets a girl married as a minor refuse until full maturity; the halakha is not like him",
+          "en": "The refusal application rejects Rabbi Yehuda's later threshold.",
           "end": "g131",
           "start": "g118"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Rav Nachman: selling inherited property requires the seller to be twenty, excluding the view of eighteen",
+          "en": "The property rule expressly excludes the eighteen-year position.",
           "end": "g144",
           "start": "g132"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Halakha: the year of the twentieth birthday counts as before, so the seller may not sell until it ends",
+          "en": "The final conclusion treats the threshold year as before the age limit.",
           "end": "g149",
           "start": "g145"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "The Gemara also endorses the ruling sent to Giddel bar Menashe, which recognizes business competence once ordinary majority has been reached.",
+          "en": "The reported ruling to Giddel is also endorsed, preserving the separate commercial-competence criterion.",
           "end": "g153",
           "start": "g150"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Halakha follows Mar Zutra: one unfit to sell land is also unfit to bear witness about land",
+          "en": "Mar Zutra's distinction governs land testimony.",
           "end": "g156",
           "start": "g154"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Halakha follows Ameimar: an orphan under twenty can give gifts from his inherited property",
+          "en": "Ameimar's distinction governs gifts.",
           "end": "g158",
           "start": "g157"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "Halakha follows Rav Nachman citing Shmuel on all the matters just mentioned",
+          "en": "The conclusion endorses the reported Shmuel rulings in all the listed matters.",
           "end": "g164",
           "start": "g159"
         },
         {
+          "arg": "a3",
           "cat": "statement",
-          "en": "For both a healthy and a dangerously ill giver, Rabbi Elazar requires the usual methods of acquisition: money, deed, or possession for land and pulling for movable items.",
+          "en": "The new mishnah records Rabbi Elazar's requirement of formal acquisition for both healthy and dangerously ill grantors.",
           "end": "g191",
           "start": "g165"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "eff280d3",
-      "version": 2
+      "version": 4
     },
     "156b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "The Rabbis object: a deathbed gift by the mother of Rokhel's sons was upheld, so no acquisition is needed",
+          "en": "The Rabbis cite the upheld gift made by Rokhel's sons' mother against Rabbi Elazar.",
           "end": "g20",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "defense",
-          "en": "R. Eliezer replies the case differs: those sons were wicked, and he cursed them to be buried by their mother",
+          "en": "He dismisses the precedent with a condemnatory response concerning her sons.",
           "end": "g26",
           "start": "g21"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Baraita: R. Eliezer cites a man of Meron who wanted to give movables as gifts, as support",
+          "en": "Rabbi Eliezer adduces a Jerusalem case involving a man from Meron.",
           "end": "g44",
           "start": "g27"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "In Rabbi Eliezer's account, the Sages who advised the man from Meron tell him to transfer the movables with land, because the intended movables could not be transferred by pulling in that situation.",
+          "en": "The advice in that case was to associate his movable grants with land.",
           "end": "g54",
           "start": "g45"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The man acquired a plot, named recipients with sheep and barrels, died, and the Sages upheld his gifts",
+          "en": "The account recounts his land acquisition and gifts to two recipients, subsequently upheld.",
           "end": "g81",
           "start": "g55"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "The Rabbis reject the proof: the man of Meron was healthy, so this was not a deathbed gift",
+          "en": "The Rabbis distinguish it because the donor was healthy.",
           "end": "g88",
           "start": "g82"
         },
         {
+          "arg": "a2",
           "cat": "defense",
-          "en": "Repeats R. Eliezer's reply that the sons of Rokhel should be buried by their mother, as in the earlier case",
+          "en": "The earlier condemnatory response is recalled.",
           "end": "g95",
           "start": "g89"
         },
         {
+          "arg": "a3",
           "cat": "question",
-          "en": "Why did R. Eliezer curse them",
+          "en": "Why was it directed at Rokhel's sons?",
           "end": "g100",
           "start": "g96"
         },
         {
+          "arg": "a3",
           "cat": "answer",
-          "en": "Shmuel explains they left thorns growing in their vineyard, which R. Eliezer treats as making it forbidden",
+          "en": "Shmuel's reported answer identifies their preservation of vineyard thorns.",
           "end": "g109",
           "start": "g101"
         },
         {
+          "arg": "a3",
           "cat": "proof",
-          "en": "R. Eliezer is consistent with his view in a mishna about one who keeps thorns in a vineyard",
+          "en": "Rabbi Eliezer's own ruling on such vegetation supplies the context.",
           "end": "g116",
           "start": "g110"
         },
         {
+          "arg": "a4",
           "cat": "statement",
-          "en": "Mishna: R. Eliezer says keeping thorns makes the vineyard forbidden; the Sages say only a crop normally kept there does",
+          "en": "The cited mishnah contrasts his view with the Sages' criterion of normally maintained plants.",
           "end": "g128",
           "start": "g117"
         },
         {
+          "arg": "a4",
           "cat": "question",
-          "en": "Saffron is useful and so forbids the vineyard, but what use are thorns",
+          "en": "Why are thorns considered useful, unlike ordinary useful cultivation?",
           "end": "g135",
           "start": "g129"
         },
         {
+          "arg": "a4",
           "cat": "answer",
-          "en": "R. Hanina: in Arabia thorns are kept in fields for camels, so R. Eliezer deems them useful everywhere",
+          "en": "Rabbi Chanina cites their historical use in Arabia to explain Rabbi Eliezer's reasoning.",
           "end": "g148",
           "start": "g136"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Rabbi Levi permits an act of acquisition to reassure a dying person even on Shabbat. This does not accept Rabbi Eliezer's view that the act is required to transfer the gift.",
+          "en": "Rabbi Levi permits acquisition even on Shabbat to reassure the dying donor, not because Rabbi Eliezer's acquisition requirement is accepted.",
           "end": "g167",
           "start": "g149"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Mishna: R. Eliezer says deathbed verbal instructions stand on Shabbat but not on weekdays; R. Yehoshua extends this a fortiori",
+          "en": "The next mishnah has Rabbi Eliezer accepting oral instructions on Shabbat alone; Rabbi Yehoshua reasons from Shabbat to weekdays.",
           "end": "g189",
           "start": "g168"
         },
         {
+          "arg": "a5",
           "cat": "statement",
-          "en": "Mishna continues: R. Eliezer allows acquisition for a minor but not an adult; R. Yehoshua reasons a fortiori from the minor rule",
+          "en": "The parallel dispute concerns acquisition on behalf of a minor versus an adult.",
           "end": "g207",
           "start": "g190"
         },
         {
+          "arg": "a5",
           "cat": "question",
-          "en": "Whose view does this mishna express",
+          "en": "Which report of the tannaitic disagreement does the mishnah follow?",
           "end": "g209",
           "start": "g208"
         },
         {
+          "arg": "a5",
           "cat": "answer",
-          "en": "It is the view of R. Yehuda",
+          "en": "The Gemara identifies Rabbi Yehuda's version.",
           "end": "g212",
           "start": "g210"
         },
         {
+          "arg": "a5",
           "cat": "proof",
-          "en": "Rabbi Meir's version reports Rabbi Eliezer as validating the oral directive on a weekday when writing is possible, not on Shabbat. This is opposite the report adopted in the mishna.",
+          "en": "Rabbi Meir's version reports the opposite timing distinction for Rabbi Eliezer.",
           "end": "g228",
           "start": "g213"
         },
         {
           "cat": "statement",
-          "en": "Begins R. Yehoshua's view in the baraita; his statement continues on the next daf",
+          "en": "Rabbi Yehoshua's response in that version is introduced and continues.",
           "end": "g230",
           "start": "g229"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "9999859a",
-      "version": 2
+      "version": 4
     },
     "157a": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
           "cat": "statement",
-          "en": "In Rabbi Meir's version, Rabbi Yehoshua reasons from the weekday to Shabbat. The corresponding Shabbat-to-weekday inference in Rabbi Yehuda's version appears below.",
+          "en": "Rabbi Yehoshua in Rabbi Meir's version reasons from weekdays to Shabbat.",
           "end": "g7",
           "start": "g0"
         },
         {
           "cat": "statement",
-          "en": "R. Eliezer: one may acquire property for an adult but not for a minor",
+          "en": "Rabbi Eliezer's parallel rule in that version admits acquisition for adults but not minors.",
           "end": "g15",
           "start": "g8"
         },
         {
           "cat": "statement",
-          "en": "R. Yehoshua: the Sages said this of an adult, and a fortiori the rule applies to a minor",
+          "en": "Rabbi Yehoshua extends adult acquisition a fortiori to minors.",
           "end": "g23",
           "start": "g16"
         },
         {
           "cat": "statement",
-          "en": "R. Yehuda reports R. Eliezer: deathbed instructions stand on Shabbat, when one cannot write, but not on weekdays",
+          "en": "Rabbi Yehuda's contrasting version validates deathbed oral instructions on Shabbat but not weekdays under Rabbi Eliezer.",
           "end": "g39",
           "start": "g24"
         },
         {
           "cat": "statement",
-          "en": "R. Yehoshua restates the weekday a fortiori, then gives R. Eliezer's rule on acquiring for minors and adults",
+          "en": "Rabbi Yehoshua extends that rule to weekdays; Rabbi Eliezer's acquisition distinction is also reversed in this report.",
           "end": "g57",
           "start": "g40"
         },
         {
           "cat": "statement",
-          "en": "R. Yehoshua: the Sages said the minor rule, and a fortiori it applies to an adult",
+          "en": "Rabbi Yehoshua extends the minor's acquisition rule to an adult.",
           "end": "g65",
           "start": "g58"
         },
         {
           "cat": "statement",
-          "en": "Mishna: a house collapses on a son and father, or on a man and his heirs, and it is unknown who died first",
+          "en": "The mishnah presents an uncertain order of death involving potential inheritance and claims of the son's creditor or wife.",
           "end": "g99",
           "start": "g66"
         },
         {
           "cat": "statement",
-          "en": "Beit Shammai divide the estate between heirs and creditors; Beit Hillel leave it with its prior owner, the father's heirs",
+          "en": "Beit Shammai requires division; Beit Hillel preserves existing possession.",
           "end": "g107",
           "start": "g100"
         },
         {
           "cat": "proof",
-          "en": "Cites a mishna: a creditor holding a promissory note may collect from liened property even after it was sold",
+          "en": "The cited debt mishnah distinguishes written claims against encumbered property from witnessed oral claims against unencumbered property.",
           "end": "g123",
           "start": "g108"
         },
         {
           "cat": "question",
-          "en": "Shmuel's dilemma: if a borrower pledged future acquisitions and then acquired property, is that property liened",
+          "en": "Shmuel asks about an explicit lien on subsequently acquired property.",
           "end": "g128",
           "start": "g124"
         },
         {
           "cat": "answer",
-          "en": "Clarifies the dilemma: by R. Meir there is no doubt, so it arises only by the Rabbis, who deny transfer of future property",
+          "en": "The question arises under the Rabbis' restriction on transfer of future property rather than Rabbi Meir's contrary doctrine.",
           "end": "g157",
           "start": "g129"
         },
         {
           "cat": "proof",
-          "en": "Rav Yosef cites a Ketubot mishna as proof that property acquired after the note is liened",
+          "en": "Rav Yosef adduces the Ketubot case of land sold to one's borrower.",
           "end": "g176",
           "start": "g158"
         },
         {
           "cat": "attack",
-          "en": "Rava says a lender can collect assets currently held by the borrower without relying on a lien on future property. The unresolved question concerns land the borrower acquires and then either sells or transmits to heirs.",
+          "en": "Rava distinguishes collection from the borrower himself from the unresolved case of later property conveyed to buyers or heirs.",
           "end": "g197",
           "start": "g177"
         },
         {
           "cat": "proof",
-          "en": "Rav Hana brings the collapsed-house mishna: creditors claim the son inherited from the father, so they hold a lien",
+          "en": "Rav Chana invokes the uncertain-death inheritance case as a possible proof.",
           "end": "g232",
           "start": "g198"
         },
         {
           "cat": "answer",
-          "en": "Explains the proof: if later property were not liened, the mishna would be difficult, since the son acquired after the loan",
+          "en": "The creditors' assertion rests on property the son would have acquired after incurring the debt.",
           "end": "g250",
           "start": "g233"
         },
         {
+          "arg": "a1",
           "cat": "statement",
-          "en": "Rav Nachman reports Rabbi Zeira's reading: creditors claim not because of a lien but because orphans must repay their father's debt",
+          "en": "Rav Nachman reports Rabbi Zeira's alternative explanation based on the heirs' obligation to pay paternal debt.",
           "end": "g263",
           "start": "g251"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Rav Ashi says that if no lien attached, the note functions like an oral loan as to this property. Rav and Shmuel do not allow collection of such a loan from either buyers or heirs.",
+          "en": "Rav Ashi objects that without a lien the debt resembles an oral claim as to these assets, and Rav and Shmuel bar collection against both heirs and buyers.",
           "end": "g286",
           "start": "g264"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "076aadee",
-      "version": 2
+      "version": 4
     },
     "157b": {
+      "argSource": "groups derived from the sequence of roles (statement, question, answer...), no one has checked them",
       "ranges": [
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Answers that the mishna follows R. Meir, who holds one can transfer ownership of what has not yet come into the world",
+          "en": "The collapsed-house proof is instead attributed to Rabbi Meir's future-property view.",
           "end": "g12",
           "start": "g0"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "Rav Yaakov cites a Shevi'it mishna: antedated notes are invalid because they defraud buyers, while postdated notes are valid",
+          "en": "Rav Yaakov reports Ravina's proof from the antedated and postdated note distinction.",
           "end": "g27",
           "start": "g13"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Explains the proof: if later property were not liened, postdated notes would also defraud buyers and should be invalid",
+          "en": "The permitted postdated claim appears to require attachment to later-acquired property.",
           "end": "g43",
           "start": "g28"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Repeats the answer: the mishna follows R. Meir, who holds one can transfer ownership of what has not yet come into the world",
+          "en": "The text again limits the precedent to Rabbi Meir's view.",
           "end": "g55",
           "start": "g44"
         },
         {
+          "arg": "a1",
           "cat": "proof",
-          "en": "A creditor repossesses a field that the buyer improved. The buyer is then reimbursed by the seller: for the principal he may pursue liened property, but for the improvement he can collect only from unsold property.",
+          "en": "Rav Mesharshiya cites the reimbursement rule for purchased land subsequently improved and repossessed by a creditor.",
           "end": "g86",
           "start": "g56"
         },
         {
+          "arg": "a1",
           "cat": "attack",
-          "en": "Objects: if later property is not liened, why may the creditor collect the enhancement from the buyer, since it did not exist at the loan",
+          "en": "Why would the later enhancement be subject to the creditor if a later-acquired interest cannot become encumbered?",
           "end": "g102",
           "start": "g87"
         },
         {
+          "arg": "a1",
           "cat": "answer",
-          "en": "Answers that this mishna too follows R. Meir, and Shmuel's dilemma is raised according to the Rabbis",
+          "en": "The cited case may likewise represent Rabbi Meir rather than settle the Rabbis' rule.",
           "end": "g114",
           "start": "g103"
         },
         {
           "cat": "question",
-          "en": "Only if a lien can attach to later acquisitions can two successive lenders compete for land acquired after both loans. The Gemara then asks whether the first or second lender prevails.",
+          "en": "Conditional on allowing such liens, two loans preceding the same acquisition raise a separate priority problem.",
           "end": "g142",
           "start": "g115"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Nachman: the question was answered from Eretz Yisrael that the first lender acquires the property, since his lien came first",
+          "en": "Rav Nachman reports the western response awarding the property to the first creditor.",
           "end": "g153",
           "start": "g143"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rav Huna: the lenders divide the property between them",
+          "en": "Rav Huna instead calls for division.",
           "end": "g157",
           "start": "g154"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Rabba bar Avuh teaches likewise: the lenders divide the property between them",
+          "en": "Rabba bar Avuh teaches division as well.",
           "end": "g163",
           "start": "g158"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "Ravina reports Rav Ashi's two teachings: first that the first lender takes all, later that they divide",
+          "en": "Ravina reports Rav Ashi's earlier first-creditor ruling and subsequent division ruling.",
           "end": "g180",
           "start": "g164"
         },
         {
+          "arg": "a2",
           "cat": "statement",
-          "en": "The halakha is that the lenders divide the property between them",
+          "en": "The concluding ruling adopts division.",
           "end": "g182",
           "start": "g181"
         },
         {
+          "arg": "a2",
           "cat": "attack",
-          "en": "If the creditor's and the buyer's claims attach to this improvement together, the creditor takes only half the enhancement, so the buyer should seek reimbursement for only that half. The baraita speaks simply of the enhancement.",
+          "en": "The reimbursement baraita is challenged because the disputed enhancement would likewise be divided.",
           "end": "g213",
           "start": "g183"
         },
         {
+          "arg": "a2",
           "cat": "answer",
-          "en": "Answers that the baraita means the buyer collects half the value of the enhancement",
+          "en": "The response construes its enhancement recovery as half the enhancement.",
           "end": "g219",
           "start": "g214"
         }
       ],
-      "source": "Machine-assisted draft of the Vilna text; awaiting editorial review",
+      "source": "Source-checked draft based on the pinned Vilna text and aligned English; awaiting editorial review",
       "status": "draft",
       "textHash": "efd6eee1",
-      "version": 2
+      "version": 4
     }
   },
   "schema": 1,
