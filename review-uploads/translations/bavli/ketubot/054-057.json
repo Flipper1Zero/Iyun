@@ -1,0 +1,422 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "54a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3dd4c57c57972674c189684d19f50c1fb91f9d14839278d8e6c22775d758ced9",
+      "proposedDraftSha256": "4d5a15c333bf8980877ad9e64882856e3d02092a66a5ca1108897d043333a996",
+      "textHash": "818f71c9",
+      "reconstructedSourceSha256": "2b8cdb779582912f3125fafe11234065e54e61a2cebe57f3f4705faeae94bb68",
+      "words": 505,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 23,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "23 pairs checked: unresolved daughter-support dilemmas, widow housing and support, court versus private demand, regional practice, appraised clothing and two testamentary cases.",
+      "translationIssues": [
+        {
+          "index": 11,
+          "status": "draft-correction",
+          "category": "referent",
+          "heAnchor": "הני בין בבית דין",
+          "before": "she forfeits her marriage contract",
+          "after": "she loses her entitlement to ongoing maintenance",
+          "heSha256": "2ef5a61f5f806b2f1c7cdfd3005df159435d924a68e79a204c546eb85e0ce715",
+          "enSha256": "dad0ceac7390c01f9bd0402f5a63a6318a31c883646c948cc2b7c8414de1c972",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "והא לא מצי מפיק לה",
+          "proposedNote": "The text discusses support rights within an ancient coercive marriage-law framework; its legal premise is not an endorsement of forced marriage.",
+          "heSha256": "7f3c882c60367a5bd380f7e267dcb82a05ebaa60126dc2e72fa42a4a0ba4c062",
+          "enSha256": "cc699b30bed4cca9f224d378f7079c377ba1a9fc878fc800de37850fa84ce71b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "conclusion",
+          "heEvidence": "ולית הלכתא ככל הני",
+          "proposedNote": "The behavioral tests are rejected in favor of seeking settlement in court.",
+          "heSha256": "7fc7eda648092c93b3dd0b05e88348f769423481f31c3ca1eab3e07a91d30434",
+          "enSha256": "576ab3035eb838a838a525e0df83bd29f303ba582299e24c61606211aba20974",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "54b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "144900c618bcd9cf22d7e26e77ffed95188164b7c968593fa5c0062bcc378fe0",
+      "proposedDraftSha256": "0ff2fbc69ee4b22833eef6ae46bfc12ffa32a38d3171f08f732bb40b230ab46d",
+      "textHash": "7e9e0e9c",
+      "reconstructedSourceSha256": "c5b8350cd879146793471bc106e2b6aca2e6e41234102debcc771588b4e1128a",
+      "words": 242,
+      "rangeCount": 16,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 aligned pairs checked plus absent English chapter colophon: testamentary appreciation, land for maintenance, divergent readings of designation, addition and waiver Mishnah, consequences of supplementary settlement. Raw equal counts include blank index4.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "wordplay",
+          "heEvidence": "למזונות ... במזונות",
+          "proposedNote": "The preposition distinguishes a supplemental asset from an exclusively designated source of support.",
+          "heSha256": "e811277647b0389a14d3c9a84cc1a8e5204c3a67e9e9cbd76f9491d3e815ae34",
+          "enSha256": "8c3cf12c3e1a086287a231854d1357a2fc5dbeed5b85717abcfe8a0656843a9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "typography",
+          "heAnchor": "כל הפוחת",
+          "before": "less than than",
+          "after": "less than",
+          "heSha256": "e2eefce7307aeb5eb033b8f858f3e99e99ac66c6765a64eb7b27b346da66b57a",
+          "enSha256": "49dad1d8d8741f4b7e49e3eef1f99ecac250d48f306355094d12fff7fede7d45",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "לתובעת",
+          "proposedNote": "Read this alongside 54a: the demand that ends support is the one made in court.",
+          "heSha256": "348f0aaa1b34cdd4c4c3f50b7d5fdedfe2b258b53655170e1ec581cf847912f0",
+          "enSha256": "a021d339c04eb0bea5369813f41fec267f2a3b3b77bc2bf05cc025ebdef5696c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Ketubot 54b g98–g100",
+        "source": "הדרן עלך נערה",
+        "translationDraft": "We shall return to you, chapter Na’ara.",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "fe1462ed7864c596350c24bdf8521628087c04f8b209db0a66b556240991fb16"
+      }
+    },
+    "55a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "969f21a26da69514e6559c52a1175692fb8cf800dcc4727eedaa25aede1e44ad",
+      "proposedDraftSha256": "9990524671951377c0fc9c4737ddbb63289aaf80083f36223fc0b24bb2745cc4",
+      "textHash": "678df8ac",
+      "reconstructedSourceSha256": "14ec64d5695b5e106c7fc48d5d249b1196a2614c0b1a2c8736cd49ec71e25776",
+      "words": 166,
+      "rangeCount": 8,
+      "oldRangeCount": 8,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 10,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "10 pairs checked: supplementary payment consequences, inheritance-text variant and outcome, designated assets and borders, deed reconfirmation, disputed attribution.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "ואיתנהו בעינייהו",
+          "before": "in their pure, unadulterated state",
+          "after": "still present as the designated objects",
+          "heSha256": "c11ba8208fce052a4bd86abb5f7ceb05aea773b59208587fbba188c733c634a0",
+          "enSha256": "f203838f052e5f015281de1f34c8522dc94802706c654a761190492adcdce3f7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 5,
+          "status": "draft-correction",
+          "category": "meaning",
+          "heAnchor": "ליתנהו בעינייהו",
+          "before": "not in their pure, unadulterated state",
+          "after": "no longer present as the designated objects",
+          "heSha256": "2864602fa1c83dd7a48f8d1f3974b689f8bacd1d59ff0e622fc43fff5eb4eef9",
+          "enSha256": "310c6fbbead4a25087a7f49d19cd325feb7d87a9e265d6c9f790d408cb157f68",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "תסתיים",
+          "proposedNote": "This is a proposed identification of Rabbi Natan, not the final resolution; the next side shows that Rav also considers inferred intent.",
+          "heSha256": "2fdd2d66f05ddaee9eef8af7867160c53657a7b07eac1a1e6ad936cbdb60f9c0",
+          "enSha256": "f3da9ff422c4d649c0e16aec874c030a3f16a8c279ed3d882aab74ab2a825598",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "55b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "39461e82f484f927c75ec72d50add4f5a283930a902ec5ca79f114e933feef57",
+      "proposedDraftSha256": "fa96026e5efcfe6184238144a0ee3ca0d0c25d0b4fc350c64b79a082048da36e",
+      "textHash": "2644aeed",
+      "reconstructedSourceSha256": "e6ec07f85b8c8ad3977c69537e834739310ab86ffd2dd573737431af25ed3a3a",
+      "words": 87,
+      "rangeCount": 5,
+      "oldRangeCount": 5,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 5,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "5 pairs checked: continued demai reference, challenge to exclusive attribution, dual legal basis and Shmuel’s uncertainty.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "ובתרומת מעשר של דמאי",
+          "proposedNote": "The comparison concerns doubtful tithing and continues the prior citation; the evidentiary point is inferred intention.",
+          "heSha256": "5ea06e4881f72ccf5f8b3cdadf6d460204ba8c27af57dfbc78d27ceee2ad5050",
+          "enSha256": "60a504bdcda70ea280f84784e1879ef987c3deefb8931229faabdb840439b452",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "referent",
+          "heEvidence": "הלואתי לפלוני",
+          "proposedNote": "The loan here is a receivable owed to the giver, not a new loan to the recipient.",
+          "heSha256": "e4d2766a131dfd89c8fee4561479e17505da70cd6aa52478f289830bc2caa01c",
+          "enSha256": "873dc6c7c76ac569d5db628234f84547dce5c4d1a8d98c82888763ed3db7bec7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "uncertainty",
+          "heEvidence": "לא ידענא מאי אידון בה",
+          "proposedNote": "Shmuel explicitly expresses uncertainty; his possible explanation is not a definitive declaration that all deathbed gifts fail.",
+          "heSha256": "916f6f602672c34d4ae1d06bdd592dccc58c7ab9ceead7a5d123d2c64f8e971f",
+          "enSha256": "8671f1fdb51181572e9cd0e4958c646e19e1e692e36308e522a5635e0be1d3b5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "2db32b1c7d870181869a184fb53841f84f4bbeb4a649621d49cb5c776b4b4e6f",
+      "proposedDraftSha256": "35ca2c298528308573fde79f4bc5b77cad48234098734829b647939fbab44f32",
+      "textHash": "07a2a3ba",
+      "reconstructedSourceSha256": "d6b4e85aa81debbc9c6a606aa059f1bc642a8c9fe971e7220c0dfe8a6a9474fb",
+      "words": 435,
+      "rangeCount": 17,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 18,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "18 pairs checked: intent arguments, competing rulings and conclusion, Ravin and Rav Ashi dilemmas, receipt challenge and responses, monetary conditions and produce objection.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "חיבת חופה קונה",
+          "proposedNote": "The issue is acquisition of the additional settlement, not whether a wedding generally establishes marital status.",
+          "heSha256": "897d83d9aac5a7c7d03efcfe0f7b76c099f3d763107a99cb1cb2ad8ffbf252c9",
+          "enSha256": "5cf0bba519ff1e7f7864c54bb56bc9b8405c231938dc6badd45b0bf09e5fe1f3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "תיקו",
+          "proposedNote": "The unresolved question concerns the additional amount and cannot establish a general rule for all marital obligations.",
+          "heSha256": "2d9fded7aa9294cd4547eb1cf2c3edae52210741240431c1f5e0f6ccd1edc49a",
+          "enSha256": "6aa6ba67b50652f37e75ce14bf86fd546caffb55e8d104d37299832a284fad9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "ודאי יהב לה",
+          "proposedNote": "Abaye distinguishes a written concession from a receipt for money actually paid.",
+          "heSha256": "9931961623aa613669b530255bf71bfe0bda011200b9bcfec3728ba3cc1ebf13",
+          "enSha256": "e1dc33046226d60860fb77fa94ca3eff35fa30ce042413207b1f7e033f9ef62b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "56b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "3c83e9c553afe503ecd35348b78a199325a58bf5e83038241f7a9d457aa607b0",
+      "proposedDraftSha256": "672e1b09f8a96e108cd4a7d748a244a3f3c04a8d5bfb3d3873c70213c43928e6",
+      "textHash": "99b7b038",
+      "reconstructedSourceSha256": "4e2e07ed6dd282fcc55906a7447c092fdcd962be93d30ad18b05db3d8d9ab9cd",
+      "words": 268,
+      "rangeCount": 21,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 12,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "12 pairs checked: oral produce waivers, common cases and doubt, demai exception, Meir classification, three positions and movable security challenge.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "רבי יהודה אומר נאמנים",
+          "proposedNote": "The comparison is about trust in testimony concerning rabbinic doubt, not literal waiver of money.",
+          "heSha256": "10ef8179854de69f8704aca18b0708820414d776063fd07cfe379705a3433c9e",
+          "enSha256": "083ff6dbd95c1b69e27b4f5dbf33b51438103f311a7ec320d1b2c91a2f7ecc55",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "התקבלתי ממך",
+          "proposedNote": "The receipt in Rabbi Yehuda’s example records a concession, not necessarily money actually paid.",
+          "heSha256": "0e47ced5427a824f6f29987f2fb82531affa22a0452b0822f7e0540a04c47faf",
+          "enSha256": "449fb31e5b59d0090d18f62094970c5d747806dc84a96c737027fd62d9e114cf",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "contrast",
+          "heEvidence": "התם לא ידעה",
+          "proposedNote": "Rabbi Yosei distinguishes uncertain depreciation from a knowing fixed reduction.",
+          "heSha256": "2be48f754146bb670e7741646e1b4b02d4b5aee80120c9ecd76043f6e3f6e90b",
+          "enSha256": "16c4f1c69ebf6ddc85b9ce5227579eb317d44f0d529f804b74db93be895756b4",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "1f726733988b244a589e9c16e293407767eac9b23bb0a1caf0a6162b5202f73b",
+      "proposedDraftSha256": "72f134bc4c3f600c5e7f3a4941ff1410826b5e724023ff9d559fadf3e46a25df",
+      "textHash": "82091713",
+      "reconstructedSourceSha256": "494075048b22fe9e59abfbfbf72321f8efa4854418ec9df95e0b65f7f364703e",
+      "words": 351,
+      "rangeCount": 26,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: lost contract, two transmitted readings and Rav Pappa’s interpretive principle, preparation periods, teruma, yavam and later court.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זו דברי רבי מאיר",
+          "proposedNote": "The reference concerns the previous restriction on relations without protection of the minimum settlement, not invalidation of the marriage itself.",
+          "heSha256": "c8c0a46aacc95ec7acccb6c681a15f4993695162a3f10e00e024984accea59f6",
+          "enSha256": "78e60d45563762f98d52fe5d40827f6d5db2d58c29cdc400e17ced1c32aaf8ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "timing",
+          "heEvidence": "סוף ביאה",
+          "proposedNote": "The end is completion of consummation in this report, not its start.",
+          "heSha256": "b56a431d1cdd4a27c93dfa6a82de66e281a5d2942f010bc7120fc97ad758b4cd",
+          "enSha256": "8e368b627b1db26367151dff58acba8b5935700fbabd0cd9fcf8acb9301fcda0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "variant",
+          "heEvidence": "מחלוקת לבסוף",
+          "proposedNote": "Keep Ravin’s competing report distinct from Rav Dimi’s; each uses a different definition of beginning and end.",
+          "heSha256": "0913bbe895390691e1de8c98cbe214e1e872b1f8a3397dcedb14de66a3ea3c07",
+          "enSha256": "384a240b92c5bd61f9d15f1daf0dd508caafd6a254962b904bdcb4c35843602c",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "57b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5e1b1788a1663ab796c99af2d2950c4faa844ea4393eefc1a8155305b388a831",
+      "proposedDraftSha256": "0ed9d0af534c8e7ea75334dd1d0b84ea85eab252bf316b788528f8d96b354ac3",
+      "textHash": "db0b252c",
+      "reconstructedSourceSha256": "a8988224c3220388cb03162bdf0e9474c9ac7ba01b498a97ccff2c81db3180bc",
+      "words": 392,
+      "rangeCount": 35,
+      "oldRangeCount": 36,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 16,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "16 pairs checked: later court, scriptural year derivation, historical minority discussion, Rav Huna refuted, preparation-period clarification, two teruma rationales and historical analogy.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "אין פוסקין על הקטנה",
+          "proposedNote": "This discusses historical marriage arrangements, not permission for coercion or marriage involving children today.",
+          "heSha256": "f5af700cbeae75e0cfc1505d824f28e3f4fd38e0a18b1e2ecb0aed781584b897",
+          "enSha256": "73348aae8d8ce90f9ad469b88b78d189fd3af4d464caf21da7f5d723b6217079",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ולארוסה שלשים יום",
+          "proposedNote": "Rav Pappa’s following answer defines the thirty-day case as a woman already twelve months past majority when betrothed.",
+          "heSha256": "bae8f715714cfccb5db42a71b622c6e137870445e0adfaf1162aa2654210dba6",
+          "enSha256": "05fc3be8feabfeac5aacfd5f679280427ee018e50423d40171a450e99afffeb3",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "status": "note-not-correction",
+          "category": "historical-context",
+          "heEvidence": "סימפון בעבדים ליכא",
+          "proposedNote": "This ancient ownership-law analogy expresses the text’s assumptions about enslavement. It is not endorsement of human ownership or discrimination.",
+          "heSha256": "8a047960c9b2f4db5e34e04e0c4d2429ce63805909b2be397c31da0c75524e45",
+          "enSha256": "8889fe6acdd103f5e48b952a2131b73c859966313f9ca74524ec3d68dc9d0891",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
