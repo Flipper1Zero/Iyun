@@ -1,0 +1,415 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "035f68127fe8b316c66bacc2ee30e50c2ba838e5",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "2a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e8cd993dd51f54cbc18840ebca7a46f3c3115905679a949c3e0387e21962990",
+      "proposedDraftSha256": "c1794963e9eeb3286df48c993d335c46e85d15ee35c1d116710443cd647ddd90",
+      "textHash": "eb7b31ac",
+      "reconstructedSourceSha256": "7cce4659ba258975e782e6b7d3a15204b810bf3899f0eded7de9d174cd857b6e",
+      "words": 144,
+      "rangeCount": 14,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 7,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "7 pairs checked: Mishnah exceptions, mixed designations, restrictive wording, Rava and two supporting grounds.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "או לשמן ושלא לשמן",
+          "proposedNote": "Mixed intentions disqualify either of the two exceptional meal offerings in either order.",
+          "heSha256": "7a58c4687ed7d371166648fda0677bc848f9dcb307e6300d3e6bf4c754217562",
+          "enSha256": "4221458537f6be0f45078cf9e66c6efd548291541a1b796f322839a50467f295",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 3,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "אלא ... ולא",
+          "proposedNote": "The question concerns the Mishnah’s restrictive wording, not a substantive difference between the two conjunctions alone.",
+          "heSha256": "e3b126ce26aa03773c09f1a0f68d2b47709f59ede5d4f48d90206962dddcaa6f",
+          "enSha256": "cd5ab50a02b369ff077a2346c1633499870dbe498b0d56e4e6ddc1511ba625a1",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 6,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אם כמה שנדרת",
+          "proposedNote": "The new voluntary status does not retroactively discharge the original vow.",
+          "heSha256": "48c230811316eb9ee20e4b282261007b10c261fb7438b70902493323506e580f",
+          "enSha256": "01c3caa62820d2c147468f5c86ea98ae85aff5f5ba30b33daf0b2bfe1e8051c5",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "2b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "06af9634e59a21f58b941d044904d7bb49b33f6a1f209b3ec57e697c00ea568e",
+      "proposedDraftSha256": "608be74468d74abf6d7fb852624d9b45a369d8d7edb1897e5cdde78dda5163cd",
+      "textHash": "bfd5593d",
+      "reconstructedSourceSha256": "4beedeca39c8cb132fab91f09a63e07a5dde2fb61301dd85ff8bc612bfc3e936",
+      "words": 320,
+      "rangeCount": 22,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: differing resolutions, contradictory Rabbi Shimon teachings, observable contradiction and first bird challenges.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "terminology",
+          "heEvidence": "מחבת לשום מרחשת",
+          "proposedNote": "The distinction is between naming a vessel and naming a whole offering category.",
+          "heSha256": "2aefb61004e693f4b31febfa8b8e0ed2438db157bd4bfefbb9389ca6ac15b9f7",
+          "enSha256": "1b23e76270e15dea5d2dc486493cb272112fa865cb35058b7929ad288aa1b0ee",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מנחת חוטא",
+          "proposedNote": "The Mishnah’s explicit exceptional type is disqualified, not merely failing the owner’s obligation.",
+          "heSha256": "a92034662ccdb548043b24e56950409d089b4323e2401c04b48979eba3e18d1a",
+          "enSha256": "c4ff686bd6c45431610a07c994e21b570e221b393f500a53b0755c42f86e8b88",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מחשבה דלא מינכרא פסל רחמנא",
+          "before": "it therefore disqualifies the offering",
+          "after": "it therefore impairs fulfillment of the owner’s obligation in the ordinary case",
+          "heSha256": "ffa460bc07449e10b7cf05cea44b33e996dc372f7371d498535a4c59a2b960c1",
+          "enSha256": "aad0e550538253be22693b0f246e6fcf6f0fa4a053b2ea68be247f04d0f5f523",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "69a0c74506a8d7c7ca347a3d27d04fae8767f14fb5262657ab9d3c08f3c9f93c",
+      "proposedDraftSha256": "2220f1557f33228d4ba2f30733a06e9adfd7609f29e648d6415662700ace4360",
+      "textHash": "8f8f0319",
+      "reconstructedSourceSha256": "baf49a0b7e675e120919e1a52e2c35936d8afff57b9c4934d6bcbe07bc17c881",
+      "words": 368,
+      "rangeCount": 26,
+      "oldRangeCount": 26,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: bird offerings, north/south distinctions, vessel designation and observable animal features.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "מיצוי דבתר הזאה",
+          "before": "so the offering is disqualified",
+          "after": "so the contrary intention can prevent fulfillment of the owner’s obligation",
+          "heSha256": "514f5becca4541750c6dad2c845684cdb8bfb9576b2a07d3ad19e5c155025956",
+          "enSha256": "f897decba6e2563285e614365c663ed8116a94eb62a03471f6f62a3c39f96af9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "זו להביא במחבת",
+          "proposedNote": "The case designates a particular portion in advance; it differs from a general vow for an offering.",
+          "heSha256": "7708d123341bf8708f9239ed8bf2df0137c7d8260d63e6f9e305e45b6379147c",
+          "enSha256": "4225a5f83c9e97b5439ed4f53af21fbfd2dd58ae01c203be6b1670755ed1e56d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "אין הכי נמי",
+          "proposedNote": "This conceded exception belongs to Rabbi Shimon under Rabba’s resolution.",
+          "heSha256": "3be39616bd3295a711450478952aeb62e2856d82ed21847efbf6d26079c6ef14",
+          "enSha256": "a2f3ee5b843c28efe1455fd88b530b0d7d1640b69782b5fa40a3750fb0792b2f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "3b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "293a281c0c0b5b538ee37a576c416c473c8540a70c3665658b5a1f074fb9633e",
+      "proposedDraftSha256": "72b27b6110a6e6a77bff82a70807ddf5e357c90da7c680cd7d86c2edbe5d9d42",
+      "textHash": "d7e71afe",
+      "reconstructedSourceSha256": "06e270fd39a50dbe3d3b59bd9d95c0e45440fd0c03082dd3dee500592366083a",
+      "words": 344,
+      "rangeCount": 23,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs checked: competing resolutions, sin-offering comparison, vessel versus category, and unclosed Rav Hoshaya dilemma.",
+      "translationIssues": [
+        {
+          "index": 3,
+          "status": "draft-correction",
+          "category": "logic",
+          "heAnchor": "מחשבה דלא מינכרא",
+          "before": "it is not recognizable that the intention fits the offering",
+          "after": "the falseness of the intention is not recognizable",
+          "heSha256": "7e19a5a3962f3b54ef9ce0e9037bd6d1a791dbe896fc6afe3fe98eb30e376f44",
+          "enSha256": "d93530a979ee282562ffd97e3d739cb7caca2d2721dc31767737508842bb4721",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 7,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "לר\"ש ה\"נ לרבנן",
+          "proposedNote": "Rava’s narrower distinction is reported for the Rabbis; Rabbi Shimon’s position differs.",
+          "heSha256": "9f33211cb12a785fbf829c9a0941506e3ebbe67456f85417bb7f17999a03b4a5",
+          "enSha256": "9778a057a8ed33fe6bd66edcebf7ff177929bcd5dfffd342cf593373a85c9427",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 19,
+          "status": "note-not-correction",
+          "category": "attribution",
+          "heEvidence": "ואמרי לה",
+          "proposedNote": "Preserve the alternate report of a question addressed to Rav Asi.",
+          "heSha256": "1056269a5f971e5c4fe6031d31b4fb28bd23773ece1c6116d29ae0056be5b1dd",
+          "enSha256": "c4b0e94d1a15c930680489279e86bb5612b609386a75ce90badfb8fa761100ce",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "cfab06801d528d3e27432eb58fad2320d12bbe052f607cb55cbae2dede6f867e",
+      "proposedDraftSha256": "89e5c3ea6c0d73e333b1264b4ceb0e4d480e9a677e41e61f0164e12cef33563a",
+      "textHash": "753cebdf",
+      "reconstructedSourceSha256": "e6ea8fb963004447b73b5a7842289a8587f178926b0a0953aefd52f614926e8a",
+      "words": 338,
+      "rangeCount": 25,
+      "oldRangeCount": 24,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 21,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "21 pairs checked: unresolved dilemma, three objections, surplus funds analogy, pronoun derivation and Rav statement.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "מנחה לשום זבח",
+          "proposedNote": "The question is whether fulfillment survives according to Rabbi Shimon, not a blanket claim about all offerings.",
+          "heSha256": "3f93f4e324aea43ec365704d0d397526c8f1854701c554ab2d44930f397823ad",
+          "enSha256": "c077aba14eaed273694a232a825648fe8eada50b28d870fdaef20672192fea17",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "למותר נדבה",
+          "proposedNote": "The accepted verbal analogy is restricted to residual funds.",
+          "heSha256": "7923d09688e0afd72fa984bf93560d617f97fca2198dc542a502cda727d769c3",
+          "enSha256": "821e2bc3339e646411c85355859524feb62e59f65b51bd8e6fbe4998acabe73f",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "אבל כל קדשים",
+          "proposedNote": "The verse excludes extending this derivation to all other kinds; do not treat this as overturning independently established Paschal exceptions.",
+          "heSha256": "157b5ae835a8050936fd2d0efdb0682dcfe484efec950a7bcae1080e19ec10fa",
+          "enSha256": "66cf6bbca836d94b4d906ec6c7fda4f2322c4d205232361791bebb6957b215e0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "4b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b043ee8dce182cb15ef24ceb4956a90cbda1a1845c77a28c479bdc06ae3913e1",
+      "proposedDraftSha256": "5ea7ed3a336e7f11c5bf36425232b0cfa173aa1a0fbb3dc437f7bdc726222942",
+      "textHash": "e2628cbd",
+      "reconstructedSourceSha256": "d63f933b24e2a3dc71bddc9c6357b98e06cc57b87ec920c4265290322a576181",
+      "words": 271,
+      "rangeCount": 15,
+      "oldRangeCount": 14,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 13,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "13 pairs checked: three Mishnah scope answers, enabling vs atoning cases, nazirite estate funds and qualification.",
+      "translationIssues": [
+        {
+          "index": 2,
+          "status": "draft-correction",
+          "category": "quantity",
+          "heAnchor": "באה בגלל זבח",
+          "before": "which is brought along with two sheep",
+          "after": "which is brought in association with an accompanying animal offering",
+          "heSha256": "6008c35fd6b5849079438e58997d2557dcc25984cbec0afb5198344080af3860",
+          "enSha256": "ae4aa02d2cabe76aba4a179aac7288ee61aa73179d7a83d0795f1a3eea3d7af9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "status": "draft-correction",
+          "category": "scope",
+          "heAnchor": "בין מכפרים ובין מכשירין",
+          "before": "those guilt offerings that atone and those that render fit",
+          "after": "offerings that atone and offerings that enable a change of status",
+          "heSha256": "37044a646320f6f29aad15df1a200c99304e95f42d15fa5e1521b7498a3a8f70",
+          "enSha256": "f0a903a5eff0f4eae849fe732e755eaaca41e676ac3f51d7908446b30525fc9e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הכשר שאינו קבוע",
+          "proposedNote": "Rav Pappa limits the claim to a single indispensable means of enabling the person.",
+          "heSha256": "e88657acae4b1dda4e615bd517747b5dd187fe63191e88d2e3aeff0a20860d09",
+          "enSha256": "9604b6f27a769627e64629f5ef993e9fdae48aa8dee32e5494cae29436232c04",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "8e8c3c181353dbe8eefe6d4d2493f9c38916474e3eaa2782c1ba5df17520f1eb",
+      "proposedDraftSha256": "49a5b95c0ace0f42c279db69a11cf9c6ba22d6a5b0c39737671f95700efee4f6",
+      "textHash": "4227d292",
+      "reconstructedSourceSha256": "d47da44d4d9fe60ec6b6d7c483317ca81f39994636f3f5aa021f75b7939085be",
+      "words": 298,
+      "rangeCount": 14,
+      "oldRangeCount": 13,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs checked: Rav refuted, Reish Lakish and same-day readiness, bird comparison, order objections and replacement explanation.",
+      "translationIssues": [
+        {
+          "index": 1,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "הרי זה עולה לגבי מזבח",
+          "proposedNote": "The offering remains eligible for the altar; this phrase does not redesignate it as a burnt offering.",
+          "heSha256": "dc7ae1ed3e58b274929988a6b6de9b463b0adc6743d14e28d7b63f60c7788931",
+          "enSha256": "6f4e2648690d4d8dd9d1e8041a8c8b7be1a4ebdeef7bc4d5f8721e205433f7a0",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 4,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אין מחוסר זמן לבו ביום",
+          "proposedNote": "Same-day availability is an initial explanation tested and eventually replaced.",
+          "heSha256": "063fc21ac55326f7b6625e98bc1fd5ab64007dd5c05b15445ee97463729ff33e",
+          "enSha256": "9664a6e0c64780d427aeab0bf556331371a5a84ac534bfa8ad2eba41e5736f0d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 16,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "האיר מזרח מתיר",
+          "proposedNote": "Rav Pappa replaces the previous explanation with Reish Lakish’s inferred view of dawn.",
+          "heSha256": "8fea5ce311918e6998493acc61db5bccc6d3eccafc185ba108143389fe0043e2",
+          "enSha256": "b05afdfe7f285f0353484ba7d9ba62ac76f4f41328bffcbc9aab4601b683b496",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "5b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "5118b6a9778b980fb41abec87c8ec2b1341cbc90bb1d00564500658a306cb485",
+      "proposedDraftSha256": "195ca93fd21af552cfa1dbb57c50e08c733bff119fd40b5d0f70f15c14cad4d1",
+      "textHash": "7e0624a0",
+      "reconstructedSourceSha256": "18c86e523e9629268731d4c8836ee2c2e5acaa67f2c8886c9e931a398c9dc561",
+      "words": 405,
+      "rangeCount": 33,
+      "oldRangeCount": 30,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-no-definite-translation-error",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs checked: inferred dawn rule, Rava’s independent position, tereifa derivation and successive analogical challenges.",
+      "translationIssues": [
+        {
+          "index": 5,
+          "status": "note-not-correction",
+          "category": "scope",
+          "heEvidence": "דחדוש הוא",
+          "proposedNote": "The omer is exceptional in the argument; neither ordinary validity nor the absence of effect of intent should be generalized beyond Rava.",
+          "heSha256": "842d0a7b7f8cb613bf51c373309321414bea0bdae01346763bcdd8dc3c64fce1",
+          "enSha256": "0e20e30cfbf4ed27489ded2aad727499e1d55ea6697c6eda893ad2edbfddda14",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 11,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "ואם השבתה",
+          "proposedNote": "The special verse remains available precisely if the logical inference can be answered.",
+          "heSha256": "0b33446573ddeff9daf6a4d0e2db34a17abc2b3d94a81f290a91f21f5e91dedd",
+          "enSha256": "faef02dd6741ecd9681d85f9b84af4069dbf5becb2bece6ab4294f0c3c408955",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "status": "note-not-correction",
+          "category": "argument-scope",
+          "heEvidence": "אלא פריך הכי",
+          "proposedNote": "The final objection is commanded status, replacing the earlier self-permitting comparison.",
+          "heSha256": "4fa3447ae44ae38956c9c5b2e4b2e659a13f5a9f59b48c566d2bd5cb8b4da313",
+          "enSha256": "d7244524bf51556a81d330e2189d3d21463624efc9152e954a5dab3bbeaac606",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    }
+  }
+}
