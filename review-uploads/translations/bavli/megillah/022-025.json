@@ -1,0 +1,475 @@
+{
+  "schema": "iyun-bavli-source-review-v1",
+  "mainBase": "96d2523a397ecae99f88994f8527985c5e6939e2",
+  "sourceType": "exact Wikisource Talmud Bavli reconstituted under main daf-builder logic checked against current main textHash; merged Hebrew and Davidson English noncommercial paired contextual witness from official Sefaria-Export, not a live deployed readback",
+  "sourceLicenses": {
+    "he": "CC-BY-SA",
+    "en": "CC-BY-NC",
+    "mergedHebrewVersions": [
+      [
+        "William Davidson Edition - Vocalized Aramaic",
+        "http://sefaria.org"
+      ]
+    ]
+  },
+  "status": "machine-assisted draft only, no named human signoff",
+  "pages": {
+    "22a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "951485f2fc5833cbf61d23aa02a2d20f1ad42dafbf0bda18088620449b6e3f8c",
+      "proposedDraftSha256": "d2ab36e41d83ffc60d934a8ad3a84d4e17c18c5e6cca5fb91eadf6e2e079ba63",
+      "textHash": "19d68c8b",
+      "reconstructedSourceSha256": "7133c96358f8ea6fc5375336330d0d832d16136e2d42a6213c997eab9ed28c18",
+      "words": 457,
+      "rangeCount": 37,
+      "oldRangeCount": 34,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 25,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "25 pairs: Rosh Chodesh verse division, analogous creation portion, Rav and Shmuel alternatives, three-verse reading rules, public fast reader count and Rav’s precedent.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "הכא נמי לא אפשר",
+          "before": "it is not possible to divide them without dividing the middle verse.",
+          "after": "one cannot assign three ordinary, distinct verses to each reader without an exception; Shmuel proposes dividing the middle verse.",
+          "heSha256": "c48b8f513fdc336c178ba02ecc5ad4e63b42cd0284eb0a8d8df55e3f8ae53e4b",
+          "enSha256": "f65e9128c076b8c57b6cf79441c801df615b48a0cf8b675452fd24db62f05b57",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "scope",
+          "status": "note-not-correction",
+          "heEvidence": "שאני התם דאפשר בהכי",
+          "proposedNote": "The explanation contrasts a case where extending into the next paragraph is possible with the fixed reading. The source does not itself say that every adjacent paragraph has a different subject.",
+          "heSha256": "d7af3e7f846d4e56f5928c958e3bfdbcfdd34a663dafc137f1ac3a8f74a2dbd6",
+          "enSha256": "e5abb603c87ff2a875f30ffe00c0144f7aa171eafc3ee3ac1345e5b4c0bf304d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 22,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "ורב הוא דעבד ליה כבוד",
+          "proposedNote": "The motive involving an earlier curse is interpretive background, absent from this source passage.",
+          "heSha256": "81fd4bae775a8c57ee2a04d0b3511841e924805be01367a4db26881b7a46d6a0",
+          "enSha256": "e2b5591c264f60c29fcf930568c14b95bbbdbfa1d561ff8a7c572fd7d6fc6dc9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "22b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "9e18f04f53b77e1d9d8adc4f45557be7e43a24cd19dcaa201c389e2a26a8c9bc",
+      "proposedDraftSha256": "66b3b87e0159bc74cefc87f86c1de83b5e9d393e56d7e6c2216b97b3b1763037",
+      "textHash": "56e6898d",
+      "reconstructedSourceSha256": "985725949653c927882c2bb388086a807e4f6554354d40ec970e675e59a30129",
+      "words": 402,
+      "rangeCount": 26,
+      "oldRangeCount": 22,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: public fast conclusion, mnemonic of reader counts, stone-floor and posture alternatives, public prostration of prominent figures, Levi anecdote and Abaye/Rava report.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "חל להיות",
+          "before": "on the Ninth of Av and other public fast days.",
+          "after": "on the Ninth of Av in the cases discussed.",
+          "heSha256": "8a4f03dac559e9077e0e48092740ee558ff27c7e97e3f9860eb12950e8848c83",
+          "enSha256": "4286fa82f7b9df1d8f94ca1d288a67f413ea2d3ec95f40043c144ea7dba5d955",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "attribution",
+          "status": "note-not-correction",
+          "heEvidence": "הא והא גרמא ליה",
+          "proposedNote": "The text attributes Levi’s injury to both events within its theological explanation; do not present it as independently established physical or medical causation.",
+          "heSha256": "5991a80809accb9492225774dfe8c43f27446cab13844a141a2670be583a6eee",
+          "enSha256": "c57251a533bf32b7fd0286aaff1e85b84c647fbd7e2b7a286b6eeb19f1bd1c93",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "ענוש כרת ... איסור סקילה",
+          "proposedNote": "The penalties distinguish the legal categories as a mnemonic, not instructions for implementing punishments.",
+          "heSha256": "1aff5011bc7ee3e95e272b7849eb34c398d412058925a663e598e2253ae255dc",
+          "enSha256": "5d2496899265a918ad75ffb2032fa5319c5c3ea8558ea56b389473253cda4b4b",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "169a911dfd9491eaee11a61b1ae174d71ddcc9b6fa905293fc5302278e8d76dd",
+      "proposedDraftSha256": "31db26462d12ba5c44fb1999f8dd002652468161136fc85396ff1703159087a2",
+      "textHash": "43f8392f",
+      "reconstructedSourceSha256": "02da2de640f862242266e45d179d66cd59980071ca318367ce5b2abd82b29199",
+      "words": 381,
+      "rangeCount": 23,
+      "oldRangeCount": 21,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 14,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "14 pairs: variant Rabbi Yishmael reports, competing counts, synagogue attendance patterns, numerical symbolism, Ezra six-plus-six, eligibilities and maftir count/haftarah length.",
+      "translationIssues": [
+        {
+          "index": 8,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "יעקב מינאה",
+          "before": "Ya’akov of Mina",
+          "after": "Jacob, whom the text calls a min (sectarian)",
+          "heSha256": "af1198e29c6efa8d8959de90fdc89bf99f04aaf89e5ee243a0e43357d286550c",
+          "enSha256": "b488e27ecba21e54dbaae2c3b5c47dd21bdbe62e56f23ba544952c499cb0bb8e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "terminology",
+          "status": "draft-correction",
+          "heAnchor": "למנין שבעה",
+          "before": "the quorum of seven readers",
+          "after": "the count of seven Torah readers",
+          "heSha256": "115c3edff60ccdefaa4f43d435447eca6ad566e6514dcb63210c9a8e324fbe96",
+          "enSha256": "2335b7eb0a4a46e473cb6e33a5ce82b1540bf83ea448a1a21f6a42320ab9d808",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "argument-scope",
+          "status": "draft-correction",
+          "heAnchor": "עשרים וארבעה הויין",
+          "before": "the minimum number of verses that must be read from the Torah is twenty-four and not twenty-one.",
+          "after": "the corresponding minimum for the haftarah would be twenty-four verses rather than twenty-one.",
+          "heSha256": "2b0589bb2082b51cafa344aba8788a7dbfb6eae6ccf54e5272f16bf295b2f080",
+          "enSha256": "16fe6e2513eb3f0445ae1ada1996b71b645b4a445ab57ab797b3e693b1f89fcd",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "23b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "6e314e158907e2b2be858f289c86842bcef6616736452704d5b5b8473e1016c6",
+      "proposedDraftSha256": "c0eda205a6b9ab207b6976c90712863bda23a3456143cf18621c82e063d7e361",
+      "textHash": "3b39eba8",
+      "reconstructedSourceSha256": "f60d4a5e72dd2189b54cf91f153fd385994f959c68a7c38090980c9d517fd71a",
+      "words": 325,
+      "rangeCount": 24,
+      "oldRangeCount": 20,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: haftarah minimum exceptions, ten-person communal quorum and paired analogies, distinct funeral/wedding and zimun rationales, land appraisal and unresolved derivation, pledge valuation.",
+      "translationIssues": [
+        {
+          "index": 6,
+          "category": "argument-precision",
+          "status": "draft-correction",
+          "heAnchor": "הבדלו מתוך העדה",
+          "before": "Just as with regard to Korah the reference is to ten men, so too, the name of God is to be hallowed in a quorum of ten men.",
+          "after": "The number associated with the congregation in Korah’s passage is established by the second verbal analogy that follows.",
+          "heSha256": "693ba00666ad41eb7fe26c3d74815acbd32002544a6cdd36799328ac40c54efa",
+          "enSha256": "916b7f60c6146bc5fad1790a94a21fd19924b698bc356229d347e02d0be84dbe",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "שמין אותו כעבד",
+          "proposedNote": "This ancient assessment rule invokes the market valuation of an enslaved person as a legal analogy, not a measure of human dignity or modern monetary worth.",
+          "heSha256": "4f913eef017debecb36ae276327fb6503e5d32cdf8f01ce32469edf558ed886d",
+          "enSha256": "1b74b17ef4eaae615de8bfe2bc18058834ad1fe0e0d22c6c23cdbbab5faae422",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "legal-scope",
+          "status": "note-not-correction",
+          "heEvidence": "קשיא",
+          "proposedNote": "The difficulty remains with the scriptural derivation, not a replacement of the mishna’s nine-plus-one rule.",
+          "heSha256": "be743bdec241d9a1b3265ca91f3438869c690b7f5563a64746f52a87ef122a23",
+          "enSha256": "e56d35e335ceecfa6078c385530a1cf7f2cd9f20d8704f71910309c846df976d",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "e049c2b7bdd4f6b2d9382d6768a4d7ce3927db456e7c19febd56970d3ad8bc9f",
+      "proposedDraftSha256": "199bc4143622d806a15b5fbcb89cdd205db746da1558c2854e5ff16d76edb236",
+      "textHash": "9ce9e69f",
+      "reconstructedSourceSha256": "2d501bfd42a6daff75a88ddac9aeec970493e015cabb3daf9a52ba7bc3097a6b",
+      "words": 306,
+      "rangeCount": 20,
+      "oldRangeCount": 15,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 17,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "17 pairs: translation groupings, three-verse symbolism, topic-based Torah skipping and time limit, twelve prophets, leadership eligibility, honor and dispute explanations.",
+      "translationIssues": [
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "ובנביא שלשה",
+          "before": "but this concern does not apply to the Prophets.",
+          "after": "whereas the rule here permits three prophetic verses per translation unit.",
+          "heSha256": "8c8a1569a1d83deb9eb57a18e5a7797e172dbd8c73ee4849a69c65eebaf6bd70",
+          "enSha256": "3adc642722bada7c312667639a74c33e3fe4894ee006d614296fee860168b3c7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "רבי יהודה אומר",
+          "before": "one who has never seen them cannot recite the blessing at all.",
+          "after": "Rabbi Yehuda therefore excludes one who has never seen them from leading this part of the service.",
+          "heSha256": "333d114942e1e9ca9d1aa5a7f9df49509a392d10366861d6dd75cea4b7ee1220",
+          "enSha256": "b0b405159c70a0be86e95493bc4ced3f9f4cc335b9eb32699c9cd8584ed455b2",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "argument-scope",
+          "status": "note-not-correction",
+          "heEvidence": "דעביד בחנם",
+          "proposedNote": "The unpaid case concerns the person leading prayer, not necessarily the haftarah reader; the mishna challenge follows.",
+          "heSha256": "66b2e82a48dd7461b6cdc021d087f45a596cc24208c7e059cea23a9d6eefc845",
+          "enSha256": "28423c92e5df937e54e5b9467a9bdb6f8326c79f4ec8ef2ed0028f6990ab22b9",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "24b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "ae50610182665cf6aed498b305ec8657d60fef73e09d01e56e08e580793ecb77",
+      "proposedDraftSha256": "53667d892a5e2ac7e99926dfa9c219e390b2a915de617aa1030e389a16f18d11",
+      "textHash": "beedffd8",
+      "reconstructedSourceSha256": "50edf86245923f075c4ac8f36c61d84757d871e4962ddc36c83e358df1ebecef",
+      "words": 455,
+      "rangeCount": 29,
+      "oldRangeCount": 27,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 20,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "20 pairs: honor/strife resolution, clothing and nakedness, indirect light benefit, hand and eye restrictions with familiarity exceptions, pronunciation, sectarian suspicion, rounded tefillin and narrower spherical case.",
+      "translationIssues": [
+        {
+          "index": 4,
+          "category": "attribution",
+          "status": "draft-correction",
+          "heAnchor": "ורבי יהודה ... והא לית ליה הנאה",
+          "before": "one who is blind does not derive any benefit from them",
+          "after": "Rabbi Yehuda argues that one who has never seen does not derive that benefit",
+          "heSha256": "f6f0065adcd06cb5a352f05c3916c2ff0bf0b901ba959f155d1f0616ed2b0946",
+          "enSha256": "ee553cb91a703a31ebc5422830736910f4002c700ec8c4628bf117d5c97a1f21",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "literal-conjunction",
+          "status": "draft-correction",
+          "heAnchor": "ציפה זהב ונתנה",
+          "before": "with gold or placed",
+          "after": "with gold and placed",
+          "heSha256": "a52fbe6682c45620f27bd92e4daa4806c547dc707246d90d1414cd1c79015877",
+          "enSha256": "9c344b8e0f31c85f7e497dbc33d22afc7e170f15c8769a53d2f7f13749e97ca7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 15,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "סכנה",
+          "before": "during times of persecution, when foreign governments impose a ban on the mitzva of phylacteries,",
+          "after": "according to the mishna’s warning,",
+          "heSha256": "a52fbe6682c45620f27bd92e4daa4806c547dc707246d90d1414cd1c79015877",
+          "enSha256": "9c344b8e0f31c85f7e497dbc33d22afc7e170f15c8769a53d2f7f13749e97ca7",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 9,
+          "category": "historical-context",
+          "status": "note-not-correction",
+          "heEvidence": "מפני שקורין לאלפין עיינין",
+          "proposedNote": "The restrictions name ancient local speech patterns and specific service roles, not modern geographical or ethnic populations.",
+          "heSha256": "8073aba5f11f2437bc1d4c8774d0981f6041976ec313543861ca306711c28a2a",
+          "enSha256": "d6f2f24a0bed99af06ba74c15b625f8722b14efc29c4f970da04e0931f61d7a8",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25a": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "b5825128f598c35a6dfa7b46e060769cd43ef742567562ef71f51f423976025e",
+      "proposedDraftSha256": "152022ab15166a2b285eb5195b5352ac55b9c668031c0308618c640fa20cf98c",
+      "textHash": "78b9be01",
+      "reconstructedSourceSha256": "6fcc1b70cd40ad92ca5d615d06a5aac8e2df16eb9d79061573578c33433e38c4",
+      "words": 436,
+      "rangeCount": 25,
+      "oldRangeCount": 23,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 pairs: disputed prayers, unnamed reasons for bird-nest formula, Rabbah’s test, excessive divine praises, fear of Heaven analogy, repeated Shema and intention, euphemisms and public translation categories.",
+      "translationIssues": [
+        {
+          "index": 7,
+          "category": "number",
+          "status": "draft-correction",
+          "heAnchor": "אלף אלפי אלפים",
+          "before": "many thousands of golden dinars",
+          "after": "a thousand thousands of thousands of gold dinars",
+          "heSha256": "075421bdc34471a7f303bd192b9d836f9138d0f42cd0fa945e9f79866889ffee",
+          "enSha256": "b66ae3ddb1d36975c67f55cfbf0c6016852f3d0d6d9e5809d5c1b1efa8ed705e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 10,
+          "category": "literal-scope",
+          "status": "draft-correction",
+          "heAnchor": "שמע שמע",
+          "before": "Listen Israel, listen Israel",
+          "after": "Shema, Shema (“Hear, hear”)",
+          "heSha256": "1ecb05d3b3c8de526b3ec92f5360235b9358805a039400eac99f09a051f20906",
+          "enSha256": "fe6aa4f3e56d87d34732fab1c995960ede0dbfa5da80b4640535c7ced563d67e",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 12,
+          "category": "figurative",
+          "status": "note-not-correction",
+          "heEvidence": "בארזפתא דנפחא",
+          "proposedNote": "Rava uses an emphatic ancient rhetorical image to insist on initial attention; it is not guidance to harm someone.",
+          "heSha256": "206e3f3866ee793eb15e23d8726d597fdb588fdeda91eb9cdaf1ea543863a181",
+          "enSha256": "40c27a546fb7d859df9fe3cf38a96fffa5c167ec7f3e7a00c8f5a8c01f8a6005",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 14,
+          "category": "witness-variant",
+          "status": "note-not-correction",
+          "heEvidence": "הכותית",
+          "proposedNote": "The unpointed source says Kutite whereas pointed witness says gentile woman. The passage concerns a condemned interpretive substitution, not a general statement about interfaith families.",
+          "heSha256": "2759282cb83a4a14c497f963ac265397ca1eeafed2f45f2677342222d9773206",
+          "enSha256": "0d539f95ab37180a9891782db7fccd5020ae8d37694ca04cd07e9aca247b22dc",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ]
+    },
+    "25b": {
+      "baselineVersion": 3,
+      "proposalVersion": 4,
+      "baselineDraftSha256": "d80e6b37f329ee5f25ec2fb021bf33772bc4b332ec29e7e01b97a0bba2409cc9",
+      "proposedDraftSha256": "e0ae671890ab84bcd596dd1c8a795de6d81641d9b9422d279707f606c02382b1",
+      "textHash": "656f8003",
+      "reconstructedSourceSha256": "0eb4a372894f982dd61a2de8a9b001d627e619c8c66064c197d75c2d25e4e521",
+      "words": 471,
+      "rangeCount": 43,
+      "oldRangeCount": 43,
+      "validatorErrors": [],
+      "reviewedPairedSegments": 19,
+      "translationQa": "source-reviewed-with-correction-overlay-and-fresh-colophon-draft",
+      "shaklaQa": "source-reviewed-corrected-draft",
+      "namedHumanSignoff": false,
+      "evidence": "19 aligned pairs and colophon: stories read/translated, dignity concerns and atonement, Jerusalem dispute and narrative, Reuven/calf/priestly blessing restrictions, David and Amnon textual contrast, decorous reading and polemic, new chapter selling sacred property.",
+      "translationIssues": [
+        {
+          "index": 13,
+          "category": "source-attribution",
+          "status": "draft-correction",
+          "heAnchor": "מעשה דוד ואמנון לא נקרין ולא מתרגמין",
+          "before": "We also learned in the mishna:",
+          "after": "The baraita here states (unlike the wording of the mishna on 25a):",
+          "heSha256": "ae5b9ca8d1ad764055b2366736398fd351bafb7b2bd5d1883b4248beda48fa7f",
+          "enSha256": "dc377e95847b0b6c7b2c9190c9080277b8ebf7eaace1100d40d3f1ddc121a687",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 13,
+          "category": "source-attribution",
+          "status": "draft-correction",
+          "heAnchor": "אמנון בן דוד",
+          "before": "This statement of the mishna applies",
+          "after": "This restrictive statement applies",
+          "heSha256": "ae5b9ca8d1ad764055b2366736398fd351bafb7b2bd5d1883b4248beda48fa7f",
+          "enSha256": "dc377e95847b0b6c7b2c9190c9080277b8ebf7eaace1100d40d3f1ddc121a687",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 8,
+          "category": "unsupported-inference",
+          "status": "draft-correction",
+          "heAnchor": "ומצאו בו שמץ פסול",
+          "before": "His mother had engaged in illicit sexual relations, and therefore he was of questionable lineage.",
+          "after": "The account reports a question about his lineage without specifying the underlying circumstances.",
+          "heSha256": "31cce8e947e4bb67b0e237b270778ed12fcefe51e0bebf16243507ae426d34a3",
+          "enSha256": "14cee1917e4f8a979cf45c46bc94d6bc646e223e3f18dc446f3f75563348f06a",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 0,
+          "category": "scope",
+          "status": "draft-correction",
+          "heAnchor": "קמ\"ל",
+          "before": "the act of Creation is read in public.",
+          "after": "the Creation account may be read and translated publicly.",
+          "heSha256": "530c7135793c362266272ee4ed18ea06bcfd8d36a1858451478c5d94837f51dd",
+          "enSha256": "14973409f818c99e1830d69a8d2343da8efbedb85662cc10573c7162eabe20fa",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        },
+        {
+          "index": 17,
+          "category": "interpretive-scope",
+          "status": "note-not-correction",
+          "heEvidence": "דסנאי שומעניה",
+          "proposedNote": "The text says a person of bad repute; the specific characterization in the English is an explanatory gloss. Preserve the historical polemic rather than broadening it into a rule about people today.",
+          "heSha256": "376ef98152dcfb56077fc76348eb817663134f6396495375129d9da2f379f76f",
+          "enSha256": "ab14735e5f40dad1bda798c7d87be20d39e20556912af8d9448b9b1150db4b73",
+          "credit": "William Davidson Edition - English · CC-BY-NC (non-commercial)"
+        }
+      ],
+      "missingSource": {
+        "status": "original-draft-missing-English-witness",
+        "sourceRef": "Megillah 25b chapter colophon g446–g451",
+        "source": "הדרן עלך הקורא את המגילה עומד",
+        "translationDraft": "We shall return to you, the chapter entitled “One who reads the Megillah standing.”",
+        "sourceClassification": "traditional chapter colophon",
+        "sourceSha256": "2b7183969171ebc2c238f0e3eaa22e118f2cbe9342f544334ecc4859900987bd"
+      }
+    }
+  }
+}
